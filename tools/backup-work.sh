@@ -19,7 +19,17 @@ fi
 [ -d "$GIT_DIR" ] || { echo "backup-work: no $GIT_DIR (see tools/backup-work.sh header)"; exit 0; }
 cd "$GIT_WORK_TREE" || exit 0
 git add -A >/dev/null 2>&1
-if git diff --cached --quiet; then echo "backup-work: nothing new"; exit 0; fi
+# A path the repo already tracks as a symlink, but which is a real file now, has to be re-added by name:
+# on 28 Nov `git add -A` answered nothing for `PLAYBOOK.md`, `LOOP.md` and `TEAM.md`, so the commit
+# claimed "27,365 changed" while the off-box copy held 70 entries, 59 of them absolute-path links.
+git ls-files -s | awk '$1=="120000"{print $4}' | while IFS= read -r p; do
+  if [ -f "$p" ] && [ ! -L "$p" ]; then git add -f -- "$p"; fi
+done
+links=$(git ls-files -s | awk '$1=="120000"' | wc -l)
+if git diff --cached --quiet; then
+  echo "backup-work: nothing new${links:+ (still $links symlinked path(s) in the repo — check)}"
+  exit 0
+fi
 n=$(git diff --cached --name-only | wc -l)
 git commit -q -m "Back up working files ($n changed) $(date '+%Y-%m-%d %H:%M')" || exit 0
 if git push -q origin main 2>/tmp/backup-work.err; then echo "backup-work: $n files saved to the private repo"; else echo "backup-work: push failed: $(head -c 120 /tmp/backup-work.err)"; fi

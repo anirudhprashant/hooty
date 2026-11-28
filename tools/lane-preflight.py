@@ -154,9 +154,18 @@ def sources_symlink_guard(lane):
         git(lane, 'rm', '--cached', '-q', 'sources')
         git(lane, 'commit', '-q', '-m', 'lane: drop the worktree sources symlink from the tree (it is not source)')
         notes.append('untracked a committed `sources` symlink')
-    if os.path.islink(f'{ROOT}/sources'):
-        problems.append(f"main's sources is a symlink ({os.readlink(f'{ROOT}/sources')}); "
+    # ROOT is *this lane's* worktree, not main: a lane is supposed to have a `sources` symlink, so
+    # asking `ROOT` flagged every healthy lane (it refused to run on the teach lane the moment the
+    # sources link was restored). Ask git which worktree is main instead.
+    listed = git(lane, 'worktree', 'list', '--porcelain').stdout
+    main_root = next((line.split('worktree ', 1)[1].strip() for line in listed.splitlines()
+                      if line.startswith('worktree ')), None)
+    if main_root and os.path.islink(f'{main_root}/sources'):
+        problems.append(f"main's sources is a symlink ({os.readlink(f'{main_root}/sources')}); "
                         'a merge clobbered the real directory — restore it before any lane runs')
+    lane_link = f'{WT}/{lane}/sources'
+    if os.path.islink(lane_link) and not os.path.isdir(lane_link):
+        problems.append(f"this lane's sources link is broken ({os.readlink(lane_link)}) — run setup-lanes.sh")
     return notes, problems
 
 
