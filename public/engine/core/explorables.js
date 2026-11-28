@@ -801,14 +801,89 @@ export const WIDGETS = {
     },
   },
   magnets: {
-    subject: 'science', about: 'Two bar magnets that can be flipped and moved; unlike poles attract and like poles repel, more strongly when close. For magnets and poles.',
-    sliders: [['flip', 'Flip the right magnet (0 or 1)', 0, 1, 1, 0], ['gap', 'Gap between them', 10, 150, 10, 80]],
+    subject: 'science', about: 'Two painted bar magnets lying on a table: turn one over with a tap and slide them together or apart. Unlike poles pull together, like poles push apart, and the force grows as they come closer. For magnets, poles, attraction and repulsion, magnetic force.',
+    sliders: [['flip', 'Turn the right magnet', 0, 1, 1, 0], ['gap', 'Distance between them', 10, 150, 10, 80]],
+    // the magnet is the control: a tap turns it over, the way a child would turn it in their hand
+    drawnControls: ['flip'],
+    // the pack's challenges name slider numbers ("set the gap to 10"), so the number stays; the word beside it says what it means
+    sliderValue: (v, key) => (key === 'gap' ? `${v.gap} · ${v.gap <= 30 ? 'very close' : v.gap <= 90 ? 'close' : 'far apart'}` : ''),
     draw(v) {
-      const mag = (x, nLeft) => [R(x, 120, 75, 60, nLeft ? '#e63946' : C.b, { w: 3 }), R(x + 75, 120, 75, 60, nLeft ? C.b : '#e63946', { w: 3 }), T(x + 37, 158, nLeft ? 'N' : 'S', { f: '#fff', z: 24 }), T(x + 112, 158, nLeft ? 'S' : 'N', { f: '#fff', z: 24 })];
-      const x0 = 300 - v.gap / 2 - 150, x1 = 300 + v.gap / 2, attract = v.flip === 0;
-      const dir = attract ? 1 : -1, arrow = (x, d) => [L(x, 90, x + d * 26, 90, attract ? C.g : C.o, 5), s('polygon', { points: `${x + d * 34},90 ${x + d * 22},82 ${x + d * 22},98`, fill: attract ? C.g : C.o })];
-      return { kids: [...mag(x0, false), ...mag(x1, v.flip === 1), ...arrow(x0 + 75, dir), ...arrow(x1 + 75, -dir)],
-        say: `${attract ? 'North faces south: they pull together' : 'North faces north: they push apart'}${v.gap <= 40 ? ', strongly because they are close' : v.gap >= 120 ? ', weakly because they are far apart' : ''}.` };
+      const mw = 180, mh = 72, top = 140, bot = top + mh, midY = top + mh / 2, bench = 196;
+      const gap = Math.max(10, Math.min(150, Number(v.gap)));
+      const turned = v.flip === 1, pull = !turned;
+      const near = Math.max(0, Math.min(1, (150 - gap) / 140));   // touching = 1, farthest = 0
+      const force = near >= 0.66 ? 'strong' : near >= 0.33 ? 'medium' : 'weak';
+      const RED = '#D6453A', BLUE = '#2F6FBA', GOOD = '#2E8B57', WARN = '#C0541F';
+      const x0 = 300 - gap / 2 - mw, x1 = 300 + gap / 2;          // each magnet's left edge
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'mg-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF0D2' }), s('stop', { offset: '58%', 'stop-color': '#FFFBF0' }), s('stop', { offset: '100%', 'stop-color': '#FFF6E4' })]),
+        s('linearGradient', { id: 'mg-wood', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#E9C391' }), s('stop', { offset: '45%', 'stop-color': '#E4B983' }), s('stop', { offset: '100%', 'stop-color': '#D8A96F' })]),
+        s('radialGradient', { id: 'mg-pull' }, [s('stop', { offset: '0%', 'stop-color': '#7FD3A0', 'stop-opacity': 0.9 }), s('stop', { offset: '65%', 'stop-color': '#8FD8A8', 'stop-opacity': 0.32 }), s('stop', { offset: '100%', 'stop-color': '#8FD8A8', 'stop-opacity': 0 })]),
+        s('radialGradient', { id: 'mg-push' }, [s('stop', { offset: '0%', 'stop-color': '#F3A35E', 'stop-opacity': 0.9 }), s('stop', { offset: '65%', 'stop-color': '#F6B072', 'stop-opacity': 0.30 }), s('stop', { offset: '100%', 'stop-color': '#F6B072', 'stop-opacity': 0 })]),
+      ])];
+      // the room: a warm wall, and the wooden table the magnets lie on
+      kids.push(R(0, 0, W, bench, 'url(#mg-wall)', { w: 0 }), R(0, bench, W, H - bench, 'url(#mg-wood)', { w: 0 }), R(0, bench, W, 4, '#F5DCB4', { w: 0 }));
+      kids.push(s('path', { d: 'M 0 244 Q 150 238 300 244 T 600 242', fill: 'none', stroke: 'rgba(150,100,50,0.12)', 'stroke-width': 3 }));
+      kids.push(s('path', { d: 'M 0 274 Q 170 280 340 273 T 600 276', fill: 'none', stroke: 'rgba(150,100,50,0.10)', 'stroke-width': 3 }));
+      kids.push(R(0, 292, W, 8, '#C2915A', { w: 0 }));
+      // the force between them, drawn in the gap so it is felt before it is read
+      const gxL = x0 + mw, gxR = x1, glowX = (gxL + gxR) / 2;
+      if (pull) {
+        // unlike poles: warm green light gathers in the gap and deepens as the two come closer
+        kids.push(s('ellipse', { cx: glowX, cy: midY, rx: Math.max(24, gap * 0.55), ry: 42, fill: 'url(#mg-pull)', opacity: 0.28 + 0.6 * near }));
+      } else {
+        // like poles: no line can cross, so the gap holds a burst of pressure that grows as they close in
+        kids.push(s('ellipse', { cx: glowX, cy: midY, rx: Math.max(26, gap * 0.5), ry: 46, fill: 'url(#mg-push)', opacity: 0.16 + 0.5 * near }));
+        for (const a of [20, 75, 130, 180, 230, 285, 335]) {
+          const r0 = 11, r1 = 22 + 20 * near;
+          kids.push(L(glowX + r0 * Math.cos(rad(a)), midY - r0 * Math.sin(rad(a)), glowX + r1 * Math.cos(rad(a)), midY - r1 * Math.sin(rad(a)), '#C0541F', 4.4, { opacity: 0.45 + 0.5 * near }));
+        }
+      }
+      // a bar magnet, painted red at one end and blue at the other, with its poles named large enough to read at a glance
+      const bar = (id, x, northLeft, face) => {
+        const parts = [s('ellipse', { cx: x + mw / 2, cy: bot + 4, rx: mw / 2 - 8, ry: 8, fill: 'rgba(96,54,16,0.20)' })];
+        parts.push(...clipTo(id, x, top, mw, mh, [
+          R(x, top, mw / 2, mh, northLeft ? RED : BLUE, { w: 0 }),
+          R(x + mw / 2, top, mw / 2, mh, northLeft ? BLUE : RED, { w: 0 }),
+          R(x, top, mw, 14, 'rgba(255,255,255,0.26)', { w: 0 }),
+          R(x, bot - 13, mw, 13, 'rgba(40,10,0,0.15)', { w: 0 }),
+          L(x + mw / 2, top, x + mw / 2, bot, 'rgba(40,10,0,0.22)', 2),
+          // the end that faces the other magnet catches a dark edge, so the eye lands on the gap
+          L(face === 'right' ? x + mw - 2 : x + 2, top, face === 'right' ? x + mw - 2 : x + 2, bot, 'rgba(40,10,0,0.30)', 3),
+        ]));
+        parts.push(R(x, top, mw, mh, 'none', { w: 3, r: 9 }));
+        for (const [letter, px] of [['N', northLeft ? x + mw * 0.25 : x + mw * 0.75], ['S', northLeft ? x + mw * 0.75 : x + mw * 0.25]]) {
+          parts.push(T(px + 1.5, midY + 12.5, letter, { z: 34, w: 800, f: 'rgba(50,20,10,0.32)' }));
+          parts.push(T(px, midY + 11, letter, { z: 34, w: 800, f: '#FFFDF6' }));
+        }
+        return parts;
+      };
+      kids.push(...bar('mg-l', x0, false, 'right'));              // N on its right end, facing the other magnet
+      // how each magnet would move, drawn on the table under it: together, or apart
+      const dir = pull ? 1 : -1, arrow = (x, d) => {
+        const len = 30 + 26 * near, col = pull ? '#22754A' : '#A8481A';
+        kids.push(L(x, bot + 22, x + d * len, bot + 22, col, 8, { stroke: '#5B3A12', 'stroke-width': 7.2 }));
+        kids.push(L(x, bot + 22, x + d * len, bot + 22, col, 6));
+        kids.push(s('polygon', { points: `${x + d * (len + 13)},${bot + 22} ${x + d * (len - 4)},${bot + 11} ${x + d * (len - 4)},${bot + 33}`, fill: col, stroke: '#5B3A12', 'stroke-width': 1.4 }));
+      };
+      arrow(x0 + mw / 2, dir); arrow(x1 + mw / 2, -dir);
+      // the right magnet is the control: a tap on it, or on its tab, turns it over on the table
+      const right = bar('mg-r', x1, turned, 'left');
+      right.push(R(x1 + mw / 2 - 50, top - 16, 100, 33, 'rgba(60,30,10,0.22)', { w: 0, r: 16 }));
+      right.push(R(x1 + mw / 2 - 50, top - 19, 100, 33, '#FFC94D', { w: 3, r: 16 }));
+      right.push(R(x1 + mw / 2 - 44, top - 16, 88, 8, 'rgba(255,255,255,0.45)', { w: 0, r: 4 }));
+      right.push(T(x1 + mw / 2, top + 6, 'flip it', { z: 20, w: 800, f: '#3A2A10' }));
+      kids.push(s('g', { 'data-choice': `flip:${turned ? 0 : 1}`, role: 'button', tabindex: '0', 'aria-label': turned ? 'Turn the right magnet back the other way' : 'Turn the right magnet over', style: 'cursor:pointer' }, right));
+      // what the child reads: which poles are facing on the wall, what will happen in one panel
+      kids.push(T(24, 40, pull ? 'Unlike poles' : 'Like poles', { z: 27, w: 800, a: 'start' }));
+      kids.push(T(24, 71, pull ? 'N faces S' : 'N faces N', { z: 21, w: 600, a: 'start', f: '#6d5c8c' }));
+      kids.push(R(352, 14, 228, 96, '#EBD9BC', { w: 0, r: 18 }), R(352, 10, 228, 96, '#FFFFFF', { w: 3, s: '#E6DAC0', r: 18 }));
+      kids.push(T(466, 60, pull ? 'attract' : 'repel', { z: 33, w: 800, f: pull ? GOOD : WARN }));
+      kids.push(T(466, 90, `the ${pull ? 'pull' : 'push'} is ${force}`, { z: 20, w: 600, f: '#5b4a7a' }));
+      const say = pull
+        ? `Unlike poles pull together, so the magnets come closer. The pull is ${force} at this distance.`
+        : `Like poles push apart, so the magnets move away. The push is ${force} at this distance.`;
+      return { kids, say };
     },
   },
   timeline: {
