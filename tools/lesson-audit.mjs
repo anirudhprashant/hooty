@@ -40,14 +40,27 @@ for (const book of books) {
     const firstWorked = types.indexOf('worked'), firstQ = types.findIndex((t) => GRADED.has(t));
     if (firstWorked >= 0 && firstQ >= 0 && firstWorked > firstQ) { flags.push('worked-after-practice'); detail.push(`worked example comes at step ${firstWorked + 1}, questions start at ${firstQ + 1}`); }
     const qs = acts.filter((a) => QUESTION.has(a.type) && a.type !== 'explore');
+    // The app can only answer a wrong option with a line of its own: `showFeedback` looks one up in `why`,
+    // keyed by the text of the option the child touched (`activity.why[activity.options[choice]]`). A
+    // matching puzzle or an ordering card has no options to key on — it carries one card-level
+    // `explanation` instead, and all 4,838 such cards do. Counting them in this denominator read as
+    // 1,637 "thin" lessons when only 204 were thin on the questions that can carry a line at all, so the
+    // measure is taken over option questions, with the same three-question floor as the rest of the audit.
+    const optionQs = qs.filter((a) => Array.isArray(a.options) && a.options.length >= 2);
+    if (optionQs.length >= 3) {
+      const withWhy = optionQs.filter((a) => a.why && Object.keys(a.why).length).length;
+      if (withWhy / optionQs.length < 0.4) { flags.push('feedback-thin'); detail.push(`${withWhy}/${optionQs.length} wrong answers explain themselves`); }
+    }
     if (qs.length >= 3) {
-      const withWhy = qs.filter((a) => a.why && Object.keys(a.why).length).length;
-      if (withWhy / qs.length < 0.4) { flags.push('feedback-thin'); detail.push(`${withWhy}/${qs.length} wrong answers explain themselves`); }
       const counts = {};
       for (const a of qs) counts[a.type] = (counts[a.type] || 0) + 1;
       const topType = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
       if (topType && topType[1] / qs.length > 0.7) { flags.push('same-shape-practice'); detail.push(`${topType[1]} of ${qs.length} questions are ${topType[0]}`); }
     }
+    // An interactive card a child cannot get wrong feedback on at all: no per-option line and no card
+    // explanation. It must read 0 — this exists so the denominator fix above cannot hide one.
+    const silent = acts.filter((a) => INTERACTIVE.has(a.type) && !(a.why && Object.keys(a.why).length) && !String(a.explanation || '').trim());
+    if (silent.length) { flags.push('silent-interaction'); detail.push(`${silent.length} card(s) with no feedback at all`); }
     const reused = qs.filter((a) => EXERCISE_RE.test(String(a.prompt || '')));
     if (reused.length) { flags.push('textbook-exercise'); detail.push(`asks the textbook's own task: "${String(reused[0].prompt).slice(0, 80)}"`); }
     if (!types.some((t) => INTERACTIVE.has(t))) { flags.push('no-interaction'); detail.push('nothing to touch'); }
