@@ -689,7 +689,8 @@ export const WIDGETS = {
   },
   seasons: {
     subject: 'science', about: 'Earth at four places on its yearly path with its tilted axis; the northern half leans toward the Sun in June. For revolution, tilt, seasons.',
-    sliders: [['month', 'Month (1 = January)', 1, 12, 1, 6]],
+    sliders: [['month', 'Month', 1, 12, 1, 6]],
+    sliderText: (v, key) => (key === 'month' ? ['January','February','March','April','May','June','July','August','September','October','November','December'][v.month - 1] || '' : ''),
     draw(v) {
       const a = rad(((v.month - 6) / 12) * 360), cx = 300 + 210 * Math.cos(a), cy = 150 + 80 * Math.sin(a);
       const north = [12, 1, 2].includes(v.month) ? 'winter' : v.month < 6 ? 'spring' : v.month < 9 ? 'summer' : 'autumn';
@@ -1091,7 +1092,8 @@ export const WIDGETS = {
   },
   energysource: {
     subject: 'science', about: 'A small power station fed by one source at a time: the Sun, wind, water or coal. Sun, wind and water make electricity with no smoke, while burning coal sends up smoke and dirty air. For sources of energy, clean energy, solar panels, windmills and hydel power.',
-    sliders: [['source', 'Where the energy comes from (1 Sun, 2 Wind, 3 Water, 4 Coal)', 1, 4, 1, 3]],
+    sliders: [['source', 'Where the energy comes from', 1, 4, 1, 3]],
+    sliderText: (v, key) => (key === 'source' ? [,'the Sun','wind','water','coal'][v.source] : ''),
     draw(v) {
       const k = v.source, kids = [R(0, 0, W, H, k === 4 ? '#e6e2e8' : '#e8f6ff', { w: 0 }), R(0, 236, W, 64, '#cdeac0', { w: 0 })];
       if (k === 1) {
@@ -1829,7 +1831,8 @@ export const WIDGETS = {
   },
   conduction: {
     subject: 'science', about: 'The wax-and-pins experiment: a strip heated by a candle at one end, with four pins stuck on by wax. Heat travels along the strip and the pins drop one by one, fast on copper, slower on steel, and not at all on wood in two minutes. For conduction, conductors and insulators, heat transfer.',
-    sliders: [['material', 'Strip: 0 copper, 1 steel, 2 wood', 0, 2, 1, 0], ['t', 'Seconds of heating', 0, 120, 5, 0]],
+    sliders: [['material', 'The strip is made of', 0, 2, 1, 0], ['t', 'Seconds of heating', 0, 120, 5, 0]],
+    sliderText: (v, key) => (key === 'material' ? ['copper','steel','wood'][v.material] : ''),
     draw(v) {
       const mats = [['copper', 0.1, '#d98c5f'], ['steel', 0.04, '#9aa5b1'], ['wood', 0.003, '#b07a45']], [name, speed, col] = mats[v.material];
       const reach = Math.min(4.6, v.t * speed), x0 = 110, len = 440, X = (d) => x0 + (d / 5) * len, kids = [];
@@ -1865,7 +1868,8 @@ export const WIDGETS = {
   },
   radiation: {
     subject: 'science', about: 'Two cans of water in the sunshine: a white one and one whose colour you choose. Over time the darker can warms faster because dark surfaces absorb more of the Sun\'s radiation and light ones reflect it. For radiation, heat from the Sun, absorbing and reflecting heat, light and dark clothes.',
-    sliders: [['colour', 'Paint the can: 0 white ... 3 black', 0, 3, 1, 2], ['t', 'Minutes in the sun', 0, 30, 5, 0]],
+    sliders: [['colour', 'Paint the can', 0, 3, 1, 2], ['t', 'Minutes in the sun', 0, 30, 5, 0]],
+    sliderText: (v, key) => (key === 'colour' ? ['white','pale grey','dark grey','black'][v.colour] : ''),
     draw(v) {
       const shades = [['white', '#f7f7f7', 0.2], ['light grey', '#c8c8c8', 0.45], ['dark grey', '#6d6d6d', 0.7], ['black', '#222222', 0.92]];
       const temp = (k) => Math.min(60, 25 + k * 1.1 * v.t), [name, fillc, absorb] = shades[v.colour], tw = temp(0.2), tc = temp(absorb);
@@ -1917,7 +1921,8 @@ export const WIDGETS = {
   separate: {
     subject: 'science', about: 'Separating a mixture. Param kind "winnow": blow wind across threshed wheat falling from a tray, heavy grains drop close and light husk blows away. "sieve": change the size of the holes, small particles fall through and bigger ones stay on top. "settle": let tea stand, the leaves settle at the bottom (sedimentation), then tilt the cup to pour off the liquid (decantation). For separation of substances, winnowing, sieving, sedimentation, decantation.',
     params: { kind: 'winnow' },
-    dynamicSliders: (p) => (p.kind === 'sieve' ? [['hole', 'Size of the holes (mm)', 1, 10, 1, 1]] : p.kind === 'settle' ? [['min', 'Minutes left standing', 0, 10, 1, 0], ['tilt', 'Tilt the cup (0 = upright, 1 = pour)', 0, 1, 1, 0]] : [['wind', 'Wind strength', 0, 10, 1, 0]]),
+    dynamicSliders: (p) => (p.kind === 'sieve' ? [['hole', 'Size of the holes (mm)', 1, 10, 1, 1]] : p.kind === 'settle' ? [['min', 'Minutes left standing', 0, 10, 1, 0], ['tilt', 'Tilt the cup', 0, 1, 1, 0]] : [['wind', 'Wind strength', 0, 10, 1, 0]]),
+    sliderText: (v, key) => (key === 'tilt' ? (v.tilt ? 'tipped to pour' : 'upright') : ''),
     draw(v, p) {
       const kids = [], rnd = seeded(11);
       if (p.kind === 'sieve') {
@@ -2028,7 +2033,8 @@ export const WIDGETS = {
   },
   twobins: {
     subject: 'science', about: 'Throw six everyday things into the right dustbin: the green bin for peels, leaves and eggshells that rot into compost, the blue bin for glass, plastic and paper that can be recycled. For waste, separating waste, green and blue dustbins, compost and recycling.',
-    sliders: [['item', 'Pick a thing to throw away', 0, 5, 1, 0], ['bin', 'Which bin? (0 green, 1 blue, 2 not chosen)', 0, 2, 1, 2]],
+    sliders: [['item', 'Pick a thing to throw away', 0, 5, 1, 0], ['bin', 'Which bin?', 0, 2, 1, 2]],
+    sliderText: (v, key) => (key === 'bin' ? ['the green bin','the blue bin','not chosen yet'][v.bin] : ''),
     draw(v) {
       const items = ['banana peel', 'glass bottle', 'dry leaves', 'plastic bag', 'eggshell', 'newspaper'];
       const kinds = ['green', 'blue', 'green', 'blue', 'green', 'blue'];
@@ -2068,7 +2074,8 @@ export const WIDGETS = {
      },
   mattersort: {
     subject: 'science', about: 'Sort eight substances into mixture, element or compound: air, brass and sand with water are mixtures, oxygen and iron are elements, and water, salt and sugar are compounds. For mixtures and their components, pure substances, elements, compounds and alloys.',
-    sliders: [['item', 'Pick a substance', 0, 7, 1, 0], ['group', 'Which group? (0 mixture, 1 element, 2 compound, 3 not chosen)', 0, 3, 1, 3]],
+    sliders: [['item', 'Pick a substance', 0, 7, 1, 0], ['group', 'Which group?', 0, 3, 1, 3]],
+    sliderText: (v, key) => (key === 'group' ? ['a mixture','an element','a compound','not sorted yet'][v.group] : ''),
     draw(v) {
       const items = [
         ['air', 0, 'Air is a uniform mixture of gases, mostly nitrogen, and each gas keeps its own properties.'],
@@ -2244,7 +2251,8 @@ export const WIDGETS = {
   },
   clock: {
     subject: 'maths', about: 'Set an analogue clock and see the same time as AM/PM and on a 24-hour digital clock: 8:00 PM is 20:00, 12:00 AM is 00:00. For telling time, hours and minutes, AM and PM, 24-hour clock, quarter and half past.',
-    sliders: [['hour', 'Hour of the day (0 = midnight)', 0, 23, 1, 8], ['minute', 'Minutes', 0, 55, 5, 0]],
+    sliders: [['hour', 'Hour of the day', 0, 23, 1, 8], ['minute', 'Minutes', 0, 55, 5, 0]],
+    sliderText: (v, key) => (key === 'hour' ? `${((v.hour + 11) % 12) + 1} ${v.hour < 12 ? 'am' : 'pm'}` + (v.minute ? `:${String(v.minute).padStart(2, '0')}` : '') : ''),
     draw(v) {
       const cx = 160, cy = 150, rr = 105, h12 = v.hour % 12 === 0 ? 12 : v.hour % 12, ampm = v.hour < 12 ? 'AM' : 'PM', pad = (n) => String(n).padStart(2, '0'), kids = [];
       const night = v.hour < 6 || v.hour >= 19;
@@ -2387,7 +2395,8 @@ export const WIDGETS = {
   },
   numberjump: {
     subject: 'maths', about: 'A frog hops along a number line from 0 to 100: pick where it starts, how big each jump is, how many jumps, and forward (adding) or back (taking away). It lands on each number in turn, e.g. from 7 jumping 10 at a time: 7, 17, 27, 37. For number lines, counting on and back, jumps, addition and subtraction, skip counting, tens.',
-    sliders: [['start', 'Start at', 0, 99, 1, 7], ['jump', 'Jump size', 1, 20, 1, 10], ['hops', 'Number of jumps', 0, 9, 1, 3], ['back', 'Direction: 0 forward, 1 back', 0, 1, 1, 0]],
+    sliders: [['start', 'Start at', 0, 99, 1, 7], ['jump', 'Jump size', 1, 20, 1, 10], ['hops', 'Number of jumps', 0, 9, 1, 3], ['back', 'Direction', 0, 1, 1, 0]],
+    sliderText: (v, key) => (key === 'back' ? (v.back ? 'backwards' : 'forwards') : ''),
     draw(v) {
       const x = (n) => 30 + n * 5.4, y = 190, dir = v.back ? -1 : 1, stops = [v.start];
       for (let k = 1; k <= v.hops; k++) { const n = stops[k - 1] + dir * v.jump; if (n < 0 || n > 100) break; stops.push(n); }
@@ -2417,7 +2426,8 @@ export const WIDGETS = {
   },
   flatshape: {
     subject: 'maths', about: 'Build a flat shape from sticks and count its sides and corners: a triangle, a four-sided shape that is a square when both sides are the same length and a rectangle when they differ (four square corners, opposite sides equal), and a circle with its centre. For squares, rectangles, triangles, circles, sides, corners, square corner, equal sides.',
-    sliders: [['shape', 'Shape: 0 triangle, 1 four-sided, 2 circle', 0, 2, 1, 1], ['w', 'Width (sticks)', 2, 8, 1, 6], ['h', 'Height (sticks)', 2, 8, 1, 3]],
+    sliders: [['shape', 'Shape', 0, 2, 1, 1], ['w', 'Width (sticks)', 2, 8, 1, 6], ['h', 'Height (sticks)', 2, 8, 1, 3]],
+    sliderText: (v, key) => (key === 'shape' ? ['a triangle','a four-sided shape','a circle'][v.shape] : ''),
     draw(v) {
       const u = 26, ox = 70, oy = 250, kids = [];
       for (let i = 0; i <= 10; i++) for (let j = 0; j <= 8; j++) kids.push(CIRC(ox + i * u, oy - j * u, 1.8, '#c9b8e8', { w: 0 }));
@@ -2460,7 +2470,8 @@ export const WIDGETS = {
   },
   metrerope: {
     subject: 'maths', about: 'A one-metre rod above ropes you lay end to end: a whole metre, a half-metre (the rope folded in half) or a quarter-metre (folded in half again). Lay several and see how long they make compared with one metre. For measuring length, metre, half a metre, quarter of a metre, comparing lengths, longer and shorter.',
-    sliders: [['piece', 'Rope: 0 whole metre, 1 half-metre, 2 quarter-metre', 0, 2, 1, 1], ['count', 'How many ropes end to end', 1, 8, 1, 1]],
+    sliders: [['piece', 'The ropes are', 0, 2, 1, 1], ['count', 'How many ropes end to end', 1, 8, 1, 1]],
+    sliderText: (v, key) => (key === 'piece' ? ['whole metres','half-metres','quarter-metres'][v.piece] : ''),
     draw(v) {
       const qs = [4, 2, 1][v.piece], name = ['one-metre', 'half-metre', 'quarter-metre'][v.piece], px = 270, kids = [];
       const count = Math.min(v.count, Math.floor(8 / qs)), q = count * qs, x0 = 30, len = (n) => (n / 4) * px;
@@ -2477,7 +2488,8 @@ export const WIDGETS = {
   wholeparts: {
     subject: 'maths', about: 'Make one litre from half-litre mugs and quarter-litre glasses poured into a one-litre bottle, or one kilogram from half-kilogram and quarter-kilogram packets on a pan balance against a one-kilogram packet. Param kind "litre" or "kg". For capacity, litres, weight, kilograms, half and quarter, comparing amounts.',
     params: { kind: 'litre' },
-    sliders: [['piece', 'Pieces: 0 halves, 1 quarters', 0, 1, 1, 0], ['count', 'How many', 1, 8, 1, 1]],
+    sliders: [['piece', 'The pieces are', 0, 1, 1, 0], ['count', 'How many', 1, 8, 1, 1]],
+    sliderText: (v, key) => (key === 'piece' ? ['halves','quarters'][v.piece] : ''),
     draw(v, p) {
       const kg = p.kind === 'kg', unit = kg ? 'kilogram' : 'litre', ab = kg ? 'kg' : 'l', qs = v.piece === 0 ? 2 : 1, count = Math.min(v.count, Math.floor(8 / qs)), q = count * qs, kids = [];
       const words = ['', `a quarter of a ${unit}`, `half a ${unit}`, `three quarters of a ${unit}`, `one ${unit}`, `one and a quarter ${unit}s`, `one and a half ${unit}s`, `one and three quarters ${unit}s`, `two ${unit}s`][q];
@@ -2503,7 +2515,8 @@ export const WIDGETS = {
   },
   halfdouble: {
     subject: 'maths', about: 'Two children and their marbles: the first child has some marbles, the second has half as many or double as many. Half of 6 is 3 and 6 is double 3; an odd number such as 5 or 13 cannot be shared into two equal whole halves. For half, double, halving and doubling, odd and even, comparing numbers of things.',
-    sliders: [['n', 'Marbles the first child has', 1, 20, 1, 6], ['who', 'Second child has: 0 half, 1 double', 0, 1, 1, 0]],
+    sliders: [['n', 'Marbles the first child has', 1, 20, 1, 6], ['who', 'The second child has', 0, 1, 1, 0]],
+    sliderText: (v, key) => (key === 'who' ? ['half as many','double'][v.who] : ''),
     draw(v) {
       const kids = [], r = 8, sp = 21, dots = (count, y, col, x0 = 30) => { for (let i = 0; i < count; i++) kids.push(CIRC(x0 + (i % 10) * sp, y + Math.floor(i / 10) * sp, r, col, { w: 1.5 })); };
       const odd = v.n % 2 === 1, second = v.who === 0 ? Math.floor(v.n / 2) : v.n * 2;
@@ -2520,7 +2533,8 @@ export const WIDGETS = {
   },
   roundsolids: {
     subject: 'maths', about: 'The solid shapes of everyday objects: cube, cuboid, cone, cylinder and sphere. Pick a shape and highlight its flat faces, its curved surface or its corners, and read the counts: a cube and a cuboid have 6 flat faces, 12 edges and 8 corners; a cone has 1 flat face, 1 curved surface and 1 corner; a cylinder has 2 flat faces, 1 curved surface and no corners; a sphere has only a curved surface. For solid shapes, faces, edges, corners, boxes, balls, drums and cones.',
-    sliders: [['shape', 'Shape: 0 cube, 1 cuboid, 2 cone, 3 cylinder, 4 sphere', 0, 4, 1, 0], ['look', 'Show: 0 shape, 1 flat faces, 2 corners, 3 curved surface', 0, 3, 1, 0]],
+    sliders: [['shape', 'Shape', 0, 4, 1, 0], ['look', 'Show', 0, 3, 1, 0]],
+    sliderText: (v, key) => ({ shape: ['a cube','a cuboid','a cone','a cylinder','a sphere'], look: ['the shape','its flat faces','its corners','its curved surface'] })[key]?.[v[key]] || '',
     draw(v) {
       const names = ['cube', 'cuboid', 'cone', 'cylinder', 'sphere'], info = [[6, 0, '12 straight', 8], [6, 0, '12 straight', 8], [1, 1, '1 curved', 1], [2, 1, '2 curved', 0], [0, 1, 'none', 0]][v.shape];
       const [flat, curved, edges, corners] = info, kids = [], base = '#e7defa', flatC = v.look === 1 ? '#ffb86b' : base, curvC = v.look === 3 ? '#8fd3ff' : base;
@@ -2635,7 +2649,8 @@ export const WIDGETS = {
   },
   seesaw: {
     subject: 'maths', about: 'A see-saw: choose what goes on each side (carrot, mango, coconut, cauliflower, bottle gourd, watermelon) and how many, and the heavier side goes down; when the two sides weigh about the same it stays level. The weights are rough relative ones: a coconut is about two mangoes, a watermelon about ten. For heavier and lighter, comparing weights, balancing, how many of one thing balance another.',
-    sliders: [['li', 'Left side: 0 carrot, 1 mango, 2 coconut, 3 cauliflower, 4 bottle gourd, 5 watermelon', 0, 5, 1, 5], ['lc', 'How many on the left', 1, 12, 1, 1], ['ri', 'Right side: same list', 0, 5, 1, 1], ['rc', 'How many on the right', 1, 12, 1, 4]],
+    sliders: [['li', 'Left side', 0, 5, 1, 5], ['lc', 'How many on the left', 1, 12, 1, 1], ['ri', 'Right side', 0, 5, 1, 1], ['rc', 'How many on the right', 1, 12, 1, 4]],
+    sliderText: (v, key) => ({ li: ['a carrot','a mango','a coconut','a cauliflower','a bottle gourd','a watermelon'], ri: ['a carrot','a mango','a coconut','a cauliflower','a bottle gourd','a watermelon'] })[key]?.[v[key]] || '',
     draw(v) {
       const items = [['carrot', 'carrots', 0.3, '#f2994a', 7], ['mango', 'mangoes', 1, '#f2c94c', 10], ['coconut', 'coconuts', 2, '#8d6e63', 13], ['cauliflower', 'cauliflowers', 2.5, '#f1ecd8', 14], ['bottle gourd', 'bottle gourds', 3, '#9ccc65', 15], ['watermelon', 'watermelons', 10, '#43a047', 26]];
       const A = items[v.li], B = items[v.ri], wl = A[2] * v.lc, wr = B[2] * v.rc, kids = [], close = Math.abs(wl - wr) / Math.max(wl, wr) < 0.04;
@@ -2690,7 +2705,8 @@ export const WIDGETS = {
   },
   position: {
     subject: 'maths', about: 'Where is the red ball? Move it above a table, on it, under it or near it, or put it in or out of a basket, and the words follow: above, on, under, near, in (inside), out (outside). For position words, above, below, on, under, inside, outside, near.',
-    sliders: [['place', 'Where is the ball? 0 above, 1 on, 2 under, 3 near, 4 in, 5 out', 0, 5, 1, 1]],
+    sliders: [['place', 'Where is the ball?', 0, 5, 1, 1]],
+    sliderText: (v, key) => (key === 'place' ? ['above','on','under','near','in','out'][v.place] : ''),
     draw(v) {
       const kids = [L(30, 262, 570, 262, '#c9b8e8', 3)], ball = (x, y) => CIRC(x, y, 18, '#e2583e', { w: 3 });
       const words = ['above', 'on', 'under', 'near', 'in', 'out'], sent = ['The ball is above the table.', 'The ball is on the table.', 'The ball is under the table.', 'The ball is near the table.', 'The ball is in the basket (inside).', 'The ball is out of the basket (outside).'];
@@ -2709,7 +2725,8 @@ export const WIDGETS = {
   },
   rollslide: {
     subject: 'maths', about: 'Push things along a flat surface: a ball rolls (R), a cube or brick slides (S), and a tin or a cone can do both depending on how it sits (rolls lying on its side, slides standing on a flat end). For rolling and sliding, round and flat shapes, features of objects.',
-    sliders: [['obj', 'Object: 0 ball, 1 cube, 2 brick, 3 tin, 4 cone', 0, 4, 1, 0], ['sit', 'How it sits: 0 lying on its side, 1 standing on a flat end', 0, 1, 1, 0]],
+    sliders: [['obj', 'Object', 0, 4, 1, 0], ['sit', 'How it sits', 0, 1, 1, 0]],
+    sliderText: (v, key) => ({ obj: ['a ball','a cube','a brick','a tin','a cone'], sit: ['lying on its side','standing on a flat end'] })[key]?.[v[key]] || '',
     draw(v) {
       const names = ['ball', 'cube', 'brick', 'tin', 'cone'], kids = [L(30, 214, 400, 214, '#c9b8e8', 3)], ink = { w: 3 };
       const rolls = v.obj === 0 || ((v.obj === 3 || v.obj === 4) && v.sit === 0), slides = v.obj === 1 || v.obj === 2 || ((v.obj === 3 || v.obj === 4) && v.sit === 1);
@@ -2732,7 +2749,8 @@ export const WIDGETS = {
   },
   sortbuttons: {
     subject: 'maths', about: 'A pile of twelve buttons that differ in colour (red, blue, yellow), size (big, small) and holes (2 or 4). Choose how to sort them and they fall into groups: three colour groups, two size groups or two groups by holes. The same buttons can be sorted in different ways. For sorting, grouping, same and different, counting each group.',
-    sliders: [['by', 'Sort by: 0 colour, 1 size, 2 holes, 3 not sorted yet', 0, 3, 1, 3]],
+    sliders: [['by', 'Sort by', 0, 3, 1, 3]],
+    sliderText: (v, key) => (key === 'by' ? ['colour','size','holes','not sorted yet'][v.by] : ''),
     draw(v) {
       const cols = ['#e2583e', '#1f63d9', '#f2c94c'], cn = ['red', 'blue', 'yellow'], items = [[0, 1, 2], [0, 0, 4], [0, 1, 4], [1, 0, 2], [1, 1, 2], [1, 0, 4], [1, 1, 4], [2, 0, 2], [2, 1, 2], [2, 0, 4], [0, 0, 2], [2, 1, 4]];
       const button = (x, y, [c, sz, h]) => { const r = sz ? 15 : 10, out = [CIRC(x, y, r, cols[c], { w: 2 })]; for (let k = 0; k < h; k++) { const a = (k / h) * Math.PI * 2 + Math.PI / 4; out.push(CIRC(x + Math.cos(a) * r * 0.42, y + Math.sin(a) * r * 0.42, 1.8, INK, { w: 0 })); } return out; };
@@ -2815,7 +2833,8 @@ export const WIDGETS = {
   spans: {
     subject: 'maths', about: 'Measure with handspans or footspans: choose an object (a pencil, a bag, a table, a blackboard, or a bed, the way to the door, a classroom side, a playground edge) and whose hand or foot (small, medium, big), and see about how many spans long it is. A bigger hand or foot fits fewer times, so you need fewer spans. The sizes are rough: a handspan about 10 to 14 cm and a footspan about 20 to 28 cm. Param kind: hand or foot. For measuring with handspans and footspans, non-standard units, comparing lengths.',
     params: { kind: 'hand' },
-    dynamicSliders: (p) => (p.kind === 'foot' ? [['obj', 'Measure: 0 bed, 1 way to the door, 2 classroom side, 3 playground edge', 0, 3, 1, 2], ['size', 'Whose foot: 0 small, 1 medium, 2 big', 0, 2, 1, 1]] : [['obj', 'Measure: 0 pencil, 1 bag, 2 table, 3 blackboard', 0, 3, 1, 2], ['size', 'Whose hand: 0 small, 1 medium, 2 big', 0, 2, 1, 1]]),
+    dynamicSliders: (p) => (p.kind === 'foot' ? [['obj', 'Measure', 0, 3, 1, 2], ['size', 'Whose foot', 0, 2, 1, 1]] : [['obj', 'Measure', 0, 3, 1, 2], ['size', 'Whose hand', 0, 2, 1, 1]]),
+    sliderText: (v, key, p) => { const hand = p.kind !== 'foot'; return ({ obj: hand ? ['a pencil','a bag','a table','a blackboard'] : ['a bed','the way to the door','a classroom side','a playground edge'], size: hand ? ['a small hand','a medium hand','a big hand'] : ['a small foot','a medium foot','a big foot'] })[key]?.[v[key]] || ''; },
     draw(v, p) {
       const foot = p.kind === 'foot', names = foot ? ['bed', 'way to the door', 'classroom side', 'playground edge'] : ['pencil', 'bag', 'table', 'blackboard'], cms = foot ? [120, 240, 480, 960] : [15, 36, 108, 180], sizes = foot ? [20, 24, 28] : [10, 12, 14];
       const unit = foot ? 'footspan' : 'handspan', who = ['small', 'medium', 'big'][v.size], len = cms[v.obj], sz = sizes[v.size], sc = 520 / cms[3], n = Math.round(len / sz), kids = [];
@@ -2830,7 +2849,8 @@ export const WIDGETS = {
   },
   patternstrip: {
     subject: 'maths', about: 'A strip of shapes in a repeating pattern: red circle (A), blue square (B), yellow triangle (C). Choose the pattern (AB, AAB, ABB or ABC) and how many shapes to show, and the dotted shape at the end shows what comes next. For patterns, repeating patterns, extending a pattern, what comes next.',
-    sliders: [['unit', 'Pattern: 0 AB, 1 AAB, 2 ABB, 3 ABC', 0, 3, 1, 0], ['count', 'How many shapes to show', 3, 12, 1, 6]],
+    sliders: [['unit', 'The pattern', 0, 3, 1, 0], ['count', 'How many shapes to show', 3, 12, 1, 6]],
+    sliderText: (v, key) => (key === 'unit' ? ['AB','AAB','ABB','ABC'][v.unit] : ''),
     draw(v) {
       const units = [[0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 2]], nm = ['red circle', 'blue square', 'yellow triangle'], cols = ['#e2583e', '#1f63d9', '#f2c94c'], u = units[v.unit], kids = [];
       const shape = (k, x, y, ghost) => { const o = ghost ? { w: 2.5, s: '#9b8db8' } : { w: 2.5 }, f = ghost ? '#ffffff' : cols[k]; return k === 0 ? [CIRC(x, y, 17, f, o)] : k === 1 ? [R(x - 16, y - 16, 32, 32, f, { ...o, r: 4 })] : [s('polygon', { points: `${x},${y - 18} ${x + 18},${y + 15} ${x - 18},${y + 15}`, fill: f, stroke: ghost ? '#9b8db8' : INK, 'stroke-width': 2.5, 'stroke-dasharray': ghost ? '5 4' : null })]; };
@@ -2842,7 +2862,8 @@ export const WIDGETS = {
   },
   pihuday: {
     subject: 'maths', about: 'Pihu\'s day from morning to night, in the order the book gives: out of bed as the sun rises, warm water, yoga or exercise, brush teeth, bath, breakfast, get ready for school, school, wash hands and lunch when the sun is high in the afternoon, home to rest, play and study as the sun sets in the evening, then dinner, a story book and sleep under the moon and stars. Step through the day and watch the sky change. For time of day, morning, afternoon, evening and night, daily routine, what comes first and next.',
-    sliders: [['step', 'Step in Pihu\'s day (0 to 14)', 0, 14, 1, 0]],
+    sliders: [['step', 'Step in Pihu\'s day', 0, 14, 1, 0]],
+    sliderText: (v, key) => (key === 'step' ? ['gets out of bed','drinks warm water','does yoga','brushes her teeth','takes a bath','eats breakfast','gets ready for school','is at school','washes her hands','has lunch','comes home to rest','plays with friends','studies','eats dinner','reads and sleeps'][v.step] : ''),
     draw(v) {
       const acts = [['gets out of bed', '\u{1F6CF}️'], ['drinks a glass of warm water', '\u{1F4A7}'], ['does yoga or exercise', '\u{1F9D8}'], ['brushes her teeth', '\u{1FAA5}'], ['takes a bath', '\u{1F6C1}'], ['eats breakfast', '\u{1F35E}'], ['gets ready for school', '\u{1F392}'], ['studies and plays at school', '\u{1F4DA}'], ['washes her hands', '\u{1F9FC}'], ['has lunch with her friends', '\u{1F371}'], ['comes home and rests', '\u{1F3E0}'], ['plays with her friends', '⚽'], ['studies', '✏️'], ['eats dinner with her family', '\u{1F37D}️'], ['reads a story book and goes to sleep', '\u{1F319}']];
       const phase = v.step <= 6 ? 'morning' : v.step === 7 ? 'day' : v.step <= 10 ? 'afternoon' : v.step <= 12 ? 'evening' : 'night';
@@ -3251,7 +3272,8 @@ export const WIDGETS = {
   },
   barter: {
     subject: 'social', about: 'A village market where you hold a sack of wheat and need shoes, salt or a blanket. By barter the swap works only when the other person both wants your wheat and has what you need; with money you sell the wheat for coins and then buy the good, so you never need that double match. For barter, the double coincidence of wants, the problems of barter and why money was invented.',
-    sliders: [['mode', 'Barter or money (0 barter, 1 money)', 0, 1, 1, 0], ['person', 'Who you visit: Meena, Ravi, Sita, Gopal', 0, 3, 1, 1], ['need', 'What you need: shoes, salt, blanket', 0, 2, 1, 0]],
+    sliders: [['mode', 'Barter or money?', 0, 1, 1, 0], ['person', 'Who you visit', 0, 3, 1, 1], ['need', 'What you need', 0, 2, 1, 0]],
+    sliderText: (v, key) => ({ mode: ['barter','money'], person: ['Meena','Ravi','Sita','Gopal'], need: ['shoes','salt','a blanket'] })[key]?.[v[key]] || '',
     draw(v) {
       const md = v.mode, who = v.person, need = v.need;
       const goods = [{ name: 'shoes', col: C.o, pale: '#fff0eb' }, { name: 'salt', col: C.b, pale: '#e8f0ff' }, { name: 'blanket', col: C.p, pale: '#f1e9fd' }];
@@ -3561,7 +3583,8 @@ export const WIDGETS = {
   },
   foilshape: {
     subject: 'science', about: 'One piece of aluminium foil shown in three shapes: a tight ball, a cup and a flat sheet. The weight stays the same, but the shape decides how much water it pushes aside: the ball pushes aside too little and sinks, while the cup and the flat sheet push aside more water than the foil weighs and float. For floating and sinking, changing an object\'s shape, why shape matters as well as weight, and making boats.',
-    sliders: [['shape', 'Shape of the foil (0 ball, 1 cup, 2 flat sheet)', 0, 2, 1, 0]],
+    sliders: [['shape', 'Shape of the foil', 0, 2, 1, 0]],
+    sliderText: (v, key) => (key === 'shape' ? ['a ball','a cup','a flat sheet'][v.shape] : ''),
     draw(v) {
       const shp = v.shape, disp = [0.35, 1.35, 1.65][shp], mass = 1, floats = disp >= mass;
       const base = 258, wy = 150, kids = [R(0, 0, W, H, '#f6f9ff', { w: 0 }), R(80, 48, 440, 212, '#ffffff', { w: 4, r: 6 }), R(82, wy, 436, 158, '#a9def9', { w: 0 }), L(82, wy, 518, wy, C.b, 4)];
@@ -3688,7 +3711,8 @@ export const WIDGETS = {
   },
   peas: {
     subject: 'science', about: 'A cross between two pea plants, drawn as a Punnett square: each parent gives one copy of the tall gene T or the short gene t, and the four boxes show the children. T is dominant over t, so a Tt plant looks tall but can still pass on shortness. For heredity, inheritance, Mendel, pea plants, dominant and recessive traits, F1 and F2, the 3:1 ratio.',
-    sliders: [['g1', 'Parent 1 genes (0 TT, 1 Tt, 2 tt)', 0, 2, 1, 0], ['g2', 'Parent 2 genes (0 TT, 1 Tt, 2 tt)', 0, 2, 1, 0]],
+    sliders: [['g1', 'Parent 1 genes', 0, 2, 1, 0], ['g2', 'Parent 2 genes', 0, 2, 1, 0]],
+    sliderText: (v, key) => ({ g1: ['TT, tall','Tt, tall','tt, short'], g2: ['TT, tall','Tt, tall','tt, short'] })[key]?.[v[key]] || '',
     draw(v) {
       const copies = [['T', 'T'], ['T', 't'], ['t', 't']], names = ['TT', 'Tt', 'tt'];
       const left = copies[v.g1], right = copies[v.g2], boxes = [];
@@ -4650,7 +4674,8 @@ export const WIDGETS = {
     subject: 'social',
     about: 'Moving one tonne of goods 100 to 2,000 km by road, rail, air or water, with the cost and the time each takes. The cheapest way is slow; the fastest is dear. For transport, roadways, railways, airways, waterways, and the lifelines of a country.',
     params: {},
-    sliders: [['mode', 'How is it carried? (0 road, 1 rail, 2 air, 3 water)', 0, 3, 1, 0], ['km', 'Distance (km)', 100, 2000, 100, 500]],
+    sliders: [['mode', 'How is it carried?', 0, 3, 1, 0], ['km', 'Distance (km)', 100, 2000, 100, 500]],
+    sliderText: (v, key) => (key === 'mode' ? ['by road','by rail','by air','by water'][v.mode] : ''),
     draw(v) {
       const km = v.km, mode = Math.max(0, Math.min(3, v.mode | 0));
       const ways = [
@@ -4788,7 +4813,8 @@ export const WIDGETS = {
     subject: 'social',
     about: 'A hundred-page book made by hand, by woodblock or by printing press, and how many days each takes for a run of copies. For the print revolution, the cost of books, the reading public and why print spread ideas so fast.',
     params: {},
-    sliders: [['method', 'How is the book made? (0 hand copy, 1 woodblock, 2 printing press)', 0, 2, 1, 0], ['copies', 'How many copies?', 1, 1000, 1, 100]],
+    sliders: [['method', 'How is the book made?', 0, 2, 1, 0], ['copies', 'How many copies?', 1, 1000, 1, 100]],
+    sliderText: (v, key) => (key === 'method' ? ['copied by hand','printed from a woodblock','printed on a press'][v.method] : ''),
     draw(v) {
       const pages = 100, copies = v.copies, method = Math.max(0, Math.min(2, v.method | 0));
       const ways = [
@@ -4887,7 +4913,8 @@ export const WIDGETS = {
     subject: 'science',
     about: 'Clay, mud and grass turned into the things people use: a pot shaped and fired, a brick moulded and baked, a wall built and plastered. For natural materials, shaping, drying, firing and how a material becomes a useful thing.',
     params: {},
-    sliders: [['what', 'What are we making? (0 clay pot, 1 brick, 2 mud wall)', 0, 2, 1, 0], ['step', 'Which step? (0 raw material, 1 shaped, 2 finished)', 0, 2, 1, 0]],
+    sliders: [['what', 'What are we making?', 0, 2, 1, 0], ['step', 'Which step?', 0, 2, 1, 0]],
+    sliderText: (v, key) => ({ what: ['a clay pot','a brick','a mud wall'], step: ['the raw material','shaped','finished'] })[key]?.[v[key]] || '',
     draw(v) {
       const w = Math.max(0, Math.min(2, v.what | 0)), st = Math.max(0, Math.min(2, v.step | 0));
       const ways = [
@@ -5117,7 +5144,8 @@ export const WIDGETS = {
     subject: 'science',
     about: 'Four parts of India side by side: the mountains, the plains, the desert and the coast, with their rainfall, their plants and how people build and farm there. For the diversity of landscapes, rainfall, desert plants and how people live in different regions.',
     params: {},
-    sliders: [['region', 'Which part of India? (0 mountains, 1 plains, 2 desert, 3 coast)', 0, 3, 1, 0]],
+    sliders: [['region', 'Which part of India?', 0, 3, 1, 0]],
+    sliderText: (v, key) => (key === 'region' ? ['the mountains','the plains','the desert','the coast'][v.region] : ''),
     draw(v) {
       const r = Math.max(0, Math.min(3, v.region | 0));
       const places = [
@@ -5148,7 +5176,8 @@ export const WIDGETS = {
     subject: 'science',
     about: 'Paper: from wood or from old newspaper, through tearing and soaking, beating into pulp, pressing and drying into a sheet. For how things are made, recycling paper, and why paper saves trees.',
     params: {},
-    sliders: [['kind', 'What is it made from? (0 wood, 1 old newspaper)', 0, 1, 1, 0], ['step', 'Which step? (0 collect, 1 soak, 2 beat to pulp, 3 press and dry)', 0, 3, 1, 0]],
+    sliders: [['kind', 'What is it made from?', 0, 1, 1, 0], ['step', 'Which step?', 0, 3, 1, 0]],
+    sliderText: (v, key) => ({ kind: ['wood','old newspaper'], step: ['collect the paper','soak it','beat it to pulp','press and dry'] })[key]?.[v[key]] || '',
     draw(v) {
       const kind = v.kind | 0, st = Math.max(0, Math.min(3, v.step | 0));
       const steps = kind === 0
@@ -5285,7 +5314,8 @@ export const WIDGETS = {
     subject: 'social',
     about: 'One village fifteen kilometres from a hospital and twenty from a market, with no road, a mud track or a paved road: what the journey, the harvest and the school child\u2019s day become. For local roads, how roads help farmers, ambulances and schools, and why difficult terrain still has few highways.',
     params: {},
-    sliders: [['road', 'The road to the village (0 none, 1 mud track, 2 paved road)', 0, 2, 1, 0]],
+    sliders: [['road', 'The road to the village', 0, 2, 1, 0]],
+    sliderText: (v, key) => (key === 'road' ? ['no road','a mud track','a paved road'][v.road] : ''),
     draw(v) {
       const road = Math.max(0, Math.min(2, v.road | 0));
       const kinds = [
@@ -5323,7 +5353,8 @@ export const WIDGETS = {
     subject: 'science',
     about: 'A slice of bread kept four ways: on an open plate, under a layer of oil, sealed in an airtight can, or in a fridge. Microbes need moisture, air and the right warmth, so taking one of those away keeps the food good for longer. For food spoilage, microbes, and preserving food.',
     params: {},
-    sliders: [['how', 'How is the bread kept? (0 open plate, 1 under oil, 2 airtight can, 3 fridge)', 0, 3, 1, 0]],
+    sliders: [['how', 'How is the bread kept?', 0, 3, 1, 0]],
+    sliderText: (v, key) => (key === 'how' ? ['on an open plate','under oil','in an airtight can','in the fridge'][v.how] : ''),
     draw(v) {
       const how = Math.max(0, Math.min(3, v.how | 0));
       const ways = [
