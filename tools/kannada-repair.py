@@ -107,35 +107,62 @@ def debris(token):
     has_kannada = re.search('[\u0C80-\u0CFF]', token)
     has_latin = re.search('[A-Za-z@|!~`\\\\]', token)
     if not has_kannada:
-        return True                                   # a Latin fragment or brand sigil with no word in it
+        # A token with no letter in it at all (`?`, `;`, `*`, `=`) is punctuation the page printed, not
+        # furniture: the old test dropped every one of them, which cut the question mark off "ಏನು ?".
+        return bool(has_latin)
     body = ''.join(char for char in token if '\u0C80' <= char <= '\u0CFF')
-    if has_latin and len(body) <= 2:
-        return True                                   # a half-converted chart glyph, e.g. ಇP or Sಊ; a longer
+    if has_latin and len(body) <= 2 and re.search('[A-Za-z@|!]', token):
+        return True                                   # a half-converted chart glyph, e.g. ಇP or Sಊ. A quoted letter the book prints (`ಅ' ಪಟ್ಟಿ)
+                                                      # keeps its quote marks and is not a glyph; a longer
                                                       # word that kept one stray letter is a word, not furniture
-    if len(body) <= 3 and re.search(f'[{VOWELS}]', body[1:]):
-        return True                                   # chart debris such as ಇಆ or ಖಿಔ; a name with initials
-                                                      # (ಎಚ್.ಎಸ್.ವೆಂಕಟೇಶ) is long and is not the chart
-    if '\u0C83' in body and body not in corpus():
-        return True                                   # a lone visarga mark
+    if len(body) == 2 and body[1] in '\u0CBF\u0CC0':
+        return True                                   # ಖಿ, ಘಿ: no two-letter word in the books ends in the
+                                                      # i-sign, and the chart prints it 125 times
+    if len(body) <= 3 and re.search(f'[\u0CBE-\u0CD6\u0CE2-\u0CE3][{VOWELS}]|[{VOWELS}]{{2}}', body):
+        return True                                   # chart debris such as ಇಆ or ಖಿಔ: a vowel sign can never
+                                                      # be followed by an independent vowel in real Kannada. The
+                                                      # old test fired on any sign after the first letter, which
+                                                      # called "ಬಾ", "ನಾ" and "ಅದು" furniture and cut them out.
+    if len(body) <= 3 and '\u0C83' in body and body not in corpus():
+        return True                                   # a lone visarga mark. Longer words keep it:
+                                                      # ಅಂತಃಪುರ is a word the books print.
     return False
 
 
 def band_free(text):
     """Drop the page furniture tokens from a line; prose, numbering and blanks stay.
 
-    A one or two letter token that appears nowhere in the corpus is a chart letter, not a word: the book's
-    prose never uses one. Grammar tables lose their example letter this way, which is a better trade than
-    leaving chart letters scattered through a sentence.
+    The band is a run of one- and two-letter chart tokens sitting together on the page ("ಓ ಔ ಖಿ ಖಿಔ",
+    "ಃಇ @ಏ ಖ"). A run like that is dropped whole.
+
+    A single short token standing on its own is left alone. `ಈ`, `ಆ`, `ಪದ`, `ಕೈ` and `ಮರ` are words the
+    books actually print, and an earlier version of this test deleted every short token that was not in the
+    corpus — which quietly rewrote 245 clean paragraphs ("ಈ ವಾಕ್ಯಗಳನ್ನು" became "ವಾಕ್ಯಗಳನ್ನು"). Losing a word
+    the book printed is worse than leaving a chart letter behind, so the test now needs a run before it
+    calls a token furniture. `debris` still catches the Latin fragments and bare marks on their own.
     """
     keep = []
-    for token in text.split():
-        if debris(token):
+    tokens = text.split()
+    index = 0
+    while index < len(tokens):
+        run = index
+        while run < len(tokens) and len(tokens[run]) <= 2:
+            run += 1
+        band = tokens[index:run]
+        # The band's letters are chart shapes, and the tell is structural: a Latin fragment (Sಊ, ಇP), a
+        # visarga (ಃಇ), a vowel sign carrying an independent vowel after it (ಖಿಔ), or two independent
+        # vowels in one token (ಇಆ). None of those can occur inside a real word. A run with none of those
+        # tells is left alone: "ಬಾ ಬಾ", "ಗಜ ಅಜ" and "ಅ) ಬ" are the book's prose, and an earlier test that
+        # only looked at length cut them out of the poem.
+        tell = re.compile(f'[\u0CBE-\u0CD6\u0CE2-\u0CE3][{VOWELS}]|[{VOWELS}]{{2}}|\u0C83|[A-Za-z@|!]')
+        chart = any(tell.search(t) for t in band)
+        if run - index >= 2 and chart and all(not NUMBERING.match(t) for t in band):
+            index = run
             continue
-        # A bare chart letter is one or two Kannada letters and nothing else. "ಅ)" or "(ಈ" carry a marker
-        # the book prints, and stay; "ಕ" and "ಖಿ" are the chart, and go.
-        if len(token) <= 2 and token not in corpus() and re.fullmatch('[\u0C80-\u0CFF]+', token):
-            continue
-        keep.append(token)
+        token = tokens[index]
+        if not debris(token):
+            keep.append(token)
+        index += 1
     return ' '.join(keep)
 
 
@@ -255,11 +282,11 @@ def polish(slug=None, dry=False):
             else:
                 touched = True
             out.append(cleaned)
+        changed += sum(1 for before, after in zip(lesson['paragraphs'], out) if before != after)
         if touched and not dry:
             lesson['paragraphs'] = out
             lesson['clean_lines'] = len(out)
             json.dump(lesson, open(path, 'w'), ensure_ascii=False, indent=1)
-        changed += touched
     print(f'{changed} paragraphs polished')
     return changed
 
@@ -269,6 +296,7 @@ def apply(slug=None, dry=False):
     repaired = remaining = 0
     for path, lesson in lessons(slug):
         keep = []
+        touched = False
         paragraphs = list(lesson['paragraphs'])
         for item in lesson.get('damaged', []):
             candidate = clean_candidate(item['text'], fixups)
@@ -276,10 +304,14 @@ def apply(slug=None, dry=False):
                 place = min(item['at'], len(paragraphs))
                 paragraphs.insert(place, candidate)
                 repaired += 1
+                touched = True
             else:
                 keep.append(item)
                 remaining += 1
-        if repaired and not dry:
+        # Write this lesson when it changed. The old test asked whether *any* lesson had been repaired yet,
+        # so a damaged line that was the only one in its lesson never went back: 53 lines were put back while
+        # four stayed in `damaged` even though the rules could read them.
+        if touched and not dry:
             lesson['paragraphs'] = paragraphs
             lesson['damaged'] = keep
             lesson['clean_lines'] = len(paragraphs)
