@@ -95,9 +95,17 @@ def build_vocabulary(packs):
 STRICT = [False]
 
 
+_WORDS_FILE = f'{HERE}/vendor/english-words.txt'
+ENGLISH_WORDS = set(open(_WORDS_FILE).read().split()) if os.path.exists(_WORDS_FILE) else set()
+
+
 def plausible(word):
     """Could this be an English word at all? A cut word is usually not: `rro` has no vowel, `nded` starts
-    on four consonants. Used only to narrow the review list under --strict, never to clear a hit."""
+    on four consonants. A real word is settled by the 51k ordinary-English list rather than a vowel guess
+    (`unobstructed`, `anthropologist` are words and must not be reported). Used only to narrow the review
+    list under --strict, never to clear a hit outside it."""
+    if word.lower() in ENGLISH_WORDS:
+        return True
     if set(word) & set('aeiouy'):
         return not re.search(r'[bcdfghjklmnpqrstvwxz]{4}', word)
     return False
