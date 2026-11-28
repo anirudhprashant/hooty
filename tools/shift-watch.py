@@ -153,15 +153,27 @@ def main():
         problems.append(f'disk {pct}% full')
 
     # --- a lock or a branch left behind -----------------------------------------------------------
+    # Same test as ella-lock.sh's own acquire, deliberately: a watchdog that uses a narrower list than the
+    # lock does clears a live integrator's lock while it is auditing (seen 2026-11-29, mid-pass, 2 minutes
+    # in). The marker list and the ten-minute grace must match, or the watchdog races the thing it protects.
     try:
         active = subprocess.run(['systemctl', '--user', 'is-active', 'hooty-ella-lock'],
                                 capture_output=True, text=True).stdout.strip()
         if active == 'active':
             ps = subprocess.run(['ps', '-eo', 'args'], capture_output=True, text=True).stdout
-            working = any(marker in ps for marker in ('tools/publish.py', 'assemble-pack.py', 'play-lesson.mjs'))
-            if not working:
+            markers = ('tools/publish.py', 'assemble-pack.py', 'play-lesson.mjs', 'lesson-audit.mjs',
+                       'design-audit.mjs', 'solve-explore.mjs', 'slider-words.mjs', 'lane-preflight.py',
+                       'distractor-why.py', 'hindi-scan.py', 'question-audit.py', 'ingest-book.py')
+            working = any(marker in ps for marker in markers)
+            held = os.path.expanduser('~/agent-workspace/hooty-env/ella.held')
+            try:
+                age = (now - dt.datetime.strptime(open(held).read().strip(), '%Y-%m-%dT%H:%M:%SZ')
+                       .replace(tzinfo=dt.timezone.utc)).total_seconds()
+            except Exception:
+                age = 0
+            if not working and age > 600:
                 subprocess.run(['systemctl', '--user', 'stop', 'hooty-ella-lock'], capture_output=True)
-                problems.append('a stale repo lock was held with nothing working; released it')
+                problems.append(f'a repo lock held {age/60:.0f} min with nothing working; released it')
     except Exception as e:
         problems.append(f'could not check the repo lock: {e}')
 
