@@ -11,6 +11,7 @@ hand any time with --verbose to see what it looked at.
 """
 import datetime as dt
 import glob
+import hashlib
 import json
 import os
 import shutil
@@ -205,13 +206,27 @@ def main():
                 for flag in row.get('flags', []):
                     counts[flag] = counts.get(flag, 0) + 1
             flagged = sum(1 for row in data.get('rows', []) if row.get('flags'))
+            # The baseline only means something against the checker that produced it. A pass that corrects a
+            # false positive in lesson-audit.mjs (28 Nov: feedback-thin counted matching cards that cannot
+            # carry a per-option line) lowers every number without a lesson changing, and comparing the new
+            # measure with the old baseline alerts on the fix itself. Carry the checker's fingerprint and
+            # re-measure instead of alarming when it moves.
+            fingerprint = hashlib.sha1(open(f'{REPO}/tools/lesson-audit.mjs', 'rb').read()).hexdigest()[:12]
             base_path = f'{REPO}/work/qa/audit-baseline.json'
-            if not os.path.exists(base_path):
-                json.dump({'total': flagged, 'counts': counts,
+            base = {}
+            if os.path.exists(base_path):
+                try:
+                    base = json.load(open(base_path))
+                except Exception:
+                    base = {}
+            if not base or base.get('checker') != fingerprint:
+                was = base.get('total')
+                json.dump({'total': flagged, 'counts': counts, 'checker': fingerprint,
                            'set_at': dt.datetime.now(IST).isoformat(timespec='seconds')},
                           open(base_path, 'w'), indent=1, sort_keys=True)
+                if was is not None and flagged < was:
+                    print(f'teaching audit: measured with a changed checker, baseline re-set {was} -> {flagged}')
             else:
-                base = json.load(open(base_path))
                 if flagged > base.get('total', 0):
                     moved = {k: (counts.get(k, 0), v) for k, v in base.get('counts', {}).items()
                              if counts.get(k, 0) > v}
