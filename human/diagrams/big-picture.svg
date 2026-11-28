@@ -1,0 +1,108 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three places Hooty lives: a child's device, the web server, and this build machine">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#8a7a68"/>
+    </marker>
+    <style>
+      .zone{fill:none;stroke:#e6d9c4;stroke-width:1.5;stroke-dasharray:5 4}
+      .zl{font:600 10.5px "Nunito",system-ui;letter-spacing:.13em;fill:#8a7a68}
+      .box{fill:#ffffff;stroke:#e6d9c4;stroke-width:1.5}
+      .bt{font:700 14px "Nunito",system-ui;fill:#2a2119}
+      .bs{font:400 11.5px "Nunito",system-ui;fill:#6b5d4f}
+      .path{font:400 11px ui-monospace,Menlo,monospace;fill:#8a7a68}
+      .al{font:400 10.5px "Nunito",system-ui;fill:#8a7a68}
+      .line{stroke:#8a7a68;stroke-width:1.4;fill:none;marker-end:url(#ar)}
+      .line-b{stroke:#8a7a68;stroke-width:1.4;fill:none;stroke-dasharray:4 4}
+      .chip{fill:#fbe6b4;stroke:none}
+      .chipt{font:600 11px "Nunito",system-ui;fill:#7a5310}
+    </style>
+  </defs>
+
+  <!-- ---------------- zone A -->
+  <rect class="zone" x="10" y="34" width="288" height="404" rx="16"/>
+  <text class="zl" x="26" y="24">A CHILD'S PHONE OR TABLET</text>
+
+  <rect class="box" x="26" y="56" width="256" height="104" rx="12"/>
+  <rect class="chip" x="38" y="68" width="58" height="18" rx="9"/>
+  <text class="chipt" x="48" y="81">the app</text>
+  <text class="bt" x="38" y="110">Hooty</text>
+  <text class="bs" x="38" y="129">One page, one engine, no login.</text>
+  <text class="bs" x="38" y="146">Everything it needs arrives once,</text>
+  <text class="bs" x="38" y="160">then stays on the device.</text>
+
+  <rect class="box" x="26" y="180" width="256" height="96" rx="12"/>
+  <text class="bt" x="38" y="206">Progress and stickers</text>
+  <text class="bs" x="38" y="226">Saved on the device itself. No</text>
+  <text class="bs" x="38" y="243">account, so there is nothing to</text>
+  <text class="bs" x="38" y="260">lose, leak, or log in to.</text>
+
+  <rect class="box" x="26" y="296" width="256" height="126" rx="12"/>
+  <text class="bt" x="38" y="322">Offline copy</text>
+  <text class="bs" x="38" y="342">A service worker keeps the app</text>
+  <text class="bs" x="38" y="359">shell in the browser's cache, so</text>
+  <text class="bs" x="38" y="376">a second visit works with the</text>
+  <text class="bs" x="38" y="393">wifi off. Lessons arrive as files,</text>
+  <text class="bs" x="38" y="410">so they cache the same way.</text>
+
+  <!-- ---------------- zone B -->
+  <rect class="zone" x="356" y="34" width="300" height="404" rx="16"/>
+  <text class="zl" x="372" y="24">HOOTY.ORG — ONE SMALL SERVER</text>
+
+  <rect class="box" x="372" y="56" width="268" height="98" rx="12"/>
+  <text class="bt" x="386" y="82">The files the app is made of</text>
+  <text class="bs" x="386" y="102">The page, the engine that runs it,</text>
+  <text class="bs" x="386" y="119">the styles, the five worlds.</text>
+  <text class="path" x="386" y="138">index.html · engine/ · css/ · themes/</text>
+
+  <rect class="box" x="372" y="168" width="268" height="112" rx="12"/>
+  <text class="bt" x="386" y="194">The books, as data</text>
+  <text class="bs" x="386" y="214">One plain file per book. Text,</text>
+  <text class="bs" x="386" y="231">questions, worked examples and</text>
+  <text class="bs" x="386" y="248">simulation settings inside.</text>
+  <text class="path" x="386" y="267">content/packs/&lt;book&gt;/pack.json</text>
+
+  <rect class="box" x="372" y="294" width="268" height="60" rx="12"/>
+  <text class="bt" x="386" y="318">Audio and pictures</text>
+  <text class="path" x="386" y="338">20k clips · characters · card art</text>
+
+  <rect class="box" x="372" y="368" width="268" height="54" rx="12"/>
+  <text class="bt" x="386" y="392">A counter, nothing else</text>
+  <text class="path" x="386" y="410">one anonymous page view, no cookie</text>
+
+  <!-- ---------------- zone C -->
+  <rect class="zone" x="726" y="34" width="224" height="404" rx="16"/>
+  <text class="zl" x="950" y="24" text-anchor="end">THIS BOX, WHERE BOOKS ARE MADE</text>
+
+  <rect class="box" x="740" y="56" width="196" height="128" rx="12"/>
+  <text class="bt" x="754" y="82">The tools</text>
+  <text class="bs" x="754" y="102">118 scripts that turn a</text>
+  <text class="bs" x="754" y="119">textbook PDF into lessons,</text>
+  <text class="bs" x="754" y="136">and check every one of them.</text>
+  <text class="path" x="754" y="160">tools/</text>
+
+  <rect class="box" x="740" y="198" width="196" height="112" rx="12"/>
+  <text class="bt" x="754" y="224">The one door out</text>
+  <text class="bs" x="754" y="244">Every publish goes through</text>
+  <text class="bs" x="754" y="261">one script, which refuses to</text>
+  <text class="bs" x="754" y="278">run twice at the same time.</text>
+  <text class="path" x="754" y="298">tools/publish.py</text>
+
+  <rect class="box" x="740" y="324" width="196" height="98" rx="12"/>
+  <text class="bt" x="754" y="350">Memory and backups</text>
+  <text class="bs" x="754" y="370">Git for the code, Drive for</text>
+  <text class="bs" x="754" y="387">the textbooks, because the</text>
+  <text class="bs" x="754" y="404">PDFs cannot be rebuilt.</text>
+
+  <!-- ---------------- arrows -->
+  <path class="line" d="M292 108 L346 108"/>
+  <text class="al" x="296" y="98">fetch</text>
+
+  <path class="line" d="M346 224 L292 224"/>
+  <text class="al" x="296" y="214">read</text>
+
+  <path class="line" d="M666 120 L730 120"/>
+  <text class="al" x="668" y="110">publish</text>
+
+  <path class="line-b" d="M282 380 C 320 428, 620 428, 745 412"/>
+  <text class="al" x="360" y="452">one anonymous page view per visit</text>
+</svg>
