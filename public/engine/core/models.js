@@ -22,6 +22,37 @@ function s(tag, attrs = {}, kids = []) {
 const text = (x, y, str, o = {}) => s('text', { x, y, 'text-anchor': o.anchor || 'middle', 'font-size': o.size || 22, 'font-weight': o.weight || 700, fill: o.fill || INK, 'font-family': 'sans-serif' }, str);
 const int = (v) => Math.round(Number(v));
 
+// Ink that reads on a filled bar: dark on the light oranges and yellows, white on the blue and purple.
+const inkOn = (hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return lum > 0.55 ? INK : '#fff';
+};
+
+// Width of a line of SVG text, near enough to decide whether it overruns the space it is drawn in. The
+// frame uses a system sans, so this only has to be within a few percent — it is a fit test, not a ruler.
+const charW = (ch) => (/[ilj.,'’|!:;]/.test(ch) ? 0.28 : /[A-Z0-9]/.test(ch) ? 0.64 : /[mwyMW]/.test(ch) ? 0.82 : 0.55);
+const textWidth = (str, size) => [...str].reduce((w, ch) => w + charW(ch) * size, 0);
+
+// Fit a label into `w` units: shrink to the largest size that fits, and wrap it onto two lines before it
+// is allowed below the 14 units a label must keep to stay readable on a phone. A label that is neither
+// shrunk nor wrapped runs off the left of the frame ("Cricket bat length" printed as "cket bat length").
+function fitLabel(label, w, size = 20, min = 14) {
+  const str = String(label ?? '');
+  if (textWidth(str, size) <= w) return [[str, size]];
+  const words = str.split(/\s+/).filter(Boolean);
+  let best = null;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+    const need = Math.max(textWidth(a, size), textWidth(b, size));
+    if (!best || need < best.need) best = { a, b, need };
+  }
+  let s = size;
+  while (s > min && (best ? best.need : textWidth(str, size)) * (s / size) > w) s -= 1;
+  if (best && s >= min) return [[best.a, s], [best.b, s]];
+  return [[str, s]];
+}
+
 function frame(w, h, label, kids) {
   return s('svg', { viewBox: `0 0 ${w} ${h}`, class: 'model', role: 'img', 'aria-label': label, preserveAspectRatio: 'xMidYMid meet' },
     [s('rect', { x: 0, y: 0, width: w, height: h, rx: 18, fill: CREAM }), ...kids]);
@@ -115,11 +146,22 @@ const BUILD = {
     const bars = (m.bars || []).map((b) => ({ v: Number(b.v), label: String(b.label ?? b.v) })).filter((b) => b.v > 0);
     if (bars.length < 2 || bars.length > 5) return null;
     const max = Math.max(...bars.map((b) => b.v)), kids = [];
+    const GUTTER = 138;                       // the label column, left of every bar
     bars.forEach((b, i) => {
       const y = 24 + i * 56, bw = Math.max(30, (b.v / max) * 400);
       kids.push(s('rect', { x: 150, y, width: bw, height: 38, fill: COLOURS[i % COLOURS.length], stroke: INK, 'stroke-width': 3, rx: 5 }));
-      kids.push(text(138, y + 27, b.label, { anchor: 'end', size: 20, weight: 600 }));
-      kids.push(text(158 + bw, y + 27, b.v, { anchor: 'start', size: 20 }));
+      // The label used to be drawn at a fixed size 20, right-anchored at x=138, with no fit and no wrap,
+      // so anything longer than about nine characters ran off the left of the frame and printed as
+      // "cket bat length" (412 maths cards, #79). Fit it, wrap it, never below 14 units.
+      const lines = fitLabel(b.label, GUTTER - 8);
+      const lh = lines[0][1] * 1.12, top = y + 27 - ((lines.length - 1) * lh) / 2;
+      lines.forEach(([t, size], k) => kids.push(text(GUTTER, top + k * lh + size * 0.34, t, { anchor: 'end', size, weight: 600 })));
+      // A full-length bar leaves no room for its number to the right of it, and 158 + 400 + the digits
+      // is more than the 600-unit frame: on nine cards the value printed off the edge. Put it inside the
+      // bar's right end instead, in the ink that reads on that colour.
+      const vs = String(b.v), vw = textWidth(vs, 20);
+      if (158 + bw + vw > 592) kids.push(text(150 + bw - 10, y + 27, vs, { anchor: 'end', size: 20, fill: inkOn(COLOURS[i % COLOURS.length]) }));
+      else kids.push(text(158 + bw, y + 27, vs, { anchor: 'start', size: 20 }));
     });
     return frame(600, 24 + bars.length * 56, 'bars to compare', kids);
   },
