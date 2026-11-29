@@ -154,6 +154,10 @@ def already(item, after):
     why = item.get('why')
     if isinstance(why, list):      # deep and case cards: the correct slot must carry the explanation
         return why[item['answer']] == after['explanation']
+    # A ship card carries its feedback in `explanation`, and the first apply can land while a later pass
+    # corrects only that line: compare it too, or the correction is reported "already in place" and dropped.
+    if 'explanation' in item:
+        return normalise(item.get('explanation')) == normalise(after['explanation'])
     return True
 
 

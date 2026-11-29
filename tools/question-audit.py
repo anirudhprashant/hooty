@@ -39,7 +39,7 @@ REASON = re.compile(r'\b(because|since|so that|this means|that means|which means
                     r'ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ|ಕಾರಣ', re.I)
 # An assertion-reason item offers the same four lines to every child; two of them are the long "Both A and R
 # are true" pair, so the longest-option test cannot tell the answer from the shape.
-ASSERTION = re.compile(r'^(both a and r|a is (true|false)|a और r)', re.I)
+ASSERTION = re.compile(r'^(both a and r|a is (true|false)|a और r|a सही|a गलत)', re.I)
 
 
 def questions(pack):
@@ -185,7 +185,8 @@ def sample(book, limit):
     scored.sort(key=lambda row: -row[0])
     for count, chapter_id, lesson_id, activity, problems in scored[:limit]:
         prompt = (activity.get('prompt') or '').strip()
-        print(f'--- {lesson_id} · {activity.get("type")} · {count} faults: {", ".join(problems) or "none"}')
+        print(f'--- {activity.get("id")} ({lesson_id}) · {activity.get("type")} · {count} faults: '
+              f'{", ".join(problems) or "none"}')
         print(f'    {prompt}')
         for index, option in enumerate(activity.get('options') or []):
             mark = '*' if index == activity.get('answer') else ' '
