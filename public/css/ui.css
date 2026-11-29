@@ -1063,6 +1063,9 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .explore__stage .rx-mol:nth-of-type(4) { animation-delay: .15s; }
 @media (prefers-reduced-motion: reduce) { .explore__stage .rx-mol { animation: none; } }
 .explore__say { min-height: 3em; margin: var(--s2) 0; font-weight: 700; line-height: 1.4; }
+/* A card that prints its own read-out keeps the sentence for the screen reader only: visible text would repeat the
+   picture's two lines, and the 3em reserve would leave a hole where the sentence used to be. */
+.explore__say--sr { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .explore__control { display: block; margin: 10px 0 2px; }
 /* A tray of steppers, for a card with three or four numbers to set. Stacked sliders read as a settings
    panel and four of them pushed Next off a phone screen; a number between a minus and a plus is the

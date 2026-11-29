@@ -27,7 +27,9 @@ export default {
     const sl = slidersOf(activity.widget, params);
     const v = Object.fromEntries(sl.map(([key, , , , , start]) => [key, start]));
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'explore__stage', role: 'img', 'aria-label': activity.title || 'A simulation' });
-    const readout = el('p', { class: 'explore__say', 'aria-live': 'polite' });
+    // A widget that draws its own read-out on the card (`cardReadout`) still needs its sentence spoken and announced,
+    // but printing it under the card duplicated what the picture already says, so it is kept for the screen reader.
+    const readout = el('p', { class: `explore__say${widget.cardReadout ? ' explore__say--sr' : ''}`, 'aria-live': 'polite' });
     const tasks = (activity.tasks || []).map((t) => ({ ...t, done: false }));
     const list = el('ol', { class: 'explore__tasks' });
     const finished = el('p', { class: 'explore__done', hidden: true, text: activity.takeaway || t('wellExplored') });
