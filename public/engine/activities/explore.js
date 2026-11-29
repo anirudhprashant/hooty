@@ -172,7 +172,10 @@ export default {
       fill();
       // A slider whose positions are sentences or choices has to say which one is chosen: a bare
       // "Which sentence?" with an empty track tells a child nothing.
-      const name = !own && widget.sliderText && !worded ? el('span', { class: 'explore__pick' }) : null;
+      // The line under the track is for a choice whose badge has no room for a word. A slider that prints a
+      // number in its badge already says what it is set to, and a second line repeating it is a wasted row a
+      // phone cannot spare.
+      const name = !own && widget.sliderText && !worded && !showVal ? el('span', { class: 'explore__pick' }) : null;
       const paintName = () => { if (name) name.textContent = widget.sliderText(v, key, params, touched.has(key)) || ''; };
       paintName();
       sync[key] = { input, out, fill, paintName, min: Number(min), max: Number(max) };
