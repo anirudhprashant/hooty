@@ -1,5 +1,5 @@
 {
- "next": 103,
+ "next": 104,
  "items": [
   {
    "id": 1,
@@ -1358,7 +1358,7 @@
    "kind": "design",
    "found_by": "integrator",
    "found_at": "2026-11-29 16:40",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -1372,13 +1372,25 @@
      "to": "open",
      "why": "english-g3-ch12-l5 hook on build 0367df10: action bar bottom 864 vs 844 viewport (+20), 'Let's find out' still cut",
      "evidence": ""
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "fixed",
+     "why": "",
+     "evidence": "phone-only hook CSS: Hooty 48px badge on the card, question at full 280px, caption 14/600 + credit 13/400"
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc, english-g3-ch12-l5 hook at 390x844: whole 'Let's find out' button visible above the fold with space below; looked at live PNG"
     }
    ],
-   "fixed_at": "2026-11-30 00:59",
+   "fixed_at": "2026-11-30 05:14",
    "fix_commit": "9dc45dbc",
-   "fix_evidence": "Phone hook screen rebuilt in public/css/ui.css: Hooty is a 48px badge on the question card's corner with the kicker on the same line, question at full measure (280px), caption 14px/600 with the Commons credit quiet at 13px/400. english-g3-ch12-l5 CTA 698-754 (was 808-864, 20px under the fold). 15 worst hook screens by prompt+caption length across 15 books: 7 under the fold before (worst -54), all 15 now clear by 46-204. Random 60-lesson sample: 0 below fold (was 1), median clearance 65 -> 110. design-audit 181/181, fold-audit 0, hook-audit 43 books 0 below fold. Needs live verify by the integrator.",
-   "verified_at": "2026-11-30 03:14",
-   "verify_evidence": "",
+   "fix_evidence": "phone-only hook CSS: Hooty 48px badge on the card, question at full 280px, caption 14/600 + credit 13/400",
+   "verified_at": "2026-11-30 05:14",
+   "verify_evidence": "hooty.org build 8267f0bc, english-g3-ch12-l5 hook at 390x844: whole 'Let's find out' button visible above the fold with space below; looked at live PNG",
    "reopened_why": "english-g3-ch12-l5 hook on build 0367df10: action bar bottom 864 vs 844 viewport (+20), 'Let's find out' still cut"
   },
   {
@@ -1680,7 +1692,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-29 21:27",
-   "status": "open",
+   "status": "verified",
    "evidence": "Read the passage card at 390: 'Table 1 gives you picture-based examples' with no table on screen, then an mcq asks what Table 1 shows.",
    "history": [
     {
@@ -1694,13 +1706,25 @@
      "to": "open",
      "why": "hooty.org build 0367df10 live pack mathematics-g6-ch1-l3 still says 'In Table 1, the first seven sequences use pictures' in the concept and 'Table 1 shows pictures for its first seven sequences' in mcq -d3; no table or picture is drawn on the card",
      "evidence": ""
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "fixed",
+     "why": "",
+     "evidence": "figure-refs.py rewrites in sources (54->0), packs rebuilt; figure-refs --check reads 0 packs 0 sources"
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: live mathematics-g6 pack 0 hits for 'Table N/Figure N'; g6-ch1-l3 concept now reads 'Many different sequences can be drawn as pictures'; g2 0 hits too"
     }
    ],
-   "fixed_at": "2026-11-30 01:53",
+   "fixed_at": "2026-11-30 05:14",
    "fix_commit": "12ae2d2c",
-   "fix_evidence": "tools/figure-refs.py now reads 0 numbered Table/Figure references across all 43 packs and 0 in the chapter sources (was 40 on 26 cards in 5 chapters: mathematics-g4 ch11 l2 Figure 8, g5 ch11 l2 Tables 1/3/4 (lesson + boss), g6 ch1 l3 Table 1, g6 ch3 l2 Table 2, g7 ch15 l1 Figures 7.6/7.7/7.10). Rewritten at source in ship/, deep.json, reading.json and facts.json; packs rebuilt for the four maths books; chapter/lesson/activity counts identical and lesson-audit 1,443 unchanged. Played at 390: mathematics-g4-ch11-l2 43 steps 12/14, g5-ch11-l2, g6-ch1-l3, g7-ch15-l1 45 steps 12/13, all reached the celebration.",
-   "verified_at": "2026-11-30 03:15",
-   "verify_evidence": "",
+   "fix_evidence": "figure-refs.py rewrites in sources (54->0), packs rebuilt; figure-refs --check reads 0 packs 0 sources",
+   "verified_at": "2026-11-30 05:14",
+   "verify_evidence": "hooty.org build 8267f0bc: live mathematics-g6 pack 0 hits for 'Table N/Figure N'; g6-ch1-l3 concept now reads 'Many different sequences can be drawn as pictures'; g2 0 hits too",
    "reopened_why": "hooty.org build 0367df10 live pack mathematics-g6-ch1-l3 still says 'In Table 1, the first seven sequences use pictures' in the concept and 'Table 1 shows pictures for its first seven sequences' in mcq -d3; no table or picture is drawn on the card"
   },
   {
@@ -2035,9 +2059,27 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 05:14",
+     "to": "fixed",
+     "why": "",
+     "evidence": "g2-ch3-l1-a4 '38, ______, 58, 65 and 98 ... 6 more than 38' (44); g3-ch3-l6-a3 number-line gap (21); g3-ch9-l4-a4 real +30 run 830,860,_,920 (890)"
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: played mathematics-g2-ch3-l1 live at 390, 46 steps 14/14 celebrated; the step-11 fill-blank shows the rewritten in-order list and scoring accepted it"
+    }
+   ],
+   "fixed_at": "2026-11-30 05:14",
+   "fix_commit": "f9217143",
+   "fix_evidence": "g2-ch3-l1-a4 '38, ______, 58, 65 and 98 ... 6 more than 38' (44); g3-ch3-l6-a3 number-line gap (21); g3-ch9-l4-a4 real +30 run 830,860,_,920 (890)",
+   "verified_at": "2026-11-30 05:14",
+   "verify_evidence": "hooty.org build 8267f0bc: played mathematics-g2-ch3-l1 live at 390, 46 steps 14/14 celebrated; the step-11 fill-blank shows the rewritten in-order list and scoring accepted it"
   },
   {
    "id": 102,
@@ -2046,6 +2088,35 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 05:14",
+     "to": "fixed",
+     "why": "",
+     "evidence": "19 concept bodies rewritten from instruction to statement; new tools/concept-refs.py --check strict 0 of 43 packs"
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 concept at 390 no longer says 'look at the picture / make number cards'; concept-refs strict 0 across 43 live packs"
+    }
+   ],
+   "fixed_at": "2026-11-30 05:14",
+   "fix_commit": "f9217143",
+   "fix_evidence": "19 concept bodies rewritten from instruction to statement; new tools/concept-refs.py --check strict 0 of 43 packs",
+   "verified_at": "2026-11-30 05:14",
+   "verify_evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 concept at 390 no longer says 'look at the picture / make number cards'; concept-refs strict 0 across 43 live packs"
+  },
+  {
+   "id": 103,
+   "title": "g2-ch3-l1 concept describes a ginladi, number cards and a number strip the card never draws",
+   "where": "mathematics-g2 ch3 l1 concept, Class 2 maths (dense for the grade)",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-11-30 05:14",
    "status": "open",
    "evidence": "",
    "history": []
