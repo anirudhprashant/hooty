@@ -12,6 +12,7 @@ makes the next pass fix every occurrence at once.
   python3 tools/kannada-repair.py --report               # where the damage is, worst first, with context
   python3 tools/kannada-repair.py --apply                # repair what the current rules cover
   python3 tools/kannada-repair.py --polish               # clean the alphabet band out of lines that converted
+  python3 tools/kannada-repair.py --join --book kannada-g3   # stitch lines pdftotext split in two
   python3 tools/kannada-repair.py --apply --book kannada-g1
 
 Exit 0 only when nothing is left. A line that cannot be repaired stays in `damaged`: it is never dropped.
@@ -132,14 +133,21 @@ def shards(text):
     A Kannada word cannot end on a bare font key, so when a token ends in one and the token after it is nothing
     but font keys, tails and marks, the two are the same word (`ಅಕ್ಷರU À ¼ À` is ಅಕ್ಷರಗಳ). Only pure-glyph
     tokens are absorbed, so a real word is never swallowed.
+
+    A token made only of head strokes (`À`, the font's `ಗÀ`-style tail, which maps to nothing) is not a word
+    either, and it never stands next to one: the page sets it between two halves of the same word
+    (`ಪಾಠಗಳ À £ À ುÀ ್ನ` is ಪಾಠಗಳನ್ನು). Absorbing it into the token before it is what stops the wound from
+    healing as two words with a space in the middle ("ಪಾಠಗಳ ನ್ನು"). It carries no letter, so nothing that
+    could be a word is lost by it.
     """
     tokens = text.split()
     index = 0
     while index < len(tokens) - 1:
         tail = tokens[index + 1]
         pure = tail and not WORD.search(tail) and all(char in GLYPH or char in MARKSIGNS for char in tail)
+        head_stroke = tail and set(tail) == {'À'}
         key_end = any(tokens[index].endswith(key) for key in list(BASE) + list(DOUBTFUL) + ['À'])
-        if key_end and pure and any(char in GLYPH for char in tail):
+        if pure and ((key_end and any(char in GLYPH for char in tail)) or (head_stroke and tokens[index])):
             tokens[index] += tail
             del tokens[index + 1]
         else:
@@ -348,7 +356,11 @@ def accepts(text):
             return None
     # A virama joins the letter before it to the letter after it; it can never follow a vowel sign. `ಸು್ಸ`
     # is the font's two halves of one syllable printed out of order, which the swap in tidy() did not reach.
-    if re.search('[\u0CBE-\u0CD6\u0CE2-\u0CE3]\u0CCD', text):
+    # Anusvara and visarga belong in the same class for the same reason: they close a syllable, and a
+    # virama needs a consonant in front of it, so `ಆಶಂ್ರ` and `ಕಿನಲಿಂ್ಲ` cannot be Kannada. Every one of the
+    # forty page lines that carried the pair was damage (no shipped paragraph has it), and the joins built
+    # from them read as `ಆಶಂ್ರ`, which is exactly the plausible-looking noise this gate exists to refuse.
+    if re.search('[\u0C82\u0C83\u0CBE-\u0CD6\u0CE2-\u0CE3]\u0CCD', text):
         return None
     if any(token.endswith('\u0CCD') for token in text.split()):
         return None                                   # no word ends on a bare virama
@@ -499,9 +511,18 @@ def reorder(text):
     return text
 
 
-def clean_candidate(text, fixups):
-    """A repaired line, or None while a stray glyph is still in it, or when the result is not real Kannada."""
-    text, certain = rebuild_signs(reorder(band_free(text, chart_debris=True)))
+def clean_candidate(text, fixups, chart=True, band=True):
+    """A repaired line, or None while a stray glyph is still in it, or when the result is not real Kannada.
+
+    `chart` switches the alphabet-band stripper on. It is on for a damaged line of the cut, where a slice of
+    the chart does land inside prose. A joined line turns both strippers off (`band=False`): the stripper
+    drops runs of short tokens, and a torn word is a run of short tokens, so it can eat the very fragment the
+    join exists to recover. `ಎಚg ್ಚ U` + `À ೂ` came back as nothing at all with it on, and dropping a word is
+    worse than leaving the line damaged.
+    """
+    if band:
+        text = band_free(text, chart_debris=chart)
+    text, certain = rebuild_signs(reorder(text))
     if not certain:
         return None
     # join_tails() before the head stroke is dropped, so `£ À` closes into the one key `£À` instead of leaving
@@ -522,6 +543,106 @@ def residual(text):
     """
     text, _ = rebuild_signs(reorder(band_free(text, chart_debris=True)))
     return tidy(shards(join_tails(text)).replace('À', ''))
+
+
+def mid_word(text):
+    """True when this reading line starts in the middle of a word.
+
+    A Kannada line can never open on a dependent vowel sign, a virama or the font's head stroke: every one of
+    them hangs off a letter that was printed before it. So a line that opens with one is not a line at all, it
+    is the tail of the line above — pdftotext broke one printed line in two when the font set it as separate
+    glyph runs.
+    """
+    text = residual(text)
+    if not text:
+        return False
+    return ('\u0CBE' <= text[0] <= '\u0CD6') or text[0] in 'À\u0CCD'
+
+
+def is_torn(line):
+    """True when this raw page line still holds a glyph of the font, a Latin key or a latin-1 residue.
+
+    The join below closes one tear, and a tear has damage on both sides: the head of the word stops in the
+    middle of a key and the tail picks it up. A line with no damage of its own is not the other half of
+    anything — if a mid-word line follows it, that line's head never reached the page at all, and gluing it
+    to an unrelated sentence would put a stray fragment inside real prose. Twelve of the first sixteen joins
+    tried without this test were exactly that.
+    """
+    return bool(re.search('[\u0080-\u00FF]|[A-Za-z]', line))
+
+
+def keeps_words(text, candidate):
+    """True when every already-clean Kannada word of `text` is still in `candidate`.
+
+    The join is allowed to rebuild the torn words, and it is not allowed to lose anything else. A word with
+    no font glyph in it is a word the page printed plainly; if the repaired line does not contain it, the
+    repair threw text away (`ಸೇರಿಸಿ ಹೇಳಿಸಿ ಮತ್ತು ಬರೆಯಿಸಿ` came back as four words short after a three-line
+    join, which is the one thing this lane must never do). Comparing on the substring is enough because the
+    cleanup only ever joins or replaces glyph runs, never reorders whole words.
+    """
+    for token in text.split():
+        core = token.strip('.,;:!?"\'()[]{}`')
+        if not core or re.search('[A-Za-z\u0080-\u00FF]', core):
+            continue
+        if re.search('[\u0C80-\u0CFF]{3,}', core) and core not in candidate:
+            return False
+    return True
+
+
+def join_pages(fixups, slug=None, dry=False, depth=2):
+    """Put a printed line back together after pdftotext cut it in two.
+
+    The Nudi font is set as separate glyph runs, so one printed line often arrives as two: the head ends in
+    the middle of a key and the next line opens on the sign that belongs to it. Nothing is guessed here — the
+    two halves are joined and handed to the same repair (and the same vocabulary gate) as any other damaged
+    line, and only a join that reads as words the books already print is written back.
+
+    Two lines back, no further. A word is cut once in these books, and a word cut twice (`ಅಕ್ಷರU¼` /
+    `À £` / `À ುÀ ್ನ`) still lands inside that window. Reaching a third line back starts to bridge two
+    separate blocks of the page: on `kannada-g1` p069 it welded a scrambled duplicate of the next paragraph
+    into `ಕೆಳಗಳ ಲ್ಲಿ`, which is not a word, so the window stops at two.
+
+    The page is what gets rewritten, so the cut has to be rebuilt for the book afterwards:
+      python3 tools/kannada-repair.py --join --book kannada-g3
+      python3 tools/ktbs-book.py --book kannada-g3
+      python3 tools/kannada-repair.py --apply --book kannada-g3
+    """
+    joined = collections.Counter()
+    books = collections.Counter()
+    for page in sorted(glob.glob(f'{ROOT}/work/kn/*/*.txt')):
+        book = page.split('/work/kn/')[1].split('/')[0]
+        if slug and book != slug:
+            continue
+        with open(page, encoding='utf-8') as handle:
+            lines = handle.read().splitlines()
+        out = []
+        for line in lines:
+            if out and mid_word(line) and is_torn(out[-1]):
+                for back in range(1, depth + 1):
+                    if len(out) < back:
+                        break
+                    head = ' '.join(out[-back:])
+                    if back > 1 and not all(is_torn(part) for part in out[-back:]):
+                        continue
+                    candidate = clean_candidate(head + ' ' + line, fixups, band=False)
+                    if candidate and not mid_word(candidate) and keeps_words(head + ' ' + line, candidate):
+                        del out[-back:]
+                        out.append(candidate)
+                        joined[book] += 1
+                        books[book] += 1
+                        break
+                else:
+                    out.append(line)
+            else:
+                out.append(line)
+        if joined[book] and not dry:
+            with open(page, 'w', encoding='utf-8') as handle:
+                handle.write('\n'.join(out) + '\n')
+    total = sum(joined.values())
+    print(f'{total} torn lines rejoined' + (f' (dry run)' if dry else ''))
+    for book, count in books.most_common():
+        print(f'  {count:4} {book}')
+    return total
 
 
 def report(slug=None):
@@ -664,9 +785,14 @@ def main():
     parser.add_argument('--report', action='store_true')
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--polish', action='store_true')
+    parser.add_argument('--join', action='store_true')
     parser.add_argument('--book')
     parser.add_argument('--dry', action='store_true')
     args = parser.parse_args()
+    if args.join:
+        fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+        join_pages(fixups, args.book, args.dry)
+        sys.exit(0)
     if args.polish:
         polish(args.book, args.dry)
         if not args.apply:
