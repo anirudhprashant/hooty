@@ -15,10 +15,20 @@ makes the next pass fix every occurrence at once.
   python3 tools/kannada-repair.py --apply --book kannada-g1
 
 Exit 0 only when nothing is left. A line that cannot be repaired stays in `damaged`: it is never dropped.
+
+A repair has to be proved, not guessed. Every token the torn-key rules rebuild (see BASE, ASPIRATE and
+DOUBTFUL below) must be a word the books already print, and no more than two tokens in a line may be rebuilt
+at once; a line that fails either test is left in `damaged` for the next pass. Two behaviours worth knowing:
+   --polish is not safe on the alphabet lessons. The book prints single letters there as the exercise itself
+   ("ಅಗಲ ಕಲರವ ... ಈಗ ಈರ ಈಚಲ ಊಟ"), and the band test deletes those as page furniture. Defect #26 covers it;
+   that is why the aggressive run test is switched on only inside `--apply`.
+   The report shows a Latin letter inside a Kannada word (`g`, `U`, `z`) as damage too. It used to show only
+   the latin-1 residue, so the letter that actually blocked a line was never named.
 """
 import argparse
 import collections
 import glob
+import itertools
 import json
 import os
 import re
@@ -66,9 +76,92 @@ _corpus = None
 # because it stands for both ಮ (`ªÀÄ`) and ವ (`ªÀÅ`) and the context does not always say which.
 TORN = {'£': 'ನ', '¼': 'ಳ', '¸': 'ಸ', '¨': 'ಬ', '¥': 'ಪ'}
 
+# The same tear, but as the font's own base keys rather than a handful of exceptions. Every Nudi consonant is a
+# base key plus a tail stroke (`UÀ` ಗ, `£À` ನ, `gÀ` ರ, `vÀ` ತ). pdftotext tears the tail off and sometimes
+# splits the two across a space ("U À ¼ À" is ಗಳ), so a base key can stand bare inside a Kannada word. A bare
+# base key is never a Kannada word by itself, so inside Kannada text it can only be the consonant the table
+# gives for base+À. Six bases print two different letters and are listed separately: those are tried both ways
+# and only the reading whose words the books already print is kept.
+BASE = {'P': 'ಕ', 'U': 'ಗ', 'W': 'ಘ', 'Z': 'ಚ', 'b': 'ಛ', 'o': 'ಠ', 'v': 'ತ', 'x': 'ಥ', 't': 'ಣ', '£': 'ನ',
+        'µ': 'ಷ', '±': 'ಶ', '¸': 'ಸ', 'º': 'ಹ', '¯': 'ಲ', '¼': 'ಳ', 'R': 'ಖ', 'S': 'ಖ'}
+# base + `s` prints the aspirated letter (zs ಧ, ¥s ಫ, ¨s ಭ), so that pair is read before the bare base.
+ASPIRATE = {'z': 'ಧ', '¥': 'ಫ', '¨': 'ಭ'}
+# Bases that print two different letters. Each reading is tried and the one that makes words the books already
+# print wins; a line where both readings survive is left alone rather than guessed.
+DOUBTFUL = {'g': ('ರ', 'ಝ'), 'z': ('ದ', 'ಧ'), '¥': ('ಪ', 'ಫ'), 'q': ('ಡ', 'ಢ'), '¨': ('ಬ', 'ಭ'), 'ª': ('ವ', 'ಮ')}
+# Characters of the font that can stand inside a torn word but are never a word on their own.
+GLYPH = set(BASE) | set(ASPIRATE) | set(DOUBTFUL) | set('ÀÁÉËïÄÅÃÈÆÊ')
+# Kannada marks that may sit inside a torn glyph run without making it a word.
+MARKSIGNS = '\u0CBE\u0CBF\u0CC0\u0CC1\u0CC2\u0CC3\u0CC6\u0CC7\u0CC8\u0CCA\u0CCB\u0CCC\u0CCD\u0CD5\u0CD6\u0C82\u0C83'
+# The only two-mark pairs the font prints as one sign: ೆ + ಾ is ೊ, ೆ + ೀ is ೇ, ೆ + ೈ is ೈ.
+LEGAL_PAIRS = {('\u0CC6', '\u0CBE'), ('\u0CC6', '\u0CC0'), ('\u0CC6', '\u0CC8')}
+# Common endings, so a repaired word counts as known when only its case ending is new.
+ENDINGS = ('ಗಳನ್ನು', 'ಗಳಿಂದ', 'ಗಳಲ್ಲಿ', 'ಗಳಿಗೆ', 'ಗಳ', 'ಕ್ಕೆ', 'ಗೆ', 'ನ್ನು', 'ಿಂದ', 'ಲ್ಲಿ', 'ನು', 'ಯ', 'ದಿಂದ',
+           'ರಿಂದ', 'ಗೂ', 'ಿಗೆ', 'ಯಿಂದ', 'ದ', 'ರು')
+
+
+
+def known(word):
+    """True when the books already print this word, allowing one common case ending to be new."""
+    words = corpus()
+    if word in words:
+        return True
+    for ending in ENDINGS:
+        if word.endswith(ending) and len(word) - len(ending) >= 2 and word[:-len(ending)] in words:
+            return True
+    return False
+
+
+def join_tails(text):
+    """Close the gap pdftotext opens inside a key: `U À` is the one key `UÀ`, never a letter and a space."""
+    return re.sub(r'(?<=[' + re.escape(''.join(BASE)) + re.escape(''.join(DOUBTFUL)) + r'])\s+(?=À)', '', text)
+
+
+def shards(text):
+    """Give the glyph shards of one torn word back to the word.
+
+    A Kannada word cannot end on a bare font key, so when a token ends in one and the token after it is nothing
+    but font keys, tails and marks, the two are the same word (`ಅಕ್ಷರU À ¼ À` is ಅಕ್ಷರಗಳ). Only pure-glyph
+    tokens are absorbed, so a real word is never swallowed.
+    """
+    tokens = text.split()
+    index = 0
+    while index < len(tokens) - 1:
+        tail = tokens[index + 1]
+        pure = tail and not WORD.search(tail) and all(char in GLYPH or char in MARKSIGNS for char in tail)
+        key_end = any(tokens[index].endswith(key) for key in list(BASE) + list(DOUBTFUL))
+        if key_end and pure and any(char in GLYPH for char in tail):
+            tokens[index] += tail
+            del tokens[index + 1]
+        else:
+            index += 1
+    return ' '.join(tokens)
+
+
+def expand(token):
+    """One reading per letter each doubtful base could stand for."""
+    for pair, letter in ASPIRATE.items():
+        token = token.replace(pair + 's', letter)
+    for key, letter in BASE.items():
+        token = token.replace(key, letter)
+    holes = [index for index, char in enumerate(token) if char in DOUBTFUL]
+    if not holes:
+        return [token]
+    if len(holes) > 3:
+        return []
+    readings = []
+    for combo in itertools.product(*[DOUBTFUL[token[index]] for index in holes]):
+        chars = list(token)
+        for index, letter in zip(holes, combo):
+            chars[index] = letter
+        readings.append(''.join(chars))
+    return readings
+
 
 def corpus():
-    """Every prose word already standing in a clean paragraph of any book, used to prove a repair is real Kannada.
+    """Every prose word the books already print, used to prove a repair is real Kannada.
+
+    Two sources: the cut lessons' clean paragraphs, and the converted pages (only their undamaged lines).
 
     Only words of three or more letters with no bare vowel letter inside them are taken: the alphabet chart
     that leaks into some clean lines contributes single letters and stacked vowels, and those must not become
@@ -85,6 +178,23 @@ def corpus():
             continue
         for paragraph in lesson.get('paragraphs', []):
             for word in WORD.findall(paragraph):
+                if (len(word) >= 3 and not re.search(f'[{VOWELS}]', word[1:])
+                        and not re.search('[\u0C83\u0C82]', word)):
+                    seen.add(word)
+    # The converted pages are sixteen times larger than the cut lessons, and a word the book set in type is a
+    # word of the book before that page is cut into a lesson. Without them the gate knew 3,372 words and held
+    # back repairs it could read perfectly well (`ತರಕಾರಿ`, which the book prints, was not in the list).
+    for path in glob.glob(f'{ROOT}/work/kn/*/*.txt'):
+        try:
+            page = open(path, encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        # Only lines with no damage of their own may contribute: a page's own mangled token would otherwise
+        # become "a word the book prints" and authorise the very reading it came from.
+        for line in page.splitlines():
+            if RESIDUE.search(line) or re.search('[A-Za-z]', line):
+                continue
+            for word in WORD.findall(line):
                 if (len(word) >= 3 and not re.search(f'[{VOWELS}]', word[1:])
                         and not re.search('[\u0C83\u0C82]', word)):
                     seen.add(word)
@@ -129,7 +239,7 @@ def debris(token):
     return False
 
 
-def band_free(text):
+def band_free(text, chart_debris=False):
     """Drop the page furniture tokens from a line; prose, numbering and blanks stay.
 
     The band is a run of one- and two-letter chart tokens sitting together on the page ("ಓ ಔ ಖಿ ಖಿಔ",
@@ -156,6 +266,13 @@ def band_free(text):
         # only looked at length cut them out of the poem.
         tell = re.compile(f'[\u0CBE-\u0CD6\u0CE2-\u0CE3][{VOWELS}]|[{VOWELS}]{{2}}|\u0C83|[A-Za-z@|!]')
         chart = any(tell.search(t) for t in band)
+        if chart_debris:
+            # Only the repair path asks for this. A chart letter `debris` already refuses (ಖಿ, which carries the
+            # i-sign) is the same evidence, and it is what finishes a band run the structural test alone leaves
+            # behind: "ಓ ಔ ಖಿ" has no Latin and no stacked vowel, but ಖಿ is chart furniture and says so.
+            # `polish` does not use it: on the alphabet lessons the book prints single letters as the exercise
+            # itself ("ಅಗಲ ಕಲರವ ... ಈಗ ಈರ ಈಚಲ ಊಟ"), and widening the run test there would delete the lesson.
+            chart = chart or any(debris(t) for t in band)
         if run - index >= 2 and chart and all(not NUMBERING.match(t) for t in band):
             index = run
             continue
@@ -196,9 +313,54 @@ def tidy(text):
     return text
 
 
+def accepts(text):
+    """The line as reading text, or None when a stray glyph or a broken mark order is still in it."""
+    text = ' '.join(text.split())
+    if RESIDUE.search(text):
+        return None
+    if re.search(r'[A-Za-z]', text):
+        return None                                   # a Latin letter left inside Kannada is still damage
+    if text[:1] and '\u0CBE' <= text[0] <= '\u0CD6':
+        return None                                   # the line starts mid-word; its head never reached the page
+    # A vowel sign only ever hangs off the letter before it. A sign that follows a space, a comma or a digit
+    # is a repair that put the sign back but lost the letter it belonged to, so the line is still not text.
+    for sign in MARK.finditer(text):
+        if sign.start() == 0 or not ('\u0C80' <= text[sign.start() - 1] <= '\u0CFF'):
+            return None
+    # A virama joins the letter before it to the letter after it; it can never follow a vowel sign. `ಸು್ಸ`
+    # is the font's two halves of one syllable printed out of order, which the swap in tidy() did not reach.
+    if re.search('[\u0CBE-\u0CD6\u0CE2-\u0CE3]\u0CCD', text):
+        return None
+    if any(token.endswith('\u0CCD') for token in text.split()):
+        return None                                   # no word ends on a bare virama
+    # The PDF sometimes prints the same ending twice in a row ("ನನ್ನ ನ್ನು" for ನನ್ನನ್ನು). The tell is the
+    # overlap: the next token opens with the conjunct the previous one closes on. A real pair of words that
+    # share a start ("ಮನ ಮನೆ") does not share three characters across the space, and a real word never ends
+    # on a conjunct and begins the next one either.
+    tokens = text.split()
+    if any(re.search('[\u0C95-\u0CB9]\u0CCD[\u0C95-\u0CB9]$', earlier)
+           and later.startswith(earlier[-3:]) and len(earlier) >= 3
+           for earlier, later in zip(tokens, tokens[1:])):
+        return None
+    # A consonant carries one vowel sign, never two. The font builds three compound signs out of two halves
+    # (ೆ + ಾ is ೊ, ೆ + ೀ is ೇ, ೆ + ೈ is ೈ), and any other pair is the font's two strokes of different syllables
+    # printed together: "ನೀನುಾಕೆ" is ು and ಾ on one letter and cannot be read.
+    for earlier, later in zip(text, text[1:]):
+        if earlier in MARKSIGNS and later in MARKSIGNS and (earlier, later) not in LEGAL_PAIRS:
+            return None
+    words = [word for word in WORD.findall(text) if len(word) >= 2]
+    if len(words) < 3:
+        return None
+    # Two of the line's words must already stand somewhere in a clean paragraph. That is what separates a
+    # repaired sentence from a plausible-looking pile of syllables: the chart debris above can never pass it.
+    if sum(1 for word in words if word in corpus()) < 2:
+        return None
+    return text
+
+
 def clean_candidate(text, fixups):
     """A repaired line, or None while a stray glyph is still in it, or when the result is not real Kannada."""
-    text = band_free(text)
+    text = band_free(text, chart_debris=True)
     # Vowel signs first: they are drawn before the consonant that carries them, and tidy() can only close the
     # gap once the sign is Kannada. `Á` is ಾ, `Ç` is ೂ, `É` is ೆ — all three stand alone in the table (no
     # longer key starts with them), so the letter before them is already converted and only the sign was lost.
@@ -216,39 +378,66 @@ def clean_candidate(text, fixups):
         rebuilt.append(sign)
     text = ''.join(rebuilt)
     text = tidy(text)
+    plain_text = text
     for glyph, replacement in TORN.items():
-        text = text.replace(glyph, replacement)
+        plain_text = plain_text.replace(glyph, replacement)
+    for glyph, replacement in fixups.items():
+        plain_text = plain_text.replace(glyph, replacement)
+    # `ೆ` followed by `ೀ` is the font's ೇ: the two are the halves of one sign, and no Kannada consonant ever
+    # carries two vowel signs, so this pair can never be anything else.
+    plain_text = plain_text.replace('\u0CC6\u0CC0', '\u0CC7')
+    plain = accepts(plain_text)
+    if plain:
+        return plain
+    # The torn-key path is given the line *before* TORN, because those five letters stand for one letter each
+    # just as the rest of the table does, and the vocabulary gate has to see them too: letting `£` become ನ
+    # earlier is how "ಪಠ್ಯ ದಲಿ£" came back as "ಪಠ್ಯ ದಲಿನ" instead of waiting.
+    return torn_candidate(text, fixups)
+
+
+def torn_candidate(text, fixups):
+    """Read the line again with the font's torn keys put back, or None when that cannot be proved.
+
+    The gate is the books' own vocabulary: every token this rule rebuilds has to be a word the books already
+    print (a new case ending is allowed), and at most two tokens in the line may be rebuilt at once. Two torn
+    words in one line that both read as real Kannada is a coincidence worth waiting for, not a repair, and a
+    line with three unknown tokens cannot be checked at all.
+    """
+    text = text.replace('À', '')                      # the plain tail stroke: never a letter, always a leftover
     for glyph, replacement in fixups.items():
         text = text.replace(glyph, replacement)
-    text = ' '.join(text.split())
-    if RESIDUE.search(text):
+    text = shards(join_tails(text))
+    tokens = text.split()
+    # Any token holding a font key is a candidate, not only one that already reads as a word: `ಕª£` is ಕವನ
+    # with two keys still in it, and requiring two Kannada letters there left it unread.
+    torn = [index for index, token in enumerate(tokens)
+            if any(char in GLYPH for char in token) and re.search('[\u0C80-\u0CFF]', token)]
+    if not torn or len(torn) > 2:
         return None
-    if re.search(r'[A-Za-z]', text):
-        return None                                   # a Latin letter left inside Kannada is still damage
-    if text[:1] and '\u0CBE' <= text[0] <= '\u0CD6':
-        return None                                   # the line starts mid-word; its head never reached the page
-    # A vowel sign only ever hangs off the letter before it. A sign that follows a space, a comma or a digit
-    # is a repair that put the sign back but lost the letter it belonged to, so the line is still not text.
-    for sign in MARK.finditer(text):
-        if sign.start() == 0 or not ('\u0C80' <= text[sign.start() - 1] <= '\u0CFF'):
-            return None
-    words = [word for word in WORD.findall(text) if len(word) >= 2]
-    if len(words) < 3:
+    readings = [expand(tokens[index]) for index in torn]
+    if any(not reading for reading in readings):
         return None
-    # Two of the line's words must already stand somewhere in a clean paragraph. That is what separates a
-    # repaired sentence from a plausible-looking pile of syllables: the chart debris above can never pass it.
-    if sum(1 for word in words if word in corpus()) < 2:
-        return None
-    return text
+    for combo in itertools.product(*readings):
+        trial = list(tokens)
+        for index, reading in zip(torn, combo):
+            trial[index] = reading
+        candidate = accepts(' '.join(trial))
+        if candidate and all(known(reading) for reading in combo):
+            return candidate
+    return None
 
 
 def report(slug=None):
     totals = collections.Counter()
     contexts = collections.Counter()
+    # Half the damage is not a latin-1 glyph at all: the font's base key survives as a plain letter (`U` for
+    # ಗ, `g` for ರ) inside an otherwise Kannada word. `--report` used to show only the latin-1 residue, so
+    # those lines looked like a nearby `À` problem and the letter that actually blocks them was never named.
+    stray = re.compile(r'[\u0080-\u00FF]|[A-Za-z]')
     for path, lesson in lessons(slug):
         for item in lesson.get('damaged', []):
             totals[lesson['title']] += 1
-            for found in RESIDUE.finditer(item['text']):
+            for found in stray.finditer(item['text']):
                 start = max(0, found.start() - 8)
                 contexts[item['text'][start:found.start()] + '⟦' + found.group(0) + '⟧'
                          + item['text'][found.end():found.end() + 8]] += 1
