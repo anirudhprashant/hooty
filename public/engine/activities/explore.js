@@ -38,7 +38,7 @@ export default {
     const sync = Object.create(null);   // key -> how to move the matching control when the drawing itself is tapped
     // A widget whose slider is a dial (magnification, temperature) can print the number a child reads instead of the
     // raw position, so the read-out under the knob and the drawing never disagree.
-    const outText = (key, val) => { const t = widget.sliderValue?.(v, key, params); return t == null ? String(val) : String(t); };
+    const outText = (key, val) => { const t = widget.sliderValue?.(v, key, params); return t == null || t === '' ? String(val) : String(t); };
 
     const draw = (t = 0) => {
       const out = widget.draw(v, params, still ? 0 : t, sl, touched);
@@ -91,6 +91,12 @@ export default {
     // in a pack). Its range input stays in the page as the state holder but hidden, so the child meets only the drawn
     // thing while the QA walker can still drive a task by setting a value on it.
     const drawn = new Set(widget.drawnControls || []);
+    // A card with three or four numbers to set read as a settings panel when its sliders were stacked, and four
+    // rows of them pushed the Next button off a phone screen. A widget opts into `steppers: true` and every
+    // number becomes a chip in a small tray: the value in the middle, a minus and a plus either side, held down
+    // to run. The range input still lives in the chip (hidden) so a task can be solved by setting a value on it,
+    // the same way a drawn control works, and the tray is what the child actually touches.
+    const steppers = !!widget.steppers;
     // A card whose parts are buttons is not one picture: role="img" would hide everything inside it from a screen
     // reader, so the stage becomes a group of labelled controls instead.
     if (drawn.size) { svg.setAttribute('role', 'group'); }
@@ -153,8 +159,42 @@ export default {
       // or by the QA walker solving a task) still moves the drawing.
       input.addEventListener('input', () => choose(key, Number(input.value)));
       if (own) { ghosts.append(input); return widget.pagedControl === key ? pager(key, label, min, max, step) : null; }
+      if (steppers) {
+        const lo2 = Number(min), hi2 = Number(max), inc2 = Math.max(1, Number(step) || 1), toggle = hi2 - lo2 <= 1;
+        input.hidden = true; input.tabIndex = -1;   // the chip is the control; the range is only its state
+        const valEl = el('output', { class: 'explore__chip-val', text: outText(key, v[key]) });
+        const stepBy = (n) => choose(key, v[key] + n * inc2);
+        // A big round button, and a hold that keeps stepping, so a jump of 20 or a start of 52 is a press and a
+        // pause rather than twenty taps. A tap steps once; a hold repeats and does not also fire the tap.
+        const nudge = (n) => {
+          const b = el('button', { class: 'explore__nudge', type: 'button', 'aria-label': `${label}: ${n < 0 ? 'less' : 'more'}`, text: n < 0 ? '−' : '+' });
+          let hold = null, rep = null, ran = false;
+          const stop = () => { clearTimeout(hold); clearInterval(rep); hold = rep = null; };
+          b.addEventListener('pointerdown', (ev) => {
+            if (ev.button) return;
+            ran = false;
+            hold = setTimeout(() => { ran = true; rep = setInterval(() => stepBy(n), 90); }, 420);
+          });
+          for (const e of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(e, stop);
+          b.addEventListener('click', () => { stop(); if (ran) { ran = false; return; } stepBy(n); });
+          return b;
+        };
+        const flipIcon = el('span', { class: 'explore__flip-icon', 'aria-hidden': 'true', text: v[key] === hi2 ? '←' : '→' });
+        const flip = el('button', { class: `explore__flip${v[key] === hi2 ? ' is-back' : ''}`, type: 'button', 'aria-label': `${label}: change it` },
+          [flipIcon, valEl]);
+        flip.addEventListener('click', () => choose(key, v[key] === lo2 ? hi2 : lo2));
+        sync[key] = { input, out: valEl, fill() {}, paintName() { if (!toggle) return; const back = Number(input.value) === hi2; flip.classList.toggle('is-back', back); flipIcon.textContent = back ? '←' : '→'; }, min: lo2, max: hi2 };
+        input.addEventListener('input', () => choose(key, Number(input.value)));
+        return el('div', { class: 'explore__chip' }, [
+          el('span', { class: 'explore__chip-label', text: label }),
+          toggle ? flip : el('div', { class: 'explore__chip-row' }, [nudge(-1), valEl, nudge(1)]),
+          input,
+        ]);
+      }
       return el('label', { class: 'explore__control' }, [el('span', { class: 'explore__label' }, [label, out]), input, name]);
     }).filter(Boolean);
+    // The chips sit in one tray so they read as a panel of dials rather than four separate fields.
+    const controlBlock = steppers && controls.length ? el('div', { class: 'explore__tray' }, controls) : null;
     // A widget can draw its own choices as tappable things (a meaning card, a word tile): the drawn object is the
     // control, and the slider that shares its key follows along, so both ways of choosing stay in step.
     svg.addEventListener('click', (ev) => {
@@ -179,7 +219,7 @@ export default {
       requestAnimationFrame(tick);
     }
     const next = el('button', { class: 'btn btn--primary btn--block', type: 'button', text: t('next'), onclick: () => { stopSpeech(); ctx.submit({ read: true }); } });
-    const nodes = [el('p', { class: 'worked__kicker', text: t('tryItYourself') }), el('h2', { class: 'concept-card__title', text: activity.title || '' }), ghosts, svg, readout, ...controls, list, finished, el('div', { class: 'activity__actions' }, [next])];
+    const nodes = [el('p', { class: 'worked__kicker', text: t('tryItYourself') }), el('h2', { class: 'concept-card__title', text: activity.title || '' }), ghosts, svg, readout, ...(controlBlock ? [controlBlock] : controls), list, finished, el('div', { class: 'activity__actions' }, [next])];
     root.append(...nodes);
     return { root, check() { return true; } };
   },
