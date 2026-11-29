@@ -39,6 +39,11 @@ for (const book of books) {
     if (!qIdx.length) { flags.push('no-retrieval'); detail.push('nothing is ever asked'); }
     const firstWorked = types.indexOf('worked'), firstQ = types.findIndex((t) => GRADED.has(t));
     if (firstWorked >= 0 && firstQ >= 0 && firstWorked > firstQ) { flags.push('worked-after-practice'); detail.push(`worked example comes at step ${firstWorked + 1}, questions start at ${firstQ + 1}`); }
+    // Two demonstrations in a row: the child watches, watches, and never moves their hands between the easy
+    // example and the hard one, so "I do, we do, you do" collapses into "I do, I do, now you do"
+    // (learning-design rule 3). A graded card has to stand between them.
+    const run = types.findIndex((t, i) => t === 'worked' && types[i + 1] === 'worked');
+    if (run >= 0) { flags.push('worked-run'); detail.push(`two worked examples back to back at steps ${run + 1} and ${run + 2}`); }
     const qs = acts.filter((a) => QUESTION.has(a.type) && a.type !== 'explore');
     // The app can only answer a wrong option with a line of its own: `showFeedback` looks one up in `why`,
     // keyed by the text of the option the child touched (`activity.why[activity.options[choice]]`). A
