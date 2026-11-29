@@ -33,7 +33,8 @@ RECALL = re.compile(r'^(what is|what are|which is|who is|who was|when (did|was|i
                     r'how many|how much|define|name the)\b', re.I)
 # The books are in English and Hindi. A Hindi explanation says "क्योंकि", not "because", so an English-only
 # list scored every Hindi answer as giving no reason: hindi-g9 read as 100 faults per 100 questions.
-REASON = re.compile(r'\b(because|since|so that|this means|that means|which means|therefore|as a result|'
+REASON = re.compile(r'\b(because|since|so that|this means|that means|which means|this is why|that is why|'
+                    r'which is why|therefore|as a result|'
                     r'for example|reason)\b|क्योंकि|इसलिए|इसीलिए|इस कारण|कारण|अतः|जिससे|ताकि|'
                     r'ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ|ಕಾರಣ', re.I)
 # An assertion-reason item offers the same four lines to every child; two of them are the long "Both A and R
@@ -55,6 +56,26 @@ def words(text):
     return len(re.findall(r'\S+', text or ''))
 
 
+def per_option_why(activity, options):
+    """The `why` lines the app shows under the option a child actually picked.
+
+    Deep and case cards carry one line per option (a list, or a dict keyed by option text) and the app
+    shows the chosen option's line; the explanation is the summary. Judging such a card by its
+    explanation alone called 7 of 30 science-g10 questions faultless-but-flagged, so take the whole set.
+    Returns a list aligned to options, or [] when the card has no usable per-option feedback.
+    """
+    why = activity.get('why')
+    if isinstance(why, dict):
+        lines = [why.get(option) for option in options]
+    elif isinstance(why, list):
+        lines = [why[i] if i < len(why) else None for i in range(len(options))]
+    else:
+        return []
+    if len(lines) != len(options) or not all(isinstance(line, str) and line.strip() for line in lines):
+        return []
+    return lines
+
+
 def faults(activity, grade):
     """Every checkable thing wrong with one question. Empty list means nothing obvious is wrong."""
     out = []
@@ -64,19 +85,33 @@ def faults(activity, grade):
 
     if activity.get('type') == 'mcq':
         answer = activity.get('answer')
+        whys = per_option_why(activity, options)
         if not isinstance(answer, int) or not 0 <= answer < len(options):
             out.append('no-answer-key')
-        if not explanation:
+        # What the child sees after answering: the explanation, and on deep/case cards the line under
+        # the option they picked. A card whose explanation is empty but whose option lines are all
+        # there does give feedback.
+        seen = explanation or ''
+        if whys and isinstance(answer, int) and 0 <= answer < len(options):
+            seen = ((explanation or '') + ' ' + (whys[answer] or '')).strip()
+        if not seen:
             out.append('no-feedback')
+        elif not explanation and whys:
+            pass   # per-option lines only: judged on the chosen option's line below
         elif PLATITUDE.match(explanation) or words(explanation) < 6:
             out.append('feedback-is-not-a-reason')
         elif answer is not None and isinstance(answer, int) and options:
             key_words = [w.lower() for w in re.findall(r'[A-Za-z\u0900-\u097F\u0C80-\u0CFF]{4,}',
                                                        options[answer] if 0 <= answer < len(options) else '')]
-            if key_words and not any(w in explanation.lower() for w in key_words) and not REASON.search(explanation):
+            # Templated options (assertion-reason) share their words with every question of the type,
+            # so word overlap there measures the template, not whether the feedback explains.
+            templated_options = sum(1 for o in options if ASSERTION.match(str(o).strip())) >= 3
+            if (key_words and not templated_options and not whys
+                    and not any(w in explanation.lower() for w in key_words)
+                    and not REASON.search(explanation)):
                 out.append('feedback-ignores-the-answer')
-            if not REASON.search(explanation):
-                out.append('no-reason-given')
+        if seen and 'feedback-is-not-a-reason' not in out and not REASON.search(seen):
+            out.append('no-reason-given')
         lengths = [len(o) for o in options]
         templated = sum(1 for o in options if ASSERTION.match(str(o).strip())) >= 3
         if not templated and answer is not None and isinstance(answer, int) and 0 <= answer < len(lengths) and lengths:
