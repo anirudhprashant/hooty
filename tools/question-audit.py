@@ -71,7 +71,16 @@ def per_option_why(activity, options):
         lines = [why[i] if i < len(why) else None for i in range(len(options))]
     else:
         return []
-    if len(lines) != len(options) or not all(isinstance(line, str) and line.strip() for line in lines):
+    if len(lines) != len(options):
+        return []
+    # The build keeps the correct option's line in `explanation` and drops it from `why` (16,632 of
+    # 16,763 cards carry no line for the answer slot), so an absent answer line is normal, not missing
+    # feedback: fill it from the explanation, or every deep and case card is judged on the explanation
+    # alone and counted as feedback-ignores-the-answer.
+    answer = activity.get('answer')
+    if isinstance(answer, int) and 0 <= answer < len(options) and not (lines[answer] or '').strip():
+        lines[answer] = (activity.get('explanation') or '').strip() or None
+    if not all(isinstance(line, str) and line.strip() for line in lines):
         return []
     return lines
 
