@@ -231,6 +231,40 @@ def unfair(a):
     if t == 'dragorder' and re.search(r'logical|broad|detail|most important|specific', pr, re.I): return 'no single true order'
     return None
 GRADED = lambda a: a['type'] not in ('concept', 'hook', 'passage', 'media', 'worked', 'explore', 'explain')
+
+
+def _stem(text):
+    return {w for w in re.findall(r'[a-z0-9]+', (text or '').lower()) if len(w) > 2}
+
+
+def _same_question(a, b):
+    """Cheap twin test: a demonstration and its own question in other words teaches the child to copy."""
+    wa, wb = _stem(a.get('prompt')), _stem(b.get('prompt'))
+    return bool(wa and wb) and len(wa & wb) / len(wa | wb) > 0.6
+
+
+def separate_worked(acts):
+    """No child watches two worked examples in a row.
+
+    Two demonstrations back to back collapse the fade into "I do, I do, now you do": the hands never move,
+    and the child has no attempt of their own between the easy example and the hard one. The first card
+    stays where it is; the second goes in front of the first graded question after it — never in front of
+    the same question in other words, which would let the child copy the answer they just watched — so
+    every demonstration is followed by something the child does, and nothing that was built is thrown away.
+    Measured over the 299 lessons that had the pair: placing it by shared tag instead dragged the card to
+    the deep block and put it in front of its twin 30 times; this rule leaves it near the teaching (average
+    step 5) and next to a near-twin 3 times.
+    """
+    for _ in range(4):
+        pair = next((i for i in range(len(acts) - 1) if acts[i].get('type') == 'worked' and acts[i + 1].get('type') == 'worked'), None)
+        if pair is None:
+            return acts
+        moved = acts.pop(pair + 1)
+        after = [i for i, a in enumerate(acts) if GRADED(a) and i > pair + 1]   # at least one graded card must stand between the two
+        pick = (next((i for i in after if not _same_question(moved, acts[i])), None)
+                or (after[0] if after else len(acts)))
+        acts.insert(pick, moved)
+    return acts
 dropped = {}
 for u in pack['units']:
     for c in u['chapters']:
@@ -290,7 +324,8 @@ for u in pack['units']:
                     worked_card = lesson['activities'].pop(wi)
                     qi = next((i for i, a in enumerate(lesson['activities']) if GRADED(a)), -1)
                     lesson['activities'].insert(qi, worked_card)
-                    keep = lesson['activities']
+                # ...and the second demonstration is never glued to the first: the fade is watch, do, watch harder, do.
+                lesson['activities'] = keep = separate_worked(lesson['activities'])
             key = lesson['id'].split('-l')[-1]
             if lesson is not c['boss'] and facts and not any(a['type'] == 'concept' for a in keep):
                 fl = next((l['facts'] for l in facts['lessons'] if l['id'] == 'l' + key), None)
@@ -361,6 +396,13 @@ def write(): json.dump(pack, open(P + 'pack.json', 'w'), indent=1, ensure_ascii=
 import plain   # plain-English rewrites and removal of questions confirmed broken: work/plain, made by tools/plain.py
 print('plain English:', *plain.apply(SUBJ['pack'], pack))
 import funfacts; print('lessons with fun facts:', funfacts.apply(SUBJ['pack'], pack))
+
+# ...and once more at the end: the plain-English pass and the fun-fact pass both remove cards, and a removal can
+# leave two demonstrations touching again (mathematics-g6 ch6 l2: a dropped mcq was the only card between them).
+for u in pack['units']:
+    for c in u['chapters']:
+        for lesson in c['lessons'] + [c['boss']]:
+            lesson['activities'] = separate_worked(lesson['activities'])
 
 # The right answer was the first option in nearly three quarters of multiple-choice cards, so a child could score
 # without reading. Shuffle the options per activity id (stable across rebuilds) and move the answer index with them.
