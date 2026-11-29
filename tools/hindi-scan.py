@@ -17,6 +17,12 @@ Three shapes, all detectable without a dictionary:
                shape for shape, so this scan cannot prove it: that one needs the word matcher in
                tools/hindi-repair.py, and tools/text-gate.py tests both layers.
 
+  danda        a combining mark sitting *after* a sentence terminator ("जाती हू।ँ", "कहते ह।ैं"). A
+               danda ends a sentence and nothing attaches to it, so a mark that lands beyond one has
+               been cut off the syllable it belongs to: the child reads a full stop in the middle of a
+               word. The word is "हूँ" and the sentence is "… जाती हूँ।"; the extractor printed the
+               danda into the middle of it.
+
 Two more shapes need a word list (hindi-words.txt, fetched by tools/hindi-words.sh) because they are
 legal Devanagari shape for shape:
   split        two adjacent words that are not words separately and are one word together ("छे द",
@@ -58,6 +64,11 @@ LATIN_WORD = re.compile(r'(?<![A-Za-z])[A-Za-z]{2,}(?![A-Za-z])')
 SPACE_COMMA = re.compile('[\u0900-\u097F] +[,]')
 SPACE_DANDA = re.compile('[\u0900-\u097F] +[।॥]')
 SPACE_HYPHEN = re.compile('[\u0900-\u097F] +[-\u2013\u2014](?=[\u0900-\u097F])')
+# A combining mark cannot follow a sentence terminator: it only ever attaches to a letter. When one sits
+# after the danda, the extractor printed the full stop into the middle of the word ("हू।ँ" for "हूँ।",
+# "ह।ैं" for "हैं।"), and the child reads the sentence break where the syllable is. A consonant or an
+# independent vowel after a danda is only a missing space, which still reads, so it is not this shape.
+DANDA_MARK = re.compile('[\u0964\u0965][\u0900-\u0903\u093A-\u094F\u0951-\u0957\u0962\u0963]')
 # A vowel sign belongs to the consonant on its left, one per consonant, before any anusvara, and never
 # before a halant. Two vowels on one letter ("भरूी", "दसूरी"), an anusvara then a vowel ("चदंा") or a vowel
 # then a halant ("मसु्काते") is the extractor's own reorder happening *inside* a word, with no space to
@@ -156,6 +167,8 @@ def anomalies(text, dictionary=None):
         found.add('reordered')
     if SPACE_COMMA.search(text) or SPACE_DANDA.search(text) or SPACE_HYPHEN.search(text):
         found.add('spacing')
+    if DANDA_MARK.search(text):
+        found.add('danda')
     return found
 
 

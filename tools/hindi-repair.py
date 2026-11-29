@@ -74,6 +74,11 @@ SPACING = [
     (re.compile('([\u0900-\u097F]) +([।॥])'), r'\1\2'),
     (re.compile('([\u0900-\u097F]) +([-\u2013\u2014])(?=[\u0900-\u097F])'), r'\1\2'),
 ]
+# The mirror fault to the space above: no space at all where the full stop was printed *inside* the word
+# ("जाती हू।ँ" for "जाती हूँ।", "कहते ह।ैं" for "कहते हैं।"). A danda ends a sentence and only a letter can
+# carry a combining mark, so the mark(s) after it move back in front of it. Mirror of the `danda` shape in
+# tools/hindi-scan.py.
+DANDA_MARK = re.compile('([\u0964\u0965])([\u0900-\u0903\u093A-\u094F\u0951-\u0957\u0962\u0963]+)')
 
 CASES = f'{ROOT}/tools/hindi-repair-cases.json'
 
@@ -247,6 +252,8 @@ def anomalies(text):
         found.add('reordered')
     if any(pattern.search(text) for pattern, _ in SPACING):
         found.add('spacing')
+    if DANDA_MARK.search(text):
+        found.add('danda')
     return found
 
 
@@ -518,7 +525,15 @@ def repair_word(word, vocab, anagrams, by_length, dictionary, cases, depth=0):
 
 
 def repair_text(text, vocab, anagrams, by_length, log, path, dictionary, cases, phrases):
-    # 0. a space between a word and the punctuation that belongs to it ("डरे -डरे", "धारा ,", "न्यारा ।").
+    # 0. a mark printed *after* the sentence terminator, splitting the word ("जाती हू।ँ" -> "जाती हूँ।").
+    # Deterministic: a danda never carries a combining mark, so the marks move back in front of it. Run
+    # first, because everything below reads words, and a word cut by a full stop is not a word yet.
+    def unsplit_danda(match):
+        fixed = match.group(2) + match.group(1)
+        log['repaired'].append({'file': path, 'from': match.group(0), 'to': fixed, 'how': 'danda'})
+        return fixed
+    text = DANDA_MARK.sub(unsplit_danda, text)
+    # 1. a space between a word and the punctuation that belongs to it ("डरे -डरे", "धारा ,", "न्यारा ।").
     # Every other rule here is about matras; this one is whitespace, it is the only defect on some
     # strings, and it is what makes a sentence read as if a word were missing.
     for pattern, replacement in SPACING:
