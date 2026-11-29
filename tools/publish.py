@@ -326,7 +326,11 @@ def finish_check():
         for pick in picks:
             url = f'http://127.0.0.1:{port}/?x={random.randint(1, 10**6)}#/lesson/{pick}'
             try:
-                r = subprocess.run([node, f'{HERE}/play-lesson.mjs', url], cwd=ROOT,
+                # Play at the phone size the app is judged at. Without VW/VH the walker defaults to 1280x900,
+                # where a lesson page is simply taller than the viewport and a child would scroll: that is a
+                # desktop page, not a broken card, and it must not refuse a publish meant for phones.
+                env = dict(os.environ, VW='390', VH='844')
+                r = subprocess.run([node, f'{HERE}/play-lesson.mjs', url], cwd=ROOT, env=env,
                                    capture_output=True, text=True, timeout=420)
                 out = (r.stdout or '') + (r.stderr or '')
                 if r.returncode != 0:
