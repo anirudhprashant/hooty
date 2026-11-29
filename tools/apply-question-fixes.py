@@ -40,12 +40,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXES = f'{ROOT}/work/qa/question-fixes'
 # Three books replay work/plain/<pack>.json on every build; an edit only in ship/ is reverted there.
 PLAIN = ('class6-science', 'class6-sst', 'mathematics-g6')
+# A pack id is not always the directory name: the Class 6 books were built under short names
+# (tools/subjects.py `work`) and kept them, so class6-science writes to work/science.
+WORK_DIR = {'class6-science': 'science', 'class6-sst': 'sst6'}
 # The build rewrites a few phrases in prose ("in this lesson" -> "in this text"). Normalise before comparing.
 BUILD_PHRASES = ((r'\bin this lesson\b', 'in this text'), (r'\bthe lesson says\b', 'the text says'))
 
 
+def work_dir(book):
+    """The directory this pack's sources actually live in (see WORK_DIR)."""
+    name = WORK_DIR.get(book, book)
+    return f'{ROOT}/work/{name}'
+
+
 def source_files(book):
-    files = sorted(glob.glob(f'{ROOT}/work/{book}/ch*/ship/*.json'))
+    files = sorted(glob.glob(f'{work_dir(book)}/ch*/ship/*.json'))
     if book in PLAIN:
         plain = f'{ROOT}/work/plain/{book}.json'
         if os.path.exists(plain):
@@ -72,8 +81,17 @@ def walk(node, out):
 
 
 def short_id(book, qid):
-    prefix = f'{book}-'
-    return qid[len(prefix):] if qid.startswith(prefix) else qid
+    """The lesson-local id a source file uses (`ch4-l6-a7`), whatever prefix the pack carries.
+
+    Class 6 science numbers its questions `science-ch4-l6-a7` while the pack is called
+    `class6-science`, so stripping the pack name alone leaves the whole id alone and every fix
+    reports 'missing'.
+    """
+    for prefix in (f'{book}-', f'{WORK_DIR.get(book, book)}-'):
+        if qid.startswith(prefix):
+            return qid[len(prefix):]
+    match = re.match(r'^[a-z][a-z-]*-?(ch\d+.*)$', qid)
+    return match.group(1) if match else qid
 
 
 def deep_slots(book, short):
@@ -84,7 +102,7 @@ def deep_slots(book, short):
     lesson, kind, num = match.group('lesson'), match.group('kind'), int(match.group('num')) - 1
     chapter = int(re.match(r'ch(\d+)', lesson).group(1))
     out = []
-    for path in (f'{ROOT}/work/{book}/ch{chapter:02d}/deep.json',):
+    for path in (f'{work_dir(book)}/ch{chapter:02d}/deep.json',):
         if not os.path.exists(path):
             continue
         data = json.load(open(path))
@@ -103,13 +121,46 @@ def deep_slots(book, short):
     return out
 
 
+def exam_slots(book, short, before):
+    """A chapter-exam question (`ch2-exam-x1`) is assembled from a lesson's case record.
+
+    The pack id says `exam`, so it cannot be counted back to a lesson. The chapter's deep.json holds
+    every lesson's case and deep questions, so find the one whose prompt is the text the critic saw.
+    That is a stronger match than an index anyway: it cannot land on a different question.
+    """
+    match = re.match(r'^ch(\d+)-(?:exam|boss)(?P<kind>-[dxr])\d+$', short)
+    if not match:
+        return []
+    chapter, kind = int(match.group(1)), match.group('kind')
+    path = f'{work_dir(book)}/ch{chapter:02d}/deep.json'
+    if not os.path.exists(path):
+        return []
+    data = json.load(open(path))
+    wanted = normalise((before or {}).get('prompt'))
+    out = []
+    for key, record in data.items():
+        if not isinstance(record, dict):
+            continue
+        extras = record.get('extras') or {}
+        if kind == '-x':
+            container, field, label = extras.get('case') or {}, 'questions', 'case'
+        elif kind == '-r':
+            container, field, label = extras, 'assertion', 'assertion'
+        else:
+            container, field, label = record, 'questions', 'deep'
+        for item in container.get(field) or []:
+            if isinstance(item, dict) and normalise(item.get('prompt')) == wanted:
+                out.append((path, data, (container, field, container[field].index(item)), label))
+    return out
+
+
 def current_of(shape):
     """The dict holding prompt/options/answer for a located slot."""
     item = shape['item']
     return item
 
 
-def locate(book, qid):
+def locate(book, qid, before=None):
     """Every place this pack question's source lives: list of dicts with kind, item, save."""
     short = short_id(book, qid)
     found = []
@@ -124,6 +175,11 @@ def locate(book, qid):
         items = container.get(key) or []
         if 0 <= index < len(items) and isinstance(items[index], dict):
             found.append({'kind': kind, 'item': items[index], 'save': (path, data)})
+    if not found and before:
+        for path, data, (container, key, index), kind in exam_slots(book, short, before):
+            items = container.get(key) or []
+            if 0 <= index < len(items) and isinstance(items[index], dict):
+                found.append({'kind': kind, 'item': items[index], 'save': (path, data)})
     return found
 
 
@@ -193,9 +249,9 @@ def holds_after(item, after):
 
 def apply_fix(book, record, dry):
     qid = record['id']
-    slots = locate(book, qid)
+    slots = locate(book, qid, record.get('before'))
     if not slots:
-        return 'missing', f'{qid}: no source question with this id in work/{book}'
+        return 'missing', f'{qid}: no source question with this id in {os.path.relpath(work_dir(book), ROOT)}'
     if all(already(slot['item'], record['after']) for slot in slots):
         return 'already', f'{qid}: {record["lesson"]}'
     # Either the critic's text is still there, or an earlier run already wrote the question and left only
