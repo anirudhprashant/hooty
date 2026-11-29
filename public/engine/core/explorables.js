@@ -911,13 +911,16 @@ export const WIDGETS = {
       const events = (p.events || []).slice().sort((a, b) => a.year - b.year);
       if (lo < 0 && hi > 0) { kids.push(L(X(0), 165, X(0), 195, C.p, 4), T(X(0), 216, `${words('bce')} | ${words('ce')}`, { z: 17 })); }
       events.forEach((e) => kids.push(CIRC(X(e.year), 180, 9, v.y >= e.year ? C.g : '#fff', { w: 3 })));
-      // the events reached so far, newest last, as dated lines across the top (at most four, each cut at a whole word)
-      const fit = (str) => (str.length > 54 ? `${str.slice(0, 54).replace(/\s+\S*$/, '')}...` : str);
-      events.filter((e) => v.y >= e.year).slice(-4).forEach((e, i) => kids.push(T(30, 30 + i * 30, `${year(e.year)}: ${fit(e.label)}`, { z: 17, a: 'start', w: 600 })));
+      // The events reached so far, newest last, as dated lines across the top (at most four, each cut at a
+      // whole word). 20 units, not 17: the card is drawn at 600 units and shown at ~330 on a phone, so a
+      // dated line a child is meant to read was reaching the screen at about 11 px.
+      const fit = (str) => (str.length > 48 ? `${str.slice(0, 48).replace(/\s+\S*$/, '')}...` : str);
+      events.filter((e) => v.y >= e.year).slice(-4).forEach((e, i) => kids.push(T(30, 30 + i * 30, `${year(e.year)}: ${fit(e.label)}`, { z: 20, a: 'start', w: 600 })));
       kids.push(L(X(v.y), 150, X(v.y), 210, C.o, 5));
       const last = events.filter((e) => e.year <= v.y).pop();
-      // 'ई.' already ends in a full stop, so it takes a space instead of another dot
-      return { kids, say: `${year(v.y)}${/\.$/.test(year(v.y)) ? ' ' : '. '}${last ? words('timelineStop', { label: last.label, year: year(last.year) }) : words('noEventYet')}` };
+      // The year used to be printed twice — "1905 CE. The event you have reached: birth (1905 CE)." — because
+      // the sentence already carries the year; the bare year is only needed when there is no event to name.
+      return { kids, say: last ? words('timelineStop', { label: last.label, year: year(last.year) }) : `${year(v.y)}${/\.$/.test(year(v.y)) ? ' ' : '. '}${words('noEventYet')}` };
     },
   },
   timezone: {
