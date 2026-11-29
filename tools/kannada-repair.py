@@ -305,6 +305,15 @@ def tidy(text):
     # The font draws a vowel sign before the consonant it belongs to when they are joined: C + u + virama + C
     # means C + virama + C + u in Unicode. The same swap the converter makes inside one word, applied when the
     # PDF split the pair across tokens.
+    return swap_marks(text)
+
+
+def swap_marks(text):
+    """Put a vowel sign back after the consonant it hangs on, inside a conjunct (ಸ + ು + ್ + ಸ -> ಸ + ್ + ಸ + ು).
+
+    Its own function because the glyph overrides run *after* tidy(): `ಮನ¸ು್ಸ` only becomes `ಮನಸು್ಸ` once `¸`
+    turns into ಸ, so the swap has to be given a second chance on the finished line or the word stays unreadable.
+    """
     swap = re.compile('([\u0C95-\u0CB9])([' + '\u0CBE-\u0CD6\u0CE2-\u0CE3' + '])\u0CCD([\u0C95-\u0CB9])')
     previous = None
     while previous != text:
@@ -345,8 +354,13 @@ def accepts(text):
     # A consonant carries one vowel sign, never two. The font builds three compound signs out of two halves
     # (ೆ + ಾ is ೊ, ೆ + ೀ is ೇ, ೆ + ೈ is ೈ), and any other pair is the font's two strokes of different syllables
     # printed together: "ನೀನುಾಕೆ" is ು and ಾ on one letter and cannot be read.
+    # ಅನುಸ್ವಾರ (ಂ) and ವಿಸರ್ಗ (ಃ) are not vowel signs: they close a syllable that already carries its sign, and
+    # `ಗುಂಡ`, `ಹುಂಡ`, `ಸಂಘ` and `ದುಃಖ` are ordinary Kannada. Counting them here rejected 29 finished lines
+    # (`ುಂ`, `ಿಂ`, `ೆಂ`), which is why they are left out of the pair test; they still have to hang off a letter.
     for earlier, later in zip(text, text[1:]):
-        if earlier in MARKSIGNS and later in MARKSIGNS and (earlier, later) not in LEGAL_PAIRS:
+        if (earlier in MARKSIGNS and later in MARKSIGNS
+                and earlier not in '\u0C82\u0C83' and later not in '\u0C82\u0C83'
+                and (earlier, later) not in LEGAL_PAIRS):
             return None
     words = [word for word in WORD.findall(text) if len(word) >= 2]
     if len(words) < 3:
@@ -386,6 +400,7 @@ def clean_candidate(text, fixups):
     # `ೆ` followed by `ೀ` is the font's ೇ: the two are the halves of one sign, and no Kannada consonant ever
     # carries two vowel signs, so this pair can never be anything else.
     plain_text = plain_text.replace('\u0CC6\u0CC0', '\u0CC7')
+    plain_text = swap_marks(plain_text)
     plain = accepts(plain_text)
     if plain:
         return plain
