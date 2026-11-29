@@ -24,6 +24,8 @@ DOUBTFUL below) must be a word the books already print; a line holding a rebuild
    that is why the aggressive run test is switched on only inside `--apply`.
    The report shows a Latin letter inside a Kannada word (`g`, `U`, `z`) as damage too. It used to show only
    the latin-1 residue, so the letter that actually blocked a line was never named.
+   Re-extracting the pages (`kannada-text.py --book ...`) rebuilds every page line from the PDF and wipes the
+   lines `--apply` wrote back into them, so run `--apply` again after any re-extraction, before the cut.
 """
 import argparse
 import collections
@@ -373,6 +375,12 @@ def accepts(text):
     words = [word for word in WORD.findall(text) if len(word) >= 2]
     if len(words) < 3:
         return None
+    # No Kannada line opens on a case ending. `ದಲ್ಲಿ ನೀಡಿರುವ ಅಕ್ಷರಗಳ` is the tail of a sentence whose head was
+    # cut off at the page break, and every word in it is real; the tell is the first: a bare `ದಲ್ಲಿ`, `ಗಳ` or
+    # `ನ್ನು` only ever hangs off a word before it. Without this the gate put a dozen such tails back.
+    first = text.split()[0]
+    if first in ENDINGS or first.rstrip('.,;?!') in ENDINGS:
+        return None
     # Two of the line's words must already stand somewhere in a clean paragraph. That is what separates a
     # repaired sentence from a plausible-looking pile of syllables: the chart debris above can never pass it.
     if sum(1 for word in words if word in corpus()) < 2:
@@ -473,9 +481,27 @@ def read_line(text, fixups):
     return None
 
 
+# The font draws ಮ, ಯ and the compound sign ೇ out of a base and two strokes, and on some pages pdftotext copies
+# the strokes in the other order. `ª` + the i-stroke + the head stroke is the ಮ key `ªÀÄ` with its last two
+# strokes swapped; the i-stroke has already come through as `ು` by the time the tool sees the line, so the
+# residue reads `ªುÀ`. No key of the font puts a vowel sign in front of the head stroke (`À` always follows its
+# base letter, never a sign), so `ªುÀ` cannot be any other letter, and `iÀು` is the same tear on ಯ (`AiÀÄ` with
+# its `A` torn off). ೆ + ೀ is ೇ; the font prints that pair as ೀ + ೆ in the same breath as it prints it the other
+# way round, so `ªೀÉ` is ವೇ. Each rewrite is applied before the table's own reading, and the vocabulary gate
+# below still decides whether the finished line comes back — the rewrite narrows the glyph, it never accepts a
+# line by itself.
+REORDER = (('ª\u0cc1À', 'ಮ'), ('iÀ\u0cc1', 'ಯ'), ('ª\u0cc0É', 'ವೇ'))
+
+
+def reorder(text):
+    for glyph, replacement in REORDER:
+        text = text.replace(glyph, replacement)
+    return text
+
+
 def clean_candidate(text, fixups):
     """A repaired line, or None while a stray glyph is still in it, or when the result is not real Kannada."""
-    text, certain = rebuild_signs(band_free(text, chart_debris=True))
+    text, certain = rebuild_signs(reorder(band_free(text, chart_debris=True)))
     if not certain:
         return None
     # join_tails() before the head stroke is dropped, so `£ À` closes into the one key `£À` instead of leaving
@@ -494,7 +520,7 @@ def residual(text):
     line sat below the noise. This strips the band first so the context printed is the one that has to be
     explained.
     """
-    text, _ = rebuild_signs(band_free(text, chart_debris=True))
+    text, _ = rebuild_signs(reorder(band_free(text, chart_debris=True)))
     return tidy(shards(join_tails(text)).replace('À', ''))
 
 
