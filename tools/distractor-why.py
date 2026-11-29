@@ -40,15 +40,53 @@ import llm_route  # noqa: E402  the shared route (Open Design, then OpenCode Go)
 
 BANNED = re.compile(r'not quite|try again|try it again|incorrect|that is wrong|wrong answer|'
                     r'read (the page|the text|the lesson|it) again|you are wrong', re.I)
+# A line that admits the page does not hold the answer is not a misconception explained: it is a
+# question the page cannot answer, which `learning-design` forbids ("answerable from what the child
+# just read"). Those questions are held back for the question critic instead of teaching a child that
+# the test is broken.
+UNSUPPORTED = re.compile(
+    r'the page (?:never|does not|doesn\'t|says nothing)|'
+    r'not (?:mentioned|described|recorded|stated|given|shown) (?:on|in) the page|'
+    r'the page (?:has|gives|contains|offers) no |'
+    r'(?:records|mentions|states|names|lists|gives) only', re.I)
 FILLER = re.compile(r'^(this is )?(a )?(good|nice|great) (try|attempt)', re.I)
 DEVA = re.compile(r'[\u0900-\u097F]')
 SYSTEM = ('You are an experienced NCERT teacher writing the one line a child reads after a wrong answer. '
           'You never invent a fact and never flatter.')
 
 
-def prompt_for(lesson, mcqs, grade='', subject='Social Science'):
+def page_body(lesson, path=None):
     body = '\n\n'.join((a.get('body') or a.get('text') or '').strip()
-                       for a in lesson['activities'] if a['type'] in ('concept', 'hook', 'passage') and (a.get('body') or a.get('text')))
+                       for a in lesson['activities']
+                       if a['type'] in ('concept', 'hook', 'passage') and (a.get('body') or a.get('text')))
+    if not body.strip() and path:
+        # A chapter challenge and an exam card carry questions and no page: the child read the
+        # chapter, so the chapter's own concept cards are the source, not an empty string.
+        import glob
+        chapter = os.path.dirname(path)
+        pages = []
+        for f in sorted(glob.glob(f'{chapter}/*.json')):
+            if os.path.basename(f).startswith('boss'):
+                continue
+            other = json.load(open(f))
+            pages.append(page_body(other) if other is not lesson else '')
+        body = '\n\n'.join(p for p in pages if p.strip())
+    return body
+
+
+def norm(s):
+    return re.sub(r'\s+', ' ', (s or '').replace('\u2019', "'").replace('\u2018', "'")
+                  .replace('\u201c', '"').replace('\u201d', '"').replace('\u00a0', ' ')).strip().lower()
+
+
+def quote_on_page(quote, page):
+    """Is this the page's own sentence? Normalised substring, so a curly apostrophe is not a fail."""
+    q = norm(quote)
+    return len(q) >= 30 and q in norm(page)
+
+
+def prompt_for(lesson, mcqs, grade='', subject='Social Science', path=None):
+    body = page_body(lesson, path)
     questions = json.dumps([{'id': a['id'], 'prompt': a['prompt'], 'options': a['options'], 'answer': a['answer']}
                             for a in mcqs], ensure_ascii=False, indent=1)
     return f"""The child has just read this page of a Class {grade} {subject} lesson, "{lesson['title']}":
@@ -122,8 +160,8 @@ def check(q, out, hindi):
     return bad
 
 
-def ask(lesson, mcqs, hindi, grade='', subject='Social Science', tries=2):
-    prompt = prompt_for(lesson, mcqs, grade, subject)
+def ask(lesson, mcqs, hindi, grade='', subject='Social Science', tries=2, path=None):
+    prompt = prompt_for(lesson, mcqs, grade, subject, path)
     last = None
     for attempt in range(tries):
         try:
@@ -145,11 +183,18 @@ def ask(lesson, mcqs, hindi, grade='', subject='Social Science', tries=2):
     return None, None, last
 
 
-def needs(lesson, force):
-    """The mcqs in this lesson that are missing at least one per-option line."""
+def needs(lesson, force, skip=()):
+    """The mcqs in this lesson that are missing at least one per-option line.
+
+    `skip` holds (id, prompt) pairs already known to be questions the page cannot answer: retrying
+    them writes nothing new and burns a call per pass, and a question the critic has rewritten is a
+    different prompt, so its new wording is attempted normally.
+    """
     out = []
     for a in lesson['activities']:
         if a.get('type') != 'mcq' or not isinstance(a.get('options'), list) or len(a['options']) < 2:
+            continue
+        if (a.get('id'), a.get('prompt')) in skip:
             continue
         if not isinstance(a.get('answer'), int) or not 0 <= a['answer'] < len(a['options']):
             continue
@@ -160,23 +205,76 @@ def needs(lesson, force):
     return out
 
 
-def run_file(path, args, hindi):
+def verify_support(lesson, a, page):
+    """Is the correct answer actually on the page? Returns (ok, quote) — ok None means unconfirmed.
+
+    Called only for a question whose own why lines hedge ("the page only records…"): that phrasing
+    usually means the page does not hold the answer, and a question a child cannot answer from the
+    page is a fault in the question. Two of five flagged lines in one chapter were real; the other
+    three were good lines that merely said what the page lists, so the hedge is a suspect, not proof.
+    The decision is a quote of the page, checked as a substring, never an opinion.
+    """
+    prompt = f"""A Class child has just read this page, and was then asked one question.
+
+--- PAGE ---
+{page}
+--- END ---
+
+QUESTION: {a['prompt']}
+CORRECT ANSWER: {a['options'][a['answer']]}
+
+Does the page say, in its own words, something that shows the correct answer is true? If it does,
+reply with that one sentence copied exactly from the page and nothing else. If the page does not
+show it, reply with exactly: UNSETTLED"""
+    try:
+        text, _route = llm_route.chat([{'role': 'system', 'content': SYSTEM},
+                                       {'role': 'user', 'content': prompt}],
+                                      max_tokens=300, temperature=0, timeout=180)
+    except Exception:
+        return None, None
+    text = (text or '').strip().strip('"').strip()
+    if 'UNSETTLED' in text.upper():
+        return False, None
+    if quote_on_page(text, page):
+        return True, text
+    return None, text
+
+
+def answer_absent(a, page):
+    """Do none of the correct answer's own words appear anywhere on the page?
+
+    Not proof of anything — an option can be an inference ("High extraction cost" for a page that
+    says treasures cannot be reached) — so it only makes the question a suspect for the quote check.
+    It caught a question asking for the name of a process the page never mentions at all.
+    """
+    toks = [t for t in re.findall(r'[a-z]{5,}', norm(a['options'][a['answer']]))
+            if t not in ('which', 'there', 'these', 'those', 'their', 'about', 'other', 'every',
+                         'people', 'things', 'because', 'called', 'state', 'place', 'makes')]
+    return bool(toks) and not any(t in norm(page) for t in toks)
+
+
+def run_file(path, args, hindi, skip=()):
     lesson = json.load(open(path))
-    mcqs = needs(lesson, args.force)
+    mcqs = needs(lesson, args.force, skip)
     if not mcqs:
-        return {'path': path, 'status': 'complete', 'questions': 0, 'lines': 0, 'swaps': []}
-    entry = {'path': path, 'lesson': lesson.get('id'), 'questions': len(mcqs), 'lines': 0, 'swaps': [], 'refused': []}
+        return {'path': path, 'status': 'complete', 'questions': 0, 'lines': 0, 'swaps': [],
+                'unanswerable': []}
+    entry = {'path': path, 'lesson': lesson.get('id'), 'questions': len(mcqs), 'lines': 0, 'swaps': [],
+             'refused': [], 'unanswerable': []}
     if args.dry:
         entry['status'] = 'would-ask'
-        entry['prompt'] = prompt_for(lesson, mcqs)
+        entry['prompt'] = prompt_for(lesson, mcqs, args.grade, args.subject, path)
         return entry
-    out, route, err = ask(lesson, mcqs, hindi, args.grade, args.subject)
+    out, route, err = ask(lesson, mcqs, hindi, args.grade, args.subject, path=path)
     if out is None:
         entry['status'] = 'refused'; entry['refused'].append(err); return entry
-    ok, refused = 0, []
+    page = page_body(lesson, path)
+    ok, refused, suspects = 0, [], []
     for a in mcqs:
         got = out.get(a['id'])
-        bad = check(a, got, hindi) if got is not None else ['no entry in the reply']
+        if not isinstance(got, dict):
+            refused.append({'id': a['id'], 'why': ['no entry in the reply']}); continue
+        bad = check(a, got, hindi)
         if bad:
             refused.append({'id': a['id'], 'why': bad[:4]}); continue
         new_options = [o.strip() for o in got['options']]
@@ -187,13 +285,29 @@ def run_file(path, args, hindi):
         a['answer'] = got['answer']
         a['why'] = {(o if o in got['why'] else o.strip()): got['why'].get(o) or got['why'].get(o.strip())
                     for i, o in enumerate(new_options) if i != a['answer']}
-        entry['lines'] += len(a['why'])
         ok += 1
+        if (any(UNSUPPORTED.search((v or '')) for v in a['why'].values())
+                or answer_absent(a, page)):
+            suspects.append(a)
+    for a in suspects:
+        settled, quote = verify_support(lesson, a, page)
+        if settled is False:
+            # No honest line exists: the child cannot answer this from the page. Hold it back for
+            # the question critic (work/qa/unanswerable-<book>.json) rather than invent a reason.
+            entry['unanswerable'].append({'id': a['id'], 'prompt': a['prompt'],
+                                          'answer': a['options'][a['answer']],
+                                          'options': a['options'],
+                                          'lines': a.get('why')})
+            a.pop('why', None)
+            ok -= 1
+        elif settled is None:
+            entry.setdefault('unverified', []).append({'id': a['id'], 'quote': quote})
+    entry['lines'] = sum(len(a.get('why') or {}) for a in lesson['activities'] if a.get('type') == 'mcq')
     if ok:
         json.dump(lesson, open(path, 'w'), ensure_ascii=False, indent=1)
         entry['status'] = 'written' if not refused else 'written-partial'
     else:
-        entry['status'] = 'refused'
+        entry['status'] = 'held-back' if entry['unanswerable'] else 'refused'
     entry['written'] = ok
     entry['refused'] += refused
     entry['route'] = route
@@ -219,19 +333,39 @@ def main():
     if not files:
         print(f'no lesson sources for {args.book} under {pattern}'); return 2
     hindi = args.book.startswith('hindi')
-    todo = [f for f in files if needs(json.load(open(f)), args.force)]
+    if not args.grade or args.subject == 'Social Science':
+        # the prompt names the class and subject; guessing them wrong makes the lines read for the
+        # wrong child ("Class  Social Science"). subjects.json already knows both.
+        try:
+            meta = json.load(open(f'{ROOT}/tools/subjects.json'))
+            meta = meta.get('subjects', meta).get(args.book, {})
+            args.grade = args.grade or str(meta.get('grade') or '')
+            if args.subject == 'Social Science':
+                args.subject = meta.get('name') or args.subject
+        except Exception:
+            pass
+    side = f'{ROOT}/work/qa/unanswerable-{args.book}.json'
+    known = set()
+    if os.path.exists(side):
+        try:
+            known = {(q.get('id'), q.get('prompt')) for q in json.load(open(side)).get('questions', [])}
+        except Exception:
+            known = set()
+    todo = [f for f in files if needs(json.load(open(f)), args.force, known)]
+    total = len(todo)
     if args.limit:
         todo = todo[:args.limit]
-    print(f'{args.book}: {len(files)} lessons, {len(todo)} need a per-option line'
-          f'{" (dry run)" if args.dry else f", {args.workers} workers"}', flush=True)
+    print(f'{args.book}: {len(files)} lessons, {total} need a per-option line'
+          f'{" (dry run)" if args.dry else f", {args.workers} workers"}'
+          f'{f", first {len(todo)} this run" if len(todo) != total else ""}', flush=True)
 
     entries = []
     if args.dry:
         for f in todo:
-            entries.append(run_file(f, args, hindi))
+            entries.append(run_file(f, args, hindi, known))
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(run_file, f, args, hindi): f for f in todo}
+            futures = {pool.submit(run_file, f, args, hindi, known): f for f in todo}
             for done, fut in enumerate(concurrent.futures.as_completed(futures), 1):
                 e = fut.result()
                 entries.append(e)
@@ -244,15 +378,42 @@ def main():
     lines = sum(e['lines'] for e in written)
     swaps = sum(len(e['swaps']) for e in entries)
     refused = sum(len(e.get('refused') or []) for e in entries)
+    unans = sum(len(e.get('unanswerable') or []) for e in entries)
     if args.dry:
         first = next((e for e in entries if e.get('prompt')), None)
         if first: print('\n--- prompt for', first['lesson'], '---\n' + first['prompt'])
         return 0
     report = f'{ROOT}/work/qa/distractor-why-{args.book}.json'
     json.dump({'book': args.book, 'lessons': len(entries), 'lines': lines, 'swaps': swaps,
-               'refused': refused, 'entries': entries}, open(report, 'w'), ensure_ascii=False, indent=1)
-    print(f'\n{len(written)} lessons written, {lines} lines, {swaps} distractors replaced, {refused} refusals')
+               'refused': refused, 'unanswerable': unans, 'entries': entries}, open(report, 'w'),
+              ensure_ascii=False, indent=1)
+    print(f'\n{len(written)} lessons written, {lines} lines, {swaps} distractors replaced, {refused} refusals,'
+          f' {unans} questions the page cannot answer')
     print('report:', report)
+    held = [{'book': args.book, **{k: u.get(k) for k in ('id', 'prompt', 'answer', 'options')}}
+            for e in entries for u in (e.get('unanswerable') or [])]
+    # merge with what earlier passes found, and drop entries for questions that no longer exist here
+    # (the critic rewrote or removed them), so the list stays a live list and not a graveyard.
+    alive = set()
+    for f in files:
+        for a in json.load(open(f)).get('activities', []):
+            if a.get('type') == 'mcq':
+                alive.add((a.get('id'), a.get('prompt')))
+    old = []
+    if os.path.exists(side):
+        try:
+            old = [q for q in json.load(open(side)).get('questions', [])
+                   if (q.get('id'), q.get('prompt')) in alive]
+        except Exception:
+            old = []
+    merged = {(q['id'], q['prompt']): q for q in old + held}
+    if merged:
+        json.dump({'book': args.book,
+                   'at': __import__('time').strftime('%Y-%m-%dT%H:%M:%SZ', __import__('time').gmtime()),
+                   'note': 'questions whose correct answer the lesson page does not state; feedback cannot be '
+                           'honest here and the question needs rewriting from the source (question critic)',
+                   'questions': list(merged.values())}, open(side, 'w'), ensure_ascii=False, indent=1)
+        print(f'unanswerable: {side} ({len(merged)} questions)')
     return 0 if not refused else 1
 
 

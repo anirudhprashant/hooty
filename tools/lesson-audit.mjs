@@ -47,9 +47,18 @@ for (const book of books) {
     // 1,637 "thin" lessons when only 204 were thin on the questions that can carry a line at all, so the
     // measure is taken over option questions, with the same three-question floor as the rest of the audit.
     const optionQs = qs.filter((a) => Array.isArray(a.options) && a.options.length >= 2);
-    if (optionQs.length >= 3) {
-      const withWhy = optionQs.filter((a) => a.why && Object.keys(a.why).length).length;
-      if (withWhy / optionQs.length < 0.4) { flags.push('feedback-thin'); detail.push(`${withWhy}/${optionQs.length} wrong answers explain themselves`); }
+    // `learning-design` defines the check per wrong option — "under 40% of wrong options carry a why" —
+    // and that is also what the child experiences: a card can explain one of three wrong choices and the
+    // question-level count still called it covered. The floor is six wrong options, the same three
+    // questions the rest of the audit asks for. Exact text match, because that is the app's own lookup:
+    // a line keyed to a slightly different string is a line the child never sees.
+    const wrongs = [];
+    for (const a of optionQs) {
+      a.options.forEach((text, i) => { if (i !== a.answer) wrongs.push({ a, text }); });
+    }
+    if (wrongs.length >= 6) {
+      const withWhy = wrongs.filter(({ a, text }) => String((a.why || {})[text] || '').trim()).length;
+      if (withWhy / wrongs.length < 0.4) { flags.push('feedback-thin'); detail.push(`${withWhy}/${wrongs.length} wrong options explain themselves`); }
     }
     if (qs.length >= 3) {
       const counts = {};
