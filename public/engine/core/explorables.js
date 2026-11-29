@@ -2395,19 +2395,89 @@ export const WIDGETS = {
   },
   numberjump: {
     subject: 'maths', about: 'A frog hops along a number line from 0 to 100: pick where it starts, how big each jump is, how many jumps, and forward (adding) or back (taking away). It lands on each number in turn, e.g. from 7 jumping 10 at a time: 7, 17, 27, 37. For number lines, counting on and back, jumps, addition and subtraction, skip counting, tens.',
-    sliders: [['start', 'Start at', 0, 99, 1, 7], ['jump', 'Jump size', 1, 20, 1, 10], ['hops', 'Number of jumps', 0, 9, 1, 3], ['back', 'Direction', 0, 1, 1, 0]],
-    sliderText: (v, key) => (key === 'back' ? (v.back ? 'backwards' : 'forwards') : ''),
+    sliders: [['start', 'From', 0, 99, 1, 7], ['jump', 'Jump size', 1, 20, 1, 10], ['hops', 'Jumps', 0, 9, 1, 3], ['back', 'Direction', 0, 1, 1, 0]],
+    // Four stacked sliders pushed Next off a phone screen and read as a settings panel, so the four numbers are
+    // set from the stepper tray instead: the number in the middle, a big minus and plus either side.
+    steppers: true,
+    sliderValue: (v, key) => (key === 'back' ? (v.back ? 'backwards' : 'forwards') : ''),
     draw(v) {
-      const x = (n) => 30 + n * 5.4, y = 190, dir = v.back ? -1 : 1, stops = [v.start];
+      const LY = 204, dir = v.back ? -1 : 1, stops = [v.start];
       for (let k = 1; k <= v.hops; k++) { const n = stops[k - 1] + dir * v.jump; if (n < 0 || n > 100) break; stops.push(n); }
-      const stuck = stops.length - 1 < v.hops, kids = [L(x(0), y, x(100), y, INK, 3)];
-      for (let n = 0; n <= 100; n++) kids.push(L(x(n), y - (n % 10 ? 4 : 9), x(n), y + (n % 10 ? 4 : 9), INK, n % 10 ? 1 : 2.2), ...(n % 10 ? [] : [T(x(n), y + 29, String(n), { z: 15, w: 600 })]));
-      for (let k = 1; k < stops.length; k++) kids.push(s('path', { d: `M ${x(stops[k - 1])} ${y} Q ${(x(stops[k - 1]) + x(stops[k])) / 2} ${y - 52} ${x(stops[k])} ${y}`, fill: 'none', stroke: C.o, 'stroke-width': 3 }));
-      const everyLabel = v.jump >= 5;
-      stops.forEach((n, k) => { const end = k === stops.length - 1; kids.push(CIRC(x(n), y, end ? 9 : 6, end ? C.p : '#ffcc33', { w: 2.5 })); if (everyLabel || k === 0 || end) kids.push(T(x(n), y - 42, String(n), { z: 16, w: 700, f: end ? '#6b45c8' : INK })); });
-      kids.push(T(300, 34, stops.length > 1 ? `${v.start} ${v.back ? '−' : '+'} ${stops.length - 1} × ${v.jump} = ${stops[stops.length - 1]}` : `start at ${v.start}`, { z: 22, w: 700 }));
-      if (stuck) kids.push(T(300, 272, 'the next jump would leave the number line', { z: 15, w: 600, f: '#c0392b' }));
-      const last = stops[stops.length - 1], n = stops.length - 1;
+      const stuck = stops.length - 1 < v.hops, end = stops.length - 1, last = stops[end];
+      // The ruler shows the numbers the journey touches. With jumps of ten that is the whole 0-100 line, which is
+      // the point of the card; with a jump of one or two the stops live in a sliver ten units wide, so the ruler
+      // zooms to the stretch the frog is walking rather than drawing its landings on top of each other.
+      const lo = Math.min(...stops), hi = Math.max(...stops), zoom = end > 0 && hi - lo <= 24;
+      const L0 = zoom ? Math.max(0, Math.floor((lo - 1) / 5) * 5) : 0;
+      const L1 = zoom ? Math.min(100, Math.ceil((hi + 1) / 5) * 5) : 100;
+      const X = (n) => 34 + ((n - L0) / (L1 - L0)) * 532;
+      const step = zoom ? ((L1 - L0) <= 12 ? 1 : 5) : 10;
+      // A landing number with a cream halo, so it reads on the sand over the ruler ticks.
+      const tag = (tx, ty, str, col) => s('text', { x: tx, y: ty, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800,
+        fill: col, 'font-family': 'sans-serif', stroke: '#F8EACA', 'stroke-width': 6, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, str);
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'nj-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFEBC4' }), s('stop', { offset: '100%', 'stop-color': '#FFFDF4' })]),
+        s('linearGradient', { id: 'nj-grass', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#BEDCA0' }), s('stop', { offset: '100%', 'stop-color': '#9CC574' })]),
+        s('linearGradient', { id: 'nj-fore', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#8FBC66' }), s('stop', { offset: '100%', 'stop-color': '#79A954' })]),
+        s('radialGradient', { id: 'nj-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '0.55' }), s('stop', { offset: '70%', 'stop-color': '#FFD451', 'stop-opacity': '0.22' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+      ])];
+      // a warm morning over two hills, and a strip of foreground meadow, so the scene has a back, a middle and a front
+      kids.push(R(0, 0, W, 160, 'url(#nj-sky)', { w: 0 }));
+      kids.push(s('circle', { cx: 516, cy: 46, r: 54, fill: 'url(#nj-sun)' }));
+      kids.push(s('circle', { cx: 516, cy: 46, r: 23, fill: '#FFD04A' }));
+      kids.push(s('circle', { cx: 516, cy: 46, r: 23, fill: 'none', stroke: '#F7B733', 'stroke-width': 2.4 }));
+      kids.push(s('path', { d: 'M 0 148 Q 104 104 226 136 T 468 130 Q 548 126 600 140 L 600 300 L 0 300 Z', fill: '#A9CD8B' }));
+      kids.push(s('path', { d: 'M 0 172 Q 148 146 300 168 T 600 166 L 600 300 L 0 300 Z', fill: 'url(#nj-grass)' }));
+      // the sand ribbon carries the number line, so the ruler is a road and not a diagram
+      kids.push(R(18, 186, 564, 66, 'rgba(84,120,52,0.16)', { w: 0, r: 13 }));
+      kids.push(R(18, 178, 564, 64, '#F8EACA', { w: 0, r: 12 }));
+      kids.push(R(18, 178, 564, 9, 'rgba(255,255,255,0.55)', { w: 0, r: 12 }));
+      // foreground: a strip of meadow in front of the path, with tufts, so the path sits inside a place
+      kids.push(s('path', { d: 'M 0 246 Q 160 238 320 244 T 600 242 L 600 300 L 0 300 Z', fill: 'url(#nj-fore)' }));
+      for (const [gx, gh] of [[46, 12], [92, 9], [150, 13], [214, 10], [286, 12], [352, 9], [418, 12], [492, 10], [552, 13]]) {
+        kids.push(s('path', { d: `M ${gx} 300 q -2 ${-gh * 0.6} -5 ${-gh} M ${gx} 300 q 1 ${-gh * 0.7} 4 ${-gh * 1.1} M ${gx} 300 q -7 ${-gh * 0.4} -10 ${-gh * 0.5}`, fill: 'none', stroke: '#6C9A48', 'stroke-width': 2.6, 'stroke-linecap': 'round', opacity: 0.75 }));
+      }
+      for (const [fx, fy, fc] of [[128, 286, '#FFF3C9'], [252, 292, '#FFD7C2'], [390, 284, '#FFF3C9'], [520, 291, '#FFD7C2']]) {
+        kids.push(CIRC(fx, fy, 3.4, fc, { w: 1.4, s: '#E9A23B' }));
+      }
+      kids.push(L(34, LY, 566, LY, INK, 3.2));
+      for (let n = L0; n <= L1; n++) kids.push(L(X(n), LY, X(n), LY - (n % step ? 4.5 : 10), INK, n % step ? 1.4 : 2.4));
+      for (let n = L0; n <= L1; n += step) kids.push(T(X(n), 231, String(n), { z: 19, w: 600, f: '#8A7754' }));
+      // the hops, drawn under the frog so the frog stays the one thing the eye lands on, each one ending in a
+      // small head so the direction of travel is readable without the word under the card
+      for (let k = 1; k < stops.length; k++) {
+        const x1 = X(stops[k - 1]), x2 = X(stops[k]), mx = (x1 + x2) / 2;
+        kids.push(s('path', { d: `M ${x1} ${LY - 3} Q ${mx} ${LY - 70} ${x2} ${LY - 3}`, fill: 'none', stroke: 'rgba(120,70,20,0.18)', 'stroke-width': 6.5, 'stroke-linecap': 'round' }));
+        kids.push(s('path', { d: `M ${x1} ${LY - 3} Q ${mx} ${LY - 70} ${x2} ${LY - 3}`, fill: 'none', stroke: C.o, 'stroke-width': 3.6, 'stroke-linecap': 'round' }));
+        // a chevron at the top of each arc, pointing the way the frog travels
+        kids.push(s('path', { d: `M ${mx - dir * 5} 128 L ${mx + dir * 5} 134 L ${mx - dir * 5} 140`, fill: 'none', stroke: '#C2510E', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      }
+      const everyLabel = stops.length < 2 || Math.abs(X(stops[1]) - X(stops[0])) >= 40;
+      stops.forEach((n, k) => {
+        const isEnd = k === end && end > 0;
+        kids.push(isEnd ? CIRC(X(n), LY, 10, C.p, { w: 3.4, s: '#FFFDF6' }) : CIRC(X(n), LY, 6.5, '#FFFDF6', { w: 2.6, s: '#C2510E' }));
+        if (k > 0 && (everyLabel || isEnd) && !(zoom && step === 1)) kids.push(tag(X(n), LY - 19, String(n), '#A8481A'));
+      });
+      // the frog, sitting on the line where the journey starts and facing the way it jumps. No shadow under it:
+      // it stands on the ruler, so a cast shadow would only paint out the line the child is reading.
+      const cx = X(v.start), d = dir;
+      for (const e of [-1, 1]) {
+        kids.push(s('path', { d: `M ${cx + e * 12} ${LY - 14} q ${e * 11} 6 ${e * 12} 13`, fill: 'none', stroke: '#3F5F2A', 'stroke-width': 7.5, 'stroke-linecap': 'round' }));
+        kids.push(s('path', { d: `M ${cx + d * 15 + e * 4} ${LY - 9} q ${d * 4} 4 ${d * 2} 7`, fill: 'none', stroke: '#3F5F2A', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+      }
+      kids.push(s('ellipse', { cx, cy: LY - 18, rx: 23, ry: 16, fill: '#7CB05C', stroke: '#3B5B27', 'stroke-width': 2.6 }));
+      kids.push(s('path', { d: `M ${cx - 13} ${LY - 24} q 13 -8 26 -1`, fill: 'none', stroke: '#A9D087', 'stroke-width': 4.6, 'stroke-linecap': 'round', opacity: 0.85 }));
+      kids.push(s('ellipse', { cx: cx - d * 3, cy: LY - 11, rx: 14, ry: 7, fill: '#CBE3B0', opacity: 0.7 }));
+      for (const e of [-1, 1]) {
+        kids.push(s('circle', { cx: cx + e * 10.5, cy: LY - 33, r: 7.8, fill: '#FFFDF6', stroke: '#3B5B27', 'stroke-width': 2.3 }));
+        kids.push(s('circle', { cx: cx + e * 10.5 + d * 2.4, cy: LY - 33, r: 3.6, fill: '#16240F' }));
+      }
+      kids.push(s('path', { d: `M ${cx - 6 + d * 3} ${LY - 21} q 6 4 12 0`, fill: 'none', stroke: '#3B5B27', 'stroke-width': 2.3, 'stroke-linecap': 'round' }));
+      // one readout: the sum the child is watching happen, and the words for it
+      kids.push(T(24, 46, end > 1 ? `${v.start} ${v.back ? '−' : '+'} ${end} × ${v.jump} = ${last}` : end === 1 ? `${v.start} ${v.back ? '−' : '+'} ${v.jump} = ${last}` : `the frog is at ${v.start}`, { z: 28, w: 800, a: 'start' }));
+      kids.push(T(24, 74, end > 0 ? `${end} jump${end === 1 ? '' : 's'} of ${v.jump}, ${v.back ? 'backwards' : 'forwards'}` : 'no jumps yet', { z: 17, w: 600, a: 'start', f: '#7A6742' }));
+      if (stuck) kids.push(T(576, 104, 'the next jump leaves the line', { a: 'end', z: 16, w: 700, f: '#C0392B' }));
+      const n = end;
       return { kids, say: n === 0 ? (v.hops === 0 ? `The frog starts at ${v.start}.` : `The frog starts at ${v.start}, but a jump of ${v.jump} ${v.back ? 'back' : 'forward'} would go off the number line.`) : `Starting at ${v.start}, ${n} jump${n === 1 ? '' : 's'} of ${v.jump} ${v.back ? 'back' : 'forward'} land${n === 1 ? 's' : ''} on ${last}: ${stops.join(', ')}.${stuck ? ' The next jump would go off the line.' : ''}` };
     },
   },
