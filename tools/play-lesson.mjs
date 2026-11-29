@@ -52,6 +52,7 @@ if (process.env.SEED || process.env.LOCALE) {
 }
 
 const problems = [];
+const folds = [];   // explore cards whose Next sits under the fold, measured per card
 page.on('response', (r) => {
   if (r.status() < 400) return;
   // The first-party page-view script is deployed beside the build, not in it: a local run cannot serve it.
@@ -140,6 +141,28 @@ for (; steps < 60; steps++) {
     seen.push(state.kind);
     lastActivity = state.kind;
     console.log(`  step ${steps}: ${state.kind} [${state.id}] - ${state.prompt}`);
+  }
+
+  // A card with three or four controls is tall enough to push Next under a phone screen. Measure it as the card
+  // opens (stage at its top) instead of trusting a screenshot: `below` is the button's bottom minus the viewport,
+  // so anything over 0 is a child scrolling to find the way forward.
+  if (state.kind === 'explore') {
+    const fold = await page.evaluate(() => {
+      const stage = document.querySelector('.lesson__stage');
+      if (stage) stage.scrollTop = 0;
+      const next = document.querySelector('.activity__actions .btn');
+      const r = next?.getBoundingClientRect();
+      if (!r) return null;
+      return {
+        below: Math.round(r.bottom - window.innerHeight),
+        controls: document.querySelectorAll('.explore__control, .explore__chip').length,
+        tray: !!document.querySelector('.explore__tray'),
+      };
+    });
+    if (fold) {
+      console.log(`  explore fold: controls=${fold.controls} tray=${fold.tray ? 'yes' : 'no'} next ${fold.below > 0 ? `+${fold.below}` : fold.below}px vs the fold`);
+      if (fold.below > 4) folds.push(`explore step ${steps} [${state.id}]: Next sits ${fold.below}px below the fold (${fold.controls} controls)`);
+    }
   }
 
   // The same activity rendering three times in a row means the walker is
@@ -381,6 +404,7 @@ await page.screenshot({ path: join(OUT, 'lesson-complete.png'), fullPage: true }
 
 if (!celebrated) problems.push(`lesson did not reach the celebration (${steps} steps)`);
 
+for (const f of folds) problems.push(`card too tall: ${f}`);
 await browser.close();
 if (problems.length) {
   console.log('\nPROBLEMS:');

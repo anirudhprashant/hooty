@@ -1082,8 +1082,23 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .explore__flip .explore__chip-val { flex: 0 1 auto; font-size: 18px; color: inherit; }
 .explore__flip-icon { font-size: 17px; opacity: .75; }
 .explore__flip.is-back { border-color: #BBA9E8; background: #F2EDFF; color: #4B2C9E; }
+/* A chip whose value is a word ("forwards", "the green bin") cannot carry the 25px numeral: it wraps and grows
+   the tray. Same button, smaller type, two lines of room. */
+.explore__chip-val.is-word { font-size: 15px; line-height: 1.2; letter-spacing: .01em; }
+/* A card that has swapped its slider rows for a tray gets a tighter rhythm by the same few pixels, so the
+   common three- and four-number cards land on one screen instead of relying on that pinned bar. */
+.activity--explore.is-steppers .worked__kicker { margin-bottom: 2px; }
+.activity--explore.is-steppers .concept-card__title { margin-bottom: var(--s2); }
+.activity--explore.is-steppers .explore__say { margin: 4px 0; font-size: 15.5px; line-height: 1.3; }
+.activity--explore.is-steppers .explore__tray { gap: 7px; margin: 8px 0 2px; }
+.activity--explore.is-steppers .explore__chip { padding: 5px 6px 4px; }
+.activity--explore.is-steppers .explore__chip-label { font-size: 10.5px; }
+.activity--explore.is-steppers .explore__chip-val { font-size: 22px; }
+.activity--explore.is-steppers > .activity__actions { margin-top: var(--s3); }
 .explore__label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; font-size: 17px; line-height: 1.25; color: var(--text); margin-bottom: 6px; }
 .explore__val { font-family: var(--font-display, inherit); font-size: 15px; font-weight: 800; color: #fff; background: var(--primary); border-radius: 999px; padding: 2px 11px; min-width: 36px; text-align: center; }
+/* A badge whose value is a word has to wrap rather than run off the label row, and reads as a chip, not a score. */
+.explore__val--word { flex: 0 1 auto; max-width: 62%; background: #FFFDF7; border: 2px solid #F0E4CC; color: #2F2440; font-size: 13.5px; line-height: 1.25; padding: 3px 10px; border-radius: 12px; white-space: normal; }
 /* A slider a child can actually see and hit: a fat track that fills, and a thumb with a shadow. */
 /* A control the card itself draws (sentences to turn between, tiles to tap) needs a step a thumb can find:
    two big arrows and a row of dots, the way a child turns a page in a picture book. */

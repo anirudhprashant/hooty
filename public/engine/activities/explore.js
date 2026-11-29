@@ -38,7 +38,21 @@ export default {
     const sync = Object.create(null);   // key -> how to move the matching control when the drawing itself is tapped
     // A widget whose slider is a dial (magnification, temperature) can print the number a child reads instead of the
     // raw position, so the read-out under the knob and the drawing never disagree.
-    const outText = (key, val) => { const t = widget.sliderValue?.(v, key, params); return t == null || t === '' ? String(val) : String(t); };
+    const outText = (key, val) => {
+      const t = widget.sliderValue?.(v, key, params);
+      if (t != null && t !== '') return String(t);
+      // A slider that picks a thing (`sliderText`) has no meaningful number: print the word, so a tray chip reads
+      // "the green bin" rather than "2". This is the same rule the row control follows -- never an enum index.
+      const word = widget.sliderText?.(v, key, params, touched.has(key));
+      return word ? String(word) : String(val);
+    };
+    // A value that is a word rather than a number needs a smaller type on a chip, or it runs out of the card.
+    const paintOut = (node, key, val) => {
+      if (!node) return;
+      const txt = outText(key, val);
+      node.textContent = txt;
+      node.classList.toggle('is-word', !/\d/.test(txt));
+    };
 
     const draw = (t = 0) => {
       const out = widget.draw(v, params, still ? 0 : t, sl, touched);
@@ -77,7 +91,7 @@ export default {
         touched.delete(k);
         v[k] = Number(sync[k].input.min);
         sync[k].input.value = String(v[k]);
-        sync[k].fill(); sync[k].paintName();
+        sync[k].fill(); sync[k].paintName(); sync[k].paintOut?.();
       }
     };
     const check = () => {
@@ -97,6 +111,7 @@ export default {
     // to run. The range input still lives in the chip (hidden) so a task can be solved by setting a value on it,
     // the same way a drawn control works, and the tray is what the child actually touches.
     const steppers = !!widget.steppers;
+    if (steppers) root.classList.add('is-steppers');
     // A card whose parts are buttons is not one picture: role="img" would hide everything inside it from a screen
     // reader, so the stage becomes a group of labelled controls instead.
     if (drawn.size) { svg.setAttribute('role', 'group'); }
@@ -113,7 +128,7 @@ export default {
       v[key] = now;
       if (key === driver) { resetSiblings(); paintTasks(); }
       if (st.input) st.input.value = String(now);
-      if (st.out) st.out.textContent = outText(key, now);
+      if (st.out) paintOut(st.out, key, now);
       st.fill(); st.paintName();
       for (const paint of pagers) paint();
       draw(performance.now() / 1000); check();
@@ -141,7 +156,13 @@ export default {
       // A small set of positions is a choice, not a measurement: the number means nothing to a child and the
       // old "label 0" row read like a form field. Only show the value when the range is wide enough to matter.
       const showVal = (Number(max) - Number(min)) > 6;
-      const out = !own && showVal ? el('output', { class: 'explore__val', text: outText(key, v[key]) }) : null;
+      // A number badge when the range is wide. When the slider picks a thing instead, the badge carries the word
+      // ("frog", "the green bin") and sits beside the label: the same information on the label row instead of a
+      // line of its own under the track, which is what a card full of choices used to pay for in height.
+      const worded = !own && !showVal && !!widget.sliderText;
+      const out = !own && (showVal || worded)
+        ? el('output', { class: `explore__val${worded ? ' explore__val--word' : ''}`, text: worded ? (widget.sliderText(v, key, params, touched.has(key)) || '') : outText(key, v[key]) })
+        : null;
       const input = el('input', { class: 'range explore__range', type: 'range', min: String(min), max: String(max), step: String(step), value: String(v[key]), 'aria-label': label, ...(own ? { hidden: true, tabindex: '-1' } : {}) });
       const fill = () => {
         const lo = Number(min), hi = Number(max), now = Number(input.value);
@@ -151,7 +172,7 @@ export default {
       fill();
       // A slider whose positions are sentences or choices has to say which one is chosen: a bare
       // "Which sentence?" with an empty track tells a child nothing.
-      const name = !own && widget.sliderText ? el('span', { class: 'explore__pick' }) : null;
+      const name = !own && widget.sliderText && !worded ? el('span', { class: 'explore__pick' }) : null;
       const paintName = () => { if (name) name.textContent = widget.sliderText(v, key, params, touched.has(key)) || ''; };
       paintName();
       sync[key] = { input, out, fill, paintName, min: Number(min), max: Number(max) };
@@ -162,7 +183,7 @@ export default {
       if (steppers) {
         const lo2 = Number(min), hi2 = Number(max), inc2 = Math.max(1, Number(step) || 1), toggle = hi2 - lo2 <= 1;
         input.hidden = true; input.tabIndex = -1;   // the chip is the control; the range is only its state
-        const valEl = el('output', { class: 'explore__chip-val', text: outText(key, v[key]) });
+        const valEl = el('output', { class: 'explore__chip-val' }); paintOut(valEl, key, v[key]);
         const stepBy = (n) => choose(key, v[key] + n * inc2);
         // A big round button, and a hold that keeps stepping, so a jump of 20 or a start of 52 is a press and a
         // pause rather than twenty taps. A tap steps once; a hold repeats and does not also fire the tap.
@@ -183,7 +204,7 @@ export default {
         const flip = el('button', { class: `explore__flip${v[key] === hi2 ? ' is-back' : ''}`, type: 'button', 'aria-label': `${label}: change it` },
           [flipIcon, valEl]);
         flip.addEventListener('click', () => choose(key, v[key] === lo2 ? hi2 : lo2));
-        sync[key] = { input, out: valEl, fill() {}, paintName() { if (!toggle) return; const back = Number(input.value) === hi2; flip.classList.toggle('is-back', back); flipIcon.textContent = back ? '←' : '→'; }, min: lo2, max: hi2 };
+        sync[key] = { input, out: valEl, fill() {}, paintName() { if (!toggle) return; const back = Number(input.value) === hi2; flip.classList.toggle('is-back', back); flipIcon.textContent = back ? '←' : '→'; }, paintOut() { paintOut(valEl, key, v[key]); }, min: lo2, max: hi2 };
         input.addEventListener('input', () => choose(key, Number(input.value)));
         return el('div', { class: 'explore__chip' }, [
           el('span', { class: 'explore__chip-label', text: label }),
