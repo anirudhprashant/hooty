@@ -990,7 +990,9 @@ body.hl-on .key {
    possible double-tap zoom, and the page must not be pulled sideways. */
 .text-input, select.text-input { font-size: max(16px, 1em); }
 button, a, input, select, label, summary, [role="button"], [role="tab"], [role="switch"], .option, .match-item, .order-chip, .label-chip, .node { touch-action: manipulation; }
-.credit-note { color: var(--text-muted); font-size: var(--fs-xs); }
+/* A licence credit, not fine print: a child who reads the picture may read this too, so it sits at the
+   same 16 px floor as every other line the page asks a reader to take in. */
+.credit-note { color: var(--text-muted); font-size: 1rem; line-height: 1.35; }
 
 /* class chips sit above the subject pills: smaller and quieter, so the subject stays the main choice */
 .tabs-block .subject-tabs { margin-bottom: 0; }

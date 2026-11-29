@@ -28,8 +28,15 @@ for (const [name, w] of Object.entries(WIDGETS)) {
     const any = words.some((x) => x && !x.startsWith('<threw'));
     const threw = words.find((x) => x.startsWith('<threw'));
     if (threw) blank.push(`${name}.${key}: ${threw}`);
+    // Two kinds of short slider are not blank on screen even with no sliderText: a card the child taps
+    // (drawnControls) has no control at all, and a stepper chip prints the number it is set to (paintOut
+    // falls back to String(value)), so only a plain row can go silent. Judge those; leave the rest out.
+    // A card whose choices arrive from the lesson (sortlab's items, a story's sentences) has nothing to
+    // judge when the tool runs it with no params: skip it rather than call a card blank that cannot exist.
+    const needsParams = !!w.dynamicSliders && Object.values(w.params || {}).some((v) => Array.isArray(v) && !v.length);
+    const drawn = (w.drawnControls || []).includes(key);
     if (any) rows.push({ name, key, label, words });
-    else if (max - min <= 6) blank.push(`${name}.${key}: no word for any of ${words.length} positions ("${label}")`);
+    else if (!drawn && !w.steppers && !needsParams && max - min <= 6) blank.push(`${name}.${key}: no word for any of ${words.length} positions ("${label}")`);
   }
 }
 if (check) {

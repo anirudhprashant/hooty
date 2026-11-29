@@ -47,6 +47,8 @@ export const WIDGETS = {
   rhyme: {
     subject: 'english', about: 'Word families that rhyme: the same ending gives the same sound. Cat, bat, hat and mat all end in -at; cake, lake, make and take in -ake. For rhyming words, word families, and hearing the ending of a word.',
     sliders: [['family', 'Choose a word family', 0, 3, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ family: ['words ending -at', 'words ending -ake', 'words ending -ing', 'words ending -ock'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const fam = Math.max(0, Math.min(3, v.family | 0));
       const families = [
@@ -81,6 +83,8 @@ export const WIDGETS = {
   organs: {
     subject: 'social', about: 'The three organs of government and what each one does with a law: the legislature makes it, the executive carries it out, and the judiciary decides whether it has been followed and whether it is fair. For the three organs of government, the legislature, executive and judiciary, separation of powers, and how each organ checks the others.',
     sliders: [['stage', 'Follow one law through the government', 0, 2, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ stage: ['making the law', 'carrying it out', 'judging the case'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const stage = Math.max(0, Math.min(2, v.stage | 0));
       const cases = [
@@ -104,7 +108,7 @@ export const WIDGETS = {
         const x = xs[i], y = y0;
         kids.push(R(x, y, bw, bh, on ? '#fff4cf' : '#f4f2ea', { w: on ? 4 : 2, s: on ? '#e09f00' : '#d5cdbd', r: 14 }));
         kids.push(T(x + bw / 2, y + 20, names[i], { z: 17, f: on ? '#5c4300' : '#5d6b63', w: 700 }));
-        kids.push(T(x + bw / 2, y + 102, roles[i], { z: 14.5, f: '#8a7a5c', w: 600 }));
+        kids.push(T(x + bw / 2, y + 102, roles[i], { z: 18, f: '#7a6a4c', w: 600 }));
         const ink = on ? '#b98600' : '#8fa08f';
         const mid = x + bw / 2, cy = y + 58;
         if (i === 0) {
@@ -141,6 +145,8 @@ export const WIDGETS = {
   nagar: {
     subject: 'social', about: 'Who runs a town or a city: the bigger the place, the bigger the body. A town has a Nagar Panchayat, a city of one to ten lakh people has a Municipal Council (Nagar Palika), and a city above ten lakh has a Municipal Corporation (Mahanagar Nigam). For urban local bodies, wards, municipal corporations and councils, and the services a city body looks after.',
     sliders: [['size', 'How big is the place?', 0, 2, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ size: ['under 20,000 people', '1 to 10 lakh people', 'over 10 lakh people'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const size = Math.max(0, Math.min(2, v.size | 0));
       const bands = ['under 20,000 people', '1 to 10 lakh people', 'over 10 lakh people'];
@@ -183,6 +189,8 @@ export const WIDGETS = {
   panchayat: {
     subject: 'social', about: 'Who decides what, from the village up: the Gram Sabha and Gram Panchayat for a village, the Panchayat Samiti for a group of villages, the Zila Parishad for the district, and the State legislature for a rule that covers everyone. Shows how village plans and funds move up the chain. For Panchayati Raj, local self-government, the three levels of rural local government, and democracy at the grass roots.',
     sliders: [['level', 'Climb the chain, from the village up', 0, 3, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ level: ['Gram Panchayat', 'Panchayat Samiti', 'Zila Parishad', 'State legislature'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const level = Math.max(0, Math.min(3, v.level | 0));
       const cases = [
@@ -288,6 +296,8 @@ export const WIDGETS = {
   levels: {
     subject: 'science', about: 'The levels of organisation in a plant, one step at a time: a cell, a group of similar cells that is a tissue, an organ such as a leaf, an organ system such as the shoot, and the whole plant as an organism. For tissues, organs, organ systems, cells working together, and plant tissues such as the epidermis, xylem and phloem.',
     sliders: [['stage', 'Climb from one cell to the whole plant', 0, 4, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ stage: ['cell', 'tissue', 'organ', 'organ system', 'organism'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const stage = Math.max(0, Math.min(4, v.stage | 0));
       const names = ['cell', 'tissue', 'organ', 'organ system', 'organism'];
@@ -483,6 +493,8 @@ export const WIDGETS = {
   reproduce: {
     subject: 'science', about: 'How one parent makes more of itself: an amoeba splits in two (binary fission), yeast grows a bud that breaks off (budding), spirogyra breaks into pieces that each grow (fragmentation), rhizopus lets spores drift away, and a potato sprouts new plants from its eyes (vegetative propagation). For how organisms reproduce, asexual reproduction, fission, budding, fragmentation, spores, vegetative propagation.',
     sliders: [['mode', 'Choose the living thing', 0, 4, 1, 0], ['grown', 'Let it grow', 0, 10, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ mode: ['Amoeba', 'Yeast', 'Spirogyra', 'Rhizopus', 'Potato'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const names = ['Amoeba', 'Yeast', 'Spirogyra', 'Rhizopus', 'Potato'];
       const how = ['binary fission', 'budding', 'fragmentation', 'spore formation', 'vegetative propagation'];
@@ -1060,6 +1072,8 @@ export const WIDGETS = {
   symmetry: {
     subject: 'maths', about: 'A regular polygon with its lines of symmetry drawn; a regular shape has as many lines as sides. For lines of symmetry.',
     sliders: [['n', 'Number of sides', 3, 8, 1, 4]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'n' ? `${v.n} sides` : String(v[key])),
     draw(v) {
       const cx = 300, cy = 150, r = 115, pt = (i) => [cx + r * Math.sin((2 * Math.PI * i) / v.n), cy - r * Math.cos((2 * Math.PI * i) / v.n)], pts = [...Array(v.n).keys()].map(pt), kids = [];
       kids.push(s('polygon', { points: pts.map((q) => q.join(',')).join(' '), fill: C.sky, stroke: INK, 'stroke-width': 4 }));
@@ -1203,6 +1217,8 @@ export const WIDGETS = {
   watercycle: {
     subject: 'science', about: 'The water cycle in steps: evaporation, cooling into clouds, rain and water returning to the sea. For the water cycle.',
     sliders: [['step', 'Step of the cycle', 1, 4, 1, 1]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ step: ['evaporation', 'condensation', 'precipitation', 'collection'] })[key]?.[v[key] - 1] ?? String(v[key]),
     draw(v) {
       const kids = [R(0, 0, W, H, '#dff3ff', { w: 0 }), R(0, 220, W, 80, C.b, { w: 0 }), s('polygon', { points: '380,220 600,70 600,220', fill: '#7a9e7e', stroke: INK }), CIRC(70, 60, 34, C.y)];
       const arrows = (x0, y0, y1, c) => [0, 1, 2].map((i) => L(x0 + i * 50, y0, x0 + i * 50, y1, c, 4, { 'stroke-dasharray': '6 6' }));
@@ -1521,6 +1537,8 @@ export const WIDGETS = {
   masskeep: {
     subject: 'science', about: 'A flask of vinegar and baking soda on a digital balance, before the reaction, with the flask open so gas escapes, and with a balloon trapping the gas. The reading falls when the gas escapes and stays the same when it is trapped, so mass is conserved. For conservation of mass, open and closed systems, gas produced in a reaction.',
     sliders: [['pick', 'Set up the flask', 0, 2, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ pick: ['before the reaction', 'after, flask open', 'after, gas trapped'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const mass = [250.0, 248.6, 250.0][v.pick] || 250.0;
       const label = ['Before the reaction', 'After, flask open', 'After, gas trapped'][v.pick] || 'Before the reaction';
@@ -1556,6 +1574,8 @@ export const WIDGETS = {
   linegraph: {
     subject: 'maths', about: 'A straight line y = m x + c on a coordinate grid, with a rise-over-run step. m is the slope (steepness) and c is where the line crosses the y-axis. For graphs of linear equations, slope, coordinate geometry, y = mx + c.',
     sliders: [['m', 'Slope (m)', -4, 4, 0.5, 1], ['c', 'Crosses the y-axis at (c)', -3, 3, 1, 1]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'c' ? `crosses the y-axis at ${v.c}` : `slope ${v.m}`),
     draw(v) {
       const u = 34, P = plane(-8, 8, -4, 4, u, 300, 150), { X, Y } = P, m = v.m, c = v.c;
       const sp = m === 0 ? '' : m === 1 ? 'x' : m === -1 ? '-x' : `${num(m)}x`;
@@ -1636,6 +1656,8 @@ export const WIDGETS = {
   similar: {
     subject: 'maths', about: 'A small triangle with sides 3, 4 and 5 and a bigger copy made by a scale factor. Lengths grow by the scale factor, angles stay the same, and the area grows by the scale factor squared. For similar figures, scaling, enlargement, ratio and proportion, similar triangles.',
     sliders: [['k', 'Scale factor', 0.5, 3, 0.5, 2]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'k' ? `${v.k} times as big` : String(v[key])),
     draw(v) {
       const u = 16, k = v.k, x0 = 40, y0 = 268, tri = (x, sc, f) => s('polygon', { points: `${x},${y0} ${x + 4 * u * sc},${y0} ${x},${y0 - 3 * u * sc}`, fill: f, stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' });
       const x1 = 200, kids = [tri(x0, 1, C.sky), tri(x1, k, '#ffe3a3'), R(x0, y0 - 12, 12, 12, 'none', { w: 2 }), R(x1, y0 - 12, 12, 12, 'none', { w: 2 }),
@@ -1673,6 +1695,8 @@ export const WIDGETS = {
   squarecube: {
     subject: 'maths', about: 'A square grid of n by n and a cube built from n by n by n small cubes, with the counts. For perfect squares, perfect cubes, squares and square roots, cubes and cube roots, powers, exponents.',
     sliders: [['n', 'Side length n', 1, 7, 1, 3]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'n' ? `side ${v.n}` : String(v[key])),
     draw(v) {
       const n = v.n, E = 100, dx = E * 0.866, dy = E * 0.5, cx = 430, cy = 255, kids = [], gx = 70, gy = 100, cell = E / n;
       kids.push(R(gx, gy, E, E, C.sky, { w: 3 }));
@@ -1818,6 +1842,8 @@ export const WIDGETS = {
   ruler: {
     subject: 'science', about: 'A pencil laid along a 15 cm ruler marked in centimetres and millimetres. Slide where it starts and how long it is, and read its length by subtracting the start from the end. For measuring length, standard units, centimetres and millimetres, measuring correctly from the zero mark.',
     sliders: [['start', 'Where the pencil starts (cm mark)', 0, 4, 1, 2], ['len', 'Length of the pencil (mm)', 10, 110, 5, 55]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'start' ? `start at the ${v.start} cm mark` : String(v[key])),
     draw(v) {
       const u = 36, x0 = 30, y = 170, X = (mm) => x0 + (mm / 10) * u, kids = [R(x0 - 10, y, 15 * u + 20, 64, '#ffe9a8', { r: 6, w: 3 })];
       for (let mm = 0; mm <= 150; mm++) { const big = mm % 10 === 0, mid = mm % 5 === 0; kids.push(L(X(mm), y, X(mm), y + (big ? 24 : mid ? 16 : 9), INK, big ? 2.5 : 1.2)); if (big) kids.push(T(X(mm), y + 44, mm / 10, { z: 15 })); }
@@ -2037,6 +2063,8 @@ export const WIDGETS = {
   airpath: {
     subject: 'science', about: 'Follow a breath of air through the respiratory system step by step: nostrils, nasal passages (hair and mucus trap dust), windpipe, the two branches into the lungs, the tiny air sacs called alveoli where oxygen goes into the blood and carbon dioxide comes out, and breathing out. The rib cage protects the lungs. For breathing, the respiratory system, lungs, alveoli.',
     sliders: [['step', 'Step along the path', 1, 6, 1, 1]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ step: ['the nostrils', 'the nasal passages', 'the windpipe', 'the two branches', 'the lungs', 'the air sacs'] })[key]?.[v[key] - 1] ?? String(v[key]),
     draw(v) {
       const on = (k) => (v.step === k ? C.o : '#e8dff5'), edge = (k) => (v.step === k ? INK : '#9b8db8'), kids = [];
       kids.push(CIRC(170, 50, 34, '#ffe0c7', { w: 3 }), s('path', { d: 'M 160 58 Q 170 74 180 58', fill: on(1), stroke: edge(1), 'stroke-width': 3 }));
@@ -2127,6 +2155,8 @@ export const WIDGETS = {
   plantparts: {
     subject: 'science', about: 'Tap each part of a plant and see it light up: roots under the soil, the stem, a leaf, the flower, the fruit and a seed. Each part has its own job. For parts of a plant, roots, stem, leaves, flowers, fruits and seeds, getting to know plants.',
     sliders: [['part', 'Tap a part of the plant', 0, 5, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ part: ['roots', 'stem', 'leaf', 'flower', 'fruit', 'seed'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const names = ['roots', 'stem', 'leaf', 'flower', 'fruit', 'seed'];
       const jobs = ['Roots hold the plant in the soil and take in water.', 'The stem holds the plant up and carries water to the leaves.', 'Leaves make food for the plant using sunlight.', 'The flower makes the fruit and the seeds.', 'The fruit protects the seeds inside it.', 'A seed can grow into a new plant.'];
@@ -2147,6 +2177,8 @@ export const WIDGETS = {
   eatenparts: {
     subject: 'science', about: 'A plant with roots, stem, leaves, fruit and seeds, and six foods from the book: spinach, carrot, potato, mango, rice and onion. Pick a food, then tap the part of the plant it is, and that part lights up on the plant. For food from plants, the parts of a plant we eat: leaves, roots, stems, fruits and seeds.',
     sliders: [['item', 'Pick a food', 0, 5, 1, 0], ['part', 'Which part of the plant is it?', 0, 4, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ item: ['spinach', 'carrot', 'potato', 'mango', 'rice', 'onion'], part: ['roots', 'stem', 'leaves', 'fruit', 'seeds'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const foods = ['spinach', 'carrot', 'potato', 'mango', 'rice', 'onion'];
       const partNames = ['roots', 'stem', 'leaves', 'fruit', 'seeds'];
@@ -2171,7 +2203,7 @@ export const WIDGETS = {
   twobins: {
     subject: 'science', about: 'Throw six everyday things into the right dustbin: the green bin for peels, leaves and eggshells that rot into compost, the blue bin for glass, plastic and paper that can be recycled. For waste, separating waste, green and blue dustbins, compost and recycling.',
     sliders: [['item', 'Pick a thing to throw away', 0, 5, 1, 0], ['bin', 'Which bin?', 0, 2, 1, 2]],
-    sliderText: (v, key) => (key === 'bin' ? ['the green bin','the blue bin','not chosen yet'][v.bin] : ''),
+    sliderText: (v, key) => ({ item: ['banana peel', 'glass bottle', 'dry leaves', 'plastic bag', 'eggshell', 'newspaper'], bin: ['the green bin', 'the blue bin', 'not chosen yet'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const items = ['banana peel', 'glass bottle', 'dry leaves', 'plastic bag', 'eggshell', 'newspaper'];
       const kinds = ['green', 'blue', 'green', 'blue', 'green', 'blue'];
@@ -2315,6 +2347,8 @@ export const WIDGETS = {
   solids: {
     subject: 'maths', about: 'Turn a 3D shape (cube, cuboid, triangular prism, square pyramid, triangular pyramid) and count its faces, corners and edges. The counts come from the shape itself, and F + V - E is always 2. For 3D shapes, faces, edges, vertices or corners, prisms and pyramids, nets.',
     sliders: [['shape', 'Shape: cube, cuboid, triangular prism, square pyramid, triangular pyramid', 0, 4, 1, 0], ['turn', 'Turn it (degrees)', 0, 345, 15, 30]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ shape: ['a cube', 'a cuboid', 'a triangular prism', 'a square pyramid', 'a triangular pyramid'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const tri = [[0, -1], [0.87, 0.5], [-0.87, 0.5]], box = (a, b, c) => [[-a, -b, -c], [a, -b, -c], [a, b, -c], [-a, b, -c], [-a, -b, c], [a, -b, c], [a, b, c], [-a, b, c]];
       const boxFaces = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
@@ -2341,6 +2375,8 @@ export const WIDGETS = {
   compass: {
     subject: 'maths', about: 'Draw a circle with a compass: open the compass to a radius and every point on the circle is that far from the centre. Turn a fold line: every diameter passes through the centre and is twice the radius. For circles, centre, radius, diameter, using a compass (no pi).',
     sliders: [['r', 'Open the compass (radius in cm)', 1, 6, 1, 3], ['fold', 'Turn the fold line (degrees)', 0, 165, 15, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'r' ? `radius ${v.r} cm` : String(v[key])),
     draw(v) {
       const cx = 220, cy = 150, k = 20, rad = v.r * k, a = (v.fold * Math.PI) / 180, kids = [];
       for (let i = 0; i < 24; i++) { const t = (i / 24) * Math.PI * 2; kids.push(CIRC(cx + rad * Math.cos(t), cy + rad * Math.sin(t), 2.5, '#9b8db8', { w: 0 })); }
@@ -2357,6 +2393,8 @@ export const WIDGETS = {
   gridwalk: {
     subject: 'maths', about: 'Walk on a 4 by 4 grid from the bottom-left square. Move right and up (no diagonal moves) and count the steps to reach the flower, the mango or the orange. Rows and columns are counted from the bottom-left corner. For grids, positions, rows and columns, directions, maps and paths.',
     sliders: [['right', 'Steps to the right', 0, 3, 1, 0], ['up', 'Steps up', 0, 3, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ right: ['no step right', '1 to the right', '2 to the right', '3 to the right'], up: ['no step up', '1 up', '2 up', '3 up'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const x0 = 90, y0 = 270, sz = 60, cell = (c, r) => [x0 + c * sz + sz / 2, y0 - r * sz - sz / 2], kids = [];
       const things = [['flower', 2, 3, '\u{1F33C}'], ['mango', 3, 1, '\u{1F96D}'], ['orange', 1, 2, '\u{1F34A}']];
@@ -2801,6 +2839,8 @@ export const WIDGETS = {
   threadline: {
     subject: 'maths', about: 'A thread held between two hands. Pull it tight and it is a straight line: standing (vertical) when it points up and down, sleeping (horizontal) when it lies flat, slanting in between. Bring the hands closer and the thread droops into a curved line. For types of lines, straight and curved lines, vertical, horizontal, slanting.',
     sliders: [['tilt', 'Tilt the thread (degrees from lying flat)', 0, 90, 15, 90], ['slack', 'Bring the hands closer (0 = pulled tight)', 0, 6, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'slack' ? (v.slack === 0 ? 'pulled tight' : `${v.slack} steps closer`) : `${v.tilt} tilted`),
     draw(v) {
       const a = (v.tilt * Math.PI) / 180, dx = Math.cos(a), dy = -Math.sin(a), cx = 190, cy = 150, dd = 250 - v.slack * 32;
       const p1 = [cx - (dx * dd) / 2, cy - (dy * dd) / 2], p2 = [cx + (dx * dd) / 2, cy + (dy * dd) / 2], bulge = v.slack * 24, ctl = [cx + Math.sin(a) * bulge, cy + Math.cos(a) * bulge];
@@ -3152,6 +3192,8 @@ export const WIDGETS = {
   energy: {
     subject: 'science', about: 'A ball at the top of a ramp, with its mass and the height of the ramp. At the top it stores potential energy, mass x 10 x height, and at the bottom that is all kinetic energy, so the ball speeds up as it falls. For kinetic energy, potential energy, conservation of energy, forms of energy, work and energy, joules.',
     sliders: [['mass', 'Mass of the ball (kilograms)', 1, 5, 1, 2], ['height', 'Height of the ramp (metres)', 1, 10, 1, 4]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'mass' ? `a ${v.mass} kg ball` : `dropped from ${v.height}`),
     draw(v) {
       const pe = v.mass * 10 * v.height, speed = Math.sqrt(2 * 10 * v.height), footY = 250, topY = footY - 20 * v.height;
       const barK = 160 / 500, kids = [R(0, footY, W, 50, '#efeaf8', { w: 0 }), L(0, footY, W, footY, INK, 4), L(70, topY, 410, footY, INK, 5)];
@@ -3411,6 +3453,8 @@ export const WIDGETS = {
   foodchain: {
     subject: 'science', about: 'A food chain built one living thing at a time, from the Sun and grass at the first trophic level up to a snake. It shows who eats whom, the trophic level of each living thing, that energy flows one way, and that less energy is left at each step. For food chains, food webs, trophic levels, producers, herbivores, consumers, energy flow, and the web of life.',
     sliders: [['links', 'Living things in the chain', 2, 4, 1, 3], ['sun', 'Sunlight falling on the grass (units)', 100, 1000, 100, 500]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ links: { 2: 'grass and one animal', 3: 'grass and two animals', 4: 'grass and three animals' } })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const cards = [
         { name: 'grass', role: 'producer', level: 'trophic level 1', fill: C.g },
@@ -3472,6 +3516,8 @@ export const WIDGETS = {
   market: {
     subject: 'social', about: 'A market where buyers and sellers meet: the demand and supply curves cross at the equilibrium price. Move the price to make a shortage or a surplus, and add buyers to shift demand. For the law of demand, the law of supply, market equilibrium, excess demand and excess supply.',
     sliders: [['price', 'Price (₹ per kg)', 40, 160, 5, 85], ['buyers', 'Extra buyers (demand)', 0, 6, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'buyers' ? (v.buyers === 0 ? 'no extra buyers' : `${v.buyers} extra buyers`) : `₹${v.price} a kg`),
     draw(v) {
       const pr = v.price, extra = v.buyers, left = 74, right = 560, top = 34, base = 250;
       const xOf = (q) => left + (q / 30) * (right - left);
@@ -3564,6 +3610,8 @@ export const WIDGETS = {
   sectors: {
     subject: 'social', about: 'A crop turned into cloth and then a shirt, with the value each stage adds, and where the workers of a country are: on farms, in factories or in services. For the three sectors of the economy, primary, secondary and tertiary, value added, and how jobs move as a country develops.',
     sliders: [['stage', 'How far the product has gone', 0, 2, 1, 0], ['advance', 'How developed the country is', 0, 2, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ stage: ['on the farm', 'in the factory', 'in the shop'], advance: ['mostly farming', 'half in factories', 'mostly services'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const st = v.stage, ad = v.advance;
       const cards = [
@@ -3925,6 +3973,8 @@ export const WIDGETS = {
   division: {
     subject: 'maths', about: 'Sweets shared into equal groups. One slider sets how many sweets there are and the other sets how many go in each group; the picture shows the whole groups and the sweets left over, so the child sees quotient and remainder. For division, sharing equally, equal groups, remainders, division facts and division word problems.',
     sliders: [['total', 'Sweets to share', 1, 48, 1, 13], ['size', 'Sweets in each group', 2, 8, 1, 4]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'size' ? `${v.size} in each group` : String(v[key])),
     draw(v) {
       const total = v.total, size = v.size, q = Math.floor(total / size), r = total % size;
       const rows = Math.ceil(total / size), cell = Math.min(44, 460 / size, 200 / rows), dot = cell * 0.3;
@@ -4123,6 +4173,8 @@ export const WIDGETS = {
   opposites: {
     subject: 'english', about: 'Pairs of words that mean the opposite, and the prepositions in, on, under and behind that say where something is. For opposites, prepositions, describing words.',
     sliders: [['w', 'Pick a pair', 0, 5, 1, 1]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ w: ['big and small', 'hot and cold', 'fast and slow', 'light and heavy', 'in and out', 'on and under'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const rows = [
         ['big', 'small', 'A big elephant, a small mouse.', null],
@@ -4152,6 +4204,8 @@ export const WIDGETS = {
   loom: {
     subject: 'science', about: 'A loom that weaves cloth: vertical warp threads and rows of horizontal weft thread crossing over one thread and under the next. For weaving, the warp and weft, handloom cloth, plain and basket weave, and how thread becomes fabric.',
     sliders: [['row', 'Rows of thread woven', 0, 8, 1, 0], ['over', 'Threads crossing: one or two at a time', 1, 2, 1, 1]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => (key === 'over' ? (v.over === 1 ? 'one thread at a time' : 'two threads at a time') : String(v[key])),
     draw(v) {
       const woven = v.row, group = v.over, cols = 8, rows = 8, cw = 40, rh = 24, x0 = 140, y0 = 64;
       const kids = [R(0, 0, W, H, '#fbfdff', { w: 0 })];
@@ -4187,6 +4241,8 @@ export const WIDGETS = {
   river: {
     subject: 'science', about: 'A river from its source in the hills to the sea: a small stream grows as tributaries join, flows past fields and forests, can be blocked by a dam and its reservoir, and splits into a delta at the sea. For the journey of a river, tributaries, dams and deltas.',
     sliders: [['stage', 'How far the river has travelled', 1, 5, 1, 1]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ stage: ['the source', 'tributaries join', 'fields and forests', 'dam and reservoir', 'delta and sea'] })[key]?.[v[key] - 1] ?? String(v[key]),
     draw(v) {
       const kids = [R(0, 0, W, H, '#dff3ff', { w: 0 })];
       kids.push(s('polygon', { points: '10,226 120,74 230,226', fill: '#9dbfa5', stroke: INK, 'stroke-width': 2 }));
@@ -4231,6 +4287,14 @@ export const WIDGETS = {
     subject: 'science', about: 'The life cycle of a frog, a mosquito, a silk moth or a bean plant, one stage at a time: egg, young, pupa or flower, then the adult that lays eggs or makes seeds. For life cycles, eggs and young, tadpoles, larvae and caterpillars, cocoons, seeds and germination, and how some young look nothing like the adult.',
     sliders: [['creature', 'Choose the living thing', 0, 3, 1, 0], ['stage', 'Move through its life', 0, 3, 1, 0]],
     dynamicSliders: (p) => [['creature', 'Choose the living thing', 0, 3, 1, (p && p.creature) || 0], ['stage', 'Move through its life', 0, 3, 1, 0]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => {
+      const creatures = ['Frog', 'Mosquito', 'Silk moth', 'Bean plant'];
+      const stages = [['egg', 'tadpole', 'froglet', 'adult frog'], ['egg', 'larva', 'pupa', 'adult mosquito'], ['egg', 'caterpillar', 'cocoon', 'adult moth'], ['seed', 'sprout', 'young plant', 'plant with seeds']];
+      if (key === 'creature') return creatures[v.creature] || '';
+      if (key === 'stage') return (stages[v.creature] || stages[0])[v.stage] || '';
+      return String(v[key]);
+    },
     draw(v) {
       const names = ['Frog', 'Mosquito', 'Silk moth', 'Bean plant'];
       const c = Math.max(0, Math.min(3, v.creature | 0)), k = Math.max(0, Math.min(3, v.stage | 0));
@@ -4845,6 +4909,8 @@ export const WIDGETS = {
       const n = Math.max(1, Math.min(6, (p.items || []).length)), m = Math.max(2, (p.bins || []).length), L = p.labels || {};
       return [['item', L.pickItem || 'Pick an item', 0, n - 1, 1, 0], ['bin', L.pickBin || 'Which group?', 0, m - 1, 1, 0]];
     },
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key, p) => (key === 'item' ? (((p.items || [])[v.item] || {}).t || '') : key === 'bin' ? ((p.bins || [])[v.bin] || '') : ''),
     draw(v, p) {
       const items = (p.items || []).slice(0, 6), bins = p.bins || [], L = p.labels || {};
       const n = Math.max(1, Math.min(6, items.length)), m = Math.max(2, bins.length);
@@ -5349,6 +5415,8 @@ export const WIDGETS = {
     about: 'How a message crosses a distance: a drum, a runner, a pigeon, the post or a telephone, and the time each takes. For how people communicated long ago and how the post and the telephone changed it.',
     params: {},
     sliders: [['how', 'How is the message sent? (slide to change)', 0, 4, 1, 0], ['km', 'Distance (km)', 10, 1000, 10, 100]],
+    // what this control has chosen, in words: a bare index tells a child nothing
+    sliderText: (v, key) => ({ how: ['drum', 'runner', 'pigeon', 'post', 'telephone'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const how = Math.max(0, Math.min(4, v.how | 0)), km = v.km;
       const ways = [
