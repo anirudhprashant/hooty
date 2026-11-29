@@ -701,6 +701,7 @@ export const WIDGETS = {
     },
   },
   circuit: {
+    steppers: true,
     subject: 'science', about: 'A simple circuit laid out on a table: cells lying in a row, bulbs standing in their sockets, a switch and the wire that joins them end to end. The bulb lights only when the switch closes the loop, and it shines brighter with more cells for fewer bulbs. For electricity, circuits, conductors, switches, cells and bulbs.', animated: true,
     sliders: [['closed', 'Switch', 0, 1, 1, 0], ['cells', 'Cells', 1, 3, 1, 1], ['bulbs', 'Bulbs', 1, 3, 1, 1]],
     // the switch's two positions are words, so the chosen word is printed under its track
@@ -959,6 +960,7 @@ export const WIDGETS = {
     },
   },
   decimal: {
+    steppers: true,
     subject: 'maths', about: 'Place value blocks for ones, tenths and hundredths building a decimal number. For decimals, tenths, hundredths, comparing decimals.',
     sliders: [['o', 'Ones', 0, 3, 1, 1], ['t', 'Tenths', 0, 9, 1, 2], ['h', 'Hundredths', 0, 9, 1, 5]],
     draw(v) {
@@ -972,6 +974,7 @@ export const WIDGETS = {
     },
   },
   bargraph: {
+    steppers: true,
     subject: 'maths', about: 'A bar graph of three days of a count, whose bars and scale can change. For reading and drawing bar graphs, choosing a scale.',
     sliders: [['a', 'Monday', 0, 100, 10, 40], ['b', 'Tuesday', 0, 100, 10, 70], ['c', 'Wednesday', 0, 100, 10, 20], ['scale', 'Scale: 1 mark stands for', 10, 50, 10, 20]],
     draw(v) {
@@ -983,6 +986,7 @@ export const WIDGETS = {
     },
   },
   speed: {
+    steppers: true,
     subject: 'science', about: 'A race between two cars over the same time; speed is distance divided by time. For speed, slow and fast, uniform motion.',
     sliders: [['a', 'Red car speed (m per second)', 5, 40, 5, 10], ['b', 'Blue car speed (m per second)', 5, 40, 5, 20], ['t', 'Time (seconds)', 1, 10, 1, 5]],
     draw(v) {
@@ -992,6 +996,7 @@ export const WIDGETS = {
     },
   },
   motiongraph: {
+    steppers: true,
     subject: 'science', about: 'A car moving in a straight line with its position-time graph drawn as it goes. The slope of the graph is the speed: a flat line means stopped, a straight climbing line means steady speed, and a bend means the car is speeding up or slowing down. For motion, position-time and velocity-time graphs, uniform and non-uniform motion, acceleration and the kinematic equations.',
     sliders: [['u', 'Starting speed (metres per second)', 0, 12, 2, 6], ['acc', 'Acceleration (metres per second squared)', -2, 2, 1, 1], ['t', 'Time shown (seconds)', 1, 10, 1, 5]],
     draw(v) {
@@ -1134,8 +1139,11 @@ export const WIDGETS = {
     },
   },
   spinner: {
+    steppers: true,
     subject: 'science', about: 'A card on a spindle spun by hand, at any speed from still to fast. As it turns, the corners of a square or triangle card sweep round and the card looks round, and the colours painted on it blur into one mixed colour. For spinners, spinning tops, the charkha, why a spinning square card looks circular and mixing colours by spinning.',
-    sliders: [['turn', 'How fast it spins', 0, 10, 1, 0], ['shape', 'Card shape: square, triangle or hexagon', 0, 2, 1, 0], ['colours', 'Number of colours: two, four or six', 0, 2, 1, 0]],
+    sliders: [['turn', 'How fast it spins', 0, 10, 1, 0], ['shape', 'Card shape', 0, 2, 1, 0], ['colours', 'Colours painted on it', 0, 2, 1, 0]],
+    // Both are a choice, not a count: the chip says which card and how many colours, never a position number.
+    sliderText: (v, key) => ({ shape: ['square', 'triangle', 'hexagon'][v.shape], colours: ['two colours', 'four colours', 'six colours'][v.colours] }[key] || ''),
     draw(v) {
       const cx = 185, cy = 155, rr = 108, sides = [4, 3, 6][v.shape], shapeName = ['square', 'triangle', 'hexagon'][v.shape];
       const pal = [['#e63946', '#fff7e8'], ['#e63946', '#ffb703', '#06a77d', '#3a86ff'], ['#e63946', '#ff9505', '#ffd60a', '#06a77d', '#3a86ff', '#8338ec']][v.colours];
@@ -1162,6 +1170,7 @@ export const WIDGETS = {
     },
   },
   lever: {
+    steppers: true,
     subject: 'science', about: 'A lever: a beam on a fulcrum with a load on one arm and an effort pushing down on the other. The beam tips according to load times load arm against effort times effort arm, and the read-out gives the effort needed to balance and the mechanical advantage. For levers, simple machines, effort, load, fulcrum and mechanical advantage.',
     sliders: [['effortArm', 'Effort arm (metres)', 1, 5, 1, 3], ['loadArm', 'Load arm (metres)', 1, 5, 1, 2], ['load', 'Load (newtons)', 20, 100, 20, 60], ['effort', 'Effort you push with (newtons)', 10, 120, 10, 60]],
     draw(v) {
@@ -1214,8 +1223,10 @@ export const WIDGETS = {
     },
   },
   solidvol: {
+    steppers: true,
     subject: 'maths', about: 'A cylinder, a cone or a sphere whose radius and height change, with the volume and surface area worked out from the formula. For surface areas and volumes of solids, right circular cylinders, cones, spheres and hemispheres, and combined solids.',
-    sliders: [['pick', 'Choose the solid', 0, 2, 1, 0], ['rr', 'Radius r (cm)', 1, 8, 1, 3], ['ht', 'Height h (cm)', 2, 16, 2, 6]],
+    sliders: [['pick', 'The solid', 0, 2, 1, 0], ['rr', 'Radius r (cm)', 1, 8, 1, 3], ['ht', 'Height h (cm)', 2, 16, 2, 6]],
+    sliderText: (v, key) => (key === 'pick' ? ['cylinder', 'cone', 'sphere'][v.pick] : ''),
     draw(v) {
       const cx = 300, base = 244, k = 10, rr = v.rr * k, hh = v.ht * k, top = base - hh, kids = [];
       const names = ['cylinder', 'cone', 'sphere'];
@@ -1438,6 +1449,7 @@ export const WIDGETS = {
     },
   },
   parabola: {
+    steppers: true,
     subject: 'maths', about: 'A parabola y = a(x - h)^2 + k. a opens it up or down and makes it wide or narrow, h slides it sideways, k lifts it. Shows the vertex, the axis of symmetry and where it crosses the x-axis. For quadratic equations, quadratic graphs, squares, roots.',
     sliders: [['a', 'Opening (a)', -2, 2, 0.5, 1], ['h', 'Slide right (h)', -4, 4, 1, 0], ['k', 'Lift up (k)', -4, 4, 1, -2]],
     draw(v) {
@@ -1527,6 +1539,7 @@ export const WIDGETS = {
     },
   },
   dotplot: {
+    steppers: true,
     subject: 'maths', about: 'Five numbers as dots on a number line from 0 to 10, with the mean (balance point) and the median (middle value) marked, and the range. Change any number and watch what moves. For data handling, statistics, mean, median, mode, range, average.',
     sliders: [['v1', 'Number 1', 0, 10, 1, 2], ['v2', 'Number 2', 0, 10, 1, 4], ['v3', 'Number 3', 0, 10, 1, 5], ['v4', 'Number 4', 0, 10, 1, 6], ['v5', 'Number 5', 0, 10, 1, 8]],
     draw(v) {
@@ -1559,6 +1572,7 @@ export const WIDGETS = {
     },
   },
   ap: {
+    steppers: true,
     subject: 'maths', about: 'An arithmetic progression drawn as bars: first term a, common difference d, and how many terms. Shows each term, the nth term a + (n - 1)d and the sum of the terms. For arithmetic progressions, sequences and series, nth term, sum of n terms.',
     sliders: [['a', 'First term (a)', -5, 10, 1, 2], ['d', 'Difference (d)', -3, 5, 1, 3], ['n', 'Number of terms (n)', 1, 10, 1, 5]],
     draw(v) {
@@ -1570,6 +1584,7 @@ export const WIDGETS = {
     },
   },
   triarea: {
+    steppers: true,
     subject: 'maths', about: 'A triangle whose top corner slides along a line parallel to the base, so the shape changes but the area stays the same, next to the rectangle of the same base and height that is twice as big. For area of a triangle, base and height, area of parallelograms and triangles.',
     sliders: [['b', 'Base', 2, 10, 1, 6], ['h', 'Height', 2, 6, 1, 4], ['p', 'Slide the top corner', -4, 12, 1, 3]],
     draw(v) {
@@ -1581,6 +1596,7 @@ export const WIDGETS = {
     },
   },
   quadtile: {
+    steppers: true,
     subject: 'maths', about: 'One quadrilateral you reshape with sliders, its four angles added up to 360, and then copies of the same four-sided shape fitted edge to edge all around it with no gaps or overlaps. For quadrilaterals, the angle sum of a quadrilateral, tiling and tessellation, 4-gons, parallelograms and the midpoint theorem.',
     sliders: [['push', 'Push the top corner sideways', -3, 3, 1, 1], ['lift', 'Lift the top corner', 2, 6, 1, 4], ['wide', 'Move the right corner', 5, 9, 1, 7], ['tiles', 'Fit copies around it', 0, 2, 1, 1]],
     draw(v) {
@@ -1727,6 +1743,7 @@ export const WIDGETS = {
     },
   },
   fractionadd: {
+    steppers: true,
     subject: 'maths', about: 'Two fractions as bars, both re-cut into the same size of piece (a common denominator) and then added into a total bar, with which one is bigger. For adding and subtracting fractions, like and unlike denominators, comparing fractions, equivalent fractions, common denominators.',
     sliders: [['a1', 'First: parts taken', 0, 12, 1, 1], ['d1', 'First: equal parts', 2, 12, 1, 2], ['a2', 'Second: parts taken', 0, 12, 1, 1], ['d2', 'Second: equal parts', 2, 12, 1, 3]],
     draw(v) {
@@ -1755,6 +1772,7 @@ export const WIDGETS = {
     },
   },
   placevalue: {
+    steppers: true,
     subject: 'maths', about: 'Build a large number from crores, lakhs, thousands and ones. It is written with Indian commas (12,34,567) and international commas (1,234,567), shown in a place-value chart, and named in both systems (lakh and crore, million). For large numbers, place value, the Indian and international number systems, number names, lakhs and crores.',
     sliders: [['crores', 'Crores', 0, 9, 1, 0], ['lakhs', 'Lakhs', 0, 99, 1, 3], ['thousands', 'Thousands', 0, 99, 1, 45], ['ones', 'Ones (0 to 999)', 0, 999, 1, 678]],
     draw(v) {
@@ -1811,6 +1829,7 @@ export const WIDGETS = {
     },
   },
   photosynthesis: {
+    steppers: true,
     subject: 'science', about: 'A leaf making food from light, carbon dioxide and water. Each input is a slider; the leaf works only as fast as its scarcest input allows (the limiting factor), shown by the oxygen bubbles it gives off and the sugar it makes. No light, no food. For photosynthesis, leaves as food factories, chlorophyll, stomata, oxygen and carbon dioxide.',
     sliders: [['light', 'Sunlight', 0, 10, 1, 3], ['co2', 'Carbon dioxide', 0, 10, 1, 6], ['water', 'Water', 0, 10, 1, 8]],
     draw(v) {
@@ -2112,6 +2131,7 @@ export const WIDGETS = {
     },
   },
   plate: {
+    steppers: true,
     subject: 'science', about: 'Fill a plate with servings from the three food groups: energy food (roti, rice), body-building food (dal, egg, milk) and protective food (vegetables, fruit), plus junk food on the side. The pieces of the plate grow with the servings, so protective food as the biggest part shows what a balanced plate looks like. For food groups, energy-giving, body-building and protective food, a balanced plate, junk food and healthy eating.',
     sliders: [['grain', 'Energy food: roti, rice (servings)', 0, 4, 1, 0], ['protein', 'Body-building food: dal, egg (servings)', 0, 4, 1, 0], ['veg', 'Protective food: vegetables, fruit (servings)', 0, 4, 1, 0], ['junk', 'Junk food on the side: chips, soft drink (pieces)', 0, 4, 1, 0]],
     draw(v) {
@@ -2236,7 +2256,8 @@ export const WIDGETS = {
   },
   jumps: {
     subject: 'maths', about: 'Two animals jump along a number line from 0: a frog jumps 3, a squirrel 4, a rabbit 6 and a kangaroo 8. Each lands on the multiples of its jump; where both land are the common multiples. For multiples, common multiples, skip counting, times tables.',
-    sliders: [['a', 'First animal: frog, squirrel, rabbit, kangaroo', 0, 3, 1, 0], ['b', 'Second animal: frog, squirrel, rabbit, kangaroo', 0, 3, 1, 1]],
+    sliders: [['a', 'First animal', 0, 3, 1, 0], ['b', 'Second animal', 0, 3, 1, 1]],
+    sliderText: (v, key) => (key === 'a' || key === 'b' ? ['frog', 'squirrel', 'rabbit', 'kangaroo'][v[key]] : ''),
     draw(v) {
       const zoo = [['frog', 3, '#2fa84f'], ['squirrel', 4, '#c2510e'], ['rabbit', 6, '#6b45c8'], ['kangaroo', 8, '#1f63d9']], top = 48;
       const [an, ja, ca] = zoo[v.a], [bn, jb, cb] = zoo[v.b], x = (n) => 30 + (n / top) * 540, y = 160, kids = [L(x(0), y, x(top), y, INK, 3)];
@@ -2268,6 +2289,7 @@ export const WIDGETS = {
     },
   },
   makeone: {
+    steppers: true,
     subject: 'maths', about: 'Make 1 kilogram (or 1 litre) from smaller packets (or bottles) of 500, 250, 100 and 50: a pan balance against a 1 kg packet, or a 1-litre bottle being filled. 1 kg = 1000 g, 1 l = 1000 ml; 250 is a quarter and 100 a tenth. Param kind "g" or "ml". For weight, capacity, grams and kilograms, millilitres and litres, measurement.',
     params: { kind: 'g' },
     sliders: [['h', 'Packs of 500', 0, 2, 1, 0], ['q', 'Packs of 250', 0, 4, 1, 0], ['t', 'Packs of 100', 0, 10, 1, 0], ['f', 'Packs of 50', 0, 20, 1, 0]],
@@ -2311,10 +2333,15 @@ export const WIDGETS = {
     },
   },
   money: {
+    steppers: true,
     subject: 'maths', about: 'Make an amount of money from Rs 100, Rs 50 and Rs 10 notes and Rs 5 and Rs 1 coins: Rs 20, 28, 30, 36, 55, 125, 163 or 183. There is more than one way to make the same amount. For money, rupees, counting money, notes and coins, shopping and change.',
     params: { kind: 'rupees' },   // 'small' is Class 2's money: Rs 50, 20, 10 notes and Rs 5, 2, 1 coins
-    dynamicSliders: (p) => (p.kind === 'small' ? [['amt', 'Amount to make: 66, 54, 85, 50, 65, 25, 40, 20, 15', 0, 8, 1, 0], ['f', 'Rs 50 notes', 0, 3, 1, 0], ['tw', 'Rs 20 notes', 0, 4, 1, 0], ['t', 'Rs 10 notes', 0, 9, 1, 0], ['v', 'Rs 5 coins', 0, 9, 1, 0], ['two', 'Rs 2 coins', 0, 9, 1, 0], ['o', 'Rs 1 coins', 0, 9, 1, 0]] : WIDGETS.money.sliders),
-    sliders: [['amt', 'Amount to make: 36, 125, 163, 183, 20, 28, 30, 55', 0, 7, 1, 0], ['h', 'Rs 100 notes', 0, 2, 1, 0], ['f', 'Rs 50 notes', 0, 3, 1, 0], ['t', 'Rs 10 notes', 0, 9, 1, 0], ['v', 'Rs 5 coins', 0, 9, 1, 0], ['o', 'Rs 1 coins', 0, 9, 1, 0]],
+    dynamicSliders: (p) => (p.kind === 'small' ? [['amt', 'Amount to make', 0, 8, 1, 0], ['f', 'Rs 50 notes', 0, 3, 1, 0], ['tw', 'Rs 20 notes', 0, 4, 1, 0], ['t', 'Rs 10 notes', 0, 9, 1, 0], ['v', 'Rs 5 coins', 0, 9, 1, 0], ['two', 'Rs 2 coins', 0, 9, 1, 0], ['o', 'Rs 1 coins', 0, 9, 1, 0]] : WIDGETS.money.sliders),
+    sliders: [['amt', 'Amount to make', 0, 7, 1, 0], ['h', 'Rs 100 notes', 0, 2, 1, 0], ['f', 'Rs 50 notes', 0, 3, 1, 0], ['t', 'Rs 10 notes', 0, 9, 1, 0], ['v', 'Rs 5 coins', 0, 9, 1, 0], ['o', 'Rs 1 coins', 0, 9, 1, 0]],
+    // The amount is picked, not counted: the chip says the rupees, not which of the eight amounts it is.
+    sliderText: (v, key, p) => (key === 'amt'
+      ? `\u20b9${(p && p.kind === 'small' ? [66, 54, 85, 50, 65, 25, 40, 20, 15] : [36, 125, 163, 183, 20, 28, 30, 55])[v.amt]}`
+      : ''),
     draw(v, p) {
       const small = !!p && p.kind === 'small', want = (small ? [66, 54, 85, 50, 65, 25, 40, 20, 15] : [36, 125, 163, 183, 20, 28, 30, 55])[v.amt];
       const pieces = small ? [[50, v.f, '#5fc9b8', true], [20, v.tw, '#b794f4', true], [10, v.t, '#c9a46a', true], [5, v.v, '#e0c050', false], [2, v.two, '#d9b3a0', false], [1, v.o, '#c8c8c8', false]] : [[100, v.h, '#7fb3d5', true], [50, v.f, '#5fc9b8', true], [10, v.t, '#c9a46a', true], [5, v.v, '#e0c050', false], [1, v.o, '#c8c8c8', false]];
@@ -2337,6 +2364,7 @@ export const WIDGETS = {
     },
   },
   blocks: {
+    steppers: true,
     subject: 'maths', about: 'Dienes blocks: a cube for 1000, a flat for 100, a rod for 10 and a unit for 1. Build a number from thousands, hundreds, tens and ones, and see 10 ones swap for 1 ten, 10 tens for 1 hundred, 10 hundreds for 1 thousand. For place value, tens and ones, hundreds, thousands, grouping, regrouping.',
     sliders: [['th', 'Thousands', 0, 3, 1, 0], ['hu', 'Hundreds', 0, 9, 1, 2], ['te', 'Tens', 0, 12, 1, 3], ['on', 'Ones', 0, 19, 1, 4]],
     draw(v) {
@@ -2358,6 +2386,7 @@ export const WIDGETS = {
     },
   },
   column: {
+    steppers: true,
     subject: 'maths', about: 'Add or subtract three-digit numbers in columns, one column at a time from the ones: carrying 1 ten or 1 hundred when a column reaches 10 (regrouping), or borrowing when the top digit is too small. Param kind "add" or "sub". For addition, subtraction, regrouping, carrying, column method, taking away.',
     params: { kind: 'add' },
     dynamicSliders: (p) => (p.kind === 'sub' ? [['a', 'Start with', 0, 999, 1, 438], ['b', 'Take away', 0, 999, 1, 215], ['step', 'Columns done', 0, 3, 1, 1]] : [['a', 'First number', 0, 499, 1, 438], ['b', 'Second number', 0, 499, 1, 476], ['step', 'Columns done', 0, 3, 1, 1]]),
@@ -2395,19 +2424,89 @@ export const WIDGETS = {
   },
   numberjump: {
     subject: 'maths', about: 'A frog hops along a number line from 0 to 100: pick where it starts, how big each jump is, how many jumps, and forward (adding) or back (taking away). It lands on each number in turn, e.g. from 7 jumping 10 at a time: 7, 17, 27, 37. For number lines, counting on and back, jumps, addition and subtraction, skip counting, tens.',
-    sliders: [['start', 'Start at', 0, 99, 1, 7], ['jump', 'Jump size', 1, 20, 1, 10], ['hops', 'Number of jumps', 0, 9, 1, 3], ['back', 'Direction', 0, 1, 1, 0]],
-    sliderText: (v, key) => (key === 'back' ? (v.back ? 'backwards' : 'forwards') : ''),
+    sliders: [['start', 'From', 0, 99, 1, 7], ['jump', 'Jump size', 1, 20, 1, 10], ['hops', 'Jumps', 0, 9, 1, 3], ['back', 'Direction', 0, 1, 1, 0]],
+    // Four stacked sliders pushed Next off a phone screen and read as a settings panel, so the four numbers are
+    // set from the stepper tray instead: the number in the middle, a big minus and plus either side.
+    steppers: true,
+    sliderValue: (v, key) => (key === 'back' ? (v.back ? 'backwards' : 'forwards') : ''),
     draw(v) {
-      const x = (n) => 30 + n * 5.4, y = 190, dir = v.back ? -1 : 1, stops = [v.start];
+      const LY = 204, dir = v.back ? -1 : 1, stops = [v.start];
       for (let k = 1; k <= v.hops; k++) { const n = stops[k - 1] + dir * v.jump; if (n < 0 || n > 100) break; stops.push(n); }
-      const stuck = stops.length - 1 < v.hops, kids = [L(x(0), y, x(100), y, INK, 3)];
-      for (let n = 0; n <= 100; n++) kids.push(L(x(n), y - (n % 10 ? 4 : 9), x(n), y + (n % 10 ? 4 : 9), INK, n % 10 ? 1 : 2.2), ...(n % 10 ? [] : [T(x(n), y + 29, String(n), { z: 15, w: 600 })]));
-      for (let k = 1; k < stops.length; k++) kids.push(s('path', { d: `M ${x(stops[k - 1])} ${y} Q ${(x(stops[k - 1]) + x(stops[k])) / 2} ${y - 52} ${x(stops[k])} ${y}`, fill: 'none', stroke: C.o, 'stroke-width': 3 }));
-      const everyLabel = v.jump >= 5;
-      stops.forEach((n, k) => { const end = k === stops.length - 1; kids.push(CIRC(x(n), y, end ? 9 : 6, end ? C.p : '#ffcc33', { w: 2.5 })); if (everyLabel || k === 0 || end) kids.push(T(x(n), y - 42, String(n), { z: 16, w: 700, f: end ? '#6b45c8' : INK })); });
-      kids.push(T(300, 34, stops.length > 1 ? `${v.start} ${v.back ? '−' : '+'} ${stops.length - 1} × ${v.jump} = ${stops[stops.length - 1]}` : `start at ${v.start}`, { z: 22, w: 700 }));
-      if (stuck) kids.push(T(300, 272, 'the next jump would leave the number line', { z: 15, w: 600, f: '#c0392b' }));
-      const last = stops[stops.length - 1], n = stops.length - 1;
+      const stuck = stops.length - 1 < v.hops, end = stops.length - 1, last = stops[end];
+      // The ruler shows the numbers the journey touches. With jumps of ten that is the whole 0-100 line, which is
+      // the point of the card; with a jump of one or two the stops live in a sliver ten units wide, so the ruler
+      // zooms to the stretch the frog is walking rather than drawing its landings on top of each other.
+      const lo = Math.min(...stops), hi = Math.max(...stops), zoom = end > 0 && hi - lo <= 24;
+      const L0 = zoom ? Math.max(0, Math.floor((lo - 1) / 5) * 5) : 0;
+      const L1 = zoom ? Math.min(100, Math.ceil((hi + 1) / 5) * 5) : 100;
+      const X = (n) => 34 + ((n - L0) / (L1 - L0)) * 532;
+      const step = zoom ? ((L1 - L0) <= 12 ? 1 : 5) : 10;
+      // A landing number with a cream halo, so it reads on the sand over the ruler ticks.
+      const tag = (tx, ty, str, col) => s('text', { x: tx, y: ty, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800,
+        fill: col, 'font-family': 'sans-serif', stroke: '#F8EACA', 'stroke-width': 6, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, str);
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'nj-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFEBC4' }), s('stop', { offset: '100%', 'stop-color': '#FFFDF4' })]),
+        s('linearGradient', { id: 'nj-grass', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#BEDCA0' }), s('stop', { offset: '100%', 'stop-color': '#9CC574' })]),
+        s('linearGradient', { id: 'nj-fore', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#8FBC66' }), s('stop', { offset: '100%', 'stop-color': '#79A954' })]),
+        s('radialGradient', { id: 'nj-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '0.55' }), s('stop', { offset: '70%', 'stop-color': '#FFD451', 'stop-opacity': '0.22' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+      ])];
+      // a warm morning over two hills, and a strip of foreground meadow, so the scene has a back, a middle and a front
+      kids.push(R(0, 0, W, 160, 'url(#nj-sky)', { w: 0 }));
+      kids.push(s('circle', { cx: 516, cy: 46, r: 54, fill: 'url(#nj-sun)' }));
+      kids.push(s('circle', { cx: 516, cy: 46, r: 23, fill: '#FFD04A' }));
+      kids.push(s('circle', { cx: 516, cy: 46, r: 23, fill: 'none', stroke: '#F7B733', 'stroke-width': 2.4 }));
+      kids.push(s('path', { d: 'M 0 148 Q 104 104 226 136 T 468 130 Q 548 126 600 140 L 600 300 L 0 300 Z', fill: '#A9CD8B' }));
+      kids.push(s('path', { d: 'M 0 172 Q 148 146 300 168 T 600 166 L 600 300 L 0 300 Z', fill: 'url(#nj-grass)' }));
+      // the sand ribbon carries the number line, so the ruler is a road and not a diagram
+      kids.push(R(18, 186, 564, 66, 'rgba(84,120,52,0.16)', { w: 0, r: 13 }));
+      kids.push(R(18, 178, 564, 64, '#F8EACA', { w: 0, r: 12 }));
+      kids.push(R(18, 178, 564, 9, 'rgba(255,255,255,0.55)', { w: 0, r: 12 }));
+      // foreground: a strip of meadow in front of the path, with tufts, so the path sits inside a place
+      kids.push(s('path', { d: 'M 0 246 Q 160 238 320 244 T 600 242 L 600 300 L 0 300 Z', fill: 'url(#nj-fore)' }));
+      for (const [gx, gh] of [[46, 12], [92, 9], [150, 13], [214, 10], [286, 12], [352, 9], [418, 12], [492, 10], [552, 13]]) {
+        kids.push(s('path', { d: `M ${gx} 300 q -2 ${-gh * 0.6} -5 ${-gh} M ${gx} 300 q 1 ${-gh * 0.7} 4 ${-gh * 1.1} M ${gx} 300 q -7 ${-gh * 0.4} -10 ${-gh * 0.5}`, fill: 'none', stroke: '#6C9A48', 'stroke-width': 2.6, 'stroke-linecap': 'round', opacity: 0.75 }));
+      }
+      for (const [fx, fy, fc] of [[128, 286, '#FFF3C9'], [252, 292, '#FFD7C2'], [390, 284, '#FFF3C9'], [520, 291, '#FFD7C2']]) {
+        kids.push(CIRC(fx, fy, 3.4, fc, { w: 1.4, s: '#E9A23B' }));
+      }
+      kids.push(L(34, LY, 566, LY, INK, 3.2));
+      for (let n = L0; n <= L1; n++) kids.push(L(X(n), LY, X(n), LY - (n % step ? 4.5 : 10), INK, n % step ? 1.4 : 2.4));
+      for (let n = L0; n <= L1; n += step) kids.push(T(X(n), 231, String(n), { z: 19, w: 600, f: '#8A7754' }));
+      // the hops, drawn under the frog so the frog stays the one thing the eye lands on, each one ending in a
+      // small head so the direction of travel is readable without the word under the card
+      for (let k = 1; k < stops.length; k++) {
+        const x1 = X(stops[k - 1]), x2 = X(stops[k]), mx = (x1 + x2) / 2;
+        kids.push(s('path', { d: `M ${x1} ${LY - 3} Q ${mx} ${LY - 70} ${x2} ${LY - 3}`, fill: 'none', stroke: 'rgba(120,70,20,0.18)', 'stroke-width': 6.5, 'stroke-linecap': 'round' }));
+        kids.push(s('path', { d: `M ${x1} ${LY - 3} Q ${mx} ${LY - 70} ${x2} ${LY - 3}`, fill: 'none', stroke: C.o, 'stroke-width': 3.6, 'stroke-linecap': 'round' }));
+        // a chevron at the top of each arc, pointing the way the frog travels
+        kids.push(s('path', { d: `M ${mx - dir * 5} 128 L ${mx + dir * 5} 134 L ${mx - dir * 5} 140`, fill: 'none', stroke: '#C2510E', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      }
+      const everyLabel = stops.length < 2 || Math.abs(X(stops[1]) - X(stops[0])) >= 40;
+      stops.forEach((n, k) => {
+        const isEnd = k === end && end > 0;
+        kids.push(isEnd ? CIRC(X(n), LY, 10, C.p, { w: 3.4, s: '#FFFDF6' }) : CIRC(X(n), LY, 6.5, '#FFFDF6', { w: 2.6, s: '#C2510E' }));
+        if (k > 0 && (everyLabel || isEnd) && !(zoom && step === 1)) kids.push(tag(X(n), LY - 19, String(n), '#A8481A'));
+      });
+      // the frog, sitting on the line where the journey starts and facing the way it jumps. No shadow under it:
+      // it stands on the ruler, so a cast shadow would only paint out the line the child is reading.
+      const cx = X(v.start), d = dir;
+      for (const e of [-1, 1]) {
+        kids.push(s('path', { d: `M ${cx + e * 12} ${LY - 14} q ${e * 11} 6 ${e * 12} 13`, fill: 'none', stroke: '#3F5F2A', 'stroke-width': 7.5, 'stroke-linecap': 'round' }));
+        kids.push(s('path', { d: `M ${cx + d * 15 + e * 4} ${LY - 9} q ${d * 4} 4 ${d * 2} 7`, fill: 'none', stroke: '#3F5F2A', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+      }
+      kids.push(s('ellipse', { cx, cy: LY - 18, rx: 23, ry: 16, fill: '#7CB05C', stroke: '#3B5B27', 'stroke-width': 2.6 }));
+      kids.push(s('path', { d: `M ${cx - 13} ${LY - 24} q 13 -8 26 -1`, fill: 'none', stroke: '#A9D087', 'stroke-width': 4.6, 'stroke-linecap': 'round', opacity: 0.85 }));
+      kids.push(s('ellipse', { cx: cx - d * 3, cy: LY - 11, rx: 14, ry: 7, fill: '#CBE3B0', opacity: 0.7 }));
+      for (const e of [-1, 1]) {
+        kids.push(s('circle', { cx: cx + e * 10.5, cy: LY - 33, r: 7.8, fill: '#FFFDF6', stroke: '#3B5B27', 'stroke-width': 2.3 }));
+        kids.push(s('circle', { cx: cx + e * 10.5 + d * 2.4, cy: LY - 33, r: 3.6, fill: '#16240F' }));
+      }
+      kids.push(s('path', { d: `M ${cx - 6 + d * 3} ${LY - 21} q 6 4 12 0`, fill: 'none', stroke: '#3B5B27', 'stroke-width': 2.3, 'stroke-linecap': 'round' }));
+      // one readout: the sum the child is watching happen, and the words for it
+      kids.push(T(24, 46, end > 1 ? `${v.start} ${v.back ? '−' : '+'} ${end} × ${v.jump} = ${last}` : end === 1 ? `${v.start} ${v.back ? '−' : '+'} ${v.jump} = ${last}` : `the frog is at ${v.start}`, { z: 28, w: 800, a: 'start' }));
+      kids.push(T(24, 74, end > 0 ? `${end} jump${end === 1 ? '' : 's'} of ${v.jump}, ${v.back ? 'backwards' : 'forwards'}` : 'no jumps yet', { z: 17, w: 600, a: 'start', f: '#7A6742' }));
+      if (stuck) kids.push(T(576, 104, 'the next jump leaves the line', { a: 'end', z: 16, w: 700, f: '#C0392B' }));
+      const n = end;
       return { kids, say: n === 0 ? (v.hops === 0 ? `The frog starts at ${v.start}.` : `The frog starts at ${v.start}, but a jump of ${v.jump} ${v.back ? 'back' : 'forward'} would go off the number line.`) : `Starting at ${v.start}, ${n} jump${n === 1 ? '' : 's'} of ${v.jump} ${v.back ? 'back' : 'forward'} land${n === 1 ? 's' : ''} on ${last}: ${stops.join(', ')}.${stuck ? ' The next jump would go off the line.' : ''}` };
     },
   },
@@ -2425,6 +2524,7 @@ export const WIDGETS = {
     },
   },
   flatshape: {
+    steppers: true,
     subject: 'maths', about: 'Build a flat shape from sticks and count its sides and corners: a triangle, a four-sided shape that is a square when both sides are the same length and a rectangle when they differ (four square corners, opposite sides equal), and a circle with its centre. For squares, rectangles, triangles, circles, sides, corners, square corner, equal sides.',
     sliders: [['shape', 'Shape', 0, 2, 1, 1], ['w', 'Width (sticks)', 2, 8, 1, 6], ['h', 'Height (sticks)', 2, 8, 1, 3]],
     sliderText: (v, key) => (key === 'shape' ? ['a triangle','a four-sided shape','a circle'][v.shape] : ''),
@@ -2558,6 +2658,7 @@ export const WIDGETS = {
     },
   },
   numberchart: {
+    steppers: true,
     subject: 'maths', about: 'A number chart from 1 to 100, ten in a row. Pick where to start, how big each step is (forward to count on, negative to count back) and how many numbers, and the chart shades the pattern: 1, 4, 7 jumps by 3; 1, 12, 23 slants down the chart; counting by 10 goes straight down a column. For number charts, number patterns, counting forward and backward, skip counting, what comes before and after.',
     sliders: [['start', 'Start at', 1, 99, 1, 1], ['step', 'Step (negative counts back)', -12, 12, 1, 3], ['n', 'How many numbers', 2, 12, 1, 6]],
     draw(v) {
@@ -2611,6 +2712,7 @@ export const WIDGETS = {
     },
   },
   addpyramid: {
+    steppers: true,
     subject: 'maths', about: 'An addition pyramid: four numbers in the bottom row, and every number above is the sum of the two numbers below it, up to the top. With 3, 9, 6, 5 the next row is 12, 15, 11. For addition pyramids, adding pairs, number pyramids, addition facts and fact families.',
     sliders: [['a', 'First number', 0, 20, 1, 3], ['b', 'Second number', 0, 20, 1, 9], ['c', 'Third number', 0, 20, 1, 6], ['d', 'Fourth number', 0, 20, 1, 5]],
     draw(v) {
@@ -2628,6 +2730,7 @@ export const WIDGETS = {
     },
   },
   picturechart: {
+    steppers: true,
     subject: 'maths', about: 'A picture chart where one face stands for one child: each row is a favourite colour, a way of coming to school or a game, and the child changes how many children chose it. The chart shows which row has the most and which has the fewest, and the total. Param kind: colours, modes, games, foods, toys or things. For data handling, tables and charts, most and least, more and fewer.',
     params: { kind: 'colours' },
     dynamicSliders: (p) => { const n = (WIDGETS.picturechart.sets[p.kind] || WIDGETS.picturechart.sets.things).length, d = [3, 5, 2, 4, 6]; return Array.from({ length: n }, (_, i) => ['abcde'[i], `Children: ${(WIDGETS.picturechart.sets[p.kind] || WIDGETS.picturechart.sets.things)[i]}`, 0, 10, 1, d[i]]); },
@@ -2648,6 +2751,7 @@ export const WIDGETS = {
     },
   },
   seesaw: {
+    steppers: true,
     subject: 'maths', about: 'A see-saw: choose what goes on each side (carrot, mango, coconut, cauliflower, bottle gourd, watermelon) and how many, and the heavier side goes down; when the two sides weigh about the same it stays level. The weights are rough relative ones: a coconut is about two mangoes, a watermelon about ten. For heavier and lighter, comparing weights, balancing, how many of one thing balance another.',
     sliders: [['li', 'Left side', 0, 5, 1, 5], ['lc', 'How many on the left', 1, 12, 1, 1], ['ri', 'Right side', 0, 5, 1, 1], ['rc', 'How many on the right', 1, 12, 1, 4]],
     sliderText: (v, key) => ({ li: ['a carrot','a mango','a coconut','a cauliflower','a bottle gourd','a watermelon'], ri: ['a carrot','a mango','a coconut','a cauliflower','a bottle gourd','a watermelon'] })[key]?.[v[key]] || '',
@@ -2878,6 +2982,7 @@ export const WIDGETS = {
     },
   },
   friction: {
+    steppers: true,
     subject: 'science', about: 'A heavy box on a surface, with sliders for the push, how rough the surface is and the weight of the box. Friction pushes back, and the box starts to slide only when the push beats the greatest friction the surface can give. For force, friction, contact forces, balanced and unbalanced forces, roughness, weight.',
     sliders: [['push', 'Your push (newtons)', 0, 20, 1, 6], ['rough', 'How rough the surface is (per cent)', 0, 100, 10, 40], ['weight', 'Weight of the box (newtons)', 10, 60, 10, 30]],
     draw(v) {
@@ -2912,6 +3017,7 @@ export const WIDGETS = {
     },
   },
   power: {
+    steppers: true,
     subject: 'science', about: 'A bag lifted by a force over a distance, with a stopwatch. Work = force x distance in joules, and power = work / time in watts, so the same work done in half the time takes twice the power. For power, rate of doing work, the watt, work and time.',
     sliders: [['force', 'Force you lift with (newtons)', 0, 100, 10, 20], ['dist', 'Distance lifted (metres)', 0, 10, 1, 2], ['secs', 'Time taken (seconds)', 1, 10, 1, 2]],
     draw(v) {
@@ -2939,10 +3045,13 @@ export const WIDGETS = {
       kids.push(T(488, footY - peH - 8, 'PE', { z: 14, f: C.b }), T(548, footY - keH - 8, 'KE', { z: 14, f: C.o }));
       kids.push(T(300, 30, `Potential energy = ${v.mass} x 10 x ${v.height} = ${pe} J at the top`, { z: 17 }));
       kids.push(T(300, 286, `At the bottom all ${pe} J is kinetic, so the ball moves at ${num(speed)} m/s`, { z: 17 }));
-      return { kids, say: `A ${v.mass} kg ball at the top of a ${v.height} m ramp stores ${v.mass} x 10 x ${v.height} = ${pe} J of potential energy. As it rolls down, that changes into kinetic energy, and at the bottom it moves at ${num(speed)} m/s with the same ${pe} J. The total energy stays the same: energy is not lost, only changed from one form to another.` };
+      // The card says what changed, in two sentences: the ramp algebra is on the drawing, and the full picture is
+      // in the lesson text. A three-sentence readout pushed this card's Next off a phone screen.
+      return { kids, say: `A ${v.mass} kg ball ${v.height} m up has ${pe} J of potential energy; at the bottom all of it is kinetic and the ball moves at ${num(speed)} m/s. Energy changes form, it is never lost.` };
     },
   },
   newton: {
+    steppers: true,
     subject: 'science', about: 'A box pushed one way and held back by friction, with its mass. The net force divided by the mass gives the acceleration, so a heavier box speeds up less and balanced forces leave the speed unchanged. For force, Newton\'s first and second laws, balanced and unbalanced forces, inertia, mass and acceleration.',
     sliders: [['push', 'Your push (newtons)', 0, 20, 1, 10], ['back', 'Friction pulling back (newtons)', 0, 10, 1, 0], ['mass', 'Mass of the box (kilograms)', 1, 10, 1, 2]],
     draw(v) {
@@ -2963,6 +3072,7 @@ export const WIDGETS = {
     },
   },
   thirdlaw: {
+    steppers: true,
     subject: 'science', about: 'Two carts touching, then pushing apart with the same force in opposite directions. Each cart feels the same size force, but the lighter cart gets the bigger acceleration. For Newton\'s third law, action and reaction pairs, equal and opposite forces, recoil, walking and rockets.',
     sliders: [['F', 'Force each cart pushes with (newtons)', 10, 50, 5, 20], ['mA', 'Mass of cart A (kilograms)', 1, 10, 1, 2], ['mB', 'Mass of cart B (kilograms)', 1, 10, 1, 6]],
     draw(v) {
@@ -3132,6 +3242,7 @@ export const WIDGETS = {
     },
   },
   atom: {
+    steppers: true,
     subject: 'science', about: 'Build an atom from its protons, neutrons and electrons. The number of protons sets which element it is (the atomic number), neutrons added to protons give the mass number, extra or missing electrons make an ion, and the electrons fill shells around the nucleus in the 2, 8, 8, 2 pattern. For atoms, atomic number, mass number, isotopes, ions, valency, electron shells, the Bohr model, Rutherford and gold foil.',
     sliders: [['p', 'Protons in the nucleus', 1, 20, 1, 1], ['n', 'Neutrons in the nucleus', 0, 25, 1, 0], ['e', 'Electrons around it', 0, 20, 1, 1]],
     draw(v) {
@@ -3234,7 +3345,9 @@ export const WIDGETS = {
       kids.push(T(300, 24, `a food chain with ${shown} living thing${shown === 1 ? '' : 's'}`, { z: 16, f: '#2a1a4a' }));
       kids.push(T(400, 46, 'energy flows this way', { z: 15, f: C.o, w: 600 }));
       const food = Math.round(v.sun / 100 * 10) / 10;
-      const say = `Green plants capture about 1 part in every 100 of the sunlight that falls on them, so the grass stores about ${food} unit${food === 1 ? '' : 's'} from ${v.sun}. ${shown} living things make ${shown} trophic levels: the grass is the producer at level 1, the grasshopper is a herbivore at level 2${shown > 2 ? ', and each animal after that is a carnivore at the next level' : ''}. Energy flows only one way, and less of it is left at each step, so the top of the chain gets the least.`;
+      // Two sentences: the drawing already names each trophic level, and the lecture version of this readout was
+      // what pushed Next off a phone screen.
+      const say = `The grass keeps about 1 part in every 100 of the sunlight: about ${food} unit${food === 1 ? '' : 's'} from ${v.sun}. Energy flows one way only and less is left at each step, so the top of ${shown} trophic levels gets the least.`;
       return { kids, say };
     },
   },
@@ -3271,6 +3384,7 @@ export const WIDGETS = {
     },
   },
   barter: {
+    steppers: true,
     subject: 'social', about: 'A village market where you hold a sack of wheat and need shoes, salt or a blanket. By barter the swap works only when the other person both wants your wheat and has what you need; with money you sell the wheat for coins and then buy the good, so you never need that double match. For barter, the double coincidence of wants, the problems of barter and why money was invented.',
     sliders: [['mode', 'Barter or money?', 0, 1, 1, 0], ['person', 'Who you visit', 0, 3, 1, 1], ['need', 'What you need', 0, 2, 1, 0]],
     sliderText: (v, key) => ({ mode: ['barter','money'], person: ['Meena','Ravi','Sita','Gopal'], need: ['shoes','salt','a blanket'] })[key]?.[v[key]] || '',
@@ -3548,6 +3662,7 @@ export const WIDGETS = {
     },
   },
   osmosis: {
+    steppers: true,
     subject: 'science', about: 'Two compartments of water with different amounts of dissolved sugar, separated by a selectively permeable membrane. Water moves from the dilute (weaker) side to the concentrated (stronger) side until the rising level balances the pull; the sugar cannot cross. For osmosis, diffusion of water, selectively permeable membrane, cell membrane, cell wall, plasmolysis.',
     sliders: [['left', 'Sugar on the left (spoonfuls)', 0, 10, 1, 2], ['right', 'Sugar on the right (spoonfuls)', 0, 10, 1, 8], ['mins', 'Minutes left standing', 0, 10, 1, 0]],
     draw(v) {
@@ -3628,6 +3743,7 @@ export const WIDGETS = {
     },
   },
   interest: {
+    steppers: true,
     subject: 'social', about: 'A loan shown as bars year by year: yellow is simple interest on the money borrowed, orange is compound interest, which also charges interest on last year\u2019s interest. For credit, loans, bank deposits, interest rates, simple and compound interest, debt traps.',
     sliders: [['P', 'Money borrowed (rupees)', 1000, 10000, 1000, 5000], ['rate', 'Interest each year (%)', 5, 30, 1, 12], ['years', 'Years before you pay back', 1, 10, 1, 5]],
     draw(v) {
@@ -4123,7 +4239,12 @@ export const WIDGETS = {
   },
   reactivity: {
     subject: 'science', about: 'A metal strip is dropped into a beaker of cold water, hot water, dilute acid or copper sulphate solution. Sodium fizzes violently even in cold water, magnesium needs hot water, magnesium, zinc and iron fizz in acid, copper and silver do nothing, and a metal above copper pushes copper out of copper sulphate so the blue fades and a brown coat forms. For the reactivity series, metals reacting with water and acids, and displacement reactions.',
-    sliders: [['metal', 'Metal: sodium, magnesium, zinc, iron, copper, silver', 0, 5, 1, 0], ['liquid', 'Liquid: cold water, hot water, dilute acid, copper sulphate', 0, 3, 1, 0]],
+    sliders: [['metal', 'Metal', 0, 5, 1, 0], ['liquid', 'Liquid', 0, 3, 1, 0]],
+    // Both positions are a choice of substance, so the chip prints the substance, never the index.
+    sliderText: (v, key) => ({
+      metal: ['sodium', 'magnesium', 'zinc', 'iron', 'copper', 'silver'][v.metal],
+      liquid: ['cold water', 'hot water', 'dilute acid', 'copper sulphate'][v.liquid],
+    }[key] || ''),
     draw(v) {
       const metalList = [
         { name: 'sodium', sym: 'Na', rank: 0 },
@@ -4235,8 +4356,10 @@ export const WIDGETS = {
     },
   },
   prism: {
+    steppers: true,
     subject: 'science', about: 'A triangular glass prism with a ray of light falling on one face. The ray bends towards the normal as it enters the glass and away as it leaves, so it comes out at an angle to the way it went in: the angle of deviation. White light splits into the colours of the spectrum (VIBGYOR) because violet bends most and red least. For refraction through a prism, the angle of deviation, dispersion, spectrum, VIBGYOR, Newton and the rainbow.',
-    sliders: [['i', 'Angle of the ray on the first face (degrees)', 20, 70, 5, 45], ['A', 'Angle of the prism (degrees)', 40, 70, 5, 50], ['w', 'Light: red, white, violet', 0, 2, 1, 0]],
+    sliders: [['i', 'Angle of the ray on the first face (degrees)', 20, 70, 5, 45], ['A', 'Angle of the prism (degrees)', 40, 70, 5, 50], ['w', 'Light', 0, 2, 1, 0]],
+    sliderText: (v, key) => (key === 'w' ? ['red', 'white', 'violet'][v.w] : ''),
     draw(v) {
       const apex = { x: 300, y: 66 }, baseY = 250;
       const half = (baseY - apex.y) * Math.tan(rad(v.A / 2));
@@ -4349,8 +4472,10 @@ export const WIDGETS = {
     },
   },
   arcangle: {
+    steppers: true,
     subject: 'maths', about: 'A chord AB of a circle with the angle it makes at the centre, and a point C on the far arc showing the angle there. The angle at the centre is twice the angle at C, and a diameter makes a right angle. A second view draws four points on one circle and shows opposite angles of a cyclic quadrilateral adding to 180. For circles, chord, arc, angle at the centre, angle at the circumference, twice, diameter, semicircle, concyclic, cyclic quadrilateral, opposite angles.',
-    sliders: [['a', 'Angle at the centre (degrees)', 40, 180, 10, 120], ['c', 'Move point C or a corner', 0, 100, 5, 50], ['mode', 'Two angles / Four-sided shape', 0, 1, 1, 0]],
+    sliders: [['a', 'Angle at the centre (degrees)', 40, 180, 10, 120], ['c', 'Move point C or a corner', 0, 100, 5, 50], ['mode', 'The picture', 0, 1, 1, 0]],
+    sliderText: (v, key) => (key === 'mode' ? (v.mode ? 'four-sided shape' : 'two angles') : ''),
     draw(v) {
       const cx = 300, cy = 150, rr = 100;
       const P = (ang) => ({ x: cx + rr * Math.cos(rad(ang)), y: cy - rr * Math.sin(rad(ang)) });
