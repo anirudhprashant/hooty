@@ -1,0 +1,160 @@
+{
+ "updated": "2026-11-30",
+ "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py, fewest fixes already written. The reader may override a ranking the audit itself gets wrong, and must say so under 'overrides'.",
+ "books": {
+  "english-g10": {
+   "last_reviewed": "2026-11-28",
+   "questions_read": 30,
+   "fixes_written": 12,
+   "faults_per_100_before": 95.5,
+   "faults_per_100_after": 85.3,
+   "note": "The drop is 12 rewrites plus three false-positive checks removed from the audit the same night (defects 19-21), so it is not a clean measure of the rewrites alone. 478 no-reason-given remain: most explanations in this book give a fact where a reason belongs.",
+   "published": "2026-11-28",
+   "live_verified": "12 of 12 read back from https://hooty.org/content/packs/english-g10/pack.json on 29 Nov: prompt, the text of the correct option and the explanation all match the fix files. Option order differs from the fix file because the build reshuffles options per question id (assemble-pack.py), which is expected."
+  },
+  "the-world-around-us-g5": {
+   "last_reviewed": "2026-11-29",
+   "questions_read": 30,
+   "fixes_written": 12,
+   "faults_per_100_before": 83.0,
+   "faults_per_100_after": null,
+   "note": "Top of the table with zero fixes written. The book is honest but its in-lesson cards are thin: one explanation per question, praise-prefixed (\"Well done!\", \"Correct!\"), the fact restated and no word about the option the child actually chose. The -d and -x cards in the same lessons do carry a why per option, so the gap is structural, not authoring laziness (defect 28). 505 of 736 score no-reason-given; most of those are \"the fact, no reason\", which is the right verdict for a definition question and the wrong remedy, since the fix is to ask a better question.",
+   "published": "2026-11-29",
+   "live_verified": "12 of 12 read back from https://hooty.org/content/packs/the-world-around-us-g5/pack.json on 29 Nov 06:30 IST: id, prompt, the text of the correct option and the explanation/why line all match the fix files. Checked twice with two different reads (ch1-l4-a2 and ch10-l2-x3 by hand, then all 12 by script)."
+  },
+  "science-g10": {
+   "last_reviewed": "2026-11-29",
+   "questions_read": 30,
+   "fixes_written": 18,
+   "faults_per_100_before": 77.7,
+   "faults_per_100_after": null,
+   "note": "18 of the 30 rewritten. 12 passed: the 7 deep/case cards whose per-option why is genuinely good, the assertion-reason item, ch3-l2-a9 and ch4-l6-a9. The finding is structural: the in-lesson cards ask for a name or an observation (defect 42) while the deep and case cards in the same lessons ask for reasoning, so the pass targeted the cards. 77.7 is the pre-correction figure; the audit's own two false-positive classes were fixed the same night (defects 38, 39) and the book now reads 75.9 with no question text changed, so neither number is a clean measure of the rewrites. Fixes are applied to work/science-g10 sources and wait on the integrator's next publish.",
+   "published": "2026-11-29",
+   "live_verified": "18 of 18 live at 19:00 IST, read back from https://hooty.org/content/packs/science-g10/pack.json by comparing every fix file's prompt, correct-option text and explanation."
+  },
+  "hindi-g9": {
+   "last_reviewed": "2026-11-29",
+   "questions_read": 30,
+   "fixes_written": 8,
+   "faults_per_100_before": 69.5,
+   "faults_per_100_after": 67.3,
+   "note": "8 of the 30 rewritten; 22 passed, most of them the -d inference cards and the -x case cards, whose per-option why lines are genuinely good. What failed: two ship cards wanted a slogan or a remembered phrase with three options no child would pick ('एक नई टोपी', 'लंबी सड़कें'); two deep cards had options that were not inferences at all ('नाँद बहुत ऊँची थी', 'वह रोटी खाना नहीं चाहता'); one prompt printed its own answer ('हैरान रह जाता है' then asks what विस्मय means); one assertion-reason pair had R as A with two words added (मन समझकर), so no child could ever be wrong. The book reads 69.5 not 76.9 since the audit fix below; the 19 faults on these 8 are the rewrites' arithmetic, not a re-run. 450 of the 582 faults are no-reason-given, and a large share of those do give a cause in Hindi's '…से ही…' form, which the reason detector has no pattern for (defect 54).",
+   "published": "2026-11-29",
+   "live_verified": "8 of 8 live at 19:00 IST, read back from https://hooty.org/content/packs/hindi-g9/pack.json the same way (prompt, correct-option text, explanation)."
+  },
+  "english-g8": {
+   "last_reviewed": "2026-11-29",
+   "questions_read": 30,
+   "fixes_written": 20,
+   "faults_per_100_before": 75.8,
+   "faults_per_100_after": 67.1,
+   "note": "20 of the 30 rewritten; 10 passed. The 75.8 is the old audit's figure. The same text reads 69.8 after this pass's audit correction (defect 63: the build drops the correct option's why line, so 16,632 deep and case cards were judged on the explanation alone), and 67.1 after the 20 rewrites. What failed: 10 in-lesson -a cards whose distractors were words from elsewhere in the chapter ('Court challenges', 'Silk bundles', 'A duck's beak'), and 10 deep/case cards whose per-option lines were good but whose distractors were sentences no child would pick, or whose one required line was circular ('This matches Rama's request for time'). Two cards carried the per-option feedback on the wrong option, so a child who picked the wrong answer was told 'Correct:' — ch3-l4-d1 and ch3-l4-d5, both fixed (defect 62). What passed: the seven emotion and inference cards whose why lines name the misconception each option carries (ch1-l4-d6, ch1-l5-d4, ch2-l1-d4, ch2-l3-d1, ch2-l4-d1, ch2-l5-d1, ch2-l5-d2, ch4-l5-d1), the anagram item ch3-l1-x2, and the Nolan timeline card ch3-l2-a2, whose four date options are sharp enough to be a real reading check.",
+   "published": "2026-11-29",
+   "live_verified": "20 of 20 now on hooty.org, read back at 18:40 IST from https://hooty.org/content/packs/english-g8/pack.json: ch3-l4-d1 carries the corrected per-option lines (the one that used to say 'Correct:' on a wrong option now explains that Monday is already Nom), ch1-l3-x1 carries the new prompt 'Rama asked for time before presenting his plan. Why was waiting the wise choice?' with the new explanation, and ch1-l6-a2 the revision card. Option order differs from the fix files because the build reshuffles per id."
+  },
+  "social-science-g7": {
+   "last_reviewed": "2026-11-29",
+   "questions_read": 30,
+   "fixes_written": 29,
+   "faults_per_100_before": 66.6,
+   "faults_per_100_after": 62.0,
+   "note": "29 of the 30 rewritten. The one that passed is ch1-l6-d2 (Ravi/Ana on the Andamans jail): a real disagreement with four per-option lines that name the flaw in each. The book's fault is one shape repeated: an in-lesson card asks for a name or a definition, the feedback restates the fact, and three of four options are phrases no child would weigh ('Gardens', 'Boats', 'Paintings'; 'The Greeks', 'Patañjali', 'Sanskrit' where one is not even a person; 'Earth and kings' tribute' as a torn fragment). Second shape: case cards whose per-option lines are good but whose summary explanation only restates the correct option. Third: 6 of the site's 15 'Option 0:'/'Option 1:' leaks sit in this book's case cards. All 29 fixes applied to work/social-science-g7 (apply-question-fixes.py, 29 applied, 0 refused) and read back from the rebuilt pack: correct option text, explanation and every per-option line match the fix files, and all 29 now score clean under tools/question-audit.py. 66.6 -> 62.0 is the book-wide move; the 822 remaining no-reason-given are the same in-lesson shape across chapters this pass did not sample.",
+   "published": "2026-11-29",
+   "live_verified": "29 of 29 now on hooty.org, read back at 22:15 IST from https://hooty.org/content/packs/social-science-g7/pack.json: every fix file's prompt and the text of its correct option found in the live pack. The 18:55 note said 0 of 29; a publish ran between then and now, so last pass's fixes did arrive."
+  },
+  "class6-science": {
+   "last_reviewed": "2026-11-29",
+   "questions_read": 30,
+   "fixes_written": 28,
+   "faults_per_100_before": 67.7,
+   "faults_per_100_after": 60.4,
+   "note": "28 of the 30 rewritten; 2 passed (ch5-l1-a5, the unit in '13 handspans', and ch6-l3-a9, why hardness is relative). One shape runs through the whole book: the in-lesson -a cards ask for a name, a step or a count, three of four options are phrases no child would weigh, and the feedback restates the fact after the fact (198 of 228 mcq cards carry no reason word, 13 open with 'Well done!' or 'Correct!'; defect 87). Two real defects found beyond the audit's reach: ch4-l5-a9 offered 'the deflection does not appreciably change' and 'changes slightly' as different answers, so one of them marked a right answer wrong (defect 88), and a fix that keeps a prompt unchanged is reverted at build by work/plain (defect 89). 67.7 -> 60.4 is measured on the locally rebuilt pack; no-reason-given 481 -> 454, longest-option 32 -> 10. Sources live in work/science, not work/class6-science, and exam ids do not count back to a lesson: both broke apply-question-fixes and are fixed (defects 90, 91).",
+   "published": null,
+   "live_verified": "28 of 28 live, read back at 02:35 IST on 30 Nov from https://hooty.org/content/packs/class6-science/pack.json: every fix file's prompt, the text of its correct option and its explanation match the live pack. The 29 Nov note that 0 of 28 had arrived was right at the time; the integrator's publish carried them afterwards."
+  },
+  "english-g5": {
+   "last_reviewed": "2026-11-30",
+   "questions_read": 30,
+   "fixes_written": 26,
+   "faults_per_100_before": 69.7,
+   "faults_per_100_after": 62.1,
+   "note": "26 of the 30 rewritten; 4 passed (ch5-l1-x1 the snake case, ch6-l2-d2 the football-shaped tank, ch7-l3-x1 who owns the cycle, ch7-l2-x2 the abstract noun for Sameer). What failed, in order of weight: 12 in-lesson -a cards asked for a name, a title, a count or a task instruction and then handed the fact back as praise ('Well done!', 'Good try!', 'Good spotting!') — the same generator shape as defects 28/64/87, now read in a fifth book; 9 deep/case cards whose per-option lines were decent but whose correct option was 1.5-2x the length of the others, so the shape gave the answer; 2 cards with three options no child would weigh ('The riverbank', 'The ocean', 'The number of flies'). Two faults beyond the audit's reach: ch1-l3-a2 marked 'His school bag' correct when the poem is about his spectacles (defect 97), and ch6-l5-a2 offered two defensible ways to save water (defect 100). Also found: ch5-l5-a2 asked a child to count five things hiding in a picture the pack never draws (defect 98), and the meta-question filter silently drops ch1-l6-a8 at build, so the rebuilt pack holds 697 questions where the published one holds 698 (defect 99). 26 of 26 now score clean under tools/question-audit.py and are read back from the locally rebuilt pack; the book reads 69.7 -> 62.1 (486 -> 433 faults), with answer-is-the-longest 28 -> 11.",
+   "published": null,
+   "live_verified": "Not on hooty.org yet at 02:55 IST. The edits are in work/english-g5/ch*/ship and deep.json, applied with apply-question-fixes.py (26 applied, 0 refused), and the locally rebuilt pack carries all 26; the integrator's next publish is what reaches a child."
+  }
+ },
+ "overrides": [
+  {
+   "book": "the-world-around-us-g5",
+   "was": "second, 83.0 faults per 100",
+   "is": "taken, as the highest with no fixes written",
+   "why": "english-g10 is still top at 85.3 after last pass's 12 rewrites, but it has already had a pass; the rule is the highest faults per 100 with the fewest fixes already written."
+  },
+  {
+   "book": "the-world-around-us-g5",
+   "was": "the 70 answer-is-the-longest-option flags",
+   "is": "63 of them real",
+   "why": "7 were bare-name option sets (Uttapam/Bread/Rice/Curd) where length measures spelling, not shape. Registered as defect 29 rather than silently dropped from the metric."
+  },
+  {
+   "book": "science-g10",
+   "was": "english-g8 at 79.3 faults per 100, the highest with no fixes",
+   "is": "taken, as the plan recorded last pass (science-g10, 77.7)",
+   "why": "english-g8 is a second English book and english-g10 was done on 28 Nov; secondary science had not been touched by any pass. After the audit correction the table now puts hindi-g9 (76.9) above science-g10 (75.9), which is why hindi-g9 is next."
+  },
+  {
+   "book": "hindi-g9",
+   "was": "english-g8 at 75.8, the highest with no fixes written, after the audit correction this pass",
+   "is": "hindi-g9 taken at 69.5",
+   "why": "three English books have now had a pass (english-g10 28 Nov, science-g10 29 Nov) and Hindi has had none in ten books; hindi-g9 held the plan's 'next' slot and its 30 worst were already read and judged. The A-R template patch below moved it from 76.9 to 69.5, which is why the table no longer puts it first."
+  },
+  {
+   "book": "english-g8",
+   "was": "the highest faults per 100 with no fixes written on the table this pass started from (75.8)",
+   "is": "taken, on that table",
+   "why": "The audit correction made during the pass (defect 63) rewrites the table: english-g8 now reads 67.1, below the-world-around-us-g5 and english-g10 (76 each, both already reviewed) and level with several zero-fix books. The pick was made on the table as it stood, and the 30 questions were read before the correction, so the work stands; the ranking after the correction is recorded under 'next'."
+  },
+  {
+   "book": "social-science-g7",
+   "was": "no override: it is the highest zero-fix book with no social-science pass",
+   "is": "taken at 66.6, the plan recorded last pass",
+   "why": "english-g5 and english-g6 sit at 70 with no fixes, but four English books have now had a pass and no social-science book had one; g7 is also the biggest of the group at 1,422 questions."
+  },
+  {
+   "book": "class6-science",
+   "was": "english-g6 at 69.7 and english-g5 at 69.6, the highest zero-fix books on this pass's table",
+   "is": "taken at 67.7, the plan recorded last pass",
+   "why": "Five English books would have sat in a row with english-g10 and english-g8 done in the last two passes, and class6-science is a band no pass has read. It was also the recorded next, and it carried a build trap worth clearing once for all three Class 6 books (defects 89-91)."
+  },
+  {
+   "book": "english-g5",
+   "was": "the plan's next slot: the-world-around-us-g3 at 68.2, because english-g6 was 69.7 and English had already had two passes",
+   "is": "english-g5 taken at 69.7, level with english-g6 at the top of the zero-fix books",
+   "why": "The ranked rule puts english-g5 and english-g6 first and both had zero fixes; english-g5 is the larger of the two (698 questions, 486 faults against 357 and 249), so one pass teaches more children. It is a third English book, which the spread rule warns against, and the pass is worth it because this book carries the same in-lesson shape as the four books before it, now measured on a fifth."
+  },
+  {
+   "book": "english-g5",
+   "was": "the 30 sampled questions, taken as the audit ranked them",
+   "is": "26 rewritten, 4 passed",
+   "why": "The four that passed are the kind the bar exists to protect: case cards whose per-option lines name the misconception behind each wrong option. Cutting them to raise a count would have been cosmetic work."
+  }
+ ],
+ "next": {
+  "book": "the-world-around-us-g3",
+  "faults_per_100": 68.2,
+  "why": "After this pass english-g5 drops to 62.1 and english-g6 (69.7, 357 questions) is the highest zero-fix book on the numbers, with the-world-around-us-g3 (68.2) behind it. English has now had three passes and english-g6 is the smallest book on the table, so the next pass takes the-world-around-us-g3: a different subject, the younger end of primary, and 782 questions no pass has read."
+ },
+ "trail": [
+  "work/qa/question-fixes/english-g10/*.json — one file per rewritten question, with the exact text that was there before",
+  "tools/apply-question-fixes.py — puts a fix into the lesson source (ship cards, deep questions, case and assertion records); dry run by default",
+  "commit cb307c4b — the 12 fixes and the applier; 9edd7395 — the three audit corrections",
+  "29 Nov: 12 fixes for the-world-around-us-g5 applied to work/the-world-around-us-g5/ch*/ship and deep.json (apply-question-fixes.py, 12 applied, 0 refused) — they go live on the integrator's next publish",
+  "defects 28 (in-lesson cards have no per-option why) and 29 (longest-option counts bare names) opened this pass",
+  "29 Nov 06:20: 18 science-g10 rewrites written and applied to work/science-g10 (apply-question-fixes.py, 18 applied, 0 refused); defects 38-42 opened, 38 and 39 also fixed in tools/question-audit.py; the-world-around-us-g5's 12 fixes confirmed live on hooty.org, so the previous pass did ship",
+  "29 Nov 10:20: 8 hindi-g9 rewrites written and applied to work/hindi-g9 (apply-question-fixes.py, 8 applied, 0 refused); tools/question-audit.py now counts 'A सही है पर R गलत है' as part of the assertion-reason template and prints the question id in --sample; apply-question-fixes.py no longer reports an explanation-only change as 'already in place'",
+  "29 Nov 14:25: 20 english-g8 rewrites written and applied to work/english-g8 (apply-question-fixes.py, 20 applied, 0 refused); english-g8 rebuilt locally and all 20 read back from the rebuilt pack with the correct option and per-option line. Defects 62 (per-option line on the wrong option: 13 records rotated in 10 deep.json files, one whole-site sweep of the English-marker shape), 63 (audit judged deep cards on the explanation alone; fixed, feedback-ignores-the-answer site-wide 1,700 -> 197) and 64 (in-lesson -a distractors built from neighbouring vocabulary) opened. Previous pass verified live first: hindi-g9 8 of 8 and science-g10 18 of 18 now on hooty.org.",
+  "29 Nov 18:55: 29 social-science-g7 rewrites written and applied to work/social-science-g7 (29 applied, 0 refused); rebuilt locally and all 29 read back with the right option, explanation and per-option lines. Defects 74 (child-facing feedback prints 'Option 0:') and 75 (deep/case summary explanations restate the answer) opened. Previous pass verified live first: english-g8 20 of 20, science-g10 18 of 18, hindi-g9 8 of 8 on hooty.org.",
+  "29 Nov 22:20: 28 class6-science rewrites written and applied to work/science (28 applied, 0 refused) (science-ch4-l6-a7..science-ch8-l5-a2); rebuilt locally and all 28 read back from the rebuilt pack with the new prompt, the right option and a clean audit score. Defects 87 (feedback restates the fact, 13 praise-prefixed), 88 (two options both true in one question), 89 (work/plain re-applies stored options over a fix) opened; 90 (apply-question-fixes could not find the Class 6 sources: pack class6-science, sources work/science) and 91 (exam ids like ch2-exam-x1 map to no record) fixed in tools/apply-question-fixes.py. Previous pass verified live first: social-science-g7 29 of 29 now live.",
+  "30 Nov 02:20: 26 english-g5 rewrites written and applied to work/english-g5 (apply-question-fixes.py, 26 applied, 0 refused); the pack was rebuilt locally and all 26 read back with the new prompt, the right option and the new explanation, each scoring clean under tools/question-audit.py. Defects 97 (a card marked a false answer correct), 98 (a card counting things in a picture the pack never draws), 99 (the meta-question filter silently drops ch1-l6-a8, so a rebuild holds one question fewer than the published pack) and 100 (two defensible right answers on one water card) opened. 97 and 100 fixed by this pass. Previous pass verified live first: class6-science 28 of 28 now on hooty.org."
+ ]
+}

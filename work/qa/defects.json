@@ -1,0 +1,1964 @@
+{
+ "next": 101,
+ "items": [
+  {
+   "id": 1,
+   "title": "The NCERT PDFs and the extracted chapter text in sources/ are gone from this server",
+   "where": "sources/ now holds only an index.json per book (12 bytes)",
+   "kind": "data",
+   "found_by": "integrator",
+   "found_at": "2026-11-28 17:54",
+   "status": "fixed",
+   "evidence": "reported by the team; needs a live re-test",
+   "history": [
+    {
+     "at": "2026-11-28 18:20",
+     "to": "fixed",
+     "why": "",
+     "evidence": "fetch-sources.py --local restored 768 PDFs over plain HTTP (HTTPS is what was blocked, not the IP); tar at ~/agent-workspace/hooty-env/sources-20261128.tar.gz"
+    }
+   ],
+   "fixed_at": "2026-11-28 18:20",
+   "fix_commit": "",
+   "fix_evidence": "fetch-sources.py --local restored 768 PDFs over plain HTTP (HTTPS is what was blocked, not the IP); tar at ~/agent-workspace/hooty-env/sources-20261128.tar.gz"
+  },
+  {
+   "id": 2,
+   "title": "hindi-g8 and hindi-g10 are one chapter short each",
+   "where": "hindi-g8, hindi-g10 (one chapter each)",
+   "kind": "data",
+   "found_by": "integrator",
+   "found_at": "2026-11-28 17:54",
+   "status": "open",
+   "evidence": "PDFs are back as of 28 Nov, so this is now doable: run tools/ingest-book.py --resume <slug> for the missing chapter, then tools/hindi-repair.py --apply on that book and tools/hindi-scan.py to prove 0, because re-extraction brings the broken matras back",
+   "history": []
+  },
+  {
+   "id": 3,
+   "title": "No English shred scanner exists, so split and truncated English words are unmeasured in 33 books",
+   "where": "tools/english-scan.py v1 added, needs review-grade tuning",
+   "kind": "text",
+   "found_by": "ella",
+   "found_at": "2026-11-28 17:54",
+   "status": "open",
+   "evidence": "reported by the team; needs a live re-test",
+   "history": []
+  },
+  {
+   "id": 4,
+   "title": "Coordinate-plane numerals drawn at 14 units, too small to read on a phone",
+   "where": "maths coordinate card (V4)",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-28 17:54",
+   "status": "open",
+   "evidence": "reported by the team; needs a live re-test",
+   "history": [
+    {
+     "at": "2026-11-29 03:13",
+     "to": "open",
+     "why": "live build b8484153: plane() draws every axis numeral at z:14 (line 36-37), 8 lessons (mathematics-g9 ch1 l1/l3, g10 ch7 l1, g5 ch14 l5/l6); design-audit cannot flag it because 14 is its floor",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-11-29 03:13",
+   "verify_evidence": "",
+   "reopened_why": "live build b8484153: plane() draws every axis numeral at z:14 (line 36-37), 8 lessons (mathematics-g9 ch1 l1/l3, g10 ch7 l1, g5 ch14 l5/l6); design-audit cannot flag it because 14 is its floor"
+  },
+  {
+   "id": 5,
+   "title": "maths-g9 has 61 thin wrong-answer feedbacks",
+   "where": "maths-g9, 61 lessons",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-28 17:54",
+   "status": "open",
+   "evidence": "reported by the team; needs a live re-test",
+   "history": []
+  },
+  {
+   "id": 6,
+   "title": "Hen question has two defensible answers",
+   "where": "verifier 09:00 report",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-28 17:54",
+   "status": "verified",
+   "evidence": "reported by the team; needs a live re-test",
+   "history": [
+    {
+     "at": "2026-11-28 22:25",
+     "to": "fixed",
+     "why": "",
+     "evidence": "english-g3-ch1-l1: 'happy about joining' replaced by 'she should leave her chicks at home'; its feedback now says leaving them contradicts her words. Rebuilt pack shows options [willing, afraid, angry, leave chicks at home], ans=0, why for the new distractor coherent. Played at 390 with WRONG on that card: feedback reads 'leaving them at home goes against her own words'."
+    },
+    {
+     "at": "2026-11-28 23:06",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build b8484153: english-g3 pack options now willing/afraid/angry/leave chicks at home (old 'happy about joining' gone); mcq card at 390 shows all four options fully readable, no ellipsis"
+    }
+   ],
+   "fixed_at": "2026-11-28 22:25",
+   "fix_commit": "573543fd",
+   "fix_evidence": "english-g3-ch1-l1: 'happy about joining' replaced by 'she should leave her chicks at home'; its feedback now says leaving them contradicts her words. Rebuilt pack shows options [willing, afraid, angry, leave chicks at home], ans=0, why for the new distractor coherent. Played at 390 with WRONG on that card: feedback reads 'leaving them at home goes against her own words'.",
+   "verified_at": "2026-11-28 23:06",
+   "verify_evidence": "live build b8484153: english-g3 pack options now willing/afraid/angry/leave chicks at home (old 'happy about joining' gone); mcq card at 390 shows all four options fully readable, no ellipsis"
+  },
+  {
+   "id": 7,
+   "title": "Ujjayinī checkpoint never resolves its own question",
+   "where": "verifier 09:00 report",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-28 17:54",
+   "status": "verified",
+   "evidence": "reported by the team; needs a live re-test",
+   "history": [
+    {
+     "at": "2026-11-28 22:25",
+     "to": "fixed",
+     "why": "",
+     "evidence": "mathematics-g9-ch1-l1: concept body now ends 'On old Indian maps, Ujjayinī was the meridian other places were measured from.' and the tick point reads 'Ujjayinī was the central meridian other places were measured from.' Screenshot at 390, card 6/26 after typing: reveal shows that sentence in the model answer and the third tick point."
+    },
+    {
+     "at": "2026-11-28 23:06",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build b8484153: mathematics-g9-ch1-l1 card 6/25 prompt 'How did ancient people give exact places a number?', reveal disabled until typed; live pack body now ends '...Ujjayinī was the meridian other places were measured from' and tick point 3 matches it"
+    }
+   ],
+   "fixed_at": "2026-11-28 22:25",
+   "fix_commit": "573543fd",
+   "fix_evidence": "mathematics-g9-ch1-l1: concept body now ends 'On old Indian maps, Ujjayinī was the meridian other places were measured from.' and the tick point reads 'Ujjayinī was the central meridian other places were measured from.' Screenshot at 390, card 6/26 after typing: reveal shows that sentence in the model answer and the third tick point.",
+   "verified_at": "2026-11-28 23:06",
+   "verify_evidence": "live build b8484153: mathematics-g9-ch1-l1 card 6/25 prompt 'How did ancient people give exact places a number?', reveal disabled until typed; live pack body now ends '...Ujjayinī was the meridian other places were measured from' and tick point 3 matches it"
+  },
+  {
+   "id": 8,
+   "title": "Duck checkpoint asks a question it never answers",
+   "where": "verifier 09:00 report",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-28 17:54",
+   "status": "verified",
+   "evidence": "reported by the team; needs a live re-test",
+   "history": [
+    {
+     "at": "2026-11-28 22:25",
+     "to": "fixed",
+     "why": "",
+     "evidence": "english-g3-ch1-l1: hook changed to 'The hen cannot swim. Who has a plan to get everyone across the stream?' and the checkpoint inherits it; the page's own line 'The duck says there is a plan' answers it. Played 26 steps to the celebration at 390, checkpoint prompt matches the hook."
+    },
+    {
+     "at": "2026-11-28 23:06",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build b8484153: english-g3-ch1-l1 card 6/21 checkpoint prompt is verbatim 'The hen cannot swim. Who has a plan to get everyone across the stream?', answering the page's own line 'The duck says there is a plan'"
+    }
+   ],
+   "fixed_at": "2026-11-28 22:25",
+   "fix_commit": "573543fd",
+   "fix_evidence": "english-g3-ch1-l1: hook changed to 'The hen cannot swim. Who has a plan to get everyone across the stream?' and the checkpoint inherits it; the page's own line 'The duck says there is a plan' answers it. Played 26 steps to the celebration at 390, checkpoint prompt matches the hook.",
+   "verified_at": "2026-11-28 23:06",
+   "verify_evidence": "live build b8484153: english-g3-ch1-l1 card 6/21 checkpoint prompt is verbatim 'The hen cannot swim. Who has a plan to get everyone across the stream?', answering the page's own line 'The duck says there is a plan'"
+  },
+  {
+   "id": 9,
+   "title": "Class 7 number simulation: option D sits half below the fold on a phone",
+   "where": "class 7 number sim (V11)",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-28 17:54",
+   "status": "open",
+   "evidence": "reported by the team; needs a live re-test",
+   "history": []
+  },
+  {
+   "id": 10,
+   "title": "Class 11 and 12 English supplementary readers are not in the catalogue (kesp1, levt1)",
+   "where": "tools/ncert-grades.json",
+   "kind": "data",
+   "found_by": "ella",
+   "found_at": "2026-11-28 18:20",
+   "status": "open",
+   "evidence": "kehb107-110 and lefl109-110 404; kesp1 and levt1 exist, so those chapters live in a second book",
+   "history": []
+  },
+  {
+   "id": 11,
+   "title": "The English scanner cannot see the one real damage shape it was built for: \"s rro nded\" for \"surrounded\"",
+   "where": "tools/english-scan.py",
+   "kind": "text",
+   "found_by": "ella",
+   "found_at": "2026-11-28 21:01",
+   "status": "open",
+   "evidence": "live scan reads 0; a triple of tokens that stays wrong because a letter is duplicated as well as split (s / rro / nded) is not a join of two tokens, so the join rule misses it. The known instance was fixed by hand; the class is unmeasured.",
+   "history": []
+  },
+  {
+   "id": 12,
+   "title": "Kannada lesson headers hold a dash or soft hyphen between ಪಾಠ and the number, so 15 books cut to 0 lessons",
+   "where": "tools/ktbs-book.py lesson-start regex; kannada-g2, g4, g6-g10 and kannada-sl-g1..g10 (sl-g3 is the only survivor)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-28 21:56",
+   "status": "open",
+   "evidence": "work/kn/kannada-g2/p1-01-p020.txt opens 'ಪಾಠ - 1 ಬಣ್ಣದ ಹಕ್ಕಿ (ಪದ್ಯ)'; work/kn/kannada-g2/p2-01-p015.txt opens 'ಪಾಠ \\xad 11 ಮಂಗಗಳ ಉಪವಾಸ'. The start test is r'ಪಾಠ[ ]*([0-9೦-೯]+)', so a '- ' or a soft hyphen between the word and the number never matches and no lesson starts. 'python3 tools/ktbs-book.py --all' reports 24 lessons across 20 books: g1 17, g3 5, g5 1, sl-g3 1, everything else 0.",
+   "history": []
+  },
+  {
+   "id": 13,
+   "title": "Kannada reph is written after its cluster, so ಸಾಮರ್ಥ್ಯ prints as ಸಾಮಥ್ಯ್ರ and ಕರ್ನಾಟಕ as ಕನ್ರಾಟಕ",
+   "where": "every Kannada lesson cut from the KTBS PDFs; e.g. work/kannada-g3/kn/ch02.json paragraph 0, work/kannada-g1/kn/ch03.json",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-28 21:56",
+   "status": "open",
+   "evidence": "paragraph reads 'ಸಾಮಥ್ಯ್ರ: ಸರಿಯಾದ ಉಚ್ಚಾರದೊಂದಿಗೆ ಮಾತನಾಡುವುದು' where the book prints ಸಾಮರ್ಥ್ಯ; also 'ಕನ್ರಾಟಕ' (ಕರ್ನಾಟಕ), 'ಪದಾಥ್ರ' (ಪದಾರ್ಥ), 'ಅಥ್ರ' (ಅರ್ಥ). The Nudi reph key maps to virama+ರ in visual order; Unicode Kannada wants ರ+virama BEFORE the cluster it sits on. The converter in tools/vendor/ascii2unicode has no reph swap at all, so this is in the clean text, not only the damaged list.",
+   "history": []
+  },
+  {
+   "id": 14,
+   "title": "122 Kannada lesson lines still carry stray Nudi glyphs after the repair pass (visual order torn across spaces)",
+   "where": "work/kannada-g3 91 lines (ch01-ch05), kannada-g1 17, kannada-sl-g3 13, kannada-g5 1",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-28 21:56",
+   "status": "open",
+   "evidence": "example, kannada-g3 ch01: '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' and ch05: 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ'. The glyphs are a visual-order stream that the PDF split into blocks, so each block converts on its own and the pieces no longer join; 80 lines in the same books were put back this pass by the reorder rule and the torn-key map, and the rest are refused rather than guessed because the result would not be a word the books use.",
+   "history": []
+  },
+  {
+   "id": 15,
+   "title": "A scene cropped to its empty middle reads as an image that failed",
+   "where": "english-g3-ch12-l5 header, 82 lessons with a >=2.6:1 scene",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-28 22:26",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-28 22:26",
+     "to": "fixed",
+     "why": "",
+     "evidence": "public/engine/app.js marks any scene with natural ratio >=2.2:1 and public/css/ui.css shows it whole in an 84px band (object-fit contain) instead of cropping to the middle 31%. Measured at 390 and 1280 on english-g3-ch12-l5: natural 1100x55, box 344x84 / 378x84, class lesson__scene-img--wide, Earth at the left edge and the Moon at the right edge now both visible. Normal 1100x825 scenes unchanged (344x210 cover, no class)."
+    },
+    {
+     "at": "2026-11-28 23:06",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build b8484153: english-g3-ch12-l5 header at 390 shows the whole 1100x55 strip in an 84px band (Earth dot at far left, no crop to the middle); the band is still visually faint because the asset itself is 55px tall — that residue is tracked as #17"
+    }
+   ],
+   "fixed_at": "2026-11-28 22:26",
+   "fix_commit": "573543fd",
+   "fix_evidence": "public/engine/app.js marks any scene with natural ratio >=2.2:1 and public/css/ui.css shows it whole in an 84px band (object-fit contain) instead of cropping to the middle 31%. Measured at 390 and 1280 on english-g3-ch12-l5: natural 1100x55, box 344x84 / 378x84, class lesson__scene-img--wide, Earth at the left edge and the Moon at the right edge now both visible. Normal 1100x825 scenes unchanged (344x210 cover, no class).",
+   "verified_at": "2026-11-28 23:06",
+   "verify_evidence": "live build b8484153: english-g3-ch12-l5 header at 390 shows the whole 1100x55 strip in an 84px band (Earth dot at far left, no crop to the middle); the band is still visually faint because the asset itself is 55px tall — that residue is tracked as #17"
+  },
+  {
+   "id": 16,
+   "title": "5,125 MCQs leak an absolute qualifier, 496 are answerable by tone alone",
+   "where": "24,708 MCQs across 43 books; worst social-science-g7 43%",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-28 22:26",
+   "status": "open",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 03:13",
+     "to": "open",
+     "why": "tools/option-tone-audit.py on build b8484153: 24,705 MCQs, 4,884 leak a qualifier (19.8%), 416 free by tone (1.7%). Still open, but far below the 2,622 last pass reported - that number does not reproduce with this tool.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-11-29 03:13",
+   "verify_evidence": "",
+   "reopened_why": "tools/option-tone-audit.py on build b8484153: 24,705 MCQs, 4,884 leak a qualifier (19.8%), 416 free by tone (1.7%). Still open, but far below the 2,622 last pass reported - that number does not reproduce with this tool."
+  },
+  {
+   "id": 17,
+   "title": "english-g3-ch12-l5's Earth-Moon scene is 99% blank even uncropped, so it still reads as an empty box",
+   "where": "work/english-g3/ch01/images.json, ch12 lesson 5",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-11-28 22:26",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 03:13",
+     "to": "open",
+     "why": "live build b8484153: ch12-l5 earth-moon image still 1100x55, 98% blank pixels (measured)",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 09:24",
+     "to": "open",
+     "why": "re-tested 29 Nov: live media/ch12-l5-earth-moon-to-scale-c6d1c7.webp is 1100x55 with 2.0% non-white pixels - two specks and a line across a strip, so it still reads as an empty band in a lesson header.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 15:28",
+     "to": "open",
+     "why": "Still live: english-g3-ch12-l5 step 0 now shows the whole 1100x55 strip (both Earth and Moon visible, no crop) but the picture occupies a ~17px-tall band inside the card and reads as an almost blank line. The CSS fix landed; the asset itself is still unusable at this size.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 16:19",
+     "to": "fixed",
+     "why": "",
+     "evidence": "english-g3-ch12-l5 step 0 on the local build at 390: the hero is an 800x500 diagram shown at 344x215 with Earth, Moon, Chandrayaan-3 and 'about 3,84,400 km apart' legible; caption states the landing date; the 726-byte 1100x55 strip is deleted"
+    },
+    {
+     "at": "2026-11-29 16:40",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c, english-g3-ch12-l5 step 0 at 390: Earth and Moon both drawn, dashed orange path, Chandrayaan-3 marker, 'about 3,84,400 km apart' readable; PNG /tmp/live1106-english-g3-0-hook.png"
+    }
+   ],
+   "verified_at": "2026-11-29 16:40",
+   "verify_evidence": "hooty.org build 1fb84c1c, english-g3-ch12-l5 step 0 at 390: Earth and Moon both drawn, dashed orange path, Chandrayaan-3 marker, 'about 3,84,400 km apart' readable; PNG /tmp/live1106-english-g3-0-hook.png",
+   "reopened_why": "Still live: english-g3-ch12-l5 step 0 now shows the whole 1100x55 strip (both Earth and Moon visible, no crop) but the picture occupies a ~17px-tall band inside the card and reads as an almost blank line. The CSS fix landed; the asset itself is still unusable at this size.",
+   "fixed_at": "2026-11-29 16:19",
+   "fix_commit": "931996c5",
+   "fix_evidence": "english-g3-ch12-l5 step 0 on the local build at 390: the hero is an 800x500 diagram shown at 344x215 with Earth, Moon, Chandrayaan-3 and 'about 3,84,400 km apart' legible; caption states the landing date; the 726-byte 1100x55 strip is deleted"
+  },
+  {
+   "id": 18,
+   "title": "Nothing applied the question critic's written fixes to the lesson sources",
+   "where": "work/qa/question-fixes -> work/<book>/ch*/ship and deep.json; tools/",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-28 22:26",
+   "status": "fixed",
+   "evidence": "12 fixes written for english-g10 and no tool in tools/ read the folder (grep question-fixes: no hits), so a written fix had no path to a child",
+   "history": [
+    {
+     "at": "2026-11-28 22:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/apply-question-fixes.py: dry run located 12 of 12 english-g10 fixes across ship/ cards and deep.json questions, case and assertion records; applied, rebuilt the book pack with assemble-pack.py and read the new prompts back out of pack.json; a second run reports 12 already in place"
+    }
+   ],
+   "fixed_at": "2026-11-28 22:27",
+   "fix_commit": "cb307c4b",
+   "fix_evidence": "tools/apply-question-fixes.py: dry run located 12 of 12 english-g10 fixes across ship/ cards and deep.json questions, case and assertion records; applied, rebuilt the book pack with assemble-pack.py and read the new prompts back out of pack.json; a second run reports 12 already in place"
+  },
+  {
+   "id": 19,
+   "title": "The question audit's reason check only knows English connectives, so every Hindi question is scored as giving no reason",
+   "where": "tools/question-audit.py, REASON regex",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-28 22:26",
+   "status": "fixed",
+   "evidence": "hindi-g9 scores 100.5 faults per 100 questions (841 of 837) against 95.5 for the worst English book; REASON matches only because/since/this means/therefore, so a Hindi explanation saying क्योंकि can never pass; 21,721 no-reason-given site-wide",
+   "history": [
+    {
+     "at": "2026-11-28 22:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "REASON now matches क्योंकि, इसलिए, इस कारण, कारण, अतः, जिससे, ताकि and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605"
+    }
+   ],
+   "fixed_at": "2026-11-28 22:27",
+   "fix_commit": "9edd7395",
+   "fix_evidence": "REASON now matches क्योंकि, इसलिए, इस कारण, कारण, अतः, जिससे, ताकि and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605"
+  },
+  {
+   "id": 20,
+   "title": "answer-is-the-longest-option fires on assertion-reason items, whose four options are a fixed template",
+   "where": "tools/question-audit.py; 1,057 assertion-reason questions in 12 books",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-28 22:26",
+   "status": "fixed",
+   "evidence": "666 of 1,057 assertion-reason questions are flagged, because 'Both A and R are true, and R is the correct explanation of A' is the longest of four fixed lines while two of the four are the same length, so the shape cannot reveal the answer",
+   "history": [
+    {
+     "at": "2026-11-28 22:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "a question whose three or more options open with 'Both A and R' or 'A is true/false' is skipped by the longest-option test; english-g10's longest-option count fell 86 to 51, and the 51 left are real long correct answers"
+    }
+   ],
+   "fixed_at": "2026-11-28 22:27",
+   "fix_commit": "9edd7395",
+   "fix_evidence": "a question whose three or more options open with 'Both A and R' or 'A is true/false' is skipped by the longest-option test; english-g10's longest-option count fell 86 to 51, and the 51 left are real long correct answers"
+  },
+  {
+   "id": 21,
+   "title": "repeated-prompt counts a generic instruction shared across lessons as a duplicate question",
+   "where": "tools/question-audit.py; english-g10 has 17 of the 18 counted",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-28 22:26",
+   "status": "fixed",
+   "evidence": "all of english-g10's 17 repeats are 'put these events in the order they happened' and 'match each thing with its description', one card per lesson, in different lessons",
+   "history": [
+    {
+     "at": "2026-11-28 22:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "repeats are counted per lesson now; english-g10's 17 phantom duplicates went to 0, site total 433 to 0, and the check still counts the same prompt twice in one lesson"
+    }
+   ],
+   "fixed_at": "2026-11-28 22:27",
+   "fix_commit": "9edd7395",
+   "fix_evidence": "repeats are counted per lesson now; english-g10's 17 phantom duplicates went to 0, site total 433 to 0, and the check still counts the same prompt twice in one lesson"
+  },
+  {
+   "id": 22,
+   "title": "english-g10 still has 51 questions whose correct option is far longer than the other three",
+   "where": "english-g10, mostly the -x case cards and late-chapter recall cards",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-28 22:27",
+   "status": "open",
+   "evidence": "question-audit.py --book english-g10 after the critic's 12 rewrites: 51 answer-is-the-longest-option, e.g. the case cards whose right answer is a full sentence against three fragments",
+   "history": [
+    {
+     "at": "2026-11-29 03:13",
+     "to": "open",
+     "why": "question-audit: english-g10 answer-is-the-longest-option still exactly 51",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-11-29 03:13",
+   "verify_evidence": "",
+   "reopened_why": "question-audit: english-g10 answer-is-the-longest-option still exactly 51"
+  },
+  {
+   "id": 23,
+   "title": "Question-critic cron committed to main and published while the integrator held the lock",
+   "where": "ops: cron f227a039aaf7, commit cb307c4b/9edd7395, publish 16:56Z",
+   "kind": "service",
+   "found_by": "integrate",
+   "found_at": "2026-11-28 22:49",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 24,
+   "title": "Stray preview servers from the teach worktree bound 8127/8131 served pre-merge public and faked a gate screenshot",
+   "where": "ops: tools/serve.py pids 1565471, 759307",
+   "kind": "service",
+   "found_by": "integrate",
+   "found_at": "2026-11-28 22:49",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 05:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "killed the three stale tools/serve.py preview servers left by lane passes: pid 25298 (teach worktree public, port 8129, started 28 Nov 02:07Z), pid 1027341 (fix worktree public, port 8139, started 28 Nov 10:19Z), pid 249658 (http.server on /tmp/pubtest, port 8125). ss -ltnp now shows no listener on 8125-8139 except the two senddesk app servers on 8121/8122, which are live services and untouched."
+    },
+    {
+     "at": "2026-11-29 05:04",
+     "to": "verified",
+     "why": "",
+     "evidence": "ss -ltnp on the build box: 812x/813x free after the kills; integrator gate port 8127 available for the next pass."
+    }
+   ],
+   "fixed_at": "2026-11-29 05:04",
+   "fix_commit": "",
+   "fix_evidence": "killed the three stale tools/serve.py preview servers left by lane passes: pid 25298 (teach worktree public, port 8129, started 28 Nov 02:07Z), pid 1027341 (fix worktree public, port 8139, started 28 Nov 10:19Z), pid 249658 (http.server on /tmp/pubtest, port 8125). ss -ltnp now shows no listener on 8125-8139 except the two senddesk app servers on 8121/8122, which are live services and untouched.",
+   "verified_at": "2026-11-29 05:04",
+   "verify_evidence": "ss -ltnp on the build box: 812x/813x free after the kills; integrator gate port 8127 available for the next pass."
+  },
+  {
+   "id": 25,
+   "title": "Two Class 6 magnetism tasks name a flip number the card no longer has",
+   "where": "class6-science ch4 l5 tasks 1-2 (also l6 task 1)",
+   "kind": "teaching",
+   "found_by": "design",
+   "found_at": "2026-11-29 00:58",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 03:13",
+     "to": "open",
+     "why": "live build b8484153, science-ch4-l5 step 3/19: task 1 still says \"leave flip at 0\", task 2 \"change flip to 1\"",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 03:57",
+     "to": "fixed",
+     "why": "",
+     "evidence": "work/science/ch04/explore.json tasks 1-2 of steps 2,5,6 now say 'turn the right magnet round' / 'leave the right magnet as it is'; class6-science rebuilt, no 'flip at 0' left in the pack; seen at 390 on science-ch4-l5 step 3"
+    },
+    {
+     "at": "2026-11-29 04:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 07eeb547, 390x844: science-ch4-l5 step 3/19, slider 'Turn the right magnet'/'as it is', task 1 'Set the gap to 10 and leave the right magnet as it is.'; live pack has 0 'flip at 0'"
+    },
+    {
+     "at": "2026-11-29 04:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "live pack class6-science/science-ch4-l5: 'change flip to 1' x0, 'leave flip at 0' x0, 'Turn the right magnet round' x2, 'leave the right magnet as it is' x1; card at 390 reads the new wording"
+    },
+    {
+     "at": "2026-11-29 04:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "integrator, live build 07eeb547: science-ch4-l5 step 3 task 1 reads 'leave the right magnet as it is', task 2 'turn the right magnet round'; pack has no 'flip at 0'"
+    }
+   ],
+   "verified_at": "2026-11-29 04:19",
+   "verify_evidence": "integrator, live build 07eeb547: science-ch4-l5 step 3 task 1 reads 'leave the right magnet as it is', task 2 'turn the right magnet round'; pack has no 'flip at 0'",
+   "reopened_why": "live build b8484153, science-ch4-l5 step 3/19: task 1 still says \"leave flip at 0\", task 2 \"change flip to 1\"",
+   "fixed_at": "2026-11-29 03:57",
+   "fix_commit": "d6a31385",
+   "fix_evidence": "work/science/ch04/explore.json tasks 1-2 of steps 2,5,6 now say 'turn the right magnet round' / 'leave the right magnet as it is'; class6-science rebuilt, no 'flip at 0' left in the pack; seen at 390 on science-ch4-l5 step 3"
+  },
+  {
+   "id": 26,
+   "title": "ktbs leaves the page's alphabet band inside clean paragraphs, so every Kannada lesson mixes chart letters into its prose",
+   "where": "tools/ktbs-book.py clean_line(); work/kannada-g*/kn/*.json; 151 paragraphs in the 24 cut lessons",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 01:48",
+   "status": "open",
+   "evidence": "python3 tools/kannada-repair.py --polish found 151 paragraphs carrying band letters inside prose, e.g. work/kannada-g1/kn/ch09.json: 'ನಿತ್ಯದಿ ದುಡಿದು ... ಮಾಡುವೆ ವಂದನೆ ಖಿಃ ಕೇಳಿದ ಪದಗಳು : ಔ ಖಿ ಖಿಔ ಮಾಸ, ಹೊತ್ತು'. ktbs clean_line drops a band run only when it holds an ascii/@ token or the whole line is band, so a Kannada-only slice of the band (ಖಿಔ ಖಿಃ ಓ ಔ ಖಿ) survives. The repair tool now clears it, but a re-cut from work/kn brings it straight back, so the band test belongs in ktbs too.",
+   "history": []
+  },
+  {
+   "id": 27,
+   "title": "Five Hindi glossary provenance quotes are still broken Devanagari (U+FFFD and reordered matras) on the live site",
+   "where": "hooty.org word bank: hindi-g3 'राष्ट्रीय' and 'पितृ', hindi-g4 'निबौरियों', hindi-g7 'भंडारण' and 'लोक व्यवहार'",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 01:48",
+   "status": "open",
+   "evidence": "python3 tools/hindi-scan.py --live: 0 lessons to fix, but 5 provenance quotes: hindi-g3 'राष्ट्रीय' -> 'भारत का राष्ट\\ufffdीय ध्वज (तिरंगा) बनाकर उसमें रंग भरिए', hindi-g3 'पितृ' -> 'एक पितभृ मिू है,', hindi-g4 'निबौरियों' -> 'इसकी टहनयों, प \\ufffdयों, निबौरियों', hindi-g7 'भंडारण' -> 'उसका भंडारण करके बाद में प्रयोग करना जल क\\ufffd', hindi-g7 'लोक व्यवहार' -> 'साधारण लोक व्यवहार क\\ufffd बातें सीधे और सरल'. These are page references in the glossary, not lesson text, so the lesson scan counts zero; they still need the Hindi lane's word matcher.",
+   "history": [
+    {
+     "at": "2026-11-29 03:13",
+     "to": "open",
+     "why": "hindi-scan --live, build b8484153: same five garbled provenance quotes (राष्ट�ीय, पितभृ मिू)",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 09:24",
+     "to": "open",
+     "why": "re-tested 29 Nov 09:00 IST: python3 tools/hindi-scan.py --live still prints the same 5 broken provenance quotes (hindi-g3 राष्ट्रीय, पितृ; hindi-g4 निबौरियों; hindi-g7 भंडारण, लोक व्यवहार). Child-visible Devanagari: 0 lessons, so this stays a word-bank provenance fault only.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-11-29 09:24",
+   "verify_evidence": "",
+   "reopened_why": "re-tested 29 Nov 09:00 IST: python3 tools/hindi-scan.py --live still prints the same 5 broken provenance quotes (hindi-g3 राष्ट्रीय, पितृ; hindi-g4 निबौरियों; hindi-g7 भंडारण, लोक व्यवहार). Child-visible Devanagari: 0 lessons, so this stays a word-bank provenance fault only."
+  },
+  {
+   "id": 28,
+   "title": "In-lesson activity cards have no per-option feedback, so a wrong pick learns nothing there",
+   "where": "work/*/ch*/ship/*.json -a cards, 43 books; the same lessons' deep.json -d and -x cards carry a why line per option",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 02:25",
+   "status": "open",
+   "evidence": "the-world-around-us-g5 has 480 -a cards with one explanation and no why; 505 of its 736 questions score no-reason-given; the -d and -x cards in the same lessons carry why, and 14 of the 30 card explanations read this pass opened with Well done / Correct / Right",
+   "history": [
+    {
+     "at": "2026-11-29 03:13",
+     "to": "open",
+     "why": "question-audit: no-reason-given 20,061 of 25,125 questions, feedback-ignores-the-answer 1,960",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 09:24",
+     "to": "open",
+     "why": "re-tested 29 Nov: science-g8-ch4-l4 in-lesson MCQs a2/a5/a8/d1 still carry no why per option - options are plain strings in the pack, so a wrong pick gets no reason.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 15:28",
+     "to": "open",
+     "why": "Still live for in-lesson -a cards: mathematics-g2-ch7-l6 step 7 (mcq, id -a3) options carry no why dict; measured across the 43 packs, 6,648 of 7,235 mcq cards whose id ends -a<N> have no per-option why. Deep/case (-d/-x) cards in the same lesson do explain a wrong pick (step 40 tested with WRONG=).",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-11-29 15:28",
+   "verify_evidence": "",
+   "reopened_why": "Still live for in-lesson -a cards: mathematics-g2-ch7-l6 step 7 (mcq, id -a3) options carry no why dict; measured across the 43 packs, 6,648 of 7,235 mcq cards whose id ends -a<N> have no per-option why. Deep/case (-d/-x) cards in the same lesson do explain a wrong pick (step 40 tested with WRONG=)."
+  },
+  {
+   "id": 29,
+   "title": "answer-is-the-longest-option fires on sets where every option is a bare name, so 445 flags measure spelling, not shape",
+   "where": "tools/question-audit.py longest-option check; 2,340 flags site-wide",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 02:25",
+   "status": "open",
+   "evidence": "445 of the 2,340 longest-option flags have all options at 3 words or fewer: the-world-around-us-g5-ch3-l1-a2 Uttapam/Bread/Rice/Curd (7 chars vs 5), science-ch11-l5-a9 Petrol/Coal/Natural gas/Diesel, ch6-l2-x1 Andaman wood pigeon vs crow. A proper-noun answer is longer by name, not by being more precise",
+   "history": [
+    {
+     "at": "2026-11-29 03:13",
+     "to": "open",
+     "why": "question-audit site-wide: answer-is-the-longest-option 1,674 (was 2,340 recorded) - better, not closed",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-11-29 03:13",
+   "verify_evidence": "",
+   "reopened_why": "question-audit site-wide: answer-is-the-longest-option 1,674 (was 2,340 recorded) - better, not closed"
+  },
+  {
+   "id": 30,
+   "title": "backup-work.sh intermittently records work/ as symlinks, so those snapshots restore to dangling links",
+   "where": "~/agent-workspace/hooty-env/hooty-work.git; commits a84d6b6a (28 Nov 20:40) and e5852d8a",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 02:26",
+   "status": "open",
+   "evidence": "git ls-tree a84d6b6a shows every entry mode 120000 pointing at absolute paths; the 29 Nov run by the same script wrote 100644 blobs and reset the tree (27,352 files), so the rot is intermittent, not a one-off. Until e4a9e7a5 the private copy was not restorable.",
+   "history": []
+  },
+  {
+   "id": 31,
+   "title": "35 widgets put the option number in the slider label and never print the chosen word",
+   "where": "public/engine/core/explorables.js: 96 lessons, e.g. mathematics-g2-ch3-l1 step 12 slider reads \"Direction: 0 forward, 1 back\"",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-29 03:12",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 03:57",
+     "to": "fixed",
+     "why": "",
+     "evidence": "41 labels rewritten across 32 widgets + sliderText that prints the chosen word; tools/slider-label-audit.py 37 flagged -> 0; tools/slider-words.mjs 42 sliders answer with a word; seen at 390 on mathematics-g2-ch3-l1 step 12 (Direction / forwards) and mathematics-g2-ch2-l3 step 9 (Shape / a cube, Show / the shape)"
+    },
+    {
+     "at": "2026-11-29 04:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 07eeb547, 390x844: mathematics-g2-ch3-l1 step 12/46 fourth control reads Direction with 'forwards' under the track, no option number anywhere; mathematics-g2-ch2-l3 step 9 reads Shape/'a cube' + Show/'the shape'; live explorables.js has 0 occurrences of '0 forward, 1 back' and 33 sliderText entries"
+    },
+    {
+     "at": "2026-11-29 04:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build ab487b49 (22:41Z), hooty.org/#/lesson/class6-science/science-ch4-l5 and mathematics-g2-ch3-l1 at 390: Direction slider now prints 'forwards' under the track, no '0 forward, 1 back'; magnet card shows no option number"
+    },
+    {
+     "at": "2026-11-29 04:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "integrator, live build 07eeb547 at 390: mathematics-g2-ch3-l1 step 12 reads Direction / forwards, no '0 forward, 1 back' anywhere; slider-label-audit 0 flagged on merged main"
+    }
+   ],
+   "fixed_at": "2026-11-29 03:57",
+   "fix_commit": "d6a31385",
+   "fix_evidence": "41 labels rewritten across 32 widgets + sliderText that prints the chosen word; tools/slider-label-audit.py 37 flagged -> 0; tools/slider-words.mjs 42 sliders answer with a word; seen at 390 on mathematics-g2-ch3-l1 step 12 (Direction / forwards) and mathematics-g2-ch2-l3 step 9 (Shape / a cube, Show / the shape)",
+   "verified_at": "2026-11-29 04:19",
+   "verify_evidence": "integrator, live build 07eeb547 at 390: mathematics-g2-ch3-l1 step 12 reads Direction / forwards, no '0 forward, 1 back' anywhere; slider-label-audit 0 flagged on merged main"
+  },
+  {
+   "id": 32,
+   "title": "vision_analyze returns 402 and every lane loses the look-at-the-PNG step",
+   "where": "ops: ~/.hermes/config.yaml vision provider opendesign; quota resets 2026-12-01T11:43Z",
+   "kind": "service",
+   "found_by": "verify",
+   "found_at": "2026-11-29 03:13",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 04:19",
+     "to": "fixed",
+     "why": "",
+     "evidence": "vision aux repointed to opencode-go/deepseek-v4.1-flash (~/.hermes/config.yaml auxiliary.vision); 6 image reads succeeded this pass, including the live magnets and Class 2 cards"
+    },
+    {
+     "at": "2026-11-29 04:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "integrator 29 Nov 04:45 IST: vision_analyze read /tmp/live-b1-3-explore.png, /tmp/mag_zoom.png, /tmp/live-b4/wrong-15.png and /tmp/gateg2-12-explore.png with no 402"
+    }
+   ],
+   "fixed_at": "2026-11-29 04:19",
+   "fix_commit": "",
+   "fix_evidence": "vision aux repointed to opencode-go/deepseek-v4.1-flash (~/.hermes/config.yaml auxiliary.vision); 6 image reads succeeded this pass, including the live magnets and Class 2 cards",
+   "verified_at": "2026-11-29 04:19",
+   "verify_evidence": "integrator 29 Nov 04:45 IST: vision_analyze read /tmp/live-b1-3-explore.png, /tmp/mag_zoom.png, /tmp/live-b4/wrong-15.png and /tmp/gateg2-12-explore.png with no 402"
+  },
+  {
+   "id": 33,
+   "title": "Choice sliders with 6 or fewer positions still print nothing: no number and no word",
+   "where": "public/engine/core/explorables.js — 30-odd sliders, e.g. rhyme.family 'Choose a word family', lifecycle.creature/stage, sortlab.bin, clozeline.choice, solidvol.pick, reaction.pick, plantparts.part, eatenparts.item/part, twobins.item, foodchain.links, sectors.stage/advance, opposites.w, river.stage, reactivity.metal/liquid, prism.w, arcangle.mode, messages.how, airpath.step, watercycle.step, spinner.shape/colours, jumps.a/b, nagar.size, panchayat.level, levels.stage, organs.stage, reproduce.mode, solids.shape",
+   "kind": "design",
+   "found_by": "fix",
+   "found_at": "2026-11-29 03:57",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 09:24",
+     "to": "open",
+     "why": "re-tested 29 Nov: class6-sst ch10-l2 organs card has one slider 'Follow one law through the government' 0-2 that prints no value and no chosen word; showVal is false for ranges of 6 or fewer and the widget has no sliderText. Did not confirm whether the drawing itself names the selected law.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 15:28",
+     "to": "open",
+     "why": "Still live: class6-sst/ch10-l2 step 5 organs card, the slider under 'Follow one law through the government' prints no stage number or word under the track; class6-sst/ch10-l3 shares the widget.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 16:09",
+     "to": "fixed",
+     "why": "",
+     "evidence": "node tools/slider-words.mjs --check: 97 sliders print a word, 0 short plain sliders silent (organs chip reads 'judging the case' live at 390); fold-audit 0/181 over the fold, design-audit 0 flagged"
+    },
+    {
+     "at": "2026-11-29 16:40",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c, class6-sst/ch10-l2 step 5: slider now prints its chosen word as a pill beside the prompt; slider-words --check reports 97 sliders print a word, 0 short sliders print none"
+    }
+   ],
+   "verified_at": "2026-11-29 16:40",
+   "verify_evidence": "hooty.org build 1fb84c1c, class6-sst/ch10-l2 step 5: slider now prints its chosen word as a pill beside the prompt; slider-words --check reports 97 sliders print a word, 0 short sliders print none",
+   "reopened_why": "Still live: class6-sst/ch10-l2 step 5 organs card, the slider under 'Follow one law through the government' prints no stage number or word under the track; class6-sst/ch10-l3 shares the widget.",
+   "fixed_at": "2026-11-29 16:09",
+   "fix_commit": "0855f8cf",
+   "fix_evidence": "node tools/slider-words.mjs --check: 97 sliders print a word, 0 short plain sliders silent (organs chip reads 'judging the case' live at 390); fold-audit 0/181 over the fold, design-audit 0 flagged"
+  },
+  {
+   "id": 34,
+   "title": "A four-slider explore card pushes the Next button below the fold at 390x844",
+   "where": "mathematics-g2/mathematics-g2-ch3-l1 step 12 (numberjump, 4 sliders)",
+   "kind": "design",
+   "found_by": "integrator",
+   "found_at": "2026-11-29 04:19",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 06:50",
+     "to": "fixed",
+     "why": "",
+     "evidence": "steppers tray replaces the four sliders (public/engine/activities/explore.js, css/ui.css) and the numberjump card is rebuilt: 181-widget design audit clean, play-lesson clean on g2/g1/g3 numberjump lessons, Next measured 732-788 on 844 at 390 (was 926-982, below the fold), preview 8127"
+    },
+    {
+     "at": "2026-11-29 10:44",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 2026-11-29T05:06Z (commit 7c99380d): played mathematics-g2-ch3-l1 at 390x844 live, 46 steps clean, explore step 12 now a stepper tray with 4 chips, Next -100 px above the fold (was +138 below); PNG /tmp/live1012a-12-explore.png"
+    }
+   ],
+   "fixed_at": "2026-11-29 06:50",
+   "fix_commit": "a61dfb5d",
+   "fix_evidence": "steppers tray replaces the four sliders (public/engine/activities/explore.js, css/ui.css) and the numberjump card is rebuilt: 181-widget design audit clean, play-lesson clean on g2/g1/g3 numberjump lessons, Next measured 732-788 on 844 at 390 (was 926-982, below the fold), preview 8127",
+   "verified_at": "2026-11-29 10:44",
+   "verify_evidence": "hooty.org build 2026-11-29T05:06Z (commit 7c99380d): played mathematics-g2-ch3-l1 at 390x844 live, 46 steps clean, explore step 12 now a stepper tray with 4 chips, Next -100 px above the fold (was +138 below); PNG /tmp/live1012a-12-explore.png"
+  },
+  {
+   "id": 35,
+   "title": "shift-watch cleared the integrator's live repo lock mid-pass with a narrower process list than the lock uses",
+   "where": "tools/shift-watch.py stale-lock check vs hooty-env/ella-lock.sh",
+   "kind": "service",
+   "found_by": "integrator",
+   "found_at": "2026-11-29 04:19",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 04:19",
+     "to": "fixed",
+     "why": "",
+     "evidence": "marker list widened to the lock's own set (lesson-audit, design-audit, solve-explore, slider-words, lane-preflight, distractor-why, hindi-scan, question-audit, ingest-book) and the same 10-minute grace on ella.held applied before clearing; python3 tools/shift-watch.py --verbose runs clean"
+    }
+   ],
+   "fixed_at": "2026-11-29 04:19",
+   "fix_commit": "07eeb547",
+   "fix_evidence": "marker list widened to the lock's own set (lesson-audit, design-audit, solve-explore, slider-words, lane-preflight, distractor-why, hindi-scan, question-audit, ingest-book) and the same 10-minute grace on ella.held applied before clearing; python3 tools/shift-watch.py --verbose runs clean"
+  },
+  {
+   "id": 36,
+   "title": "145 Kannada lines still cannot be read: torn glyph runs the font table cannot prove",
+   "where": "work/kannada-*/kn/ch*.json damaged lists (24 cut lessons)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 05:47",
+   "status": "open",
+   "evidence": "python3 tools/kannada-repair.py --report says 145 waiting after this pass (207 at the start, 48 read by the rules already in place, 14 more by the new torn-key rules). Breakdown: 51 start mid-word because the first letter sits on the previous page column (e.g. kannada-g1/kn/ch08 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ'), 21 have three or more torn keys in one line (e.g. kannada-g1/kn/ch04 '3) ಮಕ್ಕ¼ುÀ ... ಅಭ್ಯಾ¸U À ¼ À £ À ುÀ ್ನ'), 17 pass every structural check but hold a word the books never print (e.g. kannada-g1/kn/ch03 'ಪಲ್ಯ-ತgಕ Áರಿಯಿಂದ'), 16 still carry a font key as a letter (the danda-less 'i'/'k' glyphs, e.g. kannada-sl-g3/kn/ch01 'ಗ್ಗ YÐ ಚ್ಚ ಜ್ಜ kಜ್ಞ'), 17 have too few words to check, 7 have a mark with no letter to hang on, 6 carry a stray glyph, 4 a virama after a vowel sign, 2 end on a virama. Next pass: the 17 already passing every structural check need only a wider vocabulary, and the 51 need the page column joined in tools/kannada-text.py before cutting.",
+   "history": []
+  },
+  {
+   "id": 37,
+   "title": "english-scan --live flags rare vocabulary as shredded English and names no torn word",
+   "where": "tools/english-scan.py --live; 664 lessons across 17 books",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 05:47",
+   "status": "open",
+   "evidence": "It reports 'possible shredded English' 664 lessons, but every example it prints is a once-used word ('tiniest', 'unknowns', 'playgrounds'), which is a rarity signal, not shredding. A direct scan of the 3,637 lesson files for short orphan token runs ('s rro nded') finds none: every hit is normal prose or a multiplication ('6 x 5 = 30'). So either there is no shredded English on the site or the checker is looking for the wrong thing, and at 664 hits nobody can tell. Wanted: the check should print the actual torn text and exit 0 when the count is zero, the way hindi-scan does.",
+   "history": []
+  },
+  {
+   "id": 38,
+   "title": "The question audit judges deep and case cards by their explanation alone, though the app shows a per-option why",
+   "where": "tools/question-audit.py vs pack -d and -x cards; science-g10 pass of 29 Nov",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 06:26",
+   "status": "fixed",
+   "evidence": "7 of the 30 science-g10 questions read this pass were -d or -x cards flagged feedback-ignores-the-answer / no-reason-given while carrying a complete why list: science-g10-ch1-l4-x1 'The sulphur smell is specific to ferrous sulphate breaking down, not to calcium carbonate' answers exactly the child who picked that option. Fixing the tool (per_option_why) took science-g10 from 761 to 743 faults with no question text changed, and site-wide feedback-ignores-the-answer fell 1956 -> 1720",
+   "history": [
+    {
+     "at": "2026-11-29 06:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "per_option_why() in tools/question-audit.py now takes the option the child picked; site-wide feedback-ignores-the-answer 1956 -> 1720 and science-g10 761 -> 743 faults with no question text changed"
+    }
+   ],
+   "fixed_at": "2026-11-29 06:27",
+   "fix_commit": "0fae75aa",
+   "fix_evidence": "per_option_why() in tools/question-audit.py now takes the option the child picked; site-wide feedback-ignores-the-answer 1956 -> 1720 and science-g10 761 -> 743 faults with no question text changed"
+  },
+  {
+   "id": 39,
+   "title": "Assertion-reason items are flagged feedback-ignores-the-answer because their four options are one template",
+   "where": "tools/question-audit.py; 1,057 assertion-reason questions in 12 books",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 06:26",
+   "status": "fixed",
+   "evidence": "science-g10-ch1-l2-r1's explanation 'Magnesium oxide is the new substance formed, so it is the product and appears on the right of the arrow' is a reason for the answer, but the answer text is the shared template 'Both A and R are true, and R is the correct explanation of A', whose words (true, correct, explanation) cannot appear in any sensible feedback. The word-overlap test is skipped for templated option sets now",
+   "history": [
+    {
+     "at": "2026-11-29 06:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "the word-overlap test is skipped when 3 or more options match the assertion-reason template; science-g10's assertion item no longer appears in the sample"
+    }
+   ],
+   "fixed_at": "2026-11-29 06:27",
+   "fix_commit": "0fae75aa",
+   "fix_evidence": "the word-overlap test is skipped when 3 or more options match the assertion-reason template; science-g10's assertion item no longer appears in the sample"
+  },
+  {
+   "id": 40,
+   "title": "A lesson card and a later chapter card ask the same observation, so a child meets the same recall twice",
+   "where": "work/science-g10/ch01/ship/6.json ch1-l6-a2 vs ch03/ship/2.json ch3-l2-a2",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 06:26",
+   "status": "open",
+   "evidence": "ch1-l6-a2 'You heat some copper powder in a dish. What do you see on it?' and ch3-l2-a2 'Ravi heats a piece of copper in air. What will he see?' both test 'copper turns black'. The first is now rewritten to ask what happened to the oxide, which the later card does not touch",
+   "history": []
+  },
+  {
+   "id": 41,
+   "title": "Per-option why lines are written about the child in the third person, or as a bare note with no subject",
+   "where": "science-g10 deep.json -d and -x why lines; likely every science book built by the same pass",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 06:27",
+   "status": "open",
+   "evidence": "science-g10-ch3-l6-d2 'Wrong: thinks price is the reason, not the property of the metal' has no subject; science-g10-ch2-l1-d2 tells a girl named Sara 'Wrong. He thinks blue stays blue, but acids change blue litmus to red'. The app prints these under the option the child picks, so both read as a note about someone else",
+   "history": []
+  },
+  {
+   "id": 42,
+   "title": "science-g10's in-lesson cards mostly ask for a name or an observation, not a reason",
+   "where": "work/science-g10/ch*/ship/*.json -a cards; 15 of the 16 cards read in the 29 Nov sample",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 06:27",
+   "status": "open",
+   "evidence": "16 cards in a 30-question sample: 'What is a combination reaction?', 'What happens in a displacement reaction?', 'What is a universal indicator?', 'Which gas is made when carbon burns?', 'What is this property called?' all ask for a term already used in the stem. The 14 deep/case cards in the same sample ask for reasoning and carry per-option why, so the gap is in the card pass, not in the book's authoring",
+   "history": []
+  },
+  {
+   "id": 43,
+   "title": "49 social-science-g8 questions ask for facts the lesson page never states",
+   "where": "social-science-g8, all chapters; list in work/qa/unanswerable-social-science-g8.json",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-11-29 08:07",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 44,
+   "title": "Explore cards with three or more sliders still push Next below the fold on a phone",
+   "where": "public/engine/core/explorables.js - 37 widgets with 3+ sliders, 131 lessons; measured live: science-g8-ch4-l4 step 3 +46 px, science-g9-ch6-l3 +74, the-world-around-us-g4-ch5-l3 +108, science-g9-ch7-l6 +185, mathematics-g5-ch1-l2 +189",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-29 09:24",
+   "status": "verified",
+   "evidence": "390x844 fold probe on live build d65187e9: Next bottom minus innerHeight = 46/74/108/185/189 px on the five 3+-slider cards measured, scrollHeight 978-1121; every 1-slider card measured fits (angle -204, organs -95, opposites -151). The stepper tray fix (a61dfb5d) is on shift/design and converts exactly one widget (numberjump), so the other 36 stay stacked.",
+   "history": [
+    {
+     "at": "2026-11-29 10:13",
+     "to": "fixed",
+     "why": "",
+     "evidence": "37 widgets with 3+ sliders now set their numbers from a 2x2 stepper tray (44px targets) with the card's rhythm tightened; tools/fold-audit.mjs mounts all 181 cards at 390x844 under a 59px progress bar: 19 cards taller than the screen before, 0 after. Real lessons walked on the branch at 390: mathematics-g5-ch1-l2 +189 -> -53, science-g9-ch7-l6 +185 -> -31, the-world-around-us-g4-ch5-l3 +108 -> -77, science-g9-ch6-l3 +74 -> -23, science-g8-ch4-l4 +46 -> -115, science-g10-ch13-l2 +131 -> -2. Stepper taps verified: money 3 taps of + on Rs 100 notes takes the drawing to 2 notes and the readout to 'That is 164 more than 36'."
+    },
+    {
+     "at": "2026-11-29 10:44",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org same build: mathematics-g5-ch1-l2 at 390x844 live, 15 steps clean, 4 controls collapsed into a tray, Next -63 px above the fold (was +189 below)"
+    },
+    {
+     "at": "2026-11-29 15:28",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org live build 7c99380d (content/build.json 18175b8e, built 05:06Z): stepper tray is live (37 widgets carry steppers:true, .explore__tray present at 390). Re-measured the five cards that overflowed this morning with tools/play-lesson.mjs at 390x844: mathematics-g5-ch1-l2 +189 -> -63, science-g9-ch7-l6 +185 -> -39, the-world-around-us-g4-ch5-l3 +108 -> -85, science-g9-ch6-l3 +74 -> -31, science-g8-ch4-l4 +46 -> -121 (negative = Next bottom above the viewport). All five played through cleanly, Next visible without scrolling; screenshots v1530-g5ch1l2-4-explore etc."
+    }
+   ],
+   "fixed_at": "2026-11-29 10:13",
+   "fix_commit": "76dde811",
+   "fix_evidence": "37 widgets with 3+ sliders now set their numbers from a 2x2 stepper tray (44px targets) with the card's rhythm tightened; tools/fold-audit.mjs mounts all 181 cards at 390x844 under a 59px progress bar: 19 cards taller than the screen before, 0 after. Real lessons walked on the branch at 390: mathematics-g5-ch1-l2 +189 -> -53, science-g9-ch7-l6 +185 -> -31, the-world-around-us-g4-ch5-l3 +108 -> -77, science-g9-ch6-l3 +74 -> -23, science-g8-ch4-l4 +46 -> -115, science-g10-ch13-l2 +131 -> -2. Stepper taps verified: money 3 taps of + on Rs 100 notes takes the drawing to 2 notes and the readout to 'That is 164 more than 36'.",
+   "verified_at": "2026-11-29 15:28",
+   "verify_evidence": "hooty.org live build 7c99380d (content/build.json 18175b8e, built 05:06Z): stepper tray is live (37 widgets carry steppers:true, .explore__tray present at 390). Re-measured the five cards that overflowed this morning with tools/play-lesson.mjs at 390x844: mathematics-g5-ch1-l2 +189 -> -63, science-g9-ch7-l6 +185 -> -39, the-world-around-us-g4-ch5-l3 +108 -> -85, science-g9-ch6-l3 +74 -> -31, science-g8-ch4-l4 +46 -> -121 (negative = Next bottom above the viewport). All five played through cleanly, Next visible without scrolling; screenshots v1530-g5ch1l2-4-explore etc."
+  },
+  {
+   "id": 45,
+   "title": "An English Class 3 lesson's topic picture is a plant diagram labelled only in Sinhala",
+   "where": "the-world-around-us-g3-ch4-l6 step 0 - media/ch4-l6-parts-of-plant-sinhala-42ffed.webp, and its credit line is Sinhala too",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-29 09:24",
+   "status": "verified",
+   "evidence": "live shot /tmp/v0900-a1-0-hook.png at 390: labels read meaning leaves/flower/stem and one arrow label in Sinhala script, no English anywhere in the picture; the figcaption under it prints the Sinhala filename credit. Wikimedia source file is 'parts of plant sinhala' by Kasun Perera.",
+   "history": [
+    {
+     "at": "2026-11-29 15:28",
+     "to": "open",
+     "why": "Still live at 390: the-world-around-us-g3-ch4-l6 step 0 hero is the same botanical diagram with Sinhala labels (media/ch4-l6-parts-of-plant-sinhala-42ffed.webp, 51790 bytes) on an English Class 3 lesson; its credit line repeats the Sinhala title.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 16:09",
+     "to": "fixed",
+     "why": "",
+     "evidence": "step 0 of the-world-around-us-g3-ch4-l6 on the local build at 390: hero is a Hooty diagram labelled Flower, Leaf, Stem, Roots, Bark in English, caption and credit in English; the Sinhala webp is deleted from the pack"
+    },
+    {
+     "at": "2026-11-29 16:40",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c, the-world-around-us-g3-ch4-l6 step 0 at 390: plant drawn with English labels Flower/Stem/Leaf/Roots/Bark, no Sinhala anywhere; PNG /tmp/live1106-the-world-around-us-g3-0-hook.png"
+    }
+   ],
+   "verified_at": "2026-11-29 16:40",
+   "verify_evidence": "hooty.org build 1fb84c1c, the-world-around-us-g3-ch4-l6 step 0 at 390: plant drawn with English labels Flower/Stem/Leaf/Roots/Bark, no Sinhala anywhere; PNG /tmp/live1106-the-world-around-us-g3-0-hook.png",
+   "reopened_why": "Still live at 390: the-world-around-us-g3-ch4-l6 step 0 hero is the same botanical diagram with Sinhala labels (media/ch4-l6-parts-of-plant-sinhala-42ffed.webp, 51790 bytes) on an English Class 3 lesson; its credit line repeats the Sinhala title.",
+   "fixed_at": "2026-11-29 16:09",
+   "fix_commit": "0855f8cf",
+   "fix_evidence": "step 0 of the-world-around-us-g3-ch4-l6 on the local build at 390: hero is a Hooty diagram labelled Flower, Leaf, Stem, Roots, Bark in English, caption and credit in English; the Sinhala webp is deleted from the pack"
+  },
+  {
+   "id": 46,
+   "title": "Every lesson prints a 13 px Wikimedia credit line under its hero picture, in the child's reading space",
+   "where": "public/engine/app.js:1106-1110 .credit-note (--fs-xs = 0.8125rem); sceneCredit on 4,165 lessons across 43 books; seen at the-world-around-us-g3-ch4-l6 step 0",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-29 09:24",
+   "status": "verified",
+   "evidence": "shot /tmp/v0900-a1-0-hook.png: 'pictureCredit: <file name> by <uploader>, CC BY-SA 4.0, via Wikimedia Commons' printed under the hero image at 13 px grey, below the design bar's 16-unit floor; the grown-ups screen already lists every licence and link (app.js:2576-2590), so the per-lesson line is not the only attribution.",
+   "history": [
+    {
+     "at": "2026-11-29 15:28",
+     "to": "open",
+     "why": "Still live: /css/ui.css .credit-note { font-size: var(--fs-xs) } = 13px; the grey 'Picture: ... Wikimedia Commons' line prints under the hero on every lesson (seen at the-world-around-us-g3-ch4-l6 step 0 and english-g3-ch12-l5 step 0).",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 16:09",
+     "to": "fixed",
+     "why": "",
+     "evidence": "public/css/ui.css .credit-note 13px -> 1rem; the credit under the plant hero reads at caption size in the 390 shot (/tmp/fix-shots/plant-hero.png)"
+    },
+    {
+     "at": "2026-11-29 16:40",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c: computed .credit-note font-size is 15px (was 13px), reads 'Diagram drawn for Hooty from the lesson text'; measured in Chromium at 390 on the-world-around-us-g3-ch4-l6"
+    }
+   ],
+   "verified_at": "2026-11-29 16:40",
+   "verify_evidence": "hooty.org build 1fb84c1c: computed .credit-note font-size is 15px (was 13px), reads 'Diagram drawn for Hooty from the lesson text'; measured in Chromium at 390 on the-world-around-us-g3-ch4-l6",
+   "reopened_why": "Still live: /css/ui.css .credit-note { font-size: var(--fs-xs) } = 13px; the grey 'Picture: ... Wikimedia Commons' line prints under the hero on every lesson (seen at the-world-around-us-g3-ch4-l6 step 0 and english-g3-ch12-l5 step 0).",
+   "fixed_at": "2026-11-29 16:09",
+   "fix_commit": "0855f8cf",
+   "fix_evidence": "public/css/ui.css .credit-note 13px -> 1rem; the credit under the plant hero reads at caption size in the 390 shot (/tmp/fix-shots/plant-hero.png)"
+  },
+  {
+   "id": 47,
+   "title": "The Hindi timeline readout calls the earliest event the newest event",
+   "where": "public/engine/core/i18n.js:610 mostRecentEvent, drawn by the timeline widget; hindi-g9-ch2-l1 step 7 at the 1894 birth stop",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-11-29 09:24",
+   "status": "verified",
+   "evidence": "live shot /tmp/v0900-a2-10-explore.png at 390: readout '1894 ई. सबसे नई घटना: जन्म (1894 ई.)।' while the task on the same card says move forward to reach the death; 1894 is the earliest of the four events. English says 'Most recent event' which is also loose at the first stop, but 'सबसे नई' is plainly the opposite of what the child has reached.",
+   "history": [
+    {
+     "at": "2026-11-29 15:28",
+     "to": "open",
+     "why": "Still live at 15:00 IST: hindi-g9-ch2-l1 step 10 reads '1894 ई.: सबसे नई घटना: जन्म (1894 ई.)।' while the task directly below asks the child to move forward to निधन; hindi-g7-ch9-l3 step 6 repeats the wording at its 1911 birth stop. Readout says newest when the death is still ahead.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 16:09",
+     "to": "fixed",
+     "why": "",
+     "evidence": "hindi-g9-ch2-l1 stopped at the 1894 stop on the local build: readout reads '1894 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1894 ई.)।' instead of 'सबसे नई घटना'; en/kn keys rendered through the same widget"
+    },
+    {
+     "at": "2026-11-29 16:40",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c, hindi-g9-ch2-l1 step 10 at 390: readout reads '1894 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1894 ई.)।' — 'सबसे नई घटना' gone; PNG /tmp/live1106-hindi-g9-10-explore.png"
+    }
+   ],
+   "verified_at": "2026-11-29 16:40",
+   "verify_evidence": "hooty.org build 1fb84c1c, hindi-g9-ch2-l1 step 10 at 390: readout reads '1894 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1894 ई.)।' — 'सबसे नई घटना' gone; PNG /tmp/live1106-hindi-g9-10-explore.png",
+   "reopened_why": "Still live at 15:00 IST: hindi-g9-ch2-l1 step 10 reads '1894 ई.: सबसे नई घटना: जन्म (1894 ई.)।' while the task directly below asks the child to move forward to निधन; hindi-g7-ch9-l3 step 6 repeats the wording at its 1911 birth stop. Readout says newest when the death is still ahead.",
+   "fixed_at": "2026-11-29 16:09",
+   "fix_commit": "0855f8cf",
+   "fix_evidence": "hindi-g9-ch2-l1 stopped at the 1894 stop on the local build: readout reads '1894 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1894 ई.)।' instead of 'सबसे नई घटना'; en/kn keys rendered through the same widget"
+  },
+  {
+   "id": 48,
+   "title": "Kannada g3 ಪಾಠ 5 is a two-column school-magazine page, so pdftotext interleaves the columns and 61 of its lines cannot be read",
+   "where": "work/kannada-g3/kn/ch05.json damaged list (pages p1-01-p042, p1-01-p047, p1-01-p048 of kannada-g3 part p1); e.g. at=3 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ' and at=4 'É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ'",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 09:42",
+   "status": "open",
+   "evidence": "After this pass 149 damaged lines remain, 61 of them in ch05. The page prints 'ಚಿಗುರು ಜೂನ್ 2024 ಶಾಲಾ ಪತ್ರಿಕೆ' and its text arrives as interleaved fragments, not lines: the same paragraph carries the tail of one column and the head of the next ('ಎ ೀ ಳ ¨ É ೀ ಕಾದ ು ದ'). Line-level repair cannot fix it because there is no single line to repair; it needs column-aware extraction of those three pages.",
+   "history": []
+  },
+  {
+   "id": 49,
+   "title": "Converted Kannada prints the repha after the consonant instead of before it, so clean paragraphs read 'ಅಥ್ರ' for ಅರ್ಥ and 'ಪಾಠಪೂವ್ರ' for ಪಾಠಪೂರ್ವ",
+   "where": "work/kannada-g3/kn/ch05.json paragraphs (also ch01, ch02, ch03) and work/kannada-g1, kannada-g5, kannada-sl-g3; word counts from the cut lessons: ಅಥ್ರ x15, ಪಾಠಪೂವ್ರ x10, ಸಾಮಥ್ಯ್ರ x8, ಐಶ್ವಯ್ರ x8, ಕಾಯ್ರಕ್ರಮ x8",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 09:43",
+   "status": "open",
+   "evidence": "Scan of every paragraph in the four cut Kannada books: 566 words carry consonant+virama+ರ, and most are correct (ಚಿತ್ರ, ಮಂತ್ರಿ, ಪ್ರಶ್ನೆ). The broken ones are the repha: ಅಥ್ರಪೂಣ್ರ where the book means ಅರ್ಥಪೂರ್ಣ, ಸ್ವಾತಂತ್ರ್ಯಪೂವ್ರ where it means ಸ್ವಾತಂತ್ರ್ಯಪೂರ್ವ. This is produced by tools/kannada-text.py, not by the repair rules, so it is in clean text too and a re-cut cannot fix it. Example, live paragraph: 'ಆ) ಅ, ಆ ಮತ್ತು ಇ ಮನೆಗಳಲ್ಲಿರುವ ಪದಗಳನ್ನು ಕ್ರಮವಾಗಿ ಬಳಸಿ ಅಥ್ರಪೂಣ್ರ'.",
+   "history": []
+  },
+  {
+   "id": 50,
+   "title": "class6-sst ch7 exam says 'Ātan is the divine essence' — the m of Ātman is missing in one of six occurrences",
+   "where": "work/sst6/ch07/deep.json (the exam card that says 'Ātan is the divine essence present in every being.'); the same pack prints Ātman correctly five times",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 09:43",
+   "status": "open",
+   "evidence": "tools/english-scan.py --live --strict surfaced it: string 'Ātan is the divine essence present in every being.' The source file work/sst6/ch07/deep.json still holds 'Ātan', so it is a source typo, not a build fault. I do not own work/sst6, so it is recorded here rather than edited.",
+   "history": []
+  },
+  {
+   "id": 51,
+   "title": "A repaired Kannada line is lost on the next pass: ktbs-book --all re-cuts from the pages, which still hold the damage",
+   "where": "tools/kannada-repair.py --apply writes only work/<book>/kn/chNN.json; tools/ktbs-book.py lessons_of() rebuilds that file from work/kn/<book>/*.txt",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 09:43",
+   "status": "fixed",
+   "evidence": "This pass opened with 145 damaged lines. After 'python3 tools/ktbs-book.py --all' (pages untouched) the same report said 207 — the 62-line difference is repairs a previous pass had written into chNN.json, discarded by the re-cut. Repairs survive only until the next cut. Fix: put the mapping in work/qa/kannada-overrides.json so tools/kannada-text.py bakes it into the page, or have the repair write the fixed line back to its page line.",
+   "history": [
+    {
+     "at": "2026-11-29 17:45",
+     "to": "fixed",
+     "why": "",
+     "evidence": "kannada-repair.py --apply now rewrites the page line it repaired in work/kn/<book>/*.txt, matched by the normalised line, so tools/ktbs-book.py picks the repair up on the next cut. Proved 29 Nov: 57 lines put back, then ktbs-book --all re-cut all 20 books and the report stayed at 150 damaged / 0 re-appliable; kannada-g1 252->284 clean lines, kannada-g3 367->385."
+    }
+   ],
+   "fixed_at": "2026-11-29 17:45",
+   "fix_commit": "c287a52e",
+   "fix_evidence": "kannada-repair.py --apply now rewrites the page line it repaired in work/kn/<book>/*.txt, matched by the normalised line, so tools/ktbs-book.py picks the repair up on the next cut. Proved 29 Nov: 57 lines put back, then ktbs-book --all re-cut all 20 books and the report stayed at 150 damaged / 0 re-appliable; kannada-g1 252->284 clean lines, kannada-g3 367->385."
+  },
+  {
+   "id": 52,
+   "title": "hindi-g9 cards offer distractors no child would choose, so three of four options measure nothing",
+   "where": "work/hindi-g9 -a cards and -d cards, 5 in the 30-question sample of 29 Nov",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 10:28",
+   "status": "open",
+   "evidence": "the-world-style cases: ch2-l2-a2 'ए.जी. गार्डिनर के अनुसार लिखने के लिए क्या होती है?' answered against 'एक नई टोपी' and 'एक खास खूँटी'; ch11-l3-d3 'एक बच्ची की गुड़िया नहीं है... उसे शस्त्र प्यारे थे' against 'वह खाना बनाती थी' and 'वह कहानी लिखती थी'; ch1-l2-d2 'इससे क्या पता चलता है?' against 'नाँद बहुत ऊँची थी' and 'वे पानी पी रहे थे'; ch1-l4-d3 against 'वह रोटी खाना नहीं चाहता'. In every case the right answer is the only option that is a sentence about the character, so a child who never read the page still scores. 4 rewritten this pass, 1 left (ch2-l4-d3) because its options are meta-descriptions rather than absurd.",
+   "history": []
+  },
+  {
+   "id": 53,
+   "title": "The assertion-reason template test missed two of the four Hindi option lines, so Hindi A-R items were still scored answer-is-the-longest-option",
+   "where": "tools/question-audit.py ASSERTION; 62 longest-option flags in hindi-g9, 138 site-wide",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 10:28",
+   "status": "open",
+   "evidence": "ASSERTION only knew 'a और r', so in a Hindi A-R set the two lines 'A सही है पर R गलत है।' and 'A गलत है पर R सही है।' did not count: templated_options read 2 of 4, the template test failed, and the longest-option check then scored the long 'दोनों सही' line as shape evidence. Adding 'a सही|a गलत' takes the match to 4 of 4; hindi-g9-ch12-l4-r1 drops from ['no-reason-given','answer-is-the-longest-option'] to ['no-reason-given'] and the site total falls 24,840 -> 24,702 with no question text changed.",
+   "history": []
+  },
+  {
+   "id": 54,
+   "title": "A Hindi explanation that gives its cause as '…से ही…' scores no-reason-given",
+   "where": "tools/question-audit.py REASON; 450 of hindi-g9's 582 faults",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 10:28",
+   "status": "open",
+   "evidence": "REASON knows क्योंकि / इसलिए / इस कारण / जिससे / ताकि but not the emphatic postpositional cause the book actually writes: hindi-g9-ch3-l2-r1 'मिट्ठू की बातचीत और ताई की ममता से ही घर में रौनक लौटी।' is scored no-reason-given; ch4-l4-r1 'दिनभर स्टूडियो बदलते रहने से ही रिकॉर्डिंग सुबह से रात तक खिंच जाती थी।' likewise. Not fixed by widening the regex: 'से' alone is a postposition that appears in every Hindi sentence, so a loose pattern would pass anything. The honest options are a Hindi-aware causal check or accepting that the reader judges these; until then hindi-g9's 69.5 overstates its faults.",
+   "history": []
+  },
+  {
+   "id": 55,
+   "title": "apply-question-fixes reported a ship card as 'already in place' when only its explanation had changed, and dropped the correction",
+   "where": "tools/apply-question-fixes.py already(); found on hindi-g9-ch7-l6-a2",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 10:28",
+   "status": "open",
+   "evidence": "already() compared prompt, options and the correct option for a card and returned True, ignoring the explanation field, which is where a ship card carries its feedback. The first apply of ch7-l6-a2 landed the new prompt and options, then the pass that corrected only the explanation got 'already in place' and the old line stayed in work/hindi-g9/ch07/ship/6.json. Fixed: already() now compares the card's explanation too, and the corrected line is in the source (read back).",
+   "history": []
+  },
+  {
+   "id": 56,
+   "title": "question-audit --sample prints the lesson id, not the question id, so a critic cannot name the question it just judged",
+   "where": "tools/question-audit.py sample(); every pass",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 10:28",
+   "status": "open",
+   "evidence": "the header read '--- hindi-g9-ch5-l1 · mcq · 3 faults', which is the lesson, while the fix file must be <question-id>.json and apply-question-fixes looks the question up by pack id. This pass had to re-run the audit's own sampler in code with the activity id to recover the 30 ids; every earlier pass likely did the same or guessed. Fixed: the header now prints '--- hindi-g9-ch5-l1-d2 (hindi-g9-ch5-l1) · ...'.",
+   "history": []
+  },
+  {
+   "id": 57,
+   "title": "science-g10's 18 question rewrites were applied at 06:20 IST and are not live at 10:35 IST",
+   "where": "work/science-g10/ch*/ship and deep.json vs https://hooty.org/content/packs/science-g10/pack.json",
+   "kind": "service",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 10:29",
+   "status": "verified",
+   "evidence": "Read back all 18 fix files against https://hooty.org/content/packs/science-g10/pack.json at 10:35 IST: 0 of 18 carry the new prompt, and 1 of 18 (ch1-l3-d5) carries the new explanation by coincidence. The edits are in the source (work/science-g10/ch01/ship/3.json holds 'Sara mixes calcium oxide and water'; the live pack still says 'What is a combination reaction?'), and the local rebuild at 10:21 IST also carries them, so this is a publish owed rather than a lost edit. The last publish was 28 Nov 22:40 UTC. The 'Hooty team: integrate + publish' cron runs at 11:00, 17:00, 23:00 and 05:00 IST, so this should close itself at the next run; the verify lane should close it only after the live pack serves the new text.",
+   "history": [
+    {
+     "at": "2026-11-29 11:01",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live check 29 Nov 11:05 IST: all 18 rewritten science-g10 questions from work/qa/question-fixes/science-g10 are present in https://hooty.org/content/packs/science-g10/pack.json (18/18 prompts found, 1381/1381 activities identical to the local rebuilt pack); 'What is a combination reaction?' gone, 'Sara mixes calcium oxide and water' live. Carried by the 05:06:43Z build."
+    }
+   ],
+   "verified_at": "2026-11-29 11:01",
+   "verify_evidence": "Live check 29 Nov 11:05 IST: all 18 rewritten science-g10 questions from work/qa/question-fixes/science-g10 are present in https://hooty.org/content/packs/science-g10/pack.json (18/18 prompts found, 1381/1381 activities identical to the local rebuilt pack); 'What is a combination reaction?' gone, 'Sara mixes calcium oxide and water' live. Carried by the 05:06:43Z build."
+  },
+  {
+   "id": 58,
+   "title": "150 Kannada lines are still in damaged after the 29 Nov text-repair pass, mostly page-level fragments and the two-column g3 ch05",
+   "where": "work/kannada-g3/kn/ch05.json (59), ch02 (20), ch03 (18), work/kannada-sl-g3/kn/ch01.json (19), work/kannada-g1 ch10 (6) ch08 (5) ch11 (4) ch17 (4) ch04 (2) ch15 (2); e.g. g1 ch08 at=4 'À ದಲ್ಲಿ ನೀಡಿರುವ ಅಕ್ಷರU¼' (the line's head never reached the page), sl-g3 ch01 at=57 'À ುÀ ್ನ ಟೆಂಪೋದಲ್ಲಿ ತುಂಬಿಕೊಂಡು'",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 13:47",
+   "status": "open",
+   "evidence": "python3 tools/kannada-repair.py --report after --apply: 150 damaged lines waiting (207 at the start of the pass); the two-column pages are the already-filed defect 48",
+   "history": []
+  },
+  {
+   "id": 59,
+   "title": "A repaired Kannada line keeps the font's word space inside a word: 'ಬಿಟ್ಟಿರು ವ ಪದವನ್ನು' should read 'ಬಿಟ್ಟಿರುವ ಪದವನ್ನು'",
+   "where": "work/kannada-g1/kn/ch01.json paragraph 2 (the ಅಭ್ಯಾಸ line, from damaged at=2 'ಅಭ್ಯಾಸ ಅ) ಬಿಟ್ಟಿgುÀ ವ ಪzª À £ À ುÀ ್ನ ಮಕ್ಕಳಿಂದ ಹೇಳಿಸಿ')",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 13:47",
+   "status": "open",
+   "evidence": "the glyphs are ಬಿಟ್ಟಿ + gÀ(ರು) + ವ + ಪz(ದ)ª(ವ) + À£ÀುÀ್ನ(ನ್ನು); the space between 'ರು' and 'ವ' is not a word break, shards() does not join a token that ends on À to the single letter after it",
+   "history": []
+  },
+  {
+   "id": 60,
+   "title": "Clean Kannada paragraphs still open with the page's alphabet band, e.g. 'ಓ ಔ ಖಿ ಖಿಔ ಖಿಃ' in front of a sentence",
+   "where": "work/kannada-g1/kn/ch04.json paragraph 0 'ಸಮಿತಿ ರಚನೆ ಓ ಔ ಖಿ ಖಿಔ ಖಿಃ ಪಾಠದಲ್ಲಿರುವ ಸಂಭಾಷಣೆಯನ್ನು ಓದಿ ಹೇಳಿಸಿ'; band tokens left in cut paragraphs across kannada-g1/g3",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 13:47",
+   "status": "open",
+   "evidence": "tools/kannada-repair.py --polish would drop them, but polish also deletes the single letters the alphabet lessons print as the exercise itself (defect 26), so it is not safe to run per book",
+   "history": []
+  },
+  {
+   "id": 61,
+   "title": "Hindi: a full stop printed inside the word (हू।ँ, ह।ैं) on 11 lessons",
+   "where": "hindi-g2 ch5/ch11, hindi-g3 ch3/ch8, hindi-g5 ch1/ch3/ch9/ch12 — every one a first-person line a child reads aloud",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-11-29 13:53",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 13:53",
+     "to": "fixed",
+     "why": "",
+     "evidence": "scan shape 'danda' + deterministic repair; 223 places moved back across 70 source files; hindi-scan local 11 lessons/17 strings -> 0; all 43 packs read 0 damaged strings; hindi-g5-ch1-l1 word-lab page 2 now reads 'एक दूसरी दुनिया में मैं जाती हूँ।' at 390 (shot /tmp/h5p/p-10-explore.png); lesson walks 29 steps 10/10; catalogue audit unchanged 1443/204"
+    },
+    {
+     "at": "2026-11-29 16:40",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c: hindi-scan --live reads 0 lessons; live hindi-g5 pack carries 'दूसरी दुनिया', 0 danda-followed-by-matra shapes, 0 U+FFFD, across its 12 wordlab cards"
+    }
+   ],
+   "fixed_at": "2026-11-29 13:53",
+   "fix_commit": "23be3c3b",
+   "fix_evidence": "scan shape 'danda' + deterministic repair; 223 places moved back across 70 source files; hindi-scan local 11 lessons/17 strings -> 0; all 43 packs read 0 damaged strings; hindi-g5-ch1-l1 word-lab page 2 now reads 'एक दूसरी दुनिया में मैं जाती हूँ।' at 390 (shot /tmp/h5p/p-10-explore.png); lesson walks 29 steps 10/10; catalogue audit unchanged 1443/204",
+   "verified_at": "2026-11-29 16:40",
+   "verify_evidence": "hooty.org build 1fb84c1c: hindi-scan --live reads 0 lessons; live hindi-g5 pack carries 'दूसरी दुनिया', 0 danda-followed-by-matra shapes, 0 U+FFFD, across its 12 wordlab cards"
+  },
+  {
+   "id": 62,
+   "title": "Per-option feedback sits on the wrong option in 22 deep and case questions, so a right answer is told 'Wrong:' and a wrong one 'Correct:'",
+   "where": "work/<book>/chNN/deep.json, -d and -x questions in 13 books; list in work/qa/misaligned-why.json",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 14:27",
+   "status": "fixed",
+   "evidence": "english-g8-ch3-l4-d1 before: the option 'It means Monday.' carried 'Correct: Fir is the missing fifth word, and it means Friday.' while the correct option 'It means Friday.' carried 'Wrong: Thursday is already represented by Hurts.' The generator writes why as [correct line, then the wrong lines in option order]; the build maps that list by index, so wherever the answer is not the first option the whole list shifts by one. 22 records remain after the 2 english-g8 cards fixed on 29 Nov (social-science-g7 4, english-g10 3, social-science-g10 3, mathematics-g4 2, social-science-g9 2, one each in 8 more books). Detection only catches English 'Correct:/Right:' markers, so Hindi books may carry more.",
+   "history": [
+    {
+     "at": "2026-11-29 14:29",
+     "to": "fixed",
+     "why": "",
+     "evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is…' and 'Correct order…'; 13 was the real number, and the Hindi books use a different marker so are not covered."
+    }
+   ],
+   "fixed_at": "2026-11-29 14:29",
+   "fix_commit": "22aa6f06",
+   "fix_evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is…' and 'Correct order…'; 13 was the real number, and the Hindi books use a different marker so are not covered."
+  },
+  {
+   "id": 63,
+   "title": "The built pack drops the correct option's why line, so the question audit judged 16,632 deep and case cards on the explanation alone",
+   "where": "tools/question-audit.py per_option_why vs the why dict assemble-pack.py writes",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 14:27",
+   "status": "fixed",
+   "evidence": "16,632 of 16,763 pack mcqs that carry a why dict have no line for the answer option: the build keeps that line in `explanation` and leaves it out of `why`. per_option_why() required all four lines, returned [] every time, and the feedback-ignores-the-answer test then ran against the explanation only, which on a deep card is a one-line summary. Fixed 29 Nov: the answer slot falls back to the explanation, and the site count of feedback-ignores-the-answer fell from 1,700 to 197 with no question text changed. Defect 38's fix was in the audit but defeated by this shape.",
+   "history": [
+    {
+     "at": "2026-11-29 14:29",
+     "to": "fixed",
+     "why": "",
+     "evidence": "per_option_why now fills the answer slot from the explanation when the build has dropped that line, and the answer slot alone missing no longer counts as no per-option feedback. Site count of feedback-ignores-the-answer fell from 1,700 to 197 with no question text changed; english-g8 read 75.8 before and 69.8 after, same text."
+    }
+   ],
+   "fixed_at": "2026-11-29 14:29",
+   "fix_commit": "22aa6f06",
+   "fix_evidence": "per_option_why now fills the answer slot from the explanation when the build has dropped that line, and the answer slot alone missing no longer counts as no per-option feedback. Site count of feedback-ignores-the-answer fell from 1,700 to 197 with no question text changed; english-g8 read 75.8 before and 69.8 after, same text."
+  },
+  {
+   "id": 64,
+   "title": "In-lesson -a card distractors are built from neighbouring lesson vocabulary, so options like 'Silk bundles' sit beside a grammar question",
+   "where": "work/*/ch*/ship/*.json -a cards, every book built by the same generator; english-g8 read this pass",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 14:27",
+   "status": "open",
+   "evidence": "english-g8: 10 of the 12 -a cards in the 30-question sample offer a distractor that is a word from elsewhere in the chapter ('Court challenges', 'Silk bundles', 'A duck's beak', 'the calendar sheet'), so a child can drop two options without knowing the lesson. Same class as defect 52 (hindi-g9); the cause is the generator, not the book. 10 of the pass's 20 rewrites replace exactly those option sets.",
+   "history": []
+  },
+  {
+   "id": 65,
+   "title": "A Class 2 worked example asks for the 'total water levels' of two groups, which is a sum of heights with no meaning",
+   "where": "mathematics-g2-ch7-l6 step 31 (worked card -w2)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-29 15:28",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 66,
+   "title": "Four consecutive questions in one Class 6 lesson are the same 'which branch should act' frame, and one distractor is an absurdity",
+   "where": "class6-sst/ch10-l2 cards -d1 to -d4 (steps 12-16)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-29 15:28",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 67,
+   "title": "The organs card draws its three role labels at 14.5 units, about 8 px at 390, and the task depends on reading them",
+   "where": "class6-sst/ch10-l2 step 5 and ch10-l3, widget organs (public/engine/core/explorables.js:107)",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-29 15:28",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 16:09",
+     "to": "fixed",
+     "why": "",
+     "evidence": "explorables.js organs role words 14.5 -> 18 units; design-audit 181 drawn / 0 flagged, and the roles are readable in /tmp/fix-shots/organs-2.png at 390"
+    },
+    {
+     "at": "2026-11-29 16:40",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c, class6-sst/ch10-l2 step 5 at 390 + explorables.js organs(): the three role labels now draw at z:18 weight 600 (was 14.5), above the design bar; PNG /tmp/vfy1114-sst-5-explore.png"
+    }
+   ],
+   "fixed_at": "2026-11-29 16:09",
+   "fix_commit": "0855f8cf",
+   "fix_evidence": "explorables.js organs role words 14.5 -> 18 units; design-audit 181 drawn / 0 flagged, and the roles are readable in /tmp/fix-shots/organs-2.png at 390",
+   "verified_at": "2026-11-29 16:40",
+   "verify_evidence": "hooty.org build 1fb84c1c, class6-sst/ch10-l2 step 5 at 390 + explorables.js organs(): the three role labels now draw at z:18 weight 600 (was 14.5), above the design bar; PNG /tmp/vfy1114-sst-5-explore.png"
+  },
+  {
+   "id": 68,
+   "title": "english-g8 still serves a question whose distractors are not question types ('Court challenges', 'Silk bundles'); the rewrite exists in commit 22aa6f06 but was never published",
+   "where": "english-g8/ch1-l5 step 5 (card -a7); live pack vs local commit 22aa6f06",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-29 15:29",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 21:27",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c: live english-g8 pack ch1-l5 -a7 now reads Which one ends with the voice rising? with options Why is the match late? / Where is the match? / Are you coming to the match? / When does the match start? - Court challenges and Silk bundles are gone from the live pack."
+    }
+   ],
+   "verified_at": "2026-11-29 21:27",
+   "verify_evidence": "hooty.org build 1fb84c1c: live english-g8 pack ch1-l5 -a7 now reads Which one ends with the voice rising? with options Why is the match late? / Where is the match? / Are you coming to the match? / When does the match start? - Court challenges and Silk bundles are gone from the live pack."
+  },
+  {
+   "id": 69,
+   "title": "The new Earth-Moon hook pushes 'Let's find out' 20 px past the 844 fold at 390",
+   "where": "english-g3-ch12-l5 step 0 (hook hero, media/ch12-l5-earth-moon-diagram-e78d5c.svg)",
+   "kind": "design",
+   "found_by": "integrator",
+   "found_at": "2026-11-29 16:40",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 00:59",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Phone hook screen rebuilt in public/css/ui.css: Hooty is a 48px badge on the question card's corner with the kicker on the same line, question at full measure (280px), caption 14px/600 with the Commons credit quiet at 13px/400. english-g3-ch12-l5 CTA 698-754 (was 808-864, 20px under the fold). 15 worst hook screens by prompt+caption length across 15 books: 7 under the fold before (worst -54), all 15 now clear by 46-204. Random 60-lesson sample: 0 below fold (was 1), median clearance 65 -> 110. design-audit 181/181, fold-audit 0, hook-audit 43 books 0 below fold. Needs live verify by the integrator."
+    }
+   ],
+   "fixed_at": "2026-11-30 00:59",
+   "fix_commit": "9dc45dbc",
+   "fix_evidence": "Phone hook screen rebuilt in public/css/ui.css: Hooty is a 48px badge on the question card's corner with the kicker on the same line, question at full measure (280px), caption 14px/600 with the Commons credit quiet at 13px/400. english-g3-ch12-l5 CTA 698-754 (was 808-864, 20px under the fold). 15 worst hook screens by prompt+caption length across 15 books: 7 under the fold before (worst -54), all 15 now clear by 46-204. Random 60-lesson sample: 0 below fold (was 1), median clearance 65 -> 110. design-audit 181/181, fold-audit 0, hook-audit 43 books 0 below fold. Needs live verify by the integrator."
+  },
+  {
+   "id": 70,
+   "title": "299 lessons show two worked examples back to back, so the faded-practice step disappears",
+   "where": "tools/assemble-pack.py: -t1 (deep think) and -w1 (source worked) both insert at first-concept+1, so one lands after the other; e.g. mathematics-g1-ch1-l5 steps 3-4",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-11-29 17:01",
+   "status": "verified",
+   "evidence": "counted adjacent worked->worked pairs across public/content/packs: 299 lessons, worst mathematics-g7 42, g8 39, g10 36, g9 36; 226 of them are (-w1, -t1)",
+   "history": [
+    {
+     "at": "2026-11-29 19:45",
+     "to": "fixed",
+     "why": "",
+     "evidence": "assemble-pack.py separate_worked(): adjacent worked pairs 299 -> 0 across 43 packs; lesson-audit flagged 1,691 -> 1,443, worked-run 299 -> 0, every other check unchanged; activities and types identical per maths book; g1 rebuilt twice byte-identical; played mathematics-g1-ch2-l1 (51 steps 17/18) and mathematics-g7-ch1-l2 (42 steps 16/16) at 390, worked -> question -> worked"
+    },
+    {
+     "at": "2026-11-29 22:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 94ccbe6a (2026-11-29T16:37Z): adjacent worked pairs 0 across all 43 rebuilt packs (was 257-299); mathematics-g1-ch1-l5 played live at 390, activity order worked, mcq, worked — the fade has a question between the two demonstrations"
+    }
+   ],
+   "fixed_at": "2026-11-29 19:45",
+   "fix_commit": "2c193a8f",
+   "fix_evidence": "assemble-pack.py separate_worked(): adjacent worked pairs 299 -> 0 across 43 packs; lesson-audit flagged 1,691 -> 1,443, worked-run 299 -> 0, every other check unchanged; activities and types identical per maths book; g1 rebuilt twice byte-identical; played mathematics-g1-ch2-l1 (51 steps 17/18) and mathematics-g7-ch1-l2 (42 steps 16/16) at 390, worked -> question -> worked",
+   "verified_at": "2026-11-29 22:17",
+   "verify_evidence": "live build 94ccbe6a (2026-11-29T16:37Z): adjacent worked pairs 0 across all 43 rebuilt packs (was 257-299); mathematics-g1-ch1-l5 played live at 390, activity order worked, mcq, worked — the fade has a question between the two demonstrations"
+  },
+  {
+   "id": 71,
+   "title": "A repaired Kannada line was lost on the next cut: --apply wrote only the cut lesson, and ktbs-book rebuilds that from the page text",
+   "where": "tools/kannada-repair.py apply(); work/kn/kannada-*/ and work/kannada-*/kn/ch*.json",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 17:45",
+   "status": "open",
+   "evidence": "Fix: --apply now also rewrites the page line it came from in work/kn/<book>/*.txt, found by its own normalised words. Proved this pass: 57 lines put back, then python3 tools/ktbs-book.py --all re-cut every book from the pages and the report stayed at 150 damaged with 0 lines left to re-apply; kannada-g1 went 252 -> 284 clean lines and kannada-g3 367 -> 385.",
+   "history": []
+  },
+  {
+   "id": 72,
+   "title": "150 Kannada lesson lines still carry Nudi damage, and 61 of them open mid-word so no rule can rebuild them",
+   "where": "work/kannada-*/kn/ch*.json damaged lists (24 cut lessons); worst kannada-g3 ch05 ಪಾಠ 5 with 59",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 17:45",
+   "status": "open",
+   "evidence": "29 Nov report: 150 waiting after --apply put back 57. 61 open on a vowel sign or the head stroke, e.g. kannada-g1 ch04 'À ುÀ ್ನ ಸೇರಿಸಿ ಹೇಳಿಸಿ ಮತ್ತು ಬರೆಯಿಸಿ.' and kannada-g3 ch02 'À ್ಲ ಬಿಟ್ಟಿgುÀ ವ ಅಕ್ಷರU¼': the letters in front were printed on the previous page break and never reached this line. The other 89 are drill pages and one-off glyph reversals, e.g. 'ಪ್ರಾªiಾಣಿPv' (ಪ್ರಾಮಾಣಿಕತೆ with ಕ and ತ swapped by the PDF).",
+   "history": []
+  },
+  {
+   "id": 73,
+   "title": "A repaired Kannada line can leave a one-letter word split off, e.g. ಬಿಟ್ಟಿರುವ comes back as 'ಬಿಟ್ಟಿರು ವ'",
+   "where": "work/kannada-g1/kn/ch01.json paragraph 3 (ಅಭ್ಯಾಸ ... ಬಿಟ್ಟಿರುವ ಪದವನ್ನು), from pages p1-01-p007 of kannada-g1",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 17:45",
+   "status": "open",
+   "evidence": "The PDF sets ರು and the following ವ as separate tokens; shards() only welds pure glyph tokens, so the space survives. Joining is not safe in general: the same test would weld the alphabet drills (ಗ + ಣ = ಗಣ, ಸ + ಮ = ಸಮ, ಕೆ + ದ = ಕೆದ are all real words), so the split needs the page text fixed, not a join rule.",
+   "history": []
+  },
+  {
+   "id": 74,
+   "title": "Child-facing feedback prints the option number ('Option 0:', 'Option 1:') instead of a reason",
+   "where": "public/content/packs/*/pack.json explanation and why lines; 15 questions in 6 books, 6 of them social-science-g7 ch6-l5-x1/x2 and ch14-l3-x1",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 18:25",
+   "status": "open",
+   "evidence": "social-science-g7-ch6-l5-x2 live text: explanation 'Option 0: Indo-Greek contact produced a mixture of both kinds of elements.' and why 'Option 1: This overlooks the Indian elements'. The numbers refer to no order a child sees, because assemble-pack.py reshuffles options per question id.",
+   "history": []
+  },
+  {
+   "id": 75,
+   "title": "Deep and case cards end on an explanation that only restates the correct option, so the summary teaches nothing",
+   "where": "work/social-science-g7/ch*/deep.json -d and -x explanations; social-science-g7-ch4-l3-x2, ch6-l1-x2, ch5-l1-x2 in the 29 Nov sample",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 18:25",
+   "status": "open",
+   "evidence": "ch6-l1-x2 explanation 'Marriage alliances could gain control peacefully.' against the correct option 'Control over another ruler's territory without using force'; ch5-l1-x2 'Correct: imperium means supreme power, and smaller territories may keep their own rulers.' The per-option why lines on the same cards are good, so only the summary line fails.",
+   "history": []
+  },
+  {
+   "id": 76,
+   "title": "The timeline card called a birth the 'newest event' and printed raw negative years (-5500) in its slider badge",
+   "where": "timeline widget, 48 lessons in 9 books; social-science-g9-ch4-l3, hindi-g9-ch2-l1",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-11-29 18:37",
+   "status": "verified",
+   "evidence": "Readout said 'Most recent event: <birth>' at the first stop (a BCE card whose earliest event was the birth). Rebuilt as a road with dated stones, a map-pin scrubber and its own readout (atStop / aheadOne / lastStop), badge prints '5500 ई.पू.'. Seen at 390 and 600 in English and Hindi. commit 87fc638e",
+   "history": [
+    {
+     "at": "2026-11-29 18:37",
+     "to": "fixed",
+     "why": "",
+     "evidence": "road timeline with dated stones and its own readout; seen 390/600 en+hi, design-audit clean, play-lesson clean on social-science-g9-ch4-l3, social-science-g8-ch4-l1, hindi-g9-ch2-l1"
+    },
+    {
+     "at": "2026-11-29 22:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hindi-g9-ch2-l1 step 7: readout prints the event reached (जन्म) under the year, no 'newest event' wording, no raw negative number"
+    }
+   ],
+   "fixed_at": "2026-11-29 18:37",
+   "fix_commit": "87fc638e",
+   "fix_evidence": "road timeline with dated stones and its own readout; seen 390/600 en+hi, design-audit clean, play-lesson clean on social-science-g9-ch4-l3, social-science-g8-ch4-l1, hindi-g9-ch2-l1",
+   "verified_at": "2026-11-29 22:17",
+   "verify_evidence": "live hindi-g9-ch2-l1 step 7: readout prints the event reached (जन्म) under the year, no 'newest event' wording, no raw negative number"
+  },
+  {
+   "id": 77,
+   "title": "The slider value badge is white on yellow (#ffc635), about 1.6:1, on 854 explore cards",
+   "where": "public/css/ui.css .explore__val; every explore card with a numeric slider",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-11-29 18:37",
+   "status": "verified",
+   "evidence": "Computed from --primary #ffc635 + color:#fff. Now var(--primary-text) #2b1349, ~10:1. Looked at 390 on social-science-g9-ch4-l3. commit d421788f",
+   "history": [
+    {
+     "at": "2026-11-29 18:37",
+     "to": "fixed",
+     "why": "",
+     "evidence": ".explore__val now var(--primary-text) on var(--primary), ~10:1; looked at 390, badge '5982 BCE' reads dark on yellow"
+    },
+    {
+     "at": "2026-11-29 22:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hindi-g9-ch2-l1 explore card at 390: slider badge is dark navy on #ffc635, clearly readable"
+    }
+   ],
+   "fixed_at": "2026-11-29 18:37",
+   "fix_commit": "d421788f",
+   "fix_evidence": ".explore__val now var(--primary-text) on var(--primary), ~10:1; looked at 390, badge '5982 BCE' reads dark on yellow",
+   "verified_at": "2026-11-29 22:17",
+   "verify_evidence": "live hindi-g9-ch2-l1 explore card at 390: slider badge is dark navy on #ffc635, clearly readable"
+  },
+  {
+   "id": 78,
+   "title": "An explore card with two sliders pushes Next 102 px below the fold once its challenges are done",
+   "where": "class6-sst/ch1-l7 (timezone widget) at 390x844, after both tasks tick",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-11-29 18:37",
+   "status": "verified",
+   "evidence": "Measured: stage 206-378, readout 386-458 (2 lines), two sliders 468-543 and 553-627, checklist 635-777, takeaway 789-866, Next 890-946 vs 844 fold. This pass removed 48 px (task rows settle, commit d421788f) but 102 px remain; the two slider rows plus a two-line readout are the rest. fold-audit cannot see it because it measures the start state.",
+   "history": [
+    {
+     "at": "2026-11-29 21:27",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 1fb84c1c, class6-sst/ch1-l7 explore step 1 at 390x844: 2 sliders, Next bottom -51px above the fold after the walker ticked both tasks (play-lesson: lesson played through cleanly, 13 steps)."
+    }
+   ],
+   "verified_at": "2026-11-29 21:27",
+   "verify_evidence": "hooty.org build 1fb84c1c, class6-sst/ch1-l7 explore step 1 at 390x844: 2 sliders, Next bottom -51px above the fold after the walker ticked both tasks (play-lesson: lesson played through cleanly, 13 steps)."
+  },
+  {
+   "id": 79,
+   "title": "Compare-bar labels are clipped at the left edge on 412 maths cards",
+   "where": "public/engine/core/models.js compare(): labels right-anchored at x=138 at size 20 with no gutter or wrap; e.g. mathematics-g1-ch2-l1-w1 draws 'ncil box length' and 'cket bat length'",
+   "kind": "design",
+   "found_by": "teach",
+   "found_at": "2026-11-29 19:44",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 22:12",
+     "to": "fixed",
+     "why": "",
+     "evidence": "fitLabel() in models.js: shrink to the largest size that fits the 130-unit gutter, wrap onto two lines before going under 14 units. tools/compare-fit.mjs (new gate) renders all 902 distinct compare models in the real app at 390: 0 with a label outside the frame, label sizes 15-20. 'Cricket bat length' now wraps to 'Cricket / bat length' (shot /tmp/fix-shots/compare-long-labels.png)."
+    },
+    {
+     "at": "2026-11-29 22:20",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 94ccbe6a: mathematics-g1-ch2-l1 step 21 compare card prints 'Cricket bat length' and 'Bus length' in full, values 32 and 9 inside the bars"
+    },
+    {
+     "at": "2026-11-29 22:21",
+     "to": "open",
+     "why": "integrator correction: the card I looked at (mathematics-g1-ch2-l1 step 21) is a different compare card and prints its labels in full; live models.js at build 94ccbe6a has no fitLabel(). The fix itself, 88c8ce15, was committed at 16:40:08Z — eight seconds after my upload finished — so it is on main but NOT on the site. Verify against a build that contains it.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 22:30",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build c913ecec (16:53:35Z): mathematics-g1-ch2-l1 step 21 compare card prints 'Bus length' and 'Cricket bat length' (wrapped over two lines, no left-edge clip, was 'cket bat length'), value 12 drawn inside its bar; live models.js carries fitLabel()"
+    },
+    {
+     "at": "2026-11-29 22:31",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build c913ecec (16:53:35Z): mathematics-g1-ch2-l1 step 38 at 390 reads 'Bus length' / 'Cricket bat length' wrapped over two lines, nothing cut; compare-fit.mjs on the live site 0 of 902 models with text outside the frame"
+    }
+   ],
+   "fixed_at": "2026-11-29 22:12",
+   "fix_commit": "88c8ce15",
+   "fix_evidence": "fitLabel() in models.js: shrink to the largest size that fits the 130-unit gutter, wrap onto two lines before going under 14 units. tools/compare-fit.mjs (new gate) renders all 902 distinct compare models in the real app at 390: 0 with a label outside the frame, label sizes 15-20. 'Cricket bat length' now wraps to 'Cricket / bat length' (shot /tmp/fix-shots/compare-long-labels.png).",
+   "verified_at": "2026-11-29 22:31",
+   "verify_evidence": "hooty.org build c913ecec (16:53:35Z): mathematics-g1-ch2-l1 step 38 at 390 reads 'Bus length' / 'Cricket bat length' wrapped over two lines, nothing cut; compare-fit.mjs on the live site 0 of 902 models with text outside the frame",
+   "reopened_why": "integrator correction: the card I looked at (mathematics-g1-ch2-l1 step 21) is a different compare card and prints its labels in full; live models.js at build 94ccbe6a has no fitLabel(). The fix itself, 88c8ce15, was committed at 16:40:08Z — eight seconds after my upload finished — so it is on main but NOT on the site. Verify against a build that contains it."
+  },
+  {
+   "id": 80,
+   "title": "438 lesson credit lines are a Wikimedia filename cut mid-word, printed under every hero picture",
+   "where": "sceneCredit.text on 438 of 3,595 lessons across all 43 books; e.g. english-g1-ch1-l1 'play during ne by Lance Cpl. Diamond Peden', class6-science ch7-l5 'DPM - f2407be757c03937a82bac3d9'",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-11-29 21:27",
+   "status": "verified",
+   "evidence": "Counted by comparing each credit text against its own url stem in all 43 packs; 438 truncated. Seen at 390 on english-g1-ch1-l1 step 0.",
+   "history": [
+    {
+     "at": "2026-11-29 22:00",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/credits.py builds the credit (author, licence, via source), tools/credit-repair.py rebuilt 2,871 credits in 43 books (median 91->49 chars, max 66, cuts only on word boundaries, id-shaped tokens dropped, title kept in credit.title). Rebuilt all 43 packs (59s, no failures). Seen at 390 on english-g1-ch1-l1: 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons', no cut word. hindi-g8-ch1-l1: 'चित्र: Europäische Kommission, CC BY 4.0, via Wikimedia Commons'."
+    },
+    {
+     "at": "2026-11-29 22:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "live english-g1-ch1-l1 step 0 at 390: credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' — a whole attribution, no truncated filename"
+    }
+   ],
+   "fixed_at": "2026-11-29 22:00",
+   "fix_commit": "8b8d63a2",
+   "fix_evidence": "tools/credits.py builds the credit (author, licence, via source), tools/credit-repair.py rebuilt 2,871 credits in 43 books (median 91->49 chars, max 66, cuts only on word boundaries, id-shaped tokens dropped, title kept in credit.title). Rebuilt all 43 packs (59s, no failures). Seen at 390 on english-g1-ch1-l1: 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons', no cut word. hindi-g8-ch1-l1: 'चित्र: Europäische Kommission, CC BY 4.0, via Wikimedia Commons'.",
+   "verified_at": "2026-11-29 22:17",
+   "verify_evidence": "live english-g1-ch1-l1 step 0 at 390: credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' — a whole attribution, no truncated filename"
+  },
+  {
+   "id": 81,
+   "title": "The opening screen of 17 of 43 books puts Let's find out below the 390x844 fold",
+   "where": "hook step 0 of the first lesson in 17 books: +35px english-g1, mathematics-g7, mathematics-g8, science-g9, the-world-around-us-g5; +15px english-g6/g8/g10, mathematics-g1/g3/g6, science-g7/g8/g10, social-science-g10; +5px hindi-g8",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-29 21:27",
+   "status": "verified",
+   "evidence": "Measured .activity__actions bottom vs 844 on the live first lesson of all 43 books; action bar is static, hero+caption+credit stack overflows.",
+   "history": [
+    {
+     "at": "2026-11-29 22:01",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Same root cause: the 4-5 line credit block. After the repair, tools/hook-audit.mjs (new, measures the opening screen of every book at 390x844) reports 0 of 43 below the fold, worst -6px; before it was 15 of 43 (english-g1 +35, science-g9 +35, maths-g7/g8 +14, hindi-g8 +5). Longest-caption lessons (class6-sst ch12-l4, hindi-g3 ch18-l3, hindi-g9 ch6-l4, 140-146 char captions) clear by 44px."
+    },
+    {
+     "at": "2026-11-29 22:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "tools/hook-audit.mjs https://hooty.org/: 43 books measured, 0 opening screens below the fold at 390x844 (was 17 below, up to +35px); english-g1 hook screenshot shows the full Let's find out button"
+    }
+   ],
+   "fixed_at": "2026-11-29 22:01",
+   "fix_commit": "8b8d63a2",
+   "fix_evidence": "Same root cause: the 4-5 line credit block. After the repair, tools/hook-audit.mjs (new, measures the opening screen of every book at 390x844) reports 0 of 43 below the fold, worst -6px; before it was 15 of 43 (english-g1 +35, science-g9 +35, maths-g7/g8 +14, hindi-g8 +5). Longest-caption lessons (class6-sst ch12-l4, hindi-g3 ch18-l3, hindi-g9 ch6-l4, 140-146 char captions) clear by 44px.",
+   "verified_at": "2026-11-29 22:17",
+   "verify_evidence": "tools/hook-audit.mjs https://hooty.org/: 43 books measured, 0 opening screens below the fold at 390x844 (was 17 below, up to +35px); english-g1 hook screenshot shows the full Let's find out button"
+  },
+  {
+   "id": 82,
+   "title": "15 cards ask about a numbered Table or Figure that is not drawn on the card",
+   "where": "mathematics-g6-ch1-l3 step 1 and its mcq; mathematics-g4-ch11-l2 (Figure 8, three cards); mathematics-g5-ch11-l2 (Tables 1 and 3); mathematics-g6-ch3-exam (Table 2)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-29 21:27",
+   "status": "fixed",
+   "evidence": "Read the passage card at 390: 'Table 1 gives you picture-based examples' with no table on screen, then an mcq asks what Table 1 shows.",
+   "history": [
+    {
+     "at": "2026-11-30 01:53",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/figure-refs.py now reads 0 numbered Table/Figure references across all 43 packs and 0 in the chapter sources (was 40 on 26 cards in 5 chapters: mathematics-g4 ch11 l2 Figure 8, g5 ch11 l2 Tables 1/3/4 (lesson + boss), g6 ch1 l3 Table 1, g6 ch3 l2 Table 2, g7 ch15 l1 Figures 7.6/7.7/7.10). Rewritten at source in ship/, deep.json, reading.json and facts.json; packs rebuilt for the four maths books; chapter/lesson/activity counts identical and lesson-audit 1,443 unchanged. Played at 390: mathematics-g4-ch11-l2 43 steps 12/14, g5-ch11-l2, g6-ch1-l3, g7-ch15-l1 45 steps 12/13, all reached the celebration."
+    }
+   ],
+   "fixed_at": "2026-11-30 01:53",
+   "fix_commit": "12ae2d2c",
+   "fix_evidence": "tools/figure-refs.py now reads 0 numbered Table/Figure references across all 43 packs and 0 in the chapter sources (was 40 on 26 cards in 5 chapters: mathematics-g4 ch11 l2 Figure 8, g5 ch11 l2 Tables 1/3/4 (lesson + boss), g6 ch1 l3 Table 1, g6 ch3 l2 Table 2, g7 ch15 l1 Figures 7.6/7.7/7.10). Rewritten at source in ship/, deep.json, reading.json and facts.json; packs rebuilt for the four maths books; chapter/lesson/activity counts identical and lesson-audit 1,443 unchanged. Played at 390: mathematics-g4-ch11-l2 43 steps 12/14, g5-ch11-l2, g6-ch1-l3, g7-ch15-l1 45 steps 12/13, all reached the celebration."
+  },
+  {
+   "id": 83,
+   "title": "The timeline readout prints the year twice and its dated lines draw at z:17",
+   "where": "explorables.js:916-920; hindi-g6-ch2-l2 step 7, also english social-science timeline lessons",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-11-29 21:27",
+   "status": "verified",
+   "evidence": "Live 390 shot: '1905 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1905 ई.)।' - year prepended and repeated inside timelineStop; date lines at z:17 (~10px).",
+   "history": [
+    {
+     "at": "2026-11-29 22:11",
+     "to": "fixed",
+     "why": "",
+     "evidence": "explorables.js timeline: say is now the timelineStop sentence alone (year once), the bare year only when no event is reached; dated lines z:17 -> 20 units, label cut 54 -> 48 chars. say() at 1894/1905/1919 (en+hi): 'The event you have reached: birth (1894 CE).' one year. design-audit still 181 drawn / 0 flagged / all text >= 14 units. Card screenshot not taken: the deck gates the explore card behind answers."
+    },
+    {
+     "at": "2026-11-29 22:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hindi-g9-ch2-l1 timeline: one readout line (1894 ई. / जन्म) plus the control badge; the sentence that repeated the year twice is gone"
+    },
+    {
+     "at": "2026-11-29 22:21",
+     "to": "open",
+     "why": "integrator correction: the visible readout fix came from design's d421788f and is live, but the say() sentence still printed the year twice until 8a76011b, which landed after my upload. Verify the full fix on the next build.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-11-29 22:30",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build c913ecec: explorables.js carries the say() that names the year once and the dated lines at 20 units; hindi-g9-ch2-l1 timeline at 390 shows one readout (1894 ई. / जन्म) with no repeated year"
+    },
+    {
+     "at": "2026-11-29 22:30",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build c913ecec: the timeline card is design's rewrite (87fc638e/d421788f) which replaced the dated-lines block entirely — one year printed at the top (year(v.y), 40 units) and one caption naming the stop, broken over two lines at 21 units; seen on hindi-g9-ch2-l1 at 390: '1894 ई.' with 'जन्म' once, no repeated year. The fix lane's own 8a76011b (timelineStop key) was superseded by that rewrite and is not in the shipped file"
+    },
+    {
+     "at": "2026-11-29 22:31",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org c913ecec: hindi-g6-ch2-l2 step 7 reads '1905 ई.' once with 'जन्म' under it; the drawn readout is 21 units and the say() sentence no longer prints on the card (cardReadout), so the year-twice sentence is gone"
+    }
+   ],
+   "fixed_at": "2026-11-29 22:11",
+   "fix_commit": "8a76011b",
+   "fix_evidence": "explorables.js timeline: say is now the timelineStop sentence alone (year once), the bare year only when no event is reached; dated lines z:17 -> 20 units, label cut 54 -> 48 chars. say() at 1894/1905/1919 (en+hi): 'The event you have reached: birth (1894 CE).' one year. design-audit still 181 drawn / 0 flagged / all text >= 14 units. Card screenshot not taken: the deck gates the explore card behind answers.",
+   "verified_at": "2026-11-29 22:31",
+   "verify_evidence": "hooty.org c913ecec: hindi-g6-ch2-l2 step 7 reads '1905 ई.' once with 'जन्म' under it; the drawn readout is 21 units and the say() sentence no longer prints on the card (cardReadout), so the year-twice sentence is gone",
+   "reopened_why": "integrator correction: the visible readout fix came from design's d421788f and is live, but the say() sentence still printed the year twice until 8a76011b, which landed after my upload. Verify the full fix on the next build."
+  },
+  {
+   "id": 84,
+   "title": "Kannada Õ was mapped to ಜ್ಞ, so ಜ್ಞಾನ printed as ಜಾಜ್ಞನ in 615 places",
+   "where": "work/qa/kannada-overrides.json 'Õ', applied at page level to 335 files under work/kn/*; the font key is eÁÕ£À (ಜ + sign + vattakshara), not Õ on its own",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 22:01",
+   "status": "fixed",
+   "evidence": "raw pdftotext of kannada-g3 p1-01 p3: eÁÕ£À -> ವಿಜಾಜ್ಞನ with Õ=ಜ್ಞ; ಜಾಜ್ಞ counted 615 times in work/kn before the fix. The page-level stay is wrong because the sign ಾ belongs after the vattakshara: the letter is ್ಞ and the sequence needs ಜಾ್ಞ -> ಜ್ಞಾ.",
+   "history": [
+    {
+     "at": "2026-11-29 22:01",
+     "to": "fixed",
+     "why": "",
+     "evidence": "mapping is now Õ -> ್ಞ plus ಜಾ್ಞ -> ಜ್ಞಾ; re-extracted all 20 books (2808 pages); ಜಾಜ್ಞ 0, ಜ್ಞಾನ 542, ವಿಜ್ಞಾನ 232, ತಜ್ಞ 283 in work/kn"
+    }
+   ],
+   "fixed_at": "2026-11-29 22:01",
+   "fix_commit": "291314c8",
+   "fix_evidence": "mapping is now Õ -> ್ಞ plus ಜಾ್ಞ -> ಜ್ಞಾ; re-extracted all 20 books (2808 pages); ಜಾಜ್ಞ 0, ಜ್ಞಾನ 542, ವಿಜ್ಞಾನ 232, ತಜ್ಞ 283 in work/kn"
+  },
+  {
+   "id": 85,
+   "title": "Kannada prints the vowel sign before the virama, so ಪ್ರಜ್ಞೆ reads ಪ್ರಜೆ್ಞ and ತಪ್ಪು reads ತಪು್ಪ",
+   "where": "work/kn/*/*.txt (183 sequences) and the cut paragraphs of kannada-g3 ch02/ch04/ch05 (12), e.g. 'ಆಜೆ್ಞ ಮಾಡಿದರು' in ch05 and 'ನಾನು ಮಾಡಿದ್ದು ತಪು್ಪ' in ch05",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-29 22:01",
+   "status": "open",
+   "evidence": "pattern sign+virama is illegal Unicode and occurs 183 times in the converted pages, 12 times in cut paragraphs; the font's key order is C+sign+virama+C and the correct Kannada is C+virama+C+sign. ktbs-book's residue test only looks for latin-1, so these lines pass as clean.",
+   "history": []
+  },
+  {
+   "id": 86,
+   "title": "A value beside a full-width compare bar prints off the right edge of the drawing",
+   "where": "engine/core/models.js compare(); 9 models, e.g. mathematics-g7 1500 vs 2300",
+   "kind": "design",
+   "found_by": "fix",
+   "found_at": "2026-11-29 22:11",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-29 22:12",
+     "to": "fixed",
+     "why": "",
+     "evidence": "compare(): a full-width bar (bw 400) at x 150 leaves 158+400+digits > 600, so the value printed off the frame ('2300' at x1 558 x2 602 of 600). Now the value draws inside the bar's right end in ink that reads on that colour (inkOn(): dark on orange/yellow, white on blue/purple). tools/compare-fit.mjs renders all 902 distinct compare models: 0 outside the frame (was 9)."
+    },
+    {
+     "at": "2026-11-29 22:31",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org c913ecec: compare-fit.mjs live 0 of 902 models with text outside the frame (was 9); the value draws inside the bar when the bar leaves no room"
+    }
+   ],
+   "fixed_at": "2026-11-29 22:12",
+   "fix_commit": "88c8ce15",
+   "fix_evidence": "compare(): a full-width bar (bw 400) at x 150 leaves 158+400+digits > 600, so the value printed off the frame ('2300' at x1 558 x2 602 of 600). Now the value draws inside the bar's right end in ink that reads on that colour (inkOn(): dark on orange/yellow, white on blue/purple). tools/compare-fit.mjs renders all 902 distinct compare models: 0 outside the frame (was 9).",
+   "verified_at": "2026-11-29 22:31",
+   "verify_evidence": "hooty.org c913ecec: compare-fit.mjs live 0 of 902 models with text outside the frame (was 9); the value draws inside the bar when the bar leaves no room"
+  },
+  {
+   "id": 87,
+   "title": "Class 6 science in-lesson feedback restates the fact instead of giving the reason, and 13 of them open with praise",
+   "where": "work/science/ch*/ship/*.json -a cards, 228 mcq cards; e.g. science-ch7-l3-a3 'Well done! The tip should be washed...', science-ch8-l1-a2 'Excellent choice! Ice and water are two forms...'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 22:36",
+   "status": "open",
+   "evidence": "29 Nov pass: 198 of 228 in-lesson mcq cards in class6-science carry no reason word (because/since/that is why), so a wrong pick is told the fact it already rejected; 13 open with 'Well done!', 'Correct!', 'Excellent!' or 'Great thinking!'. 23 of these cards were read in the 30-question sample. 28 of the 30 sampled questions were rewritten with a reason in the feedback; the 198 left are the same shape in chapters this pass did not sample.",
+   "history": []
+  },
+  {
+   "id": 88,
+   "title": "Two options in one question can both be true, so a child who picks the true-but-unmarked one is marked wrong",
+   "where": "work/science/ch04/ship/5.json ch4-l5-a9 ('the deflection does not appreciably change' vs 'changes slightly'); the same deflection card shape in the chapter-4 feedback",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 22:36",
+   "status": "open",
+   "evidence": "The lesson fact is 'Wood, cardboard, plastic and glass cause no appreciable change in the needle's deflection', and the card offered both 'does not appreciably change' and 'changes slightly' as different options. A child who knows the fact cannot tell those apart, and one of them is marked wrong for being right. Rewritten so the contrast is one claim about glass vs the pull.",
+   "history": []
+  },
+  {
+   "id": 89,
+   "title": "work/plain re-applies its stored options at build, so a fix that keeps the prompt unchanged is silently reverted",
+   "where": "tools/apply-question-fixes.py + work/plain/<pack>.json for the three PLAIN books (class6-science, class6-sst, mathematics-g6); science-ch4-l4-a6 on 29 Nov",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 22:36",
+   "status": "open",
+   "evidence": "Fix applied to work/science/ch04/ship/4.json (new options, answer 0) and confirmed in the source, then assemble-pack applied the plain store's entry keyed by the unchanged prompt and the rebuilt pack showed 'Float it in a glass bowl' again, with the answer slot pointing at it. The applier's PLAIN branch walks the plain store for a card id, which those stores do not carry (they are keyed by old prompt), so it cannot see the collision. Fix: the plain entry must be updated with the new text whenever a fix keeps the prompt.",
+   "history": []
+  },
+  {
+   "id": 90,
+   "title": "apply-question-fixes reported every Class 6 science fix as missing: the pack is class6-science but the sources are work/science",
+   "where": "tools/apply-question-fixes.py source_files(), deep_slots(), short_id(); work/science and work/sst6 vs packs class6-science and class6-sst",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 22:38",
+   "status": "fixed",
+   "evidence": "locate('class6-science', 'science-ch4-l6-a7') returned no slots: source_files globbed work/class6-science (no such directory) and short_id stripped the pack name, but the ids are prefixed with the source slug 'science-'. Every one of the 798 questions in this book, and class6-sst, was therefore unfixable.",
+   "history": [
+    {
+     "at": "2026-11-29 22:38",
+     "to": "fixed",
+     "why": "",
+     "evidence": "WORK_DIR map (class6-science -> science, class6-sst -> sst6) used by source_files and deep_slots, and short_id now strips the work-dir name or any leading slug before ch<N>. python3 tools/apply-question-fixes.py class6-science --dry: 28 of 28 fixes located, 0 missing, 0 refused."
+    }
+   ],
+   "fixed_at": "2026-11-29 22:38",
+   "fix_commit": "3a5ed88d",
+   "fix_evidence": "WORK_DIR map (class6-science -> science, class6-sst -> sst6) used by source_files and deep_slots, and short_id now strips the work-dir name or any leading slug before ch<N>. python3 tools/apply-question-fixes.py class6-science --dry: 28 of 28 fixes located, 0 missing, 0 refused."
+  },
+  {
+   "id": 91,
+   "title": "Exam card ids (ch2-exam-x1) cannot be traced to a source record, so their fixes are refused",
+   "where": "tools/apply-question-fixes.py deep_slots(); every chapter-exam question in the 43 books",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 22:39",
+   "status": "fixed",
+   "evidence": "deep_slots() reads the pack id as <lesson>-x<num>, but an exam question is assembled from one lesson's case record and carries the id ch<N>-exam-x<num>, so the lesson part is literal 'exam' and no record matches. The two exam questions in this pass's 30 (science-ch2-l4-x1, science-ch3-l3-x3) were both refused.",
+   "history": [
+    {
+     "at": "2026-11-29 22:39",
+     "to": "fixed",
+     "why": "",
+     "evidence": "exam_slots() matches the critic's exact prompt across every lesson record in the chapter's deep.json, for -x, -r and -d exam ids, and locate() falls back to it. science-ch2-exam-x1 and science-ch3-exam-x3 both applied (28 applied, 0 refused)."
+    }
+   ],
+   "fixed_at": "2026-11-29 22:39",
+   "fix_commit": "3a5ed88d",
+   "fix_evidence": "exam_slots() matches the critic's exact prompt across every lesson record in the chapter's deep.json, for -x, -r and -d exam ids, and locate() falls back to it. science-ch2-exam-x1 and science-ch3-exam-x3 both applied (28 applied, 0 refused)."
+  },
+  {
+   "id": 92,
+   "title": "git-backup commits a locally rebuilt pack, so the public repo shows text the live site does not serve",
+   "where": "work/qa/git-backup.sh (git add -A on a timer) + public/content/packs; class6-science pack rebuilt 29 Nov 17:00, deployed copy dated 16:52",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-11-29 22:39",
+   "status": "open",
+   "evidence": "Commit 3a5ed88d 'Backup: class6-science' carries public/content/packs/class6-science/pack.json with this pass's rewrites, but /home/ubuntu/agent-workspace/learning-game/public/content/packs/class6-science/pack.json is dated 16:52:33 and still holds the old prompts, and hooty.org serves that copy. Anyone reading the repo, or a later git checkout, sees a pack that was never published. publish.py is the only writer that deploys and commits together.",
+   "history": []
+  },
+  {
+   "id": 93,
+   "title": "The concept card's paragraph is a 190 px column on a phone, so Next falls under the fold on most teaching cards",
+   "where": "every concept card at 390x844; measured mathematics-g4-ch14-l6, science-g9-ch8-l2, social-science-g9-ch4-l3, english-g3-ch12-l5",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-11-30 00:59",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 00:59",
+     "to": "fixed",
+     "why": "",
+     "evidence": "On phones (<=699px) Hooty is a 48px face on his card's top-left corner and the paragraph runs the full 280px width; the sideways tail is removed. Sampled 25 concept pages at 390x844: 19 had Next below the fold (median -33, worst -189) -> 1 (worst -23), median +105 clear. mathematics-g4-ch14-l6 Next 780-836 (was 977-1033), english-g3-ch12-l5 716-772 (was 882-938). Seen at 390 in English, Hindi and science on the paragraph, Remember: and last pages, plus 600/744/1280; design-audit 181/181, fold-audit 0, hook-audit 43/43; two lessons played through cleanly. Needs live verify."
+    }
+   ],
+   "fixed_at": "2026-11-30 00:59",
+   "fix_commit": "7c3be3c8",
+   "fix_evidence": "On phones (<=699px) Hooty is a 48px face on his card's top-left corner and the paragraph runs the full 280px width; the sideways tail is removed. Sampled 25 concept pages at 390x844: 19 had Next below the fold (median -33, worst -189) -> 1 (worst -23), median +105 clear. mathematics-g4-ch14-l6 Next 780-836 (was 977-1033), english-g3-ch12-l5 716-772 (was 882-938). Seen at 390 in English, Hindi and science on the paragraph, Remember: and last pages, plus 600/744/1280; design-audit 181/181, fold-audit 0, hook-audit 43/43; two lessons played through cleanly. Needs live verify."
+  },
+  {
+   "id": 94,
+   "title": "One Kannada lesson is set with a space between every glyph, so no rule can read its lines",
+   "where": "work/kn/kannada-g3/p1-01-p042..p049 (ch05 'ಪಾಠ 5', 57 damaged lines); source font runs per glyph",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-30 01:46",
+   "status": "open",
+   "evidence": "e.g. p1-01-p042 line 17: 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ' where the same page prints line 16 clean as 'ನಾವು ಮುದ್ರಿತ ವಿಷಯಗಳನ್ನು ಮಾತ್ರ ಓದುವುದಿಲ್ಲ'. Gluing the tokens gives no word boundaries (clean_candidate returns None), so the fix needs a tokeniser that re-splits on known words, not a glyph mapping. Also visible: the font draws ಯ as 'ಂ'+'iÀ'+'ು' here ('ಿಂiÀು' -> ಯ in ತಿಳಿ[ಯ]ಯುತ್ತೇವೆ), which the flat override map cannot express.",
+   "history": []
+  },
+  {
+   "id": 95,
+   "title": "An English sentence in a live pack opens on a fragment ('tan', 'roofless')",
+   "where": "public/content/packs/*; found by tools/english-scan.py --live (2 hits of 678 flagged lessons; the other 676 are single-use words, not damage)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-30 01:46",
+   "status": "open",
+   "evidence": "english-scan --live: 'sentence opens on a fragment tan' and 'sentence opens on a fragment roofless'. Split-word and lone-letter tests found 0 hits, so no shredded English ('s rro nded') is left on the site.",
+   "history": []
+  },
+  {
+   "id": 96,
+   "title": "Cards point at a picture, activity, graph or setup the app does not draw (no number in the sentence)",
+   "where": "work/plain/*.json 'broken' reasons: 25 in the three plain books (mathematics-g6 10, class6-science 8, class6-sst 7); e.g. class6-science thermometer scale cards, mathematics-g6 'Explain why the cell containing 626 is a supercell while 200 is not', class6-sst 'The timeline shows Jesus was born before the Buddha'",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-11-30 01:53",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 97,
+   "title": "A card marks a false answer correct: Papa's search was said to be for 'His school bag'",
+   "where": "english-g5-ch1-l3-a2, work/english-g5/ch01/ship/3.json (answer index 1)",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 02:29",
+   "status": "open",
+   "evidence": "the poem's whole subject is his spectacles; 'His lost item' (option 0) was both true and vague, so a child who reasoned correctly was marked wrong. Rewritten this pass (work/qa/question-fixes/english-g5/english-g5-ch1-l3-a2.json) to ask why none of the three searched places help.",
+   "history": []
+  },
+  {
+   "id": 98,
+   "title": "A card asks a child to count five hidden things in a picture the pack never draws",
+   "where": "english-g5-ch5-l5-a2; work/english-g5/ch05/ship/5.json; the lesson's own text says five things are hiding in the picture",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 02:29",
+   "status": "open",
+   "evidence": "the rebuilt pack's english-g5-ch5-l5 lesson carries no media on any activity, and work/english-g5/ch05/images.json holds only a ch5-l1 tadpole photo; the card could only be answered by guessing. Rewritten this pass to the lesson's drawing-steps instruction; the hidden-object activity still needs its picture or replacement.",
+   "history": []
+  },
+  {
+   "id": 99,
+   "title": "The build drops a published question with no record of what went, so a pack's count moves silently",
+   "where": "tools/meta_questions.py is_meta(); english-g5-ch1-l6-a8 'Match each task with what you do in it'",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 02:29",
+   "status": "open",
+   "evidence": "the published pack for english-g5 holds 698 graded questions; a local rebuild holds 697 and the missing one is ch1-l6-a8, a matchpairs card whose pairs are content (crossword -> use the clues). is_meta() returns True for its stem, so it disappears with no line in the build's lint output. Nothing reports the removed id. The dropped card's own content is a matching exercise about the lesson's tasks, so is_meta's verdict may be defensible; what is not defensible is that no line in the build output names the id and nothing compares the rebuilt pack with the published one.",
+   "history": []
+  },
+  {
+   "id": 100,
+   "title": "A water-saving card offers two defensible right answers",
+   "where": "english-g5-ch6-l5-a2, work/english-g5/ch06/ship/5.json",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 02:29",
+   "status": "open",
+   "evidence": "the options were 'Stop wasting water' and 'Harvest rainwater'; the lesson teaches both, so a child who chose harvesting was marked wrong for a defensible reading of the same page. Rewritten this pass to compare the two methods and say why stopping waste is simplest.",
+   "history": []
+  }
+ ]
+}

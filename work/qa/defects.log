@@ -1,0 +1,204 @@
+2026-11-28 17:42 add #1 [design] Test defect: the register works @ none
+2026-11-28 17:42 fixed #1 Test defect: the register works
+2026-11-28 17:42 verified #1 Test defect: the register works
+2026-11-28 17:54 add #1 [data] The NCERT PDFs and the extracted chapter text in sources/ are gone from this server @ sources/ now holds only an index.json per book (12 bytes)
+2026-11-28 17:54 add #2 [data] hindi-g8 and hindi-g10 are one chapter short each @ hindi-g8, hindi-g10
+2026-11-28 17:54 add #3 [text] No English shred scanner exists, so split and truncated English words are unmeasured in 33 books @ tools/english-scan.py v1 added, needs review-grade tuning
+2026-11-28 17:54 add #4 [design] Coordinate-plane numerals drawn at 14 units, too small to read on a phone @ maths coordinate card (V4)
+2026-11-28 17:54 add #5 [teaching] maths-g9 has 61 thin wrong-answer feedbacks @ maths-g9, 61 lessons
+2026-11-28 17:54 add #6 [teaching] Hen question has two defensible answers @ verifier 09:00 report
+2026-11-28 17:54 add #7 [teaching] Ujjayinī checkpoint never resolves its own question @ verifier 09:00 report
+2026-11-28 17:54 add #8 [teaching] Duck checkpoint asks a question it never answers @ verifier 09:00 report
+2026-11-28 17:54 add #9 [design] Class 7 number simulation: option D sits half below the fold on a phone @ class 7 number sim (V11)
+2026-11-28 18:20 fixed #1 The NCERT PDFs and the extracted chapter text in sources/ are gone from this server
+2026-11-28 18:20 add #10 [data] Class 11 and 12 English supplementary readers are not in the catalogue (kesp1, levt1) @ tools/ncert-grades.json
+2026-11-28 21:01 add #11 [text] The English scanner cannot see the one real damage shape it was built for: "s rro nded" for "surrounded" @ tools/english-scan.py
+2026-11-28 21:56 add #12 [text] Kannada lesson headers hold a dash or soft hyphen between ಪಾಠ and the number, so 15 books cut to 0 lessons @ tools/ktbs-book.py lesson-start regex; kannada-g2, g4, g6-g10 and kannada-sl-g1..g10 (sl-g3 is the only survivor)
+2026-11-28 21:56 add #13 [text] Kannada reph is written after its cluster, so ಸಾಮರ್ಥ್ಯ prints as ಸಾಮಥ್ಯ್ರ and ಕರ್ನಾಟಕ as ಕನ್ರಾಟಕ @ every Kannada lesson cut from the KTBS PDFs; e.g. work/kannada-g3/kn/ch02.json paragraph 0, work/kannada-g1/kn/ch03.json
+2026-11-28 21:56 add #14 [text] 122 Kannada lesson lines still carry stray Nudi glyphs after the repair pass (visual order torn across spaces) @ work/kannada-g3 91 lines (ch01-ch05), kannada-g1 17, kannada-sl-g3 13, kannada-g5 1
+2026-11-28 22:25 fixed #6 Hen question has two defensible answers
+2026-11-28 22:25 fixed #7 Ujjayinī checkpoint never resolves its own question
+2026-11-28 22:25 fixed #8 Duck checkpoint asks a question it never answers
+2026-11-28 22:26 add #15 [design] A scene cropped to its empty middle reads as an image that failed @ english-g3-ch12-l5 header, 82 lessons with a >=2.6:1 scene
+2026-11-28 22:26 add #16 [teaching] 5,125 MCQs leak an absolute qualifier, 496 are answerable by tone alone @ 24,708 MCQs across 43 books; worst social-science-g7 43%
+2026-11-28 22:26 fixed #15 A scene cropped to its empty middle reads as an image that failed
+2026-11-28 22:26 add #17 [teaching] english-g3-ch12-l5's Earth-Moon scene is 99% blank even uncropped, so it still reads as an empty box @ work/english-g3/ch01/images.json, ch12 lesson 5
+2026-11-28 22:26 add #18 [teaching] Nothing applied the question critic's written fixes to the lesson sources @ work/qa/question-fixes -> work/<book>/ch*/ship and deep.json; tools/
+2026-11-28 22:26 add #19 [teaching] The question audit's reason check only knows English connectives, so every Hindi question is scored as giving no reason @ tools/question-audit.py, REASON regex
+2026-11-28 22:26 add #20 [teaching] answer-is-the-longest-option fires on assertion-reason items, whose four options are a fixed template @ tools/question-audit.py; 1,057 assertion-reason questions in 12 books
+2026-11-28 22:26 add #21 [teaching] repeated-prompt counts a generic instruction shared across lessons as a duplicate question @ tools/question-audit.py; english-g10 has 17 of the 18 counted
+2026-11-28 22:27 fixed #18 Nothing applied the question critic's written fixes to the lesson sources
+2026-11-28 22:27 fixed #19 The question audit's reason check only knows English connectives, so every Hindi question is scored as giving no reason
+2026-11-28 22:27 fixed #20 answer-is-the-longest-option fires on assertion-reason items, whose four options are a fixed template
+2026-11-28 22:27 fixed #21 repeated-prompt counts a generic instruction shared across lessons as a duplicate question
+2026-11-28 22:27 add #22 [teaching] english-g10 still has 51 questions whose correct option is far longer than the other three @ english-g10, mostly the -x case cards and late-chapter recall cards
+2026-11-28 22:49 add #23 [service] Question-critic cron committed to main and published while the integrator held the lock @ ops: cron f227a039aaf7, commit cb307c4b/9edd7395, publish 16:56Z
+2026-11-28 22:49 add #24 [service] Stray preview servers from the teach worktree bound 8127/8131 served pre-merge public and faked a gate screenshot @ ops: tools/serve.py pids 1565471, 759307
+2026-11-28 23:06 verified #6 Hen question has two defensible answers
+2026-11-28 23:06 verified #7 Ujjayinī checkpoint never resolves its own question
+2026-11-28 23:06 verified #8 Duck checkpoint asks a question it never answers
+2026-11-28 23:06 verified #15 A scene cropped to its empty middle reads as an image that failed
+2026-11-29 00:58 add #25 [teaching] Two Class 6 magnetism tasks name a flip number the card no longer has @ class6-science ch4 l5 tasks 1-2 (also l6 task 1)
+2026-11-29 01:48 add #26 [text] ktbs leaves the page's alphabet band inside clean paragraphs, so every Kannada lesson mixes chart letters into its prose @ tools/ktbs-book.py clean_line(); work/kannada-g*/kn/*.json; 151 paragraphs in the 24 cut lessons
+2026-11-29 01:48 add #27 [text] Five Hindi glossary provenance quotes are still broken Devanagari (U+FFFD and reordered matras) on the live site @ hooty.org word bank: hindi-g3 'राष्ट्रीय' and 'पितृ', hindi-g4 'निबौरियों', hindi-g7 'भंडारण' and 'लोक व्यवहार'
+2026-11-29 02:25 add #28 [teaching] In-lesson activity cards have no per-option feedback, so a wrong pick learns nothing there @ work/*/ch*/ship/*.json -a cards, 43 books; the same lessons' deep.json -d and -x cards carry a why line per option
+2026-11-29 02:25 add #29 [teaching] answer-is-the-longest-option fires on sets where every option is a bare name, so 445 flags measure spelling, not shape @ tools/question-audit.py longest-option check; 2,340 flags site-wide
+2026-11-29 02:26 add #30 [data] backup-work.sh intermittently records work/ as symlinks, so those snapshots restore to dangling links @ ~/agent-workspace/hooty-env/hooty-work.git; commits a84d6b6a (28 Nov 20:40) and e5852d8a
+2026-11-29 03:12 add #31 [design] 35 widgets put the option number in the slider label and never print the chosen word @ public/engine/core/explorables.js: 96 lessons, e.g. mathematics-g2-ch3-l1 step 12 slider reads "Direction: 0 forward, 1 back"
+2026-11-29 03:13 add #32 [service] vision_analyze returns 402 and every lane loses the look-at-the-PNG step @ ops: ~/.hermes/config.yaml vision provider opendesign; quota resets 2026-12-01T11:43Z
+2026-11-29 03:13 open #25 Two Class 6 magnetism tasks name a flip number the card no longer has
+2026-11-29 03:13 open #17 english-g3-ch12-l5's Earth-Moon scene is 99% blank even uncropped, so it still reads as an empty box
+2026-11-29 03:13 open #27 Five Hindi glossary provenance quotes are still broken Devanagari (U+FFFD and reordered matras) on the live site
+2026-11-29 03:13 open #4 Coordinate-plane numerals drawn at 14 units, too small to read on a phone
+2026-11-29 03:13 open #22 english-g10 still has 51 questions whose correct option is far longer than the other three
+2026-11-29 03:13 open #29 answer-is-the-longest-option fires on sets where every option is a bare name, so 445 flags measure spelling, not shape
+2026-11-29 03:13 open #28 In-lesson activity cards have no per-option feedback, so a wrong pick learns nothing there
+2026-11-29 03:13 open #16 5,125 MCQs leak an absolute qualifier, 496 are answerable by tone alone
+2026-11-29 03:57 fixed #31 35 widgets put the option number in the slider label and never print the chosen word
+2026-11-29 03:57 fixed #25 Two Class 6 magnetism tasks name a flip number the card no longer has
+2026-11-29 03:57 add #33 [design] Choice sliders with 6 or fewer positions still print nothing: no number and no word @ public/engine/core/explorables.js — 30-odd sliders, e.g. rhyme.family 'Choose a word family', lifecycle.creature/stage, sortlab.bin, clozeline.choice, solidvol.pick, reaction.pick, plantparts.part, eatenparts.item/part, twobins.item, foodchain.links, sectors.stage/advance, opposites.w, river.stage, reactivity.metal/liquid, prism.w, arcangle.mode, messages.how, airpath.step, watercycle.step, spinner.shape/colours, jumps.a/b, nagar.size, panchayat.level, levels.stage, organs.stage, reproduce.mode, solids.shape
+2026-11-29 04:14 verified #31 35 widgets put the option number in the slider label and never print the chosen word
+2026-11-29 04:14 verified #25 Two Class 6 magnetism tasks name a flip number the card no longer has
+2026-11-29 04:19 verified #31 35 widgets put the option number in the slider label and never print the chosen word
+2026-11-29 04:19 verified #25 Two Class 6 magnetism tasks name a flip number the card no longer has
+2026-11-29 04:19 fixed #32 vision_analyze returns 402 and every lane loses the look-at-the-PNG step
+2026-11-29 04:19 verified #32 vision_analyze returns 402 and every lane loses the look-at-the-PNG step
+2026-11-29 04:19 add #34 [design] A four-slider explore card pushes the Next button below the fold at 390x844 @ mathematics-g2/mathematics-g2-ch3-l1 step 12 (numberjump, 4 sliders)
+2026-11-29 04:19 add #35 [service] shift-watch cleared the integrator's live repo lock mid-pass with a narrower process list than the lock uses @ tools/shift-watch.py stale-lock check vs hooty-env/ella-lock.sh
+2026-11-29 04:19 fixed #35 shift-watch cleared the integrator's live repo lock mid-pass with a narrower process list than the lock uses
+2026-11-29 04:19 verified #31 35 widgets put the option number in the slider label and never print the chosen word
+2026-11-29 04:19 verified #25 Two Class 6 magnetism tasks name a flip number the card no longer has
+2026-11-29 05:04 fixed #24 Stray preview servers from the teach worktree bound 8127/8131 served pre-merge public and faked a gate screenshot
+2026-11-29 05:04 verified #24 Stray preview servers from the teach worktree bound 8127/8131 served pre-merge public and faked a gate screenshot
+2026-11-29 05:47 add #36 [text] 145 Kannada lines still cannot be read: torn glyph runs the font table cannot prove @ work/kannada-*/kn/ch*.json damaged lists (24 cut lessons)
+2026-11-29 05:47 add #37 [text] english-scan --live flags rare vocabulary as shredded English and names no torn word @ tools/english-scan.py --live; 664 lessons across 17 books
+2026-11-29 06:26 add #38 [teaching] The question audit judges deep and case cards by their explanation alone, though the app shows a per-option why @ tools/question-audit.py vs pack -d and -x cards; science-g10 pass of 29 Nov
+2026-11-29 06:26 add #39 [teaching] Assertion-reason items are flagged feedback-ignores-the-answer because their four options are one template @ tools/question-audit.py; 1,057 assertion-reason questions in 12 books
+2026-11-29 06:26 add #40 [teaching] A lesson card and a later chapter card ask the same observation, so a child meets the same recall twice @ work/science-g10/ch01/ship/6.json ch1-l6-a2 vs ch03/ship/2.json ch3-l2-a2
+2026-11-29 06:27 add #41 [teaching] Per-option why lines are written about the child in the third person, or as a bare note with no subject @ science-g10 deep.json -d and -x why lines; likely every science book built by the same pass
+2026-11-29 06:27 add #42 [teaching] science-g10's in-lesson cards mostly ask for a name or an observation, not a reason @ work/science-g10/ch*/ship/*.json -a cards; 15 of the 16 cards read in the 29 Nov sample
+2026-11-29 06:27 fixed #38 The question audit judges deep and case cards by their explanation alone, though the app shows a per-option why
+2026-11-29 06:27 fixed #39 Assertion-reason items are flagged feedback-ignores-the-answer because their four options are one template
+2026-11-29 06:50 fixed #34 A four-slider explore card pushes the Next button below the fold at 390x844
+2026-11-29 08:07 add #43 [teaching] 49 social-science-g8 questions ask for facts the lesson page never states @ social-science-g8, all chapters; list in work/qa/unanswerable-social-science-g8.json
+2026-11-29 09:24 add #44 [design] Explore cards with three or more sliders still push Next below the fold on a phone @ public/engine/core/explorables.js - 37 widgets with 3+ sliders, 131 lessons; measured live: science-g8-ch4-l4 step 3 +46 px, science-g9-ch6-l3 +74, the-world-around-us-g4-ch5-l3 +108, science-g9-ch7-l6 +185, mathematics-g5-ch1-l2 +189
+2026-11-29 09:24 add #45 [teaching] An English Class 3 lesson's topic picture is a plant diagram labelled only in Sinhala @ the-world-around-us-g3-ch4-l6 step 0 - media/ch4-l6-parts-of-plant-sinhala-42ffed.webp, and its credit line is Sinhala too
+2026-11-29 09:24 add #46 [design] Every lesson prints a 13 px Wikimedia credit line under its hero picture, in the child's reading space @ public/engine/app.js:1106-1110 .credit-note (--fs-xs = 0.8125rem); sceneCredit on 4,165 lessons across 43 books; seen at the-world-around-us-g3-ch4-l6 step 0
+2026-11-29 09:24 add #47 [text] The Hindi timeline readout calls the earliest event the newest event @ public/engine/core/i18n.js:610 mostRecentEvent, drawn by the timeline widget; hindi-g9-ch2-l1 step 7 at the 1894 birth stop
+2026-11-29 09:24 open #27 Five Hindi glossary provenance quotes are still broken Devanagari (U+FFFD and reordered matras) on the live site
+2026-11-29 09:24 open #17 english-g3-ch12-l5's Earth-Moon scene is 99% blank even uncropped, so it still reads as an empty box
+2026-11-29 09:24 open #28 In-lesson activity cards have no per-option feedback, so a wrong pick learns nothing there
+2026-11-29 09:24 open #33 Choice sliders with 6 or fewer positions still print nothing: no number and no word
+2026-11-29 09:42 add #48 [text] Kannada g3 ಪಾಠ 5 is a two-column school-magazine page, so pdftotext interleaves the columns and 61 of its lines cannot be read @ work/kannada-g3/kn/ch05.json damaged list (pages p1-01-p042, p1-01-p047, p1-01-p048 of kannada-g3 part p1); e.g. at=3 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ' and at=4 'É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ'
+2026-11-29 09:43 add #49 [text] Converted Kannada prints the repha after the consonant instead of before it, so clean paragraphs read 'ಅಥ್ರ' for ಅರ್ಥ and 'ಪಾಠಪೂವ್ರ' for ಪಾಠಪೂರ್ವ @ work/kannada-g3/kn/ch05.json paragraphs (also ch01, ch02, ch03) and work/kannada-g1, kannada-g5, kannada-sl-g3; word counts from the cut lessons: ಅಥ್ರ x15, ಪಾಠಪೂವ್ರ x10, ಸಾಮಥ್ಯ್ರ x8, ಐಶ್ವಯ್ರ x8, ಕಾಯ್ರಕ್ರಮ x8
+2026-11-29 09:43 add #50 [text] class6-sst ch7 exam says 'Ātan is the divine essence' — the m of Ātman is missing in one of six occurrences @ work/sst6/ch07/deep.json (the exam card that says 'Ātan is the divine essence present in every being.'); the same pack prints Ātman correctly five times
+2026-11-29 09:43 add #51 [text] A repaired Kannada line is lost on the next pass: ktbs-book --all re-cuts from the pages, which still hold the damage @ tools/kannada-repair.py --apply writes only work/<book>/kn/chNN.json; tools/ktbs-book.py lessons_of() rebuilds that file from work/kn/<book>/*.txt
+2026-11-29 10:13 fixed #44 Explore cards with three or more sliders still push Next below the fold on a phone
+2026-11-29 10:28 add #52 [teaching] hindi-g9 cards offer distractors no child would choose, so three of four options measure nothing @ work/hindi-g9 -a cards and -d cards, 5 in the 30-question sample of 29 Nov
+2026-11-29 10:28 add #53 [teaching] The assertion-reason template test missed two of the four Hindi option lines, so Hindi A-R items were still scored answer-is-the-longest-option @ tools/question-audit.py ASSERTION; 62 longest-option flags in hindi-g9, 138 site-wide
+2026-11-29 10:28 add #54 [teaching] A Hindi explanation that gives its cause as '…से ही…' scores no-reason-given @ tools/question-audit.py REASON; 450 of hindi-g9's 582 faults
+2026-11-29 10:28 add #55 [teaching] apply-question-fixes reported a ship card as 'already in place' when only its explanation had changed, and dropped the correction @ tools/apply-question-fixes.py already(); found on hindi-g9-ch7-l6-a2
+2026-11-29 10:28 add #56 [teaching] question-audit --sample prints the lesson id, not the question id, so a critic cannot name the question it just judged @ tools/question-audit.py sample(); every pass
+2026-11-29 10:29 add #57 [service] science-g10's 18 question rewrites were applied at 06:20 IST and are still not live at 11:00 @ work/science-g10/ch*/ship and deep.json vs https://hooty.org/content/packs/science-g10/pack.json
+2026-11-29 10:44 verified #34 A four-slider explore card pushes the Next button below the fold at 390x844
+2026-11-29 10:44 verified #44 Explore cards with three or more sliders still push Next below the fold on a phone
+2026-11-29 11:01 verified #57 science-g10's 18 question rewrites were applied at 06:20 IST and are not live at 10:35 IST
+2026-11-29 13:47 add #58 [text] 150 Kannada lines are still in damaged after the 29 Nov text-repair pass, mostly page-level fragments and the two-column g3 ch05 @ work/kannada-g3/kn/ch05.json (59), ch02 (20), ch03 (18), work/kannada-sl-g3/kn/ch01.json (19), work/kannada-g1 ch10 (6) ch08 (5) ch11 (4) ch17 (4) ch04 (2) ch15 (2); e.g. g1 ch08 at=4 'À ದಲ್ಲಿ ನೀಡಿರುವ ಅಕ್ಷರU¼' (the line's head never reached the page), sl-g3 ch01 at=57 'À ುÀ ್ನ ಟೆಂಪೋದಲ್ಲಿ ತುಂಬಿಕೊಂಡು'
+2026-11-29 13:47 add #59 [text] A repaired Kannada line keeps the font's word space inside a word: 'ಬಿಟ್ಟಿರು ವ ಪದವನ್ನು' should read 'ಬಿಟ್ಟಿರುವ ಪದವನ್ನು' @ work/kannada-g1/kn/ch01.json paragraph 2 (the ಅಭ್ಯಾಸ line, from damaged at=2 'ಅಭ್ಯಾಸ ಅ) ಬಿಟ್ಟಿgುÀ ವ ಪzª À £ À ುÀ ್ನ ಮಕ್ಕಳಿಂದ ಹೇಳಿಸಿ')
+2026-11-29 13:47 add #60 [text] Clean Kannada paragraphs still open with the page's alphabet band, e.g. 'ಓ ಔ ಖಿ ಖಿಔ ಖಿಃ' in front of a sentence @ work/kannada-g1/kn/ch04.json paragraph 0 'ಸಮಿತಿ ರಚನೆ ಓ ಔ ಖಿ ಖಿಔ ಖಿಃ ಪಾಠದಲ್ಲಿರುವ ಸಂಭಾಷಣೆಯನ್ನು ಓದಿ ಹೇಳಿಸಿ'; band tokens left in cut paragraphs across kannada-g1/g3
+2026-11-29 13:53 add #61 [text] Hindi: a full stop printed inside the word (हू।ँ, ह।ैं) on 11 lessons @ hindi-g2 ch5/ch11, hindi-g3 ch3/ch8, hindi-g5 ch1/ch3/ch9/ch12 — every one a first-person line a child reads aloud
+2026-11-29 13:53 fixed #61 Hindi: a full stop printed inside the word (हू।ँ, ह।ैं) on 11 lessons
+2026-11-29 14:27 add #62 [teaching] Per-option feedback sits on the wrong option in 22 deep and case questions, so a right answer is told 'Wrong:' and a wrong one 'Correct:' @ work/<book>/chNN/deep.json, -d and -x questions in 13 books; list in work/qa/misaligned-why.json
+2026-11-29 14:27 add #63 [teaching] The built pack drops the correct option's why line, so the question audit judged 16,632 deep and case cards on the explanation alone @ tools/question-audit.py per_option_why vs the why dict assemble-pack.py writes
+2026-11-29 14:27 add #64 [teaching] In-lesson -a card distractors are built from neighbouring lesson vocabulary, so options like 'Silk bundles' sit beside a grammar question @ work/*/ch*/ship/*.json -a cards, every book built by the same generator; english-g8 read this pass
+2026-11-29 14:29 fixed #62 Per-option feedback sits on the wrong option in 22 deep and case questions, so a right answer is told 'Wrong:' and a wrong one 'Correct:'
+2026-11-29 14:29 fixed #63 The built pack drops the correct option's why line, so the question audit judged 16,632 deep and case cards on the explanation alone
+2026-11-29 15:28 verified #44 Explore cards with three or more sliders still push Next below the fold on a phone
+2026-11-29 15:28 open #47 The Hindi timeline readout calls the earliest event the newest event
+2026-11-29 15:28 open #33 Choice sliders with 6 or fewer positions still print nothing: no number and no word
+2026-11-29 15:28 open #45 An English Class 3 lesson's topic picture is a plant diagram labelled only in Sinhala
+2026-11-29 15:28 open #46 Every lesson prints a 13 px Wikimedia credit line under its hero picture, in the child's reading space
+2026-11-29 15:28 open #17 english-g3-ch12-l5's Earth-Moon scene is 99% blank even uncropped, so it still reads as an empty box
+2026-11-29 15:28 open #28 In-lesson activity cards have no per-option feedback, so a wrong pick learns nothing there
+2026-11-29 15:28 add #65 [teaching] A Class 2 worked example asks for the 'total water levels' of two groups, which is a sum of heights with no meaning @ mathematics-g2-ch7-l6 step 31 (worked card -w2)
+2026-11-29 15:28 add #66 [teaching] Four consecutive questions in one Class 6 lesson are the same 'which branch should act' frame, and one distractor is an absurdity @ class6-sst/ch10-l2 cards -d1 to -d4 (steps 12-16)
+2026-11-29 15:28 add #67 [design] The organs card draws its three role labels at 14.5 units, about 8 px at 390, and the task depends on reading them @ class6-sst/ch10-l2 step 5 and ch10-l3, widget organs (public/engine/core/explorables.js:107)
+2026-11-29 15:29 add #68 [teaching] english-g8 still serves a question whose distractors are not question types ('Court challenges', 'Silk bundles'); the rewrite exists in commit 22aa6f06 but was never published @ english-g8/ch1-l5 step 5 (card -a7); live pack vs local commit 22aa6f06
+2026-11-29 16:09 fixed #45 An English Class 3 lesson's topic picture is a plant diagram labelled only in Sinhala
+2026-11-29 16:09 fixed #46 Every lesson prints a 13 px Wikimedia credit line under its hero picture, in the child's reading space
+2026-11-29 16:09 fixed #47 The Hindi timeline readout calls the earliest event the newest event
+2026-11-29 16:09 fixed #67 The organs card draws its three role labels at 14.5 units, about 8 px at 390, and the task depends on reading them
+2026-11-29 16:09 fixed #33 Choice sliders with 6 or fewer positions still print nothing: no number and no word
+2026-11-29 16:19 fixed #17 english-g3-ch12-l5's Earth-Moon scene is 99% blank even uncropped, so it still reads as an empty box
+2026-11-29 16:40 verified #17 english-g3-ch12-l5's Earth-Moon scene is 99% blank even uncropped, so it still reads as an empty box
+2026-11-29 16:40 verified #45 An English Class 3 lesson's topic picture is a plant diagram labelled only in Sinhala
+2026-11-29 16:40 verified #46 Every lesson prints a 13 px Wikimedia credit line under its hero picture, in the child's reading space
+2026-11-29 16:40 verified #47 The Hindi timeline readout calls the earliest event the newest event
+2026-11-29 16:40 verified #61 Hindi: a full stop printed inside the word (हू।ँ, ह।ैं) on 11 lessons
+2026-11-29 16:40 verified #67 The organs card draws its three role labels at 14.5 units, about 8 px at 390, and the task depends on reading them
+2026-11-29 16:40 verified #33 Choice sliders with 6 or fewer positions still print nothing: no number and no word
+2026-11-29 16:40 add #69 [design] The new Earth-Moon hook pushes 'Let's find out' 20 px past the 844 fold at 390 @ english-g3-ch12-l5 step 0 (hook hero, media/ch12-l5-earth-moon-diagram-e78d5c.svg)
+2026-11-29 17:01 add #70 [teaching] 299 lessons show two worked examples back to back, so the faded-practice step disappears @ tools/assemble-pack.py: -t1 (deep think) and -w1 (source worked) both insert at first-concept+1, so one lands after the other; e.g. mathematics-g1-ch1-l5 steps 3-4
+2026-11-29 17:45 add #71 [text] A repaired Kannada line was lost on the next cut: --apply wrote only the cut lesson, and ktbs-book rebuilds that from the page text @ tools/kannada-repair.py apply(); work/kn/kannada-*/ and work/kannada-*/kn/ch*.json
+2026-11-29 17:45 fixed #51 A repaired Kannada line is lost on the next pass: ktbs-book --all re-cuts from the pages, which still hold the damage
+2026-11-29 17:45 add #72 [text] 150 Kannada lesson lines still carry Nudi damage, and 61 of them open mid-word so no rule can rebuild them @ work/kannada-*/kn/ch*.json damaged lists (24 cut lessons); worst kannada-g3 ch05 ಪಾಠ 5 with 59
+2026-11-29 17:45 add #73 [text] A repaired Kannada line can leave a one-letter word split off, e.g. ಬಿಟ್ಟಿರುವ comes back as 'ಬಿಟ್ಟಿರು ವ' @ work/kannada-g1/kn/ch01.json paragraph 3 (ಅಭ್ಯಾಸ ... ಬಿಟ್ಟಿರುವ ಪದವನ್ನು), from pages p1-01-p007 of kannada-g1
+2026-11-29 18:25 add #74 [teaching] Child-facing feedback prints the option number ('Option 0:', 'Option 1:') instead of a reason @ public/content/packs/*/pack.json explanation and why lines; 15 questions in 6 books, 6 of them social-science-g7 ch6-l5-x1/x2 and ch14-l3-x1
+2026-11-29 18:25 add #75 [teaching] Deep and case cards end on an explanation that only restates the correct option, so the summary teaches nothing @ work/social-science-g7/ch*/deep.json -d and -x explanations; social-science-g7-ch4-l3-x2, ch6-l1-x2, ch5-l1-x2 in the 29 Nov sample
+2026-11-29 18:37 add #76 [design] The timeline card called a birth the 'newest event' and printed raw negative years (-5500) in its slider badge @ timeline widget, 48 lessons in 9 books; social-science-g9-ch4-l3, hindi-g9-ch2-l1
+2026-11-29 18:37 add #77 [design] The slider value badge is white on yellow (#ffc635), about 1.6:1, on 854 explore cards @ public/css/ui.css .explore__val; every explore card with a numeric slider
+2026-11-29 18:37 add #78 [design] An explore card with two sliders pushes Next 102 px below the fold once its challenges are done @ class6-sst/ch1-l7 (timezone widget) at 390x844, after both tasks tick
+2026-11-29 18:37 fixed #76 The timeline card called a birth the 'newest event' and printed raw negative years (-5500) in its slider badge
+2026-11-29 18:37 fixed #77 The slider value badge is white on yellow (#ffc635), about 1.6:1, on 854 explore cards
+2026-11-29 19:44 add #79 [design] Compare-bar labels are clipped at the left edge on 412 maths cards @ public/engine/core/models.js compare(): labels right-anchored at x=138 at size 20 with no gutter or wrap; e.g. mathematics-g1-ch2-l1-w1 draws 'ncil box length' and 'cket bat length'
+2026-11-29 19:45 fixed #70 299 lessons show two worked examples back to back, so the faded-practice step disappears
+2026-11-29 21:27 add #80 [text] 438 lesson credit lines are a Wikimedia filename cut mid-word, printed under every hero picture @ sceneCredit.text on 438 of 3,595 lessons across all 43 books; e.g. english-g1-ch1-l1 'play during ne by Lance Cpl. Diamond Peden', class6-science ch7-l5 'DPM - f2407be757c03937a82bac3d9'
+2026-11-29 21:27 add #81 [design] The opening screen of 17 of 43 books puts Let's find out below the 390x844 fold @ hook step 0 of the first lesson in 17 books: +35px english-g1, mathematics-g7, mathematics-g8, science-g9, the-world-around-us-g5; +15px english-g6/g8/g10, mathematics-g1/g3/g6, science-g7/g8/g10, social-science-g10; +5px hindi-g8
+2026-11-29 21:27 add #82 [teaching] 15 cards ask about a numbered Table or Figure that is not drawn on the card @ mathematics-g6-ch1-l3 step 1 and its mcq; mathematics-g4-ch11-l2 (Figure 8, three cards); mathematics-g5-ch11-l2 (Tables 1 and 3); mathematics-g6-ch3-exam (Table 2)
+2026-11-29 21:27 add #83 [design] The timeline readout prints the year twice and its dated lines draw at z:17 @ explorables.js:916-920; hindi-g6-ch2-l2 step 7, also english social-science timeline lessons
+2026-11-29 21:27 verified #78 An explore card with two sliders pushes Next 102 px below the fold once its challenges are done
+2026-11-29 21:27 verified #68 english-g8 still serves a question whose distractors are not question types ('Court challenges', 'Silk bundles'); the rewrite exists in commit 22aa6f06 but was never published
+2026-11-29 22:00 fixed #80 438 lesson credit lines are a Wikimedia filename cut mid-word, printed under every hero picture
+2026-11-29 22:01 fixed #81 The opening screen of 17 of 43 books puts Let's find out below the 390x844 fold
+2026-11-29 22:01 add #84 [text] Kannada Õ was mapped to ಜ್ಞ, so ಜ್ಞಾನ printed as ಜಾಜ್ಞನ in 615 places @ work/qa/kannada-overrides.json 'Õ', applied at page level to 335 files under work/kn/*; the font key is eÁÕ£À (ಜ + sign + vattakshara), not Õ on its own
+2026-11-29 22:01 fixed #84 Kannada Õ was mapped to ಜ್ಞ, so ಜ್ಞಾನ printed as ಜಾಜ್ಞನ in 615 places
+2026-11-29 22:01 add #85 [text] Kannada prints the vowel sign before the virama, so ಪ್ರಜ್ಞೆ reads ಪ್ರಜೆ್ಞ and ತಪ್ಪು reads ತಪು್ಪ @ work/kn/*/*.txt (183 sequences) and the cut paragraphs of kannada-g3 ch02/ch04/ch05 (12), e.g. 'ಆಜೆ್ಞ ಮಾಡಿದರು' in ch05 and 'ನಾನು ಮಾಡಿದ್ದು ತಪು್ಪ' in ch05
+2026-11-29 22:11 fixed #83 The timeline readout prints the year twice and its dated lines draw at z:17
+2026-11-29 22:11 add #86 [design] A value beside a full-width compare bar prints off the right edge of the drawing @ engine/core/models.js compare(); 9 models, e.g. mathematics-g7 1500 vs 2300
+2026-11-29 22:12 fixed #86 A value beside a full-width compare bar prints off the right edge of the drawing
+2026-11-29 22:12 fixed #79 Compare-bar labels are clipped at the left edge on 412 maths cards
+2026-11-29 22:17 verified #70 299 lessons show two worked examples back to back, so the faded-practice step disappears
+2026-11-29 22:17 verified #80 438 lesson credit lines are a Wikimedia filename cut mid-word, printed under every hero picture
+2026-11-29 22:17 verified #81 The opening screen of 17 of 43 books puts Let's find out below the 390x844 fold
+2026-11-29 22:17 verified #77 The slider value badge is white on yellow (#ffc635), about 1.6:1, on 854 explore cards
+2026-11-29 22:17 verified #76 The timeline card called a birth the 'newest event' and printed raw negative years (-5500) in its slider badge
+2026-11-29 22:17 verified #83 The timeline readout prints the year twice and its dated lines draw at z:17
+2026-11-29 22:20 verified #79 Compare-bar labels are clipped at the left edge on 412 maths cards
+2026-11-29 22:21 open #79 Compare-bar labels are clipped at the left edge on 412 maths cards
+2026-11-29 22:21 open #83 The timeline readout prints the year twice and its dated lines draw at z:17
+2026-11-29 22:30 verified #79 Compare-bar labels are clipped at the left edge on 412 maths cards
+2026-11-29 22:30 verified #83 The timeline readout prints the year twice and its dated lines draw at z:17
+2026-11-29 22:30 verified #83 The timeline readout prints the year twice and its dated lines draw at z:17
+2026-11-29 22:31 verified #79 Compare-bar labels are clipped at the left edge on 412 maths cards
+2026-11-29 22:31 verified #86 A value beside a full-width compare bar prints off the right edge of the drawing
+2026-11-29 22:31 verified #83 The timeline readout prints the year twice and its dated lines draw at z:17
+2026-11-29 22:36 add #87 [teaching] Class 6 science in-lesson feedback restates the fact instead of giving the reason, and 13 of them open with praise @ work/science/ch*/ship/*.json -a cards, 228 mcq cards; e.g. science-ch7-l3-a3 'Well done! The tip should be washed...', science-ch8-l1-a2 'Excellent choice! Ice and water are two forms...'
+2026-11-29 22:36 add #88 [teaching] Two options in one question can both be true, so a child who picks the true-but-unmarked one is marked wrong @ work/science/ch04/ship/5.json ch4-l5-a9 ('the deflection does not appreciably change' vs 'changes slightly'); the same deflection card shape in the chapter-4 feedback
+2026-11-29 22:36 add #89 [teaching] work/plain re-applies its stored options at build, so a fix that keeps the prompt unchanged is silently reverted @ tools/apply-question-fixes.py + work/plain/<pack>.json for the three PLAIN books (class6-science, class6-sst, mathematics-g6); science-ch4-l4-a6 on 29 Nov
+2026-11-29 22:38 add #90 [teaching] apply-question-fixes reported every Class 6 science fix as missing: the pack is class6-science but the sources are work/science @ tools/apply-question-fixes.py source_files(), deep_slots(), short_id(); work/science and work/sst6 vs packs class6-science and class6-sst
+2026-11-29 22:38 fixed #90 apply-question-fixes reported every Class 6 science fix as missing: the pack is class6-science but the sources are work/science
+2026-11-29 22:39 add #91 [teaching] Exam card ids (ch2-exam-x1) cannot be traced to a source record, so their fixes are refused @ tools/apply-question-fixes.py deep_slots(); every chapter-exam question in the 43 books
+2026-11-29 22:39 fixed #91 Exam card ids (ch2-exam-x1) cannot be traced to a source record, so their fixes are refused
+2026-11-29 22:39 add #92 [data] git-backup commits a locally rebuilt pack, so the public repo shows text the live site does not serve @ work/qa/git-backup.sh (git add -A on a timer) + public/content/packs; class6-science pack rebuilt 29 Nov 17:00, deployed copy dated 16:52
+2026-11-30 00:59 fixed #69 The new Earth-Moon hook pushes 'Let's find out' 20 px past the 844 fold at 390
+2026-11-30 00:59 add #93 [design] The concept card's paragraph is a 190 px column on a phone, so Next falls under the fold on most teaching cards @ every concept card at 390x844; measured mathematics-g4-ch14-l6, science-g9-ch8-l2, social-science-g9-ch4-l3, english-g3-ch12-l5
+2026-11-30 00:59 fixed #93 The concept card's paragraph is a 190 px column on a phone, so Next falls under the fold on most teaching cards
+2026-11-30 01:46 add #94 [text] One Kannada lesson is set with a space between every glyph, so no rule can read its lines @ work/kn/kannada-g3/p1-01-p042..p049 (ch05 'ಪಾಠ 5', 57 damaged lines); source font runs per glyph
+2026-11-30 01:46 add #95 [text] An English sentence in a live pack opens on a fragment ('tan', 'roofless') @ public/content/packs/*; found by tools/english-scan.py --live (2 hits of 678 flagged lessons; the other 676 are single-use words, not damage)
+2026-11-30 01:53 fixed #82 15 cards ask about a numbered Table or Figure that is not drawn on the card
+2026-11-30 01:53 add #96 [teaching] Cards point at a picture, activity, graph or setup the app does not draw (no number in the sentence) @ work/plain/*.json 'broken' reasons: 25 in the three plain books (mathematics-g6 10, class6-science 8, class6-sst 7); e.g. class6-science thermometer scale cards, mathematics-g6 'Explain why the cell containing 626 is a supercell while 200 is not', class6-sst 'The timeline shows Jesus was born before the Buddha'
+2026-11-30 02:29 add #97 [teaching] A card marks a false answer correct: Papa's search was said to be for 'His school bag' @ english-g5-ch1-l3-a2, work/english-g5/ch01/ship/3.json (answer index 1)
+2026-11-30 02:29 add #98 [teaching] A card asks a child to count five hidden things in a picture the pack never draws @ english-g5-ch5-l5-a2; work/english-g5/ch05/ship/5.json; the lesson's own text says five things are hiding in the picture
+2026-11-30 02:29 add #99 [data] The meta-question filter silently drops a real comprehension card at build @ tools/meta_questions.py is_meta(); english-g5-ch1-l6-a8 'Match each task with what you do in it'
+2026-11-30 02:29 add #100 [teaching] A water-saving card offers two defensible right answers @ english-g5-ch6-l5-a2, work/english-g5/ch06/ship/5.json
+2026-11-29 20:59 edit #99 [data] title corrected from 'The meta-question filter silently drops a real comprehension card at build': the fault is the silence, not the verdict
