@@ -987,7 +987,7 @@ export const WIDGETS = {
         // the shaded right-hand face: a strip inside the slab's right edge, so the stone reads as solid
         kids.push(s('path', { d: `M ${x + w - 13} ${top + 6} L ${x + w - 13} ${FOOT - 10} L ${x + w - 3} ${FOOT - 10} L ${x + w - 3} ${top + 14} Z`, fill: seen ? 'rgba(120,80,24,0.10)' : 'rgba(120,112,96,0.10)', stroke: 'none' }));
         if (seen) kids.push(R(x + 5, top + 6, w - 16, 4, '#FDF5E4', { w: 0, r: 2, x: { opacity: 0.85 } }));
-        kids.push(T(cx - 2, bc ? top + 24 : top + 31, String(Math.abs(e.year)), { z: 18, w: 700, f: seen ? '#4A3113' : '#5C5546' }));
+        kids.push(T(cx - 2, bc ? top + 25 : top + 32, String(Math.abs(e.year)), { z: 20, w: 700, f: seen ? '#4A3113' : '#5C5546' }));
         if (bc) kids.push(T(cx - 2, top + 40, words('bce'), { z: 15, w: 600, f: seen ? '#6B4A1E' : '#6E6754' }));
         // a flag planted on every stop the child has already passed: the state reads as shape, not as colour alone
         if (seen) {

@@ -1101,7 +1101,7 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .activity--explore.is-steppers .explore__chip-val { font-size: 22px; }
 .activity--explore.is-steppers > .activity__actions { margin-top: var(--s3); }
 .explore__label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; font-size: 17px; line-height: 1.25; color: var(--text); margin-bottom: 6px; }
-.explore__val { font-family: var(--font-display, inherit); font-size: 15px; font-weight: 800; color: #fff; background: var(--primary); border-radius: 999px; padding: 2px 11px; min-width: 36px; text-align: center; }
+.explore__val { font-family: var(--font-display, inherit); font-size: 15px; font-weight: 800; color: var(--primary-text); background: var(--primary); border-radius: 999px; padding: 2px 11px; min-width: 36px; text-align: center; }
 /* A badge whose value is a word has to wrap rather than run off the label row, and reads as a chip, not a score. */
 .explore__val--word { flex: 0 1 auto; max-width: 62%; background: #FFFDF7; border: 2px solid #F0E4CC; color: #2F2440; font-size: 13.5px; line-height: 1.25; padding: 3px 10px; border-radius: 12px; white-space: normal; }
 /* A slider a child can actually see and hit: a fat track that fills, and a thumb with a shadow. */
@@ -1128,6 +1128,16 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .explore__tasks { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: var(--s2); }
 .explore__task { display: flex; gap: var(--s3); padding: var(--s3); border-radius: var(--radius-md); background: var(--primary-soft); line-height: 1.45; }
 .explore__task.is-done { background: var(--success-soft); }
+/* All challenges done: the checklist settles into quiet checked lines instead of three stacked green panels, so the
+   takeaway below is the one green panel on screen and the Next button stays above the fold. The ticks and the lines
+   of text stay exactly where they were, so the record of what the child did is still readable. */
+.explore__tasks.is-all-done { gap: 0; margin: var(--s2) 0 var(--s3); }
+.explore__tasks.is-all-done .explore__task { background: transparent; padding: 8px var(--s2) 9px; border-top: 1px solid rgba(46, 139, 87, .22); font-size: var(--fs-sm); line-height: 1.45; transition: background-color .25s var(--ease-out), padding .25s var(--ease-out); }
+.explore__tasks.is-all-done .explore__task:first-child { border-top: 0; padding-top: 2px; }
+.explore__tasks.is-all-done .explore__task .explore__ask { font-weight: 600; }
+.explore__tasks.is-all-done .explore__task .explore__then { margin-top: 2px; color: var(--text-muted); }
+.explore__tasks.is-all-done .explore__mark { flex-basis: 22px; height: 22px; }
+@media (prefers-reduced-motion: reduce) { .explore__tasks.is-all-done .explore__task { transition: none; } }
 .explore__mark { flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--primary-text); font-weight: 800; }
 .explore__task.is-done .explore__mark { background: var(--success); color: var(--on-success); }
 .explore__ask { display: block; font-weight: 700; }
