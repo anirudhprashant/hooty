@@ -1,5 +1,5 @@
 {
- "next": 101,
+ "next": 103,
  "items": [
   {
    "id": 1,
@@ -1358,7 +1358,7 @@
    "kind": "design",
    "found_by": "integrator",
    "found_at": "2026-11-29 16:40",
-   "status": "fixed",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -1366,11 +1366,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "Phone hook screen rebuilt in public/css/ui.css: Hooty is a 48px badge on the question card's corner with the kicker on the same line, question at full measure (280px), caption 14px/600 with the Commons credit quiet at 13px/400. english-g3-ch12-l5 CTA 698-754 (was 808-864, 20px under the fold). 15 worst hook screens by prompt+caption length across 15 books: 7 under the fold before (worst -54), all 15 now clear by 46-204. Random 60-lesson sample: 0 below fold (was 1), median clearance 65 -> 110. design-audit 181/181, fold-audit 0, hook-audit 43 books 0 below fold. Needs live verify by the integrator."
+    },
+    {
+     "at": "2026-11-30 03:14",
+     "to": "open",
+     "why": "english-g3-ch12-l5 hook on build 0367df10: action bar bottom 864 vs 844 viewport (+20), 'Let's find out' still cut",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-11-30 00:59",
    "fix_commit": "9dc45dbc",
-   "fix_evidence": "Phone hook screen rebuilt in public/css/ui.css: Hooty is a 48px badge on the question card's corner with the kicker on the same line, question at full measure (280px), caption 14px/600 with the Commons credit quiet at 13px/400. english-g3-ch12-l5 CTA 698-754 (was 808-864, 20px under the fold). 15 worst hook screens by prompt+caption length across 15 books: 7 under the fold before (worst -54), all 15 now clear by 46-204. Random 60-lesson sample: 0 below fold (was 1), median clearance 65 -> 110. design-audit 181/181, fold-audit 0, hook-audit 43 books 0 below fold. Needs live verify by the integrator."
+   "fix_evidence": "Phone hook screen rebuilt in public/css/ui.css: Hooty is a 48px badge on the question card's corner with the kicker on the same line, question at full measure (280px), caption 14px/600 with the Commons credit quiet at 13px/400. english-g3-ch12-l5 CTA 698-754 (was 808-864, 20px under the fold). 15 worst hook screens by prompt+caption length across 15 books: 7 under the fold before (worst -54), all 15 now clear by 46-204. Random 60-lesson sample: 0 below fold (was 1), median clearance 65 -> 110. design-audit 181/181, fold-audit 0, hook-audit 43 books 0 below fold. Needs live verify by the integrator.",
+   "verified_at": "2026-11-30 03:14",
+   "verify_evidence": "",
+   "reopened_why": "english-g3-ch12-l5 hook on build 0367df10: action bar bottom 864 vs 844 viewport (+20), 'Let's find out' still cut"
   },
   {
    "id": 70,
@@ -1506,13 +1515,19 @@
      "to": "verified",
      "why": "",
      "evidence": "live hindi-g9-ch2-l1 explore card at 390: slider badge is dark navy on #ffc635, clearly readable"
+    },
+    {
+     "at": "2026-11-30 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "live css/ui.css .explore__val color: var(--primary-text); science-g9-ch3-l1 explore badge 'cell' and mathematics-g2-ch3-l1 badge dark on yellow at 390"
     }
    ],
    "fixed_at": "2026-11-29 18:37",
    "fix_commit": "d421788f",
    "fix_evidence": ".explore__val now var(--primary-text) on var(--primary), ~10:1; looked at 390, badge '5982 BCE' reads dark on yellow",
-   "verified_at": "2026-11-29 22:17",
-   "verify_evidence": "live hindi-g9-ch2-l1 explore card at 390: slider badge is dark navy on #ffc635, clearly readable"
+   "verified_at": "2026-11-30 03:14",
+   "verify_evidence": "live css/ui.css .explore__val color: var(--primary-text); science-g9-ch3-l1 explore badge 'cell' and mathematics-g2-ch3-l1 badge dark on yellow at 390"
   },
   {
    "id": 78,
@@ -1573,13 +1588,19 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org build c913ecec (16:53:35Z): mathematics-g1-ch2-l1 step 38 at 390 reads 'Bus length' / 'Cricket bat length' wrapped over two lines, nothing cut; compare-fit.mjs on the live site 0 of 902 models with text outside the frame"
+    },
+    {
+     "at": "2026-11-30 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0367df10, mathematics-g1-ch2-l1 step 38 worked card at 390: 'Cricket bat length' wraps inside the bar, no clipped first letters, values 36 and 10 inside their bars"
     }
    ],
    "fixed_at": "2026-11-29 22:12",
    "fix_commit": "88c8ce15",
    "fix_evidence": "fitLabel() in models.js: shrink to the largest size that fits the 130-unit gutter, wrap onto two lines before going under 14 units. tools/compare-fit.mjs (new gate) renders all 902 distinct compare models in the real app at 390: 0 with a label outside the frame, label sizes 15-20. 'Cricket bat length' now wraps to 'Cricket / bat length' (shot /tmp/fix-shots/compare-long-labels.png).",
-   "verified_at": "2026-11-29 22:31",
-   "verify_evidence": "hooty.org build c913ecec (16:53:35Z): mathematics-g1-ch2-l1 step 38 at 390 reads 'Bus length' / 'Cricket bat length' wrapped over two lines, nothing cut; compare-fit.mjs on the live site 0 of 902 models with text outside the frame",
+   "verified_at": "2026-11-30 03:14",
+   "verify_evidence": "hooty.org build 0367df10, mathematics-g1-ch2-l1 step 38 worked card at 390: 'Cricket bat length' wraps inside the bar, no clipped first letters, values 36 and 10 inside their bars",
    "reopened_why": "integrator correction: the card I looked at (mathematics-g1-ch2-l1 step 21) is a different compare card and prints its labels in full; live models.js at build 94ccbe6a has no fitLabel(). The fix itself, 88c8ce15, was committed at 16:40:08Z — eight seconds after my upload finished — so it is on main but NOT on the site. Verify against a build that contains it."
   },
   {
@@ -1603,13 +1624,19 @@
      "to": "verified",
      "why": "",
      "evidence": "live english-g1-ch1-l1 step 0 at 390: credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' — a whole attribution, no truncated filename"
+    },
+    {
+     "at": "2026-11-30 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0367df10: english-g1-ch1-l1 hero credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' at 390, on screen and readable"
     }
    ],
    "fixed_at": "2026-11-29 22:00",
    "fix_commit": "8b8d63a2",
    "fix_evidence": "tools/credits.py builds the credit (author, licence, via source), tools/credit-repair.py rebuilt 2,871 credits in 43 books (median 91->49 chars, max 66, cuts only on word boundaries, id-shaped tokens dropped, title kept in credit.title). Rebuilt all 43 packs (59s, no failures). Seen at 390 on english-g1-ch1-l1: 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons', no cut word. hindi-g8-ch1-l1: 'चित्र: Europäische Kommission, CC BY 4.0, via Wikimedia Commons'.",
-   "verified_at": "2026-11-29 22:17",
-   "verify_evidence": "live english-g1-ch1-l1 step 0 at 390: credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' — a whole attribution, no truncated filename"
+   "verified_at": "2026-11-30 03:14",
+   "verify_evidence": "hooty.org build 0367df10: english-g1-ch1-l1 hero credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' at 390, on screen and readable"
   },
   {
    "id": 81,
@@ -1632,13 +1659,19 @@
      "to": "verified",
      "why": "",
      "evidence": "tools/hook-audit.mjs https://hooty.org/: 43 books measured, 0 opening screens below the fold at 390x844 (was 17 below, up to +35px); english-g1 hook screenshot shows the full Let's find out button"
+    },
+    {
+     "at": "2026-11-30 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "first-screen-probe over the first lesson of all 43 books at 390x844 on build 0367df10: 0 with the action bar below the fold, worst -6px"
     }
    ],
    "fixed_at": "2026-11-29 22:01",
    "fix_commit": "8b8d63a2",
    "fix_evidence": "Same root cause: the 4-5 line credit block. After the repair, tools/hook-audit.mjs (new, measures the opening screen of every book at 390x844) reports 0 of 43 below the fold, worst -6px; before it was 15 of 43 (english-g1 +35, science-g9 +35, maths-g7/g8 +14, hindi-g8 +5). Longest-caption lessons (class6-sst ch12-l4, hindi-g3 ch18-l3, hindi-g9 ch6-l4, 140-146 char captions) clear by 44px.",
-   "verified_at": "2026-11-29 22:17",
-   "verify_evidence": "tools/hook-audit.mjs https://hooty.org/: 43 books measured, 0 opening screens below the fold at 390x844 (was 17 below, up to +35px); english-g1 hook screenshot shows the full Let's find out button"
+   "verified_at": "2026-11-30 03:14",
+   "verify_evidence": "first-screen-probe over the first lesson of all 43 books at 390x844 on build 0367df10: 0 with the action bar below the fold, worst -6px"
   },
   {
    "id": 82,
@@ -1647,7 +1680,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-29 21:27",
-   "status": "fixed",
+   "status": "open",
    "evidence": "Read the passage card at 390: 'Table 1 gives you picture-based examples' with no table on screen, then an mcq asks what Table 1 shows.",
    "history": [
     {
@@ -1655,11 +1688,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/figure-refs.py now reads 0 numbered Table/Figure references across all 43 packs and 0 in the chapter sources (was 40 on 26 cards in 5 chapters: mathematics-g4 ch11 l2 Figure 8, g5 ch11 l2 Tables 1/3/4 (lesson + boss), g6 ch1 l3 Table 1, g6 ch3 l2 Table 2, g7 ch15 l1 Figures 7.6/7.7/7.10). Rewritten at source in ship/, deep.json, reading.json and facts.json; packs rebuilt for the four maths books; chapter/lesson/activity counts identical and lesson-audit 1,443 unchanged. Played at 390: mathematics-g4-ch11-l2 43 steps 12/14, g5-ch11-l2, g6-ch1-l3, g7-ch15-l1 45 steps 12/13, all reached the celebration."
+    },
+    {
+     "at": "2026-11-30 03:15",
+     "to": "open",
+     "why": "hooty.org build 0367df10 live pack mathematics-g6-ch1-l3 still says 'In Table 1, the first seven sequences use pictures' in the concept and 'Table 1 shows pictures for its first seven sequences' in mcq -d3; no table or picture is drawn on the card",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-11-30 01:53",
    "fix_commit": "12ae2d2c",
-   "fix_evidence": "tools/figure-refs.py now reads 0 numbered Table/Figure references across all 43 packs and 0 in the chapter sources (was 40 on 26 cards in 5 chapters: mathematics-g4 ch11 l2 Figure 8, g5 ch11 l2 Tables 1/3/4 (lesson + boss), g6 ch1 l3 Table 1, g6 ch3 l2 Table 2, g7 ch15 l1 Figures 7.6/7.7/7.10). Rewritten at source in ship/, deep.json, reading.json and facts.json; packs rebuilt for the four maths books; chapter/lesson/activity counts identical and lesson-audit 1,443 unchanged. Played at 390: mathematics-g4-ch11-l2 43 steps 12/14, g5-ch11-l2, g6-ch1-l3, g7-ch15-l1 45 steps 12/13, all reached the celebration."
+   "fix_evidence": "tools/figure-refs.py now reads 0 numbered Table/Figure references across all 43 packs and 0 in the chapter sources (was 40 on 26 cards in 5 chapters: mathematics-g4 ch11 l2 Figure 8, g5 ch11 l2 Tables 1/3/4 (lesson + boss), g6 ch1 l3 Table 1, g6 ch3 l2 Table 2, g7 ch15 l1 Figures 7.6/7.7/7.10). Rewritten at source in ship/, deep.json, reading.json and facts.json; packs rebuilt for the four maths books; chapter/lesson/activity counts identical and lesson-audit 1,443 unchanged. Played at 390: mathematics-g4-ch11-l2 43 steps 12/14, g5-ch11-l2, g6-ch1-l3, g7-ch15-l1 45 steps 12/13, all reached the celebration.",
+   "verified_at": "2026-11-30 03:15",
+   "verify_evidence": "",
+   "reopened_why": "hooty.org build 0367df10 live pack mathematics-g6-ch1-l3 still says 'In Table 1, the first seven sequences use pictures' in the concept and 'Table 1 shows pictures for its first seven sequences' in mcq -d3; no table or picture is drawn on the card"
   },
   {
    "id": 83,
@@ -1706,13 +1748,19 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org c913ecec: hindi-g6-ch2-l2 step 7 reads '1905 ई.' once with 'जन्म' under it; the drawn readout is 21 units and the say() sentence no longer prints on the card (cardReadout), so the year-twice sentence is gone"
+    },
+    {
+     "at": "2026-11-30 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0367df10, hindi-g6-ch2-l2 explore: readout is 'जन्म' under '1905 ई.', year printed once; 1905/1936 chips legible at 390"
     }
    ],
    "fixed_at": "2026-11-29 22:11",
    "fix_commit": "8a76011b",
    "fix_evidence": "explorables.js timeline: say is now the timelineStop sentence alone (year once), the bare year only when no event is reached; dated lines z:17 -> 20 units, label cut 54 -> 48 chars. say() at 1894/1905/1919 (en+hi): 'The event you have reached: birth (1894 CE).' one year. design-audit still 181 drawn / 0 flagged / all text >= 14 units. Card screenshot not taken: the deck gates the explore card behind answers.",
-   "verified_at": "2026-11-29 22:31",
-   "verify_evidence": "hooty.org c913ecec: hindi-g6-ch2-l2 step 7 reads '1905 ई.' once with 'जन्म' under it; the drawn readout is 21 units and the say() sentence no longer prints on the card (cardReadout), so the year-twice sentence is gone",
+   "verified_at": "2026-11-30 03:14",
+   "verify_evidence": "hooty.org build 0367df10, hindi-g6-ch2-l2 explore: readout is 'जन्म' under '1905 ई.', year printed once; 1905/1936 chips legible at 390",
    "reopened_why": "integrator correction: the visible readout fix came from design's d421788f and is live, but the say() sentence still printed the year twice until 8a76011b, which landed after my upload. Verify the full fix on the next build."
   },
   {
@@ -1979,6 +2027,28 @@
    "fixed_at": "2026-11-30 02:29",
    "fix_commit": "6c037caf",
    "fix_evidence": "fix file english-g5-ch6-l5-a2.json applied to work/english-g5/ch06/ship/5.json; the card now compares stopping waste with harvesting rainwater and says why stopping waste is simplest"
+  },
+  {
+   "id": 101,
+   "title": "Three fill-blanks ask for a number in a list no rule can produce",
+   "where": "mathematics-g2-ch3-l1-a4 (step 10), mathematics-g3-ch3-l6-a3, mathematics-g3-ch9-l4-a4",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-30 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 102,
+   "title": "47 concept cards recite a classroom activity the app never draws",
+   "where": "mathematics-g2-ch3-l1 concept (ginladi, number cards, number strip); mathematics-g2-ch2-l1 concept ('look at the picture' with no picture); english-g3-ch4-l5 ('make a puppet')",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-30 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }
