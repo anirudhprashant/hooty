@@ -484,6 +484,20 @@ def clean_candidate(text, fixups):
     return read_line(tidy(text), fixups)
 
 
+def residual(text):
+    """The line as the repair sees it: alphabet band out, torn tails closed, the head stroke dropped.
+
+    A damaged page carries two different things: the font's stray keys, and the decorative alphabet band
+    every page prints. The band is page furniture the repair throws away; it is not a word with a glyph in
+    it, and it is the wrong thing to read when you are trying to decide what a glyph stands for. Reporting
+    the raw line put `ಇP S U ಃಐ` at the top of the list on every run, so the shapes that actually block a
+    line sat below the noise. This strips the band first so the context printed is the one that has to be
+    explained.
+    """
+    text, _ = rebuild_signs(band_free(text, chart_debris=True))
+    return tidy(shards(join_tails(text)).replace('À', ''))
+
+
 def report(slug=None):
     totals = collections.Counter()
     contexts = collections.Counter()
@@ -491,18 +505,26 @@ def report(slug=None):
     # ಗ, `g` for ರ) inside an otherwise Kannada word. `--report` used to show only the latin-1 residue, so
     # those lines looked like a nearby `À` problem and the letter that actually blocks them was never named.
     stray = re.compile(r'[\u0080-\u00FF]|[A-Za-z]')
+    headless = 0
     for path, lesson in lessons(slug):
         for item in lesson.get('damaged', []):
             totals[lesson['title']] += 1
-            for found in stray.finditer(item['text']):
-                start = max(0, found.start() - 8)
-                contexts[item['text'][start:found.start()] + '⟦' + found.group(0) + '⟧'
-                         + item['text'][found.end():found.end() + 8]] += 1
+            text = residual(item['text'])
+            # A line that opens on a sign lost its head at a page break: the letters in front of it were
+            # printed on the previous page and never reached this line. No mapping can rebuild it.
+            if text and ('\u0CBE' <= text[0] <= '\u0CD6' or text[0] in 'À\u0CCD'):
+                headless += 1
+            for found in stray.finditer(text):
+                start = max(0, found.start() - 10)
+                contexts[text[start:found.start()] + '⟦' + found.group(0) + '⟧'
+                         + text[found.end():found.end() + 10]] += 1
     damaged = sum(totals.values())
     print(f'{damaged} damaged lines waiting')
     for title, count in totals.most_common(10):
         print(f'  {count:4} {title}')
-    print('most common damage, with the text either side of the stray glyph:')
+    print(f'{headless} of them open mid-word: their head sat on the previous page break and no rule can '
+          'rebuild it')
+    print('most common damage left once the alphabet band is stripped, text either side of the stray glyph:')
     for context, count in contexts.most_common(20):
         print(f'  {count:4} {context!r}')
     return damaged
@@ -537,10 +559,48 @@ def polish(slug=None, dry=False):
     return changed
 
 
+def write_pages(fixes):
+    """Put every repaired line back into the page it came from, so the next cut keeps it.
+
+    `tools/ktbs-book.py` rebuilds each lesson from `work/kn/<book>/*.txt` on every run, and the morning cut
+    runs before the publish. A paragraph written only into `work/<book>/kn/chNN.json` is therefore gone by the
+    time anything ships (defect #51): the repair lane was rewriting the cut the publisher never read. The
+    damaged item records its text but not its page, so the page line is found by its own words — the cut
+    normalises whitespace and changes nothing else, so the normalised line matches exactly, and two pages that
+    print the same line carry the same damage and take the same repair.
+
+    The line inserted is one the vocabulary gate has already accepted (three words, two of them words the
+    books print), so it can never be a line of unknown shapes.
+    """
+    wanted = {}
+    for book, text, candidate in fixes:
+        wanted.setdefault(book, {})[' '.join(text.split())] = candidate
+    written = 0
+    for book, table in wanted.items():
+        for page in sorted(glob.glob(f'{ROOT}/work/kn/{book}/*.txt')):
+            with open(page, encoding='utf-8') as handle:
+                lines = handle.read().splitlines()
+            out, changed = [], False
+            for line in lines:
+                key = ' '.join(line.split())
+                if key in table and table[key] != line:
+                    out.append(table[key])
+                    changed = True
+                    written += 1
+                else:
+                    out.append(line)
+            if changed:
+                with open(page, 'w', encoding='utf-8') as handle:
+                    handle.write('\n'.join(out) + '\n')
+    return written
+
+
 def apply(slug=None, dry=False):
     fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
     repaired = remaining = 0
+    fixes = []
     for path, lesson in lessons(slug):
+        book = path.split('/work/')[1].split('/')[0]
         keep = []
         touched = False
         paragraphs = list(lesson['paragraphs'])
@@ -551,6 +611,7 @@ def apply(slug=None, dry=False):
                 paragraphs.insert(place, candidate)
                 repaired += 1
                 touched = True
+                fixes.append((book, item['text'], candidate))
             else:
                 keep.append(item)
                 remaining += 1
@@ -563,6 +624,11 @@ def apply(slug=None, dry=False):
             lesson['clean_lines'] = len(paragraphs)
             lesson['dropped_lines'] = len(keep)
             json.dump(lesson, open(path, 'w'), ensure_ascii=False, indent=1)
+    if fixes and not dry:
+        written = write_pages(fixes)
+        print(f'{written} of them written back into the page text, so the next cut keeps them')
+        if written != len(fixes):
+            print(f'  {len(fixes) - written} had no page line left to match: they live in the cut only')
     print(f'{repaired} lines put back, {remaining} still damaged')
     return remaining
 
