@@ -55,6 +55,8 @@ BROKEN = [
     ('बिल्कु ल भरू ी खादी।', 'detached'),
     ('रााजाा', 'doubled'),
     ('किताब\ufffd खोलो', 'replacement'),
+    ('एक दूसरी दुनिया में मैं जाती हू।ँ', 'danda'),
+    ('इसलिए उसे पंच पाद भी कहते ह।ैं', 'danda'),
 ]
 CLEAN = [
     'दूसरी दुनिया',
@@ -67,6 +69,8 @@ CLEAN = [
     'हमें खेलना अच्छा लगता है।',
     'हिंदी की किताब',
     'किंतु वह नहीं आया।',
+    'मैं जाती हूँ।',        # the mark back on its syllable, full stop after it
+    'कहते हैं। फिर चले।',   # a danda with a sentence after it is punctuation, not damage
 ]
 
 

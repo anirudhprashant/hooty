@@ -132,6 +132,18 @@ for (; steps < 60; steps++) {
     };
   });
   if (!state.kind) break;
+  // A paged card (word lab, finish-the-sentence) keeps everything after page 1 out of every screenshot the
+  // walker takes, so a broken sentence on word 2 of a word-lab card has never been seen by a pass. PAGER=n
+  // turns the card to page n before the shot.
+  const pagerTurns = Number(process.env.PAGER || 0);
+  if (pagerTurns && (await page.locator('.explore__step').count())) {
+    for (let turn = 0; turn < pagerTurns; turn++) {
+      await page.locator('.explore__step[aria-label$="next"]').first().click().catch(() => {});
+      await page.waitForTimeout(350);
+    }
+    const shownNow = await page.evaluate(() => (document.querySelector('.activity')?.innerText || '').slice(0, 300));
+    console.log(`  PAGER ${pagerTurns}: ${JSON.stringify(shownNow)}`);
+  }
   if (SHOTS && state.kind !== lastActivity) await page.screenshot({ path: `${SHOTS}-${steps}-${state.kind}.png` });
   if (SHOTS && (await page.locator('.sheet').count()) && !globalThis.__sheetShot?.has(state.kind)) {
     (globalThis.__sheetShot ||= new Set()).add(state.kind);
