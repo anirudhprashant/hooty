@@ -17,6 +17,7 @@ tools/assemble-pack.py). tools/image-sheet.py makes a contact sheet so a human c
 """
 import sys as _s; _s.path.insert(0, __file__.rsplit('/', 1)[0])
 from imglib import vision_score
+import credits as C
 from subjects import S as SUBJ
 import hashlib, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -122,11 +123,12 @@ Reply ONLY JSON: {{"ranked": [{{"index": 0, "alt": "...", "caption": "..."}}]}}'
     elif runner_up and chosen is not runner_up and os.path.exists(f'{MEDIA}/{runner_up[2]}'): os.remove(f'{MEDIA}/{runner_up[2]}')
     if not chosen: print('nothing passed the look test', key); return
     c, pick, name, score = chosen
-    who = c['creator'] if c['creator'] != 'Unknown' else 'unknown author'
-    title = re.sub(r'^File:', '', c['title']).rsplit('.', 1)[0].replace('_', ' ')[:70]
-    out[key] = {'file': 'media/' + name, 'alt': pick['alt'].strip(), 'caption': pick['caption'].strip(),
-                'credit': {'text': f"{title} by {who}, {c['license']}, via {'Wikimedia Commons' if c['src'] == 'commons' else 'Openverse'}",
-                           'url': c['page'], 'license': c['license'], 'licenseUrl': c['licenseUrl'], 'creator': who}}
+    # The credit is built by tools/credits.py, not by pressing three fields into a string: a hard cut here
+    # is what printed "…play during ne by Lance Cpl. Diamond Peden" under 438 lesson pictures (#80).
+    credit = C.normalise({'url': c['page'], 'creator': c['creator'], 'license': c['license'],
+                          'licenseUrl': c['licenseUrl'], 'title': re.sub(r'^File:', '', c['title']).replace('_', ' ')},
+                         source='Wikimedia Commons' if c['src'] == 'commons' else 'Openverse')
+    out[key] = {'file': 'media/' + name, 'alt': pick['alt'].strip(), 'caption': pick['caption'].strip(), 'credit': credit}
     if unchecked: out[key]['unchecked'] = True
     if score is not None and score < 7: out[key]['score'] = score   # below the usual bar: kept only to give a blank chapter a picture
     used.add(c['page']); json.dump(out, open(out_path, 'w'), indent=1, ensure_ascii=False)
