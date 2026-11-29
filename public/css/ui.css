@@ -905,6 +905,20 @@ body.hl-on .key {
   .hook__bubble::before { display: none; }
   .hook__lead { padding-left: 56px; min-height: 30px; display: flex; align-items: center; font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.06em; }
 }
+/* ===== the concept card on a phone: the reading column is the card ==========
+   The teaching card is the one a child reads most. Beside an 84 px Hooty the paragraph had a ~190 px column,
+   so a single sentence broke into 21 choppy lines and the Next button fell 189 px under the fold on 19 of 25
+   sampled concept pages (mathematics-g4-ch14-l6). Hooty is now a small face above his card and the words run
+   the full width of the screen. */
+@media (max-width: 699px) {
+  .concept-talk { display: block; gap: 0; }
+  .concept-talk__face { display: block; width: 48px; height: 48px; margin: 0 0 -16px 16px; position: relative; z-index: 2; box-shadow: 0 0 0 3px var(--bg); }
+  .concept-talk__col { display: block; }
+  .concept-talk__bubble { min-height: 0; padding: 26px var(--s4) var(--s4); }
+  /* the sideways tail pointed at nothing once the face moved above the card */
+  .concept-talk__bubble::before { display: none; }
+  .concept-card__body, .concept-card__points { max-width: none; }
+}
 /* the caption on a phone: it is a sentence about the picture, then a quiet licence line, not two equal paragraphs */
 @media (max-width: 520px) {
   .lesson__scene-cap { padding: var(--s2) var(--s3) 10px; gap: 3px; }
