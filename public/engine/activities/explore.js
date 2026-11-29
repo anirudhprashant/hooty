@@ -27,7 +27,9 @@ export default {
     const sl = slidersOf(activity.widget, params);
     const v = Object.fromEntries(sl.map(([key, , , , , start]) => [key, start]));
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'explore__stage', role: 'img', 'aria-label': activity.title || 'A simulation' });
-    const readout = el('p', { class: 'explore__say', 'aria-live': 'polite' });
+    // A widget that draws its own read-out on the card (`cardReadout`) still needs its sentence spoken and announced,
+    // but printing it under the card duplicated what the picture already says, so it is kept for the screen reader.
+    const readout = el('p', { class: `explore__say${widget.cardReadout ? ' explore__say--sr' : ''}`, 'aria-live': 'polite' });
     const tasks = (activity.tasks || []).map((t) => ({ ...t, done: false }));
     const list = el('ol', { class: 'explore__tasks' });
     const finished = el('p', { class: 'explore__done', hidden: true, text: activity.takeaway || t('wellExplored') });
@@ -76,6 +78,11 @@ export default {
       const cur = keyed ? aimed : left;
       // One challenge is already written in big words above the card: repeating it as a numbered list is noise.
       list.hidden = tasks.length <= 1 || (keyed && aimed < 0 && left >= 0);
+      // When every challenge is done the checklist stops being a stack of panels (three green boxes and the takeaway
+      // filled 340 px and pushed Next 29 px under the fold): the rows settle into quiet checked lines and the
+      // takeaway below becomes the one panel on screen. The rows stay in the DOM, ticked, so the record of what the
+      // child did is still there and `solve-explore` can still count `.explore__task.is-done`.
+      list.classList.toggle('is-all-done', left < 0);
       list.replaceChildren(...tasks.map((t, i) => (t.done || i === cur ? el('li', { class: `explore__task${t.done ? ' is-done' : ' is-now'}` }, [
         el('span', { class: 'explore__mark', 'aria-hidden': 'true' }, t.done ? [icon('check', { size: 18 })] : [String(i + 1)]),
         el('span', {}, [el('span', { class: 'explore__ask', text: t.say }), t.done && t.then ? el('span', { class: 'explore__then', text: t.then }) : null]),

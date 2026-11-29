@@ -905,19 +905,137 @@ export const WIDGETS = {
     params: { events: [] }, dynamicSliders: (p) => { const y = (p.events || []).map((e) => e.year); const lo = Math.min(...y), hi = Math.max(...y), pad = Math.max(50, Math.round((hi - lo) / 10)); // Start on the first event, not before it: opening on an empty timeline tells a child "No event yet" at the one
       // moment it is meant to interest them. Scrubbing back is still possible.
       return [['y', words('moveThroughTime'), lo - pad, hi + pad, Math.max(1, Math.round((hi - lo) / 100)), Math.min(...y)]]; },
+    // The badge beside the track is a date a child can read. The raw slider value of a BCE card is -5500, which is
+    // not a year anyone writes; `year()` turns it into 5500 ई.पू.
+    sliderValue: (v, key) => (key === 'y' ? year(Math.round(v.y)) : ''),
+    // This card prints its own readout (the year and the stop reached), so the sentence under it is for the screen
+    // reader only: printing both put the same two lines on the screen twice, 30 pixels apart.
+    cardReadout: true,
     draw(v, p, t, sl) {
       sl = sl && sl.length ? sl : (this.dynamicSliders ? this.dynamicSliders(p) : []);
-      const [, , lo, hi] = sl[0], X = (y) => 30 + ((y - lo) / (hi - lo)) * 540, kids = [L(30, 180, 570, 180, INK, 6)];
+      const [, , lo, hi] = sl[0];
       const events = (p.events || []).slice().sort((a, b) => a.year - b.year);
-      if (lo < 0 && hi > 0) { kids.push(L(X(0), 165, X(0), 195, C.p, 4), T(X(0), 216, `${words('bce')} | ${words('ce')}`, { z: 17 })); }
-      events.forEach((e) => kids.push(CIRC(X(e.year), 180, 9, v.y >= e.year ? C.g : '#fff', { w: 3 })));
-      // the events reached so far, newest last, as dated lines across the top (at most four, each cut at a whole word)
-      const fit = (str) => (str.length > 54 ? `${str.slice(0, 54).replace(/\s+\S*$/, '')}...` : str);
-      events.filter((e) => v.y >= e.year).slice(-4).forEach((e, i) => kids.push(T(30, 30 + i * 30, `${year(e.year)}: ${fit(e.label)}`, { z: 17, a: 'start', w: 600 })));
-      kids.push(L(X(v.y), 150, X(v.y), 210, C.o, 5));
-      const last = events.filter((e) => e.year <= v.y).pop();
-      // 'ई.' already ends in a full stop, so it takes a space instead of another dot
-      return { kids, say: `${year(v.y)}${/\.$/.test(year(v.y)) ? ' ' : '. '}${last ? words('timelineStop', { label: last.label, year: year(last.year) }) : words('noEventYet')}` };
+      if (!events.length) return { kids: [R(0, 0, W, H, '#FFFDF6', { w: 0 }), T(300, 152, words('noEventYet'), { z: 20, f: '#8A7754' })], say: words('noEventYet') };
+      const reached = events.filter((e) => e.year <= v.y), last = reached[reached.length - 1], ahead = events.length - reached.length;
+      // A road, not a ruler. The journey is the picture: the road runs off both edges of the card because time does
+      // not stop at the last event, and a dated stone stands at each event, painted once the child has walked past it
+      // and left as a pale dashed outline while it is still ahead. That contrast is the answer to "the readout called
+      // the birth the newest event": what is behind is painted, what is ahead is visibly not yet.
+      const AX0 = 46, AX1 = 554, ROAD = 198, LINE = 224, FOOT = 196, stoneH = 50;
+      const X = (y) => AX0 + ((y - lo) / Math.max(1, hi - lo)) * (AX1 - AX0);
+      // Stones are the same size on every card, sized to the count, so a row of seven is as tidy as a row of two.
+      const stoneW = Math.max(56, Math.min(98, (AX1 - AX0) / events.length - 8));
+      // Two events a few years apart would draw one stone on top of the other and hide a year, so the row is
+      // pushed apart into even slots (order kept, so no stone changes side) and each moved stone takes a thin
+      // dashed tie down to the exact place its year sits on the road. Closeness still reads: the ties splay.
+      const place = events.map((e) => ({ e, x: X(e.year) }));
+      const pitch = stoneW + 7;
+      let run = AX0 - 6;
+      for (const q of place) { q.x = Math.max(q.x, run); run = q.x + pitch; }
+      const over = run - pitch - (AX1 + 6);
+      if (over > 0) { for (const q of place) q.x -= over; run = AX0 - 6; for (const q of place) { q.x = Math.max(q.x, run); run = q.x + pitch; } }
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'tl-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFEBCC' }), s('stop', { offset: '100%', 'stop-color': '#FFFDF6' })]),
+        s('linearGradient', { id: 'tl-sand', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F7E6C2' }), s('stop', { offset: '100%', 'stop-color': '#EFD8AC' })]),
+        s('linearGradient', { id: 'tl-fore', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#8FBC66' }), s('stop', { offset: '100%', 'stop-color': '#74A451' })]),
+        s('radialGradient', { id: 'tl-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '0.5' }), s('stop', { offset: '70%', 'stop-color': '#FFD451', 'stop-opacity': '0.2' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+      ])];
+      // back to front: a warm sky, two hills, the road, the grass the child stands in
+      kids.push(R(0, 0, W, 188, 'url(#tl-sky)', { w: 0 }));
+      kids.push(s('circle', { cx: 534, cy: 58, r: 46, fill: 'url(#tl-sun)' }));
+      kids.push(s('circle', { cx: 534, cy: 58, r: 19, fill: '#FFD04A' }));
+      kids.push(s('circle', { cx: 534, cy: 58, r: 19, fill: 'none', stroke: '#F7B733', 'stroke-width': 2.2 }));
+      kids.push(s('g', { opacity: '0.8' }, [s('ellipse', { cx: 418, cy: 34, rx: 30, ry: 11, fill: '#FFFDF6' }), s('ellipse', { cx: 440, cy: 28, rx: 20, ry: 10, fill: '#FFFDF6' })]));
+      kids.push(s('path', { d: 'M 0 164 Q 112 126 236 152 T 462 148 Q 546 144 600 158 L 600 300 L 0 300 Z', fill: '#CBE3B4' }));
+      kids.push(s('path', { d: 'M 0 182 Q 150 152 300 176 T 600 172 L 600 300 L 0 300 Z', fill: '#A9CD8B' }));
+      kids.push(R(0, ROAD, W, 60, 'url(#tl-sand)', { w: 0 }));
+      kids.push(R(0, ROAD, W, 5, 'rgba(122,88,32,0.12)', { w: 0 }));
+      kids.push(L(0, LINE, W, LINE, '#FFFCF1', 5, { 'stroke-dasharray': '26 20' }));
+      kids.push(s('path', { d: 'M 0 254 Q 130 244 280 250 T 600 246 L 600 300 L 0 300 Z', fill: 'url(#tl-fore)' }));
+      for (const [gx, gh] of [[34, 12], [104, 9], [176, 13], [268, 10], [352, 12], [436, 9], [504, 12], [566, 10]]) {
+        kids.push(s('path', { d: `M ${gx} 300 q -2 ${-gh * 0.6} -5 ${-gh} M ${gx} 300 q 1 ${-gh * 0.7} 4 ${-gh * 1.1} M ${gx} 300 q -7 ${-gh * 0.4} -10 ${-gh * 0.5}`, fill: 'none', stroke: '#5F8B3C', 'stroke-width': 2.6, 'stroke-linecap': 'round', opacity: 0.7 }));
+      }
+      // two flowers and a couple of pebbles in the foreground: the grass the child is standing in, not a green band
+      for (const [fx, fy, fc] of [[148, 278, '#FFF3C9'], [292, 289, '#FFD7C2'], [470, 280, '#FFF3C9']]) {
+        kids.push(L(fx, fy + 8, fx, fy, '#5F8B3C', 2.2));
+        for (let k = 0; k < 5; k++) kids.push(CIRC(fx + Math.cos((k / 5) * 6.28) * 4.6, fy + Math.sin((k / 5) * 6.28) * 4.6, 2.8, fc, { w: 1, s: '#E9A23B' }));
+        kids.push(CIRC(fx, fy, 2.2, '#F2B33D', { w: 0 }));
+      }
+      for (const [rx, ry, rr] of [[392, 296, 4], [404, 297, 3], [356, 296, 3.4]]) {
+        kids.push(s('ellipse', { cx: rx, cy: ry, rx: rr + 1.2, ry: rr, fill: '#DCD2BC', stroke: '#B5A98C', 'stroke-width': 1.2 }));
+      }
+      // the event stones, standing along the far verge of the road
+      place.forEach(({ e, x: sx }) => {
+        const cx = sx, w = stoneW, x = cx - w / 2, top = FOOT - stoneH, seen = e.year <= v.y, bc = e.year < 0;
+        // A stone pushed aside for room takes a hairline tie back to the exact year it stands for, ending in a small
+        // dot on the road, so the row can breathe without the years drifting off the scale.
+        if (Math.abs(sx - X(e.year)) > 2) {
+          kids.push(L(sx, FOOT + 3, X(e.year), LINE, 'rgba(122,92,42,0.34)', 1.5, { 'stroke-dasharray': '2 4' }));
+          kids.push(CIRC(X(e.year), LINE, 2.6, seen ? '#C9A96F' : '#BDB49E', { w: 0 }));
+        }
+        // a milestone, not a label box: a slab with a rounded top standing on a plinth sunk in the verge, a darker
+        // side face so it has thickness, the year cut into a chiselled panel, and a shadow pooling at its foot
+        const face = seen ? '#F4DDB6' : '#E9E3D4', edge = seen ? '#7A4C21' : '#9C8F74';
+        const slab = `M ${x + 1} ${FOOT - 10} L ${x + 1} ${top + 9} L ${x + 9} ${top} L ${x + w - 9} ${top} L ${x + w - 1} ${top + 9} L ${x + w - 1} ${FOOT - 10} Z`;
+        kids.push(s('ellipse', { cx, cy: FOOT + 1, rx: w * 0.48, ry: 4.6, fill: 'rgba(84,60,18,0.16)' }));
+        // a tuft either side of the plinth: the stone stands in the verge, it is not floating over it
+        for (const tx of [x - 7, x + w + 7]) {
+          kids.push(s('path', { d: `M ${tx} ${FOOT} q -2 -5 -4 -8 M ${tx} ${FOOT} q 1 -5 3 -8`, fill: 'none', stroke: '#5F8B3C', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.85 }));
+        }
+        kids.push(R(x - 4, FOOT - 12, w + 8, 12, seen ? '#D8BE92' : '#D5CCB8', { w: 2.2, s: edge, r: 4 }));
+        kids.push(s('path', { d: slab, fill: face, stroke: edge, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
+        // the shaded right-hand face: a strip inside the slab's right edge, so the stone reads as solid
+        kids.push(s('path', { d: `M ${x + w - 13} ${top + 6} L ${x + w - 13} ${FOOT - 10} L ${x + w - 3} ${FOOT - 10} L ${x + w - 3} ${top + 14} Z`, fill: seen ? 'rgba(120,80,24,0.10)' : 'rgba(120,112,96,0.10)', stroke: 'none' }));
+        if (seen) kids.push(R(x + 5, top + 6, w - 16, 4, '#FDF5E4', { w: 0, r: 2, x: { opacity: 0.85 } }));
+        kids.push(T(cx - 2, bc ? top + 25 : top + 32, String(Math.abs(e.year)), { z: 20, w: 700, f: seen ? '#4A3113' : '#5C5546' }));
+        if (bc) kids.push(T(cx - 2, top + 40, words('bce'), { z: 15, w: 600, f: seen ? '#6B4A1E' : '#6E6754' }));
+        // a flag planted on every stop the child has already passed: the state reads as shape, not as colour alone
+        if (seen) {
+          const fd = cx > 520 ? -1 : 1;
+          kids.push(L(cx - 2, top, cx - 2, top - 13, '#4A3113', 2.4));
+          kids.push(s('path', { d: `M ${cx - 2} ${top - 13} L ${cx - 2 + fd * 16} ${top - 8.5} L ${cx - 2} ${top - 4} Z`, fill: INK, stroke: '#FFFDF6', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }));
+        }
+      });
+      // The child's place on the road: the one thing that moves. A pin with its point on the centre line, the mark
+      // every map uses for "you are here", so it is never mistaken for one of the numbered stones.
+      const px = X(v.y);
+      // the needle under it runs the height of the road, so the pin is read as a cursor on the road between two
+      // stones, not as a label attached to the stone it happens to sit near
+      kids.push(L(px, ROAD + 2, px, 251, 'rgba(90,60,20,0.20)', 1.6));
+      kids.push(s('circle', { cx: px, cy: LINE - 18, r: 22, fill: C.o, opacity: '0.14' }));
+      kids.push(s('path', { d: `M ${px} ${LINE + 1} L ${px - 8.5} ${LINE - 13} L ${px + 8.5} ${LINE - 13} Z`, fill: C.o, stroke: '#A8481A', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      kids.push(s('circle', { cx: px, cy: LINE - 18, r: 9, fill: C.o, stroke: '#FFFDF6', 'stroke-width': 3.2 }));
+      kids.push(CIRC(px, LINE - 18, 3.2, '#FFFDF6', { w: 0 }));
+      // One readout: the year the child is standing at, and the stop that year has reached. The label is what
+      // settles "which stone is this" when the pin sits between two of them, so it belongs on the card too.
+      kids.push(T(24, 66, year(v.y), { a: 'start', z: 40, w: 800 }));
+      // Two lines, broken near the middle rather than as full as possible, so a label does not end on one orphan
+      // word. Words only: no break can land inside a Devanagari cluster.
+      // Between two stops the caption says which stop it is about, or a child reads "1688" above a sentence about
+      // 1668 and takes the two for the same year.
+      const cap = last ? (Math.round(v.y) === last.year ? String(last.label) : `${year(last.year)}: ${last.label}`) : words('noEventYet');
+      const lines = last ? (() => {
+        const all = cap.split(/\s+/).filter(Boolean), full = all.join(' ');
+        if (full.length <= 44) return [full];
+        let best = null;
+        for (let k = 1; k < all.length; k++) {
+          const a = all.slice(0, k).join(' '), b = all.slice(k).join(' ');
+          if (a.length > 44 || b.length > 44) continue;
+          const score = Math.abs(a.length - b.length);
+          if (!best || score < best.score) best = { a, b, score };
+        }
+        if (best) return [best.a, best.b];
+        const cut = full.slice(0, 44).replace(/\s+\S*$/, '');
+        const rest = full.slice(cut.length).trim();
+        return [cut, rest.length > 44 ? `${rest.slice(0, 41).replace(/\s+\S*$/, '')}…` : rest];
+      })() : [words('noEventYet')];
+      lines.forEach((ln, i) => kids.push(T(24, 92 + i * 22, ln, { a: 'start', z: 21, w: 700, f: last ? INK : '#8A7754' })));
+      // 'ई.' already ends in a full stop, so the sentences are joined by the i18n glue, not by a bare dot
+      const at = year(v.y);
+      const say = !last
+        ? words('beforeFirst', { year: at, first: year(events[0].year) })
+        : `${Math.round(v.y) === last.year ? words('atStopHere', { year: at, label: last.label }) : words('atStop', { year: at, label: last.label, when: year(last.year) })} ${ahead ? (ahead === 1 ? words('aheadOne') : words('aheadMany', { n: ahead })) : words('lastStop')}`;
+      return { kids, say };
     },
   },
   timezone: {
