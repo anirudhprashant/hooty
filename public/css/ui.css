@@ -781,7 +781,11 @@ body.hl-on .key {
 
 /* ===== picture captions + credits ========================================= */
 .lesson__scene-cap { display: grid; gap: 2px; padding: var(--s2) var(--s4) var(--s3); font-size: var(--fs-xs); line-height: 1.4; color: var(--text-muted); }
+/* The sentence about the picture is the child-facing half of this block; the licence line must not shout back at
+   it. Under the old rule every span was 15 px bold, so on 3,000+ lessons a Commons credit sat at the same weight
+   as the caption and the pair read as a museum label (the "awkward footnote stack" in DESIGN-BAR). */
 .lesson__scene-cap span { color: var(--text); font-size: var(--fs-sm); font-weight: 700; }
+.lesson__scene-cap span.credit-note { color: var(--text-muted); font-weight: 500; }
 .credit-link { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
 .credit-list { margin: 0 0 var(--s4); padding-left: 20px; font-size: var(--fs-sm); line-height: 1.6; }
 .lesson__scene-img { background: var(--surface-alt); }
@@ -886,6 +890,27 @@ body.hl-on .key {
 .hook__lead { margin: 0 0 var(--s2); font-weight: 800; color: var(--text-muted); }
 .hook__text { margin: 0; font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 600; line-height: 1.35; }
 .hook__hint { color: var(--text-muted); font-size: var(--fs-sm); margin: var(--s3) 0 0; }
+
+/* ===== the opening screen on a phone ======================================
+   A hook card is the first thing a child sees: picture, caption, Hooty's question, "Let's find out". At 390 it
+   was the one screen in the app that did not fit. Measured on english-g3-ch12-l5: the caption block took 147 px
+   as two 15 px paragraphs at the same bold weight, and Hooty's question sat in a 164 px column beside an 84 px
+   mascot, so a 72-character question broke into six short lines and cost 178 px. The button landed 20 px under
+   the fold. Now Hooty is a badge on the question card's corner with the kicker on the same line, so the question
+   has the card's whole measure (280 px, three lines). */
+@media (max-width: 699px) {
+  .hook { position: relative; padding-top: 10px; margin: var(--s2) 0 var(--s2); }
+  .hook__face { position: absolute; left: 16px; top: 0; width: 48px; height: 48px; z-index: 2; box-shadow: 0 0 0 3px var(--bg); }
+  .hook__bubble { padding: 14px var(--s4) var(--s4); }
+  .hook__bubble::before { display: none; }
+  .hook__lead { padding-left: 56px; min-height: 30px; display: flex; align-items: center; font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.06em; }
+}
+/* the caption on a phone: it is a sentence about the picture, then a quiet licence line, not two equal paragraphs */
+@media (max-width: 520px) {
+  .lesson__scene-cap { padding: var(--s2) var(--s3) 10px; gap: 3px; }
+  .lesson__scene-cap span { font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+  .lesson__scene-cap span.credit-note { font-size: 0.8125rem; font-weight: 400; line-height: 1.35; }
+}
 .passage__kicker { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); color: var(--secondary); text-transform: uppercase; letter-spacing: 0.08em; }
 .passage__title { font-size: var(--fs-xl); margin: 2px 0 var(--s4); }
 .passage__body { max-width: 60ch; font-size: 1.1875rem; line-height: 1.8; }
