@@ -2009,25 +2009,88 @@ export const WIDGETS = {
   placevalue: {
     steppers: true,
     subject: 'maths', about: 'Build a large number from crores, lakhs, thousands and ones. It is written with Indian commas (12,34,567) and international commas (1,234,567), shown in a place-value chart, and named in both systems (lakh and crore, million). For large numbers, place value, the Indian and international number systems, number names, lakhs and crores.',
-    sliders: [['crores', 'Crores', 0, 9, 1, 0], ['lakhs', 'Lakhs', 0, 99, 1, 3], ['thousands', 'Thousands', 0, 99, 1, 45], ['ones', 'Ones (0 to 999)', 0, 999, 1, 678]],
+    sliders: [['crores', 'Crores', 0, 9, 1, 0], ['lakhs', 'Lakhs', 0, 99, 1, 3], ['thousands', 'Thousands', 0, 99, 1, 45], ['ones', 'Ones', 0, 999, 1, 678]],
+    // Both number names are printed on the card, big enough to read, so a paragraph restating them under it only
+    // pushed Next off a phone. The sentence stays for the screen reader and the narrator.
+    cardReadout: true,
     draw(v) {
       const n = v.crores * 1e7 + v.lakhs * 1e5 + v.thousands * 1e3 + v.ones, str = String(n);
-      const indian = str.length > 3 ? `${str.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',')},${str.slice(-3)}` : str;
-      const intl = str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
       const U = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], TY = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
       const two = (k) => (k < 20 ? U[k] : TY[Math.floor(k / 10)] + (k % 10 ? `-${U[k % 10]}` : ''));
       const three = (k) => [k >= 100 ? `${U[Math.floor(k / 100)]} hundred` : '', two(k % 100)].filter(Boolean).join(' ');
-      const say = (parts) => parts.filter(([k]) => k).map(([k, w]) => `${w === 'ones' ? three(k) : `${three(k)} ${w}`}`).join(' ') || 'zero';
-      const nameIn = say([[v.crores, 'crore'], [v.lakhs, 'lakh'], [v.thousands, 'thousand'], [v.ones, 'ones']]);
-      const nameInt = say([[Math.floor(n / 1e9), 'billion'], [Math.floor(n / 1e6) % 1000, 'million'], [Math.floor(n / 1e3) % 1000, 'thousand'], [n % 1000, 'ones']]);
-      const kids = [T(300, 42, indian, { z: 30 }), T(300, 70, `International: ${intl}`, { z: 16, w: 600, f: '#6b5a8a' })];
-      const cols = [['Crore', 'crore'], ['Ten lakh', 'lakh'], ['Lakh', 'lakh'], ['Ten thousand', 'thousand'], ['Thousand', 'thousand'], ['Hundred', 'one'], ['Ten', 'one'], ['One', 'one']];
-      const fill = { crore: '#e8dbff', lakh: '#d6ecff', thousand: '#fff0c8', one: '#d9f5e8' }, digits = str.padStart(8, '0'), cw = 72, x0 = 300 - (cols.length * cw) / 2;
-      cols.forEach(([lab, g], i) => { const x = x0 + i * cw, lead = digits.slice(0, i + 1).replace(/0/g, '') === '' && i < 7; const words = lab.split(' '); kids.push(R(x, 100, cw - 6, 74, fill[g], { r: 8, w: 2 }), ...words.map((w, k) => T(x + (cw - 6) / 2, 122 + k * 16 - (words.length - 1) * 8, w, { z: 14, w: 600, f: '#6b5a8a' })), T(x + (cw - 6) / 2, 162, lead ? '' : digits[i], { z: 26, f: lead ? '#bbb' : INK })); });
-      const wrap = (text, max) => { const lines = []; let line = ''; for (const w of text.split(' ')) { if (line && (line + ' ' + w).length > max) { lines.push(line); line = w; } else line = line ? `${line} ${w}` : w; } if (line) lines.push(line); return lines; };
-      const inLines = wrap(nameIn, 54), intLines = wrap(`international: ${nameInt}`, 66);
-      kids.push(...inLines.map((l, i) => T(300, (inLines.length === 1 ? 214 : 202) + i * 21, l, { z: 16 })), ...intLines.map((l, i) => T(300, 254 + i * 18, `${i === 0 ? '(' : ''}${l}${i === intLines.length - 1 ? ')' : ''}`, { z: 15, w: 600, f: '#6b5a8a' })));
-      return { kids, say: `${indian} in the Indian system (${nameIn}) is ${intl} in the international system (${nameInt}). Indian commas group in twos after the first three digits; international commas group in threes.` };
+      const sayName = (parts) => parts.filter(([k]) => k).map(([k, w]) => (w === 'ones' ? three(k) : `${three(k)} ${w}`)).join(' ') || 'zero';
+      const nameIn = sayName([[v.crores, 'crore'], [v.lakhs, 'lakh'], [v.thousands, 'thousand'], [v.ones, 'ones']]);
+      const nameInt = sayName([[Math.floor(n / 1e9), 'billion'], [Math.floor(n / 1e6) % 1000, 'million'], [Math.floor(n / 1e3) % 1000, 'thousand'], [n % 1000, 'ones']]);
+      // The two ways of writing the same digits: the Indian one groups the last three and then pairs.
+      const indianOf = (d) => (d.length > 3 ? `${d.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',')},${d.slice(-3)}` : d);
+      const intlOf = (d) => d.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'pv-paper', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFFDF6' }), s('stop', { offset: '100%', 'stop-color': '#FBEED9' })]),
+        s('radialGradient', { id: 'pv-glow' }, [s('stop', { offset: '0%', 'stop-color': '#FFE7B4', 'stop-opacity': '0.5' }), s('stop', { offset: '100%', 'stop-color': '#FFE7B4', 'stop-opacity': '0' })]),
+      ]), R(0, 0, W, H, 'url(#pv-paper)', { w: 0 })];
+      kids.push(s('ellipse', { cx: 300, cy: 34, rx: 280, ry: 96, fill: 'url(#pv-glow)' }));
+      const inForm = indianOf(str), intlForm = intlOf(str);
+      // The digits sit on one fixed grid in both rows — same columns, same spacing — so the only thing that moves
+      // between the Indian row and the world row is where the commas fall. A comma is drawn in the gutter between two
+      // columns and shifts nothing, which is exactly the point the lesson is making.
+      const numGrid = (digits, commasAt, baseY, fs, ink) => {
+        const cw = fs * 0.75, len = digits.length, right = 561;
+        // a soft band behind each group of digits, so the grouping is a shape a child can see and not just a mark
+        // between two glyphs. The bands are cut where the commas fall, and nowhere else.
+        const edges = [0, ...commasAt, len].sort((a, b) => a - b);
+        for (let g = 0; g < edges.length - 1; g++) {
+          const x0 = right - cw * edges[g + 1] + 1.5, x1 = right - cw * edges[g] - 1.5;
+          kids.push(R(x0, baseY - 36, x1 - x0, 48, 'rgba(255,201,77,0.24)', { w: 0, r: 9 }));
+        }
+        for (let i = 0; i < len; i++) {
+          kids.push(s('text', { x: right - cw * (i + 0.5), y: baseY, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, fill: ink, 'font-family': 'Fredoka, sans-serif' }, digits[len - 1 - i]));
+        }
+        for (const c of commasAt) {
+          kids.push(s('text', { x: right - cw * c, y: baseY + 3, 'text-anchor': 'middle', 'font-size': fs * 0.72, 'font-weight': 700, fill: '#9C5F0C', 'font-family': 'Fredoka, sans-serif' }, ','));
+        }
+      };
+      // The digit groups of a plain digit string, for one system: ["3","45","678"] or ["345","678"].
+      const groupsOf = (d, system) => {
+        const out = []; let i = d.length;
+        out.unshift(d.slice(Math.max(0, i - 3))); i -= 3;
+        const by = system === 'indian' ? 2 : 3;
+        while (i > 0) { out.unshift(d.slice(Math.max(0, i - by), i)); i -= by; }
+        return out;
+      };
+      // Where each system puts its commas, counted in digits from the right.
+      const commaStops = (groups) => { const out = []; let at = 0; for (let i = groups.length - 1; i > 0; i--) { at += groups[i].length; out.push(at); } return out; };
+      // A number name breaks where the number breaks: "three lakh forty-five thousand" then "six hundred ...".
+      // The last group is always the three-digit tail, so it gets its own line, and both systems then read as the
+      // same shape of block instead of one running to a second line and the other not.
+      const packName = (words) => (!words.length ? ['zero'] : words.length >= 2 ? [words.slice(0, -1).join(' '), words.at(-1)] : [words.join(' ')]);
+      const nameWords = (parts) => parts.filter(([k]) => k).map(([k, w]) => (w === 'ones' ? three(k) : `${three(k)} ${w}`));
+      // One block per system: its label, its number, and how that number is read.
+      const inRows = packName(nameWords([[v.crores, 'crore'], [v.lakhs, 'lakh'], [v.thousands, 'thousand'], [v.ones, 'ones']]));
+      const intRows = packName(nameWords([[Math.floor(n / 1e9), 'billion'], [Math.floor(n / 1e6) % 1000, 'million'], [Math.floor(n / 1e3) % 1000, 'thousand'], [n % 1000, 'ones']]));
+      const hasIntl = intlForm !== inForm;
+      // Lay the two blocks out from their real heights, so the card stays centred whether a name runs to one line
+      // or two, and the divider always sits exactly between them.
+      const hOf = (rows) => 74 + 23 * (rows.length - 1), gapBetween = 36;
+      const total = hOf(inRows) + (hasIntl ? gapBetween + hOf(intRows) : 0);
+      const top = Math.max(14, (H - total) / 2 + (hasIntl ? 0 : 4)), base1 = top + 39, last1 = base1 + 30 + 23 * (inRows.length - 1);
+      const drawBlock = (tag, form, rows, baseY, ink) => {
+        kids.push(s('text', { x: 44, y: baseY - 3, 'font-size': 15.5, 'font-weight': 800, fill: '#6A5537', 'font-family': 'Nunito, sans-serif' }, tag));
+        const plain = form.replace(/,/g, '');
+        numGrid(plain, commaStops(groupsOf(plain, tag.startsWith('International') ? 'world' : 'indian')), baseY, 40, ink);
+        rows.forEach((l, i) => kids.push(s('text', { x: 44, y: baseY + 30 + i * 23, 'font-size': 17, 'font-weight': 600, fill: ink, 'font-family': 'Nunito, sans-serif', opacity: 0.86 }, l)));
+      };
+      drawBlock(hasIntl ? 'Indian grouping' : 'Both systems', inForm, inRows, base1, '#3A2A52');
+      if (hasIntl) {
+        const divY = last1 + 5 + gapBetween / 2, base2 = base1 + hOf(inRows) + gapBetween;
+        kids.push(L(44, divY, 556, divY, 'rgba(42,26,74,0.14)', 1.6));
+        drawBlock('International grouping', intlForm, intRows, base2, '#54437A');
+      } else {
+        // One to three digits: the two systems write exactly the same thing, so there is nothing to compare and the
+        // card says so once instead of printing two identical rows.
+        kids.push(s('text', { x: 44, y: last1 + 44, 'font-size': 16, 'font-weight': 600, fill: '#7A6A55', 'font-family': 'Nunito, sans-serif' }, 'Under a thousand, both systems write a number the same way.'));
+      }
+      const say = `${indianOf(str)} is read "${nameIn}". The world writes the same digits ${intlOf(str)} and reads them "${nameInt}". Indian commas group the digits in twos after the first three; the world groups them in threes.`;
+      return { kids, say };
     },
   },
   percent: {
