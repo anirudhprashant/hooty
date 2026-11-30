@@ -1,5 +1,5 @@
 {
- "next": 141,
+ "next": 143,
  "items": [
   {
    "id": 1,
@@ -2667,9 +2667,19 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-11-30 21:45",
-   "status": "open",
+   "status": "fixed",
    "evidence": "390x844 live pass: before any touch the card printed 'You tapped: roots'; clicking the flower, leaf, stem, fruit and roots changed nothing (readout stayed 'roots'); the only control is one .explore__range slider labelled 'Tap a part of the plant'. explorables.js plantparts draws no data-choice node.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 01:06",
+     "to": "fixed",
+     "why": "",
+     "evidence": "plantparts rebuilt on shift/design: scene with tap targets on every part (data-choice groups, role=button), readout gated on touched, drawnControls hides the slider, solve-explore 4/4; g3-ch4-l6 start Next 513, worst mid-play 785/844, done 621; design-audit 181/181, fold-audit 181/0"
+    }
+   ],
+   "fixed_at": "2026-12-01 01:06",
+   "fix_commit": "d907bc1e",
+   "fix_evidence": "plantparts rebuilt on shift/design: scene with tap targets on every part (data-choice groups, role=button), readout gated on touched, drawnControls hides the slider, solve-explore 4/4; g3-ch4-l6 start Next 513, worst mid-play 785/844, done 621; design-audit 181/181, fold-audit 181/0"
   },
   {
    "id": 134,
@@ -2678,14 +2688,23 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 21:45",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live pack: concept body covers roots/stem/leaf/flower/fruit/seed and bark only; the lesson's practice asks which is the biggest flower, where Rafflesia grows, the tallest grass and the sugar source. Facts 6.6-6.9 exist in work/the-world-around-us-g3/ch04/facts_raw.json (page 59) but none reached the card.",
    "history": [
     {
      "at": "2026-11-30 16:17",
      "what": "verify corrected the count in the title: 6 of 12 practice questions, not 8 of 10"
+    },
+    {
+     "at": "2026-12-01 01:49",
+     "to": "fixed",
+     "why": "",
+     "evidence": "17 lessons of the-world-around-us-g3 rewritten from the page: ch4-l6 and ch6-l6 got a second concept card (sugar cane/bamboo/Rafflesia/Mizoram; the Valparai story), 14 concept bodies gained the exact page sentence their questions test, ch6-l1's example-table question and its book-order dragorder replaced. tools/fact-coverage.py measures the book 17 lessons/23 questions -> 0/0; lesson-audit stays 1,440."
     }
-   ]
+   ],
+   "fixed_at": "2026-12-01 01:49",
+   "fix_commit": "fa62c77e",
+   "fix_evidence": "17 lessons of the-world-around-us-g3 rewritten from the page: ch4-l6 and ch6-l6 got a second concept card (sugar cane/bamboo/Rafflesia/Mizoram; the Valparai story), 14 concept bodies gained the exact page sentence their questions test, ch6-l1's example-table question and its book-order dragorder replaced. tools/fact-coverage.py measures the book 17 lessons/23 questions -> 0/0; lesson-audit stays 1,440."
   },
   {
    "id": 135,
@@ -2749,6 +2768,38 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-11-30 22:35",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-01 01:49",
+     "to": "fixed",
+     "why": "",
+     "evidence": "mathematics-g1-ch13-l6-a3 rebuilt from the dropped 'Puzzle R asks you to write the correct ______' into 'Spending exactly 49 with the smallest number of coins uses the ______ number of coins.' (answer minimum); the rebuilt pack lists a3 again and validate-pack says All good."
+    }
+   ],
+   "fixed_at": "2026-12-01 01:49",
+   "fix_commit": "fa62c77e",
+   "fix_evidence": "mathematics-g1-ch13-l6-a3 rebuilt from the dropped 'Puzzle R asks you to write the correct ______' into 'Spending exactly 49 with the smallest number of coins uses the ______ number of coins.' (answer minimum); the rebuilt pack lists a3 again and validate-pack says All good."
+  },
+  {
+   "id": 141,
+   "title": "The 6-challenge money card puts Next 33 px under an 844 phone before the child taps anything",
+   "where": "mathematics-g2-ch10-l1 (money widget, 6 tasks); also g2-ch10-l2/-l4/-l5, mathematics-g1-ch12-l1/-l2/-l3, g1-ch13-l6",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-12-01 01:06",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 142,
+   "title": "Concept cards leave out the fact their own questions test, so a child cannot answer from what they read",
+   "where": "652 lessons / 940 questions across 43 books measured by tools/fact-coverage.py (2,901 lessons title-match a facts list); worst: social-science-g10 55, social-science-g7 53, social-science-g8 43, science-g10 42",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-01 01:49",
    "status": "open",
    "evidence": "",
    "history": []
