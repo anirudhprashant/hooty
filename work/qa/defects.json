@@ -1,5 +1,5 @@
 {
- "next": 129,
+ "next": 130,
  "items": [
   {
    "id": 1,
@@ -2589,6 +2589,17 @@
    "found_at": "2026-11-30 16:04",
    "status": "open",
    "evidence": "Found next to #126: the 1936 stone carried a whole sentence cut mid-clause ('सन् 1936 में लेखक को बर्लिन ओलंपिक की टीम का कप्तान'). The widget draws a label at 2 lines of 44 chars, so anything longer is elided in the data and reads as a fragment, e.g. 'The Gupta Empire flourished from the 3rd', 'In the 6th century BCE, a Persian emperor launched'. hindi-g6's is now a 26-char phrase plus the full sentence in say, which is the shape the rest need.",
+   "history": []
+  },
+  {
+   "id": 129,
+   "title": "Kannada repair has hit the corpus wall: 51 lines wait on words no book prints, and the corpus is built only from the books being repaired",
+   "where": "work/kannada-g3/kn/ch05.json (ಗ್ರಾªು x4), ch02, ch03; work/kannada-g1/kn/ch04.json, ch15; tools/kannada-repair.py corpus()/known()",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-30 18:55",
+   "status": "open",
+   "evidence": "30 Nov 18:35 pass: 124 damaged lines, 0 repairable. --report now says why each waits: 56 page-break fragments, 51 unproven words, 16 gate, 1 refused. A verb-morphology rule (past/participle tails hung on a corpus stem) proved 0 of 51, so the words themselves are absent from the 56,429-word corpus, not the letters. Example: 'ಮಾತನಾಡಿಸಿದ¼ು' in g1 ch15 — ¼ is ಳ by the font table, so the reading ಮಾತನಾಡಿಸಿದಳು is certain, and no book prints it, so the gate refuses. Needs a second proof source (an external Kannada wordlist) or a page re-extract; glyph overrides cannot help.",
    "history": []
   }
  ]

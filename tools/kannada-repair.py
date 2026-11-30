@@ -659,7 +659,14 @@ def read_line(text, fixups):
 # `ವೊದಲಾದªುÀ ಗಳಿಂದ` into "ವೊದಲಾದಮ ಗಳಿಂದ" — plausible noise the gate then shipped. The ವ/ಮ question is already
 # answered by the doubtful-base list (`ª` is tried both ways and only a reading that makes words the books
 # print survives), so the special case is gone.
-REORDER = (('ªi', 'ಮ'), ('iÀ\u0cc1', 'ಯ'), ('ª\u0cc0É', 'ವೇ'))
+REORDER = (('ªi', 'ಮ'), ('iÀ\u0cc1', 'ಯ'), ('ª\u0cc0É', 'ವೇ'),
+           # `ವi` is the same ಮ key one step later in the pipeline: the converter had already turned the
+           # `ª` into ವ (its doubtful-base reading) and left the i-stroke behind, so the token reads
+           # `ವ್ಯಾಯಾವi` for ವ್ಯಾಯಾಮ in the Class 1 exercise page (kannada-g1 ch04). The i is a font stroke
+           # and never a letter, and no clean paragraph in the twenty books prints `ವi`, so nothing already
+           # converted can be touched by this; the vocabulary gate still has to accept the finished line,
+           # which is why the repair lands only where the result is a word the books print.
+           ('ವi', 'ಮ'))
 
 
 def reorder(text):
@@ -824,6 +831,48 @@ def join_pages(fixups, slug=None, dry=False, depth=2):
     return total
 
 
+def blockers(text, fixups):
+    """Why this damaged line still waits, in the one word that says what would have to change.
+
+    The report used to print the stray glyphs left in each line, which reads as "learn these glyphs" even
+    when there is no glyph left to learn: 73 of the 124 lines waiting on 30 Nov are blocked by a rebuilt
+    word no book prints (`ಗ್ರಾಮು` for ಗ್ರಾಮಕ್ಕೆ, `ಮಾತನಾಡಿಸಿದಳು`), and the rest by a head that sat on the
+    previous page break. Both were re-derived by hand every pass, so each one is named here instead:
+
+      fragment   the line opens on a vowel sign or a virama: its head was printed before the page break and
+                 never reached this line. No mapping can rebuild it; it needs the page, not the font.
+      unproven   a token holding a font key has no reading the books print. The glyph is certain (the table
+                 gives one letter) but the word it makes is not in the corpus, so the repair refuses it
+                 rather than invent a word. A glyph override cannot help; the corpus or the page is what is
+                 missing.
+      refused    the line reads, but the repair's own guards threw it out (keeps_words, keeps_letters): the
+                 candidate dropped a word the page printed, which is the one thing this lane must not do.
+      gate       the line has no glyph left and every token is a printed word, yet accepts() still refuses
+                 it: too few printed words in the line, or a mark in a place Kannada never puts one.
+    """
+    if not text.strip():
+        return 'empty', ''
+    candidate = clean_candidate(text, fixups)
+    if candidate:
+        if not keeps_words(text, candidate) or not keeps_letters(text, candidate):
+            return 'refused', candidate
+        return 'ok', candidate
+    shaped = residual(text)
+    if shaped and ('\u0CBE' <= shaped[0] <= '\u0CD6' or shaped[0] in 'À\u0CCD'):
+        return 'fragment', shaped
+    # Same walk read_line() makes: a token with a key and no printed reading is what blocks the line.
+    tokens = drop_stray(tidy(shards(join_tails(close_tails(
+        rebuild_signs(reorder(band_free(text, chart_debris=True)))[0], fixups)), fixups).replace('À', '')))
+    for token in tokens.split():
+        if not re.search('[\u0C80-\u0CFF]', token) or not any(char in LETTERKEYS for char in token):
+            continue
+        options = [reading for reading in readings(token, fixups) if known(reading)]
+        if not options:
+            guesses = readings(token, fixups)
+            return 'unproven', f'{token} → {" / ".join(guesses[:2])}'
+    return 'gate', tokens
+
+
 def report(slug=None):
     totals = collections.Counter()
     contexts = collections.Counter()
@@ -832,6 +881,9 @@ def report(slug=None):
     # those lines looked like a nearby `À` problem and the letter that actually blocks them was never named.
     stray = re.compile(r'[\u0080-\u00FF]|[A-Za-z]')
     headless = 0
+    fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+    why = collections.Counter()
+    unproven = collections.Counter()
     for path, lesson in lessons(slug):
         for item in lesson.get('damaged', []):
             totals[lesson['title']] += 1
@@ -844,6 +896,10 @@ def report(slug=None):
                 start = max(0, found.start() - 10)
                 contexts[text[start:found.start()] + '⟦' + found.group(0) + '⟧'
                          + text[found.end():found.end() + 10]] += 1
+            kind, detail = blockers(item['text'], fixups)
+            why[kind] += 1
+            if kind == 'unproven':
+                unproven[detail] += 1
     damaged = sum(totals.values())
     print(f'{damaged} damaged lines waiting')
     for title, count in totals.most_common(10):
@@ -853,6 +909,15 @@ def report(slug=None):
     print('most common damage left once the alphabet band is stripped, text either side of the stray glyph:')
     for context, count in contexts.most_common(20):
         print(f'  {count:4} {context!r}')
+    # What would have to change for each line, so a pass does not re-derive it. `unproven` is not a glyph
+    # problem and an override cannot fix it; `fragment` needs the page.
+    print(f'why they wait ({len(corpus())} words in the corpus):')
+    for kind, count in why.most_common():
+        print(f'  {count:4} {kind}')
+    if unproven:
+        print('  the words no book prints, most common first (a glyph override cannot make these read):')
+        for detail, count in unproven.most_common(8):
+            print(f'    {count:3} {detail}')
     return damaged
 
 
