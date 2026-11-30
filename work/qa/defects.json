@@ -1,5 +1,5 @@
 {
- "next": 105,
+ "next": 108,
  "items": [
   {
    "id": 1,
@@ -2130,6 +2130,39 @@
    "found_at": "2026-11-30 05:48",
    "status": "open",
    "evidence": "kannada-repair.py --report = 131 after --apply put back 11 (142 at the start of the pass). 56 of the 131 open on a vowel sign or virama because their head sat on the previous page break and no rule can rebuild it. Exact lines still waiting: '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' (g3 ch01); 'ಪಲ್ಯ-ತgಕ Áರಿಯಿಂದ ಮಾಡಿದ ಪದಾಥ್ರ, ತಾಳದ ; ದಂಟು-ಒಂದು ಜಾತಿಯ ತgಕ Áರಿ' (g1 ch05); 'ಯಾರ¥್ಪ ನ£್ನÀ ನ್ನು ಈ ಥರ ಕgಂ' (sl-g3 ch01). Supersedes the stale counts in #58 and #72.",
+   "history": []
+  },
+  {
+   "id": 105,
+   "title": "Cards ask what the text asks you to do instead of asking the thing itself",
+   "where": "21 cards site-wide, 6 in english-g3 and 3 each in english-g2 and english-g5",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 06:29",
+   "status": "open",
+   "evidence": "hooty.org packs, 30 Nov: 'Which question does the reflection ask you to recall?' (the-world-around-us-g3-ch5-l5-a8), 'What does the text ask you to share?' (english-g3-ch4-l3-a5), 'What does the table ask you to note?' (mathematics-g2-ch2-l3-a2), 'The teacher may ask you which question?' (english-g2-ch12-l2-a9). tools/meta_questions.py is_meta only drops questions about the task, not questions about the book's own instructions, so these survive the build",
+   "history": []
+  },
+  {
+   "id": 106,
+   "title": "A lesson's concept body leaves out facts its own cards test, so the answer lives nowhere a child can read",
+   "where": "the-world-around-us-g3 ch4-l6 (Rafflesia, bamboo, sugar cane) and ch2-l3 (the reserved seat); 12 in-lesson cards in the book",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 06:29",
+   "status": "open",
+   "evidence": "facts.json ch4 l6 carries 6.6-6.9 (bamboo is the tallest grass, Rafflesia in Mizoram, as big as an umbrella) and five cards ask them, but the concept body only covers plant parts and bark; ch2-l3 a6 and d4 test 'a seat reserved for older people' and the body never says it. Other answers absent from the body: ch2-l5-x2 'Ujjain', ch6-l5-a5 'papad or murukku', ch12-l1-a8 'Germs'",
+   "history": []
+  },
+  {
+   "id": 107,
+   "title": "Class 1-3 maths cards carry prompts over 24 words, mostly in one arithmetic template",
+   "where": "mathematics-g1 (171), mathematics-g2 (171), mathematics-g3 (206)",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 06:29",
+   "status": "open",
+   "evidence": "tools/question-audit.py on 30 Nov: 548 of the 668 too-long-for-the-grade faults in Classes 1-3 sit in the three mathematics books; the remaining seven books hold 120 between them",
    "history": []
   }
  ]
