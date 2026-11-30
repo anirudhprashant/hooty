@@ -1,5 +1,5 @@
 {
- "next": 141,
+ "next": 142,
  "items": [
   {
    "id": 1,
@@ -2667,9 +2667,19 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-11-30 21:45",
-   "status": "open",
+   "status": "fixed",
    "evidence": "390x844 live pass: before any touch the card printed 'You tapped: roots'; clicking the flower, leaf, stem, fruit and roots changed nothing (readout stayed 'roots'); the only control is one .explore__range slider labelled 'Tap a part of the plant'. explorables.js plantparts draws no data-choice node.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 01:06",
+     "to": "fixed",
+     "why": "",
+     "evidence": "plantparts rebuilt on shift/design: scene with tap targets on every part (data-choice groups, role=button), readout gated on touched, drawnControls hides the slider, solve-explore 4/4; g3-ch4-l6 start Next 513, worst mid-play 785/844, done 621; design-audit 181/181, fold-audit 181/0"
+    }
+   ],
+   "fixed_at": "2026-12-01 01:06",
+   "fix_commit": "d907bc1e",
+   "fix_evidence": "plantparts rebuilt on shift/design: scene with tap targets on every part (data-choice groups, role=button), readout gated on touched, drawnControls hides the slider, solve-explore 4/4; g3-ch4-l6 start Next 513, worst mid-play 785/844, done 621; design-audit 181/181, fold-audit 181/0"
   },
   {
    "id": 134,
@@ -2749,6 +2759,17 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-11-30 22:35",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 141,
+   "title": "The 6-challenge money card puts Next 33 px under an 844 phone before the child taps anything",
+   "where": "mathematics-g2-ch10-l1 (money widget, 6 tasks); also g2-ch10-l2/-l4/-l5, mathematics-g1-ch12-l1/-l2/-l3, g1-ch13-l6",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-12-01 01:06",
    "status": "open",
    "evidence": "",
    "history": []
