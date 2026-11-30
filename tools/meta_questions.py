@@ -59,6 +59,20 @@ NOISE = re.compile(
     r"|volcanic\s+activity|human\s+activity|brain\s+activity",
     re.I)
 
+# A question whose subject is the page's own task, poem or teacher instead of the idea: 'What does the
+# text ask you to share?', 'What does the table ask you to note?', 'The poem asks everybody to stand',
+# 'Which question does the teacher ask?'. A child answering it is being quizzed on the exercise, not on
+# the subject, so it teaches nothing (defect #105, 30 Nov: 21 cards named, ~90 found across 12 books).
+BOOK = (r"(?:text|table|exercise|task|lesson|book|chapter|page|passage|teacher[’']?s?\s+note|"
+        r"writing\s+section|worksheet|activity|puzzle|poem|rhyme)")
+META_BOOK = re.compile(
+    r"\b" + BOOK + r"\s+(?:asks?|asked)\b"
+    r"|\bwhat\s+does\s+(?:the|your|this)\s+(?:text|table|exercise|task|book|chapter|passage|writing\s+section)\s+ask\b"
+    r"|\bwhich\s+question\s+does\b"
+    r"|\bthe\s+teacher\s+(?:may\s+|will\s+)?asks?\s+you\b"
+    r"|\basks?\s+(?:you|us)\s+to\s+(?:write|say|share|guess|imagine|list|note|think|talk)\b",
+    re.I)
+
 # the "activity" is the subject being taught (an experiment or a listening exercise in the chapter itself)
 KEEP = re.compile(
     r"lime[- ]water\s+activity.*(support|show|prove|explain)"
@@ -72,4 +86,35 @@ def is_meta(prompt):
     t = str(prompt or '')
     if NOISE.search(t):
         return False
-    return bool(META.search(t)) and not bool(KEEP.search(t))
+    return bool(META.search(t) or META_BOOK.search(t)) and not bool(KEEP.search(t))
+
+
+if __name__ == '__main__':
+    # Prove the rule on the cards #105 named, and prove it leaves the subject alone.
+    should = [
+        'What does the text ask you to share?',
+        'What does the table ask you to note?',
+        'The poem asks everybody to stand.',
+        'One task asks for the items used to make the ball.',
+        'The teacher may ask you which question?',
+        'The text asks where Naveen is standing.',
+        'Which question does the book ask?',
+        'The writing section asks you to answer questions.',
+        'What does the exercise ask learners to do?',
+    ]
+    keep = [
+        'What does atmospheric pressure tell us?',
+        'Our sense of touch can always tell us how hot or cold something is.',
+        'A classmate takes a notebook without permission. He asks you to keep it secret. What should you say?',
+        'A science book invites you to ask questions, perform experiments and explore.',
+        'In the poem, what does the child do with the kite?',
+        'Magnetic field has both direction and magnitude. What does this tell us about field lines crossing?',
+    ]
+    bad = [p for p in should if not is_meta(p)]
+    wrong = [p for p in keep if is_meta(p)]
+    for p in bad:
+        print('MISSED  ', p)
+    for p in wrong:
+        print('FALSE+  ', p)
+    print(f'{len(should) - len(bad)}/{len(should)} caught, {len(keep) - len(wrong)}/{len(keep)} left alone')
+    raise SystemExit(1 if bad or wrong else 0)
