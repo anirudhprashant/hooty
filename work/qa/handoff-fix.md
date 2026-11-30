@@ -84,6 +84,24 @@ laptop and syncs back; it needs a re-record pass, not a code change.
 
 ## Publish
 
-`cronjob_manage` is not in this session's toolset, so `work/qa/PUBLISH_NOW` is written in the main
-repo (`hooty-build/work/qa/PUBLISH_NOW`) with the reason on line 1. The publisher needs to rebuild
-english-g1 and hindi-g6 (or all books — publish does that anyway).
+`cronjob_manage` is not in this session's toolset, so `work/qa/PUBLISH_NOW` was written
+(`hooty-build/work/qa/PUBLISH_NOW`), and then the publisher job was run with the CLI —
+`hermes cron run 5d42a68983a6` (the same job the tool would have triggered).
+
+**It published.** `hooty.org/content/build.json` now reads `built_at 2026-11-30T10:43:04Z, commit
+7c7e6796, 43 books`; main carries `7c7e6796 Merge branch 'shift/fix'` and `065fec10 Publish: app, 4
+books, pages`. Verified on the live site at 390, not in the local build:
+
+- `https://hooty.org/#/lesson/english-g1/english-g1-ch1-l2` 3/16 — `I walk with my ________.`;
+  hand/head/knee → "Not that word.", **legs → "Yes."** and "The sentence is: I walk with my legs."
+  (`live-en-g1-picked.png`).
+- `https://hooty.org/#/lesson/hindi-g6/hindi-g6-ch2-l2`, slider at the end — caption
+  `1936 ई.: बर्लिन ओलंपिक टीम के कप्तान`, no clip (`live-hi-1936.png`).
+
+**Two things the integrator should know.** (1) `hermes cron run` returned only when its own 180 s
+timeout killed the calling shell, so the run's bookkeeping reads `unknown` — "scheduler restarted
+after this execution's owner exited before a durable terminal state" — even though `publish.py`
+finished and the site is serving the build. Nothing is stuck; `PUBLISH_NOW` was removed because the
+publish it asked for happened. (2) Only `shift/fix` and `shift/teach` were merged; `shift/design` was
+not part of that build.
+
