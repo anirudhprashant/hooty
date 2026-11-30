@@ -1854,18 +1854,18 @@
          ],
          "prompt": "One field was left without cultivation for one agricultural year. Another field is barren and waste land. A road runs on a third field. Which land can the farmer sow again next year?",
          "options": [
+          "None of them, since empty land is always barren.",
+          "The current fallow, rested for one year.",
           "The waste land, because it is lying empty.",
-          "None of them, because empty land is always barren.",
-          "The road, because roads can easily change.",
-          "The current fallow, because it was left uncultivated for one year only."
+          "The road, because roads can easily change."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The road, because roads can easily change.": "Roads are put to non-agricultural uses, so crops cannot be sown there.",
-          "The waste land, because it is lying empty.": "Empty-looking is not enough; waste land is not available for cultivation.",
-          "None of them, because empty land is always barren.": "This confuses all empty land; fallow land is empty but still cultivable."
+          "The waste land, because it is lying empty.": "Barren waste land cannot grow crops, so lying empty is not the same as resting.",
+          "None of them, since empty land is always barren.": "Empty land is not always barren; the text says barren and waste land is what cannot be used.",
+          "The road, because roads can easily change.": "Land under a road is a non-agricultural use, and that use does not simply change back."
          },
-         "explanation": "Right: current fallow is left without cultivation for one or less than one agricultural year, so it can be sown again.",
+         "explanation": "Current fallow is land left without cultivation for one agricultural year, so it can be sown again. The waste land is barren and cannot be farmed, and the road land has been put to a non-agricultural use, which means it cannot be taken back for sowing.",
          "f": [
           "4.9",
           "4.10",
@@ -1937,18 +1937,18 @@
          ],
          "prompt": "A town keeps growing. Builders turn old farm fields into houses, roads and factories. Planners study the map with worry. Why do the planners worry so much?",
          "options": [
-          "Because rain will wash all the town's land away.",
-          "Because land is finite, so farmland lost to buildings never comes back.",
-          "Because new land grows a little every single year.",
-          "Because buildings can be shifted to make farms again."
+          "Because land is limited, so farmland built over never returns.",
+          "Because the town may run short of houses for its people.",
+          "Because rain will wash away the new buildings' land.",
+          "Because the builders must be paid before they work."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Because rain will wash all the town's land away.": "Washing away is not the issue; the issue is land being finite.",
-          "Because new land grows a little every single year.": "The Earth cannot grow new land; that is why planning is needed.",
-          "Because buildings can be shifted to make farms again.": "Buildings and roads are not easily undone; planners cannot count on that."
+          "Because the town may run short of houses for its people.": "A growing town needs more houses, and building them is the answer to that worry, not its cause.",
+          "Because rain will wash away the new buildings' land.": "Rain does not carry land away here, so it cannot be the reason the planners worry.",
+          "Because the builders must be paid before they work.": "Payment to builders is a cost, not a reason to worry about the land itself."
          },
-         "explanation": "Right: land is an asset of finite magnitude, so land put to non-agricultural uses is lost for cultivation without careful planning.",
+         "explanation": "Land is finite in size, so farmland covered by houses, roads and factories is lost for cultivation and cannot come back. The worry is not a shortage of houses, which building more would solve, but the farmland itself, since every road takes food-growing land away for good.",
          "f": [
           "4.3",
           "4.10"
@@ -1964,7 +1964,7 @@
           }
          ],
          "anchor": "social-science-g10-ch1-l4-a6",
-         "focus": 1
+         "focus": -1
         }
        ],
        "topicScene": "media/ch1-l4-evergreen-forest-rainforest--b0fb35.webp",
@@ -2186,14 +2186,15 @@
           "mining",
           "land degradation"
          ],
-         "prompt": "What is left behind at a mining site after excavation?",
+         "prompt": "Ore is taken from a mine and the waste rock is left in heaps where fields used to be. Why can farmers not use that ground again soon?",
          "options": [
-          "Deep scars and over-burdening",
-          "Land ready for plant growth",
-          "A few centimetres of new soil"
+          "Because the waste rock makes the ground too cold for seed.",
+          "Because farmers are not allowed on land near a mine.",
+          "Because the mine carried the rain water away with the ore.",
+          "Because the soil is buried, and new soil takes millions of years."
          ],
-         "answer": 0,
-         "explanation": "Mining sites are abandoned after excavation, leaving deep scars and over-burdening. The land is left damaged.",
+         "answer": 3,
+         "explanation": "Mining leaves deep scars and heaps of over-burden where the fields were, so the soil that plants grow in is buried. New soil forms only a few centimetres in millions of years, which means the ground stays bare long after the mine closes.",
          "src": [
           {
            "ch": 1,
@@ -2205,7 +2206,7 @@
           "Land ready for plant growth": "This assumes land is ready for plants right after digging, but the page says soil formation takes millions of years."
          },
          "anchor": "social-science-g10-ch1-l5-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -2253,14 +2254,15 @@
           "afforestation",
           "grazing"
          ],
-         "prompt": "A village in a dry, arid area wants to check land degradation. Which plan matches the text?",
+         "prompt": "One of these actions checks land degradation. The other three cause it. Which one checks it?",
          "options": [
-          "Plant shelter belts and stabilise sand dunes with thorny bushes",
-          "Use the same land again and again without care",
-          "Use more irrigation water on the same fields"
+          "Planting rows of trees as shelter belts along the fields",
+          "Letting goats graze a hillside until it is bare",
+          "Pouring far more canal water on a field than the crop needs",
+          "Growing the same crop on the same field every year"
          ],
          "answer": 0,
-         "explanation": "Planting shelter belts, controlling overgrazing and stabilising sand dunes with thorny bushes check land degradation in arid areas.",
+         "explanation": "Shelter belts of trees and thorny bushes hold the soil and check degradation in dry areas, so planting them protects the land. Growing one crop year after year, overgrazing and over-watering all wear the soil out, since each of them is a cause of degradation rather than a cure.",
          "src": [
           {
            "ch": 1,
@@ -2272,7 +2274,7 @@
           "Use more irrigation water on the same fields": "This assumes added water repairs worn fields, but the page says using land again and again without care causes the harm."
          },
          "anchor": "social-science-g10-ch1-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -2469,18 +2471,18 @@
          ],
          "prompt": "A village lies in a dry, sandy area. Sand dunes keep moving and covering the fields. The village wants to protect its land. Which plan should it follow?",
          "options": [
-          "Plant shelter belts, control overgrazing and stabilise dunes with thorny bushes",
-          "Give the fields more irrigation water to wash the sand away",
-          "Send factory effluents into the dunes to make them hard",
-          "Dig more mines and let the pits hold the sand in place"
+          "Plant shelter belts, check overgrazing and fix dunes with bushes",
+          "Dig the dunes away and carry the sand to another district",
+          "Send factory effluents into the dunes so they harden",
+          "Pour water on the dunes until the sand settles and grass grows"
          ],
          "answer": 0,
          "why": {
-          "Dig more mines and let the pits hold the sand in place": "This child thinks mining helps; abandoned mines leave scars instead.",
-          "Give the fields more irrigation water to wash the sand away": "This child uses over irrigation, which causes water logging and salinity, not a cure.",
-          "Send factory effluents into the dunes to make them hard": "This child thinks pollution fixes sand; effluents pollute land and water."
+          "Pour water on the dunes until the sand settles and grass grows": "Water loosens sand rather than binding it, so the dune keeps moving.",
+          "Dig the dunes away and carry the sand to another district": "Moving sand to another district leaves this village's fields exposed and damages the next one.",
+          "Send factory effluents into the dunes so they harden": "Effluent poisons the soil, which is more degradation, not less."
          },
-         "explanation": "Correct: these are the exact methods that check land degradation in arid areas.",
+         "explanation": "In dry areas the remedy is shelter belts, checking overgrazing and stabilising dunes with thorny bushes, since roots hold the moving sand in place. Watering does not stop a dune moving, carting sand away only shifts the problem, and factory effluent would poison the land, so none of those checks degradation.",
          "f": [
           "5.11",
           "5.10"
@@ -3047,19 +3049,19 @@
          "context": "In a hill village, a stream flows past the fields. For years nobody touched it. Then the panchayat bought pumps, trained young people to run them, and made rules so every family gets water on fixed days. The water now supplies homes and a small vegetable business. The elders say the stream was always there, but it became useful only when people learned to use it together.",
          "prompt": "Why did the stream become a resource for the village only after the pumps and rules came?",
          "options": [
-          "Because flowing water is always counted as a resource wherever it is found",
-          "Because nature had finally decided to gift the water to the village",
+          "Because flowing water always counts as a resource wherever it is found",
           "Because the stream changed from a non-renewable to a renewable resource",
-          "Because it became technologically accessible, economically feasible and culturally acceptable to use it"
+          "Because the pumps made it usable and the rules made it accepted",
+          "Because nature had finally decided to give the water to the village"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Because flowing water is always counted as a resource wherever it is found": "Wrong: a thing in the environment is not automatically a resource; conditions must be met.",
-          "Because nature had finally decided to gift the water to the village": "Wrong: resources are not free gifts of nature; human effort made the stream useful.",
-          "Because the stream changed from a non-renewable to a renewable resource": "Wrong: exhaustibility is about whether the resource runs out, not about whether people start using it."
+          "Because flowing water always counts as a resource wherever it is found": "Flowing water is not a resource until people can reach it and accept its use.",
+          "Because nature had finally decided to give the water to the village": "Nature gave the water all along; what changed was the pumps and the rules.",
+          "Because the stream changed from a non-renewable to a renewable resource": "Renewable and non-renewable describe how fast a resource forms, not whether it is used."
          },
-         "explanation": "Correct: the pumps made it accessible, the business made it feasible, and the village accepted the sharing rules.",
-         "anchor": "social-science-g10-ch1-l1-a1",
+         "explanation": "A resource must be technologically accessible, economically feasible and culturally acceptable, so the stream became one only when pumps made it usable and the sharing rules made it acceptable. Flowing water alone is not a resource, since access and acceptance are part of the test, and a stream does not turn from non-renewable into renewable.",
+         "anchor": "social-science-g10-ch1-l6-t1",
          "focus": -1
         },
         {
@@ -3287,20 +3289,20 @@
           "case"
          ],
          "context": "Two neighbouring states differ sharply. State A has vast mineral deposits but little fertile land, while State B grows crops easily but has almost no minerals. A state planning team is asked to work out how both states can use their resources wisely. The team decides not to jump straight to projects. Instead, it first sends surveyors to record what each district has, prepares detailed maps, and estimates how much of each resource exists. Only after this do they design schemes, keeping in mind the state's overall development goals.",
-         "prompt": "Why did the team survey and map the districts before starting any project?",
+         "prompt": "A state plans its resources. Why does the text say it first surveys and maps every district?",
          "options": [
-          "Because maps are needed mainly to satisfy officials in the capital",
-          "Because surveying is cheaper than actually setting up any project on the ground",
-          "Because without knowing what each region has and in what quantity, plans could target the wrong places or wrong amounts",
-          "Because surveyors must be employed before money can be spent on technology"
+          "Because surveying costs less than setting up any project",
+          "Because maps are needed mainly to please officials in the capital",
+          "Because a plan must know what each region has and how much",
+          "Because surveyors must be hired before money can be spent"
          ],
          "answer": 2,
          "why": {
-          "Because surveying is cheaper than actually setting up any project on the ground": "Wrong: cost-saving is not the purpose; the survey is about knowing the resource position",
-          "Because maps are needed mainly to satisfy officials in the capital": "Wrong: the mapping serves planning, not merely paperwork for officials",
-          "Because surveyors must be employed before money can be spent on technology": "Wrong: technology and skill come at a later stage, not as the reason for surveying"
+          "Because maps are needed mainly to please officials in the capital": "Pleasing officials is not the purpose the text gives; the survey feeds the plan itself.",
+          "Because surveying costs less than setting up any project": "The point of the survey is what it finds out, not what it costs compared with a project.",
+          "Because surveyors must be hired before money can be spent": "Hiring comes after the survey tells planners what work is needed."
          },
-         "explanation": "Correct: identification and estimation of resources across regions is the base on which sensible plans are built"
+         "explanation": "Resource planning starts from an inventory and a map, so a plan knows what each region has and in what quantity. Without that, plans could target the wrong places or the wrong amounts, which means the survey is not about pleasing officials, saving money or hiring people first."
         },
         {
          "type": "mcq",
@@ -4032,15 +4034,15 @@
           "biodiversity",
           "species"
          ],
-         "prompt": "Biodiversity is immensely rich in which two kinds of species?",
+         "prompt": "Which two groups make up the biodiversity that India is so rich in?",
          "options": [
-          "Crops and insects only",
-          "Birds and fishes only",
-          "Wildlife and cultivated species",
-          "Pets and wild weeds"
+          "Cultivated species and manufactured goods",
+          "Wild species and extinct species",
+          "Wild species and cultivated species",
+          "Forest species and desert species"
          ],
          "answer": 2,
-         "explanation": "Well done! Biodiversity is rich in both wildlife and cultivated species, and they all work closely together.",
+         "explanation": "Biodiversity in India is rich in both wildlife and cultivated species, and the two are closely integrated, so farm crops count as living diversity alongside wild plants and animals. Extinct species are gone and manufactured goods were never alive, which means neither can be part of the biodiversity of a place today.",
          "src": [
           {
            "ch": 2,
@@ -4941,15 +4943,15 @@
           "poaching",
           "habitat"
          ],
-         "prompt": "Which of these is a major threat to tigers, according to your book?",
+         "prompt": "By 1973 only 1,827 tigers were left. Which pair of reasons does the text give for that fall?",
          "options": [
-          "Cold winters",
-          "Heavy rain in forests",
-          "Poaching and shrinking habitat",
-          "Too many tourists"
+          "A shortage of bamboo for the tigers to eat",
+          "Hunting for trade and shrinking forest homes",
+          "Cold winters and heavy monsoon rain in the forests",
+          "Too many tourists visiting the tiger reserves"
          ],
-         "answer": 2,
-         "explanation": "Poaching, shrinking habitat and depletion of prey are the major threats.",
+         "answer": 1,
+         "explanation": "Poaching, shrinking habitat and depletion of prey are the threats the text names, so hunting for trade and lost forest are why the count fell to 1,827. Cold weather, rain and tourists are not among the threats, since the danger came from people hunting tigers and from the loss of the large wild areas the animal needs.",
          "src": [
           {
            "ch": 2,
@@ -4962,7 +4964,7 @@
           "Cold winters": "The page points to poaching, shrinking habitat and loss of prey, not cold weather, as the causes of the tiger decline."
          },
          "anchor": "social-science-g10-ch2-l3-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -6411,15 +6413,15 @@
           "sacred groves",
           "forests"
          ],
-         "prompt": "What is a Sacred Grove?",
+         "prompt": "Four forest patches sit near a village. Which one can a child rightly call a sacred grove?",
          "options": [
-          "A garden made by a king",
-          "A forest patch left untouched by local people",
-          "A cleared patch local people use",
-          "A farm where trees are planted in rows"
+          "A patch cleared of old trees and replanted by the forest department",
+          "A patch the villagers leave alone because a goddess lives in it",
+          "A garden of flowering trees laid out behind the king's palace",
+          "A patch villagers fence and cut firewood from every winter"
          ],
          "answer": 1,
-         "explanation": "Sacred Groves are forest patches people left untouched out of belief. Well done!",
+         "explanation": "A sacred grove is a forest patch left untouched by local people out of belief, so only the patch the villagers refuse to touch is a grove. The replanted patch was changed by people, the fenced patch is cut for firewood, and a palace garden was planted for show, since none of those is left wild.",
          "src": [
           {
            "ch": 2,
@@ -6436,7 +6438,7 @@
           "A cleared patch local people use": "This has people clearing and using the land, but the page says such patches were left untouched and wild."
          },
          "anchor": "social-science-g10-ch2-l6-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -8219,15 +8221,15 @@
           "hydroelectric power"
          ],
          "title": "Power for Industries",
-         "prompt": "What provides much of the electricity needed by industries?",
+         "prompt": "Hydroelectric power uses flowing water. A town beside a river adds many factories and needs far more electricity. What follows?",
          "options": [
-          "Hydroelectric power",
-          "Wind power",
-          "City growth",
-          "Factory growth"
+          "The factories will drink the river's water",
+          "The river will run dry every summer",
+          "The river will have to be moved upstream",
+          "More of the river's flow may be used for power"
          ],
-         "answer": 0,
-         "explanation": "Much of the electricity needed by industries comes from hydroelectric power.",
+         "answer": 3,
+         "explanation": "Hydroelectric power comes from flowing water, and factories raise the demand for electricity, which means more of the river's flow may be turned to power. Summer drying and factories drinking a river dry are not in the text, since the point it makes is about where the electricity comes from.",
          "src": [
           {
            "ch": 3,
@@ -8240,7 +8242,7 @@
           "City growth": "This treats city growth as electricity supply, but the page says hydroelectric power uses flowing water."
          },
          "anchor": "social-science-g10-ch3-l2-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -9959,15 +9961,15 @@
           "soil"
          ],
          "title": "Keeping soil moist",
-         "prompt": "A farmer in a dry region wants to keep field soil moist. Which method fits the text?",
+         "prompt": "A farmer in a dry region wants to keep the field soil moist between rains. Which method does the text name for this?",
          "options": [
-          "Underground tankas",
           "Rooftop rainwater harvesting",
-          "Rain-fed storage structures",
-          "Inundation channels"
+          "Inundation channels in Bengal",
+          "Underground tankas in the house",
+          "Rain-fed storage structures"
          ],
-         "answer": 2,
-         "explanation": "Rain-fed storage structures kept the soil moist in dry regions.",
+         "answer": 3,
+         "explanation": "In dry regions the text says rain-fed storage structures kept the soil moist, which is why that is the method for this field. Tankas and rooftop harvesting both store drinking water for a house, while inundation channels irrigated Bengal's floodplains, since each method was built for a different job.",
          "src": [
           {
            "ch": 3,
@@ -10214,15 +10216,15 @@
           "rooftop",
           "rainwater"
          ],
-         "prompt": "Which practice is most common in Shillong?",
+         "prompt": "Meghalaya uses both rooftop harvesting and bamboo pipes. Which sentence tells the two apart correctly?",
          "options": [
-          "Bamboo pipe system",
-          "Final root drip",
-          "Rooftop rainwater harvesting",
-          "Spring water collection"
+          "The roof collects rain, while bamboo pipes carry spring water downhill",
+          "Both carry spring water, but the roof can hold much more of it",
+          "The roof stores spring water, while bamboo pipes collect rain",
+          "Both collect rain, but the bamboo pipes filter it before it reaches the roots"
          ],
-         "answer": 2,
-         "explanation": "Rooftop rainwater harvesting is the most common practice in Shillong.",
+         "answer": 0,
+         "explanation": "Rooftop harvesting collects rainwater for household use, while the bamboo pipe system carries spring water downhill by gravity and drops it near the plant roots, so the two use different sources for different jobs. The text never says the roof stores spring water or that the pipes collect rain, since each method belongs to its own source.",
          "src": [
           {
            "ch": 3,
@@ -10235,7 +10237,7 @@
           "Final root drip": "Dropping water at roots is the last bamboo-pipe step, not the practice found in nearly every Shillong household."
          },
          "anchor": "social-science-g10-ch3-l6-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -12609,18 +12611,18 @@
          ],
          "prompt": "A northern farmer sows wheat from October. An Assam farmer grows paddy after the monsoon. Why can their timing differ?",
          "options": [
-          "Winter rain decides every crop pattern.",
-          "The monsoon decides every crop pattern.",
+          "India's climate and culture vary from place to place.",
           "India has one crop calendar for every place.",
-          "India's physical and cultural variety shapes crop patterns."
+          "The monsoon decides every crop pattern.",
+          "Winter rain decides every crop pattern."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "India has one crop calendar for every place.": "This mistake ignores India's physical and cultural variety.",
-          "The monsoon decides every crop pattern.": "This mistake thinks monsoon timing alone explains all patterns.",
-          "Winter rain decides every crop pattern.": "This mistake thinks winter rain alone explains all patterns."
+          "Winter rain decides every crop pattern.": "Wheat depends on winter rain, but that does not decide the crop pattern of the whole country.",
+          "The monsoon decides every crop pattern.": "Paddy follows the monsoon, but one season does not govern every farm in India.",
+          "India has one crop calendar for every place.": "The two farms show there is no single calendar, since one sows in October and the other after the monsoon."
          },
-         "explanation": "India's physical and cultural variety is reflected in its cropping patterns.",
+         "explanation": "Wheat is a rabi crop sown from October and helped by winter rain, while Assam's paddy grows with the monsoon, which means India's farming follows local climate and culture rather than one calendar. Saying winter rain or the monsoon decides every crop pattern treats one season as the rule for all of India, because the two farms already disprove it.",
          "f": [
           "3.1",
           "3.3",
@@ -13146,15 +13148,15 @@
           "pulses",
           "protein"
          ],
-         "prompt": "Which crop is a major source of protein in a vegetarian diet?",
+         "prompt": "A family eats no meat and wants more protein in its food. Which crop should they add, and why?",
          "options": [
-          "Rice",
-          "Jowar",
-          "Ragi",
-          "Pulses"
+          "Ragi, because it is rich in iron and calcium",
+          "Pulses, because they provide protein",
+          "Jowar, because it is a millet",
+          "Rice, because it is the staple food"
          ],
-         "answer": 3,
-         "explanation": "Pulses are a major source of protein in a vegetarian diet.",
+         "answer": 1,
+         "explanation": "Pulses are the crop the text names as a major protein source in vegetarian diets, so they are the right addition here. Ragi supplies iron and calcium while rice is the staple, which means neither was chosen for protein, and jowar is a millet, since being a grain does not make it a protein source.",
          "src": [
           {
            "ch": 4,
@@ -16798,15 +16800,15 @@
           "copper",
           "electricity"
          ],
-         "prompt": "Which mineral is a good conductor of electricity?",
+         "prompt": "A craftsperson beats a copper sheet into a thin bowl without it cracking. Which property of copper is being used?",
          "options": [
-          "Copper",
-          "Bauxite",
-          "Mica",
-          "Lead"
+          "It is malleable",
+          "It is ductile",
+          "It conducts electricity",
+          "It splits into thin sheets"
          ],
          "answer": 0,
-         "explanation": "Copper is a good conductor of electricity.",
+         "explanation": "Malleable means a metal can be beaten into thin sheets, so beating the bowl out is that property at work. Ductile is the word for drawing a metal into wire, and splitting into thin sheets is what mica does, which means the other three describe something other than beating copper flat.",
          "src": [
           {
            "ch": 5,
@@ -16819,7 +16821,7 @@
           "Lead": "Lead is listed as an important mineral, while the page gives the conducting property to copper instead."
          },
          "anchor": "social-science-g10-ch5-l4-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -18345,22 +18347,22 @@
           "case"
          ],
          "context": "A student visits a school display showing a rock, a metal pin, a model bus, a tube of toothpaste, and a lunch. The student explains that rocks consist of minerals, the pin’s metal and the bus’s materials are connected to minerals, and the lunch contains minerals. At the toothpaste stand, the student notes that silica and limestone help clean teeth, fluoride comes from fluorite, and some sparkle comes from mica.",
-         "prompt": "A student says only the model bus belongs in a display about minerals because it is manufactured, while the lunch does not belong. Which response applies the text most accurately?",
+         "prompt": "A child's display holds a model bus but leaves out her lunch. Why does the lunch belong in a display about minerals?",
          "options": [
-          "The lunch should be included because food can hold minerals.",
-          "The bus should be included because manufacturing can use minerals.",
-          "Both should be included because the vehicle uses minerals in its construction, while the meal has minerals within it.",
-          "Neither should be included because minerals must first be taken from rocks."
+          "Because minerals are found only in manufactured goods",
+          "Because the bus is not made from minerals",
+          "Because her food contains minerals her body needs",
+          "Because cooked food is a kind of mineral"
          ],
          "answer": 2,
          "why": {
-          "The bus should be included because manufacturing can use minerals.": "Option 2 overlooks the minerals present in food.",
-          "The lunch should be included because food can hold minerals.": "Option 3 overlooks that vehicles are made from minerals.",
-          "Neither should be included because minerals must first be taken from rocks.": "Option 4 overlooks that food can contain minerals without being taken from rocks."
+          "Because the bus is not made from minerals": "The bus is made from minerals, so this reason is the reverse of what the text says.",
+          "Because minerals are found only in manufactured goods": "Minerals are found in rocks and in food, so manufactured goods are not their only home.",
+          "Because cooked food is a kind of mineral": "Minerals come from the earth, so food holds them rather than being one."
          },
-         "explanation": "Option 1 correctly connects both the vehicle and the meal with minerals.",
+         "explanation": "Food contains minerals and life processes need them, so the lunch shows minerals at work in a living body as well as in a machine. The bus is made from minerals rather than free of them, and minerals come from rocks, which means a lump of food is not one of them.",
          "anchor": "social-science-g10-ch5-l1-t1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -18703,18 +18705,18 @@
          "context": "In a town near a mine, nearby water sources had been contaminated, while waste and slurry damaged land and soil. A workshop repaired copper wire and collected old metal scraps for reuse. Underground, workers faced collapsing roofs, flooding and fires in coalmines. The town council wanted to protect local water sources and conserve finite mineral resources.",
          "prompt": "The workshop needs a material for wire that can be shaped, bent without breaking and used to carry electricity. Which mineral is the best choice?",
          "options": [
-          "Mica",
-          "Bauxite",
-          "Gold",
-          "Copper"
+          "Coal",
+          "Bauxite ore",
+          "Copper",
+          "Mica sheets"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Bauxite": "Bauxite is a clay-like substance from which alumina and aluminium are obtained.",
-          "Mica": "Mica splits easily into thin sheets and is important in electric and electronic industries.",
-          "Gold": "Gold is an important non-ferrous mineral, but the given facts do not establish the required combination of properties."
+          "Mica sheets": "Mica splits into sheets, so it cannot be drawn into a wire that bends.",
+          "Bauxite ore": "Bauxite has to be processed in a factory before it gives a metal.",
+          "Coal": "Coal is a fuel, not a conductor of electricity."
          },
-         "explanation": "Copper is malleable, ductile and a good conductor of electricity."
+         "explanation": "Copper is malleable, ductile and a good conductor, so it can be shaped into wire and carry current. Mica splits into thin sheets for electrical industries rather than drawing into wire, bauxite is an ore that must be processed before it gives aluminium, and coal is a fuel, which means none of them is a flexible conductor."
         }
        ]
       }
@@ -19365,15 +19367,15 @@
           "manufacturing industries",
           "agriculture"
          ],
-         "prompt": "What measures a country's economic strength?",
+         "prompt": "Country A sells raw cotton and iron ore abroad. Country B turns them into cloth and machines and sells those. Which country is stronger economically, and why?",
          "options": [
-          "Development of manufacturing industries",
-          "Production of raw materials",
-          "Amount of agricultural production",
-          "Number of raw materials"
+          "Neither, because trade says nothing about strength",
+          "Country B, because its manufacturing industries are developed",
+          "Both equally, because both earn money abroad",
+          "Country A, because it sells the most raw material"
          ],
-         "answer": 0,
-         "explanation": "A country's economic strength is measured by the development of manufacturing industries.",
+         "answer": 1,
+         "explanation": "A country's economic strength is measured by the development of its manufacturing industries, so Country B, which turns the raw materials into goods, is the stronger one. Selling raw material alone is not the measure the text gives, since value is added only when industry processes what the land or the mine produces.",
          "src": [
           {
            "ch": 6,
@@ -19394,7 +19396,7 @@
           "Amount of agricultural production": "Agriculture productivity is mentioned, but the page says manufacturing development supports economic strength."
          },
          "anchor": "social-science-g10-ch6-l1-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "dragorder",
@@ -20603,15 +20605,15 @@
           "traditional designs"
          ],
          "title": "Benefits of Decentralised Weaving",
-         "prompt": "Which benefit comes from decentralised weaving?",
+         "prompt": "A group wants weavers to work from their own homes in their villages and keep their own patterns. Which benefit of decentralised weaving does this show?",
          "options": [
-          "cotton mills",
-          "sugar output",
-          "raw jute",
-          "traditional designs"
+          "Jute can be grown close to the weaving villages",
+          "Large mills can weave far faster than homes",
+          "Traditional skills and designs stay with the weavers",
+          "Sugar mills can share their workers with weaving"
          ],
-         "answer": 3,
-         "explanation": "Decentralised weaving allows traditional skills and designs to be included.",
+         "answer": 2,
+         "explanation": "Weaving is decentralised, so work stays in homes and villages, which means traditional skills and designs are kept. Mills weaving faster describes the opposite arrangement, and where jute grows or what sugar mills do has nothing to do with where cloth is woven, since those belong to other industries.",
          "src": [
           {
            "ch": 6,
@@ -21001,15 +21003,15 @@
          "tags": [
           "mineral-based industries"
          ],
-         "prompt": "What are mineral-based industries?",
+         "prompt": "Which of these industries is mineral-based, and why?",
          "options": [
-          "Industries making vehicles for transport",
-          "Industries producing chemical fertilisers",
-          "Industries using minerals and metals",
-          "Industries supplying electricity to homes"
+          "A sugar mill, because it uses sugarcane",
+          "A paper mill, because it uses wood",
+          "Iron and steel, because it uses iron ore",
+          "A cotton mill, because it uses cotton"
          ],
          "answer": 2,
-         "explanation": "They use minerals and metals as their raw materials.",
+         "explanation": "Iron and steel industries use minerals and metals as raw materials, so they are mineral-based. Sugar, paper and cotton use farm and forest raw materials, which means they belong to the agro-based and forest-based groups, and the text names iron and steel as the industry that supports all the others.",
          "src": [
           {
            "ch": 6,
@@ -22090,15 +22092,15 @@
           "screening",
           "sedimentation"
          ],
-         "prompt": "Which action belongs to primary treatment?",
+         "prompt": "A factory treats its effluent before releasing it. Which of these is part of primary treatment?",
          "options": [
-          "Collecting rainwater",
-          "Screening and sedimentation",
-          "Using earplugs",
-          "Fitting a silencer"
+          "Fitting silencers to generators",
+          "Collecting rainwater on the roof",
+          "Giving workers earplugs",
+          "Screening and sedimentation"
          ],
-         "answer": 1,
-         "explanation": "Primary treatment uses mechanical methods, including screening and sedimentation.",
+         "answer": 3,
+         "explanation": "Primary treatment uses mechanical methods such as screening, grinding, flocculation and sedimentation, so screening the waste and letting solids settle is the primary step. Silencers and earplugs deal with noise rather than effluent, and rooftop collection saves water, which means neither of them belongs to treating waste water.",
          "src": [
           {
            "ch": 6,
@@ -22110,8 +22112,8 @@
           "Collecting rainwater": "Rainwater collection is one way industries protect water, not a mechanical stage of primary treatment.",
           "Using earplugs": "Earplugs protect people from noise, whereas primary treatment passes effluents through screening and sedimentation."
          },
-         "anchor": "social-science-g10-ch6-l6-a7",
-         "focus": 0
+         "anchor": "social-science-g10-ch6-l6-a1",
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -26077,15 +26079,15 @@
           "exports",
           "imports"
          ],
-         "prompt": "A country's exports are worth more than its imports. What does this show?",
+         "prompt": "A country's exports are worth more than its imports. What is true of its trade?",
          "options": [
-          "No difference between exports and imports",
-          "More imports than exports",
-          "Only local trade",
-          "It has a favourable balance of trade"
+          "It has no balance of trade at all",
+          "Its balance of trade is favourable",
+          "Its imports and exports are exactly equal",
+          "Its balance of trade is unfavourable"
          ],
-         "answer": 3,
-         "explanation": "A country has a favourable balance when exports are worth more than imports.",
+         "answer": 1,
+         "explanation": "The balance of trade is the difference between exports and imports, which means exports worth more than imports give a favourable balance. An unfavourable balance is the reverse case, where imports are worth more, and equal values would mean no difference, which is not what this country shows.",
          "src": [
           {
            "ch": 7,
@@ -38443,15 +38445,15 @@
           "mnc",
           "production"
          ],
-         "prompt": "What is an MNC?",
+         "prompt": "Three firms want to be called multinational companies. Which one is an MNC by the text's rule?",
          "options": [
-          "A company selling goods in only one country",
-          "A colony exporting raw materials and food",
-          "A business investing money in foreign assets",
-          "A company owning or controlling production in more than one nation"
+          "A colony that sells raw cotton abroad and buys finished cloth in return",
+          "A firm that owns a factory in Vietnam and another in India, planned from London",
+          "A firm that buys shares abroad but produces nothing anywhere",
+          "A firm that makes all its shirts in one Indian factory and ships them to shops in ten countries"
          ],
-         "answer": 3,
-         "explanation": "An MNC owns or controls production in more than one nation.",
+         "answer": 1,
+         "explanation": "An MNC owns or controls production in more than one nation, so the firm with factories in Vietnam and India is the MNC. Shipping shirts to ten countries is only trade, since that firm produces in one place, and a colony selling raw materials or a firm with no production fails the same test.",
          "src": [
           {
            "ch": 11,
@@ -55092,12 +55094,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 4",
-           "then": "The sentence is: Then came Rinderpest , a devastating cattle disease."
+           "then": "The sentence is: Then came ____ , a devastating cattle disease."
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 2",
-           "then": "The sentence is: Multinational corporations ( MNCs ) are large companies that operate"
+           "then": "The sentence is: Multinational corporations ( ____ ) are large companies that operate"
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
@@ -66426,15 +66428,15 @@
           "location"
          ],
          "title": "Find Sri Lanka",
-         "prompt": "Where is Sri Lanka located?",
+         "prompt": "Sri Lanka is an island just off Tamil Nadu's coast, and about 18 per cent of its people speak Tamil. Why?",
          "options": [
-          "A city on Tamil Nadu’s southern coast",
-          "A district in southern India",
-          "An island near Tamil Nadu’s southern coast",
-          "An island far from Tamil Nadu"
+          "Tamil is the only official language of the island",
+          "Tamil became the official language at independence in 1948",
+          "Plantation workers came from India and settled there",
+          "Tamil speakers form most of the island's people"
          ],
          "answer": 2,
-         "explanation": "Sri Lanka is an island near the southern coast of Tamil Nadu.",
+         "explanation": "Indian Tamils are the families of plantation workers who came from India, which is why their families still speak Tamil there. Sinhala, not Tamil, was made the only official language in 1956, so independence in 1948 did not make Tamil official, and Tamils are 18 per cent of the people, which means they are not most of them.",
          "src": [
           {
            "ch": 18,
@@ -66447,7 +66449,7 @@
           "An island far from Tamil Nadu": "That places the island far away, while the page says it lies near Tamil Nadu’s southern coast."
          },
          "anchor": "social-science-g10-ch18-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -76974,15 +76976,15 @@
           "government"
          ],
          "title": "What is one key job of a political party?",
-         "prompt": "What is one key job of a political party?",
+         "prompt": "A party puts up candidates, wins seats and starts running the government. Which of these is it NOT doing?",
          "options": [
-          "Agree on every policy",
-          "Contest elections and hold power",
-          "Protect every interest",
-          "Gain complete trust"
+          "Its members agree on some policies and programmes",
+          "It seeks support by fighting elections",
+          "It makes every citizen agree with its policies",
+          "It holds government power"
          ],
-         "answer": 1,
-         "explanation": "A political party is a group that contests elections and holds power in government.",
+         "answer": 2,
+         "explanation": "Parties persuade people and seek support at elections, so they aim to win backing rather than make every citizen agree. Members agree on some policies and programmes, and visibility does not mean people like or trust a party, which means a party can hold power while many citizens still disagree with it.",
          "src": [
           {
            "ch": 21,
@@ -76995,7 +76997,7 @@
           "Gain complete trust": "This treats trust as guaranteed, but the page says visibility does not mean people like or trust a party."
          },
          "anchor": "social-science-g10-ch21-l1-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -81265,8 +81267,8 @@
          "params": {
           "items": [
            {
-            "before": "compared with",
-            "after": "or any other alternative.",
+            "before": "Democracy is considered better than",
+            "after": "and other alternatives.",
             "options": [
              "transparency",
              "majority rule",
@@ -81276,7 +81278,7 @@
             "answer": 2
            },
            {
-            "before": "decision making will be based on",
+            "before": "Democratic decision-making uses accepted",
             "after": "and procedures.",
             "options": [
              "responsiveness",
@@ -81324,12 +81326,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 3",
-           "then": "The sentence is: compared with dictatorship or any other alternative."
+           "then": "The sentence is: Democracy is considered better than ____ and other alternatives."
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 4",
-           "then": "The sentence is: decision making will be based on norms and procedures."
+           "then": "The sentence is: Democratic decision-making uses accepted ____ and procedures."
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
