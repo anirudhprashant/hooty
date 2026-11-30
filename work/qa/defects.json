@@ -1,5 +1,5 @@
 {
- "next": 130,
+ "next": 131,
  "items": [
   {
    "id": 1,
@@ -2198,9 +2198,19 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-30 06:29",
-   "status": "open",
+   "status": "fixed",
    "evidence": "hooty.org packs, 30 Nov: 'Which question does the reflection ask you to recall?' (the-world-around-us-g3-ch5-l5-a8), 'What does the text ask you to share?' (english-g3-ch4-l3-a5), 'What does the table ask you to note?' (mathematics-g2-ch2-l3-a2), 'The teacher may ask you which question?' (english-g2-ch12-l2-a9). tools/meta_questions.py is_meta only drops questions about the task, not questions about the book's own instructions, so these survive the build",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 19:47",
+     "to": "fixed",
+     "why": "",
+     "evidence": "90 meta cards rewritten across 12 books (english-g2/g3/g4/g5, mathematics-g1/g2/g3/g4/g5/g9, science-g7, the-world-around-us-g4); meta_questions.py widened + self-test 9/9 caught, 6/6 subject questions left alone; 0 meta prompts remain in any pack; packs rebuilt, chapter+lesson counts identical to live"
+    }
+   ],
+   "fixed_at": "2026-11-30 19:47",
+   "fix_commit": "4f12e282",
+   "fix_evidence": "90 meta cards rewritten across 12 books (english-g2/g3/g4/g5, mathematics-g1/g2/g3/g4/g5/g9, science-g7, the-world-around-us-g4); meta_questions.py widened + self-test 9/9 caught, 6/6 subject questions left alone; 0 meta prompts remain in any pack; packs rebuilt, chapter+lesson counts identical to live"
   },
   {
    "id": 106,
@@ -2600,6 +2610,17 @@
    "found_at": "2026-11-30 18:55",
    "status": "open",
    "evidence": "30 Nov 18:35 pass: 124 damaged lines, 0 repairable. --report now says why each waits: 56 page-break fragments, 51 unproven words, 16 gate, 1 refused. A verb-morphology rule (past/participle tails hung on a corpus stem) proved 0 of 51, so the words themselves are absent from the 56,429-word corpus, not the letters. Example: 'ಮಾತನಾಡಿಸಿದ¼ು' in g1 ch15 — ¼ is ಳ by the font table, so the reading ಮಾತನಾಡಿಸಿದಳು is certain, and no book prints it, so the gate refuses. Needs a second proof source (an external Kannada wordlist) or a page re-extract; glyph overrides cannot help.",
+   "history": []
+  },
+  {
+   "id": 130,
+   "title": "Two dragorder cards have 2 items, so validate-pack drops them and no child sees them",
+   "where": "work/mathematics-g3/ch09/ship/4.json ch9-l4-a6, work/mathematics-g5/ch15/ship/2.json ch15-l2-a7 - the only two of 16 short interaction cards under the 3-item floor",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-11-30 19:47",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
