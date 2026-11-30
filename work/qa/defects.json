@@ -1,5 +1,5 @@
 {
- "next": 125,
+ "next": 127,
  "items": [
   {
    "id": 1,
@@ -2116,7 +2116,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -2154,13 +2154,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Six concept cards rewritten from the page's facts in work/english-g3/ch06, english-g3/ch10, english-g5/ch06, mathematics-g1/ch10, mathematics-g1/ch13; concept-refs --check strict 4 -> 0 and the gate now catches 'search/spot/notice ... in the <word> picture'; four hooks and 15 orphaned questions re-pointed; played at 390 (english-g3-ch10-l1 27 steps 10/10, english-g5-ch6-l4 25, mathematics-g1-ch10-l4 20, all celebrated); validate-pack all good; lesson-audit 1443 -> 1442"
+    },
+    {
+     "at": "2026-11-30 15:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org pack mathematics-g2 (published 30 Nov 05:36Z): ch2-l1 concept now reads 'A drum or a matka is round like a cylinder or a sphere...' — it no longer says 'observe the instruments in the picture'. Confirmed in the live pack at 390 on mathematics-g2-ch2-l1."
     }
    ],
    "fixed_at": "2026-11-30 13:51",
    "fix_commit": "da67a2fb",
    "fix_evidence": "Six concept cards rewritten from the page's facts in work/english-g3/ch06, english-g3/ch10, english-g5/ch06, mathematics-g1/ch10, mathematics-g1/ch13; concept-refs --check strict 4 -> 0 and the gate now catches 'search/spot/notice ... in the <word> picture'; four hooks and 15 orphaned questions re-pointed; played at 390 (english-g3-ch10-l1 27 steps 10/10, english-g5-ch6-l4 25, mathematics-g1-ch10-l4 20, all celebrated); validate-pack all good; lesson-audit 1443 -> 1442",
-   "verified_at": "2026-11-30 11:21",
-   "verify_evidence": "",
+   "verified_at": "2026-11-30 15:14",
+   "verify_evidence": "hooty.org pack mathematics-g2 (published 30 Nov 05:36Z): ch2-l1 concept now reads 'A drum or a matka is round like a cylinder or a sphere...' — it no longer says 'observe the instruments in the picture'. Confirmed in the live pack at 390 on mathematics-g2-ch2-l1.",
    "reopened_why": "Still live in 5 cards on build 91f29999. The gate now catches the shapes (tools/concept-refs.py STRICT widened: 'look at <noun> picture', 'find ... from the picture') and --check reads 4 strict; the fifth ('Count flowers in a garden picture') is still loose-tier. Remaining: english-g3-ch10-l1-a1 body 'Take a careful look at the street picture' (describes two dustbins and a man with dark glasses the app never draws); english-g3-ch6-l4-a1 body 'you look at a picture and write a few lines about it'; english-g5-ch6-l4-a1 body 'look at animal family picture'; mathematics-g1-ch10-l4-a1 keyPoint 'You can look at season pictures'; mathematics-g1-ch13-l2-a1 keyPoint 'Count flowers in a garden picture'. All five lessons have no activity media, only a topicScene on the hook."
   },
   {
@@ -2503,6 +2509,28 @@
    "found_at": "2026-11-30 14:41",
    "status": "open",
    "evidence": "scanned every pack on 30 Nov for first/second/third/fourth + pair/option/statement, excluding assertion-reason templates and -r ids: 18 hits, including english-g3-ch2-l5-a9, english-g5-ch5-l3-x2, mathematics-g9-ch8-l3-d3, class6-sst-ch6-l3-a2. assemble-pack.py shuffles options with a seed per question id, so no positional sentence can be right for every child. Fixed in science-g7-ch8-l2-a9 by naming the content instead of the position.",
+   "history": []
+  },
+  {
+   "id": 125,
+   "title": "A Class 1 cloze marks 'head to move, eyes to see' correct — the sensible word 'legs' is not even an option",
+   "where": "english-g1-ch1-l2 step 4 explore 'Finish the sentence' item 0 (before='', after='to move, eyes to see', options hand/head/clap/knee, answer=1)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-11-30 15:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 126,
+   "title": "Hindi-g6 timeline's 1936 signpost is a sentence fragment with no verb, and far too long to read as a signpost label",
+   "where": "hindi-g6-ch2-l2 step 7 explore (timeline): event label and task say 'सन् 1936 में लेखक को बर्लिन ओलंपिक की टीम का कप्तान' (missing बनाया गया)",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-11-30 15:14",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
