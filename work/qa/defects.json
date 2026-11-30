@@ -1,5 +1,5 @@
 {
- "next": 139,
+ "next": 140,
  "items": [
   {
    "id": 1,
@@ -2585,9 +2585,19 @@
    "kind": "teaching",
    "found_by": "fix",
    "found_at": "2026-11-30 16:04",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Same defect as #125/#126 in shape: the generator cut a window around the target word without its subject. e.g. english-g4 'wearing glasses in the countryside', sst6 'composed by rishis (male seers or sages)', english-g3 'you promise to take care of the puppy'. Found while fixing english-g1, where all 6 are now full sentences and the scan reports 0. The fix is per-item: give each item its opening words (before) and, where the gap is last, its closing words (after).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 22:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/cloze-repair.py rewrote before/after from the chapter's own sentence and synced 166 scripted lines in 91 files; built-pack scan with the same rule 378 -> 286 of 695 clozeline items, 0 new; 92 of the 120 named cards whole, 27 left in work/qa/cloze-left.json for teach lane"
+    }
+   ],
+   "fixed_at": "2026-11-30 22:07",
+   "fix_commit": "a404a26c",
+   "fix_evidence": "tools/cloze-repair.py rewrote before/after from the chapter's own sentence and synced 166 scripted lines in 91 files; built-pack scan with the same rule 378 -> 286 of 695 clozeline items, 0 new; 92 of the 120 named cards whole, 27 left in work/qa/cloze-left.json for teach lane"
   },
   {
    "id": 128,
@@ -2713,6 +2723,17 @@
    "found_at": "2026-11-30 21:45",
    "status": "open",
    "evidence": "Live pack: both mcq cards have no why object; the lesson's other mcqs carry three why lines each. Part of the feedback-thin family (#28).",
+   "history": []
+  },
+  {
+   "id": 139,
+   "title": "36 Hindi cloze cards end on an auxiliary verb with no danda, and the 221 verse lines are counted with them",
+   "where": "public/content/packs clozeline items: 36 ending '… है' / '… था' without the closing danda; 221 rhyme lines have no full stop by design and are not defects",
+   "kind": "text",
+   "found_by": "fix",
+   "found_at": "2026-11-30 22:12",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
