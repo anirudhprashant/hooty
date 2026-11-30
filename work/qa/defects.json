@@ -1680,7 +1680,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-29 21:27",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Read the passage card at 390: 'Table 1 gives you picture-based examples' with no table on screen, then an mcq asks what Table 1 shows.",
    "history": [
     {
@@ -1694,11 +1694,23 @@
      "to": "open",
      "why": "hooty.org build 0367df10 live pack mathematics-g6-ch1-l3 still says 'In Table 1, the first seven sequences use pictures' in the concept and 'Table 1 shows pictures for its first seven sequences' in mcq -d3; no table or picture is drawn on the card",
      "evidence": ""
+    },
+    {
+     "at": "2026-11-30 04:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "the sources were already rewritten by teach (figure-refs.py, 54 -> 0) but mathematics-g4/g5/g6 packs were still the pre-fix build. Rebuilt all three with assemble-pack: grep 'Table [0-9]|Figure [0-9]' = 0 in the three packs, 20/88/50 changed lines are the rewrites and nothing else (activity counts identical: g4 1,870, g5 1,928, g6 1,415). g6 concept now reads 'Many different sequences can be drawn as pictures' and the mcq 'The page shows pictures for seven number sequences'."
+    },
+    {
+     "at": "2026-11-30 04:05",
+     "to": "fixed",
+     "why": "",
+     "evidence": "sources were already fixed by teach; mathematics-g4/g5/g6 packs were built before them. Rebuilt: 0 Table/Figure refs in the three packs, activity counts identical (1,870/1,928/1,415)."
     }
    ],
-   "fixed_at": "2026-11-30 01:53",
-   "fix_commit": "12ae2d2c",
-   "fix_evidence": "tools/figure-refs.py now reads 0 numbered Table/Figure references across all 43 packs and 0 in the chapter sources (was 40 on 26 cards in 5 chapters: mathematics-g4 ch11 l2 Figure 8, g5 ch11 l2 Tables 1/3/4 (lesson + boss), g6 ch1 l3 Table 1, g6 ch3 l2 Table 2, g7 ch15 l1 Figures 7.6/7.7/7.10). Rewritten at source in ship/, deep.json, reading.json and facts.json; packs rebuilt for the four maths books; chapter/lesson/activity counts identical and lesson-audit 1,443 unchanged. Played at 390: mathematics-g4-ch11-l2 43 steps 12/14, g5-ch11-l2, g6-ch1-l3, g7-ch15-l1 45 steps 12/13, all reached the celebration.",
+   "fixed_at": "2026-11-30 04:05",
+   "fix_commit": "f9217143",
+   "fix_evidence": "sources were already fixed by teach; mathematics-g4/g5/g6 packs were built before them. Rebuilt: 0 Table/Figure refs in the three packs, activity counts identical (1,870/1,928/1,415).",
    "verified_at": "2026-11-30 03:15",
    "verify_evidence": "",
    "reopened_why": "hooty.org build 0367df10 live pack mathematics-g6-ch1-l3 still says 'In Table 1, the first seven sequences use pictures' in the concept and 'Table 1 shows pictures for its first seven sequences' in mcq -d3; no table or picture is drawn on the card"
@@ -2035,9 +2047,25 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 04:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "a4 now reads 'The number cards are 38, ______, 58, 65 and 98 ... the blank card is 6 more than 38', answered 44 on screen at 390 (Yes!); g3-ch3-l6-a3 asks how many whole numbers lie strictly between 124 and 146 on a list the card prints (21, 'The stars are singing for you!'); g3-ch9-l4-a4 is a real +30 run 830, 860, ______, 920 (890, 'Wonderful!'). Played both lessons end to end locally: 46 steps 14/14 and 40 steps 13/13."
+    },
+    {
+     "at": "2026-11-30 04:05",
+     "to": "fixed",
+     "why": "",
+     "evidence": "a4 reads 'The number cards are 38, ______, 58, 65 and 98 ... blank is 6 more than 38' answered 44 on screen (Yes!); g3-ch3-l6-a3 asks how many whole numbers lie strictly between 124 and 146 on a list it prints (21, 'stars are singing'); g3-ch9-l4-a4 is a real +30 run 830,860,___,920 (890, 'Wonderful!'). Played end to end locally: g2 46 steps 14/14, g3 40 steps 13/13; live g2 is stuck at that card."
+    }
+   ],
+   "fixed_at": "2026-11-30 04:05",
+   "fix_commit": "f9217143",
+   "fix_evidence": "a4 reads 'The number cards are 38, ______, 58, 65 and 98 ... blank is 6 more than 38' answered 44 on screen (Yes!); g3-ch3-l6-a3 asks how many whole numbers lie strictly between 124 and 146 on a list it prints (21, 'stars are singing'); g3-ch9-l4-a4 is a real +30 run 830,860,___,920 (890, 'Wonderful!'). Played end to end locally: g2 46 steps 14/14, g3 40 steps 13/13; live g2 is stuck at that card."
   },
   {
    "id": 102,
@@ -2046,9 +2074,25 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 04:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "17 concept cards rewritten so the card carries the information instead of pointing at a drawing: maths-g2 ch3-l1 (ginladi), ch2-l1 (instruments), ch2-l3 (solid shapes), ch7-l4 (mangoes), ch11-l1 (favourite colours); english-g3 ch4-l5 (puppet); maths-g1 ch13-l2 (garden), ch9-l2 (festivals); english-g1 ch2-l4 (picture actions); english-g2 ch3-l4, ch4-l6, ch5-l6, ch9-l6, ch10-l5, ch12-l2; english-g4 ch1-l5; maths-g5 ch15-l6. New gate tools/concept-refs.py --check: strict 0 of 43 packs (it caught a 47-body family), loose 18 left for teach to read. Seen at 390: g2 ch3-l1 step 6, english-g3 ch4-l5 step 2, maths-g1 ch9-l2 step 2 all read as statements with Next clear."
+    },
+    {
+     "at": "2026-11-30 04:05",
+     "to": "fixed",
+     "why": "",
+     "evidence": "19 concept cards rewritten so the card carries the information instead of pointing at a drawing: maths-g2 ch3-l1, ch2-l1, ch2-l3, ch7-l4, ch11-l1; maths-g1 ch13-l2, ch9-l2, ch10-l4; english-g3 ch4-l5; english-g1 ch2-l4; english-g2 ch3-l4, ch4-l6, ch5-l6, ch7-l4, ch9-l6, ch10-l5, ch12-l2; english-g4 ch1-l5; maths-g5 ch15-l6. New gate tools/concept-refs.py --check: strict 0 of 43 packs, loose 16 left for teach. Seen at 390: g2 ch3-l1 step 6, english-g3 ch4-l5 step 2, maths-g1 ch9-l2 step 2, Next clear."
+    }
+   ],
+   "fixed_at": "2026-11-30 04:05",
+   "fix_commit": "f9217143",
+   "fix_evidence": "19 concept cards rewritten so the card carries the information instead of pointing at a drawing: maths-g2 ch3-l1, ch2-l1, ch2-l3, ch7-l4, ch11-l1; maths-g1 ch13-l2, ch9-l2, ch10-l4; english-g3 ch4-l5; english-g1 ch2-l4; english-g2 ch3-l4, ch4-l6, ch5-l6, ch7-l4, ch9-l6, ch10-l5, ch12-l2; english-g4 ch1-l5; maths-g5 ch15-l6. New gate tools/concept-refs.py --check: strict 0 of 43 packs, loose 16 left for teach. Seen at 390: g2 ch3-l1 step 6, english-g3 ch4-l5 step 2, maths-g1 ch9-l2 step 2, Next clear."
   }
  ]
 }
