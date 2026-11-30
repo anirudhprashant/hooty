@@ -102,6 +102,9 @@ ASPIRATE = {'z': 'ಧ', '¥': 'ಫ', '¨': 'ಭ'}
 DOUBTFUL = {'g': ('ರ', 'ಝ'), 'z': ('ದ', 'ಧ'), '¥': ('ಪ', 'ಫ'), 'q': ('ಡ', 'ಢ'), '¨': ('ಬ', 'ಭ'), 'ª': ('ವ', 'ಮ')}
 # Characters of the font that can stand inside a torn word but are never a word on their own.
 GLYPH = set(BASE) | set(ASPIRATE) | set(DOUBTFUL) | set('ÀÁÉËïÄÅÃÈÆÊ')
+# The font's stand-alone vowel-sign glyphs (see rebuild_signs). They carry no letter, so a short token holding
+# them plus Kannada letters is a word fragment and not a chart shape.
+SIGNKEYS = {ord(char): None for char in 'ÀÁÉÇË'}
 # Kannada marks that may sit inside a torn glyph run without making it a word.
 MARKSIGNS = '\u0CBE\u0CBF\u0CC0\u0CC1\u0CC2\u0CC3\u0CC6\u0CC7\u0CC8\u0CCA\u0CCB\u0CCC\u0CCD\u0CD5\u0CD6\u0C82\u0C83'
 # The only two-mark pairs the font prints as one sign: ೆ + ಾ is ೊ, ೆ + ೀ is ೇ, ೆ + ೈ is ೈ.
@@ -147,7 +150,12 @@ def join_tails(text):
     return re.sub(r'(?<=[' + re.escape(''.join(BASE)) + re.escape(''.join(DOUBTFUL)) + r'])\s+(?=À)', '', text)
 
 
-def shards(text):
+def torn_token(token):
+    """True when this token still carries a glyph of the font, a base key or a latin-1 residue."""
+    return any(char in LETTERKEYS or '\u0080' <= char <= '\u00FF' for char in token)
+
+
+def shards(text, fixups=None):
     """Give the glyph shards of one torn word back to the word.
 
     A Kannada word cannot end on a bare font key, so when a token ends in one and the token after it is nothing
@@ -174,8 +182,19 @@ def shards(text):
         if pure and ((key_end and any(char in GLYPH for char in tail)) or (head_stroke and tokens[index])):
             tokens[index] += tail
             del tokens[index + 1]
-        else:
-            index += 1
+            continue
+        # The same tear, one step later: pdftotext broke the word after a key and the rest of it arrived already
+        # converted (`ಕ£À್ನ` + `ಡ` is ಕನ್ನಡ, `ಕೊಳ್ಳುªುÀ` + `ದು` is ಕೊಳ್ಳುವುದು). The converted fragment is not a
+        # pure-glyph token, so the test above never sees it. It is joined only when the finished word is one the
+        # books already print, which is the same proof the rest of this tool demands: a wrong join is refused.
+        converted_tail = (tail and 1 <= len(tail) <= 4 and re.fullmatch('[\u0C80-\u0CFF]+', tail)
+                          and not any(char in LETTERKEYS for char in tail))
+        if (converted_tail and torn_token(tokens[index])
+                and any(known(reading.replace('À', '')) for reading in readings(tokens[index] + tail, fixups))):
+            tokens[index] += tail
+            del tokens[index + 1]
+            continue
+        index += 1
     return ' '.join(tokens)
 
 
@@ -332,6 +351,12 @@ def band_free(text, chart_debris=False):
         token = tokens[index]
         if not debris(token):
             keep.append(token)
+        elif keep and torn_token(keep[-1]) and re.fullmatch('[\u0C80-\u0CFF]{1,4}', token.translate(SIGNKEYS)):
+            # A short Kannada fragment right after a torn token is the tail of that word, not chart furniture.
+            # `ಪಲ್ಯ-ತgಕ Áರಿ` is ಪಲ್ಯ-ತರಕಾರಿ: the band's shapes are single letters standing in a run, never a
+            # two-letter syllable glued to a broken word. The repair's own vocabulary gate still decides whether
+            # the finished word is real, so keeping the fragment can only add text, never authorise it.
+            keep.append(token)
         index += 1
     return ' '.join(keep)
 
@@ -379,7 +404,7 @@ def swap_marks(text):
     return text
 
 
-def close_tails(text):
+def close_tails(text, fixups=None):
     """Put the two halves of a torn word back together when the page broke it after the head stroke.
 
     `À` is the stroke the font draws in front of a consonant, and pdftotext sometimes ends a token on it and
@@ -388,6 +413,12 @@ def close_tails(text):
     follows, so the two are joined and the vocabulary gate decides whether the join is real. A token that is
     already a word (`ಚಿತ್ರÀ ತೋರಿಸಿ`) is left alone: there the stroke is just a leftover and the space is the
     page's own word break.
+
+    The stroke also ends a word that is already whole, where the space after it is a real word break: the
+    page sets `ಅಧಿಕಾರಿಗ¼ುÀ ಗ್ರಾªುÀ` and `ಮಕ್ಕ¼ುÀ ಚಿಕ್ಕಂದಿನಿಂದಲೂ`, and joining those welded two printed words
+    into one (`ಮಕ್ಕಳುಚಿಕ್ಕಂದಿನಿಂದಲೂ`) that no gate could read, which held back whole lines. So the join is
+    made only when the finished token is a word the books already print; otherwise the stroke is dropped as a
+    leftover and the space stands.
     """
     tokens = text.split()
     out = []
@@ -400,9 +431,11 @@ def close_tails(text):
                         for char in token[:-1])
                 and not any(char in PUNCT for char in token[:-1])
                 and not known(token[:-1])):
-            out.append(token + tokens[index + 1])
-            index += 2
-            continue
+            joined = token + tokens[index + 1]
+            if any(known(reading) for reading in readings(joined, fixups)):
+                out.append(joined)
+                index += 2
+                continue
         out.append(token)
         index += 1
     return ' '.join(out)
@@ -515,9 +548,13 @@ def accepts(text):
 
 
 # The font's two-stroke compound signs. ೊ is ೆ + ಾ and ೇ is ೆ + ೀ in Unicode's own decomposition (U+0CCB,
-# U+0CC7), and the font prints the two halves in either order, so either order is the same one sign.
+# U+0CC7), and the font prints the two halves in either order, so either order is the same one sign. The page
+# also prints ೊ as ೆ + ೂ (`ÉÇ`, the second half reaching the page as the ೂ sign): `ಪೆÇದರ` in the Class 1 poem
+# is ಪೊದರ and `¸ÉÇ` is ಸೊ, and the converted books carry 446 ೊ against not one ೆ + ೂ, so that pair is the same
+# sign and not two syllables' strokes.
 COMPOUND = {('\u0CC6', '\u0CBE'): '\u0CCA', ('\u0CBE', '\u0CC6'): '\u0CCA',
-            ('\u0CC6', '\u0CC0'): '\u0CC7', ('\u0CC0', '\u0CC6'): '\u0CC7'}
+            ('\u0CC6', '\u0CC0'): '\u0CC7', ('\u0CC0', '\u0CC6'): '\u0CC7',
+            ('\u0CC6', '\u0CC2'): '\u0CCA', ('\u0CC2', '\u0CC6'): '\u0CCA'}
 
 # Every character of the font that can stand inside a torn word.
 LETTERKEYS = set(BASE) | set(ASPIRATE) | set(DOUBTFUL) | set(TORN)
@@ -526,9 +563,9 @@ LETTERKEYS = set(BASE) | set(ASPIRATE) | set(DOUBTFUL) | set(TORN)
 def rebuild_signs(text):
     """Put the lost vowel signs back, and say whether every one of them could be placed.
 
-    `Á` is ಾ, `Ç` is ೂ, `É` is ೆ — all three stand alone in the table (no longer key starts with them), so the
-    letter before them is already Kannada and only the sign was lost. A sign landing on a letter is put after
-    it; the head stroke and the space in front of a sign are closed by tidy().
+    `Á` is ಾ, `Ç` is ೂ, `É` is ೆ, `Ë` is ೌ — all four stand alone in the table (no longer key starts with
+    them), so the letter before them is already Kannada and only the sign was lost. A sign landing on a letter is
+    put after it; the head stroke and the space in front of a sign are closed by tidy().
 
     A sign landing on another sign is one of three things: the same stroke twice (the font prints both halves
     of it), a compound (ೆ+ಾ is ೊ, ೆ+ೀ is ೇ), or two syllables' signs printed together, which cannot be read.
@@ -538,7 +575,7 @@ def rebuild_signs(text):
     """
     out = []
     for char in text:
-        sign = {'Á': '\u0CBE', 'Ç': '\u0CC2', 'É': '\u0CC6'}.get(char)
+        sign = {'Á': '\u0CBE', 'Ç': '\u0CC2', 'É': '\u0CC6', 'Ë': '\u0CCC'}.get(char)
         if not sign:
             out.append(char)
             continue
@@ -563,6 +600,7 @@ def rebuild_signs(text):
 
 def readings(token, fixups):
     """Every way the font's torn keys in one token could read as the Kannada the books print."""
+    fixups = fixups or {}
     out = []
     for reading in expand(token):
         for glyph, replacement in TORN.items():
@@ -646,8 +684,8 @@ def clean_candidate(text, fixups, chart=True, band=True):
         return None
     # join_tails() before the head stroke is dropped, so `£ À` closes into the one key `£À` instead of leaving
     # a bare `£` that the vocabulary gate then has to read as a whole letter on its own.
-    text = close_tails(text)
-    text = shards(join_tails(text)).replace('À', '')
+    text = close_tails(text, fixups)
+    text = shards(join_tails(text), fixups).replace('À', '')
     return read_line(drop_stray(tidy(text)), fixups)
 
 
@@ -662,7 +700,8 @@ def residual(text):
     explained.
     """
     text, _ = rebuild_signs(reorder(band_free(text, chart_debris=True)))
-    return tidy(shards(join_tails(text)).replace('À', ''))
+    fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+    return tidy(shards(join_tails(text), fixups).replace('À', ''))
 
 
 def mid_word(text):
@@ -691,6 +730,21 @@ def is_torn(line):
     return bool(re.search('[\u0080-\u00FF]|[A-Za-z]', line))
 
 
+LETTER = re.compile('[\u0C85-\u0CB9]')
+
+
+def keeps_letters(text, candidate):
+    """True when the repair did not throw away the line's Kannada letters.
+
+    A shredded page line is a pile of fragments, and a repair can pass the vocabulary gate while dropping most
+    of them: `ಕೈ ಬರೆ ಒಂದ ತಿಸ ಲು` came back out of a line that also held `ಅಕ್ಷರಗಳನ್ನು ಗುರುತಿಸಲು`, which reads as
+    words but is not the sentence the book printed. Letters are the one thing a repair only ever turns glyphs
+    into — it reorders vowel signs, it never removes a letter — so a candidate holding far fewer letters than
+    the page printed has lost text. Under three quarters it is refused and the line stays in `damaged`.
+    """
+    return len(LETTER.findall(candidate)) >= 0.75 * len(LETTER.findall(text))
+
+
 def keeps_words(text, candidate):
     """True when every already-clean Kannada word of `text` is still in `candidate`.
 
@@ -703,6 +757,11 @@ def keeps_words(text, candidate):
     for token in text.split():
         core = token.strip('.,;:!?"\'()[]{}`')
         if not core or re.search('[A-Za-z\u0080-\u00FF]', core):
+            continue
+        # A chart shape is page furniture, not a word the page printed: `ಖಿಔ` and `ಖಿಃ` stand in the
+        # alphabet band every page carries, and counting them as words refused the Class 1 poem line that
+        # had just been repaired around them. The stripper may remove what `debris` already calls furniture.
+        if debris(core):
             continue
         if re.search('[\u0C80-\u0CFF]{3,}', core) and core not in candidate:
             return False
@@ -873,6 +932,15 @@ def apply(slug=None, dry=False):
         paragraphs = list(lesson['paragraphs'])
         for item in lesson.get('damaged', []):
             candidate = clean_candidate(item['text'], fixups)
+            # A repair may rebuild the torn words and it may not lose anything else. `keeps_words` refuses a
+            # candidate that dropped a word the page had already printed in clean type — the alphabet lesson
+            # lines, where a slice of the chart sits in the middle of the sentence, lost their exercise words
+            # ("ವನ ವರ ಮನ ಮರ") to the band stripper and still passed the vocabulary gate. Dropping a printed
+            # word is the one thing this lane must never do, so such a line stays in `damaged` instead.
+            if candidate and not keeps_words(item['text'], candidate):
+                candidate = None
+            if candidate and not keeps_letters(item['text'], candidate):
+                candidate = None
             if candidate:
                 place = min(item['at'], len(paragraphs))
                 paragraphs.insert(place, candidate)
