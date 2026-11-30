@@ -5966,7 +5966,7 @@
           "6 (generated problem)"
          ],
          "gen": {
-          "template": "A fraction kit has pieces that are one {b}-th of a whole and pieces that are one {d}-th of a whole. How many {d}-th pieces have the same size as one {b}-th piece?",
+          "template": "A fraction kit has square pieces that each cover 1/{b} of a whole and square pieces that each cover 1/{d} of a whole. How many 1/{d} pieces cover the same area as one 1/{b} piece?",
           "params": {
            "b": [
             2,
@@ -5988,9 +5988,9 @@
            "scale": "d/b"
           },
           "steps": [
-           "A one {d}-th piece is smaller than a one {b}-th piece because {d} is larger.",
-           "Since {d} is a multiple of {b}, one {b}-th piece has the same size as {scale} {d}-th pieces.",
-           "The answer is {answer} {d}-th pieces."
+           "A 1/{d} piece is smaller than a 1/{b} piece because {d} is larger than {b}.",
+           "Since {d} is a multiple of {b}, one 1/{b} piece covers the same area as {scale} pieces of size 1/{d}.",
+           "The answer is {answer} pieces of size 1/{d}."
           ],
           "model": {
            "type": "fraction",
@@ -6280,7 +6280,7 @@
           "6 (generated problem)"
          ],
          "gen": {
-          "template": "A bus route uses fraction-kit cards showing one {b}-th of a route and one {d}-th of a route. How many {d}-th cards cover the same distance as one {b}-th card?",
+          "template": "A bus route is marked with fraction-kit cards: some show 1/{b} of the route, others show 1/{d} of the route. How many 1/{d} cards cover the same distance as one 1/{b} card?",
           "params": {
            "b": [
             2,
@@ -6302,9 +6302,9 @@
            "scale": "d/b"
           },
           "steps": [
-           "A one {d}-th card covers less of the route than a one {b}-th card.",
-           "Because {d} is a multiple of {b}, one {b}-th card covers as much as {scale} {d}-th cards.",
-           "The answer is {answer} {d}-th cards."
+           "A 1/{d} card covers less of the route than a 1/{b} card.",
+           "Because {d} is a multiple of {b}, one 1/{b} card covers as much as {scale} cards of size 1/{d}.",
+           "The answer is {answer} cards of size 1/{d}."
           ],
           "model": {
            "type": "fraction",
@@ -6361,7 +6361,7 @@
          },
          "result": "8",
          "gen": {
-          "template": "A fraction kit has one {b}-th pieces and one {d}-th pieces. A tray uses {a} equal {b}-th pieces. How many {d}-th pieces cover the same total size as the tray?",
+          "template": "A fraction kit has pieces of size 1/{b} and pieces of size 1/{d}. A tray holds {a} pieces of size 1/{b}. How many pieces of size 1/{d} cover the same total area as the tray?",
           "params": {
            "a": [
             2,
@@ -6389,16 +6389,16 @@
            "total_small_pieces": "a*d/b"
           },
           "steps": [
-           "The tray uses {a} equal {b}-th pieces.",
-           "One {b}-th piece has the same size as {scale} {d}-th pieces, where {scale} is {d} divided by {b}.",
-           "For all {a} pieces, multiply: {a} x {scale} = {answer} {d}-th pieces."
+           "The tray holds {a} pieces of size 1/{b}.",
+           "One 1/{b} piece has the same area as {scale} pieces of size 1/{d}, where {scale} is {d} divided by {b}.",
+           "For all {a} pieces, multiply: {a} x {scale} = {answer} pieces of size 1/{d}."
           ],
           "model": {
            "type": "groups",
            "groups": "a",
            "size": "d/b"
           },
-          "hint": "First find how many {d}-th pieces match one {b}-th piece.",
+          "hint": "First find how many pieces of size 1/{d} match one 1/{b} piece.",
           "wrong": [],
           "wrongWhy": []
          },
