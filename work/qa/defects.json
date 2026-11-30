@@ -1,5 +1,5 @@
 {
- "next": 123,
+ "next": 125,
  "items": [
   {
    "id": 1,
@@ -2448,9 +2448,18 @@
    "kind": "data",
    "found_by": "question-critic",
    "found_at": "2026-11-30 10:30",
-   "status": "open",
+   "status": "verified",
    "evidence": "Written and applied 06:20 IST on 30 Nov. At 10:30 IST the live pack still carries 'Which game do Bela and her brothers enjoy playing outside?' while work/the-world-around-us-g3/ch01/ship/1.json holds the rewrite, and a fresh local rebuild (SPARKLE_SUBJECT=the-world-around-us-g3 assemble-pack.py) does carry it, so the fix is sound and the gap is publishing: nothing has run tools/publish.py since. The deployed copy in ~/agent-workspace/learning-game is dated 23:35 UTC, before the fixes existed.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 14:41",
+     "to": "verified",
+     "why": "",
+     "evidence": "29 of 29 read back from https://hooty.org/content/packs/the-world-around-us-g3/pack.json at 14:40 IST on 30 Nov: every fix file's prompt and the text of its correct option match the live pack, checked by script. The 10:30 note that none had arrived was right at the time; the integrator's publish carried them."
+    }
+   ],
+   "verified_at": "2026-11-30 14:41",
+   "verify_evidence": "29 of 29 read back from https://hooty.org/content/packs/the-world-around-us-g3/pack.json at 14:40 IST on 30 Nov: every fix file's prompt and the text of its correct option match the live pack, checked by script. The 10:30 note that none had arrived was right at the time; the integrator's publish carried them."
   },
   {
    "id": 120,
@@ -2472,6 +2481,28 @@
    "found_at": "2026-11-30 14:07",
    "status": "open",
    "evidence": "After the 30 Nov repair pass, 124 damaged lines wait (was 129). 56 of them open on a vowel sign or the head stroke because the head of the word sits on the previous page column and never reached this page's text; no mapping can rebuild it. The rest are words whose glyph runs pdftotext split into two to four fragments across a line break, so the head is on one line and the tail on the next and a token-level rule cannot join them. Example, kannada-g1 ch08: '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ' (the line above it ends mid-word); kannada-g3 ch05: 'À ುÀ ್ನ ಬಿಟ್ಟು ಬರೆಯಬೇಕು.'; kannada-sl-g3 ch01: 'À ುÀ ್ನ ಟೆಂಪೋದಲ್ಲಿ ತುಂಬಿಕೊಂಡು'. tools/kannada-repair.py --join finds 0 because joining the two lines still leaves a third fragment torn, so the vocabulary gate refuses the merge. The fix is a page-level reassembly pass that concatenates every fragment of one printed line (head strokes, signs and split keys included) before repairing, then re-cuts the lesson. Same lines as #14 and #36; this entry records the diagnosis and the approach.",
+   "history": []
+  },
+  {
+   "id": 123,
+   "title": "A lesson's in-lesson card repeats the deep card that follows it, so the same fact is asked twice and the card asks the weaker version",
+   "where": "science-g7 ch8-l1-a9 vs ch8 deep l1 ('a tool that measures two seconds'); ch3-l5-x2 vs deep l5 ('an LED triangle points backwards'); ch8-l3-a9 vs deep l3 ('two pendulums, equal length, different bob mass')",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 14:41",
+   "status": "open",
+   "evidence": "3 exact repeats in the 30 science-g7 questions read on 30 Nov: in each pair the deep card already asks the same thing with a per-option why, and the ship card asks it flat. Rewritten where the ship card also carried another fault (ch8-l1-a9, ch3-l5-x2); ch8-l3-a9 kept as a pass because its feedback does give the reason, and the repeat is registered here for the integrator to drop one of the pair.",
+   "history": []
+  },
+  {
+   "id": 124,
+   "title": "Feedback names an option by its position ('Only the second pair matches') but the build reshuffles options per question id, so the sentence points at an option the child did not see",
+   "where": "18 questions in 14 books; science-g7-ch8-l2-a9 is the clearest: the correct option was first while the feedback said 'the second pair'; same root as defect 74 but the prose form, which stripping an 'Option N:' prefix does not fix",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 14:41",
+   "status": "open",
+   "evidence": "scanned every pack on 30 Nov for first/second/third/fourth + pair/option/statement, excluding assertion-reason templates and -r ids: 18 hits, including english-g3-ch2-l5-a9, english-g5-ch5-l3-x2, mathematics-g9-ch8-l3-d3, class6-sst-ch6-l3-a2. assemble-pack.py shuffles options with a seed per question id, so no positional sentence can be right for every child. Fixed in science-g7-ch8-l2-a9 by naming the content instead of the position.",
    "history": []
   }
  ]

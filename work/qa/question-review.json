@@ -101,6 +101,16 @@
    "note": "26 of the 30 rewritten; 4 passed (ch1-l7-a10, the noon-in-London time sum; ch1-l8-a2, why time-zone lines follow borders; ch2-l5-x1, Antarctica against Greenland; ch2-l5-x2, the swapped sea labels). The book's fault is the in-lesson -a card: it asks a name, a place or a list, three of four options are phrases no child would weigh ('Caves', 'Grasslands', 'Tributaries'; 'Tokyo', 'New York'; 'The scale', 'A symbol'), and the feedback hands the fact back after the fact — 20 of the 30 read that way. Second shape: cards whose correct option is the only long one (69 across the book). Third: case cards whose per-option lines sit on the right option but argue for the correct half ('Lakshadweep is in the Arabian Sea' told to a child who put BOTH groups there), ch2-l2-x2, defect 120. 67.0 -> 61.0 on the rebuilt pack (627 -> 571 faults), all 26 scoring clean under tools/question-audit.py. Two build traps cost the pass time and are registered: class6-sst chapter 1 is never rebuilt from source, so its 12 fixes had to be written into the pack (defect 116), and the applier refused every fix because the pack carries the plain-English wording while ship carries the original, so the sampler's text exist in no source file (defect 117, fixed in the applier the same day).",
    "published": null,
    "live_verified": "Not on hooty.org yet at 10:45 IST. All 26 are in the locally rebuilt pack (public/content/packs/class6-sst/pack.json, 936 questions): prompt, correct-option text and explanation match every fix file, and each scores clean under tools/question-audit.py. The integrator's publish is what reaches a child."
+  },
+  "science-g7": {
+   "last_reviewed": "2026-11-30",
+   "questions_read": 30,
+   "fixes_written": 29,
+   "faults_per_100_before": 67.0,
+   "faults_per_100_after": 60.4,
+   "note": "29 of the 30 rewritten; 1 passed (ch8-l3-a9, the heavier bob with an unchanged length: the feedback gives the reason, that the period depends on length and not on mass, so it does the teaching the bar asks for). The book's fault is the in-lesson -a card: 20 of the 30 asked for a name, a term or a step, three of four options were phrases no child would weigh ('Closed containers', 'Recipe', 'Sign', 'Insulator' beside a question about current from a power plant), and the feedback handed the fact back. Second shape: cards whose correct option was the only long one (19 audit hits, and 12 mcq cards carrying only three options at all). Third, and new: the ship card repeats the deep card in the same lesson - ch8-l1-a9 asked the two-second tool the deep card already asks, ch3-l5-x2 the backwards LED triangle, ch8-l3-a9 the two pendulums (defect 123). One card tested a fact the lesson body never states (the Samrat Yantra, its two-second interval and its 27 metres exist only in the question, so it was unanswerable from the lesson, another instance of defect 106), and one feedback named an option by position ('Only the second pair matches') while the correct option was first and the build reshuffles options per id (defect 124, 18 such questions in 14 books). 574 -> 514 faults on the rebuilt pack (67.0 -> 60.4), all 29 score clean under tools/question-audit.py, and every fix file's prompt and correct option read back from public/content/packs/science-g7/pack.json. Not on hooty.org yet: the integrator's publish is what reaches a child.",
+   "published": null,
+   "live_verified": "Not live at 14:50 IST on 30 Nov, and no claim is made that it is. All 29 are in the locally rebuilt pack (public/content/packs/science-g7/pack.json) with the new prompt, the right option and the new explanation, each clean under tools/question-audit.py."
   }
  },
  "overrides": [
@@ -181,12 +191,24 @@
    "was": "30 sampled questions",
    "is": "26 rewritten, 4 passed",
    "why": "The four that passed are the ones the bar protects: a time-zone sum whose distractors encode the sign error a child actually makes, a why-do-lines-bend question with a real answer, and two case cards whose per-option lines name the confusion behind each wrong option."
+  },
+  {
+   "book": "science-g7",
+   "was": "the plan's next slot, and the audit's 67 tier (851 questions, 574 faults, zero fixes)",
+   "is": "taken at 67 faults per 100",
+   "why": "The recorded next, and still the highest-rate zero-fix book of real size after english-g6 (70, but 357 questions and English has had five passes). Science had only been read at g10 and Class 6, so this is a band the passes had not covered."
+  },
+  {
+   "book": "science-g7",
+   "was": "the 30 sampled questions, taken as the audit ranked them",
+   "is": "29 rewritten, 1 passed",
+   "why": "ch8-l3-a9 is the kind the bar protects: a misconception card (a heavier bob) whose feedback says why mass does not matter. The other 29 all failed on more than a fault count - they asked for a name and gave the fact back."
   }
  ],
  "next": {
-  "book": "science-g7",
-  "faults_per_100": 67,
-  "why": "Highest-rate book with no fixes written (67, 851 questions, 574 faults). English has had five passes and social science now has g7 and class6-sst, so science-g7 keeps the spread; social-science-g10 (1,652 questions at 65) is the biggest unread book and follows."
+  "book": "social-science-g10",
+  "faults_per_100": 65,
+  "why": "1,071 faults, the largest single block of bad questions on the site, and no pass has read it (1,652 questions at 65 per 100, zero fixes). English has had five passes and social science two, so this keeps the spread; english-g6 (70, 357 questions) is the highest rate but is a sixth English pass and a fifth of the size."
  },
  "trail": [
   "work/qa/question-fixes/english-g10/*.json — one file per rewritten question, with the exact text that was there before",
@@ -201,6 +223,7 @@
   "29 Nov 22:20: 28 class6-science rewrites written and applied to work/science (28 applied, 0 refused) (science-ch4-l6-a7..science-ch8-l5-a2); rebuilt locally and all 28 read back from the rebuilt pack with the new prompt, the right option and a clean audit score. Defects 87 (feedback restates the fact, 13 praise-prefixed), 88 (two options both true in one question), 89 (work/plain re-applies stored options over a fix) opened; 90 (apply-question-fixes could not find the Class 6 sources: pack class6-science, sources work/science) and 91 (exam ids like ch2-exam-x1 map to no record) fixed in tools/apply-question-fixes.py. Previous pass verified live first: social-science-g7 29 of 29 now live.",
   "30 Nov 02:20: 26 english-g5 rewrites written and applied to work/english-g5 (apply-question-fixes.py, 26 applied, 0 refused); the pack was rebuilt locally and all 26 read back with the new prompt, the right option and the new explanation, each scoring clean under tools/question-audit.py. Defects 97 (a card marked a false answer correct), 98 (a card counting things in a picture the pack never draws), 99 (the meta-question filter silently drops ch1-l6-a8, so a rebuild holds one question fewer than the published pack) and 100 (two defensible right answers on one water card) opened. 97 and 100 fixed by this pass. Previous pass verified live first: class6-science 28 of 28 now on hooty.org.",
   "30 Nov 06:20: 29 the-world-around-us-g3 rewrites written and applied to work/the-world-around-us-g3 (23 ship cards, 6 deep/case records); the pack was rebuilt locally (SPARKLE_SUBJECT=the-world-around-us-g3 assemble-pack.py) and all 29 read back with the new prompt, correct option and explanation, each scoring clean. Defects 105 (cards ask what the text asks you to do: 21 site-wide), 106 (concept body omits facts its cards test) and 107 (548 of 668 too-long prompts in Classes 1-3 sit in the three maths books) opened. Previous pass verified live first: english-g5 26 of 26 now on hooty.org.",
-  "30 Nov 10:45: 26 class6-sst rewrites written, applied to work/sst6 (apply-question-fixes.py, 26 applied, 0 refused after the applier was taught about the plain store) and to the pack for the 12 chapter-1 cards; rebuilt locally and all 26 read back with the new prompt, the right option and the new explanation, each scoring clean. Defects 116 (class6-sst chapter 1 is never rebuilt from source), 117 (the applier refused every PLAIN-book fix because the pack text is the plain-English copy), 118 (a dict after.why crashes the writer) and 120 (per-option lines that argue for the correct half) opened; 117 and 118 fixed the same day. Defect 119: last pass's 29 the-world-around-us-g3 fixes are still not live after four hours."
+  "30 Nov 10:45: 26 class6-sst rewrites written, applied to work/sst6 (apply-question-fixes.py, 26 applied, 0 refused after the applier was taught about the plain store) and to the pack for the 12 chapter-1 cards; rebuilt locally and all 26 read back with the new prompt, the right option and the new explanation, each scoring clean. Defects 116 (class6-sst chapter 1 is never rebuilt from source), 117 (the applier refused every PLAIN-book fix because the pack text is the plain-English copy), 118 (a dict after.why crashes the writer) and 120 (per-option lines that argue for the correct half) opened; 117 and 118 fixed the same day. Defect 119: last pass's 29 the-world-around-us-g3 fixes are still not live after four hours.",
+  "30 Nov 14:50: 29 science-g7 rewrites written and applied to work/science-g7 (apply-question-fixes.py, 29 applied, 0 refused); the pack was rebuilt locally (SPARKLE_SUBJECT=science-g7 assemble-pack.py) and all 29 read back from it with the new prompt, the correct option and the new explanation, each scoring clean under tools/question-audit.py. Defects 123 (a ship card repeating the deep card in the same lesson) and 124 (feedback naming an option by position, 18 questions in 14 books) opened. Previous pass verified live first: class6-sst 26 of 26 on hooty.org, and the-world-around-us-g3 29 of 29, which closes defect 119. Two rounds were needed: the first draft of the 29 still tripped the audit's own no-reason and longest-option checks (the feedback had causes without a reason word, and four correct options were the long one), so the sources were put back to their original text and the fixes re-written and re-applied, leaving each fix file recording the text a child actually saw."
  ]
 }
