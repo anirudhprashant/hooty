@@ -25,9 +25,13 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# An imperative pointing at a drawing. "in the picture" alone is not enough: a card may teach what a
+# picture sentence *is* ("names who is in the picture") without promising a drawing, so the instruction
+# verb has to sit in the same sentence as the phrase.
 STRICT = re.compile(
     r'(look at (the|each|these|those)? ?(picture|pictures|image|images|photo|photographs?|diagram|chart|table|column)'
-    r'|read the words below|in the picture,|see in the picture|complete the table and blanks|fill in the table with)',
+    r'|read the words below|see in the picture|complete the table and blanks|fill in the table with'
+    r'|\b(?:look at|observe|study|see|count|read|complete|fill in|find)\b[^.]*\bin the picture\b)',
     re.I)
 LOOSE = re.compile(
     r'\b(look at|look closely|see|observe|study|complete|count|read|find|fill in)\b[^.]*'
@@ -48,16 +52,27 @@ def walk(node, book, out):
             for a in node['activities']:
                 if a.get('type') != 'concept':
                     continue
-                body = a.get('body') or ''
                 if media:
                     continue
-                m = STRICT.search(body)
-                if m:
-                    out.append(('strict', book, node['id'], a['id'], m.group(0), body))
+                # #102 survived the body rewrite because the instruction had moved into the key
+                # points, which this gate did not read. A key point is on the same Remember page
+                # as the body, so it promises a drawing the same way.
+                pieces = [('body', a.get('body') or '')]
+                pieces += [('keyPoints', kp) for kp in (a.get('keyPoints') or [])]
+                hit = None
+                for where, text in pieces:
+                    m = STRICT.search(text)
+                    if m:
+                        hit = ('strict', book, node['id'], a['id'] + '/' + where, m.group(0), text)
+                        break
+                if hit:
+                    out.append(hit)
                     continue
-                m = LOOSE.search(body)
-                if m:
-                    out.append(('loose', book, node['id'], a['id'], m.group(0), body))
+                for where, text in pieces:
+                    m = LOOSE.search(text)
+                    if m:
+                        out.append(('loose', book, node['id'], a['id'] + '/' + where, m.group(0), text))
+                        break
         for v in node.values():
             walk(v, book, out)
     elif isinstance(node, list):

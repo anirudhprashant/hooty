@@ -107,7 +107,7 @@
   },
   {
    "id": 7,
-   "title": "Ujjayinī checkpoint never resolves its own question",
+   "title": "Ujjayin\u012b checkpoint never resolves its own question",
    "where": "verifier 09:00 report",
    "kind": "teaching",
    "found_by": "verify",
@@ -119,20 +119,20 @@
      "at": "2026-11-28 22:25",
      "to": "fixed",
      "why": "",
-     "evidence": "mathematics-g9-ch1-l1: concept body now ends 'On old Indian maps, Ujjayinī was the meridian other places were measured from.' and the tick point reads 'Ujjayinī was the central meridian other places were measured from.' Screenshot at 390, card 6/26 after typing: reveal shows that sentence in the model answer and the third tick point."
+     "evidence": "mathematics-g9-ch1-l1: concept body now ends 'On old Indian maps, Ujjayin\u012b was the meridian other places were measured from.' and the tick point reads 'Ujjayin\u012b was the central meridian other places were measured from.' Screenshot at 390, card 6/26 after typing: reveal shows that sentence in the model answer and the third tick point."
     },
     {
      "at": "2026-11-28 23:06",
      "to": "verified",
      "why": "",
-     "evidence": "live build b8484153: mathematics-g9-ch1-l1 card 6/25 prompt 'How did ancient people give exact places a number?', reveal disabled until typed; live pack body now ends '...Ujjayinī was the meridian other places were measured from' and tick point 3 matches it"
+     "evidence": "live build b8484153: mathematics-g9-ch1-l1 card 6/25 prompt 'How did ancient people give exact places a number?', reveal disabled until typed; live pack body now ends '...Ujjayin\u012b was the meridian other places were measured from' and tick point 3 matches it"
     }
    ],
    "fixed_at": "2026-11-28 22:25",
    "fix_commit": "573543fd",
-   "fix_evidence": "mathematics-g9-ch1-l1: concept body now ends 'On old Indian maps, Ujjayinī was the meridian other places were measured from.' and the tick point reads 'Ujjayinī was the central meridian other places were measured from.' Screenshot at 390, card 6/26 after typing: reveal shows that sentence in the model answer and the third tick point.",
+   "fix_evidence": "mathematics-g9-ch1-l1: concept body now ends 'On old Indian maps, Ujjayin\u012b was the meridian other places were measured from.' and the tick point reads 'Ujjayin\u012b was the central meridian other places were measured from.' Screenshot at 390, card 6/26 after typing: reveal shows that sentence in the model answer and the third tick point.",
    "verified_at": "2026-11-28 23:06",
-   "verify_evidence": "live build b8484153: mathematics-g9-ch1-l1 card 6/25 prompt 'How did ancient people give exact places a number?', reveal disabled until typed; live pack body now ends '...Ujjayinī was the meridian other places were measured from' and tick point 3 matches it"
+   "verify_evidence": "live build b8484153: mathematics-g9-ch1-l1 card 6/25 prompt 'How did ancient people give exact places a number?', reveal disabled until typed; live pack body now ends '...Ujjayin\u012b was the meridian other places were measured from' and tick point 3 matches it"
   },
   {
    "id": 8,
@@ -198,24 +198,24 @@
   },
   {
    "id": 12,
-   "title": "Kannada lesson headers hold a dash or soft hyphen between ಪಾಠ and the number, so 15 books cut to 0 lessons",
+   "title": "Kannada lesson headers hold a dash or soft hyphen between \u0caa\u0cbe\u0ca0 and the number, so 15 books cut to 0 lessons",
    "where": "tools/ktbs-book.py lesson-start regex; kannada-g2, g4, g6-g10 and kannada-sl-g1..g10 (sl-g3 is the only survivor)",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
    "status": "open",
-   "evidence": "work/kn/kannada-g2/p1-01-p020.txt opens 'ಪಾಠ - 1 ಬಣ್ಣದ ಹಕ್ಕಿ (ಪದ್ಯ)'; work/kn/kannada-g2/p2-01-p015.txt opens 'ಪಾಠ \\xad 11 ಮಂಗಗಳ ಉಪವಾಸ'. The start test is r'ಪಾಠ[ ]*([0-9೦-೯]+)', so a '- ' or a soft hyphen between the word and the number never matches and no lesson starts. 'python3 tools/ktbs-book.py --all' reports 24 lessons across 20 books: g1 17, g3 5, g5 1, sl-g3 1, everything else 0.",
+   "evidence": "work/kn/kannada-g2/p1-01-p020.txt opens '\u0caa\u0cbe\u0ca0 - 1 \u0cac\u0ca3\u0ccd\u0ca3\u0ca6 \u0cb9\u0c95\u0ccd\u0c95\u0cbf (\u0caa\u0ca6\u0ccd\u0caf)'; work/kn/kannada-g2/p2-01-p015.txt opens '\u0caa\u0cbe\u0ca0 \\xad 11 \u0cae\u0c82\u0c97\u0c97\u0cb3 \u0c89\u0caa\u0cb5\u0cbe\u0cb8'. The start test is r'\u0caa\u0cbe\u0ca0[ ]*([0-9\u0ce6-\u0cef]+)', so a '- ' or a soft hyphen between the word and the number never matches and no lesson starts. 'python3 tools/ktbs-book.py --all' reports 24 lessons across 20 books: g1 17, g3 5, g5 1, sl-g3 1, everything else 0.",
    "history": []
   },
   {
    "id": 13,
-   "title": "Kannada reph is written after its cluster, so ಸಾಮರ್ಥ್ಯ prints as ಸಾಮಥ್ಯ್ರ and ಕರ್ನಾಟಕ as ಕನ್ರಾಟಕ",
+   "title": "Kannada reph is written after its cluster, so \u0cb8\u0cbe\u0cae\u0cb0\u0ccd\u0ca5\u0ccd\u0caf prints as \u0cb8\u0cbe\u0cae\u0ca5\u0ccd\u0caf\u0ccd\u0cb0 and \u0c95\u0cb0\u0ccd\u0ca8\u0cbe\u0c9f\u0c95 as \u0c95\u0ca8\u0ccd\u0cb0\u0cbe\u0c9f\u0c95",
    "where": "every Kannada lesson cut from the KTBS PDFs; e.g. work/kannada-g3/kn/ch02.json paragraph 0, work/kannada-g1/kn/ch03.json",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
    "status": "open",
-   "evidence": "paragraph reads 'ಸಾಮಥ್ಯ್ರ: ಸರಿಯಾದ ಉಚ್ಚಾರದೊಂದಿಗೆ ಮಾತನಾಡುವುದು' where the book prints ಸಾಮರ್ಥ್ಯ; also 'ಕನ್ರಾಟಕ' (ಕರ್ನಾಟಕ), 'ಪದಾಥ್ರ' (ಪದಾರ್ಥ), 'ಅಥ್ರ' (ಅರ್ಥ). The Nudi reph key maps to virama+ರ in visual order; Unicode Kannada wants ರ+virama BEFORE the cluster it sits on. The converter in tools/vendor/ascii2unicode has no reph swap at all, so this is in the clean text, not only the damaged list.",
+   "evidence": "paragraph reads '\u0cb8\u0cbe\u0cae\u0ca5\u0ccd\u0caf\u0ccd\u0cb0: \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0ca6 \u0c89\u0c9a\u0ccd\u0c9a\u0cbe\u0cb0\u0ca6\u0cca\u0c82\u0ca6\u0cbf\u0c97\u0cc6 \u0cae\u0cbe\u0ca4\u0ca8\u0cbe\u0ca1\u0cc1\u0cb5\u0cc1\u0ca6\u0cc1' where the book prints \u0cb8\u0cbe\u0cae\u0cb0\u0ccd\u0ca5\u0ccd\u0caf; also '\u0c95\u0ca8\u0ccd\u0cb0\u0cbe\u0c9f\u0c95' (\u0c95\u0cb0\u0ccd\u0ca8\u0cbe\u0c9f\u0c95), '\u0caa\u0ca6\u0cbe\u0ca5\u0ccd\u0cb0' (\u0caa\u0ca6\u0cbe\u0cb0\u0ccd\u0ca5), '\u0c85\u0ca5\u0ccd\u0cb0' (\u0c85\u0cb0\u0ccd\u0ca5). The Nudi reph key maps to virama+\u0cb0 in visual order; Unicode Kannada wants \u0cb0+virama BEFORE the cluster it sits on. The converter in tools/vendor/ascii2unicode has no reph swap at all, so this is in the clean text, not only the damaged list.",
    "history": []
   },
   {
@@ -226,7 +226,7 @@
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
    "status": "open",
-   "evidence": "example, kannada-g3 ch01: '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' and ch05: 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ'. The glyphs are a visual-order stream that the PDF split into blocks, so each block converts on its own and the pieces no longer join; 80 lines in the same books were put back this pass by the reorder rule and the torn-key map, and the rest are refused rather than guessed because the result would not be a word the books use.",
+   "evidence": "example, kannada-g3 ch01: '\u0ccd\u0cb0 \u0cc0\u00c9 \u0cb6 : \u0cb8\u0c82\u0ca4\u0ccb\u0cb7, \u0ca6\u0cc1\u0c83\u0c96, \u0ca8\u0ccb\u0cb5\u0cc1 \u0c88 \u0c85\u0ca8\u0cc1\u00a8s\u00aa' and ch05: '\u0cb5\u0cbf\u0cb7 \u0c82 i\u00c0 \u0cc1 \u0c97 \u00bc \u00c0 \u00a3 \u00c0 \u0cc1 \u0ccd\u0ca8 \u0c93\u0ca6\u0cbf \u0ca4\u0cbf\u0cb3\u0cbf\u0c82i\u00c0 \u0cc1 \u0cc1\u0ca4\u0cc6 \u0ccd\u0ca4 \u0cc0 \u0cb5\u0cc6'. The glyphs are a visual-order stream that the PDF split into blocks, so each block converts on its own and the pieces no longer join; 80 lines in the same books were put back this pass by the reorder rule and the torn-key map, and the rest are refused rather than guessed because the result would not be a word the books use.",
    "history": []
   },
   {
@@ -249,14 +249,14 @@
      "at": "2026-11-28 23:06",
      "to": "verified",
      "why": "",
-     "evidence": "live build b8484153: english-g3-ch12-l5 header at 390 shows the whole 1100x55 strip in an 84px band (Earth dot at far left, no crop to the middle); the band is still visually faint because the asset itself is 55px tall — that residue is tracked as #17"
+     "evidence": "live build b8484153: english-g3-ch12-l5 header at 390 shows the whole 1100x55 strip in an 84px band (Earth dot at far left, no crop to the middle); the band is still visually faint because the asset itself is 55px tall \u2014 that residue is tracked as #17"
     }
    ],
    "fixed_at": "2026-11-28 22:26",
    "fix_commit": "573543fd",
    "fix_evidence": "public/engine/app.js marks any scene with natural ratio >=2.2:1 and public/css/ui.css shows it whole in an 84px band (object-fit contain) instead of cropping to the middle 31%. Measured at 390 and 1280 on english-g3-ch12-l5: natural 1100x55, box 344x84 / 378x84, class lesson__scene-img--wide, Earth at the left edge and the Moon at the right edge now both visible. Normal 1100x825 scenes unchanged (344x210 cover, no class).",
    "verified_at": "2026-11-28 23:06",
-   "verify_evidence": "live build b8484153: english-g3-ch12-l5 header at 390 shows the whole 1100x55 strip in an 84px band (Earth dot at far left, no crop to the middle); the band is still visually faint because the asset itself is 55px tall — that residue is tracked as #17"
+   "verify_evidence": "live build b8484153: english-g3-ch12-l5 header at 390 shows the whole 1100x55 strip in an 84px band (Earth dot at far left, no crop to the middle); the band is still visually faint because the asset itself is 55px tall \u2014 that residue is tracked as #17"
   },
   {
    "id": 16,
@@ -356,18 +356,18 @@
    "found_by": "question-critic",
    "found_at": "2026-11-28 22:26",
    "status": "fixed",
-   "evidence": "hindi-g9 scores 100.5 faults per 100 questions (841 of 837) against 95.5 for the worst English book; REASON matches only because/since/this means/therefore, so a Hindi explanation saying क्योंकि can never pass; 21,721 no-reason-given site-wide",
+   "evidence": "hindi-g9 scores 100.5 faults per 100 questions (841 of 837) against 95.5 for the worst English book; REASON matches only because/since/this means/therefore, so a Hindi explanation saying \u0915\u094d\u092f\u094b\u0902\u0915\u093f can never pass; 21,721 no-reason-given site-wide",
    "history": [
     {
      "at": "2026-11-28 22:27",
      "to": "fixed",
      "why": "",
-     "evidence": "REASON now matches क्योंकि, इसलिए, इस कारण, कारण, अतः, जिससे, ताकि and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605"
+     "evidence": "REASON now matches \u0915\u094d\u092f\u094b\u0902\u0915\u093f, \u0907\u0938\u0932\u093f\u090f, \u0907\u0938 \u0915\u093e\u0930\u0923, \u0915\u093e\u0930\u0923, \u0905\u0924\u0903, \u091c\u093f\u0938\u0938\u0947, \u0924\u093e\u0915\u093f and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605"
     }
    ],
    "fixed_at": "2026-11-28 22:27",
    "fix_commit": "9edd7395",
-   "fix_evidence": "REASON now matches क्योंकि, इसलिए, इस कारण, कारण, अतः, जिससे, ताकि and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605"
+   "fix_evidence": "REASON now matches \u0915\u094d\u092f\u094b\u0902\u0915\u093f, \u0907\u0938\u0932\u093f\u090f, \u0907\u0938 \u0915\u093e\u0930\u0923, \u0915\u093e\u0930\u0923, \u0905\u0924\u0903, \u091c\u093f\u0938\u0938\u0947, \u0924\u093e\u0915\u093f and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605"
   },
   {
    "id": 20,
@@ -528,35 +528,35 @@
    "found_by": "text-repair",
    "found_at": "2026-11-29 01:48",
    "status": "open",
-   "evidence": "python3 tools/kannada-repair.py --polish found 151 paragraphs carrying band letters inside prose, e.g. work/kannada-g1/kn/ch09.json: 'ನಿತ್ಯದಿ ದುಡಿದು ... ಮಾಡುವೆ ವಂದನೆ ಖಿಃ ಕೇಳಿದ ಪದಗಳು : ಔ ಖಿ ಖಿಔ ಮಾಸ, ಹೊತ್ತು'. ktbs clean_line drops a band run only when it holds an ascii/@ token or the whole line is band, so a Kannada-only slice of the band (ಖಿಔ ಖಿಃ ಓ ಔ ಖಿ) survives. The repair tool now clears it, but a re-cut from work/kn brings it straight back, so the band test belongs in ktbs too.",
+   "evidence": "python3 tools/kannada-repair.py --polish found 151 paragraphs carrying band letters inside prose, e.g. work/kannada-g1/kn/ch09.json: '\u0ca8\u0cbf\u0ca4\u0ccd\u0caf\u0ca6\u0cbf \u0ca6\u0cc1\u0ca1\u0cbf\u0ca6\u0cc1 ... \u0cae\u0cbe\u0ca1\u0cc1\u0cb5\u0cc6 \u0cb5\u0c82\u0ca6\u0ca8\u0cc6 \u0c96\u0cbf\u0c83 \u0c95\u0cc7\u0cb3\u0cbf\u0ca6 \u0caa\u0ca6\u0c97\u0cb3\u0cc1 : \u0c94 \u0c96\u0cbf \u0c96\u0cbf\u0c94 \u0cae\u0cbe\u0cb8, \u0cb9\u0cca\u0ca4\u0ccd\u0ca4\u0cc1'. ktbs clean_line drops a band run only when it holds an ascii/@ token or the whole line is band, so a Kannada-only slice of the band (\u0c96\u0cbf\u0c94 \u0c96\u0cbf\u0c83 \u0c93 \u0c94 \u0c96\u0cbf) survives. The repair tool now clears it, but a re-cut from work/kn brings it straight back, so the band test belongs in ktbs too.",
    "history": []
   },
   {
    "id": 27,
    "title": "Five Hindi glossary provenance quotes are still broken Devanagari (U+FFFD and reordered matras) on the live site",
-   "where": "hooty.org word bank: hindi-g3 'राष्ट्रीय' and 'पितृ', hindi-g4 'निबौरियों', hindi-g7 'भंडारण' and 'लोक व्यवहार'",
+   "where": "hooty.org word bank: hindi-g3 '\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f' and '\u092a\u093f\u0924\u0943', hindi-g4 '\u0928\u093f\u092c\u094c\u0930\u093f\u092f\u094b\u0902', hindi-g7 '\u092d\u0902\u0921\u093e\u0930\u0923' and '\u0932\u094b\u0915 \u0935\u094d\u092f\u0935\u0939\u093e\u0930'",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 01:48",
    "status": "open",
-   "evidence": "python3 tools/hindi-scan.py --live: 0 lessons to fix, but 5 provenance quotes: hindi-g3 'राष्ट्रीय' -> 'भारत का राष्ट\\ufffdीय ध्वज (तिरंगा) बनाकर उसमें रंग भरिए', hindi-g3 'पितृ' -> 'एक पितभृ मिू है,', hindi-g4 'निबौरियों' -> 'इसकी टहनयों, प \\ufffdयों, निबौरियों', hindi-g7 'भंडारण' -> 'उसका भंडारण करके बाद में प्रयोग करना जल क\\ufffd', hindi-g7 'लोक व्यवहार' -> 'साधारण लोक व्यवहार क\\ufffd बातें सीधे और सरल'. These are page references in the glossary, not lesson text, so the lesson scan counts zero; they still need the Hindi lane's word matcher.",
+   "evidence": "python3 tools/hindi-scan.py --live: 0 lessons to fix, but 5 provenance quotes: hindi-g3 '\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f' -> '\u092d\u093e\u0930\u0924 \u0915\u093e \u0930\u093e\u0937\u094d\u091f\\ufffd\u0940\u092f \u0927\u094d\u0935\u091c (\u0924\u093f\u0930\u0902\u0917\u093e) \u092c\u0928\u093e\u0915\u0930 \u0909\u0938\u092e\u0947\u0902 \u0930\u0902\u0917 \u092d\u0930\u093f\u090f', hindi-g3 '\u092a\u093f\u0924\u0943' -> '\u090f\u0915 \u092a\u093f\u0924\u092d\u0943 \u092e\u093f\u0942 \u0939\u0948,', hindi-g4 '\u0928\u093f\u092c\u094c\u0930\u093f\u092f\u094b\u0902' -> '\u0907\u0938\u0915\u0940 \u091f\u0939\u0928\u092f\u094b\u0902, \u092a \\ufffd\u092f\u094b\u0902, \u0928\u093f\u092c\u094c\u0930\u093f\u092f\u094b\u0902', hindi-g7 '\u092d\u0902\u0921\u093e\u0930\u0923' -> '\u0909\u0938\u0915\u093e \u092d\u0902\u0921\u093e\u0930\u0923 \u0915\u0930\u0915\u0947 \u092c\u093e\u0926 \u092e\u0947\u0902 \u092a\u094d\u0930\u092f\u094b\u0917 \u0915\u0930\u0928\u093e \u091c\u0932 \u0915\\ufffd', hindi-g7 '\u0932\u094b\u0915 \u0935\u094d\u092f\u0935\u0939\u093e\u0930' -> '\u0938\u093e\u0927\u093e\u0930\u0923 \u0932\u094b\u0915 \u0935\u094d\u092f\u0935\u0939\u093e\u0930 \u0915\\ufffd \u092c\u093e\u0924\u0947\u0902 \u0938\u0940\u0927\u0947 \u0914\u0930 \u0938\u0930\u0932'. These are page references in the glossary, not lesson text, so the lesson scan counts zero; they still need the Hindi lane's word matcher.",
    "history": [
     {
      "at": "2026-11-29 03:13",
      "to": "open",
-     "why": "hindi-scan --live, build b8484153: same five garbled provenance quotes (राष्ट�ीय, पितभृ मिू)",
+     "why": "hindi-scan --live, build b8484153: same five garbled provenance quotes (\u0930\u093e\u0937\u094d\u091f\ufffd\u0940\u092f, \u092a\u093f\u0924\u092d\u0943 \u092e\u093f\u0942)",
      "evidence": ""
     },
     {
      "at": "2026-11-29 09:24",
      "to": "open",
-     "why": "re-tested 29 Nov 09:00 IST: python3 tools/hindi-scan.py --live still prints the same 5 broken provenance quotes (hindi-g3 राष्ट्रीय, पितृ; hindi-g4 निबौरियों; hindi-g7 भंडारण, लोक व्यवहार). Child-visible Devanagari: 0 lessons, so this stays a word-bank provenance fault only.",
+     "why": "re-tested 29 Nov 09:00 IST: python3 tools/hindi-scan.py --live still prints the same 5 broken provenance quotes (hindi-g3 \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f, \u092a\u093f\u0924\u0943; hindi-g4 \u0928\u093f\u092c\u094c\u0930\u093f\u092f\u094b\u0902; hindi-g7 \u092d\u0902\u0921\u093e\u0930\u0923, \u0932\u094b\u0915 \u0935\u094d\u092f\u0935\u0939\u093e\u0930). Child-visible Devanagari: 0 lessons, so this stays a word-bank provenance fault only.",
      "evidence": ""
     }
    ],
    "verified_at": "2026-11-29 09:24",
    "verify_evidence": "",
-   "reopened_why": "re-tested 29 Nov 09:00 IST: python3 tools/hindi-scan.py --live still prints the same 5 broken provenance quotes (hindi-g3 राष्ट्रीय, पितृ; hindi-g4 निबौरियों; hindi-g7 भंडारण, लोक व्यवहार). Child-visible Devanagari: 0 lessons, so this stays a word-bank provenance fault only."
+   "reopened_why": "re-tested 29 Nov 09:00 IST: python3 tools/hindi-scan.py --live still prints the same 5 broken provenance quotes (hindi-g3 \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f, \u092a\u093f\u0924\u0943; hindi-g4 \u0928\u093f\u092c\u094c\u0930\u093f\u092f\u094b\u0902; hindi-g7 \u092d\u0902\u0921\u093e\u0930\u0923, \u0932\u094b\u0915 \u0935\u094d\u092f\u0935\u0939\u093e\u0930). Child-visible Devanagari: 0 lessons, so this stays a word-bank provenance fault only."
   },
   {
    "id": 28,
@@ -696,7 +696,7 @@
   {
    "id": 33,
    "title": "Choice sliders with 6 or fewer positions still print nothing: no number and no word",
-   "where": "public/engine/core/explorables.js — 30-odd sliders, e.g. rhyme.family 'Choose a word family', lifecycle.creature/stage, sortlab.bin, clozeline.choice, solidvol.pick, reaction.pick, plantparts.part, eatenparts.item/part, twobins.item, foodchain.links, sectors.stage/advance, opposites.w, river.stage, reactivity.metal/liquid, prism.w, arcangle.mode, messages.how, airpath.step, watercycle.step, spinner.shape/colours, jumps.a/b, nagar.size, panchayat.level, levels.stage, organs.stage, reproduce.mode, solids.shape",
+   "where": "public/engine/core/explorables.js \u2014 30-odd sliders, e.g. rhyme.family 'Choose a word family', lifecycle.creature/stage, sortlab.bin, clozeline.choice, solidvol.pick, reaction.pick, plantparts.part, eatenparts.item/part, twobins.item, foodchain.links, sectors.stage/advance, opposites.w, river.stage, reactivity.metal/liquid, prism.w, arcangle.mode, messages.how, airpath.step, watercycle.step, spinner.shape/colours, jumps.a/b, nagar.size, panchayat.level, levels.stage, organs.stage, reproduce.mode, solids.shape",
    "kind": "design",
    "found_by": "fix",
    "found_at": "2026-11-29 03:57",
@@ -793,7 +793,7 @@
    "found_by": "text-repair",
    "found_at": "2026-11-29 05:47",
    "status": "open",
-   "evidence": "python3 tools/kannada-repair.py --report says 145 waiting after this pass (207 at the start, 48 read by the rules already in place, 14 more by the new torn-key rules). Breakdown: 51 start mid-word because the first letter sits on the previous page column (e.g. kannada-g1/kn/ch08 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ'), 21 have three or more torn keys in one line (e.g. kannada-g1/kn/ch04 '3) ಮಕ್ಕ¼ುÀ ... ಅಭ್ಯಾ¸U À ¼ À £ À ುÀ ್ನ'), 17 pass every structural check but hold a word the books never print (e.g. kannada-g1/kn/ch03 'ಪಲ್ಯ-ತgಕ Áರಿಯಿಂದ'), 16 still carry a font key as a letter (the danda-less 'i'/'k' glyphs, e.g. kannada-sl-g3/kn/ch01 'ಗ್ಗ YÐ ಚ್ಚ ಜ್ಜ kಜ್ಞ'), 17 have too few words to check, 7 have a mark with no letter to hang on, 6 carry a stray glyph, 4 a virama after a vowel sign, 2 end on a virama. Next pass: the 17 already passing every structural check need only a wider vocabulary, and the 51 need the page column joined in tools/kannada-text.py before cutting.",
+   "evidence": "python3 tools/kannada-repair.py --report says 145 waiting after this pass (207 at the start, 48 read by the rules already in place, 14 more by the new torn-key rules). Breakdown: 51 start mid-word because the first letter sits on the previous page column (e.g. kannada-g1/kn/ch08 '\u0ccd\u0ca4 \u00c1\u0ca6\u0cc1\u0ca6\u00a3\u0cc1\u00c0 \u0ccd\u0ca8 \u0c97\u0cc1\u0cb0\u0cc1\u0ca4\u0cbf\u0cb8\u0cbf'), 21 have three or more torn keys in one line (e.g. kannada-g1/kn/ch04 '3) \u0cae\u0c95\u0ccd\u0c95\u00bc\u0cc1\u00c0 ... \u0c85\u0cad\u0ccd\u0caf\u0cbe\u00b8U \u00c0 \u00bc \u00c0 \u00a3 \u00c0 \u0cc1\u00c0 \u0ccd\u0ca8'), 17 pass every structural check but hold a word the books never print (e.g. kannada-g1/kn/ch03 '\u0caa\u0cb2\u0ccd\u0caf-\u0ca4g\u0c95 \u00c1\u0cb0\u0cbf\u0caf\u0cbf\u0c82\u0ca6'), 16 still carry a font key as a letter (the danda-less 'i'/'k' glyphs, e.g. kannada-sl-g3/kn/ch01 '\u0c97\u0ccd\u0c97 Y\u00d0 \u0c9a\u0ccd\u0c9a \u0c9c\u0ccd\u0c9c k\u0c9c\u0ccd\u0c9e'), 17 have too few words to check, 7 have a mark with no letter to hang on, 6 carry a stray glyph, 4 a virama after a vowel sign, 2 end on a virama. Next pass: the 17 already passing every structural check need only a wider vocabulary, and the 51 need the page column joined in tools/kannada-text.py before cutting.",
    "history": []
   },
   {
@@ -1008,65 +1008,65 @@
    "found_by": "verify",
    "found_at": "2026-11-29 09:24",
    "status": "verified",
-   "evidence": "live shot /tmp/v0900-a2-10-explore.png at 390: readout '1894 ई. सबसे नई घटना: जन्म (1894 ई.)।' while the task on the same card says move forward to reach the death; 1894 is the earliest of the four events. English says 'Most recent event' which is also loose at the first stop, but 'सबसे नई' is plainly the opposite of what the child has reached.",
+   "evidence": "live shot /tmp/v0900-a2-10-explore.png at 390: readout '1894 \u0908. \u0938\u092c\u0938\u0947 \u0928\u0908 \u0918\u091f\u0928\u093e: \u091c\u0928\u094d\u092e (1894 \u0908.)\u0964' while the task on the same card says move forward to reach the death; 1894 is the earliest of the four events. English says 'Most recent event' which is also loose at the first stop, but '\u0938\u092c\u0938\u0947 \u0928\u0908' is plainly the opposite of what the child has reached.",
    "history": [
     {
      "at": "2026-11-29 15:28",
      "to": "open",
-     "why": "Still live at 15:00 IST: hindi-g9-ch2-l1 step 10 reads '1894 ई.: सबसे नई घटना: जन्म (1894 ई.)।' while the task directly below asks the child to move forward to निधन; hindi-g7-ch9-l3 step 6 repeats the wording at its 1911 birth stop. Readout says newest when the death is still ahead.",
+     "why": "Still live at 15:00 IST: hindi-g9-ch2-l1 step 10 reads '1894 \u0908.: \u0938\u092c\u0938\u0947 \u0928\u0908 \u0918\u091f\u0928\u093e: \u091c\u0928\u094d\u092e (1894 \u0908.)\u0964' while the task directly below asks the child to move forward to \u0928\u093f\u0927\u0928; hindi-g7-ch9-l3 step 6 repeats the wording at its 1911 birth stop. Readout says newest when the death is still ahead.",
      "evidence": ""
     },
     {
      "at": "2026-11-29 16:09",
      "to": "fixed",
      "why": "",
-     "evidence": "hindi-g9-ch2-l1 stopped at the 1894 stop on the local build: readout reads '1894 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1894 ई.)।' instead of 'सबसे नई घटना'; en/kn keys rendered through the same widget"
+     "evidence": "hindi-g9-ch2-l1 stopped at the 1894 stop on the local build: readout reads '1894 \u0908. \u0906\u092a \u091c\u093f\u0938 \u0918\u091f\u0928\u093e \u0924\u0915 \u092a\u0939\u0941\u0901\u091a\u0947 \u0939\u0948\u0902: \u091c\u0928\u094d\u092e (1894 \u0908.)\u0964' instead of '\u0938\u092c\u0938\u0947 \u0928\u0908 \u0918\u091f\u0928\u093e'; en/kn keys rendered through the same widget"
     },
     {
      "at": "2026-11-29 16:40",
      "to": "verified",
      "why": "",
-     "evidence": "hooty.org build 1fb84c1c, hindi-g9-ch2-l1 step 10 at 390: readout reads '1894 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1894 ई.)।' — 'सबसे नई घटना' gone; PNG /tmp/live1106-hindi-g9-10-explore.png"
+     "evidence": "hooty.org build 1fb84c1c, hindi-g9-ch2-l1 step 10 at 390: readout reads '1894 \u0908. \u0906\u092a \u091c\u093f\u0938 \u0918\u091f\u0928\u093e \u0924\u0915 \u092a\u0939\u0941\u0901\u091a\u0947 \u0939\u0948\u0902: \u091c\u0928\u094d\u092e (1894 \u0908.)\u0964' \u2014 '\u0938\u092c\u0938\u0947 \u0928\u0908 \u0918\u091f\u0928\u093e' gone; PNG /tmp/live1106-hindi-g9-10-explore.png"
     }
    ],
    "verified_at": "2026-11-29 16:40",
-   "verify_evidence": "hooty.org build 1fb84c1c, hindi-g9-ch2-l1 step 10 at 390: readout reads '1894 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1894 ई.)।' — 'सबसे नई घटना' gone; PNG /tmp/live1106-hindi-g9-10-explore.png",
-   "reopened_why": "Still live at 15:00 IST: hindi-g9-ch2-l1 step 10 reads '1894 ई.: सबसे नई घटना: जन्म (1894 ई.)।' while the task directly below asks the child to move forward to निधन; hindi-g7-ch9-l3 step 6 repeats the wording at its 1911 birth stop. Readout says newest when the death is still ahead.",
+   "verify_evidence": "hooty.org build 1fb84c1c, hindi-g9-ch2-l1 step 10 at 390: readout reads '1894 \u0908. \u0906\u092a \u091c\u093f\u0938 \u0918\u091f\u0928\u093e \u0924\u0915 \u092a\u0939\u0941\u0901\u091a\u0947 \u0939\u0948\u0902: \u091c\u0928\u094d\u092e (1894 \u0908.)\u0964' \u2014 '\u0938\u092c\u0938\u0947 \u0928\u0908 \u0918\u091f\u0928\u093e' gone; PNG /tmp/live1106-hindi-g9-10-explore.png",
+   "reopened_why": "Still live at 15:00 IST: hindi-g9-ch2-l1 step 10 reads '1894 \u0908.: \u0938\u092c\u0938\u0947 \u0928\u0908 \u0918\u091f\u0928\u093e: \u091c\u0928\u094d\u092e (1894 \u0908.)\u0964' while the task directly below asks the child to move forward to \u0928\u093f\u0927\u0928; hindi-g7-ch9-l3 step 6 repeats the wording at its 1911 birth stop. Readout says newest when the death is still ahead.",
    "fixed_at": "2026-11-29 16:09",
    "fix_commit": "0855f8cf",
-   "fix_evidence": "hindi-g9-ch2-l1 stopped at the 1894 stop on the local build: readout reads '1894 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1894 ई.)।' instead of 'सबसे नई घटना'; en/kn keys rendered through the same widget"
+   "fix_evidence": "hindi-g9-ch2-l1 stopped at the 1894 stop on the local build: readout reads '1894 \u0908. \u0906\u092a \u091c\u093f\u0938 \u0918\u091f\u0928\u093e \u0924\u0915 \u092a\u0939\u0941\u0901\u091a\u0947 \u0939\u0948\u0902: \u091c\u0928\u094d\u092e (1894 \u0908.)\u0964' instead of '\u0938\u092c\u0938\u0947 \u0928\u0908 \u0918\u091f\u0928\u093e'; en/kn keys rendered through the same widget"
   },
   {
    "id": 48,
-   "title": "Kannada g3 ಪಾಠ 5 is a two-column school-magazine page, so pdftotext interleaves the columns and 61 of its lines cannot be read",
-   "where": "work/kannada-g3/kn/ch05.json damaged list (pages p1-01-p042, p1-01-p047, p1-01-p048 of kannada-g3 part p1); e.g. at=3 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ' and at=4 'É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ'",
+   "title": "Kannada g3 \u0caa\u0cbe\u0ca0 5 is a two-column school-magazine page, so pdftotext interleaves the columns and 61 of its lines cannot be read",
+   "where": "work/kannada-g3/kn/ch05.json damaged list (pages p1-01-p042, p1-01-p047, p1-01-p048 of kannada-g3 part p1); e.g. at=3 '\u0cb5\u0cbf\u0cb7 \u0c82 i\u00c0 \u0cc1 \u0c97 \u00bc \u00c0 \u00a3 \u00c0 \u0cc1 \u0ccd\u0ca8 \u0c93\u0ca6\u0cbf \u0ca4\u0cbf\u0cb3\u0cbf\u0c82i\u00c0 \u0cc1 \u0cc1\u0ca4\u0cc6 \u0ccd\u0ca4 \u0cc0 \u0cb5\u0cc6' and at=4 '\u00c9 i\u00c0\u0cc1\u0cb2\u0ccd\u0cb2\u0cbf \u0ca8\u0cbf\u0ca8\u0ccd\u0ca8 \u0cb2\u0cc7\u0c96\u0ca8 \u0caaP\u0ccd\u0cb0 \u0c9f'",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:42",
    "status": "open",
-   "evidence": "After this pass 149 damaged lines remain, 61 of them in ch05. The page prints 'ಚಿಗುರು ಜೂನ್ 2024 ಶಾಲಾ ಪತ್ರಿಕೆ' and its text arrives as interleaved fragments, not lines: the same paragraph carries the tail of one column and the head of the next ('ಎ ೀ ಳ ¨ É ೀ ಕಾದ ು ದ'). Line-level repair cannot fix it because there is no single line to repair; it needs column-aware extraction of those three pages.",
+   "evidence": "After this pass 149 damaged lines remain, 61 of them in ch05. The page prints '\u0c9a\u0cbf\u0c97\u0cc1\u0cb0\u0cc1 \u0c9c\u0cc2\u0ca8\u0ccd 2024 \u0cb6\u0cbe\u0cb2\u0cbe \u0caa\u0ca4\u0ccd\u0cb0\u0cbf\u0c95\u0cc6' and its text arrives as interleaved fragments, not lines: the same paragraph carries the tail of one column and the head of the next ('\u0c8e \u0cc0 \u0cb3 \u00a8 \u00c9 \u0cc0 \u0c95\u0cbe\u0ca6 \u0cc1 \u0ca6'). Line-level repair cannot fix it because there is no single line to repair; it needs column-aware extraction of those three pages.",
    "history": []
   },
   {
    "id": 49,
-   "title": "Converted Kannada prints the repha after the consonant instead of before it, so clean paragraphs read 'ಅಥ್ರ' for ಅರ್ಥ and 'ಪಾಠಪೂವ್ರ' for ಪಾಠಪೂರ್ವ",
-   "where": "work/kannada-g3/kn/ch05.json paragraphs (also ch01, ch02, ch03) and work/kannada-g1, kannada-g5, kannada-sl-g3; word counts from the cut lessons: ಅಥ್ರ x15, ಪಾಠಪೂವ್ರ x10, ಸಾಮಥ್ಯ್ರ x8, ಐಶ್ವಯ್ರ x8, ಕಾಯ್ರಕ್ರಮ x8",
+   "title": "Converted Kannada prints the repha after the consonant instead of before it, so clean paragraphs read '\u0c85\u0ca5\u0ccd\u0cb0' for \u0c85\u0cb0\u0ccd\u0ca5 and '\u0caa\u0cbe\u0ca0\u0caa\u0cc2\u0cb5\u0ccd\u0cb0' for \u0caa\u0cbe\u0ca0\u0caa\u0cc2\u0cb0\u0ccd\u0cb5",
+   "where": "work/kannada-g3/kn/ch05.json paragraphs (also ch01, ch02, ch03) and work/kannada-g1, kannada-g5, kannada-sl-g3; word counts from the cut lessons: \u0c85\u0ca5\u0ccd\u0cb0 x15, \u0caa\u0cbe\u0ca0\u0caa\u0cc2\u0cb5\u0ccd\u0cb0 x10, \u0cb8\u0cbe\u0cae\u0ca5\u0ccd\u0caf\u0ccd\u0cb0 x8, \u0c90\u0cb6\u0ccd\u0cb5\u0caf\u0ccd\u0cb0 x8, \u0c95\u0cbe\u0caf\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cae x8",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:43",
    "status": "open",
-   "evidence": "Scan of every paragraph in the four cut Kannada books: 566 words carry consonant+virama+ರ, and most are correct (ಚಿತ್ರ, ಮಂತ್ರಿ, ಪ್ರಶ್ನೆ). The broken ones are the repha: ಅಥ್ರಪೂಣ್ರ where the book means ಅರ್ಥಪೂರ್ಣ, ಸ್ವಾತಂತ್ರ್ಯಪೂವ್ರ where it means ಸ್ವಾತಂತ್ರ್ಯಪೂರ್ವ. This is produced by tools/kannada-text.py, not by the repair rules, so it is in clean text too and a re-cut cannot fix it. Example, live paragraph: 'ಆ) ಅ, ಆ ಮತ್ತು ಇ ಮನೆಗಳಲ್ಲಿರುವ ಪದಗಳನ್ನು ಕ್ರಮವಾಗಿ ಬಳಸಿ ಅಥ್ರಪೂಣ್ರ'.",
+   "evidence": "Scan of every paragraph in the four cut Kannada books: 566 words carry consonant+virama+\u0cb0, and most are correct (\u0c9a\u0cbf\u0ca4\u0ccd\u0cb0, \u0cae\u0c82\u0ca4\u0ccd\u0cb0\u0cbf, \u0caa\u0ccd\u0cb0\u0cb6\u0ccd\u0ca8\u0cc6). The broken ones are the repha: \u0c85\u0ca5\u0ccd\u0cb0\u0caa\u0cc2\u0ca3\u0ccd\u0cb0 where the book means \u0c85\u0cb0\u0ccd\u0ca5\u0caa\u0cc2\u0cb0\u0ccd\u0ca3, \u0cb8\u0ccd\u0cb5\u0cbe\u0ca4\u0c82\u0ca4\u0ccd\u0cb0\u0ccd\u0caf\u0caa\u0cc2\u0cb5\u0ccd\u0cb0 where it means \u0cb8\u0ccd\u0cb5\u0cbe\u0ca4\u0c82\u0ca4\u0ccd\u0cb0\u0ccd\u0caf\u0caa\u0cc2\u0cb0\u0ccd\u0cb5. This is produced by tools/kannada-text.py, not by the repair rules, so it is in clean text too and a re-cut cannot fix it. Example, live paragraph: '\u0c86) \u0c85, \u0c86 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c87 \u0cae\u0ca8\u0cc6\u0c97\u0cb3\u0cb2\u0ccd\u0cb2\u0cbf\u0cb0\u0cc1\u0cb5 \u0caa\u0ca6\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0c95\u0ccd\u0cb0\u0cae\u0cb5\u0cbe\u0c97\u0cbf \u0cac\u0cb3\u0cb8\u0cbf \u0c85\u0ca5\u0ccd\u0cb0\u0caa\u0cc2\u0ca3\u0ccd\u0cb0'.",
    "history": []
   },
   {
    "id": 50,
-   "title": "class6-sst ch7 exam says 'Ātan is the divine essence' — the m of Ātman is missing in one of six occurrences",
-   "where": "work/sst6/ch07/deep.json (the exam card that says 'Ātan is the divine essence present in every being.'); the same pack prints Ātman correctly five times",
+   "title": "class6-sst ch7 exam says '\u0100tan is the divine essence' \u2014 the m of \u0100tman is missing in one of six occurrences",
+   "where": "work/sst6/ch07/deep.json (the exam card that says '\u0100tan is the divine essence present in every being.'); the same pack prints \u0100tman correctly five times",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:43",
    "status": "open",
-   "evidence": "tools/english-scan.py --live --strict surfaced it: string 'Ātan is the divine essence present in every being.' The source file work/sst6/ch07/deep.json still holds 'Ātan', so it is a source typo, not a build fault. I do not own work/sst6, so it is recorded here rather than edited.",
+   "evidence": "tools/english-scan.py --live --strict surfaced it: string '\u0100tan is the divine essence present in every being.' The source file work/sst6/ch07/deep.json still holds '\u0100tan', so it is a source typo, not a build fault. I do not own work/sst6, so it is recorded here rather than edited.",
    "history": []
   },
   {
@@ -1077,7 +1077,7 @@
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:43",
    "status": "fixed",
-   "evidence": "This pass opened with 145 damaged lines. After 'python3 tools/ktbs-book.py --all' (pages untouched) the same report said 207 — the 62-line difference is repairs a previous pass had written into chNN.json, discarded by the re-cut. Repairs survive only until the next cut. Fix: put the mapping in work/qa/kannada-overrides.json so tools/kannada-text.py bakes it into the page, or have the repair write the fixed line back to its page line.",
+   "evidence": "This pass opened with 145 damaged lines. After 'python3 tools/ktbs-book.py --all' (pages untouched) the same report said 207 \u2014 the 62-line difference is repairs a previous pass had written into chNN.json, discarded by the re-cut. Repairs survive only until the next cut. Fix: put the mapping in work/qa/kannada-overrides.json so tools/kannada-text.py bakes it into the page, or have the repair write the fixed line back to its page line.",
    "history": [
     {
      "at": "2026-11-29 17:45",
@@ -1098,7 +1098,7 @@
    "found_by": "question-critic",
    "found_at": "2026-11-29 10:28",
    "status": "open",
-   "evidence": "the-world-style cases: ch2-l2-a2 'ए.जी. गार्डिनर के अनुसार लिखने के लिए क्या होती है?' answered against 'एक नई टोपी' and 'एक खास खूँटी'; ch11-l3-d3 'एक बच्ची की गुड़िया नहीं है... उसे शस्त्र प्यारे थे' against 'वह खाना बनाती थी' and 'वह कहानी लिखती थी'; ch1-l2-d2 'इससे क्या पता चलता है?' against 'नाँद बहुत ऊँची थी' and 'वे पानी पी रहे थे'; ch1-l4-d3 against 'वह रोटी खाना नहीं चाहता'. In every case the right answer is the only option that is a sentence about the character, so a child who never read the page still scores. 4 rewritten this pass, 1 left (ch2-l4-d3) because its options are meta-descriptions rather than absurd.",
+   "evidence": "the-world-style cases: ch2-l2-a2 '\u090f.\u091c\u0940. \u0917\u093e\u0930\u094d\u0921\u093f\u0928\u0930 \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0932\u093f\u0916\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0915\u094d\u092f\u093e \u0939\u094b\u0924\u0940 \u0939\u0948?' answered against '\u090f\u0915 \u0928\u0908 \u091f\u094b\u092a\u0940' and '\u090f\u0915 \u0916\u093e\u0938 \u0916\u0942\u0901\u091f\u0940'; ch11-l3-d3 '\u090f\u0915 \u092c\u091a\u094d\u091a\u0940 \u0915\u0940 \u0917\u0941\u0921\u093c\u093f\u092f\u093e \u0928\u0939\u0940\u0902 \u0939\u0948... \u0909\u0938\u0947 \u0936\u0938\u094d\u0924\u094d\u0930 \u092a\u094d\u092f\u093e\u0930\u0947 \u0925\u0947' against '\u0935\u0939 \u0916\u093e\u0928\u093e \u092c\u0928\u093e\u0924\u0940 \u0925\u0940' and '\u0935\u0939 \u0915\u0939\u093e\u0928\u0940 \u0932\u093f\u0916\u0924\u0940 \u0925\u0940'; ch1-l2-d2 '\u0907\u0938\u0938\u0947 \u0915\u094d\u092f\u093e \u092a\u0924\u093e \u091a\u0932\u0924\u093e \u0939\u0948?' against '\u0928\u093e\u0901\u0926 \u092c\u0939\u0941\u0924 \u090a\u0901\u091a\u0940 \u0925\u0940' and '\u0935\u0947 \u092a\u093e\u0928\u0940 \u092a\u0940 \u0930\u0939\u0947 \u0925\u0947'; ch1-l4-d3 against '\u0935\u0939 \u0930\u094b\u091f\u0940 \u0916\u093e\u0928\u093e \u0928\u0939\u0940\u0902 \u091a\u093e\u0939\u0924\u093e'. In every case the right answer is the only option that is a sentence about the character, so a child who never read the page still scores. 4 rewritten this pass, 1 left (ch2-l4-d3) because its options are meta-descriptions rather than absurd.",
    "history": []
   },
   {
@@ -1109,18 +1109,18 @@
    "found_by": "question-critic",
    "found_at": "2026-11-29 10:28",
    "status": "open",
-   "evidence": "ASSERTION only knew 'a और r', so in a Hindi A-R set the two lines 'A सही है पर R गलत है।' and 'A गलत है पर R सही है।' did not count: templated_options read 2 of 4, the template test failed, and the longest-option check then scored the long 'दोनों सही' line as shape evidence. Adding 'a सही|a गलत' takes the match to 4 of 4; hindi-g9-ch12-l4-r1 drops from ['no-reason-given','answer-is-the-longest-option'] to ['no-reason-given'] and the site total falls 24,840 -> 24,702 with no question text changed.",
+   "evidence": "ASSERTION only knew 'a \u0914\u0930 r', so in a Hindi A-R set the two lines 'A \u0938\u0939\u0940 \u0939\u0948 \u092a\u0930 R \u0917\u0932\u0924 \u0939\u0948\u0964' and 'A \u0917\u0932\u0924 \u0939\u0948 \u092a\u0930 R \u0938\u0939\u0940 \u0939\u0948\u0964' did not count: templated_options read 2 of 4, the template test failed, and the longest-option check then scored the long '\u0926\u094b\u0928\u094b\u0902 \u0938\u0939\u0940' line as shape evidence. Adding 'a \u0938\u0939\u0940|a \u0917\u0932\u0924' takes the match to 4 of 4; hindi-g9-ch12-l4-r1 drops from ['no-reason-given','answer-is-the-longest-option'] to ['no-reason-given'] and the site total falls 24,840 -> 24,702 with no question text changed.",
    "history": []
   },
   {
    "id": 54,
-   "title": "A Hindi explanation that gives its cause as '…से ही…' scores no-reason-given",
+   "title": "A Hindi explanation that gives its cause as '\u2026\u0938\u0947 \u0939\u0940\u2026' scores no-reason-given",
    "where": "tools/question-audit.py REASON; 450 of hindi-g9's 582 faults",
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-29 10:28",
    "status": "open",
-   "evidence": "REASON knows क्योंकि / इसलिए / इस कारण / जिससे / ताकि but not the emphatic postpositional cause the book actually writes: hindi-g9-ch3-l2-r1 'मिट्ठू की बातचीत और ताई की ममता से ही घर में रौनक लौटी।' is scored no-reason-given; ch4-l4-r1 'दिनभर स्टूडियो बदलते रहने से ही रिकॉर्डिंग सुबह से रात तक खिंच जाती थी।' likewise. Not fixed by widening the regex: 'से' alone is a postposition that appears in every Hindi sentence, so a loose pattern would pass anything. The honest options are a Hindi-aware causal check or accepting that the reader judges these; until then hindi-g9's 69.5 overstates its faults.",
+   "evidence": "REASON knows \u0915\u094d\u092f\u094b\u0902\u0915\u093f / \u0907\u0938\u0932\u093f\u090f / \u0907\u0938 \u0915\u093e\u0930\u0923 / \u091c\u093f\u0938\u0938\u0947 / \u0924\u093e\u0915\u093f but not the emphatic postpositional cause the book actually writes: hindi-g9-ch3-l2-r1 '\u092e\u093f\u091f\u094d\u0920\u0942 \u0915\u0940 \u092c\u093e\u0924\u091a\u0940\u0924 \u0914\u0930 \u0924\u093e\u0908 \u0915\u0940 \u092e\u092e\u0924\u093e \u0938\u0947 \u0939\u0940 \u0918\u0930 \u092e\u0947\u0902 \u0930\u094c\u0928\u0915 \u0932\u094c\u091f\u0940\u0964' is scored no-reason-given; ch4-l4-r1 '\u0926\u093f\u0928\u092d\u0930 \u0938\u094d\u091f\u0942\u0921\u093f\u092f\u094b \u092c\u0926\u0932\u0924\u0947 \u0930\u0939\u0928\u0947 \u0938\u0947 \u0939\u0940 \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u0938\u0941\u092c\u0939 \u0938\u0947 \u0930\u093e\u0924 \u0924\u0915 \u0916\u093f\u0902\u091a \u091c\u093e\u0924\u0940 \u0925\u0940\u0964' likewise. Not fixed by widening the regex: '\u0938\u0947' alone is a postposition that appears in every Hindi sentence, so a loose pattern would pass anything. The honest options are a Hindi-aware causal check or accepting that the reader judges these; until then hindi-g9's 69.5 overstates its faults.",
    "history": []
   },
   {
@@ -1142,7 +1142,7 @@
    "found_by": "question-critic",
    "found_at": "2026-11-29 10:28",
    "status": "open",
-   "evidence": "the header read '--- hindi-g9-ch5-l1 · mcq · 3 faults', which is the lesson, while the fix file must be <question-id>.json and apply-question-fixes looks the question up by pack id. This pass had to re-run the audit's own sampler in code with the activity id to recover the 30 ids; every earlier pass likely did the same or guessed. Fixed: the header now prints '--- hindi-g9-ch5-l1-d2 (hindi-g9-ch5-l1) · ...'.",
+   "evidence": "the header read '--- hindi-g9-ch5-l1 \u00b7 mcq \u00b7 3 faults', which is the lesson, while the fix file must be <question-id>.json and apply-question-fixes looks the question up by pack id. This pass had to re-run the audit's own sampler in code with the activity id to recover the 30 ids; every earlier pass likely did the same or guessed. Fixed: the header now prints '--- hindi-g9-ch5-l1-d2 (hindi-g9-ch5-l1) \u00b7 ...'.",
    "history": []
   },
   {
@@ -1168,7 +1168,7 @@
   {
    "id": 58,
    "title": "150 Kannada lines are still in damaged after the 29 Nov text-repair pass, mostly page-level fragments and the two-column g3 ch05",
-   "where": "work/kannada-g3/kn/ch05.json (59), ch02 (20), ch03 (18), work/kannada-sl-g3/kn/ch01.json (19), work/kannada-g1 ch10 (6) ch08 (5) ch11 (4) ch17 (4) ch04 (2) ch15 (2); e.g. g1 ch08 at=4 'À ದಲ್ಲಿ ನೀಡಿರುವ ಅಕ್ಷರU¼' (the line's head never reached the page), sl-g3 ch01 at=57 'À ುÀ ್ನ ಟೆಂಪೋದಲ್ಲಿ ತುಂಬಿಕೊಂಡು'",
+   "where": "work/kannada-g3/kn/ch05.json (59), ch02 (20), ch03 (18), work/kannada-sl-g3/kn/ch01.json (19), work/kannada-g1 ch10 (6) ch08 (5) ch11 (4) ch17 (4) ch04 (2) ch15 (2); e.g. g1 ch08 at=4 '\u00c0 \u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0ca8\u0cc0\u0ca1\u0cbf\u0cb0\u0cc1\u0cb5 \u0c85\u0c95\u0ccd\u0cb7\u0cb0U\u00bc' (the line's head never reached the page), sl-g3 ch01 at=57 '\u00c0 \u0cc1\u00c0 \u0ccd\u0ca8 \u0c9f\u0cc6\u0c82\u0caa\u0ccb\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0ca4\u0cc1\u0c82\u0cac\u0cbf\u0c95\u0cca\u0c82\u0ca1\u0cc1'",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 13:47",
@@ -1178,19 +1178,19 @@
   },
   {
    "id": 59,
-   "title": "A repaired Kannada line keeps the font's word space inside a word: 'ಬಿಟ್ಟಿರು ವ ಪದವನ್ನು' should read 'ಬಿಟ್ಟಿರುವ ಪದವನ್ನು'",
-   "where": "work/kannada-g1/kn/ch01.json paragraph 2 (the ಅಭ್ಯಾಸ line, from damaged at=2 'ಅಭ್ಯಾಸ ಅ) ಬಿಟ್ಟಿgುÀ ವ ಪzª À £ À ುÀ ್ನ ಮಕ್ಕಳಿಂದ ಹೇಳಿಸಿ')",
+   "title": "A repaired Kannada line keeps the font's word space inside a word: '\u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cbf\u0cb0\u0cc1 \u0cb5 \u0caa\u0ca6\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1' should read '\u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cbf\u0cb0\u0cc1\u0cb5 \u0caa\u0ca6\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1'",
+   "where": "work/kannada-g1/kn/ch01.json paragraph 2 (the \u0c85\u0cad\u0ccd\u0caf\u0cbe\u0cb8 line, from damaged at=2 '\u0c85\u0cad\u0ccd\u0caf\u0cbe\u0cb8 \u0c85) \u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cbfg\u0cc1\u00c0 \u0cb5 \u0caaz\u00aa \u00c0 \u00a3 \u00c0 \u0cc1\u00c0 \u0ccd\u0ca8 \u0cae\u0c95\u0ccd\u0c95\u0cb3\u0cbf\u0c82\u0ca6 \u0cb9\u0cc7\u0cb3\u0cbf\u0cb8\u0cbf')",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 13:47",
    "status": "open",
-   "evidence": "the glyphs are ಬಿಟ್ಟಿ + gÀ(ರು) + ವ + ಪz(ದ)ª(ವ) + À£ÀುÀ್ನ(ನ್ನು); the space between 'ರು' and 'ವ' is not a word break, shards() does not join a token that ends on À to the single letter after it",
+   "evidence": "the glyphs are \u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cbf + g\u00c0(\u0cb0\u0cc1) + \u0cb5 + \u0caaz(\u0ca6)\u00aa(\u0cb5) + \u00c0\u00a3\u00c0\u0cc1\u00c0\u0ccd\u0ca8(\u0ca8\u0ccd\u0ca8\u0cc1); the space between '\u0cb0\u0cc1' and '\u0cb5' is not a word break, shards() does not join a token that ends on \u00c0 to the single letter after it",
    "history": []
   },
   {
    "id": 60,
-   "title": "Clean Kannada paragraphs still open with the page's alphabet band, e.g. 'ಓ ಔ ಖಿ ಖಿಔ ಖಿಃ' in front of a sentence",
-   "where": "work/kannada-g1/kn/ch04.json paragraph 0 'ಸಮಿತಿ ರಚನೆ ಓ ಔ ಖಿ ಖಿಔ ಖಿಃ ಪಾಠದಲ್ಲಿರುವ ಸಂಭಾಷಣೆಯನ್ನು ಓದಿ ಹೇಳಿಸಿ'; band tokens left in cut paragraphs across kannada-g1/g3",
+   "title": "Clean Kannada paragraphs still open with the page's alphabet band, e.g. '\u0c93 \u0c94 \u0c96\u0cbf \u0c96\u0cbf\u0c94 \u0c96\u0cbf\u0c83' in front of a sentence",
+   "where": "work/kannada-g1/kn/ch04.json paragraph 0 '\u0cb8\u0cae\u0cbf\u0ca4\u0cbf \u0cb0\u0c9a\u0ca8\u0cc6 \u0c93 \u0c94 \u0c96\u0cbf \u0c96\u0cbf\u0c94 \u0c96\u0cbf\u0c83 \u0caa\u0cbe\u0ca0\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf\u0cb0\u0cc1\u0cb5 \u0cb8\u0c82\u0cad\u0cbe\u0cb7\u0ca3\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0c93\u0ca6\u0cbf \u0cb9\u0cc7\u0cb3\u0cbf\u0cb8\u0cbf'; band tokens left in cut paragraphs across kannada-g1/g3",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 13:47",
@@ -1200,8 +1200,8 @@
   },
   {
    "id": 61,
-   "title": "Hindi: a full stop printed inside the word (हू।ँ, ह।ैं) on 11 lessons",
-   "where": "hindi-g2 ch5/ch11, hindi-g3 ch3/ch8, hindi-g5 ch1/ch3/ch9/ch12 — every one a first-person line a child reads aloud",
+   "title": "Hindi: a full stop printed inside the word (\u0939\u0942\u0964\u0901, \u0939\u0964\u0948\u0902) on 11 lessons",
+   "where": "hindi-g2 ch5/ch11, hindi-g3 ch3/ch8, hindi-g5 ch1/ch3/ch9/ch12 \u2014 every one a first-person line a child reads aloud",
    "kind": "text",
    "found_by": "teach",
    "found_at": "2026-11-29 13:53",
@@ -1212,20 +1212,20 @@
      "at": "2026-11-29 13:53",
      "to": "fixed",
      "why": "",
-     "evidence": "scan shape 'danda' + deterministic repair; 223 places moved back across 70 source files; hindi-scan local 11 lessons/17 strings -> 0; all 43 packs read 0 damaged strings; hindi-g5-ch1-l1 word-lab page 2 now reads 'एक दूसरी दुनिया में मैं जाती हूँ।' at 390 (shot /tmp/h5p/p-10-explore.png); lesson walks 29 steps 10/10; catalogue audit unchanged 1443/204"
+     "evidence": "scan shape 'danda' + deterministic repair; 223 places moved back across 70 source files; hindi-scan local 11 lessons/17 strings -> 0; all 43 packs read 0 damaged strings; hindi-g5-ch1-l1 word-lab page 2 now reads '\u090f\u0915 \u0926\u0942\u0938\u0930\u0940 \u0926\u0941\u0928\u093f\u092f\u093e \u092e\u0947\u0902 \u092e\u0948\u0902 \u091c\u093e\u0924\u0940 \u0939\u0942\u0901\u0964' at 390 (shot /tmp/h5p/p-10-explore.png); lesson walks 29 steps 10/10; catalogue audit unchanged 1443/204"
     },
     {
      "at": "2026-11-29 16:40",
      "to": "verified",
      "why": "",
-     "evidence": "hooty.org build 1fb84c1c: hindi-scan --live reads 0 lessons; live hindi-g5 pack carries 'दूसरी दुनिया', 0 danda-followed-by-matra shapes, 0 U+FFFD, across its 12 wordlab cards"
+     "evidence": "hooty.org build 1fb84c1c: hindi-scan --live reads 0 lessons; live hindi-g5 pack carries '\u0926\u0942\u0938\u0930\u0940 \u0926\u0941\u0928\u093f\u092f\u093e', 0 danda-followed-by-matra shapes, 0 U+FFFD, across its 12 wordlab cards"
     }
    ],
    "fixed_at": "2026-11-29 13:53",
    "fix_commit": "23be3c3b",
-   "fix_evidence": "scan shape 'danda' + deterministic repair; 223 places moved back across 70 source files; hindi-scan local 11 lessons/17 strings -> 0; all 43 packs read 0 damaged strings; hindi-g5-ch1-l1 word-lab page 2 now reads 'एक दूसरी दुनिया में मैं जाती हूँ।' at 390 (shot /tmp/h5p/p-10-explore.png); lesson walks 29 steps 10/10; catalogue audit unchanged 1443/204",
+   "fix_evidence": "scan shape 'danda' + deterministic repair; 223 places moved back across 70 source files; hindi-scan local 11 lessons/17 strings -> 0; all 43 packs read 0 damaged strings; hindi-g5-ch1-l1 word-lab page 2 now reads '\u090f\u0915 \u0926\u0942\u0938\u0930\u0940 \u0926\u0941\u0928\u093f\u092f\u093e \u092e\u0947\u0902 \u092e\u0948\u0902 \u091c\u093e\u0924\u0940 \u0939\u0942\u0901\u0964' at 390 (shot /tmp/h5p/p-10-explore.png); lesson walks 29 steps 10/10; catalogue audit unchanged 1443/204",
    "verified_at": "2026-11-29 16:40",
-   "verify_evidence": "hooty.org build 1fb84c1c: hindi-scan --live reads 0 lessons; live hindi-g5 pack carries 'दूसरी दुनिया', 0 danda-followed-by-matra shapes, 0 U+FFFD, across its 12 wordlab cards"
+   "verify_evidence": "hooty.org build 1fb84c1c: hindi-scan --live reads 0 lessons; live hindi-g5 pack carries '\u0926\u0942\u0938\u0930\u0940 \u0926\u0941\u0928\u093f\u092f\u093e', 0 danda-followed-by-matra shapes, 0 U+FFFD, across its 12 wordlab cards"
   },
   {
    "id": 62,
@@ -1241,12 +1241,12 @@
      "at": "2026-11-29 14:29",
      "to": "fixed",
      "why": "",
-     "evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is…' and 'Correct order…'; 13 was the real number, and the Hindi books use a different marker so are not covered."
+     "evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is\u2026' and 'Correct order\u2026'; 13 was the real number, and the Hindi books use a different marker so are not covered."
     }
    ],
    "fixed_at": "2026-11-29 14:29",
    "fix_commit": "22aa6f06",
-   "fix_evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is…' and 'Correct order…'; 13 was the real number, and the Hindi books use a different marker so are not covered."
+   "fix_evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is\u2026' and 'Correct order\u2026'; 13 was the real number, and the Hindi books use a different marker so are not covered."
   },
   {
    "id": 63,
@@ -1419,14 +1419,14 @@
      "at": "2026-11-29 22:17",
      "to": "verified",
      "why": "",
-     "evidence": "live build 94ccbe6a (2026-11-29T16:37Z): adjacent worked pairs 0 across all 43 rebuilt packs (was 257-299); mathematics-g1-ch1-l5 played live at 390, activity order worked, mcq, worked — the fade has a question between the two demonstrations"
+     "evidence": "live build 94ccbe6a (2026-11-29T16:37Z): adjacent worked pairs 0 across all 43 rebuilt packs (was 257-299); mathematics-g1-ch1-l5 played live at 390, activity order worked, mcq, worked \u2014 the fade has a question between the two demonstrations"
     }
    ],
    "fixed_at": "2026-11-29 19:45",
    "fix_commit": "2c193a8f",
    "fix_evidence": "assemble-pack.py separate_worked(): adjacent worked pairs 299 -> 0 across 43 packs; lesson-audit flagged 1,691 -> 1,443, worked-run 299 -> 0, every other check unchanged; activities and types identical per maths book; g1 rebuilt twice byte-identical; played mathematics-g1-ch2-l1 (51 steps 17/18) and mathematics-g7-ch1-l2 (42 steps 16/16) at 390, worked -> question -> worked",
    "verified_at": "2026-11-29 22:17",
-   "verify_evidence": "live build 94ccbe6a (2026-11-29T16:37Z): adjacent worked pairs 0 across all 43 rebuilt packs (was 257-299); mathematics-g1-ch1-l5 played live at 390, activity order worked, mcq, worked — the fade has a question between the two demonstrations"
+   "verify_evidence": "live build 94ccbe6a (2026-11-29T16:37Z): adjacent worked pairs 0 across all 43 rebuilt packs (was 257-299); mathematics-g1-ch1-l5 played live at 390, activity order worked, mcq, worked \u2014 the fade has a question between the two demonstrations"
   },
   {
    "id": 71,
@@ -1442,23 +1442,23 @@
   {
    "id": 72,
    "title": "150 Kannada lesson lines still carry Nudi damage, and 61 of them open mid-word so no rule can rebuild them",
-   "where": "work/kannada-*/kn/ch*.json damaged lists (24 cut lessons); worst kannada-g3 ch05 ಪಾಠ 5 with 59",
+   "where": "work/kannada-*/kn/ch*.json damaged lists (24 cut lessons); worst kannada-g3 ch05 \u0caa\u0cbe\u0ca0 5 with 59",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 17:45",
    "status": "open",
-   "evidence": "29 Nov report: 150 waiting after --apply put back 57. 61 open on a vowel sign or the head stroke, e.g. kannada-g1 ch04 'À ುÀ ್ನ ಸೇರಿಸಿ ಹೇಳಿಸಿ ಮತ್ತು ಬರೆಯಿಸಿ.' and kannada-g3 ch02 'À ್ಲ ಬಿಟ್ಟಿgುÀ ವ ಅಕ್ಷರU¼': the letters in front were printed on the previous page break and never reached this line. The other 89 are drill pages and one-off glyph reversals, e.g. 'ಪ್ರಾªiಾಣಿPv' (ಪ್ರಾಮಾಣಿಕತೆ with ಕ and ತ swapped by the PDF).",
+   "evidence": "29 Nov report: 150 waiting after --apply put back 57. 61 open on a vowel sign or the head stroke, e.g. kannada-g1 ch04 '\u00c0 \u0cc1\u00c0 \u0ccd\u0ca8 \u0cb8\u0cc7\u0cb0\u0cbf\u0cb8\u0cbf \u0cb9\u0cc7\u0cb3\u0cbf\u0cb8\u0cbf \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0cac\u0cb0\u0cc6\u0caf\u0cbf\u0cb8\u0cbf.' and kannada-g3 ch02 '\u00c0 \u0ccd\u0cb2 \u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cbfg\u0cc1\u00c0 \u0cb5 \u0c85\u0c95\u0ccd\u0cb7\u0cb0U\u00bc': the letters in front were printed on the previous page break and never reached this line. The other 89 are drill pages and one-off glyph reversals, e.g. '\u0caa\u0ccd\u0cb0\u0cbe\u00aai\u0cbe\u0ca3\u0cbfPv' (\u0caa\u0ccd\u0cb0\u0cbe\u0cae\u0cbe\u0ca3\u0cbf\u0c95\u0ca4\u0cc6 with \u0c95 and \u0ca4 swapped by the PDF).",
    "history": []
   },
   {
    "id": 73,
-   "title": "A repaired Kannada line can leave a one-letter word split off, e.g. ಬಿಟ್ಟಿರುವ comes back as 'ಬಿಟ್ಟಿರು ವ'",
-   "where": "work/kannada-g1/kn/ch01.json paragraph 3 (ಅಭ್ಯಾಸ ... ಬಿಟ್ಟಿರುವ ಪದವನ್ನು), from pages p1-01-p007 of kannada-g1",
+   "title": "A repaired Kannada line can leave a one-letter word split off, e.g. \u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cbf\u0cb0\u0cc1\u0cb5 comes back as '\u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cbf\u0cb0\u0cc1 \u0cb5'",
+   "where": "work/kannada-g1/kn/ch01.json paragraph 3 (\u0c85\u0cad\u0ccd\u0caf\u0cbe\u0cb8 ... \u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cbf\u0cb0\u0cc1\u0cb5 \u0caa\u0ca6\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1), from pages p1-01-p007 of kannada-g1",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 17:45",
    "status": "open",
-   "evidence": "The PDF sets ರು and the following ವ as separate tokens; shards() only welds pure glyph tokens, so the space survives. Joining is not safe in general: the same test would weld the alphabet drills (ಗ + ಣ = ಗಣ, ಸ + ಮ = ಸಮ, ಕೆ + ದ = ಕೆದ are all real words), so the split needs the page text fixed, not a join rule.",
+   "evidence": "The PDF sets \u0cb0\u0cc1 and the following \u0cb5 as separate tokens; shards() only welds pure glyph tokens, so the space survives. Joining is not safe in general: the same test would weld the alphabet drills (\u0c97 + \u0ca3 = \u0c97\u0ca3, \u0cb8 + \u0cae = \u0cb8\u0cae, \u0c95\u0cc6 + \u0ca6 = \u0c95\u0cc6\u0ca6 are all real words), so the split needs the page text fixed, not a join rule.",
    "history": []
   },
   {
@@ -1491,7 +1491,7 @@
    "found_by": "design",
    "found_at": "2026-11-29 18:37",
    "status": "verified",
-   "evidence": "Readout said 'Most recent event: <birth>' at the first stop (a BCE card whose earliest event was the birth). Rebuilt as a road with dated stones, a map-pin scrubber and its own readout (atStop / aheadOne / lastStop), badge prints '5500 ई.पू.'. Seen at 390 and 600 in English and Hindi. commit 87fc638e",
+   "evidence": "Readout said 'Most recent event: <birth>' at the first stop (a BCE card whose earliest event was the birth). Rebuilt as a road with dated stones, a map-pin scrubber and its own readout (atStop / aheadOne / lastStop), badge prints '5500 \u0908.\u092a\u0942.'. Seen at 390 and 600 in English and Hindi. commit 87fc638e",
    "history": [
     {
      "at": "2026-11-29 18:37",
@@ -1503,14 +1503,14 @@
      "at": "2026-11-29 22:17",
      "to": "verified",
      "why": "",
-     "evidence": "live hindi-g9-ch2-l1 step 7: readout prints the event reached (जन्म) under the year, no 'newest event' wording, no raw negative number"
+     "evidence": "live hindi-g9-ch2-l1 step 7: readout prints the event reached (\u091c\u0928\u094d\u092e) under the year, no 'newest event' wording, no raw negative number"
     }
    ],
    "fixed_at": "2026-11-29 18:37",
    "fix_commit": "87fc638e",
    "fix_evidence": "road timeline with dated stones and its own readout; seen 390/600 en+hi, design-audit clean, play-lesson clean on social-science-g9-ch4-l3, social-science-g8-ch4-l1, hindi-g9-ch2-l1",
    "verified_at": "2026-11-29 22:17",
-   "verify_evidence": "live hindi-g9-ch2-l1 step 7: readout prints the event reached (जन्म) under the year, no 'newest event' wording, no raw negative number"
+   "verify_evidence": "live hindi-g9-ch2-l1 step 7: readout prints the event reached (\u091c\u0928\u094d\u092e) under the year, no 'newest event' wording, no raw negative number"
   },
   {
    "id": 77,
@@ -1592,7 +1592,7 @@
     {
      "at": "2026-11-29 22:21",
      "to": "open",
-     "why": "integrator correction: the card I looked at (mathematics-g1-ch2-l1 step 21) is a different compare card and prints its labels in full; live models.js at build 94ccbe6a has no fitLabel(). The fix itself, 88c8ce15, was committed at 16:40:08Z — eight seconds after my upload finished — so it is on main but NOT on the site. Verify against a build that contains it.",
+     "why": "integrator correction: the card I looked at (mathematics-g1-ch2-l1 step 21) is a different compare card and prints its labels in full; live models.js at build 94ccbe6a has no fitLabel(). The fix itself, 88c8ce15, was committed at 16:40:08Z \u2014 eight seconds after my upload finished \u2014 so it is on main but NOT on the site. Verify against a build that contains it.",
      "evidence": ""
     },
     {
@@ -1619,7 +1619,7 @@
    "fix_evidence": "fitLabel() in models.js: shrink to the largest size that fits the 130-unit gutter, wrap onto two lines before going under 14 units. tools/compare-fit.mjs (new gate) renders all 902 distinct compare models in the real app at 390: 0 with a label outside the frame, label sizes 15-20. 'Cricket bat length' now wraps to 'Cricket / bat length' (shot /tmp/fix-shots/compare-long-labels.png).",
    "verified_at": "2026-11-30 03:14",
    "verify_evidence": "hooty.org build 0367df10, mathematics-g1-ch2-l1 step 38 worked card at 390: 'Cricket bat length' wraps inside the bar, no clipped first letters, values 36 and 10 inside their bars",
-   "reopened_why": "integrator correction: the card I looked at (mathematics-g1-ch2-l1 step 21) is a different compare card and prints its labels in full; live models.js at build 94ccbe6a has no fitLabel(). The fix itself, 88c8ce15, was committed at 16:40:08Z — eight seconds after my upload finished — so it is on main but NOT on the site. Verify against a build that contains it."
+   "reopened_why": "integrator correction: the card I looked at (mathematics-g1-ch2-l1 step 21) is a different compare card and prints its labels in full; live models.js at build 94ccbe6a has no fitLabel(). The fix itself, 88c8ce15, was committed at 16:40:08Z \u2014 eight seconds after my upload finished \u2014 so it is on main but NOT on the site. Verify against a build that contains it."
   },
   {
    "id": 80,
@@ -1635,13 +1635,13 @@
      "at": "2026-11-29 22:00",
      "to": "fixed",
      "why": "",
-     "evidence": "tools/credits.py builds the credit (author, licence, via source), tools/credit-repair.py rebuilt 2,871 credits in 43 books (median 91->49 chars, max 66, cuts only on word boundaries, id-shaped tokens dropped, title kept in credit.title). Rebuilt all 43 packs (59s, no failures). Seen at 390 on english-g1-ch1-l1: 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons', no cut word. hindi-g8-ch1-l1: 'चित्र: Europäische Kommission, CC BY 4.0, via Wikimedia Commons'."
+     "evidence": "tools/credits.py builds the credit (author, licence, via source), tools/credit-repair.py rebuilt 2,871 credits in 43 books (median 91->49 chars, max 66, cuts only on word boundaries, id-shaped tokens dropped, title kept in credit.title). Rebuilt all 43 packs (59s, no failures). Seen at 390 on english-g1-ch1-l1: 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons', no cut word. hindi-g8-ch1-l1: '\u091a\u093f\u0924\u094d\u0930: Europ\u00e4ische Kommission, CC BY 4.0, via Wikimedia Commons'."
     },
     {
      "at": "2026-11-29 22:17",
      "to": "verified",
      "why": "",
-     "evidence": "live english-g1-ch1-l1 step 0 at 390: credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' — a whole attribution, no truncated filename"
+     "evidence": "live english-g1-ch1-l1 step 0 at 390: credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' \u2014 a whole attribution, no truncated filename"
     },
     {
      "at": "2026-11-30 03:14",
@@ -1652,7 +1652,7 @@
    ],
    "fixed_at": "2026-11-29 22:00",
    "fix_commit": "8b8d63a2",
-   "fix_evidence": "tools/credits.py builds the credit (author, licence, via source), tools/credit-repair.py rebuilt 2,871 credits in 43 books (median 91->49 chars, max 66, cuts only on word boundaries, id-shaped tokens dropped, title kept in credit.title). Rebuilt all 43 packs (59s, no failures). Seen at 390 on english-g1-ch1-l1: 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons', no cut word. hindi-g8-ch1-l1: 'चित्र: Europäische Kommission, CC BY 4.0, via Wikimedia Commons'.",
+   "fix_evidence": "tools/credits.py builds the credit (author, licence, via source), tools/credit-repair.py rebuilt 2,871 credits in 43 books (median 91->49 chars, max 66, cuts only on word boundaries, id-shaped tokens dropped, title kept in credit.title). Rebuilt all 43 packs (59s, no failures). Seen at 390 on english-g1-ch1-l1: 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons', no cut word. hindi-g8-ch1-l1: '\u091a\u093f\u0924\u094d\u0930: Europ\u00e4ische Kommission, CC BY 4.0, via Wikimedia Commons'.",
    "verified_at": "2026-11-30 03:14",
    "verify_evidence": "hooty.org build 0367df10: english-g1-ch1-l1 hero credit reads 'Picture: Lance Cpl. Diamond Peden, Public domain, via Wikimedia Commons' at 390, on screen and readable"
   },
@@ -1747,7 +1747,7 @@
    "found_by": "verify",
    "found_at": "2026-11-29 21:27",
    "status": "verified",
-   "evidence": "Live 390 shot: '1905 ई. आप जिस घटना तक पहुँचे हैं: जन्म (1905 ई.)।' - year prepended and repeated inside timelineStop; date lines at z:17 (~10px).",
+   "evidence": "Live 390 shot: '1905 \u0908. \u0906\u092a \u091c\u093f\u0938 \u0918\u091f\u0928\u093e \u0924\u0915 \u092a\u0939\u0941\u0901\u091a\u0947 \u0939\u0948\u0902: \u091c\u0928\u094d\u092e (1905 \u0908.)\u0964' - year prepended and repeated inside timelineStop; date lines at z:17 (~10px).",
    "history": [
     {
      "at": "2026-11-29 22:11",
@@ -1759,7 +1759,7 @@
      "at": "2026-11-29 22:17",
      "to": "verified",
      "why": "",
-     "evidence": "live hindi-g9-ch2-l1 timeline: one readout line (1894 ई. / जन्म) plus the control badge; the sentence that repeated the year twice is gone"
+     "evidence": "live hindi-g9-ch2-l1 timeline: one readout line (1894 \u0908. / \u091c\u0928\u094d\u092e) plus the control badge; the sentence that repeated the year twice is gone"
     },
     {
      "at": "2026-11-29 22:21",
@@ -1771,59 +1771,59 @@
      "at": "2026-11-29 22:30",
      "to": "verified",
      "why": "",
-     "evidence": "live build c913ecec: explorables.js carries the say() that names the year once and the dated lines at 20 units; hindi-g9-ch2-l1 timeline at 390 shows one readout (1894 ई. / जन्म) with no repeated year"
+     "evidence": "live build c913ecec: explorables.js carries the say() that names the year once and the dated lines at 20 units; hindi-g9-ch2-l1 timeline at 390 shows one readout (1894 \u0908. / \u091c\u0928\u094d\u092e) with no repeated year"
     },
     {
      "at": "2026-11-29 22:30",
      "to": "verified",
      "why": "",
-     "evidence": "live build c913ecec: the timeline card is design's rewrite (87fc638e/d421788f) which replaced the dated-lines block entirely — one year printed at the top (year(v.y), 40 units) and one caption naming the stop, broken over two lines at 21 units; seen on hindi-g9-ch2-l1 at 390: '1894 ई.' with 'जन्म' once, no repeated year. The fix lane's own 8a76011b (timelineStop key) was superseded by that rewrite and is not in the shipped file"
+     "evidence": "live build c913ecec: the timeline card is design's rewrite (87fc638e/d421788f) which replaced the dated-lines block entirely \u2014 one year printed at the top (year(v.y), 40 units) and one caption naming the stop, broken over two lines at 21 units; seen on hindi-g9-ch2-l1 at 390: '1894 \u0908.' with '\u091c\u0928\u094d\u092e' once, no repeated year. The fix lane's own 8a76011b (timelineStop key) was superseded by that rewrite and is not in the shipped file"
     },
     {
      "at": "2026-11-29 22:31",
      "to": "verified",
      "why": "",
-     "evidence": "hooty.org c913ecec: hindi-g6-ch2-l2 step 7 reads '1905 ई.' once with 'जन्म' under it; the drawn readout is 21 units and the say() sentence no longer prints on the card (cardReadout), so the year-twice sentence is gone"
+     "evidence": "hooty.org c913ecec: hindi-g6-ch2-l2 step 7 reads '1905 \u0908.' once with '\u091c\u0928\u094d\u092e' under it; the drawn readout is 21 units and the say() sentence no longer prints on the card (cardReadout), so the year-twice sentence is gone"
     },
     {
      "at": "2026-11-30 03:14",
      "to": "verified",
      "why": "",
-     "evidence": "hooty.org build 0367df10, hindi-g6-ch2-l2 explore: readout is 'जन्म' under '1905 ई.', year printed once; 1905/1936 chips legible at 390"
+     "evidence": "hooty.org build 0367df10, hindi-g6-ch2-l2 explore: readout is '\u091c\u0928\u094d\u092e' under '1905 \u0908.', year printed once; 1905/1936 chips legible at 390"
     }
    ],
    "fixed_at": "2026-11-29 22:11",
    "fix_commit": "8a76011b",
    "fix_evidence": "explorables.js timeline: say is now the timelineStop sentence alone (year once), the bare year only when no event is reached; dated lines z:17 -> 20 units, label cut 54 -> 48 chars. say() at 1894/1905/1919 (en+hi): 'The event you have reached: birth (1894 CE).' one year. design-audit still 181 drawn / 0 flagged / all text >= 14 units. Card screenshot not taken: the deck gates the explore card behind answers.",
    "verified_at": "2026-11-30 03:14",
-   "verify_evidence": "hooty.org build 0367df10, hindi-g6-ch2-l2 explore: readout is 'जन्म' under '1905 ई.', year printed once; 1905/1936 chips legible at 390",
+   "verify_evidence": "hooty.org build 0367df10, hindi-g6-ch2-l2 explore: readout is '\u091c\u0928\u094d\u092e' under '1905 \u0908.', year printed once; 1905/1936 chips legible at 390",
    "reopened_why": "integrator correction: the visible readout fix came from design's d421788f and is live, but the say() sentence still printed the year twice until 8a76011b, which landed after my upload. Verify the full fix on the next build."
   },
   {
    "id": 84,
-   "title": "Kannada Õ was mapped to ಜ್ಞ, so ಜ್ಞಾನ printed as ಜಾಜ್ಞನ in 615 places",
-   "where": "work/qa/kannada-overrides.json 'Õ', applied at page level to 335 files under work/kn/*; the font key is eÁÕ£À (ಜ + sign + vattakshara), not Õ on its own",
+   "title": "Kannada \u00d5 was mapped to \u0c9c\u0ccd\u0c9e, so \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 printed as \u0c9c\u0cbe\u0c9c\u0ccd\u0c9e\u0ca8 in 615 places",
+   "where": "work/qa/kannada-overrides.json '\u00d5', applied at page level to 335 files under work/kn/*; the font key is e\u00c1\u00d5\u00a3\u00c0 (\u0c9c + sign + vattakshara), not \u00d5 on its own",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 22:01",
    "status": "fixed",
-   "evidence": "raw pdftotext of kannada-g3 p1-01 p3: eÁÕ£À -> ವಿಜಾಜ್ಞನ with Õ=ಜ್ಞ; ಜಾಜ್ಞ counted 615 times in work/kn before the fix. The page-level stay is wrong because the sign ಾ belongs after the vattakshara: the letter is ್ಞ and the sequence needs ಜಾ್ಞ -> ಜ್ಞಾ.",
+   "evidence": "raw pdftotext of kannada-g3 p1-01 p3: e\u00c1\u00d5\u00a3\u00c0 -> \u0cb5\u0cbf\u0c9c\u0cbe\u0c9c\u0ccd\u0c9e\u0ca8 with \u00d5=\u0c9c\u0ccd\u0c9e; \u0c9c\u0cbe\u0c9c\u0ccd\u0c9e counted 615 times in work/kn before the fix. The page-level stay is wrong because the sign \u0cbe belongs after the vattakshara: the letter is \u0ccd\u0c9e and the sequence needs \u0c9c\u0cbe\u0ccd\u0c9e -> \u0c9c\u0ccd\u0c9e\u0cbe.",
    "history": [
     {
      "at": "2026-11-29 22:01",
      "to": "fixed",
      "why": "",
-     "evidence": "mapping is now Õ -> ್ಞ plus ಜಾ್ಞ -> ಜ್ಞಾ; re-extracted all 20 books (2808 pages); ಜಾಜ್ಞ 0, ಜ್ಞಾನ 542, ವಿಜ್ಞಾನ 232, ತಜ್ಞ 283 in work/kn"
+     "evidence": "mapping is now \u00d5 -> \u0ccd\u0c9e plus \u0c9c\u0cbe\u0ccd\u0c9e -> \u0c9c\u0ccd\u0c9e\u0cbe; re-extracted all 20 books (2808 pages); \u0c9c\u0cbe\u0c9c\u0ccd\u0c9e 0, \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 542, \u0cb5\u0cbf\u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 232, \u0ca4\u0c9c\u0ccd\u0c9e 283 in work/kn"
     }
    ],
    "fixed_at": "2026-11-29 22:01",
    "fix_commit": "291314c8",
-   "fix_evidence": "mapping is now Õ -> ್ಞ plus ಜಾ್ಞ -> ಜ್ಞಾ; re-extracted all 20 books (2808 pages); ಜಾಜ್ಞ 0, ಜ್ಞಾನ 542, ವಿಜ್ಞಾನ 232, ತಜ್ಞ 283 in work/kn"
+   "fix_evidence": "mapping is now \u00d5 -> \u0ccd\u0c9e plus \u0c9c\u0cbe\u0ccd\u0c9e -> \u0c9c\u0ccd\u0c9e\u0cbe; re-extracted all 20 books (2808 pages); \u0c9c\u0cbe\u0c9c\u0ccd\u0c9e 0, \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 542, \u0cb5\u0cbf\u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 232, \u0ca4\u0c9c\u0ccd\u0c9e 283 in work/kn"
   },
   {
    "id": 85,
-   "title": "Kannada prints the vowel sign before the virama, so ಪ್ರಜ್ಞೆ reads ಪ್ರಜೆ್ಞ and ತಪ್ಪು reads ತಪು್ಪ",
-   "where": "work/kn/*/*.txt (183 sequences) and the cut paragraphs of kannada-g3 ch02/ch04/ch05 (12), e.g. 'ಆಜೆ್ಞ ಮಾಡಿದರು' in ch05 and 'ನಾನು ಮಾಡಿದ್ದು ತಪು್ಪ' in ch05",
+   "title": "Kannada prints the vowel sign before the virama, so \u0caa\u0ccd\u0cb0\u0c9c\u0ccd\u0c9e\u0cc6 reads \u0caa\u0ccd\u0cb0\u0c9c\u0cc6\u0ccd\u0c9e and \u0ca4\u0caa\u0ccd\u0caa\u0cc1 reads \u0ca4\u0caa\u0cc1\u0ccd\u0caa",
+   "where": "work/kn/*/*.txt (183 sequences) and the cut paragraphs of kannada-g3 ch02/ch04/ch05 (12), e.g. '\u0c86\u0c9c\u0cc6\u0ccd\u0c9e \u0cae\u0cbe\u0ca1\u0cbf\u0ca6\u0cb0\u0cc1' in ch05 and '\u0ca8\u0cbe\u0ca8\u0cc1 \u0cae\u0cbe\u0ca1\u0cbf\u0ca6\u0ccd\u0ca6\u0cc1 \u0ca4\u0caa\u0cc1\u0ccd\u0caa' in ch05",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 22:01",
@@ -1970,12 +1970,12 @@
   {
    "id": 94,
    "title": "One Kannada lesson is set with a space between every glyph, so no rule can read its lines",
-   "where": "work/kn/kannada-g3/p1-01-p042..p049 (ch05 'ಪಾಠ 5', 57 damaged lines); source font runs per glyph",
+   "where": "work/kn/kannada-g3/p1-01-p042..p049 (ch05 '\u0caa\u0cbe\u0ca0 5', 57 damaged lines); source font runs per glyph",
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-30 01:46",
    "status": "open",
-   "evidence": "e.g. p1-01-p042 line 17: 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ' where the same page prints line 16 clean as 'ನಾವು ಮುದ್ರಿತ ವಿಷಯಗಳನ್ನು ಮಾತ್ರ ಓದುವುದಿಲ್ಲ'. Gluing the tokens gives no word boundaries (clean_candidate returns None), so the fix needs a tokeniser that re-splits on known words, not a glyph mapping. Also visible: the font draws ಯ as 'ಂ'+'iÀ'+'ು' here ('ಿಂiÀು' -> ಯ in ತಿಳಿ[ಯ]ಯುತ್ತೇವೆ), which the flat override map cannot express.",
+   "evidence": "e.g. p1-01-p042 line 17: '\u0cb5\u0cbf\u0cb7 \u0c82 i\u00c0 \u0cc1 \u0c97 \u00bc \u00c0 \u00a3 \u00c0 \u0cc1 \u0ccd\u0ca8 \u0c93\u0ca6\u0cbf \u0ca4\u0cbf\u0cb3\u0cbf\u0c82i\u00c0 \u0cc1 \u0cc1\u0ca4\u0cc6 \u0ccd\u0ca4 \u0cc0 \u0cb5\u0cc6' where the same page prints line 16 clean as '\u0ca8\u0cbe\u0cb5\u0cc1 \u0cae\u0cc1\u0ca6\u0ccd\u0cb0\u0cbf\u0ca4 \u0cb5\u0cbf\u0cb7\u0caf\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cae\u0cbe\u0ca4\u0ccd\u0cb0 \u0c93\u0ca6\u0cc1\u0cb5\u0cc1\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2'. Gluing the tokens gives no word boundaries (clean_candidate returns None), so the fix needs a tokeniser that re-splits on known words, not a glyph mapping. Also visible: the font draws \u0caf as '\u0c82'+'i\u00c0'+'\u0cc1' here ('\u0cbf\u0c82i\u00c0\u0cc1' -> \u0caf in \u0ca4\u0cbf\u0cb3\u0cbf[\u0caf]\u0caf\u0cc1\u0ca4\u0ccd\u0ca4\u0cc7\u0cb5\u0cc6), which the flat override map cannot express.",
    "history": []
   },
   {
@@ -2160,7 +2160,7 @@
    "found_by": "text-repair",
    "found_at": "2026-11-30 05:48",
    "status": "open",
-   "evidence": "kannada-repair.py --report = 131 after --apply put back 11 (142 at the start of the pass). 56 of the 131 open on a vowel sign or virama because their head sat on the previous page break and no rule can rebuild it. Exact lines still waiting: '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' (g3 ch01); 'ಪಲ್ಯ-ತgಕ Áರಿಯಿಂದ ಮಾಡಿದ ಪದಾಥ್ರ, ತಾಳದ ; ದಂಟು-ಒಂದು ಜಾತಿಯ ತgಕ Áರಿ' (g1 ch05); 'ಯಾರ¥್ಪ ನ£್ನÀ ನ್ನು ಈ ಥರ ಕgಂ' (sl-g3 ch01). Supersedes the stale counts in #58 and #72.",
+   "evidence": "kannada-repair.py --report = 131 after --apply put back 11 (142 at the start of the pass). 56 of the 131 open on a vowel sign or virama because their head sat on the previous page break and no rule can rebuild it. Exact lines still waiting: '\u0ccd\u0cb0 \u0cc0\u00c9 \u0cb6 : \u0cb8\u0c82\u0ca4\u0ccb\u0cb7, \u0ca6\u0cc1\u0c83\u0c96, \u0ca8\u0ccb\u0cb5\u0cc1 \u0c88 \u0c85\u0ca8\u0cc1\u00a8s\u00aa' (g3 ch01); '\u0caa\u0cb2\u0ccd\u0caf-\u0ca4g\u0c95 \u00c1\u0cb0\u0cbf\u0caf\u0cbf\u0c82\u0ca6 \u0cae\u0cbe\u0ca1\u0cbf\u0ca6 \u0caa\u0ca6\u0cbe\u0ca5\u0ccd\u0cb0, \u0ca4\u0cbe\u0cb3\u0ca6 ; \u0ca6\u0c82\u0c9f\u0cc1-\u0c92\u0c82\u0ca6\u0cc1 \u0c9c\u0cbe\u0ca4\u0cbf\u0caf \u0ca4g\u0c95 \u00c1\u0cb0\u0cbf' (g1 ch05); '\u0caf\u0cbe\u0cb0\u00a5\u0ccd\u0caa \u0ca8\u00a3\u0ccd\u0ca8\u00c0 \u0ca8\u0ccd\u0ca8\u0cc1 \u0c88 \u0ca5\u0cb0 \u0c95g\u0c82' (sl-g3 ch01). Supersedes the stale counts in #58 and #72.",
    "history": []
   },
   {
@@ -2198,7 +2198,7 @@
   },
   {
    "id": 108,
-   "title": "Hindi deep cards teach the wrong gender: 'तना मोटी होगी' where the page says 'तना मोटा होगा'",
+   "title": "Hindi deep cards teach the wrong gender: '\u0924\u0928\u093e \u092e\u094b\u091f\u0940 \u0939\u094b\u0917\u0940' where the page says '\u0924\u0928\u093e \u092e\u094b\u091f\u093e \u0939\u094b\u0917\u093e'",
    "where": "hindi-g3/ch5 lesson l4 deep + exam x1",
    "kind": "teaching",
    "found_by": "teach",
@@ -2210,12 +2210,12 @@
      "at": "2026-11-30 07:59",
      "to": "fixed",
      "why": "",
-     "evidence": "deep.json + exam x1: 8 strings now agree with the page ('उसका तना मोटा होगा'), 3 why lines name the real misconception; pack reads तना मोटी 0, तना मोटा 16; missed prompt answered wrong on purpose at 390 reads 'पाठ कहता है कि बड़े पेड़ का तना मोटा होगा, पतला नहीं'"
+     "evidence": "deep.json + exam x1: 8 strings now agree with the page ('\u0909\u0938\u0915\u093e \u0924\u0928\u093e \u092e\u094b\u091f\u093e \u0939\u094b\u0917\u093e'), 3 why lines name the real misconception; pack reads \u0924\u0928\u093e \u092e\u094b\u091f\u0940 0, \u0924\u0928\u093e \u092e\u094b\u091f\u093e 16; missed prompt answered wrong on purpose at 390 reads '\u092a\u093e\u0920 \u0915\u0939\u0924\u093e \u0939\u0948 \u0915\u093f \u092c\u0921\u093c\u0947 \u092a\u0947\u0921\u093c \u0915\u093e \u0924\u0928\u093e \u092e\u094b\u091f\u093e \u0939\u094b\u0917\u093e, \u092a\u0924\u0932\u093e \u0928\u0939\u0940\u0902'"
     }
    ],
    "fixed_at": "2026-11-30 07:59",
    "fix_commit": "77c5d283",
-   "fix_evidence": "deep.json + exam x1: 8 strings now agree with the page ('उसका तना मोटा होगा'), 3 why lines name the real misconception; pack reads तना मोटी 0, तना मोटा 16; missed prompt answered wrong on purpose at 390 reads 'पाठ कहता है कि बड़े पेड़ का तना मोटा होगा, पतला नहीं'"
+   "fix_evidence": "deep.json + exam x1: 8 strings now agree with the page ('\u0909\u0938\u0915\u093e \u0924\u0928\u093e \u092e\u094b\u091f\u093e \u0939\u094b\u0917\u093e'), 3 why lines name the real misconception; pack reads \u0924\u0928\u093e \u092e\u094b\u091f\u0940 0, \u0924\u0928\u093e \u092e\u094b\u091f\u093e 16; missed prompt answered wrong on purpose at 390 reads '\u092a\u093e\u0920 \u0915\u0939\u0924\u093e \u0939\u0948 \u0915\u093f \u092c\u0921\u093c\u0947 \u092a\u0947\u0921\u093c \u0915\u093e \u0924\u0928\u093e \u092e\u094b\u091f\u093e \u0939\u094b\u0917\u093e, \u092a\u0924\u0932\u093e \u0928\u0939\u0940\u0902'"
   },
   {
    "id": 109,
@@ -2231,12 +2231,12 @@
      "at": "2026-11-30 07:59",
      "to": "fixed",
      "why": "",
-     "evidence": "hindi-scan exit 2 + names hindi-words.sh when the list is absent; split tail must stand alone (गे follows करें only); moved-mark trusts our own spelling (मेहंदी 8x, मेंहदी 0x); text-gate passes dict+corpus and refuses when blind. 7 flagged lessons -> 0, 32 splits repaired"
+     "evidence": "hindi-scan exit 2 + names hindi-words.sh when the list is absent; split tail must stand alone (\u0917\u0947 follows \u0915\u0930\u0947\u0902 only); moved-mark trusts our own spelling (\u092e\u0947\u0939\u0902\u0926\u0940 8x, \u092e\u0947\u0902\u0939\u0926\u0940 0x); text-gate passes dict+corpus and refuses when blind. 7 flagged lessons -> 0, 32 splits repaired"
     }
    ],
    "fixed_at": "2026-11-30 07:59",
    "fix_commit": "77c5d283",
-   "fix_evidence": "hindi-scan exit 2 + names hindi-words.sh when the list is absent; split tail must stand alone (गे follows करें only); moved-mark trusts our own spelling (मेहंदी 8x, मेंहदी 0x); text-gate passes dict+corpus and refuses when blind. 7 flagged lessons -> 0, 32 splits repaired"
+   "fix_evidence": "hindi-scan exit 2 + names hindi-words.sh when the list is absent; split tail must stand alone (\u0917\u0947 follows \u0915\u0930\u0947\u0902 only); moved-mark trusts our own spelling (\u092e\u0947\u0939\u0902\u0926\u0940 8x, \u092e\u0947\u0902\u0939\u0926\u0940 0x); text-gate passes dict+corpus and refuses when blind. 7 flagged lessons -> 0, 32 splits repaired"
   },
   {
    "id": 110,
@@ -2320,7 +2320,7 @@
    "found_by": "text-repair",
    "found_at": "2026-11-30 09:49",
    "status": "open",
-   "evidence": "Every damaged item is a whole page line, not a sentence: e.g. g1 ch10's item is the entire p2-01-p020 page ('ಗುಣಿತಾಕ್ಷರಗಳು-4 ಒತ್ವ-ಓತ್ವ-ಔತ್ವ ...' 300+ chars) and one shredded dialogue passage ('ಏನು ವi Áಡ ು ತ್ತಿg Àು ವೆ') blocks 95% readable text. 56 of 129 open mid-word (head on the previous page break): '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' (g3 ch01). 25 page lines hold at least one sentence the current gate can read (126 of 361 sentence pieces), but the tool inserts a line whole or not at all, so nothing is recovered. Wanted: decide whether sentence-level salvage (keep the read passage, leave the torn rest in damaged) is acceptable to ship, or keep whole-line repair and accept the loss. This pass put back 2 (131→129) and joined 136 page tears in the 16 books not yet cut.",
+   "evidence": "Every damaged item is a whole page line, not a sentence: e.g. g1 ch10's item is the entire p2-01-p020 page ('\u0c97\u0cc1\u0ca3\u0cbf\u0ca4\u0cbe\u0c95\u0ccd\u0cb7\u0cb0\u0c97\u0cb3\u0cc1-4 \u0c92\u0ca4\u0ccd\u0cb5-\u0c93\u0ca4\u0ccd\u0cb5-\u0c94\u0ca4\u0ccd\u0cb5 ...' 300+ chars) and one shredded dialogue passage ('\u0c8f\u0ca8\u0cc1 \u0cb5i \u00c1\u0ca1 \u0cc1 \u0ca4\u0ccd\u0ca4\u0cbfg \u00c0\u0cc1 \u0cb5\u0cc6') blocks 95% readable text. 56 of 129 open mid-word (head on the previous page break): '\u0ccd\u0cb0 \u0cc0\u00c9 \u0cb6 : \u0cb8\u0c82\u0ca4\u0ccb\u0cb7, \u0ca6\u0cc1\u0c83\u0c96, \u0ca8\u0ccb\u0cb5\u0cc1 \u0c88 \u0c85\u0ca8\u0cc1\u00a8s\u00aa' (g3 ch01). 25 page lines hold at least one sentence the current gate can read (126 of 361 sentence pieces), but the tool inserts a line whole or not at all, so nothing is recovered. Wanted: decide whether sentence-level salvage (keep the read passage, leave the torn rest in damaged) is acceptable to ship, or keep whole-line repair and accept the loss. This pass put back 2 (131\u2192129) and joined 136 page tears in the 16 books not yet cut.",
    "history": []
   },
   {
