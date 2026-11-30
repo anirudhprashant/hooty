@@ -1,5 +1,5 @@
 {
- "next": 111,
+ "next": 114,
  "items": [
   {
    "id": 1,
@@ -1384,13 +1384,19 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org build 8267f0bc, english-g3-ch12-l5 hook at 390x844: whole 'Let's find out' button visible above the fold with space below; looked at live PNG"
+    },
+    {
+     "at": "2026-11-30 09:27",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: english-g3-ch12-l5 hook at 390x844, whole 'Let's find out' button visible with white card space below it (screenshot /tmp/v0930/f-0-hook.png); lesson played through cleanly"
     }
    ],
    "fixed_at": "2026-11-30 05:14",
    "fix_commit": "9dc45dbc",
    "fix_evidence": "phone-only hook CSS: Hooty 48px badge on the card, question at full 280px, caption 14/600 + credit 13/400",
-   "verified_at": "2026-11-30 05:14",
-   "verify_evidence": "hooty.org build 8267f0bc, english-g3-ch12-l5 hook at 390x844: whole 'Let's find out' button visible above the fold with space below; looked at live PNG",
+   "verified_at": "2026-11-30 09:27",
+   "verify_evidence": "hooty.org build 8267f0bc: english-g3-ch12-l5 hook at 390x844, whole 'Let's find out' button visible with white card space below it (screenshot /tmp/v0930/f-0-hook.png); lesson played through cleanly",
    "reopened_why": "english-g3-ch12-l5 hook on build 0367df10: action bar bottom 864 vs 844 viewport (+20), 'Let's find out' still cut"
   },
   {
@@ -1718,13 +1724,19 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org build 8267f0bc: live mathematics-g6 pack 0 hits for 'Table N/Figure N'; g6-ch1-l3 concept now reads 'Many different sequences can be drawn as pictures'; g2 0 hits too"
+    },
+    {
+     "at": "2026-11-30 09:27",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: live packs read over curl, numbered Table/Figure references = 0 across all 43 packs (only hit is a Wikimedia credit URL 'File:Table3.jpg' in mathematics-g4); mathematics-g6-ch1-l3 concept no longer says Table 1"
     }
    ],
    "fixed_at": "2026-11-30 05:14",
    "fix_commit": "12ae2d2c",
    "fix_evidence": "figure-refs.py rewrites in sources (54->0), packs rebuilt; figure-refs --check reads 0 packs 0 sources",
-   "verified_at": "2026-11-30 05:14",
-   "verify_evidence": "hooty.org build 8267f0bc: live mathematics-g6 pack 0 hits for 'Table N/Figure N'; g6-ch1-l3 concept now reads 'Many different sequences can be drawn as pictures'; g2 0 hits too",
+   "verified_at": "2026-11-30 09:27",
+   "verify_evidence": "hooty.org build 8267f0bc: live packs read over curl, numbered Table/Figure references = 0 across all 43 packs (only hit is a Wikimedia credit URL 'File:Table3.jpg' in mathematics-g4); mathematics-g6-ch1-l3 concept no longer says Table 1",
    "reopened_why": "hooty.org build 0367df10 live pack mathematics-g6-ch1-l3 still says 'In Table 1, the first seven sequences use pictures' in the concept and 'Table 1 shows pictures for its first seven sequences' in mcq -d3; no table or picture is drawn on the card"
   },
   {
@@ -2073,13 +2085,19 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org build 8267f0bc: played mathematics-g2-ch3-l1 live at 390, 46 steps 14/14 celebrated; the step-11 fill-blank shows the rewritten in-order list and scoring accepted it"
+    },
+    {
+     "at": "2026-11-30 09:27",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 step 10 reads '38, ______, 58, 65 and 98, in order from smallest to largest. The blank card is 6 more than 38.' - answer 44 derivable, 46 steps 14/14 celebrated"
     }
    ],
    "fixed_at": "2026-11-30 05:14",
    "fix_commit": "f9217143",
    "fix_evidence": "g2-ch3-l1-a4 '38, ______, 58, 65 and 98 ... 6 more than 38' (44); g3-ch3-l6-a3 number-line gap (21); g3-ch9-l4-a4 real +30 run 830,860,_,920 (890)",
-   "verified_at": "2026-11-30 05:14",
-   "verify_evidence": "hooty.org build 8267f0bc: played mathematics-g2-ch3-l1 live at 390, 46 steps 14/14 celebrated; the step-11 fill-blank shows the rewritten in-order list and scoring accepted it"
+   "verified_at": "2026-11-30 09:27",
+   "verify_evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 step 10 reads '38, ______, 58, 65 and 98, in order from smallest to largest. The blank card is 6 more than 38.' - answer 44 derivable, 46 steps 14/14 celebrated"
   },
   {
    "id": 102,
@@ -2088,7 +2106,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
-   "status": "verified",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -2102,13 +2120,20 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 concept at 390 no longer says 'look at the picture / make number cards'; concept-refs strict 0 across 43 live packs"
+    },
+    {
+     "at": "2026-11-30 09:27",
+     "to": "open",
+     "why": "bodies reworded, but the key points still tell a child to look at a picture the app does not draw: mathematics-g2-ch2-l1 step 9 at 390 shows 'Remember: Observe instruments in the picture.' with text only (screenshot /tmp/v0930/points-step.png); g2-ch3-l1 body still says 'you write their numbers by counting the beads' with no ginladi on screen",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-11-30 05:14",
    "fix_commit": "f9217143",
    "fix_evidence": "19 concept bodies rewritten from instruction to statement; new tools/concept-refs.py --check strict 0 of 43 packs",
-   "verified_at": "2026-11-30 05:14",
-   "verify_evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 concept at 390 no longer says 'look at the picture / make number cards'; concept-refs strict 0 across 43 live packs"
+   "verified_at": "2026-11-30 09:27",
+   "verify_evidence": "",
+   "reopened_why": "bodies reworded, but the key points still tell a child to look at a picture the app does not draw: mathematics-g2-ch2-l1 step 9 at 390 shows 'Remember: Observe instruments in the picture.' with text only (screenshot /tmp/v0930/points-step.png); g2-ch3-l1 body still says 'you write their numbers by counting the beads' with no ginladi on screen"
   },
   {
    "id": 103,
@@ -2227,6 +2252,39 @@
    "fixed_at": "2026-11-30 08:03",
    "fix_commit": "da616c03",
    "fix_evidence": "resolves the main worktree via git worktree list, unsets a leaked GIT_DIR, refuses a top-level of links; re-archived at a841171a: 27,504 files, 0 symlinks, handoff + PLAYBOOK + deep.json present in HEAD"
+  },
+  {
+   "id": 111,
+   "title": "Seven practice questions open with a comma; the lead-in clause was lost",
+   "where": "english-g10-ch2-l6-a2 ', what twin obligations...'; mathematics-g7-ch9-l1-a2; science-g7-ch5-l1-a8; science-g8-ch3-l4-a8; social-science-g10-ch20-l2-a9; social-science-g8-ch3-l4-a7; social-science-g9-ch9-l2-a9",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-11-30 09:27",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 112,
+   "title": "Generated fraction questions print ordinal names as a digit and '-th' ('one 2-th of a route')",
+   "where": "mathematics-g5-ch2-l1 c4, c7 and w2: gen.template and gen.steps say 'one {b}-th ... one {d}-th'; the app renders the template on first play, so a child reads 'one 2-th of a route and one 8-th of a route'",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-11-30 09:27",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 113,
+   "title": "36 lesson lines have no recorded clip, so they fall back to the phone's own robot voice",
+   "where": "public/audio manifest vs packs: class6-sst 4, english-g1 1, english-g2 7, english-g3 1, english-g4 1, hindi-g2 4, mathematics-g1 3, g2 5, g4 3, g5 1, g6 3, g7 1, g9 2",
+   "kind": "data",
+   "found_by": "verify",
+   "found_at": "2026-11-30 09:27",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }
