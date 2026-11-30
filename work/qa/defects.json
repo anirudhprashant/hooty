@@ -1,5 +1,5 @@
 {
- "next": 103,
+ "next": 114,
  "items": [
   {
    "id": 1,
@@ -1358,7 +1358,7 @@
    "kind": "design",
    "found_by": "integrator",
    "found_at": "2026-11-29 16:40",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -1372,13 +1372,31 @@
      "to": "open",
      "why": "english-g3-ch12-l5 hook on build 0367df10: action bar bottom 864 vs 844 viewport (+20), 'Let's find out' still cut",
      "evidence": ""
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "fixed",
+     "why": "",
+     "evidence": "phone-only hook CSS: Hooty 48px badge on the card, question at full 280px, caption 14/600 + credit 13/400"
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc, english-g3-ch12-l5 hook at 390x844: whole 'Let's find out' button visible above the fold with space below; looked at live PNG"
+    },
+    {
+     "at": "2026-11-30 09:27",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: english-g3-ch12-l5 hook at 390x844, whole 'Let's find out' button visible with white card space below it (screenshot /tmp/v0930/f-0-hook.png); lesson played through cleanly"
     }
    ],
-   "fixed_at": "2026-11-30 00:59",
+   "fixed_at": "2026-11-30 05:14",
    "fix_commit": "9dc45dbc",
-   "fix_evidence": "Phone hook screen rebuilt in public/css/ui.css: Hooty is a 48px badge on the question card's corner with the kicker on the same line, question at full measure (280px), caption 14px/600 with the Commons credit quiet at 13px/400. english-g3-ch12-l5 CTA 698-754 (was 808-864, 20px under the fold). 15 worst hook screens by prompt+caption length across 15 books: 7 under the fold before (worst -54), all 15 now clear by 46-204. Random 60-lesson sample: 0 below fold (was 1), median clearance 65 -> 110. design-audit 181/181, fold-audit 0, hook-audit 43 books 0 below fold. Needs live verify by the integrator.",
-   "verified_at": "2026-11-30 03:14",
-   "verify_evidence": "",
+   "fix_evidence": "phone-only hook CSS: Hooty 48px badge on the card, question at full 280px, caption 14/600 + credit 13/400",
+   "verified_at": "2026-11-30 09:27",
+   "verify_evidence": "hooty.org build 8267f0bc: english-g3-ch12-l5 hook at 390x844, whole 'Let's find out' button visible with white card space below it (screenshot /tmp/v0930/f-0-hook.png); lesson played through cleanly",
    "reopened_why": "english-g3-ch12-l5 hook on build 0367df10: action bar bottom 864 vs 844 viewport (+20), 'Let's find out' still cut"
   },
   {
@@ -1680,7 +1698,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-29 21:27",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Read the passage card at 390: 'Table 1 gives you picture-based examples' with no table on screen, then an mcq asks what Table 1 shows.",
    "history": [
     {
@@ -1696,23 +1714,29 @@
      "evidence": ""
     },
     {
-     "at": "2026-11-30 04:04",
+     "at": "2026-11-30 05:14",
      "to": "fixed",
      "why": "",
-     "evidence": "the sources were already rewritten by teach (figure-refs.py, 54 -> 0) but mathematics-g4/g5/g6 packs were still the pre-fix build. Rebuilt all three with assemble-pack: grep 'Table [0-9]|Figure [0-9]' = 0 in the three packs, 20/88/50 changed lines are the rewrites and nothing else (activity counts identical: g4 1,870, g5 1,928, g6 1,415). g6 concept now reads 'Many different sequences can be drawn as pictures' and the mcq 'The page shows pictures for seven number sequences'."
+     "evidence": "figure-refs.py rewrites in sources (54->0), packs rebuilt; figure-refs --check reads 0 packs 0 sources"
     },
     {
-     "at": "2026-11-30 04:05",
-     "to": "fixed",
+     "at": "2026-11-30 05:14",
+     "to": "verified",
      "why": "",
-     "evidence": "sources were already fixed by teach; mathematics-g4/g5/g6 packs were built before them. Rebuilt: 0 Table/Figure refs in the three packs, activity counts identical (1,870/1,928/1,415)."
+     "evidence": "hooty.org build 8267f0bc: live mathematics-g6 pack 0 hits for 'Table N/Figure N'; g6-ch1-l3 concept now reads 'Many different sequences can be drawn as pictures'; g2 0 hits too"
+    },
+    {
+     "at": "2026-11-30 09:27",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: live packs read over curl, numbered Table/Figure references = 0 across all 43 packs (only hit is a Wikimedia credit URL 'File:Table3.jpg' in mathematics-g4); mathematics-g6-ch1-l3 concept no longer says Table 1"
     }
    ],
-   "fixed_at": "2026-11-30 04:05",
-   "fix_commit": "f9217143",
-   "fix_evidence": "sources were already fixed by teach; mathematics-g4/g5/g6 packs were built before them. Rebuilt: 0 Table/Figure refs in the three packs, activity counts identical (1,870/1,928/1,415).",
-   "verified_at": "2026-11-30 03:15",
-   "verify_evidence": "",
+   "fixed_at": "2026-11-30 05:14",
+   "fix_commit": "12ae2d2c",
+   "fix_evidence": "figure-refs.py rewrites in sources (54->0), packs rebuilt; figure-refs --check reads 0 packs 0 sources",
+   "verified_at": "2026-11-30 09:27",
+   "verify_evidence": "hooty.org build 8267f0bc: live packs read over curl, numbered Table/Figure references = 0 across all 43 packs (only hit is a Wikimedia credit URL 'File:Table3.jpg' in mathematics-g4); mathematics-g6-ch1-l3 concept no longer says Table 1",
    "reopened_why": "hooty.org build 0367df10 live pack mathematics-g6-ch1-l3 still says 'In Table 1, the first seven sequences use pictures' in the concept and 'Table 1 shows pictures for its first seven sequences' in mcq -d3; no table or picture is drawn on the card"
   },
   {
@@ -2047,25 +2071,33 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
-     "at": "2026-11-30 04:04",
+     "at": "2026-11-30 05:14",
      "to": "fixed",
      "why": "",
-     "evidence": "a4 now reads 'The number cards are 38, ______, 58, 65 and 98 ... the blank card is 6 more than 38', answered 44 on screen at 390 (Yes!); g3-ch3-l6-a3 asks how many whole numbers lie strictly between 124 and 146 on a list the card prints (21, 'The stars are singing for you!'); g3-ch9-l4-a4 is a real +30 run 830, 860, ______, 920 (890, 'Wonderful!'). Played both lessons end to end locally: 46 steps 14/14 and 40 steps 13/13."
+     "evidence": "g2-ch3-l1-a4 '38, ______, 58, 65 and 98 ... 6 more than 38' (44); g3-ch3-l6-a3 number-line gap (21); g3-ch9-l4-a4 real +30 run 830,860,_,920 (890)"
     },
     {
-     "at": "2026-11-30 04:05",
-     "to": "fixed",
+     "at": "2026-11-30 05:14",
+     "to": "verified",
      "why": "",
-     "evidence": "a4 reads 'The number cards are 38, ______, 58, 65 and 98 ... blank is 6 more than 38' answered 44 on screen (Yes!); g3-ch3-l6-a3 asks how many whole numbers lie strictly between 124 and 146 on a list it prints (21, 'stars are singing'); g3-ch9-l4-a4 is a real +30 run 830,860,___,920 (890, 'Wonderful!'). Played end to end locally: g2 46 steps 14/14, g3 40 steps 13/13; live g2 is stuck at that card."
+     "evidence": "hooty.org build 8267f0bc: played mathematics-g2-ch3-l1 live at 390, 46 steps 14/14 celebrated; the step-11 fill-blank shows the rewritten in-order list and scoring accepted it"
+    },
+    {
+     "at": "2026-11-30 09:27",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 step 10 reads '38, ______, 58, 65 and 98, in order from smallest to largest. The blank card is 6 more than 38.' - answer 44 derivable, 46 steps 14/14 celebrated"
     }
    ],
-   "fixed_at": "2026-11-30 04:05",
+   "fixed_at": "2026-11-30 05:14",
    "fix_commit": "f9217143",
-   "fix_evidence": "a4 reads 'The number cards are 38, ______, 58, 65 and 98 ... blank is 6 more than 38' answered 44 on screen (Yes!); g3-ch3-l6-a3 asks how many whole numbers lie strictly between 124 and 146 on a list it prints (21, 'stars are singing'); g3-ch9-l4-a4 is a real +30 run 830,860,___,920 (890, 'Wonderful!'). Played end to end locally: g2 46 steps 14/14, g3 40 steps 13/13; live g2 is stuck at that card."
+   "fix_evidence": "g2-ch3-l1-a4 '38, ______, 58, 65 and 98 ... 6 more than 38' (44); g3-ch3-l6-a3 number-line gap (21); g3-ch9-l4-a4 real +30 run 830,860,_,920 (890)",
+   "verified_at": "2026-11-30 09:27",
+   "verify_evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 step 10 reads '38, ______, 58, 65 and 98, in order from smallest to largest. The blank card is 6 more than 38.' - answer 44 derivable, 46 steps 14/14 celebrated"
   },
   {
    "id": 102,
@@ -2074,25 +2106,185 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 05:14",
+     "to": "fixed",
+     "why": "",
+     "evidence": "19 concept bodies rewritten from instruction to statement; new tools/concept-refs.py --check strict 0 of 43 packs"
+    },
+    {
+     "at": "2026-11-30 05:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 8267f0bc: mathematics-g2-ch3-l1 concept at 390 no longer says 'look at the picture / make number cards'; concept-refs strict 0 across 43 live packs"
+    },
+    {
+     "at": "2026-11-30 09:27",
+     "to": "open",
+     "why": "bodies reworded, but the key points still tell a child to look at a picture the app does not draw: mathematics-g2-ch2-l1 step 9 at 390 shows 'Remember: Observe instruments in the picture.' with text only (screenshot /tmp/v0930/points-step.png); g2-ch3-l1 body still says 'you write their numbers by counting the beads' with no ginladi on screen",
+     "evidence": ""
+    }
+   ],
+   "fixed_at": "2026-11-30 05:14",
+   "fix_commit": "f9217143",
+   "fix_evidence": "19 concept bodies rewritten from instruction to statement; new tools/concept-refs.py --check strict 0 of 43 packs",
+   "verified_at": "2026-11-30 09:27",
+   "verify_evidence": "",
+   "reopened_why": "bodies reworded, but the key points still tell a child to look at a picture the app does not draw: mathematics-g2-ch2-l1 step 9 at 390 shows 'Remember: Observe instruments in the picture.' with text only (screenshot /tmp/v0930/points-step.png); g2-ch3-l1 body still says 'you write their numbers by counting the beads' with no ginladi on screen"
+  },
+  {
+   "id": 103,
+   "title": "g2-ch3-l1 concept describes a ginladi, number cards and a number strip the card never draws",
+   "where": "mathematics-g2 ch3 l1 concept, Class 2 maths (dense for the grade)",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-11-30 05:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 104,
+   "title": "131 Kannada lesson lines still damaged after the 30 Nov text-repair pass (91 g3, 25 g1, 15 sl-g3; 56 open mid-word)",
+   "where": "work/kannada-g3/kn/ch05.json (52 lines), ch02 (19), ch03 (15); work/kannada-g1/kn/ch10, ch11; work/kannada-sl-g3/kn/ch01",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-30 05:48",
+   "status": "open",
+   "evidence": "kannada-repair.py --report = 131 after --apply put back 11 (142 at the start of the pass). 56 of the 131 open on a vowel sign or virama because their head sat on the previous page break and no rule can rebuild it. Exact lines still waiting: '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' (g3 ch01); 'ಪಲ್ಯ-ತgಕ Áರಿಯಿಂದ ಮಾಡಿದ ಪದಾಥ್ರ, ತಾಳದ ; ದಂಟು-ಒಂದು ಜಾತಿಯ ತgಕ Áರಿ' (g1 ch05); 'ಯಾರ¥್ಪ ನ£್ನÀ ನ್ನು ಈ ಥರ ಕgಂ' (sl-g3 ch01). Supersedes the stale counts in #58 and #72.",
+   "history": []
+  },
+  {
+   "id": 105,
+   "title": "Cards ask what the text asks you to do instead of asking the thing itself",
+   "where": "21 cards site-wide, 6 in english-g3 and 3 each in english-g2 and english-g5",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 06:29",
+   "status": "open",
+   "evidence": "hooty.org packs, 30 Nov: 'Which question does the reflection ask you to recall?' (the-world-around-us-g3-ch5-l5-a8), 'What does the text ask you to share?' (english-g3-ch4-l3-a5), 'What does the table ask you to note?' (mathematics-g2-ch2-l3-a2), 'The teacher may ask you which question?' (english-g2-ch12-l2-a9). tools/meta_questions.py is_meta only drops questions about the task, not questions about the book's own instructions, so these survive the build",
+   "history": []
+  },
+  {
+   "id": 106,
+   "title": "A lesson's concept body leaves out facts its own cards test, so the answer lives nowhere a child can read",
+   "where": "the-world-around-us-g3 ch4-l6 (Rafflesia, bamboo, sugar cane) and ch2-l3 (the reserved seat); 12 in-lesson cards in the book",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 06:29",
+   "status": "open",
+   "evidence": "facts.json ch4 l6 carries 6.6-6.9 (bamboo is the tallest grass, Rafflesia in Mizoram, as big as an umbrella) and five cards ask them, but the concept body only covers plant parts and bark; ch2-l3 a6 and d4 test 'a seat reserved for older people' and the body never says it. Other answers absent from the body: ch2-l5-x2 'Ujjain', ch6-l5-a5 'papad or murukku', ch12-l1-a8 'Germs'",
+   "history": []
+  },
+  {
+   "id": 107,
+   "title": "Class 1-3 maths cards carry prompts over 24 words, mostly in one arithmetic template",
+   "where": "mathematics-g1 (171), mathematics-g2 (171), mathematics-g3 (206)",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-11-30 06:29",
+   "status": "open",
+   "evidence": "tools/question-audit.py on 30 Nov: 548 of the 668 too-long-for-the-grade faults in Classes 1-3 sit in the three mathematics books; the remaining seven books hold 120 between them",
+   "history": []
+  },
+  {
+   "id": 108,
+   "title": "Hindi deep cards teach the wrong gender: 'तना मोटी होगी' where the page says 'तना मोटा होगा'",
+   "where": "hindi-g3/ch5 lesson l4 deep + exam x1",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-11-30 07:59",
    "status": "fixed",
    "evidence": "",
    "history": [
     {
-     "at": "2026-11-30 04:04",
+     "at": "2026-11-30 07:59",
      "to": "fixed",
      "why": "",
-     "evidence": "17 concept cards rewritten so the card carries the information instead of pointing at a drawing: maths-g2 ch3-l1 (ginladi), ch2-l1 (instruments), ch2-l3 (solid shapes), ch7-l4 (mangoes), ch11-l1 (favourite colours); english-g3 ch4-l5 (puppet); maths-g1 ch13-l2 (garden), ch9-l2 (festivals); english-g1 ch2-l4 (picture actions); english-g2 ch3-l4, ch4-l6, ch5-l6, ch9-l6, ch10-l5, ch12-l2; english-g4 ch1-l5; maths-g5 ch15-l6. New gate tools/concept-refs.py --check: strict 0 of 43 packs (it caught a 47-body family), loose 18 left for teach to read. Seen at 390: g2 ch3-l1 step 6, english-g3 ch4-l5 step 2, maths-g1 ch9-l2 step 2 all read as statements with Next clear."
-    },
-    {
-     "at": "2026-11-30 04:05",
-     "to": "fixed",
-     "why": "",
-     "evidence": "19 concept cards rewritten so the card carries the information instead of pointing at a drawing: maths-g2 ch3-l1, ch2-l1, ch2-l3, ch7-l4, ch11-l1; maths-g1 ch13-l2, ch9-l2, ch10-l4; english-g3 ch4-l5; english-g1 ch2-l4; english-g2 ch3-l4, ch4-l6, ch5-l6, ch7-l4, ch9-l6, ch10-l5, ch12-l2; english-g4 ch1-l5; maths-g5 ch15-l6. New gate tools/concept-refs.py --check: strict 0 of 43 packs, loose 16 left for teach. Seen at 390: g2 ch3-l1 step 6, english-g3 ch4-l5 step 2, maths-g1 ch9-l2 step 2, Next clear."
+     "evidence": "deep.json + exam x1: 8 strings now agree with the page ('उसका तना मोटा होगा'), 3 why lines name the real misconception; pack reads तना मोटी 0, तना मोटा 16; missed prompt answered wrong on purpose at 390 reads 'पाठ कहता है कि बड़े पेड़ का तना मोटा होगा, पतला नहीं'"
     }
    ],
-   "fixed_at": "2026-11-30 04:05",
-   "fix_commit": "f9217143",
-   "fix_evidence": "19 concept cards rewritten so the card carries the information instead of pointing at a drawing: maths-g2 ch3-l1, ch2-l1, ch2-l3, ch7-l4, ch11-l1; maths-g1 ch13-l2, ch9-l2, ch10-l4; english-g3 ch4-l5; english-g1 ch2-l4; english-g2 ch3-l4, ch4-l6, ch5-l6, ch7-l4, ch9-l6, ch10-l5, ch12-l2; english-g4 ch1-l5; maths-g5 ch15-l6. New gate tools/concept-refs.py --check: strict 0 of 43 packs, loose 16 left for teach. Seen at 390: g2 ch3-l1 step 6, english-g3 ch4-l5 step 2, maths-g1 ch9-l2 step 2, Next clear."
+   "fixed_at": "2026-11-30 07:59",
+   "fix_commit": "77c5d283",
+   "fix_evidence": "deep.json + exam x1: 8 strings now agree with the page ('उसका तना मोटा होगा'), 3 why lines name the real misconception; pack reads तना मोटी 0, तना मोटा 16; missed prompt answered wrong on purpose at 390 reads 'पाठ कहता है कि बड़े पेड़ का तना मोटा होगा, पतला नहीं'"
+  },
+  {
+   "id": 109,
+   "title": "Devanagari gate was blind: no word list, and text-gate measured with no dictionary at all",
+   "where": "tools/hindi-scan.py, tools/text-gate.py",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-11-30 07:59",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 07:59",
+     "to": "fixed",
+     "why": "",
+     "evidence": "hindi-scan exit 2 + names hindi-words.sh when the list is absent; split tail must stand alone (गे follows करें only); moved-mark trusts our own spelling (मेहंदी 8x, मेंहदी 0x); text-gate passes dict+corpus and refuses when blind. 7 flagged lessons -> 0, 32 splits repaired"
+    }
+   ],
+   "fixed_at": "2026-11-30 07:59",
+   "fix_commit": "77c5d283",
+   "fix_evidence": "hindi-scan exit 2 + names hindi-words.sh when the list is absent; split tail must stand alone (गे follows करें only); moved-mark trusts our own spelling (मेहंदी 8x, मेंहदी 0x); text-gate passes dict+corpus and refuses when blind. 7 flagged lessons -> 0, 32 splits repaired"
+  },
+  {
+   "id": 110,
+   "title": "backup-work.sh run from a lane replaced 27,526 real files in the private repo with 58 links",
+   "where": "tools/backup-work.sh",
+   "kind": "data",
+   "found_by": "teach",
+   "found_at": "2026-11-30 08:03",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 08:03",
+     "to": "fixed",
+     "why": "",
+     "evidence": "resolves the main worktree via git worktree list, unsets a leaked GIT_DIR, refuses a top-level of links; re-archived at a841171a: 27,504 files, 0 symlinks, handoff + PLAYBOOK + deep.json present in HEAD"
+    }
+   ],
+   "fixed_at": "2026-11-30 08:03",
+   "fix_commit": "da616c03",
+   "fix_evidence": "resolves the main worktree via git worktree list, unsets a leaked GIT_DIR, refuses a top-level of links; re-archived at a841171a: 27,504 files, 0 symlinks, handoff + PLAYBOOK + deep.json present in HEAD"
+  },
+  {
+   "id": 111,
+   "title": "Seven practice questions open with a comma; the lead-in clause was lost",
+   "where": "english-g10-ch2-l6-a2 ', what twin obligations...'; mathematics-g7-ch9-l1-a2; science-g7-ch5-l1-a8; science-g8-ch3-l4-a8; social-science-g10-ch20-l2-a9; social-science-g8-ch3-l4-a7; social-science-g9-ch9-l2-a9",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-11-30 09:27",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 112,
+   "title": "Generated fraction questions print ordinal names as a digit and '-th' ('one 2-th of a route')",
+   "where": "mathematics-g5-ch2-l1 c4, c7 and w2: gen.template and gen.steps say 'one {b}-th ... one {d}-th'; the app renders the template on first play, so a child reads 'one 2-th of a route and one 8-th of a route'",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-11-30 09:27",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 113,
+   "title": "36 lesson lines have no recorded clip, so they fall back to the phone's own robot voice",
+   "where": "public/audio manifest vs packs: class6-sst 4, english-g1 1, english-g2 7, english-g3 1, english-g4 1, hindi-g2 4, mathematics-g1 3, g2 5, g4 3, g5 1, g6 3, g7 1, g9 2",
+   "kind": "data",
+   "found_by": "verify",
+   "found_at": "2026-11-30 09:27",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }
