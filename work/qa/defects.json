@@ -1,5 +1,5 @@
 {
- "next": 114,
+ "next": 116,
  "items": [
   {
    "id": 1,
@@ -2106,7 +2106,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 03:14",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
    "history": [
     {
@@ -2126,11 +2126,17 @@
      "to": "open",
      "why": "bodies reworded, but the key points still tell a child to look at a picture the app does not draw: mathematics-g2-ch2-l1 step 9 at 390 shows 'Remember: Observe instruments in the picture.' with text only (screenshot /tmp/v0930/points-step.png); g2-ch3-l1 body still says 'you write their numbers by counting the beads' with no ginladi on screen",
      "evidence": ""
+    },
+    {
+     "at": "2026-11-30 10:28",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Concepts rewritten in work/mathematics-g2/ch02,ch03 (body + keyPoints) so the Remember page carries the facts in words. Seen at 390: g2-ch2-l1 Remember reads 'A drum and a matka are round like a sphere or a cylinder.' etc., no 'instruments in the picture'; g2-ch3-l1 body says 'A ginladi is a counting frame with beads' and key points state facts, no 'Make and place number cards'. tools/concept-refs.py now scans keyPoints (and requires an instruction verb before 'in the picture'), found 3 more (english-g2 x2, mathematics-g4), all rewritten; strict 0 of 43, loose 20 printed for teach."
     }
    ],
-   "fixed_at": "2026-11-30 05:14",
-   "fix_commit": "f9217143",
-   "fix_evidence": "19 concept bodies rewritten from instruction to statement; new tools/concept-refs.py --check strict 0 of 43 packs",
+   "fixed_at": "2026-11-30 10:28",
+   "fix_commit": "1f0a3593",
+   "fix_evidence": "Concepts rewritten in work/mathematics-g2/ch02,ch03 (body + keyPoints) so the Remember page carries the facts in words. Seen at 390: g2-ch2-l1 Remember reads 'A drum and a matka are round like a sphere or a cylinder.' etc., no 'instruments in the picture'; g2-ch3-l1 body says 'A ginladi is a counting frame with beads' and key points state facts, no 'Make and place number cards'. tools/concept-refs.py now scans keyPoints (and requires an instruction verb before 'in the picture'), found 3 more (english-g2 x2, mathematics-g4), all rewritten; strict 0 of 43, loose 20 printed for teach.",
    "verified_at": "2026-11-30 09:27",
    "verify_evidence": "",
    "reopened_why": "bodies reworded, but the key points still tell a child to look at a picture the app does not draw: mathematics-g2-ch2-l1 step 9 at 390 shows 'Remember: Observe instruments in the picture.' with text only (screenshot /tmp/v0930/points-step.png); g2-ch3-l1 body still says 'you write their numbers by counting the beads' with no ginladi on screen"
@@ -2260,9 +2266,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-11-30 09:27",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 10:28",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Eight lead-in clauses restored (english-g10 ch2 l5/l6, mathematics-g7 ch9, science-g7 ch5, science-g8 ch3, social-science-g8 ch3, g9 ch9, g10 ch20). Scan of all 43 rebuilt packs: 0 prompts start with a comma. Seen at 390: science-g8-ch3-l4 step 17 'According to the chapter, how can communicable diseases spread?' with the lesson played to the celebration (10/10)."
+    }
+   ],
+   "fixed_at": "2026-11-30 10:28",
+   "fix_commit": "1f0a3593",
+   "fix_evidence": "Eight lead-in clauses restored (english-g10 ch2 l5/l6, mathematics-g7 ch9, science-g7 ch5, science-g8 ch3, social-science-g8 ch3, g9 ch9, g10 ch20). Scan of all 43 rebuilt packs: 0 prompts start with a comma. Seen at 390: science-g8-ch3-l4 step 17 'According to the chapter, how can communicable diseases spread?' with the lesson played to the celebration (10/10)."
   },
   {
    "id": 112,
@@ -2271,9 +2287,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-11-30 09:27",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 10:28",
+     "to": "fixed",
+     "why": "",
+     "evidence": "gen.template+steps rewritten from '{b}-th' to 1/{b} in work/mathematics-g5/ch02/ship/1.json (c4, c7, w2), pack rebuilt; seen at 390 in the app: c4 'A fraction kit has square pieces that each cover 1/2 of a whole and square pieces that each cover 1/4 ... How many 1/4 pieces cover the same area as one 1/2 piece?' typed 2 -> accepted (text-input--correct); c7 'some show 1/2 of the route, others show 1/6'; w2 'pieces of size 1/2 and pieces of size 1/6 ... 3 groups of 3'. No '{digit}-th' left in the pack."
+    }
+   ],
+   "fixed_at": "2026-11-30 10:28",
+   "fix_commit": "1f0a3593",
+   "fix_evidence": "gen.template+steps rewritten from '{b}-th' to 1/{b} in work/mathematics-g5/ch02/ship/1.json (c4, c7, w2), pack rebuilt; seen at 390 in the app: c4 'A fraction kit has square pieces that each cover 1/2 of a whole and square pieces that each cover 1/4 ... How many 1/4 pieces cover the same area as one 1/2 piece?' typed 2 -> accepted (text-input--correct); c7 'some show 1/2 of the route, others show 1/6'; w2 'pieces of size 1/2 and pieces of size 1/6 ... 3 groups of 3'. No '{digit}-th' left in the pack."
   },
   {
    "id": 113,
@@ -2282,6 +2308,28 @@
    "kind": "data",
    "found_by": "verify",
    "found_at": "2026-11-30 09:27",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 114,
+   "title": "The Kannada repair works a line at a time but a damaged line is a whole page, so one torn passage keeps a readable page out",
+   "where": "work/kannada-*/kn/*.json damaged[]; 129 lines left after the 30 Nov 09:35 pass (51 in g3 ch05, 19 in ch02, 15 in ch03, 15 in sl-g3 ch01)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-30 09:49",
+   "status": "open",
+   "evidence": "Every damaged item is a whole page line, not a sentence: e.g. g1 ch10's item is the entire p2-01-p020 page ('ಗುಣಿತಾಕ್ಷರಗಳು-4 ಒತ್ವ-ಓತ್ವ-ಔತ್ವ ...' 300+ chars) and one shredded dialogue passage ('ಏನು ವi Áಡ ು ತ್ತಿg Àು ವೆ') blocks 95% readable text. 56 of 129 open mid-word (head on the previous page break): '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' (g3 ch01). 25 page lines hold at least one sentence the current gate can read (126 of 361 sentence pieces), but the tool inserts a line whole or not at all, so nothing is recovered. Wanted: decide whether sentence-level salvage (keep the read passage, leave the torn rest in damaged) is acceptable to ship, or keep whole-line repair and accept the loss. This pass put back 2 (131→129) and joined 136 page tears in the 16 books not yet cut.",
+   "history": []
+  },
+  {
+   "id": 115,
+   "title": "The Class 2 ginladi checkpoint asks a child to help animals count steps to flowers the app never draws",
+   "where": "mathematics-g2-ch3-l1 checkpoint (chk): 'Can you help the little animals count their steps to the flowers?'",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-11-30 10:28",
    "status": "open",
    "evidence": "",
    "history": []
