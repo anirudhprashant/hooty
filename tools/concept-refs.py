@@ -29,9 +29,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # picture sentence *is* ("names who is in the picture") without promising a drawing, so the instruction
 # verb has to sit in the same sentence as the phrase.
 STRICT = re.compile(
-    r'(look at (the|each|these|those)? ?(picture|pictures|image|images|photo|photographs?|diagram|chart|table|column)'
+    r'(look at (?:the|each|these|those|this|that|a)? ?(?:\w+ ){0,2}(picture|pictures|image|images|photo|photographs?|diagram|chart|table|column|drawing|scene)'
     r'|read the words below|see in the picture|complete the table and blanks|fill in the table with'
-    r'|\b(?:look at|observe|study|see|count|read|complete|fill in|find)\b[^.]*\bin the picture\b)',
+    r'|\b(?:look at|observe|study|see|count|read|complete|fill in|find)\b[^.]*\bin the picture\b'
+    r'|\bfind\b[^.]*\bfrom the (?:picture|pictures|image|images|diagram|table|figure)\b)',
     re.I)
 LOOSE = re.compile(
     r'\b(look at|look closely|see|observe|study|complete|count|read|find|fill in)\b[^.]*'
