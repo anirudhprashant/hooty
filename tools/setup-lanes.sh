@@ -45,5 +45,18 @@ for lane in $LANES; do
   # the ignore rule matches a directory, not a symlink to one, so the link would show as untracked
   grep -qx 'public/audio' "$MAIN/.git/info/exclude" 2>/dev/null || echo 'public/audio' >> "$MAIN/.git/info/exclude"
 
+  # node tooling: the repo vendors no node_modules, so a bare worktree cannot even import the playwright
+  # that `tools/play-lesson.mjs` needs and a lane's eye check dies at ERR_MODULE_NOT_FOUND. Link the first
+  # install found on the box; the lane only needs the package to resolve from tools/.
+  if [ ! -e "$wt/node_modules/playwright" ]; then
+    for candidate in "$HOME"/agent-workspace/*/node_modules/playwright "$(npm root -g 2>/dev/null)"/playwright; do
+      if [ -d "$candidate" ]; then
+        mkdir -p "$wt/node_modules"
+        ln -sfn "$candidate" "$wt/node_modules/playwright"
+        break
+      fi
+    done
+  fi
+
   echo "$lane: $(git -C "$wt" status --porcelain | wc -l) changes in the tree, branch $(git -C "$wt" rev-parse --abbrev-ref HEAD)"
 done
