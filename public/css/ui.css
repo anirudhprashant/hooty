@@ -1165,6 +1165,9 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .explore__pick { display: block; margin-top: 2px; padding: 7px 12px; border-radius: 12px; background: #FFFDF7; border: 2px solid #F0E4CC; font-size: 16px; font-weight: 700; line-height: 1.35; color: #2F2440; }
 .explore__pick:empty { display: none; }
 .explore__tasks { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: var(--s2); }
+/* A finished card with three or more challenges drops the rows and keeps the takeaway as the one panel: `display:grid`
+   above outranks the browser's own [hidden] rule, so this needs its own class. */
+.explore__tasks.is-finished { display: none; }
 .explore__task { display: flex; gap: var(--s3); padding: var(--s3); border-radius: var(--radius-md); background: var(--primary-soft); line-height: 1.45; }
 .explore__task.is-done { background: var(--success-soft); }
 /* All challenges done: the checklist settles into quiet checked lines instead of three stacked green panels, so the
@@ -1182,6 +1185,8 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .explore__ask { display: block; font-weight: 700; }
 .explore__then { display: block; margin-top: 4px; font-weight: 500; animation: rise .3s var(--ease-out) both; }
 .explore__done { margin: var(--s2) 0; padding: var(--s3); border-radius: var(--radius-md); background: var(--success-soft); font-weight: 700; }
+/* The tick sits on the finished card's one panel, so the end of the challenges is visible and not just implied. */
+.explore__done svg { vertical-align: -3px; margin-right: 7px; color: var(--success); }
 .install-card { display: grid; gap: var(--s3); margin: var(--s4) 0; padding: var(--s4); border-radius: var(--radius-lg); background: var(--surface); }
 .install-card b { font-size: var(--fs-md); }
 .install-card span { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-sm); }

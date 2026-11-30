@@ -32,7 +32,9 @@ export default {
     const readout = el('p', { class: `explore__say${widget.cardReadout ? ' explore__say--sr' : ''}`, 'aria-live': 'polite' });
     const tasks = (activity.tasks || []).map((t) => ({ ...t, done: false }));
     const list = el('ol', { class: 'explore__tasks' });
-    const finished = el('p', { class: 'explore__done', hidden: true, text: activity.takeaway || t('wellExplored') });
+    // The takeaway is the one panel on a finished card: a tick on it says the challenges above are done, so the
+    // card does not jump from the last slider straight to a block of text with no completion cue.
+    const finished = el('p', { class: 'explore__done', hidden: true }, [icon('check', { size: 18 }), el('span', { text: activity.takeaway || t('wellExplored') })]);
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     // Which controls the child has actually moved. A slider whose position 0 is a real choice (the first word,
     // the first meaning) must not look chosen before it is touched, or the card pre-judges an answer.
@@ -77,7 +79,12 @@ export default {
       const aimed = keyed ? aimAt(v[driver]) : -1;
       const cur = keyed ? aimed : left;
       // One challenge is already written in big words above the card: repeating it as a numbered list is noise.
+      // Three or more ticked challenges fill a third of a phone with rows that restate the takeaway, and the child has
+      // just read each line as it ticked, so a finished card with three or more shows the takeaway alone. One or two
+      // stay as quiet checked lines (that shape fits). The rows stay in the DOM, so a screenshot or solve-explore still
+      // sees what was done.
       list.hidden = tasks.length <= 1 || (keyed && aimed < 0 && left >= 0);
+      list.classList.toggle('is-finished', left < 0 && tasks.length > 2);
       // When every challenge is done the checklist stops being a stack of panels (three green boxes and the takeaway
       // filled 340 px and pushed Next 29 px under the fold): the rows settle into quiet checked lines and the
       // takeaway below becomes the one panel on screen. The rows stay in the DOM, ticked, so the record of what the
