@@ -1,5 +1,5 @@
 {
- "next": 108,
+ "next": 111,
  "items": [
   {
    "id": 1,
@@ -2164,6 +2164,69 @@
    "status": "open",
    "evidence": "tools/question-audit.py on 30 Nov: 548 of the 668 too-long-for-the-grade faults in Classes 1-3 sit in the three mathematics books; the remaining seven books hold 120 between them",
    "history": []
+  },
+  {
+   "id": 108,
+   "title": "Hindi deep cards teach the wrong gender: 'तना मोटी होगी' where the page says 'तना मोटा होगा'",
+   "where": "hindi-g3/ch5 lesson l4 deep + exam x1",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-11-30 07:59",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 07:59",
+     "to": "fixed",
+     "why": "",
+     "evidence": "deep.json + exam x1: 8 strings now agree with the page ('उसका तना मोटा होगा'), 3 why lines name the real misconception; pack reads तना मोटी 0, तना मोटा 16; missed prompt answered wrong on purpose at 390 reads 'पाठ कहता है कि बड़े पेड़ का तना मोटा होगा, पतला नहीं'"
+    }
+   ],
+   "fixed_at": "2026-11-30 07:59",
+   "fix_commit": "77c5d283",
+   "fix_evidence": "deep.json + exam x1: 8 strings now agree with the page ('उसका तना मोटा होगा'), 3 why lines name the real misconception; pack reads तना मोटी 0, तना मोटा 16; missed prompt answered wrong on purpose at 390 reads 'पाठ कहता है कि बड़े पेड़ का तना मोटा होगा, पतला नहीं'"
+  },
+  {
+   "id": 109,
+   "title": "Devanagari gate was blind: no word list, and text-gate measured with no dictionary at all",
+   "where": "tools/hindi-scan.py, tools/text-gate.py",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-11-30 07:59",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 07:59",
+     "to": "fixed",
+     "why": "",
+     "evidence": "hindi-scan exit 2 + names hindi-words.sh when the list is absent; split tail must stand alone (गे follows करें only); moved-mark trusts our own spelling (मेहंदी 8x, मेंहदी 0x); text-gate passes dict+corpus and refuses when blind. 7 flagged lessons -> 0, 32 splits repaired"
+    }
+   ],
+   "fixed_at": "2026-11-30 07:59",
+   "fix_commit": "77c5d283",
+   "fix_evidence": "hindi-scan exit 2 + names hindi-words.sh when the list is absent; split tail must stand alone (गे follows करें only); moved-mark trusts our own spelling (मेहंदी 8x, मेंहदी 0x); text-gate passes dict+corpus and refuses when blind. 7 flagged lessons -> 0, 32 splits repaired"
+  },
+  {
+   "id": 110,
+   "title": "backup-work.sh run from a lane replaced 27,526 real files in the private repo with 58 links",
+   "where": "tools/backup-work.sh",
+   "kind": "data",
+   "found_by": "teach",
+   "found_at": "2026-11-30 08:03",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-11-30 08:03",
+     "to": "fixed",
+     "why": "",
+     "evidence": "resolves the main worktree via git worktree list, unsets a leaked GIT_DIR, refuses a top-level of links; re-archived at a841171a: 27,504 files, 0 symlinks, handoff + PLAYBOOK + deep.json present in HEAD"
+    }
+   ],
+   "fixed_at": "2026-11-30 08:03",
+   "fix_commit": "da616c03",
+   "fix_evidence": "resolves the main worktree via git worktree list, unsets a leaked GIT_DIR, refuses a top-level of links; re-archived at a841171a: 27,504 files, 0 symlinks, handoff + PLAYBOOK + deep.json present in HEAD"
   }
  ]
 }
