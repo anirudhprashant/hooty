@@ -1,5 +1,5 @@
 {
- "next": 122,
+ "next": 123,
  "items": [
   {
    "id": 1,
@@ -794,7 +794,17 @@
    "found_at": "2026-11-29 05:47",
    "status": "open",
    "evidence": "python3 tools/kannada-repair.py --report says 145 waiting after this pass (207 at the start, 48 read by the rules already in place, 14 more by the new torn-key rules). Breakdown: 51 start mid-word because the first letter sits on the previous page column (e.g. kannada-g1/kn/ch08 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ'), 21 have three or more torn keys in one line (e.g. kannada-g1/kn/ch04 '3) ಮಕ್ಕ¼ುÀ ... ಅಭ್ಯಾ¸U À ¼ À £ À ುÀ ್ನ'), 17 pass every structural check but hold a word the books never print (e.g. kannada-g1/kn/ch03 'ಪಲ್ಯ-ತgಕ Áರಿಯಿಂದ'), 16 still carry a font key as a letter (the danda-less 'i'/'k' glyphs, e.g. kannada-sl-g3/kn/ch01 'ಗ್ಗ YÐ ಚ್ಚ ಜ್ಜ kಜ್ಞ'), 17 have too few words to check, 7 have a mark with no letter to hang on, 6 carry a stray glyph, 4 a virama after a vowel sign, 2 end on a virama. Next pass: the 17 already passing every structural check need only a wider vocabulary, and the 51 need the page column joined in tools/kannada-text.py before cutting.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 14:07",
+     "to": "open",
+     "why": "still open after the 30 Nov text-repair pass: 124 waiting now, was 129 at the start and 145 when filed. 5 lines put back this pass (the ೆ+ೂ -> ೊ compound sign, the Ë = ೌ sign, the torn-tail shard join, and a band-stripper guard that no longer eats the tail of a torn word). Every repair must now keep every clean word and 75% of the line's letters, so a shredded line waits instead of shipping. The remainder is diagnosed in #122.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-11-30 14:07",
+   "verify_evidence": "",
+   "reopened_why": "still open after the 30 Nov text-repair pass: 124 waiting now, was 129 at the start and 145 when filed. 5 lines put back this pass (the ೆ+ೂ -> ೊ compound sign, the Ë = ೌ sign, the torn-tail shard join, and a band-stripper guard that no longer eats the tail of a torn word). Every repair must now keep every clean word and 75% of the line's letters, so a shredded line waits instead of shipping. The remainder is diagnosed in #122."
   },
   {
    "id": 37,
@@ -2451,6 +2461,17 @@
    "found_at": "2026-11-30 10:31",
    "status": "open",
    "evidence": "Picking 'Both island groups beside the Arabian Sea' was answered 'Lakshadweep is in the Arabian Sea, not the Bay of Bengal', which endorses the pick. The other whole-sea option's line argued 'Andaman and Nicobar are in the Bay of Bengal, not the Arabian Sea', endorsing the correct half again. Both lines sit on the right option (defect 62) but say the opposite of why it is wrong. Needs a site-wide sweep: a line that repeats a true fact about the correct answer without contradicting the chosen option.",
+   "history": []
+  },
+  {
+   "id": 122,
+   "title": "Kannada lines that still cannot be read are page-break fragments: the printed line was cut into pieces that landed on different lines",
+   "where": "work/kannada-g3/kn/ch05.json, work/kannada-g1/kn/ch08.json, work/kannada-sl-g3/kn/ch01.json (24 cut lessons, 124 lines)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-30 14:07",
+   "status": "open",
+   "evidence": "After the 30 Nov repair pass, 124 damaged lines wait (was 129). 56 of them open on a vowel sign or the head stroke because the head of the word sits on the previous page column and never reached this page's text; no mapping can rebuild it. The rest are words whose glyph runs pdftotext split into two to four fragments across a line break, so the head is on one line and the tail on the next and a token-level rule cannot join them. Example, kannada-g1 ch08: '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ' (the line above it ends mid-word); kannada-g3 ch05: 'À ುÀ ್ನ ಬಿಟ್ಟು ಬರೆಯಬೇಕು.'; kannada-sl-g3 ch01: 'À ುÀ ್ನ ಟೆಂಪೋದಲ್ಲಿ ತುಂಬಿಕೊಂಡು'. tools/kannada-repair.py --join finds 0 because joining the two lines still leaves a third fragment torn, so the vocabulary gate refuses the merge. The fix is a page-level reassembly pass that concatenates every fragment of one printed line (head strokes, signs and split keys included) before repairing, then re-cuts the lesson. Same lines as #14 and #36; this entry records the diagnosis and the approach.",
    "history": []
   }
  ]
