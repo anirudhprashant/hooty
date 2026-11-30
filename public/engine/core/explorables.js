@@ -5414,41 +5414,308 @@ export const WIDGETS = {
     subject: 'science',
     about: 'How a message crosses a distance: a drum, a runner, a pigeon, the post or a telephone, and the time each takes. For how people communicated long ago and how the post and the telephone changed it.',
     params: {},
-    sliders: [['how', 'How is the message sent? (slide to change)', 0, 4, 1, 0], ['km', 'Distance (km)', 10, 1000, 10, 100]],
+    sliders: [['how', 'How is the message sent?', 0, 4, 1, 0], ['km', 'How far away is the other person?', 10, 1000, 10, 100]],
     // what this control has chosen, in words: a bare index tells a child nothing
     sliderText: (v, key) => ({ how: ['drum', 'runner', 'pigeon', 'post', 'telephone'] })[key]?.[v[key]] ?? String(v[key]),
-    draw(v) {
-      const how = Math.max(0, Math.min(4, v.how | 0)), km = v.km;
-      const ways = [
-        { n: 'Drum', note: 'only as far as it can be heard' },
-        { n: 'Runner', note: 'about 40 km a day on foot' },
-        { n: 'Pigeon', note: 'about 60 km an hour' },
-        { n: 'Post', note: 'a letter, sorted and carried' },
-        { n: 'Telephone', note: 'the moment you speak' },
-      ];
-      const time = (i) => {
-        if (i === 0) return km <= 10 ? 1 : null;
-        if (i === 4) return 0;
-        if (i === 1) return Math.round((km / 40) * 24);          // days of walking, in hours
-        if (i === 2) return Math.round((km / 60) * 10) / 10;     // hours of flight
-        return Math.round(48 + (km / 500) * 24);                 // two days of sorting plus the journey
+    // The picture carries the read-out: the time sits on the card in large type, so printing the same two facts
+    // again as a paragraph under it only pushed Next off a 390 phone.
+    cardReadout: true,
+    draw(v, p, t = 0) {
+      const how = Math.max(0, Math.min(4, v.how | 0));
+      const km = Math.max(10, Math.round(v.km));
+      const names = ['Drum', 'Runner', 'Pigeon', 'Post', 'Telephone'];
+      const hours = how === 0 ? (km <= 10 ? 0 : null)
+        : how === 4 ? 0
+          : how === 1 ? (km / 40) * 24
+            : how === 2 ? km / 60
+              : 48 + (km / 500) * 24;
+      const size = (h) => (h < 10 ? (Math.round(h * 10) / 10).toFixed(1) : String(Math.round(h)));
+      const mins = (h) => Math.max(5, Math.round((h * 60) / 5) * 5);
+      const timeText = hours === null ? 'out of reach'
+        : hours === 0 ? 'at once'
+          : hours < 1 ? `${mins(hours)} minutes`
+            : hours < 24 ? `${size(hours)} hours`
+              : `${size(hours / 24)} days`;
+
+      // ---- the place: one road running from the near left to a house far off on the right.
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'mg-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFE6BE' }), s('stop', { offset: '100%', 'stop-color': '#FFF9EC' })]),
+        s('linearGradient', { id: 'mg-road', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F5E2BC' }), s('stop', { offset: '100%', 'stop-color': '#EBD09C' })]),
+        s('linearGradient', { id: 'mg-grass', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#BCDA9C' }), s('stop', { offset: '100%', 'stop-color': '#7FA95E' })]),
+        s('radialGradient', { id: 'mg-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '0.55' }), s('stop', { offset: '70%', 'stop-color': '#FFD451', 'stop-opacity': '0.18' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+        s('linearGradient', { id: 'mg-haze', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF9EC', 'stop-opacity': '0' }), s('stop', { offset: '100%', 'stop-color': '#FFF9EC', 'stop-opacity': '0.75' })]),
+      ]), R(0, 0, W, H, '#FFFDF6', { w: 0 })];
+      kids.push(R(0, 0, W, 192, 'url(#mg-sky)', { w: 0 }));
+      kids.push(CIRC(524, 44, 42, 'url(#mg-sun)', { w: 0 }));
+      kids.push(CIRC(524, 44, 16, '#FFD04A', { w: 0 }));
+      kids.push(CIRC(524, 44, 16, 'none', { s: '#F7B733', w: 2 }));
+      kids.push(s('g', { opacity: '0.85' }, [s('ellipse', { cx: 372, cy: 44, rx: 26, ry: 9, fill: '#FFFDF6' }), s('ellipse', { cx: 390, cy: 39, rx: 17, ry: 8, fill: '#FFFDF6' })]));
+      // two hill layers, a haze where the land meets the sky, then the verge
+      kids.push(s('path', { d: 'M 0 182 Q 74 132 156 162 Q 216 182 268 160 Q 322 136 386 162 Q 448 184 508 158 Q 556 138 600 156 L 600 300 L 0 300 Z', fill: '#CBE3B4' }));
+      kids.push(R(0, 150, W, 46, 'url(#mg-haze)', { w: 0 }));
+      kids.push(s('path', { d: 'M 0 194 Q 120 168 250 192 Q 360 212 470 188 Q 540 174 600 190 L 600 300 L 0 300 Z', fill: 'url(#mg-grass)' }));
+      // two trees on the far hill, for scale
+      for (const [tx, ty, ts] of [[46, 176, 0.9], [104, 170, 0.7]]) {
+        kids.push(L(tx, ty, tx, ty - 14 * ts, '#7A5A32', 3.4 * ts, { 'stroke-linecap': 'round' }));
+        kids.push(CIRC(tx, ty - 22 * ts, 11 * ts, '#6E9B4E', { w: 1.6 * ts, s: '#557B3A' }));
+        kids.push(CIRC(tx - 7 * ts, ty - 16 * ts, 8 * ts, '#7FA95E', { w: 1.4 * ts, s: '#557B3A' }));
+        kids.push(CIRC(tx + 7 * ts, ty - 17 * ts, 7.5 * ts, '#7FA95E', { w: 1.4 * ts, s: '#557B3A' }));
+      }
+      // the road: wide where the child stands, narrowing to a point on the horizon
+      kids.push(s('path', { d: 'M 124 300 L 544 178 L 570 178 L 402 300 Z', fill: 'url(#mg-road)' }));
+      kids.push(s('path', { d: 'M 124 300 L 544 178 L 552 178 L 176 300 Z', fill: 'rgba(122,88,32,0.09)' }));
+      kids.push(s('path', { d: 'M 402 300 L 570 178 L 578 178 L 436 300 Z', fill: 'rgba(122,88,32,0.07)' }));
+      // the centre line, its dashes shrinking into the distance
+      for (let i = 0; i < 9; i++) {
+        const a0 = 0.03 + i * 0.105, a1 = a0 + 0.055 - 0.022 * (a0);
+        kids.push(L(263 + a0 * 292, 300 - a0 * 122, 263 + a1 * 292, 300 - a1 * 122, '#FFFCF1', 7.5 - 4.6 * a0, { 'stroke-linecap': 'round' }));
+      }
+      // how far away the other person lives: 10 km is just past the field, 1,000 km is on the horizon
+      const depth = 0.30 + 0.62 * ((Math.log10(km) - 1) / 2);
+      const hsc = 1.02 - 0.52 * depth;
+      const hx = 398 + depth * 168 + 10 * hsc, hy = 300 - depth * 122;
+      const house = (cx, by, sc) => {
+        const w = 58 * sc, h = 32 * sc, x = cx - w / 2, y = by - h;
+        kids.push(s('ellipse', { cx, cy: by + 1.5, rx: w * 0.66, ry: 4 * sc + 1.2, fill: 'rgba(84,60,18,0.16)' }));
+        kids.push(R(x, y, w, h, '#FBEBD0', { w: 2 * sc, s: '#8A6B43', r: 2 * sc }));
+        kids.push(s('path', { d: `M ${x - 6 * sc} ${y + 2} L ${cx} ${y - 20 * sc} L ${x + w + 6 * sc} ${y + 2} Z`, fill: '#C0533A', stroke: '#8C3626', 'stroke-width': 2 * sc, 'stroke-linejoin': 'round' }));
+        kids.push(R(cx - 5 * sc, by - 17 * sc, 10 * sc, 17 * sc, '#7A4C21', { w: 1.4 * sc, s: '#5E3A18', r: 1.2 * sc }));
+        kids.push(R(x + 6 * sc, y + 8 * sc, 11 * sc, 10 * sc, '#FFC94D', { w: 1.4 * sc, s: '#C98A20' }));
+        kids.push(R(cx + w * 0.22, y - 13 * sc, 5 * sc, 11 * sc, '#B4593F', { w: 1.2 * sc, s: '#8C3626' }));
+        kids.push(s('path', { d: `M ${cx + w * 0.22 + 2.5 * sc} ${y - 14 * sc} q ${-5 * sc} ${-7 * sc} 0 ${-12 * sc} q ${5 * sc} ${-6 * sc} 0 ${-11 * sc}`, fill: 'none', stroke: '#C9BCA6', 'stroke-width': 2 * sc, 'stroke-linecap': 'round', opacity: 0.7 }));
+        // the letter box at the gate: the message has somewhere to land
+        kids.push(R(cx + w * 0.42, by - 9 * sc, 8 * sc, 9 * sc, '#C0392B', { w: 1.4 * sc, s: '#8C2218', r: 1 * sc }));
+        kids.push(L(cx + w * 0.42, by - 6 * sc, cx + w * 0.42 + 8 * sc, by - 6 * sc, '#FFF3D6', 1.5 * sc));
       };
-      const rows = ways.map((w, i) => ({ ...w, i, hours: time(i) }));
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, `A message to go ${km} km`, { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, 'how long it takes', { z: 14, w: 600, a: 'end', f: '#7a6b99' }));
-      rows.forEach((r, j) => {
-        const y = 50 + j * 46, sel = j === how;
-        kids.push(R(12, y, 576, 40, sel ? '#fff3d6' : '#ffffff', { w: sel ? 3 : 1.5, s: sel ? '#e8b44a' : '#e3dccb', r: 11 }));
-        kids.push(T(28, y + 25, r.n, { z: 16, w: 800, a: 'start', f: INK }));
-        kids.push(T(170, y + 25, r.note, { z: 14, w: 600, a: 'start', f: '#8a7aa8' }));
-        const days = (h) => (h / 24 >= 10 ? String(Math.round(h / 24)) : (h / 24).toFixed(1));
-        const label = r.hours === null ? 'not that far' : r.hours === 0 ? 'at once' : r.hours < 24 ? `${r.hours} h` : `${days(r.hours)} days`;
-        kids.push(T(566, y + 25, label, { z: 15, w: 800, a: 'end', f: sel ? '#a05600' : '#4a3b6b' }));
-      });
-      const r = rows[how];
-      const label = r.hours === null ? `A drum cannot be heard ${km} km away.` : r.hours === 0 ? 'A telephone message arrives at once, wherever the two people are.' : `By ${r.n.toLowerCase()}, a message ${km} km away takes about ${r.hours < 24 ? r.hours + ' hours' : (r.hours / 24 >= 10 ? Math.round(r.hours / 24) : (r.hours / 24).toFixed(1)) + ' days'}.`;
-      return { kids, say: `${label} Long ago people used drums, runners and pigeons; the post and then the telephone made a message travel in hours or at once.` };
+      house(hx, hy, hsc);
+
+      // ---- one small figure, used standing, running, or with an arm up
+      const person = (cx, fy, sc, o) => {
+        o = o || {};
+        const lean = o.lean || 0, stride = o.stride || 0, cloth = o.cloth || '#E8853A';
+        const hipX = cx + lean * 0.6, hipY = fy - 40 * sc;
+        const shoX = cx + lean, shoY = fy - 76 * sc;
+        const headX = cx + lean * 1.45, headY = fy - 92 * sc;
+        const skin = '#A9704A';
+        kids.push(s('ellipse', { cx: cx + lean * 0.4, cy: fy + 1.5, rx: 22 * sc, ry: 4.6 * sc, fill: 'rgba(84,60,18,0.22)' }));
+        // legs (and feet), striding when they run
+        kids.push(L(hipX - 5 * sc, hipY, hipX - (9 + 15 * stride) * sc, fy - 2 * sc, '#4A3B6B', 7 * sc, { 'stroke-linecap': 'round' }));
+        kids.push(L(hipX + 5 * sc, hipY, hipX + (9 + 15 * stride) * sc, fy - 2 * sc, '#4A3B6B', 7 * sc, { 'stroke-linecap': 'round' }));
+        kids.push(L(hipX - (9 + 15 * stride) * sc, fy - 2 * sc, hipX - (17 + 15 * stride) * sc, fy - 2 * sc, '#2F2440', 5 * sc, { 'stroke-linecap': 'round' }));
+        kids.push(L(hipX + (9 + 15 * stride) * sc, fy - 2 * sc, hipX + (17 + 15 * stride) * sc, fy - 2 * sc, '#2F2440', 5 * sc, { 'stroke-linecap': 'round' }));
+        // a long kurta
+        kids.push(s('path', { d: `M ${shoX - 12 * sc} ${shoY} Q ${shoX} ${shoY - 7 * sc} ${shoX + 12 * sc} ${shoY} L ${hipX + 15 * sc} ${hipY + 12 * sc} Q ${hipX} ${hipY + 18 * sc} ${hipX - 15 * sc} ${hipY + 12 * sc} Z`, fill: cloth, stroke: '#8C4A1A', 'stroke-width': 2 * sc, 'stroke-linejoin': 'round' }));
+        // arms: one raised with a stick, one bent up to the ear, or both swinging
+        const armY = shoY + 5 * sc;
+        if (o.armUp) {
+          kids.push(L(shoX - 10 * sc, armY, shoX - 24 * sc, armY + 22 * sc, skin, 6 * sc, { 'stroke-linecap': 'round' }));
+          if (o.stick === false) {
+            // arm up, the bird just gone
+            kids.push(L(shoX + 9 * sc, armY, shoX + 24 * sc, armY - 26 * sc, skin, 6 * sc, { 'stroke-linecap': 'round' }));
+          } else {
+            // the drumstick, held out level so its tip lands on the near head of the drum
+            kids.push(L(shoX + 9 * sc, armY, shoX + 26 * sc, armY - 16 * sc, skin, 6 * sc, { 'stroke-linecap': 'round' }));
+            kids.push(L(shoX + 26 * sc, armY - 16 * sc, shoX + 38 * sc, armY + 24 * sc, '#8A5A2B', 4 * sc, { 'stroke-linecap': 'round' }));
+          }
+        } else if (o.phone) {
+          kids.push(L(shoX - 10 * sc, armY, shoX - 20 * sc, armY + 24 * sc, skin, 6 * sc, { 'stroke-linecap': 'round' }));
+          kids.push(L(shoX + 9 * sc, armY, shoX + 16 * sc, armY - 6 * sc, skin, 6 * sc, { 'stroke-linecap': 'round' }));
+          kids.push(L(shoX + 16 * sc, armY - 6 * sc, headX + 9 * sc, headY + 4 * sc, skin, 6 * sc, { 'stroke-linecap': 'round' }));
+        } else {
+          kids.push(L(shoX - 10 * sc, armY, shoX - (18 + 9 * stride) * sc, armY + (20 - 4 * stride) * sc, skin, 6 * sc, { 'stroke-linecap': 'round' }));
+          kids.push(L(shoX + 10 * sc, armY, shoX + (21 + 10 * stride) * sc, armY + (12 - 12 * stride) * sc, skin, 6 * sc, { 'stroke-linecap': 'round' }));
+        }
+        // head, hair, eye and a small smile
+        kids.push(CIRC(headX, headY, 11 * sc, skin, { w: 2 * sc, s: '#6E4426' }));
+        kids.push(s('path', { d: `M ${headX - 11 * sc} ${headY - 2 * sc} Q ${headX} ${headY - 20 * sc} ${headX + 11 * sc} ${headY - 2 * sc} Q ${headX} ${headY - 8 * sc} ${headX - 11 * sc} ${headY - 2 * sc} Z`, fill: '#2A1A4A', stroke: 'none' }));
+        kids.push(s('path', { d: `M ${headX + 10 * sc} ${headY - 1 * sc} q ${5 * sc} ${1.5 * sc} 0 ${4.5 * sc} Z`, fill: skin, stroke: '#6E4426', 'stroke-width': 1.4 * sc, 'stroke-linejoin': 'round' }));
+        kids.push(CIRC(headX + 5 * sc, headY + 0.5 * sc, 1.7 * sc, '#2A1A4A', { w: 0 }));
+        kids.push(s('path', { d: `M ${headX + 1 * sc} ${headY + 6 * sc} q ${4 * sc} ${2.6 * sc} ${7 * sc} 0`, fill: 'none', stroke: '#6E4426', 'stroke-width': 1.6 * sc, 'stroke-linecap': 'round' }));
+        if (o.satchel) {
+          kids.push(L(shoX - 8 * sc, shoY + 4 * sc, hipX + 8 * sc, hipY + 2 * sc, '#8C5A2B', 3 * sc));
+          kids.push(R(hipX - 2 * sc, hipY - 2 * sc, 17 * sc, 15 * sc, '#B4703F', { w: 2 * sc, s: '#6E3E18', r: 3 * sc }));
+          kids.push(L(hipX - 1 * sc, hipY + 3 * sc, hipX + 15 * sc, hipY + 3 * sc, '#8C4F26', 1.6 * sc));
+        }
+        return { headX, headY, shoX, shoY };
+      };
+
+      // ---- the trail: how far this way of sending has to carry the message
+      const ground = 296;
+      const P = (u) => ({ x: 263 + u * 292, y: 300 - u * 122 });
+      if (how === 0) {
+        // sound leaving the drum: the rings reach the house only when the house is close enough to hear
+        const hear = hours !== null, sx = 306, sy = ground - 44;
+        // within earshot the rings run all the way to the house; beyond it they stop dead on the road
+        const far = Math.max(46, hx - sx - 12);
+        const rings = hear ? [far * 0.44, far * 0.72, far * 0.99] : [16, 34, 52];
+        rings.forEach((rr, k) => {
+          kids.push(s('path', { d: arc(sx, sy, rr, -58, 58), fill: 'none', stroke: hear ? '#E8853A' : '#B08A6A', 'stroke-width': 5 - k * 1.1, 'stroke-linecap': 'round', opacity: (hear ? 0.92 : 0.8) - k * 0.22 }));
+        });
+        if (!hear) for (let k = 0; k < 4; k++) { const q = P(0.21 + k * 0.036); kids.push(CIRC(q.x, q.y - 24, 3.4 - k * 0.5, '#B08A6A', { w: 0, x: { opacity: 0.6 - k * 0.13 } })); }
+      }
+      if (how === 2) {
+        // the flight path, and the bird somewhere along it
+        const a = { x: 268, y: 210 }, b = { x: hx - 12 * hsc, y: hy - 58 * hsc };
+        const top = Math.min(a.y, b.y) - 48;
+        kids.push(s('path', { d: `M ${a.x} ${a.y} Q ${(a.x + b.x) / 2} ${top} ${b.x} ${b.y}`, fill: 'none', stroke: '#C9A98A', 'stroke-width': 2.4, 'stroke-dasharray': '3 8', 'stroke-linecap': 'round', opacity: 0.9 }));
+        const u = 0.52;
+        const bx = Math.pow(1 - u, 2) * a.x + 2 * (1 - u) * u * ((a.x + b.x) / 2) + u * u * b.x;
+        const by = Math.pow(1 - u, 2) * a.y + 2 * (1 - u) * u * top + u * u * b.y;
+        const flap = Math.sin(t * 5) * 0.9;
+        kids.push(s('path', { d: `M ${bx - 15} ${by + 1} l -17 -6 l 3 8 l 14 2 Z`, fill: '#DCD6EC', stroke: '#8D84A8', 'stroke-width': 1.6 }));
+        kids.push(s('ellipse', { cx: bx + 2, cy: by + flap, rx: 17, ry: 9.5, fill: '#F4F1FA', stroke: '#8D84A8', 'stroke-width': 2 }));
+        kids.push(CIRC(bx + 16, by - 6 + flap, 6.5, '#F4F1FA', { w: 2, s: '#8D84A8' }));
+        kids.push(s('path', { d: `M ${bx + 22} ${by - 7 + flap} l 7 2 l -7 3 Z`, fill: '#E8853A', stroke: '#B45F1E', 'stroke-width': 1.2 }));
+        kids.push(CIRC(bx + 17, by - 8 + flap, 1.6, INK, { w: 0 }));
+        kids.push(s('path', { d: `M ${bx - 1} ${by - 2 + flap} Q ${bx - 6} ${by - 26 + flap * 3} ${bx - 22} ${by - 20 + flap * 3} Q ${bx - 8} ${by - 12 + flap * 2} ${bx - 1} ${by + 1 + flap} Z`, fill: '#CFC8E4', stroke: '#8D84A8', 'stroke-width': 1.6 }));
+        // the letter, held in the beak where a child can see it
+        kids.push(s('g', { transform: `rotate(-10 ${bx + 30} ${by - 2 + flap})` }, [
+          s('path', { d: `M ${bx + 27} ${by - 2 + flap} l 0 5`, fill: 'none', stroke: '#8D84A8', 'stroke-width': 1.6 }),
+          R(bx + 21, by + 2 + flap, 17, 12, '#FFFDF6', { w: 1.8, s: '#8A6B43', r: 1.6 }),
+          s('path', { d: `M ${bx + 22} ${by + 3 + flap} L ${bx + 29.5} ${by + 9 + flap} L ${bx + 37} ${by + 3 + flap}`, fill: 'none', stroke: '#C9BFA6', 'stroke-width': 1.4 }),
+        ]));
+      }
+      if (how === 3) {
+        // the letters it carries, laid along the road as far as the house
+        // four letters in the near lane, big enough to read as letters at 390 and clear of the white centre line
+        const marks = [0.20, 0.40, 0.60, 0.80].filter((u) => u < depth + 0.02);
+        marks.forEach((u, n) => {
+          const q = P(u), ew = 26 - 12 * u, eh = ew * 0.68, ex = q.x + 16 - 10 * u, ey = q.y - eh - 4;
+          kids.push(s('g', { transform: `rotate(${-18 + (n % 3) * 10} ${ex} ${ey})` }, [
+            R(ex - ew / 2, ey, ew, eh, '#FFF3D6', { w: 1.8, s: '#8A6B43', r: 1.2 }),
+            s('path', { d: `M ${ex - ew / 2} ${ey} L ${ex} ${ey + eh * 0.52} L ${ex + ew / 2} ${ey}`, fill: 'none', stroke: '#C9B48C', 'stroke-width': 1.3 }),
+            R(ex + ew / 2 - 6, ey + 1.6, 4.4, 4.4, '#D06A4E', { w: 0, r: 0.8 }),
+          ]));
+        });
+      }
+      if (how === 4) {
+        // a line of poles stepping away down the road, two wires sagging from one to the next
+        const poles = [
+          { x: 168, top: 174, sc: 1 },
+          { x: 398 + 0.34 * 168, top: 300 - 0.34 * 122 - 78 * 0.8, sc: 0.8 },
+          { x: 398 + 0.64 * 168, top: 300 - 0.64 * 122 - 78 * 0.6, sc: 0.6 },
+        ];
+        const attach = { x: hx + 7 * hsc, y: hy - 30 * hsc };
+        const nodes = [...poles.map((q) => ({ x: q.x, y: q.top })), attach];
+        for (let i = 0; i < nodes.length - 1; i++) {
+          for (const off of [0, 6]) {
+            const a1 = { x: nodes[i].x, y: nodes[i].y + off }, b1 = { x: nodes[i + 1].x, y: nodes[i + 1].y + off * 0.7 };
+            kids.push(s('path', { d: `M ${a1.x} ${a1.y} Q ${(a1.x + b1.x) / 2} ${(a1.y + b1.y) / 2 + 15 + 12 * (1 - i / nodes.length)} ${b1.x} ${b1.y}`, fill: 'none', stroke: '#4A3B6B', 'stroke-width': 2.2 - i * 0.4, 'stroke-linecap': 'round', opacity: 0.7 }));
+          }
+        }
+        // the message, running the wire as fast as speech
+        const n0 = nodes[0], n1 = nodes[1];
+        kids.push(s('g', {}, [CIRC(n0.x, n0.y, 4.4, '#3A86FF', { w: 1.6, s: '#1D4E9E' }), s('animateMotion', { dur: '1.9s', repeatCount: 'indefinite', path: `M ${n0.x} ${n0.y} Q ${(n0.x + n1.x) / 2} ${(n0.y + n1.y) / 2 + 16} ${n1.x} ${n1.y}` })]));
+        poles.forEach((q, i) => {
+          if (i === 0) return;   // the near pole is drawn with the sender
+          kids.push(R(q.x - 4 * q.sc, q.top, 8 * q.sc, 78 * q.sc, '#8A5A2B', { w: 1.8 * q.sc, s: '#6E3E18', r: 2 }));
+          kids.push(L(q.x - 13 * q.sc, q.top + 5 * q.sc, q.x + 13 * q.sc, q.top + 5 * q.sc, '#8A5A2B', 4 * q.sc, { 'stroke-linecap': 'round' }));
+          for (const dx of [-10, 0, 10]) kids.push(CIRC(q.x + dx * q.sc, q.top + 1.5 * q.sc, 2.6 * q.sc, '#D9D2C4', { w: 1.2, s: '#8A7A5E' }));
+        });
+      }
+
+      // ---- the sender, in the near corner of the road: the focal mass of the card
+      if (how === 0) {
+        // the drum on its stand, both heads stretched, the near one where he strikes
+        const dcy = ground - 44;
+        kids.push(s('ellipse', { cx: 268, cy: ground + 1, rx: 64, ry: 6, fill: 'rgba(84,60,18,0.2)' }));
+        kids.push(L(238, ground, 249, dcy + 22, '#8A5A2B', 6, { 'stroke-linecap': 'round' }));
+        kids.push(L(308, ground, 297, dcy + 22, '#8A5A2B', 6, { 'stroke-linecap': 'round' }));
+        kids.push(L(234, ground - 2, 312, ground - 2, '#8A5A2B', 4, { 'stroke-linecap': 'round' }));
+        kids.push(R(224, dcy - 23, 84, 46, '#B4703F', { w: 2.6, s: '#6E3E18', r: 7 }));
+        kids.push(R(224, dcy - 23, 84, 13, 'rgba(255,244,218,0.22)', { w: 0, r: 7 }));
+        for (const dx of [250, 274, 298]) kids.push(L(dx, dcy - 21, dx, dcy + 21, '#8C4F26', 3, { 'stroke-linecap': 'round' }));
+        for (const hdx of [224, 308]) {
+          kids.push(s('ellipse', { cx: hdx, cy: dcy, rx: 9, ry: 22, fill: '#F6E4C0', stroke: '#6E3E18', 'stroke-width': 2.6 }));
+          kids.push(s('ellipse', { cx: hdx, cy: dcy, rx: 5.4, ry: 15, fill: 'none', stroke: '#D8BE92', 'stroke-width': 1.5 }));
+          for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; kids.push(CIRC(hdx + Math.cos(a) * 6.6, dcy + Math.sin(a) * 19, 1.6, '#8C6A3A', { w: 0 })); }
+        }
+        person(186, ground, 0.95, { armUp: true, cloth: '#E8853A' });
+      }
+      if (how === 1) {
+        // a runner, leaning into the road: one leg planted, the other lifted behind, arms pumping
+        const rx = 252, skin = '#A9704A';
+        const hipX = rx - 4, hipY = ground - 44;
+        const shoX = rx + 14, shoY = ground - 82;
+        const headX = rx + 24, headY = ground - 99;
+        kids.push(s('ellipse', { cx: rx + 2, cy: ground + 1.5, rx: 32, ry: 5, fill: 'rgba(84,60,18,0.24)' }));
+        // the lifted back leg: knee back, heel up, toes pointing away
+        kids.push(L(hipX, hipY, rx - 24, hipY + 2, '#2F2440', 7, { 'stroke-linecap': 'round' }));
+        kids.push(L(rx - 24, hipY + 2, rx - 30, hipY - 22, '#2F2440', 6.4, { 'stroke-linecap': 'round' }));
+        kids.push(L(rx - 30, hipY - 22, rx - 38, hipY - 18, '#4A3B6B', 5, { 'stroke-linecap': 'round' }));
+        // the planted front leg, toe forward
+        kids.push(L(hipX, hipY, rx + 18, hipY + 14, '#2F2440', 7, { 'stroke-linecap': 'round' }));
+        kids.push(L(rx + 18, hipY + 14, rx + 26, ground - 3, '#2F2440', 6.4, { 'stroke-linecap': 'round' }));
+        kids.push(L(rx + 26, ground - 3, rx + 38, ground - 3, '#4A3B6B', 5, { 'stroke-linecap': 'round' }));
+        // kurta over the hips
+        kids.push(s('path', { d: `M ${shoX - 12} ${shoY} Q ${shoX} ${shoY - 7} ${shoX + 12} ${shoY} L ${hipX + 14} ${hipY + 10} Q ${hipX} ${hipY + 16} ${hipX - 15} ${hipY + 10} Z`, fill: '#3A86FF', stroke: '#1F5DA8', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+        // arms pumping: the front one up with the letter, the back one swung up behind
+        kids.push(L(shoX + 8, shoY + 6, shoX + 22, shoY + 18, skin, 6, { 'stroke-linecap': 'round' }));
+        kids.push(L(shoX + 22, shoY + 18, shoX + 18, shoY + 2, skin, 5.6, { 'stroke-linecap': 'round' }));
+        kids.push(L(shoX - 8, shoY + 6, shoX - 22, shoY + 18, skin, 6, { 'stroke-linecap': 'round' }));
+        kids.push(L(shoX - 22, shoY + 18, shoX - 16, shoY + 32, skin, 5.6, { 'stroke-linecap': 'round' }));
+        // head, hair, nose, eye
+        kids.push(CIRC(headX, headY, 11, skin, { w: 2, s: '#6E4426' }));
+        kids.push(s('path', { d: `M ${headX - 11} ${headY - 2} Q ${headX} ${headY - 20} ${headX + 11} ${headY - 2} Q ${headX} ${headY - 8} ${headX - 11} ${headY - 2} Z`, fill: '#2A1A4A' }));
+        kids.push(s('path', { d: `M ${headX + 10} ${headY - 1} q 5 1.5 0 4.5 Z`, fill: skin, stroke: '#6E4426', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }));
+        kids.push(CIRC(headX + 5, headY + 1, 1.7, '#2A1A4A', { w: 0 }));
+        // the letter he is carrying, in the front hand
+        kids.push(R(shoX + 12, shoY - 9, 20, 14, '#FFF3D6', { w: 1.9, s: '#8A6B43', r: 1.6, x: { transform: `rotate(-12 ${shoX + 22} ${shoY})` } }));
+        kids.push(s('path', { d: `M ${shoX + 13.5} ${shoY - 8} L ${shoX + 22} ${shoY - 1.5} L ${shoX + 31} ${shoY - 8}`, fill: 'none', stroke: '#C9B48C', 'stroke-width': 1.3 }));
+        kids.push(R(shoX + 27, shoY - 7, 3.6, 3.6, '#D06A4E', { w: 0, r: 0.6, x: { transform: `rotate(-12 ${shoX + 22} ${shoY})` } }));
+        // dust kicked up behind the push-off foot
+        for (let k = 0; k < 3; k++) kids.push(CIRC(rx - 44 - k * 12, ground - 8 - k * 4, 8 - k * 1.6, '#EFE3CD', { w: 0, x: { opacity: 0.85 - k * 0.2 } }));
+        for (let k = 0; k < 2; k++) kids.push(L(rx - 30, 236 + k * 16, rx - 50 - k * 6, 232 + k * 18, '#B7A98C', 3, { 'stroke-linecap': 'round', opacity: 0.4 }));
+      }
+      if (how === 2) {
+        person(212, ground, 0.98, { armUp: true, stick: false, cloth: '#E8853A' });
+      }
+      if (how === 3) {
+        // the red post van, loaded
+        const vx = 192, vy = ground - 62, vw = 152, vh = 50;
+        kids.push(s('ellipse', { cx: vx + vw / 2, cy: ground + 1, rx: vw * 0.58, ry: 6, fill: 'rgba(84,60,18,0.22)' }));
+        kids.push(R(vx, vy, vw * 0.72, vh, '#C0392B', { w: 2.6, s: '#8C2218', r: 7 }));
+        kids.push(s('path', { d: `M ${vx + vw * 0.70} ${vy + 5} L ${vx + vw * 0.9} ${vy + 5} Q ${vx + vw} ${vy + 7} ${vx + vw} ${vy + 18} L ${vx + vw} ${vy + vh} L ${vx + vw * 0.70} ${vy + vh} Z`, fill: '#C0392B', stroke: '#8C2218', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
+        kids.push(s('path', { d: `M ${vx + vw * 0.75} ${vy + 11} L ${vx + vw * 0.898} ${vy + 11} L ${vx + vw * 0.93} ${vy + 24} L ${vx + vw * 0.75} ${vy + 24} Z`, fill: '#CFE8FA', stroke: '#7C93A8', 'stroke-width': 1.8 }));
+        kids.push(R(vx + 10, vy + 15, vw * 0.46, 18, '#FFF3D6', { w: 1.6, s: '#E0C79A', r: 3 }));
+        kids.push(T(vx + 10 + vw * 0.23, vy + 29, 'POST', { z: 15, w: 800, f: '#A02D1E' }));
+        for (const wx of [vx + vw * 0.2, vx + vw * 0.84]) {
+          kids.push(CIRC(wx, vy + vh + 1, 12, '#3A3350', { w: 2, s: '#1F1A2E' }));
+          kids.push(CIRC(wx, vy + vh + 1, 4.4, '#D9D2C4', { w: 0 }));
+        }
+      }
+      if (how === 4) {
+        // the pole, the box at its foot, and the person with the receiver at their ear
+        kids.push(s('ellipse', { cx: 168, cy: ground + 1, rx: 20, ry: 4.5, fill: 'rgba(84,60,18,0.2)' }));
+        kids.push(R(163, 170, 10, ground - 170, '#8A5A2B', { w: 2, s: '#6E3E18', r: 3 }));
+        for (const yy of [182, 200]) {
+          kids.push(L(146, yy, 190, yy, '#8A5A2B', 5, { 'stroke-linecap': 'round' }));
+          for (const xx of [148, 168, 188]) kids.push(CIRC(xx, yy - 5, 3.2, '#D9D2C4', { w: 1.4, s: '#8A7A5E' }));
+        }
+        person(252, ground, 1, { cloth: '#2E8B57', phone: true });
+        // the receiver at the ear, and the cord looping down to the box at the pole's foot
+        kids.push(R(266, 187, 13, 21, '#3A3350', { w: 1.8, s: '#FFF3D6', r: 4, x: { transform: 'rotate(18 272 197)' } }));
+        kids.push(R(269, 190, 7, 15, '#7A6B99', { w: 0, r: 3, x: { transform: 'rotate(18 272 197)' } }));
+        kids.push(s('path', { d: 'M 274 204 q 12 14 2 28 q -12 16 0 28', fill: 'none', stroke: '#3A3350', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+        kids.push(R(186, ground - 26, 44, 26, '#B4703F', { w: 2.2, s: '#6E3E18', r: 4 }));
+        kids.push(R(190, ground - 22, 36, 10, '#F6E4C0', { w: 1.4, s: '#8C6A3A', r: 2 }));
+        kids.push(CIRC(198, ground - 7, 3, '#8C6A3A', { w: 0 }));
+        kids.push(CIRC(218, ground - 7, 3, '#8C6A3A', { w: 0 }));
+        // the drop wire: the set on the ground is wired into the pole, so the call really is on that line
+        kids.push(s('path', { d: `M 168 238 q 10 26 34 34`, fill: 'none', stroke: '#4A3B6B', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.8 }));
+
+      }
+
+      // ---- the read-out: one number a child can read at 344 px wide
+      kids.push(T(22, 76, timeText, { a: 'start', z: 42, w: 800, f: INK }));
+      kids.push(T(22, 102, `${names[how]} \u00b7 ${km} km`, { a: 'start', z: 20, w: 700, f: '#7A6B99' }));
+
+      const say = hours === null
+        ? `A drum carries only as far as it can be heard, so a message ${km} km away never reaches the other person.`
+        : how === 4 ? 'A telephone message arrives at once, however far away the other person is. Long ago a message this far took days.'
+          : how === 0 ? 'Standing in earshot, a drum passes a message at once: it is the distance, not the speed, that stops it.'
+            : `By ${names[how].toLowerCase()}, a message ${km} km away takes about ${hours < 1 ? `${mins(hours)} minutes` : hours < 24 ? `${size(hours)} hours` : `${size(hours / 24)} days`}.`;
+      return { kids, say };
     },
   },
   landscape: {
