@@ -621,6 +621,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g4-ch1-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "helping",
+          "questions"
+         ],
+         "title": "A Question About Helping",
+         "prompt": "What is the story mainly about?",
+         "options": [
+          "Why helping each other matters",
+          "Who will win the game",
+          "Where the game is played",
+          "When the game ends"
+         ],
+         "answer": 0,
+         "explanation": "The story ends by asking why helping each other matters.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 2
+          }
+         ],
+         "why": {
+          "When the game ends": "The end of the game is not the point of the story.",
+          "Who will win the game": "Winning is not what the story asks you to think about.",
+          "Where the game is played": "The place is just the setting."
+         },
+         "anchor": "english-g4-ch1-l2-a1",
+         "focus": 1
+        },
+        {
          "type": "truefalse",
          "id": "english-g4-ch1-l2-a3",
          "difficulty": 1,
@@ -691,27 +723,6 @@
          ],
          "anchor": "english-g4-ch1-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g4-ch1-l2-a7",
-         "difficulty": 3,
-         "tags": [
-          "leader",
-          "unity"
-         ],
-         "title": "A Disagreeing Team",
-         "prompt": "A team leader cannot unite teammates who disagree.",
-         "answer": false,
-         "explanation": "A team leader can unite teammates who disagree.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 2
-          }
-         ],
-         "anchor": "english-g4-ch1-l2-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -4453,12 +4464,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 2",
-           "then": "The sentence is: Goats under the age of six months are called “ kids ”."
+           "then": "The sentence is: Goats under the age of six months are called “ ____ ”."
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 1",
-           "then": "The sentence is: He went inside the shop and politely asked the shopkeeper to show"
+           "then": "The sentence is: He went inside the shop and politely asked the ____ to show"
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
@@ -6149,9 +6160,9 @@
           "quiz answers"
          ],
          "title": "Quiz answers",
-         "prompt": "One task asks how to handle friends who want to see quiz answers.",
-         "answer": true,
-         "explanation": "Yes. Handling friends who want quiz answers is one speaking task.",
+         "prompt": "Quiz answers can be shared with any friend who asks for them.",
+         "answer": false,
+         "explanation": "No. The lesson asks how you would handle a friend who wants to see your quiz answers, because they are your own work.",
          "src": [
           {
            "ch": 2,
@@ -8398,8 +8409,8 @@
          "params": {
           "items": [
            {
-            "before": "there is often a lot of",
-            "after": "on roads.",
+            "before": "Roads often have lots of",
+            "after": ", so they can be busy and sometimes dangerous.",
             "options": [
              "safety",
              "countable noun",
@@ -8409,8 +8420,8 @@
             "answer": 2
            },
            {
-            "before": "want to share some important",
-            "after": "tips to help you",
+            "before": "Match each road",
+            "after": "word with its meaning.",
             "options": [
              "traffic lights",
              "safety",
@@ -8431,8 +8442,8 @@
             "answer": 3
            },
            {
-            "before": "stick some",
-            "after": "stickers on your clothes, so that",
+            "before": "Use",
+            "after": "stickers on your clothes.",
             "options": [
              "reflective",
              "pedestrian signal",
@@ -8457,12 +8468,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 3",
-           "then": "The sentence is: there is often a lot of traffic on roads."
+           "then": "The sentence is: Roads often have lots of ____ , so they can be busy and sometimes dangerous."
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 2",
-           "then": "The sentence is: want to share some important safety tips to help you"
+           "then": "The sentence is: Match each road ____ word with its meaning."
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
@@ -12062,8 +12073,8 @@
             "answer": 1
            },
            {
-            "before": "simple yoga",
-            "after": "like: Pranayama, Tree Pose, etc.",
+            "before": "Pranayama and Tree Pose are simple yoga",
+            "after": ".",
             "options": [
              "routine",
              "asanas",
@@ -12088,12 +12099,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 2",
-           "then": "The sentence is: It improves learning, reduces mistakes and increases efficiency ."
+           "then": "The sentence is: It improves learning, reduces mistakes and increases ____ ."
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 3",
-           "then": "The sentence is: It improves learning, reduces mistakes and increases efficiency."
+           "then": "The sentence is: It improves learning, reduces ____ and increases efficiency."
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
@@ -15399,8 +15410,8 @@
             "answer": 3
            },
            {
-            "before": "an old",
-            "after": "who was known for his kindness",
+            "before": "The old",
+            "after": "was famous for his kindness.",
             "options": [
              "recovery",
              "stag",
@@ -15410,8 +15421,8 @@
             "answer": 1
            },
            {
-            "before": "staying on a small",
-            "after": "with tender grass",
+            "before": "He enjoyed the tender grass on the small",
+            "after": ".",
             "options": [
              "tender",
              "hillock",
@@ -15436,12 +15447,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 4",
-           "then": "The sentence is: In a lush forest lived an old stag"
+           "then": "The sentence is: In a ____ forest lived an old stag"
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 4",
-           "then": "The sentence is: The grass is so tender and nice"
+           "then": "The sentence is: The grass is so ____ and nice"
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
@@ -19824,12 +19835,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 3",
-           "then": "The sentence is: His father, a blacksmith , was working nearby."
+           "then": "The sentence is: His father, a ____ , was working nearby."
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 1",
-           "then": "The sentence is: Within a few days, he became blind in one eye."
+           "then": "The sentence is: Within a few days, he became ____ in one eye."
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
@@ -20815,27 +20826,6 @@
          "focus": -1
         },
         {
-         "type": "truefalse",
-         "id": "english-g4-ch6-l4-a3",
-         "difficulty": 1,
-         "tags": [
-          "eyes",
-          "precautions"
-         ],
-         "title": "Protecting your eyes",
-         "prompt": "Precautions should be taken to protect eyes from harm.",
-         "answer": true,
-         "explanation": "Yes. Precautions help protect eyes from harm.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 61
-          }
-         ],
-         "anchor": "english-g4-ch6-l4-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "english-g4-ch6-l4-a4",
          "difficulty": 1,
@@ -20858,6 +20848,27 @@
          ],
          "anchor": "english-g4-ch6-l4-a1",
          "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g4-ch6-l4-a3",
+         "difficulty": 1,
+         "tags": [
+          "eyes",
+          "precautions"
+         ],
+         "title": "Protecting your eyes",
+         "prompt": "Precautions should be taken to protect eyes from harm.",
+         "answer": true,
+         "explanation": "Yes. Precautions help protect eyes from harm.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 61
+          }
+         ],
+         "anchor": "english-g4-ch6-l4-a1",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -20916,23 +20927,38 @@
          "focus": -1
         },
         {
-         "type": "truefalse",
-         "id": "english-g4-ch6-l4-a9",
+         "type": "mcq",
+         "id": "english-g4-ch6-l4-a8",
          "difficulty": 3,
          "tags": [
           "past-continuous",
-          "barking-dogs"
+          "present-actions"
          ],
-         "title": "The barking dogs sentence",
-         "prompt": "The sentence about barking dogs is already in the past.",
-         "answer": false,
-         "explanation": "The sentence about barking dogs must be changed into the past.",
+         "title": "Change an action into the past",
+         "prompt": "Which change does this lesson practise?",
+         "options": [
+          "Find actions happening now",
+          "Match actions with people",
+          "Write actions in a longer form",
+          "Change present actions into the past"
+         ],
+         "answer": 3,
+         "explanation": "Present actions are turned into the past: walk becomes walked.",
          "src": [
+          {
+           "ch": 6,
+           "p": 61
+          },
           {
            "ch": 6,
            "p": 61
           }
          ],
+         "why": {
+          "Match actions with people": "Matching actions to people is a different exercise.",
+          "Find actions happening now": "The lesson starts from actions happening now and moves them.",
+          "Write actions in a longer form": "The change is in tense, not in length."
+         },
          "anchor": "english-g4-ch6-l4-a1",
          "focus": 2
         },
@@ -26392,7 +26418,7 @@
            },
            {
             "before": "The",
-            "after": "blew the whistle and Deepa took the",
+            "after": "'s whistle begins the match.",
             "options": [
              "whistle",
              "referee",
@@ -26402,8 +26428,8 @@
             "answer": 1
            },
            {
-            "before": "The referee blew the",
-            "after": "and Deepa took the",
+            "before": "The final",
+            "after": "blew afterwards.",
             "options": [
              "flat stones",
              "whistle",
@@ -26439,12 +26465,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 2",
-           "then": "The sentence is: In Rajasthan, we call this game Satoliya ."
+           "then": "The sentence is: In Rajasthan, we call this game ____ ."
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 2",
-           "then": "The sentence is: The referee blew the whistle and Deepa took the"
+           "then": "The sentence is: The ____ 's whistle begins the match."
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
@@ -36764,8 +36790,8 @@
          "params": {
           "items": [
            {
-            "before": "at the foot of the",
-            "after": "Himalayas",
+            "before": "Minam lived in a small village at the foot of the",
+            "after": "Himalayas.",
             "options": [
              "achaar",
              "mighty",
@@ -36801,12 +36827,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 2",
-           "then": "The sentence is: at the foot of the mighty Himalayas"
+           "then": "The sentence is: Minam lived in a small village at the foot of the ____ Himalayas."
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 1",
-           "then": "The sentence is: Always remember to respect and protect them."
+           "then": "The sentence is: Always remember to respect and ____ them."
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
@@ -40690,8 +40716,8 @@
          "params": {
           "items": [
            {
-            "before": "a strong and beautiful",
-            "after": "on the banks of the",
+            "before": "What was the",
+            "after": "made of?",
             "options": [
              "overhanging balconies",
              "handloom weaving",
@@ -40712,7 +40738,7 @@
             "answer": 1
            },
            {
-            "before": "family, who ruled the",
+            "before": "This family ruled the",
             "after": ".",
             "options": [
              "kingdom",
@@ -40723,8 +40749,8 @@
             "answer": 0
            },
            {
-            "before": "in front of the palace, like a",
-            "after": "watching over her land.",
+            "before": "It stands in front of the palace like a",
+            "after": ".",
             "options": [
              "guardian",
              "unique",
@@ -40749,12 +40775,12 @@
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 0 and choice == 4",
-           "then": "The sentence is: a strong and beautiful fort on the banks of the"
+           "then": "The sentence is: What was the ____ made of?"
           },
           {
            "say": "Choose the word that completes the sentence.",
            "when": "item == 1 and choice == 2",
-           "then": "The sentence is: What was Queen Ahilya like as a ruler ?"
+           "then": "The sentence is: What was Queen Ahilya like as a ____ ?"
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
