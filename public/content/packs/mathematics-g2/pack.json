@@ -2919,8 +2919,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A bank has 3 ten-rupee notes and 3 one-rupee coins. How many rupees are there altogether?",
-         "explanation": "Each of the 3 ten-rupee notes is worth 10 rupees, so their total value is 30 rupees. Add the 3 one-rupee coins to the value of the notes. 30 + 3 = 33 rupees, so the answer is 33 rupees.",
+         "prompt": "A ten strip stands for 10 units. How many units do 3 ten strips and 3 single units make?",
+         "explanation": "Three ten strips are 3 tens, which is 30 units, and adding the 3 single units gives 33, because a strip of ten is worth ten units and not one. Counting 3 strips and 3 units as 3 + 3 = 6 gives 6.",
          "steps": [
           "Each of the 3 ten-rupee notes is worth 10 rupees, so their total value is 30 rupees.",
           "Add the 3 one-rupee coins to the value of the notes.",
@@ -3003,12 +3003,12 @@
           "total": "?"
          },
          "options": [
+          "30",
           "6",
-          "33",
           "3",
-          "30"
+          "33"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
           "3": "You ignored the ten-rupee notes.",
           "6": "You counted each ten-rupee note as only one rupee.",
@@ -3030,7 +3030,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch1-l3-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -5346,8 +5346,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "There are 6 marbles in one jar and 9 marbles in another jar. Estimate which jar has more, then count the marbles and find how many more are in the fuller jar.",
-         "explanation": "The jars contain 6 and 9 marbles. Estimate that the second jar has more, then count both jars to check. Subtract the smaller count from the larger count: 9 - 6 = 3. The answer is 3 marbles.",
+         "prompt": "One jar has 6 marbles and another has 9. How many more marbles are in the fuller jar?",
+         "explanation": "The fuller jar has 9 and the other has 6, so 9 - 6 = 3 more, because 6 + 3 = 9. Adding 6 and 9 gives 15, which is both jars together and not the difference.",
          "steps": [
           "The jars contain 6 and 9 marbles.",
           "Estimate that the second jar has more, then count both jars to check.",
@@ -5430,9 +5430,9 @@
           ]
          },
          "options": [
-          "54",
-          "3",
           "9",
+          "3",
+          "6",
           "15"
          ],
          "answer": 1,
@@ -5457,7 +5457,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch1-l5-a6",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -9055,14 +9055,14 @@
           "stars",
           "faces"
          ],
-         "prompt": "What does Heena put on each face of the gift box?",
+         "prompt": "Heena puts one star on each face. The box has 6 faces. How many stars does she need?",
          "options": [
-          "Pompom balls",
-          "Ribbons",
-          "Stars"
+          "12",
+          "8",
+          "6"
          ],
          "answer": 2,
-         "explanation": "A star goes on each face of the box.",
+         "explanation": "One star for each of the 6 faces makes 6 stars, because a star goes on every face and there are 6 faces. The 8 is the number of corners, where the pompom balls go, and 12 is the number of ribbons an edge gets.",
          "src": [
           {
            "ch": 2,
@@ -9190,14 +9190,14 @@
           "edges",
           "sides"
          ],
-         "prompt": "How many ribbons are needed for each side or edge?",
+         "prompt": "A box has 6 faces and 8 corners. Why does Heena need more pompom balls than stars?",
          "options": [
-          "6",
-          "8",
-          "12"
+          "A box has more corners than faces.",
+          "A box has more faces than corners.",
+          "The pompom balls are smaller than the stars."
          ],
-         "answer": 2,
-         "explanation": "Each side or edge of the box needs 12 ribbons.",
+         "answer": 0,
+         "explanation": "Heena puts one star on each of the 6 faces and one ball on each of the 8 corners, so she needs 8 balls and 6 stars, because a box has 2 more corners than faces. If the box had more faces, she would need more stars instead.",
          "src": [
           {
            "ch": 2,
@@ -9205,7 +9205,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch2-l2-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "dragorder",
@@ -14551,20 +14551,20 @@
           "deep",
           "compare jumps"
          ],
-         "prompt": "The squirrel jumps two steps backward and then five steps forward. The frog jumps two steps forward and then seven steps backward. Which animal makes the bigger backward jump?",
+         "prompt": "The squirrel jumps 2 steps back, then 5 steps forward. Where does it end?",
          "options": [
-          "The squirrel, because two comes before seven.",
-          "The frog, because it jumps two times.",
-          "The squirrel, because it moves forward afterward.",
-          "The frog, because seven is more than two."
+          "3 steps back",
+          "7 steps forward",
+          "5 steps forward",
+          "3 steps forward"
          ],
          "answer": 3,
          "why": {
-          "The squirrel, because two comes before seven.": "This confuses the order of the numbers with their size.",
-          "The frog, because it jumps two times.": "This counts the two jumps instead of comparing backward steps.",
-          "The squirrel, because it moves forward afterward.": "This ignores the size of the backward jump."
+          "3 steps back": "You took the 5 forward steps away from the 2 backward ones instead of the other way round.",
+          "7 steps forward": "You added both jumps and ignored which way they went.",
+          "5 steps forward": "You counted only the forward jump and forgot the 2 steps back."
          },
-         "explanation": "The frog jumps seven steps backward, which is more than two.",
+         "explanation": "The squirrel goes 2 back and then 5 forward, so it ends 5 - 2 = 3 steps forward of where it started, because the 2 backward steps undo 2 of the 5 forward ones. Adding both jumps gives 7, but 2 of those steps were walked backwards.",
          "f": [
           "1.11",
           "1.12"
@@ -14590,20 +14590,20 @@
           "deep",
           "compare positions"
          ],
-         "prompt": "A squirrel starts at a game marker. It jumps two steps backward, then five steps forward. A frog starts at another marker. It jumps two steps forward, then seven steps backward. Which animal ends farther forward from its start?",
+         "prompt": "The frog jumps 2 steps forward, then 7 steps back. Where does it end?",
          "options": [
-          "The squirrel, because it jumps backward first.",
-          "The squirrel, because it ends ahead of its start.",
-          "The frog, because seven is bigger than five.",
-          "The frog, because it jumps more steps overall."
+          "9 steps back",
+          "5 steps back",
+          "7 steps back",
+          "5 steps forward"
          ],
          "answer": 1,
          "why": {
-          "The frog, because it jumps more steps overall.": "This counts all jumps without noticing their directions.",
-          "The squirrel, because it jumps backward first.": "This ignores that the squirrel later moves farther forward.",
-          "The frog, because seven is bigger than five.": "This compares only the last numbers and ignores the directions."
+          "5 steps forward": "You took the 7 back from the 2 forward instead of the other way round.",
+          "9 steps back": "You added both jumps and ignored which way they went.",
+          "7 steps back": "You counted only the backward jump and forgot the 2 steps forward."
          },
-         "explanation": "The squirrel's forward jump is bigger than its backward jump.",
+         "explanation": "The frog ends 7 - 2 = 5 steps back of its start, because the 2 forward steps undo 2 of the 7 backward ones. Counting only the 7 backward steps gives 7 back and misses those 2 steps forward.",
          "f": [
           "1.11",
           "1.12"
@@ -15756,15 +15756,15 @@
           "counting"
          ],
          "title": "Complete the first pattern",
-         "prompt": "The first pattern starts with 1, 4, and 7. Which number comes next?",
+         "prompt": "The pattern starts 1, 4, 7. Which number comes next?",
          "options": [
-          "7",
-          "8",
-          "6",
-          "10"
+          "9",
+          "11",
+          "10",
+          "8"
          ],
-         "answer": 3,
-         "explanation": "Each jump adds 3, so 7 + 3 = 10.",
+         "answer": 2,
+         "explanation": "The gap between the numbers is 3, because 1 + 3 = 4 and 4 + 3 = 7, so after 7 comes 7 + 3 = 10. Adding 2 would give 9 and adding 4 would give 11, but the gap stays 3.",
          "derived": [
           "10 = 7 + 3"
          ],
@@ -16295,20 +16295,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "The strip begins with 1 and ends with 20. Children make a number line on the ground. Jumpy jumps forward from 1 in steps of two. Which number comes next?",
+         "prompt": "Jumpy starts on 1 and jumps 2 places forward each time. Where does Jumpy land next?",
          "options": [
-          "2",
-          "5",
           "3",
+          "5",
+          "2",
           "4"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "2": "It counts the skipped number as the landing place.",
-          "4": "It uses a jump of three instead of two.",
-          "5": "It counts three places forward instead of two."
+          "2": "That is the place Jumpy jumped over, not the one it landed on.",
+          "4": "That is a jump of 3 places, not 2.",
+          "5": "That is a jump of 4 places, not 2."
          },
-         "explanation": "A jump of two from 1 skips 2 and lands on 3.",
+         "explanation": "A jump of 2 places from 1 skips 2 and lands on 3, because counting forward 2 places from 1 gives 1, 2, 3. Landing on 2 would be only one place forward.",
          "f": [
           "3.6",
           "3.7",
@@ -16349,20 +16349,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "The strip has 1 through 8. It ends with 17 through 20. Jumpy starts at 1 and jumps by two. Which group fits the forward number pattern?",
+         "prompt": "Jumpy starts on 1 and jumps 2 places at a time. Which numbers does Jumpy land on?",
          "options": [
-          "1, 2, 3, and 4",
-          "2, 4, 6, and 8",
-          "17, 18, 19, and 20",
-          "1, 3, 5, and 7"
+          "1, 2, 3, 4",
+          "2, 4, 6, 8",
+          "1, 3, 5, 8",
+          "1, 3, 5, 7"
          ],
          "answer": 3,
          "why": {
-          "2, 4, 6, and 8": "Starting at 1, these even places are skipped.",
-          "1, 2, 3, and 4": "This group uses steps of one along the strip.",
-          "17, 18, 19, and 20": "The gaps between these places are one, not two."
+          "2, 4, 6, 8": "Those are the even numbers, which Jumpy jumps over each time.",
+          "1, 2, 3, 4": "Those numbers are one apart, so that is a jump of 1, not 2.",
+          "1, 3, 5, 8": "The gap from 5 to 8 is 3, so that group breaks the jump of 2."
          },
-         "explanation": "These places match jumps of two from 1.",
+         "explanation": "Starting on 1 and adding 2 each time gives 1, 3, 5, 7, because each number is 2 more than the one before. The even numbers 2, 4, 6, 8 are the places jumped over.",
          "f": [
           "3.6",
           "3.7",
@@ -19132,22 +19132,22 @@
           "case"
          ],
          "context": "Three ants are sitting on a number line, and 79 is shown on the number line. One ant is drawn on 65, and a sugar cube must also be drawn. In a guessing game, one child thinks of a number while the other children guess it. They can ask yes-or-no questions, including whether it is more than 50, whether its two digits are the same, and whether it is less than 20. They may ask at most 10 questions. An example guess is 30.",
-         "prompt": "The children have already asked ten questions in the guessing game. What should they do next?",
+         "prompt": "Only 10 yes-or-no questions are allowed. Which question leaves the fewest numbers to guess from?",
          "options": [
-          "Ask ten more yes-or-no questions",
-          "Continue asking as many questions as they wish",
-          "End the questioning and make the best guess from the answers so far",
-          "Ask one more yes-or-no question"
+          "Are both digits the same?",
+          "Is it more than 10?",
+          "Is it more than 50?",
+          "Is it 37?"
          ],
          "answer": 2,
          "why": {
-          "Ask one more yes-or-no question": "This breaks the limit on the number of questions.",
-          "Continue asking as many questions as they wish": "This wrongly treats the question limit as unlimited.",
-          "Ask ten more yes-or-no questions": "This wrongly allows another 10 questions after reaching the limit."
+          "Is it 37?": "That checks one number only, so almost every number is still left.",
+          "Is it more than 10?": "That removes only the numbers up to 10, so most of them are still left.",
+          "Are both digits the same?": "Only a few numbers have both digits the same, so most are still left."
          },
-         "explanation": "This respects the limit of at most 10 questions.",
+         "explanation": "Asking whether the number is more than 50 splits the guesses into two almost equal groups, so about half are gone at once, because one yes-or-no answer can cut the list in half at best. A question about one number, or one that removes only the numbers up to 10, leaves most of the list for the other 9 questions.",
          "anchor": "mathematics-g2-ch3-l2-t1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -20332,8 +20332,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A bus brings 5 children to the village fair. Each child makes 2 animal shadows. Later, each of 2 children makes one more shadow. How many animal shadows are made altogether?",
-         "explanation": "The 5 children each make 2 shadows, so they make 10 shadows first. Each of 2 children makes one more shadow, adding 2 shadows. Adding the extra shadows gives 12 = 12 animal shadows altogether.",
+         "prompt": "Each of 5 children makes 2 animal shadows. How many shadows do they make in all?",
+         "explanation": "Five children with 2 shadows each make 10 shadows, because 2 + 2 + 2 + 2 + 2 = 10, which is 5 twos. Adding 5 and 2 gives 7, so that counts one pair of shadows and forgets four children.",
          "steps": [
           "The 5 children each make 2 shadows, so they make 10 shadows first.",
           "Each of 2 children makes one more shadow, adding 2 shadows.",
@@ -20402,12 +20402,12 @@
           "size": 2
          },
          "options": [
-          "9",
-          "20",
-          "8",
+          "5",
+          "7",
+          "10",
           "12"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
           "8": "You subtracted the extra shadows instead of adding them.",
           "9": "You added the number of children instead of multiplying the first group.",
@@ -20523,20 +20523,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "At the shadow role-play, the children make animal shadows and animal sounds. A child says, \"Only the sounds are part of the role-play.\" What mistake is in this claim?",
+         "prompt": "One group of 3 children makes 4 shadows each. Another group of 2 children makes 5 each. Which group makes more shadows?",
          "options": [
-          "The claim leaves out the animal shadows.",
-          "The claim says animal shadows are never used.",
-          "The claim leaves out the animal sounds.",
-          "The claim says animals cannot make any sounds."
+          "The group of 3",
+          "There is no way to tell",
+          "The group of 2",
+          "They make the same number"
          ],
          "answer": 0,
          "why": {
-          "The claim leaves out the animal sounds.": "The claim already includes sounds, so this mistake names the wrong missing part.",
-          "The claim says animals cannot make any sounds.": "This mistake turns an included part into a claim that sounds do not exist.",
-          "The claim says animal shadows are never used.": "This mistake says shadows are unused, even though the role-play uses them."
+          "The group of 2": "You compared 5 with 4, but the 5 is shadows for each child, not the group's total.",
+          "They make the same number": "3 fours is 12 and 2 fives is 10, so the totals are not equal.",
+          "There is no way to tell": "Both totals can be worked out from the shadows each child makes."
          },
-         "explanation": "The role-play uses animal shadows too, so leaving them out makes the claim incomplete.",
+         "explanation": "The group of 3 makes 3 fours, which is 12 shadows, and the group of 2 makes 2 fives, which is 10, so the group of 3 makes more, because 12 is more than 10. The 5 looks bigger than the 4, but it is the number each child makes, not the total.",
          "f": [
           "1.9",
           "1.10"
@@ -20552,7 +20552,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch4-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -20611,20 +20611,20 @@
           "deep",
           "transfer"
          ],
-         "prompt": "Children can try to make shadows too. A group at home has no puppets from Indian epics. What can they still practise from this chapter?",
+         "prompt": "The children have no epic puppets at home, only a torch. What can they still do?",
          "options": [
-          "Showing Indian epic scenes with puppets at home.",
-          "Making different animal shadows and their animal sounds.",
-          "Watching a shadow play without making any animals.",
-          "Making animal sounds without making any shadows."
+          "Act out epic scenes with cardboard puppets.",
+          "Make animal shadows and sounds with their hands.",
+          "Watch a shadow play but make nothing.",
+          "Make animal sounds without any shadows."
          ],
          "answer": 1,
          "why": {
-          "Showing Indian epic scenes with puppets at home.": "This mistake depends on having puppets, which the group does not have.",
-          "Watching a shadow play without making any animals.": "This mistake thinks only watching counts as practising shadows.",
-          "Making animal sounds without making any shadows.": "This mistake leaves out the animal shadows from the role-play."
+          "Act out epic scenes with cardboard puppets.": "That still needs puppets, and the group at home has none.",
+          "Watch a shadow play but make nothing.": "Watching is not making a shadow, and the chapter asks children to try.",
+          "Make animal sounds without any shadows.": "The sounds alone leave out the animal shadows, which are the point of the role-play."
          },
-         "explanation": "They can make animal shadows and sounds even without puppets from Indian epics.",
+         "explanation": "A torch and two hands are enough to make animal shadows, and the children can add the sounds, because the chapter's role-play is animal shadows plus animal sounds, not carved puppets. Epic scenes still need puppets the group does not have.",
          "f": [
           "1.5",
           "1.6",
@@ -21217,8 +21217,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At a market, a torch shines on a bus. The bus shadow is 8 cm and the scooter shadow is 4 cm. How many cm longer is the bus shadow?",
-         "explanation": "The bus shadow is 8 cm. The scooter shadow is 4 cm. We find how much longer the bus shadow is: 8 - 4 = 4 cm.",
+         "prompt": "A bus shadow is 8 cm long. A scooter shadow is 4 cm long. How much longer is the bus shadow?",
+         "explanation": "The bus shadow is 8 cm and the scooter shadow is 4 cm, so 8 - 4 = 4 cm longer, because adding 4 cm to the scooter's shadow gives the bus's 8 cm. Adding the two lengths gives 12, which is both shadows together.",
          "steps": [
           "The bus shadow is 8 cm.",
           "The scooter shadow is 4 cm.",
@@ -21292,10 +21292,10 @@
           ]
          },
          "options": [
-          "4",
-          "12",
-          "8",
-          "-4"
+          "4 cm",
+          "12 cm",
+          "2 cm",
+          "8 cm"
          ],
          "answer": 0,
          "why": {
@@ -21318,8 +21318,8 @@
            "p": 33
           }
          ],
-         "anchor": "mathematics-g2-ch4-l2-a1",
-         "focus": 0
+         "anchor": "mathematics-g2-ch4-l2-a6",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -23006,15 +23006,15 @@
           "clapping"
          ],
          "title": "What Naveen Faces",
-         "prompt": "What is Naveen facing while he claps?",
+         "prompt": "Riya stands in the middle of one long edge of the table. Is she at a corner?",
          "options": [
-          "his friends",
-          "the corner",
-          "the table",
-          "the wall"
+          "Yes, anyone beside the table is at a corner.",
+          "No, she is facing the wall.",
+          "Yes, the middle of an edge counts as a corner.",
+          "No, she is on an edge, not a corner."
          ],
          "answer": 3,
-         "explanation": "Naveen faces the wall while he claps.",
+         "explanation": "Riya is on an edge, which is not a corner, because a corner is where two edges meet. Standing beside the table does not make a corner either, so she would be out when Naveen stops clapping.",
          "src": [
           {
            "ch": 4,
@@ -23022,7 +23022,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch4-l4-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -24301,8 +24301,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "After 4 square sheets are each folded in half by joining two corners, they become triangles. How many corners do all the triangles have in all?",
-         "explanation": "Each folded triangle has 3 corners, and there are 4 triangles. Multiply the number of triangles by the number of corners on each triangle. 4 x 3 = 12 corners in all.",
+         "prompt": "Four paper triangles each have 3 corners. How many corners are there in all?",
+         "explanation": "Each triangle has 3 corners and there are 4 triangles, so 3 + 3 + 3 + 3 = 12 corners, because 4 threes make 12. Counting 4 corners for each one gives 16, which is the number a square has.",
          "steps": [
           "Each folded triangle has 3 corners, and there are 4 triangles.",
           "Multiply the number of triangles by the number of corners on each triangle.",
@@ -24361,12 +24361,12 @@
           "size": 3
          },
          "options": [
-          "12",
-          "16",
           "8",
-          "6"
+          "6",
+          "12",
+          "16"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
           "6": "You added one extra corner to the number of triangles.",
           "8": "You counted only the two corners that were joined.",
@@ -24388,7 +24388,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch4-l5-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -25898,20 +25898,20 @@
           "case"
          ],
          "context": "Naveen and his friends are playing a game near a table. Naveen faces the wall and claps while his friends run along the table. Everybody stops when Naveen stops clapping. A child who is not at a corner will be out, and another child will clap next so that the game can continue. The text also asks where Wasim is standing and whether the game can be played around a round table.",
-         "prompt": "If Naveen stops clapping while the children are still running along the table, what will happen next?",
+         "prompt": "Naveen stops clapping. Riya is at a corner and Sam is at the middle of an edge. What happens?",
          "options": [
-          "Naveen resumes the game while the others wait.",
-          "The running ends, and one of the players takes over the clapping.",
-          "Every player starts clapping at the same time.",
-          "The children keep running until they all reach corners."
+          "Both children are out.",
+          "Riya stays in and Sam is out.",
+          "Both children stay in.",
+          "Sam stays in and Riya is out."
          ],
          "answer": 1,
          "why": {
-          "The children keep running until they all reach corners.": "The game does not say that running continues after Naveen stops clapping.",
-          "Every player starts clapping at the same time.": "The rule says that one child claps next, not everybody.",
-          "Naveen resumes the game while the others wait.": "The next clapper is a child in the game, not Naveen resuming while the others wait."
+          "Sam stays in and Riya is out.": "The rule keeps the child at a corner, not the one away from it.",
+          "Both children stay in.": "Sam is not at a corner, and the rule puts that child out.",
+          "Both children are out.": "Riya is at a corner, and a corner is where the rule keeps you in."
          },
-         "explanation": "Stopping Naveen's clapping tells everyone to stop, and a child claps next.",
+         "explanation": "When Naveen stops, the child at a corner stays in and the child away from a corner is out, because the rule is that a child not at a corner is out. Riya is at a corner, so the game carries on for her and one of the others claps next.",
          "anchor": "mathematics-g2-ch4-l4-a1",
          "focus": 0
         },
@@ -31496,15 +31496,15 @@
           "creases"
          ],
          "title": "What Makes a Crease?",
-         "prompt": "What happens when you fold a paper in half?",
+         "prompt": "The crease of a folded paper is exactly in the middle. What does that tell you?",
          "options": [
-          "A curved line",
-          "An art form",
-          "A crease in the centre",
-          "A blue crayon"
+          "There are three parts in all.",
+          "The paper is round.",
+          "The two parts are the same size.",
+          "One part is bigger than the other."
          ],
          "answer": 2,
-         "explanation": "Folding a paper in half makes a crease in its centre.",
+         "explanation": "Folding a paper in half puts the crease in the middle, which makes two parts of the same size, because the fold lays one half exactly over the other. A crease in the middle cannot make one part bigger or give three parts.",
          "src": [
           {
            "ch": 5,
@@ -31512,7 +31512,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch5-l5-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -32338,20 +32338,20 @@
           "case"
          ],
          "context": "At school, children fold a paper in half and see different lines. One child keeps the paper folded while another traces them, using a red crayon for straight lines and a blue crayon for slanting lines. They compare creases with a friend, then try to make a curved line by folding. The class discusses Madhubani, Kalamkari, Warli, and local art forms. The teacher may invite local painters to share their drawing process.",
-         "prompt": "How can the children check who has made the most creases?",
+         "prompt": "Two children fold paper. Riya makes 5 creases and Sam makes 3. Who has more creases, and by how many?",
          "options": [
-          "Count the red crayon marks on each paper.",
-          "Ask which child chose the blue crayon.",
-          "Choose the paper that shows a centre crease.",
-          "Check whose folded paper has the greatest number of crease marks."
+          "Sam, by 2",
+          "Riya, by 8",
+          "They have the same",
+          "Riya, by 2"
          ],
          "answer": 3,
          "why": {
-          "Count the red crayon marks on each paper.": "Red crayon marks do not show the number of creases.",
-          "Ask which child chose the blue crayon.": "Choosing a crayon does not show the number of creases.",
-          "Choose the paper that shows a centre crease.": "A centre crease does not show which paper has the most creases."
+          "Sam, by 2": "You swapped the two children; Riya made 5 and Sam made 3.",
+          "Riya, by 8": "You added the two counts instead of taking the difference.",
+          "They have the same": "5 and 3 are different counts, so one paper has more."
          },
-         "explanation": "Comparing crease marks shows who has the most creases.",
+         "explanation": "Riya has 5 creases and Sam has 3, so Riya has 5 - 3 = 2 more, because 3 + 2 = 5. Adding 5 and 3 gives 8, which is both papers together.",
          "anchor": "mathematics-g2-ch5-l5-a1",
          "focus": -1
         },
@@ -33639,20 +33639,20 @@
           "deep",
           "compare totals"
          ],
-         "prompt": "Simran has 37 flowers. Akash has 48 flowers. Suwali and Rohan bring 65 together. Zoha and Javed bring 63 together. Which pair brings more flowers altogether?",
+         "prompt": "Simran has 37 flowers and Akash has 48. How many flowers do they have together?",
          "options": [
-          "Simran and Akash bring more.",
-          "Zoha and Javed bring more.",
-          "Suwali and Rohan bring more.",
-          "Both pairs bring 63 flowers."
+          "85",
+          "11",
+          "75",
+          "95"
          ],
          "answer": 0,
          "why": {
-          "Suwali and Rohan bring more.": "65 is more than 63, but not more than 85.",
-          "Zoha and Javed bring more.": "63 is less than both 85 and 65.",
-          "Both pairs bring 63 flowers.": "The two pair totals are 65 and 63, not both 63."
+          "75": "You added 7 and 8 as just 5 and carried nothing to the tens.",
+          "11": "You subtracted the smaller number instead of adding.",
+          "95": "You carried 2 into the tens instead of 1."
          },
-         "explanation": "37 + 48 = 85, which is more than 65 and 63.",
+         "explanation": "The ones add to 7 + 8 = 15, so the 1 is carried and the tens become 3 + 4 + 1 = 8, which gives 85, because 15 ones are 1 ten and 5 ones. Adding 7 and 8 as just 5 gives 75 and loses that carried ten.",
          "f": [
           "1.3",
           "1.4",
@@ -33688,20 +33688,20 @@
           "deep",
           "check a claim"
          ],
-         "prompt": "Suwali has 53 flowers. Zoha brings 20 flowers. Javed brings 43 flowers. A claim says Zoha and Javed bring 53 together. Which correction is right?",
+         "prompt": "Suwali has 53 flowers. Zoha brings 20 and Javed brings 43. Who has more, Suwali or Zoha and Javed together?",
          "options": [
-          "Subtract Zoha from Javed's flowers.",
-          "Add Zoha's and Javed's flowers.",
-          "Use Suwali's 53 flowers.",
-          "Use Suwali and Rohan's total."
+          "Both have 63 flowers",
+          "Zoha and Javed, 63 flowers",
+          "Suwali, 53 flowers",
+          "Zoha and Javed, 43 flowers"
          ],
          "answer": 1,
          "why": {
-          "Use Suwali's 53 flowers.": "This copies Suwali's total instead of adding Zoha and Javed.",
-          "Subtract Zoha from Javed's flowers.": "This finds a difference, not the total together.",
-          "Use Suwali and Rohan's total.": "This uses Suwali and Rohan's 65, not Zoha and Javed's total."
+          "Suwali, 53 flowers": "You compared 53 with 43 before adding Zoha's 20 to Javed's flowers.",
+          "Both have 63 flowers": "You took 63 for Suwali too, but Suwali has 53.",
+          "Zoha and Javed, 43 flowers": "You counted only Javed's flowers and left out Zoha's 20."
          },
-         "explanation": "20 + 43 = 63, so 53 is not their total.",
+         "explanation": "Zoha and Javed bring 20 + 43 = 63 flowers, and 63 is more than Suwali's 53, because the pair's flowers are added before the totals are compared. Comparing 53 with 43 compares it with one child's flowers only.",
          "f": [
           "1.5",
           "1.6",
@@ -34253,8 +34253,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child writes 3 in place of one group of ginladi beads and 5 in place of another group. What number is the sum of the two written numbers?",
-         "explanation": "The written numbers are 3 and 5. We need their sum, so we add the two numbers. 3 + 5 = 8, so the sum is 8.",
+         "prompt": "One group of beads shows 3. Another group shows 5. How many beads in all?",
+         "explanation": "The two groups have 3 and 5 beads, so 3 + 5 = 8 beads, because adding joins both groups into one count. Writing the digits side by side gives 35, which means 3 tens and 5 ones and counts far more beads than there are.",
          "steps": [
           "The written numbers are 3 and 5.",
           "We need their sum, so we add the two numbers.",
@@ -34336,12 +34336,12 @@
           "total": "?"
          },
          "options": [
-          "7",
-          "15",
           "8",
-          "9"
+          "15",
+          "7",
+          "35"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
           "7": "You added one number too few.",
           "9": "You added one number too many.",
@@ -34359,7 +34359,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch6-l2-a7",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -37407,20 +37407,20 @@
           "deep",
           "subtract"
          ],
-         "prompt": "Aman must complete 20 skips. He has two chances. He does 14 in the first chance. We subtract 14 from 20. How many must he do next?",
+         "prompt": "Both need 20 skips. Aman has done 14 and Avni has done 9. How many more skips does Avni still need than Aman?",
          "options": [
-          "4 skips",
-          "7 skips",
-          "6 skips",
-          "5 skips"
+          "5",
+          "3",
+          "11",
+          "6"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "4 skips": "This subtracts 4 extra from the needed 6.",
-          "5 skips": "This subtracts 5 extra from the needed 6.",
-          "7 skips": "This adds 1 to the needed 6 instead of subtracting 14."
+          "6": "That is how many Aman still needs, not how many more Avni needs than Aman.",
+          "11": "That is how many Avni still needs, not the gap between the two.",
+          "3": "You took away the skips done, but did not compare what each child still needs."
          },
-         "explanation": "20 minus 14 leaves 6, so this is right.",
+         "explanation": "Aman still needs 20 - 14 = 6 skips and Avni still needs 20 - 9 = 11, so Avni needs 11 - 6 = 5 more than Aman, because the gap in what is left is the same as the gap in what is done. Giving 6 answers for Aman alone.",
          "f": [
           "5.9",
           "5.11",
@@ -37441,7 +37441,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch6-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -37451,20 +37451,20 @@
           "deep",
           "apply definition"
          ],
-         "prompt": "A rope passes under Aman’s feet 14 times. He has two chances. He must complete 20 skips. He skips 6 times in his second chance. Does he complete 20 skips?",
+         "prompt": "Aman's rope passes under his feet 14 times, then 6 times. How many skips has he done?",
          "options": [
-          "No, because only the final pass counts.",
-          "Yes, because 14 passes count as 14 skips.",
-          "No, because 14 and 6 cannot be joined.",
-          "No, because the first chance does not count."
+          "14",
+          "20",
+          "6",
+          "8"
          ],
          "answer": 1,
          "why": {
-          "No, because the first chance does not count.": "This forgets that skips from both chances count together.",
-          "No, because only the final pass counts.": "This forgets that every pass under his feet counts as a skip.",
-          "No, because 14 and 6 cannot be joined.": "This thinks the two chances cannot be joined for the total."
+          "8": "You subtracted the two chances instead of joining them.",
+          "14": "You counted only the first chance.",
+          "6": "You counted only the second chance."
          },
-         "explanation": "Each pass counts as a skip, and 14 plus 6 equals 20.",
+         "explanation": "Each pass under his feet is one skip, so the two chances join: 14 + 6 = 20 skips, because the skips from both chances count together. Taking 6 from 14 gives 8, which throws away the skips of the second chance.",
          "f": [
           "5.9",
           "5.10",
@@ -38565,22 +38565,22 @@
           "case"
          ],
          "context": "A learner is practising addition during a mathematics lesson. One ginladi task is to count 12 ahead of 25. Another task shows that 87 + 4 gives 91. The learner also makes 43 by adding 20, 20 and 3. Counting all the ginladi beads is difficult each time, so the learner writes numbers in place of the beads. The learner then adds the numbers on a number line. The marked line is called a number line.",
-         "prompt": "Which written working shows how the learner makes 43?",
+         "prompt": "A child starts at 40 and moves 5 places forward, then 3 more. Which number does the child reach?",
          "options": [
-          "3 + 3 = 43",
-          "20 + 3 = 43",
-          "20 + 20 + 3 = 43",
-          "20 + 20 = 43"
+          "53",
+          "43",
+          "48",
+          "45"
          ],
          "answer": 2,
          "why": {
-          "20 + 20 = 43": "This working leaves out one of the 20s.",
-          "20 + 3 = 43": "This working leaves out one of the 20s.",
-          "3 + 3 = 43": "This working leaves out both 20s."
+          "45": "You stopped after the first 5 places and forgot the 3 more.",
+          "43": "You counted only 3 places and missed the first 5.",
+          "53": "You put the 5 in front of the 3 instead of adding both to 40."
          },
-         "explanation": "The case says 43 is made by adding 20, 20 and 3.",
-         "anchor": "mathematics-g2-ch6-l2-a1",
-         "focus": -1
+         "explanation": "Two hops forward add both jumps: 40 + 5 = 45, then 45 + 3 = 48, because each jump is added to the number the child is standing on. Stopping at 45 counts only the first hop.",
+         "anchor": "mathematics-g2-ch6-l2-t1",
+         "focus": 1
         },
         {
          "type": "explain",
@@ -40290,8 +40290,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "The carpenter counts 6 handspans, and the Mantri counts 6 more, reaching 12. Raja wanted 10 handspans. How many handspans longer is the Mantri's count than Raja's wanted count?",
-         "explanation": "The carpenter's count is 6 handspans and the Mantri's extra count is 6 handspans. Adding them gives the Mantri's full count of 12 handspans. Comparing this with 10 handspans gives 2 handspans, so the answer is 2 handspans longer.",
+         "prompt": "Raja wanted a bed 10 handspans long. The carpenter made one 8 handspans long. How many handspans too short was the bed?",
+         "explanation": "The bed was 8 handspans and Raja wanted 10, so it was 10 - 8 = 2 handspans too short, because 8 + 2 = 10. Adding 10 and 8 gives 18, which is longer than either count.",
          "steps": [
           "The carpenter's count is 6 handspans and the Mantri's extra count is 6 handspans.",
           "Adding them gives the Mantri's full count of 12 handspans.",
@@ -40383,12 +40383,12 @@
           ]
          },
          "options": [
-          "2",
-          "-2",
-          "22",
-          "-10"
+          "10",
+          "18",
+          "8",
+          "2"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
           "22": "You added the wanted count instead of subtracting it.",
           "-10": "You found the wrong difference before comparing the counts.",
@@ -44153,23 +44153,23 @@
           "quantity"
          ],
          "title": "Lemon Juice Quantity",
-         "prompt": "How many spoons of lemon juice does the recipe need?",
+         "prompt": "Raghu makes nimbu pani for 3 glasses. Each glass needs 2 spoons of lemon juice. How many spoons does he need?",
          "options": [
-          "Two spoons",
-          "One spoon",
-          "Four spoons",
-          "Three spoons"
+          "5",
+          "6",
+          "2",
+          "3"
          ],
-         "answer": 0,
-         "explanation": "The recipe needs two spoons of lemon juice.",
+         "answer": 1,
+         "explanation": "Three glasses with 2 spoons each need 3 twos, which is 6 spoons, because 2 + 2 + 2 = 6. Two spoons is the amount for one glass only.",
          "src": [
           {
            "ch": 7,
            "p": 81
           }
          ],
-         "anchor": "mathematics-g2-ch7-l5-a6",
-         "focus": 1
+         "anchor": "mathematics-g2-ch7-l5-a1",
+         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -58934,8 +58934,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A bus travels 3 km straight and 2 km right toward the market. The fare is 2 rupees for each km of the whole route. How many rupees does the child pay?",
-         "explanation": "Add the straight and rightward parts of the route: 3 + 2 = 5 km. Multiply the whole distance by the fare for each km: 5 x 2 = 10. You pay 10 rupees.",
+         "prompt": "A bus goes 4 km straight and 2 km right, then 2 rupees for each km. What is the fare?",
+         "explanation": "The route is 4 km and 2 km, so it is 6 km in all, and at 2 rupees a km the fare is 6 x 2 = 12 rupees, because every km of the whole route is paid for. Paying 4 x 2 = 8 and adding 2 once gives 10, which charges the right turn only once.",
          "steps": [
           "Add the straight and rightward parts of the route: 3 + 2 = 5 km.",
           "Multiply the whole distance by the fare for each km: 5 x 2 = 10.",
@@ -59021,12 +59021,12 @@
           "total": "?"
          },
          "options": [
-          "7",
+          "12",
+          "10",
           "8",
-          "5",
-          "10"
+          "6"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
           "5": "You stopped after finding the route distance and did not calculate the fare.",
           "7": "You multiplied only the rightward distance before adding.",
@@ -59044,7 +59044,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch9-l6-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",

@@ -8030,83 +8030,44 @@
         },
         {
          "type": "fillblank",
+         "id": "mathematics-g6-ch2-l2-c3",
          "difficulty": 1,
          "tags": [
           "practice",
-          "computed"
+          "computed",
+          "compare"
          ],
-         "prompt": "A ray turns 4 times. Each time, it makes 2 small turns. How many small turns does it make in all?",
-         "explanation": "The ray turns 4 times. Each time it makes 2 small turns, so multiply. 4 x 2 = 8 small turns in all.",
-         "steps": [
-          "The ray turns 4 times.",
-          "Each time it makes 2 small turns, so multiply.",
-          "4 x 2 = 8 small turns in all."
-         ],
-         "hint": "Multiply the number of turns by the small turns each time.",
-         "derived": [
-          "2 (generated problem)",
-          "4 (generated problem)",
-          "8 (generated problem)"
-         ],
-         "gen": {
-          "template": "A ray turns {n} times. Each time, it makes {k} small turns. How many small turns does it make in all?",
-          "params": {
-           "n": [
-            2,
-            3,
-            4
-           ],
-           "k": [
-            2,
-            3,
-            5
-           ]
-          },
-          "where": [],
-          "answer": "n*k",
-          "vals": {
-           "total_turn": "n*k"
-          },
-          "steps": [
-           "The ray turns {n} times.",
-           "Each time it makes {k} small turns, so multiply.",
-           "{n} x {k} = {answer} small turns in all."
-          ],
-          "model": {
-           "type": "numberline",
-           "from": 0,
-           "to": "n*k",
-           "step": "k",
-           "jumps": {
-            "start": 0,
-            "size": "k",
-            "count": "n"
-           }
-          },
-          "hint": "Multiply the number of equal blocks by the small turns in each block.",
-          "wrong": [],
-          "wrongWhy": []
-         },
-         "modelSpec": {
-          "type": "numberline",
-          "from": 0,
-          "to": 8,
-          "step": 2,
-          "jumps": {
-           "start": 0,
-           "size": 2,
-           "count": 4
-          }
-         },
+         "prompt": "A ray turns 4 equal blocks of movement, and each block has 2 small turns. A second ray turns 3 small turns. How many more small turns does the first angle have?",
          "answers": [
-          "8"
+          "5"
          ],
-         "id": "mathematics-g6-ch2-l2-c3",
+         "hint": "Work out the first angle, then take away the second.",
+         "explanation": "The first ray turns 4 x 2 = 8 small turns. The second turns 3. 8 - 3 = 5, so the first angle is 5 small turns bigger.",
          "src": [
           {
            "ch": 2,
            "p": 18
-          },
+          }
+         ],
+         "anchor": "mathematics-g6-ch2-l2-a1",
+         "focus": -1
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g6-ch2-l2-c4",
+         "difficulty": 1,
+         "tags": [
+          "practice",
+          "computed",
+          "compare"
+         ],
+         "prompt": "At a market stall one pair of scissors opens through 7 small turns and another pair opens through 12 small turns. How many more small turns does the wider pair open?",
+         "answers": [
+          "5"
+         ],
+         "hint": "Take the smaller opening away from the wider one.",
+         "explanation": "The wider pair opens 12 small turns and the other 7, so 12 - 7 = 5. The wider opening makes the greater angle.",
+         "src": [
           {
            "ch": 2,
            "p": 18
@@ -8193,99 +8154,6 @@
          ],
          "anchor": "mathematics-g6-ch2-l2-a1",
          "focus": 1
-        },
-        {
-         "type": "fillblank",
-         "difficulty": 2,
-         "tags": [
-          "practice",
-          "computed"
-         ],
-         "prompt": "One pair of scissors opens 7 small turns. Another pair opens 12 small turns. How many more small turns does the wider opening have?",
-         "explanation": "The first pair opens 7 small turns. The second pair opens 12 small turns. Subtract the smaller opening from the larger opening. 12 - 7 = 5 small turns. So the wider opening has 5 more small turns.",
-         "steps": [
-          "The first pair opens 7 small turns. The second pair opens 12 small turns.",
-          "Subtract the smaller opening from the larger opening.",
-          "12 - 7 = 5 small turns. So the wider opening has 5 more small turns."
-         ],
-         "hint": "Subtract the smaller opening from the larger opening.",
-         "derived": [
-          "12 (generated problem)",
-          "5 (generated problem)",
-          "7 (generated problem)"
-         ],
-         "gen": {
-          "template": "One pair of scissors opens {a} small turns. Another pair opens {b} small turns. How many more small turns does the wider opening have?",
-          "params": {
-           "a": [
-            3,
-            5,
-            7
-           ],
-           "b": [
-            8,
-            10,
-            12
-           ]
-          },
-          "where": [
-           "b > a"
-          ],
-          "answer": "b-a",
-          "vals": {
-           "opening_difference": "b-a"
-          },
-          "steps": [
-           "The first pair opens {a} small turns. The second pair opens {b} small turns.",
-           "Subtract the smaller opening from the larger opening.",
-           "{b} - {a} = {answer} small turns. So the wider opening has {answer} more small turns."
-          ],
-          "model": {
-           "type": "compare",
-           "bars": [
-            {
-             "label": "First pair",
-             "v": "a"
-            },
-            {
-             "label": "Second pair",
-             "v": "b"
-            }
-           ]
-          },
-          "hint": "Subtract the smaller opening amount from the larger opening amount.",
-          "wrong": [],
-          "wrongWhy": []
-         },
-         "modelSpec": {
-          "type": "compare",
-          "bars": [
-           {
-            "label": "First pair",
-            "v": 7
-           },
-           {
-            "label": "Second pair",
-            "v": 12
-           }
-          ]
-         },
-         "answers": [
-          "5"
-         ],
-         "id": "mathematics-g6-ch2-l2-c4",
-         "src": [
-          {
-           "ch": 2,
-           "p": 18
-          },
-          {
-           "ch": 2,
-           "p": 18
-          }
-         ],
-         "anchor": "mathematics-g6-ch2-l2-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -8489,83 +8357,44 @@
         },
         {
          "type": "fillblank",
+         "id": "mathematics-g6-ch2-l2-c7",
          "difficulty": 2,
          "tags": [
           "practice",
-          "computed"
+          "computed",
+          "compare"
          ],
-         "prompt": "A cricket bat swings 4 times. Each swing makes 5 small turns. It starts from the same place each time. How many small turns in all?",
-         "explanation": "There are 4 swings. Each swing has 5 small turns. Multiply the swings by the turns in one swing. 4 x 5 = 20 small turns. So the total turn is 20 small turns.",
-         "steps": [
-          "There are 4 swings.",
-          "Each swing has 5 small turns. Multiply the swings by the turns in one swing.",
-          "4 x 5 = 20 small turns. So the total turn is 20 small turns."
-         ],
-         "hint": "Multiply the swings by the small turns in one swing.",
-         "derived": [
-          "20 (generated problem)",
-          "4 (generated problem)",
-          "5 (generated problem)"
-         ],
-         "gen": {
-          "template": "A cricket bat swings {n} times. Each swing makes {k} small turns. It starts from the same place each time. How many small turns in all?",
-          "params": {
-           "n": [
-            2,
-            3,
-            4
-           ],
-           "k": [
-            2,
-            3,
-            5
-           ]
-          },
-          "where": [],
-          "answer": "n*k",
-          "vals": {
-           "total_turn": "n*k"
-          },
-          "steps": [
-           "There are {n} swings.",
-           "Each swing has {k} small turns. Multiply the swings by the turns in one swing.",
-           "{n} x {k} = {answer} small turns. So the total turn is {answer} small turns."
-          ],
-          "model": {
-           "type": "numberline",
-           "from": 0,
-           "to": "n*k",
-           "step": "k",
-           "jumps": {
-            "start": 0,
-            "size": "k",
-            "count": "n"
-           }
-          },
-          "hint": "Multiply the number of swings by the small turns in each swing.",
-          "wrong": [],
-          "wrongWhy": []
-         },
-         "modelSpec": {
-          "type": "numberline",
-          "from": 0,
-          "to": 20,
-          "step": 5,
-          "jumps": {
-           "start": 0,
-           "size": 5,
-           "count": 4
-          }
-         },
+         "prompt": "A cricket bat turns 5 small turns in each practice swing. In one swing it turns 7 small turns. How many more small turns did that swing turn than the others?",
          "answers": [
-          "20"
+          "2"
          ],
-         "id": "mathematics-g6-ch2-l2-c7",
+         "hint": "Take the usual swing away from the bigger one.",
+         "explanation": "Each ordinary swing is 5 small turns and this one is 7, so 7 - 5 = 2. More turning makes a greater angle.",
          "src": [
           {
            "ch": 2,
            "p": 18
-          },
+          }
+         ],
+         "anchor": "mathematics-g6-ch2-l2-a1",
+         "focus": -1
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g6-ch2-l2-c9",
+         "difficulty": 2,
+         "tags": [
+          "practice",
+          "computed",
+          "compare"
+         ],
+         "prompt": "One ray is turned through 2 equal blocks, with 3 small turns in each block. Another angle is 20 small turns. How many small turns smaller is the first angle?",
+         "answers": [
+          "14"
+         ],
+         "hint": "Work out the first angle, then take it away from 20.",
+         "explanation": "The first angle is 2 x 3 = 6 small turns. 20 - 6 = 14, so it is 14 small turns smaller than the other angle.",
+         "src": [
           {
            "ch": 2,
            "p": 18
@@ -8800,108 +8629,6 @@
          ],
          "anchor": "mathematics-g6-ch2-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "fillblank",
-         "difficulty": 3,
-         "tags": [
-          "practice",
-          "computed"
-         ],
-         "prompt": "A ray turns 2 times. Each time, it makes 3 small turns. The other angle is 20 small turns. This is greater than the ray's total. How many more small turns does the other angle have?",
-         "explanation": "The ray turns 2 times, with 3 small turns each time. Multiply to find the total: 2 x 3 = 6 small turns. The other angle is bigger, so subtract: 20 - 6 = 14 small turns. The other angle has 14 more small turns.",
-         "steps": [
-          "The ray turns 2 times, with 3 small turns each time.",
-          "Multiply to find the total: 2 x 3 = 6 small turns.",
-          "The other angle is bigger, so subtract: 20 - 6 = 14 small turns.",
-          "The other angle has 14 more small turns."
-         ],
-         "hint": "First find the ray's total small turns. Then subtract that total from 20.",
-         "derived": [
-          "14 (generated problem)",
-          "2 (generated problem)",
-          "20 (generated problem)",
-          "3 (generated problem)",
-          "6 (generated problem)"
-         ],
-         "gen": {
-          "template": "A ray turns {n} times. Each time, it makes {k} small turns. The other angle is {c} small turns. This is greater than the ray's total. How many more small turns does the other angle have?",
-          "params": {
-           "n": [
-            2,
-            3
-           ],
-           "k": [
-            2,
-            3,
-            4
-           ],
-           "c": [
-            15,
-            18,
-            20
-           ]
-          },
-          "where": [
-           "c > n*k"
-          ],
-          "answer": "c-n*k",
-          "vals": {
-           "first_total": "n*k",
-           "difference": "c-n*k"
-          },
-          "steps": [
-           "The ray turns {n} times, with {k} small turns each time.",
-           "Multiply to find the total: {n} x {k} = {first_total} small turns.",
-           "The other angle is bigger, so subtract: {c} - {first_total} = {answer} small turns.",
-           "The other angle has {answer} more small turns."
-          ],
-          "model": {
-           "type": "compare",
-           "bars": [
-            {
-             "label": "First angle",
-             "v": "n*k"
-            },
-            {
-             "label": "Second angle",
-             "v": "c"
-            }
-           ]
-          },
-          "hint": "First find the total small turns in all the blocks, and then subtract that total from {c}.",
-          "wrong": [],
-          "wrongWhy": []
-         },
-         "modelSpec": {
-          "type": "compare",
-          "bars": [
-           {
-            "label": "First angle",
-            "v": 6
-           },
-           {
-            "label": "Second angle",
-            "v": 20
-           }
-          ]
-         },
-         "answers": [
-          "14"
-         ],
-         "id": "mathematics-g6-ch2-l2-c9",
-         "src": [
-          {
-           "ch": 2,
-           "p": 18
-          },
-          {
-           "ch": 2,
-           "p": 18
-          }
-         ],
-         "anchor": "mathematics-g6-ch2-l2-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
