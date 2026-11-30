@@ -2352,9 +2352,19 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-30 10:30",
-   "status": "open",
+   "status": "fixed",
    "evidence": "30 Nov: 15 of 26 fixes refused with 'does not hold the text the critic saw' though every question id was the right card. work/plain/class6-sst.json is keyed by the card's own prompt and its value carries the prompt the pack ships ('What lies halfway between the North Pole and the South Pole?' -> 'What is halfway between the North Pole and the South Pole?' unchanged), so the sampler reads text that exists in no source file. Fixed the same day: matches() tolerates the plain reword and plain_rewrote() recognises the pair; the applier also deletes the stale plain entry so the build cannot replay the old text over the fix.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 10:32",
+     "to": "fixed",
+     "why": "",
+     "evidence": "apply-question-fixes.py: matches() tolerates the plain-language wording of the same card, plain_rewrote() recognises the ship/plain pair, and drop_plain() removes the stale entry after a write. Full dry run: 208 fixes already in place, 0 refused, 0 pending."
+    }
+   ],
+   "fixed_at": "2026-11-30 10:32",
+   "fix_commit": "20554dfb",
+   "fix_evidence": "apply-question-fixes.py: matches() tolerates the plain-language wording of the same card, plain_rewrote() recognises the ship/plain pair, and drop_plain() removes the stale entry after a write. Full dry run: 208 fixes already in place, 0 refused, 0 pending."
   },
   {
    "id": 118,
@@ -2363,9 +2373,19 @@
    "kind": "data",
    "found_by": "question-critic",
    "found_at": "2026-11-30 10:30",
-   "status": "open",
+   "status": "fixed",
    "evidence": "30 Nov: class6-sst-ch2-l2-x2, ch3-l3-x1, ch3-l3-x2 and ch4-l5-x2 each carried a correct four-key why dict and each stopped the run with 'after.why must have one line per option'. The check is len(why) != len(options), which a four-key dict passes, and the next line enumerates the dict, which yields its KEYS, so a dict that happened to have the right length would have written the option text as the child's feedback. The docstring says the correct slot may be null, which reads as dict support. Fix: normalise a dict to a list in option order before the length check.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-11-30 10:32",
+     "to": "fixed",
+     "why": "",
+     "evidence": "write() converts a dict after.why to one line per option before the length check; four fixes that had stopped the run now apply and score clean."
+    }
+   ],
+   "fixed_at": "2026-11-30 10:32",
+   "fix_commit": "20554dfb",
+   "fix_evidence": "write() converts a dict after.why to one line per option before the length check; four fixes that had stopped the run now apply and score clean."
   },
   {
    "id": 119,
