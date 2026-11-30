@@ -1180,6 +1180,16 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .explore__tasks.is-all-done .explore__task .explore__then { margin-top: 2px; color: var(--text-muted); }
 .explore__tasks.is-all-done .explore__mark { flex-basis: 22px; height: 22px; }
 @media (prefers-reduced-motion: reduce) { .explore__tasks.is-all-done .explore__task { transition: none; } }
+/* Mid-play on a card with three or more challenges: a ticked row keeps its line of teaching, but as a quiet checked
+   line instead of a green panel. Three stacked panels cost 399 px and put Next 73 px under an 844 phone on the
+   plant-parts card while the child was still working; the same three rows as quiet lines cost 231. One- and
+   two-challenge cards are untouched, so the card that measures 796 keeps its shape. */
+.explore__tasks.is-long { gap: 0; }
+.explore__tasks.is-long .explore__task.is-done { background: transparent; padding: 7px var(--s2) 8px; border-top: 1px solid rgba(46, 139, 87, .22); font-size: var(--fs-sm); line-height: 1.4; }
+.explore__tasks.is-long .explore__task.is-done:first-child { border-top: 0; }
+.explore__tasks.is-long .explore__task.is-done .explore__ask { font-weight: 600; }
+.explore__tasks.is-long .explore__task.is-done .explore__then { margin-top: 1px; color: var(--text-muted); }
+.explore__tasks.is-long .explore__task.is-done .explore__mark { flex-basis: 22px; height: 22px; }
 .explore__mark { flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--primary-text); font-weight: 800; }
 .explore__task.is-done .explore__mark { background: var(--success); color: var(--on-success); }
 .explore__ask { display: block; font-weight: 700; }
