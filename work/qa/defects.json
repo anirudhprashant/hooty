@@ -2667,7 +2667,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-11-30 21:45",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "390x844 live pass: before any touch the card printed 'You tapped: roots'; clicking the flower, leaf, stem, fruit and roots changed nothing (readout stayed 'roots'); the only control is one .explore__range slider labelled 'Tap a part of the plant'. explorables.js plantparts draws no data-choice node.",
    "history": [
     {
@@ -2675,11 +2675,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "plantparts rebuilt on shift/design: scene with tap targets on every part (data-choice groups, role=button), readout gated on touched, drawnControls hides the slider, solve-explore 4/4; g3-ch4-l6 start Next 513, worst mid-play 785/844, done 621; design-audit 181/181, fold-audit 181/0"
+    },
+    {
+     "at": "2026-12-01 04:51",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 005676cc (built 2026-11-30T23:16:31Z): served the plant card at 390x844, played to the celebration (25 steps); six tappable parts with aria-labels, tapping the flower rings it, fades the rest, names it in a chip and reads 'The flower makes the fruit and the seeds', Next at 569px above the fold; live pixel-diff identical to the gated local card"
     }
    ],
    "fixed_at": "2026-12-01 01:06",
    "fix_commit": "d907bc1e",
-   "fix_evidence": "plantparts rebuilt on shift/design: scene with tap targets on every part (data-choice groups, role=button), readout gated on touched, drawnControls hides the slider, solve-explore 4/4; g3-ch4-l6 start Next 513, worst mid-play 785/844, done 621; design-audit 181/181, fold-audit 181/0"
+   "fix_evidence": "plantparts rebuilt on shift/design: scene with tap targets on every part (data-choice groups, role=button), readout gated on touched, drawnControls hides the slider, solve-explore 4/4; g3-ch4-l6 start Next 513, worst mid-play 785/844, done 621; design-audit 181/181, fold-audit 181/0",
+   "verified_at": "2026-12-01 04:51",
+   "verify_evidence": "hooty.org build 005676cc (built 2026-11-30T23:16:31Z): served the plant card at 390x844, played to the celebration (25 steps); six tappable parts with aria-labels, tapping the flower rings it, fades the rest, names it in a chip and reads 'The flower makes the fruit and the seeds', Next at 569px above the fold; live pixel-diff identical to the gated local card"
   },
   {
    "id": 134,
@@ -2688,7 +2696,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-11-30 21:45",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live pack: concept body covers roots/stem/leaf/flower/fruit/seed and bark only; the lesson's practice asks which is the biggest flower, where Rafflesia grows, the tallest grass and the sugar source. Facts 6.6-6.9 exist in work/the-world-around-us-g3/ch04/facts_raw.json (page 59) but none reached the card.",
    "history": [
     {
@@ -2700,11 +2708,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "17 lessons of the-world-around-us-g3 rewritten from the page: ch4-l6 and ch6-l6 got a second concept card (sugar cane/bamboo/Rafflesia/Mizoram; the Valparai story), 14 concept bodies gained the exact page sentence their questions test, ch6-l1's example-table question and its book-order dragorder replaced. tools/fact-coverage.py measures the book 17 lessons/23 questions -> 0/0; lesson-audit stays 1,440."
+    },
+    {
+     "at": "2026-12-01 04:51",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 005676cc: the-world-around-us-g3-ch4-l6 live pack carries the second concept card 'Sugar Cane, Bamboo and the Rafflesia' after the bark card, so the Rafflesia/bamboo/sugar-cane questions are answerable from what the child reads"
     }
    ],
    "fixed_at": "2026-12-01 01:49",
    "fix_commit": "fa62c77e",
-   "fix_evidence": "17 lessons of the-world-around-us-g3 rewritten from the page: ch4-l6 and ch6-l6 got a second concept card (sugar cane/bamboo/Rafflesia/Mizoram; the Valparai story), 14 concept bodies gained the exact page sentence their questions test, ch6-l1's example-table question and its book-order dragorder replaced. tools/fact-coverage.py measures the book 17 lessons/23 questions -> 0/0; lesson-audit stays 1,440."
+   "fix_evidence": "17 lessons of the-world-around-us-g3 rewritten from the page: ch4-l6 and ch6-l6 got a second concept card (sugar cane/bamboo/Rafflesia/Mizoram; the Valparai story), 14 concept bodies gained the exact page sentence their questions test, ch6-l1's example-table question and its book-order dragorder replaced. tools/fact-coverage.py measures the book 17 lessons/23 questions -> 0/0; lesson-audit stays 1,440.",
+   "verified_at": "2026-12-01 04:51",
+   "verify_evidence": "hooty.org build 005676cc: the-world-around-us-g3-ch4-l6 live pack carries the second concept card 'Sugar Cane, Bamboo and the Rafflesia' after the bark card, so the Rafflesia/bamboo/sugar-cane questions are answerable from what the child reads"
   },
   {
    "id": 135,
@@ -2768,7 +2784,7 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-11-30 22:35",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -2776,11 +2792,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "mathematics-g1-ch13-l6-a3 rebuilt from the dropped 'Puzzle R asks you to write the correct ______' into 'Spending exactly 49 with the smallest number of coins uses the ______ number of coins.' (answer minimum); the rebuilt pack lists a3 again and validate-pack says All good."
+    },
+    {
+     "at": "2026-12-01 04:51",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 005676cc: mathematics-g1-ch13-l6 live pack lists a3 again as a fillblank, 'Spending exactly 49 with the smallest number of coins uses the ______ number of coins.'"
     }
    ],
    "fixed_at": "2026-12-01 01:49",
    "fix_commit": "fa62c77e",
-   "fix_evidence": "mathematics-g1-ch13-l6-a3 rebuilt from the dropped 'Puzzle R asks you to write the correct ______' into 'Spending exactly 49 with the smallest number of coins uses the ______ number of coins.' (answer minimum); the rebuilt pack lists a3 again and validate-pack says All good."
+   "fix_evidence": "mathematics-g1-ch13-l6-a3 rebuilt from the dropped 'Puzzle R asks you to write the correct ______' into 'Spending exactly 49 with the smallest number of coins uses the ______ number of coins.' (answer minimum); the rebuilt pack lists a3 again and validate-pack says All good.",
+   "verified_at": "2026-12-01 04:51",
+   "verify_evidence": "hooty.org build 005676cc: mathematics-g1-ch13-l6 live pack lists a3 again as a fillblank, 'Spending exactly 49 with the smallest number of coins uses the ______ number of coins.'"
   },
   {
    "id": 141,
