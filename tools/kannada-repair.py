@@ -68,6 +68,9 @@ MARK = re.compile(r'[\u0CBE-\u0CD6\u0CE2-\u0CE3]')
 VOWELS = '\u0C85-\u0C94'
 # Numbers and punctuation carry meaning (question numbers, page years, list marks) and are never chart glyphs.
 NUMBERING = re.compile(r'^[\d\s.)\-(–—,/:%"\'\u2018\u2019\u201C\u201D\u2022_\u2026]+$')
+# Punctuation the page prints glued to a word. It is not part of the word, so the vocabulary gate looks at the
+# word inside it: `ಮಾನª,` is ಮಾನವ followed by a comma, and `ಸ್ಥಾ£,` is ಸ್ಥಾನ, both of which the books print.
+PUNCT = '.,;:!?"\'\u2018\u2019\u201c\u201d()[]{}\u2026`|\u2022'
 
 _corpus = None
 
@@ -86,7 +89,12 @@ TORN = {'£': 'ನ', '¼': 'ಳ', '¸': 'ಸ', '¨': 'ಬ', '¥': 'ಪ'}
 # gives for base+À. Six bases print two different letters and are listed separately: those are tried both ways
 # and only the reading whose words the books already print is kept.
 BASE = {'P': 'ಕ', 'U': 'ಗ', 'W': 'ಘ', 'Z': 'ಚ', 'b': 'ಛ', 'o': 'ಠ', 'v': 'ತ', 'x': 'ಥ', 't': 'ಣ', '£': 'ನ',
-        'µ': 'ಷ', '±': 'ಶ', '¸': 'ಸ', 'º': 'ಹ', '¯': 'ಲ', '¼': 'ಳ', 'R': 'ಖ', 'S': 'ಖ'}
+        'µ': 'ಷ', '±': 'ಶ', '¸': 'ಸ', 'º': 'ಹ', '¯': 'ಲ', '¼': 'ಳ', 'R': 'ಖ', 'S': 'ಖ',
+        # The table has no `uÀ` or `mÀ` key at all: its ಣ is `uï`/`uÁ`/`uÉ`/`uË` (ಣ್/ಣಾ/ಣೆ/ಣೌ) and its ಟ
+        # is `mï`/`mÁ`/`mÉ`/`mË`. Every reading that starts with `u` is ಣ and every one that starts with `m`
+        # is ಟ, so a bare `u` or `m` left when the tail stroke tore can only be that letter (`ದಿನಾಚgu` is
+        # ದಿನಾಚರಣೆ, `ಪmೇ ಲ್` is ಪಟೇಲ್).
+        'u': 'ಣ', 'm': 'ಟ'}
 # base + `s` prints the aspirated letter (zs ಧ, ¥s ಫ, ¨s ಭ), so that pair is read before the bare base.
 ASPIRATE = {'z': 'ಧ', '¥': 'ಫ', '¨': 'ಭ'}
 # Bases that print two different letters. Each reading is tried and the one that makes words the books already
@@ -110,7 +118,12 @@ def known(word):
     The ending is allowed in both directions: `ಮಕ್ಕಳ` is proven by the book's `ಮಕ್ಕಳನ್ನು`, and
     `ಮಕ್ಕಳನ್ನು` by the book's `ಮಕ್ಕಳ`. A stem the book only ever prints with its case ending is still a word
     the book prints, and the old one-way test kept `ಪದವ` (proven by `ಪದವನ್ನು`) waiting for no reason.
+
+    Punctuation glued to the word is stripped first. A comma, a full stop or a bracket is the page's, not the
+    word's, and the page prints it tight against the word (`ಮಾನª,À` is ಮಾನವ, `ಸ್ಥಾ£,À` is ಸ್ಥಾನ,); before this
+    the gate read the comma as part of the word and refused two lines whose every letter was already right.
     """
+    word = word.strip(PUNCT)
     words = corpus()
     if word in words:
         return True
@@ -183,6 +196,14 @@ def corpus():
     Only words of three or more letters with no bare vowel letter inside them are taken: the alphabet chart
     that leaks into some clean lines contributes single letters and stacked vowels, and those must not become
     evidence that a repaired word is real.
+
+    Anusvara words are taken too. They used to be thrown away alongside the visarga words, and that cost
+    12,134 real words: `ಅಂದು`, `ಬಂದ`, `ಸಂಬಂಧ`, `ಬುದ್ಧಿವಂತ` are prose the books print, and without them the
+    gate refused repairs whose letters were already right (and refused `ತಂದುಕೊಟ್ಟರು`, because the stem it
+    proves the ರು ending on is `ತಂದುಕೊಟ್ಟ`). The visarga is still excluded, and for the reason the whole test
+    exists: the alphabet band prints its shapes as a letter, a sign and a visarga (`ಖಿಃ`, `ಃಇ`), so taking
+    visarga words in would make the band's own shapes "words the books print" and authorise the very lines the
+    gate is there to refuse. The chart's anusvara shapes (`ಅಂ`, `ಅಃ`) are two letters, below the length bar.
     """
     global _corpus
     if _corpus is not None:
@@ -195,8 +216,7 @@ def corpus():
             continue
         for paragraph in lesson.get('paragraphs', []):
             for word in WORD.findall(paragraph):
-                if (len(word) >= 3 and not re.search(f'[{VOWELS}]', word[1:])
-                        and not re.search('[\u0C83\u0C82]', word)):
+                if len(word) >= 3 and not re.search(f'[{VOWELS}]', word[1:]) and '\u0C83' not in word:
                     seen.add(word)
     # The converted pages are sixteen times larger than the cut lessons, and a word the book set in type is a
     # word of the book before that page is cut into a lesson. Without them the gate knew 3,372 words and held
@@ -212,8 +232,7 @@ def corpus():
             if RESIDUE.search(line) or re.search('[A-Za-z]', line):
                 continue
             for word in WORD.findall(line):
-                if (len(word) >= 3 and not re.search(f'[{VOWELS}]', word[1:])
-                        and not re.search('[\u0C83\u0C82]', word)):
+                if len(word) >= 3 and not re.search(f'[{VOWELS}]', word[1:]) and '\u0C83' not in word:
                     seen.add(word)
     _corpus = seen
     return _corpus
@@ -362,8 +381,11 @@ def accepts(text):
     # from them read as `ಆಶಂ್ರ`, which is exactly the plausible-looking noise this gate exists to refuse.
     if re.search('[\u0C82\u0C83\u0CBE-\u0CD6\u0CE2-\u0CE3]\u0CCD', text):
         return None
-    if any(token.endswith('\u0CCD') for token in text.split()):
-        return None                                   # no word ends on a bare virama
+    # A word can end on a virama: the books print `ಸೆಪ್ಟಂಬರ್`, `ಪೊಲೀಸ್`, `ಸರ್`, `ಪಟೇಲ್` and seventy more like
+    # them in clean type, so "no word ends on a bare virama" was false and held back whole lines of month names.
+    # What a torn line produces is a token ending in a virama that is not a word, so the vocabulary decides.
+    if any(token.strip(PUNCT).endswith('\u0CCD') and not known(token.strip(PUNCT)) for token in text.split()):
+        return None
     # The PDF sometimes prints the same ending twice in a row ("ನನ್ನ ನ್ನು" for ನನ್ನನ್ನು). The tell is the
     # overlap: the next token opens with the conjunct the previous one closes on. A real pair of words that
     # share a start ("ಮನ ಮನೆ") does not share three characters across the space, and a real word never ends
@@ -393,9 +415,12 @@ def accepts(text):
     first = text.split()[0]
     if first in ENDINGS or first.rstrip('.,;?!') in ENDINGS:
         return None
-    # Two of the line's words must already stand somewhere in a clean paragraph. That is what separates a
+    # Three of the line's words must already stand somewhere in a clean paragraph. That is what separates a
     # repaired sentence from a plausible-looking pile of syllables: the chart debris above can never pass it.
-    if sum(1 for word in words if word in corpus()) < 2:
+    # Three, not two, since the corpus began taking anusvara words: a torn line could hit two by luck
+    # (`ಕೈ ಬರೆ ಒಂದ ತಿಸ ಲು` did, and every letter in that line is debris), while no line the books print in
+    # clean type has fewer than three.
+    if sum(1 for word in words if word in corpus()) < 3:
         return None
     return text
 
@@ -494,15 +519,20 @@ def read_line(text, fixups):
 
 
 # The font draws ಮ, ಯ and the compound sign ೇ out of a base and two strokes, and on some pages pdftotext copies
-# the strokes in the other order. `ª` + the i-stroke + the head stroke is the ಮ key `ªÀÄ` with its last two
-# strokes swapped; the i-stroke has already come through as `ು` by the time the tool sees the line, so the
-# residue reads `ªುÀ`. No key of the font puts a vowel sign in front of the head stroke (`À` always follows its
-# base letter, never a sign), so `ªುÀ` cannot be any other letter, and `iÀು` is the same tear on ಯ (`AiÀÄ` with
-# its `A` torn off). ೆ + ೀ is ೇ; the font prints that pair as ೀ + ೆ in the same breath as it prints it the other
-# way round, so `ªೀÉ` is ವೇ. Each rewrite is applied before the table's own reading, and the vocabulary gate
-# below still decides whether the finished line comes back — the rewrite narrows the glyph, it never accepts a
-# line by itself.
-REORDER = (('ª\u0cc1À', 'ಮ'), ('iÀ\u0cc1', 'ಯ'), ('ª\u0cc0É', 'ವೇ'))
+# the strokes in the other order. `ª` followed by the i-stroke is the ಮ key: the table's only `ª`+i keys are
+# `ªÀÄ` (ಮ), `ªÀiÁ` (ಮಾ), `ªÀiï` (ಮ್) and `ªÀiË` (ಮೌ), all of them ಮ, so the i cannot be any other letter
+# there (`ಪ್ರಾªiಾಣಿಕ` is ಪ್ರಾಮಾಣಿಕ, `ವ್ಯಾಯಾವಿ` is ವ್ಯಾಯಾಮ). `iÀು` is the same tear on ಯ (`AiÀÄ` with its `A`
+# torn off). ೆ + ೀ is ೇ; the font prints that pair as ೀ + ೆ in the same breath as it prints it the other way
+# round, so `ªೀÉ` is ವೇ. Each rewrite is applied before the table's own reading, and the vocabulary gate below
+# still decides whether the finished line comes back — the rewrite narrows the glyph, it never accepts a line
+# by itself.
+#
+# `ªುÀ` used to be rewritten to ಮ here, on the theory that it was `ªÀÄ` with its strokes swapped. It is not:
+# `ªÀÅ` is the font's ವು, the À belongs to the head stroke of the glyph that follows, and the rewrite turned
+# `ವೊದಲಾದªುÀ ಗಳಿಂದ` into "ವೊದಲಾದಮ ಗಳಿಂದ" — plausible noise the gate then shipped. The ವ/ಮ question is already
+# answered by the doubtful-base list (`ª` is tried both ways and only a reading that makes words the books
+# print survives), so the special case is gone.
+REORDER = (('ªi', 'ಮ'), ('iÀ\u0cc1', 'ಯ'), ('ª\u0cc0É', 'ವೇ'))
 
 
 def reorder(text):
