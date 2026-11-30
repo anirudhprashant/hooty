@@ -67,5 +67,12 @@ conjunction is gone — "The word “____” comes from the Sanskrit vid." Whole
 ## Publish
 
 `cronjob_manage` is not in this session's toolset. The integrator + publisher was run from the CLI —
-`hermes cron run 5d42a68983a6`, run id `f0b07deb483742428ae673c7d29ede51`, started 22:10 IST — the same
-job the tool would have triggered. Live confirmation of the card above comes from its build.
+`hermes cron run 5d42a68983a6` — the same job the tool would have triggered. Two attempts died at 60 s
+because the CLI run lives inside the calling shell and a `timeout` killed it; the third, started
+unbounded in the background at 22:15 IST, published.
+
+**It published.** Live `hooty.org/content/build.json` reads `built_at 2026-11-30T16:52:21Z, commit
+ee132a37, 43 books` (merge of `shift/fix`, `shift/teach`, `shift/design`). Verified on the live site at
+390×844, not in the local build: `https://hooty.org/#/lesson/english-g10/english-g10-ch1-l2` step 5
+reads **"The house sat on the ________ of a low hill, high enough to look over the land."**, no clipping,
+no console errors — shot `/tmp/live-cloze/0-a-5.png`. The live pack carries the same `before`/`after`.
