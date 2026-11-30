@@ -203,14 +203,22 @@ export default {
         const stepBy = (n) => choose(key, v[key] + n * inc2);
         // A big round button, and a hold that keeps stepping, so a jump of 20 or a start of 52 is a press and a
         // pause rather than twenty taps. A tap steps once; a hold repeats and does not also fire the tap.
+        // A field that counts in hundreds (the ones place of a big number is 0-999) cannot be crossed a step at a
+        // time: 678 held at one a tick was over a minute. The hold therefore accelerates — one a tick, then five,
+        // then twenty-five, then a hundred — while a tap still steps exactly one, so a child can land near a value
+        // quickly and then nudge it precisely.
         const nudge = (n) => {
           const b = el('button', { class: 'explore__nudge', type: 'button', 'aria-label': `${label}: ${n < 0 ? 'less' : 'more'}`, text: n < 0 ? '−' : '+' });
-          let hold = null, rep = null, ran = false;
+          let hold = null, rep = null, ran = false, at = 0;
           const stop = () => { clearTimeout(hold); clearInterval(rep); hold = rep = null; };
+          const tick = () => {
+            const held = performance.now() - at;
+            stepBy(n * (held > 2400 ? 100 : held > 1500 ? 25 : held > 800 ? 5 : 1));
+          };
           b.addEventListener('pointerdown', (ev) => {
             if (ev.button) return;
             ran = false;
-            hold = setTimeout(() => { ran = true; rep = setInterval(() => stepBy(n), 90); }, 420);
+            hold = setTimeout(() => { ran = true; at = performance.now(); rep = setInterval(tick, 90); }, 420);
           });
           for (const e of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(e, stop);
           b.addEventListener('click', () => { stop(); if (ran) { ran = false; return; } stepBy(n); });
