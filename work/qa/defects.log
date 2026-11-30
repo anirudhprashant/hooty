@@ -298,3 +298,7 @@
 2026-12-01 02:32 add #147 [teaching] Class 1-3 cards ask a child to find the mistake in a quoted claim, a language task in an arithmetic lesson @ Classes 1-3: 86 claim/mistake/correction prompts, 20 in mathematics-g2 (ch4-l1-d3, ch6-l1-d2 sampled)
 2026-12-01 02:32 add #148 [data] The fix applier crashes on a needs-source record, so a card the source cannot support had no legal entry @ tools/apply-question-fixes.py apply_fix(); work/qa/question-fixes/<book>/*.json with after: null
 2026-12-01 02:32 add #149 [teaching] The recall check fires on arithmetic prompts that open with 'How many' or 'What is', so a sum counts as recall @ tools/question-audit.py RECALL; 385 recall-only flags site-wide after this pass, 16 of which the new rule frees
+2026-12-01 02:32 fixed #142 The reason check does not count a causal 'so', so 1,875 explanations that give a cause were scored as giving no reason
+2026-12-01 02:32 fixed #143 Numeric options are scored by character length, so a two-digit answer among one-digit ones counts as 'the longest option' whether or not it is the odd one out
+2026-12-01 02:32 fixed #148 The fix applier crashes on a needs-source record, so a card the source cannot support had no legal entry
+2026-12-01 02:32 fixed #149 The recall check fires on arithmetic prompts that open with 'How many' or 'What is', so a sum counts as recall

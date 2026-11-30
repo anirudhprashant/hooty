@@ -2781,9 +2781,19 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-01 02:32",
-   "status": "open",
+   "status": "fixed",
    "evidence": "1,875 of the 19,824 no-reason-given flags sat on feedback of the form 'X, so Y' ('Russia has 11 time zones, so you change your watch 10 times'), 9.5 per cent of the count. REASON now accepts ',\\s*so' and '.\\s*so'; no-reason-given fell 19,824 -> 18,009 with no question text changed",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 02:32",
+     "to": "fixed",
+     "why": "",
+     "evidence": "REASON accepts ',\\s*so' and '.\\s*so'; tools/question-audit.py re-run over all 43 packs: no-reason-given 19,824 -> 18,009, site faults 22,773 -> 20,952 (before the other two corrections), no question text changed"
+    }
+   ],
+   "fixed_at": "2026-12-01 02:32",
+   "fix_commit": "60ab2817",
+   "fix_evidence": "REASON accepts ',\\s*so' and '.\\s*so'; tools/question-audit.py re-run over all 43 packs: no-reason-given 19,824 -> 18,009, site faults 22,773 -> 20,952 (before the other two corrections), no question text changed"
   },
   {
    "id": 143,
@@ -2792,9 +2802,19 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-01 02:32",
-   "status": "open",
+   "status": "fixed",
    "evidence": "16 flags in mathematics-g2 before the rule: 12 against 6, 8 (a real shape tell) and 13 against 1, 3, 11 (no tell: 11 is also two digits). Now flagged only when the answer is the only option whose digit count differs; site answer-is-the-longest 1,408 -> 1,370",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 02:32",
+     "to": "fixed",
+     "why": "",
+     "evidence": "longest-option test now uses digit count for all-numeric options and flags only when the answer alone differs; mathematics-g2 answer-is-the-longest 16 -> 8 after its rewrites, site 1,408 -> 1,370"
+    }
+   ],
+   "fixed_at": "2026-12-01 02:32",
+   "fix_commit": "60ab2817",
+   "fix_evidence": "longest-option test now uses digit count for all-numeric options and flags only when the answer alone differs; mathematics-g2 answer-is-the-longest 16 -> 8 after its rewrites, site 1,408 -> 1,370"
   },
   {
    "id": 144,
@@ -2847,9 +2867,19 @@
    "kind": "data",
    "found_by": "question-critic",
    "found_at": "2026-12-01 02:32",
-   "status": "open",
+   "status": "fixed",
    "evidence": "mathematics-g2-ch2-l3-d3 needs after: null because the chapter's facts name the solids and the table columns only; the applier read record['after'] and raised. Now reports 'needs-source' and exits 0",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 02:32",
+     "to": "fixed",
+     "why": "",
+     "evidence": "apply-question-fixes.py mathematics-g2: 'applied 28, already in place 0, needs source 1, missing 0, refused 0', exit 0; the needs-source record is mathematics-g2-ch2-l3-d3"
+    }
+   ],
+   "fixed_at": "2026-12-01 02:32",
+   "fix_commit": "60ab2817",
+   "fix_evidence": "apply-question-fixes.py mathematics-g2: 'applied 28, already in place 0, needs source 1, missing 0, refused 0', exit 0; the needs-source record is mathematics-g2-ch2-l3-d3"
   },
   {
    "id": 149,
@@ -2858,9 +2888,19 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-01 02:32",
-   "status": "open",
+   "status": "fixed",
    "evidence": "87 of the 401 recall-only flags carried a digit, e.g. 'What is half of 18?' and 'What is the ones total when you add 36 and 47?'. A digit plus an operation word now exempts the prompt; recall-only 401 -> 385. The remaining digit cases are genuine recall ('How many coconuts can give 1 litre of oil?' where the chapter states 8)",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 02:32",
+     "to": "fixed",
+     "why": "",
+     "evidence": "RECALL skipped when the prompt has a digit and an operation word; recall-only 401 -> 385, and ch6-l3-a6 ('the ones total when you add 36 and 47') now scores clean"
+    }
+   ],
+   "fixed_at": "2026-12-01 02:32",
+   "fix_commit": "60ab2817",
+   "fix_evidence": "RECALL skipped when the prompt has a digit and an operation word; recall-only 401 -> 385, and ch6-l3-a6 ('the ones total when you add 36 and 47') now scores clean"
   }
  ]
 }
