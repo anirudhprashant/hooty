@@ -127,6 +127,13 @@ def known(word):
     words = corpus()
     if word in words:
         return True
+    # A hyphen is a word break the book prints between compound pairs (`ಪಲ್ಯ-ತರಕಾರಿ`, `ಮೂಲ; ಅನೀತಿ - ಅನ್ಯಾಯ`).
+    # The page glues it to the words either side, so ತರಕಾರಿಯಿಂದ could never be proven while it sat in
+    # `ಪಲ್ಯ-ತgಕಾರಿಯಿಂದ`; each half is judged on its own, and both halves must be printed words.
+    if '-' in word:
+        parts = [part for part in word.split('-') if part]
+        if len(parts) > 1 and all(known(part) for part in parts):
+            return True
     for ending in ENDINGS:
         if word.endswith(ending) and len(word) - len(ending) >= 2 and word[:-len(ending)] in words:
             return True
@@ -157,7 +164,11 @@ def shards(text):
     index = 0
     while index < len(tokens) - 1:
         tail = tokens[index + 1]
-        pure = tail and not WORD.search(tail) and all(char in GLYPH or char in MARKSIGNS for char in tail)
+        # `À` is the head stroke the font prints in front of every consonant. It carries no letter, so a token
+        # made of glyph keys, tails and head strokes is still a fragment of the word before it — `U À ¼ À £ À`
+        # is ಗಳನ and never three words. Leaving `À` out of the test kept `¸UÀ ¼À £À` apart, so ಸಗಳನ್ನು stayed
+        # unread and whole lines waited on a space the page had opened inside the word.
+        pure = tail and not WORD.search(tail) and all(char in GLYPH or char in MARKSIGNS or char == 'À' for char in tail)
         head_stroke = tail and set(tail) == {'À'}
         key_end = any(tokens[index].endswith(key) for key in list(BASE) + list(DOUBTFUL) + ['À'])
         if pure and ((key_end and any(char in GLYPH for char in tail)) or (head_stroke and tokens[index])):
@@ -257,6 +268,11 @@ def debris(token):
         # furniture: the old test dropped every one of them, which cut the question mark off "ಏನು ?".
         return bool(has_latin)
     body = ''.join(char for char in token if '\u0C80' <= char <= '\u0CFF')
+    if has_latin and body and '\u0CBE' <= body[0] <= '\u0CD6':
+        # A torn word, not furniture: the alphabet chart draws only independent letters and whole shapes, so a
+        # shape that opens on a dependent vowel sign (Áರಿ, ಾ + ರಿ) is the tail of a word whose letter was torn
+        # off. Calling it furniture cut `ತgಕ Áರಿ` down to `ತgಕ` and threw the rest of ತರಕಾರಿ away.
+        return False
     if has_latin and len(body) <= 2 and re.search('[A-Za-z@|!]', token):
         # ...unless the Kannada part opens on a consonant: a chart shape is a single letter, and a word never
         # starts with a bare vowel or a sign, so `ಪzª` (ಪದವ with two keys torn) is a torn word, not furniture.
@@ -334,6 +350,10 @@ def tidy(text):
     """
     text = text.replace('\u00ad', '-').replace('·', '\u2022')
     text = text.replace('À', '')
+    # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
+    # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
+    # which put `ಕುಳಿತಿತು.್ತ` in prose (it is ಕುಳಿತಿತ್ತು); dropping the dot lets swap_marks() put the pair back.
+    text = text.replace('.\u0CCD', '\u0CCD')
     text = re.sub(r'\s+(?=[\u0CBE-\u0CD6\u0CE2-\u0CE3])', '', text)
     # No Kannada word writes the same dependent vowel sign twice: a doubled one is the font's two copies of
     # the same stroke (ವೀಣಾ + ಾ from the fragment after it). The one pair that is real, ೆ + ಾ (= ೇ), is two
@@ -356,6 +376,75 @@ def swap_marks(text):
     while previous != text:
         previous = text
         text = swap.sub(lambda m: m.group(1) + '\u0CCD' + m.group(3) + m.group(2), text)
+    return text
+
+
+def close_tails(text):
+    """Put the two halves of a torn word back together when the page broke it after the head stroke.
+
+    `À` is the stroke the font draws in front of a consonant, and pdftotext sometimes ends a token on it and
+    starts the next token with the letter it belongs to (`ಚ¼ುÀ ವಳಿ` is ಚಳುವಳಿ, `ಹೊರqಲ À ು` is ಹೊರಡಲು). A
+    token that ends on the stroke but whose own letters are not a printed word is the front half of what
+    follows, so the two are joined and the vocabulary gate decides whether the join is real. A token that is
+    already a word (`ಚಿತ್ರÀ ತೋರಿಸಿ`) is left alone: there the stroke is just a leftover and the space is the
+    page's own word break.
+    """
+    tokens = text.split()
+    out = []
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if (index + 1 < len(tokens) and token.endswith('À') and len(token) > 1
+                and '\u0C95' <= tokens[index + 1][0] <= '\u0CB9'
+                and all('\u0C80' <= char <= '\u0CFF' or 'A' <= char <= 'z' or '\u0080' <= char <= '\u00FF'
+                        for char in token[:-1])
+                and not any(char in PUNCT for char in token[:-1])
+                and not known(token[:-1])):
+            out.append(token + tokens[index + 1])
+            index += 2
+            continue
+        out.append(token)
+        index += 1
+    return ' '.join(out)
+
+
+SIGNS = set(MARKSIGNS) - {'\u0C82', '\u0C83'}
+
+
+def drop_stray(text):
+    """Take the extra stroke off a letter that carries two vowel signs, keeping the one that reads.
+
+    A consonant carries one vowel sign; the font's only two-stroke signs are ೊ, ೇ and ೈ, and every other pair
+    is two syllables' strokes printed together. Instead of refusing the whole line, try both single-sign
+    readings and keep the one that makes a word the books print — `ಕೊಂಬಿನಿಳಿೂ ಕೂಸು` keeps ಿ and drops the
+    ೂ that belongs to the next word, and `ಕೊಡೊ` keeps ೆ. A pair that reads as neither stays untouched and the
+    line waits, so this narrows a doubtful stroke, it never invents a word.
+    """
+    changed = True
+    while changed:
+        changed = False
+        for position in range(len(text) - 1):
+            first, second = text[position], text[position + 1]
+            if not (first in SIGNS and second in SIGNS) or (first, second) in LEGAL_PAIRS:
+                continue
+            start = position
+            while start > 0 and text[start - 1] != ' ':
+                start -= 1
+            end = position + 2
+            while end < len(text) and text[end] != ' ':
+                end += 1
+            token = text[start:end]
+            without_second = token[:position - start + 1] + token[position - start + 2:]
+            without_first = token[:position - start] + token[position - start + 1:]
+            pick = None
+            if known(without_second):
+                pick = without_second
+            elif known(without_first):
+                pick = without_first
+            if pick:
+                text = text[:start] + pick + text[end:]
+                changed = True
+                break
     return text
 
 
@@ -557,8 +646,9 @@ def clean_candidate(text, fixups, chart=True, band=True):
         return None
     # join_tails() before the head stroke is dropped, so `£ À` closes into the one key `£À` instead of leaving
     # a bare `£` that the vocabulary gate then has to read as a whole letter on its own.
+    text = close_tails(text)
     text = shards(join_tails(text)).replace('À', '')
-    return read_line(tidy(text), fixups)
+    return read_line(drop_stray(tidy(text)), fixups)
 
 
 def residual(text):

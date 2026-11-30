@@ -1,5 +1,5 @@
 {
- "next": 114,
+ "next": 115,
  "items": [
   {
    "id": 1,
@@ -2284,6 +2284,17 @@
    "found_at": "2026-11-30 09:27",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 114,
+   "title": "The Kannada repair works a line at a time but a damaged line is a whole page, so one torn passage keeps a readable page out",
+   "where": "work/kannada-*/kn/*.json damaged[]; 129 lines left after the 30 Nov 09:35 pass (51 in g3 ch05, 19 in ch02, 15 in ch03, 15 in sl-g3 ch01)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-11-30 09:49",
+   "status": "open",
+   "evidence": "Every damaged item is a whole page line, not a sentence: e.g. g1 ch10's item is the entire p2-01-p020 page ('ಗುಣಿತಾಕ್ಷರಗಳು-4 ಒತ್ವ-ಓತ್ವ-ಔತ್ವ ...' 300+ chars) and one shredded dialogue passage ('ಏನು ವi Áಡ ು ತ್ತಿg Àು ವೆ') blocks 95% readable text. 56 of 129 open mid-word (head on the previous page break): '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' (g3 ch01). 25 page lines hold at least one sentence the current gate can read (126 of 361 sentence pieces), but the tool inserts a line whole or not at all, so nothing is recovered. Wanted: decide whether sentence-level salvage (keep the read passage, leave the torn rest in damaged) is acceptable to ship, or keep whole-line repair and accept the loss. This pass put back 2 (131→129) and joined 136 page tears in the 16 books not yet cut.",
    "history": []
   }
  ]
