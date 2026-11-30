@@ -608,6 +608,14 @@ def readings(token, fixups):
         for glyph, replacement in fixups.items():
             reading = reading.replace(glyph, replacement)
         reading = swap_marks(reading)
+        # A full stop printed tight between a Kannada consonant and a vowel sign is a font artifact, not
+        # punctuation: the sign hangs off the consonant before it, so a sentence break can never sit inside the
+        # syllable. The same rule tidy() already applies to a dot before a virama, here for a dot before any
+        # vowel sign because the base key it follows is only a Kannada letter once expand() has run. The Class 1
+        # poem page set ಸಿದ್ಧತೆ as `ಸಿದ್ಧv.É`; after expand it is `ಸಿದ್ಧತ.ೆ`, and dropping the dot lets the sign
+        # attach where it belongs. A digit before the dot (a decimal) is untouched: the lookbehind needs a
+        # Kannada consonant or virama immediately before it.
+        reading = re.sub(r'(?<=[\u0C95-\u0CB9\u0CCD])\.(?=[\u0CBE-\u0CCC\u0CCE-\u0CD6])', '', reading)
         if reading not in out:
             out.append(reading)
     return out
