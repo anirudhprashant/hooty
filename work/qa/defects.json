@@ -1,5 +1,5 @@
 {
- "next": 150,
+ "next": 154,
  "items": [
   {
    "id": 1,
@@ -2901,6 +2901,50 @@
    "fixed_at": "2026-12-01 02:32",
    "fix_commit": "60ab2817",
    "fix_evidence": "RECALL skipped when the prompt has a digit and an operation word; recall-only 401 -> 385, and ch6-l3-a6 ('the ones total when you add 36 and 47') now scores clean"
+  },
+  {
+   "id": 150,
+   "title": "science-g7-ch2-l1 tests the textbook's Group A/B/C table and a sprayed-paper story the lesson never shows, so four cards cannot be answered",
+   "where": "science-g7-ch2-l1: a2, a3, a6, a9",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-01 03:10",
+   "status": "open",
+   "evidence": "Live build e86f398e. Concept card covers litmus from lichens, blue/red paper and the colour change only. a2 asks 'What appeared after liquid was sprayed on their papers?' (no papers, no spray, no they); a3 asks whether 'the litmus activity should use red litmus paper as well as blue' (an instruction, not a fact the page states); a6 matches Lemon juice->Group A, Soap solution->Group B, Tap water->Group C; a9 asks whether Group C includes soap solution and lime water. Group A/B/C and the sprayed-paper story appear nowhere in the lesson body, only in the textbook's activity table on p10.",
+   "history": []
+  },
+  {
+   "id": 151,
+   "title": "hindi-g7-ch2-l1 prints a scrambled option, a non-word distractor and 'भाइयों कैसे थे?' without a postposition",
+   "where": "hindi-g7-ch2-l1: a2 option 1, d1 option 4, a9 prompt",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-01 03:10",
+   "status": "open",
+   "evidence": "Live build e86f398e, live pack. a2 options include 'दोनों थे, पैसा-सोना' (a word-salad for 'both money and gold'); d1's fourth option is 'सोने-चाँदी की कुदायत और दौलत' and 'कुदायत' is not a Hindi word (the intended word is likely 'क़ीमत'); a9 reads 'बड़े शहर के पड़ोस में पहुँचने पर भाइयों कैसे थे?' — 'भाइयों' is oblique and cannot head the predicate, so it needs 'भाइयों की हालत कैसी थी?' or 'भाई कैसे थे?'. All three are in the lesson a child plays at step 23.",
+   "history": []
+  },
+  {
+   "id": 152,
+   "title": "hindi-g7-ch2-l1 asks the same tiredness inference three times and two stems state the evidence in the question",
+   "where": "hindi-g7-ch2-l1: a9 (step 23), d2, d3 (step 28)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-01 03:10",
+   "status": "open",
+   "evidence": "Live build e86f398e. a9 'बड़े शहर के पड़ोस में पहुँचने पर भाइयों कैसे थे?' -> 'थके हुए, पैरों में छाले'; d2 '...भोजन-पानी खत्म हुआ और पैरों में छाले पड़े। अब वे कैसा महसूस करते होंगे?' -> 'बहुत थके हुए और परेशान'; d3 '...भोजन-पानी खत्म होने पर... उनकी यात्रा कैसी रही?' -> 'बहुत कठिन और थकाने वाली'. Three cards test one fact, the same answer, within six steps; d2 and d3 put the blisters and hunger in the stem, so the inference is printed before the question.",
+   "history": []
+  },
+  {
+   "id": 153,
+   "title": "mathematics-g6-ch2-l2 practices one arithmetic shape seven times and calls it angles",
+   "where": "mathematics-g6-ch2-l2: c2, c3, c4, c6, c7, c8, c9 (7 of 8 fill-blanks)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-01 03:10",
+   "status": "open",
+   "evidence": "Live build e86f398e. Seven of the eight fill-blanks are 'how many small turns' number sums: 3 vs 10, 4x2, 7 vs 12, 2+5, 4x5, 4+3 vs 8, 2x3 vs 20. Only a4 asks about the angle idea itself (the curve at the vertex). A Class 6 child can answer all seven with addition and multiplication without using 'more turning makes a greater angle', which is the lesson's one concept.",
+   "history": []
   }
  ]
 }
