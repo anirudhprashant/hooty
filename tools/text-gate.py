@@ -116,10 +116,23 @@ def self_test():
 
 
 def gate(update=False):
+    words_file = os.path.join(ROOT, 'work/qa/hindi-words.txt')
+    dictionary = set()
+    if os.path.exists(words_file):
+        dictionary = {line.strip().split()[0] for line in open(words_file, encoding='utf-8') if line.strip()}
+    if not dictionary:
+        # Blind is not green. Split and moved-mark are invisible without the word list, and this gate
+        # measured with no dictionary at all until 30 Nov: it passed a catalogue that had seven damaged
+        # lessons in it. A gate that cannot see refuses and names the command that fixes it.
+        print('text gate REFUSED: no word list at work/qa/hindi-words.txt — build it with '
+              '`sh tools/hindi-words.sh`')
+        return 1
+    packs = sorted(__import__('glob').glob(f'{ROOT}/public/content/packs/hindi-*/pack.json'))
+    corpus = hindiscan.build_corpus(packs)
     rows = []
-    for pack in sorted(__import__('glob').glob(f'{ROOT}/public/content/packs/hindi-*/pack.json')):
+    for pack in packs:
         book = os.path.basename(os.path.dirname(pack))
-        rows.extend(hindiscan.scan_pack(pack, book))
+        rows.extend(hindiscan.scan_pack(pack, book, dictionary, corpus))
     lessons = {(row['book'], row['lesson']) for row in rows}
     base = json.load(open(BASELINE)) if os.path.exists(BASELINE) else {}
     known = base.get('lessons')

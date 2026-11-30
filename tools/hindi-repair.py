@@ -545,8 +545,9 @@ def repair_text(text, vocab, anagrams, by_length, log, path, dictionary, cases, 
         text = pattern.sub(tidy, text)
     # the two shapes only a word list can prove come first: they leave text that `anomalies()` passes
     text = repair_shapes(text, dictionary, log, path, cases)
-    if not anomalies(text):
-        return text
+    # A reviewed phrase is a fact read off the page, not a shape: "करें गे" is legal Devanagari, so the
+    # gate that used to sit above this loop returned before any phrase was tried, and every entry in
+    # tools/hindi-repair-cases.json phrases was dead. Apply them first, then let the gate decide.
     for bad, good in phrases.items():
         if bad in text:
             text = text.replace(bad, good)
@@ -652,7 +653,8 @@ def main():
                 data = json.loads(open(filename, encoding='utf-8').read())
             except (ValueError, OSError):
                 continue
-            if not any(anomalies(text) for text in strings(data)):
+            if not any(anomalies(text) or any(bad in text for bad in phrases)
+                       for text in strings(data)):
                 continue
             fixed = walk(data, vocab, anagrams, by_length, log, rel, dictionary, cases, phrases)
             if fixed != data:

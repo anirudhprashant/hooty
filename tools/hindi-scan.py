@@ -36,6 +36,7 @@ legal Devanagari shape for shape:
 
 Exit code 1 when anything is found, so a cron or a lane can gate on it.
 """
+import collections
 import glob
 import json
 import os
@@ -106,11 +107,32 @@ def letter_run(text):
     return any(a and b for a, b in zip(lone, lone[1:]))
 
 
-def word_shapes(text, dictionary):
-    """split / moved-mark, both proven against the word list; empty without one."""
+def stands_alone(word, corpus):
+    """Does our own text use this token as a word, rather than only as half of one broken word?
+
+    Counting occurrences is not enough: the two places "गे" appears in 43 books are the two places the
+    extractor split करेंगे, so the corpus taken as a whole would certify the fault. A word is a token
+    that appears after at least two *different* words; "गे" only ever follows "करें".
+    """
+    return len(corpus.get('after', {}).get(word, ())) >= 2
+
+
+def word_shapes(text, dictionary, corpus=None):
+    """split / moved-mark, both proven against the word list; empty without one.
+
+    `corpus` holds the word counts and the preceding words of our own Hindi packs. It decides the two
+    cases an external word list gets wrong, and both were measured, not guessed:
+      - a split's second half is never a word in its own right ("करें गे" for करेंगे; "गे" never follows
+        anything but "करें" in 43 books). Phrases a child should read as two words — "दो पहर का समय" as
+        the meaning of दोपहर, "कि तना मोटी होगी" — have a second half our books use as a word after 117
+        and 95 different words, so the dictionary's silence was the dictionary's gap, not our fault.
+      - a name is spelled the way our books spell it. "मेहंदी खान" occurs 8 times and "मेंहदी" zero;
+        the second is a subtitle list's typo, and moving the anusvara onto it invented a defect.
+    """
     found = set()
     if not dictionary:
         return found
+    corpus = corpus or {}
     start = f'[{CONSONANT}\\u0905-\\u0914]'   # a word's first letter: a consonant or an independent vowel
     for match in re.finditer(f'(?<![{CONSONANT}\\u0900-\\u097F])({start}[{CONSONANT}\\u0900-\\u0963\\u0966-\\u097F]*) '
                              f'({start}[{CONSONANT}\\u0900-\\u0963\\u0966-\\u097F]*)', text):
@@ -119,7 +141,7 @@ def word_shapes(text, dictionary):
             continue
         if not SINGLE_CONSONANT.match(second[0]):
             continue
-        if second in dictionary and not SINGLE_CONSONANT.match(second):
+        if (second in dictionary or stands_alone(second, corpus)) and not SINGLE_CONSONANT.match(second):
             continue
         if letter_run(text):
             break
@@ -132,13 +154,38 @@ def word_shapes(text, dictionary):
         elif joined in dictionary or move_mark_variants(joined) & dictionary:
             found.add('split')
             break
+    words = corpus.get('words', {})
     for word in WORD_SPAN.findall(text):
         if word in dictionary or not (set(word) & set(MOVED_MARK)):
             continue
-        if len(move_mark_variants(word) & dictionary) == 1:
-            found.add('moved-mark')
-            break
+        variants = move_mark_variants(word) & dictionary
+        if len(variants) != 1:
+            continue
+        variant = next(iter(variants))
+        # Our own books are the authority on how a word or a name is spelled. A spelling they use two or
+        # more times, with the "corrected" one used nowhere, is not our extractor's fault.
+        if words.get(word, 0) >= 2 and not words.get(variant):
+            continue
+        found.add('moved-mark')
+        break
     return found
+
+
+def build_corpus(packs):
+    """Word counts and preceding words over the packs being scanned.
+
+    Our own authority on how a word or a name is spelled, and on whether a token is a word at all:
+    see word_shapes and stands_alone. Shared with tools/text-gate.py so the publish gate measures the
+    same thing this scan does.
+    """
+    words, after = collections.Counter(), {}
+    for pack in packs:
+        blob = pack if isinstance(pack, dict) else json.load(open(pack, encoding='utf-8'))
+        tokens = WORD_SPAN.findall(json.dumps(blob, ensure_ascii=False))
+        words.update(tokens)
+        for prev, token in zip(tokens, tokens[1:]):
+            after.setdefault(token, set()).add(prev)
+    return {'words': words, 'after': after}
 
 
 def strings(value):
@@ -152,9 +199,9 @@ def strings(value):
             yield from strings(item)
 
 
-def anomalies(text, dictionary=None):
+def anomalies(text, dictionary=None, corpus=None):
     """Which shapes this string carries, if any."""
-    found = word_shapes(text, dictionary)
+    found = word_shapes(text, dictionary, corpus)
     if REPLACEMENT in text:
         found.add('replacement')
     if DETACHED_START.search(text) or SPACE_INSIDE.search(text):
@@ -192,7 +239,7 @@ def content_texts(value, key=None):
             yield from content_texts(item, key)
 
 
-def scan_pack(path_or_dict, label, dictionary=None):
+def scan_pack(path_or_dict, label, dictionary=None, corpus=None):
     data = path_or_dict
     if isinstance(path_or_dict, str):
         data = json.load(open(path_or_dict))
@@ -203,7 +250,7 @@ def scan_pack(path_or_dict, label, dictionary=None):
                 hits = []
                 for activity in lesson.get('activities', []):
                     for text in strings(activity):
-                        shapes = anomalies(text, dictionary)
+                        shapes = anomalies(text, dictionary, corpus)
                         if shapes:
                             hits.append({'activity': activity.get('id') or activity.get('type'),
                                          'shapes': sorted(shapes), 'text': text[:300]})
@@ -217,7 +264,7 @@ def scan_pack(path_or_dict, label, dictionary=None):
     return rows
 
 
-def scan_glossary(data, label, dictionary=None):
+def scan_glossary(data, label, dictionary=None, corpus=None):
     """The pack's own glossary — what the child sees in "शब्द देखिए" — is a separate file and was not
     being measured, so a stale term kept its broken spelling while the scan read zero.
 
@@ -231,13 +278,13 @@ def scan_glossary(data, label, dictionary=None):
         visible = [term.get('term'), term.get('meaning')] + list(term.get('aka') or [])
         for text in visible:
             for piece in strings(text):
-                shapes = anomalies(piece, dictionary)
+                shapes = anomalies(piece, dictionary, corpus)
                 if shapes:
                     rows.append({'activity': 'glossary: ' + str(term.get('term')), 'shapes': sorted(shapes),
                                  'text': piece[:300]})
         for entry in term.get('src') or []:
             for piece in strings(entry.get('ev') if isinstance(entry, dict) else None):
-                shapes = anomalies(piece, dictionary)
+                shapes = anomalies(piece, dictionary, corpus)
                 if shapes:
                     provenance.append({'term': term.get('term'), 'shapes': sorted(shapes),
                                        'text': piece[:160]})
@@ -276,6 +323,14 @@ def main():
             word = line.strip().split()[0] if line.strip() else ''
             if word:
                 dictionary.add(word)
+    if not dictionary:
+        # Without the word list, split and moved-mark cannot be proven, and this scan used to print
+        # "nothing to fix" over a catalogue that had seven damaged lessons in it (30 Nov). A measuring
+        # tool that cannot see must not answer green: exit 2 and name the command that builds the list.
+        print(f'Devanagari scan CANNOT RUN: no word list at {dict_path}')
+        print('  split and moved-mark need it; without it this scan would read green over damage.')
+        print('  build it with: sh tools/hindi-words.sh')
+        sys.exit(2)
     only = None
     if '--book' in args:
         only = args[args.index('--book') + 1]
@@ -295,19 +350,21 @@ def main():
                       if os.path.exists(f'{ROOT}/public/content/packs/{book}/glossary.json')}
         source = 'local packs'
 
+    corpus = build_corpus(packs.values())
+
     all_rows = []
     per_book = {}
     provenance = []
     for book, pack in sorted(packs.items()):
-        rows, prov = scan_glossary(glossaries.get(book), book, dictionary)
-        rows = scan_pack(pack, book, dictionary) + rows
+        rows, prov = scan_glossary(glossaries.get(book), book, dictionary, corpus)
+        rows = scan_pack(pack, book, dictionary, corpus) + rows
         all_rows.extend(rows)
         per_book[book] = rows
         if prov:
             provenance.extend({'book': book, **row} for row in prov)
     for book, gloss in sorted(glossaries.items()):
         if book not in packs:
-            rows, prov = scan_glossary(gloss, book, dictionary)
+            rows, prov = scan_glossary(gloss, book, dictionary, corpus)
             all_rows.extend(rows)
             per_book[book] = rows
             if prov:
