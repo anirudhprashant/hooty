@@ -89,9 +89,15 @@ export default {
       // takeaway below becomes the one panel on screen. The rows stay in the DOM, ticked, so the record of what the
       // child did is still there and `solve-explore` can still count `.explore__task.is-done`.
       list.classList.toggle('is-all-done', left < 0);
+      // Mid-play on a long card: three green panels under the picture cost 399 px and pushed Next under the fold
+      // while the child was still working. The ticked rows stay, as quiet checked lines, and only the line just earned
+      // keeps its second sentence -- the earlier ones have been read and are what the column would otherwise be made of.
+      const long = left >= 0 && tasks.length >= 3;
+      list.classList.toggle('is-long', long);
+      const justDone = tasks.reduce((a, t, i) => (t.done ? i : a), -1);
       list.replaceChildren(...tasks.map((t, i) => (t.done || i === cur ? el('li', { class: `explore__task${t.done ? ' is-done' : ' is-now'}` }, [
         el('span', { class: 'explore__mark', 'aria-hidden': 'true' }, t.done ? [icon('check', { size: 18 })] : [String(i + 1)]),
-        el('span', {}, [el('span', { class: 'explore__ask', text: t.say }), t.done && t.then ? el('span', { class: 'explore__then', text: t.then }) : null]),
+        el('span', {}, [el('span', { class: 'explore__ask', text: t.say }), t.done && t.then && (!long || i === justDone) ? el('span', { class: 'explore__then', text: t.then }) : null]),
       ]) : null)).filter(Boolean));
       finished.hidden = left >= 0;
     };

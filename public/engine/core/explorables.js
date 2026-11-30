@@ -2308,24 +2308,170 @@ export const WIDGETS = {
   },
   plantparts: {
     subject: 'science', about: 'Tap each part of a plant and see it light up: roots under the soil, the stem, a leaf, the flower, the fruit and a seed. Each part has its own job. For parts of a plant, roots, stem, leaves, flowers, fruits and seeds, getting to know plants.',
+    // The drawing is the control. The card's own words say "tap a part", and a slider that picked one of six names
+    // was a form field under a picture the child was already reaching for. The range stays hidden in the page as
+    // the state, so `solve-explore` still ticks a task by setting a value on it.
+    drawnControls: ['part'],
     sliders: [['part', 'Tap a part of the plant', 0, 5, 1, 0]],
-    // what this control has chosen, in words: a bare index tells a child nothing
-    sliderText: (v, key) => ({ part: ['roots', 'stem', 'leaf', 'flower', 'fruit', 'seed'] })[key]?.[v[key]] ?? String(v[key]),
-    draw(v) {
+    // Nothing is named until the child taps: position 0 is the roots, and printing "You tapped: roots" on arrival
+    // told a child the answer before they had looked at the plant.
+    sliderText: (v, key, params, touched) => (key === 'part' && touched ? ['roots', 'stem', 'leaf', 'flower', 'fruit', 'seed'][v[key]] : ''),
+    draw(v, params, t, sliders, touched) {
       const names = ['roots', 'stem', 'leaf', 'flower', 'fruit', 'seed'];
       const jobs = ['Roots hold the plant in the soil and take in water.', 'The stem holds the plant up and carries water to the leaves.', 'Leaves make food for the plant using sunlight.', 'The flower makes the fruit and the seeds.', 'The fruit protects the seeds inside it.', 'A seed can grow into a new plant.'];
-      const on = (n) => v.part === n, hot = C.o, calm = '#3f7d3a';
-      const kids = [R(0, 0, 600, 300, C.cream, { w: 0 }), R(0, 222, 600, 78, '#c9a46a', { w: 0 }), L(0, 222, 600, 222, '#8a5a2b', 3)];
-      for (let i = 0; i < 7; i++) { const bx = 300 + (i - 3) * 7, by = 222, bx2 = 300 + (i - 3) * 34; kids.push(L(bx, by, bx2, by + 46 + (i % 3) * 12, on(0) ? hot : '#a9743d', on(0) ? 5 : 3)); }
-      kids.push(R(296, 90, 9, 135, on(1) ? hot : calm, { w: 2, r: 4 }));
-      kids.push(s('ellipse', { cx: 262, cy: 158, rx: 38, ry: 19, fill: on(2) ? hot : '#5fae4f', stroke: INK, 'stroke-width': 2, transform: 'rotate(-24 262 158)' }));
-      kids.push(s('ellipse', { cx: 341, cy: 128, rx: 36, ry: 18, fill: on(2) ? hot : '#5fae4f', stroke: INK, 'stroke-width': 2, transform: 'rotate(22 341 128)' }));
-      for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; kids.push(CIRC(300 + 23 * Math.cos(a), 71 + 23 * Math.sin(a), 12, on(3) ? hot : '#f4a3c8', { w: 1.5 })); }
-      kids.push(CIRC(300, 71, 9, on(3) ? '#ffe08a' : C.y, { w: 2 }));
-      kids.push(L(303, 178, 352, 184, on(4) ? hot : calm, 4), CIRC(365, 191, 19, on(4) ? hot : '#e2583e', { w: 2 }));
-      kids.push(s('ellipse', { cx: 238, cy: 253, rx: 12, ry: 8, fill: on(5) ? hot : '#b07a45', stroke: INK, 'stroke-width': 2, transform: 'rotate(-20 238 253)' }));
-      kids.push(T(300, 22, 'A plant and its parts', { z: 18 }), T(14, 24, `You tapped: ${names[v.part]}`, { z: 15, w: 700, f: hot, a: 'start' }));
-      return { kids, say: jobs[v.part] };
+      const picked = !!(touched && touched.has && touched.has('part'));
+      const sel = picked ? Math.max(0, Math.min(5, v.part | 0)) : -1;
+      const on = (n) => sel === n;
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'pp-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+          s('stop', { offset: '0%', 'stop-color': '#BFE0F2' }), s('stop', { offset: '62%', 'stop-color': '#EAF6FD' }), s('stop', { offset: '100%', 'stop-color': '#FFF6E4' }),
+        ]),
+        s('linearGradient', { id: 'pp-soil', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+          s('stop', { offset: '0%', 'stop-color': '#D2AE74' }), s('stop', { offset: '52%', 'stop-color': '#A9743D' }), s('stop', { offset: '100%', 'stop-color': '#845527' }),
+        ]),
+        s('radialGradient', { id: 'pp-glow' }, [
+          s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '0.5' }), s('stop', { offset: '56%', 'stop-color': '#FFD451', 'stop-opacity': '0.15' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' }),
+        ]),
+      ]), R(0, 0, W, H, '#FFFDF6', { w: 0 })];
+      // ---- the garden: sky, two clouds, the sun the leaves work in, a soft hill behind a field
+      kids.push(R(0, 0, W, 202, 'url(#pp-sky)', { w: 0 }));
+      for (const [cx, cy, cs] of [[196, 66, 1], [368, 44, 0.66]]) {
+        kids.push(s('g', { opacity: '0.85' }, [
+          s('ellipse', { cx, cy, rx: 30 * cs, ry: 9 * cs, fill: '#FFFFFF', stroke: 'none' }),
+          s('ellipse', { cx: cx - 15 * cs, cy: cy - 5 * cs, rx: 16 * cs, ry: 8 * cs, fill: '#FFFFFF', stroke: 'none' }),
+          s('ellipse', { cx: cx + 13 * cs, cy: cy - 6 * cs, rx: 19 * cs, ry: 9 * cs, fill: '#FFFFFF', stroke: 'none' }),
+        ]));
+      }
+      kids.push(CIRC(508, 84, 44, 'url(#pp-glow)', { w: 0 }));
+      for (let k = 0; k < 8; k++) {
+        const ang = rad(k * 45 + 22), r0 = 26, r1 = 33;
+        kids.push(L(508 + Math.cos(ang) * r0, 84 - Math.sin(ang) * r0, 508 + Math.cos(ang) * r1, 84 - Math.sin(ang) * r1, '#F0A93B', 2.6));
+      }
+      kids.push(CIRC(508, 84, 19, '#FFC94D', { w: 0 }), CIRC(508, 84, 19, 'none', { s: '#F0A93B', w: 2.2 }));
+      kids.push(s('path', { d: 'M 0 172 Q 118 134 232 164 T 458 160 Q 536 146 600 170 L 600 208 L 0 208 Z', fill: '#B7DA9C', stroke: 'none', opacity: '0.9' }));
+      kids.push(s('path', { d: 'M 0 190 Q 148 172 318 188 T 600 186 L 600 212 L 0 212 Z', fill: '#8FB864', stroke: 'none' }));
+      for (let i = 0; i < 27; i++) {
+        const bx = 4 + i * 22.4, tip = 194 + (i % 4) * 2.4;
+        kids.push(L(bx, 209, bx + 2.6 + (i % 3) * 1.6, tip, '#5E8F3C', 2));
+      }
+      // ---- the soil, cut open so the roots are part of the picture rather than a diagram under it
+      kids.push(s('ellipse', { cx: 300, cy: 204, rx: 46, ry: 8, fill: '#4E7A32', opacity: '0.22', stroke: 'none' }));
+      kids.push(R(0, 208, W, 92, 'url(#pp-soil)', { w: 0 }));
+      kids.push(L(0, 208, W, 208, '#6B4423', 3));
+      kids.push(R(0, 276, W, 24, '#7A4F22', { w: 0, x: { opacity: '0.3' } }));
+      for (const [px, py, prx, pry] of [[62, 234, 9, 4], [118, 258, 7, 3], [44, 282, 11, 5], [152, 246, 5, 2.6], [470, 232, 10, 4], [524, 266, 6, 3], [560, 288, 9, 4], [418, 290, 7, 3], [236, 292, 6, 3]]) {
+        kids.push(s('ellipse', { cx: px, cy: py, rx: prx, ry: pry, fill: '#6B4423', opacity: '0.24', stroke: 'none' }));
+      }
+      // ---- the light: the tapped part sits in a warm glow that fades in, so the card answers the tap with motion
+      if (sel >= 0) {
+        const halos = { 0: [[300, 252, 70]], 1: [[300, 152, 54]], 2: [[262, 140, 46], [336, 118, 44]], 3: [[300, 74, 50]], 4: [[354, 184, 42]], 5: [[188, 242, 42]] }[sel] || [];
+        for (const [hx, hy, hr] of halos) {
+          const glow = CIRC(hx, hy, hr, 'url(#pp-glow)', { w: 0 });
+          glow.append(s('animate', { attributeName: 'opacity', from: '0', to: '1', dur: '0.3s', fill: 'freeze' }));
+          kids.push(glow);
+        }
+      }
+      // ---- each part is built into its own list, then wrapped in a button: a generous invisible target over the
+      // part plus its own visible shapes, so a tap anywhere on it selects it and the group is one screen-reader button.
+      const rootsB = [], stemB = [], leafB = [], flowerB = [], fruitB = [], seedB = [];
+      // ---- the roots, pale against the soil: a taproot with four laterals and the fine hairs that take in water
+      const rootTone = on(0) ? '#FFF2D2' : '#F6E2BD', rootEdge = on(0) ? '#C9971F' : '#6B4423';
+      const rootPaths = [
+        ['M 300 206 C 302 232 296 260 300 288', 7],
+        ['M 300 224 C 284 234 262 240 240 248', 5],
+        ['M 300 244 C 320 250 340 258 360 266', 5],
+        ['M 300 262 C 288 270 274 278 256 282', 4.5],
+        ['M 300 272 C 314 280 328 284 340 292', 4],
+      ];
+      for (const [d, rw] of rootPaths) {
+        rootsB.push(s('path', { d, fill: 'none', stroke: rootEdge, 'stroke-width': rw + 2.8, 'stroke-linecap': 'round' }));
+        rootsB.push(s('path', { d, fill: 'none', stroke: rootTone, 'stroke-width': rw, 'stroke-linecap': 'round' }));
+      }
+      for (const [hx, hy, dx, dy] of [[286, 232, -8, -7], [312, 238, 8, -6], [254, 246, -9, 6], [270, 236, -7, -8], [332, 252, 8, 7], [348, 260, 7, -6], [268, 276, -8, 6], [286, 268, -6, 8], [318, 274, 7, 7]]) {
+        rootsB.push(L(hx, hy, hx + dx, hy + dy, rootTone, 2.2));
+      }
+      // ---- the stem, a tapered pipe with a lit left edge
+      const stemTone = on(1) ? '#93CE62' : '#6E9B47', stemEdge = on(1) ? '#C9971F' : '#456F2B';
+      const stemD = 'M 299 208 C 299 172 297 136 300 100';
+      stemB.push(s('path', { d: stemD, fill: 'none', stroke: stemEdge, 'stroke-width': 13, 'stroke-linecap': 'round' }));
+      stemB.push(s('path', { d: stemD, fill: 'none', stroke: stemTone, 'stroke-width': 9.5, 'stroke-linecap': 'round' }));
+      stemB.push(s('path', { d: 'M 296 204 C 296 172 294 140 297 110', fill: 'none', stroke: '#A9CD8B', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: '0.85' }));
+      // ---- the two leaves, each with a midrib; the right one catches the sun
+      const leafEdge = on(2) ? '#C9971F' : '#3E6B2C';
+      leafB.push(s('path', { d: 'M 298 158 C 274 160 246 152 228 132 C 250 116 284 124 298 146 Z', fill: on(2) ? '#B4DB8C' : '#77A259', stroke: leafEdge, 'stroke-width': 2.4 }));
+      leafB.push(s('path', { d: 'M 296 156 Q 262 148 234 134', fill: 'none', stroke: '#4E7A32', 'stroke-width': 2 }));
+      leafB.push(s('path', { d: 'M 288 157 Q 266 152 250 143', fill: 'none', stroke: '#A9CD8B', 'stroke-width': 1.6, opacity: '0.7' }));
+      leafB.push(s('path', { d: 'M 302 136 C 326 138 352 128 368 108 C 348 94 316 106 302 124 Z', fill: on(2) ? '#C6E6A0' : '#8FBE68', stroke: leafEdge, 'stroke-width': 2.4 }));
+      leafB.push(s('path', { d: 'M 306 130 Q 336 124 362 110', fill: 'none', stroke: '#4E7A32', 'stroke-width': 2, opacity: '0.8' }));
+      // ---- the flower: a back ring of petals, eight in front, a golden middle
+      const petTone = on(3) ? '#FFCFE5' : '#F2A0C6', petEdge = on(3) ? '#C9971F' : '#B0577F';
+      for (let i = 0; i < 8; i++) {
+        flowerB.push(s('ellipse', { cx: 300, cy: 56, rx: 9, ry: 15, fill: '#E389B4', opacity: '0.55', stroke: 'none', transform: `rotate(${i * 45 + 22.5} 300 74)` }));
+      }
+      for (let i = 0; i < 8; i++) {
+        flowerB.push(s('ellipse', { cx: 300, cy: 53, rx: 10.5, ry: 16.5, fill: petTone, stroke: petEdge, 'stroke-width': 1.8, transform: `rotate(${i * 45} 300 74)` }));
+      }
+      flowerB.push(CIRC(300, 74, 13.5, '#FFC94D', { s: '#C9971F', w: 2 }));
+      for (let i = 0; i < 6; i++) {
+        const ang = rad(i * 60);
+        flowerB.push(CIRC(300 + 6 * Math.cos(ang), 74 + 6 * Math.sin(ang), 1.5, '#C9971F', { w: 0 }));
+      }
+      // ---- the fruit on a branch of its own, clear of the leaves, and the seed lying in a hollow in the soil
+      fruitB.push(s('path', { d: 'M 302 162 C 316 168 332 174 340 178', fill: 'none', stroke: on(4) ? '#C9971F' : '#4E7A32', 'stroke-width': 3.6 }));
+      fruitB.push(CIRC(354, 184, 15.5, on(4) ? '#F4754E' : '#E2603E', { s: on(4) ? '#C9971F' : '#A33A22', w: 2.2 }));
+      fruitB.push(s('ellipse', { cx: 348, cy: 178, rx: 5.2, ry: 4, fill: '#F8B7A6', opacity: '0.85', stroke: 'none' }));
+      fruitB.push(s('path', { d: 'M 347 170 L 354 163 L 362 170 L 354 175 Z', fill: '#4E7A32', stroke: 'none' }));
+      seedB.push(s('ellipse', { cx: 192, cy: 244, rx: 32, ry: 18, fill: '#6B4423', opacity: '0.22', stroke: 'none' }));
+      // A kidney bean rather than an oval: an Indian child knows rajma and chana, and two lobes with a dent read as a
+      // seed where a plain oval read as a pebble. The pale hilum is the scar it was joined to the pod by, and a fine
+      // rootlet has just broken out of the pointed end, so the part a new plant grows from looks alive.
+      seedB.push(s('path', { d: 'M 194.4 223.3 C 209.1 224.5 217.6 236.7 214 248.9 C 210.3 261.1 193.2 264.7 181 257.4 C 171.3 251.3 168.8 242.8 173.7 239.1 C 178.6 235.5 184.7 237.9 187.1 242.8 C 192 247.7 199.3 245.2 200.5 237.9 C 201.8 230.6 198.1 223.3 194.4 223.3 Z', fill: on(5) ? '#E9B676' : '#D8A263', stroke: on(5) ? '#C9971F' : '#5E3B1C', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+      seedB.push(s('path', { d: 'M 178.6 246.4 C 182.2 242.8 187.1 241.6 190.8 241.6', fill: 'none', stroke: '#FBEDD4', 'stroke-width': 2.8, 'stroke-linecap': 'round' }));
+      seedB.push(s('path', { d: 'M 200.5 253.8 C 206.6 257.4 210.3 261.1 211.5 266', fill: 'none', stroke: '#FBEDD4', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+      const part = (n, label, boxes, items) => s('g', { 'data-choice': `part:${n}`, role: 'button', tabindex: '0', 'aria-label': label, style: 'cursor: pointer' }, [
+        ...boxes.map(([bx, by, bw, bh]) => R(bx, by, bw, bh, '#000', { w: 0, x: { opacity: '0', 'pointer-events': 'all' } })),
+        // The chosen part stays at full strength and the rest of the plant steps back, so "lit up" reads as a
+        // spotlight rather than a fifth colour a child has to decode.
+        s('g', { opacity: picked && !on(n) ? '0.5' : '1', style: 'transition: opacity .25s ease' }, items),
+      ]);
+      kids.push(part(0, 'the roots', [[226, 210, 150, 88]], rootsB));
+      kids.push(part(1, 'the stem', [[272, 156, 56, 52], [282, 100, 36, 58]], stemB));
+      kids.push(part(2, 'the leaves', [[212, 108, 74, 60], [318, 90, 72, 56]], leafB));
+      kids.push(part(3, 'the flower', [[252, 34, 96, 76]], flowerB));
+      kids.push(part(4, 'the fruit', [[328, 148, 66, 62]], fruitB));
+      kids.push(part(5, 'the seed', [[150, 206, 80, 66]], seedB));
+      // ---- the marker loop: a warm ring drawn round the part the child chose, so "the one you tapped" is a shape
+      // on the card and not just a word in the corner. Drawn over the plant, after the parts, like a pencil circle.
+      if (sel >= 0) {
+        // Every ring is drawn twice: a cream halo under a warm amber line, so it reads on sky, on leaf and on soil
+        // instead of sharing its colour with the thing it circles.
+        const ringIt = (tag, attrs) => {
+          kids.push(s(tag, { ...attrs, fill: 'none', stroke: '#FFFDF6', 'stroke-width': 6.5, 'stroke-linecap': 'round' }));
+          const line = s(tag, { ...attrs, fill: 'none', stroke: '#E8853A', 'stroke-width': 3, 'stroke-linecap': 'round' });
+          line.append(s('animate', { attributeName: 'stroke-opacity', from: '0', to: '1', dur: '0.25s', fill: 'freeze' }));
+          kids.push(line);
+        };
+        // The stem is a line, not a blob: a tall ellipse round it crosses the leaves and reads as a stray circle, so
+        // it gets a narrow pill along its own length. Everything else is ringed where it sits.
+        if (sel === 1) ringIt('rect', { x: 287, y: 98, width: 26, height: 110, rx: 13 });
+        else {
+          const loops = {
+            0: [[300, 252, 80, 44, -3]],
+            2: [[298, 127, 74, 33, -12]],
+            3: [[300, 74, 38, 38, 0]],
+            4: [[354, 184, 25, 25, 0]],
+            5: [[192, 245, 36, 24, -20]],
+          }[sel] || [];
+          for (const [lx, ly, rx, ry, rr] of loops) ringIt('ellipse', { cx: lx, cy: ly, rx, ry, transform: `rotate(${rr} ${lx} ${ly})` });
+        }
+      }
+      // ---- the name of the part the child chose, as a chip on the card. The card's own heading above it already says
+      // "Tap the parts of a plant", so a third instruction drawn inside the picture was only repeating it.
+      if (picked) {
+        kids.push(R(18, 10, 150, 34, '#FFC94D', { w: 2.2, s: '#C9971F', r: 17 }));
+        kids.push(s('text', { x: 93, y: 33, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 800, fill: '#4A3A12', 'font-family': 'Fredoka, sans-serif' }, names[sel]));
+      }
+      return { kids, say: picked ? jobs[sel] : 'Six parts of a plant: roots, stem, leaves, flower, fruit and seed.' };
     },
   },
   eatenparts: {
