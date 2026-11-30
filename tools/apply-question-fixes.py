@@ -311,6 +311,10 @@ def drop_plain(book, prompts):
 
 def apply_fix(book, record, dry):
     qid = record['id']
+    if record.get('after') is None:
+        # A card the lesson's own source cannot support: the critic writes what is missing instead of
+        # inventing a question. Nothing to apply, and not a failure.
+        return 'needs-source', f'{qid}: {record["lesson"]} ({record.get("needs-source", "")[:80]})'
     slots = locate(book, qid, record.get('before'))
     if not slots:
         return 'missing', f'{qid}: no source question with this id in {os.path.relpath(work_dir(book), ROOT)}'
@@ -354,7 +358,7 @@ def main():
         parser.error('name one book, or --all')
 
     books = books_with_fixes() if args.all else [args.book]
-    tally = {'applied': 0, 'already': 0, 'missing': 0, 'mismatch': 0}
+    tally = {'applied': 0, 'already': 0, 'missing': 0, 'mismatch': 0, 'needs-source': 0}
     for book in books:
         records = [json.load(open(path)) for path in sorted(glob.glob(f'{FIXES}/{book}/*.json'))]
         if not records:
@@ -366,6 +370,7 @@ def main():
             print(f'  {state:8} {detail}')
     verb = 'would apply' if args.dry else 'applied'
     print(f'{verb} {tally["applied"]}, already in place {tally["already"]}, '
+          f'needs source {tally["needs-source"]}, '
           f'missing {tally["missing"]}, refused {tally["mismatch"]}')
     return 1 if tally['missing'] or tally['mismatch'] else 0
 

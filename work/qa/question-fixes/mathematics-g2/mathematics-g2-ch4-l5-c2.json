@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch4-l5",
+ "id": "mathematics-g2-ch4-l5-c2",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade",
+  "story-wraps-the-sum"
+ ],
+ "before": {
+  "prompt": "After 4 square sheets are each folded in half by joining two corners, they become triangles. How many corners do all the triangles have in all?",
+  "options": [
+   "12",
+   "16",
+   "8",
+   "6"
+  ],
+  "answer": 0,
+  "explanation": "Each folded triangle has 3 corners, and there are 4 triangles. Multiply the number of triangles by the number of corners on each triangle. 4 x 3 = 12 corners in all."
+ },
+ "after": {
+  "prompt": "Four paper triangles each have 3 corners. How many corners are there in all?",
+  "options": [
+   "12",
+   "16",
+   "8",
+   "6"
+  ],
+  "answer": 0,
+  "explanation": "Each triangle has 3 corners and there are 4 triangles, so 3 + 3 + 3 + 3 = 12 corners, because 4 threes make 12. Counting 4 corners for each one gives 16, which is the number a square has.",
+  "why": {
+   "16": "You counted 4 corners for each triangle, as if they were squares.",
+   "8": "You counted 2 corners on each triangle instead of 3.",
+   "6": "You counted 3 corners for all four triangles together."
+  }
+ },
+ "why": "the fold-by-joining-two-corners story wrapped one multiply in a paragraph; the triangles and the count stay, the story goes"
+}

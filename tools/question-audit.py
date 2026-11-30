@@ -31,11 +31,16 @@ PLATITUDE = re.compile(r'^(try again|not quite|incorrect|wrong|no\b|read (it )?a
                        r'better luck|oops|nope)[.!]?$', re.I)
 RECALL = re.compile(r'^(what is|what are|which is|who is|who was|when (did|was|is)|where is|'
                     r'how many|how much|define|name the)\b', re.I)
+# "What is half of 18?" and "How many do 5 children make?" open like a recall question but ask for a
+# sum, and 87 of the 401 recall-only flags were of that kind. A digit plus an operation is arithmetic.
+ARITH = re.compile(r'\b(add|adds|added|adding|subtract|subtracts|minus|plus|sum|total|altogether|'
+                   r'half|double|twice|times|multiply|multiplied|divide|divided|multiplies)\b', re.I)
 # The books are in English and Hindi. A Hindi explanation says "क्योंकि", not "because", so an English-only
 # list scored every Hindi answer as giving no reason: hindi-g9 read as 100 faults per 100 questions.
 REASON = re.compile(r'\b(because|since|so that|this means|that means|which means|this is why|that is why|'
                     r'which is why|therefore|as a result|'
-                    r'for example|reason)\b|क्योंकि|इसलिए|इसीलिए|इस कारण|कारण|अतः|जिससे|ताकि|'
+                    r'for example|reason)\b|,\s*so\b|\.\s*so\b|'
+                    r'क्योंकि|इसलिए|इसीलिए|इस कारण|कारण|अतः|जिससे|ताकि|'
                     r'ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ|ಕಾರಣ', re.I)
 # An assertion-reason item offers the same four lines to every child; two of them are the long "Both A and R
 # are true" pair, so the longest-option test cannot tell the answer from the shape.
@@ -123,9 +128,19 @@ def faults(activity, grade):
             out.append('no-reason-given')
         lengths = [len(o) for o in options]
         templated = sum(1 for o in options if ASSERTION.match(str(o).strip())) >= 3
-        if not templated and answer is not None and isinstance(answer, int) and 0 <= answer < len(lengths) and lengths:
+        # Bare numbers measure digit count, not wording. "12" against 6, 8 and 6 is the odd one out
+        # and a child can spot it without doing the sum, so it still counts; but "13" against 1, 3 and
+        # 11 is two digits like 11, and no shape gives it away. Same root as defect 29 (bare names).
+        numeric = bool(options) and all(re.fullmatch(r'-?\d+(?:\.\d+)?', str(o).strip()) for o in options)
+        if (not templated and answer is not None and isinstance(answer, int)
+                and 0 <= answer < len(lengths) and lengths):
             others = [l for i, l in enumerate(lengths) if i != answer]
-            if others and lengths[answer] > 1.4 * statistics.median(others):
+            if numeric:
+                digit_sets = {len(str(o).strip().lstrip('-')) for o in options}
+                if len(digit_sets) == 2 and len(str(options[answer]).strip().lstrip('-')) not in {
+                        len(str(o).strip().lstrip('-')) for i, o in enumerate(options) if i != answer}:
+                    out.append('answer-is-the-longest-option')
+            elif others and lengths[answer] > 1.4 * statistics.median(others):
                 out.append('answer-is-the-longest-option')
         if len(set(o.strip().lower() for o in options)) < len(options):
             out.append('duplicate-options')
@@ -139,7 +154,8 @@ def faults(activity, grade):
         elif PLATITUDE.match(explanation) or words(explanation) < 6:
             out.append('feedback-is-not-a-reason')
 
-    if RECALL.match(prompt) and not REASON.search(prompt):
+    if (RECALL.match(prompt) and not REASON.search(prompt)
+            and not (re.search(r'\d', prompt) and ARITH.search(prompt))):
         out.append('recall-only')
     if grade and grade.isdigit() and int(grade) <= 3 and words(prompt) > 24:
         out.append('too-long-for-the-grade')

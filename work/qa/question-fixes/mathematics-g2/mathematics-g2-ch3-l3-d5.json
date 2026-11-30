@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch3-l3",
+ "id": "mathematics-g2-ch3-l3-d5",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The strip has 1 through 8. It ends with 17 through 20. Jumpy starts at 1 and jumps by two. Which group fits the forward number pattern?",
+  "options": [
+   "1, 2, 3, and 4",
+   "2, 4, 6, and 8",
+   "17, 18, 19, and 20",
+   "1, 3, 5, and 7"
+  ],
+  "answer": 3,
+  "explanation": "These places match jumps of two from 1."
+ },
+ "after": {
+  "prompt": "Jumpy starts on 1 and jumps 2 places at a time. Which numbers does Jumpy land on?",
+  "options": [
+   "1, 3, 5, 7",
+   "2, 4, 6, 8",
+   "1, 2, 3, 4",
+   "1, 3, 5, 8"
+  ],
+  "answer": 0,
+  "explanation": "Starting on 1 and adding 2 each time gives 1, 3, 5, 7, because each number is 2 more than the one before. The even numbers 2, 4, 6, 8 are the places jumped over.",
+  "why": {
+   "2, 4, 6, 8": "Those are the even numbers, which Jumpy jumps over each time.",
+   "1, 2, 3, 4": "Those numbers are one apart, so that is a jump of 1, not 2.",
+   "1, 3, 5, 8": "The gap from 5 to 8 is 3, so that group breaks the jump of 2."
+  }
+ },
+ "why": "the fourth group used to be 17 to 20, which no child picks after a question about starting at 1; it now breaks the rule at the end, where a child has to look"
+}

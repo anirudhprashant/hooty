@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch4-l1",
+ "id": "mathematics-g2-ch4-l1-c4",
+ "fails": [
+  "too-long-for-the-grade",
+  "two-ideas-at-once"
+ ],
+ "before": {
+  "prompt": "A bus brings 5 children to the village fair. Each child makes 2 animal shadows. Later, each of 2 children makes one more shadow. How many animal shadows are made altogether?",
+  "options": [
+   "9",
+   "20",
+   "8",
+   "12"
+  ],
+  "answer": 3,
+  "explanation": "The 5 children each make 2 shadows, so they make 10 shadows first. Each of 2 children makes one more shadow, adding 2 shadows. Adding the extra shadows gives 12 = 12 animal shadows altogether."
+ },
+ "after": {
+  "prompt": "Each of 5 children makes 2 animal shadows. How many shadows do they make in all?",
+  "options": [
+   "10",
+   "7",
+   "5",
+   "12"
+  ],
+  "answer": 0,
+  "explanation": "Five children with 2 shadows each make 10 shadows, because 2 + 2 + 2 + 2 + 2 = 10, which is 5 twos. Adding 5 and 2 gives 7, so that counts one pair of shadows and forgets four children.",
+  "why": {
+   "7": "You added 5 and 2 instead of giving 2 shadows to each child.",
+   "5": "You counted the children, not the shadows.",
+   "12": "You gave two of the children an extra shadow each."
+  }
+ },
+ "why": "a 28-word story with three quantities was two ideas beyond a seven-year-old; one multiply step keeps the same fact and puts the add-instead-of-multiply error in the way"
+}

@@ -1,0 +1,39 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch9-l6",
+ "id": "mathematics-g2-ch9-l6-c9",
+ "fails": [
+  "no-reason-given",
+  "answer-is-the-longest-option",
+  "too-long-for-the-grade",
+  "numbers-not-in-the-lesson"
+ ],
+ "before": {
+  "prompt": "A bus travels 3 km straight and 2 km right toward the market. The fare is 2 rupees for each km of the whole route. How many rupees does the child pay?",
+  "options": [
+   "7",
+   "8",
+   "5",
+   "10"
+  ],
+  "answer": 3,
+  "explanation": "Add the straight and rightward parts of the route: 3 + 2 = 5 km. Multiply the whole distance by the fare for each km: 5 x 2 = 10. You pay 10 rupees."
+ },
+ "after": {
+  "prompt": "A bus goes 4 km straight and 2 km right, then 2 rupees for each km. What is the fare?",
+  "options": [
+   "12",
+   "6",
+   "8",
+   "10"
+  ],
+  "answer": 0,
+  "explanation": "The route is 4 km and 2 km, so it is 6 km in all, and at 2 rupees a km the fare is 6 x 2 = 12 rupees, because every km of the whole route is paid for. Paying 4 x 2 = 8 and adding 2 once gives 10, which charges the right turn only once.",
+  "why": {
+   "6": "You added the two parts of the route and stopped before paying for each km.",
+   "8": "You paid for the straight part only and forgot the right turn.",
+   "10": "You paid 2 rupees once for the right turn, not 2 rupees for each of its 2 km."
+  }
+ },
+ "why": "the answer was the only two-digit option, so the shape gave it; the numbers now put 8 and 10 in the way as real half-done sums"
+}

@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch3-exam",
+ "id": "mathematics-g2-ch3-l2-x1",
+ "fails": [
+  "no-reason-given",
+  "answer-is-the-longest-option",
+  "rule-to-remember-not-a-sum"
+ ],
+ "before": {
+  "prompt": "The children have already asked ten questions in the guessing game. What should they do next?",
+  "options": [
+   "Ask ten more yes-or-no questions",
+   "Continue asking as many questions as they wish",
+   "End the questioning and make the best guess from the answers so far",
+   "Ask one more yes-or-no question"
+  ],
+  "answer": 2,
+  "explanation": "This respects the limit of at most 10 questions."
+ },
+ "after": {
+  "prompt": "Only 10 yes-or-no questions are allowed. Which question leaves the fewest numbers to guess from?",
+  "options": [
+   "Is it more than 50?",
+   "Is it 37?",
+   "Is it more than 10?",
+   "Are both digits the same?"
+  ],
+  "answer": 0,
+  "explanation": "Asking whether the number is more than 50 splits the guesses into two almost equal groups, so about half are gone at once, because one yes-or-no answer can cut the list in half at best. A question about one number, or one that removes only the numbers up to 10, leaves most of the list for the other 9 questions.",
+  "why": {
+   "Is it 37?": "That checks one number only, so almost every number is still left.",
+   "Is it more than 10?": "That removes only the numbers up to 10, so most of them are still left.",
+   "Are both digits the same?": "Only a few numbers have both digits the same, so most are still left."
+  }
+ },
+ "why": "the card asked what the children should do after ten questions, which is a rule to remember, not a sum; the replacement makes a child weigh which question removes most"
+}

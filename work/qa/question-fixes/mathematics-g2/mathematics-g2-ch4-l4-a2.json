@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch4-l4",
+ "id": "mathematics-g2-ch4-l4-a2",
+ "fails": [
+  "no-reason-given",
+  "recall-only",
+  "recall-of-story-detail"
+ ],
+ "before": {
+  "prompt": "What is Naveen facing while he claps?",
+  "options": [
+   "his friends",
+   "the corner",
+   "the table",
+   "the wall"
+  ],
+  "answer": 3,
+  "explanation": "Naveen faces the wall while he claps."
+ },
+ "after": {
+  "prompt": "Riya stands in the middle of one long edge of the table. Is she at a corner?",
+  "options": [
+   "No, she is on an edge, not a corner.",
+   "Yes, the middle of an edge counts as a corner.",
+   "Yes, anyone beside the table is at a corner.",
+   "No, she is facing the wall."
+  ],
+  "answer": 0,
+  "explanation": "Riya is on an edge, which is not a corner, because a corner is where two edges meet. Standing beside the table does not make a corner either, so she would be out when Naveen stops clapping.",
+  "why": {
+   "Yes, the middle of an edge counts as a corner.": "A corner is where two edges meet, and the middle of one edge is not a meeting place.",
+   "Yes, anyone beside the table is at a corner.": "Being beside the table is not the rule; the rule is being at a corner.",
+   "No, she is facing the wall.": "Which way Riya faces has nothing to do with standing at a corner."
+  }
+ },
+ "why": "the card asked which way Naveen faces, a story detail with no maths in it; a corner is the lesson's whole idea and the card now tests it"
+}

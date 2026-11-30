@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch3-l1",
+ "id": "mathematics-g2-ch3-l1-d3",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "A squirrel starts at a game marker. It jumps two steps backward, then five steps forward. A frog starts at another marker. It jumps two steps forward, then seven steps backward. Which animal ends farther forward from its start?",
+  "options": [
+   "The squirrel, because it jumps backward first.",
+   "The squirrel, because it ends ahead of its start.",
+   "The frog, because seven is bigger than five.",
+   "The frog, because it jumps more steps overall."
+  ],
+  "answer": 1,
+  "explanation": "The squirrel's forward jump is bigger than its backward jump."
+ },
+ "after": {
+  "prompt": "The frog jumps 2 steps forward, then 7 steps back. Where does it end?",
+  "options": [
+   "5 steps back",
+   "5 steps forward",
+   "9 steps back",
+   "7 steps back"
+  ],
+  "answer": 0,
+  "explanation": "The frog ends 7 - 2 = 5 steps back of its start, because the 2 forward steps undo 2 of the 7 backward ones. Counting only the 7 backward steps gives 7 back and misses those 2 steps forward.",
+  "why": {
+   "5 steps forward": "You took the 7 back from the 2 forward instead of the other way round.",
+   "9 steps back": "You added both jumps and ignored which way they went.",
+   "7 steps back": "You counted only the backward jump and forgot the 2 steps forward."
+  }
+ },
+ "why": "it repeated the squirrel card in the same lesson; the frog now ends behind its start, which is the case the squirrel card cannot show"
+}

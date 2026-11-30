@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch3-l1",
+ "id": "mathematics-g2-ch3-l1-d2",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The squirrel jumps two steps backward and then five steps forward. The frog jumps two steps forward and then seven steps backward. Which animal makes the bigger backward jump?",
+  "options": [
+   "The squirrel, because two comes before seven.",
+   "The frog, because it jumps two times.",
+   "The squirrel, because it moves forward afterward.",
+   "The frog, because seven is more than two."
+  ],
+  "answer": 3,
+  "explanation": "The frog jumps seven steps backward, which is more than two."
+ },
+ "after": {
+  "prompt": "The squirrel jumps 2 steps back, then 5 steps forward. Where does it end?",
+  "options": [
+   "3 steps forward",
+   "3 steps back",
+   "7 steps forward",
+   "5 steps forward"
+  ],
+  "answer": 0,
+  "explanation": "The squirrel goes 2 back and then 5 forward, so it ends 5 - 2 = 3 steps forward of where it started, because the 2 backward steps undo 2 of the 5 forward ones. Adding both jumps gives 7, but 2 of those steps were walked backwards.",
+  "why": {
+   "3 steps back": "You took the 5 forward steps away from the 2 backward ones instead of the other way round.",
+   "7 steps forward": "You added both jumps and ignored which way they went.",
+   "5 steps forward": "You counted only the forward jump and forgot the 2 steps back."
+  }
+ },
+ "why": "every option carried its own 'because', so a child could pick by the number in the sentence; the options now name a position and the reasoning moved into the feedback"
+}

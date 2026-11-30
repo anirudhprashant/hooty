@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch6-l1",
+ "id": "mathematics-g2-ch6-l1-d2",
+ "fails": [
+  "too-long-for-the-grade",
+  "claims-instead-of-arithmetic"
+ ],
+ "before": {
+  "prompt": "Suwali has 53 flowers. Zoha brings 20 flowers. Javed brings 43 flowers. A claim says Zoha and Javed bring 53 together. Which correction is right?",
+  "options": [
+   "Subtract Zoha from Javed's flowers.",
+   "Add Zoha's and Javed's flowers.",
+   "Use Suwali's 53 flowers.",
+   "Use Suwali and Rohan's total."
+  ],
+  "answer": 1,
+  "explanation": "20 + 43 = 63, so 53 is not their total."
+ },
+ "after": {
+  "prompt": "Suwali has 53 flowers. Zoha brings 20 and Javed brings 43. Who has more, Suwali or Zoha and Javed together?",
+  "options": [
+   "Zoha and Javed, 63 flowers",
+   "Suwali, 53 flowers",
+   "Both have 63 flowers",
+   "Zoha and Javed, 43 flowers"
+  ],
+  "answer": 0,
+  "explanation": "Zoha and Javed bring 20 + 43 = 63 flowers, and 63 is more than Suwali's 53, because the pair's flowers are added before the totals are compared. Comparing 53 with 43 compares it with one child's flowers only.",
+  "why": {
+   "Suwali, 53 flowers": "You compared 53 with 43 before adding Zoha's 20 to Javed's flowers.",
+   "Both have 63 flowers": "You took 63 for Suwali too, but Suwali has 53.",
+   "Zoha and Javed, 43 flowers": "You counted only Javed's flowers and left out Zoha's 20."
+  }
+ },
+ "why": "the card asked which correction to a quoted claim was right, which is a language puzzle; the same numbers now ask for the comparison the chapter is about"
+}

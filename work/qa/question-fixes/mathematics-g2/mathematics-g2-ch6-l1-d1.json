@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch6-l1",
+ "id": "mathematics-g2-ch6-l1-d1",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "Simran has 37 flowers. Akash has 48 flowers. Suwali and Rohan bring 65 together. Zoha and Javed bring 63 together. Which pair brings more flowers altogether?",
+  "options": [
+   "Simran and Akash bring more.",
+   "Zoha and Javed bring more.",
+   "Suwali and Rohan bring more.",
+   "Both pairs bring 63 flowers."
+  ],
+  "answer": 0,
+  "explanation": "37 + 48 = 85, which is more than 65 and 63."
+ },
+ "after": {
+  "prompt": "Simran has 37 flowers and Akash has 48. How many flowers do they have together?",
+  "options": [
+   "85",
+   "75",
+   "11",
+   "95"
+  ],
+  "answer": 0,
+  "explanation": "The ones add to 7 + 8 = 15, so the 1 is carried and the tens become 3 + 4 + 1 = 8, which gives 85, because 15 ones are 1 ten and 5 ones. Adding 7 and 8 as just 5 gives 75 and loses that carried ten.",
+  "why": {
+   "75": "You added 7 and 8 as just 5 and carried nothing to the tens.",
+   "11": "You subtracted the smaller number instead of adding.",
+   "95": "You carried 2 into the tens instead of 1."
+  }
+ },
+ "why": "four children and three totals went into a 30-word prompt; the same carry is now one sum, with the no-carry answer 75 in the way"
+}

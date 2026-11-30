@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch6-l5",
+ "id": "mathematics-g2-ch6-l5-d2",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade",
+  "one-affirmative-option"
+ ],
+ "before": {
+  "prompt": "A rope passes under Aman’s feet 14 times. He has two chances. He must complete 20 skips. He skips 6 times in his second chance. Does he complete 20 skips?",
+  "options": [
+   "No, because only the final pass counts.",
+   "Yes, because 14 passes count as 14 skips.",
+   "No, because 14 and 6 cannot be joined.",
+   "No, because the first chance does not count."
+  ],
+  "answer": 1,
+  "explanation": "Each pass counts as a skip, and 14 plus 6 equals 20."
+ },
+ "after": {
+  "prompt": "Aman's rope passes under his feet 14 times, then 6 times. How many skips has he done?",
+  "options": [
+   "20",
+   "8",
+   "14",
+   "6"
+  ],
+  "answer": 0,
+  "explanation": "Each pass under his feet is one skip, so the two chances join: 14 + 6 = 20 skips, because the skips from both chances count together. Taking 6 from 14 gives 8, which throws away the skips of the second chance.",
+  "why": {
+   "8": "You subtracted the two chances instead of joining them.",
+   "14": "You counted only the first chance.",
+   "6": "You counted only the second chance."
+  }
+ },
+ "why": "three of the four options began 'No, because' and one began 'Yes, because', so the answer was the only affirmative line; the count is now the question"
+}

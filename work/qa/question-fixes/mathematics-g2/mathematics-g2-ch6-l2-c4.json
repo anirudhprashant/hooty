@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch6-l2",
+ "id": "mathematics-g2-ch6-l2-c4",
+ "fails": [
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "A child writes 3 in place of one group of ginladi beads and 5 in place of another group. What number is the sum of the two written numbers?",
+  "options": [
+   "7",
+   "15",
+   "8",
+   "9"
+  ],
+  "answer": 2,
+  "explanation": "The written numbers are 3 and 5. We need their sum, so we add the two numbers. 3 + 5 = 8, so the sum is 8."
+ },
+ "after": {
+  "prompt": "One group of beads shows 3. Another group shows 5. How many beads in all?",
+  "options": [
+   "8",
+   "15",
+   "35",
+   "7"
+  ],
+  "answer": 0,
+  "explanation": "The two groups have 3 and 5 beads, so 3 + 5 = 8 beads, because adding joins both groups into one count. Writing the digits side by side gives 35, which means 3 tens and 5 ones and counts far more beads than there are.",
+  "why": {
+   "15": "You multiplied the two groups instead of adding them.",
+   "35": "You put the digits side by side, which makes 3 tens and 5 ones, not 8 beads.",
+   "7": "You counted one bead too few."
+  }
+ },
+ "why": "the prompt spent 22 words on a child writing numbers in place of beads; 35 is now offered, which is the place-value error that card was really testing"
+}

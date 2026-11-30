@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch1-l3",
+ "id": "mathematics-g2-ch1-l3-c4",
+ "fails": [
+  "facts-not-in-the-lesson"
+ ],
+ "before": {
+  "prompt": "A bank has 3 ten-rupee notes and 3 one-rupee coins. How many rupees are there altogether?",
+  "options": [
+   "6",
+   "33",
+   "3",
+   "30"
+  ],
+  "answer": 1,
+  "explanation": "Each of the 3 ten-rupee notes is worth 10 rupees, so their total value is 30 rupees. Add the 3 one-rupee coins to the value of the notes. 30 + 3 = 33 rupees, so the answer is 33 rupees."
+ },
+ "after": {
+  "prompt": "A ten strip stands for 10 units. How many units do 3 ten strips and 3 single units make?",
+  "options": [
+   "33",
+   "30",
+   "6",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "Three ten strips are 3 tens, which is 30 units, and adding the 3 single units gives 33, because a strip of ten is worth ten units and not one. Counting 3 strips and 3 units as 3 + 3 = 6 gives 6.",
+  "why": {
+   "30": "You counted the three strips as 30 and forgot the 3 single units.",
+   "6": "You counted 3 strips and 3 units as 3 and 3, so you lost the ten in each strip.",
+   "3": "You counted only the single units."
+  }
+ },
+ "why": "the card moved the ten strip into ten-rupee notes and a bank, which the lesson never mentions; the replacement uses the book's own strip"
+}

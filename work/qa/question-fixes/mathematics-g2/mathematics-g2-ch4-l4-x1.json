@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch4-exam",
+ "id": "mathematics-g2-ch4-l4-x1",
+ "fails": [
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "If Naveen stops clapping while the children are still running along the table, what will happen next?",
+  "options": [
+   "Naveen resumes the game while the others wait.",
+   "The running ends, and one of the players takes over the clapping.",
+   "Every player starts clapping at the same time.",
+   "The children keep running until they all reach corners."
+  ],
+  "answer": 1,
+  "explanation": "Stopping Naveen's clapping tells everyone to stop, and a child claps next."
+ },
+ "after": {
+  "prompt": "Naveen stops clapping. Riya is at a corner and Sam is at the middle of an edge. What happens?",
+  "options": [
+   "Riya stays in and Sam is out.",
+   "Sam stays in and Riya is out.",
+   "Both children stay in.",
+   "Both children are out."
+  ],
+  "answer": 0,
+  "explanation": "When Naveen stops, the child at a corner stays in and the child away from a corner is out, because the rule is that a child not at a corner is out. Riya is at a corner, so the game carries on for her and one of the others claps next.",
+  "why": {
+   "Sam stays in and Riya is out.": "The rule keeps the child at a corner, not the one away from it.",
+   "Both children stay in.": "Sam is not at a corner, and the rule puts that child out.",
+   "Both children are out.": "Riya is at a corner, and a corner is where the rule keeps you in."
+  }
+ },
+ "why": "the card asked what happens to the game, and the right answer was the only long option; the rule is now applied to two named children"
+}
