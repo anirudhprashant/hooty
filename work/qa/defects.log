@@ -240,3 +240,12 @@
 2026-11-30 09:27 verified #101 Three fill-blanks ask for a number in a list no rule can produce
 2026-11-30 09:27 open #102 47 concept cards recite a classroom activity the app never draws
 2026-11-30 09:49 add #114 [text] The Kannada repair works a line at a time but a damaged line is a whole page, so one torn passage keeps a readable page out @ work/kannada-*/kn/*.json damaged[]; 129 lines left after the 30 Nov 09:35 pass (51 in g3 ch05, 19 in ch02, 15 in ch03, 15 in sl-g3 ch01)
+2026-11-30 10:28 fixed #112 Generated fraction questions print ordinal names as a digit and '-th' ('one 2-th of a route')
+2026-11-30 10:28 fixed #102 47 concept cards recite a classroom activity the app never draws
+2026-11-30 10:28 fixed #111 Seven practice questions open with a comma; the lead-in clause was lost
+2026-11-30 10:28 add #115 [teaching] The Class 2 ginladi checkpoint asks a child to help animals count steps to flowers the app never draws @ mathematics-g2-ch3-l1 checkpoint (chk): 'Can you help the little animals count their steps to the flowers?'
+2026-11-30 10:30 add #116 [teaching] Class 6 SST chapter 1 is never rebuilt, so a fix to its questions cannot reach the pack from source @ tools/assemble-pack.py 'if n < 2 and KEY == sst6: continue'; work/sst6/ch01/ship; public/content/packs/class6-sst/pack.json
+2026-11-30 10:30 add #117 [teaching] The fix applier refused every Class 6 SST fix: the pack text is the plain-English copy, ship holds the original wording @ tools/apply-question-fixes.py matches()/locate(); work/plain/<pack>.json values vs work/sst6/ch*/ship/*.json
+2026-11-30 10:30 add #118 [data] A case-card fix whose after.why is a dict raises SystemExit instead of being written @ tools/apply-question-fixes.py write(); any -x or -d fix in work/qa/question-fixes/*
+2026-11-30 10:30 add #119 [data] 29 rewritten questions for the-world-around-us-g3 are still not on the site more than four hours after they were written @ https://hooty.org/content/packs/the-world-around-us-g3/pack.json; work/the-world-around-us-g3/ch01/ship/1.json
+2026-11-30 10:31 add #120 [teaching] Per-option feedback on a case card argues for the correct half instead of naming what is wrong with the chosen option @ class6-sst-ch2-l2-x2 why lines (Riya placing island-group cards); other books not yet swept

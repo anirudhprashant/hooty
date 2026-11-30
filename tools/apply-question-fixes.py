@@ -190,16 +190,34 @@ def same_options(item, wanted):
     return sorted(map(str, current)) == sorted(map(str, wanted))
 
 
+def overlap(item, wanted):
+    """How many of the critic's options survive in the source word for word.
+
+    A PLAIN book keeps two copies of a card: the ship source as written, and work/plain/<pack>.json,
+    which the build replays over the pack after the 'plain English' pass has rewritten words inside
+    options ("One huge map on a wall" -> "One big map on a wall"). Both copies carry the same card, so
+    the strict all-options test refused every fix in class6-sst on 30 Nov while the question was
+    plainly the right one. The prompt and the correct answer still have to match exactly.
+    """
+    current = {str(x).strip() for x in (item.get('options') or [])}
+    return sum(1 for x in (wanted or []) if str(x).strip() in current)
+
+
 def matches(item, before):
     if normalise(item.get('prompt')) != normalise(before.get('prompt')):
         return False
-    if not same_options(item, before.get('options') or []):
+    wanted = before.get('options') or []
+    if len(item.get('options') or []) != len(wanted):
         return False
     options = item.get('options') or []
     answer = item.get('answer')
     if not isinstance(answer, int) or not 0 <= answer < len(options):
         return False
-    return options[answer] == (before.get('options') or [None])[before.get('answer')]
+    if options[answer] != wanted[before.get('answer')]:
+        return False
+    # Same prompt, same correct option, same option count: the rest must still be recognisably this
+    # card, not a different question that happens to share a stem.
+    return overlap(item, wanted) * 2 >= len(wanted)
 
 
 def already(item, after):
@@ -228,6 +246,13 @@ def write(slot, after):
         item['why'] = after['explanation']
     else:
         why = after.get('why')
+        if isinstance(why, dict):
+            # One line per option, keyed by the option text; a missing line falls back to the summary and
+            # the correct slot always carries it. A dict must be turned into a list here: the length check
+            # below counts keys, and enumerate() over a dict yields its keys, which would have written the
+            # option text itself into the child's feedback (defect 118, 30 Nov).
+            why = [why.get(option) or (after['explanation'] if i == after['answer'] else '')
+                   for i, option in enumerate(after['options'])]
         if not why:
             keep = {option: item.get('why', [])[i] for i, option in enumerate(item.get('options') or [])
                     if i < len(item.get('why') or []) and option in after['options']}
@@ -247,6 +272,43 @@ def holds_after(item, after):
             and (item.get('options') or [None])[item.get('answer')] == after['options'][after['answer']])
 
 
+def plain_store(book):
+    """(path, data) for work/plain/<pack>.json, the rewrites assemble-pack replays after the build."""
+    path = f'{ROOT}/work/plain/{book}.json'
+    if not os.path.exists(path):
+        return None, None
+    return path, json.load(open(path))
+
+
+def plain_rewrote(book, item, before):
+    """True when this source card's text was rewritten by the plain-English pass into the text the critic read.
+
+    work/plain/<pack>.json is keyed by the card's own prompt as written, and its value carries the prompt the
+    pack actually ships. So a card whose ship prompt is P and whose plain entry {P: {prompt: B}} is the card
+    the critic saw as B. Without this check every fix to a PLAIN book was refused as 'not the text the critic
+    saw' on 30 Nov, even though ship and plain were the same question twice.
+    """
+    _, store = plain_store(book)
+    if not store:
+        return False
+    entry = (store.get('cards') or {}).get(item.get('prompt') or '')
+    return bool(entry) and normalise(entry.get('prompt')) == normalise(before.get('prompt'))
+
+
+def drop_plain(book, prompts):
+    """Remove the plain-English rewrites keyed by these prompts, so a replaced card cannot be reverted at build."""
+    path, store = plain_store(book)
+    if not store or not path:
+        return 0
+    cards = store.get('cards') or {}
+    gone = [key for key in prompts if key in cards]
+    for key in gone:
+        del cards[key]
+    if gone:
+        json.dump(store, open(path, 'w'), indent=0, ensure_ascii=False)
+    return len(gone)
+
+
 def apply_fix(book, record, dry):
     qid = record['id']
     slots = locate(book, qid, record.get('before'))
@@ -256,15 +318,23 @@ def apply_fix(book, record, dry):
         return 'already', f'{qid}: {record["lesson"]}'
     # Either the critic's text is still there, or an earlier run already wrote the question and left only
     # the per-option feedback to fill in. A source holding neither is somebody else's edit: refuse it.
-    if not all(holds_after(slot['item'], record['after']) or matches(slot['item'], record['before'])
-               for slot in slots):
-        bad = next(slot for slot in slots
-                   if not (holds_after(slot['item'], record['after']) or matches(slot['item'], record['before'])))
+    #
+    # One id can live in two files for a PLAIN book (the ship card as written, and the same card after
+    # work/plain's 'plain English' pass, which is the copy the build actually ships). The two differ in
+    # wording, so only one of them can equal the text the critic read. It is enough that one does: the
+    # question is then confirmed, and every copy of it must be written or the stale one wins at build.
+    ok = [slot for slot in slots
+          if holds_after(slot['item'], record['after']) or matches(slot['item'], record['before'])
+          or plain_rewrote(book, slot['item'], record['before'])]
+    if not ok:
+        bad = slots[0]
         return 'mismatch', (f'{qid}: {os.path.relpath(bad["save"][0], ROOT)} does not hold the text '
                             f'the critic saw; refusing to overwrite')
+    stale = [slot['item'].get('prompt') for slot in slots if slot['kind'] == 'card']
     if not dry:
         for slot in slots:
             write(slot, record['after'])
+        drop_plain(book, stale)
     return 'applied', f'{qid}: {record["lesson"]} ({len(slots)} source)'
 
 
