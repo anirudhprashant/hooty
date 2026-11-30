@@ -4,12 +4,26 @@
 # public repo's rules are untouched. Safe to run any time; does nothing when nothing changed. publish.py runs it after each publish.
 #   tools/backup-work.sh
 set -u
+# A shell that sourced hooty-env/env.sh (or an earlier backup) carries GIT_DIR/GIT_WORK_TREE, and then
+# `git worktree list` below answers for that repo instead of this one. Start from a clean slate.
+unset GIT_DIR GIT_WORK_TREE
 # The lane worktrees reach work/ through a symlink to the main repo, so `$(dirname $0)/../work` resolves to
 # a symlink in three of the five lanes. Running the backup with that path made git record EVERY entry as a
 # symlink to /home/ubuntu/agent-workspace/hooty-build/work/... (24,461 "changed" files, none of them
 # content), so the off-box copy restored to a tree of dangling links while the log said it had saved 24,461
 # files. Resolve to the real directory: the backup is only worth anything if the files are in it.
-WORK_TREE="$(readlink -f "$(cd "$(dirname "$0")/.." && pwd)/work")"
+#
+# A lane's work/ is a REAL directory of 58 per-book symlinks (not a symlink itself), so readlink -f returns
+# the lane copy and the same accident happened again on 30 Nov from shift/teach: 27,526 files became 58
+# links. Always back up the main worktree's work/, whatever tree the command ran from.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+MAIN="$(git -C "$ROOT" worktree list --porcelain 2>/dev/null | awk 'NR==1{sub(/^worktree /,""); print}')"
+WORK_TREE="$(readlink -f "${MAIN:-$ROOT}/work")"
+# Belt and braces: a top-level of symlinks is a lane's link farm, never the tree to archive.
+if [ "$(find "$WORK_TREE" -maxdepth 1 -type l 2>/dev/null | wc -l)" -gt 10 ]; then
+  echo "backup-work: $WORK_TREE is a link farm $(find "$WORK_TREE" -maxdepth 1 -type l | wc -l) links; not archiving it" >&2
+  exit 1
+fi
 export GIT_DIR="${HOOTY_WORK_GIT:-$HOME/.hooty-work.git}" GIT_WORK_TREE="$WORK_TREE"
 # The systemd units export HOOTY_WORK_GIT; a manual publish from a plain shell does not. Look where the private repo
 # actually lives before giving up, which is how drafts sat unbacked until someone noticed.
