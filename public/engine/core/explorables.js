@@ -40,6 +40,17 @@ function plane(xmin, xmax, ymin, ymax, u, ox, oy) {
 const clipTo = (id, x, y, w, h, kids) => [s('clipPath', { id }, R(x, y, w, h, '#000', { w: 0 })), s('g', { 'clip-path': `url(#${id})` }, kids)];
 function seeded(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const signed = (n) => (n < 0 ? `- ${num(-n)}` : `+ ${num(n)}`);
+// Longitude as a place a child can say out loud: "-30" is a number, "30° W" is a place on the map.
+const lonPlace = (d) => {
+  const deg = Math.round(d);
+  return deg === 0 ? 'Greenwich' : `${Math.abs(deg)}° ${deg < 0 ? 'W' : 'E'}`;
+};
+// A time of day in words: 13 -> "1:00 pm" / "1 pm". Noon and midnight are named, because "12 am" is a riddle.
+const tzClock = (h) => {
+  const hr = ((Math.round(h) % 24) + 24) % 24, h12 = hr % 12 === 0 ? 12 : hr % 12;
+  const part = hr === 12 ? 'noon' : hr === 0 ? 'midnight' : hr < 12 ? 'am' : 'pm';
+  return hr === 12 || hr === 0 ? { short: `12 ${part}`, long: `12 ${part}` } : { short: `${h12} ${part}`, long: `${h12}:00 ${part}` };
+};
 
 // Each widget: about (what it can teach, read by the model that picks one), sliders [key, label, min, max, step, start], draw(v, p).
 // draw returns { kids: svg nodes, say: the read-out sentence }. p holds lesson-specific settings, listed in "params".
@@ -1039,14 +1050,94 @@ export const WIDGETS = {
     },
   },
   timezone: {
-    subject: 'social', about: 'A world strip of longitudes; local time is 4 minutes earlier or later per degree, 1 hour per 15 degrees, from Greenwich. For longitude, time zones, standard time, the Prime Meridian.',
-    sliders: [['lon', 'Longitude (negative = west)', -180, 180, 15, 0], ['gmt', 'Time at Greenwich (hour)', 0, 23, 1, 12]],
+    subject: 'social', about: 'A clock tower standing on the curved surface of the Earth, with the Sun overhead at the meridian where it is noon: local time runs one hour ahead for every 15 degrees east and behind to the west. For longitude, time zones, standard time, the Prime Meridian and the Earth turning.',
+    sliders: [['lon', 'Longitude', -180, 180, 15, 0], ['gmt', 'Time at Greenwich', 0, 23, 1, 12]],
+    // What the control has chosen, in words a child can read: "-30" is not a place, "30° W" is.
+    sliderValue: (v, key) => (key === 'lon' ? lonPlace(v.lon) : tzClock(v.gmt).short),
+    // The time is read off the clock on the card, so printing the same two facts again as a paragraph
+    // under it only pushed Next off a 390 phone.
+    cardReadout: true,
     draw(v) {
-      const X = (d) => 300 + d * (270 / 180), kids = [R(30, 60, 540, 150, C.sky, { w: 3, r: 6 })];
-      for (let d = -180; d <= 180; d += 45) { kids.push(L(X(d), 60, X(d), 210, d === 0 ? C.o : INK, d === 0 ? 4 : 1.5)); kids.push(T(X(d), 238, d === 0 ? '0' : `${Math.abs(d)}${d < 0 ? 'W' : 'E'}`, { z: 16 })); }
-      kids.push(CIRC(X(v.lon), 135, 13, C.y, { w: 3 }));
-      const hr = (((v.gmt + v.lon / 15) % 24) + 24) % 24;
-      return { kids, say: `At ${Math.abs(v.lon)} degrees ${v.lon < 0 ? 'West' : v.lon > 0 ? 'East' : '(Greenwich)'}, it is ${num(hr, 2)}:00 when Greenwich shows ${v.gmt}:00. Each 15 degrees is one hour.` };
+      const lon = Math.max(-180, Math.min(180, Math.round(v.lon)));
+      const gmt = ((Math.round(v.gmt) % 24) + 24) % 24;
+      const hr = (((gmt + lon / 15) % 24) + 24) % 24;
+      const at = (d) => 60 + (d + 180) * (4 / 3);                                  // the whole circle of longitudes, left to right
+      const land = (x) => 1465 - Math.sqrt(1300 * 1300 - (x - 300) * (x - 300));    // the Earth's surface: a ball so big it reads as a slow curve
+      const sunX = at(-15 * (gmt - 12));                                           // the Sun stands over the meridian where it is noon
+      const px = at(lon), py = land(px), cy = py - 52, r = 42;                     // the clock, standing where the child has chosen
+      const local = tzClock(hr), greenwich = tzClock(gmt), hourA = rad((hr % 12) * 30);
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'tz-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#8FC3EE' }), s('stop', { offset: '62%', 'stop-color': '#D3E9FB' }), s('stop', { offset: '100%', 'stop-color': '#FFF4DC' })]),
+        s('linearGradient', { id: 'tz-land', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#B7DA9C' }), s('stop', { offset: '100%', 'stop-color': '#7FA95E' })]),
+        s('linearGradient', { id: 'tz-haze', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF9EC', 'stop-opacity': '0.9' }), s('stop', { offset: '100%', 'stop-color': '#FFF9EC', 'stop-opacity': '0' })]),
+        s('radialGradient', { id: 'tz-glow' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '0.55' }), s('stop', { offset: '60%', 'stop-color': '#FFD451', 'stop-opacity': '0.18' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+      ]), R(0, 0, W, H, '#FFFDF6', { w: 0 })];
+      // ---- the sky, a pair of clouds for depth, and the Sun standing over the meridian that has noon
+      kids.push(R(0, 0, W, 208, 'url(#tz-sky)', { w: 0 }));
+      for (const [cx, cy, cs] of [[148, 62, 1], [468, 50, 0.82]]) {
+        kids.push(s('g', { opacity: '0.82' }, [
+          s('ellipse', { cx, cy, rx: 30 * cs, ry: 9 * cs, fill: '#FFFFFF' }),
+          s('ellipse', { cx: cx - 15 * cs, cy: cy - 5 * cs, rx: 16 * cs, ry: 8 * cs, fill: '#FFFFFF' }),
+          s('ellipse', { cx: cx + 13 * cs, cy: cy - 6 * cs, rx: 19 * cs, ry: 9 * cs, fill: '#FFFFFF' }),
+        ]));
+      }
+      kids.push(CIRC(sunX, 26, 46, 'url(#tz-glow)', { w: 0 }));
+      for (let k = 0; k < 8; k++) {
+        const a = rad(k * 45 + 22), r0 = 21, r1 = 28;
+        kids.push(L(sunX + Math.cos(a) * r0, 26 - Math.sin(a) * r0, sunX + Math.cos(a) * r1, 26 - Math.sin(a) * r1, '#F0A93B', 2.6));
+      }
+      kids.push(CIRC(sunX, 26, 15, '#FFC94D', { w: 0 }));
+      kids.push(CIRC(sunX, 26, 15, 'none', { s: '#F0A93B', w: 2.2 }));
+      // ---- the Earth's surface, and the warm light the Sun lays on it
+      kids.push(s('path', { d: 'M 0 200.1 A 1300 1300 0 0 1 600 200.1 L 600 300 L 0 300 Z', fill: 'url(#tz-land)' }));
+      kids.push(...clipTo('tz-lit', 0, 150, 600, 150, [
+        s('ellipse', { cx: sunX, cy: land(sunX) + 30, rx: 140, ry: 46, fill: 'rgba(255,201,77,0.34)' }),
+        s('ellipse', { cx: sunX, cy: land(sunX) + 8, rx: 86, ry: 20, fill: 'rgba(255,201,77,0.32)' }),
+      ]));
+      kids.push(R(0, 150, W, 44, 'url(#tz-haze)', { w: 0 }));
+      kids.push(s('path', { d: 'M 0 200.1 A 1300 1300 0 0 1 600 200.1', fill: 'none', stroke: '#557B3A', 'stroke-width': 3 }));
+      // the shoulder of the hill, so the land reads as ground rather than a filled shape
+      kids.push(s('path', { d: 'M 0 200.1 A 1300 1300 0 0 1 600 200.1 L 600 214 A 1300 1300 0 0 0 0 214 Z', fill: 'rgba(63,94,42,0.15)' }));
+      // two small trees and a scatter of tufts: scale, and something for the eye to catch at the foot of the clock
+      for (const [tx, ts] of [[104, 1], [498, 0.82]]) {
+        const ty = land(tx);
+        kids.push(L(tx, ty, tx, ty - 13 * ts, '#7A5A32', 3.2 * ts));
+        kids.push(CIRC(tx, ty - 19 * ts, 9 * ts, '#6E9B4E', { w: 1.4 * ts, s: '#557B3A' }));
+        kids.push(CIRC(tx - 5.5 * ts, ty - 14 * ts, 6.5 * ts, '#7FA95E', { w: 1.2 * ts, s: '#557B3A' }));
+      }
+      // three contour lines under the horizon: rolling land, and the strongest depth cue a flat fill can carry
+      for (const k of [16, 34, 58]) kids.push(s('path', { d: `M 0 ${200.1 + k} A 1300 1300 0 0 1 600 ${200.1 + k}`, fill: 'none', stroke: 'rgba(63,94,42,0.13)', 'stroke-width': 2.4 }));
+      for (const tx of [172, 232, 372, 436, 552]) {
+        const ty = land(tx);
+        kids.push(L(tx - 5, ty + 9, tx - 2, ty + 4, 'rgba(63,94,42,0.5)', 1.8), L(tx, ty + 10, tx, ty + 3, 'rgba(63,94,42,0.5)', 1.8), L(tx + 5, ty + 9, tx + 2, ty + 4, 'rgba(63,94,42,0.5)', 1.8));
+      }
+      // ---- a meridian every 30 degrees, so the clock has a world under it to stand on
+      for (let d = -180; d <= 180; d += 30) {
+        const x = at(d), deep = d === 0;
+        kids.push(L(x, land(x) + 3, x, land(x) + 3 + (deep ? 15 : 8), deep ? '#3F5E2A' : 'rgba(63,94,42,0.55)', deep ? 3 : 1.9));
+      }
+      kids.push(CIRC(300, land(300) + 1, 5.5, '#FFC94D', { w: 2.2, s: '#B98A17' }));
+      kids.push(T(318, land(300) + 30, '0°', { z: 18, w: 700, f: '#3F5E2A', a: 'start' }));
+      // ---- the clock: its hands are the reading, one hour per 30 degrees of the dial
+      kids.push(s('ellipse', { cx: px + (px >= sunX ? 34 : -34), cy: py + 4, rx: 30, ry: 5.5, fill: 'rgba(70,50,20,0.16)' }));
+      kids.push(R(px - 20, py - 8, 40, 9, '#8A7A5A', { w: 0, r: 4 }));
+      kids.push(R(px - 7, cy + 36, 14, 20, '#FFF7E8', { w: 2.4, s: '#8A7A5A' }));
+      kids.push(CIRC(px, cy, r + 3.5, '#F3E7CE', { w: 2.4, s: '#8A7A5A' }));
+      kids.push(CIRC(px, cy, r, '#FFFDF6', { w: 2.4, s: '#8A7A5A' }));
+      for (let k = 0; k < 12; k++) {
+        const a = rad(k * 30), r0 = r - 6.5, r1 = r - 2.6;
+        kids.push(L(px + Math.sin(a) * r0, cy - Math.cos(a) * r0, px + Math.sin(a) * r1, cy - Math.cos(a) * r1, 'rgba(42,26,74,0.5)', k % 3 === 0 ? 2.4 : 1.5));
+      }
+      kids.push(L(px, cy, px + Math.sin(hourA) * (r * 0.5), cy - Math.cos(hourA) * (r * 0.5), INK, 5.6));
+      kids.push(L(px, cy, px, cy - (r * 0.74), INK, 3));
+      kids.push(CIRC(px, cy, 3.4, INK, { w: 0 }));
+      // ---- the read-out on the ground, in the type a child reads from across the room
+      kids.push(T(300, 250, local.long, { z: 44, f: '#2F2440' }));
+      kids.push(T(300, 283, lon === 0 ? 'on the line through Greenwich' : `Greenwich: ${greenwich.long}`, { z: 19, w: 600, f: 'rgba(42,26,74,0.82)' }));
+      const say = lon === 0
+        ? `On the line through Greenwich it is ${local.long}, and it is ${greenwich.long} at Greenwich too. The Sun stands over this line at noon.`
+        : `At ${Math.abs(lon)} degrees ${lon < 0 ? 'West' : 'East'} it is ${local.long}, when Greenwich is ${greenwich.long}. Each 15 degrees is one hour, and the Sun stands over the line where it is noon.`;
+      return { kids, say };
     },
   },
   latlong: {
@@ -5462,18 +5553,18 @@ export const WIDGETS = {
         kids.push(CIRC(tx + 7 * ts, ty - 17 * ts, 7.5 * ts, '#7FA95E', { w: 1.4 * ts, s: '#557B3A' }));
       }
       // the road: wide where the child stands, narrowing to a point on the horizon
-      kids.push(s('path', { d: 'M 124 300 L 544 178 L 570 178 L 402 300 Z', fill: 'url(#mg-road)' }));
-      kids.push(s('path', { d: 'M 124 300 L 544 178 L 552 178 L 176 300 Z', fill: 'rgba(122,88,32,0.09)' }));
-      kids.push(s('path', { d: 'M 402 300 L 570 178 L 578 178 L 436 300 Z', fill: 'rgba(122,88,32,0.07)' }));
+      kids.push(s('path', { d: 'M 196 300 L 544 178 L 570 178 L 444 300 Z', fill: 'url(#mg-road)' }));
+      kids.push(s('path', { d: 'M 196 300 L 544 178 L 552 178 L 244 300 Z', fill: 'rgba(122,88,32,0.09)' }));
+      kids.push(s('path', { d: 'M 444 300 L 570 178 L 578 178 L 478 300 Z', fill: 'rgba(122,88,32,0.07)' }));
       // the centre line, its dashes shrinking into the distance
       for (let i = 0; i < 9; i++) {
         const a0 = 0.03 + i * 0.105, a1 = a0 + 0.055 - 0.022 * (a0);
-        kids.push(L(263 + a0 * 292, 300 - a0 * 122, 263 + a1 * 292, 300 - a1 * 122, '#FFFCF1', 7.5 - 4.6 * a0, { 'stroke-linecap': 'round' }));
+        kids.push(L(320 + a0 * 237, 300 - a0 * 122, 320 + a1 * 237, 300 - a1 * 122, '#FFFCF1', 7 - 4.2 * a0, { 'stroke-linecap': 'round' }));
       }
       // how far away the other person lives: 10 km is just past the field, 1,000 km is on the horizon
       const depth = 0.30 + 0.62 * ((Math.log10(km) - 1) / 2);
       const hsc = 1.02 - 0.52 * depth;
-      const hx = 398 + depth * 168 + 10 * hsc, hy = 300 - depth * 122;
+      const hx = 444 + depth * 126 + 10 * hsc, hy = 300 - depth * 122;
       const house = (cx, by, sc) => {
         const w = 58 * sc, h = 32 * sc, x = cx - w / 2, y = by - h;
         kids.push(s('ellipse', { cx, cy: by + 1.5, rx: w * 0.66, ry: 4 * sc + 1.2, fill: 'rgba(84,60,18,0.16)' }));
@@ -5541,7 +5632,7 @@ export const WIDGETS = {
 
       // ---- the trail: how far this way of sending has to carry the message
       const ground = 296;
-      const P = (u) => ({ x: 263 + u * 292, y: 300 - u * 122 });
+      const P = (u) => ({ x: 320 + u * 237, y: 300 - u * 122 });
       if (how === 0) {
         // sound leaving the drum: the rings reach the house only when the house is close enough to hear
         const hear = hours !== null, sx = 306, sy = ground - 44;
@@ -5592,8 +5683,8 @@ export const WIDGETS = {
         // a line of poles stepping away down the road, two wires sagging from one to the next
         const poles = [
           { x: 168, top: 174, sc: 1 },
-          { x: 398 + 0.34 * 168, top: 300 - 0.34 * 122 - 78 * 0.8, sc: 0.8 },
-          { x: 398 + 0.64 * 168, top: 300 - 0.64 * 122 - 78 * 0.6, sc: 0.6 },
+          { x: 444 + 0.34 * 126, top: 300 - 0.34 * 122 - 78 * 0.8, sc: 0.8 },
+          { x: 444 + 0.64 * 126, top: 300 - 0.64 * 122 - 78 * 0.6, sc: 0.6 },
         ];
         const attach = { x: hx + 7 * hsc, y: hy - 30 * hsc };
         const nodes = [...poles.map((q) => ({ x: q.x, y: q.top })), attach];
