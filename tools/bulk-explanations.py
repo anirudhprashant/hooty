@@ -66,7 +66,9 @@ REASON = re.compile(r'\b(because|since|so that|this means|that means|which means
                     r'ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ|ಕಾರಣ', re.I)
 CHOICE = re.compile(r'\b(if you (chose|picked|pick)|you picked|you chose|wrong (answer|option)|'
                     r'incorrect (answer|option)|not the answer)\b|अगर आपने|गलत विकल्प', re.I)
-BAD = re.compile(r'correct answer|the right option|option [abcd]\b|as an ai|note:|explanation:', re.I)
+BAD = re.compile(r'correct answer|the right option|option [abcd]\b|as an ai|note:|explanation:|'
+                 r'the page (says|tells|shows)|the book (says|tells)|according to the (page|text|book)|'
+                 r'the (passage|text) (says|tells)', re.I)
 DISTINCT = re.compile(r'[A-Za-z\u0900-\u097F]{5,}')
 STOP = {'about', 'after', 'again', 'their', 'there', 'these', 'those', 'which', 'while', 'where', 'would',
         'could', 'should', 'other', 'because', 'before', 'between', 'through', 'first', 'second', 'called',
@@ -159,7 +161,8 @@ right, in the page's own facts and words.
 Write it in exactly two sentences, in this shape:
   Sentence 1 names what is true, using the words of the right answer and the page.
   Sentence 2 begins "This is because" (Hindi: "यह इसलिए है क्योंकि"; Kannada: "ಇದು ಏಕೆಂದರೆ") and gives the reason
-  the page gives. If the page gives no reason for this answer, skip the question.
+  as a fact about the world. Never write "the page says", "the book tells us", "according to the text": the child
+  is not being shown evidence, they are being taught. If the page gives no reason for this answer, skip it.
 
 Rules, all of them binding:
 - 1 to 2 sentences, 18 to 55 words. Class {grade} reading level: short sentences, no words the page does not use.
@@ -191,7 +194,8 @@ For each item judge the NEW line only. It passes only if ALL of these are true:
 1. It gives the reason the right answer is right, from the page's own facts. Not a restatement, not a definition
    of the same word in different words ("a hotter body is hotter" is circular and fails).
 2. It never mentions, names or describes any of the other options, and never addresses the child's choice.
-3. It invents nothing the page does not support.
+3. It invents nothing the page does not support, and it never cites the page ("the page says" fails: teach the
+   fact, do not point at where it came from).
 4. It is 18 to 55 words and reads at Class {grade} level.
 
 Items:
@@ -245,6 +249,11 @@ def acceptable(question, new_explanation, page):
     # so only the explicit second-person shapes are refused.
     if CHOICE.search(text):
         return 'talks-about-the-pick', text
+    # Saying the same thing twice is a line a child skips: "watch without touching them and watch living things
+    # without bothering them" was one of the first lines this wrote.
+    repeats = [w for w, n in ((w, text.lower().count(w)) for w in new_words) if n >= 3]
+    if repeats:
+        return 'repeats-itself', text
     return None, text
 
 
