@@ -1,0 +1,36 @@
+{
+ "book": "social-science-g8",
+ "lesson": "ch5-l3",
+ "id": "social-science-g8-ch5-l3-a6",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "How many Lok Sabha constituencies are reserved altogether for scheduled castes and scheduled tribes?",
+  "options": [
+   "84 constituencies",
+   "47 constituencies",
+   "131 constituencies"
+  ],
+  "answer": 2,
+  "explanation": "There are 84 reserved for scheduled castes and 47 for scheduled tribes. Together, they make 131."
+ },
+ "after": {
+  "prompt": "Eighty-four Lok Sabha seats are reserved for scheduled castes and forty-seven for scheduled tribes. How many seats are reserved altogether?",
+  "options": [
+   "131 seats",
+   "84 seats",
+   "47 seats",
+   "37 seats"
+  ],
+  "answer": 0,
+  "explanation": "Both groups' seats are reserved, so the two numbers are added: 84 + 47 = 131. 84 counts only the scheduled-caste seats and 47 only the scheduled-tribe seats, while 37 comes from subtracting instead of adding, which gives the difference between them.",
+  "why": {
+   "84 seats": "This is only the scheduled-caste share; the scheduled-tribe seats still have to be added.",
+   "47 seats": "This is only the scheduled-tribe share; the scheduled-caste seats still have to be added.",
+   "37 seats": "This is the difference between the two numbers, not their total."
+  }
+ },
+ "why": "the feedback described the sum but never met the child's own wrong number; the new option set holds both partial answers and the subtraction error, and each gets its reason"
+}

@@ -1,5 +1,5 @@
 {
- "next": 157,
+ "next": 160,
  "items": [
   {
    "id": 1,
@@ -3086,6 +3086,39 @@
    "evidence": "Measured at 390x844 on the rebuilt pack: a concept card's longest step fits to ~460 chars, 520 costs 39px of page scroll, 560 costs 69, 650 costs 161 (tools/len-probe.mjs). The #142 append pass left ~40 Class 10 SST cards at 500-650 chars, i.e. 100-200px of scroll to reach Next; untouched cards in the same book already reach 134 (ch3-l5). The fix is a second concept card per lesson, not a shorter sentence: the sentences are the page's own.",
    "history": [],
    "acceptance": "A second card per affected lesson; fold-concept.mjs shows none above the book's existing 134px and fact-coverage stays 0."
+  },
+  {
+   "id": 157,
+   "title": "The fix applier silently dropped per-option feedback on in-lesson cards, so a rewritten card's wrong options had no line under them",
+   "where": "tools/apply-question-fixes.py write() kind=card; 19 of 30 sampled social-science-g8 ship cards carry a why dict, and none of the 13 earlier passes could write one",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-12-01 08:45",
+   "status": "open",
+   "evidence": "Before this pass write() set only prompt/options/answer/explanation for kind=card, while deep and case cards got after.why. Rewriting a wrong option therefore left the old why keyed by text that no longer existed. Patched to write a why dict keyed by the new wrong options, and already() now compares it. Read back from the rebuilt pack (SPARKLE_SUBJECT=social-science-g8 assemble-pack.py): 19 of the 30 fixes carry a non-empty line for every wrong option, e.g. social-science-g8-ch1-l3-a7 and ch7-l4-a8.",
+   "history": []
+  },
+  {
+   "id": 158,
+   "title": "The recall check misses the name-and-category cards that open 'Which group/body/pair/name', so definition recall is undercounted by about half",
+   "where": "tools/question-audit.py RECALL; social-science-g8 (12 recall-only in 1,137 questions) and the 30-card sample from it",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-12-01 08:45",
+   "status": "open",
+   "evidence": "Of the 30 sampled social-science-g8 cards, 20 ask for a name, a definition or a category (ch6-l2-a8 'Which group is part of the Union Executive', ch5-l2-a2 'Who has introduced new ways', ch6-l1-a5 'What is a Parliament with two houses called', ch8-l5-a2 'What is the European Plain terrain like') and only 10 were flagged recall-only. RECALL matches 'what is|what are|which is|who is|how many' but not 'which group|which body|which pair|which name|which of these is called', and the book holds 97 'Which'-prefixed MCQ prompts. Counting them would put the book above its 63 faults per 100, not below.",
+   "history": []
+  },
+  {
+   "id": 159,
+   "title": "A lesson's three case questions can all test the same single fact, so the case set asks one thing three times",
+   "where": "social-science-g8 ch2-l5 case cards x1, x2, x3 (the Ahom paik system); same shape worth checking in every book whose deep.json case holds three questions on one concept",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-01 08:46",
+   "status": "open",
+   "evidence": "ch2-l5-x1 asks what correction the leaders should make to the paik arrangement, x2 asks why the arrangement serves works and defence, x3 asks what follows if the works are neglected. All three carry the identical context paragraph and draw only on facts 5.9 and 5.10; none tests anything the other two do not. Rewritten this pass so each asks a different relationship (service for land, one obligation serving two ends, what one-sided neglect does), but the structural fault is that a case set is built from one fact and three stems.",
+   "history": []
   }
  ]
 }
