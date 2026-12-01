@@ -290,25 +290,41 @@ def debris(token):
         # (`ಕೊ ಂಬಿನಿಳಿ`) is a token with letters in it and is untouched by this test.
         return True
     has_kannada = re.search('[\u0C80-\u0CFF]', token)
-    has_latin = re.search('[A-Za-z@|!~`\\\\]', token)
+    has_latin = re.search(r'[A-Za-z@|!~`\\]', token)
     if not has_kannada:
-        # A token with no letter in it at all (`?`, `;`, `*`, `=`) is punctuation the page printed, not
-        # furniture: the old test dropped every one of them, which cut the question mark off "ಏನು ?".
-        return bool(has_latin)
+        # A token with no letter in it at all (`?`, `;`, `*`, `=`, `||`, `!`) is punctuation the page
+        # printed, not furniture: the old test dropped every one of them, which cut the question mark off
+        # "ಏನು ?", the exclamation mark off "ಎಲ್ಲಿದೆ !" and the verse mark `||` off the end of every poem
+        # line. Only a letter or a torn-key mark makes a shape furniture, so the punctuation marks are left
+        # out of this test and the token is kept.
+        return bool(re.search(r'[A-Za-z@~`\\]', token))
     body = ''.join(char for char in token if '\u0C80' <= char <= '\u0CFF')
+    if has_latin and re.search(r"[.,;:!?'\"()\[\]{}]", token):
+        # The band prints letters, never punctuation. A token carrying a full stop is a word torn inside an
+        # abbreviation (`ಪಿ.` is ಪಂಡಿತ, which the Class 3 poem's credit line prints), and the chart's shapes
+        # (`ಖಿ`, `ಘಿ`) never carry one. Without this, polish dropped ಪಿ. from the poet's name.
+        return False
     if has_latin and body and '\u0CBE' <= body[0] <= '\u0CD6':
         # A torn word, not furniture: the alphabet chart draws only independent letters and whole shapes, so a
         # shape that opens on a dependent vowel sign (Áರಿ, ಾ + ರಿ) is the tail of a word whose letter was torn
         # off. Calling it furniture cut `ತgಕ Áರಿ` down to `ತgಕ` and threw the rest of ತರಕಾರಿ away.
         return False
-    if has_latin and len(body) <= 2 and re.search('[A-Za-z@|!]', token):
-        # ...unless the Kannada part opens on a consonant: a chart shape is a single letter, and a word never
-        # starts with a bare vowel or a sign, so `ಪzª` (ಪದವ with two keys torn) is a torn word, not furniture.
-        # The band's own shapes always open on a vowel (`ಇP`), a sign (`Sಊ`) or a Latin key.
-        return not ('\u0C95' <= body[0] <= '\u0CB9') if body else True
-    if len(body) == 2 and body[1] in '\u0CBF\u0CC0':
+    if has_latin and len(body) >= 2:
+        # A chart shape is one letter with an optional torn key beside it (`ಇP`, `Sಊ`); the band never prints
+        # two Kannada letters in a row. Two letters plus a key is a word whose tail key tore off (`ಆಚgu` is
+        # ಆಚರಣೆ, `ಎಚg` is ಎಚ್ಚರ), and calling that furniture deleted the word from a paragraph that then
+        # shipped short. Dropping a printed word is the one thing this lane must never do.
+        return False
+    if has_latin and len(body) == 1 and re.search('[A-Za-z@|!]', token):
+        # ...and the single letter has to be a vowel to be a shape: the chart opens on a vowel (`ಇP`), a sign
+        # (`Sಊ`) or a Latin key, while a word never starts on a bare vowel or a sign, so `ಪzª` (ಪದವ with two
+        # keys torn) is a torn word, not furniture.
+        return not ('\u0C95' <= body[0] <= '\u0CB9')
+    if len(body) == 2 and body[1] in '\u0CBF\u0CC0' and not re.search(r"[.,;:!?'\"()\[\]{}]", token):
         return True                                   # ಖಿ, ಘಿ: no two-letter word in the books ends in the
-                                                      # i-sign, and the chart prints it 125 times
+                                                      # i-sign, and the chart prints it 125 times. A token with
+                                                      # punctuation after it is not a shape: `ಪಿ.` is ಪಂಡಿತ,
+                                                      # the poet's name in the Class 3 credit line.
     if len(body) <= 3 and re.search(f'[\u0CBE-\u0CD6\u0CE2-\u0CE3][{VOWELS}]|[{VOWELS}]{{2}}', body):
         return True                                   # chart debris such as ಇಆ or ಖಿಔ: a vowel sign can never
                                                       # be followed by an independent vowel in real Kannada. The
@@ -983,6 +999,27 @@ def report(slug=None):
     return damaged
 
 
+def keeps_printed(text, candidate):
+    """True when the cleaned paragraph still holds every word the page printed.
+
+    The band stripper is allowed to drop a chart shape (`ಖಿ`, `ಇP`) and pure marks; it is not allowed to drop a
+    word. A token of two or more Kannada letters that `debris` does not call furniture is a word the page
+    printed, so its absence from the candidate means the clean took text out. The token is looked for as
+    printed and after the font's vowel-sign swap, because tidy() rewrites a sign set before its virama
+    (`ತಪು್ಪ` becomes ತಪ್ಪು, which is the repair) and that rewrite is a fix, not a loss.
+    """
+    for token in text.split():
+        core = token.strip(PUNCT)
+        if len(re.findall('[\u0C80-\u0CFF]', core)) < 2:
+            continue
+        if debris(core):
+            continue
+        if core in candidate or swap_marks(core).strip(PUNCT) in candidate:
+            continue
+        return False
+    return True
+
+
 def polish(slug=None, dry=False):
     """Clean the page furniture out of paragraphs that already converted, and fix the mark order inside them.
 
@@ -992,6 +1029,10 @@ def polish(slug=None, dry=False):
     vowel-order swap that the converter makes inside one word is applied where the PDF split a pair. The token
     test only ever removes furniture, so a paragraph cannot lose a word it had; a line that was nothing but
     the band and a page number keeps the page number.
+
+    A paragraph the clean would shorten is left exactly as it was (`keeps_printed`): dropping a printed word is
+    the one thing this lane must never do. The clean lives in the cut only, and the note at the end of this
+    function records why it cannot be written into the page text.
     """
     changed = 0
     for path, lesson in lessons(slug):
@@ -1000,15 +1041,25 @@ def polish(slug=None, dry=False):
             cleaned = ' '.join(tidy(band_free(paragraph)).split())
             if cleaned == paragraph or not cleaned:
                 cleaned = paragraph
-            else:
+            elif keeps_printed(paragraph, cleaned):
                 touched = True
+            else:
+                cleaned = paragraph
             out.append(cleaned)
         changed += sum(1 for before, after in zip(lesson['paragraphs'], out) if before != after)
         if touched and not dry:
             lesson['paragraphs'] = out
             lesson['clean_lines'] = len(out)
             json.dump(lesson, open(path, 'w'), ensure_ascii=False, indent=1)
-    print(f'{changed} paragraphs polished')
+    # The clean stays in the cut. It cannot be written into the page text, and this was measured, not assumed:
+    # `ktbs-book.py` joins several printed lines into one paragraph, so `write_pages` matches 0 of 139. Cleaning
+    # the page lines directly was tried on 2 Dec and reverted: the band test drops a run of short tokens when
+    # one of them carries a chart tell, and `ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ` lost its initial (`ಜಿ` ends in the
+    # i-sign, which is also how the chart prints `ಖಿ`), so the poet's name came out one letter short. A
+    # two-letter shape and a two-letter initial are the same shapes, and only the line's surroundings say which
+    # it is, so the page is left as printed. That is why 139 paragraphs still carry band shapes after every cut:
+    # they come from damaged page lines, and cleaning those is the ktbs lane's job (defect #170).
+    print(f'{changed} paragraphs polished' + (' (dry run)' if dry else ''))
     return changed
 
 
