@@ -79,5 +79,12 @@ mirror in the "say back" answer. Concept card at 390 now reads "The book asks…
 
 ## Publish
 
-Triggered this pass (publisher job `5d42a68983a6`) — `shift/fix` carries the engine and the rebuilt
-`science-g7` pack; `#168`'s source lives in the shared `work/` tree, so a normal rebuild picks it up.
+Triggered this pass (`hermes cron run 5d42a68983a6`, the publisher job). The integrator merged `shift/fix`
+as `ec3cb19e` and published build `ec3cb19e` at 10:51:53Z / 16:21 IST, 43 books. `#168`'s source lives in
+the shared `work/` tree, so the normal rebuild picked it up.
+
+**Verified on the live build, not the branch:** `#167` — the first wrong tap on `science-g7-ch1-l3` a3 at
+390 now shows green 0 / crossed 2 (was 1 / 0). `#161` — finishing `science-g7-ch1-l3` with nothing else
+done offers "Living Things, Time and Shadows" (ch1-l4), not ch1-l1. `#4` — the axis numerals measure 12 px
+in `#443a63` at 390, against a 10 px point label, no clashes. `#168` — the concept card reads "The book
+asks why some fruits are sour…". All four are `verified` in the register with the live evidence.
