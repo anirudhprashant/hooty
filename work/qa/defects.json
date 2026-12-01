@@ -1,5 +1,5 @@
 {
- "next": 177,
+ "next": 178,
  "items": [
   {
    "id": 1,
@@ -3372,7 +3372,7 @@
    "kind": "design",
    "found_by": "teach",
    "found_at": "2026-12-01 16:16",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
    "history": [
     {
@@ -3380,11 +3380,20 @@
      "to": "open",
      "why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-01 23:16",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Revealed checkpoint pins the action bar and scrolls the answer to just under the lesson bar. Measured on merged tree and again live build 62279c08, social-science-g7-ch5-l6 at 390x844: after reveal bar bottom 844 (on screen), reveal top 90 under the 72px header; scrolled to bottom all four tick rows end 644, bar 676-756, nothing hidden."
     }
    ],
    "verified_at": "2026-12-01 21:24",
    "verify_evidence": "",
-   "reopened_why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint."
+   "reopened_why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint.",
+   "fixed_at": "2026-12-01 23:16",
+   "fix_commit": "bb4d6893",
+   "fix_evidence": "Revealed checkpoint pins the action bar and scrolls the answer to just under the lesson bar. Measured on merged tree and again live build 62279c08, social-science-g7-ch5-l6 at 390x844: after reveal bar bottom 844 (on screen), reveal top 90 under the 72px header; scrolled to bottom all four tick rows end 644, bar 676-756, nothing hidden."
   },
   {
    "id": 170,
@@ -3426,9 +3435,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live build ec3cb19e, packs fetched from hooty.org with ?x=. the-world-around-us-g3-ch1-l1-d1 explanation reads exactly ' says visitors sit, talk, share jokes, and laugh together.' — the subject 'The text' was stripped in generation; the same line is shown to the child after answering.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 23:16",
+     "to": "fixed",
+     "why": "",
+     "evidence": "assemble-pack LEAK rule replaces a 'Fact N.N' citation used as a sentence subject with 'The text'/'the text', so a line cannot open with a bare verb. Live: the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'; 0 explanations in that book now start with ' says'."
+    }
+   ],
+   "fixed_at": "2026-12-01 23:16",
+   "fix_commit": "efae536e",
+   "fix_evidence": "assemble-pack LEAK rule replaces a 'Fact N.N' citation used as a sentence subject with 'The text'/'the text', so a line cannot open with a bare verb. Live: the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'; 0 explanations in that book now start with ' says'."
   },
   {
    "id": 174,
@@ -3448,9 +3467,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live build ec3cb19e, counted from live packs: 1,538 explanations open 'This is right because'; 53 of those sit on a card whose prompt says the claim is wrong. mathematics-g5-ch1-l1-d1 asks 'Why is the claim wrong?' and answers 'This is right because boats came much before bullock carts.'",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 23:16",
+     "to": "fixed",
+     "why": "",
+     "evidence": "55 explanations in 16 books rewritten in the sources to 'The claim is wrong because ...'; proven on live build 62279c08: mathematics-g5-ch1-l1-d1 reads 'The claim is wrong because boats came much before bullock carts.'"
+    }
+   ],
+   "fixed_at": "2026-12-01 23:16",
+   "fix_commit": "257884d4",
+   "fix_evidence": "55 explanations in 16 books rewritten in the sources to 'The claim is wrong because ...'; proven on live build 62279c08: mathematics-g5-ch1-l1-d1 reads 'The claim is wrong because boats came much before bullock carts.'"
   },
   {
    "id": 176,
@@ -3459,6 +3488,17 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 23:07",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 177,
+   "title": "Fill-blank and worked cards still put Next below an 844 phone, up to 228 px, so a child must scroll to leave the card",
+   "where": "mathematics-g6-ch2-l2 steps 27-44 at 390x844 on live build 62279c08 (c5 +65/+129, c6 +43, c7 +25, w2 +75/+228, c8 +156); mathematics-g2-ch10-l1 c7/c8 +319",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-01 23:16",
    "status": "open",
    "evidence": "",
    "history": []
