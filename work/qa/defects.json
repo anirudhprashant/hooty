@@ -1,5 +1,5 @@
 {
- "next": 180,
+ "next": 182,
  "items": [
   {
    "id": 1,
@@ -3563,6 +3563,28 @@
    "found_at": "2026-12-02 00:51",
    "status": "open",
    "evidence": "tools/english-scan.py --live --strict, 2 Dec: 7 flagged lessons, and this is the only real one — the card's first sentence reads 'Ātan is the divine essence present in every being.' The word is Ātman. The other six are false positives ('roofless building' as a caption, single-use words like 'relights' and 'tiniest'). Non-strict --live lists 686 lessons, but 1,330 of its 1,332 hits are single-use words and there are 0 join/split hits site-wide, so there is no shredded English left. Source is work/class6-sst, not the pack.",
+   "history": []
+  },
+  {
+   "id": 180,
+   "title": "Grammar cards ask about 'the active sentence' or 'the two example sentences' without printing them, so the card cannot be answered from its own page",
+   "where": "english-g6-ch1-l5-a7 (Who is the buyer in the active sentence?), english-g6-ch1-l5-x2 (the focus of the two example sentences); the sentences live only in the concept body",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-02 02:28",
+   "status": "open",
+   "evidence": "Both were the top-scoring cards in the 30-card english-g6 sample and both gave three options drawn from the story's characters rather than from grammar. Rewritten to print the sentence pair and ask what changes; both now score clean under tools/question-audit.py",
+   "history": []
+  },
+  {
+   "id": 181,
+   "title": "Literature in-lesson cards test the story's furniture (a prop, a place, a colour, a date) and hand the fact back, so the -a layer of an English book teaches nothing",
+   "where": "english-g6 in-lesson cards: 18 of the 24 in the 30-card sample; ch1-l4-a5 'What did Madhumati open?', ch3-l1-a3 'Where did Amber sit?', ch5-l6-a2 'What is one colourful thing in Ila's work?', ch3-l5-a2 'With what is neem seed powder mixed?', ch4-l6-a4 'When was the WHO mYoga app launched?'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-02 02:28",
+   "status": "open",
+   "evidence": "The 30-card sample for english-g6 (66.1 faults per 100, the worst rate on the site) was 24 in-lesson cards and 6 exam cards; 18 of the 24 asked for a name, place, prop or date. The deep and exam layers in the same lessons ask real inference questions, so the gap is in the -a layer, not in the book. 30 rewrites took the book to 49.3 faults per 100 with 0 of the 30 scoring a fault",
    "history": []
   }
  ]
