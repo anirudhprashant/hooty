@@ -1,5 +1,5 @@
 {
- "next": 173,
+ "next": 176,
  "items": [
   {
    "id": 1,
@@ -71,10 +71,16 @@
      "to": "verified",
      "why": "",
      "evidence": "Live build ec3cb19e. mathematics-g9-ch1-l3 step 8 at 390: axis numerals now render 19 units weight 700 in #443a63 (was 14/600/#6b5a8a); every one of -8,-6,-4,-2,2,4,6,8 and 4,2,-2,-4 is read off the screenshot, none clipped by the card edge (inCard clamp), Next 39 px above the 844 fold."
+    },
+    {
+     "at": "2026-12-01 21:24",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build ec3cb19e, 390x844. mathematics-g9-ch1-l3 step 8: axis numerals are now 19-unit, weight 700, fill #443a63 (explorables.js plane()), and −8,−6,−4,−2,2,4,6,8 read clearly at phone size; a 3x zoom of the screenshot confirms bold dark digits, not pale texture."
     }
    ],
-   "verified_at": "2026-12-01 16:31",
-   "verify_evidence": "Live build ec3cb19e. mathematics-g9-ch1-l3 step 8 at 390: axis numerals now render 19 units weight 700 in #443a63 (was 14/600/#6b5a8a); every one of -8,-6,-4,-2,2,4,6,8 and 4,2,-2,-4 is read off the screenshot, none clipped by the card edge (inCard clamp), Next 39 px above the 844 fold.",
+   "verified_at": "2026-12-01 21:24",
+   "verify_evidence": "Live build ec3cb19e, 390x844. mathematics-g9-ch1-l3 step 8: axis numerals are now 19-unit, weight 700, fill #443a63 (explorables.js plane()), and −8,−6,−4,−2,2,4,6,8 read clearly at phone size; a 3x zoom of the screenshot confirms bold dark digits, not pale texture.",
    "reopened_why": "live build b8484153: plane() draws every axis numeral at z:14 (line 36-37), 8 lessons (mathematics-g9 ch1 l1/l3, g10 ch7 l1, g5 ch14 l5/l6); design-audit cannot flag it because 14 is its floor",
    "fixed_at": "2026-12-01 16:12",
    "fix_commit": "3d532e5f",
@@ -2830,7 +2836,17 @@
    "found_at": "2026-12-01 01:06",
    "status": "open",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 21:24",
+     "to": "open",
+     "why": "Still live on ec3cb19e, unchanged: mathematics-g2-ch10-l1 step 12, explore fold controls=7 tray=yes next +33px; the yellow button's top arc is the only part on screen at 390.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-01 21:24",
+   "verify_evidence": "",
+   "reopened_why": "Still live on ec3cb19e, unchanged: mathematics-g2-ch10-l1 step 12, explore fold controls=7 tray=yes next +33px; the yellow button's top arc is the only part on screen at 390."
   },
   {
    "id": 142,
@@ -3352,7 +3368,17 @@
    "found_at": "2026-12-01 16:16",
    "status": "open",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 21:24",
+     "to": "open",
+     "why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-01 21:24",
+   "verify_evidence": "",
+   "reopened_why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint."
   },
   {
    "id": 170,
@@ -3385,6 +3411,39 @@
    "found_at": "2026-12-01 20:32",
    "status": "open",
    "evidence": "counted on the built packs on 1 Dec: 24,261 cards carry four options and 450 carry three, none carry two. Worst books: the-world-around-us-g5 56, science-g10 55, hindi-g10 36, english-g10 30. In this pass's social-science-g9 sample, ch7-l2-a2 asked which system elects the Lok Sabha with only FPTP, proportional representation and single transferable vote offered; it was rewritten with four options and a reason.",
+   "history": []
+  },
+  {
+   "id": 173,
+   "title": "34 MCQ explanations begin with a bare ' says' so the feedback line has no subject",
+   "where": "public/content/packs mcq explanation fields; 34 cards in 16 books (the-world-around-us-g3 7, mathematics-g8 6, social-science-g8 4, social-science-g10 3, mathematics-g5 2, english-g1 2); e.g. the-world-around-us-g3-ch1-l1-d1 and science-g7-ch8-l2-d1",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-01 21:24",
+   "status": "open",
+   "evidence": "Live build ec3cb19e, packs fetched from hooty.org with ?x=. the-world-around-us-g3-ch1-l1-d1 explanation reads exactly ' says visitors sit, talk, share jokes, and laugh together.' — the subject 'The text' was stripped in generation; the same line is shown to the child after answering.",
+   "history": []
+  },
+  {
+   "id": 174,
+   "title": "A Class 5 transport-history lesson practices eight one-step arithmetic stories, so the travel setting never changes the maths",
+   "where": "mathematics-g5-ch1-l1 c2,c3,c4,c5,c6,c7,c8,c9 (8 of 9 fill-blanks: 3x2, 8/2, 8-3, 4x8, 24/3, 18-5, 25-8, 7x4+30); only a5 asks about the text ('travelled on ______ or used animals')",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-01 21:24",
+   "status": "open",
+   "evidence": "Live build ec3cb19e, read from live pack mathematics-g5. The lesson is 'Travelling in the Past' but c2-c9 are interchangeable times-table word problems; a child can finish all eight without reading the chapter.",
+   "history": []
+  },
+  {
+   "id": 175,
+   "title": "Feedback on a 'Why is the claim wrong?' card opens 'This is right because...', telling the child the wrong claim is right",
+   "where": "53 cards where the prompt mentions a claim and the explanation starts 'This is right because'; e.g. mathematics-g5-ch1-l1-d1 and -d3, mathematics-g9-ch1-l4-d2/-d3, science-g9-ch2-l4-d5, mathematics-g7-ch12-l5-d4",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-01 21:24",
+   "status": "open",
+   "evidence": "Live build ec3cb19e, counted from live packs: 1,538 explanations open 'This is right because'; 53 of those sit on a card whose prompt says the claim is wrong. mathematics-g5-ch1-l1-d1 asks 'Why is the claim wrong?' and answers 'This is right because boats came much before bullock carts.'",
    "history": []
   }
  ]
