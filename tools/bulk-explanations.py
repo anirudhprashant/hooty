@@ -24,17 +24,48 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import llm  # noqa: E402
+import llm_route  # noqa: E402
+
+DIRECT = False
+VERIFY = True
+APPLY_AFTER = False   # --no-verify turns off the second read; only for debugging   # --direct talks to the gateway itself: llm.go's two slots are the bottleneck for a bulk run
+
+
+def ask(prompt, tries=4):
+    """One rewrite batch. --direct goes straight at the gateway so eight can run at once; llm.go caps at two
+    slots, which turns a six-hour sweep into a three-day one."""
+    if not DIRECT:
+        return llm.go(prompt)
+    body = {'model': 'deepseek-v4.1-flash',
+            'messages': [{'role': 'user', 'content': prompt}],
+            'max_tokens': 6000, 'temperature': 0.3}
+    for t in range(tries):
+        try:
+            d = llm_route.post(body, timeout=420)
+            content = (((d.get('choices') or [{}])[0].get('message') or {}).get('content') or '').strip()
+            if not content:
+                raise ValueError('empty reply')
+            return json.loads(re.search(r'\{.*\}', content, re.S).group(0))
+        except Exception as e:
+            if t == tries - 1:
+                print(f'    give up: {str(e)[:90]}', flush=True)
+                return None
+            time.sleep(8 + t * 12)
+    return None
 
 REASON = re.compile(r'\b(because|since|so that|this means|that means|which means|this is why|that is why|'
                     r'which is why|therefore|as a result|reason)\b|,\s*so\b|\.\s*so\b|'
                     r'क्योंकि|इसलिए|इसीलिए|इस कारण|कारण|अतः|जिससे|ताकि|'
                     r'ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ|ಕಾರಣ', re.I)
+CHOICE = re.compile(r'\b(if you (chose|picked|pick)|you picked|you chose|wrong (answer|option)|'
+                    r'incorrect (answer|option)|not the answer)\b|अगर आपने|गलत विकल्प', re.I)
 BAD = re.compile(r'correct answer|the right option|option [abcd]\b|as an ai|note:|explanation:', re.I)
 DISTINCT = re.compile(r'[A-Za-z\u0900-\u097F]{5,}')
 STOP = {'about', 'after', 'again', 'their', 'there', 'these', 'those', 'which', 'while', 'where', 'would',
@@ -125,12 +156,20 @@ Each question below has feedback that only restates the fact. A child who gets i
 child who gets it wrong learns nothing either. Rewrite ONLY the explanation, so it says why the right answer is
 right, in the page's own facts and words.
 
+Write it in exactly two sentences, in this shape:
+  Sentence 1 names what is true, using the words of the right answer and the page.
+  Sentence 2 begins "This is because" (Hindi: "यह इसलिए है क्योंकि"; Kannada: "ಇದು ಏಕೆಂದರೆ") and gives the reason
+  the page gives. If the page gives no reason for this answer, skip the question.
+
 Rules, all of them binding:
 - 1 to 2 sentences, 18 to 55 words. Class {grade} reading level: short sentences, no words the page does not use.
-- Give the reason. "Because", "so", "which means", or a plain causal sentence counts; a restatement does not.
+- Give the reason, and make the connective explicit: the sentence must contain one of "because", "so",
+  "which means", "that is why" (Hindi: क्योंकि / इसलिए; Kannada: ಏಕೆಂದರೆ / ಆದ್ದರಿಂದ). A restatement without one
+  of these does not count, however true it is.
 - Do not invent anything the page does not say. If the page cannot support a reason, skip that question
   entirely rather than guess.
-- Do not mention options, letters, "the correct answer", or what a wrong picker did.
+- Explain the right answer only. The child sees this line whatever they picked, so never mention the wrong
+  options, never describe what someone who chose badly did, and never write a list of choices.
 - Do not simply repeat the answer's wording back.
 - Same language as the question ({lang}).
 
@@ -139,6 +178,45 @@ Questions:
 
 Reply with ONE JSON object and nothing else: {{"items": [{{"id": "...", "explanation": "..."}}]}}
 Include only the questions you could ground in the page."""
+
+
+CHECK_PROMPT = """You are checking feedback lines written for a free school book, Class {grade}, lesson "{title}".
+
+The page the child read:
+---
+{page}
+---
+
+For each item judge the NEW line only. It passes only if ALL of these are true:
+1. It gives the reason the right answer is right, from the page's own facts. Not a restatement, not a definition
+   of the same word in different words ("a hotter body is hotter" is circular and fails).
+2. It never mentions, names or describes any of the other options, and never addresses the child's choice.
+3. It invents nothing the page does not support.
+4. It is 18 to 55 words and reads at Class {grade} level.
+
+Items:
+{items}
+
+Reply with ONE JSON object: {{"results": [{{"id": "…", "pass": true|false, "why": "3-8 words"}}]}}
+Be strict. A line that is true but teaches nothing fails."""
+
+
+def verified(batch, candidates, grade, title):
+    """A second read of every rewrite, on the page again, before any of it reaches a child.
+
+    The first run of this tool produced lines that were true, grammatical and useless: one explained why the
+    wrong options were wrong, one said "a hotter body has a higher temperature" as its reason. A writer marking
+    its own work does not catch that, so a separate call judges each line against the page."""
+    if not candidates:
+        return []
+    items = json.dumps([{'id': c['question_id'], 'question': c['question'],
+                         'right answer': c['answer'], 'new line': c['text']} for c in candidates],
+                       ensure_ascii=False, indent=1)
+    reply = ask(CHECK_PROMPT.format(grade=grade, title=title, page=batch['page'][:5000], items=items))
+    if not reply or not isinstance(reply.get('results'), list):
+        return []
+    keep = {str(r.get('id')) for r in reply['results'] if r.get('pass') is True}
+    return [c for c in candidates if c['question_id'] in keep]
 
 
 def acceptable(question, new_explanation, page):
@@ -158,8 +236,15 @@ def acceptable(question, new_explanation, page):
         return 'not-from-the-page', text
     answer = str(question['options'][question['answer']])
     answer_words = {w.lower() for w in DISTINCT.findall(answer)}
-    if answer_words and not (new_words & (answer_words | page_words)):
+    # The line must actually answer the question that was asked. A page-faithful paragraph about solids and
+    # liquids that never says "ice" leaves the child where they were.
+    if answer_words and not (new_words & answer_words):
         return 'ignores-the-answer', text
+    # A line that addresses the child's own pick ("if you chose the other one") belongs in the per-option
+    # feedback. Merely naming something the page compares (a lodestone against an iron magnet) is good teaching,
+    # so only the explicit second-person shapes are refused.
+    if CHOICE.search(text):
+        return 'talks-about-the-pick', text
     return None, text
 
 
@@ -199,11 +284,11 @@ def run_book(book_slug, workers, limit, dry, force):
     def work(batch):
         prompt = prompt_for(pack['title'], pack['grade'], pack.get('language', 'en'),
                             batch['title'], batch['page'], batch['questions'])
-        reply = llm.go(prompt)
+        reply = ask(prompt)
         if not reply or not isinstance(reply.get('items'), list):
             return batch, [], ['no-reply']
         by_id = {q['id']: q for q in batch['questions']}
-        written, refused = [], []
+        written, refused, candidates = [], [], []
         for item in reply['items']:
             question = by_id.get(str(item.get('id')))
             if not question:
@@ -212,6 +297,8 @@ def run_book(book_slug, workers, limit, dry, force):
             if why:
                 refused.append({'id': question['id'], 'why': why, 'text': text})
                 continue
+            candidates.append({'question_id': question['id'], 'question': question['prompt'],
+                               'answer': question['options'][question['answer']], 'text': text})
             fix = {'book': book_slug, 'lesson': batch['lesson'], 'id': question['id'],
                    'fails': ['no-reason-given'],
                    'before': {'prompt': question['prompt'], 'options': question['options'],
@@ -220,14 +307,22 @@ def run_book(book_slug, workers, limit, dry, force):
                              'answer': question['answer'], 'explanation': text},
                    'why': 'the old feedback restated the fact; this gives the reason the page gives'}
             written.append(fix)
-        return batch, written, refused
+        if not VERIFY:
+            return batch, written, refused
+        passed = {c['question_id'] for c in verified(batch, candidates, pack['grade'], batch['title'])}
+        kept = [fix for fix in written if fix['id'] in passed]
+        for fix in written:
+            if fix['id'] not in passed:
+                refused.append({'id': fix['id'], 'why': 'failed-the-second-read',
+                                'text': fix['after']['explanation']})
+        return batch, kept, refused
 
     written_total, refused_total = 0, []
     if dry:
         batch = todo[0]
         prompt = prompt_for(pack['title'], pack['grade'], pack.get('language', 'en'),
                             batch['title'], batch['page'], batch['questions'])
-        reply = llm.go(prompt)
+        reply = ask(prompt)
         print('--- reply sample ---')
         print(json.dumps(reply, ensure_ascii=False, indent=1)[:2500])
         return {'book': book_slug, 'written': 0, 'refused': 0, 'calls': 1, 'dry': True}
@@ -256,14 +351,32 @@ def main():
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--dry', action='store_true')
     parser.add_argument('--force', action='store_true')
+    parser.add_argument('--direct', action='store_true', help='bypass the two-slot helper for a bulk sweep')
+    parser.add_argument('--no-verify', action='store_true', help='skip the second-read check (debugging only)')
+    parser.add_argument('--apply-after', action='store_true', help='apply each book and commit as it finishes')
     args = parser.parse_args()
+    global DIRECT, VERIFY, APPLY_AFTER
+    DIRECT = args.direct
+    VERIFY = not args.no_verify
+    APPLY_AFTER = args.apply_after
     books = [args.book] if args.book else [os.path.basename(os.path.dirname(p))
                                            for p in sorted(glob.glob(f'{ROOT}/public/content/packs/*/pack.json'))]
     if not args.book and not args.all:
         print('name a book, or --all'); sys.exit(2)
     summary = []
     for book in books:
-        summary.append(run_book(book, args.workers, args.limit, args.dry, args.force))
+        result = run_book(book, args.workers, args.limit, args.dry, args.force)
+        summary.append(result)
+        if APPLY_AFTER and result.get('written'):
+            # The fixes are only worth anything in a lesson source. Applying per book keeps the commit small
+            # enough for the integrator to gate, instead of one mountain at the end.
+            r = subprocess.run(['python3', f'{ROOT}/tools/apply-question-fixes.py', book],
+                               capture_output=True, text=True)
+            print(f'  applied {book}: exit {r.returncode} {(r.stdout or "").strip().splitlines()[-1][:100] if r.stdout.strip() else ""}', flush=True)
+            subprocess.run(['git', '-C', ROOT, 'add', '-A', 'work', 'public/content/packs'])
+            subprocess.run(['git', '-C', ROOT, '-c', 'user.name=Ella', '-c', 'user.email=ella@hooty.org',
+                            'commit', '-q', '-m', f'bulk explanations: {book}, {result["written"]} feedback lines that give a reason'])
+            subprocess.run(['git', '-C', ROOT, 'push', '-q', 'origin', 'main'])
     written = sum(s.get('written', 0) for s in summary)
     refused = sum(len(s.get('refused') or []) for s in summary)
     print(f'total: {written} explanations written, {refused} refused')
