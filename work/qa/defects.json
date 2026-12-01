@@ -1,5 +1,5 @@
 {
- "next": 178,
+ "next": 180,
  "items": [
   {
    "id": 1,
@@ -550,7 +550,17 @@
    "found_at": "2026-11-29 01:48",
    "status": "open",
    "evidence": "python3 tools/kannada-repair.py --polish found 151 paragraphs carrying band letters inside prose, e.g. work/kannada-g1/kn/ch09.json: 'ನಿತ್ಯದಿ ದುಡಿದು ... ಮಾಡುವೆ ವಂದನೆ ಖಿಃ ಕೇಳಿದ ಪದಗಳು : ಔ ಖಿ ಖಿಔ ಮಾಸ, ಹೊತ್ತು'. ktbs clean_line drops a band run only when it holds an ascii/@ token or the whole line is band, so a Kannada-only slice of the band (ಖಿಔ ಖಿಃ ಓ ಔ ಖಿ) survives. The repair tool now clears it, but a re-cut from work/kn brings it straight back, so the band test belongs in ktbs too.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 00:51",
+     "to": "open",
+     "why": "2 Dec text-repair pass: still 139-150 cut paragraphs carry 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' after every cut. New measurement: they are all cut from damaged page lines, and cleaning the band at page level is not safe — the same test deletes an initial, 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' became 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' became 'ಶ್ರೀ ಎಂ ಜಂಗಿ', because an initial ending in the i-sign looks exactly like the chart's ಖಿ. So this cannot be fixed in the repair lane; ktbs-book has to drop the band before it cuts a paragraph.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-02 00:51",
+   "verify_evidence": "",
+   "reopened_why": "2 Dec text-repair pass: still 139-150 cut paragraphs carry 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' after every cut. New measurement: they are all cut from damaged page lines, and cleaning the band at page level is not safe — the same test deletes an initial, 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' became 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' became 'ಶ್ರೀ ಎಂ ಜಂಗಿ', because an initial ending in the i-sign looks exactly like the chart's ಖಿ. So this cannot be fixed in the repair lane; ktbs-book has to drop the band before it cuts a paragraph."
   },
   {
    "id": 27,
@@ -3272,7 +3282,17 @@
    "found_at": "2026-12-01 13:02",
    "status": "open",
    "evidence": "1 Dec 12:35 pass: --report 113 waiting, --apply put back 0, --join (depth 3) rejoined 0. Every rule tried was measured against the report and moved nothing. What is left is not a glyph question: (a) 50 lines open mid-word and the head is on the page before; (b) the rest are cut at the tail or shredded inside the word - p1-01-p045 prints one sentence as 7 physical lines 'ಸಾಲಿನ ಅಕg' / '್ಷ U' / 'À ಳಿ' / 'À ಗೆ ತಾಗzಂ' / 'ತೆ ಸಾಲುಗಳ ನಡು ವೆ ಸೂಕ್ತ ಸ್ಥಳವ' / 'À £' / 'À ುÀ ್ನ ಬಿಟ್ಟು ಬರೆಯಬೇಕು.', where ಅಕ್ಷರ comes out as ಕ,ರ,್,ಷ (visual order, not logical). A glyph override cannot reorder letters. To test the corpus wall I added the 15 blocking words to the corpus in memory and re-ran the repair: the lines that then passed came out as 'ಹೀಗಿರಲು ಒಂದು ದಿನ ಆ ಬೆಸನ', 'ಗ್ರಾವುಕ್ಕೆ ದಾಳಿಯಿಟ್ಟರು', 'ಕಳು ಹಿಸಿದ', 'ವಸೂ', 'ಪವ' - half-words and misspellings the gate is right to refuse. Also measured: join depth 4 now rejoins 7 lines site-wide (the old ಂ weld at sl-g3 p026 is refused by accepts() today) but all 7 are in books with 0 lessons cut, so the 113 does not move. Fix = re-extract p042-p049 of kannada-g3 and the g1/sl-g3 pages with a reader that keeps glyph runs in logical order; no more rules or overrides on the current page text.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 00:51",
+     "to": "open",
+     "why": "2 Dec 00:35 pass, re-measured with two new tool corrections in fc655c25: --report 113 waiting, --apply 0 put back, and the corpus was also grown in memory by harvesting 7,996 words from damaged page lines (each token two away from damage, so no shard) — that unlocked exactly 3 lines and all 3 read as half-words ('ಆ ಬೆಸನ' for ಬೆಸಲೆ, 'ಒಣಗ ಲ್ಲ', 'ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ'), so the corpus wall is not the block either. A --polish page clean was built, measured and reverted (#178). The 113 need a re-extraction that keeps glyph runs in logical order, not another rule.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-02 00:51",
+   "verify_evidence": "",
+   "reopened_why": "2 Dec 00:35 pass, re-measured with two new tool corrections in fc655c25: --report 113 waiting, --apply 0 put back, and the corpus was also grown in memory by harvesting 7,996 words from damaged page lines (each token two away from damage, so no shard) — that unlocked exactly 3 lines and all 3 read as half-words ('ಆ ಬೆಸನ' for ಬೆಸಲೆ, 'ಒಣಗ ಲ್ಲ', 'ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ'), so the corpus wall is not the block either. A --polish page clean was built, measured and reverted (#178). The 113 need a re-extraction that keeps glyph runs in logical order, not another rule."
   },
   {
    "id": 164,
@@ -3281,9 +3301,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-01 13:06",
-   "status": "open",
+   "status": "fixed",
    "evidence": "1 Dec 12:35 pass, dry run of --polish: 153 paragraphs would change, and the changes are right where they strip ಖಿಃ/ಖಿಔ/ಖಿ, but tidy()'s 'a space in front of a vowel sign is never right' rule closes the space after a standalone chart mark too. Before: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲು ೂ ಕಡೂರು ... ಓ ಔ ಖಿ ಖಿಔ ೃ ಅಭ್ಯಾಸ'. After: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲುೂ ಕಡೂರು ... ಓ ಔೃ ಅಭ್ಯಾಸ'. A mark that is followed by a space is page furniture, not the pre-sign of the next letter, so the space must stand and the mark must be dropped. Do not run --polish until that is fixed. Second reason it does not stick today: polish writes only the cut, and ktbs-book rebuilds the paragraphs from work/kn/*.txt on the next cut, so the band comes straight back (same shape as #71).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 00:51",
+     "to": "fixed",
+     "why": "",
+     "evidence": "2 Dec text-repair pass: a dry --polish over all 24 lessons produces 0 welded shapes (checked for ಜೂಲುೂ, ಔೃ, ಕೂಸುೂ in every cleaned paragraph) — tidy's bare-mark rule from c108c1a4 holds. polish() also now refuses any clean that would drop a 2+ letter word (keeps_printed), so the weld cannot come back by that route. The reason polish still does not stick on the page is filed separately: cleaning the page lines deletes the initial in 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ'."
+    }
+   ],
+   "fixed_at": "2026-12-02 00:51",
+   "fix_commit": "fc655c25",
+   "fix_evidence": "2 Dec text-repair pass: a dry --polish over all 24 lessons produces 0 welded shapes (checked for ಜೂಲುೂ, ಔೃ, ಕೂಸುೂ in every cleaned paragraph) — tidy's bare-mark rule from c108c1a4 holds. polish() also now refuses any clean that would drop a 2+ letter word (keeps_printed), so the weld cannot come back by that route. The reason polish still does not stick on the page is filed separately: cleaning the page lines deletes the initial in 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ'."
   },
   {
    "id": 165,
@@ -3501,6 +3531,38 @@
    "found_at": "2026-12-01 23:16",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 178,
+   "title": "The alphabet band cannot be cleaned out of 139 cut paragraphs: a page-level clean deletes real initials",
+   "where": "work/kannada-g5/kn/ch01.json, work/kannada-g3/kn/ch05.json, work/kannada-g1/kn/ch08.json, ch10.json (+136 more); page evidence work/kn/kannada-g5/p1-01-p011.txt",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-02 00:51",
+   "status": "fixed",
+   "evidence": "2 Dec text-repair pass: polish writes the cut only, because ktbs-book joins several printed lines into one paragraph and write_pages matches 0 of 139. Cleaning the page lines instead was tried and reverted the same hour: band_free drops a short-token run when one token carries a chart tell, and an initial like ಜಿ ends in the i-sign exactly as the chart's own ಖಿ does, so 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' came back as 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' as 'ಶ್ರೀ ಎಂ ಜಂಗಿ'. The 139 paragraphs carrying 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' are all cut from damaged page lines, so the fix belongs in ktbs-book: either park those paragraphs with the damaged lines or clean the band before cutting. Pages restored to the 17:47 backup, damage count unchanged at 113.",
+   "history": [
+    {
+     "at": "2026-12-02 00:51",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Duplicate of #26 (filed the same hour, before #26 came up in the list). The finding is merged into #26: page-level band cleaning deletes initials, so ktbs-book must drop the band."
+    }
+   ],
+   "fixed_at": "2026-12-02 00:51",
+   "fix_commit": "fc655c25",
+   "fix_evidence": "Duplicate of #26 (filed the same hour, before #26 came up in the list). The finding is merged into #26: page-level band cleaning deletes initials, so ktbs-book must drop the band."
+  },
+  {
+   "id": 179,
+   "title": "A Class 6 SST exam card prints 'Ātan is the divine essence', a cut of Ātman",
+   "where": "class6-sst ch7-exam, live pack (English text)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-02 00:51",
+   "status": "open",
+   "evidence": "tools/english-scan.py --live --strict, 2 Dec: 7 flagged lessons, and this is the only real one — the card's first sentence reads 'Ātan is the divine essence present in every being.' The word is Ātman. The other six are false positives ('roofless building' as a caption, single-use words like 'relights' and 'tiniest'). Non-strict --live lists 686 lessons, but 1,330 of its 1,332 hits are single-use words and there are 0 join/split hits site-wide, so there is no shredded English left. Source is work/class6-sst, not the pack.",
    "history": []
   }
  ]
