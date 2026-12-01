@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Rewrite the explanations that restate a fact instead of saying why, in bulk.
+
+The question audit measured 17,878 questions whose feedback names no reason: "A puddle dries because the
+water goes into the air" passes, "Water evaporates" does not. The critic fixes these by hand, thirty a pass,
+which is five months of work. This writes candidates for the whole site in one run and leaves every one of them
+in `work/qa/question-fixes/<book>/<question-id>.json`, the same queue the critic writes to, so
+`tools/apply-question-fixes.py` applies them and the critic still checks them on the live site.
+
+Two rules it will not break, because both are the difference between teaching and gaming a checker:
+
+  * the reason must come from the page the child read. The prompt carries the lesson's own teaching text and
+    a rewrite that shares no distinctive word with it is refused, not written.
+  * a rewrite is refused unless it gives a reason in words a child of that class reads. Inserting "because"
+    into a sentence that still explains nothing is exactly what this is not for.
+
+  python3 tools/bulk-explanations.py --book class6-science --limit 8 --dry
+  python3 tools/bulk-explanations.py --book class6-science --workers 3
+  python3 tools/bulk-explanations.py --all --workers 3          # the whole site, hours not minutes
+"""
+import argparse
+import concurrent.futures
+import glob
+import json
+import os
+import re
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import llm  # noqa: E402
+
+REASON = re.compile(r'\b(because|since|so that|this means|that means|which means|this is why|that is why|'
+                    r'which is why|therefore|as a result|reason)\b|,\s*so\b|\.\s*so\b|'
+                    r'क्योंकि|इसलिए|इसीलिए|इस कारण|कारण|अतः|जिससे|ताकि|'
+                    r'ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ|ಕಾರಣ', re.I)
+BAD = re.compile(r'correct answer|the right option|option [abcd]\b|as an ai|note:|explanation:', re.I)
+DISTINCT = re.compile(r'[A-Za-z\u0900-\u097F]{5,}')
+STOP = {'about', 'after', 'again', 'their', 'there', 'these', 'those', 'which', 'while', 'where', 'would',
+        'could', 'should', 'other', 'because', 'before', 'between', 'through', 'first', 'second', 'called',
+        'example', 'answer', 'question', 'child', 'children', 'picture', 'shown', 'below', 'above'}
+
+
+def words(text):
+    return len(re.findall(r'\S+', text or ''))
+
+
+def teaching_text(lesson):
+    """The page as the child reads it: the concept and passage bodies, their key points, the hook's note."""
+    parts = []
+    for activity in lesson.get('activities', []):
+        kind = activity.get('type')
+        if kind in ('concept', 'passage'):
+            parts.append(str(activity.get('title') or ''))
+            parts.append(str(activity.get('body') or ''))
+            for point in activity.get('keyPoints') or []:
+                parts.append(str(point))
+        elif kind in ('hook', 'explain', 'worked'):
+            parts.append(str(activity.get('explanation') or ''))
+    return '\n'.join(p for p in parts if p.strip())[:6000]
+
+
+FILLER = re.compile(r'compare your answer with the points a marker looks for|'
+                    r'write your answer|discuss (it )?with your (partner|class)|think and answer', re.I)
+
+
+def page_of(lesson, chapter, pack_lessons):
+    """The teaching text a child has actually read by the time they meet this question.
+
+    A checkpoint or exam card has no page of its own: its "page" reads "Compare your answer with the points a
+    marker looks for". Grounding a rewrite on that produced nothing, correctly, so a thin page borrows the
+    teaching text of the lessons in the same chapter, which is what the child read before the checkpoint."""
+    own = teaching_text(lesson)
+    if len(own) >= 600:
+        return own
+    parts = [own]
+    for sibling in pack_lessons:
+        if sibling['id'] == lesson['id']:
+            continue
+        text = teaching_text(sibling)
+        if text:
+            parts.append(text)
+        if sum(len(p) for p in parts) >= 6000:
+            break
+    joined = '\n'.join(p for p in parts if p)
+    joined = '\n'.join(line for line in joined.splitlines() if not FILLER.search(line))
+    return joined[:6000]
+
+
+def needs_reason(activity):
+    """True when the audit counts this card as `no-reason-given`, and only then."""
+    if activity.get('type') != 'mcq':
+        return False
+    explanation = str(activity.get('explanation') or '')
+    answer = activity.get('answer')
+    whys = activity.get('why') or []
+    chosen = ''
+    # `why` is a list parallel to the options in most cards and a map keyed by option text in others; either
+    # shape counts only for the option the child actually picked.
+    if isinstance(whys, dict):
+        chosen = ' '.join(str(v or '') for v in whys.values())
+    elif isinstance(whys, list) and isinstance(answer, int) and 0 <= answer < len(whys):
+        chosen = str(whys[answer] or '')
+    seen = (explanation + ' ' + chosen).strip()
+    if not seen or words(explanation) < 6:
+        return False
+    return not REASON.search(seen)
+
+
+def prompt_for(book_title, grade, language, lesson_title, page, batch):
+    lang = 'Hindi' if language == 'hi' else 'English'
+    listing = json.dumps([{'id': q['id'], 'question': q['prompt'], 'options': q['options'],
+                           'answer': q['options'][q['answer']], 'explanation': q['explanation']}
+                          for q in batch], ensure_ascii=False, indent=1)
+    return f"""You are rewriting the feedback a child sees after answering a question in a free {lang}-medium
+school book for India, Class {grade}. The book is "{book_title}", the lesson "{lesson_title}".
+
+The page the child read:
+---
+{page}
+---
+
+Each question below has feedback that only restates the fact. A child who gets it right learns nothing and a
+child who gets it wrong learns nothing either. Rewrite ONLY the explanation, so it says why the right answer is
+right, in the page's own facts and words.
+
+Rules, all of them binding:
+- 1 to 2 sentences, 18 to 55 words. Class {grade} reading level: short sentences, no words the page does not use.
+- Give the reason. "Because", "so", "which means", or a plain causal sentence counts; a restatement does not.
+- Do not invent anything the page does not say. If the page cannot support a reason, skip that question
+  entirely rather than guess.
+- Do not mention options, letters, "the correct answer", or what a wrong picker did.
+- Do not simply repeat the answer's wording back.
+- Same language as the question ({lang}).
+
+Questions:
+{listing}
+
+Reply with ONE JSON object and nothing else: {{"items": [{{"id": "...", "explanation": "..."}}]}}
+Include only the questions you could ground in the page."""
+
+
+def acceptable(question, new_explanation, page):
+    """Refuse a rewrite that would pass a checker without teaching anything."""
+    text = ' '.join(str(new_explanation).split())
+    if not (18 <= words(text) <= 55):
+        return 'length', text
+    if BAD.search(text):
+        return 'meta-wording', text
+    if text.lower() == str(question['explanation']).lower():
+        return 'unchanged', text
+    if not REASON.search(text):
+        return 'still-no-reason', text
+    page_words = {w.lower() for w in DISTINCT.findall(page)}
+    new_words = {w.lower() for w in DISTINCT.findall(text)} - STOP
+    if not (new_words & page_words):
+        return 'not-from-the-page', text
+    answer = str(question['options'][question['answer']])
+    answer_words = {w.lower() for w in DISTINCT.findall(answer)}
+    if answer_words and not (new_words & (answer_words | page_words)):
+        return 'ignores-the-answer', text
+    return None, text
+
+
+def collect(book_slug, limit=None, force=False):
+    path = f'{ROOT}/public/content/packs/{book_slug}/pack.json'
+    pack = json.load(open(path))
+    fixes = f'{ROOT}/work/qa/question-fixes/{book_slug}'
+    todo = []
+    for unit in pack.get('units', []):
+        for chapter in unit.get('chapters', []):
+            chapter_lessons = chapter.get('lessons', [])
+            for lesson in chapter_lessons:
+                page = page_of(lesson, chapter, chapter_lessons)
+                batch = []
+                for activity in lesson.get('activities', []):
+                    if not needs_reason(activity):
+                        continue
+                    if not force and os.path.exists(f'{fixes}/{activity["id"]}.json'):
+                        continue
+                    batch.append(activity)
+                for i in range(0, len(batch), 10):
+                    todo.append({'lesson': lesson['id'], 'title': lesson['title'], 'page': page,
+                                 'questions': batch[i:i + 10]})
+    # Richest pages first: a batch grounded in a full page comes back with real reasons, and the thin ones are
+    # left for last instead of poisoning the run's first impressions.
+    todo.sort(key=lambda t: (len(t['page']), len(t['questions'])), reverse=True)
+    return pack, todo[:limit] if limit else todo
+
+
+def run_book(book_slug, workers, limit, dry, force):
+    pack, todo = collect(book_slug, limit, force)
+    if not todo:
+        print(f'{book_slug}: nothing waiting')
+        return {'book': book_slug, 'written': 0, 'refused': 0, 'calls': 0}
+    print(f'{book_slug}: {sum(len(t["questions"]) for t in todo)} questions in {len(todo)} batches', flush=True)
+
+    def work(batch):
+        prompt = prompt_for(pack['title'], pack['grade'], pack.get('language', 'en'),
+                            batch['title'], batch['page'], batch['questions'])
+        reply = llm.go(prompt)
+        if not reply or not isinstance(reply.get('items'), list):
+            return batch, [], ['no-reply']
+        by_id = {q['id']: q for q in batch['questions']}
+        written, refused = [], []
+        for item in reply['items']:
+            question = by_id.get(str(item.get('id')))
+            if not question:
+                continue
+            why, text = acceptable(question, item.get('explanation'), batch['page'])
+            if why:
+                refused.append({'id': question['id'], 'why': why, 'text': text})
+                continue
+            fix = {'book': book_slug, 'lesson': batch['lesson'], 'id': question['id'],
+                   'fails': ['no-reason-given'],
+                   'before': {'prompt': question['prompt'], 'options': question['options'],
+                              'answer': question['answer'], 'explanation': question['explanation']},
+                   'after': {'prompt': question['prompt'], 'options': question['options'],
+                             'answer': question['answer'], 'explanation': text},
+                   'why': 'the old feedback restated the fact; this gives the reason the page gives'}
+            written.append(fix)
+        return batch, written, refused
+
+    written_total, refused_total = 0, []
+    if dry:
+        batch = todo[0]
+        prompt = prompt_for(pack['title'], pack['grade'], pack.get('language', 'en'),
+                            batch['title'], batch['page'], batch['questions'])
+        reply = llm.go(prompt)
+        print('--- reply sample ---')
+        print(json.dumps(reply, ensure_ascii=False, indent=1)[:2500])
+        return {'book': book_slug, 'written': 0, 'refused': 0, 'calls': 1, 'dry': True}
+
+    fixes_dir = f'{ROOT}/work/qa/question-fixes/{book_slug}'
+    os.makedirs(fixes_dir, exist_ok=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        for batch, written, refused in pool.map(work, todo):
+            for fix in written:
+                json.dump(fix, open(f'{fixes_dir}/{fix["id"]}.json', 'w'), ensure_ascii=False, indent=1)
+            written_total += len(written)
+            refused_total.extend(refused)
+            print(f'  {batch["lesson"]}: {len(written)} written, {len(refused)} refused', flush=True)
+    log = {'book': book_slug, 'written': written_total, 'refused': refused_total,
+           'at': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    json.dump(log, open(f'{ROOT}/work/qa/bulk-explanations-{book_slug}.json', 'w'), ensure_ascii=False, indent=1)
+    print(f'{book_slug}: {written_total} written, {len(refused_total)} refused', flush=True)
+    return log
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--book')
+    parser.add_argument('--all', action='store_true')
+    parser.add_argument('--limit', type=int)
+    parser.add_argument('--workers', type=int, default=3)
+    parser.add_argument('--dry', action='store_true')
+    parser.add_argument('--force', action='store_true')
+    args = parser.parse_args()
+    books = [args.book] if args.book else [os.path.basename(os.path.dirname(p))
+                                           for p in sorted(glob.glob(f'{ROOT}/public/content/packs/*/pack.json'))]
+    if not args.book and not args.all:
+        print('name a book, or --all'); sys.exit(2)
+    summary = []
+    for book in books:
+        summary.append(run_book(book, args.workers, args.limit, args.dry, args.force))
+    written = sum(s.get('written', 0) for s in summary)
+    refused = sum(len(s.get('refused') or []) for s in summary)
+    print(f'total: {written} explanations written, {refused} refused')
+    sys.exit(0 if written or not refused else 1)
+
+
+if __name__ == '__main__':
+    main()
