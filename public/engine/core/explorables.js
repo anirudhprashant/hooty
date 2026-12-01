@@ -4,6 +4,7 @@
 // All drawing is SVG built in code; no files, no network.
 
 import { t as words } from './i18n.js';   // `t` is already a draw() parameter name
+import { WORLD_LAND } from './world-land.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const INK = '#2a1a4a', C = { o: '#ff7a59', y: '#ffb703', b: '#3a86ff', g: '#06a77d', p: '#8338ec', sky: '#bde0fe', cream: '#fff7e8' };
@@ -44,6 +45,11 @@ const signed = (n) => (n < 0 ? `- ${num(-n)}` : `+ ${num(n)}`);
 const lonPlace = (d) => {
   const deg = Math.round(d);
   return deg === 0 ? 'Greenwich' : `${Math.abs(deg)}° ${deg < 0 ? 'W' : 'E'}`;
+};
+// Latitude in the same shape: "-20" is a developer's number, "20° S" is how it is written on a map.
+const latPlace = (d) => {
+  const deg = Math.round(d);
+  return deg === 0 ? '0°' : `${Math.abs(deg)}° ${deg < 0 ? 'S' : 'N'}`;
 };
 // A time of day in words: 13 -> "1:00 pm" / "1 pm". Noon and midnight are named, because "12 am" is a riddle.
 const tzClock = (h) => {
@@ -1141,14 +1147,103 @@ export const WIDGETS = {
     },
   },
   latlong: {
-    subject: 'social', about: 'A grid of latitude and longitude with the Equator, Tropics, Arctic and Antarctic Circles and Prime Meridian marked; a dot moves and its hemisphere and zone are named. For maps, coordinates, heat zones.',
-    sliders: [['lat', 'Latitude (negative = south)', -90, 90, 5, 20], ['lon', 'Longitude (negative = west)', -180, 180, 5, 80]],
+    subject: 'social', about: 'A world map with the grid of latitude and longitude on it: the Equator and the Prime Meridian are drawn and named, and a marker moves over the map with the place\'s own parallel and meridian drawn through it, so a child reads a coordinate off the chart and sees the two clues crossing. The spoken line also names the heat zone. For maps, latitude and longitude, hemispheres, coordinates.',
+    sliders: [['lat', 'Latitude', -90, 90, 5, 20], ['lon', 'Longitude', -180, 180, 5, 80]],
+    // A coordinate is something a child can say out loud: "20° S", never "-20".
+    sliderValue: (v, key) => (key === 'lat' ? latPlace(v.lat) : lonPlace(v.lon)),
+    // The coordinate and its plain-words reading are printed on the card, so a paragraph under it would say
+    // the same thing twice and push Next off the phone.
+    cardReadout: true,
     draw(v) {
-      const X = (d) => 300 + d * 1.5, Y = (d) => 150 - d * 1.5, kids = [R(30, 15, 540, 270, C.sky, { w: 3 })];
-      for (const [d, n, c] of [[0, 'Equator', C.o], [23.5, 'Tropic of Cancer', C.g], [-23.5, 'Tropic of Capricorn', C.g], [66.5, 'Arctic Circle', C.p], [-66.5, 'Antarctic Circle', C.p]]) { kids.push(L(30, Y(d), 570, Y(d), c, 2)); kids.push(T(36, Y(d) - 5, n, { a: 'start', z: 15, f: c })); }
-      kids.push(L(X(0), 15, X(0), 285, C.o, 2), CIRC(X(v.lon), Y(v.lat), 10, C.y, { w: 3 }));
-      const a = Math.abs(v.lat), zone = a <= 23.5 ? 'Torrid (hot) Zone' : a <= 66.5 ? 'Temperate Zone' : 'Frigid (cold) Zone';
-      return { kids, say: `${a} degrees ${v.lat < 0 ? 'S' : v.lat > 0 ? 'N' : ''}, ${Math.abs(v.lon)} degrees ${v.lon < 0 ? 'W' : v.lon > 0 ? 'E' : ''}: the ${zone}.` };
+      const lat = Math.max(-90, Math.min(90, Math.round(v.lat)));
+      const lon = Math.max(-180, Math.min(180, Math.round(v.lon)));
+      const cardLat = lat === 0 ? '0°' : `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}`;
+      const cardLon = lon === 0 ? '0°' : `${Math.abs(lon)}° ${lon > 0 ? 'E' : 'W'}`;
+      const north = lat === 0 ? 'on the Equator' : `${lat > 0 ? 'north' : 'south'} of the Equator`;
+      const east = lon === 0 ? 'on the Greenwich meridian' : `${lon > 0 ? 'east' : 'west'} of Greenwich`;
+      // The sheet is a world map, 2 parts wide to 1 tall, the way a map of the whole Earth is drawn.
+      const X0 = 70, Y0 = 68, MW = 460, MH = 214;
+      const PX = (d) => X0 + ((d + 180) / 360) * MW;
+      const PY = (d) => Y0 + ((90 - d) / 180) * MH;
+      // Rings arrive as flat runs of longitude, latitude; the map turns them into polygons.
+      const ringPath = (a) => {
+        let d = '';
+        for (let i = 0; i < a.length; i += 2) d += `${i ? ' L ' : 'M '}${num(PX(a[i]), 1)} ${num(PY(a[i + 1]), 1)}`;
+        return `${d} Z`;
+      };
+      const poly = (a, fill, stroke, w = 1.6) => s('path', {
+        d: ringPath(a), fill, stroke, 'stroke-width': w, 'stroke-linejoin': 'round',
+      });
+      // Land at the poles is ice: a ring that never leaves the top or bottom band is drawn white.
+      const isIce = (a) => {
+        let hi = -90, lo = 90;
+        for (let i = 1; i < a.length; i += 2) { if (a[i] > hi) hi = a[i]; if (a[i] < lo) lo = a[i]; }
+        return hi <= -58 || lo >= 59;
+      };
+      const kids = [R(0, 0, W, H, '#FFFDF6', { w: 0 }), s('defs', {}, [
+        s('linearGradient', { id: 'll-sea', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+          s('stop', { offset: '0%', 'stop-color': '#DCEFFC' }),
+          s('stop', { offset: '55%', 'stop-color': '#BEE0F6' }),
+          s('stop', { offset: '100%', 'stop-color': '#A6D0EF' }),
+        ]),
+        s('clipPath', { id: 'll-map' }, [s('rect', { x: X0, y: Y0, width: MW, height: MH, rx: 10 })]),
+      ])];
+      // The atlas sheet sits on the card, so it has an edge and a shadow under it.
+      kids.push(R(X0, Y0 + 4, MW, MH, 'rgba(42,26,74,0.13)', { w: 0, r: 10 }));
+      kids.push(R(X0, Y0, MW, MH, 'url(#ll-sea)', { w: 2.6, s: INK, r: 10 }));
+      const inside = [];
+      // Land casts a soft shadow onto the sea: the one depth cue a flat map can carry, and it stops the
+      // continents reading as coloured patches painted into the water.
+      inside.push(s('g', { transform: 'translate(1.5 3)' },
+        WORLD_LAND.map((a) => poly(a, 'rgba(34,52,26,0.20)', 'none', 0))));
+      for (const a of WORLD_LAND) {
+        inside.push(isIce(a) ? poly(a, '#F3F9EE', '#BCD2A9') : poly(a, '#A9CD8B', '#6E9448'));
+      }
+      // The grid: every 30 degrees, faint, so the two lines this lesson is about can carry the colour.
+      for (let d = -150; d <= 150; d += 30) inside.push(L(PX(d), Y0, PX(d), Y0 + MH, 'rgba(42,26,74,0.15)', 1));
+      for (let d = -60; d <= 60; d += 30) inside.push(L(X0, PY(d), X0 + MW, PY(d), 'rgba(42,26,74,0.15)', 1));
+      inside.push(L(X0, PY(0), X0 + MW, PY(0), '#F0A93B', 3.6));                            // the Equator
+      inside.push(L(PX(0), Y0, PX(0), Y0 + MH, '#E8853A', 3));                              // the Prime Meridian
+      // The place's own two lines: a coordinate is two clues crossing, and a child can only see that if the
+      // clues are drawn. Dashed and quiet, so the Equator and the Prime Meridian stay the reference lines.
+      const guide = { 'stroke-dasharray': '6 6', 'stroke-width': 1.8 };
+      if (lat !== 0) inside.push(L(X0, PY(lat), X0 + MW, PY(lat), 'rgba(42,26,74,0.38)', 1.8, guide));
+      if (lon !== 0) inside.push(L(PX(lon), Y0, PX(lon), Y0 + MH, 'rgba(42,26,74,0.38)', 1.8, guide));
+      kids.push(s('g', { 'clip-path': 'url(#ll-map)' }, inside));
+      // A label in the print style: a cream halo, not a box, so words over Alaska or Brazil still read
+      // without covering the map.
+      const tag = (x, y, str, colour, size, anchor = 'start') => s('text', {
+        x, y, 'text-anchor': anchor, 'font-size': size, 'font-weight': 700, fill: colour,
+        'font-family': 'Nunito, sans-serif', stroke: '#FFFDF6', 'stroke-width': 5,
+        'stroke-linejoin': 'round', 'paint-order': 'stroke',
+      }, str);
+      // The marker's own coordinate, read off the edge of the map the way it is read off a chart. Near an
+      // edge the label turns to face inwards instead of hanging over the frame.
+      const lonTagX = PX(lon) < X0 + 34 ? X0 + 8 : PX(lon) > X0 + MW - 34 ? X0 + MW - 8 : PX(lon);
+      kids.push(tag(lonTagX, Y0 + MH - 7, cardLon, INK, 15, lonTagX === PX(lon) ? 'middle' : lonTagX < PX(lon) ? 'start' : 'end'));
+      kids.push(tag(X0 + MW - 8, Math.max(PY(lat) - 6, Y0 + 15), cardLat, INK, 15, 'end'));
+      // The two lines this lesson is about are the only ones that carry colour, and each is named where
+      // there is empty sea under the words.
+      kids.push(tag(X0 + 10, PY(0) - 7, 'Equator', '#B0740A', 17));
+      // The meridian is named on the empty ice at its head, where nothing sits under the words.
+      kids.push(tag(PX(0), Y0 + 27, 'Prime Meridian', '#B85F14', 17, 'middle'));
+      // The marker: a pin head that reads on sea, land and on the amber Equator alike. At the poles the map
+      // itself ends, so the pin is eased just inside the sheet rather than losing half its circle to the
+      // frame; it still sits on the edge it is reading.
+      const mx = Math.min(Math.max(PX(lon), X0 + 8), X0 + MW - 8);
+      const my = Math.min(Math.max(PY(lat), Y0 + 8), Y0 + MH - 8);
+      kids.push(s('g', { 'clip-path': 'url(#ll-map)' }, [
+        s('ellipse', { cx: mx, cy: my + 12, rx: 10.5, ry: 3.8, fill: 'rgba(42,26,74,0.22)' }),
+        CIRC(mx, my, 11, '#FFFDF6', { w: 2.6, s: INK }),
+        CIRC(mx, my, 5.2, INK, { w: 0 }),
+        CIRC(mx - 2.2, my - 2.4, 1.6, 'rgba(255,255,255,0.85)', { w: 0 }),
+      ]));
+      // The reading: the coordinate in the size a child reads from a phone, and under it the same thing in
+      // the words of the lesson, so "20° S" is a place and not a number.
+      kids.push(s('text', { x: X0, y: 42, 'text-anchor': 'start', 'font-size': 32, 'font-weight': 700, fill: INK, 'font-family': 'Fredoka, sans-serif' }, `${cardLat}, ${cardLon}`));
+      kids.push(s('text', { x: X0, y: 60, 'text-anchor': 'start', 'font-size': 16, 'font-weight': 600, fill: '#5b5670', 'font-family': 'Nunito, sans-serif' }, `${north}, ${east}`));
+      const a = Math.abs(lat), zone = a <= 23.5 ? 'Torrid (hot) Zone' : a <= 66.5 ? 'Temperate Zone' : 'Frigid (cold) Zone';
+      return { kids, say: `${lat === 0 ? 'On the Equator' : `${a} degrees ${lat > 0 ? 'north' : 'south'}`}, ${lon === 0 ? 'on the Greenwich meridian' : `${Math.abs(lon)} degrees ${lon > 0 ? 'east' : 'west'} of Greenwich`}: the ${zone}.` };
     },
   },
   mapscale: {
