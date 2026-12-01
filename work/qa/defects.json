@@ -51,7 +51,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-11-28 17:54",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "reported by the team; needs a live re-test",
    "history": [
     {
@@ -65,10 +65,16 @@
      "to": "fixed",
      "why": "",
      "evidence": "plane() numerals 14 -> 19 units, weight 700, fill #443a63 (9.46:1 on the card) and kept inside the safe area. Measured at 390 on mathematics-g9-ch1-l3 step 8: numerals 12 px tall vs 9 px on live, point label 10 px, 0 clashing boxes; design-audit 181 drawn 0 flagged."
+    },
+    {
+     "at": "2026-12-01 16:33",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build ec3cb19e: mathematics-g9-ch1-l3 step 8 at 390, axis numerals 12 px tall in #443a63 (font-size 19) against a 10 px '(2, 3)' label, no clashing label boxes; was 9 px / #6b5a8a."
     }
    ],
-   "verified_at": "2026-11-29 03:13",
-   "verify_evidence": "",
+   "verified_at": "2026-12-01 16:33",
+   "verify_evidence": "hooty.org build ec3cb19e: mathematics-g9-ch1-l3 step 8 at 390, axis numerals 12 px tall in #443a63 (font-size 19) against a 10 px '(2, 3)' label, no clashing label boxes; was 9 px / #6b5a8a.",
    "reopened_why": "live build b8484153: plane() draws every axis numeral at z:14 (line 36-37), 8 lessons (mathematics-g9 ch1 l1/l3, g10 ch7 l1, g5 ch14 l5/l6); design-audit cannot flag it because 14 is its floor",
    "fixed_at": "2026-12-01 16:12",
    "fix_commit": "3d532e5f",
@@ -3184,7 +3190,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-01 09:17",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3192,11 +3198,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "nextLesson(after) walks from the lesson just finished instead of from the start of the book; home and practice screens keep the no-arg first-undone behaviour. play-lesson deep link #/lesson/science-g7/science-g7-ch1-l3 at 390 with nothing done: celebration offers 'Living Things, Time and Shadows' (ch1-l4); live build d792f91b still offers 'Science Takes Flight' (ch1-l1)."
+    },
+    {
+     "at": "2026-12-01 16:33",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build ec3cb19e: deep link #/lesson/science-g7/science-g7-ch1-l3 at 390 with nothing else done, the celebration offers 'Living Things, Time and Shadows' (ch1-l4), not ch1-l1."
     }
    ],
    "fixed_at": "2026-12-01 16:12",
    "fix_commit": "3d532e5f",
-   "fix_evidence": "nextLesson(after) walks from the lesson just finished instead of from the start of the book; home and practice screens keep the no-arg first-undone behaviour. play-lesson deep link #/lesson/science-g7/science-g7-ch1-l3 at 390 with nothing done: celebration offers 'Living Things, Time and Shadows' (ch1-l4); live build d792f91b still offers 'Science Takes Flight' (ch1-l1)."
+   "fix_evidence": "nextLesson(after) walks from the lesson just finished instead of from the start of the book; home and practice screens keep the no-arg first-undone behaviour. play-lesson deep link #/lesson/science-g7/science-g7-ch1-l3 at 390 with nothing done: celebration offers 'Living Things, Time and Shadows' (ch1-l4); live build d792f91b still offers 'Science Takes Flight' (ch1-l1).",
+   "verified_at": "2026-12-01 16:33",
+   "verify_evidence": "hooty.org build ec3cb19e: deep link #/lesson/science-g7/science-g7-ch1-l3 at 390 with nothing else done, the celebration offers 'Living Things, Time and Shadows' (ch1-l4), not ch1-l1."
   },
   {
    "id": 162,
@@ -3278,7 +3292,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 15:19",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3286,11 +3300,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "check() no longer paints the right option on a first miss that earns a hint: quietAnswer() takes the green back and crossOut() crosses out the hinted choices at the same moment, so the sheet's 'two are crossed out' is true. play-lesson WRONG= on science-g7-ch1-l3 a3 at 390: OPTIONS AT HINT green=0 crossed=2 (live build d792f91b: green=1 crossed=0). Retry still offers a real choice, second miss still shows the answer."
+    },
+    {
+     "at": "2026-12-01 16:33",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build ec3cb19e (16:21 IST), science-g7-ch1-l3 a3 at 390 via play-lesson WRONG=: the hint sheet appears with the tapped option red and crossed, one more wrong option crossed, GREEN 0 / CROSSED 2; the retry is a real choice, the second miss still shows the answer."
     }
    ],
    "fixed_at": "2026-12-01 16:12",
    "fix_commit": "3d532e5f",
-   "fix_evidence": "check() no longer paints the right option on a first miss that earns a hint: quietAnswer() takes the green back and crossOut() crosses out the hinted choices at the same moment, so the sheet's 'two are crossed out' is true. play-lesson WRONG= on science-g7-ch1-l3 a3 at 390: OPTIONS AT HINT green=0 crossed=2 (live build d792f91b: green=1 crossed=0). Retry still offers a real choice, second miss still shows the answer."
+   "fix_evidence": "check() no longer paints the right option on a first miss that earns a hint: quietAnswer() takes the green back and crossOut() crosses out the hinted choices at the same moment, so the sheet's 'two are crossed out' is true. play-lesson WRONG= on science-g7-ch1-l3 a3 at 390: OPTIONS AT HINT green=0 crossed=2 (live build d792f91b: green=1 crossed=0). Retry still offers a real choice, second miss still shows the answer.",
+   "verified_at": "2026-12-01 16:33",
+   "verify_evidence": "hooty.org build ec3cb19e (16:21 IST), science-g7-ch1-l3 a3 at 390 via play-lesson WRONG=: the hint sheet appears with the tapped option red and crossed, one more wrong option crossed, GREEN 0 / CROSSED 2; the retry is a real choice, the second miss still shows the answer."
   },
   {
    "id": 168,
@@ -3299,7 +3321,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-01 15:19",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3307,11 +3329,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "work/science-g7/ch01/ship/3.json body now names its subject ('The book asks why some fruits are sour, and what happens when a haldi stain is washed', 'into the ground'); pack rebuilt with SPARKLE_SUBJECT=science-g7. Concept card at 390 reads 'The book asks...' with no 'It asks'."
+    },
+    {
+     "at": "2026-12-01 16:33",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build ec3cb19e: science-g7-ch1-l3 a1 at 390 reads 'Materials have properties we can examine. The book asks why some fruits are sour, and what happens when a haldi stain is washed.' No subjectless 'It asks'."
     }
    ],
    "fixed_at": "2026-12-01 16:12",
    "fix_commit": "3d532e5f",
-   "fix_evidence": "work/science-g7/ch01/ship/3.json body now names its subject ('The book asks why some fruits are sour, and what happens when a haldi stain is washed', 'into the ground'); pack rebuilt with SPARKLE_SUBJECT=science-g7. Concept card at 390 reads 'The book asks...' with no 'It asks'."
+   "fix_evidence": "work/science-g7/ch01/ship/3.json body now names its subject ('The book asks why some fruits are sour, and what happens when a haldi stain is washed', 'into the ground'); pack rebuilt with SPARKLE_SUBJECT=science-g7. Concept card at 390 reads 'The book asks...' with no 'It asks'.",
+   "verified_at": "2026-12-01 16:33",
+   "verify_evidence": "hooty.org build ec3cb19e: science-g7-ch1-l3 a1 at 390 reads 'Materials have properties we can examine. The book asks why some fruits are sour, and what happens when a haldi stain is washed.' No subjectless 'It asks'."
   }
  ]
 }
