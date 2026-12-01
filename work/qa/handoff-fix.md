@@ -1,78 +1,76 @@
-# Fix lane handoff — 2026-11-30 22:10 IST
+# Fix lane handoff — 2026-12-01 09:45 IST pass
 
-Branch `shift/fix`, commit `a404a26c`, merged from main at 21:45. Previous pass (15:45, #125/#126) is
-in this file's git history.
+Branch `shift/fix`, from main `76cb762a`. Tool change this pass: `tools/play-lesson.mjs`.
+Worked from `work/qa/verify-2026-12-01-0900.md` (live build `4a83f01c`). Earlier passes are in this
+file's git history.
 
-## What this pass took from verify's 21:00 report
+## #160 — the fraction worked example's picture contradicted its question (fixed)
 
-The report's top two, #133 (the plant-parts card cannot be tapped) and #134 (a Class 3 lesson tests what
-it never teaches), live in the design and teach lanes. This lane's queue said **#127**: 120 cloze cards
-across 21 books print half a sentence.
+`mathematics-g4-ch5-l1` w2, source card `ch5-l1-c10` in `work/mathematics-g4/ch05/ship/1.json`.
 
-## #127 — 92 of the 120 now read a whole sentence
+The card's `gen` recipe draws `n` from 16/32/48/64/80 **every time it is shown**, and its picture was a
+fixed `fraction` of 16 parts with `shaded = n/16`. At n=48 a child read "cut into 48 equal parts" above
+a caption "3 of 16 equal parts". Not a build accident: `public/engine/core/gen.js` re-rolls the numbers
+on every play, so four draws in five were wrong, live, today.
 
-A `clozeline` card says "the book's sentence, one word taken out". The generator cut `before`/`after`
-around the answer word without finding the sentence it lived in, so a child read
-"composed by ____ (male seers or sages)" or "sat on the ____ of a low hill" with no subject.
+**Changed:** `gen.model` is now a `tape` of the two shares the sentence names — `Samina = n/4`,
+`Ikra = 3*n/4`, `total = "{n}"` — and the fallback `modelSpec` is the n=16 instance of that picture.
+A fraction diagram cannot show 48 parts legibly (the engine caps it at 16), so the picture stopped
+claiming a partition count and shows the quarter the sentence names instead.
 
-New tool, `tools/cloze-repair.py`:
+**Proof, measured:** the engine's own `realise()` run over 400 seeds draws n = 32, 48, 64, 80; every one
+resolves to a picture whose total equals the prompt's part count (48 → Samina 12 + Ikra 36 = 48,
+answer 3). 0 contradictory. Script: `~/.hermes/cache/scratch/model-agrees.mjs` (kept outside the repo).
 
-- finds the whole sentence in the chapter's own sources that uses the answer word (book prose first —
-  ship bodies, then the extracted facts; app explanations only when the book is silent), scored by how
-  many of the cut's words the sentence shares, shortest wins;
-- accepts only a sentence that opens and closes like one: capital or Indic first letter, terminal stop,
-  no floating punctuation ("unit ."), no second blank inside it, and not app scaffolding
-  ("Example: …", "Incorrect: …", "Match each …");
-- rewrites `before`/`after` so the answer word is still the gap, and refuses anything longer than the
-  card's three lines of 46 characters;
-- `--sync-tasks` makes each lesson's scripted "The sentence is: …" line say the sentence of the item
-  its `when` names. That found **106 scripted lines already wrong before this pass** — a child tapped
-  the right word and heard another item's sentence. 166 lines in 91 files now match their card.
-- `--scan <packs>` measures the whole site with one rule, over the built packs.
+**Seen at 390×844** (`play-lesson` with `TARGET=-w2`): the card reads "Ikra has one drawing sheet cut
+into 48 equal parts…", the bar is labelled Samina | Ikra with the bracket total 48, the steps read 12
+parts → 4 × 3 = 12 → "Each group has 3 small parts", answer 3. Shot
+`/tmp/fixw2-target-mathematics-g4-ch5-l1-w2.png`, nothing clipped, Next reachable.
 
-Before and after, same rule, 695 clozeline items: **378 → 286 fragments, 0 new**. Of the 120 named
-cards: **92 whole, 27 left** (`work/qa/cloze-left.json`, with the reason on each).
+**Class check, all 43 packs:** a scan for "the sentence draws the partition from a parameter while the
+picture fixes it" (`into {n} equal parts` plus a literal in `model.parts/rows/cols/groups/size`) finds
+one other card, `mathematics-g5-ch2-l2-w1`, where the fixed 2-of-6 diagram illustrates the constant part
+of the sentence and the parameter is the redrawn numerator — a false positive, no change made.
 
-## Seen at 390×844 on the rebuilt pack, not inferred
+## #162 — three Hindi faults in `hindi-g8-ch2-l1` (fixed)
 
-`english-g10-ch1-l2` step 5, explore "Finish the sentence", item 0:
+`work/hindi-g8/ch02/ship/1.json`:
 
-- was `sat on the ________ of a low hill`
-- now `The house sat on the ________ of a low hill, high enough to look over the land.`
+- a1 body and a2 stem: "लेखक और उसका परिवार … महसूस करता है?" → **करते हैं** (compound subject).
+- a2 option 4 "नींदा", not a Hindi word → **सोया हुआ**.
+- a5 explanation "तोते, कौए और अलग-अलग तोते-पक्षी घर आते हैं" → **आँगन के आम के पेड़ पर तोते और कौए जैसे
+  अलग-अलग पक्षी रहते हैं।**
 
-crest / hemlock / draped / intimately under it, nothing clipped, no console errors. Shot
-`/tmp/fix-cloze/0-a-5.png` (`0-b-5.png` is the same card after a tap).
+Proof: rebuilt `hindi-g8`; built pack has 0 "नींदा" and 0 "अलग-अलग तोते-पक्षी"; `hindi-scan` 0
+child-facing faults; played the lesson at 390 in Hindi — the card now asks "…अपने घर में कैसा महसूस
+करते हैं?" with सोया हुआ in the options. The four other "महसूस करता है" left in the book have singular
+subjects (परिवार as a collective, बच्चा, वह) and are correct.
 
-Also repaired in passing: `class6-sst ch7-l2` item 0 ended on "…from the Sanskrit vid **which**". The
-extraction had cut the book's sentence and the full line exists nowhere in the repo, so the dangling
-conjunction is gone — "The word “____” comes from the Sanskrit vid." Whole, nothing invented.
+## Left for other lanes
 
-## Gates
+- **#141 (design, reproduced again):** `mathematics-g2-ch10-l1` step 12 measured at 390 this pass:
+  `controls=7 tray=yes stage=172 tray=326 actions=56 next +33px`. Seven stepper chips in two columns is
+  four rows of tray; no CSS breathing gets that back on the screen. The honest fix is the card: split the
+  money sim into two steps or to four inputs. A three-column squeeze puts the nudge buttons at ~34 px,
+  under a child's thumb — do not do that.
+- **#161 (design):** `nextLesson()` in `app.js` still offers the book's first undone lesson.
+- **#153 (teach):** the Class 6 angles fill-blanks are still seven turn-counting sums.
+- **#4, #135–#138:** unchanged, owner unchanged.
+- The maths six-non-computed-card cap in `assemble-pack.py` still silently deletes a concept card added
+  to a maths lesson (unchanged from the previous handoff).
 
-- `lesson-audit.mjs`: **1,440** flagged lessons across 43 books — flat (1,440 before).
-- `cloze-repair.py --scan`: 286 / 695, was 378 / 695 by the same rule.
-- Every affected pack rebuilt from source with `SPARKLE_SUBJECT=<key> python3 tools/assemble-pack.py`
-  (all 43 keys), and `--sync-tasks --dry` reports 0 lines left to change.
+## Tooling
 
-## What is left, and where it goes
+`tools/play-lesson.mjs` gained two backward-compatible helpers, both silent without their env vars:
 
-- **27 cards** still open mid-clause: those chapters hold no whole sentence that uses the answer word
-  (english-g10 8, english-g8 4, english-g9 4, english-g7 3, sst6 3, then 1 each in english-g5,
-  english-g6, social-science-g7, social-science-g8, the-world-around-us-g4). A writing job against the
-  page, not a script — **teach lane**, list in `work/qa/cloze-left.json`.
-- **Verse and missing dandas are not this defect**: 221 lines are rhyme with no full stop by design,
-  and 36 Hindi cards end on `… है` / `… था` with no danda. Filed **#139** for the punctuation family.
-- **#128** (86 timeline signposts) is this lane's next item.
+- `TARGET=<id suffix>` shoots and prints the exact card a defect names (clicking "Show me how" / "Next
+  step" first, so a worked example is photographed with its steps shown), with the picture's own text
+  and how far the Next button sits below the fold;
+- the explore fold line now reports `stage/tray/actions` heights, so "Next is 33 px under" arrives with
+  the numbers that explain it.
 
 ## Publish
 
-`cronjob_manage` is not in this session's toolset. The integrator + publisher was run from the CLI —
-`hermes cron run 5d42a68983a6` — the same job the tool would have triggered. Two attempts died at 60 s
-because the CLI run lives inside the calling shell and a `timeout` killed it; the third, started
-unbounded in the background at 22:15 IST, published.
-
-**It published.** Live `hooty.org/content/build.json` reads `built_at 2026-11-30T16:52:21Z, commit
-ee132a37, 43 books` (merge of `shift/fix`, `shift/teach`, `shift/design`). Verified on the live site at
-390×844, not in the local build: `https://hooty.org/#/lesson/english-g10/english-g10-ch1-l2` step 5
-reads **"The house sat on the ________ of a low hill, high enough to look over the land."**, no clipping,
-no console errors — shot `/tmp/live-cloze/0-a-5.png`. The live pack carries the same `before`/`after`.
+Triggered once this pass (publisher job `5d42a68983a6`). The content fixes live in the shared `work/`
+sources, so a normal rebuild picks up `mathematics-g4` and `hindi-g8`; `shift/fix` carries only the tool
+commit. Live check after the publish is in this session's report.
