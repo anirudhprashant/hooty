@@ -1139,6 +1139,19 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .activity--explore.is-steppers .explore__chip-label { font-size: 10.5px; }
 .activity--explore.is-steppers .explore__chip-val { font-size: 22px; }
 .activity--explore.is-steppers > .activity__actions { margin-top: var(--s3); }
+/* A stepper card that also turns a page (the money card's price): the pager is one tight row above the tray, so a
+   choice of eight prices costs 44 px instead of a chip's 74. */
+.explore__turned { margin: 6px 0 0; }
+.explore__turned .explore__pager { margin: 0; gap: 14px; }
+.explore__turned .explore__step { width: 44px; height: 44px; flex-basis: 44px; }
+/* A till of six kinds of money reads as a row of compartments, not two tall columns: three across, and the padding
+   comes off the chip rather than the button, so every nudge is still a 40 px target. */
+.explore__tray.is-3col { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.explore__tray.is-3col .explore__chip { padding: 4px 3px 3px; border-radius: 13px; }
+.explore__tray.is-3col .explore__chip-label { font-size: 10px; letter-spacing: .02em; text-transform: none; color: #6E5B3C; }
+.explore__tray.is-3col .explore__chip-row { gap: 3px; margin-top: 2px; }
+.explore__tray.is-3col .explore__nudge { flex-basis: 40px; width: 40px; height: 40px; border-radius: 11px; font-size: 23px; }
+.explore__tray.is-3col .explore__chip-val { font-size: 20px; }
 .explore__label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; font-size: 17px; line-height: 1.25; color: var(--text); margin-bottom: 6px; }
 .explore__val { font-family: var(--font-display, inherit); font-size: 15px; font-weight: 800; color: var(--primary-text); background: var(--primary); border-radius: 999px; padding: 2px 11px; min-width: 36px; text-align: center; }
 /* A badge whose value is a word has to wrap rather than run off the label row, and reads as a chip, not a score. */
@@ -1190,6 +1203,15 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .explore__tasks.is-long .explore__task.is-done .explore__ask { font-weight: 600; }
 .explore__tasks.is-long .explore__task.is-done .explore__then { margin-top: 1px; color: var(--text-muted); }
 .explore__tasks.is-long .explore__task.is-done .explore__mark { flex-basis: 22px; height: 22px; }
+/* Mid-play on a card with four or more challenges: the journey needs a signpost, not a stack. The child sees the one
+   challenge they are on and a row of marks for the ones behind them; five ticked rows plus the current one cost
+   344 px and put Next 248 px under an 844 phone on the money card. Tucked rows stay in the DOM for `solve-explore`. */
+.explore__tasks.is-many { gap: 6px; margin: var(--s2) 0 var(--s3); }
+.explore__tasks.is-many .explore__task.is-tucked { display: none; }
+.explore__progress { display: flex; align-items: center; justify-content: center; gap: 7px; list-style: none; }
+.explore__dotmark { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #F1E7D2; color: #8C7A57; font-size: 11px; font-weight: 800; line-height: 1; }
+.explore__dotmark.is-done { background: var(--success); color: var(--on-success); }
+.explore__dotmark.is-now { background: var(--primary); color: var(--primary-text); box-shadow: 0 0 0 3px rgba(255, 198, 53, .28); }
 .explore__mark { flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--primary-text); font-weight: 800; }
 .explore__task.is-done .explore__mark { background: var(--success); color: var(--on-success); }
 .explore__ask { display: block; font-weight: 700; }

@@ -94,8 +94,16 @@ export default {
       // keeps its second sentence -- the earlier ones have been read and are what the column would otherwise be made of.
       const long = left >= 0 && tasks.length >= 3;
       list.classList.toggle('is-long', long);
+      // A card with four or more challenges is a journey, not a list: mid-play it keeps the one challenge the child
+      // is on and a row of marks for the ones already done. Five ticked rows plus the current one cost 344 px and put
+      // Next 248 px under an 844 phone on the money card (six challenges). The rows stay in the DOM (tucked), so
+      // `solve-explore` can still count `.explore__task.is-done`.
+      const many = left >= 0 && tasks.length >= 4;
+      list.classList.toggle('is-many', many);
       const justDone = tasks.reduce((a, t, i) => (t.done ? i : a), -1);
-      list.replaceChildren(...tasks.map((t, i) => (t.done || i === cur ? el('li', { class: `explore__task${t.done ? ' is-done' : ' is-now'}` }, [
+      const marks = many ? [el('li', { class: 'explore__progress', 'aria-hidden': 'true' }, tasks.map((t, i) => el('span',
+        { class: `explore__dotmark${t.done ? ' is-done' : i === cur ? ' is-now' : ''}` }, t.done ? [icon('check', { size: 12 })] : [String(i + 1)])))] : [];
+      list.replaceChildren(...marks, ...tasks.map((t, i) => (t.done || i === cur ? el('li', { class: `explore__task${t.done ? ' is-done' : ' is-now'}${many && t.done ? ' is-tucked' : ''}` }, [
         el('span', { class: 'explore__mark', 'aria-hidden': 'true' }, t.done ? [icon('check', { size: 18 })] : [String(i + 1)]),
         el('span', {}, [el('span', { class: 'explore__ask', text: t.say }), t.done && t.then && (!long || i === justDone) ? el('span', { class: 'explore__then', text: t.then }) : null]),
       ]) : null)).filter(Boolean));
@@ -135,6 +143,10 @@ export default {
     // reader, so the stage becomes a group of labelled controls instead.
     if (drawn.size) { svg.setAttribute('role', 'group'); }
     const pagers = [];
+    // A stepper widget can still mean a *choice* by one of its controls: the price on the money card is one of
+    // eight prices, not a number to dial up with a minus and a plus, so it is turned like a page and the card
+    // prints the price. The range stays in the page (hidden) as its state, the same way a drawn control does.
+    const paged = [];
     // The ranges of drawn controls stay in the page (hidden) as their state: the QA walker solves a task by setting
     // a value on them, and the screen reader meets the drawn buttons instead.
     const ghosts = el('div', { hidden: true, 'aria-hidden': 'true' });
@@ -202,6 +214,13 @@ export default {
       // or by the QA walker solving a task) still moves the drawing.
       input.addEventListener('input', () => choose(key, Number(input.value)));
       if (own) { ghosts.append(input); return widget.pagedControl === key ? pager(key, label, min, max, step) : null; }
+      if (widget.pagedControl === key) {
+        input.hidden = true; input.tabIndex = -1;   // the page-turner is the control; the range is only its state
+        ghosts.append(input);
+        sync[key] = { input, out: null, fill() {}, paintName() {}, min: Number(min), max: Number(max) };
+        paged.push(pager(key, label, min, max, step));
+        return null;
+      }
       if (steppers) {
         const lo2 = Number(min), hi2 = Number(max), inc2 = Math.max(1, Number(step) || 1), toggle = hi2 - lo2 <= 1;
         input.hidden = true; input.tabIndex = -1;   // the chip is the control; the range is only its state
@@ -246,6 +265,10 @@ export default {
     }).filter(Boolean);
     // The chips sit in one tray so they read as a panel of dials rather than four separate fields.
     const controlBlock = steppers && controls.length ? el('div', { class: 'explore__tray' }, controls) : null;
+    // A till of six kinds of money is a row of compartments wide enough to read, not two tall columns: a widget
+    // asks for three across with `chipCols` and the chips lose their padding, not their 40-unit buttons.
+    if (controlBlock && widget.chipCols === 3) controlBlock.classList.add('is-3col');
+    const pagedBlock = paged.length ? el('div', { class: 'explore__turned' }, paged) : null;
     // A widget can draw its own choices as tappable things (a meaning card, a word tile): the drawn object is the
     // control, and the slider that shares its key follows along, so both ways of choosing stay in step.
     svg.addEventListener('click', (ev) => {
@@ -270,7 +293,7 @@ export default {
       requestAnimationFrame(tick);
     }
     const next = el('button', { class: 'btn btn--primary btn--block', type: 'button', text: t('next'), onclick: () => { stopSpeech(); ctx.submit({ read: true }); } });
-    const nodes = [el('p', { class: 'worked__kicker', text: t('tryItYourself') }), el('h2', { class: 'concept-card__title', text: activity.title || '' }), ghosts, svg, readout, ...(controlBlock ? [controlBlock] : controls), list, finished, el('div', { class: 'activity__actions' }, [next])];
+    const nodes = [el('p', { class: 'worked__kicker', text: t('tryItYourself') }), el('h2', { class: 'concept-card__title', text: activity.title || '' }), ghosts, svg, readout, ...(pagedBlock ? [pagedBlock] : []), ...(controlBlock ? [controlBlock] : controls), list, finished, el('div', { class: 'activity__actions' }, [next])];
     root.append(...nodes);
     return { root, check() { return true; } };
   },
