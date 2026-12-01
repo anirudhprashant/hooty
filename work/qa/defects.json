@@ -1,5 +1,5 @@
 {
- "next": 171,
+ "next": 173,
  "items": [
   {
    "id": 1,
@@ -3363,6 +3363,28 @@
    "found_at": "2026-12-01 18:52",
    "status": "open",
    "evidence": "1 Dec 18:35 pass: a scan of every cut lesson for [A-Za-z] or a latin-1 glyph in lesson['paragraphs'] (not the damaged list) found 13. Examples verbatim: 'ಜನುಮ ದಿನದ ಆಚgu' (should be ಆಚರಣೆ), 'ಶಾಲಾ ಮೈದಾನzಲಿ' (ಮೈದಾನದಲ್ಲಿ), '1947 ಆಗಸ್್ಟ 15ರಂದು' (ಆಗಸ್ಟ್), 'ಎನ್ನುತ್ತ ಟೆಂಪೋ ಹತಿz', 'ಬೇರೆ ಭಾಷೆUಳಿ'. These are accepted paragraphs, so they ship as reading text; the damaged-list lane never sees them. --polish would drop two of them (ಆಚgu, ಎಚg) because debris() calls a vowel-initial token with a Latin key chart furniture, so polish is not the fix; they need the same torn-key reading the repair uses, applied to paragraph lines.",
+   "history": []
+  },
+  {
+   "id": 171,
+   "title": "Assertion-reason cards answer 'Both A and R are true, and R is the correct explanation' 46.5% of the time, so one memorised line wins nearly half without reading",
+   "where": "public/content/packs/*/pack.json, every mcq whose prompt opens 'Assertion (A)'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-01 20:31",
+   "status": "open",
+   "evidence": "measured over the built packs on 1 Dec: 1,057 assertion-reason cards, 492 answer the first line (46.5%), then 'A is false but R is true' 247 (23.4%), 'Both true, R not the explanation' 174 (16.5%), 'A true but R false' 144 (13.6%). Chance is 25%, so always picking the top line beats chance almost two to one. social-science-g9 holds 101 of them, 43 answering the top line. tools/question-audit.py skips templated options, so nothing in the audit sees this.",
+   "history": []
+  },
+  {
+   "id": 172,
+   "title": "450 in-lesson cards offer only three options, so a guess wins more often and the fourth misconception is never tested",
+   "where": "public/content/packs/*/pack.json mcq with three options; 7 in social-science-g9",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-12-01 20:32",
+   "status": "open",
+   "evidence": "counted on the built packs on 1 Dec: 24,261 cards carry four options and 450 carry three, none carry two. Worst books: the-world-around-us-g5 56, science-g10 55, hindi-g10 36, english-g10 30. In this pass's social-science-g9 sample, ch7-l2-a2 asked which system elects the Lok Sabha with only FPTP, proportional representation and single transferable vote offered; it was rewritten with four options and a reason.",
    "history": []
   }
  ]
