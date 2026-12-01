@@ -252,7 +252,12 @@ def run(only=None, apply=False, as_json=None, quiet=False):
                     added = apply_append(lesson, [f for _, _, f in miss])
                     if added:
                         cards = [x for x in lesson['activities'] if x.get('type') == 'concept']
-                        row['body_len'] = len(cards[-1].get('body') or '')
+                        body = cards[-1].get('body') or ''
+                        # The step is one blank-line paragraph, not the whole card: concept.js speaks a
+                        # paragraph per step, so `max` is the honest measure and `len(body)` over-reports
+                        # every card that already had two short paragraphs.
+                        row['body_len'] = len(body)
+                        row['step_len'] = max((len(p) for p in body.split('\n\n')), default=0)
                         with open(sp, 'w', encoding='utf-8') as fh:
                             json.dump(lesson, fh, ensure_ascii=False, indent=1)
                             fh.write('\n')
@@ -262,7 +267,7 @@ def run(only=None, apply=False, as_json=None, quiet=False):
     rows.sort(key=lambda r: -len(r['missing']))
     report['worst'] = rows[:12]
     if apply:
-        report['tall'] = [r for r in rows if r.get('body_len', 0) > STEP_BUDGET]
+        report['tall'] = [r for r in rows if r.get('step_len', 0) > STEP_BUDGET]
     if as_json:
         json.dump(report, open(as_json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if not quiet:
@@ -280,10 +285,10 @@ def run(only=None, apply=False, as_json=None, quiet=False):
                 print(f"  needs card: {r['file']}  {r['lesson']}  facts {[m['fact'] for m in r['missing']]}")
             tall = report.get('tall') or []
             if tall:
-                print(f"tall after append (body over {STEP_BUDGET} chars — a step this long scrolls at 390x844, "
-                      f"write a second card when quality allows): {len(tall)}")
+                print(f"tall after append (one spoken step over {STEP_BUDGET} chars — measured to scroll at "
+                      f"390x844; write a second card when quality allows): {len(tall)}")
                 for r in tall:
-                    print(f"  tall: {r['lesson']}  {r['body_len']} chars")
+                    print(f"  tall: {r['lesson']}  longest paragraph {r['step_len']} chars (card {r['body_len']})")
     return report
 
 

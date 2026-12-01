@@ -1,5 +1,5 @@
 {
- "next": 165,
+ "next": 166,
  "items": [
   {
    "id": 1,
@@ -3065,13 +3065,19 @@
   {
    "id": 154,
    "title": "Concept cards leave out the fact their own questions test, so a child cannot answer from what they read",
-   "where": "652 lessons / 940 questions across 43 books measured by tools/fact-coverage.py (2,901 lessons title-match a facts list); worst: social-science-g10 55, social-science-g7 53, social-science-g8 43, science-g10 42",
+   "where": "543 lessons / 765 questions across 43 books measured by tools/fact-coverage.py (2,901 lessons title-match a facts list); social-science-g10 0 and social-science-g7 0 since 1 Dec; worst now social-science-g8 43, science-g10 42, social-science-g9 35",
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-01 01:49",
    "status": "open",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 13:50",
+     "status": "open",
+     "note": "social-science-g7 53/94 -> 0/0: 43 lessons appended one or two page sentences as their own paragraph, 10 lessons got a hand-written second concept card (tools/g7-second-cards.py). Catalogue 596/860 -> 543/765."
+    }
+   ]
   },
   {
    "id": 155,
@@ -3093,7 +3099,13 @@
    "found_at": "2026-12-01 08:08",
    "status": "open",
    "evidence": "Measured at 390x844 on the rebuilt pack: a concept card's longest step fits to ~460 chars, 520 costs 39px of page scroll, 560 costs 69, 650 costs 161 (tools/len-probe.mjs). The #142 append pass left ~40 Class 10 SST cards at 500-650 chars, i.e. 100-200px of scroll to reach Next; untouched cards in the same book already reach 134 (ch3-l5). The fix is a second concept card per lesson, not a shorter sentence: the sentences are the page's own.",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-01 13:50",
+     "status": "open",
+     "note": "fact-coverage.py now also reports step_len (the longest blank-line paragraph), because concept.js speaks a paragraph per step; the old body_len counted two short paragraphs as tall. social-science-g7: 7 cards carry a paragraph over 480 after the append pass, worst 537 (ch7-l5, ch3-l3, ch9-l4)."
+    }
+   ],
    "acceptance": "A second card per affected lesson; fold-concept.mjs shows none above the book's existing 134px and fact-coverage stays 0."
   },
   {
@@ -3228,6 +3240,17 @@
    "found_at": "2026-12-01 13:06",
    "status": "open",
    "evidence": "1 Dec 12:35 pass, dry run of --polish: 153 paragraphs would change, and the changes are right where they strip ಖಿಃ/ಖಿಔ/ಖಿ, but tidy()'s 'a space in front of a vowel sign is never right' rule closes the space after a standalone chart mark too. Before: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲು ೂ ಕಡೂರು ... ಓ ಔ ಖಿ ಖಿಔ ೃ ಅಭ್ಯಾಸ'. After: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲುೂ ಕಡೂರು ... ಓ ಔೃ ಅಭ್ಯಾಸ'. A mark that is followed by a space is page furniture, not the pre-sign of the next letter, so the space must stand and the mark must be dropped. Do not run --polish until that is fixed. Second reason it does not stick today: polish writes only the cut, and ktbs-book rebuilds the paragraphs from work/kn/*.txt on the next cut, so the band comes straight back (same shape as #71).",
+   "history": []
+  },
+  {
+   "id": 165,
+   "title": "A checkpoint's revealed answer pushes Next 300-545 px under the fold and the reveal's top line tucks under the header",
+   "where": "social-science-g7-ch5-l6 step 2 (checkpoint), ch10-l5, ch17-l3; the explain card tagged checkpoint, built by tools/assemble-pack.py for every non-exam lesson",
+   "kind": "design",
+   "found_by": "teach",
+   "found_at": "2026-12-01 13:50",
+   "status": "open",
+   "evidence": "Measured with tools/play-lesson.mjs at 390x844 (its 'page overflow' line, which reads the scroller and not the stage): social-science-g7-ch5-l6 checkpoint 1389px page = +545, ch10-l5 +518, ch17-l3 +308. Pre-reveal the same card fits (/tmp/g7b-2-explain.png). After the reveal the page is 1389px and Next sits below the fold; a screenshot after the reveal (/tmp/ckg7.png) shows the reveal's first line ('Aśhoka was') hidden behind the sticky header. Cause is the card's shape, not one lesson: answer = the last concept's whole body plus up to 4 key points under 'Did you say these?'. 63 of 157 concept cards in this book already pass the fold (fold-concept.mjs), so the reveal is the tall half of a tall page.",
    "history": []
   }
  ]
