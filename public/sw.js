@@ -2,7 +2,7 @@
 // after the first visit. Never caches anything that identifies a child:
 // there is nothing to cache but static files.
 
-const CACHE = 'sparkle-d3989e7c2f';
+const CACHE = 'sparkle-57a7f0b9d4';
 
 const SHELL = [
   './',
@@ -48,6 +48,7 @@ const SHELL = [
   './engine/core/theme.js',
   './engine/core/widgets.js',
   './engine/core/wordtap.js',
+  './engine/core/world-land.js',
   './js/boot.js',
 ];
 
