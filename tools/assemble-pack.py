@@ -14,7 +14,7 @@ FILLER = {
     'passage': {'en': 'Reading first helps the ideas stick.', 'hi': 'पहले पढ़ने से विचार पक्के होते हैं।'},
     'think_kicker': {'en': 'Let us think it through', 'hi': 'आइए, सोचकर समझें'},
     'think': {'en': 'Think it through with Hooty.', 'hi': 'हूटी के साथ मिलकर सोचिए।'},
-    'exam': {'en': 'Compare your answer with the points a marker looks for.', 'hi': 'अपने उत्तर को उन बिंदुओं से मिलाइए जो जाँचने वाला देखता है।'},
+    'exam': {'en': 'Compare your answer with the points a teacher looks for.', 'hi': 'अपने उत्तर को उन बिंदुओं से मिलाइए जो जाँचने वाला देखता है।'},
     'explore': {'en': 'Play with it and see what changes.', 'hi': 'इसे चलाकर देखिए क्या बदलता है।'},
     'say_back': {'en': 'In your own words: ', 'hi': 'अपने शब्दों में: '},
     'say_aloud': {'en': 'Say it out loud first.', 'hi': 'पहले ज़ोर से बोलिए।'},

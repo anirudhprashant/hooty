@@ -175,6 +175,21 @@ for (; steps < 60; steps++) {
     (globalThis.__sheetShot ||= new Set()).add(state.kind);
     await page.screenshot({ path: `${SHOTS}-${steps}-${state.kind}-sheet.png` });
   }
+  // SHEET="<prompt fragment>" prints and photographs the feedback sheet of a card that is not a choice (an exam
+  // answer, a checkpoint), so the chrome a child reads there can be quoted instead of described.
+  if (process.env.SHEET && (await page.locator('.sheet').count())) {
+    const shown = (await page.locator('.activity__prompt').first().textContent().catch(() => '')) || '';
+    if (shown.includes(process.env.SHEET)) {
+      const sheet = await page.evaluate(() => {
+        const s = document.querySelector('.sheet');
+        const q = (sel) => (s?.querySelector(sel)?.textContent || '').trim();
+        return { title: q('.sheet__title'), body: q('.sheet__body') };
+      });
+      console.log(`  SHEET CARD: ${JSON.stringify(shown.slice(0, 90))}`);
+      console.log(`  SHEET: ${JSON.stringify(sheet)}`);
+      await page.screenshot({ path: `${SHOTS || '/tmp'}/sheet-${steps}.png` }).catch(() => {});
+    }
+  }
   if (state.kind !== lastActivity) {
     seen.push(state.kind);
     lastActivity = state.kind;
