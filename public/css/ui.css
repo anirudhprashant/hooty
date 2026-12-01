@@ -1089,6 +1089,17 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .explain__points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
 .explain__points label { display: flex; gap: var(--s3); align-items: flex-start; min-height: 44px; cursor: pointer; line-height: 1.45; }
 .explain__points input { width: 24px; height: 24px; flex: 0 0 24px; accent-color: var(--success); }
+/* A revealed answer is taller than a phone, and a revealed answer plus the ticks a child has to tick by hand is
+   taller still: Next used to end up 80 px under the fold, so the way out of a checkpoint was a scroll hunt. The
+   bar is pinned to the bottom of the screen while the answer is open, on the card's own surface so the words
+   never read through it; because the bar is still the card's last child, the end of the page puts it back in its
+   own place under the last tick, so nothing can stay hidden behind it. */
+.activity--explain.is-revealed .activity__actions {
+  position: sticky; bottom: 0; z-index: 15;
+  margin-top: var(--s4); padding-block: var(--s3) calc(var(--s3) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  box-shadow: 0 -14px 16px -14px color-mix(in srgb, var(--text) 35%, transparent);
+}
 
 /* explorables: a simulation with sliders and self-ticking challenges */
 .explore__stage { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: #fff7e8; margin: var(--s2) 0; touch-action: pan-y; }

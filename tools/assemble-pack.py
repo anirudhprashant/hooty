@@ -210,7 +210,14 @@ pack['units'].sort(key=lambda u: order.index(u['id']) if u['id'] in order else (
 # ---- content lint: mechanical problems in what the model wrote. Text is cleaned; an unfair question is dropped,
 # as long as its lesson keeps at least 5 questions. Hand-written Social Science chapter 1 is left alone.
 LEAK = [(re.compile(r'\b(in|from|on) the fact sheet\b', re.I), r'\1 the text'), (re.compile(r'\bthe fact sheet\b', re.I), 'the text'),
-        (re.compile(r'\bfact sheet\b', re.I), 'text'), (re.compile(r'\s*\(?\bFACT \d+\.\d+\)?', re.I), '')]
+        (re.compile(r'\bfact sheet\b', re.I), 'text'),
+        # A citation used as the subject of its own sentence left a verb with nothing in front of it: "Fact 1.8 says
+        # visitors sit, talk..." became " says visitors sit, talk...", and 59 lines in the packs opened with a bare
+        # verb. A citation followed by a lower-case word is doing the job of a subject, so it is replaced by what the
+        # child is reading, with a capital only at the start of a sentence; a bare bracketed citation is still deleted.
+        (re.compile(r'\bFACT\s+\d+\.\d+\s+(?=[a-z])', re.I),
+         lambda m: ('The text ' if m.start() == 0 or re.search(r'[.!?]\s+$', m.string[:m.start()]) else 'the text ')),
+        (re.compile(r'\s*\(?\bFACT \d+\.\d+\)?', re.I), '')]
 def clean(o):
     if isinstance(o, str):
         for rx, to in LEAK: o = rx.sub(to, o)

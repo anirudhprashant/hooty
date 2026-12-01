@@ -36,8 +36,26 @@ export default {
     }
     next.addEventListener('click', () => {
       stopSpeech();
-      if (!shown) { shown = true; reveal.hidden = false; if (box) box.readOnly = true; next.textContent = w('Next'); ctx.markWords?.(reveal); reveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-      else ctx.submit({ read: true });
+      if (!shown) {
+        shown = true;
+        reveal.hidden = false;
+        if (box) box.readOnly = true;
+        next.textContent = w('Next');
+        ctx.markWords?.(reveal);
+        // A good answer plus its ticks is taller than a phone, so the answer used to push Next off the screen and
+        // the reveal scrolled under the lesson bar. The bar is pinned to the bottom while this card is open (css),
+        // and the answer is put just below the lesson bar, so the child reads it from the first line with the way
+        // forward already in reach. Measured after the panel has laid out, or the reveal's height is still zero.
+        root.classList.add('is-revealed');
+        requestAnimationFrame(() => {
+          const head = document.querySelector('.lesson__bar');
+          const under = head ? head.getBoundingClientRect().bottom : 0;
+          const delta = reveal.getBoundingClientRect().top - (under + 10);
+          if (Math.abs(delta) < 3) return;
+          const still = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+          window.scrollBy({ top: delta, behavior: still ? 'auto' : 'smooth' });
+        });
+      } else ctx.submit({ read: true });
     });
     root.append(...[
       el('p', { class: 'worked__kicker', text: activity.kicker || w('Answer in your own words') }),

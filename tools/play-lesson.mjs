@@ -322,6 +322,8 @@ for (; steps < 60; steps++) {
       const near = hit >= 0 ? hit : texts.findIndex((x) => x.includes(want) && want.length > 1);
       if (near >= 0) idx = near;
     }
+    // WATCH="<prompt fragment>" prints and photographs the sheet for one named card, answered right or wrong,
+    // so a pass can show the feedback a child reads instead of describing it.
     // WRONG="<prompt fragment>" answers that one card incorrectly, so a pass can read the feedback a child
     // actually gets instead of trusting the card that was written. It prints the sheet verbatim.
     const wrongMode = !!(process.env.WRONG && choicePrompt.includes(process.env.WRONG));
@@ -349,6 +351,16 @@ for (; steps < 60; steps++) {
       console.log(`  OPTIONS AT HINT: ${JSON.stringify(optState)}`);
       console.log(`  GREEN AT HINT: ${optState.filter((o) => o.correct).length}  CROSSED: ${optState.filter((o) => o.out).length}`);
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/wrong-${steps}.png` }).catch(() => {});
+    } else if (process.env.WATCH && choicePrompt.includes(process.env.WATCH)) {
+      const sheet = await page.evaluate(() => {
+        const s = document.querySelector('.sheet');
+        if (!s) return null;
+        const q = (sel) => (s.querySelector(sel)?.textContent || '').trim();
+        return { title: q('.sheet__title'), why: q('.sheet__why'), body: q('.sheet__body') };
+      });
+      console.log(`  CARD: ${JSON.stringify(choicePrompt)} picked ${JSON.stringify(texts[idx])}`);
+      console.log(`  FEEDBACK: ${JSON.stringify(sheet)}`);
+      await page.screenshot({ path: `${SHOTS || '/tmp'}/watch-${steps}.png` }).catch(() => {});
     }
   } else if (await tfs.count()) {
     // True/false shows the same two buttons whatever the card asks, so the only guide is the packs that use the
