@@ -280,6 +280,15 @@ def debris(token):
         return False                                  # a list bullet, which the book itself prints
     if NUMBERING.match(token):
         return False
+    if all('\u0CBE' <= char <= '\u0CD6' or '\u0CE2' <= char <= '\u0CE3' for char in token):
+        # A token of nothing but vowel signs and viramas is never a word: every one of those marks hangs off
+        # the letter before it, so a sign with no letter cannot stand alone in Kannada. What prints them bare
+        # is the page's alphabet band (`... ಖಿ ಖಿಔ ೃ ಅಭ್ಯಾಸ`), and leaving them in place let tidy()'s "a space
+        # in front of a sign is never right" rule weld the mark onto the word before it -- the Class 1 drill
+        # `ಜೂಲು ೂ ಕಡೂರು` came out as `ಜೂಲುೂ` (defect #164). Dropping the bare mark cannot lose a word, because
+        # a mark is not a word, and the anusvara/visarga are below U+0CBE so a real `ಂ` glued to its word
+        # (`ಕೊ ಂಬಿನಿಳಿ`) is a token with letters in it and is untouched by this test.
+        return True
     has_kannada = re.search('[\u0C80-\u0CFF]', token)
     has_latin = re.search('[A-Za-z@|!~`\\\\]', token)
     if not has_kannada:

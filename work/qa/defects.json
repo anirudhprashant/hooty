@@ -1,5 +1,5 @@
 {
- "next": 170,
+ "next": 171,
  "items": [
   {
    "id": 1,
@@ -3362,6 +3362,17 @@
    "found_at": "2026-12-01 16:16",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 170,
+   "title": "13 Kannada cut paragraphs still carry the font's raw glyphs in a clean paragraph, so a lesson would print 'ಆಚgu' and 'ಮೈದಾನzಲಿ'",
+   "where": "work/kannada-g1/kn/ch11.json paragraphs 3 and 8, work/kannada-g1/kn/ch02.json 50, ch03.json 50, ch01.json 51 and 62; work/kannada-g3/kn/ch05.json 6,34,42,82,125,145,173",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-01 18:52",
+   "status": "open",
+   "evidence": "1 Dec 18:35 pass: a scan of every cut lesson for [A-Za-z] or a latin-1 glyph in lesson['paragraphs'] (not the damaged list) found 13. Examples verbatim: 'ಜನುಮ ದಿನದ ಆಚgu' (should be ಆಚರಣೆ), 'ಶಾಲಾ ಮೈದಾನzಲಿ' (ಮೈದಾನದಲ್ಲಿ), '1947 ಆಗಸ್್ಟ 15ರಂದು' (ಆಗಸ್ಟ್), 'ಎನ್ನುತ್ತ ಟೆಂಪೋ ಹತಿz', 'ಬೇರೆ ಭಾಷೆUಳಿ'. These are accepted paragraphs, so they ship as reading text; the damaged-list lane never sees them. --polish would drop two of them (ಆಚgu, ಎಚg) because debris() calls a vowel-initial token with a Latin key chart furniture, so polish is not the fix; they need the same torn-key reading the repair uses, applied to paragraph lines.",
    "history": []
   }
  ]
