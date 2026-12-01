@@ -34,8 +34,13 @@ function plane(xmin, xmax, ymin, ymax, u, ox, oy) {
   const X = (x) => ox + x * u, Y = (y) => oy - y * u, kids = [];
   for (let x = xmin; x <= xmax; x++) kids.push(L(X(x), Y(ymin), X(x), Y(ymax), x === 0 ? INK : '#ddd6ee', x === 0 ? 3 : 1.5));
   for (let y = ymin; y <= ymax; y++) kids.push(L(X(xmin), Y(y), X(xmax), Y(y), y === 0 ? INK : '#ddd6ee', y === 0 ? 3 : 1.5));
-  for (let x = xmin; x <= xmax; x++) if (x && x % 2 === 0) kids.push(T(X(x), Y(0) + 18, x, { z: 14, w: 600, f: '#6b5a8a' }));
-  for (let y = ymin; y <= ymax; y++) if (y && y % 2 === 0) kids.push(T(X(0) - 8, Y(y) + 4, y, { z: 14, w: 600, f: '#6b5a8a', a: 'end' }));
+  // Axis numerals are read at phone size, where a 14-unit label lands at about 8 px: at that size a pale lilac digit
+  // is texture, not a number. Bigger and darker, and set a little further off the axis so the digits clear the line.
+  // A grid that runs to the card's edge (the parabola's y goes to -4 at y=294) would push its lowest numeral off the
+  // card, so the label is kept inside the safe area instead of being pinned to the axis.
+  const inCard = (y) => Math.max(14, Math.min(H - 12, y));
+  for (let x = xmin; x <= xmax; x++) if (x && x % 2 === 0) kids.push(T(X(x), inCard(Y(0) + 22), x, { z: 19, w: 700, f: '#443a63' }));
+  for (let y = ymin; y <= ymax; y++) if (y && y % 2 === 0) kids.push(T(X(0) - 10, inCard(Y(y) + 5), y, { z: 19, w: 700, f: '#443a63', a: 'end' }));
   return { X, Y, kids };
 }
 const clipTo = (id, x, y, w, h, kids) => [s('clipPath', { id }, R(x, y, w, h, '#000', { w: 0 })), s('g', { 'clip-path': `url(#${id})` }, kids)];

@@ -338,6 +338,16 @@ for (; steps < 60; steps++) {
       });
       console.log(`  WRONG: ${JSON.stringify(choicePrompt)} -> ${JSON.stringify(texts[idx])}`);
       console.log(`  FEEDBACK: ${JSON.stringify(sheet)}`);
+      // The state of the four choices while the hint is on screen: a first miss must not paint the right answer green,
+      // and the choices the hint names must already be crossed out, or the sheet's own words are false.
+      const optState = await page.evaluate(() => [...document.querySelectorAll('.option')].map((b) => ({
+        text: (b.textContent || '').trim().slice(0, 30),
+        correct: b.classList.contains('option--correct'),
+        wrong: b.classList.contains('option--wrong'),
+        out: b.classList.contains('option--out'),
+      })));
+      console.log(`  OPTIONS AT HINT: ${JSON.stringify(optState)}`);
+      console.log(`  GREEN AT HINT: ${optState.filter((o) => o.correct).length}  CROSSED: ${optState.filter((o) => o.out).length}`);
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/wrong-${steps}.png` }).catch(() => {});
     }
   } else if (await tfs.count()) {
