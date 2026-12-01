@@ -490,6 +490,13 @@ def accepts(text):
         return None                                   # a Latin letter left inside Kannada is still damage
     if text[:1] and '\u0CBE' <= text[0] <= '\u0CD6':
         return None                                   # the line starts mid-word; its head never reached the page
+    # ಅನುಸ್ವಾರ and ವಿಸರ್ಗ close a syllable that already carries its letter, so `ಂ` and `ಃ` can never stand
+    # on their own: a bare one at the head of a line or after a space is a mark whose letter was lost. The
+    # join in kannada-sl-g3 p026 left `ವಜ್ರದ ಂ` and this gate let it through, because both marks live below
+    # U+0CBE and so were never inside MARK — the "a sign must follow a letter" test above could not see them.
+    for index, char in enumerate(text):
+        if char in '\u0C82\u0C83' and (index == 0 or not '\u0C80' <= text[index - 1] <= '\u0CFF'):
+            return None
     # A vowel sign only ever hangs off the letter before it. A sign that follows a space, a comma or a digit
     # is a repair that put the sign back but lost the letter it belonged to, so the line is still not text.
     for sign in MARK.finditer(text):
@@ -618,6 +625,12 @@ def readings(token, fixups):
         reading = re.sub(r'(?<=[\u0C95-\u0CB9\u0CCD])\.(?=[\u0CBE-\u0CCC\u0CCE-\u0CD6])', '', reading)
         if reading not in out:
             out.append(reading)
+    # The reph's two possible homes, tried after the table has done its work so a token is only offered the
+    # positions its letters can actually take.
+    for reading in list(out):
+        for variant in reph_positions(reading):
+            if variant not in out:
+                out.append(variant)
     return out
 
 
@@ -681,6 +694,34 @@ def reorder(text):
     for glyph, replacement in REORDER:
         text = text.replace(glyph, replacement)
     return text
+
+
+# The ra-reph. The font draws it as a stroke hanging off a letter, and pdftotext sometimes copies that stroke
+# one letter late: `ಪಶ್ರ್ನಿಸಿದ` is ಪ್ರಶ್ನಿಸಿದ, `ಮಾಗ್ರದ` is ಮಾರ್ಗದ, `ಪತಿP್ರ` is ಪತ್ರಿಕ. Nothing here decides
+# which position is right — a reph and a following ರ are the same two Unicode characters (್ + ರ against ರ + ್)
+# and only the word says which it is. So every position is offered as a reading and the vocabulary gate keeps
+# the one whose word the books already print; a reph that no book supports changes nothing at all. The sign
+# sits between the two letters in the source (`ತ` + `ಿ` + `ಕ್ರ` for ಪತ್ರಿಕ), so it is allowed to travel with
+# them, and it needs a consonant on both sides to be the reph of either.
+REPH = re.compile(r'([\u0C95-\u0CB9])([\u0CBE\u0CBF\u0CC0\u0CC1\u0CC2\u0CC3\u0CC6\u0CC7\u0CC8\u0CCA\u0CCB\u0CCC]?)'
+                  r'([\u0C95-\u0CB9])\u0CCD\u0CB0')
+
+
+def reph_positions(reading):
+    """The same reading with the reph moved one letter forward, in both orders Kannada can write it.
+
+    `A B ್ರ` reads A + ್ + ರ + B when the reph hangs on the letter before (ಪ್ರಶ, ತ್ರಿಕ) and A + ರ + ್ + B
+    when it is a plain ra joining the letter after (ಮಾರ್ಗ, ದರ್ಶನ). Both are offered; the gate chooses.
+    """
+    extra = []
+    for match in REPH.finditer(reading):
+        first, sign, second = match.group(1), match.group(2), match.group(3)
+        for moved in (first + '\u0CCD\u0CB0' + sign + second,
+                      first + sign + '\u0CB0\u0CCD' + second):
+            variant = reading[:match.start()] + moved + reading[match.end():]
+            if variant != reading and variant not in extra:
+                extra.append(variant)
+    return extra
 
 
 def clean_candidate(text, fixups, chart=True, band=True):
@@ -783,7 +824,7 @@ def keeps_words(text, candidate):
     return True
 
 
-def join_pages(fixups, slug=None, dry=False, depth=2):
+def join_pages(fixups, slug=None, dry=False, depth=3):
     """Put a printed line back together after pdftotext cut it in two.
 
     The Nudi font is set as separate glyph runs, so one printed line often arrives as two: the head ends in
@@ -791,10 +832,14 @@ def join_pages(fixups, slug=None, dry=False, depth=2):
     two halves are joined and handed to the same repair (and the same vocabulary gate) as any other damaged
     line, and only a join that reads as words the books already print is written back.
 
-    Two lines back, no further. A word is cut once in these books, and a word cut twice (`ಅಕ್ಷರU¼` /
-    `À £` / `À ುÀ ್ನ`) still lands inside that window. Reaching a third line back starts to bridge two
-    separate blocks of the page: on `kannada-g1` p069 it welded a scrambled duplicate of the next paragraph
-    into `ಕೆಳಗಳ ಲ್ಲಿ`, which is not a word, so the window stops at two.
+    Three lines back. A word is cut once in these books, but the page also breaks a *sentence* across three
+    physical lines, and the middle one is a run of signs with no letter of its own (`À ್ಲ ಸೂಕª` / `್ತ Àದುದ£ುÀ ್ನ
+    ಗುರುತಿಸಿ`), so a two-line window never sees a whole word and the run stays damaged. At three, 25 lines come
+    back as real sentences (`ಹಿಂದಿನ, ಮುಂದಿನ ಪದಗಳನ್ನು`, `ಜಲಚರಗಳನ್ನು ನೋಡಿ ದೋಣಿ, ಹಡಗ`) against 6 at two. Every
+    candidate still has to pass keeps_words, keeps_letters and the vocabulary gate, and only lines that are
+    torn on *every* part are joined, so reaching further only ever offers more text to the same proof. Beyond
+    three it starts to bridge two separate blocks: at four it welded the stray `ಂ` of the next block onto
+    `ವಜ್ರದ` (kannada-sl-g3 p026), which is why the window stops here.
 
     The page is what gets rewritten, so the cut has to be rebuilt for the book afterwards:
       python3 tools/kannada-repair.py --join --book kannada-g3
