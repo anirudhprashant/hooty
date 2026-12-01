@@ -1048,10 +1048,31 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 .worked__kicker { margin: 0 0 var(--s2); color: var(--secondary, #c0267c); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: var(--fs-sm); }
 .worked__problem { margin: 0 0 var(--s3); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); line-height: 1.35; }
 .worked__steps { list-style: none; margin: var(--s3) 0; padding: 0; display: grid; gap: var(--s2); counter-reset: step; }
-.worked__step { counter-increment: step; position: relative; padding: var(--s3) var(--s4) var(--s3) 56px; border-radius: var(--radius-md); background: var(--primary-soft); line-height: 1.5; }
+.worked__step { counter-increment: step; position: relative; padding: var(--s3) var(--s4) var(--s3) 56px; border-radius: var(--radius-md); background: var(--primary-soft); line-height: 1.5; scroll-margin-block: 84px 96px; }
+/* The worked example is the most read card in a maths lesson and the way forward sat under a phone screen once the
+   last step was revealed: the actions are the card's last child, so every step grew the list above them and
+   "Got it, my turn" ended 29-76 px below an 844 fold on the 493 cards that carry a picture. The bar is pinned to the
+   bottom of the screen while it would otherwise be out of reach, on the card's own surface so the words never read
+   through it, and because it is still the card's last child the end of the page puts it back in its own place under
+   the answer. The speaker moves up beside the kicker and Back shrinks to its words, so the pinned row is one line of
+   card instead of two. */
+.worked__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s2); }
+.worked__head .worked__kicker { margin: 0; }
+.worked__listen { width: 36px; height: 36px; flex: 0 0 36px; margin-right: -8px; background: transparent; color: var(--text-muted); }
+@media (hover: hover) { .worked__listen:hover { background: var(--surface-alt); color: var(--text); } }
+.activity--worked .model-fig { margin: var(--s2) 0 var(--s3); }
+.activity--worked .activity__actions {
+  position: sticky; bottom: 0; z-index: 15;
+  margin-top: var(--s4);
+  padding-block: var(--s2) calc(var(--s2) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  box-shadow: 0 -1px 0 color-mix(in srgb, var(--text) 10%, transparent), 0 -12px 16px -14px rgba(0, 0, 0, 0.45);
+}
+.activity--worked .activity__actions .btn--block { flex: 1 1 auto; width: auto; min-width: 0; }
+
 .worked__step::before { content: counter(step); position: absolute; left: 14px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--primary-text); font-weight: 800; }
 .worked__step.is-new { animation: rise 0.35s var(--ease-out) both; }
-.worked__answer { margin: var(--s3) 0; padding: var(--s3) var(--s4); border-radius: var(--radius-md); background: var(--success-soft); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); }
+.worked__answer { margin: var(--s3) 0; padding: var(--s3) var(--s4); border-radius: var(--radius-md); background: var(--success-soft); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); scroll-margin-block: 84px 96px; }
 .sheet__steps { margin: var(--s3) 0 0; padding-left: 1.3em; line-height: 1.5; }
 .sheet__why { margin: var(--s2) 0 0; font-weight: 700; }
 @media (min-width: 700px) { .worked__problem { font-size: 1.5rem; } .worked__step { font-size: 1.1875rem; } }
@@ -1434,27 +1455,33 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 
 .concept-line__hint { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-sm); }
 
-/* A number pad for the early classes: numbers big enough for a small finger, and no keyboard over the card. */
+/* A number pad for the early classes: numbers big enough for a small finger, and no keyboard over the card.
+   Four across rather than three, because three columns need a fourth row for the zero and the delete key and that
+   row fell off the bottom of a phone whenever the question ran to four or five lines: a Class 1 child could type
+   the first digit and not the second, and had no way to rub out a mistake. Three rows of 48 px put the whole pad on
+   the card, and 1-9 then point-zero-delete reads in order, like a calculator. */
 .keypad {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  max-width: 300px;
-  margin: 12px auto 0;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 8px auto 0;
 }
+/* The card closes its own spacing up when the pad is showing, so a four- or five-line question and the whole pad
+   still share one phone screen (the longest numeric question in Classes 1-4 measured 9 px over without this). */
+.activity.has-keypad .activity__prompt { margin-bottom: var(--s4); }
 .keypad__key {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 54px;
+  min-height: 46px;
   padding: 0;
   font-family: var(--font-display, inherit);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   color: #3a2560;
   background: #fdf6ff;
   border: 2px solid #e2d4f0;
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 2px 0 #e2d4f0;
   cursor: pointer;
 }

@@ -43,6 +43,9 @@ export default {
           onclick: () => { press(key); input.focus(); },
         }, [key === 'del' ? '⌫' : key])),
       ]);
+      // A pad under a long question is the one thing that must not fall off the phone: the card closes its own
+      // spacing up so the whole pad is on the screen (`has-keypad` in ui.css).
+      root.classList.add('has-keypad');
     }
     const hint = activity.hint
       ? el('button', {
