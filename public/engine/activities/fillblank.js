@@ -55,11 +55,22 @@ export default {
         }, [t('hint')])
       : null;
 
-    root.append(
-      el('p', { class: 'activity__prompt', text: activity.prompt }),
-      el('div', { class: 'input-row' }, [input, submit, hint].filter(Boolean)),
-      keypad || '',
-    );
+    const inputRow = el('div', { class: 'input-row' }, [input, submit, hint].filter(Boolean));
+    if (keypad) {
+      // Everything a child answers with is one tray at the foot of the card: at the text size a grandparent sets,
+      // a five-line question pushed the answer box and the pad clean off the phone. The tray stays in reach while
+      // the question scrolls above it, and the pad is dropped once the answer is marked, because its keys are dead
+      // from then on and a pinned dead pad would sit over the feedback sheet.
+      root.append(
+        el('p', { class: 'activity__prompt', text: activity.prompt }),
+        el('div', { class: 'fillblank__tray' }, [inputRow, keypad]),
+      );
+    } else {
+      root.append(
+        el('p', { class: 'activity__prompt', text: activity.prompt }),
+        inputRow,
+      );
+    }
     // Focus after the card settles, except when the pad is showing: on a phone that pops the keyboard up over the
     // card and hides the pad the child was given instead.
     if (!keypad) setTimeout(() => input.focus(), 60);
@@ -73,6 +84,7 @@ export default {
         submit.disabled = true;
         if (hint) hint.disabled = true;
         input.classList.add(correct ? 'text-input--correct' : 'text-input--wrong');
+        root.classList.add('is-graded');
         return correct;
       },
     };

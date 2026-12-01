@@ -1469,6 +1469,23 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 /* The card closes its own spacing up when the pad is showing, so a four- or five-line question and the whole pad
    still share one phone screen (the longest numeric question in Classes 1-4 measured 9 px over without this). */
 .activity.has-keypad .activity__prompt { margin-bottom: var(--s4); }
+/* At the text size a grandparent sets (1.5x), a 130-character question is ten lines and no answer tray can share
+   the screen with it: measured 52-435 px of pad under an 844 phone. The question becomes the one thing that
+   scrolls, inside the card, so the box and the pad stay where the child can reach them and the page itself does
+   not move. At the normal size nothing is tall enough to hit this cap and the card is unchanged. */
+.activity.has-keypad .activity__prompt { max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; }
+/* The answer box and the pad travel together as one tray. At the bigger text sizes a parent can set, a long
+   question pushed the box and the pad off the phone entirely (measured 52-435 px under an 844 screen with the
+   text-size setting at 1.5), so the tray is pinned to the foot of the screen while the question scrolls above
+   it. A hairline marks the edge; nothing else, so a short card does not grow a floating band it does not need. */
+.fillblank__tray {
+  position: sticky; bottom: 0; z-index: 15;
+  margin-inline: calc(-1 * var(--s2)); padding: var(--s2) var(--s2) calc(var(--s2) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  box-shadow: 0 -1px 0 color-mix(in srgb, var(--text) 8%, transparent);
+}
+.activity.has-keypad.is-graded .keypad { display: none; }
+.activity.has-keypad.is-graded .fillblank__tray { position: static; }
 .keypad__key {
   display: flex;
   align-items: center;
