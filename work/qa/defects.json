@@ -1,5 +1,5 @@
 {
- "next": 163,
+ "next": 165,
  "items": [
   {
    "id": 1,
@@ -3207,6 +3207,28 @@
    "fix_evidence": "Live source work/hindi-g8/ch02 fixes all three: a1 body 'लेखक और उसका परिवार ... महसूस करते हैं' (compound subject, was करता है); a2 option 4 is 'सोया हुआ' (was the non-word 'नींदा'); a5 explanation is 'आँगन के आम के पेड़ पर तोते और कौए जैसे अलग-अलग पक्षी रहते हैं।' (was the garbled तोते/कौए line). Carried to the site by publish ce9ae9ad.",
    "verified_at": "2026-12-01 10:21",
    "verify_evidence": "hooty.org build d792f91b: curl -A 'Mozilla/5.0' https://hooty.org/content/packs/hindi-g8/pack.json and read hindi-g8-ch2-l1 a1/a2/a5 — body करते हैं, option सोया हुआ, explanation आँगन के आम के पेड़ पर तोते और कौए जैसे अलग-अलग पक्षी रहते हैं।; no नींदा in any of the three."
+  },
+  {
+   "id": 163,
+   "title": "Kannada repair has no moves left on the 113 waiting lines: forcing the corpus through the gate turns them into half-words, so the next pass needs re-extraction, not another rule",
+   "where": "work/kannada-g3/kn/ch02,ch03,ch05, work/kannada-g1/kn/ch04,ch08,ch11,ch17, work/kannada-sl-g3/kn/ch01 (113 damaged lines); e.g. work/kn/kannada-g3/p1-01-p045.txt lines 14-20",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-01 13:02",
+   "status": "open",
+   "evidence": "1 Dec 12:35 pass: --report 113 waiting, --apply put back 0, --join (depth 3) rejoined 0. Every rule tried was measured against the report and moved nothing. What is left is not a glyph question: (a) 50 lines open mid-word and the head is on the page before; (b) the rest are cut at the tail or shredded inside the word - p1-01-p045 prints one sentence as 7 physical lines 'ಸಾಲಿನ ಅಕg' / '್ಷ U' / 'À ಳಿ' / 'À ಗೆ ತಾಗzಂ' / 'ತೆ ಸಾಲುಗಳ ನಡು ವೆ ಸೂಕ್ತ ಸ್ಥಳವ' / 'À £' / 'À ುÀ ್ನ ಬಿಟ್ಟು ಬರೆಯಬೇಕು.', where ಅಕ್ಷರ comes out as ಕ,ರ,್,ಷ (visual order, not logical). A glyph override cannot reorder letters. To test the corpus wall I added the 15 blocking words to the corpus in memory and re-ran the repair: the lines that then passed came out as 'ಹೀಗಿರಲು ಒಂದು ದಿನ ಆ ಬೆಸನ', 'ಗ್ರಾವುಕ್ಕೆ ದಾಳಿಯಿಟ್ಟರು', 'ಕಳು ಹಿಸಿದ', 'ವಸೂ', 'ಪವ' - half-words and misspellings the gate is right to refuse. Also measured: join depth 4 now rejoins 7 lines site-wide (the old ಂ weld at sl-g3 p026 is refused by accepts() today) but all 7 are in books with 0 lessons cut, so the 113 does not move. Fix = re-extract p042-p049 of kannada-g3 and the g1/sl-g3 pages with a reader that keeps glyph runs in logical order; no more rules or overrides on the current page text.",
+   "history": []
+  },
+  {
+   "id": 164,
+   "title": "kannada-repair --polish welds a chart mark onto the word before it, so cleaning the alphabet band out of a paragraph would print 'ಜೂಲುೂ' and 'ಔೃ'",
+   "where": "tools/kannada-repair.py polish() -> tidy(); work/kannada-g1/kn/ch10.json paragraph 0, and 153 paragraphs across g1 (99), g3 (34), sl-g3 (16), g5 (4)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-01 13:06",
+   "status": "open",
+   "evidence": "1 Dec 12:35 pass, dry run of --polish: 153 paragraphs would change, and the changes are right where they strip ಖಿಃ/ಖಿಔ/ಖಿ, but tidy()'s 'a space in front of a vowel sign is never right' rule closes the space after a standalone chart mark too. Before: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲು ೂ ಕಡೂರು ... ಓ ಔ ಖಿ ಖಿಔ ೃ ಅಭ್ಯಾಸ'. After: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲುೂ ಕಡೂರು ... ಓ ಔೃ ಅಭ್ಯಾಸ'. A mark that is followed by a space is page furniture, not the pre-sign of the next letter, so the space must stand and the mark must be dropped. Do not run --polish until that is fixed. Second reason it does not stick today: polish writes only the cut, and ktbs-book rebuilds the paragraphs from work/kn/*.txt on the next cut, so the band comes straight back (same shape as #71).",
+   "history": []
   }
  ]
 }
