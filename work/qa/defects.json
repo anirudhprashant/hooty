@@ -1,5 +1,5 @@
 {
- "next": 155,
+ "next": 156,
  "items": [
   {
    "id": 1,
@@ -3062,6 +3062,17 @@
    "found_at": "2026-12-01 01:49",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 155,
+   "title": "50 Kannada lines still open mid-word: the tear runs through three bare-sign lines, so the joiner's 3-line window cannot rebuild it",
+   "where": "work/kannada-g3/kn/ch05.json 21, ch02 10, work/kannada-sl-g3/kn/ch01.json 8, kannada-g3 ch03 4, kannada-g1 ch11/ch17 2 each; e.g. g1 ch17 at=8 '್ತು ಬಲೆಯನ್ನು ತೆUz' and its head 'ಹೀಗಿರಲು ಒಂದು ದಿನ ಆ ಬೆ¸£' two lines above; g3 ch02 at=2 'ು್ನ ಕಾಣುತ್ತೇವೆ ಅಲ್ಲವೇ ?'",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-01 06:47",
+   "status": "open",
+   "evidence": "1 Dec 06:35 pass: --join at depth 3 (raised from 2) rejoined 74 lines site-wide and took damaged 120->114; these 50 are what the same run still cannot read. The head is not on the previous page in every case: the page prints the middle of the word as a run of bare strokes ('À ್ಲ ಸೂಕª' / '್ತ Àದುದ£ುÀ ್ನ'), so a wider window starts bridging two blocks and the stray anusvara of the next block got welded on at depth 4 (kannada-sl-g3 p026 'ವಜ್ರದ ಂ'). A fix needs the page, not a bigger window: either join across the page break with page order known, or re-extract those pages with a glyph-run reader.",
    "history": []
   }
  ]
