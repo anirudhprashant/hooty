@@ -1,3 +1,73 @@
+# Fix lane handoff — 2026-12-01 21:45 IST pass
+
+Branch `shift/fix`, from main `24f297cc` (merged clean). Worked from
+`work/qa/verify-2026-12-01-2100.md` (live build `ec3cb19e`). Tool changes this pass:
+`tools/play-lesson.mjs` (new `WATCH=` mode), `tools/assemble-pack.py` (citation scrub), and a new
+`tools/probe-169.mjs`. Commits: `bb4d6893` (#169), `257884d4` (#175), `efae536e` (#173).
+
+## #169 — a revealed checkpoint answer put Next 80 px under an 844 phone (fixed, every lesson)
+
+The worst item on the site and the one every teaching lesson shares: 3,091 explain checkpoints.
+
+**Cause:** `public/engine/activities/explain.js` revealed the answer then called
+`reveal.scrollIntoView({block:'nearest'})`. The panel (answer + the tick list) is taller than a phone,
+so scrolling to it left the action bar below the fold — measured +80 px on `mathematics-g5-ch1-l1`
+step 2, exactly the verifier's number — and the top of the panel could sit under the sticky
+`.lesson__bar`.
+
+**Changed:** the card adds `is-revealed` on reveal, and scrolls the answer to 10 px under the lesson
+bar (respecting `prefers-reduced-motion`). `ui.css` pins `.activity--explain.is-revealed
+.activity__actions` to the bottom of the screen on the card's own surface, with a soft top shadow and
+a safe-area pad. The bar is still the card's last child, so at the end of the page it returns to its
+own place under the last tick and nothing can stay hidden behind it — the same idiom as the feedback
+sheet's `position: sticky; bottom`.
+
+**Proof** (`tools/probe-169.mjs <book> <lesson>`, 390×844, then eyeballed the shots):
+`mathematics-g5-ch1-l1` +80 → bar 88 px on screen, answer top at 90 (lesson bar bottom 72);
+`social-science-g7-ch5-l6` +80 → flush at 0 with the bar pinned; `english-g9-ch2-l2` and
+`mathematics-g3-ch1-l2` 88 px on screen; 1280×900 desktop clean; 390×640 clean; reduced-motion lands
+at max scroll with every tick visible. Sweeps: 4 + 6 lessons, 10 of 10 played through and celebrated.
+
+## #175 — a "Why is the claim wrong?" card answered "This is right because…" (fixed, 55 lines)
+
+A child picking the correction was told the wrong claim was right. 55 explanation lines in 16 books
+opened `This is right because …` under a prompt that asks why a claim is wrong.
+
+**Changed:** sources rewritten to `The claim is wrong because …`; the three whose support sentence
+began with a pronoun (the two Sun cards in the-world-around-us-g4 ch10, the Grey Wagtail card in
+the-world-around-us-g3 ch06) hand-written so the sentence names its subject instead of pointing at the
+option. 16 packs rebuilt.
+
+**Proof, on screen** (`WATCH="bullock carts came before boats"`):
+`mathematics-g5-ch1-l1-d1` → "Correct! The claim is wrong because boats came much before bullock
+carts." (shot `/tmp/watch-38.png`); `the-world-around-us-g4-ch10-l2-d4` → "The claim is wrong because
+the Sun does not stay in one place: it rises and then moves upwards across the sky."
+
+## #173 — 59 explanations opened with a bare verb (fixed at the cause, 82 lines)
+
+`the-world-around-us-g3-ch1-l1-d1` read " says visitors sit, talk…". The source said "Fact 1.8 says
+visitors sit…"; the build's LEAK scrub deleted `Fact 1.8` and left the verb standing.
+
+**Changed** (`tools/assemble-pack.py`): a citation followed by a lower-case word is being used as the
+subject of its sentence, so it is replaced by `The text` (capital only at a sentence start, so
+"As the text shows…" reads); a bare bracketed citation is still deleted. 82 source lines that named
+facts outright were rewritten (77 to `the text`, the 8 plural ones given singular agreement), plus one
+science-g7 card whose why line was three citations strung together.
+
+**Proof, measured on the rebuilt packs:** 59 lines opening with a bare verb → 0; 82 `Fact N.N`
+references → 0. On screen: `the-world-around-us-g3-ch1-l1-d1` → "The text says visitors sit, talk,
+share jokes, and laugh together."
+
+## Left
+
+- **#141** is the design lane's (fixed as `439a8238` on `shift/design`, not in this branch).
+- **#174** is a content rewrite, not a line edit; it is now a head of the teach queue in
+  `work/PLAYBOOK.md` with what a real fix requires.
+- **#171 / #172** unchanged and with teach.
+
+Publish: `cronjob_manage` is not available in this session's toolset, so `work/qa/PUBLISH_NOW` was
+written instead; the watchdog should chase it.
+
 # Fix lane handoff — 2026-12-01 15:45 IST pass
 
 Branch `shift/fix`, from main `54d365af`. Tool change this pass: `tools/play-lesson.mjs`.

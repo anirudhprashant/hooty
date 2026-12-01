@@ -3366,7 +3366,7 @@
    "kind": "design",
    "found_by": "teach",
    "found_at": "2026-12-01 16:16",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
    "history": [
     {
@@ -3374,11 +3374,20 @@
      "to": "open",
      "why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-01 22:19",
+     "to": "fixed",
+     "why": "",
+     "evidence": "explain.js marks the card is-revealed; ui.css pins the action bar to the bottom of the screen and the answer is scrolled to just under the lesson bar. Measured on the local build the way the verifier did: mathematics-g5-ch1-l1 step 2 went from Next 80px below an 844 fold to 88px on screen, social-science-g7-ch5-l6 from +80 to flush at 0 (sticky engaged), english-g9-ch2-l2 and mathematics-g3-ch1-l2 88px on screen. 1280x900 desktop also clean. tools/probe-169.mjs holds the measurement; 4 lessons swept clean."
     }
    ],
    "verified_at": "2026-12-01 21:24",
    "verify_evidence": "",
-   "reopened_why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint."
+   "reopened_why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint.",
+   "fixed_at": "2026-12-01 22:19",
+   "fix_commit": "bb4d6893",
+   "fix_evidence": "explain.js marks the card is-revealed; ui.css pins the action bar to the bottom of the screen and the answer is scrolled to just under the lesson bar. Measured on the local build the way the verifier did: mathematics-g5-ch1-l1 step 2 went from Next 80px below an 844 fold to 88px on screen, social-science-g7-ch5-l6 from +80 to flush at 0 (sticky engaged), english-g9-ch2-l2 and mathematics-g3-ch1-l2 88px on screen. 1280x900 desktop also clean. tools/probe-169.mjs holds the measurement; 4 lessons swept clean."
   },
   {
    "id": 170,
@@ -3420,9 +3429,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live build ec3cb19e, packs fetched from hooty.org with ?x=. the-world-around-us-g3-ch1-l1-d1 explanation reads exactly ' says visitors sit, talk, share jokes, and laugh together.' — the subject 'The text' was stripped in generation; the same line is shown to the child after answering.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 22:19",
+     "to": "fixed",
+     "why": "",
+     "evidence": "assemble-pack's citation scrub now replaces a citation used as a sentence subject with 'The text' (capital only at a sentence start) instead of deleting it and leaving the verb; 82 source lines naming facts rewritten. Packs measured after rebuild: 59 lines opening with a bare verb -> 0, 82 'Fact N.N' references -> 0. On screen the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'"
+    }
+   ],
+   "fixed_at": "2026-12-01 22:19",
+   "fix_commit": "efae536e",
+   "fix_evidence": "assemble-pack's citation scrub now replaces a citation used as a sentence subject with 'The text' (capital only at a sentence start) instead of deleting it and leaving the verb; 82 source lines naming facts rewritten. Packs measured after rebuild: 59 lines opening with a bare verb -> 0, 82 'Fact N.N' references -> 0. On screen the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'"
   },
   {
    "id": 174,
@@ -3442,9 +3461,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live build ec3cb19e, counted from live packs: 1,538 explanations open 'This is right because'; 53 of those sit on a card whose prompt says the claim is wrong. mathematics-g5-ch1-l1-d1 asks 'Why is the claim wrong?' and answers 'This is right because boats came much before bullock carts.'",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 22:19",
+     "to": "fixed",
+     "why": "",
+     "evidence": "55 explanations in 16 books now read 'The claim is wrong because ...' instead of 'This is right because ...'; the three whose support line began with a pronoun (two Sun cards, the Grey Wagtail card) rewritten to name their subject. Sources edited and 16 packs rebuilt. On screen: mathematics-g5-ch1-l1-d1 shows 'Correct! The claim is wrong because boats came much before bullock carts.'; the-world-around-us-g4-ch10-l2-d4 shows the Sun rewrite."
+    }
+   ],
+   "fixed_at": "2026-12-01 22:19",
+   "fix_commit": "257884d4",
+   "fix_evidence": "55 explanations in 16 books now read 'The claim is wrong because ...' instead of 'This is right because ...'; the three whose support line began with a pronoun (two Sun cards, the Grey Wagtail card) rewritten to name their subject. Sources edited and 16 packs rebuilt. On screen: mathematics-g5-ch1-l1-d1 shows 'Correct! The claim is wrong because boats came much before bullock carts.'; the-world-around-us-g4-ch10-l2-d4 shows the Sun rewrite."
   }
  ]
 }
