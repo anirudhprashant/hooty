@@ -14,9 +14,12 @@ This measures that gap from the chapter sources, not from memory:
     lesson. The fact it tests is the chapter fact that best matches the question's answer or claim.
 
 Repair is deterministic and only for the safe shape: one or two missing facts are appended to the last
-concept card in the book's own words (the fact's `say`), with a key point each. Three or more missing facts
-mean the lesson needs a new concept card, which is written by hand from the fact list this tool prints — a
-machine should not invent a card title.
+concept card in the book's own words (the fact's `say`), **as their own paragraph**, with a key point
+each. The paragraph break is load-bearing: `public/engine/activities/concept.js` turns each blank-line
+paragraph into one spoken step of the card, so a sentence merged into an existing paragraph lengthens
+that step until the way forward sits under the phone's edge (measured live: a 651-character paragraph
+cut mid-sentence at 390x844). Three or more missing facts mean the lesson needs a new concept card,
+which is written by hand from the fact list this tool prints — a machine should not invent a card title.
 
 Usage:
   python3 tools/fact-coverage.py                 # whole catalogue, counts + worst lessons
@@ -181,6 +184,12 @@ META_FACT = re.compile(
     r'\b(example table|the table|this table|the chart|the text|the page|the book|the lesson|'
     r'worksheet|the exercise|exercise \d|the activity|the picture)\b', re.I)
 
+# A concept card speaks one paragraph per step, and once a lesson is past a third of its way through it shows
+# two paragraphs together. Measured at 390x844 with tools/len-probe.mjs: 300/400/460 characters fit exactly,
+# 520 costs 39 px of scroll, 560 costs 69 and 650 costs 161. So a card whose body passes ~480 characters starts
+# asking a child to scroll, and --apply reports those instead of quietly making a tall card taller.
+STEP_BUDGET = 480
+
 
 def is_meta_fact(say):
     """A fact about the book's own furniture is not content: appending it would teach the worksheet."""
@@ -202,7 +211,7 @@ def apply_append(lesson, facts):
             continue
         if norm_sentence(say) and norm_sentence(say) in have:
             continue
-        body = (body + ' ' + say).strip()
+        body = (body.rstrip() + '\n\n' + say).strip()
         kp = card.setdefault('keyPoints', [])
         if norm_sentence(say) not in ' '.join(norm_sentence(k) for k in kp):
             kp.append(say)
@@ -210,7 +219,8 @@ def apply_append(lesson, facts):
         added.append(say)
     if not added:
         return None
-    card['body'] = re.sub(r'\s+', ' ', body).strip()
+    card['body'] = re.sub(r'[ \t]+', ' ', body).strip()
+    card['body'] = re.sub(r'\n{3,}', '\n\n', card['body'])
     return added
 
 
@@ -241,6 +251,8 @@ def run(only=None, apply=False, as_json=None, quiet=False):
                 else:
                     added = apply_append(lesson, [f for _, _, f in miss])
                     if added:
+                        cards = [x for x in lesson['activities'] if x.get('type') == 'concept']
+                        row['body_len'] = len(cards[-1].get('body') or '')
                         with open(sp, 'w', encoding='utf-8') as fh:
                             json.dump(lesson, fh, ensure_ascii=False, indent=1)
                             fh.write('\n')
@@ -249,6 +261,8 @@ def run(only=None, apply=False, as_json=None, quiet=False):
                             print(f'  appended to {row["file"]}: {" | ".join(added)}')
     rows.sort(key=lambda r: -len(r['missing']))
     report['worst'] = rows[:12]
+    if apply:
+        report['tall'] = [r for r in rows if r.get('body_len', 0) > STEP_BUDGET]
     if as_json:
         json.dump(report, open(as_json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if not quiet:
@@ -264,6 +278,12 @@ def run(only=None, apply=False, as_json=None, quiet=False):
             print(f"applied: {report['applied']} lessons, needs a new card: {len(report['needs_card'])}")
             for r in report['needs_card']:
                 print(f"  needs card: {r['file']}  {r['lesson']}  facts {[m['fact'] for m in r['missing']]}")
+            tall = report.get('tall') or []
+            if tall:
+                print(f"tall after append (body over {STEP_BUDGET} chars — a step this long scrolls at 390x844, "
+                      f"write a second card when quality allows): {len(tall)}")
+                for r in tall:
+                    print(f"  tall: {r['lesson']}  {r['body_len']} chars")
     return report
 
 
@@ -288,7 +308,14 @@ def self_test():
     fixed = dict(taught)
     fixed['body'] = taught['body'] + ' Sugar is produced from the sugar cane stem. Bamboo is the tallest kind of grass. A Rafflesia flower is found in Mizoram.'
     assert not analyse_lesson([fixed, q_ok, q_bad], facts), 'self-test: a repaired card is still flagged'
-    print('self-test ok: 1/1 unanswerable caught, 1/1 taught left alone, repaired card clean')
+    # An append must land as its own paragraph: a concept card speaks one paragraph per step, so a merged
+    # sentence makes one overlong step and pushes Next under the fold (measured at 390x844).
+    card = {'type': 'concept', 'id': 'x', 'title': 'Bark',
+            'body': 'Bark is the hard outer covering of a tree trunk.', 'keyPoints': ['Bark covers a tree trunk.']}
+    added = apply_append({'activities': [card]}, [{'say': 'Bamboo is the tallest kind of grass.'}])
+    assert added == ['Bamboo is the tallest kind of grass.'], added
+    assert card['body'].endswith('\n\nBamboo is the tallest kind of grass.'), card['body']
+    print('self-test ok: 1/1 unanswerable caught, 1/1 taught left alone, repaired card clean, append is its own paragraph')
     return 0
 
 

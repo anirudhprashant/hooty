@@ -177,6 +177,21 @@ for (; steps < 60; steps++) {
     }
   }
 
+  // A concept card's paragraph can be longer than the phone: the shell scrolls the page, so measure the page
+  // itself and the action bar's own bottom against the viewport — a bar under the edge is a child scrolling to
+  // find the way forward, and that is what a merged sentence into an existing paragraph causes.
+  const stage = await page.evaluate(() => {
+    const bar = document.querySelector('.activity__actions');
+    const shrink = document.documentElement.scrollHeight - window.innerHeight;
+    const off = bar ? Math.round(bar.getBoundingClientRect().bottom - window.innerHeight) : null;
+    return { overflow: Math.round(shrink), next: off };
+  });
+  if (stage && stage.overflow > 4) {
+    const line = `page overflow +${stage.overflow}px at step ${steps} (${state.kind} [${state.id}])`;
+    console.log(`  ${line}`);
+    if (process.env.FOLD_STRICT) folds.push(line);
+  }
+
   // The same activity rendering three times in a row means the walker is
   // stuck in a loop rather than progressing.
   const marker = `${state.kind}|${state.id}|${state.prompt}|${state.progress || ''}`;
