@@ -1,5 +1,5 @@
 {
- "next": 156,
+ "next": 157,
  "items": [
   {
    "id": 1,
@@ -3074,6 +3074,18 @@
    "status": "open",
    "evidence": "1 Dec 06:35 pass: --join at depth 3 (raised from 2) rejoined 74 lines site-wide and took damaged 120->114; these 50 are what the same run still cannot read. The head is not on the previous page in every case: the page prints the middle of the word as a run of bare strokes ('À ್ಲ ಸೂಕª' / '್ತ Àದುದ£ುÀ ್ನ'), so a wider window starts bridging two blocks and the stray anusvara of the next block got welded on at depth 4 (kannada-sl-g3 p026 'ವಜ್ರದ ಂ'). A fix needs the page, not a bigger window: either join across the page break with page order known, or re-extract those pages with a glyph-run reader.",
    "history": []
+  },
+  {
+   "id": 156,
+   "title": "Concept cards that now carry 5-6 facts scroll 100-200px at 390 (fact-coverage appends)",
+   "where": "social-science-g10 ch3-l2-a1, ch4-l6-a1, ch16-l1-a1 (+~40 lessons from #142's append pass)",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-01 08:08",
+   "status": "open",
+   "evidence": "Measured at 390x844 on the rebuilt pack: a concept card's longest step fits to ~460 chars, 520 costs 39px of page scroll, 560 costs 69, 650 costs 161 (tools/len-probe.mjs). The #142 append pass left ~40 Class 10 SST cards at 500-650 chars, i.e. 100-200px of scroll to reach Next; untouched cards in the same book already reach 134 (ch3-l5). The fix is a second concept card per lesson, not a shorter sentence: the sentences are the page's own.",
+   "history": [],
+   "acceptance": "A second card per affected lesson; fold-concept.mjs shows none above the book's existing 134px and fact-coverage stays 0."
   }
  ]
 }

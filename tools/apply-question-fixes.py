@@ -231,7 +231,14 @@ def already(item, after):
     # A ship card carries its feedback in `explanation`, and the first apply can land while a later pass
     # corrects only that line: compare it too, or the correction is reported "already in place" and dropped.
     if 'explanation' in item:
-        return normalise(item.get('explanation')) == normalise(after['explanation'])
+        if normalise(item.get('explanation')) != normalise(after['explanation']):
+            return False
+        why = after.get('why')
+        if isinstance(why, dict):
+            want = {option: why[option] for option in after['options']
+                    if option != after['options'][after['answer']] and why.get(option)}
+            return (item.get('why') or {}) == want
+        return True
     return True
 
 
@@ -242,6 +249,13 @@ def write(slot, after):
     item['answer'] = after['answer']
     if slot['kind'] == 'card':
         item['explanation'] = after['explanation']
+        # In-lesson cards can carry the same per-option `why` a deep card does, keyed by the wrong
+        # option's text; the app shows that line under the option a child picked. The critic writes the
+        # lines for a rewritten card so a new distractor is not left with no feedback at all.
+        why = after.get('why')
+        if isinstance(why, dict):
+            item['why'] = {option: why[option] for option in after['options']
+                           if option != after['options'][after['answer']] and why.get(option)}
     elif slot['kind'] == 'assertion':
         item['why'] = after['explanation']
     else:
