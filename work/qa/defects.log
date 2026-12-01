@@ -346,6 +346,8 @@
 2026-12-01 16:31 verified #4 Coordinate-plane numerals drawn at 14 units, too small to read on a phone
 2026-12-01 16:31 verified #168 A science Class 7 concept card opens with a pronoun that points at nothing: 'Materials have properties we can examine. It asks why some fruits are sour.'
 2026-12-01 18:52 add #170 [text] 13 Kannada cut paragraphs still carry the font's raw glyphs in a clean paragraph, so a lesson would print 'ಆಚgu' and 'ಮೈದಾನzಲಿ' @ work/kannada-g1/kn/ch11.json paragraphs 3 and 8, work/kannada-g1/kn/ch02.json 50, ch03.json 50, ch01.json 51 and 62; work/kannada-g3/kn/ch05.json 6,34,42,82,125,145,173
+2026-12-01 18:55 fixed #141 The 6-challenge money card puts Next 33 px under an 844 phone before the child taps anything
+2026-12-01 19:52 fixed #153 mathematics-g6-ch2-l2 practices one arithmetic shape seven times and calls it angles
 2026-12-01 20:31 add #171 [teaching] Assertion-reason cards answer 'Both A and R are true, and R is the correct explanation' 46.5% of the time, so one memorised line wins nearly half without reading @ public/content/packs/*/pack.json, every mcq whose prompt opens 'Assertion (A)'
 2026-12-01 20:32 add #172 [data] 450 in-lesson cards offer only three options, so a guess wins more often and the fourth misconception is never tested @ public/content/packs/*/pack.json mcq with three options; 7 in social-science-g9
 2026-12-01 21:24 add #173 [text] 34 MCQ explanations begin with a bare ' says' so the feedback line has no subject @ public/content/packs mcq explanation fields; 34 cards in 16 books (the-world-around-us-g3 7, mathematics-g8 6, social-science-g8 4, social-science-g10 3, mathematics-g5 2, english-g1 2); e.g. the-world-around-us-g3-ch1-l1-d1 and science-g7-ch8-l2-d1
@@ -354,6 +356,23 @@
 2026-12-01 21:24 verified #4 Coordinate-plane numerals drawn at 14 units, too small to read on a phone
 2026-12-01 21:24 open #169 A checkpoint's revealed answer pushes Next 300-545 px under the fold and the reveal's top line tucks under the header
 2026-12-01 21:24 open #141 The 6-challenge money card puts Next 33 px under an 844 phone before the child taps anything
-2026-12-01 22:19 fixed #169 A checkpoint's revealed answer pushes Next 300-545 px under the fold and the reveal's top line tucks under the header
-2026-12-01 22:19 fixed #175 Feedback on a 'Why is the claim wrong?' card opens 'This is right because...', telling the child the wrong claim is right
-2026-12-01 22:19 fixed #173 34 MCQ explanations begin with a bare ' says' so the feedback line has no subject
+2026-12-01 23:07 add #176 [teaching] Order-the-prime-factors card is dropped by the validator, so Class 6 never sees it: its own explanation says the order does not matter @ work/mathematics-g6/ch05/ship/4.json ch5-l4-a6 -> not present in mathematics-g6 pack.json
+2026-12-01 23:16 fixed #169 A checkpoint's revealed answer pushes Next 300-545 px under the fold and the reveal's top line tucks under the header
+2026-12-01 23:16 fixed #173 34 MCQ explanations begin with a bare ' says' so the feedback line has no subject
+2026-12-01 23:16 fixed #175 Feedback on a 'Why is the claim wrong?' card opens 'This is right because...', telling the child the wrong claim is right
+2026-12-01 23:16 add #177 [design] Fill-blank and worked cards still put Next below an 844 phone, up to 228 px, so a child must scroll to leave the card @ mathematics-g6-ch2-l2 steps 27-44 at 390x844 on live build 62279c08 (c5 +65/+129, c6 +43, c7 +25, w2 +75/+228, c8 +156); mathematics-g2-ch10-l1 c7/c8 +319
+2026-12-02 00:51 fixed #164 kannada-repair --polish welds a chart mark onto the word before it, so cleaning the alphabet band out of a paragraph would print 'ಜೂಲುೂ' and 'ಔೃ'
+2026-12-02 00:51 add #178 [text] The alphabet band cannot be cleaned out of 139 cut paragraphs: a page-level clean deletes real initials @ work/kannada-g5/kn/ch01.json, work/kannada-g3/kn/ch05.json, work/kannada-g1/kn/ch08.json, ch10.json (+136 more); page evidence work/kn/kannada-g5/p1-01-p011.txt
+2026-12-02 00:51 add #179 [text] A Class 6 SST exam card prints 'Ātan is the divine essence', a cut of Ātman @ class6-sst ch7-exam, live pack (English text)
+2026-12-02 00:51 open #163 Kannada repair has no moves left on the 113 waiting lines: forcing the corpus through the gate turns them into half-words, so the next pass needs re-extraction, not another rule
+2026-12-02 00:51 open #26 ktbs leaves the page's alphabet band inside clean paragraphs, so every Kannada lesson mixes chart letters into its prose
+2026-12-02 00:51 fixed #178 The alphabet band cannot be cleaned out of 139 cut paragraphs: a page-level clean deletes real initials
+2026-12-02 02:28 add #180 [teaching] Grammar cards ask about 'the active sentence' or 'the two example sentences' without printing them, so the card cannot be answered from its own page @ english-g6-ch1-l5-a7 (Who is the buyer in the active sentence?), english-g6-ch1-l5-x2 (the focus of the two example sentences); the sentences live only in the concept body
+2026-12-02 02:28 add #181 [teaching] Literature in-lesson cards test the story's furniture (a prop, a place, a colour, a date) and hand the fact back, so the -a layer of an English book teaches nothing @ english-g6 in-lesson cards: 18 of the 24 in the 30-card sample; ch1-l4-a5 'What did Madhumati open?', ch3-l1-a3 'Where did Amber sit?', ch5-l6-a2 'What is one colourful thing in Ila's work?', ch3-l5-a2 'With what is neem seed powder mixed?', ch4-l6-a4 'When was the WHO mYoga app launched?'
+2026-12-02 03:14 open #175 Feedback on a 'Why is the claim wrong?' card opens 'This is right because...', telling the child the wrong claim is right
+2026-12-02 03:14 add #182 [text] Every exam answer card tells a Class 2 child to compare with 'the points a marker looks for' @ 1,787 exam cards in 33 books; 417 in Class 1-3; English 'english-g2-ch1-l1-e1'; string at tools/assemble-pack.py:17
+2026-12-02 03:14 add #183 [text] Class 1-3 content talks about the reader as 'the child' in the third person @ 1,131 occurrences in the seven Class 1-3 books (english-g2 384, mathematics-g1 171, mathematics-g2 154); e.g. english-g2 glossary 'pedal' and worked step 3
+2026-12-02 03:14 add #184 [text] A Class 2 worked example models bad grammar and mixes you/the child @ english-g2-ch1-l1-t1 step 1 'You ride and pedals, so you are moving past the friends'; steps 3-4 switch to 'the child'
+2026-12-02 03:14 verified #169 A checkpoint's revealed answer pushes Next 300-545 px under the fold and the reveal's top line tucks under the header
+2026-12-02 03:14 verified #173 34 MCQ explanations begin with a bare ' says' so the feedback line has no subject
+2026-12-02 03:14 verified #141 The 6-challenge money card puts Next 33 px under an 844 phone before the child taps anything

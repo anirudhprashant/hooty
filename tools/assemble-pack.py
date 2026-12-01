@@ -142,7 +142,13 @@ for u in pack['units']:
             comp = [a for a in acts if 'computed' in a.get('tags', [])]
             qs = rec.get('questions', [])
             if len(qs) >= 3 and len(recall) > 6:      # keep variety: one true/false too many goes first
-                recall.sort(key=lambda a: a['type'] == 'truefalse'); recall = sorted(recall[:6], key=lambda a: a.get('difficulty', 2))
+                # A card tagged 'concept-practice' asks the lesson's idea rather than recalling a definition, so it is
+                # never the card this cap throws away: mathematics-g6-ch2-l2's four idea questions came out here before
+                # they reached the maths cap below (defect #153).
+                idea = sorted((a for a in recall if 'concept-practice' in (a.get('tags') or [])), key=lambda a: a.get('difficulty', 2))[:4]
+                rest = [a for a in recall if 'concept-practice' not in (a.get('tags') or [])]
+                rest.sort(key=lambda a: a['type'] == 'truefalse')
+                recall = idea + sorted(rest[:max(2, 6 - len(idea))], key=lambda a: a.get('difficulty', 2))
             cards = [{'type': 'mcq', 'id': f"{lesson['id']}-d{j}", 'difficulty': 3, 'tags': ['deep', q.get('skill') or 'reasoning'], 'prompt': q['prompt'], 'options': q['options'], 'answer': q['answer'],
                       'why': {o: q['why'][i] for i, o in enumerate(q['options']) if i != q['answer'] and i < len(q.get('why', []))},
                       'explanation': (q['why'][q['answer']] if q['answer'] < len(q.get('why', [])) else '') or 'Think about why, using the idea from the lesson.', 'f': q.get('f', []), 'src': src(q.get('f', []))} for j, q in enumerate(qs, 1) if not is_meta(q.get('prompt'))]
@@ -299,7 +305,16 @@ for u in pack['units']:
                     recall = [a for a in keep if GRADED(a) and 'computed' not in a.get('tags', []) and 'deep' not in a.get('tags', [])]
                     reasoned = [a for a in keep if GRADED(a) and 'deep' in a.get('tags', [])]
                     score = lambda a: (0 if a['type'] in ('matchpairs', 'dragorder') or re.search(r'\d', a.get('prompt') or '') else 1)
-                    recall = sorted(recall, key=score)[:4]
+                    # A maths lesson's sums are arithmetic; the lesson's own idea needs its own questions. A card tagged
+                    # 'concept-practice' asks about the idea (which angle is greater, what more turning does) instead of
+                    # computing a number, so it is kept ahead of the definition cards and never squeezed out by the cap:
+                    # mathematics-g6-ch2-l2 taught "more turning makes a greater angle" with seven subtraction sums and
+                    # no question that used the idea (defect #153). Up to four, then the cap fills with the other cards.
+                    idea = sorted((a for a in recall if 'concept-practice' in (a.get('tags') or [])), key=lambda a: a.get('difficulty', 2))[:4]
+                    other = [a for a in recall if 'concept-practice' not in (a.get('tags') or [])]
+                    # Without idea cards this is the four the lesson kept before; idea cards buy their own room, up to six.
+                    cap = 6 if idea else 4
+                    recall = idea + sorted(other, key=score)[:max(2, cap - len(idea))]
                     # I do, we do, you do: the first easy problem becomes a worked example (watched, step by step) and a hard
                     # one becomes a second; each is drawn with fresh numbers every time, so the practice that follows is not a repeat.
                     def worked(src, n):

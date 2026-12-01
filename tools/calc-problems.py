@@ -276,8 +276,28 @@ for lesson in facts['lessons']:
     made = [a for a in results if a]
     made.sort(key=lambda a: a['difficulty'])            # warm-ups first, challenges last
     made = made[:PER_LESSON]
+    # The shape of the practice, not only its answers. A lesson's idea can be a relationship ("more turning makes a
+    # greater angle") and a set of ten difference sums then measures arithmetic and calls it the lesson: that is how
+    # mathematics-g6-ch2-l2 taught angles with seven "how many (more) small turns" questions and none that asked
+    # which angle was greater (defect #153). The recipe is the only place the shape is known exactly, so it is
+    # measured here and printed; a lesson that comes out one shape gets a concept-practice card written by hand.
+    def shape(a):
+        g = a.get('gen') or {}
+        t, ans = (g.get('template') or '').lower(), str(g.get('answer') or '')
+        if ans.startswith('max('): return 'greater-of'
+        if '*' in ans or '/' in ans: return 'product'
+        if re.search(r'how many (more|fewer|greater|smaller|less)', t): return 'difference'
+        if re.search(r'total|altogether|in all|resulting|how far', t): return 'total'
+        return 'sum'
+    mix = {}
+    for a in made: mix[shape(a)] = mix.get(shape(a), 0) + 1
     n = len(data['activities'])
     for j, a in enumerate(made, 1): a['id'] = f'ch{N}-l{key}-c{j}'
     data['activities'] += made; total += len(made)
     json.dump(data, open(path, 'w'), indent=1, ensure_ascii=False)
-    print(f'lesson {key}: {len(made)} computed problems kept (of {len(templates)} templates)', flush=True)
+    print(f'lesson {key}: {len(made)} computed problems kept (of {len(templates)} templates); shapes: '
+          + ', '.join(f'{k} {v}' for k, v in sorted(mix.items(), key=lambda kv: -kv[1])), flush=True)
+    if len(mix) == 1:
+        print(f'  ONE SHAPE: every problem in lesson {key} is "{next(iter(mix))}" — if the lesson teaches a relationship '
+              f'rather than a sum, add concept-practice cards (tags: practice, concept-practice) so the idea is asked',
+              flush=True)

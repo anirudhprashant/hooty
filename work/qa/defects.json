@@ -1,5 +1,5 @@
 {
- "next": 176,
+ "next": 185,
  "items": [
   {
    "id": 1,
@@ -550,7 +550,17 @@
    "found_at": "2026-11-29 01:48",
    "status": "open",
    "evidence": "python3 tools/kannada-repair.py --polish found 151 paragraphs carrying band letters inside prose, e.g. work/kannada-g1/kn/ch09.json: 'ನಿತ್ಯದಿ ದುಡಿದು ... ಮಾಡುವೆ ವಂದನೆ ಖಿಃ ಕೇಳಿದ ಪದಗಳು : ಔ ಖಿ ಖಿಔ ಮಾಸ, ಹೊತ್ತು'. ktbs clean_line drops a band run only when it holds an ascii/@ token or the whole line is band, so a Kannada-only slice of the band (ಖಿಔ ಖಿಃ ಓ ಔ ಖಿ) survives. The repair tool now clears it, but a re-cut from work/kn brings it straight back, so the band test belongs in ktbs too.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 00:51",
+     "to": "open",
+     "why": "2 Dec text-repair pass: still 139-150 cut paragraphs carry 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' after every cut. New measurement: they are all cut from damaged page lines, and cleaning the band at page level is not safe — the same test deletes an initial, 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' became 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' became 'ಶ್ರೀ ಎಂ ಜಂಗಿ', because an initial ending in the i-sign looks exactly like the chart's ಖಿ. So this cannot be fixed in the repair lane; ktbs-book has to drop the band before it cuts a paragraph.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-02 00:51",
+   "verify_evidence": "",
+   "reopened_why": "2 Dec text-repair pass: still 139-150 cut paragraphs carry 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' after every cut. New measurement: they are all cut from damaged page lines, and cleaning the band at page level is not safe — the same test deletes an initial, 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' became 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' became 'ಶ್ರೀ ಎಂ ಜಂಗಿ', because an initial ending in the i-sign looks exactly like the chart's ಖಿ. So this cannot be fixed in the repair lane; ktbs-book has to drop the band before it cuts a paragraph."
   },
   {
    "id": 27,
@@ -2834,7 +2844,7 @@
    "kind": "design",
    "found_by": "design",
    "found_at": "2026-12-01 01:06",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -2842,10 +2852,16 @@
      "to": "open",
      "why": "Still live on ec3cb19e, unchanged: mathematics-g2-ch10-l1 step 12, explore fold controls=7 tray=yes next +33px; the yellow button's top arc is the only part on screen at 390.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-02 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 62279c08: mathematics-g2-ch10-l1 explore fold next -132px (was +33 under) before any task ticks"
     }
    ],
-   "verified_at": "2026-12-01 21:24",
-   "verify_evidence": "",
+   "verified_at": "2026-12-02 03:14",
+   "verify_evidence": "hooty.org build 62279c08: mathematics-g2-ch10-l1 explore fold next -132px (was +33 under) before any task ticks",
    "reopened_why": "Still live on ec3cb19e, unchanged: mathematics-g2-ch10-l1 step 12, explore fold controls=7 tray=yes next +33px; the yellow button's top arc is the only part on screen at 390."
   },
   {
@@ -3064,7 +3080,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 03:10",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live build e86f398e. Seven of the eight fill-blanks are 'how many small turns' number sums: 3 vs 10, 4x2, 7 vs 12, 2+5, 4x5, 4+3 vs 8, 2x3 vs 20. Only a4 asks about the angle idea itself (the curve at the vertex). A Class 6 child can answer all seven with addition and multiplication without using 'more turning makes a greater angle', which is the lesson's one concept.",
    "history": [
     {
@@ -3084,11 +3100,17 @@
      "to": "open",
      "why": "Still live on build 4a83f01c: mathematics-g6-ch2-l2 still has 7 of 8 fill-blanks as 'how many (more) small turns' sums (c2 3-vs-10, c3 4x2-vs-3, c4 7-vs-12, c6 2+5, c7 5-vs-7, c8 4+3-vs-8, c9 2x3-vs-20). The rewrite changed the stories, not the shape: only a4 asks about the angle idea (the curve at the vertex), so the arithmetic-only path is unchanged.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-01 19:52",
+     "to": "fixed",
+     "why": "",
+     "evidence": "mathematics-g6-ch2-l2 now carries four concept-practice cards (k1 arms-length vs turning, k2 direction does not change size, k3 compass opened further, k4 what makes an angle bigger), each with a why line for every wrong option; packs rebuilt, lesson 26 -> 28 activities, 4 of 14 graded practice cards now ask the idea instead of computing a number. assemble-pack keeps tagged concept-practice cards through both recall caps; calc-problems prints the shape mix per generated lesson and warns on a one-shape set."
     }
    ],
-   "fixed_at": "2026-12-01 04:34",
+   "fixed_at": "2026-12-01 19:52",
    "fix_commit": "",
-   "fix_evidence": "mathematics-g6-ch02-l2 c3, c4, c7, c9 rewritten as compare-two-angles problems (form the angle, then subtract); 4 of 8 fill-blanks now need the turning idea, played 48 steps 18/18 at 390",
+   "fix_evidence": "mathematics-g6-ch2-l2 now carries four concept-practice cards (k1 arms-length vs turning, k2 direction does not change size, k3 compass opened further, k4 what makes an angle bigger), each with a why line for every wrong option; packs rebuilt, lesson 26 -> 28 activities, 4 of 14 graded practice cards now ask the idea instead of computing a number. assemble-pack keeps tagged concept-practice cards through both recall caps; calc-problems prints the shape mix per generated lesson and warns on a one-shape set.",
    "verified_at": "2026-12-01 09:17",
    "verify_evidence": "",
    "reopened_why": "Still live on build 4a83f01c: mathematics-g6-ch2-l2 still has 7 of 8 fill-blanks as 'how many (more) small turns' sums (c2 3-vs-10, c3 4x2-vs-3, c4 7-vs-12, c6 2+5, c7 5-vs-7, c8 4+3-vs-8, c9 2x3-vs-20). The rewrite changed the stories, not the shape: only a4 asks about the angle idea (the curve at the vertex), so the arithmetic-only path is unchanged."
@@ -3266,7 +3288,17 @@
    "found_at": "2026-12-01 13:02",
    "status": "open",
    "evidence": "1 Dec 12:35 pass: --report 113 waiting, --apply put back 0, --join (depth 3) rejoined 0. Every rule tried was measured against the report and moved nothing. What is left is not a glyph question: (a) 50 lines open mid-word and the head is on the page before; (b) the rest are cut at the tail or shredded inside the word - p1-01-p045 prints one sentence as 7 physical lines 'ಸಾಲಿನ ಅಕg' / '್ಷ U' / 'À ಳಿ' / 'À ಗೆ ತಾಗzಂ' / 'ತೆ ಸಾಲುಗಳ ನಡು ವೆ ಸೂಕ್ತ ಸ್ಥಳವ' / 'À £' / 'À ುÀ ್ನ ಬಿಟ್ಟು ಬರೆಯಬೇಕು.', where ಅಕ್ಷರ comes out as ಕ,ರ,್,ಷ (visual order, not logical). A glyph override cannot reorder letters. To test the corpus wall I added the 15 blocking words to the corpus in memory and re-ran the repair: the lines that then passed came out as 'ಹೀಗಿರಲು ಒಂದು ದಿನ ಆ ಬೆಸನ', 'ಗ್ರಾವುಕ್ಕೆ ದಾಳಿಯಿಟ್ಟರು', 'ಕಳು ಹಿಸಿದ', 'ವಸೂ', 'ಪವ' - half-words and misspellings the gate is right to refuse. Also measured: join depth 4 now rejoins 7 lines site-wide (the old ಂ weld at sl-g3 p026 is refused by accepts() today) but all 7 are in books with 0 lessons cut, so the 113 does not move. Fix = re-extract p042-p049 of kannada-g3 and the g1/sl-g3 pages with a reader that keeps glyph runs in logical order; no more rules or overrides on the current page text.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 00:51",
+     "to": "open",
+     "why": "2 Dec 00:35 pass, re-measured with two new tool corrections in fc655c25: --report 113 waiting, --apply 0 put back, and the corpus was also grown in memory by harvesting 7,996 words from damaged page lines (each token two away from damage, so no shard) — that unlocked exactly 3 lines and all 3 read as half-words ('ಆ ಬೆಸನ' for ಬೆಸಲೆ, 'ಒಣಗ ಲ್ಲ', 'ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ'), so the corpus wall is not the block either. A --polish page clean was built, measured and reverted (#178). The 113 need a re-extraction that keeps glyph runs in logical order, not another rule.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-02 00:51",
+   "verify_evidence": "",
+   "reopened_why": "2 Dec 00:35 pass, re-measured with two new tool corrections in fc655c25: --report 113 waiting, --apply 0 put back, and the corpus was also grown in memory by harvesting 7,996 words from damaged page lines (each token two away from damage, so no shard) — that unlocked exactly 3 lines and all 3 read as half-words ('ಆ ಬೆಸನ' for ಬೆಸಲೆ, 'ಒಣಗ ಲ್ಲ', 'ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ'), so the corpus wall is not the block either. A --polish page clean was built, measured and reverted (#178). The 113 need a re-extraction that keeps glyph runs in logical order, not another rule."
   },
   {
    "id": 164,
@@ -3275,9 +3307,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-01 13:06",
-   "status": "open",
+   "status": "fixed",
    "evidence": "1 Dec 12:35 pass, dry run of --polish: 153 paragraphs would change, and the changes are right where they strip ಖಿಃ/ಖಿಔ/ಖಿ, but tidy()'s 'a space in front of a vowel sign is never right' rule closes the space after a standalone chart mark too. Before: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲು ೂ ಕಡೂರು ... ಓ ಔ ಖಿ ಖಿಔ ೃ ಅಭ್ಯಾಸ'. After: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲುೂ ಕಡೂರು ... ಓ ಔೃ ಅಭ್ಯಾಸ'. A mark that is followed by a space is page furniture, not the pre-sign of the next letter, so the space must stand and the mark must be dropped. Do not run --polish until that is fixed. Second reason it does not stick today: polish writes only the cut, and ktbs-book rebuilds the paragraphs from work/kn/*.txt on the next cut, so the band comes straight back (same shape as #71).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 00:51",
+     "to": "fixed",
+     "why": "",
+     "evidence": "2 Dec text-repair pass: a dry --polish over all 24 lessons produces 0 welded shapes (checked for ಜೂಲುೂ, ಔೃ, ಕೂಸುೂ in every cleaned paragraph) — tidy's bare-mark rule from c108c1a4 holds. polish() also now refuses any clean that would drop a 2+ letter word (keeps_printed), so the weld cannot come back by that route. The reason polish still does not stick on the page is filed separately: cleaning the page lines deletes the initial in 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ'."
+    }
+   ],
+   "fixed_at": "2026-12-02 00:51",
+   "fix_commit": "fc655c25",
+   "fix_evidence": "2 Dec text-repair pass: a dry --polish over all 24 lessons produces 0 welded shapes (checked for ಜೂಲುೂ, ಔೃ, ಕೂಸುೂ in every cleaned paragraph) — tidy's bare-mark rule from c108c1a4 holds. polish() also now refuses any clean that would drop a 2+ letter word (keeps_printed), so the weld cannot come back by that route. The reason polish still does not stick on the page is filed separately: cleaning the page lines deletes the initial in 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ'."
   },
   {
    "id": 165,
@@ -3366,7 +3408,7 @@
    "kind": "design",
    "found_by": "teach",
    "found_at": "2026-12-01 16:16",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3376,18 +3418,24 @@
      "evidence": ""
     },
     {
-     "at": "2026-12-01 22:19",
+     "at": "2026-12-01 23:16",
      "to": "fixed",
      "why": "",
-     "evidence": "explain.js marks the card is-revealed; ui.css pins the action bar to the bottom of the screen and the answer is scrolled to just under the lesson bar. Measured on the local build the way the verifier did: mathematics-g5-ch1-l1 step 2 went from Next 80px below an 844 fold to 88px on screen, social-science-g7-ch5-l6 from +80 to flush at 0 (sticky engaged), english-g9-ch2-l2 and mathematics-g3-ch1-l2 88px on screen. 1280x900 desktop also clean. tools/probe-169.mjs holds the measurement; 4 lessons swept clean."
+     "evidence": "Revealed checkpoint pins the action bar and scrolls the answer to just under the lesson bar. Measured on merged tree and again live build 62279c08, social-science-g7-ch5-l6 at 390x844: after reveal bar bottom 844 (on screen), reveal top 90 under the 72px header; scrolled to bottom all four tick rows end 644, bar 676-756, nothing hidden."
+    },
+    {
+     "at": "2026-12-02 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 62279c08, 390x844 probe: after reveal actions bottom -88 on mathematics-g6-ch2-l2, hindi-g9-ch3-l2, science-g7-ch8-l3, -69 on mathematics-g5-ch1-l1 and 0 on social-science-g7-ch5-l6; checklist fully visible above Next; before reveal page does not scroll"
     }
    ],
-   "verified_at": "2026-12-01 21:24",
-   "verify_evidence": "",
+   "verified_at": "2026-12-02 03:14",
+   "verify_evidence": "hooty.org build 62279c08, 390x844 probe: after reveal actions bottom -88 on mathematics-g6-ch2-l2, hindi-g9-ch3-l2, science-g7-ch8-l3, -69 on mathematics-g5-ch1-l1 and 0 on social-science-g7-ch5-l6; checklist fully visible above Next; before reveal page does not scroll",
    "reopened_why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint.",
-   "fixed_at": "2026-12-01 22:19",
+   "fixed_at": "2026-12-01 23:16",
    "fix_commit": "bb4d6893",
-   "fix_evidence": "explain.js marks the card is-revealed; ui.css pins the action bar to the bottom of the screen and the answer is scrolled to just under the lesson bar. Measured on the local build the way the verifier did: mathematics-g5-ch1-l1 step 2 went from Next 80px below an 844 fold to 88px on screen, social-science-g7-ch5-l6 from +80 to flush at 0 (sticky engaged), english-g9-ch2-l2 and mathematics-g3-ch1-l2 88px on screen. 1280x900 desktop also clean. tools/probe-169.mjs holds the measurement; 4 lessons swept clean."
+   "fix_evidence": "Revealed checkpoint pins the action bar and scrolls the answer to just under the lesson bar. Measured on merged tree and again live build 62279c08, social-science-g7-ch5-l6 at 390x844: after reveal bar bottom 844 (on screen), reveal top 90 under the 72px header; scrolled to bottom all four tick rows end 644, bar 676-756, nothing hidden."
   },
   {
    "id": 170,
@@ -3429,19 +3477,27 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live build ec3cb19e, packs fetched from hooty.org with ?x=. the-world-around-us-g3-ch1-l1-d1 explanation reads exactly ' says visitors sit, talk, share jokes, and laugh together.' — the subject 'The text' was stripped in generation; the same line is shown to the child after answering.",
    "history": [
     {
-     "at": "2026-12-01 22:19",
+     "at": "2026-12-01 23:16",
      "to": "fixed",
      "why": "",
-     "evidence": "assemble-pack's citation scrub now replaces a citation used as a sentence subject with 'The text' (capital only at a sentence start) instead of deleting it and leaving the verb; 82 source lines naming facts rewritten. Packs measured after rebuild: 59 lines opening with a bare verb -> 0, 82 'Fact N.N' references -> 0. On screen the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'"
+     "evidence": "assemble-pack LEAK rule replaces a 'Fact N.N' citation used as a sentence subject with 'The text'/'the text', so a line cannot open with a bare verb. Live: the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'; 0 explanations in that book now start with ' says'."
+    },
+    {
+     "at": "2026-12-02 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 62279c08: 0 explanations in any live pack begin with a bare ' says'"
     }
    ],
-   "fixed_at": "2026-12-01 22:19",
+   "fixed_at": "2026-12-01 23:16",
    "fix_commit": "efae536e",
-   "fix_evidence": "assemble-pack's citation scrub now replaces a citation used as a sentence subject with 'The text' (capital only at a sentence start) instead of deleting it and leaving the verb; 82 source lines naming facts rewritten. Packs measured after rebuild: 59 lines opening with a bare verb -> 0, 82 'Fact N.N' references -> 0. On screen the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'"
+   "fix_evidence": "assemble-pack LEAK rule replaces a 'Fact N.N' citation used as a sentence subject with 'The text'/'the text', so a line cannot open with a bare verb. Live: the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'; 0 explanations in that book now start with ' says'.",
+   "verified_at": "2026-12-02 03:14",
+   "verify_evidence": "hooty.org build 62279c08: 0 explanations in any live pack begin with a bare ' says'"
   },
   {
    "id": 174,
@@ -3461,19 +3517,137 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "fixed",
+   "status": "open",
    "evidence": "Live build ec3cb19e, counted from live packs: 1,538 explanations open 'This is right because'; 53 of those sit on a card whose prompt says the claim is wrong. mathematics-g5-ch1-l1-d1 asks 'Why is the claim wrong?' and answers 'This is right because boats came much before bullock carts.'",
    "history": [
     {
-     "at": "2026-12-01 22:19",
+     "at": "2026-12-01 23:16",
      "to": "fixed",
      "why": "",
-     "evidence": "55 explanations in 16 books now read 'The claim is wrong because ...' instead of 'This is right because ...'; the three whose support line began with a pronoun (two Sun cards, the Grey Wagtail card) rewritten to name their subject. Sources edited and 16 packs rebuilt. On screen: mathematics-g5-ch1-l1-d1 shows 'Correct! The claim is wrong because boats came much before bullock carts.'; the-world-around-us-g4-ch10-l2-d4 shows the Sun rewrite."
+     "evidence": "55 explanations in 16 books rewritten in the sources to 'The claim is wrong because ...'; proven on live build 62279c08: mathematics-g5-ch1-l1-d1 reads 'The claim is wrong because boats came much before bullock carts.'"
+    },
+    {
+     "at": "2026-12-02 03:14",
+     "to": "open",
+     "why": "live build 62279c08: 35 claim-rejection cards still say 'This is right because ...' under a 'Not quite' title; the 53 named cards are fixed, this is the rest of the family (mathematics-g2-ch11-l4-d3 reproduced with WRONG=)",
+     "evidence": ""
     }
    ],
-   "fixed_at": "2026-12-01 22:19",
+   "fixed_at": "2026-12-01 23:16",
    "fix_commit": "257884d4",
-   "fix_evidence": "55 explanations in 16 books now read 'The claim is wrong because ...' instead of 'This is right because ...'; the three whose support line began with a pronoun (two Sun cards, the Grey Wagtail card) rewritten to name their subject. Sources edited and 16 packs rebuilt. On screen: mathematics-g5-ch1-l1-d1 shows 'Correct! The claim is wrong because boats came much before bullock carts.'; the-world-around-us-g4-ch10-l2-d4 shows the Sun rewrite."
+   "fix_evidence": "55 explanations in 16 books rewritten in the sources to 'The claim is wrong because ...'; proven on live build 62279c08: mathematics-g5-ch1-l1-d1 reads 'The claim is wrong because boats came much before bullock carts.'",
+   "verified_at": "2026-12-02 03:14",
+   "verify_evidence": "",
+   "reopened_why": "live build 62279c08: 35 claim-rejection cards still say 'This is right because ...' under a 'Not quite' title; the 53 named cards are fixed, this is the rest of the family (mathematics-g2-ch11-l4-d3 reproduced with WRONG=)"
+  },
+  {
+   "id": 176,
+   "title": "Order-the-prime-factors card is dropped by the validator, so Class 6 never sees it: its own explanation says the order does not matter",
+   "where": "work/mathematics-g6/ch05/ship/4.json ch5-l4-a6 -> not present in mathematics-g6 pack.json",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-01 23:07",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 177,
+   "title": "Fill-blank and worked cards still put Next below an 844 phone, up to 228 px, so a child must scroll to leave the card",
+   "where": "mathematics-g6-ch2-l2 steps 27-44 at 390x844 on live build 62279c08 (c5 +65/+129, c6 +43, c7 +25, w2 +75/+228, c8 +156); mathematics-g2-ch10-l1 c7/c8 +319",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-01 23:16",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 178,
+   "title": "The alphabet band cannot be cleaned out of 139 cut paragraphs: a page-level clean deletes real initials",
+   "where": "work/kannada-g5/kn/ch01.json, work/kannada-g3/kn/ch05.json, work/kannada-g1/kn/ch08.json, ch10.json (+136 more); page evidence work/kn/kannada-g5/p1-01-p011.txt",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-02 00:51",
+   "status": "fixed",
+   "evidence": "2 Dec text-repair pass: polish writes the cut only, because ktbs-book joins several printed lines into one paragraph and write_pages matches 0 of 139. Cleaning the page lines instead was tried and reverted the same hour: band_free drops a short-token run when one token carries a chart tell, and an initial like ಜಿ ends in the i-sign exactly as the chart's own ಖಿ does, so 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' came back as 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' as 'ಶ್ರೀ ಎಂ ಜಂಗಿ'. The 139 paragraphs carrying 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' are all cut from damaged page lines, so the fix belongs in ktbs-book: either park those paragraphs with the damaged lines or clean the band before cutting. Pages restored to the 17:47 backup, damage count unchanged at 113.",
+   "history": [
+    {
+     "at": "2026-12-02 00:51",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Duplicate of #26 (filed the same hour, before #26 came up in the list). The finding is merged into #26: page-level band cleaning deletes initials, so ktbs-book must drop the band."
+    }
+   ],
+   "fixed_at": "2026-12-02 00:51",
+   "fix_commit": "fc655c25",
+   "fix_evidence": "Duplicate of #26 (filed the same hour, before #26 came up in the list). The finding is merged into #26: page-level band cleaning deletes initials, so ktbs-book must drop the band."
+  },
+  {
+   "id": 179,
+   "title": "A Class 6 SST exam card prints 'Ātan is the divine essence', a cut of Ātman",
+   "where": "class6-sst ch7-exam, live pack (English text)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-02 00:51",
+   "status": "open",
+   "evidence": "tools/english-scan.py --live --strict, 2 Dec: 7 flagged lessons, and this is the only real one — the card's first sentence reads 'Ātan is the divine essence present in every being.' The word is Ātman. The other six are false positives ('roofless building' as a caption, single-use words like 'relights' and 'tiniest'). Non-strict --live lists 686 lessons, but 1,330 of its 1,332 hits are single-use words and there are 0 join/split hits site-wide, so there is no shredded English left. Source is work/class6-sst, not the pack.",
+   "history": []
+  },
+  {
+   "id": 180,
+   "title": "Grammar cards ask about 'the active sentence' or 'the two example sentences' without printing them, so the card cannot be answered from its own page",
+   "where": "english-g6-ch1-l5-a7 (Who is the buyer in the active sentence?), english-g6-ch1-l5-x2 (the focus of the two example sentences); the sentences live only in the concept body",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-02 02:28",
+   "status": "open",
+   "evidence": "Both were the top-scoring cards in the 30-card english-g6 sample and both gave three options drawn from the story's characters rather than from grammar. Rewritten to print the sentence pair and ask what changes; both now score clean under tools/question-audit.py",
+   "history": []
+  },
+  {
+   "id": 181,
+   "title": "Literature in-lesson cards test the story's furniture (a prop, a place, a colour, a date) and hand the fact back, so the -a layer of an English book teaches nothing",
+   "where": "english-g6 in-lesson cards: 18 of the 24 in the 30-card sample; ch1-l4-a5 'What did Madhumati open?', ch3-l1-a3 'Where did Amber sit?', ch5-l6-a2 'What is one colourful thing in Ila's work?', ch3-l5-a2 'With what is neem seed powder mixed?', ch4-l6-a4 'When was the WHO mYoga app launched?'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-02 02:28",
+   "status": "open",
+   "evidence": "The 30-card sample for english-g6 (66.1 faults per 100, the worst rate on the site) was 24 in-lesson cards and 6 exam cards; 18 of the 24 asked for a name, place, prop or date. The deep and exam layers in the same lessons ask real inference questions, so the gap is in the -a layer, not in the book. 30 rewrites took the book to 49.3 faults per 100 with 0 of the 30 scoring a fault",
+   "history": []
+  },
+  {
+   "id": 182,
+   "title": "Every exam answer card tells a Class 2 child to compare with 'the points a marker looks for'",
+   "where": "1,787 exam cards in 33 books; 417 in Class 1-3; English 'english-g2-ch1-l1-e1'; string at tools/assemble-pack.py:17",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-02 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 183,
+   "title": "Class 1-3 content talks about the reader as 'the child' in the third person",
+   "where": "1,131 occurrences in the seven Class 1-3 books (english-g2 384, mathematics-g1 171, mathematics-g2 154); e.g. english-g2 glossary 'pedal' and worked step 3",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-02 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 184,
+   "title": "A Class 2 worked example models bad grammar and mixes you/the child",
+   "where": "english-g2-ch1-l1-t1 step 1 'You ride and pedals, so you are moving past the friends'; steps 3-4 switch to 'the child'",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-02 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }

@@ -63,6 +63,10 @@ const tzClock = (h) => {
   return hr === 12 || hr === 0 ? { short: `12 ${part}`, long: `12 ${part}` } : { short: `${h12} ${part}`, long: `${h12}:00 ${part}` };
 };
 
+// The prices the money card can be set to, in the order its page-turner walks them. Class 2's `small` money has
+// its own set, because a ₹100 note or a ₹2 coin cannot be used on the other card.
+const MONEY_PRICES = (p) => (p && p.kind === 'small' ? [66, 54, 85, 50, 65, 25, 40, 20, 15] : [36, 125, 163, 183, 20, 28, 30, 55]);
+
 // Each widget: about (what it can teach, read by the model that picks one), sliders [key, label, min, max, step, start], draw(v, p).
 // draw returns { kids: svg nodes, say: the read-out sentence }. p holds lesson-specific settings, listed in "params".
 export const WIDGETS = {
@@ -2890,33 +2894,100 @@ export const WIDGETS = {
   },
   money: {
     steppers: true,
-    subject: 'maths', about: 'Make an amount of money from Rs 100, Rs 50 and Rs 10 notes and Rs 5 and Rs 1 coins: Rs 20, 28, 30, 36, 55, 125, 163 or 183. There is more than one way to make the same amount. For money, rupees, counting money, notes and coins, shopping and change.',
+    // The price is a choice of eight amounts, not a quantity to count up: turned like a page, and printed on the
+    // card, it reads "pay ₹66". A minus and a plus round a number read as a dial a child has to set.
+    pagedControl: 'amt',
+    // Six kinds of money are a till's six compartments, so they lie three across instead of two tall columns.
+    chipCols: 3,
+    // The till's own screen carries the total and what is still to pay, so the sentence under the card repeated
+    // both and cost the phone 47 px it did not have.
+    cardReadout: true,
+    subject: 'maths', about: 'A shop counter where a price must be paid from a till: lay down Rs 50, 20 and 10 notes and Rs 5, 2 and 1 coins until the price is met exactly, and the till screen shows the total and how much is still to pay. There is more than one way to pay the same price. For money, rupees, counting money, notes and coins, shopping and change.',
     params: { kind: 'rupees' },   // 'small' is Class 2's money: Rs 50, 20, 10 notes and Rs 5, 2, 1 coins
-    dynamicSliders: (p) => (p.kind === 'small' ? [['amt', 'Amount to make', 0, 8, 1, 0], ['f', 'Rs 50 notes', 0, 3, 1, 0], ['tw', 'Rs 20 notes', 0, 4, 1, 0], ['t', 'Rs 10 notes', 0, 9, 1, 0], ['v', 'Rs 5 coins', 0, 9, 1, 0], ['two', 'Rs 2 coins', 0, 9, 1, 0], ['o', 'Rs 1 coins', 0, 9, 1, 0]] : WIDGETS.money.sliders),
-    sliders: [['amt', 'Amount to make', 0, 7, 1, 0], ['h', 'Rs 100 notes', 0, 2, 1, 0], ['f', 'Rs 50 notes', 0, 3, 1, 0], ['t', 'Rs 10 notes', 0, 9, 1, 0], ['v', 'Rs 5 coins', 0, 9, 1, 0], ['o', 'Rs 1 coins', 0, 9, 1, 0]],
-    // The amount is picked, not counted: the chip says the rupees, not which of the eight amounts it is.
-    sliderText: (v, key, p) => (key === 'amt'
-      ? `\u20b9${(p && p.kind === 'small' ? [66, 54, 85, 50, 65, 25, 40, 20, 15] : [36, 125, 163, 183, 20, 28, 30, 55])[v.amt]}`
-      : ''),
+    dynamicSliders: (p) => (p.kind === 'small'
+      ? [['amt', 'Price to pay', 0, 8, 1, 0], ['f', '₹50 note', 0, 3, 1, 0], ['tw', '₹20 note', 0, 4, 1, 0], ['t', '₹10 note', 0, 9, 1, 0], ['v', '₹5 coin', 0, 9, 1, 0], ['two', '₹2 coin', 0, 9, 1, 0], ['o', '₹1 coin', 0, 9, 1, 0]]
+      : WIDGETS.money.sliders),
+    sliders: [['amt', 'Price to pay', 0, 7, 1, 0], ['h', '₹100 note', 0, 2, 1, 0], ['f', '₹50 note', 0, 3, 1, 0], ['t', '₹10 note', 0, 9, 1, 0], ['v', '₹5 coin', 0, 9, 1, 0], ['o', '₹1 coin', 0, 9, 1, 0]],
+    // The page-turner's word is the price, so the card and the control never disagree about what is being paid.
+    sliderText: (v, key, p) => (key === 'amt' ? `₹${MONEY_PRICES(p)[v.amt]}` : ''),
     draw(v, p) {
-      const small = !!p && p.kind === 'small', want = (small ? [66, 54, 85, 50, 65, 25, 40, 20, 15] : [36, 125, 163, 183, 20, 28, 30, 55])[v.amt];
-      const pieces = small ? [[50, v.f, '#5fc9b8', true], [20, v.tw, '#b794f4', true], [10, v.t, '#c9a46a', true], [5, v.v, '#e0c050', false], [2, v.two, '#d9b3a0', false], [1, v.o, '#c8c8c8', false]] : [[100, v.h, '#7fb3d5', true], [50, v.f, '#5fc9b8', true], [10, v.t, '#c9a46a', true], [5, v.v, '#e0c050', false], [1, v.o, '#c8c8c8', false]];
-      const got = pieces.reduce((a, [val, n]) => a + val * n, 0), kids = [T(300, 32, `Make ₹${want}`, { z: 22 })];
-      // lay the notes and coins out in rows, smaller when there are many so they stay above the total
-      const many = pieces.reduce((a, [, n]) => a + n, 0), sc = many > 14 ? 0.85 : 1, shown = [];
-      const noteZ = Math.round(17 / sc), coinZ = Math.round(16 / sc);
-      let x = 30, y = 60;
-      for (const [val, n, col, note] of pieces) for (let i = 0; i < n; i++) {
-        if (x > 30 + 490 / sc) { x = 30; y += 54; }
-        if (note) shown.push(R(x, y, 74, 40, col, { w: 2, r: 4 }), T(x + 37, y + 27, `₹${val}`, { z: noteZ, w: 700 }));
-        else shown.push(CIRC(x + 20, y + 20, 19, col, { w: 2 }), T(x + 20, y + 26, `₹${val}`, { z: coinZ, w: 700 }));
-        x += note ? 82 : 46;
+      const small = !!p && p.kind === 'small';
+      const prices = MONEY_PRICES(p), want = prices[Math.max(0, Math.min(prices.length - 1, Math.round(v.amt)))];
+      // one entry per kind of money in the till: face value, how many are laid down, note or coin, colour
+      const kinds = small
+        ? [[50, v.f, 'note', '#5FC9B8'], [20, v.tw, 'note', '#B898EE'], [10, v.t, 'note', '#EFA45F'], [5, v.v, 'coin', '#F2C94F'], [2, v.two, 'coin', '#DDB49C'], [1, v.o, 'coin', '#D2D2D6']]
+        : [[100, v.h, 'note', '#93C0E0'], [50, v.f, 'note', '#5FC9B8'], [10, v.t, 'note', '#EFA45F'], [5, v.v, 'coin', '#F2C94F'], [1, v.o, 'coin', '#D2D2D6']];
+      const got = kinds.reduce((a, [val, n]) => a + val * n, 0);
+      const left = want - got;
+      const down = kinds.filter(([, n]) => n > 0);
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'mn-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF0D0' }), s('stop', { offset: '100%', 'stop-color': '#FFFCF2' })]),
+        s('linearGradient', { id: 'mn-wood', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F8DFB6' }), s('stop', { offset: '100%', 'stop-color': '#E7C08A' })]),
+        s('linearGradient', { id: 'mn-lip', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#DDB278' }), s('stop', { offset: '100%', 'stop-color': '#CFA166' })]),
+      ]), R(0, 0, W, H, 'url(#mn-wall)', { w: 0 })];
+      // ---- the wall: a shelf with a jar, a tin and a ball, so the counter stands in a shop and not on paper
+      kids.push(R(246, 96, 168, 6, '#D9B27C', { w: 0 }));
+      kids.push(R(246, 102, 168, 4, 'rgba(120, 84, 30, .16)', { w: 0 }));
+      kids.push(R(258, 60, 30, 36, '#A9CD8B', { w: 2.2, r: 5 }), R(255, 53, 36, 10, '#7FA259', { w: 2, r: 4 }), T(273, 84, '', {}));
+      kids.push(R(258, 60, 8, 36, 'rgba(255,255,255,.45)', { w: 0, r: 4 }));
+      kids.push(R(306, 66, 26, 30, '#F0B860', { w: 2.2, r: 4 }), R(303, 59, 32, 9, '#C98B3A', { w: 2, r: 3 }));
+      kids.push(CIRC(368, 80, 16, '#93C0E0', { w: 2.2 }), s('path', { d: arc(368, 80, 10, 130, 30), fill: 'none', stroke: 'rgba(255,255,255,.7)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+      // ---- the counter: a wooden top with a lit edge and a front lip in shadow
+      kids.push(R(0, 186, W, 84, 'url(#mn-wood)', { w: 0 }));
+      kids.push(R(0, 270, W, 30, 'url(#mn-lip)', { w: 0 }));
+      kids.push(L(0, 186, W, 186, '#C79B60', 3));
+      kids.push(L(0, 270, W, 270, 'rgba(120, 84, 30, .30)', 2));
+      // ---- the price, on a board hung on the wall
+      kids.push(s('g', { transform: 'rotate(-2 116 84)' }, [
+        L(40, 0, 48, 28, '#B4874C', 2.4), L(192, 0, 184, 28, '#B4874C', 2.4),
+        R(39, 33, 160, 104, 'rgba(120, 84, 30, .20)', { w: 0, r: 12 }),
+        R(36, 28, 160, 104, '#FFFDF6', { w: 3, r: 12 }),
+        T(116, 56, 'to pay', { z: 17, w: 700, f: '#9A8560' }),
+        s('text', { x: 116, y: 110, 'text-anchor': 'middle', 'font-size': 46, 'font-weight': 700, fill: INK, 'font-family': 'Fredoka, sans-serif' }, `₹${want}`),
+      ]));
+      // ---- the money laid on the counter, one pile per kind, biggest first
+      if (!down.length) kids.push(R(24, 198, 378, 62, 'rgba(255,253,246,.5)', { w: 2, s: '#E3C79A', r: 12, x: { 'stroke-dasharray': '7 6' } }));
+      const width = (kind) => (kind === 'note' ? 84 : 46);
+      const span = down.reduce((a, [, , kind]) => a + width(kind), 0);
+      const sc = span > 376 ? 376 / span : 1;
+      let x = 26;
+      for (const [val, n, kind, col] of down) {
+        const w = width(kind) * sc, cx = x + w / 2;
+        kids.push(s('ellipse', { cx, cy: 266, rx: w / 2, ry: 5.5, fill: 'rgba(120, 84, 30, .20)' }));
+        // A step of 5 units drew four coins as one coin with three hairlines under it at phone size (measured on the
+        // 3x shot). Eight units, six once a pile is deep enough to run off the counter, makes a pile countable.
+        const step = (n > 4 ? 6 : 8) * sc;
+        for (let i = 0; i < n; i++) {
+          const dy = i * step;
+          if (kind === 'note') {
+            const nw = 76 * sc, nh = 32 * sc, top = 264 - nh - dy;
+            kids.push(R(x + 3 * sc, top + 4 * sc, nw, nh, 'rgba(120, 84, 30, .18)', { w: 0, r: 5 }));
+            kids.push(R(x, top, nw, nh, col, { w: 2.4, r: 5 }));
+            kids.push(R(x + 5 * sc, top + 5 * sc, nw - 10 * sc, nh - 10 * sc, 'none', { w: 1.2, s: 'rgba(42, 26, 74, .28)', r: 3 }));
+            // only the top piece of a pile carries its value: a number on every note stacked a few units apart
+            // printed four jumbled rupee signs on four coins (measured: four 15-unit labels overlapping by 12)
+            if (i === n - 1) kids.push(T(x + nw / 2, top + nh / 2 + 6 * sc, `₹${val}`, { z: Math.max(15, Math.round(20 * sc)), w: 800 }));
+          } else {
+            const r = 17 * sc, cy = 264 - r - dy;
+            kids.push(CIRC(cx + 2 * sc, cy + 3 * sc, r, 'rgba(120, 84, 30, .18)', { w: 0 }));
+            kids.push(CIRC(cx, cy, r, col, { w: 2.4 }));
+            kids.push(s('path', { d: arc(cx, cy - 1, r * 0.6, 148, 34), fill: 'none', stroke: 'rgba(255,255,255,.75)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+            if (i === n - 1) kids.push(T(cx, cy + 5 * sc, `₹${val}`, { z: Math.max(15, Math.round(16 * sc)), w: 800 }));
+          }
+        }
+        if (n > 1) kids.push(T(cx, 288, `×${n}`, { z: 16, w: 800, f: '#7A5F38' }));
+        x += w;
       }
-      kids.push(s('g', { transform: `translate(30 60) scale(${sc}) translate(-30 -60)` }, shown));
-      const left = want - got, count = pieces.reduce((a, [, n]) => a + n, 0);
-      kids.push(T(300, 262, `₹${got}`, { z: 24, w: 700, f: left === 0 ? '#058a68' : left < 0 ? '#c0392b' : INK }), T(300, 290, left === 0 ? `exactly ₹${want} with ${count} note${count === 1 ? '' : 's'} and coin${count === 1 ? '' : 's'}` : left > 0 ? `₹${left} more to go` : `₹${-left} too much`, { z: 14, w: 700, f: '#6b5a8a' }));
-      const used = pieces.filter(([, n]) => n).map(([val, n]) => `${n} × ₹${val}`).join(' + ');
-      return { kids, say: got ? `${used} = ₹${got}. ${left === 0 ? `That makes ₹${want}.` : left > 0 ? `₹${left} more makes ₹${want}.` : `That is ₹${-left} more than ₹${want}.`}` : `Add notes and coins to make ₹${want}.` };
+      // ---- the till's screen: what has been rung up, and what is still to pay
+      kids.push(R(428, 206, 146, 60, 'rgba(120, 84, 30, .22)', { w: 0, r: 12 }));
+      kids.push(R(424, 200, 146, 60, '#2F2440', { w: 3, r: 12 }));
+      kids.push(R(431, 207, 132, 46, 'none', { w: 1.5, s: '#C9A46A', r: 8 }));
+      // exactly right gets a ring as well as the green word, so the state reads without relying on colour
+      if (left === 0) kids.push(R(419, 195, 156, 70, 'none', { w: 3.5, s: '#2E8B57', r: 15 }));
+      kids.push(s('text', { x: 497, y: 246, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 700, fill: left === 0 ? '#9BF0BE' : '#FFE1A0', 'font-family': 'Fredoka, sans-serif' }, `₹${got}`));
+      kids.push(T(497, 290, left === 0 ? 'just right' : left > 0 ? `₹${left} more` : `₹${-left} too much`, { z: 18, w: 800, f: left === 0 ? '#1E6B3C' : left > 0 ? '#6B5330' : '#C0392B' }));
+      const used = down.map(([val, n]) => `${n} × ₹${val}`).join(' + ');
+      return { kids, say: got ? `${used} = ₹${got}. ${left === 0 ? `That pays ₹${want} exactly.` : left > 0 ? `₹${left} more is needed to pay ₹${want}.` : `That is ₹${-left} more than ₹${want}.`}` : `Nothing is on the counter yet. Put down notes and coins to pay ₹${want}.` };
     },
   },
   blocks: {

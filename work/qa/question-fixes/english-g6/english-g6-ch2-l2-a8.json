@@ -1,0 +1,37 @@
+{
+ "book": "english-g6",
+ "lesson": "english-g6-ch2-l2",
+ "id": "english-g6-ch2-l2-a8",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which two actions show their sadness after the separation?",
+  "options": [
+   "Gajaraj left his lunch untouched, and Buntee did not eat.",
+   "Gajaraj ate his food, but Buntee left lunch untouched.",
+   "Gajaraj ate his lunch, and Buntee ate at the farmer’s house.",
+   "Gajaraj left lunch untouched, but Buntee ate at the farmer’s house."
+  ],
+  "answer": 0,
+  "explanation": "Both friends were sad, and neither friend ate their food."
+ },
+ "after": {
+  "prompt": "Gajaraj and Buntee are separated. Which pair of actions shows that both elephants are sad?",
+  "options": [
+   "Gajaraj left his lunch untouched, and Buntee did not eat.",
+   "Gajaraj ate his food, but Buntee left lunch untouched.",
+   "Gajaraj ate his lunch, and Buntee ate at the farmer's house.",
+   "Gajaraj left lunch untouched, but Buntee ate at the farmer's house."
+  ],
+  "answer": 0,
+  "explanation": "Sadness shows in what each elephant does with food: the text says Gajaraj leaves his lunch untouched and does not eat that night, and that Buntee does not eat either. That is why any choice where one of them eats has missed half of the sentence.",
+  "why": {
+   "Gajaraj ate his food, but Buntee left lunch untouched.": "Only Buntee's half is right: the text says Gajaraj left his food untouched too.",
+   "Gajaraj ate his lunch, and Buntee ate at the farmer's house.": "This reverses both elephants: neither ate, and Buntee stayed with the farmer, not at his table.",
+   "Gajaraj left lunch untouched, but Buntee ate at the farmer's house.": "Gajaraj's half is right, but Buntee does not eat either, so this pair is only half true."
+  }
+ },
+ "why": "the design was sound (four half-right pairs); the feedback named the fact and never met the half the child had chosen"
+}
