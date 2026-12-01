@@ -3094,9 +3094,19 @@
    "kind": "data",
    "found_by": "question-critic",
    "found_at": "2026-12-01 08:45",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Before this pass write() set only prompt/options/answer/explanation for kind=card, while deep and case cards got after.why. Rewriting a wrong option therefore left the old why keyed by text that no longer existed. Patched to write a why dict keyed by the new wrong options, and already() now compares it. Read back from the rebuilt pack (SPARKLE_SUBJECT=social-science-g8 assemble-pack.py): 19 of the 30 fixes carry a non-empty line for every wrong option, e.g. social-science-g8-ch1-l3-a7 and ch7-l4-a8.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-01 08:50",
+     "to": "fixed",
+     "why": "",
+     "evidence": "apply-question-fixes.py write() now writes after.why for kind=card and already() compares it; 19 of the 30 social-science-g8 fixes carry a line for every wrong option, read back from the rebuilt pack."
+    }
+   ],
+   "fixed_at": "2026-12-01 08:50",
+   "fix_commit": "387844fd",
+   "fix_evidence": "apply-question-fixes.py write() now writes after.why for kind=card and already() compares it; 19 of the 30 social-science-g8 fixes carry a line for every wrong option, read back from the rebuilt pack."
   },
   {
    "id": 158,
