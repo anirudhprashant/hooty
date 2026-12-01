@@ -712,22 +712,31 @@ function pausedLesson() {
   return null;
 }
 
-function nextLesson() {
+function bookOrder(pack) {
+  const out = [];
+  for (const unit of pack.units || []) {
+    for (const chapter of unit.chapters || []) {
+      for (const lesson of chapter.lessons || []) out.push({ lesson, packId: pack.id, unitId: unit.id, chapterId: chapter.id, lessonId: lesson.id });
+      if (chapter.boss) out.push({ lesson: { ...chapter.boss, title: chapter.boss.title || t('bossChallenge') }, packId: pack.id, unitId: unit.id, chapterId: chapter.id, lessonId: bossId(chapter), isBoss: true });
+    }
+  }
+  return out;
+}
+
+// AFTER is the lesson just finished: "next" then means the lesson that follows it, not the first hole in the book.
+// A child who opened chapter 3 was being offered chapter 1 at the end of it. When nothing later is left undone the
+// walk wraps once round the book, which is the old first-undone answer and never a dead end.
+function nextLesson(after) {
   const l = activeLearner();
   const pack = currentPack();
   if (!pack) return null;
-  for (const unit of pack.units) {
-    for (const chapter of unit.chapters) {
-      for (const lesson of chapter.lessons) {
-        const rec = l.lessonsDone[lesson.id];
-        if (!rec) return { ...lesson, packId: pack.id, unitId: unit.id, chapterId: chapter.id, lessonId: lesson.id };
-      }
-      if (chapter.boss && !l.lessonsDone[bossId(chapter)]) {
-        return { ...chapter.boss, title: chapter.boss.title || t('bossChallenge'), packId: pack.id, unitId: unit.id, chapterId: chapter.id, lessonId: bossId(chapter), isBoss: true };
-      }
-    }
-  }
-  return null;
+  const all = bookOrder(pack);
+  const done = (x) => !!l?.lessonsDone?.[x.lessonId];
+  const at = after ? all.findIndex((x) => x.lessonId === after) : -1;
+  const order = at >= 0 ? [...all.slice(at + 1), ...all.slice(0, at + 1)] : all;
+  const hit = order.find((x) => !done(x));
+  if (!hit) return null;
+  return { ...hit.lesson, packId: hit.packId, unitId: hit.unitId, chapterId: hit.chapterId, lessonId: hit.lessonId, ...(hit.isBoss ? { isBoss: true } : {}) };
 }
 
 // A child whose book is in Hindi should not read English buttons. Until someone picks a language in Settings, opening a
@@ -1337,6 +1346,7 @@ function handleSubmit(rendered, response) {
     s.wrongIds.push(activity.id);
     recordActivity({ ...activity, lessonId: s.lesson.lessonId }, false);
     react(s, false);
+    quietAnswer(rendered.root, hint);
     showHint(s, activity, hint);
     persist();
     return;
@@ -1585,7 +1595,7 @@ function renderCelebration() {
   }
 
   // Keep the momentum: the very next lesson is one tap away, so finishing is not a place to stop.
-  const upNext = s.lesson.isPractice && !s.lesson.isFix ? null : nextLesson();
+  const upNext = s.lesson.isPractice && !s.lesson.isFix ? null : nextLesson(s.lesson.lessonId);
   // The child is about to read the words below; that is the moment to fetch the next lesson's picture, so the button
   // they will tap opens with its photograph already there. Low priority, and a failure costs nothing.
   // A phone on Save-Data or a 2G link should not download a picture for a lesson the child may not open: the offer
@@ -1828,12 +1838,25 @@ function showHint(s, activity, hint) {
   requestAnimationFrame(() => sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
 }
 
-// On the second go: cross out the ruled-out choices and keep the hint in view above the question.
-function applyHint(s, root, hint) {
-  for (const i of hint.out || []) {
+// Cross out the choices the hint has ruled out. Used on the retry and, below, the moment the hint is shown.
+function crossOut(root, hint) {
+  for (const i of hint?.out || []) {
     const b = root.querySelector(`.option[data-choice="${i}"]`);
     if (b) { b.disabled = true; b.classList.add('option--out'); b.setAttribute('aria-label', `${b.textContent} ${bw('(ruled out)')}`); }
   }
+}
+
+// The hint narrows the choice; it must not hand over the answer. check() has already painted the right option green by
+// the time a first miss is known to earn a retry, so the card goes back to neutral and the ruled-out choices are crossed
+// out straight away: the sheet's own words ("two are crossed out") are then true, and the second go is still a choice.
+function quietAnswer(root, hint) {
+  for (const b of root.querySelectorAll('.option--correct')) b.classList.remove('option--correct');
+  crossOut(root, hint);
+}
+
+// On the second go: cross out the ruled-out choices and keep the hint in view above the question.
+function applyHint(s, root, hint) {
+  crossOut(root, hint);
   root.querySelector('.activity__prompt')?.after(el('p', { class: 'hint-note', role: 'note' }, [el('b', { text: bw('Hint: ') }), hint.text]));
   s.bubble.textContent = bw('Have another go!');
 }
