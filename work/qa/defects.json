@@ -1,5 +1,5 @@
 {
- "next": 160,
+ "next": 163,
  "items": [
   {
    "id": 1,
@@ -3033,7 +3033,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 03:10",
-   "status": "verified",
+   "status": "open",
    "evidence": "Live build e86f398e. Seven of the eight fill-blanks are 'how many small turns' number sums: 3 vs 10, 4x2, 7 vs 12, 2+5, 4x5, 4+3 vs 8, 2x3 vs 20. Only a4 asks about the angle idea itself (the curve at the vertex). A Class 6 child can answer all seven with addition and multiplication without using 'more turning makes a greater angle', which is the lesson's one concept.",
    "history": [
     {
@@ -3047,11 +3047,20 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org build 2e6ce0b4: live mathematics-g6-ch2-l2 carries c3/c4/c7/c9 rewritten as compare-two-angles stories ('A ray turns 4 equal blocks of movement... a second ray...'), 26 activities, 4 of 8 fill-blanks now need the angle idea."
+    },
+    {
+     "at": "2026-12-01 09:17",
+     "to": "open",
+     "why": "Still live on build 4a83f01c: mathematics-g6-ch2-l2 still has 7 of 8 fill-blanks as 'how many (more) small turns' sums (c2 3-vs-10, c3 4x2-vs-3, c4 7-vs-12, c6 2+5, c7 5-vs-7, c8 4+3-vs-8, c9 2x3-vs-20). The rewrite changed the stories, not the shape: only a4 asks about the angle idea (the curve at the vertex), so the arithmetic-only path is unchanged.",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-01 04:34",
    "fix_commit": "",
-   "fix_evidence": "mathematics-g6-ch02-l2 c3, c4, c7, c9 rewritten as compare-two-angles problems (form the angle, then subtract); 4 of 8 fill-blanks now need the turning idea, played 48 steps 18/18 at 390"
+   "fix_evidence": "mathematics-g6-ch02-l2 c3, c4, c7, c9 rewritten as compare-two-angles problems (form the angle, then subtract); 4 of 8 fill-blanks now need the turning idea, played 48 steps 18/18 at 390",
+   "verified_at": "2026-12-01 09:17",
+   "verify_evidence": "",
+   "reopened_why": "Still live on build 4a83f01c: mathematics-g6-ch2-l2 still has 7 of 8 fill-blanks as 'how many (more) small turns' sums (c2 3-vs-10, c3 4x2-vs-3, c4 7-vs-12, c6 2+5, c7 5-vs-7, c8 4+3-vs-8, c9 2x3-vs-20). The rewrite changed the stories, not the shape: only a4 asks about the angle idea (the curve at the vertex), so the arithmetic-only path is unchanged."
   },
   {
    "id": 154,
@@ -3128,6 +3137,39 @@
    "found_at": "2026-12-01 08:46",
    "status": "open",
    "evidence": "ch2-l5-x1 asks what correction the leaders should make to the paik arrangement, x2 asks why the arrangement serves works and defence, x3 asks what follows if the works are neglected. All three carry the identical context paragraph and draw only on facts 5.9 and 5.10; none tests anything the other two do not. Rewritten this pass so each asks a different relationship (service for land, one obligation serving two ends, what one-sided neglect does), but the structural fault is that a case set is built from one fact and three stems.",
+   "history": []
+  },
+  {
+   "id": 160,
+   "title": "A worked fraction example's diagram is hardcoded to 16 parts while its prompt says the sheet is cut into 48, so the picture contradicts the question",
+   "where": "mathematics-g4-ch5-l1 w2 (live build 4a83f01c): prompt 'cut into 48 equal parts', diagram caption '3 of 16 equal parts'; source work/mathematics-g4/ch05/ship/1.json ch5-l1-c10 gen.model.parts='16', params n=[16,32,48,64,80]",
+   "kind": "data",
+   "found_by": "verify",
+   "found_at": "2026-12-01 09:17",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 161,
+   "title": "'Next lesson' after a finished lesson offers the book's first lesson, not the one that follows, so a child who picks a later chapter is sent back to chapter 1",
+   "where": "app.js nextLesson() returns the first undone lesson in pack order; confirmed after english-g2-ch2-l1 (offers ch1-l1), hindi-g8-ch2-l1 (offers ch1-l1), mathematics-g4-ch5-l1 (offers ch1-l1), class6-science science-ch4-l2 (offers ch1-l1), mathematics-g9-ch1-l3 (offers ch1-l1), the-world-around-us-g3-ch4-l6 (offers 'Playing Together')",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-01 09:17",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 162,
+   "title": "A Class 8 Hindi lesson prints a subject-verb agreement error, a non-word distractor and a garbled feedback line",
+   "where": "hindi-g8-ch2-l1: a1 concept body and a2 stem 'लेखक और उसका परिवार ... महसूस करता है?' (compound subject needs करते हैं); a2 option 4 'नींदा' is not a Hindi word (intended सोया हुआ / नींद में); a5 explanation 'तोते, कौए और अलग-अलग तोते-पक्षी घर आते हैं' is garbled",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-01 09:17",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
