@@ -3558,9 +3558,19 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-01 23:16",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 01:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "The worked card's action bar is pinned to the bottom of the screen while the steps are revealed (public/css/ui.css .activity--worked .activity__actions, sticky bottom with the card's own surface, a hairline and a soft shadow) and the step just revealed scrolls into view (worked.js paint()). Measured at 390x844 on mathematics-g1-ch2-l4, g1-ch6-l6 and g10-ch9-l2: 'Got it, my turn' bottom vs the fold +29/+71/+39 before, -18/-8/-10 after; 3 of 8 measured cards under the fold -> 0. The fill-blank half of the report was the document's scrollHeight, not the button: in 11 measured states the sheet's Keep going sat at 752-808 on an 844 screen because the sheet scrolls itself into view. The real fill-blank fault was the number pad: three columns needed a fourth row for 0 and delete, and the pad bottom measured 924 on an 844 phone on mathematics-g1-ch1-l3 c1. The pad is now four across in three rows of 46 px with the card's prompt spacing closed up (has-keypad): pad bottom 744 on that card, and 837 on the longest numeric prompt in Classes 1-4 (mathematics-g2-ch4-l4 c8) - the whole pad on screen in both. design-audit 181/181 clean, fold-audit 181 cards 0 failing, four lessons played through and celebrated."
+    }
+   ],
+   "fixed_at": "2026-12-02 01:07",
+   "fix_commit": "13376325",
+   "fix_evidence": "The worked card's action bar is pinned to the bottom of the screen while the steps are revealed (public/css/ui.css .activity--worked .activity__actions, sticky bottom with the card's own surface, a hairline and a soft shadow) and the step just revealed scrolls into view (worked.js paint()). Measured at 390x844 on mathematics-g1-ch2-l4, g1-ch6-l6 and g10-ch9-l2: 'Got it, my turn' bottom vs the fold +29/+71/+39 before, -18/-8/-10 after; 3 of 8 measured cards under the fold -> 0. The fill-blank half of the report was the document's scrollHeight, not the button: in 11 measured states the sheet's Keep going sat at 752-808 on an 844 screen because the sheet scrolls itself into view. The real fill-blank fault was the number pad: three columns needed a fourth row for 0 and delete, and the pad bottom measured 924 on an 844 phone on mathematics-g1-ch1-l3 c1. The pad is now four across in three rows of 46 px with the card's prompt spacing closed up (has-keypad): pad bottom 744 on that card, and 837 on the longest numeric prompt in Classes 1-4 (mathematics-g2-ch4-l4 c8) - the whole pad on screen in both. design-audit 181/181 clean, fold-audit 181 cards 0 failing, four lessons played through and celebrated."
   },
   {
    "id": 178,
