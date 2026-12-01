@@ -1,5 +1,5 @@
 {
- "next": 165,
+ "next": 167,
  "items": [
   {
    "id": 1,
@@ -3228,6 +3228,28 @@
    "found_at": "2026-12-01 13:06",
    "status": "open",
    "evidence": "1 Dec 12:35 pass, dry run of --polish: 153 paragraphs would change, and the changes are right where they strip ಖಿಃ/ಖಿಔ/ಖಿ, but tidy()'s 'a space in front of a vowel sign is never right' rule closes the space after a standalone chart mark too. Before: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲು ೂ ಕಡೂರು ... ಓ ಔ ಖಿ ಖಿಔ ೃ ಅಭ್ಯಾಸ'. After: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲುೂ ಕಡೂರು ... ಓ ಔೃ ಅಭ್ಯಾಸ'. A mark that is followed by a space is page furniture, not the pre-sign of the next letter, so the space must stand and the mark must be dropped. Do not run --polish until that is fixed. Second reason it does not stick today: polish writes only the cut, and ktbs-book rebuilds the paragraphs from work/kn/*.txt on the next cut, so the band comes straight back (same shape as #71).",
+   "history": []
+  },
+  {
+   "id": 165,
+   "title": "Filler distractors: in-lesson cards in the Class 4-5 EVS books offer options that are not in the lesson at all, so three of four can be dismissed without reading it",
+   "where": "the-world-around-us-g4 -a cards: ch1-l1-a2 'inside the shop', ch1-l5-a2 'jewellery and toys', ch5-l1-a2 'Music and games', ch5-l5-a8 'Ash/Smoke/Salt', ch7-l3-a6 'Several days/A few hours'; 7 of the 10 -a cards in the 30-card sample",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-01 14:33",
+   "status": "open",
+   "evidence": "A distractor drawn from nowhere teaches nothing: the child crosses it out on sight and never meets the misconception the question was meant to catch. Distinct from defect 64, where the options are real but borrowed from the neighbouring lesson's vocabulary; here they belong to no page of the book.",
+   "history": []
+  },
+  {
+   "id": 166,
+   "title": "A case passage can contradict the lesson body it tests, so the child answers from a dish or scene the lesson never described",
+   "where": "the-world-around-us-g4 ch5-l1: the concept body presents Ugadi Pachadi as if it were the three-taste mystery food ('a little sweet, salty and bitter'), while the chapter's own facts (5.1.8) and the ch5-l1-x2 case passage give the dish all six tastes, naming pungent, bitter and astringent",
+   "kind": "text",
+   "found_by": "question-critic",
+   "found_at": "2026-12-01 14:33",
+   "status": "open",
+   "evidence": "Whichever description is right, a child meets both: the body says the dish is sweet, salty and bitter, the case says it is pungent, bitter and astringent, and the case question then asks about 'the tastes in Ugadi Pachadi' as if they were one dish. The body is the one that is thin, since the facts list six tastes and the body names three, so this is a body fix, not a case fix. Found while rewriting ch5-l1-x2.",
    "history": []
   }
  ]
