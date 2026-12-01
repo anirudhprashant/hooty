@@ -166,9 +166,10 @@ for (; steps < 60; steps++) {
         steps: [...(a?.querySelectorAll('.worked__steps li') || [])].map((li) => li.textContent.trim()),
         picture: svg ? [...svg.querySelectorAll('text')].map((t) => t.textContent).join(' | ') : null,
         next: (() => { const n = a?.querySelector('.activity__actions .btn'); const r = n?.getBoundingClientRect(); return r ? Math.round(r.bottom - window.innerHeight) : null; })(),
+        rects: svg ? [...svg.querySelectorAll('rect')].map((r) => Math.round(Number(r.getAttribute('width')))) : null,
       };
     });
-    console.log(`  TARGET ${cardInfo.id}\n  prompt: ${cardInfo.prompt}\n  picture: ${cardInfo.picture}\n  steps: ${JSON.stringify(cardInfo.steps)}\n  Next bottom vs fold: ${cardInfo.next}px`);
+    console.log(`  TARGET ${cardInfo.id}\n  prompt: ${cardInfo.prompt}\n  picture: ${cardInfo.picture}\n  steps: ${JSON.stringify(cardInfo.steps)}\n  Next bottom vs fold: ${cardInfo.next}px\n  rect widths: ${JSON.stringify(cardInfo.rects)}`);
   }
   if (SHOTS && (await page.locator('.sheet').count()) && !globalThis.__sheetShot?.has(state.kind)) {
     (globalThis.__sheetShot ||= new Set()).add(state.kind);
