@@ -194,10 +194,15 @@ for (; steps < 60; steps++) {
         below: Math.round(r.bottom - window.innerHeight),
         controls: document.querySelectorAll('.explore__control, .explore__chip').length,
         tray: !!document.querySelector('.explore__tray'),
+        heights: {
+          stage: Math.round(document.querySelector('.explore__stage')?.getBoundingClientRect().height || 0),
+          tray: Math.round(document.querySelector('.explore__tray')?.getBoundingClientRect().height || 0),
+          actions: Math.round(document.querySelector('.activity__actions')?.getBoundingClientRect().height || 0),
+        },
       };
     });
     if (fold) {
-      console.log(`  explore fold: controls=${fold.controls} tray=${fold.tray ? 'yes' : 'no'} next ${fold.below > 0 ? `+${fold.below}` : fold.below}px vs the fold`);
+      console.log(`  explore fold: controls=${fold.controls} tray=${fold.tray ? 'yes' : 'no'} next ${fold.below > 0 ? `+${fold.below}` : fold.below}px vs the fold, heights ${JSON.stringify(fold.heights)}`);
       if (fold.below > 4) folds.push(`explore step ${steps} [${state.id}]: Next sits ${fold.below}px below the fold (${fold.controls} controls)`);
     }
   }
