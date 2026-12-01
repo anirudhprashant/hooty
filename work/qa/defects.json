@@ -1,5 +1,5 @@
 {
- "next": 182,
+ "next": 185,
  "items": [
   {
    "id": 1,
@@ -2844,7 +2844,7 @@
    "kind": "design",
    "found_by": "design",
    "found_at": "2026-12-01 01:06",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -2852,10 +2852,16 @@
      "to": "open",
      "why": "Still live on ec3cb19e, unchanged: mathematics-g2-ch10-l1 step 12, explore fold controls=7 tray=yes next +33px; the yellow button's top arc is the only part on screen at 390.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-02 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 62279c08: mathematics-g2-ch10-l1 explore fold next -132px (was +33 under) before any task ticks"
     }
    ],
-   "verified_at": "2026-12-01 21:24",
-   "verify_evidence": "",
+   "verified_at": "2026-12-02 03:14",
+   "verify_evidence": "hooty.org build 62279c08: mathematics-g2-ch10-l1 explore fold next -132px (was +33 under) before any task ticks",
    "reopened_why": "Still live on ec3cb19e, unchanged: mathematics-g2-ch10-l1 step 12, explore fold controls=7 tray=yes next +33px; the yellow button's top arc is the only part on screen at 390."
   },
   {
@@ -3402,7 +3408,7 @@
    "kind": "design",
    "found_by": "teach",
    "found_at": "2026-12-01 16:16",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3416,10 +3422,16 @@
      "to": "fixed",
      "why": "",
      "evidence": "Revealed checkpoint pins the action bar and scrolls the answer to just under the lesson bar. Measured on merged tree and again live build 62279c08, social-science-g7-ch5-l6 at 390x844: after reveal bar bottom 844 (on screen), reveal top 90 under the 72px header; scrolled to bottom all four tick rows end 644, bar 676-756, nothing hidden."
+    },
+    {
+     "at": "2026-12-02 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 62279c08, 390x844 probe: after reveal actions bottom -88 on mathematics-g6-ch2-l2, hindi-g9-ch3-l2, science-g7-ch8-l3, -69 on mathematics-g5-ch1-l1 and 0 on social-science-g7-ch5-l6; checklist fully visible above Next; before reveal page does not scroll"
     }
    ],
-   "verified_at": "2026-12-01 21:24",
-   "verify_evidence": "",
+   "verified_at": "2026-12-02 03:14",
+   "verify_evidence": "hooty.org build 62279c08, 390x844 probe: after reveal actions bottom -88 on mathematics-g6-ch2-l2, hindi-g9-ch3-l2, science-g7-ch8-l3, -69 on mathematics-g5-ch1-l1 and 0 on social-science-g7-ch5-l6; checklist fully visible above Next; before reveal page does not scroll",
    "reopened_why": "Still live on ec3cb19e and wider than the three lessons filed: after a checkpoint reveal the action bar sits 80 px below an 844 viewport on social-science-g7-ch5-l6 step 2 (page scroll 545) and mathematics-g5-ch1-l1 step 2 (scroll 300); play-lesson measured the same post-reveal overflow on all four sampled lessons (135-300 px). A child has to scroll to find Next on every checkpoint.",
    "fixed_at": "2026-12-01 23:16",
    "fix_commit": "bb4d6893",
@@ -3465,7 +3477,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live build ec3cb19e, packs fetched from hooty.org with ?x=. the-world-around-us-g3-ch1-l1-d1 explanation reads exactly ' says visitors sit, talk, share jokes, and laugh together.' — the subject 'The text' was stripped in generation; the same line is shown to the child after answering.",
    "history": [
     {
@@ -3473,11 +3485,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "assemble-pack LEAK rule replaces a 'Fact N.N' citation used as a sentence subject with 'The text'/'the text', so a line cannot open with a bare verb. Live: the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'; 0 explanations in that book now start with ' says'."
+    },
+    {
+     "at": "2026-12-02 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 62279c08: 0 explanations in any live pack begin with a bare ' says'"
     }
    ],
    "fixed_at": "2026-12-01 23:16",
    "fix_commit": "efae536e",
-   "fix_evidence": "assemble-pack LEAK rule replaces a 'Fact N.N' citation used as a sentence subject with 'The text'/'the text', so a line cannot open with a bare verb. Live: the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'; 0 explanations in that book now start with ' says'."
+   "fix_evidence": "assemble-pack LEAK rule replaces a 'Fact N.N' citation used as a sentence subject with 'The text'/'the text', so a line cannot open with a bare verb. Live: the-world-around-us-g3-ch1-l1-d1 reads 'The text says visitors sit, talk, share jokes, and laugh together.'; 0 explanations in that book now start with ' says'.",
+   "verified_at": "2026-12-02 03:14",
+   "verify_evidence": "hooty.org build 62279c08: 0 explanations in any live pack begin with a bare ' says'"
   },
   {
    "id": 174,
@@ -3497,7 +3517,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "fixed",
+   "status": "open",
    "evidence": "Live build ec3cb19e, counted from live packs: 1,538 explanations open 'This is right because'; 53 of those sit on a card whose prompt says the claim is wrong. mathematics-g5-ch1-l1-d1 asks 'Why is the claim wrong?' and answers 'This is right because boats came much before bullock carts.'",
    "history": [
     {
@@ -3505,11 +3525,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "55 explanations in 16 books rewritten in the sources to 'The claim is wrong because ...'; proven on live build 62279c08: mathematics-g5-ch1-l1-d1 reads 'The claim is wrong because boats came much before bullock carts.'"
+    },
+    {
+     "at": "2026-12-02 03:14",
+     "to": "open",
+     "why": "live build 62279c08: 35 claim-rejection cards still say 'This is right because ...' under a 'Not quite' title; the 53 named cards are fixed, this is the rest of the family (mathematics-g2-ch11-l4-d3 reproduced with WRONG=)",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-01 23:16",
    "fix_commit": "257884d4",
-   "fix_evidence": "55 explanations in 16 books rewritten in the sources to 'The claim is wrong because ...'; proven on live build 62279c08: mathematics-g5-ch1-l1-d1 reads 'The claim is wrong because boats came much before bullock carts.'"
+   "fix_evidence": "55 explanations in 16 books rewritten in the sources to 'The claim is wrong because ...'; proven on live build 62279c08: mathematics-g5-ch1-l1-d1 reads 'The claim is wrong because boats came much before bullock carts.'",
+   "verified_at": "2026-12-02 03:14",
+   "verify_evidence": "",
+   "reopened_why": "live build 62279c08: 35 claim-rejection cards still say 'This is right because ...' under a 'Not quite' title; the 53 named cards are fixed, this is the rest of the family (mathematics-g2-ch11-l4-d3 reproduced with WRONG=)"
   },
   {
    "id": 176,
@@ -3585,6 +3614,39 @@
    "found_at": "2026-12-02 02:28",
    "status": "open",
    "evidence": "The 30-card sample for english-g6 (66.1 faults per 100, the worst rate on the site) was 24 in-lesson cards and 6 exam cards; 18 of the 24 asked for a name, place, prop or date. The deep and exam layers in the same lessons ask real inference questions, so the gap is in the -a layer, not in the book. 30 rewrites took the book to 49.3 faults per 100 with 0 of the 30 scoring a fault",
+   "history": []
+  },
+  {
+   "id": 182,
+   "title": "Every exam answer card tells a Class 2 child to compare with 'the points a marker looks for'",
+   "where": "1,787 exam cards in 33 books; 417 in Class 1-3; English 'english-g2-ch1-l1-e1'; string at tools/assemble-pack.py:17",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-02 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 183,
+   "title": "Class 1-3 content talks about the reader as 'the child' in the third person",
+   "where": "1,131 occurrences in the seven Class 1-3 books (english-g2 384, mathematics-g1 171, mathematics-g2 154); e.g. english-g2 glossary 'pedal' and worked step 3",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-02 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 184,
+   "title": "A Class 2 worked example models bad grammar and mixes you/the child",
+   "where": "english-g2-ch1-l1-t1 step 1 'You ride and pedals, so you are moving past the friends'; steps 3-4 switch to 'the child'",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-02 03:14",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
