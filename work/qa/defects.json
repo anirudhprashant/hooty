@@ -3517,7 +3517,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live build ec3cb19e, counted from live packs: 1,538 explanations open 'This is right because'; 53 of those sit on a card whose prompt says the claim is wrong. mathematics-g5-ch1-l1-d1 asks 'Why is the claim wrong?' and answers 'This is right because boats came much before bullock carts.'",
    "history": [
     {
@@ -3531,11 +3531,17 @@
      "to": "open",
      "why": "live build 62279c08: 35 claim-rejection cards still say 'This is right because ...' under a 'Not quite' title; the 53 named cards are fixed, this is the rest of the family (mathematics-g2-ch11-l4-d3 reproduced with WRONG=)",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-02 04:10",
+     "to": "fixed",
+     "why": "",
+     "evidence": "35 remaining cards in 14 books rewritten in the chapter sources (work/<book>/chNN/deep.json why[answer]) by tools/fix-claim-why.py, packs rebuilt from source: 0 claim cards anywhere still open 'This is right because'. Seen at 390x844 on mathematics-g2-ch11-l4: child picks a wrong option, sheet reads 'Not quite' + 'The claim is wrong because beating one game does not beat every game.' Also seen correct on the-world-around-us-g3-ch3-l5 ('It could be Mount Everest, because Everest is about 8,848 metres high.')."
     }
    ],
-   "fixed_at": "2026-12-01 23:16",
-   "fix_commit": "257884d4",
-   "fix_evidence": "55 explanations in 16 books rewritten in the sources to 'The claim is wrong because ...'; proven on live build 62279c08: mathematics-g5-ch1-l1-d1 reads 'The claim is wrong because boats came much before bullock carts.'",
+   "fixed_at": "2026-12-02 04:10",
+   "fix_commit": "3c6b7409",
+   "fix_evidence": "35 remaining cards in 14 books rewritten in the chapter sources (work/<book>/chNN/deep.json why[answer]) by tools/fix-claim-why.py, packs rebuilt from source: 0 claim cards anywhere still open 'This is right because'. Seen at 390x844 on mathematics-g2-ch11-l4: child picks a wrong option, sheet reads 'Not quite' + 'The claim is wrong because beating one game does not beat every game.' Also seen correct on the-world-around-us-g3-ch3-l5 ('It could be Mount Everest, because Everest is about 8,848 metres high.').",
    "verified_at": "2026-12-02 03:14",
    "verify_evidence": "",
    "reopened_why": "live build 62279c08: 35 claim-rejection cards still say 'This is right because ...' under a 'Not quite' title; the 53 named cards are fixed, this is the rest of the family (mathematics-g2-ch11-l4-d3 reproduced with WRONG=)"
@@ -3623,9 +3629,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-02 03:14",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 04:10",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/assemble-pack.py FILLER['exam'] now says 'Compare your answer with the points a teacher looks for.' instead of 'a marker'. Rebuilt english-g2: 0 'points a marker' and 63 'points a teacher'; science-g8 likewise 0. Caveat for the verifier: every one of the 1,785 cards carrying this line is type explain with tags exam+written, and public/engine/activities/explain.js renders a reveal (good answer + points checklist) without printing activity.explanation, so I could not photograph the line on any screen - it is pack chrome a child does not currently see. Please re-test where you saw it."
+    }
+   ],
+   "fixed_at": "2026-12-02 04:10",
+   "fix_commit": "3c6b7409",
+   "fix_evidence": "tools/assemble-pack.py FILLER['exam'] now says 'Compare your answer with the points a teacher looks for.' instead of 'a marker'. Rebuilt english-g2: 0 'points a marker' and 63 'points a teacher'; science-g8 likewise 0. Caveat for the verifier: every one of the 1,785 cards carrying this line is type explain with tags exam+written, and public/engine/activities/explain.js renders a reveal (good answer + points checklist) without printing activity.explanation, so I could not photograph the line on any screen - it is pack chrome a child does not currently see. Please re-test where you saw it."
   },
   {
    "id": 183,
@@ -3645,9 +3661,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-02 03:14",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 04:10",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Worked example english-g2-ch1-l1-t1 now reads 'The child rides and pedals, so the bicycle moves past the friends.' and stays third person through all four steps (was 'You ride and pedals'). Seen at 390x844 with TARGET=-t1; the four steps printed by the walker match the screen."
+    }
+   ],
+   "fixed_at": "2026-12-02 04:10",
+   "fix_commit": "3c6b7409",
+   "fix_evidence": "Worked example english-g2-ch1-l1-t1 now reads 'The child rides and pedals, so the bicycle moves past the friends.' and stays third person through all four steps (was 'You ride and pedals'). Seen at 390x844 with TARGET=-t1; the four steps printed by the walker match the screen."
   }
  ]
 }

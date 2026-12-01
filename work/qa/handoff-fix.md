@@ -1,4 +1,77 @@
-# Fix lane handoff — 2026-12-01 21:45 IST pass
+# Fix lane handoff — 2026-12-02 03:45 IST pass
+
+Branch `shift/fix`, merged main at `c68c19d1` (conflicts in `defects.json`/`defects.log` resolved by
+taking main's newer audit trail). Worked from `work/qa/verify-2026-12-02-0300.md` (live build
+`62279c08`). Commit: `3c6b7409`. Publish requested through `work/qa/PUBLISH_NOW` — `cronjob_manage` is
+not in this session's toolset.
+
+## #175 again — the family was wider than the first fix (#175, 35 cards, 14 books)
+
+The last pass fixed the 53 cards whose prompt said "claim". The verifier found 35 more that still
+answered `This is right because …` under a `Not quite` title: every card that asks a child to find the
+flaw in what someone said, in any wording ("What is the flaw in this claim?", "Why is this claim
+mistaken?", "Which correction fixes the claim?", "A child says … What should the child do?").
+
+**Why the last fix did not hold the family:** it matched prompt text, not the card's job. The job is the
+same in all 35: the correct option is the rebuttal, so the explanation must name what it rejects.
+
+**Changed:** `work/<book>/chNN/deep.json` → `questions[].why[answer]`, written by the new
+`tools/fix-claim-why.py`, which finds each card by its exact published prompt and fails loudly on a
+miss. 35/35 rewritten; the 14 books rebuilt from source with `SPARKLE_SUBJECT=` so a rebuild cannot
+bring the old line back. Two of the rewrites say "The claim is incomplete because …" and two say "The
+claim is checked by …", because those prompts ask about an incomplete claim or a test, not a false one.
+
+**Before / after / how to see**
+- `mathematics-g2-ch11-l4-d3`, 390×844, child picks a wrong option: sheet title `Not quite`, body was
+  `This is right because beating one game does not beat every game.`, now
+  `The claim is wrong because beating one game does not beat every game.`
+  Repro: `VW=390 VH=844 WRONG="What is the flaw in this claim?" node tools/play-lesson.mjs
+  'http://127.0.0.1:8131/#/lesson/mathematics-g2/mathematics-g2-ch11-l4'`.
+- `the-world-around-us-g3-ch3-l5-d2` (a "Which claim is supported?" card, not a rejection): feedback now
+  reads `Correct! It could be Mount Everest, because Everest is about 8,848 metres high.`
+- Machine: 0 cards in any rebuilt pack still open `This is right because` on a claim-style prompt (was 35).
+
+## #184 — a Class 2 worked example modelled bad grammar (fixed)
+
+`english-g2-ch1-l1-t1` step 1 read "You ride and pedals, so you are moving past the friends", then
+steps 3–4 switched to "the child". The prompt is third person, so the whole chain is now third person:
+"The child rides and pedals, so the bicycle moves past the friends." Seen at 390 with `TARGET=-t1`;
+the four steps printed by the walker match the screen, no "you" left.
+
+## #182 — exam chrome said "the points a marker looks for" (text changed, with a caveat)
+
+`tools/assemble-pack.py` FILLER['exam'] now says "…the points a teacher looks for." Rebuilt
+english-g2/science-g8: 0 "points a marker", 63/… "points a teacher".
+
+**Caveat the verifier should know:** all 1,785 cards carrying this line are `explain` with tags
+`exam,written`, and `public/engine/activities/explain.js` reveals the good answer and the tick list
+without ever printing `activity.explanation`. I could not photograph this line on any screen, so either
+it reaches a child by a path I could not find, or it is dead pack chrome. Re-test where you saw it.
+
+## Still open, untouched this pass
+
+- **#183** — 1,131 "the child" lines in Class 1-3. Not a line edit: each sentence has to be re-voiced
+  in second person against its own card, and pronouns at the start of explanation sentences have to
+  become "you/your". Teach lane, top of the queue in `work/PLAYBOOK.md`.
+- **#180/#181** — rewrites are on main, unpublished; publishing this branch carries them.
+- **#176** (`mathematics-g6-ch5-l4-a6` dropped by the validator), **#179** (Ātan line), **#174** (eight
+  one-step sums need numeric facts first), **#177** (tall fill-blank/worked cards), **#141** (design).
+  All reproduce as filed; none is a one-line fix.
+
+## Tooling note
+
+`tools/play-lesson.mjs` gained `SHEET="<prompt fragment>"` this pass (prints and photographs the sheet
+of a non-choice card). It did not fire on the exam card — which is the evidence for the #182 caveat.
+
+
+Branch `shift/fix`, from main `24f297cc` (merged clean). Worked from
+`work/qa/verify-2026-12-01-2100.md` (live build `ec3cb19e`). Tool changes this pass:
+`tools/play-lesson.mjs` (new `WATCH=` mode), `tools/assemble-pack.py` (citation scrub), and a new
+`tools/probe-169.mjs`. Commits: `bb4d6893` (#169), `257884d4` (#175), `efae536e` (#173).
+
+---
+
+# Earlier passes (unchanged, latest first)
 
 Branch `shift/fix`, from main `24f297cc` (merged clean). Worked from
 `work/qa/verify-2026-12-01-2100.md` (live build `ec3cb19e`). Tool changes this pass:
