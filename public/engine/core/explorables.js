@@ -4054,41 +4054,108 @@ export const WIDGETS = {
   },
   seats: {
     subject: 'social', about: 'Votes turning into seats: one hundred constituencies, each won outright by whoever has more votes there. Slide a party vote share and how uneven the swings are, and watch the seats. For elections, first past the post, vote share against seat share, and how a party can win more seats than its share of votes.',
-    sliders: [['share', 'Votes for party A (%)', 30, 70, 1, 38], ['spread', 'How uneven the swings are', 0, 20, 1, 8]],
+    sliders: [['share', 'Votes for party A (%)', 30, 70, 1, 50], ['spread', 'How uneven the swings are', 0, 20, 1, 12]],
+    // Two full slider rows plus a three-challenge list pushed Next 34 px under an 844 phone at the
+    // second tick, so the house is driven by the chip tray: -/+ with hold-to-run, the value in the middle.
+    steppers: true,
+    // A share and a number of points are what an adult says out loud; a bare 50 and 12 are not.
+    sliderValue: (v, key) => (key === 'share' ? `${Math.round(v.share)}%` : `±${Math.round(v.spread)}`),
+    // The count and the vote share are printed on the card, so a paragraph under it would say the same twice.
+    cardReadout: true,
     draw(v) {
-      const share = v.share, spread = v.spread;
-      const rand = seeded(11);   // the same map every time the child comes back
-      const swing = [];
-      for (let i = 0; i < 100; i++) swing.push(rand() * 2 - 1);
-      const box = 18, gap = 2, x0 = 22, y0 = 24;
-      let seatsA = 0;
-      const cells = [];
-      for (let i = 0; i < 100; i++) {
-        const won = share + swing[i] * spread >= 50;
-        if (won) seatsA++;
-        cells.push(R(x0 + (i % 10) * (box + gap), y0 + Math.floor(i / 10) * (box + gap), box, box, won ? C.g : C.b, { w: 1, s: '#fff' }));
-      }
-      const seatsB = 100 - seatsA;
-      const bx = 300, bw = 272, barh = 34;
-      const parts = [R(0, 0, W, H, '#fbfdff', { w: 0 }), ...cells];
-      // legend: one square per party, so the colours mean something without a long caption
-      parts.push(R(bx, 20, 16, 16, C.g, { w: 1, s: '#fff' }), T(bx + 24, 34, 'party A', { z: 20, w: 700, f: '#0b6b52', a: 'start' }));
-      parts.push(R(bx + 130, 20, 16, 16, C.b, { w: 1, s: '#fff' }), T(bx + 154, 34, 'party B', { z: 20, w: 700, f: '#1d4ed8', a: 'start' }));
-      const row = (y, label, a, b) => {
-        const total = a + b || 1, wA = Math.max(3, (a / total) * bw);
-        parts.push(R(bx, y, bw, barh, C.b, { w: 2, s: '#fff' }));
-        parts.push(R(bx, y, wA, barh, C.g, { w: 2, s: '#fff' }));
-        parts.push(T(bx - 12, y + barh - 11, label, { z: 20, w: 600, f: '#6b5a8a', a: 'end' }));
+      const share = Math.max(30, Math.min(70, Math.round(v.share)));
+      const spread = Math.max(0, Math.min(20, Math.round(v.spread)));
+      // The house seen from above: five benches from the well out to the wall, a hundred chairs in all.
+      const CX = 300, CY = 284;
+      const rings = [[13, 110], [17, 140], [20, 170], [23, 200], [27, 230]];
+      // Local differences come in regions, not in confetti: a coarse random field read with a smooth
+      // interpolation, so neighbouring seats usually swing together, the way real areas do.
+      const rand = seeded(11);   // the same house every time the child comes back
+      const grid = [];
+      for (let i = 0; i < 18; i++) grid.push(rand() * 2 - 1);
+      const cell = (r, c) => grid[Math.min(2, Math.max(0, r)) * 6 + Math.min(5, Math.max(0, c))];
+      const field = (fr, fc) => {
+        const r0 = Math.max(0, Math.min(2, Math.floor(fr))), c0 = Math.max(0, Math.min(5, Math.floor(fc)));
+        const tr = fr - r0, tc = fc - c0;
+        const top = cell(r0, c0) * (1 - tc) + cell(r0, c0 + 1) * tc;
+        const bot = cell(r0 + 1, c0) * (1 - tc) + cell(r0 + 1, c0 + 1) * tc;
+        return top * (1 - tr) + bot * tr;
       };
-      row(72, 'votes', share, 100 - share);
-      row(150, 'seats', seatsA, seatsB);
-      parts.push(T(bx + 8, 132, `A ${share}%`, { z: 22, w: 700, f: INK, a: 'start' }), T(bx + bw, 132, `B ${100 - share}%`, { z: 22, w: 700, f: '#6b5a8a', a: 'end' }));
-      parts.push(T(bx + 8, 210, `A ${seatsA}`, { z: 22, w: 700, f: INK, a: 'start' }), T(bx + bw, 210, `B ${seatsB}`, { z: 22, w: 700, f: '#6b5a8a', a: 'end' }));
-      parts.push(T(x0, y0 + 10 * (box + gap) + 24, 'one square = one constituency', { z: 18, w: 600, f: '#6b5a8a', a: 'start' }));
+      const kids = [
+        R(0, 0, W, H, 'url(#seats-hall)', { w: 0 }),
+        s('defs', {}, [
+          s('linearGradient', { id: 'seats-hall', x1: 0, y1: 0, x2: 0, y2: 1 }, [
+            s('stop', { offset: '0%', 'stop-color': '#FCF1D8' }),
+            s('stop', { offset: '62%', 'stop-color': '#FFFBF1' }),
+            s('stop', { offset: '100%', 'stop-color': '#FFFDF7' }),
+          ]),
+          // Each chair is lit from the top, so a hundred flat squares become a hundred seats in a room.
+          s('linearGradient', { id: 'seats-a', x1: 0, y1: 0, x2: 0, y2: 1 }, [
+            s('stop', { offset: '0%', 'stop-color': '#9CCB7C' }),
+            s('stop', { offset: '100%', 'stop-color': '#6B9848' }),
+          ]),
+          s('linearGradient', { id: 'seats-b', x1: 0, y1: 0, x2: 0, y2: 1 }, [
+            s('stop', { offset: '0%', 'stop-color': '#BBD5EE' }),
+            s('stop', { offset: '100%', 'stop-color': '#8FB4D6' }),
+          ]),
+        ]),
+      ];
+      // The floor of the house: a pale carpet under the benches, so the chamber is a room with a floor
+      // rather than a hundred tiles floating on the card. The well stays clear for the count.
+      kids.push(s('path', { d: `M ${CX - 250} ${CY} A 250 250 0 0 1 ${CX + 250} ${CY} Z`, fill: '#F8EDD5', stroke: '#EADBBE', 'stroke-width': 1.6 }));
+      // One soft shadow under the whole house, so the benches stand on the carpet.
+      kids.push(s('ellipse', { cx: CX, cy: CY + 2, rx: 232, ry: 10, fill: 'rgba(90,66,30,0.12)' }));
+      // The benches, outer first so the inner rows read on top of the room rather than behind it.
+      const chairs = [];
+      const raw = [];
+      rings.forEach(([count, r], ri) => {
+        for (let i = 0; i < count; i++) {
+          const frac = (i + 0.5) / count;
+          raw.push({ frac, r, sw: field(ri * 0.6, frac * 4.4) });
+        }
+      });
+      // Stretch the field over the full swing, so the widest setting really does put some seats on the
+      // other side of the line instead of only tinting the ones nearest it.
+      let lo = Infinity, hi = -Infinity;
+      for (const c of raw) { if (c.sw < lo) lo = c.sw; if (c.sw > hi) hi = c.sw; }
+      const span = Math.max(0.001, hi - lo);
+      for (const c of raw) {
+        const sw = (c.sw - lo) / span * 2 - 1;
+        const won = share + sw * spread > 50;
+        chairs.push({ frac: c.frac, r: c.r, won });
+      }
+      const seatsA = chairs.filter((c) => c.won).length;
+      for (const c of chairs) {
+        const ang = 180 - c.frac * 180;
+        const x = CX + c.r * Math.cos(rad(ang)), y = CY - c.r * Math.sin(rad(ang));
+        // A chair from above: a backrest along the outer edge and the seat in front of it, so a hundred
+        // tiles read as a hundred seats facing the well.
+        kids.push(s('g', { transform: `translate(${num(x, 2)} ${num(y, 2)}) rotate(${num(90 - ang, 1)})` }, [
+          s('rect', { x: -8.5, y: -6.5, width: 17, height: 4.6, rx: 2, fill: c.won ? '#5C8840' : '#6E97B9', stroke: 'none' }),
+          s('rect', { x: -8.5, y: -2.2, width: 17, height: 8.7, rx: 2.6, fill: c.won ? 'url(#seats-a)' : 'url(#seats-b)', stroke: c.won ? '#4F7A37' : '#4C7BA6', 'stroke-width': 1.1 }),
+        ]));
+      }
+      // What the house is: one chair, one constituency. Printed small along the top, beside the key.
+      kids.push(T(CX, 29, 'one chair, one constituency', { z: 18, w: 600, f: '#8A7A5C' }));
+      kids.push(R(24, 16, 15, 15, 'url(#seats-a)', { w: 1.2, s: '#4F7A37', r: 4 }),
+        T(47, 29, 'party A', { z: 18, a: 'start', f: '#3E6B2C' }));
+      kids.push(R(552, 16, 15, 15, 'url(#seats-b)', { w: 1.2, s: '#4C7BA6', r: 4 }),
+        T(544, 29, 'party B', { z: 18, a: 'end', f: '#39597A' }));
+      // The count stands in the well of the house, where everyone in the room can see it. Everything in
+      // the well is short enough to sit inside the inner bench: a wider line runs under the chairs.
+      kids.push(s('text', { x: CX, y: 241, 'text-anchor': 'middle', 'font-size': 50, 'font-weight': 700, fill: '#1E6B3C', 'font-family': 'Fredoka, sans-serif' }, String(seatsA)));
+      kids.push(T(CX, 261, 'seats for party A', { z: 18, w: 600, f: '#6B5A8A' }));
+      kids.push(T(CX, 282, `from ${share} votes in 100`, { z: 18, w: 600, f: '#5D6B63' }));
       const gapSeats = seatsA - share;
-      const where = Math.abs(gapSeats) <= 2 ? 'Seats and votes are close here.'
-        : gapSeats > 0 ? `A wins ${gapSeats} more seats than its share of the votes.` : `A wins ${-gapSeats} fewer seats than its share of the votes.`;
-      return { kids: parts, say: `With ${share}% of the votes, party A wins ${seatsA} of the 100 seats. ${where}` };
+      const where = spread === 0
+        ? share > 50
+          ? 'No two constituencies differ here, so a one-point lead took every seat.'
+          : share === 50
+            ? 'Every constituency voted exactly the same here, so every seat went the same way.'
+            : 'No two constituencies differ here, so party A did not win a single seat.'
+        : Math.abs(gapSeats) <= 2 ? 'Seats and votes are close here.'
+          : gapSeats > 0 ? `A wins ${gapSeats} more seats than its share of the votes.` : `A wins ${-gapSeats} fewer seats than its share of the votes.`;
+      return { kids, say: `With ${share}% of the votes, party A wins ${seatsA} of the 100 seats. ${where}` };
     },
   },
   lapse: {
