@@ -4074,9 +4074,19 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-03 02:33",
-   "status": "open",
+   "status": "fixed",
    "evidence": "1,218 of 1,218 assertion-reason cards site-wide are flagged; in science-g9 92 of the book's 113 permutation faults are this shape. The four lines ('Both A and R are true, and R is the correct explanation of A', etc.) are a fixed answer set, not a puzzle, so the flag measures the template. Fixed this pass with a templated exemption, matching the one the longest-option test already has.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-03 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/question-audit.py permutation test now skips templated assertion-reason options; re-ran the audit: site permutations 2,099 -> 881, science-g9 113 -> 21, no question text changed by this fix"
+    }
+   ],
+   "fixed_at": "2026-12-03 02:34",
+   "fix_commit": "a5fa9d93",
+   "fix_evidence": "tools/question-audit.py permutation test now skips templated assertion-reason options; re-ran the audit: site permutations 2,099 -> 881, science-g9 113 -> 21, no question text changed by this fix"
   },
   {
    "id": 204,
@@ -4085,9 +4095,19 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-03 02:33",
-   "status": "open",
+   "status": "fixed",
    "evidence": "science-g9-ch1-l2-r1: the source holds prompt, options and answer identical to the fix, so already() fell through to return True before comparing the string why; the new explanation was never written. Found while rewriting three A-R cards this pass; patched already() to compare a string why. After the patch the same fix applied.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-03 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/apply-question-fixes.py already() now compares a string why to after.explanation; science-g9-ch1-l2-r1 applied with the new explanation where before the patch it reported already in place"
+    }
+   ],
+   "fixed_at": "2026-12-03 02:34",
+   "fix_commit": "a5fa9d93",
+   "fix_evidence": "tools/apply-question-fixes.py already() now compares a string why to after.explanation; science-g9-ch1-l2-r1 applied with the new explanation where before the patch it reported already in place"
   },
   {
    "id": 205,
