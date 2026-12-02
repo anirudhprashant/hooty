@@ -3229,20 +3229,22 @@
           "case"
          ],
          "context": "A student studying a patch of garden notices tiny changes in the soil and on a nearby leaf. Instead of collecting objects at random, the student writes a question, watches closely with a magnifying glass, and looks for repeating patterns. The student then makes a model to represent the complex system and tests ideas through careful experiments. Some ideas are revised after testing, so the exploration continues with care and purpose.",
-         "prompt": "What is the main purpose of using a magnifying glass in this investigation?",
+         "prompt": "Why look for repeating patterns rather than note a single detail?",
          "options": [
-          "It shows that an idea works in every situation.",
-          "It encourages close looking so that repeating details can be noticed.",
-          "It proves why the changes occur without needing a question.",
-          "It makes a complex system easier to represent."
+          "A pattern shows that the idea works in every situation.",
+          "A repeated pattern is stronger evidence than a single detail.",
+          "One detail is enough, and repeating it only wastes time.",
+          "A pattern proves the model before an experiment is done."
          ],
          "answer": 1,
          "why": {
-          "It proves why the changes occur without needing a question.": "Observation can lead to questions but does not prove an explanation.",
-          "It makes a complex system easier to represent.": "Representing a complex system is the purpose of a model.",
-          "It shows that an idea works in every situation.": "Good science recognises the limits of where ideas apply."
+          "One detail is enough, and repeating it only wastes time.": "One detail can be a chance event, so the page says careful exploration looks for patterns instead.",
+          "A pattern proves the model before an experiment is done.": "A pattern is evidence, but the student still tests ideas with experiments before trusting a model.",
+          "A pattern shows that the idea works in every situation.": "Good science recognises where an idea stops working, so a pattern does not make it universal."
          },
-         "explanation": "Careful observation helps a student notice patterns."
+         "explanation": "A single observation can happen by chance, so a pattern that repeats across several observations gives stronger evidence, which is why the student keeps looking rather than trusting one detail. A pattern still does not prove a model before testing, and no idea works in every situation.",
+         "anchor": "science-g9-ch1-l4-t1",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -3364,13 +3366,13 @@
          ],
          "prompt": "Assertion (A): Ignoring air resistance in a falling model is a deliberate simplification.\nReason (R): It helps to show gravity’s basic effect.",
          "options": [
-          "A is false but R is true.",
-          "A is true but R is false.",
+          "Both A and R are true, but R is not the correct explanation of A.",
           "Both A and R are true, and R is the correct explanation of A.",
-          "Both A and R are true, but R is not the correct explanation of A."
+          "A is false but R is true.",
+          "A is true but R is false."
          ],
-         "answer": 2,
-         "explanation": "Ignoring air resistance deliberately reveals gravity’s basic effect in falling.",
+         "answer": 1,
+         "explanation": "Both A and R are true, and R is the reason for A: air resistance would complicate the fall, so ignoring it lets the model show gravity’s basic effect clearly. That is why the other three lines fail: neither statement is false, and R is not an unrelated fact but the purpose of the simplification.",
          "anchor": "science-g9-ch1-l2-t1",
          "focus": 0
         },
@@ -3472,15 +3474,15 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): Scientists can communicate results worldwide in the same scientific way because they use a shared language of terms, symbols, and units.\nReason (R): The shared language gives reported scientific information the same meaning across different places.",
+         "prompt": "Assertion (A): Scientists in different countries can compare results without repeating every experiment.\nReason (R): Shared terms, symbols and units give a reported result the same meaning everywhere.",
          "options": [
-          "Both A and R are true, and R is the correct explanation of A.",
-          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is false but R is true.",
           "A is true but R is false.",
-          "A is false but R is true."
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A."
          ],
-         "answer": 0,
-         "explanation": "Both statements are true, and the shared language explains how results can be communicated worldwide.",
+         "answer": 2,
+         "explanation": "A is true because a result reported with shared terms, symbols and units can be understood the same way in another country, which is what allows comparison without repeating the work. R states that exact mechanism, so it explains A rather than being a separate fact.",
          "anchor": "science-g9-ch1-l3-a1",
          "focus": 1
         },
@@ -3580,17 +3582,17 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): The student's description is a law because it sets out a regular pattern observed in nature.\nReason (R): The student found the same sequence repeatedly through observations and experiments.",
+         "prompt": "Assertion (A): The student’s description is a scientific law.\nReason (R): The description sets out a regular pattern that repeated observations and experiments confirmed.",
          "options": [
-          "A is true but R is false.",
-          "Both A and R are true, but R is not the correct explanation of A.",
           "Both A and R are true, and R is the correct explanation of A.",
-          "A is false but R is true."
+          "A is true but R is false.",
+          "A is false but R is true.",
+          "Both A and R are true, but R is not the correct explanation of A."
          ],
-         "answer": 2,
-         "explanation": "Both statements are true, and the repeated observations support why the description qualifies as a law.",
+         "answer": 0,
+         "explanation": "A law describes a regular pattern seen in nature, so the description qualifies as a law because repeated observations and experiments showed the same sequence. R gives that evidence, which is why it explains A rather than being a separate fact.",
          "anchor": "science-g9-ch1-l4-t1",
-         "focus": 1
+         "focus": 0
         }
        ]
       }
@@ -4766,23 +4768,28 @@
           "substances"
          ],
          "title": "Helpful Proteins",
-         "prompt": "What do membrane proteins do?",
+         "prompt": "A substance that cannot cross the membrane alone passes when a membrane protein lets it through. What does this show about the membrane?",
          "options": [
-          "They make leaves firm.",
-          "They make walls rigid.",
-          "They store water.",
-          "They act like gatekeepers."
+          "It is selectively permeable, because proteins control which substances pass.",
+          "It is impermeable, because proteins block all movement.",
+          "It is rigid, because the cell wall stops substances.",
+          "It is fully permeable, because every substance can pass."
          ],
-         "answer": 3,
-         "explanation": "You spotted it! Membrane proteins help substances pass through the membrane.",
+         "answer": 0,
+         "explanation": "The membrane is selectively permeable because some substances pass and others do not, and membrane proteins act as gatekeepers that let particular substances through. A fully permeable membrane would let everything pass, an impermeable one would let nothing pass, and rigidity belongs to the cell wall, not to what crosses the membrane.",
          "src": [
           {
            "ch": 2,
            "p": 12
           }
          ],
+         "why": {
+          "It is fully permeable, because every substance can pass.": "The page says some substances pass but not others, so the membrane is not fully permeable.",
+          "It is impermeable, because proteins block all movement.": "The substance did cross once a protein allowed it, so the membrane is not impermeable.",
+          "It is rigid, because the cell wall stops substances.": "The cell wall gives firmness; the membrane’s proteins decide what passes."
+         },
          "anchor": "science-g9-ch2-l2-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -5729,21 +5736,26 @@
           "nucleus",
           "nuclear membrane"
          ],
-         "prompt": "Which part covers the nucleus with two layers?",
+         "prompt": "A student labels the nucleolus as the double layer around the nucleus. Which correction is right?",
          "options": [
-          "nuclear membrane",
-          "vacuole",
-          "nucleolus",
-          "leucoplast"
+          "The nuclear membrane is the double layer; the nucleolus makes ribosomal subunits.",
+          "The leucoplast is the double layer; the nucleolus makes colourless plastids.",
+          "The vacuole is the double layer; the nucleolus stores water.",
+          "The nuclear membrane sits inside the nucleolus and covers it."
          ],
          "answer": 0,
-         "explanation": "The nuclear membrane is the double-layered covering around the nucleus.",
+         "explanation": "The nucleus has a double-layered nuclear membrane, so the double line is the nuclear membrane, not the nucleolus. The nucleolus lies inside the nucleus and makes ribosomal subunits, while the vacuole stores water, leucoplasts are colourless plastids, and the membrane does not sit inside the nucleolus.",
          "src": [
           {
            "ch": 2,
            "p": 16
           }
          ],
+         "why": {
+          "The vacuole is the double layer; the nucleolus stores water.": "The vacuole stores water and minerals; it does not cover the nucleus.",
+          "The leucoplast is the double layer; the nucleolus makes colourless plastids.": "Leucoplasts are colourless plastids; they are not the nuclear covering.",
+          "The nuclear membrane sits inside the nucleolus and covers it.": "This reverses the positions: the membrane surrounds the nucleus, and the nucleolus is inside."
+         },
          "anchor": "science-g9-ch2-l4-a1",
          "focus": 0
         },
@@ -5830,23 +5842,28 @@
           "proteins",
           "hormones"
          ],
-         "prompt": "Which organelle helps synthesise and transport proteins, fats and some hormones?",
+         "prompt": "A protein is made on a ribosome and must be moved through the cell. Which organelle transports it?",
          "options": [
-          "mitochondria",
-          "Golgi apparatus",
-          "lysosomes",
-          "endoplasmic reticulum"
+          "The lysosome, the waste breaker",
+          "The Golgi apparatus, a packaging centre",
+          "The mitochondrion, the cell’s powerhouse",
+          "The endoplasmic reticulum, a membrane network"
          ],
          "answer": 3,
-         "explanation": "The endoplasmic reticulum helps synthesise and transport proteins, fats and some hormones.",
+         "explanation": "The endoplasmic reticulum transports proteins, fats and some hormones through the cell, so it is the organelle that moves the new protein on. The Golgi apparatus modifies, sorts and packages proteins, mitochondria release energy, and lysosomes break down unwanted materials.",
          "src": [
           {
            "ch": 2,
            "p": 17
           }
          ],
+         "why": {
+          "The Golgi apparatus, a packaging centre": "The Golgi modifies, sorts and packages proteins after they arrive; it is not the transport network.",
+          "The mitochondrion, the cell’s powerhouse": "Mitochondria release energy from respiration; they do not carry proteins.",
+          "The lysosome, the waste breaker": "Lysosomes break down unwanted materials; they do not transport newly made proteins."
+         },
          "anchor": "science-g9-ch2-l4-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -6866,21 +6883,26 @@
           "cells",
           "living organisms"
          ],
-         "prompt": "What is true of every living organism?",
+         "prompt": "A student says only animals are made of many cells. Which statement from the cell theory corrects this?",
          "options": [
-          "Every living organism contains cells.",
-          "Every living organism has only one cell.",
-          "Only some living organisms contain cells.",
-          "Some living organisms contain no cells."
+          "All living organisms are made of one or more cells.",
+          "Only animals have more than one cell.",
+          "Only some living things are made of cells.",
+          "Every living organism is a single cell."
          ],
          "answer": 0,
-         "explanation": "The text says that every living organism has one or more cells.",
+         "explanation": "The cell theory says all living organisms have one or more cells, so many-celled plants and fungi are included, and a single cell is only one possible case. The other statements each narrow the theory to animals, to some living things, or to single cells.",
          "src": [
           {
            "ch": 2,
            "p": 23
           }
          ],
+         "why": {
+          "Only animals have more than one cell.": "The theory covers every living organism, so animals are not the only many-celled group.",
+          "Only some living things are made of cells.": "Every living organism has one or more cells, so it is not only some.",
+          "Every living organism is a single cell.": "One or more cells includes many-celled organisms, not only single cells."
+         },
          "anchor": "science-g9-ch2-l6-a1",
          "focus": 0
         },
@@ -8744,15 +8766,15 @@
           "meristematic tissue",
           "actively dividing cells"
          ],
-         "prompt": "What is meristematic tissue?",
+         "prompt": "A root tip keeps making new cells. Which description fits the tissue there?",
          "options": [
-          "Stopped dividing cells",
-          "Specialised permanent tissue",
-          "Non-dividing stem cells",
-          "Actively dividing cells"
+          "Permanent cells that have stopped dividing",
+          "Specialised cells that carry water",
+          "Cells that only store food for the plant",
+          "Actively dividing cells that add new growth"
          ],
          "answer": 3,
-         "explanation": "Meristematic tissue forms from actively dividing cells. These cells help a plant grow.",
+         "explanation": "Meristematic tissue is made of actively dividing cells, so a root tip that keeps making new cells is meristematic. Permanent tissue has stopped dividing and taken on a special job, conducting cells carry materials, and storage cells hold food.",
          "src": [
           {
            "ch": 3,
@@ -8763,6 +8785,11 @@
            "p": 29
           }
          ],
+         "why": {
+          "Permanent cells that have stopped dividing": "Cells that have stopped dividing are permanent tissue, not the growing tissue at a root tip.",
+          "Specialised cells that carry water": "Conducting cells are specialised permanent tissue; they do not divide to make new root cells.",
+          "Cells that only store food for the plant": "Storage is a job of permanent tissue; it does not explain a root tip making new cells."
+         },
          "anchor": "science-g9-ch3-l2-a1",
          "focus": 0
         },
@@ -8798,21 +8825,26 @@
           "intercalary meristem",
           "internode"
          ],
-         "prompt": "Where is the intercalary meristem located?",
+         "prompt": "A grass stem adds length from the base of each internode, not only at its tip. Which growth tissue does this?",
          "options": [
-          "At a shoot tip",
-          "In a stem ring",
-          "At a root tip",
-          "At an internode's base"
+          "The root meristem at the root tip",
+          "The lateral meristem in a stem ring",
+          "The apical meristem at the shoot tip",
+          "The intercalary meristem at the internode base"
          ],
          "answer": 3,
-         "explanation": "The intercalary meristem is located at the base of an internode.",
+         "explanation": "The intercalary meristem lies at the lower end of an internode, so it adds length between nodes. The apical meristem lengthens the shoot tip, the lateral meristem thickens the stem, and the root meristem grows the root.",
          "src": [
           {
            "ch": 3,
            "p": 31
           }
          ],
+         "why": {
+          "The apical meristem at the shoot tip": "The apical meristem adds length at the shoot tip, not at the base of each internode.",
+          "The lateral meristem in a stem ring": "The lateral meristem is a ring of dividing cells that increases stem thickness.",
+          "The root meristem at the root tip": "The root meristem divides at the root tip and grows the root."
+         },
          "anchor": "science-g9-ch3-l2-a1",
          "focus": -1
         },
@@ -8898,23 +8930,28 @@
           "differentiation",
           "permanent tissue"
          ],
-         "prompt": "What happens to meristematic tissue during differentiation?",
+         "prompt": "A young cell at a shoot tip stops dividing and takes on a fixed job. What has happened to it?",
          "options": [
-          "Turns into root-tip cells",
-          "Grows at a shoot tip",
-          "Becomes specialised permanent tissue",
-          "Forms a ring around a stem"
+          "It has divided into two meristems.",
+          "It has formed a new internode.",
+          "It has differentiated into permanent tissue.",
+          "It has become meristematic tissue again."
          ],
          "answer": 2,
-         "explanation": "Differentiation turns meristematic tissue into specialised permanent tissue.",
+         "explanation": "Differentiation changes meristematic tissue into specialised permanent tissue, so a cell that stops dividing and takes a fixed job has differentiated. Becoming meristematic would mean dividing again, and forming an internode or two meristems does not describe the change.",
          "src": [
           {
            "ch": 3,
            "p": 31
           }
          ],
+         "why": {
+          "It has become meristematic tissue again.": "Meristematic tissue is actively dividing, and this cell has stopped dividing.",
+          "It has formed a new internode.": "An internode is a stem segment, not the name for a cell’s change of job.",
+          "It has divided into two meristems.": "The cell has stopped dividing, so it has not produced two meristems."
+         },
          "anchor": "science-g9-ch3-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -9306,15 +9343,15 @@
           "supporting tissues"
          ],
          "title": "Check the Features",
-         "prompt": "Which statement about supporting tissues is correct?",
+         "prompt": "A leaf stalk bends without breaking, and its cells have unevenly thickened corners. Which tissue is it?",
          "options": [
-          "Collenchyma has thin walls, and parenchyma has uneven corners.",
-          "Parenchyma has lignin walls, and collenchyma has thin walls.",
-          "Parenchyma has thin walls, and collenchyma has uneven corners.",
-          "Sclerenchyma has thin walls, and collenchyma has uneven corners."
+          "Collenchyma",
+          "Parenchyma",
+          "Xylem",
+          "Sclerenchyma"
          ],
-         "answer": 2,
-         "explanation": "Parenchyma has living cells with thin walls. Collenchyma has living cells with unevenly thickened corners.",
+         "answer": 0,
+         "explanation": "Collenchyma has living cells with unevenly thickened corners, so it supports a stalk while still letting it bend. Parenchyma has thin walls and stores food, sclerenchyma has lignin-thick walls that make it rigid, and xylem is a conducting tissue.",
          "src": [
           {
            "ch": 3,
@@ -9325,8 +9362,13 @@
            "p": 32
           }
          ],
+         "why": {
+          "Parenchyma": "Parenchyma has thin walls, not unevenly thickened corners.",
+          "Sclerenchyma": "Sclerenchyma is rigid because lignin thickens its walls, so the stalk would not bend easily.",
+          "Xylem": "Xylem is a conducting tissue that also gives strength; the uneven corners belong to collenchyma."
+         },
          "anchor": "science-g9-ch3-l3-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -9712,23 +9754,28 @@
           "xylem",
           "phloem"
          ],
-         "prompt": "Which pair are specialised conducting tissues?",
+         "prompt": "Sugar made in a leaf must reach a root. Which tissue carries it?",
          "options": [
-          "Ground and dermal",
-          "Vascular and dermal",
-          "Xylem and phloem",
-          "Dermal and ground"
+          "Xylem, through its vessels",
+          "Dermal tissue, through its stomata",
+          "Phloem, through its sieve tubes",
+          "Ground tissue, through its parenchyma"
          ],
          "answer": 2,
-         "explanation": "Xylem and phloem are the specialised conducting tissues.",
+         "explanation": "Phloem’s sieve tubes carry food from leaves to other plant parts, so sugar travels in phloem. Xylem is the other conducting tissue, dermal tissue covers the plant, and ground tissue fills between the others.",
          "src": [
           {
            "ch": 3,
            "p": 33
           }
          ],
+         "why": {
+          "Xylem, through its vessels": "Xylem is a conducting tissue, but the page says phloem’s sieve tubes carry food from leaves.",
+          "Dermal tissue, through its stomata": "Dermal tissue is the outer covering; stomata are pores, not food channels.",
+          "Ground tissue, through its parenchyma": "Ground tissue is a tissue system, not the food-carrying channels."
+         },
          "anchor": "science-g9-ch3-l4-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -10730,23 +10777,28 @@
           "shoulder",
           "ball and socket joint"
          ],
-         "prompt": "Which joint is found in the shoulder?",
+         "prompt": "A dancer needs to swing an arm forward, sideways and in circles. Which joint makes this possible?",
          "options": [
-          "ball and socket joint",
-          "fixed joint",
-          "pivot joint",
-          "hinge joint"
+          "A ball and socket joint, which moves in many directions",
+          "A fixed joint, which does not move at all",
+          "A pivot joint, which only turns around one axis",
+          "A hinge joint, which bends in one plane only"
          ],
          "answer": 0,
-         "explanation": "The shoulder contains a ball and socket joint.",
+         "explanation": "The shoulder is a ball and socket joint, and its rounded head can move in many directions, so it can swing sideways and in circles. A hinge bends in one plane, a pivot turns around one axis, and a fixed joint does not move.",
          "src": [
           {
            "ch": 3,
            "p": 40
           }
          ],
+         "why": {
+          "A hinge joint, which bends in one plane only": "A hinge, like the elbow, bends one way, so it cannot circle.",
+          "A pivot joint, which only turns around one axis": "A pivot turns around one axis; it cannot swing sideways and in circles.",
+          "A fixed joint, which does not move at all": "Fixed joints, like skull bones, do not move, so the arm could not swing."
+         },
          "anchor": "science-g9-ch3-l6-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -12036,15 +12088,15 @@
           "position",
           "reference point"
          ],
-         "prompt": "What must you state to describe an object's motion?",
+         "prompt": "A coach writes down a runner’s position at one moment only. Why can this not describe the runner’s motion?",
          "options": [
-          "Its position at different times",
-          "A time interval alone",
-          "A fixed point alone",
-          "A single clock reading"
+          "The stopwatch was not started at the correct moment.",
+          "The runner’s speed was not calculated from that position.",
+          "Motion is a change of position, and one position shows no change.",
+          "No fixed point was chosen, so the position means nothing."
          ],
-         "answer": 0,
-         "explanation": "You must state an object's position at different times.",
+         "answer": 2,
+         "explanation": "Motion means position changing with time, so describing it needs positions at different times; one position cannot show whether anything changed. A fixed point and a clock are tools for measuring position, but neither one alone shows the change.",
          "src": [
           {
            "ch": 4,
@@ -12063,8 +12115,13 @@
            "p": 50
           }
          ],
-         "anchor": "science-g9-ch4-l1-a1",
-         "focus": 1
+         "why": {
+          "The stopwatch was not started at the correct moment.": "The problem is not the clock’s timing but that only one position was recorded.",
+          "No fixed point was chosen, so the position means nothing.": "A fixed point matters for measuring position, but the missing ingredient is a second position at a later time.",
+          "The runner’s speed was not calculated from that position.": "Speed comes after positions are known; the card’s point is that motion needs positions at different times."
+         },
+         "anchor": "science-g9-ch4-l1-a6",
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -12193,18 +12250,18 @@
          ],
          "prompt": "A child watches a ball roll beside a fixed tree. Which record best shows its motion?",
          "options": [
-          "The ball's position beside a moving bicycle at different times.",
-          "The ball's position beside the tree at different times.",
-          "The tree's position beside the ball at different times.",
-          "The ball's position beside the tree at one time only."
+          "The tree’s position beside the ball at different times.",
+          "The ball’s position beside the tree at different times.",
+          "The ball’s position beside the tree at one time only.",
+          "The ball’s position beside a moving bicycle at different times."
          ],
          "answer": 1,
          "why": {
-          "The ball's position beside the tree at one time only.": "One position cannot show whether the ball's position changes.",
-          "The ball's position beside a moving bicycle at different times.": "A moving bicycle can hide the ball's change in position.",
-          "The tree's position beside the ball at different times.": "Using the moving ball as the point hides its own movement."
+          "The ball’s position beside a moving bicycle at different times.": "A moving bicycle can hide the ball’s change, because the reference point is moving too.",
+          "The tree’s position beside the ball at different times.": "Using the ball as the point makes the tree seem to move, so the ball’s own change is hidden.",
+          "The ball’s position beside the tree at one time only.": "One position cannot show a change, because there is nothing to compare it with."
          },
-         "explanation": "Motion is described by positions from a fixed point at different times.",
+         "explanation": "The ball’s position beside the tree at different times is the fair record because the tree is a fixed point, so any change in the ball’s position comes from the ball. A moving bicycle can hide that change, the tree’s position beside the ball just turns the pair around, and one reading cannot show change at all.",
          "f": [
           "1.5",
           "1.6"
@@ -12232,18 +12289,18 @@
          ],
          "prompt": "A ball rolls right on a straight path, then returns left. How can this motion be described?",
          "options": [
-          "Backward along the straight line, then forward along it.",
           "Forward along the straight line, then backward along it.",
-          "Backward only, because the ball stays on the straight line.",
-          "Forward only, because the ball stays on the straight line."
+          "Backward along the straight line, then forward along it.",
+          "Forward only, because the ball stays on the straight line.",
+          "Backward only, because the ball stays on the straight line."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Backward along the straight line, then forward along it.": "The ball first moves in the chosen forward direction.",
-          "Forward only, because the ball stays on the straight line.": "A straight path can include both forward and backward movement.",
-          "Backward only, because the ball stays on the straight line.": "A straight path does not remove the ball's backward movement."
+          "Backward along the straight line, then forward along it.": "The ball starts by rolling forward, so the first part is not backward.",
+          "Backward only, because the ball stays on the straight line.": "A straight path can include both directions; the ball does return left, but it first went right.",
+          "Forward only, because the ball stays on the straight line.": "The return to the left is still motion, so the record cannot stop at forward."
          },
-         "explanation": "Reversing on a straight line changes the direction of motion.",
+         "explanation": "The ball first rolls in the chosen forward direction and then returns in the opposite direction, so the record is forward then backward. Staying on a straight line does not make it forward only or backward only, because the direction reversed partway.",
          "f": [
           "1.2",
           "1.10"
@@ -12475,15 +12532,15 @@
           "athlete"
          ],
          "title": "A Complete Description",
-         "prompt": "Which gives the athlete's displacement fully?",
+         "prompt": "Which gives the athlete’s displacement fully?",
          "options": [
-          "Positive direction",
-          "40 m in the positive direction",
+          "40 m, positive direction",
           "160 m in the positive direction",
-          "40 m"
+          "40 m",
+          "Positive direction"
          ],
-         "answer": 1,
-         "explanation": "A complete displacement needs both a number and a direction.",
+         "answer": 0,
+         "explanation": "Displacement is the net change in position, so it needs both a size and a direction: 40 m in the positive direction. 40 m alone gives only the magnitude, 160 m is the total distance covered, and “positive direction” alone gives no size.",
          "src": [
           {
            "ch": 4,
@@ -12498,6 +12555,11 @@
            "p": 51
           }
          ],
+         "why": {
+          "Positive direction": "This gives the direction but no size, so it is not a complete displacement.",
+          "160 m in the positive direction": "160 m is the total distance the athlete covered, not the net change in position.",
+          "40 m": "40 m gives the magnitude only; without a direction the displacement is incomplete."
+         },
          "anchor": "science-g9-ch4-l2-a1",
          "focus": 0
         },
@@ -14797,18 +14859,18 @@
          "context": "During a swimming race, a swimmer moves along a straight lane from the starting side toward the far side. A coach uses the starting side as the fixed reference point. The swimmer's position is checked at different times to describe the motion. When the swimmer stops and remains in one place, the coach says the swimmer is at rest.",
          "prompt": "After reaching the far side, what would happen if the swimmer turned around and returned along the same straight lane?",
          "options": [
-          "The swimmer would continue linear motion, but would now be moving backward from the earlier direction.",
-          "The swimmer's motion would become circular because the direction changed.",
-          "The swimmer would be at rest because the direction reversed.",
-          "The swimmer would no longer be moving because the position changed."
+          "The motion would stay linear, with the return direction opposite the first.",
+          "The motion would become circular, because the direction changed.",
+          "The swimmer would be at rest, because the direction reversed.",
+          "The motion would stop being linear, because position changed."
          ],
          "answer": 0,
          "why": {
-          "The swimmer's motion would become circular because the direction changed.": "Movement along a straight line remains linear even when the direction reverses.",
-          "The swimmer would be at rest because the direction reversed.": "Rest means that position does not change with time.",
-          "The swimmer would no longer be moving because the position changed.": "A change in position with time is motion."
+          "The motion would become circular, because the direction changed.": "A straight lane stays straight when the swimmer turns; only the direction of travel reverses.",
+          "The swimmer would be at rest, because the direction reversed.": "Rest means position does not change with time, and the swimmer is moving back.",
+          "The motion would stop being linear, because position changed.": "Changing position along a straight line is still linear motion."
          },
-         "explanation": "Reversing direction on the same straight line changes forward to backward, not the kind of motion.",
+         "explanation": "The lane is still straight, so the motion stays linear; turning around only makes the return direction opposite to the first, it does not curve the path. A change of direction is not rest, and a change of position is motion, not its end.",
          "anchor": "science-g9-ch4-l1-a6",
          "focus": -1
         },
@@ -14823,18 +14885,18 @@
          "context": "During a swimming race, a swimmer moves along a straight lane from the starting side toward the far side. A coach uses the starting side as the fixed reference point. The swimmer's position is checked at different times to describe the motion. When the swimmer stops and remains in one place, the coach says the swimmer is at rest.",
          "prompt": "What would happen if the coach chose the far side instead of the starting side as the fixed reference point?",
          "options": [
-          "The swimmer would move backward because the reference point changed.",
-          "The swimmer's motion would become circular because the reference point changed.",
-          "Descriptions of position would use a different reference point, while the swimmer's motion would remain linear.",
-          "The swimmer would be at rest because the reference point changed."
+          "The motion would become circular, because the reference point changed.",
+          "The swimmer would be at rest, because the reference point changed.",
+          "Position descriptions would use the far side, but the motion would stay linear.",
+          "The swimmer would move backward, because the reference point changed."
          ],
          "answer": 2,
          "why": {
-          "The swimmer would be at rest because the reference point changed.": "Rest depends on whether position changes with time, not on the reference point.",
-          "The swimmer would move backward because the reference point changed.": "Nothing in the case shows that changing the reference point changes the swimmer's direction.",
-          "The swimmer's motion would become circular because the reference point changed.": "Choosing another fixed point does not turn a straight path into a circular path."
+          "The swimmer would move backward, because the reference point changed.": "Changing the fixed point does not change the swimmer’s direction along the lane.",
+          "The motion would become circular, because the reference point changed.": "A different fixed point does not turn a straight lane into a curve.",
+          "The swimmer would be at rest, because the reference point changed.": "The swimmer still changes position with time, so the swimmer is not at rest."
          },
-         "explanation": "Changing the reference point changes the description of position, not the straight path of motion.",
+         "explanation": "The reference point only fixes where measurements start, so choosing the far side changes how positions are described, not the straight path the swimmer takes. Rest depends on whether position changes with time, and a new fixed point does not bend the lane.",
          "anchor": "science-g9-ch4-l1-a6",
          "focus": -1
         },
@@ -15906,21 +15968,26 @@
           "suspension"
          ],
          "title": "The Blood Challenge",
-         "prompt": "How should blood be classified in the text?",
+         "prompt": "A student calls blood a solution because it looks uniform. Which correction matches the text?",
          "options": [
-          "both a solution and suspension",
-          "only a solution",
-          "neither solution nor suspension",
-          "only a true suspension"
+          "Blood is a solution, because it looks uniform.",
+          "Blood is neither a solution nor a true suspension.",
+          "Blood is a heterogeneous solid mixture.",
+          "Blood is a true suspension, because its cells settle."
          ],
-         "answer": 2,
-         "explanation": "You have it right! Blood is neither a solution nor a true suspension.",
+         "answer": 1,
+         "explanation": "Blood is neither because a solution’s parts are uniform throughout and a true suspension’s particles settle, while blood fits neither description. Looking uniform is not enough to make it a solution.",
          "src": [
           {
            "ch": 5,
            "p": 86
           }
          ],
+         "why": {
+          "Blood is a true suspension, because its cells settle.": "The text says blood is neither a solution nor a true suspension, so it is not a suspension either.",
+          "Blood is a solution, because it looks uniform.": "Looking uniform does not make it a solution, because the text explicitly says blood is neither.",
+          "Blood is a heterogeneous solid mixture.": "The text calls blood neither a solution nor a suspension, not a solid mixture."
+         },
          "anchor": "science-g9-ch5-l1-a1",
          "focus": -1
         },
@@ -30608,20 +30675,20 @@
           "case"
          ],
          "context": "At a school science exhibition, a student is explaining an atom using Bohr’s model. She says that electrons move in fixed circular shells around the nucleus, and that each shell has a definite energy. One electron is shown in a shell farther from the nucleus than another electron. The student also tells visitors that the atom is neutral, so its protons and electrons must be present in equal numbers. She asks visitors what happens if an electron changes shells.",
-         "prompt": "For the display to represent a neutral atom, what must be true about its protons and electrons?",
+         "prompt": "The display atom has 11 protons and 11 electrons. A visitor adds one electron. Why does the atom stop being neutral?",
          "options": [
-          "Their numbers do not affect whether the atom is neutral.",
-          "There are more protons than electrons.",
-          "The count of protons is the same as the count of electrons.",
-          "There are more electrons than protons."
+          "Its nucleus becomes negative because an electron entered it.",
+          "It has one more proton than electron, so it carries a net positive charge.",
+          "It has one more electron than proton, so it carries a net negative charge.",
+          "Its shells hold more energy, so its overall charge changes."
          ],
          "answer": 2,
          "why": {
-          "There are more protons than electrons.": "Having more protons than electrons would not meet the condition for neutrality.",
-          "There are more electrons than protons.": "Having more electrons than protons would also not meet the condition for neutrality.",
-          "Their numbers do not affect whether the atom is neutral.": "The two counts must match for the atom to be neutral."
+          "It has one more proton than electron, so it carries a net positive charge.": "The atom started with equal numbers, so adding an electron cannot create an extra proton.",
+          "Its shells hold more energy, so its overall charge changes.": "A shell change alters the electron’s energy, but charge depends on the count of protons and electrons.",
+          "Its nucleus becomes negative because an electron entered it.": "The electron stays outside the nucleus, so the nucleus keeps its positive charge."
          },
-         "explanation": "A neutral atom must contain equal numbers of protons and electrons.",
+         "explanation": "A neutral atom has equal numbers of protons and electrons, so adding one electron leaves one extra negative charge without a proton to balance it, which means the atom becomes negatively charged. Changing a shell changes energy, not the charge count, and the nucleus stays positive.",
          "anchor": "science-g9-ch8-l4-a1",
          "focus": -1
         },
@@ -33669,20 +33736,20 @@
           "case"
          ],
          "context": "A school laboratory decomposes 9 g of purified water and records two portions: 1 g of hydrogen and 8 g of oxygen. A water sample from another source is checked, and copper carbonate is examined too. Later, cinnabar is heated. Students are asked why the element proportions do not change with the source or sample, and how this rule connects all these compounds.",
-         "prompt": "Based on cinnabar's 86.22% mercury and 13.78% sulfur by mass, how should a student describe its element proportions?",
+         "prompt": "Cinnabar from two different mines gives 86.22% mercury and 13.78% sulfur both times. What does this show?",
          "options": [
-          "Mercury would account for the larger share of the original mass, and sulfur for the smaller share.",
-          "Sulfur would be present because mercury would be lost during heating.",
-          "Sulfur would account for the larger share of the original mass, and mercury for the smaller share.",
-          "Mercury and sulfur would each account for half of the original mass."
+          "The compound has a fixed proportion by mass, whatever its source.",
+          "Mercury and sulfur can combine in any proportion.",
+          "The sample with more mercury is the purer one.",
+          "Heating longer would change the mercury percentage."
          ],
          "answer": 0,
          "why": {
-          "Sulfur would account for the larger share of the original mass, and mercury for the smaller share.": "This reverses the stated percentages.",
-          "Mercury and sulfur would each account for half of the original mass.": "The stated percentages are not equal.",
-          "Sulfur would be present because mercury would be lost during heating.": "Cinnabar contains both mercury and sulfur."
+          "The sample with more mercury is the purer one.": "Both samples have the same percentage, so this evidence does not make either one purer.",
+          "Heating longer would change the mercury percentage.": "The percentage comes from the compound’s composition, so heating longer does not change it.",
+          "Mercury and sulfur can combine in any proportion.": "The fixed percentages are the opposite of any proportion."
          },
-         "explanation": "The stated mercury percentage is greater than the sulfur percentage.",
+         "explanation": "The same percentages from two sources show that a compound’s elements combine in a fixed ratio by mass, which means the law of constant proportions holds whatever the source. A different source does not make a sample purer, heating does not change the ratio, and the elements cannot combine in any proportion.",
          "anchor": "science-g9-ch9-l2-a0",
          "focus": -1
         },
@@ -45212,21 +45279,21 @@
           "case"
          ],
          "context": "During fieldwork in Pakke Tiger Reserve in Arunachal Pradesh, a student recorded nearly 300 bird species and used biological classification to organise observations. The team discussed the birds consistently with scientists worldwide by using a common system. It also identified unicellular microscopic organisms and bacteria while classifying samples. When checking the bird habitat, the student noted that hornbills nest only in large old trees with suitable cavities. The case shows why classification helps make the study of huge diversity easier.",
-         "prompt": "The student finds a unicellular microscopic organism and bacteria while classifying samples. How should they be grouped in the five-kingdom system?",
+         "prompt": "One sample is a single cell with no membrane-bound nucleus; another is a single cell with a nucleus. How should the five-kingdom system group them?",
          "options": [
-          "Both should go in Animalia because it is one of the five kingdoms.",
-          "The unicellular microscopic organism should go in Protista, and bacteria should go in Monera.",
-          "Both should go in Plantae because it is one of the five kingdoms.",
-          "The unicellular microscopic organism should go in Monera, and bacteria should go in Protista."
+          "Both go in Monera because both are microscopic.",
+          "Monera for the cell without a nucleus; Protista for the one with it.",
+          "Both go in Protista because both are single cells.",
+          "The cell with a nucleus goes in Monera; the one without a nucleus goes in Protista."
          ],
          "answer": 1,
          "why": {
-          "Both should go in Plantae because it is one of the five kingdoms.": "Being included in the five-kingdom system does not make every organism a plant.",
-          "Both should go in Animalia because it is one of the five kingdoms.": "Animalia does not match the stated features of either organism.",
-          "The unicellular microscopic organism should go in Monera, and bacteria should go in Protista.": "This option reverses the correct kingdom assignments."
+          "Both go in Protista because both are single cells.": "Protista is for single-celled eukaryotes, so the cell with no nucleus does not fit.",
+          "Both go in Monera because both are microscopic.": "Monera is for prokaryotes, and a cell with a nucleus is a eukaryote.",
+          "The cell with a nucleus goes in Monera; the one without a nucleus goes in Protista.": "This reverses the two kingdoms: Monera has no nucleus, Protista has one."
          },
-         "explanation": "Protista is for unicellular microscopic organisms, while Monera is for bacteria.",
-         "anchor": "science-g9-ch12-l2-a1",
+         "explanation": "Monera holds prokaryotes, whose cells have no membrane-bound nucleus, while Protista holds single-celled eukaryotes, whose cells do have a nucleus. Being single-celled or microscopic does not decide the kingdom, so the nucleus is the feature that separates them.",
+         "anchor": "science-g9-ch12-l3-a1",
          "focus": -1
         },
         {

@@ -162,7 +162,7 @@ def faults(activity, grade):
         # tells a child which one the key points at. Found live on mathematics-g6 ch5 l4. Right answers
         # that happen to be permutations are not caught by the duplicate-option test because the strings
         # differ.
-        if 2 <= len(options) <= 4 and all(str(o).strip() for o in options):
+        if not templated and 2 <= len(options) <= 4 and all(str(o).strip() for o in options):
             bags = {}
             for o in options:
                 toks = re.findall(r'[a-z0-9\u0900-\u097F]+', str(o).lower())
