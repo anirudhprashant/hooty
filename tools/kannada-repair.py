@@ -580,6 +580,14 @@ def accepts(text):
     # clean type has fewer than three.
     if sum(1 for word in words if word in corpus()) < 3:
         return None
+    # And every word of four letters or more must be one the books print. A repaired line is a series of
+    # choices between readings (`ಚಚ್ರ` against `ಚರ್ಚ`, `ಕುಳ` against `ಕಳು`), and a choice that lands on a word
+    # no book prints is a guess that reads like a word — the exact failure this gate exists to refuse. Three
+    # printed words let such a guess ride along beside them (`ಚಚ್ರಿಸುತ್ತೇ ವೆ` got through on a line with three
+    # good words), so the bar is every long word. Short words are left to the three-word floor above: a
+    # two-or-three letter token can be an initial, a number word or a fragment of the alphabet band.
+    if any(word not in corpus() for word in words if len(word) >= 4):
+        return None
     return text
 
 
@@ -666,10 +674,82 @@ def readings(token, fixups):
         for variant in sign_moved(reading) + trail_u(reading):
             if variant not in out:
                 out.append(variant)
+    # A dependent vowel sign can never follow the anusvara or the visarga: those two close a syllable that
+    # already carries its sign, and the next sign in real Kannada always hangs off the consonant before them
+    # (`ಹುಂಡ`, `ಗುಂಡ`, `ಸಂಘ`). The font prints the sign of the letter in front of it one glyph run later, so a
+    # torn word often arrives as `ಕgಂ` + `ೆ` and the tidy() weld leaves `ಂ` + `ೆ`, a pair that cannot be read.
+    # The reading without the nasal is offered as an alternative — `ಕರೆ` for `ಕಂೆ` — and the vocabulary gate
+    # still decides: `ಕರೆಯುತ್ತಿದ್ದರು` is printed, `ಕಂರೆಯುತ್ತಿದ್ದರು` is not. Nothing is dropped from the page by
+    # this; it only adds a reading that the gate has to prove.
+    for reading in list(out):
+        for found in re.finditer('[\u0C82\u0C83](?=[\u0CBE-\u0CD6\u0CE2-\u0CE3])', reading):
+            variant = reading[:found.start()] + reading[found.end():]
+            if variant not in out:
+                out.append(variant)
     return out
 
 
 def read_line(text, fixups):
+    """The line as reading text, or None when a token holding a font key has no printed reading.
+
+    A word the font set in two glyph runs reaches the page with a space inside it (`ಕರೆ` at the end of one
+    line and `ಯುತ್ತಿದ್ದರು` at the head of the next), and after the keys are expanded neither half is a word on
+    its own, so the whole line waited. The same proof as everywhere else applies: the two halves are joined and
+    the joined token must be a word the books already print. Only one pair is tried per line — the first merge
+    that makes the line read — because a second merge in the same line would be a different repair and this
+    gate is not the place to guess which.
+    """
+    line = read_line_words(text, fixups)
+    if line:
+        return mend_spaces(line, fixups)
+    tokens = text.split()
+    for index in range(len(tokens) - 1):
+        joined = tokens[:index] + [tokens[index] + tokens[index + 1]] + tokens[index + 2:]
+        line = read_line_words(' '.join(joined), fixups)
+        if line:
+            return mend_spaces(line, fixups)
+    return None
+
+
+def mend_spaces(text, fixups):
+    """Close a space the page opened inside a word, when the joined word is one the books print.
+
+    The font is set as separate glyph runs and pdftotext sometimes opens a space at the run boundary, so a
+    word arrives as two tokens (`ಒಪ್ಪಿಗೆ ಯನ್ನು`, `ಪತ್ರಿಕೆ ಯಲ್ಲಿರುವ`). After the keys are expanded both halves
+    can look like words — `ಒಪ್ಪಿಗೆ` is printed and `ಯನ್ನು` reaches the page in the book's own word lists — so
+    the per-token gate has nothing left to refuse and the split survives into the line.
+
+    The only proof that the two halves are one word is the one this tool uses everywhere: the joined form must
+    be printed in the books. `ಒಪ್ಪಿಗೆಯನ್ನು`, `ಪತ್ರಿಕೆಯಲ್ಲಿರುವ`, `ಕಥೆಯನ್ನು` and `ಪ್ರಶ್ನೆಗಳಿಗೆ` all are; `ಗೆಳೆ
+    ಯರೇ` is not, so that one stays split rather than being invented. A tail longer than eight letters is not
+    offered: at that length a join is two words the page happened to print next to each other, not one word
+    torn in half.
+    """
+    tokens = text.split()
+    index = 0
+    while index < len(tokens) - 1:
+        first, second = tokens[index], tokens[index + 1]
+        core_first, core_second = first.strip(PUNCT), second.strip(PUNCT)
+        # A case tail can be welded onto the word before it, and so can a fragment that cannot stand as a word
+        # at all. Welding two ordinary printed words that happen to join into a third printed word is how
+        # `ನಡೆ ನುಡಿ` became `ನಡೆನುಡಿ` — two words of the book's own prose run together because the compound
+        # also exists elsewhere. A tail that is a case ending (`ಯನ್ನು`, `ಗಳಿಗೆ`, `ಯಲ್ಲಿರುವ`) can never stand
+        # on its own in that place, and neither can one the books never print alone (`ಹಿಸಿದ` in `ಕಳು ಹಿಸಿದ`);
+        # a tail that is an ordinary word stays where the page put it.
+        tail = (core_second in ENDINGS or core_second.startswith('ಯ')
+                or not known(core_second) or not known(core_first))
+        if (tail and len(core_second) <= 8
+                and re.fullmatch('[\u0C80-\u0CFF]+', core_second)
+                and re.fullmatch('[\u0C80-\u0CFF]+', core_first)
+                and known(core_first + core_second)):
+            tokens[index] = core_first + core_second
+            del tokens[index + 1]
+            continue
+        index += 1
+    return ' '.join(tokens)
+
+
+def read_line_words(text, fixups):
     """Put the font's keys back, and accept the line only when every rebuilt token is a word the books print.
 
     The gate is the books' own vocabulary: a token holding a font key is not a guess, it is one of the few
@@ -686,6 +766,16 @@ def read_line(text, fixups):
         if not re.search('[\u0C80-\u0CFF]', token) or not any(char in LETTERKEYS for char in token):
             continue
         options = [reading for reading in readings(token, fixups) if known(reading)]
+        if not options:
+            # The word's last vowel sign was printed one line further on, so the letters are certain and the
+            # sign is the only thing missing: `ಪ್ರಾಮಾಣಿಕತ` for ಪ್ರಾಮಾಣಿಕತೆ, `ದಿನಾಚರಣ` for ದಿನಾಚರಣೆ,
+            # `ಆಚರಣ` for ಆಚರಣೆ. The font sets a sign as its own glyph run and pdftotext carried it to the next
+            # page line, so the token here cannot be completed from inside itself. Each sign the page can print
+            # is offered and only one whose finished word the books print is kept — that is the same proof
+            # known() makes everywhere, and a stem no book completes stays in `damaged` rather than closing as
+            # a word nobody wrote.
+            options = [reading + sign for reading in readings(token, fixups) for sign in SIGNTAIL
+                       if known(reading + sign)]
         if not options:
             return None                               # a key no printed word supports: wait, do not guess
         holes.append((index, options))
@@ -765,6 +855,11 @@ def reph_positions(reading):
 # wrong home is refused rather than shipped (`ಬೆಳೆಸಿ` is printed, `ಬೆಳಸೆಿ` is not).
 SIGNCHARS = '\u0CBE\u0CBF\u0CC0\u0CC1\u0CC2\u0CC3\u0CC6\u0CC7\u0CC8\u0CCA\u0CCB\u0CCC\u0CD5\u0CD6'
 
+# The vowel signs a word can be missing when its last one was printed on the next page line. The set is the
+# signs the font sets on their own (`Á` ಾ, `É` ೆ, ...) plus the two the page draws as a stroke (ಿ, ು): those
+# are the ones pdftotext carries past a line break, and a tail nobody prints is refused by the gate.
+SIGNTAIL = '\u0CBE\u0CBF\u0CC0\u0CC1\u0CC2\u0CC6\u0CCA\u0CCC'
+
 
 def sign_moved(reading):
     """The same word with its trailing vowel sign hung on an earlier consonant."""
@@ -811,7 +906,14 @@ def clean_candidate(text, fixups, chart=True, band=True):
     # a bare `£` that the vocabulary gate then has to read as a whole letter on its own.
     text = close_tails(text, fixups)
     text = shards(join_tails(text), fixups).replace('À', '')
-    return read_line(drop_stray(tidy(text)), fixups)
+    line = read_line(drop_stray(tidy(text)), fixups)
+    if line:
+        # read_line() closes a space the page opened inside a word. Two printed words joined into one printed
+        # word is the only proof it accepts, but the join still costs a word of the line, and accepts() wants
+        # three of them, so the finished line goes back through the gate rather than past it.
+        merged = mend_spaces(line, fixups)
+        return accepts(merged)
+    return None
 
 
 def residual(text):
@@ -936,8 +1038,15 @@ def carry_head(out, line, fixups):
     # a word (`ಕನಸೂ` for ಕನಸು), which is exactly the plausible-looking damage this lane exists to refuse.
     if not known(repaired.split()[-1].strip(PUNCT)):
         return line
-    out[-1] = repaired
+    # The fragment is only the end of the previous line's word when the rest of this line is a new word. If
+    # what remains still carries a font key it is the same torn word (`ಎಂದು ಕgಂ` + `É iÀುುತ್ತಿz್ದÀ`), and
+    # carrying just the sign up would leave `ಎಂದು ಕರೆ` on one line and `ಯುತ್ತಿದ್ದರು` cut in two on the next —
+    # a word that reads but is wrong, which is exactly what this lane must not ship. That pair is the join's
+    # job (both lines go through it whole), never the carry's.
     rest = tokens[count:]
+    if rest and torn_token(rest[0]):
+        return line
+    out[-1] = repaired
     return ' '.join(rest) if rest else None
 
 
