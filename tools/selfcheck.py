@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Prove the machinery around the Hooty team still works, before it is needed.
+
+Everything here is an assertion about a thing that has already broken once somewhere else: a cron
+that quietly stopped, a key rotator that spent one account to zero, a budget gate that would pause
+the team and never resume it, a schedule that drifted into the 2x peak window. It runs daily and
+prints nothing when everything is healthy, so a message from it always means something real.
+
+    python3 tools/selfcheck.py            # silent when green, prints failures, exit 1 on any
+    python3 tools/selfcheck.py --verbose  # print every check and its evidence
+
+Checks:
+  1  budget.json parses and the caps make sense
+  2  tools/hooty-budget.py answers with today <= month, both non-negative
+  3  the hourly gate wrapper exists and is executable
+  4  all seven lane jobs exist, are enabled, and none is scheduled inside a 2x window
+  5  the rotator spreads sessions across both keys when both are available
+  6  the rotator never sends a session to a cooling key while another is free
+  7  a key whose cooldown has passed comes back into rotation (the 9 Dec case)
+  8  the rotator service is up and answers /rotator/health
+  9  the allowance endpoint answers for at least one key, and reports its windows
+ 10  both hourly crons (budget gate, allowance meter) are present and enabled
+"""
+import datetime
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JOBS = '/home/ubuntu/.hermes/cron/jobs.json'
+ROTATOR = '/home/ubuntu/apps/opencode-rotator/rotator.py'
+KEYS = os.path.expanduser('~/.hermes/opencode-keys.env')
+LANE_IDS = {
+    'design': 'bef7b64d4018', 'teach': '9c70c69f3991', 'critic': 'f227a039aaf7',
+    'repair': '4d1dd81d7117', 'verify': 'd5fbe248bac5', 'fix': '49f1cfb63689',
+    'integrator': '5d42a68983a6',
+}
+PEAK = ((1, 4), (6, 10))          # UTC hour ranges that bill 2x on weekdays
+
+results = []
+
+
+def check(name, fn):
+    try:
+        ok, detail = fn()
+    except Exception as exc:  # noqa: BLE001 - a crash is a failed check, with its reason
+        ok, detail = False, f'{type(exc).__name__}: {exc}'
+    results.append((name, ok, detail))
+    return ok
+
+
+def load_jobs():
+    raw = json.load(open(JOBS))
+    jobs = raw if isinstance(raw, list) else raw.get('jobs', [])
+    return {j.get('id') or j.get('job_id'): j for j in jobs}
+
+
+def key_map():
+    out = {}
+    for line in open(KEYS):
+        line = line.strip()
+        if '=' in line and not line.startswith('#'):
+            k, _, v = line.partition('=')
+            out[k.strip()] = v.strip().strip('"').strip("'")
+    return out
+
+
+def load_rotator():
+    spec = importlib.util.spec_from_file_location('rotator_under_test', ROTATOR)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f'cannot load {ROTATOR}')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# --------------------------------------------------------------------------- checks
+def c_budget_file():
+    cfg = json.load(open(os.path.join(ROOT, 'work/qa/budget.json')))
+    ok = 0 < cfg['daily_usd'] <= cfg['monthly_usd']
+    return ok, f"daily ${cfg['daily_usd']:.2f}, monthly ${cfg['monthly_usd']:.2f}"
+
+
+def c_budget_tool():
+    r = subprocess.run(['/usr/bin/python3', os.path.join(ROOT, 'tools/hooty-budget.py'), '--json'],
+                       capture_output=True, text=True, timeout=120)
+    d = json.loads(r.stdout.strip().splitlines()[-1])
+    ok = 0 <= d['today_usd'] <= d['month_usd'] + 0.01
+    return ok, f"today ${d['today_usd']:.3f}, month ${d['month_usd']:.2f}"
+
+
+def c_gate_wrapper():
+    p = os.path.expanduser('~/.hermes/scripts/hooty_budget_enforce.sh')
+    ok = os.path.isfile(p) and os.access(p, os.X_OK)
+    return ok, p
+
+
+def utc_hours(minute, hours_field):
+    """Cron runs in IST; peak windows are UTC. Convert each listed hour, carrying the half hour."""
+    out = []
+    for h in hours_field.split(','):
+        h = h.strip()
+        if not h.isdigit():
+            continue
+        total = (int(h) * 60 + minute) - (5 * 60 + 30)      # IST -> UTC
+        total %= 24 * 60
+        out.append((total // 60, total % 60))
+    return out
+
+
+def c_schedules():
+    jobs = load_jobs()
+    problems, seen = [], []
+    for lane, jid in LANE_IDS.items():
+        j = jobs.get(jid)
+        if not j:
+            problems.append(f'{lane} job missing')
+            continue
+        if not j.get('enabled'):
+            problems.append(f'{lane} is paused')
+        expr = (j.get('schedule') or {}).get('expr') if isinstance(j.get('schedule'), dict) else j.get('schedule')
+        m = re.match(r'^(\d+)\s+(\S+)\s', expr or '')
+        if not m:
+            problems.append(f'{lane} schedule unreadable: {expr}')
+            continue
+        minute, hours_field = int(m.group(1)), m.group(2)
+        if hours_field == '*':
+            problems.append(f'{lane} runs every hour')
+            continue
+        for uh, um in utc_hours(minute, hours_field):
+            for lo, hi in PEAK:
+                if lo <= uh < hi:
+                    problems.append(f'{lane} at {uh:02d}:{um:02d} UTC is inside the 2x window')
+        seen.append(f"{lane} {[(f'{h:02d}:{m:02d}') for h, m in utc_hours(minute, hours_field)]}UTC")
+    return not problems, '; '.join(problems) or ', '.join(seen)
+
+
+def c_rotation_spreads():
+    mod = load_rotator()
+    keys = [{'id': 1, 'key': 'a', 'label': 'k1', 'tail': 'a'},
+            {'id': 2, 'key': 'b', 'label': 'k2', 'tail': 'b'}]
+    saved = dict(mod.STATE.get('cooldown') or {})
+    mod.STATE['cooldown'] = {}
+    try:
+        firsts = {mod.order_keys(keys, f'session-{i}')[0]['id'] for i in range(40)}
+        # stickiness: one session must always land on the same key
+        picks = {mod.order_keys(keys, 'stable-session')[0]['id'] for _ in range(10)}
+    finally:
+        mod.STATE['cooldown'] = saved
+    ok = firsts == {1, 2} and len(picks) == 1
+    return ok, f'first choices across 40 sessions: {sorted(firsts)}; sticky={len(picks) == 1}'
+
+
+def c_rotation_respects_cooldown():
+    mod = load_rotator()
+    keys = [{'id': 1, 'key': 'a', 'label': 'k1', 'tail': 'a'},
+            {'id': 2, 'key': 'b', 'label': 'k2', 'tail': 'b'}]
+    saved = dict(mod.STATE.get('cooldown') or {})
+    future = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1)).isoformat()
+    mod.STATE['cooldown'] = {'2': future}
+    try:
+        choices = {mod.order_keys(keys, f's{i}')[0]['id'] for i in range(20)}
+    finally:
+        mod.STATE['cooldown'] = saved
+    return choices == {1}, f'with key 2 cooling, first choice was {sorted(choices)}'
+
+
+def c_rotation_recovers():
+    """The 9 Dec case: once a cooldown has passed, that key must come back by itself."""
+    mod = load_rotator()
+    keys = [{'id': 1, 'key': 'a', 'label': 'k1', 'tail': 'a'},
+            {'id': 2, 'key': 'b', 'label': 'k2', 'tail': 'b'}]
+    saved = dict(mod.STATE.get('cooldown') or {})
+    past = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=1)).isoformat()
+    mod.STATE['cooldown'] = {'2': past}
+    try:
+        # an expired cooldown must not bench the key
+        available = mod._cooling(2) is None
+        firsts = {mod.order_keys(keys, f's{i}')[0]['id'] for i in range(40)}
+    finally:
+        mod.STATE['cooldown'] = saved
+    return available and firsts == {1, 2}, f'expired cooldown ignored={available}, first choices {sorted(firsts)}'
+
+
+def c_rotator_service():
+    with urllib.request.urlopen('http://127.0.0.1:8238/rotator/health', timeout=10) as r:
+        d = json.loads(r.read())
+    return d.get('ok') is True and d.get('keys', 0) >= 1, f"{d}"
+
+
+def c_allowance_endpoint():
+    """At least one key must answer /usage; report what the windows say either way."""
+    keys = key_map()
+    lines, any_ok = [], False
+    for i in (1, 2):
+        k = keys.get(f'OPENCODE_GO_KEY_{i}')
+        if not k:
+            continue
+        req = urllib.request.Request(
+            'https://opencode.ai/inference/go/v1/usage',
+            headers={'Authorization': f'Bearer {k}', 'Accept': 'application/json',
+                     'User-Agent': 'hermes-selfcheck/1.0'})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                u = json.loads(r.read())['usage']
+        except Exception as exc:  # noqa: BLE001
+            lines.append(f'key{i}: {type(exc).__name__}')
+            continue
+        any_ok = True
+        lines.append(f"key{i}: monthly {u['monthly']['percent']}% {u['monthly']['status']}, "
+                     f"weekly {u['weekly']['percent']}%")
+    return any_ok, '; '.join(lines) or 'no keys configured'
+
+
+def c_hourly_crons():
+    jobs = load_jobs()
+    want = {'adb82185afb2': 'budget gate', '6664960dae98': 'allowance meter'}
+    missing = [n for jid, n in want.items() if jid not in jobs or not jobs[jid].get('enabled')]
+    return not missing, 'both enabled' if not missing else f'missing or paused: {missing}'
+
+
+def c_brief_scripts():
+    """Every lane that reads the playbook must get its brief injected by its own job."""
+    jobs = load_jobs()
+    want = {'bef7b64d4018': 'design', '9c70c69f3991': 'teach', '49f1cfb63689': 'fix',
+            'd5fbe248bac5': 'verify', '5d42a68983a6': 'integrator'}
+    problems = []
+    for jid, lane in want.items():
+        j = jobs.get(jid) or {}
+        script = str(j.get('script') or '')
+        if f'hooty_brief_{lane}' not in script:
+            problems.append(f'{lane} has no brief script ({script or "none"})')
+            continue
+        wrapper = os.path.expanduser(f'~/.hermes/scripts/hooty_brief_{lane}.sh')
+        if not (os.path.isfile(wrapper) and os.access(wrapper, os.X_OK)):
+            problems.append(f'{lane} wrapper missing or not executable')
+    briefs = [f for f in os.listdir(os.path.join(ROOT, 'work/qa')) if f.startswith('brief-')]
+    if len(briefs) < 5:
+        problems.append(f'only {len(briefs)} briefs written')
+    return not problems, '; '.join(problems) or f'5 lanes wired, {len(briefs)} briefs on disk'
+
+
+def c_quality_gate():
+    """A publish must refuse a build whose questions got worse; prove the wiring, not the intention."""
+    gate = os.path.join(ROOT, 'tools/quality-gate.py')
+    publish = open(os.path.join(ROOT, 'tools/publish.py')).read()
+    baseline = os.path.join(ROOT, 'work/qa/quality-baseline.json')
+    problems = []
+    if not os.path.isfile(gate):
+        problems.append('quality-gate.py missing')
+    if 'quality-gate.py' not in publish:
+        problems.append('publish.py does not call the quality gate')
+    if not os.path.isfile(baseline):
+        problems.append('no quality baseline')
+    else:
+        b = json.load(open(baseline))
+        if not b.get('questions'):
+            problems.append('baseline has no questions')
+    return not problems, '; '.join(problems) or 'publish refuses a worse build, baseline present'
+
+
+CHECKS = [
+    ('budget.json sane', c_budget_file),
+    ('budget tool answers', c_budget_tool),
+    ('gate wrapper executable', c_gate_wrapper),
+    ('lane schedules enabled and off-peak', c_schedules),
+    ('rotation spreads sessions', c_rotation_spreads),
+    ('rotation respects cooldowns', c_rotation_respects_cooldown),
+    ('rotation recovers after reset', c_rotation_recovers),
+    ('rotator service up', c_rotator_service),
+    ('allowance endpoint answers', c_allowance_endpoint),
+    ('hourly crons present', c_hourly_crons),
+    ('lane briefs wired', c_brief_scripts),
+    ('publish refuses worse questions', c_quality_gate),
+]
+
+
+def main():
+    verbose = '--verbose' in sys.argv
+    for name, fn in CHECKS:
+        check(name, fn)
+    bad = [(n, d) for n, ok, d in results if not ok]
+    if verbose:
+        for n, ok, d in results:
+            print(f"{'PASS' if ok else 'FAIL'}  {n}: {d}")
+        return 1 if bad else 0
+    if bad:
+        print('Hooty selfcheck FAILED:')
+        for n, d in bad:
+            print(f'  {n}: {d}')
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
