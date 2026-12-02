@@ -33,9 +33,13 @@ IST = ZoneInfo('Asia/Kolkata')
 DB = '/home/ubuntu/.hermes/state.db'
 
 # Measured 2026-12-02 on deepseek-v4.1-flash (Go allowance, not list price).
-USD_PER_M_IN = 0.092
-USD_PER_M_CACHE = 0.007
-USD_PER_M_OUT = 0.35
+# List price from GET /zen/go/v1/models: $0.15/M in, $0.003/M cache read, $0.60/M out.
+# Go counts usage at 0.6x list (probe: list_cost 0.000264 -> allowance 0.0001584), so:
+#   $0.09/M fresh input, $0.0018/M cached, $0.36/M output.
+# Peak multiplier: 2x on weekdays 01:00-04:00 and 06:00-10:00 UTC. Pass --peak to price at 2x.
+USD_PER_M_IN = 0.09
+USD_PER_M_CACHE = 0.0018
+USD_PER_M_OUT = 0.36
 
 HOOTY = ("lower(coalesce(title,'')) like '%hooty%' or lower(coalesce(cwd,'')) like '%hooty%' "
          "or thread_id in ('4476','2286')")
