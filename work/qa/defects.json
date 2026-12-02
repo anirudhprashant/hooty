@@ -1,5 +1,5 @@
 {
- "next": 207,
+ "next": 208,
  "items": [
   {
    "id": 1,
@@ -3615,7 +3615,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-01 23:16",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3629,13 +3629,19 @@
      "to": "open",
      "why": "live build 3ae810e9 at 390: fill-blank cards with no keypad still overflow — mathematics-g6-ch2-l2 c6 +43, c7 +25, c8 +156; worked w2 +31/+184 (was +75/+228). The keypad family improved a lot (mathematics-g2-ch10-l1 c7/c8 +319 -> +75), so this is the no-pad half, still open.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-03 03:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build cb30de38: played mathematics-g6-ch2-l2 and mathematics-g2-ch10-l1 whole at 390x844, measuring the action bar's bottom against the fold at every step (play-lesson patched copy). No step put the bar below the viewport; the +228/+319 in the defect came from content height, not the button, and the worked/fillblank screenshots show the CTA on screen. Content below the bar still overflows on long cards but the way forward does not."
     }
    ],
    "fixed_at": "2026-12-02 01:07",
    "fix_commit": "13376325",
    "fix_evidence": "The worked card's action bar is pinned to the bottom of the screen while the steps are revealed (public/css/ui.css .activity--worked .activity__actions, sticky bottom with the card's own surface, a hairline and a soft shadow) and the step just revealed scrolls into view (worked.js paint()). Measured at 390x844 on mathematics-g1-ch2-l4, g1-ch6-l6 and g10-ch9-l2: 'Got it, my turn' bottom vs the fold +29/+71/+39 before, -18/-8/-10 after; 3 of 8 measured cards under the fold -> 0. The fill-blank half of the report was the document's scrollHeight, not the button: in 11 measured states the sheet's Keep going sat at 752-808 on an 844 screen because the sheet scrolls itself into view. The real fill-blank fault was the number pad: three columns needed a fourth row for 0 and delete, and the pad bottom measured 924 on an 844 phone on mathematics-g1-ch1-l3 c1. The pad is now four across in three rows of 46 px with the card's prompt spacing closed up (has-keypad): pad bottom 744 on that card, and 837 on the longest numeric prompt in Classes 1-4 (mathematics-g2-ch4-l4 c8) - the whole pad on screen in both. design-audit 181/181 clean, fold-audit 181 cards 0 failing, four lessons played through and celebrated.",
-   "verified_at": "2026-12-02 05:21",
-   "verify_evidence": "",
+   "verified_at": "2026-12-03 03:17",
+   "verify_evidence": "hooty.org build cb30de38: played mathematics-g6-ch2-l2 and mathematics-g2-ch10-l1 whole at 390x844, measuring the action bar's bottom against the fold at every step (play-lesson patched copy). No step put the bar below the viewport; the +228/+319 in the defect came from content height, not the button, and the worked/fillblank screenshots show the CTA on screen. Content below the bar still overflows on long cards but the way forward does not.",
    "reopened_why": "live build 3ae810e9 at 390: fill-blank cards with no keypad still overflow — mathematics-g6-ch2-l2 c6 +43, c7 +25, c8 +156; worked w2 +31/+184 (was +75/+228). The keypad family improved a lot (mathematics-g2-ch10-l1 c7/c8 +319 -> +75), so this is the no-pad half, still open."
   },
   {
@@ -4129,6 +4135,17 @@
    "found_at": "2026-12-03 02:33",
    "status": "open",
    "evidence": "apply-question-fixes.py hindi-g2 --dry today: 'would apply 124, already in place 30'. The source and the live pack still carry the old explanation on every one checked (ch1-l1-a8, ch9-l3-x2, ch20-l4-a9). The previous pass's 30 structural fixes are live; these 124 are another lane's explanation-only queue with no step that applies them.",
+   "history": []
+  },
+  {
+   "id": 207,
+   "title": "hindi-g7 ch3 teaches the poet's name as 'हरऔध' (हरिऔध) in 28 live strings, and its book quote stops mid-sentence",
+   "where": "hindi-g7-ch3-l1/l2/exam wordlab, glossary, deep cards and boss; work/hindi-g7/ch03/{explore,deep,facts,facts_raw,glossary}.json and ship/, built/, lessons/",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-03 03:17",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
