@@ -1,3 +1,72 @@
+# Fix lane handoff — 2026-12-03 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`792471f6`). Worked from
+`work/qa/verify-2026-12-03-0300.md` (live build `cb30de38`). Commits: `4d768862`, `8345a6b8`, plus the
+#74 pack strip.
+
+## #207 — hindi-g7 ch3 taught the poet's name wrong (28 live strings)
+
+**Defect:** `हरऔध` everywhere instead of `हरिऔध` — the wordlab word, three meanings, the "किताब से"
+quote, glossary, deep and boss cards. The quote also stopped mid-sentence at `‘हरऔध’ ही`.
+
+**Changed:** `हरऔध → हरिऔध` in 15 files under `work/hindi-g7/ch03` (explore, facts, facts_raw,
+glossary, deep, ship/, built/, lessons/, draft/, review/), and `‘हरिऔध’ ही` → `‘हरिऔध’ ही हैं।` in the
+5 child-facing copies (wordlab sentence + both clozeline feedback lines). Same chapter, same damage
+class, found while in the file: the clozeline asked `अथार्त् ‘श्याम’ ‘___’ है।` with options
+[विशेषण, िवशेषण, लय, महाकाव्य] and **िवशेषण marked correct** — a child who picked the properly spelled
+word was marked wrong. Option 0 is now `संज्ञा`, option 1 `विशेषण`, answer index unchanged.
+
+**Seen at 390×844** (`/tmp/h7/p/step-10-explore.png`, crop `/tmp/h7/explore-top.png`): the explore card
+reads `किताब से: "इस कविता को रचने वाले अयोध्यासिंह उपाध्याय ‘हरिऔध’ ही हैं।"` and the concept card
+before it reads `‘फूल और काँटा’ कविता के कवि अयोध्यासिंह उपाध्याय ‘हरिऔध’ हैं।`. Pack: `हरऔध` 0,
+`हरिऔध` 28, `ही हैं।` 3, `अथार्त्` 0, `िवशेषण` 0. validate-pack All good, hindi-scan 0 lessons.
+
+## #201 — the scanner could not see a word-internal reorder (now it can, and it found the family)
+
+**Defect:** `hindi-scan.py` proved split words and moved anusvaras; the reorder regex only caught two
+vowels on one letter. `वषार्` for `वर्षा` read clean, and the live hindi-g7 chapter title taught it.
+
+**Changed, three measurements:** `reph-at-end` (a bare र् at the end of a word — a reph always hangs
+from the consonant after it, so this cannot be a word; needs no word list), `matra-before-base` (an ि
+that does not follow a consonant, `िवशेषण`), and `reordered-cluster` (one halant unit moved one slot,
+when the corrected form is in the word list, `कनार्टक`). One slot only: a free permutation matched 32
+tokens over 43 packs and 28 were real words the list does not carry (`चबेना`, `गिनना`, `हरने`,
+`बरसना`). `--self-test` proves all three fire and stay quiet on those near-misses (10/10 pass).
+
+**What it found live in hindi-g7:** `वषार् → वर्षा` (chapter title "मल्हार: वर्षा-बहार" + 31 strings),
+`वाडर/वाडर् → वार्ड` and `नसर/नसर् → नर्स` (hospital ward, nurse: 19 + 3 + 32 + 3 strings),
+`कनार्टक → कर्नाटक`. The ch5 wordlab had options [नर्स, माहौल, वाडर्, वाडर] with वाडर् marked right —
+two spellings of the same word, both "correct"; the distractor is now `अस्पताल`. Also repaired:
+`अस्पताल में भत थे।` → `भर्ती थे।`, two quotes completed, the one whose tail the extractor lost (रजाई)
+ends with `…`, hindi-g1 glossary `सिफ़र् → सिर्फ`, hindi-g7 `परसगर् → परसर्ग`, `उपसगर् → उपसर्ग`.
+
+**Pitfall for the next lane:** `assemble-pack.py:75` keeps `old['summary']` from the existing pack, so
+a chapter summary with damaged text survives every rebuild — it needed a pack-level patch as well as
+the source fix. Worth knowing before declaring a rebuild "from source".
+
+**Seen:** `ch7-l1` opens as `मल्हार: वर्षा-बहार`; `ch5-l1` played 30 steps to the celebration with the
+glossary reading अस्पताल / वार्ड / नर्स. Structure identical to HEAD in both books (19/114/1529 and
+10/55/772 activities), so only text moved.
+
+## #74 — "Option 2:" labels were shipping in feedback (54 strings, 6 books, not 8)
+
+The verifier counted 8 in social-science-g9; the family is 54: social-science-g7 18, class6-science 8,
+english-g3 8, social-science-g10 8, social-science-g9 8, mathematics-g6 4. New
+`tools/fix-option-prefix.py` (`--check` exits 1) strips the label textually, so the diff is exactly 54
+lines. **These strings exist only in the built packs** — no copy in `work/`, so they are repaired in the
+pack and the check keeps them from returning unnoticed. `question-audit` counts before and after are
+identical (241 / 425 / 291 / 757 / 559 / 910 no-reason-given), so no check was made quieter.
+
+## Still open
+
+- **#5** maths-g9 thin feedback, 250 of 702 MCQs — a writing job, teach lane.
+- **#172** three-option questions: hindi-g10 36, english-g10 30, hindi-g8 11, maths-g9 7, maths-g2 6,
+  social-science-g9 6.
+- **#196/#197** third-person Class 1-3 (`mathematics-g1-ch1-l2-t1`, "How does you" in english-g4).
+- **#194** Class 1 asks about a picture the card does not draw (needs two cards rewritten + a figure).
+- **#12/#13** Kannada reph family — the new `reph-at-end` shape is Devanagari only; the Kannada books
+  are cut from KTBS PDFs and none is in the live 43, so it stays unmeasured live.
+
 # Fix lane handoff — 2026-12-02 21:45 IST pass
 
 Branch `shift/fix`, level with main at start (`2ebb2e9b`). Worked from
