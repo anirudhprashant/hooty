@@ -110,7 +110,11 @@ MARKSIGNS = '\u0CBE\u0CBF\u0CC0\u0CC1\u0CC2\u0CC3\u0CC6\u0CC7\u0CC8\u0CCA\u0CCB\
 # The only two-mark pairs the font prints as one sign: ೆ + ಾ is ೊ, ೆ + ೀ is ೇ, ೆ + ೈ is ೈ.
 LEGAL_PAIRS = {('\u0CC6', '\u0CBE'), ('\u0CC6', '\u0CC0'), ('\u0CC6', '\u0CC8')}
 # Common endings, so a repaired word counts as known when only its case ending is new.
-ENDINGS = ('ಗಳನ್ನು', 'ಗಳಿಂದ', 'ಗಳಲ್ಲಿ', 'ಗಳಿಗೆ', 'ಗಳ', 'ಕ್ಕೆ', 'ಗೆ', 'ನ್ನು', 'ಿಂದ', 'ಲ್ಲಿ', 'ನು', 'ಯ', 'ದಿಂದ',
+# The ಳ family and the ಗಳೂ/ಗಳೇ forms were missing, and they are ordinary Kannada: `ಮಾತನಾಡಿಸಿದಳು`
+# is proven by the book's own `ಮಾತನಾಡಿಸಿದ`, `ಗುರುಗಳೂ` by `ಗುರುಗಳ`, and a line stayed in `damaged`
+# only because the ending it carries was not on this list.
+ENDINGS = ('ಗಳನ್ನು', 'ಗಳಿಂದ', 'ಗಳಲ್ಲಿ', 'ಗಳಿಗೆ', 'ಗಳಿಗೂ', 'ಗಳೂ', 'ಗಳೇ', 'ಗಳ', 'ಳನ್ನು', 'ಳಿಂದ', 'ಳಲ್ಲಿ',
+           'ಳಿಗೆ', 'ಳೂ', 'ಳು', 'ಳೇ', 'ಳ', 'ಕ್ಕೆ', 'ಗೆ', 'ನ್ನು', 'ಿಂದ', 'ಲ್ಲಿ', 'ನು', 'ಯ', 'ದಿಂದ',
            'ರಿಂದ', 'ಗೂ', 'ಿಗೆ', 'ಯಿಂದ', 'ದ', 'ರು')
 
 
@@ -656,6 +660,12 @@ def readings(token, fixups):
         for variant in reph_positions(reading):
             if variant not in out:
                 out.append(variant)
+    # A vowel sign the page drew one syllable late, and a ು that is the next glyph's head stroke: same idea,
+    # every position offered and the vocabulary gate keeps the one the books print.
+    for reading in list(out):
+        for variant in sign_moved(reading) + trail_u(reading):
+            if variant not in out:
+                out.append(variant)
     return out
 
 
@@ -747,6 +757,40 @@ def reph_positions(reading):
             if variant != reading and variant not in extra:
                 extra.append(variant)
     return extra
+
+
+# A dependent vowel sign the page drew one syllable late. The font sets a word as separate glyph runs, so
+# `ಬೆಳೆಸಿ` arrived as `ಬೆ¼ಸಿ É` — the ೆ belonging to ಳ printed after ಸಿ. Any consonant inside the token
+# without a sign of its own can be the one it hangs on; the gate keeps only a word the books print, so a
+# wrong home is refused rather than shipped (`ಬೆಳೆಸಿ` is printed, `ಬೆಳಸೆಿ` is not).
+SIGNCHARS = '\u0CBE\u0CBF\u0CC0\u0CC1\u0CC2\u0CC3\u0CC6\u0CC7\u0CC8\u0CCA\u0CCB\u0CCC\u0CD5\u0CD6'
+
+
+def sign_moved(reading):
+    """The same word with its trailing vowel sign hung on an earlier consonant."""
+    if not reading or reading[-1] not in SIGNCHARS:
+        return []
+    sign, body = reading[-1], reading[:-1]
+    out = []
+    for index, char in enumerate(body):
+        if ('\u0C95' <= char <= '\u0CB9'
+                and (index + 1 == len(body) or body[index + 1] not in SIGNCHARS)):
+            variant = body[:index + 1] + sign + body[index + 1:]
+            if variant not in out:
+                out.append(variant)
+    return out
+
+
+def trail_u(reading):
+    """The same word without a trailing ು.
+
+    ಂ is set as `ªÀÄ` and the head stroke of the glyph after it makes `ªÀÄÀ`, which reaches this tool as
+    `ª` + ು: `ಗ್ರಾಮಕ್ಕೆ` arrived as `ಗ್ರಾªುÀ ಕ್ಕೆ`. Offered as an alternative only, after the reading that
+    keeps the sign, so a word that really ends in ು (`ಮಕ್ಕಳು`) is never touched.
+    """
+    if reading.endswith('\u0CC1') and len(reading) > 3:
+        return [reading[:-1]]
+    return []
 
 
 def clean_candidate(text, fixups, chart=True, band=True):
@@ -849,6 +893,54 @@ def keeps_words(text, candidate):
     return True
 
 
+def leading_fragment(tokens):
+    """How many tokens at the head of a line are a word fragment and nothing else.
+
+    They carry no Kannada letter: head strokes, the font's vowel signs and the keys whose letter was printed
+    on the line before. A word cannot open on those, so a line that does is the tail of the previous line.
+    """
+    count = 0
+    for token in tokens:
+        if re.search('[\u0C85-\u0CB9]', token):
+            break
+        if not re.search('[\u00C0\u0CBE-\u0CD6]|[A-Za-z\u0080-\u00FF]', token):
+            break
+        count += 1
+    return count
+
+
+def carry_head(out, line, fixups):
+    """Give the fragment a line opens with back to the end of the line before it.
+
+    `ಕನಸನ್ನು` reaches the page as `ಕ£¸` at the end of one line and `À ುÀ ್ನ` at the head of the next, because
+    the font is set as separate glyph runs. The fragment goes back onto the previous line and the pair is
+    put through the same repair and the same vocabulary gate as any other damaged line; the rest of the line
+    goes on as its own line, to be repaired by `--apply` in the cut. Nothing is written unless the finished
+    line keeps every word the page printed and a printed word supports the rebuild, so a fragment that
+    cannot be placed is left exactly where it was.
+    """
+    tokens = line.split()
+    if not out or not tokens:
+        return line
+    count = leading_fragment(tokens)
+    if not count:
+        return line
+    head = ' '.join(tokens[:count])
+    joined = out[-1] + ' ' + head
+    repaired = clean_candidate(joined, fixups, band=False)
+    if not (repaired and not mid_word(repaired) and keeps_words(joined, repaired)
+            and keeps_letters(joined, repaired)):
+        return line
+    # The point of the carry is to finish the word the previous line stopped in the middle of, so that word
+    # has to be one the books print. Without this test the join could close on a shape that reads but is not
+    # a word (`ಕನಸೂ` for ಕನಸು), which is exactly the plausible-looking damage this lane exists to refuse.
+    if not known(repaired.split()[-1].strip(PUNCT)):
+        return line
+    out[-1] = repaired
+    rest = tokens[count:]
+    return ' '.join(rest) if rest else None
+
+
 def join_pages(fixups, slug=None, dry=False, depth=3):
     """Put a printed line back together after pdftotext cut it in two.
 
@@ -872,6 +964,7 @@ def join_pages(fixups, slug=None, dry=False, depth=3):
       python3 tools/kannada-repair.py --apply --book kannada-g3
     """
     joined = collections.Counter()
+    carried = collections.Counter()
     books = collections.Counter()
     for page in sorted(glob.glob(f'{ROOT}/work/kn/*/*.txt')):
         book = page.split('/work/kn/')[1].split('/')[0]
@@ -880,7 +973,18 @@ def join_pages(fixups, slug=None, dry=False, depth=3):
         with open(page, encoding='utf-8') as handle:
             lines = handle.read().splitlines()
         out = []
+        changed = False
         for line in lines:
+            # The fragment a line opens with goes back to the line before it before anything else is tried:
+            # it is the tail of that line's last word, and it is the commonest shape of the damage left.
+            before = line
+            line = carry_head(out, line, fixups)
+            if line != before:
+                carried[book] += 1
+                books[book] += 1
+                changed = True
+            if line is None:
+                continue
             if out and mid_word(line) and is_torn(out[-1]):
                 for back in range(1, depth + 1):
                     if len(out) < back:
@@ -894,19 +998,22 @@ def join_pages(fixups, slug=None, dry=False, depth=3):
                         out.append(candidate)
                         joined[book] += 1
                         books[book] += 1
+                        changed = True
                         break
                 else:
                     out.append(line)
             else:
                 out.append(line)
-        if joined[book] and not dry:
+        if changed and not dry:
             with open(page, 'w', encoding='utf-8') as handle:
                 handle.write('\n'.join(out) + '\n')
     total = sum(joined.values())
-    print(f'{total} torn lines rejoined' + (f' (dry run)' if dry else ''))
+    heads = sum(carried.values())
+    print(f'{total} torn lines rejoined, {heads} heads carried back onto the line before'
+          + (' (dry run)' if dry else ''))
     for book, count in books.most_common():
         print(f'  {count:4} {book}')
-    return total
+    return total + heads
 
 
 def blockers(text, fixups):

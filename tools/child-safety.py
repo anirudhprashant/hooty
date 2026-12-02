@@ -57,8 +57,10 @@ RULES = [
                             r'gutkha|pan masala|bidi|cocaine|heroin|ganja|drugs?)\b'),
     ('soft', 'gambling', r'\b(casino|betting|gambl\w*|lottery)\b'),
     ('soft', 'death', r'\b(die|dies|died|death|dead|kill|killed|killing|grave|funeral|widow)\b'),
-    ('soft', 'fear', r'\b(nightmare\w*|terrif\w*|horrif\w*|demon\w*|ghost\w*|monster\w*|haunted)\b'),
-    ('soft', 'body', r'\b(fat|ugly|skinny|pimples?|smelly|dirty (child|children|people))\b'),
+    # "demonstrate" is half the science lessons; the fear list is about what the child meets, not a verb.
+    ('soft', 'fear', r'\b(nightmare\w*|terrif\w*|horrif\w*|demons?|ghosts?|monsters?|haunted)\b'),
+    # Fat is a food component in the nutrition chapter and a camel's hump; only an insult at a person counts.
+    ('soft', 'body', r'\b(you are (fat|ugly|skinny)|fatso|pimples?|smelly|dirty (child|children|people))\b'),
 ]
 # Science is allowed to name what it teaches. Every one of these was flagged as "sexual content" by the first
 # version of this scanner on the Class 10 biology chapter, which is the curriculum working as intended.
