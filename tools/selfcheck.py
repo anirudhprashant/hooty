@@ -244,6 +244,25 @@ def c_brief_scripts():
     return not problems, '; '.join(problems) or f'5 lanes wired, {len(briefs)} briefs on disk'
 
 
+def c_quality_gate():
+    """A publish must refuse a build whose questions got worse; prove the wiring, not the intention."""
+    gate = os.path.join(ROOT, 'tools/quality-gate.py')
+    publish = open(os.path.join(ROOT, 'tools/publish.py')).read()
+    baseline = os.path.join(ROOT, 'work/qa/quality-baseline.json')
+    problems = []
+    if not os.path.isfile(gate):
+        problems.append('quality-gate.py missing')
+    if 'quality-gate.py' not in publish:
+        problems.append('publish.py does not call the quality gate')
+    if not os.path.isfile(baseline):
+        problems.append('no quality baseline')
+    else:
+        b = json.load(open(baseline))
+        if not b.get('questions'):
+            problems.append('baseline has no questions')
+    return not problems, '; '.join(problems) or 'publish refuses a worse build, baseline present'
+
+
 CHECKS = [
     ('budget.json sane', c_budget_file),
     ('budget tool answers', c_budget_tool),
@@ -256,6 +275,7 @@ CHECKS = [
     ('allowance endpoint answers', c_allowance_endpoint),
     ('hourly crons present', c_hourly_crons),
     ('lane briefs wired', c_brief_scripts),
+    ('publish refuses worse questions', c_quality_gate),
 ]
 
 

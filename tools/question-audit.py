@@ -46,6 +46,19 @@ REASON = re.compile(r'\b(because|since|so that|this means|that means|which means
 # are true" pair, so the longest-option test cannot tell the answer from the shape.
 ASSERTION = re.compile(r'^(both a and r|a is (true|false)|a और r|a सही|a गलत)', re.I)
 
+# For a comprehension question the reason for the answer often *is* the text: "The text says jets,
+# helicopters and troop carriers roared over the Union Buildings." That teaches a child to point at
+# the evidence, so it is not the same fault as a bare "Correct!" — but it is also not a causal
+# explanation, so it is counted separately rather than waved through. Books are in English, Hindi
+# and Kannada, so the evidence phrase is recognised in all three.
+EVIDENCE = re.compile(
+    r'\b(?:the|this) (?:text|passage|story|poem|chapter|line|paragraph|author|poet) '
+    r'(?:says|states|tells|mentions|shows|describes|makes clear)\b'
+    r'|\baccording to the (?:text|passage|story|poem|chapter|author)\b'
+    r'|\b(?:in|from) the (?:text|passage|story|poem|chapter)\b'
+    r'|पाठ में|कविता में|कहानी में|पाठ के अनुसार|कवि कहते|लेखक कहते'
+    r'|ಪಾಠದಲ್ಲಿ|ಕವನದಲ್ಲಿ|ಕಥೆಯಲ್ಲಿ|ಪಾಠದ ಪ್ರಕಾರ', re.I)
+
 
 def questions(pack):
     for unit in pack.get('units', []):
@@ -125,7 +138,7 @@ def faults(activity, grade):
                     and not REASON.search(explanation)):
                 out.append('feedback-ignores-the-answer')
         if seen and 'feedback-is-not-a-reason' not in out and not REASON.search(seen):
-            out.append('no-reason-given')
+            out.append('evidence-only' if EVIDENCE.search(seen) else 'no-reason-given')
         lengths = [len(o) for o in options]
         templated = sum(1 for o in options if ASSERTION.match(str(o).strip())) >= 3
         # Bare numbers measure digit count, not wording. "12" against 6, 8 and 6 is the odd one out
@@ -144,6 +157,19 @@ def faults(activity, grade):
                 out.append('answer-is-the-longest-option')
         if len(set(o.strip().lower() for o in options)) < len(options):
             out.append('duplicate-options')
+        # A multiple-choice card whose options are the same tokens in a different order ("2 × 2 × 2 × 7"
+        # against "7 × 2 × 2") is not a question: every option is the same product, and only the shape
+        # tells a child which one the key points at. Found live on mathematics-g6 ch5 l4. Right answers
+        # that happen to be permutations are not caught by the duplicate-option test because the strings
+        # differ.
+        if 2 <= len(options) <= 4 and all(str(o).strip() for o in options):
+            bags = {}
+            for o in options:
+                toks = re.findall(r'[a-z0-9\u0900-\u097F]+', str(o).lower())
+                if len(toks) >= 2:
+                    bags.setdefault(tuple(sorted(toks)), []).append(o)
+            if any(len(v) > 1 for v in bags.values()):
+                out.append('options-are-permutations')
         if any(not o.strip() for o in options):
             out.append('blank-option')
         if len(options) not in (2, 3, 4):
