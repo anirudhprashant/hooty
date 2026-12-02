@@ -1340,12 +1340,12 @@
          "prompt": "Which question should we ask about rain?",
          "options": [
           "Do we need food and water?",
-          "Is warm water enjoyable in winter?",
+          "Are different objects made from different materials?",
           "Why does it rain?",
-          "Are different objects made from different materials?"
+          "Is warm water enjoyable in winter?"
          ],
          "answer": 2,
-         "explanation": "We can ask why and how it rains. Both are scientific questions about rain.",
+         "explanation": "We can ask why it rains when a rainy-day puddle makes us curious about rain. This is because curiosity can lead us to ask why and how something happens, so asking why it rains is a scientific question.",
          "src": [
           {
            "ch": 1,
@@ -1930,13 +1930,13 @@
          ],
          "prompt": "The ink is not finished. What should we do next?",
          "options": [
-          "Stop investigating the pen.",
-          "Try another possible answer and test it.",
           "Keep the first guess and stop checking.",
-          "Choose an answer without testing it."
+          "Choose an answer without testing it.",
+          "Stop investigating the pen.",
+          "Try another possible answer and test it."
          ],
-         "answer": 1,
-         "explanation": "Well done! If the ink is not finished, we need another possible answer.",
+         "answer": 3,
+         "explanation": "When the ink is not finished, you need another possible answer and must test this new guess by trying something else. This is because a test helps you find out whether your answer is right.",
          "src": [
           {
            "ch": 1,
@@ -2041,13 +2041,13 @@
          ],
          "prompt": "How does the pen problem show how science works?",
          "options": [
-          "It always takes the first possible answer.",
           "It finds answers without noticing any problem.",
-          "It uses guessing instead of checking.",
-          "It checks a guess and tries again when needed."
+          "It checks a guess and tries again when needed.",
+          "It always takes the first possible answer.",
+          "It uses guessing instead of checking."
          ],
-         "answer": 3,
-         "explanation": "Great thinking! The problem uses a guess, a check, and another test.",
+         "answer": 1,
+         "explanation": "The pen problem shows science works by checking a guess and trying again when needed. This is because we ask why a problem has happened, make a guess, and test it to find out whether the answer is right.",
          "src": [
           {
            "ch": 1,
@@ -2087,18 +2087,18 @@
          ],
          "prompt": "A pen stops writing while a child is doing homework. You open it and see that the ink refill is empty. What should you conclude?",
          "options": [
-          "The ink might have dried up.",
           "The pen needs another test.",
           "The pen is working very well.",
-          "The ink has now finished."
+          "The ink has now finished.",
+          "The ink might have dried up."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The ink might have dried up.": "Drying up is a different guess, not the one this check confirms.",
-          "The pen needs another test.": "The empty refill has already checked the correct guess.",
-          "The pen is working very well.": "A stopped pen shows a problem, not that the pen is working well."
+          "The ink might have dried up.": "An empty refill shows that the ink-finished guess was right.",
+          "The pen needs another test.": "Drying up is a different guess, not the one this check confirms.",
+          "The pen is working very well.": "The empty refill has already checked the correct guess."
          },
-         "explanation": "An empty refill shows that the ink-finished guess was right.",
+         "explanation": "An empty ink refill shows that the ink has finished. This is because an empty refill gives you the answer you needed, so your guess that the ink has finished was correct.",
          "f": [
           "4.5",
           "4.7"
@@ -4838,19 +4838,18 @@
          ],
          "prompt": "One plant has a tall, hard, thick, brown stem. Another plant has a small, soft, green stem. Why are they in different groups?",
          "options": [
-          "Only flowers can tell these two plants apart.",
-          "Their stems are the same, so the groups must match.",
           "Their heights match, so stem features do not matter.",
-          "Their stems differ in height, thickness, hardness and colour."
+          "Their stems are the same, so the groups must match.",
+          "Their stems differ in height, thickness, hardness and colour.",
+          "Only flowers can tell these two plants apart."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Their stems differ in height, thickness, hardness and colour.": "",
-          "Their stems are the same, so the groups must match.": "This wrongly says both plants have the same stems.",
-          "Only flowers can tell these two plants apart.": "This wrongly says only flowers can tell them apart.",
-          "Their heights match, so stem features do not matter.": "This wrongly says matching height makes stems useless."
+          "Only flowers can tell these two plants apart.": "This is right because the two plants differ in several stem features.",
+          "Their stems are the same, so the groups must match.": "This mistake assumes both plants have the same stem features.",
+          "Their heights match, so stem features do not matter.": "This mistake thinks flower presence is the only useful feature."
          },
-         "explanation": "The two plants have very different stems.",
+         "explanation": "Their stems differ in height, thickness, hardness and colour. This is because one plant has a tall, hard, thick, brown stem, while the other has a small, soft, green stem, so they are placed in different groups.",
          "f": [
           "2.1",
           "2.7",
@@ -5596,19 +5595,18 @@
          ],
          "prompt": "A gardener sees a leaf with reticulate venation (net-like veins). Which roots does the plant usually have?",
          "options": [
-          "The plant should have both root types.",
-          "The plant should have fibrous roots.",
           "The plant should have a taproot.",
+          "The plant should have fibrous roots.",
+          "The plant should have both root types.",
           "The plant's roots cannot be predicted."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The plant should have a taproot.": "",
-          "The plant should have fibrous roots.": "This mixes up net-like veins with veins that run side by side.",
-          "The plant should have both root types.": "This thinks one plant has both root types.",
-          "The plant's roots cannot be predicted.": "This says no guess is possible. But there is a usual link."
+          "The plant should have both root types.": "This is right because reticulate venation generally goes with a taproot.",
+          "The plant should have fibrous roots.": "This confuses a net-like vein pattern with veins running side by side.",
+          "The plant's roots cannot be predicted.": "This treats a general link as if no prediction were possible."
          },
-         "explanation": "This is right. Reticulate venation usually goes with a taproot (one big main root).",
+         "explanation": "The plant should usually have a taproot. This is because reticulate venation, a net-like vein pattern, generally goes with a taproot, the plant's one main root.",
          "f": [
           "3.3",
           "3.7"
@@ -5721,19 +5719,18 @@
          ],
          "prompt": "A student sees a plant with reticulate venation. The student guesses its roots. Which guess fits the text best?",
          "options": [
-          "It will probably have fibrous roots. This is a usual rule.",
-          "It cannot have any roots at all.",
           "It will surely have a taproot every time.",
-          "It will probably have a taproot. This is a usual rule."
+          "It will probably have a taproot. This is a usual rule.",
+          "It cannot have any roots at all.",
+          "It will probably have fibrous roots. This is a usual rule."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "It will probably have a taproot. This is a usual rule.": "",
-          "It will surely have a taproot every time.": "This makes a usual link into a sure rule.",
-          "It will probably have fibrous roots. This is a usual rule.": "This flips the usual link between veins and roots.",
-          "It cannot have any roots at all.": "This says a claim with no proof is impossible."
+          "It will probably have fibrous roots. This is a usual rule.": "This is right because the lesson gives a general link, not an absolute rule.",
+          "It cannot have any roots at all.": "This turns a general link into a certain rule.",
+          "It will surely have a taproot every time.": "This reverses the general link between venation and roots."
          },
-         "explanation": "This is right. The text gives a usual link, not a sure rule.",
+         "explanation": "A plant with net-like veins will probably have a taproot. This is because reticulate venation generally goes with taproots, so the link is a usual rule.",
          "f": [
           "3.7"
          ],
@@ -5982,13 +5979,13 @@
          ],
          "prompt": "Why does grouping animals help us?",
          "options": [
-          "It changes where every animal lives.",
-          "It helps us understand their diversity.",
           "It makes every animal move faster.",
-          "It makes all animals look the same."
+          "It helps us understand their diversity.",
+          "It makes all animals look the same.",
+          "It changes where every animal lives."
          ],
          "answer": 1,
-         "explanation": "Grouping animals helps us understand their diversity. It shows how much animals differ.",
+         "explanation": "Grouping animals helps us understand their diversity, the variety of life. This is because animals differ greatly from one another, so grouping them shows how they differ and helps us understand that variety.",
          "src": [
           {
            "ch": 2,
@@ -7284,19 +7281,18 @@
          ],
          "prompt": "A path is planned through a sacred grove (a small holy forest). What should happen to the plan?",
          "options": [
-          "Go on if visitors only watch the animals.",
-          "Go on if only a few trees are cut.",
           "Move the animals away. Then cut the trees.",
-          "Stop it. Harming animals and trees is not allowed."
+          "Go on if only a few trees are cut.",
+          "Stop it. Harming animals and trees is not allowed.",
+          "Go on if visitors only watch the animals."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Stop it. Harming animals and trees is not allowed.": "",
-          "Go on if only a few trees are cut.": "This wrongly thinks cutting a few trees is allowed in a sacred grove.",
-          "Go on if visitors only watch the animals.": "This wrongly thinks watching animals makes cutting trees okay.",
-          "Move the animals away. Then cut the trees.": "This wrongly thinks moving animals makes cutting trees okay."
+          "Go on if visitors only watch the animals.": "This is right because nobody is allowed to harm animals or cut trees in sacred groves.",
+          "Go on if only a few trees are cut.": "This mistake assumes cutting a few trees is allowed in a sacred grove.",
+          "Move the animals away. Then cut the trees.": "This mistake assumes watching animals makes tree cutting acceptable."
          },
-         "explanation": "This is right. Nobody may harm animals or cut trees in a sacred grove.",
+         "explanation": "The plan should stop, and the animals and trees in a sacred grove must not be harmed. This is because sacred groves are undisturbed patches of forest where nobody is allowed to harm animals or cut trees.",
          "f": [
           "6.10",
           "6.11"
@@ -8316,16 +8312,16 @@
           "regional food",
           "variety"
          ],
-         "title": "Many Kinds of Food",
+         "title": "A Variety of Foods",
          "prompt": "Which sentence about regional food is true?",
          "options": [
           "People everywhere eat the very same food.",
-          "Every food is eaten in many different states.",
           "Traditional food usually does not use crops grown there.",
-          "People in different places eat different kinds of food."
+          "People in different places eat different kinds of food.",
+          "Every food is eaten in many different states."
          ],
-         "answer": 3,
-         "explanation": "People in different places eat different kinds of food. Traditional food usually uses crops grown there.",
+         "answer": 2,
+         "explanation": "People in different places eat different kinds of food. This is because each region's soil and climate affect the crops that grow there, and traditional food is usually based on crops grown there.",
          "src": [
           {
            "ch": 3,
@@ -8474,19 +8470,18 @@
          ],
          "prompt": "A farmer moves to a region with new soil and climate. What is the best first step?",
          "options": [
-          "Keep the crop used in the old region.",
-          "Choose the crop that people eat most nearby.",
           "Check crops suited to the new soil and climate.",
+          "Choose the crop that people eat most nearby.",
+          "Keep the crop used in the old region.",
           "Pick a crop from a tradition they know."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Check crops suited to the new soil and climate.": "",
+          "Keep the crop used in the old region.": "Crops are grown according to each region's soil and climate.",
           "Choose the crop that people eat most nearby.": "What people eat does not decide which crop grows there.",
-          "Keep the crop used in the old region.": "The old region's soil and climate may be different.",
-          "Pick a crop from a tradition they know.": "Traditions can shape food. They are not the rule for growing crops."
+          "Pick a crop from a tradition they know.": "Traditions can shape food choices, not the rule for growing crops."
          },
-         "explanation": "Crops grow well with the soil and climate of each region.",
+         "explanation": "Checking crops suited to the new soil and climate is the best first step. This is because different crops grow according to each region's soil and climate.",
          "f": [
           "1.7",
           "1.8"
@@ -8982,18 +8977,17 @@
          "prompt": "A family makes two displays about grinding and cooking. One shows earlier times. One shows today. Which choice is right?",
          "options": [
           "Earlier: sil-batta and chulha. Today: electric grinder and gas stove.",
-          "Earlier: sil-batta and gas stove. Today: electric grinder and chulha.",
           "Earlier: electric grinder and gas stove. Today: sil-batta and chulha.",
+          "Earlier: sil-batta and gas stove. Today: electric grinder and chulha.",
           "Earlier: chulha and gas stove. Today: sil-batta and electric grinder."
          ],
          "answer": 0,
          "why": {
-          "Earlier: sil-batta and chulha. Today: electric grinder and gas stove.": "",
-          "Earlier: electric grinder and gas stove. Today: sil-batta and chulha.": "This mistake swaps the earlier and today tools.",
-          "Earlier: sil-batta and gas stove. Today: electric grinder and chulha.": "This mistake puts the gas stove in the earlier time. Gas stoves are used today.",
-          "Earlier: chulha and gas stove. Today: sil-batta and electric grinder.": "This mistake mixes the earlier stove with today's electric grinder."
+          "Earlier: sil-batta and gas stove. Today: electric grinder and chulha.": "This mistake puts today's tools in the earlier time and earlier tools today.",
+          "Earlier: electric grinder and gas stove. Today: sil-batta and chulha.": "This mistake mixes the earlier hand-grinding tool with today's common stove.",
+          "Earlier: chulha and gas stove. Today: sil-batta and electric grinder.": "This mistake mixes the earlier stove with today's electrical grinder."
          },
-         "explanation": "This is right. It matches earlier tools with tools used today.",
+         "explanation": "The earlier display should show a sil-batta and chulha, and the today display should show an electric grinder and gas stove. This is because technology has helped cooking and grinding change from hand tools and a chulha to modern tools.",
          "f": [
           "2.4",
           "2.5",
@@ -9141,19 +9135,18 @@
          ],
          "prompt": "A cook hears about a new way to cook. Transport is better than before. What may happen next?",
          "options": [
-          "The cooking will go back to old ways. New ideas always make cooking go back.",
-          "The cooking must stay the same. Only new tools can change it.",
           "The cooking may change. Talking and travel can help change it.",
+          "The cooking must stay the same. Only new tools can change it.",
+          "The cooking will go back to old ways. New ideas always make cooking go back.",
           "The cook will stop cooking. Better transport makes cooking unnecessary."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The cooking may change. Talking and travel can help change it.": "",
-          "The cooking must stay the same. Only new tools can change it.": "This mistake thinks only new tools can change cooking.",
-          "The cooking will go back to old ways. New ideas always make cooking go back.": "This mistake thinks new ideas always bring back old ways.",
-          "The cook will stop cooking. Better transport makes cooking unnecessary.": "This mistake thinks better transport means people need not cook."
+          "The cooking will go back to old ways. New ideas always make cooking go back.": "This is right because transport and communication have helped change cooking practices.",
+          "The cooking must stay the same. Only new tools can change it.": "This mistake thinks technological development is the only reason for change.",
+          "The cook will stop cooking. Better transport makes cooking unnecessary.": "This mistake thinks better transport removes the need to cook instead of helping change practices."
          },
-         "explanation": "This is right. Travel and talking have helped change cooking.",
+         "explanation": "Cooking may change when people talk and travel more. This is because better transport and communication have helped cooking practices change.",
          "f": [
           "2.8",
           "2.9"
@@ -9553,12 +9546,12 @@
          "title": "Stored Energy",
          "prompt": "Which food component is a source of stored energy?",
          "options": [
+          "Fat",
           "Protein",
-          "Carbohydrate",
-          "Fat"
+          "Carbohydrate"
          ],
-         "answer": 2,
-         "explanation": "Fat is a source of stored energy for your body.",
+         "answer": 0,
+         "explanation": "Fat is the food component that stores energy for the body. This is because energy can wait inside fat, ready for use later.",
          "src": [
           {
            "ch": 3,
@@ -10255,12 +10248,11 @@
          ],
          "answer": 0,
          "why": {
-          "The person may get scurvy.": "",
-          "The person's neck may swell.": "A swollen neck can be a sign of goitre, not of missing vitamin C.",
-          "The person's food may move faster.": "This mixes up vitamin C with roughage. Roughage helps food move.",
-          "The person may have less roughage.": "Nothing shows that missing vitamin C causes less roughage."
+          "The person's neck may swell.": "Neck swelling is a sign of goitre, not a stated effect of missing vitamin C.",
+          "The person's food may move faster.": "This confuses vitamin C with dietary fibre, which helps food movement.",
+          "The person may have less roughage.": "No fact links missing vitamin C with having less roughage."
          },
-         "explanation": "Not enough vitamin C causes scurvy.",
+         "explanation": "A person who eats no food with vitamin C for a long time may get scurvy. This is because a lack of vitamin C causes scurvy.",
          "f": [
           "4.2",
           "4.4",
@@ -10338,19 +10330,18 @@
          ],
          "prompt": "A child thinks dietary fibre is useless. It gives no nutrients. Which fact shows it should not be removed?",
          "options": [
-          "It supplies vitamin C to the body.",
           "It helps food move easily through the body.",
+          "It supplies vitamin C to the body.",
           "It mixes iodine salts into common salt.",
           "It causes swelling at the front of neck."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "It helps food move easily through the body.": "",
-          "It supplies vitamin C to the body.": "Lemons and oranges give vitamin C. Dietary fibre gives no nutrients.",
-          "It mixes iodine salts into common salt.": "Iodised salt has iodine. Dietary fibre does not add iodine to salt.",
-          "It causes swelling at the front of neck.": "Neck swelling is a sign of goitre, not of dietary fibre."
+          "It supplies vitamin C to the body.": "Dietary fibre helps food move smoothly through the body.",
+          "It mixes iodine salts into common salt.": "Iodised salt contains iodine salts, but dietary fibre does not mix them into salt.",
+          "It causes swelling at the front of neck.": "Neck swelling is a sign of goitre, not a stated effect of dietary fibre."
          },
-         "explanation": "Dietary fibre helps food move easily through the body.",
+         "explanation": "Dietary fibre is an essential part of food even though it gives no nutrients. This is because it helps food move smoothly through your body.",
          "f": [
           "4.1",
           "4.3",
@@ -10906,19 +10897,18 @@
          ],
          "prompt": "A child rubs a food on paper. An oily patch forms. Light shines through the patch. Which conclusion fits both facts?",
          "options": [
-          "A blue-black colour appears, and the food has starch.",
-          "Light cannot shine through, and the food has protein.",
+          "Light shines brightly, and the food has starch.",
           "Light shines faintly, and the food has fat.",
-          "Light shines brightly, and the food has starch."
+          "A blue-black colour appears, and the food has starch.",
+          "Light cannot shine through, and the food has protein."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Light shines faintly, and the food has fat.": "",
-          "Light shines brightly, and the food has starch.": "You expect bright light. The text says the light is faint.",
-          "Light cannot shine through, and the food has protein.": "This mixes up the paper test with the protein test.",
-          "A blue-black colour appears, and the food has starch.": "This mixes up the paper test with the iodine test for starch."
+          "A blue-black colour appears, and the food has starch.": "Light can faintly shine through the oily patch, and the patch shows that fat is present.",
+          "Light cannot shine through, and the food has protein.": "You expect bright light instead of the faint shine described.",
+          "Light shines brightly, and the food has starch.": "You mix up the paper test with the iodine starch test."
          },
-         "explanation": "Light shines faintly through the oily patch. The patch shows that fat is there.",
+         "explanation": "The food has fat, and light shines faintly through the oily patch. This is because oil or butter leaves an oily patch on paper, which shows that the food item contains fat and lets light faintly shine through.",
          "f": [
           "5.5",
           "5.6",
@@ -11318,13 +11308,13 @@
          ],
          "prompt": "A market wants fresh food. It also wants to help local farmers. What should it do?",
          "options": [
-          "Add nutrients after shoppers pick food.",
+          "Measure the distance people travel.",
           "Increase food miles.",
-          "Reduce food miles.",
-          "Measure the distance people travel."
+          "Add nutrients after shoppers pick food.",
+          "Reduce food miles."
          ],
-         "answer": 2,
-         "explanation": "Reducing food miles can help local farmers. It keeps food fresh and healthy.",
+         "answer": 3,
+         "explanation": "Reducing food miles can support local farmers and keep food fresh and healthy. This is because food miles measure how far food travels from producer to consumer, so less travel can help food stay fresh and support local farmers.",
          "src": [
           {
            "ch": 3,
@@ -11493,19 +11483,18 @@
          ],
          "prompt": "A child often eats food with much sugar and fat. It has few useful nutrients. What can happen over time, and why?",
          "options": [
+          "You can need less balanced food over time.",
           "You can become healthier from eating often.",
           "You can become obese from eating often.",
-          "You can stay thin even if eating often.",
-          "You can need less balanced food over time."
+          "You can stay thin even if eating often."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "You can become obese from eating often.": "",
-          "You can stay thin even if eating often.": "This wrongly assumes junk food often cannot make a child obese.",
-          "You can need less balanced food over time.": "This wrongly says a child needs less balanced food after junk food.",
-          "You can become healthier from eating often.": "This wrongly says eating junk food often makes the body healthier."
+          "You can become healthier from eating often.": "This is right because frequently eating junk food can make a person obese.",
+          "You can stay thin even if eating often.": "This wrongly suggests that less balanced food is needed after eating junk food.",
+          "You can need less balanced food over time.": "This wrongly treats frequent junk-food eating as making the body healthier."
          },
-         "explanation": "This is right. Eating junk food often can make a person obese.",
+         "explanation": "Eating junk food often can make a person obese. This is because junk food has a lot of sugar and fat but few useful nutrients, so eating it often is not healthy for the body.",
          "f": [
           "6.4",
           "6.5",
@@ -11538,19 +11527,18 @@
          ],
          "prompt": "A shop buys vegetables from a nearby producer, not a faraway one. This cuts the distance the food travels. What can this change do?",
          "options": [
+          "Add more food miles and keep food fresh and healthy",
           "Add more food miles and help local farmers",
-          "Help local farmers and keep food fresh and healthy",
           "Help local farmers and lower food quality",
-          "Add more food miles and keep food fresh and healthy"
+          "Help local farmers and keep food fresh and healthy"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Help local farmers and keep food fresh and healthy": "",
-          "Add more food miles and keep food fresh and healthy": "This wrongly thinks less travel means more distance.",
-          "Help local farmers and lower food quality": "This wrongly thinks local food is poorer quality.",
-          "Add more food miles and help local farmers": "This wrongly thinks cutting food miles adds more distance."
+          "Add more food miles and help local farmers": "This is right because reducing food miles can support local farmers and keep food fresh and healthy.",
+          "Help local farmers and lower food quality": "This wrongly links local buying with poorer food quality.",
+          "Add more food miles and keep food fresh and healthy": "This wrongly says that reducing food miles increases the distance food travels."
          },
-         "explanation": "This is right. Fewer food miles can help local farmers and keep food fresh and healthy.",
+         "explanation": "Reducing food miles can help local farmers and keep food fresh and healthy. This is because food miles measure how far food travels from producer to consumer, so buying from a nearby producer means a shorter journey, which supports local farmers and keeps food fresh and healthy.",
          "f": [
           "6.11",
           "6.12"
@@ -13225,13 +13213,13 @@
          ],
          "prompt": "Where do the most iron filings stick on a bar magnet?",
          "options": [
-          "At the North end only",
           "In the middle part",
-          "At both ends",
-          "At the South end only"
+          "At the South end only",
+          "At the North end only",
+          "At both ends"
          ],
-         "answer": 2,
-         "explanation": "Most iron filings stick near the ends of the magnet.",
+         "answer": 3,
+         "explanation": "Most iron filings stick near both ends of a bar magnet. This is because a bar magnet's two ends are its North pole and South pole.",
          "src": [
           {
            "ch": 4,
@@ -13930,13 +13918,13 @@
          "title": "Why Suspended Magnets Help",
          "prompt": "Why can a freely suspended magnet help you find directions?",
          "options": [
-          "Because its thread points north",
-          "Because it rests in any direction",
           "Because it stays warmer in the north",
-          "Because its resting line shows north-south"
+          "Because it rests in any direction",
+          "Because its resting line shows north-south",
+          "Because its thread points north"
          ],
-         "answer": 3,
-         "explanation": "A freely suspended magnet rests along north-south, helping us find directions.",
+         "answer": 2,
+         "explanation": "A freely suspended magnet helps you find directions when its resting line shows north-south. This is because it settles along the same north-south line after gentle turning, so the line through its resting ends helps you identify directions.",
          "src": [
           {
            "ch": 4,
@@ -13964,19 +13952,18 @@
          ],
          "prompt": "Which setup shows the north-south direction best?",
          "options": [
+          "Place a bar magnet on a flat table.",
           "Hold a bar magnet by one end.",
           "Suspend a bar magnet and let it rest.",
-          "Suspend an iron bar and let it rest.",
-          "Place a bar magnet on a flat table."
+          "Suspend an iron bar and let it rest."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Suspend a bar magnet and let it rest.": "",
-          "Suspend an iron bar and let it rest.": "This mistake expects a non-magnet to show north-south.",
-          "Place a bar magnet on a flat table.": "This mistake thinks a magnet works without being suspended.",
-          "Hold a bar magnet by one end.": "This mistake thinks holding one end lets it rest freely."
+          "Hold a bar magnet by one end.": "This is right because a freely suspended magnet rests along the north-south direction.",
+          "Suspend an iron bar and let it rest.": "This mistake thinks the magnet can show direction without being suspended.",
+          "Place a bar magnet on a flat table.": "This mistake thinks holding one end lets the magnet rest freely."
          },
-         "explanation": "This is right. A suspended magnet rests along north-south.",
+         "explanation": "Suspending a bar magnet and letting it rest shows the north-south direction best. This is because a freely suspended magnet comes to rest along the north-south line, so the line through its resting ends shows that direction.",
          "f": [
           "3.1",
           "3.5",
@@ -15656,18 +15643,18 @@
          "context": "A traveller was in an unfamiliar place and could not see the stars, so a magnetic compass was used to find directions. In a classroom, a learner saw artificial magnets in a pencil box and on a sticker. These magnets had been made from iron, and a small iron object stuck to one of them. The learner also read that lodestones are naturally occurring magnets discovered long ago.",
          "prompt": "What could the traveller do if the stars became visible during the journey?",
          "options": [
-          "It would change into a naturally occurring magnet.",
-          "It could then be used only to make magnets from iron.",
           "It would be useless because it works only when stars cannot be seen.",
-          "It would remain a useful tool for finding directions."
+          "It would remain a useful tool for finding directions.",
+          "It could then be used only to make magnets from iron.",
+          "It would change into a naturally occurring magnet."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "It would be useless because it works only when stars cannot be seen.": "The compass is not limited to cloudy skies.",
-          "It would change into a naturally occurring magnet.": "Visibility does not change what a compass is.",
-          "It could then be used only to make magnets from iron.": "Finding directions is not its magnetic-making role."
+          "It would change into a naturally occurring magnet.": "A compass can help with directions.",
+          "It could then be used only to make magnets from iron.": "The compass is not limited to cloudy skies.",
+          "It would be useless because it works only when stars cannot be seen.": "Visibility does not change what a compass is."
          },
-         "explanation": "A compass can help with directions.",
+         "explanation": "A magnetic compass remains a useful tool for finding directions. This is because the Earth behaves like a giant magnet, which guides the compass to show the north-south direction.",
          "anchor": "science-ch4-l1-read",
          "focus": 1
         },
@@ -17890,19 +17877,18 @@
          ],
          "prompt": "A child puts a ruler slanted over a pencil. It touches at one end only. What should the child do next?",
          "options": [
-          "Keep it slanted, touching at one end only.",
           "Move the pencil's tip away from the ruler.",
-          "Put it next to the pencil, along its length.",
-          "Hold it above the pencil with a small gap."
+          "Hold it above the pencil with a small gap.",
+          "Keep it slanted, touching at one end only.",
+          "Put it next to the pencil, along its length."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Put it next to the pencil, along its length.": "",
-          "Keep it slanted, touching at one end only.": "This keeps the ruler slanted. It is not along the pencil.",
-          "Hold it above the pencil with a small gap.": "A gap means the ruler does not touch the pencil.",
-          "Move the pencil's tip away from the ruler.": "Moving the tip away does not help."
+          "Keep it slanted, touching at one end only.": "The scale must be beside the pencil and touch it along its length.",
+          "Move the pencil's tip away from the ruler.": "This keeps the scale at an angle instead of placing it along the pencil.",
+          "Hold it above the pencil with a small gap.": "Moving the tip away makes the placement even less suitable."
          },
-         "explanation": "The ruler must be next to the pencil and touch it along its length.",
+         "explanation": "Put the ruler next to the pencil, along its length. This is because the scale must touch the object along its length, which means it is placed beside the object.",
          "f": [
           "3.5"
          ],
@@ -19196,13 +19182,13 @@
          ],
          "prompt": "An object moves on the same path again and again. It returns after the same time each time. What is this motion called?",
          "options": [
-          "Oscillatory motion",
+          "Linear motion",
           "Circular motion",
           "Periodic motion",
-          "Linear motion"
+          "Oscillatory motion"
          ],
          "answer": 2,
-         "explanation": "Periodic motion goes on the same path again after the same time. That matches the clue.",
+         "explanation": "The motion is periodic motion, which means the object repeats its path after a fixed interval of time. This is because a fixed interval is the same time gap every time, so returning on the same path after the same time is periodic.",
          "src": [
           {
            "ch": 5,
@@ -20469,18 +20455,18 @@
          ],
          "prompt": "A Harappan pot is painted fully black. What should the maker change?",
          "options": [
-          "Make the surface black and paint only bright red designs.",
           "Make the surface bright red and paint only black designs.",
-          "Make the surface bright red and paint no black designs.",
-          "Make the surface clay-coloured and paint no designs."
+          "Make the surface black and paint only bright red designs.",
+          "Make the surface clay-coloured and paint no designs.",
+          "Make the surface bright red and paint no black designs."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Make the surface black and paint only bright red designs.": "This swaps the surface colour and the design colour.",
-          "Make the surface clay-coloured and paint no designs.": "This wrongly leaves out the painted black designs.",
-          "Make the surface bright red and paint no black designs.": "This leaves out the black-coloured designs of Harappan pottery."
+          "Make the surface black and paint only bright red designs.": "Harappan pottery had a bright red surface with black-coloured designs.",
+          "Make the surface bright red and paint no black designs.": "This wrongly leaves out the painted black designs.",
+          "Make the surface clay-coloured and paint no designs.": "This leaves out the black-coloured designs of Harappan pottery."
          },
-         "explanation": "Harappan pottery had a bright red surface with black-coloured designs.",
+         "explanation": "The maker should make the surface bright red and paint black-coloured designs. This is because Harappan pottery had a bright red surface painted with black-coloured designs.",
          "f": [
           "1.7"
          ],
@@ -24177,13 +24163,13 @@
          "title": "A surprising feeling",
          "prompt": "What may tap water feel like beside cold water from a matka?",
          "options": [
-          "Cooler",
           "Hotter",
+          "Cooler",
           "Always icy cold",
           "Always exactly warm"
          ],
-         "answer": 1,
-         "explanation": "Tap water may feel hotter than cold water from a matka.",
+         "answer": 0,
+         "explanation": "Tap water may feel hotter than cold water from a matka. This is because your sense of touch cannot always judge how hot or cold things are.",
          "src": [
           {
            "ch": 7,
@@ -25060,18 +25046,18 @@
          ],
          "prompt": "A clinic checks body temperature and avoids mercury. Which choice fits?",
          "options": [
+          "A digital laboratory thermometer for other uses",
           "A mercury clinical thermometer for body use",
           "A digital clinical thermometer for body use",
-          "A digital laboratory thermometer for other uses",
           "A mercury laboratory thermometer for other uses"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "A digital laboratory thermometer for other uses": "It avoids mercury, but laboratory thermometers do not measure body temperature.",
-          "A mercury clinical thermometer for body use": "Clinical use is right, but mercury still creates the risk.",
+          "A mercury clinical thermometer for body use": "It measures body temperature and avoids the risk posed by mercury.",
+          "A digital laboratory thermometer for other uses": "Clinical use is right, but mercury still creates the risk.",
           "A mercury laboratory thermometer for other uses": "Laboratory use is wrong for body temperature, and mercury creates risk."
          },
-         "explanation": "It measures body temperature and avoids the risk posed by mercury.",
+         "explanation": "A digital clinical thermometer for body use checks body temperature and avoids the risk posed by mercury. This is because mercury is extremely toxic and can be difficult to dispose of safely, so digital thermometers avoid that risk.",
          "f": [
           "2.6",
           "2.7",
@@ -33515,13 +33501,13 @@
          ],
          "prompt": "What is a mathni?",
          "options": [
-          "A magnet used for waste",
           "A crane used for iron",
           "A churner used for curd",
+          "A magnet used for waste",
           "A nail used in sawdust"
          ],
-         "answer": 2,
-         "explanation": "A mathni is the churner used to churn curd.",
+         "answer": 1,
+         "explanation": "A mathni is a churner used for curd. This is because curd is churned with a mathni to obtain butter.",
          "src": [
           {
            "ch": 9,
@@ -33841,16 +33827,16 @@
          "options": [
           "Use a mathni for nails and a magnet for curd.",
           "Use a magnet for nails and a magnet for curd.",
-          "Use a magnet for nails and a mathni for curd.",
-          "Use a mathni for nails and a mathni for curd."
+          "Use a mathni for nails and a mathni for curd.",
+          "Use a magnet for nails and a mathni for curd."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
           "Use a mathni for nails and a magnet for curd.": "This swaps the jobs of the magnet and mathni.",
           "Use a magnet for nails and a magnet for curd.": "This wrongly uses a magnet for churning curd.",
-          "Use a mathni for nails and a mathni for curd.": "This wrongly uses a mathni for separating iron nails."
+          "Use a mathni for nails and a mathni for curd.": "A magnet separates nails, and a mathni churns curd into butter."
          },
-         "explanation": "A magnet separates nails, and a mathni churns curd into butter.",
+         "explanation": "Use a magnet for nails and a mathni for curd. This is because iron is a common magnetic substance, and curd is churned with a mathni to obtain butter.",
          "f": [
           "5.1",
           "5.2",
@@ -36070,12 +36056,12 @@
          "prompt": "A plant is turned upside down. Which statement describes what happens next?",
          "options": [
           "The root bends and grows downwards",
-          "Neither the root nor the shoot bends",
+          "The root bends and grows upwards",
           "The shoot bends and grows downwards",
-          "The root bends and grows upwards"
+          "Neither the root nor the shoot bends"
          ],
          "answer": 0,
-         "explanation": "Exactly! The root bends and grows downwards, while the shoot bends and grows upwards.",
+         "explanation": "When a plant is turned upside down, the root bends and grows downwards. This is because each part grows in its normal direction, so roots bend down and shoots bend up.",
          "src": [
           {
            "ch": 10,
@@ -36099,18 +36085,18 @@
          ],
          "prompt": "In beaker B, the shoot points down and the root points up. Where will they grow next?",
          "options": [
-          "The root will grow down, and the shoot will grow sideways.",
-          "The root will grow up, and the shoot will grow down.",
           "The root will grow up, and the shoot will grow sideways.",
-          "The root will grow down, and the shoot will grow up."
+          "The root will grow up, and the shoot will grow down.",
+          "The root will grow down, and the shoot will grow up.",
+          "The root will grow down, and the shoot will grow sideways."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "The root will grow down, and the shoot will grow sideways.": "This matches the growth directions of an inverted plant.",
           "The root will grow up, and the shoot will grow down.": "This wrongly assumes the root keeps its first upward direction.",
-          "The root will grow down, and the shoot will grow sideways.": "This wrongly makes the shoot grow sideways instead of upwards.",
-          "The root will grow up, and the shoot will grow sideways.": "This wrongly keeps the root upwards and makes the shoot sideways."
+          "The root will grow up, and the shoot will grow sideways.": "This wrongly makes the shoot grow sideways instead of upwards."
          },
-         "explanation": "This matches the growth directions of an inverted plant.",
+         "explanation": "In beaker B, the root will grow down and the shoot will grow up. This is because an inverted plant bends its parts towards their normal directions: roots down and shoots up.",
          "f": [
           "3.4",
           "3.5",
@@ -36187,18 +36173,18 @@
          ],
          "prompt": "Beaker A stays upright, but beaker B is turned upside down. How will their roots grow differently?",
          "options": [
-          "B's root bends down; A's root grows down.",
           "B's shoot stays down; A's shoot grows up.",
-          "B's root grows up; A's root grows down.",
-          "B's shoot bends down; A's shoot grows up."
+          "B's shoot bends down; A's shoot grows up.",
+          "B's root bends down; A's root grows down.",
+          "B's root grows up; A's root grows down."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "B's root grows up; A's root grows down.": "This wrongly assumes an inverted root keeps growing upwards.",
-          "B's shoot bends down; A's shoot grows up.": "This confuses the shoot's bending with the root's bending.",
-          "B's shoot stays down; A's shoot grows up.": "This wrongly assumes an inverted shoot cannot bend upwards."
+          "B's shoot stays down; A's shoot grows up.": "Both roots grow down, but only B's root must bend.",
+          "B's root grows up; A's root grows down.": "This confuses the shoot's bending with the root's bending.",
+          "B's shoot bends down; A's shoot grows up.": "This wrongly assumes an inverted shoot cannot bend upwards."
          },
-         "explanation": "Both roots grow down, but only B's root must bend.",
+         "explanation": "In upright A the root grows down, while in upside-down B the root bends and grows down. This is because roots grow downwards in their normal direction, so B's root must bend to grow down.",
          "f": [
           "3.3",
           "3.4",
@@ -36488,13 +36474,13 @@
          "title": "Where Does the Life Cycle Begin?",
          "prompt": "Which part begins a plant's life cycle?",
          "options": [
-          "Seed",
-          "Pod",
           "Death",
-          "Flower"
+          "Pod",
+          "Flower",
+          "Seed"
          ],
-         "answer": 0,
-         "explanation": "The life cycle begins with a seed. It later grows into a plant that makes more seeds.",
+         "answer": 3,
+         "explanation": "A bean plant starts as a seed before it grows leaves and flowers. This is because a seed can germinate with the right conditions and grow into a young plant that later makes new seeds.",
          "src": [
           {
            "ch": 10,
@@ -37693,13 +37679,13 @@
          ],
          "prompt": "What does an early tadpole have?",
          "options": [
-          "No tail and strong legs",
-          "Hind legs but no tail",
           "Strong legs and no tail",
-          "A tail but no legs"
+          "Hind legs but no tail",
+          "A tail but no legs",
+          "No tail and strong legs"
          ],
-         "answer": 3,
-         "explanation": "An early tadpole has a tail, but it has no legs.",
+         "answer": 2,
+         "explanation": "An early tadpole has a tail but no legs. This is because its tail helps it swim in water, and hind legs grow later.",
          "src": [
           {
            "ch": 10,
@@ -40788,17 +40774,17 @@
          "prompt": "Fallen leaves stay under a tree. What will happen to the soil?",
          "options": [
           "The soil will gain nutrients while the leaves decay.",
-          "The soil will gain more air while the leaves decay.",
           "The soil will lose nutrients while the leaves decay.",
+          "The soil will gain more air while the leaves decay.",
           "The soil will turn to rock while the leaves decay."
          ],
          "answer": 0,
          "why": {
-          "The soil will lose nutrients while the leaves decay.": "This mistake thinks decay takes nutrients away.",
-          "The soil will gain more air while the leaves decay.": "This mistake thinks decay adds air to soil.",
+          "The soil will gain more air while the leaves decay.": "This mistake thinks decay takes nutrients away.",
+          "The soil will lose nutrients while the leaves decay.": "This mistake thinks decay adds air to soil.",
           "The soil will turn to rock while the leaves decay.": "This mistake confuses soil with slowly formed rock."
          },
-         "explanation": "The leaves decay and add nutrients to the soil.",
+         "explanation": "The soil will gain nutrients while the fallen leaves decay. This is because fallen leaves break down and add nutrients (food) to the soil, so the soil becomes richer as they decay.",
          "f": [
           "4.11"
          ],
@@ -41428,18 +41414,18 @@
          ],
          "prompt": "Fossil fuels are available only in limited quantities. What should a town do with them?",
          "options": [
+          "Use all fossil fuels as soon as possible.",
           "Waste fossil fuels on many empty trips.",
           "Save fossil fuels for important daily uses.",
-          "Use fossil fuels without considering limits.",
-          "Use all fossil fuels as soon as possible."
+          "Use fossil fuels without considering limits."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Use fossil fuels without considering limits.": "This ignores that fossil fuels are available only in limited quantities.",
-          "Use all fossil fuels as soon as possible.": "This wrongly treats a limited supply as endless.",
-          "Waste fossil fuels on many empty trips.": "This wrongly wastes fuel instead of conserving it."
+          "Waste fossil fuels on many empty trips.": "Limited fossil fuels should be saved for important uses.",
+          "Use fossil fuels without considering limits.": "This wrongly treats a limited supply as endless.",
+          "Use all fossil fuels as soon as possible.": "This wrongly wastes fuel instead of conserving it."
          },
-         "explanation": "Limited fossil fuels should be saved for important uses.",
+         "explanation": "A town should save fossil fuels for important daily uses. This is because fossil fuels are available only in limited quantities, so walking or cycling nearby helps conserve them.",
          "f": [
           "5.9"
          ],
@@ -41501,18 +41487,18 @@
          ],
          "prompt": "Burning fossil fuels releases smoke and carbon dioxide. Natural gas is cleaner than petrol and diesel. A child says cleaner means no pollution. What correction is fair?",
          "options": [
-          "Natural gas does not release carbon dioxide.",
-          "Natural gas is dirtier than petrol and diesel.",
+          "Cleaner always means no smoke at all.",
           "Cleaner is not the same as no pollution.",
-          "Cleaner always means no smoke at all."
+          "Natural gas does not release carbon dioxide.",
+          "Natural gas is dirtier than petrol and diesel."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Cleaner always means no smoke at all.": "This confuses being cleaner with releasing no smoke.",
-          "Natural gas is dirtier than petrol and diesel.": "This reverses the fact that natural gas is cleaner than petrol.",
-          "Natural gas does not release carbon dioxide.": "This wrongly says burning natural gas releases no carbon dioxide."
+          "Natural gas does not release carbon dioxide.": "Natural gas is cleaner, but burning it still releases smoke and carbon dioxide.",
+          "Natural gas is dirtier than petrol and diesel.": "This confuses being cleaner with releasing no smoke.",
+          "Cleaner always means no smoke at all.": "This wrongly says burning natural gas releases no carbon dioxide."
          },
-         "explanation": "Natural gas is cleaner, but burning it still releases smoke and carbon dioxide.",
+         "explanation": "Cleaner is not the same as no pollution. This is because burning natural gas still releases smoke and carbon dioxide, even though it is cleaner than petrol and diesel.",
          "f": [
           "5.3",
           "5.7",
@@ -41879,13 +41865,13 @@
          ],
          "prompt": "Which fuel is a non-renewable resource?",
          "options": [
+          "Air",
           "Coal",
-          "Water",
           "Forest",
-          "Air"
+          "Water"
          ],
-         "answer": 0,
-         "explanation": "Coal does not get replenished within a reasonable time. Water, air and forests are renewable.",
+         "answer": 1,
+         "explanation": "Coal is a non-renewable resource. This is because coal does not get replenished within a reasonable time, so it does not come back again in that time.",
          "src": [
           {
            "ch": 11,
@@ -43234,13 +43220,13 @@
          ],
          "prompt": "Why can Nubra's night sky look filled with stars?",
          "options": [
+          "Thousands of stars light up the sky.",
           "Stars stop shining at night.",
           "Clouds cover most of Nubra's stars.",
-          "Light pollution hides Nubra's stars.",
-          "Thousands of stars light up the sky."
+          "Light pollution hides Nubra's stars."
          ],
-         "answer": 3,
-         "explanation": "Thousands of stars can light up the entire night sky.",
+         "answer": 0,
+         "explanation": "Thousands of stars light up the sky over Nubra, so the night sky can look filled with stars. This is because each star produces its own light and many remain visible in almost cloudless Nubra.",
          "src": [
           {
            "ch": 12,
@@ -43391,18 +43377,18 @@
          ],
          "prompt": "Groups of stars can appear as patterns. One group joins them into an animal. Another joins them into a story character. Why can both groups do this?",
          "options": [
-          "Story characters can move the stars into new places.",
-          "The same stars can appear as different patterns to people.",
           "Animal patterns can appear only on cloudless nights.",
-          "Each star group can show only one pattern forever."
+          "Story characters can move the stars into new places.",
+          "Each star group can show only one pattern forever.",
+          "The same stars can appear as different patterns to people."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Each star group can show only one pattern forever.": "This mistake assumes a pattern has only one possible shape.",
-          "Story characters can move the stars into new places.": "This mistake believes story characters can move real stars.",
-          "Animal patterns can appear only on cloudless nights.": "This mistake limits star patterns to clear nights in Nubra."
+          "Story characters can move the stars into new places.": "People can connect one star pattern with different animals or characters.",
+          "Animal patterns can appear only on cloudless nights.": "This mistake believes story characters can move real stars.",
+          "Each star group can show only one pattern forever.": "This mistake limits star patterns to clear nights in Nubra."
          },
-         "explanation": "People can connect one star pattern with different animals or characters.",
+         "explanation": "The same stars can appear as different patterns to people, so one group can be seen as an animal and another as a story character. This is because ancient people connected these patterns with animals, things and characters from stories.",
          "f": [
           "1.7",
           "1.8"
@@ -44997,13 +44983,13 @@
          "title": "Why the Name Needs Care",
          "prompt": "Venus is called the Morning Star or the Evening Star. Why must we be careful with this name?",
          "options": [
+          "It looks red, so it is called the Red Planet.",
           "It is one of the four outer planets.",
-          "It shines in the morning and evening, but it is not a star.",
           "It looks blue because water covers much of it.",
-          "It looks red, so it is called the Red Planet."
+          "It shines in the morning and evening, but it is not a star."
          ],
-         "answer": 1,
-         "explanation": "The name tells how Venus looks. It does not say what Venus is.",
+         "answer": 3,
+         "explanation": "Venus shines brightly at dawn and dusk, but it is a planet, not a star. This is because Venus is one of the eight planets, so the name Morning Star or Evening Star only describes when it shines.",
          "src": [
           {
            "ch": 12,
@@ -45099,18 +45085,18 @@
          ],
          "prompt": "You make a larger-planet group. Which planets should you use?",
          "options": [
+          "Mercury, Venus, Earth, and Mars",
           "Venus, Earth, Mars, and Jupiter",
           "Jupiter, Saturn, Uranus, and Neptune",
-          "Mercury, Venus, Earth, and Mars",
           "Mercury, Earth, Mars, and Neptune"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Mercury, Venus, Earth, and Mars": "These are the smaller inner planets, not the larger outer ones.",
-          "Venus, Earth, Mars, and Jupiter": "Mercury, Venus, Earth, and Mars are the inner planets.",
+          "Venus, Earth, Mars, and Jupiter": "These are the four outer planets, which are much larger than Earth.",
+          "Mercury, Venus, Earth, and Mars": "Mercury, Venus, Earth, and Mars are the inner planets.",
           "Mercury, Earth, Mars, and Neptune": "Mercury, Earth, and Mars are inner, while Neptune is outer."
          },
-         "explanation": "These are the four outer planets, which are much larger than Earth.",
+         "explanation": "Jupiter, Saturn, Uranus and Neptune are the four outermost planets. This is because they are much larger than Earth, so they belong in a larger-planet group.",
          "f": [
           "4.2",
           "4.4"
@@ -45819,13 +45805,13 @@
          "title": "The Faint Band",
          "prompt": "On a dark night with no moon, what do you see across the sky?",
          "options": [
-          "Our Solar System",
           "A single distant star",
           "Our Milky Way Galaxy",
+          "Our Solar System",
           "An exoplanet"
          ],
-         "answer": 2,
-         "explanation": "The Milky Way Galaxy looks like a faint band of light.",
+         "answer": 1,
+         "explanation": "On a dark night with no moon, you see a faint band of light across the sky, which means you are seeing our Milky Way Galaxy. This is because that faint band is our home galaxy, also called Ākāśha Gangā.",
          "src": [
           {
            "ch": 12,
