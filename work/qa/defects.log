@@ -150,6 +150,7 @@
 2026-11-29 18:37 fixed #77 The slider value badge is white on yellow (#ffc635), about 1.6:1, on 854 explore cards
 2026-11-29 19:44 add #79 [design] Compare-bar labels are clipped at the left edge on 412 maths cards @ public/engine/core/models.js compare(): labels right-anchored at x=138 at size 20 with no gutter or wrap; e.g. mathematics-g1-ch2-l1-w1 draws 'ncil box length' and 'cket bat length'
 2026-11-29 19:45 fixed #70 299 lessons show two worked examples back to back, so the faded-practice step disappears
+2026-11-29 20:59 edit #99 [data] title corrected from 'The meta-question filter silently drops a real comprehension card at build': the fault is the silence, not the verdict
 2026-11-29 21:27 add #80 [text] 438 lesson credit lines are a Wikimedia filename cut mid-word, printed under every hero picture @ sceneCredit.text on 438 of 3,595 lessons across all 43 books; e.g. english-g1-ch1-l1 'play during ne by Lance Cpl. Diamond Peden', class6-science ch7-l5 'DPM - f2407be757c03937a82bac3d9'
 2026-11-29 21:27 add #81 [design] The opening screen of 17 of 43 books puts Let's find out below the 390x844 fold @ hook step 0 of the first lesson in 17 books: +35px english-g1, mathematics-g7, mathematics-g8, science-g9, the-world-around-us-g5; +15px english-g6/g8/g10, mathematics-g1/g3/g6, science-g7/g8/g10, social-science-g10; +5px hindi-g8
 2026-11-29 21:27 add #82 [teaching] 15 cards ask about a numbered Table or Figure that is not drawn on the card @ mathematics-g6-ch1-l3 step 1 and its mcq; mathematics-g4-ch11-l2 (Figure 8, three cards); mathematics-g5-ch11-l2 (Tables 1 and 3); mathematics-g6-ch3-exam (Table 2)
@@ -198,7 +199,6 @@
 2026-11-30 02:29 add #98 [teaching] A card asks a child to count five hidden things in a picture the pack never draws @ english-g5-ch5-l5-a2; work/english-g5/ch05/ship/5.json; the lesson's own text says five things are hiding in the picture
 2026-11-30 02:29 add #99 [data] The meta-question filter silently drops a real comprehension card at build @ tools/meta_questions.py is_meta(); english-g5-ch1-l6-a8 'Match each task with what you do in it'
 2026-11-30 02:29 add #100 [teaching] A water-saving card offers two defensible right answers @ english-g5-ch6-l5-a2, work/english-g5/ch06/ship/5.json
-2026-11-29 20:59 edit #99 [data] title corrected from 'The meta-question filter silently drops a real comprehension card at build': the fault is the silence, not the verdict
 2026-11-30 02:29 fixed #97 A card marks a false answer correct: Papa's search was said to be for 'His school bag'
 2026-11-30 02:29 fixed #100 A water-saving card offers two defensible right answers
 2026-11-30 03:14 verified #80 438 lesson credit lines are a Wikimedia filename cut mid-word, printed under every hero picture
@@ -248,13 +248,13 @@
 2026-11-30 10:31 add #120 [teaching] Per-option feedback on a case card argues for the correct half instead of naming what is wrong with the chosen option @ class6-sst-ch2-l2-x2 why lines (Riya placing island-group cards); other books not yet swept
 2026-11-30 10:32 fixed #117 The fix applier refused every Class 6 SST fix: the pack text is the plain-English copy, ship holds the original wording
 2026-11-30 10:32 fixed #118 A case-card fix whose after.why is a dict raises SystemExit instead of being written
+2026-11-30 11:20 remove #121 (duplicate of #102 reopen note, same five cards)
 2026-11-30 11:21 verified #112 Generated fraction questions print ordinal names as a digit and '-th' ('one 2-th of a route')
 2026-11-30 11:21 verified #111 Seven practice questions open with a comma; the lead-in clause was lost
 2026-11-30 11:21 verified #108 Hindi deep cards teach the wrong gender: 'तना मोटी होगी' where the page says 'तना मोटा होगा'
 2026-11-30 11:21 verified #109 Devanagari gate was blind: no word list, and text-gate measured with no dictionary at all
 2026-11-30 11:21 open #102 47 concept cards recite a classroom activity the app never draws
 2026-11-30 11:21 add #121 [teaching] Five concept cards still describe or promise a picture the app has not drawn @ english-g3-ch10-l1-a1, english-g3-ch6-l4-a1, english-g5-ch6-l4-a1, mathematics-g1-ch10-l4-a1, mathematics-g1-ch13-l2-a1 (see #102 reopen note for the exact sentences)
-2026-11-30 11:20 remove #121 (duplicate of #102 reopen note, same five cards)
 2026-11-30 13:51 fixed #102 47 concept cards recite a classroom activity the app never draws
 2026-11-30 14:07 add #122 [text] Kannada lines that still cannot be read are page-break fragments: the printed line was cut into pieces that landed on different lines @ work/kannada-g3/kn/ch05.json, work/kannada-g1/kn/ch08.json, work/kannada-sl-g3/kn/ch01.json (24 cut lessons, 124 lines)
 2026-11-30 14:07 open #36 145 Kannada lines still cannot be read: torn glyph runs the font table cannot prove
@@ -268,6 +268,7 @@
 2026-11-30 16:04 fixed #126 Hindi-g6 timeline's 1936 signpost is a sentence fragment with no verb, and far too long to read as a signpost label
 2026-11-30 16:04 add #127 [teaching] 120 cloze cards across 21 books print half a sentence — the gap starts mid-clause or ends on a dangling preposition @ work/*/ch*/explore.json clozeline items; worst english-g10 20, english-g4 12, english-g5 10, english-g3 8, english-g8 8, sst6 8; exact list in work/qa/cloze-fragments.json
 2026-11-30 16:04 add #128 [text] 86 timeline signposts print a truncated sentence instead of a label — the card wraps 2x44 and these run past it @ work/*/ch*/explore.json timeline events; social-science-g7 22, g8 22, g10 17, g9 12, hindi-g10 6, sst6 4, hindi-g9 3; exact list in work/qa/timeline-labels.json
+2026-11-30 16:17  verify: #134 title corrected to 6 of 12 practice questions (was 8 of 10)
 2026-11-30 16:18 fixed #125 A Class 1 cloze marks 'head to move, eyes to see' correct — the sensible word 'legs' is not even an option
 2026-11-30 16:18 fixed #126 Hindi-g6 timeline's 1936 signpost is a sentence fragment with no verb, and far too long to read as a signpost label
 2026-11-30 16:18 verified #125 A Class 1 cloze marks 'head to move, eyes to see' correct — the sensible word 'legs' is not even an option
@@ -283,11 +284,14 @@
 2026-11-30 21:45 add #136 [text] A science matching card's heading is garbled: 'Match each example with what happens or happens in the text.' @ science-g8-ch9-l4 step 16, activity a6
 2026-11-30 21:45 add #137 [text] Hindi-g9 prints 'अपनी जीवन की कहानी' (जीवन is masculine) in a question, an explore option and the checkpoint answer @ hindi-g9-ch3-l2: a2 prompt, explore sentence 2, chk answer paragraph
 2026-11-30 21:45 add #138 [teaching] Hindi-g9 lesson has two MCQs with no why line at all, so a wrong pick gets only 'galat' and no reason @ hindi-g9-ch3-l2 a2 (गनपत क्या लाया) and a6 (सूना घर कैसे रौनक से भर गया)
-2026-11-30 16:17  verify: #134 title corrected to 6 of 12 practice questions (was 8 of 10)
 2026-11-30 22:07 fixed #127 120 cloze cards across 21 books print half a sentence — the gap starts mid-clause or ends on a dangling preposition
 2026-11-30 22:12 add #139 [text] 36 Hindi cloze cards end on an auxiliary verb with no danda, and the 221 verse lines are counted with them @ public/content/packs clozeline items: 36 ending '… है' / '… था' without the closing danda; 221 rhyme lines have no full stop by design and are not defects
 2026-11-30 22:27 fixed #127 120 cloze cards across 21 books print half a sentence — the gap starts mid-clause or ends on a dangling preposition
 2026-11-30 22:35 add #140 [teaching] Rebuild drops mathematics-g1-ch13-l6-a3: its prompt is still a task question, so the assembler filters it out @ mathematics-g1/mathematics-g1-ch13-l6, source work/mathematics-g1/ch13/ship/6.json line 93
+2026-11-30 23:34 verified #150 science-g7-ch2-l1 tests the textbook's Group A/B/C table and a sprayed-paper story the lesson never shows, so four cards cannot be answered
+2026-11-30 23:34 verified #151 hindi-g7-ch2-l1 prints a scrambled option, a non-word distractor and 'भाइयों कैसे थे?' without a postposition
+2026-11-30 23:34 verified #152 hindi-g7-ch2-l1 asks the same tiredness inference three times and two stems state the evidence in the question
+2026-11-30 23:34 verified #153 mathematics-g6-ch2-l2 practices one arithmetic shape seven times and calls it angles
 2026-12-01 01:06 fixed #133 The plant-parts card tells a child to tap the plant, but nothing on the drawing is tappable; only a slider moves and the card already says 'You tapped: roots'
 2026-12-01 01:06 add #141 [design] The 6-challenge money card puts Next 33 px under an 844 phone before the child taps anything @ mathematics-g2-ch10-l1 (money widget, 6 tasks); also g2-ch10-l2/-l4/-l5, mathematics-g1-ch12-l1/-l2/-l3, g1-ch13-l6
 2026-12-01 01:49 fixed #134 A Class 3 lesson's practice tests Rafflesia, bamboo, sugar cane and Mizoram while its only concept card teaches bark and plant parts, so six of its twelve practice questions cannot be answered from what the child read
@@ -312,10 +316,6 @@
 2026-12-01 04:36 add #154 [teaching] Concept cards leave out the fact their own questions test (teach lane filed it as #142, which collided with the reason-check #142; renumbered) @ tools/fact-coverage.py; 652 lessons / 940 questions2026-12-01 04:51 verified #133 The plant-parts card tells a child to tap the plant, but nothing on the drawing is tappable; only a slider moves and the card already says 'You tapped: roots'
 2026-12-01 04:51 verified #134 A Class 3 lesson's practice tests Rafflesia, bamboo, sugar cane and Mizoram while its only concept card teaches bark and plant parts, so six of its twelve practice questions cannot be answered from what the child read
 2026-12-01 04:51 verified #140 Rebuild drops mathematics-g1-ch13-l6-a3: its prompt is still a task question, so the assembler filters it out
-2026-11-30 23:34 verified #150 science-g7-ch2-l1 tests the textbook's Group A/B/C table and a sprayed-paper story the lesson never shows, so four cards cannot be answered
-2026-11-30 23:34 verified #151 hindi-g7-ch2-l1 prints a scrambled option, a non-word distractor and 'भाइयों कैसे थे?' without a postposition
-2026-11-30 23:34 verified #152 hindi-g7-ch2-l1 asks the same tiredness inference three times and two stems state the evidence in the question
-2026-11-30 23:34 verified #153 mathematics-g6-ch2-l2 practices one arithmetic shape seven times and calls it angles
 2026-12-01 06:47 add #155 [text] 50 Kannada lines still open mid-word: the tear runs through three bare-sign lines, so the joiner's 3-line window cannot rebuild it @ work/kannada-g3/kn/ch05.json 21, ch02 10, work/kannada-sl-g3/kn/ch01.json 8, kannada-g3 ch03 4, kannada-g1 ch11/ch17 2 each; e.g. g1 ch17 at=8 '್ತು ಬಲೆಯನ್ನು ತೆUz' and its head 'ಹೀಗಿರಲು ಒಂದು ದಿನ ಆ ಬೆ¸£' two lines above; g3 ch02 at=2 'ು್ನ ಕಾಣುತ್ತೇವೆ ಅಲ್ಲವೇ ?'
 2026-12-01 08:08 add #156 [teaching] Concept cards that now carry 5-6 facts scroll 100-200px at 390 (fact-coverage appends) @ social-science-g10 ch3-l2-a1, ch4-l6-a1, ch16-l1-a1 (+~40 lessons from #142's append pass)
 2026-12-01 08:45 add #157 [data] The fix applier silently dropped per-option feedback on in-lesson cards, so a rewritten card's wrong options had no line under them @ tools/apply-question-fixes.py write() kind=card; 19 of 30 sampled social-science-g8 ship cards carry a why dict, and none of the 13 earlier passes could write one
@@ -367,6 +367,8 @@
 2026-12-02 00:51 open #163 Kannada repair has no moves left on the 113 waiting lines: forcing the corpus through the gate turns them into half-words, so the next pass needs re-extraction, not another rule
 2026-12-02 00:51 open #26 ktbs leaves the page's alphabet band inside clean paragraphs, so every Kannada lesson mixes chart letters into its prose
 2026-12-02 00:51 fixed #178 The alphabet band cannot be cleaned out of 139 cut paragraphs: a page-level clean deletes real initials
+2026-12-02 01:07 fixed #177 Fill-blank and worked cards still put Next below an 844 phone, up to 228 px, so a child must scroll to leave the card
+2026-12-02 01:45 fixed #166 A case passage can contradict the lesson body it tests, so the child answers from a dish or scene the lesson never described
 2026-12-02 02:28 add #180 [teaching] Grammar cards ask about 'the active sentence' or 'the two example sentences' without printing them, so the card cannot be answered from its own page @ english-g6-ch1-l5-a7 (Who is the buyer in the active sentence?), english-g6-ch1-l5-x2 (the focus of the two example sentences); the sentences live only in the concept body
 2026-12-02 02:28 add #181 [teaching] Literature in-lesson cards test the story's furniture (a prop, a place, a colour, a date) and hand the fact back, so the -a layer of an English book teaches nothing @ english-g6 in-lesson cards: 18 of the 24 in the 30-card sample; ch1-l4-a5 'What did Madhumati open?', ch3-l1-a3 'Where did Amber sit?', ch5-l6-a2 'What is one colourful thing in Ila's work?', ch3-l5-a2 'With what is neem seed powder mixed?', ch4-l6-a4 'When was the WHO mYoga app launched?'
 2026-12-02 03:14 open #175 Feedback on a 'Why is the claim wrong?' card opens 'This is right because...', telling the child the wrong claim is right
@@ -376,8 +378,6 @@
 2026-12-02 03:14 verified #169 A checkpoint's revealed answer pushes Next 300-545 px under the fold and the reveal's top line tucks under the header
 2026-12-02 03:14 verified #173 34 MCQ explanations begin with a bare ' says' so the feedback line has no subject
 2026-12-02 03:14 verified #141 The 6-challenge money card puts Next 33 px under an 844 phone before the child taps anything
-2026-12-02 01:07 fixed #177 Fill-blank and worked cards still put Next below an 844 phone, up to 228 px, so a child must scroll to leave the card
-2026-12-02 01:45 fixed #166 A case passage can contradict the lesson body it tests, so the child answers from a dish or scene the lesson never described
 2026-12-02 04:10 fixed #175 Feedback on a 'Why is the claim wrong?' card opens 'This is right because...', telling the child the wrong claim is right
 2026-12-02 04:10 fixed #184 A Class 2 worked example models bad grammar and mixes you/the child
 2026-12-02 04:10 fixed #182 Every exam answer card tells a Class 2 child to compare with 'the points a marker looks for'
@@ -391,6 +391,8 @@
 2026-12-02 16:37 add #186 [text] 42 Kannada cut lines open mid-word: the head of the word sits on the previous page break and no glyph rule can rebuild it @ work/kannada-g1/kn/ch*.json damaged, e.g. kannada-g1 ch10 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ' (್ತಾದುದನ್ನು ಗುರುತಿಸಿ), ch11 'É iÀುುತ್ತಿz್ದÀ gುÀ . ಅವgುÀ ಭಾರvz' (ಯುತ್ತಿದ್ದರು ... ಭಾರತ); 42 lines across g1, g3, sl-g3
 2026-12-02 16:37 add #187 [text] 43 Kannada cut lines wait on a word no book prints (garbled proper nouns and page-split stems) @ work/kannada-g1/kn damaged, e.g. ch04 'ಹೀಗಿರಲು ಒಂದು ದಿನ ಆ ಬೆ¸£' (ಬೆಸ್ತನ?), ch15 'ಗೃಹ¥ª್ರೇ' (ಗೃಹಪ್ರವೇಶ), ch06 'ಸೆ¼,É ಸೇರು, ಸೈನಿಕ, ಹೆg¼' (ಹೆರಳು), ch03 'ಶಾನು¨sೂ' and 'ದಂಡ-ಜುಲ್ಮಾ£;ೆ' (ಶಾನುಭೋಗ, ಜುಲ್ಮಾನ); 43 lines
 2026-12-02 18:56 add #188 [text] The Nudi converter puts the ra-reph one letter late, so a repaired line can read as a word nobody wrote (ಚಚ್ರ for ಚರ್ಚ) @ converted Kannada pages, e.g. work/kn/kannada-g3/p1-01-p022.txt 'ಚಚ್ರಿಸುತ್ತೇ ವೆ' (ಚರ್ಚಿಸುತ್ತೇವೆ), work/kn/kannada-g3/p1-01-p042.txt 'ಪಕ್ರ ಟ' (ಪ್ರಕಟ), work/kn/kannada-g1/p2-01-p031.txt 'ಐಶ್ವಯ್ರ' (ಐಶ್ವರ್ಯ), 'ವಿದ್ಯಾಥ್ರಿಗಳಿಂದ' (ವಿದ್ಯಾರ್ಥಿಗಳಿಂದ)
+2026-12-02 20:01 add #192 [teaching] 1,338 Class 1-3 strings are still third person: 269 of them address the reader and want 'you', the rest are a character in the book or a rule about other children @ english-g2 373, mathematics-g1 249, mathematics-g2 239, mathematics-g3 166, english-g3 165, the-world-around-us-g3 78, english-g1 68; e.g. english-g2-ch1 activities 'A child has chilla. Where is the chilla?', mathematics-g2 ch4 'A child who is not at a corner will be out'
+2026-12-02 20:03 fixed #183 (mixed-voice half; the remaining third-person strings are #192) Class 1-3 content talks about the reader as 'the child' in the third person
 2026-12-02 20:35 add #189 [teaching] The recall check has no Hindi patterns, so a Hindi definition question can never be scored recall-only @ tools/question-audit.py RECALL; every hindi-g1..g10 pack
 2026-12-02 20:35 add #190 [teaching] The longest-option check counts Devanagari number words as prose, so a correct 'सात' against 'छह/आठ/नौ' is flagged @ tools/question-audit.py longest-option test; Hindi number-answer cards, e.g. hindi-g2-ch7-l2-a6 before its rewrite
 2026-12-02 20:35 add #191 [teaching] Two in-lesson cards test the textbook's masthead (the author line and the credit line) instead of the lesson @ hindi-g2-ch7-l1-a8 'इस गीत के लेखक कौन हैं?', hindi-g2-ch6-l5-a9 'गीत के नीचे किसका नाम दिया गया है?'
