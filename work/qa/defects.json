@@ -3711,9 +3711,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-02 03:14",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 20:03",
+     "to": "fixed",
+     "why": "",
+     "evidence": "The broken half is fixed across all seven Class 1-3 books: 226 strings that changed person mid-sentence (112 mixed + 114 in the case/think scene they belong to) were rewritten to one second-person voice with the verb conjugated, via new tools/person-voice.py and 45 hand fixes in work/qa/person-voice-overrides.json. person-voice.py --check now reads 0 mixed and 0 'does/is you' (was 112 mixed and 1,534 child-referencing strings). All seven books rebuilt from source: chapters/lessons/activities identical to main; lesson-audit 1,438 unchanged; validate-pack All good; 215 keyed why dicts still match their options. Read at 390x844 on english-g1-ch8-exam (WRONG='Why do you feel cool again'): passage 'you look up and see monsoon clouds', first miss 'Enjoying a sunny winter day is a winter idea, not the monsoon cause.', green 0 / crossed 2. The twin of each card (the consistently third-person strings) is now #189 with its split."
+    }
+   ],
+   "fixed_at": "2026-12-02 20:03",
+   "fix_commit": "74561d04",
+   "fix_evidence": "The broken half is fixed across all seven Class 1-3 books: 226 strings that changed person mid-sentence (112 mixed + 114 in the case/think scene they belong to) were rewritten to one second-person voice with the verb conjugated, via new tools/person-voice.py and 45 hand fixes in work/qa/person-voice-overrides.json. person-voice.py --check now reads 0 mixed and 0 'does/is you' (was 112 mixed and 1,534 child-referencing strings). All seven books rebuilt from source: chapters/lessons/activities identical to main; lesson-audit 1,438 unchanged; validate-pack All good; 215 keyed why dicts still match their options. Read at 390x844 on english-g1-ch8-exam (WRONG='Why do you feel cool again'): passage 'you look up and see monsoon clouds', first miss 'Enjoying a sunny winter day is a winter idea, not the monsoon cause.', green 0 / crossed 2. The twin of each card (the consistently third-person strings) is now #189 with its split."
   },
   {
    "id": 184,
