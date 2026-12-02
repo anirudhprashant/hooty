@@ -1,5 +1,5 @@
 {
- "next": 189,
+ "next": 192,
  "items": [
   {
    "id": 1,
@@ -3786,6 +3786,39 @@
    "found_at": "2026-12-02 18:56",
    "status": "open",
    "evidence": "found while repairing 102 damaged cut lines; the form is legal Unicode so neither kannada-repair's reph_positions nor the corpus can refuse it, and the corpus cannot help because it is built from the same converter",
+   "history": []
+  },
+  {
+   "id": 189,
+   "title": "The recall check has no Hindi patterns, so a Hindi definition question can never be scored recall-only",
+   "where": "tools/question-audit.py RECALL; every hindi-g1..g10 pack",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-02 20:35",
+   "status": "open",
+   "evidence": "hindi-g2 0 recall-only in 1,387 questions although its -a layer asks who/what/where; tools/question-audit.py faults() on 'कविता में घर क्या हो जाता है?', 'मीना दिवाकर को क्या सिखाती है?', 'इस गीत के लेखक कौन हैं?' and 'दूध को चमचे से किसने चलाया?' returns [] because RECALL only lists English openers",
+   "history": []
+  },
+  {
+   "id": 190,
+   "title": "The longest-option check counts Devanagari number words as prose, so a correct 'सात' against 'छह/आठ/नौ' is flagged",
+   "where": "tools/question-audit.py longest-option test; Hindi number-answer cards, e.g. hindi-g2-ch7-l2-a6 before its rewrite",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-02 20:35",
+   "status": "open",
+   "evidence": "faults() on options ['सात','छह','आठ','नौ'] with answer 0 returns answer-is-the-longest-option because 'सात' is 3 characters against a median of 2; every option is a one-word number, so length measures spelling, not shape. Same class as defect 143 (fixed for digits), still open for number words in Devanagari",
+   "history": []
+  },
+  {
+   "id": 191,
+   "title": "Two in-lesson cards test the textbook's masthead (the author line and the credit line) instead of the lesson",
+   "where": "hindi-g2-ch7-l1-a8 'इस गीत के लेखक कौन हैं?', hindi-g2-ch6-l5-a9 'गीत के नीचे किसका नाम दिया गया है?'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-02 20:35",
+   "status": "open",
+   "evidence": "hindi-g2 2 of the 30-card sample; neither answer exists in the lesson body, only in the book's credit line (नरेश सक्सेना; साभार, एकलव्य), so the card teaches nothing about the poem. Neighbouring class: defect 181 (story furniture), but these test the book, not the story",
    "history": []
   }
  ]
