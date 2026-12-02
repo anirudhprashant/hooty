@@ -31,13 +31,13 @@ VERBOSE = '--verbose' in sys.argv
 # lane -> (job id, hours between passes). The check is staleness, not a clock time, so the schedule can
 # change without this file going stale.
 LANES = {
-    'design':    ('bef7b64d4018', 6),
-    'teach':     ('9c70c69f3991', 6),
-    'verify':    ('d5fbe248bac5', 6),
-    'fix':       ('49f1cfb63689', 6),
-    'integrate': ('5d42a68983a6', 6),
+    'design':    ('bef7b64d4018', 12),
+    'teach':     ('9c70c69f3991', 12),
+    'verify':    ('d5fbe248bac5', 12),
+    'fix':       ('49f1cfb63689', 12),
+    'integrate': ('5d42a68983a6', 12),
 }
-STALE_HOURS = 8            # a pass is late past its cadence plus slack
+STALE_HOURS = 14           # a pass is late past its cadence plus slack (lanes run every 12h since 2 Dec)
 BRANCHES = ('design', 'teach', 'fix')
 WAITING_LIMIT = 12         # commits a branch may hold before the integrator is clearly not publishing
 
