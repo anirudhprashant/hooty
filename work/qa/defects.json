@@ -1,5 +1,5 @@
 {
- "next": 193,
+ "next": 199,
  "items": [
   {
    "id": 1,
@@ -3690,7 +3690,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-02 03:14",
-   "status": "fixed",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -3698,11 +3698,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/assemble-pack.py FILLER['exam'] now says 'Compare your answer with the points a teacher looks for.' instead of 'a marker'. Rebuilt english-g2: 0 'points a marker' and 63 'points a teacher'; science-g8 likewise 0. Caveat for the verifier: every one of the 1,785 cards carrying this line is type explain with tags exam+written, and public/engine/activities/explain.js renders a reveal (good answer + points checklist) without printing activity.explanation, so I could not photograph the line on any screen - it is pack chrome a child does not currently see. Please re-test where you saw it."
+    },
+    {
+     "at": "2026-12-02 21:16",
+     "to": "open",
+     "why": "Live build 55c58950 still has 5 exam cards with the string: mathematics-g6-ch1-l2-e1, mathematics-g6-ch1-l5-e1, mathematics-g6-ch3-l3-e1, class6-science science-ch5-l3-e1 and science-ch5-l4-e1. Seen in the live packs, 2 Dec 21:00 IST.",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-02 04:10",
    "fix_commit": "3c6b7409",
-   "fix_evidence": "tools/assemble-pack.py FILLER['exam'] now says 'Compare your answer with the points a teacher looks for.' instead of 'a marker'. Rebuilt english-g2: 0 'points a marker' and 63 'points a teacher'; science-g8 likewise 0. Caveat for the verifier: every one of the 1,785 cards carrying this line is type explain with tags exam+written, and public/engine/activities/explain.js renders a reveal (good answer + points checklist) without printing activity.explanation, so I could not photograph the line on any screen - it is pack chrome a child does not currently see. Please re-test where you saw it."
+   "fix_evidence": "tools/assemble-pack.py FILLER['exam'] now says 'Compare your answer with the points a teacher looks for.' instead of 'a marker'. Rebuilt english-g2: 0 'points a marker' and 63 'points a teacher'; science-g8 likewise 0. Caveat for the verifier: every one of the 1,785 cards carrying this line is type explain with tags exam+written, and public/engine/activities/explain.js renders a reveal (good answer + points checklist) without printing activity.explanation, so I could not photograph the line on any screen - it is pack chrome a child does not currently see. Please re-test where you saw it.",
+   "verified_at": "2026-12-02 21:16",
+   "verify_evidence": "",
+   "reopened_why": "Live build 55c58950 still has 5 exam cards with the string: mathematics-g6-ch1-l2-e1, mathematics-g6-ch1-l5-e1, mathematics-g6-ch3-l3-e1, class6-science science-ch5-l3-e1 and science-ch5-l4-e1. Seen in the live packs, 2 Dec 21:00 IST."
   },
   {
    "id": 183,
@@ -3713,7 +3722,32 @@
    "found_at": "2026-12-02 03:14",
    "status": "open",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 20:03",
+     "to": "fixed",
+     "why": "",
+     "evidence": "The broken half is fixed across all seven Class 1-3 books: 226 strings that changed person mid-sentence (112 mixed + 114 in the case/think scene they belong to) were rewritten to one second-person voice with the verb conjugated, via new tools/person-voice.py and 45 hand fixes in work/qa/person-voice-overrides.json. person-voice.py --check now reads 0 mixed and 0 'does/is you' (was 112 mixed and 1,534 child-referencing strings). All seven books rebuilt from source: chapters/lessons/activities identical to main; lesson-audit 1,438 unchanged; validate-pack All good; 215 keyed why dicts still match their options. Read at 390x844 on english-g1-ch8-exam (WRONG='Why do you feel cool again'): passage 'you look up and see monsoon clouds', first miss 'Enjoying a sunny winter day is a winter idea, not the monsoon cause.', green 0 / crossed 2. The twin of each card (the consistently third-person strings) is now #189 with its split."
+    },
+    {
+     "at": "2026-12-02 21:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 8a403033, english-g1 pack: 'You hear mother and moon. You smile. You hear father and fox. You smile again. Why do you smile?' — the mixed 'A child hears mother and moon … Why does you smile?' is gone; person-voice.py --check reads 0 mixed in the seven Class 1-3 books"
+    },
+    {
+     "at": "2026-12-02 21:17",
+     "to": "open",
+     "why": "the mixed-voice half is fixed and live (english-g1 'You hear mother and moon…'), but the item's own scope is not: live mathematics-g1-ch1-l2-t1 still asks 'What should the child say?' and answers 'You say IN…', and 1,743 'the child'/'A child' strings remain across the Class 1-5 packs; #192 carries the remainder and #196 the Class 1 worked card",
+     "evidence": ""
+    }
+   ],
+   "fixed_at": "2026-12-02 20:03",
+   "fix_commit": "74561d04",
+   "fix_evidence": "The broken half is fixed across all seven Class 1-3 books: 226 strings that changed person mid-sentence (112 mixed + 114 in the case/think scene they belong to) were rewritten to one second-person voice with the verb conjugated, via new tools/person-voice.py and 45 hand fixes in work/qa/person-voice-overrides.json. person-voice.py --check now reads 0 mixed and 0 'does/is you' (was 112 mixed and 1,534 child-referencing strings). All seven books rebuilt from source: chapters/lessons/activities identical to main; lesson-audit 1,438 unchanged; validate-pack All good; 215 keyed why dicts still match their options. Read at 390x844 on english-g1-ch8-exam (WRONG='Why do you feel cool again'): passage 'you look up and see monsoon clouds', first miss 'Enjoying a sunny winter day is a winter idea, not the monsoon cause.', green 0 / crossed 2. The twin of each card (the consistently third-person strings) is now #189 with its split.",
+   "verified_at": "2026-12-02 21:17",
+   "verify_evidence": "",
+   "reopened_why": "the mixed-voice half is fixed and live (english-g1 'You hear mother and moon…'), but the item's own scope is not: live mathematics-g1-ch1-l2-t1 still asks 'What should the child say?' and answers 'You say IN…', and 1,743 'the child'/'A child' strings remain across the Class 1-5 packs; #192 carries the remainder and #196 the Class 1 worked card"
   },
   {
    "id": 184,
@@ -3828,6 +3862,72 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-02 20:01",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 193,
+   "title": "1,448 deep MCQs answer a wrong pick with 'This is right because…', under a 'Not quite' title",
+   "where": "29 live books; worst social-science-g9 115, social-science-g10 114, social-science-g7 113; confirmed mathematics-g2-ch11-l4-d2",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-02 21:16",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 194,
+   "title": "Class 1 position cards ask about 'a picture' the card does not draw, and every option ends 'because the picture shows it there'",
+   "where": "mathematics-g1-ch1-l2-d1 and -d2, live pack",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-02 21:16",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 195,
+   "title": "The chapter pre-check asks the poet's name before the child has read the poem",
+   "where": "hindi-g6-ch1-l1 step 3 (pre-check), prompt 'इस कविता के लेखक कौन हैं?'",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-02 21:16",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 196,
+   "title": "Class 1 worked example mixes third person and second person: 'A child throws…' then 'You say IN'",
+   "where": "mathematics-g1-ch1-l2-t1, live pack",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-02 21:16",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 197,
+   "title": "Three g4/g6/g9 prompts still mix 'the child' with 'you' and say 'How does you …'",
+   "where": "english-g4-ch11-l2-d1 'How does you feel?', english-g6-ch2-l2-d1 'How does you most likely feel?', english-g9-ch4-l4-d2 'How does you act?'",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-02 21:16",
+   "status": "open",
+   "evidence": "live build 8a403033; the same mixed-voice family #183 fixed in Class 1-3, outside that lane's scope; each prompt opens third person ('A child dips their feet…', 'Imagine a child whose friend…') and flips to 'you', leaving 'does you' ungrammatical",
+   "history": []
+  },
+  {
+   "id": 198,
+   "title": "The Class 1 position hook shows a cow and hayrick while asking 'Where is the ball hiding?' — the picture does not show the ball",
+   "where": "mathematics-g1-ch1-l2 step 0 hook, live site at 390",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-02 21:16",
    "status": "open",
    "evidence": "",
    "history": []
