@@ -11,25 +11,29 @@ Publish requested through `work/qa/PUBLISH_NOW` — `cronjob_manage` is not in t
 "This is right because the smallest count means the least liked game." — telling a child the pick they
 just got wrong was right.
 
-**Changed:** `tools/fix-right-why.py` (new) rewrites the self-referential frame away and leaves the
-reasoning as a sentence: `This is right because X` → `X`, capitalising the new first word. 1,541
-strings in 266 `deep.json` files, plus 15 in `extras.case` question sets (exam case cards) that the
-main-question walk missed on the first apply — the second pass added `questions_in()` so every question
-list a lesson carries is covered. The 29 affected books were rebuilt from source
-(`SPARKLE_SUBJECT=<key> python3 tools/assemble-pack.py`), so a later rebuild cannot bring the old line
-back. `--check` exits non-zero if any string returns.
+**Changed:** `tools/fix-right-why.py` (new) rewrites the self-referential frame so the reason stands as
+its own sentence and closes with a pointer to the answer:
+`This is right because X` → `X. That is why it is the answer.` 1,556 strings in 267 `deep.json` files,
+including the `extras.case` question sets that a main-question-only walk misses. The closing sentence
+keeps a reason phrase: the question audit's `no-reason-given` check reads explanations for one, and a
+first cut that stripped the frame bare added 108 flags in social-science-g9 alone. The 29 affected
+books were rebuilt from source (`SPARKLE_SUBJECT=<key> python3 tools/assemble-pack.py`), so a later
+rebuild cannot bring the old line back. `--check` exits non-zero if any string returns.
 
-**Numbers:** all 43 `pack.json`: `This is right because` **0**, `This is correct because` **0**.
-Activity counts identical to HEAD in all 43 packs, so only text moved. The packs carry 1,789
-"points a teacher looks for" lines and 0 "marker".
+**Numbers:** all 43 `pack.json`: `This is right because` **0**, `This is correct because` **0**,
+`The answer is right because` **0**; 1,516 `That is why it is the answer` closes. `question-audit
+--book social-science-g9` reads exactly the pre-fix baseline (566 no-reason-given, 15 longest-option,
+6 recall-only, 4 not-a-reason, 2 ignores-the-answer), so no check was made quieter or louder by a
+shortcut. Activity sets and counts identical to HEAD in all 43 packs (56,706 activities), so only text
+moved. The packs carry 1,789 "points a teacher looks for" lines and 0 "marker".
 
 **Before / after / how to see (390×844, local build on 8131):**
 - `mathematics-g2-ch11-l4` -d2, second miss. Before: body `This is right because the smallest count
-  means the least liked game.` After: title `Not quite`, why `This mistake ignores football's smallest
-  student count.`, body `The smallest count means the least liked game.` Screenshot
-  `hooty-shots/m2/wrong-39.png`, checked with my own eyes.
-- Extras card `english-g2-ch8-l4-x1`, second miss: body `The animals are seen in the clouds.`
-  (was `This is correct because the animals are seen in the clouds.`).
+  means the least liked game.` After: title `Not quite`, why `This mistake confuses most liked with
+  least liked.`, body `The smallest count means the least liked game. That is why it is the answer.`
+  Screenshot `hooty-shots/m4/wrong-38.png`, checked with my own eyes.
+- Extras card `english-g2-ch8-l4-x1`, second miss: body `The animals are seen in the clouds. That is
+  why it is the answer.` (was `This is correct because the animals are seen in the clouds.`).
 - Repro: `VW=390 VH=844 WRONG="Which game is least liked?" TARGET=-d2 SHOTS=/tmp/x node
   tools/play-lesson.mjs 'http://127.0.0.1:8131/?x=1#/lesson/mathematics-g2/mathematics-g2-ch11-l4'`.
 

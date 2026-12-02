@@ -3567,11 +3567,17 @@
      "to": "fixed",
      "why": "",
      "evidence": "The remaining claim-rejection cards were part of the wider 'This is right because' family; fix-right-why.py now matches the sentence, not a list of prompts, so every rejection card is covered. 0 occurrences in all 43 packs; verified on screen at mathematics-g2-ch11-l4 -d2 (body 'The smallest count means the least liked game.')."
+    },
+    {
+     "at": "2026-12-02 22:11",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Covered by the same rewrite: 0 'This is right because' in all 43 packs; the claim-rejection cards already said 'The claim is wrong because ...', and every remaining frame string now closes with 'That is why it is the answer.'"
     }
    ],
-   "fixed_at": "2026-12-02 21:58",
-   "fix_commit": "5745f243",
-   "fix_evidence": "The remaining claim-rejection cards were part of the wider 'This is right because' family; fix-right-why.py now matches the sentence, not a list of prompts, so every rejection card is covered. 0 occurrences in all 43 packs; verified on screen at mathematics-g2-ch11-l4 -d2 (body 'The smallest count means the least liked game.').",
+   "fixed_at": "2026-12-02 22:11",
+   "fix_commit": "04a7daf8",
+   "fix_evidence": "Covered by the same rewrite: 0 'This is right because' in all 43 packs; the claim-rejection cards already said 'The claim is wrong because ...', and every remaining frame string now closes with 'That is why it is the answer.'",
    "verified_at": "2026-12-02 05:21",
    "verify_evidence": "",
    "reopened_why": "live build 3ae810e9: 8 rejection-style cards still open 'This is right because' — mathematics-g9-ch3-l3-d5, mathematics-g8-ch2-l3-d6, mathematics-g6-ch1-l3-d3, mathematics-g6-ch5-l3-d2, science-g8-ch9-l2-d4, mathematics-g10-ch3-l6-d5, mathematics-g10-ch14-l3-d6, class6-science-ch11-l6-d5. The 35 named cards are fixed; the family is wider than the list."
@@ -3903,11 +3909,17 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/fix-right-why.py rewrote 1,541 why strings in 266 deep.json (plus 15 in extras.case question sets) so the correct option's reasoning stands alone; all 29 affected books rebuilt from source. 0 'This is right because' and 0 'This is correct because' in all 43 pack.json (was 1,448 live). Seen at 390x844 on the local build, mathematics-g2-ch11-l4 -d2, second miss: title 'Not quite', why 'This mistake ignores football's smallest student count.', body 'The smallest count means the least liked game.' Extras card english-g2-ch8-l4-x1: body 'The animals are seen in the clouds.' Activity counts identical to HEAD in all 43 packs."
+    },
+    {
+     "at": "2026-12-02 22:11",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/fix-right-why.py rewrote 1,556 why strings in 267 deep.json files (main question list + extras.case sets) to '<reason>. That is why it is the answer.'; 29 books rebuilt. All 43 pack.json: 0 'This is right because', 0 'This is correct because', 1,516 'That is why it is the answer'. No new question-audit flags (social-science-g9 back to the pre-fix baseline: 566 no-reason-given). Seen at 390x844 on the local build, mathematics-g2-ch11-l4 -d2, second miss: 'Not quite' / 'This mistake confuses most liked with least liked.' / 'The smallest count means the least liked game. That is why it is the answer.' Extras card english-g2-ch8-l4-x1: 'The animals are seen in the clouds. That is why it is the answer.' Activity sets identical to HEAD in all 43 packs."
     }
    ],
-   "fixed_at": "2026-12-02 21:58",
-   "fix_commit": "5745f243",
-   "fix_evidence": "tools/fix-right-why.py rewrote 1,541 why strings in 266 deep.json (plus 15 in extras.case question sets) so the correct option's reasoning stands alone; all 29 affected books rebuilt from source. 0 'This is right because' and 0 'This is correct because' in all 43 pack.json (was 1,448 live). Seen at 390x844 on the local build, mathematics-g2-ch11-l4 -d2, second miss: title 'Not quite', why 'This mistake ignores football's smallest student count.', body 'The smallest count means the least liked game.' Extras card english-g2-ch8-l4-x1: body 'The animals are seen in the clouds.' Activity counts identical to HEAD in all 43 packs."
+   "fixed_at": "2026-12-02 22:11",
+   "fix_commit": "04a7daf8",
+   "fix_evidence": "tools/fix-right-why.py rewrote 1,556 why strings in 267 deep.json files (main question list + extras.case sets) to '<reason>. That is why it is the answer.'; 29 books rebuilt. All 43 pack.json: 0 'This is right because', 0 'This is correct because', 1,516 'That is why it is the answer'. No new question-audit flags (social-science-g9 back to the pre-fix baseline: 566 no-reason-given). Seen at 390x844 on the local build, mathematics-g2-ch11-l4 -d2, second miss: 'Not quite' / 'This mistake confuses most liked with least liked.' / 'The smallest count means the least liked game. That is why it is the answer.' Extras card english-g2-ch8-l4-x1: 'The animals are seen in the clouds. That is why it is the answer.' Activity sets identical to HEAD in all 43 packs."
   },
   {
    "id": 194,
