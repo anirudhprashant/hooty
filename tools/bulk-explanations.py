@@ -41,48 +41,14 @@ APPLY_AFTER = False   # --no-verify turns off the second read; only for debuggin
 PROVIDER = 'opencode'
 
 
-def env_value(name):
-    for path in ('/home/ubuntu/.hermes/.env',):
-        try:
-            for line in open(path):
-                line = line.strip()
-                if line.startswith(name + '='):
-                    return line.split('=', 1)[1].strip().strip('"').strip("'")
-        except OSError:
-            pass
-    return os.environ.get(name, '')
-
-
-def minimax(prompt, tries=4):
-    """The second rail. When the OpenCode Go workspace hits its monthly cap every call 429s, and the sweep is
-    the one job worth keeping alive on another provider rather than going dark for a week."""
-    import urllib.request
-    key = env_value('MINIMAX_API_KEY')
-    if not key:
-        return None
-    body = json.dumps({'model': 'MiniMax-M2.7', 'messages': [{'role': 'user', 'content': prompt}],
-                       'max_tokens': 6000, 'temperature': 0.3}).encode()
-    for attempt in range(tries):
-        request = urllib.request.Request('https://api.minimax.io/v1/text/chatcompletion_v2', data=body,
-                                         headers={'Authorization': 'Bearer ' + key,
-                                                  'content-type': 'application/json'})
-        try:
-            raw = json.loads(urllib.request.urlopen(request, timeout=420).read())
-            content = (((raw.get('choices') or [{}])[0].get('message') or {}).get('content') or '').strip()
-            if content:
-                return json.loads(re.search(r'\{.*\}', content, re.S).group(0))
-        except Exception as error:
-            if attempt == tries - 1:
-                print(f'    minimax gave up: {str(error)[:90]}', flush=True)
-        time.sleep(6 + attempt * 10)
-    return None
+# One model, always: deepseek-v4.1-flash through OpenCode Go. Anirudh, 2 Dec: "i only ever want you to use
+# deepseek v4.1 flash from opencode go. no other model." A second rail existed for one afternoon while the
+# workspace was capped; it is gone, so nothing here can quietly drift onto another provider.
 
 
 def ask(prompt, tries=4):
     """One rewrite batch. --direct goes straight at the gateway so eight can run at once; llm.go caps at two
     slots, which turns a six-hour sweep into a three-day one."""
-    if PROVIDER == 'minimax':
-        return minimax(prompt)
     if not DIRECT:
         return llm.go(prompt)
     body = {'model': 'deepseek-v4.1-flash',
@@ -404,12 +370,11 @@ def main():
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--direct', action='store_true', help='bypass the two-slot helper for a bulk sweep')
     parser.add_argument('--no-verify', action='store_true', help='skip the second-read check (debugging only)')
-    parser.add_argument('--provider', choices=['opencode', 'minimax'], default='opencode')
+
     parser.add_argument('--apply-after', action='store_true', help='apply each book and commit as it finishes')
     args = parser.parse_args()
-    global DIRECT, VERIFY, APPLY_AFTER, PROVIDER
+    global DIRECT, VERIFY, APPLY_AFTER
     DIRECT = args.direct
-    PROVIDER = args.provider
     VERIFY = not args.no_verify
     APPLY_AFTER = args.apply_after
     books = [args.book] if args.book else [os.path.basename(os.path.dirname(p))
