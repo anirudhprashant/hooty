@@ -1,5 +1,5 @@
 {
- "next": 186,
+ "next": 188,
  "items": [
   {
    "id": 1,
@@ -3753,6 +3753,28 @@
    "found_at": "2026-12-02 16:24",
    "status": "open",
    "evidence": "option list made the answer guessable by absurdity; rewritten to observable observations",
+   "history": []
+  },
+  {
+   "id": 186,
+   "title": "42 Kannada cut lines open mid-word: the head of the word sits on the previous page break and no glyph rule can rebuild it",
+   "where": "work/kannada-g1/kn/ch*.json damaged, e.g. kannada-g1 ch10 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ' (್ತಾದುದನ್ನು ಗುರುತಿಸಿ), ch11 'É iÀುುತ್ತಿz್ದÀ gುÀ . ಅವgುÀ ಭಾರvz' (ಯುತ್ತಿದ್ದರು ... ಭಾರತ); 42 lines across g1, g3, sl-g3",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-02 16:37",
+   "status": "open",
+   "evidence": "kannada-repair.py --report 2 Dec: 102 damaged lines, 42 'fragment'; --join at depth 3 rejoined the rest, and each of these opens on a vowel sign or virama so its first letter is on another page. Needs the page pair, not a mapping.",
+   "history": []
+  },
+  {
+   "id": 187,
+   "title": "43 Kannada cut lines wait on a word no book prints (garbled proper nouns and page-split stems)",
+   "where": "work/kannada-g1/kn damaged, e.g. ch04 'ಹೀಗಿರಲು ಒಂದು ದಿನ ಆ ಬೆ¸£' (ಬೆಸ್ತನ?), ch15 'ಗೃಹ¥ª್ರೇ' (ಗೃಹಪ್ರವೇಶ), ch06 'ಸೆ¼,É ಸೇರು, ಸೈನಿಕ, ಹೆg¼' (ಹೆರಳು), ch03 'ಶಾನು¨sೂ' and 'ದಂಡ-ಜುಲ್ಮಾ£;ೆ' (ಶಾನುಭೋಗ, ಜುಲ್ಮಾನ); 43 lines",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-02 16:37",
+   "status": "open",
+   "evidence": "kannada-repair.py --report 2 Dec: 43 'unproven'. The glyph readings are certain (e.g. ದಿನಾಚgu = ದಿನಾಚರಣ) but the finished word (ದಿನಾಚರಣೆ) is absent from the 56,516-word corpus because its last letter is on the next line, or it is a rare gem/month name (ಮರಕತ, ಪುಷ್ಯರಾಗ, ಗೋಮೇಧಿಕ, ವೈಡೂರ್ಯ). Not guessed.",
    "history": []
   }
  ]
