@@ -1,5 +1,5 @@
 {
- "next": 199,
+ "next": 200,
  "items": [
   {
    "id": 1,
@@ -4011,6 +4011,17 @@
    "found_at": "2026-12-02 21:16",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 199,
+   "title": "The Nudi table has no entry for Â, so four kannada-g3 lines carry it and two joins cannot close",
+   "where": "work/kn/kannada-g3/p1-01-p021.txt line 13, p1-01-p022.txt line 5, p1-01-p023.txt line 23, p2-01-p009.txt line 9",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-03 00:59",
+   "status": "open",
+   "evidence": "tools/vendor/ascii2unicode/mappings/nudi.py has Â only inside 'tÂ' -> ಣಿ, so pdftotext leaves it raw and tools/kannada-repair.py refuses the line. p021 line 13 is 'Â iÉುೀ! ನೀನು ಮಾನª£' where the page prints 'ಛೀ' clean at line 8 of the same page; with that token blocked, the three-line join 12-15 that would make 'ಛೀ! ನೀನು ಮಾನವನನ್ನು ಅವಿವೇಕಿ ಎನ್ನುವೆಯಾ?' (ch02 damaged items 2-3) cannot pass clean_candidate. p022/p023 'Â ¼' and p009 'Â ಲ' sit between a letter and a vowel sign and have no certain reading from context, so no override was written.",
    "history": []
   }
  ]
