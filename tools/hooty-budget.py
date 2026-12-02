@@ -157,10 +157,9 @@ def enforce(cfg):
     d, m = report(cfg, quiet=True)
     state = load_state()
     over = d >= cfg['daily_usd'] or m >= cfg['monthly_usd']
+    why = (f'${d:.2f} of ${cfg["daily_usd"]:.2f} today' if d >= cfg['daily_usd']
+           else f'${m:.2f} of ${cfg["monthly_usd"]:.2f} this month')
     notes = []
-    if over:
-        why = (f'${d:.2f} of ${cfg["daily_usd"]:.2f} today' if d >= cfg['daily_usd']
-               else f'${m:.2f} of ${cfg["monthly_usd"]:.2f} this month')
     if over:
         for job_id, lane in LANES.items():
             r = cron('pause', job_id)
