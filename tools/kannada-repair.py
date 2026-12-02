@@ -1186,8 +1186,11 @@ def report(slug=None):
         for item in lesson.get('damaged', []):
             totals[lesson['title']] += 1
             text = residual(item['text'])
-            # A line that opens on a sign lost its head at a page break: the letters in front of it were
-            # printed on the previous page and never reached this line. No mapping can rebuild it.
+            # A line that opens on a sign lost its head: the letters in front of it were printed on the line
+            # above and never reached this line. Measured 3 Dec: none of the 41 sits at the top of a page, so
+            # the head is on the preceding *line*, not the preceding page, and `--join` has already tried
+            # that pair and refused it — the line above is torn as well, so no joined word can be proved.
+            # What would move these is a reading for the token that blocks the join, not a mapping here.
             if text and ('\u0CBE' <= text[0] <= '\u0CD6' or text[0] in 'À\u0CCD'):
                 headless += 1
             for found in stray.finditer(text):
@@ -1202,8 +1205,8 @@ def report(slug=None):
     print(f'{damaged} damaged lines waiting')
     for title, count in totals.most_common(10):
         print(f'  {count:4} {title}')
-    print(f'{headless} of them open mid-word: their head sat on the previous page break and no rule can '
-          'rebuild it')
+    print(f'{headless} of them open mid-word: the letters before the first sign sat on the line above, and '
+          f'that line is torn too, so the join has no printed word to prove it')
     print('most common damage left once the alphabet band is stripped, text either side of the stray glyph:')
     for context, count in contexts.most_common(20):
         print(f'  {count:4} {context!r}')
