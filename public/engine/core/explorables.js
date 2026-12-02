@@ -215,39 +215,152 @@ export const WIDGETS = {
   panchayat: {
     subject: 'social', about: 'Who decides what, from the village up: the Gram Sabha and Gram Panchayat for a village, the Panchayat Samiti for a group of villages, the Zila Parishad for the district, and the State legislature for a rule that covers everyone. Shows how village plans and funds move up the chain. For Panchayati Raj, local self-government, the three levels of rural local government, and democracy at the grass roots.',
     sliders: [['level', 'Climb the chain, from the village up', 0, 3, 1, 0]],
+    // The four places on the hill are the control: a child taps the village, the block town, the district town or
+    // the State house and the chain climbs to it, so the thing being chosen is the thing drawn. The range input
+    // stays in the page (hidden) as the state, so a task that sets a value still reaches the drawing.
+    drawnControls: ['level'],
     // what this control has chosen, in words: a bare index tells a child nothing
     sliderText: (v, key) => ({ level: ['Gram Panchayat', 'Panchayat Samiti', 'Zila Parishad', 'State legislature'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const level = Math.max(0, Math.min(3, v.level | 0));
+      // the thing being decided at each level, as a note a villager would carry up the hill
       const cases = [
-        ['The lanes need cleaning and the', 'school needs a safer wall.'],
+        ['The lanes need cleaning', 'and the school needs a safer wall.'],
         ['Three villages want one road', 'and an ambulance to share.'],
         ['Every school and health centre', 'in the district needs money.'],
         ['A rule about single-use plastic', 'for the whole State.'],
       ];
-      const names = [['Gram Panchayat', 'the village'], ['Panchayat Samiti', 'the block'], ['Zila Parishad', 'the district'], ['State legislature', 'the State']];
-      const kids = [R(0, 0, W, H, '#fffaf0', { w: 0 })];
-      // the case for this level, in a card at the top
-      kids.push(R(40, 16, 520, 58, '#ffffff', { w: 2, s: '#e3d9c6', r: 12 }));
-      kids.push(T(52, 40, 'Who decides?', { z: 16, a: 'start', f: '#8a6d3b', w: 700 }));
-      kids.push(T(52, 62, cases[level][0], { z: 19, a: 'start' }));
-      kids.push(T(52, 82, cases[level][1], { z: 19, a: 'start' }));
-      // four platforms, rising left to right: name, tier, and a little council of three people
-      const bw = 132, bh = 74, gap = 16;
-      for (let i = 0; i < 4; i++) {
-        const on = i === level;
-        const x = 12 + i * (bw + gap), y = 274 - bh - i * 34;
-        kids.push(R(x, y, bw, bh, on ? '#ffe9a8' : '#f1f4ee', { w: on ? 4 : 2, s: on ? '#e09f00' : '#cfd8cc', r: 12 }));
-        // big enough to read once the card is the width of a phone
-        kids.push(T(x + bw / 2, y + 22, names[i][0], { z: 16, f: on ? '#5c4300' : '#5d6b63', w: 700 }));
-        kids.push(T(x + bw / 2, y + 40, names[i][1], { z: 14, f: '#8a978f', w: 600 }));
-        for (let k = 0; k < 3; k++) {
-          const px = x + bw / 2 - 22 + k * 22;
-          kids.push(CIRC(px, y + 54, 5.5, on ? '#e09f00' : '#9fb3a6', { w: 0 }));
-          kids.push(s('path', { d: `M ${px - 8} ${y + 68} Q ${px} ${y + 58} ${px + 8} ${y + 68}`, fill: 'none', stroke: on ? '#e09f00' : '#9fb3a6', 'stroke-width': 3.5 }));
+      const names = ['Gram Panchayat', 'Panchayat Samiti', 'Zila Parishad', 'State legislature'];
+      const tiers = ['the village', 'the block', 'the district', 'the State'];
+      const base = [248, 210, 168, 126];
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'pc-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFE2AC' }), s('stop', { offset: '68%', 'stop-color': '#FFF3D8' }), s('stop', { offset: '100%', 'stop-color': '#FFFDF6' })]),
+        s('linearGradient', { id: 'pc-land', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#C4DCA6' }), s('stop', { offset: '52%', 'stop-color': '#9DC579' }), s('stop', { offset: '100%', 'stop-color': '#7BA657' })]),
+        s('radialGradient', { id: 'pc-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '.6' }), s('stop', { offset: '62%', 'stop-color': '#FFD451', 'stop-opacity': '.22' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+        s('radialGradient', { id: 'pc-glow' }, [s('stop', { offset: '0%', 'stop-color': '#FFD24A', 'stop-opacity': '.55' }), s('stop', { offset: '100%', 'stop-color': '#FFD24A', 'stop-opacity': '0' })]),
+      ]), R(0, 0, W, H, 'url(#pc-sky)', { w: 0 })];
+      // ---- the sky: a low sun and two slow clouds, so the hill has weather in it
+      kids.push(CIRC(412, 32, 32, 'url(#pc-sun)', { w: 0 }), CIRC(412, 32, 13, '#FFD451', { w: 0 }));
+      const cloud = (x, y, k) => [
+        s('ellipse', { cx: x, cy: y, rx: 26 * k, ry: 9 * k, fill: '#FFFFFF', opacity: '.8' }),
+        s('ellipse', { cx: x - 15 * k, cy: y - 5 * k, rx: 12 * k, ry: 8 * k, fill: '#FFFFFF', opacity: '.8' }),
+        s('ellipse', { cx: x + 14 * k, cy: y - 4 * k, rx: 11 * k, ry: 7 * k, fill: '#FFFFFF', opacity: '.8' }),
+      ];
+      kids.push(...cloud(300, 96, 0.85), ...cloud(398, 108, 0.6));
+      // ---- the far hills, then the ground: three soft bands, lightest at the far ridge
+      kids.push(s('path', { d: 'M 0 148 Q 52 118 116 136 Q 168 151 214 138 Q 262 124 312 142 L 312 300 L 0 300 Z', fill: '#DDECC4', stroke: 'none' }));
+      kids.push(s('path', { d: 'M 232 158 Q 300 132 366 150 Q 430 167 500 148 Q 556 133 600 150 L 600 300 L 232 300 Z', fill: '#CDE3B0', stroke: 'none' }));
+      kids.push(R(0, 150, W, 150, 'url(#pc-land)', { w: 0 }));
+      // furrows, drawn as two long shallow arcs so the field recedes instead of reading as a flat card
+      for (const [y, o] of [[196, '.16'], [224, '.13'], [262, '.10']]) kids.push(s('path', { d: `M -10 ${y} Q 200 ${y - 22} 610 ${y - 4}`, fill: 'none', stroke: `rgba(255,253,246,${o})`, 'stroke-width': 6 }));
+      // ---- the road up the hill: plans and money travel it, so it is the spine of the picture
+      const road = [[96, 258], [232, 222], [346, 180], [498, 138]];
+      const pathTo = (n) => {
+        let d = `M ${road[0][0]} ${road[0][1]}`;
+        for (let i = 1; i <= n; i++) {
+          const a = road[i - 1], b = road[i];
+          d += ` Q ${(a[0] + b[0]) / 2 + 10} ${(a[1] + b[1]) / 2 - 12} ${b[0]} ${b[1]}`;
         }
+        return d;
+      };
+      kids.push(s('path', { d: pathTo(3), fill: 'none', stroke: 'rgba(90,110,60,.22)', 'stroke-width': 17, 'stroke-linecap': 'round', transform: 'translate(2 3)' }));
+      kids.push(s('path', { d: pathTo(3), fill: 'none', stroke: '#E4CD9F', 'stroke-width': 16, 'stroke-linecap': 'round' }));
+      kids.push(s('path', { d: pathTo(3), fill: 'none', stroke: '#FFF4D9', 'stroke-width': 12, 'stroke-linecap': 'round' }));
+      // the part already climbed, as an amber dashed line that drifts, so a change of level is motion on the card
+      if (level > 0) {
+        const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const route = s('path', { d: pathTo(level), fill: 'none', stroke: '#E8853A', 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-dasharray': '1 8' },
+          calm ? [] : [s('animate', { attributeName: 'stroke-dashoffset', from: '0', to: '-72', dur: '3s', repeatCount: 'indefinite' })]);
+        kids.push(route);
       }
-      kids.push(T(12, 294, 'plans and money move up this stair; decisions come back down it', { z: 15, a: 'start', f: '#8a7a5c', w: 600 }));
+      // ---- small living things between the places: trees, a field wall, so the hill is a place
+      const tree = (x, y, k) => [
+        s('ellipse', { cx: x, cy: y + 1, rx: 9 * k, ry: 2.6, fill: 'rgba(60,80,40,.20)' }),
+        L(x, y, x, y - 13 * k, '#8A6D3B', 3.2 * k),
+        CIRC(x, y - 20 * k, 12 * k, '#77A259', { w: 2 }),
+        CIRC(x - 4 * k, y - 24 * k, 6.5 * k, '#A9CD8B', { w: 0 }),
+      ];
+      kids.push(...tree(424, 198, 0.7), ...tree(562, 292, 1));
+      // ---- the four places, each a small scene with its name cut into the grass below it
+      const hut = (x, y, w, h, roofC) => [
+        s('ellipse', { cx: x + w / 2, cy: y + 2, rx: w * 0.62, ry: 4, fill: 'rgba(60,80,40,.18)' }),
+        R(x, y - h, w, h, '#FFF4E0', { w: 2, r: 2 }),
+        s('path', { d: `M ${x - 5} ${y - h + 1} L ${x + w / 2} ${y - h - 13} L ${x + w + 5} ${y - h + 1} Z`, fill: roofC, stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }),
+        R(x + w / 2 - 4, y - 12, 8, 12, '#8A6D3B', { w: 0, r: 1 }),
+      ];
+      const flag = (x, y, h, c) => [
+        L(x, y, x, y - h, '#6B5330', 2.4),
+        s('path', { d: `M ${x} ${y - h} L ${x + 15} ${y - h + 4} L ${x} ${y - h + 10} Z`, fill: c, stroke: 'none' }),
+      ];
+      const word = (x, y, str, z, f, anchor = 'middle', halo = true) => s('text', {
+        x, y, 'text-anchor': anchor, 'font-size': z, 'font-weight': 700, fill: f, 'font-family': 'sans-serif',
+        ...(halo ? { 'paint-order': 'stroke', stroke: '#FFFDF6', 'stroke-width': 3.6, 'stroke-linejoin': 'round' } : {}),
+      }, str);
+      // A real width for a label, so a plate is never wider than its words: the long thin letters
+      // (i, l, t, r) take a third of the room a round one does, and m and w take most.
+      const textW = (str, z) => [...str].reduce((a, ch) => a + (/[iljtfr]/.test(ch) ? 0.33 : /[mwMW]/.test(ch) ? 0.86 : ch === ' ' ? 0.28 : 0.59) * z, 0);
+      const zName = (i) => Math.min(19, (168 / textW(names[i], 19)) * 19);
+      const anchor = [['middle', 102], ['middle', 232], ['middle', 346], ['end', 590]];
+      const place = (i, scene) => {
+        const [an, lx] = anchor[i];
+        const z = zName(i), ny = base[i] + 20, ty = ny + 15, on = i === level;
+        const parts = [...scene];
+        if (on) {
+          // the chosen place is the read-out: a cream plate with an amber edge, and a glow on the ground
+          parts.unshift(s('ellipse', { cx: lx - (an === 'end' ? 80 : 0), cy: base[i] + 2, rx: 84, ry: 20, fill: 'url(#pc-glow)' }));
+          const wName = textW(names[i], z) + 20;
+          const x0 = an === 'end' ? lx - wName : lx - wName / 2;
+          parts.push(R(x0 + 2, ny - 14, wName, 37, 'rgba(90,70,40,.16)', { w: 0, r: 10 }));
+          parts.push(R(x0, ny - 16, wName, 37, '#FFFDF6', { w: 3, s: '#E09F00', r: 10 }));
+        }
+        parts.push(word(lx, ny, names[i], z, on ? '#5C4300' : INK, an, !on));
+        parts.push(word(lx, ty, tiers[i], 16.5, on ? '#7A5A12' : '#44543F', an, !on));
+        return s('g', { 'data-choice': `level:${i}`, role: 'button', tabindex: '0', 'aria-label': `${names[i]}, ${tiers[i]}`, style: 'cursor:pointer' }, parts);
+      };
+      // Gram Panchayat: two huts, a hand pump and the lane the note is about
+      kids.push(place(0, [
+        ...hut(50, 248, 42, 24, '#E8853A'), ...hut(104, 248, 30, 20, '#D4744A'),
+        L(40, 248, 40, 232, '#8A6D3B', 3.4), s('path', { d: 'M 40 232 L 50 232 L 50 237', fill: 'none', stroke: '#8A6D3B', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+        ...flag(146, 248, 22, '#E8853A'),
+      ]));
+      // Panchayat Samiti: three hamlets joined, the block office, and the shared ambulance on the road
+      kids.push(place(1, [
+        ...hut(206, 210, 15, 11, '#E8853A'), ...hut(224, 210, 15, 11, '#D4744A'), ...hut(242, 210, 15, 11, '#E8853A'),
+        R(264, 178, 40, 32, '#FFF4E0', { w: 2, r: 2 }), R(260, 172, 48, 7, '#E8853A', { w: 2, r: 2 }),
+        R(276, 194, 7, 16, '#8A6D3B', { w: 0, r: 1 }), R(290, 190, 8, 7, '#BFE4F5', { w: 1.2 }),
+        ...flag(284, 172, 20, '#E8853A'),
+        // the ambulance the three villages share
+        R(158, 192, 34, 16, '#FFFDF6', { w: 2, r: 3 }), R(188, 196, 12, 12, '#E05B4A', { w: 2, r: 2 }),
+        R(169, 197, 4, 7, '#E05B4A', { w: 0 }), R(167.5, 198.5, 7, 4, '#E05B4A', { w: 0 }),
+        CIRC(167, 210, 5, '#3B3556', { w: 2 }), CIRC(186, 210, 5, '#3B3556', { w: 2 }),
+      ]));
+      // Zila Parishad: the school with its flag, the clock tower, and the health centre with its cross
+      kids.push(place(2, [
+        R(300, 148, 30, 20, '#FFF4E0', { w: 2, r: 2 }), R(296, 143, 38, 7, '#E8853A', { w: 2, r: 2 }),
+        R(310, 156, 7, 8, '#BFE4F5', { w: 1.2 }), ...flag(306, 144, 20, '#E8853A'),
+        R(338, 124, 22, 44, '#FFF4E0', { w: 2, r: 2 }), s('path', { d: 'M 334 125 L 349 110 L 364 125 Z', fill: '#E8853A', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }),
+        CIRC(349, 138, 8, '#FFFDF6', { w: 2 }), L(349, 138, 349, 132, INK, 1.8), L(349, 138, 353, 140, INK, 1.8),
+        R(368, 140, 26, 28, '#FFF4E0', { w: 2, r: 2 }), R(379, 146, 6, 16, '#E05B4A', { w: 0 }), R(374, 151, 16, 6, '#E05B4A', { w: 0 }),
+      ]));
+      // State legislature: a colonnade under a dome, standing on the ridge
+      const cols = [];
+      for (let c = 0; c < 5; c++) cols.push(R(462 + c * 16, 92, 7, 26, '#FFF4E0', { w: 1.6 }));
+      kids.push(place(3, [
+        R(442, 118, 112, 8, '#E9D9B4', { w: 2, r: 2 }), R(452, 86, 92, 34, '#FFF4E0', { w: 2, r: 2 }),
+        ...cols, s('path', { d: 'M 444 87 L 498 62 L 552 87 Z', fill: '#FFF4E0', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }),
+        s('path', { d: `${arc(498, 63, 13, 180, 0)}`, fill: '#E8853A', stroke: INK, 'stroke-width': 2 }),
+        CIRC(498, 48, 2.6, '#E8853A', { w: 0 }), L(498, 60, 498, 50, INK, 2),
+        ...flag(560, 118, 26, '#E8853A'),
+      ]));
+      // ---- the note: what is being decided, pinned to the card like a paper a villager carries up
+      kids.push(R(21, 13, 358, 68, 'rgba(90,70,40,.18)', { w: 0, r: 9 }));
+      kids.push(R(18, 10, 358, 68, '#FFFDF6', { w: 2.5, s: '#E3D3AE', r: 9 }));
+      kids.push(CIRC(38, 28, 4.6, '#E05B4A', { w: 1.6, s: '#A33A2C' }), CIRC(36.6, 26.6, 1.5, 'rgba(255,255,255,.8)', { w: 0 }));
+      kids.push(word(34, 48, cases[level][0], 19, INK, 'start', false));
+      kids.push(word(34, 70, cases[level][1], 19, INK, 'start', false));
+      // a turned-up corner, so the note reads as paper and not as a panel holding text
+      kids.push(s('path', { d: 'M 352 78 L 376 78 L 376 54 Z', fill: '#F3E8CE', stroke: '#E3D3AE', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      kids.push(s('path', { d: 'M 352 78 L 376 54', fill: 'none', stroke: '#E3D3AE', 'stroke-width': 2 }));
       const say = [
         'A village decides for itself. All the adults on the voters list meet in the Gram Sabha and say what the village needs; the Gram Panchayat, with its Sarpanch and Panchayat Secretary, carries the work out.',
         'Several villages together make a block. The Panchayat Samiti collects the plans of all the Gram Panchayats in the block, joins them, and sends them up so the road and the ambulance can be paid for together.',
