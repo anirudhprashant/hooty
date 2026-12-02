@@ -1106,9 +1106,18 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:43",
-   "status": "open",
+   "status": "verified",
    "evidence": "tools/english-scan.py --live --strict surfaced it: string 'Ātan is the divine essence present in every being.' The source file work/sst6/ch07/deep.json still holds 'Ātan', so it is a source typo, not a build fault. I do not own work/sst6, so it is recorded here rather than edited.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-02 23:15",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build cb30de38: the ch7 exam card reads 'Ātman is the divine essence present in every being.' (0 'Ātan ')"
+    }
+   ],
+   "verified_at": "2026-12-02 23:15",
+   "verify_evidence": "live build cb30de38: the ch7 exam card reads 'Ātman is the divine essence present in every being.' (0 'Ātan ')"
   },
   {
    "id": 51,
@@ -3535,7 +3544,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 21:24",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live build ec3cb19e, counted from live packs: 1,538 explanations open 'This is right because'; 53 of those sit on a card whose prompt says the claim is wrong. mathematics-g5-ch1-l1-d1 asks 'Why is the claim wrong?' and answers 'This is right because boats came much before bullock carts.'",
    "history": [
     {
@@ -3573,13 +3582,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Covered by the same rewrite: 0 'This is right because' in all 43 packs; the claim-rejection cards already said 'The claim is wrong because ...', and every remaining frame string now closes with 'That is why it is the answer.'"
+    },
+    {
+     "at": "2026-12-02 23:15",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build cb30de38: 0 'This is right because' in any live pack (mathematics-g2 24 closers); the claim family is closed with #193"
     }
    ],
    "fixed_at": "2026-12-02 22:11",
    "fix_commit": "04a7daf8",
    "fix_evidence": "Covered by the same rewrite: 0 'This is right because' in all 43 packs; the claim-rejection cards already said 'The claim is wrong because ...', and every remaining frame string now closes with 'That is why it is the answer.'",
-   "verified_at": "2026-12-02 05:21",
-   "verify_evidence": "",
+   "verified_at": "2026-12-02 23:15",
+   "verify_evidence": "live build cb30de38: 0 'This is right because' in any live pack (mathematics-g2 24 closers); the claim family is closed with #193",
    "reopened_why": "live build 3ae810e9: 8 rejection-style cards still open 'This is right because' — mathematics-g9-ch3-l3-d5, mathematics-g8-ch2-l3-d6, mathematics-g6-ch1-l3-d3, mathematics-g6-ch5-l3-d2, science-g8-ch9-l2-d4, mathematics-g10-ch3-l6-d5, mathematics-g10-ch14-l3-d6, class6-science-ch11-l6-d5. The 35 named cards are fixed; the family is wider than the list."
   },
   {
@@ -3651,7 +3666,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-02 00:51",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "tools/english-scan.py --live --strict, 2 Dec: 7 flagged lessons, and this is the only real one — the card's first sentence reads 'Ātan is the divine essence present in every being.' The word is Ātman. The other six are false positives ('roofless building' as a caption, single-use words like 'relights' and 'tiniest'). Non-strict --live lists 686 lessons, but 1,330 of its 1,332 hits are single-use words and there are 0 join/split hits site-wide, so there is no shredded English left. Source is work/class6-sst, not the pack.",
    "history": [
     {
@@ -3659,11 +3674,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "work/sst6/ch07/deep.json exam key point now reads 'Ātman is the divine essence present in every being.'; class6-sst rebuilt; grep 'Ātan\\b' in public/content/packs/class6-sst/pack.json = 0, 'Ātman' still present."
+    },
+    {
+     "at": "2026-12-02 23:15",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build cb30de38: class6-sst pack has 0 'Ātan ' and 6 'Ātman'"
     }
    ],
    "fixed_at": "2026-12-02 21:58",
    "fix_commit": "5745f243",
-   "fix_evidence": "work/sst6/ch07/deep.json exam key point now reads 'Ātman is the divine essence present in every being.'; class6-sst rebuilt; grep 'Ātan\\b' in public/content/packs/class6-sst/pack.json = 0, 'Ātman' still present."
+   "fix_evidence": "work/sst6/ch07/deep.json exam key point now reads 'Ātman is the divine essence present in every being.'; class6-sst rebuilt; grep 'Ātan\\b' in public/content/packs/class6-sst/pack.json = 0, 'Ātman' still present.",
+   "verified_at": "2026-12-02 23:15",
+   "verify_evidence": "live build cb30de38: class6-sst pack has 0 'Ātan ' and 6 'Ātman'"
   },
   {
    "id": 180,
@@ -3712,7 +3735,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-02 03:14",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3732,13 +3755,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "The last 5 cards came from the work/plain replay layer, not the exam chrome: class6-science 2 and mathematics-g6 3 'points a marker looks for' now say 'teacher'; both books rebuilt. All 43 packs: 1,789 'points a teacher looks for', 0 'points a marker'."
+    },
+    {
+     "at": "2026-12-02 23:15",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build cb30de38: 0 'points a marker' in live class6-sst, mathematics-g6 and class6-science packs; exam cards say 'points a teacher looks for'"
     }
    ],
    "fixed_at": "2026-12-02 21:58",
    "fix_commit": "5745f243",
    "fix_evidence": "The last 5 cards came from the work/plain replay layer, not the exam chrome: class6-science 2 and mathematics-g6 3 'points a marker looks for' now say 'teacher'; both books rebuilt. All 43 packs: 1,789 'points a teacher looks for', 0 'points a marker'.",
-   "verified_at": "2026-12-02 21:16",
-   "verify_evidence": "",
+   "verified_at": "2026-12-02 23:15",
+   "verify_evidence": "live build cb30de38: 0 'points a marker' in live class6-sst, mathematics-g6 and class6-science packs; exam cards say 'points a teacher looks for'",
    "reopened_why": "Live build 55c58950 still has 5 exam cards with the string: mathematics-g6-ch1-l2-e1, mathematics-g6-ch1-l5-e1, mathematics-g6-ch3-l3-e1, class6-science science-ch5-l3-e1 and science-ch5-l4-e1. Seen in the live packs, 2 Dec 21:00 IST."
   },
   {
@@ -3901,7 +3930,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-02 21:16",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3915,11 +3944,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/fix-right-why.py rewrote 1,556 why strings in 267 deep.json files (main question list + extras.case sets) to '<reason>. That is why it is the answer.'; 29 books rebuilt. All 43 pack.json: 0 'This is right because', 0 'This is correct because', 1,516 'That is why it is the answer'. No new question-audit flags (social-science-g9 back to the pre-fix baseline: 566 no-reason-given). Seen at 390x844 on the local build, mathematics-g2-ch11-l4 -d2, second miss: 'Not quite' / 'This mistake confuses most liked with least liked.' / 'The smallest count means the least liked game. That is why it is the answer.' Extras card english-g2-ch8-l4-x1: 'The animals are seen in the clouds. That is why it is the answer.' Activity sets identical to HEAD in all 43 packs."
+    },
+    {
+     "at": "2026-12-02 23:15",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build cb30de38, mathematics-g2-ch11-l4-d2 at 390: second miss title 'Not quite', body 'The smallest count means the least liked game. That is why it is the answer.'; 0 'This is right because' in live mathematics-g2 and social-science-g9 packs"
     }
    ],
    "fixed_at": "2026-12-02 22:11",
    "fix_commit": "04a7daf8",
-   "fix_evidence": "tools/fix-right-why.py rewrote 1,556 why strings in 267 deep.json files (main question list + extras.case sets) to '<reason>. That is why it is the answer.'; 29 books rebuilt. All 43 pack.json: 0 'This is right because', 0 'This is correct because', 1,516 'That is why it is the answer'. No new question-audit flags (social-science-g9 back to the pre-fix baseline: 566 no-reason-given). Seen at 390x844 on the local build, mathematics-g2-ch11-l4 -d2, second miss: 'Not quite' / 'This mistake confuses most liked with least liked.' / 'The smallest count means the least liked game. That is why it is the answer.' Extras card english-g2-ch8-l4-x1: 'The animals are seen in the clouds. That is why it is the answer.' Activity sets identical to HEAD in all 43 packs."
+   "fix_evidence": "tools/fix-right-why.py rewrote 1,556 why strings in 267 deep.json files (main question list + extras.case sets) to '<reason>. That is why it is the answer.'; 29 books rebuilt. All 43 pack.json: 0 'This is right because', 0 'This is correct because', 1,516 'That is why it is the answer'. No new question-audit flags (social-science-g9 back to the pre-fix baseline: 566 no-reason-given). Seen at 390x844 on the local build, mathematics-g2-ch11-l4 -d2, second miss: 'Not quite' / 'This mistake confuses most liked with least liked.' / 'The smallest count means the least liked game. That is why it is the answer.' Extras card english-g2-ch8-l4-x1: 'The animals are seen in the clouds. That is why it is the answer.' Activity sets identical to HEAD in all 43 packs.",
+   "verified_at": "2026-12-02 23:15",
+   "verify_evidence": "live build cb30de38, mathematics-g2-ch11-l4-d2 at 390: second miss title 'Not quite', body 'The smallest count means the least liked game. That is why it is the answer.'; 0 'This is right because' in live mathematics-g2 and social-science-g9 packs"
   },
   {
    "id": 194,
