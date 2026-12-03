@@ -1,5 +1,5 @@
 {
- "next": 211,
+ "next": 214,
  "items": [
   {
    "id": 1,
@@ -4057,9 +4057,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-03 01:51",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-03 17:41",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/unfair-audit.py (new) measures the same rule lifted from assemble-pack.py by ast; 44 chapter-challenge questions repaired in source, rebuilt 22 packs, 0 boss rows still rejected in the built packs, 22/22 validate-pack All good, lesson-audit 1437->1431"
+    }
+   ],
+   "fixed_at": "2026-12-03 17:41",
+   "fix_commit": "ee85dbe4",
+   "fix_evidence": "tools/unfair-audit.py (new) measures the same rule lifted from assemble-pack.py by ast; 44 chapter-challenge questions repaired in source, rebuilt 22 packs, 0 boss rows still rejected in the built packs, 22/22 validate-pack All good, lesson-audit 1437->1431"
   },
   {
    "id": 201,
@@ -4207,6 +4217,49 @@
    "found_at": "2026-12-03 16:55",
    "status": "open",
    "evidence": "hindi-scan.py --live 3 Dec: hindi-g7/glossary, 'निभर्य विचरण', reordered-cluster x2. The page prints 'िनभर्यिवचरण' (ch 9, p 117) and the entry's own aka already held 'निर्भय विचरण'. Source corrected in work/hindi-g7/ch09/glossary.json and facts_raw.json; the live pack keeps the wrong term until the next publish rebuilds hindi-g7. Re-check with python3 tools/hindi-scan.py --live after that publish.",
+   "history": []
+  },
+  {
+   "id": 211,
+   "title": "143 graded lesson questions never reach a child: unfair() still drops them outside the chapter challenge",
+   "where": "work/*/ch*/ship/*.json lesson cards, 32 books (95 answer-longest, 22 no blank, 19 prompt-has-answer, 7 no-single-order)",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-03 17:41",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 212,
+   "title": "hindi-g10 ch6 image caption names Kausani as Mangalesh Dabral's birthplace while the chapter and every question say kaufalpani",
+   "where": "work/hindi-g10/ch06/images.json caption + alt",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-12-03 17:41",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-03 17:41",
+     "to": "fixed",
+     "why": "",
+     "evidence": "caption/alt rewritten to a Uttarakhand hills scene with the birthplace as kaufalpani; hindi-g10 rebuilt, grep kausani in pack.json = 0"
+    }
+   ],
+   "fixed_at": "2026-12-03 17:41",
+   "fix_commit": "ee85dbe4",
+   "fix_evidence": "caption/alt rewritten to a Uttarakhand hills scene with the birthplace as kaufalpani; hindi-g10 rebuilt, grep kausani in pack.json = 0"
+  },
+  {
+   "id": 213,
+   "title": "Chapter-challenge cards overflow the phone at 390 (mcq +113px, order cards +285/+491px)",
+   "where": "hindi-g10-ch6-boss step 0 and order steps, play-lesson at 390x844",
+   "kind": "design",
+   "found_by": "teach",
+   "found_at": "2026-12-03 17:41",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
