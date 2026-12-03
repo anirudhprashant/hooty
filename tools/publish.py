@@ -373,12 +373,23 @@ if '--no-build' not in args:
         sys.exit('PUBLISH REFUSED: a book is smaller than the last published build. Find what stopped it '
                  'building, fix that, publish again.')
 
+    # Question quality. Every question on the site is measured, and a build whose cards got worse than
+    # the live one is refused before upload: no answer key, feedback that never says why, four options
+    # that are the same product reordered, absolute-qualifier options. Rate per 1,000 questions, so a
+    # new book cannot trip it just by adding questions.
+    quality = subprocess.run([sys.executable, f'{HERE}/quality-gate.py'], capture_output=True, text=True)
+    say(quality.stdout.strip() or quality.stderr.strip()[-300:])
+    if quality.returncode:
+        sys.exit('PUBLISH REFUSED: this build\'s questions are worse than the live one. '
+                 'Fix the class named above and publish again.')
+
 thumbs(); stamp(); finish_check(); upload(); smoke()
 
 # What is live now is the new known-good state for the text gate.
 try:
     subprocess.run([sys.executable, f'{HERE}/text-gate.py', '--update-baseline'], capture_output=True, text=True)
     subprocess.run([sys.executable, f'{HERE}/pack-counts.py', '--update'], capture_output=True, text=True)
+    subprocess.run([sys.executable, f'{HERE}/quality-gate.py', '--update-baseline'], capture_output=True, text=True)
 except Exception as e:
     say(f'baselines not updated: {e}')
 

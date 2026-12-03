@@ -75,6 +75,7 @@ DANDA_MARK = re.compile('[\u0964\u0965][\u0900-\u0903\u093A-\u094F\u0951-\u0957\
 # then a halant ("मसु्काते") is the extractor's own reorder happening *inside* a word, with no space to
 # give it away. `पढ़िए` is not a hit: the nukta (U+093C) is not a vowel sign.
 VOWEL = '\u093e-\u094c\u0951-\u0957\u0962\u0963'
+VOWEL_START = '\u0905-\u0914'   # अ-औ: an independent vowel starts a unit on its own
 REORDERED = re.compile(f'[{VOWEL}][{VOWEL}]|[{VOWEL}]{HALANT}|[\u0901\u0902][{VOWEL}]')
 
 
@@ -98,6 +99,91 @@ def move_mark_variants(word):
             candidate = word[:j] + char + word[j:i] + word[i + 1:]
             if candidate != word:
                 out.add(candidate)
+    return out
+
+
+PRE_BASE_I = '\u093f'   # ि: in Unicode it follows its consonant, and the font draws it before
+REPH = '\u0930\u094d'     # र् : a reph belongs IN FRONT of the consonant it hangs from
+NUKTA = '\u093c'
+
+
+def clusters(word):
+    """Split a token into the units a reorder can move: base (+nukta, +halant), then its matras.
+
+    The split is what makes a move measurable. वर्षा is व | र् | षा, and the corrupted वषार् is the same
+    three units in the order व | षा | र्.
+    """
+    out, i, n = [], 0, len(word)
+    while i < n:
+        char = word[i]
+        if char == PRE_BASE_I and i + 1 < n:      # mis-placed ि already in front of a consonant
+            out.append(char + word[i + 1])
+            i += 2
+            continue
+        if re.match(f'[{VOWEL_START}]', char) or re.match(f'[{CONSONANT}]', char):
+            unit = char
+            i += 1
+            if i < n and word[i] == NUKTA:
+                unit += word[i]
+                i += 1
+            if i < n and word[i] == HALANT:
+                unit += word[i]
+                i += 1
+            while i < n and (re.match(f'[{MATRA}]', word[i]) or re.match(f'[{MOVED_MARK}]', word[i])
+                             or word[i] == '\u0903'):
+                unit += word[i]
+                i += 1
+            out.append(unit)
+            continue
+        if out:
+            out[-1] += char
+        else:
+            out.append(char)
+        i += 1
+    return out
+
+
+def impossible_shapes(word):
+    """The two Devanagari shapes that cannot be a word at all, so no word list is needed to see them.
+
+    Both were measured over 43 packs after the 3 Dec repair and neither has a single legitimate hit:
+      reph-at-end       a bare र् at the end of a word (वषार्, वाडर्, नसर्). A reph always hangs from the
+                        consonant that follows it; at the end of a word there is nothing to hang from.
+      matra-before-base an ि that does not follow a consonant (िवशेषण). The ि is a pre-base sign for the
+                        font, not for the character order: in Unicode it comes after its consonant, so a
+                        word that starts with ि has had the two swapped.
+    """
+    out = set()
+    if word.endswith(REPH):
+        out.add('reph-at-end')
+    if word.startswith(PRE_BASE_I):
+        out.add('matra-before-base')
+    else:
+        for i, char in enumerate(word):
+            if char == PRE_BASE_I and i and not re.match(f'[{CONSONANT}{NUKTA}]', word[i - 1]):
+                out.add('matra-before-base')
+                break
+    return out
+
+
+def reorder_variants(word):
+    """A halant unit one slot out of place inside a word (कनार्टक for कर्नाटक, अथार्त् for अर्थात्).
+
+    Only ONE slot, and only the corrected form being a word in the list, because a wider permutation
+    is not damage: a free reordering matched 32 tokens in these 43 books and 28 of them were real Hindi
+    words the word list simply does not carry (चबेना, गिनना, हरने, बरसना).
+    """
+    units = clusters(word)
+    n = len(units)
+    out = set()
+    for i, unit in enumerate(units):
+        if HALANT in unit:
+            for j in (i - 1, i + 1):
+                if 0 <= j < n:
+                    moved = units[:]
+                    moved.insert(j, moved.pop(i))
+                    out.add(''.join(moved))
+    out.discard(word)
     return out
 
 
@@ -167,6 +253,18 @@ def word_shapes(text, dictionary, corpus=None):
         if words.get(word, 0) >= 2 and not words.get(variant):
             continue
         found.add('moved-mark')
+        break
+    for word in WORD_SPAN.findall(text):
+        found |= impossible_shapes(word)
+        if not dictionary or word in dictionary or len(clusters(word)) < 3:
+            continue
+        variants = reorder_variants(word) & dictionary
+        if len(variants) != 1:
+            continue
+        variant = next(iter(variants))
+        if words.get(word, 0) >= 2 and not words.get(variant):
+            continue
+        found.add('reordered-cluster')
         break
     return found
 
@@ -310,6 +408,37 @@ def fetch_live_glossary(book):
         return {}
 
 
+def self_test(dictionary):
+    """Prove the scanner still sees each shape, so a green run cannot mean a blind check.
+
+    The reorder cases are the #201 family measured in the 2 Dec pass (वषार् taught as the chapter
+    title of hindi-g7 ch7, िवशेषण as the *correct* option in hindi-g7 ch3 wordlab). The negatives
+    are real Hindi words that a free letter permutation would have flagged, so the narrow rule stays
+    narrow.
+    """
+    cases = [
+        ('वषार्-बहार आने पर मन उत्साहित होता है।', dictionary, 'reph-at-end', True),
+        ('एक बड़े से वाडर् में पलंग लगे थे।', dictionary, 'reph-at-end', True),
+        ('िवशेषण की जगह विशेषण', dictionary, 'matra-before-base', True),
+        ('कनार्टक संगीत शैली', dictionary, 'reordered-cluster', True),
+        ('वर्षा एक अद्भुत अनोखी प्राकृतिक घटना है।', dictionary, 'reph-at-end', False),
+        ('एक बड़े से वार्ड में कई पलंग लगे थे।', dictionary, 'matra-before-base', False),
+        ('कर्नाटक संगीत', dictionary, 'reordered-cluster', False),
+        ('यह गिनना आसान है।', dictionary, 'reordered-cluster', False),
+        ('वे हरने को तैयार थे।', dictionary, 'reordered-cluster', False),
+        ('पढ़िए और चिड़िया देखिए।', dictionary, 'matra-before-base', False),
+    ]
+    bad = 0
+    for text, dic, shape, expected in cases:
+        got = shape in anomalies(text, dic, None)
+        if got != expected:
+            bad += 1
+            print(f'  SELF-TEST FAIL: expected {shape}={"seen" if expected else "quiet"}, '
+                  f'got {"seen" if got else "quiet"}: {text}')
+    print(f'self-test: {len(cases) - bad}/{len(cases)} cases pass')
+    return 1 if bad else 0
+
+
 def main():
     args = sys.argv[1:]
     live = '--live' in args
@@ -331,6 +460,8 @@ def main():
         print('  split and moved-mark need it; without it this scan would read green over damage.')
         print('  build it with: sh tools/hindi-words.sh')
         sys.exit(2)
+    if '--self-test' in args:
+        sys.exit(self_test(dictionary))
     only = None
     if '--book' in args:
         only = args[args.index('--book') + 1]
@@ -402,3 +533,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

@@ -435,59 +435,195 @@ export const WIDGETS = {
   levels: {
     subject: 'science', about: 'The levels of organisation in a plant, one step at a time: a cell, a group of similar cells that is a tissue, an organ such as a leaf, an organ system such as the shoot, and the whole plant as an organism. For tissues, organs, organ systems, cells working together, and plant tissues such as the epidermis, xylem and phloem.',
     sliders: [['stage', 'Climb from one cell to the whole plant', 0, 4, 1, 0]],
+    // The five rungs of the size scale under the picture are the control: a child taps "tissue" and the card climbs
+    // to it, so the thing being chosen is what is drawn. The range stays in the page (hidden) as the state, so a task
+    // that sets a value still reaches the drawing and `solve-explore` can still tick it.
+    drawnControls: ['stage'],
     // what this control has chosen, in words: a bare index tells a child nothing
-    sliderText: (v, key) => ({ stage: ['cell', 'tissue', 'organ', 'organ system', 'organism'] })[key]?.[v[key]] ?? String(v[key]),
+    sliderText: (v, key) => ({ stage: ['a cell', 'a tissue', 'an organ', 'an organ system', 'the whole plant'] })[key]?.[v[key]] ?? String(v[key]),
     draw(v) {
       const stage = Math.max(0, Math.min(4, v.stage | 0));
       const names = ['cell', 'tissue', 'organ', 'organ system', 'organism'];
-      const kids = [R(0, 0, W, H, '#fbfdf7', { w: 0 })];
-      const boxW = 108, gap = 12, x0 = (W - (boxW * 5 + gap * 4)) / 2, y0 = 40, boxH = 168;
-      const panel = (i, draw) => {
-        const x = x0 + i * (boxW + gap), y = y0;
-        const on = i === stage;
-        kids.push(R(x, y, boxW, boxH, on ? '#fff4cf' : '#f2f5ee', { w: on ? 4 : 2, s: on ? '#ffb703' : '#cfd8cc', r: 12 }));
-        // "organ system" does not fit five panels at phone size, so the panel names stay modest
-        kids.push(T(x + boxW / 2, y + boxH - 10, names[i], { z: 14, f: on ? '#2a1a4a' : '#6b7a72', w: 700 }));
-        draw(x + boxW / 2, y + 64, on);
+      const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'lv-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFE9BC' }), s('stop', { offset: '56%', 'stop-color': '#FFF6DE' }), s('stop', { offset: '100%', 'stop-color': '#FFFDF6' })]),
+        s('linearGradient', { id: 'lv-ground', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#C3E0A6' }), s('stop', { offset: '55%', 'stop-color': '#9DC97B' }), s('stop', { offset: '100%', 'stop-color': '#83AC5F' })]),
+        s('linearGradient', { id: 'lv-soil', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#B98F62' }), s('stop', { offset: '100%', 'stop-color': '#9A7149' })]),
+        s('linearGradient', { id: 'lv-leaf', x1: '0', y1: '0', x2: '1', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#A9E098' }), s('stop', { offset: '100%', 'stop-color': '#6DB25D' })]),
+        s('radialGradient', { id: 'lv-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '.55' }), s('stop', { offset: '60%', 'stop-color': '#FFD451', 'stop-opacity': '.2' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+        s('clipPath', { id: 'lv-lens' }, [CIRC(300, 114, 96, '#fff')]),
+      ]), R(0, 0, W, H, 'url(#lv-sky)', { w: 0 })];
+      // ---- the garden, held constant behind every step: the same plant is what all five levels are about, so the
+      // place it grows in must not change when the child climbs. Sky, two far hills, a grass shelf, a slice of soil.
+      kids.push(CIRC(512, 48, 36, 'url(#lv-sun)', { w: 0 }), CIRC(512, 48, 12, '#FFD451', { w: 0 }));
+      const cloud = (x, y, k) => [
+        s('ellipse', { cx: x, cy: y, rx: 26 * k, ry: 8.5 * k, fill: '#FFFFFF', opacity: '.78' }),
+        s('ellipse', { cx: x - 14 * k, cy: y - 5 * k, rx: 11 * k, ry: 7.5 * k, fill: '#FFFFFF', opacity: '.78' }),
+        s('ellipse', { cx: x + 13 * k, cy: y - 4 * k, rx: 10 * k, ry: 6.5 * k, fill: '#FFFFFF', opacity: '.78' }),
+      ];
+      kids.push(...cloud(104, 42, 0.9), ...cloud(406, 24, 0.55));
+      kids.push(s('path', { d: 'M 0 176 Q 74 146 150 164 Q 214 178 274 166 L 274 216 L 0 216 Z', fill: '#E2EECC', stroke: 'none' }));
+      kids.push(s('path', { d: 'M 268 166 Q 352 138 434 158 Q 516 178 600 158 L 600 216 L 268 216 Z', fill: '#D2E6B6', stroke: 'none' }));
+      kids.push(R(0, 182, W, 34, 'url(#lv-ground)', { w: 0 }));
+      for (const [gx, gh] of [[36, 9], [96, 6], [168, 10], [252, 6], [352, 9], [470, 7], [520, 10], [572, 7]]) {
+        kids.push(s('path', { d: `M ${gx} 216 q 2 -${gh} 7 -${gh + 2}`, fill: 'none', stroke: '#6E9A4E', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+      }
+      kids.push(R(0, 216, W, 34, 'url(#lv-soil)', { w: 0 }));
+      kids.push(s('path', { d: 'M 0 216 Q 150 212 300 216 Q 450 220 600 215', fill: 'none', stroke: '#6E5334', 'stroke-width': 2, opacity: '.45' }));
+      for (const [px, py, prx, pry] of [[58, 236, 6, 3.4], [128, 244, 4.4, 2.6], [432, 238, 5.6, 3.2], [546, 244, 4.6, 2.8], [372, 246, 4, 2.4]]) {
+        kids.push(s('ellipse', { cx: px, cy: py, rx: prx, ry: pry, fill: '#8A6D4C', opacity: '.45' }));
+      }
+      // ---- one leaf, drawn from the point it joins the stem, pointing away from it
+      const leafAt = (x, y, len, wide, rot) => s('g', { transform: `translate(${x} ${y}) rotate(${rot})` }, [
+        s('path', { d: `M 0 0 C ${-wide} ${-len * 0.28} ${-wide * 0.7} ${-len * 0.76} 0 ${-len} C ${wide * 0.7} ${-len * 0.76} ${wide} ${-len * 0.28} 0 0 Z`, fill: 'url(#lv-leaf)', stroke: '#2F6B2C', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }),
+        s('path', { d: `M 0 -4 L 0 ${-len + 5}`, fill: 'none', stroke: '#3E7A38', 'stroke-width': 1.8 }),
+        ...[-1, 1].map((sg) => s('path', { d: `M 0 ${-len * 0.4} Q ${sg * wide * 0.34} ${-len * 0.48} ${sg * wide * 0.6} ${-len * 0.6}`, fill: 'none', stroke: '#3E7A38', 'stroke-width': 1.3 })),
+      ]);
+      // leaves breathe a little, so a change of level lands on a living picture rather than a poster
+      const swaying = (node, cx, cy, deg) => calm ? node : s('g', {}, [node,
+        s('animateTransform', { attributeName: 'transform', type: 'rotate', values: `0 ${cx} ${cy}; ${deg} ${cx} ${cy}; 0 ${cx} ${cy}`, dur: '5s', repeatCount: 'indefinite', calcMode: 'spline', keyTimes: '0;0.5;1', keySplines: '0.4 0 0.6 1;0.4 0 0.6 1' })]);
+      const rootAt = (depth) => {
+        const parts = [s('path', { d: `M 300 212 C 300 224 302 ${210 + depth * 0.6} 300 ${214 + depth}`, fill: 'none', stroke: '#F0DFBE', 'stroke-width': 5, 'stroke-linecap': 'round' })];
+        for (let i = 0; i < 4; i++) {
+          const f = 0.26 + i * 0.2, y = 214 + depth * f, sg = i % 2 ? 1 : -1, reach = 20 + i * 3;
+          parts.push(s('path', { d: `M 300 ${y} C ${300 + sg * reach * 0.45} ${y + 6} ${300 + sg * reach * 0.8} ${y + 2} ${300 + sg * reach} ${Math.min(248, y + 10)}`, fill: 'none', stroke: '#F0DFBE', 'stroke-width': 2.6, 'stroke-linecap': 'round' }));
+          parts.push(s('path', { d: `M ${300 + sg * reach * 0.6} ${Math.min(247, y + 6)} c ${sg * 3} 3 ${sg * 4} 5 ${sg * 6} 7`, fill: 'none', stroke: '#F0DFBE', 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
+        }
+        return parts;
       };
-      // 1. a plant cell: stiff wall, nucleus inside
-      panel(0, (cx, cy) => {
-        kids.push(R(cx - 26, cy - 26, 52, 52, '#e7f5d9', { w: 4, s: '#3f7d3a', r: 4 }));
-        kids.push(CIRC(cx + 4, cy - 2, 8, '#3a86ff', { w: 1.5 }));
-        kids.push(T(cx, cy + 40, 'wall', { z: 14, f: '#3f7d3a' }));
-      });
-      // 2. a tissue: similar cells packed together
-      panel(1, (cx, cy) => {
-        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-          kids.push(R(cx - 40 + c * 28, cy - 42 + r * 28, 24, 24, '#e7f5d9', { w: 1.5, s: '#3f7d3a', r: 3 }));
+      // ---- the specimen: what the lens shows, or the plant itself once the camera has pulled all the way back
+      if (stage <= 2) {
+        const lens = [];
+        lens.push(CIRC(300, 114, 96, '#F2FAE9', { w: 0 }));
+        if (stage === 0) {
+          // two neighbours peeking under the specimen, so a single cell is clearly one of many
+          lens.push(R(196, 14, 74, 40, '#E5F2D3', { w: 2, s: '#CBE1B4', r: 10 }));
+          lens.push(R(342, 176, 78, 40, '#E5F2D3', { w: 2, s: '#CBE1B4', r: 10 }));
+          lens.push(R(226, 68, 152, 108, 'rgba(74,105,54,.16)', { w: 0, r: 20 }));
+          lens.push(R(222, 62, 156, 112, '#E9F6DA', { w: 5, s: '#4E8A3C', r: 18 }));
+          lens.push(R(229, 69, 142, 98, '#F8FDEF', { w: 2, s: '#9ECB80', r: 13 }));
+          lens.push(s('ellipse', { cx: 332, cy: 122, rx: 38, ry: 25, fill: '#E3F6EA', stroke: '#B7DCC2', 'stroke-width': 1.6 }));
+          lens.push(s('ellipse', { cx: 320, cy: 113, rx: 13, ry: 7, fill: 'rgba(255,255,255,.7)' }));
+          // chloroplasts: the little green bodies that make the food
+          for (const [cx0, cy0, rot] of [[300, 86, -18], [352, 100, 14], [330, 154, -8], [272, 150, 22]]) {
+            lens.push(s('g', { transform: `rotate(${rot} ${cx0} ${cy0})` }, [
+              s('ellipse', { cx: cx0, cy: cy0, rx: 10, ry: 5.4, fill: '#5FA84A', stroke: '#2F6B2C', 'stroke-width': 1.4 }),
+              s('ellipse', { cx: cx0 - 3, cy: cy0 - 1.4, rx: 4, ry: 1.7, fill: 'rgba(255,255,255,.55)' }),
+            ]));
+          }
+          // the nucleus: the control room of the cell
+          lens.push(CIRC(258, 96, 21, '#A8CCEF', { w: 2.4, s: '#3D6E9E' }));
+          lens.push(CIRC(252, 90, 8, '#4E7FB2', { w: 0 }));
+          lens.push(s('ellipse', { cx: 265, cy: 104, rx: 5, ry: 3.2, fill: 'rgba(255,255,255,.55)' }));
+          for (const [bx, by, br] of [[290, 110, 2.6], [312, 138, 2], [348, 74, 2.2], [244, 140, 1.8]]) {
+            lens.push(CIRC(bx, by, br, 'rgba(255,255,255,.75)', { w: 0 }));
+          }
+        } else if (stage === 1) {
+          // the leaf's own skin at the top, and under it a sheet of similar cells: one of them is lit
+          lens.push(R(196, 2, 210, 36, '#BFE3A0', { w: 2.2, s: '#4E8A3C', r: 4 }));
+          lens.push(L(206, 13, 396, 11, 'rgba(255,255,255,.55)', 5));
+          for (let row = 0; row < 5; row++) {
+            const cy0 = 44 + row * 30, off = (row % 2) * 20;
+            for (let col = 0; col < 7; col++) {
+              const x = 176 + off + col * 40;
+              lens.push(R(x, cy0, 34, 24, '#E9F7DA', { w: 2, s: '#4E8A3C', r: 6 }));
+              lens.push(CIRC(x + 17, cy0 + 12, 4.6, '#A8CCEF', { w: 1.4, s: '#3D6E9E' }));
+            }
+          }
+          // a soft light down one side of the sheet, so it reads as a surface with depth rather than graph paper
+          lens.push(s('ellipse', { cx: 232, cy: 96, rx: 44, ry: 78, fill: 'rgba(255,255,255,.22)', w: 0 }));
+        } else {
+          // the whole leaf: one organ, with a midrib and veins that carry the food and water
+          const veins = [];
+          for (let knee = 1; knee <= 4; knee++) {
+            const vy = 178 - knee * 30, dx = 40 - knee * 3;
+            for (const sg of [-1, 1]) veins.push(s('path', { d: `M 300 ${vy} Q ${300 + sg * dx * 0.5} ${vy - 9} ${300 + sg * dx} ${vy - 17}`, fill: 'none', stroke: '#3E7A38', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+          }
+          lens.push(s('g', { transform: 'rotate(-12 300 114)' }, [
+            s('path', { d: 'M 300 206 C 236 168 234 78 300 34 C 366 78 364 168 300 206 Z', fill: 'url(#lv-leaf)', stroke: '#2F6B2C', 'stroke-width': 3.4, 'stroke-linejoin': 'round' }),
+            s('path', { d: 'M 300 198 L 300 42', fill: 'none', stroke: '#3E7A38', 'stroke-width': 3 }),
+            ...veins,
+            s('path', { d: 'M 300 200 C 248 164 246 84 300 40 C 268 86 268 158 300 200 Z', fill: 'rgba(255,255,255,.30)', stroke: 'none' }),
+          ]));
         }
-      });
-      // 3. an organ: a leaf, made of those tissues
-      panel(2, (cx, cy) => {
-        kids.push(s('ellipse', { cx, cy, rx: 40, ry: 22, fill: '#8fd18a', stroke: '#2f6b2c', 'stroke-width': 2.5, transform: `rotate(-26 ${cx} ${cy})` }));
-        kids.push(L(cx - 34, cy + 18, cx + 34, cy - 18, '#2f6b2c', 2));
-        for (let k = 0; k < 4; k++) {
-          const t = -26 + k * 16;
-          kids.push(L(cx + t, cy - t * 0.52, cx + t + 12, cy - t * 0.52 - 12, '#2f6b2c', 1.2));
+        // a young plant on either side, so the lens is looking at something in the garden rather than at empty sky
+        kids.push(s('path', { d: 'M 104 228 C 108 216 110 208 112 202', fill: 'none', stroke: '#3E7A38', 'stroke-width': 3.2, 'stroke-linecap': 'round' }));
+        kids.push(leafAt(108, 206, 44, 16, 56), leafAt(102, 220, 38, 14, -56));
+        kids.push(s('path', { d: 'M 462 226 C 458 214 454 204 452 198', fill: 'none', stroke: '#3E7A38', 'stroke-width': 3.2, 'stroke-linecap': 'round' }));
+        kids.push(leafAt(454, 202, 48, 18, -58), leafAt(462, 216, 40, 15, 56));
+        kids.push(s('g', { 'clip-path': 'url(#lv-lens)' }, lens));
+        // the glass: a wooden handle resting on the grass, then a brass-rimmed ring with a catchlight
+        kids.push(L(224, 166, 162, 208, '#8A6D3B', 16), L(224, 166, 162, 208, '#B98A4E', 12));
+        kids.push(s('ellipse', { cx: 158, cy: 210, rx: 10, ry: 8, fill: '#8A6D3B', stroke: '#6B5330', 'stroke-width': 2, transform: 'rotate(-32 158 210)' }));
+        kids.push(s('ellipse', { cx: 218, cy: 170, rx: 9, ry: 7, fill: '#C9A96E', stroke: '#8A6D3B', 'stroke-width': 1.6, transform: 'rotate(-32 218 170)' }));
+        kids.push(CIRC(300, 114, 100, 'none', { w: 9, s: '#8A6D3B' }));
+        kids.push(CIRC(300, 114, 100, 'none', { w: 5, s: '#C9A96E' }));
+        kids.push(CIRC(300, 114, 94, 'none', { w: 2.5, s: 'rgba(60,70,40,.22)' }));
+        kids.push(s('path', { d: `${arc(300, 114, 88, 128, 178)}`, fill: 'none', stroke: 'rgba(255,255,255,.8)', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+        kids.push(s('path', { d: `${arc(300, 114, 88, 208, 226)}`, fill: 'none', stroke: 'rgba(255,255,255,.55)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      } else if (stage === 3) {
+        // the shoot above and the root below: several organs working as one system
+        kids.push(s('ellipse', { cx: 300, cy: 217, rx: 34, ry: 6, fill: 'rgba(60,80,40,.24)', w: 0 }));
+        kids.push(s('ellipse', { cx: 300, cy: 218, rx: 20, ry: 5, fill: '#8A6D4C', opacity: '.55', stroke: 'none' }));
+        kids.push(s('path', { d: 'M 293 216 L 296 52 Q 300 44 304 52 L 307 216 Z', fill: '#5E9A46', stroke: '#2F6B2C', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
+        kids.push(...rootAt(30));
+        kids.push(swaying(leafAt(295, 176, 62, 24, -58), 295, 176, 2.2));
+        kids.push(swaying(leafAt(305, 132, 58, 23, 56), 305, 132, -2.2));
+        kids.push(swaying(leafAt(296, 96, 50, 20, -50), 296, 96, 2));
+        kids.push(s('ellipse', { cx: 300, cy: 50, rx: 9, ry: 14, fill: 'url(#lv-leaf)', stroke: '#2F6B2C', 'stroke-width': 2.2 }));
+        kids.push(s('path', { d: 'M 300 40 Q 306 44 300 56', fill: 'none', stroke: '#3E7A38', 'stroke-width': 1.6 }));
+      } else {
+        // the whole organism: root, shoot, leaves and flower, all of it one living thing
+        kids.push(s('ellipse', { cx: 300, cy: 217, rx: 44, ry: 7, fill: 'rgba(60,80,40,.26)', w: 0 }));
+        kids.push(s('ellipse', { cx: 300, cy: 218, rx: 24, ry: 5.5, fill: '#8A6D4C', opacity: '.55', stroke: 'none' }));
+        kids.push(s('path', { d: 'M 292 216 L 296 84 Q 300 76 304 84 L 308 216 Z', fill: '#5E9A46', stroke: '#2F6B2C', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }));
+        kids.push(...rootAt(32));
+        kids.push(swaying(leafAt(296, 192, 66, 26, -62), 296, 192, 2));
+        kids.push(swaying(leafAt(304, 156, 62, 25, 60), 304, 156, -2));
+        kids.push(swaying(leafAt(296, 122, 54, 22, -54), 296, 122, 1.8));
+        kids.push(swaying(leafAt(304, 96, 44, 18, 52), 304, 96, -1.8));
+        const petals = [];
+        for (let i = 0; i < 10; i++) {
+          petals.push(s('ellipse', { cx: 300, cy: 74 - 16, rx: 8, ry: 12, fill: '#FFC94D', stroke: '#E8853A', 'stroke-width': 2, transform: `rotate(${i * 36} 300 74)` }));
         }
-      });
-      // 4. an organ system: the shoot, with stem and leaves
-      panel(3, (cx, cy) => {
-        kids.push(L(cx, cy + 46, cx, cy - 44, '#3f7d3a', 4));
-        kids.push(s('ellipse', { cx: cx - 22, cy: cy - 16, rx: 22, ry: 11, fill: '#8fd18a', stroke: '#2f6b2c', 'stroke-width': 2, transform: `rotate(-28 ${cx - 22} ${cy - 16})` }));
-        kids.push(s('ellipse', { cx: cx + 22, cy: cy + 8, rx: 22, ry: 11, fill: '#8fd18a', stroke: '#2f6b2c', 'stroke-width': 2, transform: `rotate(28 ${cx + 22} ${cy + 8})` }));
-        kids.push(T(cx, cy + 56, 'stem + leaves', { z: 15, f: '#2f6b2c' }));
-      });
-      // 5. the whole plant: an organism
-      panel(4, (cx, cy) => {
-        kids.push(L(cx, cy + 52, cx, cy - 40, '#3f7d3a', 5));
-        for (const [dy, dir] of [[-24, -1], [-2, 1], [20, -1]]) {
-          kids.push(s('ellipse', { cx: cx + dir * 20, cy: cy + dy, rx: 20, ry: 10, fill: '#8fd18a', stroke: '#2f6b2c', 'stroke-width': 1.8, transform: `rotate(${dir * 30} ${cx + dir * 20} ${cy + dy})` }));
+        kids.push(...petals);
+        kids.push(CIRC(300, 74, 11, '#A9743D', { w: 2.4, s: '#6E5334' }));
+        for (const [sx, sy] of [[-4, -4], [3, -5], [-1, 1], [5, 2], [-5, 4], [1, 4]]) kids.push(CIRC(300 + sx, 74 + sy, 1.5, '#6E5334', { w: 0 }));
+        kids.push(s('g', { transform: 'rotate(-6 428 130)' }, [
+          s('ellipse', { cx: 420, cy: 124, rx: 9, ry: 6.5, fill: '#F09046', stroke: '#B5651D', 'stroke-width': 1.6, transform: 'rotate(-28 420 124)' }),
+          s('ellipse', { cx: 436, cy: 124, rx: 9, ry: 6.5, fill: '#F09046', stroke: '#B5651D', 'stroke-width': 1.6, transform: 'rotate(28 436 124)' }),
+          s('ellipse', { cx: 421, cy: 135, rx: 6.5, ry: 5, fill: '#FFC94D', stroke: '#B5651D', 'stroke-width': 1.4, transform: 'rotate(-20 421 135)' }),
+          s('ellipse', { cx: 435, cy: 135, rx: 6.5, ry: 5, fill: '#FFC94D', stroke: '#B5651D', 'stroke-width': 1.4, transform: 'rotate(20 435 135)' }),
+          L(428, 120, 428, 140, '#4A3B2A', 2.4),
+          L(428, 120, 423, 114, '#4A3B2A', 1.4), L(428, 120, 433, 114, '#4A3B2A', 1.4),
+        ]));
+      }
+      // ---- the size scale: five rungs from one cell to the whole plant, and the rung the child is on is the read-out
+      const textW = (str, z) => [...str].reduce((a, ch) => a + (/[iljtfr]/.test(ch) ? 0.33 : /[mwMW]/.test(ch) ? 0.86 : ch === ' ' ? 0.26 : 0.59) * z, 0);
+      const widths = names.map((n) => textW(n, 18));
+      // five rungs at an even 120 units, so the scale reads as a ruler rather than five labels bunched by their length
+      const stops = names.map((n, i) => ({ centre: 56 + i * 120, w: widths[i], i }));
+      kids.push(L(stops[0].centre, 262, stops[4].centre, 262, '#D9C9A6', 2.5));
+      for (const stop of stops) {
+        const on = stop.i === stage;
+        const mark = [];
+        if (on) {
+          mark.push(R(stop.centre - stop.w / 2 - 11, 268, stop.w + 22, 24, 'rgba(90,70,40,.16)', { w: 0, r: 8, x: { transform: 'translate(0 2)' } }));
+          mark.push(R(stop.centre - stop.w / 2 - 11, 268, stop.w + 22, 24, '#FFFDF6', { w: 2.6, s: '#E09F00', r: 8 }));
         }
-        kids.push(CIRC(cx, cy - 50, 11, '#ffd166', { w: 2 }));
-        for (const dx of [-14, -6, 6, 14]) kids.push(L(cx, cy + 52, cx + dx, cy + 72, '#a9743d', 2.5));
-      });
-      kids.push(T(300, 22, 'the same plant, five sizes', { z: 17, f: '#4a5a6a' }));
+        mark.push(T(stop.centre, 285, names[stop.i], { z: on ? 19.5 : 18, w: on ? 700 : 600, f: on ? '#5C4300' : '#44543F' }));
+        mark.push(CIRC(stop.centre, 262, on ? 6.2 : 4.2, on ? '#FFB703' : '#D9C9A6', { w: on ? 2.4 : 1.6, s: on ? '#8A6D3B' : '#B8A379' }));
+        if (on && !calm) {
+          mark.push(s('circle', { cx: stop.centre, cy: 262, r: 6.2, fill: 'none', stroke: '#FFB703', 'stroke-width': 2 }, [
+            s('animate', { attributeName: 'r', values: '6.2;10.5;6.2', dur: '2.8s', repeatCount: 'indefinite' }),
+            s('animate', { attributeName: 'opacity', values: '.85;0;.85', dur: '2.8s', repeatCount: 'indefinite' }),
+          ]));
+        }
+        kids.push(s('g', { 'data-choice': `stage:${stop.i}`, role: 'button', tabindex: '0', 'aria-label': `${names[stop.i]}, level ${stop.i + 1} of 5`, style: 'cursor:pointer' }, [
+          R(stop.centre - stop.w / 2 - 10, 255, stop.w + 20, 45, 'transparent', { w: 0 }),
+          ...mark,
+        ]));
+      }
       const say = [
         'A cell is the basic unit of life: a stiff wall around the living parts, with a nucleus inside. One cell on its own is the smallest level.',
         'A tissue is a group of similar cells that do the same job together. The epidermis, xylem and phloem are plant tissues.',

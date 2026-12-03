@@ -1,5 +1,5 @@
 {
- "next": 203,
+ "next": 211,
  "items": [
   {
    "id": 1,
@@ -1520,7 +1520,17 @@
    "found_at": "2026-11-29 18:25",
    "status": "open",
    "evidence": "social-science-g7-ch6-l5-x2 live text: explanation 'Option 0: Indo-Greek contact produced a mixture of both kinds of elements.' and why 'Option 1: This overlooks the Indian elements'. The numbers refer to no order a child sees, because assemble-pack.py reshuffles options per question id.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-03 05:15",
+     "to": "open",
+     "why": "Rebuilt packs at publish cbad6c72 brought all 54 'Option N:' strings back: live social-science-g7 18, social-science-g10 8, social-science-g9 8, class6-science 8, english-g3 8, mathematics-g6 4. The 3 Dec fix stripped them in the built packs only; the copies live in work/ sources (work/social-science-g7/ch06,ch14,ch16/deep.json; social-science-g9/ch01; social-science-g10/ch09; english-g3/ch10; science/ch10; 14 files in all), so assemble-pack.py regenerates them. Pack-level edits are not durable.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-03 05:15",
+   "verify_evidence": "",
+   "reopened_why": "Rebuilt packs at publish cbad6c72 brought all 54 'Option N:' strings back: live social-science-g7 18, social-science-g10 8, social-science-g9 8, class6-science 8, english-g3 8, mathematics-g6 4. The 3 Dec fix stripped them in the built packs only; the copies live in work/ sources (work/social-science-g7/ch06,ch14,ch16/deep.json; social-science-g9/ch01; social-science-g10/ch09; english-g3/ch10; science/ch10; 14 files in all), so assemble-pack.py regenerates them. Pack-level edits are not durable."
   },
   {
    "id": 75,
@@ -3615,7 +3625,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-01 23:16",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -3629,13 +3639,19 @@
      "to": "open",
      "why": "live build 3ae810e9 at 390: fill-blank cards with no keypad still overflow — mathematics-g6-ch2-l2 c6 +43, c7 +25, c8 +156; worked w2 +31/+184 (was +75/+228). The keypad family improved a lot (mathematics-g2-ch10-l1 c7/c8 +319 -> +75), so this is the no-pad half, still open.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-03 03:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build cb30de38: played mathematics-g6-ch2-l2 and mathematics-g2-ch10-l1 whole at 390x844, measuring the action bar's bottom against the fold at every step (play-lesson patched copy). No step put the bar below the viewport; the +228/+319 in the defect came from content height, not the button, and the worked/fillblank screenshots show the CTA on screen. Content below the bar still overflows on long cards but the way forward does not."
     }
    ],
    "fixed_at": "2026-12-02 01:07",
    "fix_commit": "13376325",
    "fix_evidence": "The worked card's action bar is pinned to the bottom of the screen while the steps are revealed (public/css/ui.css .activity--worked .activity__actions, sticky bottom with the card's own surface, a hairline and a soft shadow) and the step just revealed scrolls into view (worked.js paint()). Measured at 390x844 on mathematics-g1-ch2-l4, g1-ch6-l6 and g10-ch9-l2: 'Got it, my turn' bottom vs the fold +29/+71/+39 before, -18/-8/-10 after; 3 of 8 measured cards under the fold -> 0. The fill-blank half of the report was the document's scrollHeight, not the button: in 11 measured states the sheet's Keep going sat at 752-808 on an 844 screen because the sheet scrolls itself into view. The real fill-blank fault was the number pad: three columns needed a fourth row for 0 and delete, and the pad bottom measured 924 on an 844 phone on mathematics-g1-ch1-l3 c1. The pad is now four across in three rows of 46 px with the card's prompt spacing closed up (has-keypad): pad bottom 744 on that card, and 837 on the longest numeric prompt in Classes 1-4 (mathematics-g2-ch4-l4 c8) - the whole pad on screen in both. design-audit 181/181 clean, fold-audit 181 cards 0 failing, four lessons played through and celebrated.",
-   "verified_at": "2026-12-02 05:21",
-   "verify_evidence": "",
+   "verified_at": "2026-12-03 03:17",
+   "verify_evidence": "hooty.org build cb30de38: played mathematics-g6-ch2-l2 and mathematics-g2-ch10-l1 whole at 390x844, measuring the action bar's bottom against the fold at every step (play-lesson patched copy). No step put the bar below the viewport; the +228/+319 in the defect came from content height, not the button, and the worked/fillblank screenshots show the CTA on screen. Content below the bar still overflows on long cards but the way forward does not.",
    "reopened_why": "live build 3ae810e9 at 390: fill-blank cards with no keypad still overflow — mathematics-g6-ch2-l2 c6 +43, c7 +25, c8 +156; worked w2 +31/+184 (was +75/+228). The keypad family improved a lot (mathematics-g2-ch10-l1 c7/c8 +319 -> +75), so this is the no-pad half, still open."
   },
   {
@@ -4052,9 +4068,18 @@
    "kind": "text",
    "found_by": "teach",
    "found_at": "2026-12-03 01:51",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-03 05:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "publish self-test 10/10 on the stronger checker (reph-at-end, matra-before-base, one-slot reordered-cluster); live and local scans identical; live reph family reads वषार् 0, वाडर 0, नसर 0, कनार्टक 0; scanner's one remaining child-facing hit is filed as #208"
+    }
+   ],
+   "verified_at": "2026-12-03 05:16",
+   "verify_evidence": "publish self-test 10/10 on the stronger checker (reph-at-end, matra-before-base, one-slot reordered-cluster); live and local scans identical; live reph family reads वषार् 0, वाडर 0, नसर 0, कनार्टक 0; scanner's one remaining child-facing hit is filed as #208"
   },
   {
    "id": 202,
@@ -4065,6 +4090,123 @@
    "found_at": "2026-12-03 01:51",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 203,
+   "title": "The permutation check flags every assertion-reason card, because the four template lines share the same token bag",
+   "where": "tools/question-audit.py permutation test; every 'Assertion (A)' card in public/content/packs",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-03 02:33",
+   "status": "fixed",
+   "evidence": "1,218 of 1,218 assertion-reason cards site-wide are flagged; in science-g9 92 of the book's 113 permutation faults are this shape. The four lines ('Both A and R are true, and R is the correct explanation of A', etc.) are a fixed answer set, not a puzzle, so the flag measures the template. Fixed this pass with a templated exemption, matching the one the longest-option test already has.",
+   "history": [
+    {
+     "at": "2026-12-03 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/question-audit.py permutation test now skips templated assertion-reason options; re-ran the audit: site permutations 2,099 -> 881, science-g9 113 -> 21, no question text changed by this fix"
+    }
+   ],
+   "fixed_at": "2026-12-03 02:34",
+   "fix_commit": "a5fa9d93",
+   "fix_evidence": "tools/question-audit.py permutation test now skips templated assertion-reason options; re-ran the audit: site permutations 2,099 -> 881, science-g9 113 -> 21, no question text changed by this fix"
+  },
+  {
+   "id": 204,
+   "title": "An explanation-only fix to an assertion-reason card is reported 'already in place' and never written",
+   "where": "tools/apply-question-fixes.py already(); assertion records hold the explanation in a string why, with no explanation key",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-03 02:33",
+   "status": "fixed",
+   "evidence": "science-g9-ch1-l2-r1: the source holds prompt, options and answer identical to the fix, so already() fell through to return True before comparing the string why; the new explanation was never written. Found while rewriting three A-R cards this pass; patched already() to compare a string why. After the patch the same fix applied.",
+   "history": [
+    {
+     "at": "2026-12-03 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/apply-question-fixes.py already() now compares a string why to after.explanation; science-g9-ch1-l2-r1 applied with the new explanation where before the patch it reported already in place"
+    }
+   ],
+   "fixed_at": "2026-12-03 02:34",
+   "fix_commit": "a5fa9d93",
+   "fix_evidence": "tools/apply-question-fixes.py already() now compares a string why to after.explanation; science-g9-ch1-l2-r1 applied with the new explanation where before the patch it reported already in place"
+  },
+  {
+   "id": 205,
+   "title": "science-g9 chapter-exam case cards put the answer in the longest option and offer impossible distractors",
+   "where": "science-g9 ch1, ch4, ch8, ch9, ch12 case questions (-x cards) in work/science-g9/ch*/deep.json",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-03 02:33",
+   "status": "open",
+   "evidence": "6 of the 30 sampled cards: ch1-l1-x2's correct option 56 chars against 42/44/38 and'distractors like 'It proves why the changes occur without needing a question'; ch4-l1-x1 correct 99 chars against 76/69/66, distractors 'at rest because the direction reversed' and 'no longer moving because the position changed'; ch4-l1-x2 same shape; ch8-l4-x2 asks a fact the case states outright; ch9-l2-x2 and ch12-l2-x3 correct 83-96 chars against 40-70. Rewritten this pass, but the generator shape will recur in every unsampled chapter.",
+   "history": []
+  },
+  {
+   "id": 206,
+   "title": "124 explanation-only question fixes for hindi-g2 were written on 2 Dec and never applied",
+   "where": "work/qa/question-fixes/hindi-g2 (124 of 154 files change only the explanation), sources work/hindi-g2",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-03 02:33",
+   "status": "open",
+   "evidence": "apply-question-fixes.py hindi-g2 --dry today: 'would apply 124, already in place 30'. The source and the live pack still carry the old explanation on every one checked (ch1-l1-a8, ch9-l3-x2, ch20-l4-a9). The previous pass's 30 structural fixes are live; these 124 are another lane's explanation-only queue with no step that applies them.",
+   "history": []
+  },
+  {
+   "id": 207,
+   "title": "hindi-g7 ch3 teaches the poet's name as 'हरऔध' (हरिऔध) in 28 live strings, and its book quote stops mid-sentence",
+   "where": "hindi-g7-ch3-l1/l2/exam wordlab, glossary, deep cards and boss; work/hindi-g7/ch03/{explore,deep,facts,facts_raw,glossary}.json and ship/, built/, lessons/",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-03 03:17",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-03 05:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build cbad6c72: hindi-g7 pack 0 हरऔध / 28 हरिऔध, वषार् 0 / वर्षा 303; played hindi-g7-ch3-l1 live at 390, 30 steps to celebration, wordlab quote reads किताब से: \"इस कविता को रचने वाले अयोध्यासिंह उपाध्याय 'हरिऔध' ही हैं।\""
+    }
+   ],
+   "verified_at": "2026-12-03 05:16",
+   "verify_evidence": "live build cbad6c72: hindi-g7 pack 0 हरऔध / 28 हरिऔध, वषार् 0 / वर्षा 303; played hindi-g7-ch3-l1 live at 390, 30 steps to celebration, wordlab quote reads किताब से: \"इस कविता को रचने वाले अयोध्यासिंह उपाध्याय 'हरिऔध' ही हैं।\""
+  },
+  {
+   "id": 208,
+   "title": "hindi-g7 glossary teaches 'निभर्य विचरण' for 'निर्भय विचरण'",
+   "where": "hindi-g7/glossary term निभर्य विचरण + its meaning line; live build cbad6c72",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-03 05:15",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 209,
+   "title": "3 Dec pass: 97 Kannada lines still wait, and clean paragraphs carry damage the damaged list never sees",
+   "where": "work/kannada-g3/kn/ch05.json paragraph 150 '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ' keeps the font's v key inside a clean paragraph; 97 damaged lines: kannada-g3 ch05 (40), ch02 (15), ch03 (13), kannada-sl-g3 ch01 (12), kannada-g1 ch17 (4), ch10 (3), ch11 (2), ch15 (2), kannada-g3 ch01 (2), ch04 (2)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-03 16:54",
+   "status": "open",
+   "evidence": "kannada-repair.py --report = 97 after --apply put back 1 (98 at the start; the line was '4. ನªುÀ ್ಮ ದೇಶªುÀ 1947 ಆಗಸ್್ಟ' -> '4. ನಮ್ಮ ದೇಶವು 1947 ಆಗಸ್ಟ್'). New --normalize wrote the font's virama order into the page text: 383 lines in 289 files on the first run, then the ರ pairs were excluded (ಮಾಚ್್ರ can be ಮಾರ್ಚ್ or a ಸ್ರ conjunct, so only the word says which) and the final run wrote 280 lines in 225 files, so 4 clean paragraphs that read 'ಆಗಸ್್ಟ' now read 'ಆಗಸ್ಟ್' and a re-cut cannot reintroduce it. The 97 need the page, not a rule: --join at depth 3 rejoined 0 of them; letting read_line try two token merges repaired 0; extending the corpus with 607 clean tokens from damaged lines repaired 0. Exact examples: 'À ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ' (g3 ch02, headless), 'ಹೆg¼' (g1 ch10, word torn at the line end), 'ಬೆ¸£್ತÀ ುÀ' (g1 ch17, the letters of ಬೆಸ್ತನು drawn out of order).",
+   "history": []
+  },
+  {
+   "id": 210,
+   "title": "hindi-g7 glossary prints 'निभर्य विचरण' for निर्भय विचरण",
+   "where": "work/hindi-g7/ch09/glossary.json term and meaning (live copy public/content/packs/hindi-g7/glossary.json)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-03 16:55",
+   "status": "open",
+   "evidence": "hindi-scan.py --live 3 Dec: hindi-g7/glossary, 'निभर्य विचरण', reordered-cluster x2. The page prints 'िनभर्यिवचरण' (ch 9, p 117) and the entry's own aka already held 'निर्भय विचरण'. Source corrected in work/hindi-g7/ch09/glossary.json and facts_raw.json; the live pack keeps the wrong term until the next publish rebuilds hindi-g7. Re-check with python3 tools/hindi-scan.py --live after that publish.",
    "history": []
   }
  ]
