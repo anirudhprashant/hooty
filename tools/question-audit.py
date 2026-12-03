@@ -46,6 +46,13 @@ REASON = re.compile(r'\b(because|since|so that|this means|that means|which means
 # are true" pair, so the longest-option test cannot tell the answer from the shape.
 ASSERTION = re.compile(r'^(both a and r|a is (true|false)|a और r|a सही|a गलत)', re.I)
 
+# A question that asks about order, sequence, a poem line or a letter/sound deliberately offers the same
+# words in a different order: "पहले खाना, फिर कमाल" against "पहले कमाल, फिर खाना" is the whole skill, not
+# a giveaway. Flagging those as permutations punished the Hindi-g1 poetry and phonics cards whose options
+# are correct by design (11 flags in that book, 4 of them real order questions). 50 site-wide.
+ORDERED = re.compile(r'क्रम|अक्षर|ध्वनि|सुनाई|कौन-सी पंक्ति|पहले.{0,30}फिर|'
+                     r'which order|word order|\bsequence\b|\barrange\b|\bsteps?\b', re.I)
+
 # For a comprehension question the reason for the answer often *is* the text: "The text says jets,
 # helicopters and troop carriers roared over the Union Buildings." That teaches a child to point at
 # the evidence, so it is not the same fault as a bare "Correct!" — but it is also not a causal
@@ -162,7 +169,8 @@ def faults(activity, grade):
         # tells a child which one the key points at. Found live on mathematics-g6 ch5 l4. Right answers
         # that happen to be permutations are not caught by the duplicate-option test because the strings
         # differ.
-        if not templated and 2 <= len(options) <= 4 and all(str(o).strip() for o in options):
+        if (not templated and not ORDERED.search(prompt)
+                and 2 <= len(options) <= 4 and all(str(o).strip() for o in options)):
             bags = {}
             for o in options:
                 # Operators are tokens too: "19 + 54 = 73" and "54 − 19 = 73" have the same numbers but

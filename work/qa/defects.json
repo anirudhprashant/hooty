@@ -1,5 +1,5 @@
 {
- "next": 225,
+ "next": 228,
  "items": [
   {
    "id": 1,
@@ -4487,6 +4487,71 @@
    "status": "open",
    "evidence": "",
    "history": []
+  },
+  {
+   "id": 225,
+   "title": "The bulk explanation-only template appends 'यह इसलिए है क्योंकि' to the same fact, so the feedback is still a restatement",
+   "where": "work/qa/question-fixes/hindi-g1/_unapplied-bulk (68 files, 2 Dec lane); 12 with 60-75% content overlap between the two halves, e.g. ch1-l1-d4, ch7-l1-d1, ch15-l3-a5; ch4-l2-d3 takes its reason from a later lesson and ch7-l2-a2 invents one",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 02:32",
+   "status": "open",
+   "evidence": "read all 68 before applying; 12 circular by content-word overlap, 1 cross-lesson, 1 invented; held back from apply so they cannot ship",
+   "history": []
+  },
+  {
+   "id": 226,
+   "title": "The fix applier refuses a correct fix when the pack's Devanagari is NFC and the source's is not: बड़ा against बड़ा",
+   "where": "tools/apply-question-fixes.py normalise()/matches(); work/hindi-g1/ch06/ship/4.json ch6-l4-a6 and ch06/deep.json case[1] ch6-l4-x2 refused on 4 Dec",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 02:32",
+   "status": "fixed",
+   "evidence": "two of 24 fixes refused with 'does not hold the text the critic saw'; the only difference was U+095C against U+0921+U+093C",
+   "history": [
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+    },
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+    }
+   ],
+   "fixed_at": "2026-12-04 02:34",
+   "fix_commit": "c2f5214a",
+   "fix_evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+  },
+  {
+   "id": 227,
+   "title": "The permutation check flags order, poetry-line and letter-sound questions, where offering the same words in a different order is the whole skill",
+   "where": "tools/question-audit.py permutation test; with the exemption, 50 site-wide, e.g. hindi-g1 ch7-l3-d1/d2/x2 and ch1-l4-x1, class6-sst ch4-l2-d1, english-g3 ch5-l5-d3, mathematics-g3 ch6-l4-d2",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 02:32",
+   "status": "fixed",
+   "evidence": "the 4 Hindi cards passed the bar in the 4 Dec sample and the audit was still counting them; ORDERED exemption added, site permutations 811 -> 761, order question scores clean, genuine 2x2x7 sets still flagged",
+   "history": [
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
+    },
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
+    }
+   ],
+   "fixed_at": "2026-12-04 02:34",
+   "fix_commit": "c2f5214a",
+   "fix_evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
   }
  ]
 }
