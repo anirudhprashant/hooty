@@ -6042,30 +6042,128 @@ export const WIDGETS = {
     subject: 'social',
     about: 'A country whose average income is $10,000 a person, and who actually gets it: slide how much the richest tenth takes and watch the typical person fall or rise while the average stays still. For average income, distribution, and why one number cannot describe how people live.',
     params: {},
-    sliders: [['rich', 'Share of the richest 10 people (%)', 10, 80, 5, 20]],
+    // The share is a quantity, so a chip stepper would do too, but the card needs the number spelled out where the
+    // money is: sliderText prints what the child has just done under the track.
+    sliders: [['rich', 'Share of the richest tenth (%)', 10, 80, 5, 40]],
+    sliderText: (v, key) => (key === 'rich' ? `${v.rich}% to the richest tenth` : String(v[key])),
     draw(v) {
-      const share = Math.max(10, Math.min(80, v.rich)), total = 1000000, avg = 10000;
-      const poorEach = Math.round(((100 - share) / 100) * total / 90);
-      const richEach = Math.round((share / 100) * total / 10);
-      const maxP = Math.max(avg, richEach, poorEach) * 1.05;
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, 'Average income: $10,000 a person', { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, `the richest tenth take ${share}%`, { z: 14, w: 700, a: 'end', f: '#7a6b99' }));
-      const bars = [
-        { label: 'the average', note: 'one number for all', worth: avg, colour: '#9b90b5' },
-        { label: 'a typical person', note: 'one of the other 90', worth: poorEach, colour: C.g },
-        { label: 'one of the richest 10', note: 'share split ten ways', worth: richEach, colour: C.o },
-      ];
-      bars.forEach((b, i) => {
-        const y = 60 + i * 66, bw = Math.max(6, (b.worth / maxP) * 250);
-        kids.push(T(24, y + 18, b.label, { z: 16, w: 800, a: 'start', f: INK }));
-        kids.push(T(24, y + 37, b.note, { z: 14, w: 600, a: 'start', f: '#8a7aa8' }));
-        kids.push(R(200, y + 8, 320, 24, '#f1ecdf', { w: 0, r: 8 }));
-        kids.push(R(200, y + 8, Math.min(320, bw), 24, b.colour, { w: 0, r: 8 }));
-        kids.push(T(586, y + 25, `$${b.worth.toLocaleString('en-IN')}`, { z: 16, w: 800, a: 'end', f: INK }));
+      const share = Math.max(10, Math.min(80, Math.round(Number(v.rich) / 5) * 5));
+      const TOTAL = 1000000, AVG = 10000, COIN = 2000, PER = 4;      // one coin on the street is $2,000 a year
+      const richEach = Math.round(share * 1000);                      // the richest tenth, split ten ways
+      const poorEach = Math.round(((100 - share) * TOTAL) / 9000);    // the other ninety, split ninety ways
+      const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const LANE = 292;                // the piles stand in the lane in front of the homes
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'id-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFE5AE' }), s('stop', { offset: '58%', 'stop-color': '#FFF3D6' }), s('stop', { offset: '100%', 'stop-color': '#FFFDF6' })]),
+        s('linearGradient', { id: 'id-grass', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#C9E0A8' }), s('stop', { offset: '100%', 'stop-color': '#A9CD8B' })]),
+        s('linearGradient', { id: 'id-lane', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#EFDCB6' }), s('stop', { offset: '100%', 'stop-color': '#DCC194' })]),
+        s('radialGradient', { id: 'id-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '.6' }), s('stop', { offset: '58%', 'stop-color': '#FFD451', 'stop-opacity': '.22' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+        s('linearGradient', { id: 'id-coin', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F6CD6B' }), s('stop', { offset: '100%', 'stop-color': '#DDA53C' })]),
+      ]), R(0, 0, W, H, 'url(#id-sky)', { w: 0 })];
+      // ---- sky: a low sun, two slow clouds
+      kids.push(...(() => {
+        const cloud = (x, y, k) => [
+          s('ellipse', { cx: x, cy: y, rx: 25 * k, ry: 8.4 * k, fill: '#FFFFFF', opacity: '.8' }),
+          s('ellipse', { cx: x - 15 * k, cy: y - 5 * k, rx: 11 * k, ry: 7.4 * k, fill: '#FFFFFF', opacity: '.8' }),
+          s('ellipse', { cx: x + 14 * k, cy: y - 4 * k, rx: 10 * k, ry: 6.4 * k, fill: '#FFFFFF', opacity: '.8' }),
+        ];
+        return [...cloud(104, 52, 0.9), ...cloud(344, 30, 0.58)];
+      })());
+      kids.push(CIRC(516, 48, 34, 'url(#id-sun)', { w: 0 }), CIRC(516, 48, 13, '#FFD451', { w: 0 }));
+      // ---- far hills, then the bank the street stands on
+      kids.push(s('path', { d: 'M 0 152 Q 78 120 158 142 Q 228 160 300 144 L 300 210 L 0 210 Z', fill: '#E3EFCC', stroke: 'none' }));
+      kids.push(s('path', { d: 'M 262 150 Q 372 116 462 142 Q 536 160 600 140 L 600 210 L 262 210 Z', fill: '#D3E6B4', stroke: 'none' }));
+      // a treeline behind the row of homes, so the street has something behind it
+      for (const [tx, ty, tr] of [[24, 168, 13], [74, 172, 11], [134, 166, 14], [196, 172, 11], [262, 167, 13], [318, 173, 10], [376, 167, 13], [430, 172, 11], [470, 168, 12], [588, 170, 13]]) {
+        kids.push(s('path', { d: `M ${tx} ${ty + 9} l 0 -${tr * 0.9}`, fill: 'none', stroke: '#8C6B45', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+        kids.push(CIRC(tx, ty - tr * 0.55, tr, '#8FB96E', { w: 0 }));
+        kids.push(CIRC(tx - tr * 0.45, ty - tr * 0.2, tr * 0.7, '#9CC57A', { w: 0 }));
+      }
+      kids.push(R(0, 196, W, 34, 'url(#id-grass)', { w: 0 }));
+      // ---- nine modest homes in a row, and one walled compound at the end of the street
+      const ROOFS = ['#D0855C', '#C97A50', '#DA9268'];
+      const homes = [41, 93, 145, 197, 249, 301, 353, 405, 457];
+      homes.forEach((cx, i) => {
+        const w = 44, x = cx - w / 2, base = 230, top = base - 52 - (i % 2) * 4;
+        kids.push(s('ellipse', { cx: cx + 2, cy: base + 3, rx: 28, ry: 5.4, fill: 'rgba(88,108,58,.20)' }));
+        kids.push(R(x, top, w, 52, '#F8ECd6', { w: 1.8, s: '#C6A87C', r: 2 }));
+        kids.push(s('path', { d: `M ${x - 5} ${top + 2} L ${cx} ${top - 19} L ${x + w + 5} ${top + 2} Z`, fill: ROOFS[i % 3], stroke: '#9C5B39', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+        kids.push(s('path', { d: `M ${cx - 7} ${base - 1} L ${cx - 7} ${top + 34} Q ${cx} ${top + 29} ${cx + 7} ${top + 34} L ${cx + 7} ${base - 1} Z`, fill: '#8A5A34', stroke: '#6B4426', 'stroke-width': 1.6 }));
+        kids.push(CIRC(cx + 3.6, top + 45, 1.3, '#E8C877', { w: 0 }));
+        kids.push(R(cx - 18, top + 12, 11, 11, '#BFE3FB', { w: 1.6, s: '#C6A87C' }));
+        kids.push(L(cx - 12.5, top + 12, cx - 12.5, top + 23, '#C6A87C', 1.2));
+        kids.push(R(cx - 9, base - 2, 18, 3, '#D8BE93', { w: 1, s: '#B99A6E', r: 1 }));
+        // a pot or a bush by the door, so the nine homes are a lived-in street and not nine copies
+        if (i % 3 === 0) {
+          kids.push(s('path', { d: `M ${cx + 16} ${base - 8} q 5 -1 0 7 l -6 0 q -4 -4 -1 -7 Z`, fill: '#C97A50', stroke: '#9C5B39', 'stroke-width': 1.2 }));
+          kids.push(CIRC(cx + 13.5, base - 11, 2.6, '#7FB25E', { w: 0 }));
+        } else if (i % 3 === 1) {
+          kids.push(CIRC(cx - 16, base - 4, 4.4, '#7FB25E', { w: 0 }), CIRC(cx - 11.5, base - 2.4, 3.2, '#8FB96E', { w: 0 }));
+        }
       });
-      const gap = Math.round(avg / poorEach * 10) / 10;
-      return { kids, say: `The average stays at $10,000 a person whatever the share. With the richest tenth taking ${share}%, a typical person gets about $${poorEach.toLocaleString('en-IN')}, so the average is ${gap} times what most people live on. That is why income distribution is asked about, not just the average.` };
+      // the compound: a wall with a gate, a two-storey house, and a tree in the yard
+      kids.push(s('ellipse', { cx: 534, cy: 233, rx: 52, ry: 6, fill: 'rgba(88,108,58,.20)' }));
+      kids.push(R(486, 156, 74, 54, '#FBF1DE', { w: 2, s: '#C6A87C' }));
+      kids.push(R(482, 150, 82, 8, '#E9D3AE', { w: 1.8, s: '#B99A6E' }));
+      kids.push(R(492, 120, 62, 32, '#FBF1DE', { w: 2, s: '#C6A87C' }));
+      kids.push(R(488, 114, 70, 8, '#E9D3AE', { w: 1.8, s: '#B99A6E' }));
+      for (const [wx, wy] of [[496, 128], [526, 128], [494, 166], [540, 166]]) {
+        kids.push(R(wx, wy, 13, 13, '#BFE3FB', { w: 1.6, s: '#C6A87C' }));
+        kids.push(L(wx + 6.5, wy, wx + 6.5, wy + 13, '#C6A87C', 1.2));
+      }
+      kids.push(s('path', { d: 'M 516 210 L 516 178 Q 524 172 532 178 L 532 210 Z', fill: '#7A4A2A', stroke: '#5E3720', 'stroke-width': 1.6 }));
+      kids.push(L(492, 210, 560, 210, '#B99A6E', 2));
+      // the compound wall, with a real gap for the gate so the bars read as a gate and not as a barred window
+      kids.push(R(486, 206, 28, 18, '#EFDCB8', { w: 1.8, s: '#C0A276' }));
+      kids.push(R(484, 202, 32, 6, '#DCC39A', { w: 1.6, s: '#B99A6E' }));
+      kids.push(R(540, 206, 48, 18, '#EFDCB8', { w: 1.8, s: '#C0A276' }));
+      kids.push(R(538, 202, 52, 6, '#DCC39A', { w: 1.6, s: '#B99A6E' }));
+      for (const gx of [518, 526, 534]) kids.push(L(gx, 200, gx, 224, '#8A6D3B', 2));
+      kids.push(L(514, 200, 540, 200, '#8A6D3B', 2), L(514, 212, 540, 212, '#8A6D3B', 1.8));
+      kids.push(CIRC(578, 214, 7, '#7FB25E', { w: 0 }), CIRC(585, 209, 5.5, '#8FB96E', { w: 0 }));
+      // ---- the lane, and the people of the street in front of their doors
+      kids.push(R(0, 224, W, 76, 'url(#id-lane)', { w: 0 }));
+      kids.push(s('path', { d: 'M -10 246 Q 200 238 610 250', fill: 'none', stroke: 'rgba(255,253,246,.34)', 'stroke-width': 6 }));
+      kids.push(s('path', { d: 'M -10 268 Q 210 260 610 272', fill: 'none', stroke: 'rgba(120,92,52,.10)', 'stroke-width': 5 }));
+      const SHIRTS = ['#6FA8DC', '#E08A62', '#79B98F', '#B08BD0', '#D9A24E'];
+      const person = (x, feet, i) => [
+        s('ellipse', { cx: x, cy: feet + 1.5, rx: 7, ry: 2.4, fill: 'rgba(90,70,40,.22)' }),
+        L(x - 2.3, feet, x - 2.3, feet - 7, '#5B4A78', 2.4),
+        L(x + 2.3, feet, x + 2.3, feet - 7, '#5B4A78', 2.4),
+        R(x - 5.2, feet - 21, 10.4, 15, SHIRTS[i % SHIRTS.length], { w: 1.4, s: '#6B5A8A', r: 4.6 }),
+        CIRC(x, feet - 25, 4.8, '#F3C89C', { w: 1.4, s: '#C08E5E' }),
+      ];
+      homes.forEach((cx, i) => kids.push(...person(cx + 10, 238, i)));
+      kids.push(...person(546, 238, 1));
+      // ---- the money: one pile per household, standing in the lane, on one fixed scale
+      const pile = (x, income) => {
+        const h = (income / COIN) * PER, w = 14 + Math.min(7, h / 24);
+        const out = [s('ellipse', { cx: x, cy: LANE + 2, rx: w / 2 + 3, ry: 3.2, fill: 'rgba(90,70,40,.24)' })];
+        const n = Math.floor(h / PER + 1e-6);
+        for (let i = 0; i < n; i++) out.push(R(x - w / 2, LANE - (i + 1) * PER, w, PER, 'url(#id-coin)', { w: 1, s: '#C08A2E', r: 1.6 }));
+        const part = h - n * PER;
+        if (part > 0.8) out.push(R(x - w / 2, LANE - h, w, part, '#F3C765', { w: 1, s: '#C08A2E', r: 1.4 }));
+        return out;
+      };
+      homes.forEach((cx) => kids.push(...pile(cx - 8, poorEach)));
+      kids.push(...pile(574, richEach));
+      // ---- the average: a taut line across the lane at the height of five coins, and its brass plate
+      const AVG_Y = LANE - (AVG / COIN) * PER;
+      kids.push(s('line', { x1: 6, y1: AVG_Y, x2: 594, y2: AVG_Y, stroke: '#E8853A', 'stroke-width': 2.6, 'stroke-dasharray': '10 7', 'stroke-linecap': 'round' },
+        calm ? [] : [s('animate', { attributeName: 'stroke-dashoffset', from: '0', to: '-34', dur: '2.6s', repeatCount: 'indefinite' })]));
+      // the line is a string stretched between two stakes in the lane, and the label is a board on the left stake
+      kids.push(L(12, AVG_Y, 12, LANE + 1, '#8A6D3B', 4));
+      kids.push(L(584, AVG_Y, 584, LANE + 1, '#8A6D3B', 4));
+      kids.push(R(8, AVG_Y - 26, 206, 24, '#FFFDF6', { w: 1.8, s: '#C9A96E', r: 5 }));
+      kids.push(T(18, AVG_Y - 9, 'average  $10,000 a person', { z: 16, w: 800, a: 'start', f: '#8A5A1E' }));
+      // a bird over the street, and two tufts on the verge
+      kids.push(s('path', { d: 'M 236 96 q 5 -5 10 0 q 5 -5 10 0', fill: 'none', stroke: '#6B5A8A', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+      for (const [gx, gh] of [[392, 8], [410, 6], [300, 7]]) kids.push(s('path', { d: `M ${gx} 226 q 2 -${gh} 7 -${gh + 2}`, fill: 'none', stroke: '#7FA35C', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+      // a few tufts at the very front edge, so the lane has a foreground and not a cut-off
+      for (const [gx, gh] of [[10, 9], [236, 7], [420, 8], [556, 6]]) kids.push(s('path', { d: `M ${gx} 301 q 2 -${gh} 8 -${gh + 2}`, fill: 'none', stroke: '#6E9A4E', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+      return { kids, say: share === 10
+        ? `The average is $${AVG.toLocaleString('en-IN')} a person, and here the share is equal: every pile on the street is the same.`
+        : `The average stays at $${AVG.toLocaleString('en-IN')} a person. With the richest tenth taking ${share}%, a typical person gets about $${poorEach.toLocaleString('en-IN')} while each of the richest gets $${richEach.toLocaleString('en-IN')}.` };
     },
   },
   startup: {
