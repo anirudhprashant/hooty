@@ -1907,6 +1907,69 @@ function finishReask(rendered, response) {
   persist();
 }
 
+// The praise clauses above, as the key both sides of the comparison go through: punctuation and the invisible joiners
+// that Devanagari copy carries are dropped so "बहुत बढ़िया!" and "बहुत बढ़िया" are the same clause.
+function praiseKey(s) {
+  return String(s).replace(/[!।.,;:…"'‘’“”\s\u200c\u200d\u093c]+/g, '').toLowerCase();
+}
+
+// The same explanation with its praise taken out. Splitting on Devanagari danda, full stop and exclamation keeps each
+// clause's own punctuation, so the reason that remains reads as it was written.
+function withoutPraise(text) {
+  const parts = String(text).match(/[^!।.]+[!।.]?/g) || [];
+  return parts.filter((p) => !PRAISE_CLAUSES.has(praiseKey(p))).join('').replace(/\s+/g, ' ').trim();
+}
+
+// A graded card carries one explanation and the sheet shows it under both verdicts, so cards written as praise
+// ("Well done! …", "बहुत बढ़िया! …", sometimes as the last sentence rather than the first) congratulated a child
+// under a red Wrong heading. On a miss the praise clauses come out and the reason they were wrapped around stays;
+// the right sheet keeps the warm line. Whole clauses only, compared with their punctuation stripped, so a sentence
+// that merely begins with a praise word is untouched; every clause below is one measured in the packs today.
+const PRAISE_CLAUSES = new Set([
+  "A clever idea!", "Amazing!", "Brilliant reasoning!", "Brilliant thinking!", "Brilliant!",
+  "Clever thinking!", "Correct!", "Exactly right!", "Exactly!", "Excellent grouping!", "Excellent recall!",
+  "Excellent!", "Good choice!", "Good job spotting them!", "Good job!", "Good listening!", "Good measuring!",
+  "Good remembering!", "Good spot!", "Good spotting!", "Good thinking!", "Good try!", "Good work!",
+  "Great challenge!", "Great choice!", "Great circle spotting!", "Great counting!",
+  "Great job checking the gap!", "Great job!", "Great listening!", "Great memory!", "Great recall!",
+  "Great remembering!", "Great sharing!", "Great spotting!", "Great start!", "Great thinking!", "Great work!",
+  "Keep going!", "Lovely careful reading!", "Lovely reasoning!", "Lovely work!", "Nice choice!",
+  "Nice counting!", "Nice job!", "Nice start!", "Nice thinking!", "Nice work!", "Perfect!", "Right!",
+  "Sharp observation!", "Spot on!", "Superb thinking!", "Superb work!", "That is right!",
+  "Well done for spotting this!", "Well done if you remembered!", "Well done!", "Well spotted!",
+  "Well thought out!", "Well thought!", "Yes!", "You chose it correctly!", "You found it!",
+  "You found the full definition!", "You found the negative exponent!", "You found the right place!",
+  "You found the starting pair!", "You found them!", "You got it!", "You spotted it!",
+  "You spotted the clue well!", "You spotted the key idea!", "You spotted the key rule!",
+  "You spotted the pattern!", "You spotted the reason!", "You spotted the right effect!",
+  "You spotted the right helper!", "आपने बहुत अच्छा सोचा!", "आपने सही पहचाना!", "तुमने अच्छा जोड़ा!",
+  "तुमने अच्छा सोचा!", "तुमने कहानी ध्यान से सुनी!", "तुमने ठीक पहचाना!", "तुमने ध्यान से देखा!",
+  "तुमने ध्यान से पढ़ा!", "तुमने ध्यान से पढ़ा, शाबाश!", "तुमने ध्यान से सुना!", "तुमने बिलकुल ठीक याद रखा!",
+  "तुमने सही कहा!", "तुमने सही चुना!", "तुमने सही पहचाना!", "तुमने सही याद किया, शाबाश!", "तुमने सही सोचा!",
+  "ध्यान से देखा!", "बढ़िया!", "बहुत अच्छा!", "बहुत अच्छे से याद किया!", "बहुत अच्छे से याद रखा!",
+  "बहुत अच्छे!", "बहुत खूब!", "बहुत बढ़िया!", "बिलकुल ठीक!", "बिलकुल सही!", "बिलकुल!", "बिल्कुल सही!",
+  "बिल्कुल!", "यह बहुत अच्छा सोचा तुमने!", "वाह!", "शानदार!", "शाबाश!", "शाबाश, तुमने पाठ याद रखा!",
+  "शाबाश, सही पहचाना!", "समझना बहुत अच्छा!", "सही उत्तर है!", "सही उत्तर!", "सही जवाब दिया, शाबाश!",
+  "सही जवाब!", "सही पकड़ा!", "सही पहचान!", "सही सोचा!", "सही है!", "सही!", "हाँ!",
+  "Well done if you remembered him!",
+  "Well done for spotting his real worry!",
+  "Well done for spotting the right sense!",
+  "That’s right!",
+  "You chose the matching word!",
+  "That's it!",
+  "That's right!",
+  "Well done if you picked it!",
+  "Well done if you spotted it!",
+  "सही जवाब चुनकर बहुत अच्छा किया!",
+  "तुमने कहानी की भावना ठीक समझी!",
+  "तुमने ध्यान से सोचा, बहुत अच्छा!",
+  "तुमने ध्यान से पढ़ा, बहुत अच्छा!",
+  "You are getting really good at this!",
+  "Well done if you picked the full list!",
+  "Well done for thinking it through!",
+  "Well done if you picked the flow of charge!",
+].map(praiseKey));
+
 function showFeedback(s, activity, correct, response = {}, opts = {}) {
   // A wrong answer teaches: say what that particular mistake usually is, then walk through the solution with a picture.
   const slip = !correct && activity.why && activity.options ? activity.why[activity.options[response.choice]] : '';
@@ -1917,9 +1980,12 @@ function showFeedback(s, activity, correct, response = {}, opts = {}) {
   // The different question can test another line of the same card. When it does, the child needs the whole
   // remember-list, not just the line the missed question asked about.
   const reveal = opts.retake ? revealFor(activity, chapterFor(activity), { whole: !!opts.retake.whole }) : null;
+  // Under a miss the explanation loses its praise clauses: what is left is the reason, which is what teaches. Both
+  // the sheet and the read-aloud button use this, so a child who asks the device to read it gets the same honest text.
+  const body = !correct && activity.explanation ? withoutPraise(activity.explanation) : activity.explanation;
   // The sheet is where the teaching happens, so it can be read out: the verdict, the note about the slip, the working,
   // and the explanation. Clips do not exist for feedback, so this uses the device voice like the question button.
-  const teach = [correct ? t('correct') : t('wrong'), slip || '', ...(steps || []), !steps && activity.explanation ? activity.explanation : '']
+  const teach = [correct ? t('correct') : t('wrong'), slip || '', ...(steps || []), !steps && body ? body : '']
     .map((x) => (x || '').trim()).filter(Boolean).join('. ');
   const saySheet = el('button', { class: 'icon-btn icon-btn--sm', type: 'button', 'aria-label': t('readFeedback'), title: t('readFeedback'), onclick: () => speak([{ text: plain(teach) }], speechLang()) }, [icon('speaker')]);
   // Focus lands inside this panel, so it needs a name: without one a screen reader announces "Continue, button" with no
@@ -1935,7 +2001,7 @@ function showFeedback(s, activity, correct, response = {}, opts = {}) {
     slip ? el('p', { class: 'sheet__why', text: slip }) : null,
     model ? el('figure', { class: 'model-fig' }, [model]) : null,
     steps ? el('ol', { class: 'sheet__steps' }, steps.map((x) => el('li', { text: x })))
-      : (activity.explanation ? el('p', { class: 'sheet__body', text: activity.explanation }) : null),
+      : (body ? el('p', { class: 'sheet__body', text: body }) : null),
     reveal ? rememberBlock(reveal, w) : null,
   ]);
   const actions = el('div', { class: 'activity__actions' });
