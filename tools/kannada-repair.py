@@ -430,8 +430,14 @@ def swap_marks(text):
 
     Its own function because the glyph overrides run *after* tidy(): `ಮನ¸ು್ಸ` only becomes `ಮನಸು್ಸ` once `¸`
     turns into ಸ, so the swap has to be given a second chance on the finished line or the word stays unreadable.
+
+    The virama (U+0CCD) is deliberately not in the sign class. It used to be, through the `\\u0CBE-\\u0CD6`
+    range, and that made a doubled virama look like "a sign that belongs after the next consonant": the Class 5
+    page's `ಸ್ಟಾಫಡ್್ರಷೈರಿನಲ್ಲಿ` (Staffordshire) came out `ಸ್ಟಾಫಡ್ರ್ಷೈರಿನಲ್ಲಿ`, and `ಮಾಚ್್ರ` (ಮಾರ್ಚ್) came out
+    `ಮಾಚ್ರ್` — both wrong, and both read like Kannada. A doubled virama is the font's one stroke printed twice
+    and is handled by DOUBLE_VIRAMA below, deliberately, where a word-final pair can be placed with proof.
     """
-    swap = re.compile('([\u0C95-\u0CB9])([' + '\u0CBE-\u0CD6\u0CE2-\u0CE3' + '])\u0CCD([\u0C95-\u0CB9])')
+    swap = re.compile('([\u0C95-\u0CB9])([' + '\u0CBE-\u0CCC\u0CCE-\u0CD6\u0CE2-\u0CE3' + '])\u0CCD([\u0C95-\u0CB9])')
     previous = None
     while previous != text:
         previous = text
@@ -447,8 +453,10 @@ def swap_marks(text):
 # consonant. Moving it there changes no letter, adds none and drops none (the character count is identical),
 # which is why it is safe over the page text itself (--normalize) and not only inside the repair.
 # Words where the second consonant is followed by anything else in the Kannada block are left alone: there the
-# extra stroke starts another glyph run, not a word-final mark.
-DOUBLE_VIRAMA = re.compile('([\u0C95-\u0CB9])\u0CCD\u0CCD([\u0C95-\u0CB9])(?=[^\u0C80-\u0CFF]|$)')
+# extra stroke starts another glyph run, not a word-final mark. ರ is left out for the same reason: `ಮಾಚ್್ರ` can
+# be ಮಾರ್ಚ್ (the ra is a reph and belongs before the ಚ) or a ಸ್ರ-style conjunct (`ಹೆಸ್್ರ`), the two readings
+# need different letters and only the word says which, so a ರ pair stays as the page printed it (defect #49).
+DOUBLE_VIRAMA = re.compile('([\u0C95-\u0CB9])\u0CCD\u0CCD([\u0C95-\u0CAF\u0CB1-\u0CB9])(?=[^\u0C80-\u0CFF]|$)')
 
 
 def font_order(text):
