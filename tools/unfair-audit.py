@@ -94,13 +94,37 @@ def apply_fixes(path):
             acts = d if isinstance(d, list) else (d.get('activities') or [])
             changed = False
             for act in acts:
-                if isinstance(act, dict) and act.get('id') == f['id']:
-                    act.update(f['set'])
-                    why = unfair(act)
-                    if why:
-                        failed.append((f['book'], f['id'], why))
-                    changed = True
-                    hit += 1
+                # An id is unique inside a lesson but a book's work dir keeps older copies (draft/,
+                # lessons/, ship/). When the copies disagree on type (one truefalse, one mcq), a fix
+                # meant for the mcq must not overwrite the truefalse card: name the type in the fix.
+                if not isinstance(act, dict) or act.get('id') != f['id']:
+                    continue
+                if f.get('type') and act.get('type') != f['type']:
+                    continue
+                if f.get('file') and str(p.relative_to(ROOT)) != f['file']:
+                    continue
+                old_opts = list(act.get('options') or [])
+                old_why = act.get('why') if isinstance(act.get('why'), dict) else None
+                act.update(f['set'])
+                if old_why is not None and 'options' in f['set']:
+                    # `why` is keyed by the option's text, so replacing an option orphans its feedback.
+                    # Re-key by position: a distractor that was lengthened keeps the line it had.
+                    new_opts = act.get('options') or []
+                    new_why = {}
+                    for k, o in enumerate(new_opts):
+                        if o in old_why:
+                            new_why[o] = old_why[o]
+                        elif k < len(old_opts) and old_opts[k] in old_why:
+                            new_why[o] = old_why[old_opts[k]]
+                    if new_why:
+                        act['why'] = new_why
+                    else:
+                        act.pop('why', None)
+                why = unfair(act)
+                if why:
+                    failed.append((f['book'], f['id'], why))
+                changed = True
+                hit += 1
             if changed:
                 if isinstance(d, list):
                     p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
