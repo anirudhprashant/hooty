@@ -803,6 +803,18 @@ def read_line_words(text, fixups):
         if not re.search('[\u0C80-\u0CFF]', token) or not any(char in LETTERKEYS for char in token):
             continue
         options = [reading for reading in readings(token, fixups) if known(reading)]
+        if len(options) > 1:
+            # Two readings of one torn token that differ only in where the reph sits are both words the books
+            # print, and nothing in the page says which one this is: the font types the reph after the
+            # consonant it belongs over and Unicode puts it before, but a subscript ra is the same two
+            # characters the other way and only the word itself says which (defect #49). The corpus cannot
+            # settle it either, because the converter reads every reph the same way, so the wrong side of the
+            # pair is itself in the corpus (`ಸವ್ರ` for ಸರ್ವ, `ಕತ್ರವ್ಯ` for ಕರ್ತವ್ಯ — 210 page lines each).
+            # Choosing whichever side the corpus happens to hold would put a wrong word in a child's book, so
+            # a line like that waits for the page, the same way a doubtful base does.
+            for earlier, later in itertools.combinations(options, 2):
+                if later in reph_positions(earlier) or earlier in reph_positions(later):
+                    return None
         if not options:
             # The word's last vowel sign was printed one line further on, so the letters are certain and the
             # sign is the only thing missing: `ಪ್ರಾಮಾಣಿಕತ` for ಪ್ರಾಮಾಣಿಕತೆ, `ದಿನಾಚರಣ` for ದಿನಾಚರಣೆ,
@@ -972,10 +984,19 @@ def mid_word(text):
     """True when this reading line starts in the middle of a word.
 
     A Kannada line can never open on a dependent vowel sign, a virama or the font's head stroke: every one of
-    them hangs off a letter that was printed before it. So a line that opens with one is not a line at all, it
-    is the tail of the line above — pdftotext broke one printed line in two when the font set it as separate
-    glyph runs.
+    them hangs off a letter that was printed before it. So a line that does is not a line at all, it is the
+    tail of the line above — pdftotext broke one printed line in two when the font set it as separate glyph
+    runs.
+
+    The head stroke is tested on the *raw* line, before tidy() runs. residual() calls tidy(), which deletes
+    `À` as a leftover mark, so a line that opens on the stroke came back looking like it opened on a letter and
+    `--join` skipped it. That is the commonest shape a torn word's tail takes (`À ುÀ ್ನ` for the last two
+    letters of a word), and the skip is why the join found 3 lines where this proves 88: the stroke is the one
+    piece of evidence that says the tail belongs to the line before, and it was being erased before the test.
     """
+    raw = text.split()
+    if raw and (raw[0].startswith('À') or raw[0].startswith('\u0CCD')):
+        return True
     text = residual(text)
     if not text:
         return False
