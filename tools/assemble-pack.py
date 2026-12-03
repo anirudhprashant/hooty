@@ -239,9 +239,14 @@ def unfair(a):
         if re.search(r'all of the above|none of the above', ' '.join(o), re.I): return 'all/none of the above'
     if t == 'fillblank':
         if '__' not in pr and 'computed' not in a.get('tags', []): return 'no blank'   # a computed problem asks for a number
-        if any(len(x) > 3 and x.lower() in pr.lower() for x in a.get('answers', [])): return 'prompt contains the answer'
+        # A word-boundary test, not a substring one: 'ports' is not given away by 'airports', and a
+        # checker that says it is deletes a good question (7 of the 78 were this shape).
+        if any(len(x) > 3 and re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', pr, re.I) for x in a.get('answers', [])):
+            return 'prompt contains the answer'
     if t == 'matchpairs' and not all(isinstance(x, str) for pair in a.get('pairs', []) for x in pair): return 'a pair is not text'
-    if t == 'dragorder' and re.search(r'logical|broad|detail|most important|specific', pr, re.I): return 'no single true order'
+    # \blogical\b, because 'chronological' contains 'logical': the old test threw out every sound
+    # chronology card (7 of them) for saying "chronological order".
+    if t == 'dragorder' and re.search(r'\blogical\b|\bbroad\b|\bdetail\b|most important|\bspecific\b', pr, re.I): return 'no single true order'
     return None
 GRADED = lambda a: a['type'] not in ('concept', 'hook', 'passage', 'media', 'worked', 'explore', 'explain')
 
