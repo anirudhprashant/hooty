@@ -49,8 +49,10 @@ LANES = {
     '5d42a68983a6': 'integrate + publish',
 }
 
-HOOTY = ("lower(coalesce(title,'')) like '%hooty%' or lower(coalesce(cwd,'')) like '%hooty%' "
-         "or thread_id in ('4476','2286')")
+HOOTY = ("(lower(coalesce(cwd,'')) like '%hooty%' "
+         "or lower(coalesce(title,'')) like 'hooty team%' "
+         "or lower(coalesce(title,'')) like 'hooty short%') "
+         "and coalesce(billing_base_url,'') not like '%open-design%' ")
 
 
 def load_config():

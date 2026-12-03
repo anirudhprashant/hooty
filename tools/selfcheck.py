@@ -263,6 +263,55 @@ def c_quality_gate():
     return not problems, '; '.join(problems) or 'publish refuses a worse build, baseline present'
 
 
+def c_opendesign():
+    """The lane provider must be wired, correctly split, and actually answering."""
+    import urllib.request
+    problems = []
+    cfg = open(os.path.expanduser('~/.hermes/config.yaml')).read()
+    if 'opendesign:' not in cfg:
+        problems.append('no opendesign provider in config')
+    if 'amr-link.open-design.ai/v1' not in cfg:
+        problems.append('provider base_url wrong')
+    env = {}
+    for line in open(os.path.expanduser('~/.hermes/.env')):
+        if '=' in line and not line.strip().startswith('#'):
+            k, v = line.split('=', 1)
+            env[k.strip()] = v.strip()
+    key = env.get('OPENDESIGN_API_KEY')
+    if not key:
+        problems.append('OPENDESIGN_API_KEY unset')
+    want = {'bef7b64d4018': 'eco', '4d1dd81d7117': 'eco', '49f1cfb63689': 'eco',
+            '9c70c69f3991': 'eco', 'f227a039aaf7': 'flash', 'd5fbe248bac5': 'flash',
+            '5d42a68983a6': 'flash'}
+    jobs = load_jobs()
+    for jid, tier in want.items():
+        j = jobs.get(jid) or {}
+        model = str(j.get('model') or '')
+        if str(j.get('provider') or '') != 'opendesign':
+            problems.append(f'{jid} not on opendesign')
+        elif tier == 'eco' and model != 'deepseek-v4.1-flash-eco':
+            problems.append(f'{jid} should be eco, is {model}')
+        elif tier == 'flash' and model != 'deepseek-v4.1-flash':
+            problems.append(f'{jid} should be flash, is {model}')
+    live = 'not tested'
+    if key and not problems:
+        body = json.dumps({'model': 'deepseek-v4.1-flash-eco',
+                           'messages': [{'role': 'user', 'content': 'ok'}],
+                           'max_tokens': 8}).encode()
+        req = urllib.request.Request(
+            'https://amr-link.open-design.ai/v1/chat/completions', data=body,
+            headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+                     'User-Agent': 'hermes-selfcheck/1.0'})
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                live = f'live {r.status}'
+                if r.status != 200:
+                    problems.append(f'gateway answered {r.status}')
+        except Exception as e:
+            problems.append(f'gateway call failed: {type(e).__name__} {str(e)[:80]}')
+    return not problems, '; '.join(problems) or f'7 lanes split eco/flash, {live}'
+
+
 CHECKS = [
     ('budget.json sane', c_budget_file),
     ('budget tool answers', c_budget_tool),
@@ -276,6 +325,7 @@ CHECKS = [
     ('hourly crons present', c_hourly_crons),
     ('lane briefs wired', c_brief_scripts),
     ('publish refuses worse questions', c_quality_gate),
+    ('opendesign lanes answer', c_opendesign),
 ]
 
 
