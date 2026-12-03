@@ -4572,9 +4572,19 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-04 05:18",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-04 05:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Integrator pass 4 Dec: restored the page's own correct option at its index and moved the padded text into a distractor slot on all 7 cards (english-g6 ch5-l2-a4, hindi-g10 ch2-l1-a8/ch7-l2-a3, hindi-g8 ch4-l4-a2, science-g10 ch1-l5-a7/ch11-l4-a2, mathematics-g6 ch7-l3-a7), and corrected those entries in work/qa/unfair-fixes-lessons.json so a re-apply cannot undo it. Live publish caafc3a1 (built 2026-12-03T23:49:15Z): science-g10 reads 'A white insoluble substance', hindi-g10 offers 'मानवीय मर्यादाओं और आदर्शों के', english-g6 'poured onto a wax figure', hindi-g8 'गंगा के किनारे, पानी के बहुत पास'; all five packs checked by curl."
+    }
+   ],
+   "fixed_at": "2026-12-04 05:27",
+   "fix_commit": "caafc3a1",
+   "fix_evidence": "Integrator pass 4 Dec: restored the page's own correct option at its index and moved the padded text into a distractor slot on all 7 cards (english-g6 ch5-l2-a4, hindi-g10 ch2-l1-a8/ch7-l2-a3, hindi-g8 ch4-l4-a2, science-g10 ch1-l5-a7/ch11-l4-a2, mathematics-g6 ch7-l3-a7), and corrected those entries in work/qa/unfair-fixes-lessons.json so a re-apply cannot undo it. Live publish caafc3a1 (built 2026-12-03T23:49:15Z): science-g10 reads 'A white insoluble substance', hindi-g10 offers 'मानवीय मर्यादाओं और आदर्शों के', english-g6 'poured onto a wax figure', hindi-g8 'गंगा के किनारे, पानी के बहुत पास'; all five packs checked by curl."
   },
   {
    "id": 229,
@@ -4583,9 +4593,19 @@
    "kind": "data",
    "found_by": "integrator",
    "found_at": "2026-12-04 05:18",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-04 05:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1."
+    }
+   ],
+   "fixed_at": "2026-12-04 05:27",
+   "fix_commit": "caafc3a1",
+   "fix_evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1."
   }
  ]
 }
