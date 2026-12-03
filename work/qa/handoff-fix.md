@@ -1,3 +1,70 @@
+# Fix lane handoff — 2026-12-04 04:00 IST pass
+
+Branch `shift/fix`, merged main at start. Worked from `work/qa/verify-2026-12-04-0300.md` (live build
+`380d1e60`). Commit: `a43dcb82`.
+
+## #217 residual — 7 graded cards still opened a wrong answer with praise
+
+**Defect:** the engine's praise list knew `Great memory!` but not a bare `Great!`, not `Good memory` and not
+`Good recall`, so those clauses were left standing under the red heading. Live proof in the report:
+`english-g2-ch11-l4` step 10, wrong pick → "Not quite" + "Great! “Monkey” is shown as “mon” and “key”.".
+
+**Changed:**
+- `public/engine/app.js` — `PRAISE_CLAUSES` gains `Great!`, `Good memory!`, `Good recall!`. The comparison key
+  drops punctuation, so the list's `Good memory!` also strips the sentence-final `Good memory.`.
+- `tools/praise-lead.py` — the gate used to look for marker words only in clauses that *end* with `!`, which is
+  why `Great!` (no trailing space after the marker) and `Good recall.` (ends with a full stop) both slipped
+  through. It now runs the engine's own `withoutPraise` in Python against the clause list it reads out of
+  app.js, and flags any clause left behind that is built only from praise words (`PRAISE_ONLY`). That found
+  two more real ones the report had not listed — `You chose well.` (english-g1-ch2-boss-a1) and
+  `That is correct.` (mathematics-g10-ch1-l4-a8) — both now in the list.
+
+**Before → after, measured** (engine's own strip over the 7 named cards):
+- `english-g2-ch11-l4-a3`: `Great! “Monkey” is shown as “mon” and “key”.` → `“Monkey” is shown as “mon” and “key”.`
+- `english-g2-ch11-l4-a9`: `Great! “Farida” is shown in three parts…` → `“Farida” is shown in three parts…`
+- `english-g8-ch4-l6-a2`: `Good recall. Grandfather called the tree special…` → `Grandfather called the tree special…`
+- `mathematics-g2-ch10-l4-a7`: `Great! Adding 50, 2, 1 and 1 gives 54 rupees.` → `Adding 50, 2, 1 and 1 gives 54 rupees.`
+- `social-science-g7-ch16-l2-a2`, `-ch19-l1-a7`: same shape, `Great!` gone, reason kept.
+- `class6-sst-ch2-l4-a8`: `…than the Southern Hemisphere. Good memory.` → trailing praise gone.
+
+**Seen at 390×844** (local build on the fix branch, `/tmp/pr2/wrong-11.png`): the sheet reads **Not quite** and
+body "“Monkey” is shown as “mon” and “key”." Right sheet untouched: `hindi-g10-ch1-l2` with `WATCH` still
+returns "… आई है। बहुत बढ़िया!" on a correct pick. `python3 tools/praise-lead.py --check` → 927 cards
+stripped, 42 books, 0 unlisted clauses, 0 residue, exit 0.
+
+## Verify item 2 — science-g8-ch1-l3 asked a meaningless question and only rewarded recital
+
+**Defect:** the hook and checkpoint both read "Why do pressure, particles, and mixtures behave in such
+different ways?" — pressure does not behave, and the three nouns are three separate topics. The checkpoint's
+good answer was the concept paragraph verbatim, so it rewarded recital.
+
+**Changed:** `work/science-g8/ch01/reading.json` hook → "What do a gust of wind, boiling water and dissolving
+sugar have in common?" (a single question the lesson's three strands actually answer). An explicit checkpoint
+card in `work/science-g8/ch01/ship/3.json` (and the same card in the pack) replaces the generated one, with a
+short model answer about particles, pressure and dissolving instead of the page text. Built pack changed by
+13 lines only — a full `assemble-pack science-g8` would also pull unrelated ch3-l5 cards and
+`estimatedMinutes` drift, so those were left out as before.
+
+**Seen:** local walk of `science-g8-ch1-l3` at 390×844 — hook card reads the new question in full
+(`/tmp/sc8/-0-hook.png`), checkpoint reads it with "Show a good answer" revealing the model answer and four
+points, Next on screen (`/tmp/sc8/probe-after.png`). `validate-pack` All good; hook-audit on science-g8: opening
+screen clear of the fold.
+
+## Still open (from the 03:00 report)
+
+- **#172** three-option MCQs, 445 live (the-world-around-us-g5 56, science-g10 55, hindi-g10 36, english-g10 30).
+- **#5** maths-g9 thin feedback, 6 lessons under 40% — teach lane.
+- **Checkpoint answers are the concept body verbatim across the generated corpus.** One lesson now has a model
+  answer; the rest is a `assemble-pack.py` decision affecting 3,600 lessons, not a per-card edit — teach lane.
+- **The ch1-l3 concept card still crams pressure, particle motion and substances into one card.** The lesson is
+  built from two NCERT pages as one unit; splitting it is teach-lane lesson design, not a fix.
+- **#196/#197/#194**, **#12/#13** Kannada reph unchanged.
+
+## Publish
+
+`cronjob_manage` is not in this session's toolset, so nothing was published by hand. `work/qa/PUBLISH_NOW`
+carries the line for this pass.
+
 # Fix lane handoff — 2026-12-03 20:00 IST pass
 
 Branch `shift/fix`, merged main at start (fast-forward to `7015e957`, so the 03:45 fixes are on main now).
