@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch4-l3",
+ "id": "mathematics-g3-ch4-l3-x1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Chirag moves forward from 19 by the number 54 on the dice. Which calculation shows his new position?",
+  "options": [
+   "54 - 19 = 34",
+   "19 + 54 = 73",
+   "19 + 54 = 34",
+   "54 - 19 = 73"
+  ],
+  "answer": 1,
+  "explanation": "Moving forward means adding 54 to 19."
+ },
+ "after": {
+  "prompt": "Chirag moves forward from 19 by 54. Which calculation shows his new position?",
+  "options": [
+   "Add 54 to 19 to get 73",
+   "Add 54 to 19 to get 34",
+   "Take 19 from 54 to get 35",
+   "Take 54 from 19 to get 73"
+  ],
+  "answer": 0,
+  "explanation": "Moving forward on the number line means adding, so 19 + 54 = 73; the subtraction lines move him backwards instead, because a forward move adds the die number to his position.",
+  "why": {
+   "Add 54 to 19 to get 34": "Adding is the right move, but 19 + 54 is 73, not 34.",
+   "Take 19 from 54 to get 35": "This subtracts, so it moves him backwards instead of forwards.",
+   "Take 54 from 19 to get 73": "This both subtracts and swaps the numbers, so it does not show a forward move."
+  }
+ },
+ "why": "the options were four permuted calculations with only the shape to tell them apart; the feedback now names the direction error and the arithmetic error separately"
+}

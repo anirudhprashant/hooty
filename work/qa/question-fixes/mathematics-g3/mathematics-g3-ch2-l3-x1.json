@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch2-l3",
+ "id": "mathematics-g3-ch2-l3-x1",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One child describes the example using the cuboid, cylinder, and cone. Which description would help the others rebuild it?",
+  "options": [
+   "Place the cone on top of the cylinder first, then join the cylinder to the cuboid.",
+   "Join the cylinder to the cuboid, but omit the cone because it is not needed.",
+   "Place the cone on top of the cylinder, but do not join the cylinder to the cuboid.",
+   "Join the cylinder to the cuboid first, then place the cone on top of the cylinder."
+  ],
+  "answer": 3,
+  "explanation": "This gives the same joining order as the example."
+ },
+ "after": {
+  "prompt": "The example joins a cylinder to a cuboid, with a cone on top. Which description lets another group rebuild it?",
+  "options": [
+   "Join the cylinder to the cuboid, then add the cone on top.",
+   "Put the cone on the cylinder before joining the cuboid.",
+   "Join the cylinder to the cuboid, but leave the cone out.",
+   "Put the cone on the cylinder, but leave the cuboid out."
+  ],
+  "answer": 0,
+  "explanation": "The example builds from the base up: the cylinder is joined to the cuboid before the cone is placed on it, so a description that starts with the cone cannot be followed in order, because the cone has nothing to rest on yet.",
+  "why": {
+   "Put the cone on the cylinder before joining the cuboid.": "The cone is placed last, so a description that starts with it cannot be followed.",
+   "Join the cylinder to the cuboid, but leave the cone out.": "The example includes the cone on top, so leaving it out rebuilds something else.",
+   "Put the cone on the cylinder, but leave the cuboid out.": "The cuboid is the base the example starts from, so it cannot be left out."
+  }
+ },
+ "why": "the old summary said \"This gives the same joining order as the example\", which is circular; the new one explains why the order matters"
+}

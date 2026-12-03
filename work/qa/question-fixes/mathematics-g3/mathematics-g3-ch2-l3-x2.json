@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch2-l3",
+ "id": "mathematics-g3-ch2-l3-x2",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "Four children are playing the construction game. One child has chosen three shapes and described their sequence. What should the other three children do next?",
+  "options": [
+   "Wait for a fifth child to join before beginning any construction.",
+   "Use the description to build the same shape without seeing the original.",
+   "Choose three different shapes and make another construction instead.",
+   "Ask the first child to show the original rather than describing it."
+  ],
+  "answer": 1,
+  "explanation": "The other children must copy the described construction without seeing it."
+ },
+ "after": {
+  "prompt": "One child describes a construction. What should the other three children do next?",
+  "options": [
+   "build the same shape from the description alone",
+   "wait for a fifth child before starting",
+   "choose three new shapes and build something else",
+   "ask to see the original construction first"
+  ],
+  "answer": 0,
+  "explanation": "The game tests whether a description is clear enough to build from, so the others must work from the words alone; seeing the original would remove the need to follow the description, because they could simply copy it.",
+  "why": {
+   "wait for a fifth child before starting": "The game uses groups of four or five, so four children can begin.",
+   "choose three new shapes and build something else": "The group must rebuild the same shape, not a new one.",
+   "ask to see the original construction first": "Seeing the original is not allowed in the game, so the description is all they have."
+  }
+ },
+ "why": "the summary restated the rule without a reason; the new one says why the description alone is the test of the game"
+}

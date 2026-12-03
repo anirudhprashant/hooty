@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch11-l6",
+ "id": "mathematics-g3-ch11-l6-d4",
+ "fails": [
+  "too-long-for-the-grade",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Three same-sized balls lie in a game box. Their weights are all different. One is red, one is orange, and one is green. Red and orange are weighed. Red's pan goes down. What do we know?",
+  "options": [
+   "The green ball is heavier than both, but red's place is unknown.",
+   "The red ball is heavier than green, but orange's place is unknown.",
+   "The orange ball is heavier than red, but green's place is unknown.",
+   "The red ball is heavier than orange, but green's place is unknown."
+  ],
+  "answer": 3,
+  "explanation": "Red beats orange, but green was not compared with either ball."
+ },
+ "after": {
+  "prompt": "Red and orange balls are weighed. Red's pan goes down. What can we tell about the balls?",
+  "options": [
+   "Red is heavier than orange, but green was not weighed.",
+   "Green must be the heaviest, because red was not weighed.",
+   "Orange is heavier than red, since red's pan went down.",
+   "Green was not weighed, so red must be the heaviest."
+  ],
+  "answer": 0,
+  "explanation": "The heavier ball pulls its pan down, so red is heavier than orange. Green was never put on the balance, which is why its place stays unknown.",
+  "why": {
+   "Green must be the heaviest, because red was not weighed.": "Green was never weighed, so nothing can make it the heaviest.",
+   "Orange is heavier than red, since red's pan went down.": "A lower pan means that side is heavier, so orange is lighter, not heavier.",
+   "Green was not weighed, so red must be the heaviest.": "Red and green were never weighed together, and orange was weighed."
+  }
+ },
+ "why": "the stem carried three facts in 30 words and the summary never named the rule; the new one keeps the reasoning, shortens the stem and says why green stays unknown"
+}

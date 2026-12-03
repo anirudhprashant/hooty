@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch1-l6",
+ "id": "mathematics-g3-ch1-l6-d1",
+ "fails": [
+  "too-long-for-the-grade",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Mala sees other children at school. A classmate says, \"I only need to look at my own hair.\" Is that enough for the class activity? Why?",
+  "options": [
+   "No, only Mala’s hair style must be seen.",
+   "Yes, one hair style shows how all children comb.",
+   "Yes, Mala’s two ponytails describe the whole class.",
+   "No, every class child’s hair style must be seen."
+  ],
+  "answer": 3,
+  "explanation": "The task asks them to look at all the children in class."
+ },
+ "after": {
+  "prompt": "A child says, 'I only need to look at my own hair for the class table.' What is the best reply?",
+  "options": [
+   "No, every child's hair style must be written down.",
+   "Yes, one hair style shows how the whole class combs.",
+   "Yes, Mala's two ponytails describe every child.",
+   "No, only the children with two ponytails matter."
+  ],
+  "answer": 0,
+  "explanation": "The table counts the whole class, so looking at one child gives only one row; because every child may comb their hair differently, each one must be checked and written down.",
+  "why": {
+   "Yes, one hair style shows how the whole class combs.": "One child's style cannot stand for the class, because the styles differ.",
+   "Yes, Mala's two ponytails describe every child.": "Mala's ponytails are one style, not the style of every child.",
+   "No, only the children with two ponytails matter.": "The table counts every hair style, not only the two-ponytail children."
+  }
+ },
+ "why": "the prompt ran 24 words and the summary restated the task; the new stem is shorter and the feedback gives the reason the whole class must be counted"
+}

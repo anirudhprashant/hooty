@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch3-l6",
+ "id": "mathematics-g3-ch3-l6-d4",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The first list is 109, 112, 124, 134, 146. The second list is 155, 163, 178, 189, 198. The third list is 125, 142, 153, 174, 199. A child says 142 belongs in the first list. What is the best reply?",
+  "options": [
+   "Add 142 to the first list too.",
+   "Leave 142 in the third list.",
+   "Move 142 to no list.",
+   "Move 142 to the second list."
+  ],
+  "answer": 1,
+  "explanation": "142 is already on the third list."
+ },
+ "after": {
+  "prompt": "The third list is 125, 142, 153, 174, 199. A child says 142 belongs in the first list. What is the best reply?",
+  "options": [
+   "It is already on the third list",
+   "Move it to the first list as well",
+   "Move it to the second list instead",
+   "Take it off all the lists"
+  ],
+  "answer": 0,
+  "explanation": "142 is printed in the third list, so it stays there; moving it would take it out of the list it belongs to, because each list holds its own set of numbers.",
+  "why": {
+   "Move it to the first list as well": "The first list does not contain 142, so adding it there would put it in the wrong list.",
+   "Move it to the second list instead": "142 is not a second-list number, so moving it there swaps one mistake for another.",
+   "Take it off all the lists": "142 already has a place on the third list, so removing it loses a correct answer."
+  }
+ },
+ "why": "the old summary said only \"142 is already on the third list\"; the new one gives the reason the lists are separate, and the stem is 24 words"
+}

@@ -203,13 +203,13 @@
          ],
          "prompt": "What did their friend suggest?",
          "options": [
+          "Count the cows leaving.",
           "Call each cow by a name.",
           "Make a mark for each cow.",
-          "Count the cows leaving.",
           "Watch the cows from home."
          ],
-         "answer": 1,
-         "explanation": "Their friend suggested making one mark for every cow leaving the gate.",
+         "answer": 2,
+         "explanation": "Their friend suggested one mark for every cow that leaves the gate. This is because they did not know how to count, so one mark for each cow helped keep track of the cows.",
          "src": [
           {
            "ch": 1,
@@ -2533,23 +2533,28 @@
           "names"
          ],
          "title": "The Names Task",
-         "prompt": "What are you asked to write down?",
+         "prompt": "Anu writes her friends' names: Rita, Sam, Meena, Rahul. Which starting letter is used twice?",
          "options": [
-          "your friends' names",
-          "your daily lessons",
-          "your school timetable",
-          "your favourite games"
+          "S",
+          "A",
+          "R",
+          "M"
          ],
-         "answer": 0,
-         "explanation": "The names task asks you to write down some friends' names.",
+         "answer": 2,
+         "explanation": "Rita and Rahul both begin with R, so R is used twice; counting the first letter of each name shows the repeat, because Sam starts with S and Meena with M.",
          "src": [
           {
            "ch": 1,
            "p": 4
           }
          ],
+         "why": {
+          "S": "Only Sam starts with S, so it is used once.",
+          "M": "Only Meena starts with M, so it is used once.",
+          "A": "No name in the list starts with A, because Anu is not one of the listed names."
+         },
          "anchor": "mathematics-g3-ch1-l3-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -2720,18 +2725,18 @@
          ],
          "prompt": "Teji says counting first letters will find the shortest names. What should she do instead?",
          "options": [
+          "Count the last letter of each name",
           "Count how many names are on the list",
           "Count the first letter of each name again",
-          "Count the letters in each name",
-          "Count the last letter of each name"
+          "Count the letters in each name"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Count the first letter of each name again": "This confuses the first letter with the whole name length.",
-          "Count the last letter of each name": "This confuses the last letter with the whole name length.",
-          "Count how many names are on the list": "This counts how many names there are, not their lengths."
+          "Count how many names are on the list": "This confuses the first letter with the whole name length.",
+          "Count the first letter of each name again": "Counting all letters compares the full length of each name.",
+          "Count the last letter of each name": "This counts how many names there are, not their lengths."
          },
-         "explanation": "Counting all letters compares the full length of each name.",
+         "explanation": "She should count the letters in each name. This is because names can be compared by length, so counting all the letters shows which name is shortest or longest.",
          "f": [
           "3.1",
           "3.2"
@@ -3090,23 +3095,28 @@
           "number names",
           "letters"
          ],
-         "prompt": "How many letters are in the number name of 56?",
+         "prompt": "The number name of 43 has 10 letters. Which number name has 8 letters?",
          "options": [
-          "5",
-          "8",
-          "2",
-          "6"
+          "forty-three",
+          "fifty-six",
+          "eighty",
+          "seventy-one"
          ],
          "answer": 1,
-         "explanation": "The number 56 is called fifty-six. It has 8 letters.",
+         "explanation": "'Fifty' has 5 letters and 'six' has 3, so fifty-six has 8 letters; forty-three has 10, because 'forty' and 'three' have 5 letters each.",
          "src": [
           {
            "ch": 1,
            "p": 5
           }
          ],
+         "why": {
+          "forty-three": "Forty has 5 letters and three has 5, so this name has 10 letters.",
+          "seventy-one": "Seventy has 7 letters and one has 3, so this name has 10 letters.",
+          "eighty": "Eighty has 6 letters, which is short of 8."
+         },
          "anchor": "mathematics-g3-ch1-l4-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -5347,21 +5357,26 @@
           "mala",
           "ponytails"
          ],
-         "prompt": "How many ponytails does Mala have?",
+         "prompt": "Mala's class table shows 6 children with two ponytails and 9 with one ponytail. How many children have these two styles altogether?",
          "options": [
-          "1",
-          "2",
+          "15",
           "3",
-          "4"
+          "14",
+          "54"
          ],
-         "answer": 1,
-         "explanation": "Mala has two ponytails. You read that correctly.",
+         "answer": 0,
+         "explanation": "6 + 9 = 15, so 15 children have one of these two styles; 3 is the difference between the groups, because subtraction does not count both groups together.",
          "src": [
           {
            "ch": 1,
            "p": 8
           }
          ],
+         "why": {
+          "3": "3 is the difference between 9 and 6, not the total number of children.",
+          "14": "14 is one short of 15, which is what 6 + 9 gives.",
+          "54": "54 comes from multiplying 6 by 9, but the table asks for the two groups added."
+         },
          "anchor": "mathematics-g3-ch1-l6-a1",
          "focus": 0
         },
@@ -6326,20 +6341,20 @@
           "deep",
           "apply idea"
          ],
-         "prompt": "Mala sees other children at school. A classmate says, \"I only need to look at my own hair.\" Is that enough for the class activity? Why?",
+         "prompt": "A child says, 'I only need to look at my own hair for the class table.' What is the best reply?",
          "options": [
-          "No, only Mala’s hair style must be seen.",
-          "Yes, one hair style shows how all children comb.",
-          "Yes, Mala’s two ponytails describe the whole class.",
-          "No, every class child’s hair style must be seen."
+          "Yes, one hair style shows how the whole class combs.",
+          "Yes, Mala's two ponytails describe every child.",
+          "No, only the children with two ponytails matter.",
+          "No, every child's hair style must be written down."
          ],
          "answer": 3,
          "why": {
-          "No, only Mala’s hair style must be seen.": "It wrongly says only Mala’s hair style matters.",
-          "Yes, one hair style shows how all children comb.": "One child’s style cannot describe every child’s different style.",
-          "Yes, Mala’s two ponytails describe the whole class.": "Mala’s two ponytails do not describe every child in class."
+          "Yes, one hair style shows how the whole class combs.": "One child's style cannot stand for the class, because the styles differ.",
+          "Yes, Mala's two ponytails describe every child.": "Mala's ponytails are one style, not the style of every child.",
+          "No, only the children with two ponytails matter.": "The table counts every hair style, not only the two-ponytail children."
          },
-         "explanation": "The task asks them to look at all the children in class.",
+         "explanation": "The table counts the whole class, so looking at one child gives only one row; because every child may comb their hair differently, each one must be checked and written down.",
          "f": [
           "6.3",
           "6.4",
@@ -6414,20 +6429,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "All children in the class comb their hair in different ways. A child says, \"They all have one hair style.\" What is wrong with the claim?",
+         "prompt": "A child says, 'All the children have one hair style.' The class has many different styles. What is wrong with the claim?",
          "options": [
-          "The children must all have two ponytails at school.",
-          "The children cannot look at each other at school.",
+          "One table row can list every child's style.",
+          "Every child in the class has two ponytails.",
           "The children do not all share one hair style.",
-          "The children may write only one table row."
+          "The children are not allowed to look at each other."
          ],
          "answer": 2,
          "why": {
-          "The children cannot look at each other at school.": "This wrongly says the class activity forbids looking.",
-          "The children may write only one table row.": "Different hair styles can need more than one table row.",
-          "The children must all have two ponytails at school.": "Two ponytails belong to Mala, not to every child."
+          "Every child in the class has two ponytails.": "Two ponytails are Mala's style, not every child's, so this repeats the claim.",
+          "The children are not allowed to look at each other.": "Looking at each other has nothing to do with how many styles the class has.",
+          "One table row can list every child's style.": "One row can hold one style, so it cannot list many different styles."
          },
-         "explanation": "The fact says their combing ways are all different.",
+         "explanation": "The class has many different styles, so the claim is wrong; one style cannot describe every child, because the table needs a separate row and count for each style.",
          "f": [
           "6.5"
          ],
@@ -6438,7 +6453,7 @@
           }
          ],
          "anchor": "mathematics-g3-ch1-l6-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -6482,20 +6497,20 @@
           "deep",
           "evaluate grouping"
          ],
-         "prompt": "The teacher asks children to suggest more things and place them in groups. A child says, \"Only the first grouping method works.\" How should the teacher respond?",
+         "prompt": "The teacher asks for another way to group the class by hair style. Which rule must the groups follow?",
          "options": [
-          "Other methods cannot work because groups must stay unchanged.",
-          "Other methods work if every object can join both groups.",
-          "Other methods work when all objects stay in one group.",
-          "Other methods work if every object stays in one group."
+          "Each group must have the same number of children.",
+          "Every child must belong to both groups.",
+          "All the children must sit in one group.",
+          "Every child must belong to exactly one group."
          ],
          "answer": 3,
          "why": {
-          "Other methods work if every object can join both groups.": "It wrongly allows objects to belong to both groups.",
-          "Other methods work when all objects stay in one group.": "It wrongly puts all objects into just one group.",
-          "Other methods cannot work because groups must stay unchanged.": "It wrongly says grouping methods cannot be changed."
+          "Every child must belong to both groups.": "A child in both groups is counted twice, so the groups overlap.",
+          "All the children must sit in one group.": "One group is not a grouping into two, so nothing is compared.",
+          "Each group must have the same number of children.": "Group sizes may differ; the rule is that every child belongs to one group."
          },
-         "explanation": "It is valid when each object belongs to one of two groups.",
+         "explanation": "Grouping works when every object belongs to one of the groups, so each child goes in exactly one group; a child in both groups would be counted twice, because the groups must not overlap.",
          "f": [
           "6.8",
           "6.9",
@@ -6516,7 +6531,7 @@
           }
          ],
          "anchor": "mathematics-g3-ch1-l6-a1",
-         "focus": -1
+         "focus": 2
         }
        ],
        "topicScene": "media/ch1-l6-tamil-nadu-school-kids-e46f62.webp",
@@ -6556,20 +6571,20 @@
           "case"
          ],
          "context": "In Tarakeshwar, Deba and Deep took a cowherd family's cows out for grazing every day. They returned with all their cows but could not count. A friend suggested making a mark for every cow leaving the gate and striking out a mark whenever one returned. They followed this idea, and all marks were struck out. After a few years, two marks remained although no cows were outside. The missing cows were found in a nearby field.",
-         "prompt": "If Deba and Deep forgot to strike out the marks when cows returned, what would remain on the wall?",
+         "prompt": "Deba and Deep forget to strike out marks when cows come back. What is on the wall at the end?",
          "options": [
-          "All departure marks would still be there.",
-          "Two marks would be left.",
-          "The last cow's mark would be left.",
-          "No marks would be left."
+          "a mark for every cow that left",
+          "no marks, because the cows came back",
+          "only the two marks that were left over",
+          "a mark for every cow that returned"
          ],
          "answer": 0,
          "why": {
-          "No marks would be left.": "This wrongly assumes that returning cows clear the marks by themselves.",
-          "The last cow's mark would be left.": "This wrongly treats each new mark as replacing earlier marks.",
-          "Two marks would be left.": "This guesses that only two marks would remain without following the rule."
+          "a mark for every cow that returned": "Marks are made when cows leave, not when they return, so this counts the wrong event.",
+          "only the two marks that were left over": "The two leftover marks happened when the friends did strike out; with no striking out there would be many more.",
+          "no marks, because the cows came back": "Coming back does not erase a mark by itself; only striking it out does."
          },
-         "explanation": "Forgetting to strike out marks leaves every departure mark on the wall.",
+         "explanation": "A mark stays until it is struck out, so forgetting to strike out leaves a mark for every cow that left; nothing removes them, because striking out is the only step that clears a cow's mark.",
          "anchor": "mathematics-g3-ch1-l1-t1",
          "focus": -1
         },
@@ -6621,7 +6636,7 @@
           "Make new marks so that the remaining marks cannot be noticed.": "Making more marks would hide the evidence instead of helping find the cows.",
           "Erase the remaining marks and stop checking.": "Erasing the marks would remove the clue that some cows were missing."
          },
-         "explanation": "The remaining marks show that cows had not returned, and the missing cows were found in a nearby field.",
+         "explanation": "When two marks remain and no cows are outside, Deba and Deep should check the nearby field for the missing cows. This is because the remaining marks show that cows had not returned, and the missing cows were found nearby.",
          "anchor": "mathematics-g3-ch1-l1-t1",
          "focus": -1
         },
@@ -8328,20 +8343,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "One box is a cube. Another box is a cone. You want a pig face. Which box should be used, and what should its eyes look like?",
+         "prompt": "Which face belongs on the cube?",
          "options": [
-          "Use the cube and draw narrow eyes.",
-          "Use the cube and draw wide ears.",
-          "Use the cone and draw narrow eyes.",
-          "Use the cone and draw a pointed beak."
+          "the pig face, with narrow eyes",
+          "the bird face, with a pointed beak",
+          "the cat face, with long whiskers",
+          "the puppy face, with wide ears"
          ],
          "answer": 0,
          "why": {
-          "Use the cone and draw narrow eyes.": "The cone is for a bird face, not a pig face.",
-          "Use the cube and draw wide ears.": "Wide ears belong to a puppy face, not a pig face.",
-          "Use the cone and draw a pointed beak.": "The cone and pointed beak belong to a bird face."
+          "the cat face, with long whiskers": "The cat face belongs on a cuboid, not on the cube.",
+          "the bird face, with a pointed beak": "The bird face belongs on a cone, not on the cube.",
+          "the puppy face, with wide ears": "The wide ears belong to the puppy face, which is not the cube face the lesson names."
          },
-         "explanation": "The pig face belongs on a cube and has narrow eyes.",
+         "explanation": "The cube holds the pig face, and its narrow eyes are the detail that marks it; a cat face belongs on a cuboid and a bird face on a cone, because each face is drawn on the shape the lesson pairs with it.",
          "f": [
           "1.2",
           "1.3",
@@ -8371,8 +8386,8 @@
            "p": 9
           }
          ],
-         "anchor": "mathematics-g3-ch2-l1-a5",
-         "focus": -1
+         "anchor": "mathematics-g3-ch2-l1-a1",
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -8436,20 +8451,20 @@
           "deep",
           "reason"
          ],
-         "prompt": "One box is a cube. Another box is a cuboid. You want a cat face. Which box should be used, and what should be added?",
+         "prompt": "You draw a cat face on a box. Which shape must the box be?",
          "options": [
-          "Use the cuboid and add long whiskers.",
-          "Use the cube and add long whiskers.",
-          "Use the cone and add narrow eyes.",
-          "Use the cuboid and add a pointed beak."
+          "a cuboid",
+          "a cube",
+          "a sphere",
+          "a cone"
          ],
          "answer": 0,
          "why": {
-          "Use the cube and add long whiskers.": "The cube is used for a pig face, not a cat face.",
-          "Use the cuboid and add a pointed beak.": "A pointed beak belongs to a bird face, not a cat face.",
-          "Use the cone and add narrow eyes.": "The cone is for the bird, and narrow eyes are for the pig."
+          "a cube": "The cube holds the pig face, not the cat face.",
+          "a cone": "The cone holds the bird face, not the cat face.",
+          "a sphere": "No funny face in the lesson is drawn on a sphere."
          },
-         "explanation": "A cat face is drawn on a cuboid and has long whiskers.",
+         "explanation": "The cat face is drawn on a cuboid, because the lesson pairs the cat with that box shape; the cube holds the pig and the cone holds the bird.",
          "f": [
           "1.2",
           "1.3",
@@ -8485,7 +8500,7 @@
           }
          ],
          "anchor": "mathematics-g3-ch2-l1-a5",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -8823,20 +8838,26 @@
           "shapes"
          ],
          "title": "Jaya's Project",
-         "prompt": "What is Jaya building?",
+         "prompt": "Jaya builds a rocket from shapes. Which pair are both solid shapes she can stack?",
          "options": [
-          "A house",
-          "A rocket",
-          "A toy engine"
+          "a circle and a square",
+          "a triangle and a rectangle",
+          "a cube and a cylinder",
+          "a line and a dot"
          ],
-         "answer": 1,
-         "explanation": "Jaya is building a rocket with different shapes.",
+         "answer": 2,
+         "explanation": "A cube and a cylinder are solid shapes with faces you can hold and stack, so they can be parts of a rocket; a circle, square, line, dot, triangle and rectangle are flat drawings, because they have no faces or edges to join.",
          "src": [
           {
            "ch": 2,
            "p": 9
           }
          ],
+         "why": {
+          "a circle and a square": "A circle and a square are flat drawings, so they cannot be stacked as box parts.",
+          "a line and a dot": "A line and a dot are marks on paper, not solid shapes with faces.",
+          "a triangle and a rectangle": "A triangle and a rectangle are flat, so they have no faces to join."
+         },
          "anchor": "mathematics-g3-ch2-l2-a1",
          "focus": 0
         },
@@ -10043,15 +10064,15 @@
           "shapes"
          ],
          "title": "Toys in the shop",
-         "prompt": "What are the toys in the shop made up of?",
+         "prompt": "A cube is a special type of which shape?",
          "options": [
-          "Many parts",
-          "Groups of four",
-          "Different shapes",
-          "A special type"
+          "cylinder",
+          "cone",
+          "cuboid",
+          "sphere"
          ],
          "answer": 2,
-         "explanation": "The toys are made up of different shapes.",
+         "explanation": "A cube is a cuboid whose six faces are all squares, so every cube counts as a cuboid; a cylinder, cone and sphere have curved surfaces, because they are not box shapes.",
          "src": [
           {
            "ch": 2,
@@ -10062,8 +10083,13 @@
            "p": 10
           }
          ],
+         "why": {
+          "cylinder": "A cylinder has curved surfaces, so it is not a box shape.",
+          "cone": "A cone narrows to a point, so it is not a cuboid.",
+          "sphere": "A sphere is round all over, so it cannot be a cuboid."
+         },
          "anchor": "mathematics-g3-ch2-l3-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -11091,21 +11117,26 @@
           "shapes",
           "tasks"
          ],
-         "prompt": "Which shape do children put a cross against?",
+         "prompt": "The lesson lists five shapes to find: cylinder, sphere, cube, cuboid, cone. Which is NOT in the list?",
          "options": [
-          "cylinder",
+          "triangle",
           "cone",
-          "sphere",
-          "cube"
+          "cylinder",
+          "sphere"
          ],
          "answer": 0,
-         "explanation": "The text asks you to put a cross against cylinders.",
+         "explanation": "The list names the cylinder, sphere, cube, cuboid and cone, so the triangle is missing; it is a flat shape, because the five shapes to find are all solids.",
          "src": [
           {
            "ch": 2,
            "p": 12
           }
          ],
+         "why": {
+          "cylinder": "The cylinder is the first shape on the list.",
+          "sphere": "The sphere is on the list of shapes to find.",
+          "cone": "The cone is on the list of shapes to find."
+         },
          "anchor": "mathematics-g3-ch2-l4-a1",
          "focus": 0
         },
@@ -13329,18 +13360,18 @@
          ],
          "prompt": "A child rolls a die. The number has a linked picture. The move would cross the Finish square. What should the child do?",
          "options": [
-          "Choose a different picture for the same die number.",
+          "Stay on the counter and ignore the number on the die.",
           "Move to the linked picture only if it does not cross Finish.",
-          "Move to the linked picture and cross the Finish square.",
-          "Stay on the counter and ignore the number on the die."
+          "Choose a different picture for the same die number.",
+          "Move to the linked picture and cross the Finish square."
          ],
          "answer": 1,
          "why": {
-          "Move to the linked picture and cross the Finish square.": "This breaks the rule that a move cannot cross Finish.",
-          "Stay on the counter and ignore the number on the die.": "The die number still tells the counter where to move.",
-          "Choose a different picture for the same die number.": "The picture is linked with the number, not chosen freely."
+          "Choose a different picture for the same die number.": "This breaks the rule that a move cannot cross Finish.",
+          "Move to the linked picture and cross the Finish square.": "The die number still tells the counter where to move.",
+          "Stay on the counter and ignore the number on the die.": "The picture is linked with the number, not chosen freely."
          },
-         "explanation": "This follows both the picture rule and the Finish rule.",
+         "explanation": "The counter goes to the linked picture only if the move does not cross the Finish square. This is because the number rolled sends the counter to its picture, and a move must not cross the Finish square.",
          "f": [
           "5.4",
           "5.5",
@@ -13461,20 +13492,20 @@
           "case"
          ],
          "context": "You make funny faces for craft work. First, you draw a pig face on an old box called a cube, giving the pig narrow eyes. Next, you put a bird face on a cone and give it a pointed beak. You also draw a cat face on a cuboid, with long whiskers added to the face. Another child makes a puppy face with wide ears. The old boxes and bottles have faces drawn on them.",
-         "prompt": "You want to make the cat face on a cuboid like the one in the case. Which detail should be drawn to show that it is the cat face?",
+         "prompt": "A cat face is drawn on a cuboid. Which detail belongs to it?",
          "options": [
-          "Long whiskers",
-          "Narrow eyes",
-          "Wide ears",
-          "A pointed beak"
+          "wide ears",
+          "long whiskers",
+          "a pointed beak",
+          "narrow eyes"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Narrow eyes": "Narrow eyes belong to the pig face.",
-          "A pointed beak": "A pointed beak belongs to the bird face.",
-          "Wide ears": "Wide ears belong to the puppy face."
+          "narrow eyes": "Narrow eyes belong to the pig face, not the cat.",
+          "wide ears": "Wide ears belong to the puppy face, not the cat.",
+          "a pointed beak": "A pointed beak belongs to the bird face, not the cat."
          },
-         "explanation": "The cat face on a cuboid has long whiskers.",
+         "explanation": "The cat face is the one with long whiskers, so whiskers are its detail; narrow eyes belong to the pig, wide ears to the puppy and a pointed beak to the bird, because each animal has its own feature.",
          "anchor": "mathematics-g3-ch2-l1-a5",
          "focus": -1
         },
@@ -13583,20 +13614,20 @@
           "case"
          ],
          "context": "Devika’s toy engine has many parts, so children count and fill in the engine parts. The toy shop has more toys made from different shapes. Jaya made houses with different shapes. In the construction game, children work in groups of four or five. One child chooses any three shapes, joins them, and describes the sequence. The others rebuild the same shape without seeing it. In the example, the cylinder is of the cuboid and the cone is on the cylinder.",
-         "prompt": "One child describes the example using the cuboid, cylinder, and cone. Which description would help the others rebuild it?",
+         "prompt": "The example joins a cylinder to a cuboid, with a cone on top. Which description lets another group rebuild it?",
          "options": [
-          "Place the cone on top of the cylinder first, then join the cylinder to the cuboid.",
-          "Join the cylinder to the cuboid, but omit the cone because it is not needed.",
-          "Place the cone on top of the cylinder, but do not join the cylinder to the cuboid.",
-          "Join the cylinder to the cuboid first, then place the cone on top of the cylinder."
+          "Put the cone on the cylinder before joining the cuboid.",
+          "Join the cylinder to the cuboid, but leave the cone out.",
+          "Put the cone on the cylinder, but leave the cuboid out.",
+          "Join the cylinder to the cuboid, then add the cone on top."
          ],
          "answer": 3,
          "why": {
-          "Place the cone on top of the cylinder first, then join the cylinder to the cuboid.": "The cone is described before the cylinder is joined to the cuboid.",
-          "Join the cylinder to the cuboid, but omit the cone because it is not needed.": "The example includes the cone on the cylinder.",
-          "Place the cone on top of the cylinder, but do not join the cylinder to the cuboid.": "The example also connects the cylinder with the cuboid."
+          "Put the cone on the cylinder before joining the cuboid.": "The cone is placed last, so a description that starts with it cannot be followed.",
+          "Join the cylinder to the cuboid, but leave the cone out.": "The example includes the cone on top, so leaving it out rebuilds something else.",
+          "Put the cone on the cylinder, but leave the cuboid out.": "The cuboid is the base the example starts from, so it cannot be left out."
          },
-         "explanation": "This gives the same joining order as the example.",
+         "explanation": "The example builds from the base up: the cylinder is joined to the cuboid before the cone is placed on it, so a description that starts with the cone cannot be followed in order, because the cone has nothing to rest on yet.",
          "anchor": "mathematics-g3-ch2-l3-a8",
          "focus": -1
         },
@@ -13609,20 +13640,20 @@
           "case"
          ],
          "context": "Devika’s toy engine has many parts, so children count and fill in the engine parts. The toy shop has more toys made from different shapes. Jaya made houses with different shapes. In the construction game, children work in groups of four or five. One child chooses any three shapes, joins them, and describes the sequence. The others rebuild the same shape without seeing it. In the example, the cylinder is of the cuboid and the cone is on the cylinder.",
-         "prompt": "Four children are playing the construction game. One child has chosen three shapes and described their sequence. What should the other three children do next?",
+         "prompt": "One child describes a construction. What should the other three children do next?",
          "options": [
-          "Wait for a fifth child to join before beginning any construction.",
-          "Use the description to build the same shape without seeing the original.",
-          "Choose three different shapes and make another construction instead.",
-          "Ask the first child to show the original rather than describing it."
+          "wait for a fifth child before starting",
+          "build the same shape from the description alone",
+          "choose three new shapes and build something else",
+          "ask to see the original construction first"
          ],
          "answer": 1,
          "why": {
-          "Wait for a fifth child to join before beginning any construction.": "A group of four is allowed, so they should not wait for another child.",
-          "Choose three different shapes and make another construction instead.": "They must rebuild the same shape, not make a different one.",
-          "Ask the first child to show the original rather than describing it.": "They are not allowed to see the original construction."
+          "wait for a fifth child before starting": "The game uses groups of four or five, so four children can begin.",
+          "choose three new shapes and build something else": "The group must rebuild the same shape, not a new one.",
+          "ask to see the original construction first": "Seeing the original is not allowed in the game, so the description is all they have."
          },
-         "explanation": "The other children must copy the described construction without seeing it.",
+         "explanation": "The game tests whether a description is clear enough to build from, so the others must work from the words alone; seeing the original would remove the need to follow the description, because they could simply copy it.",
          "anchor": "mathematics-g3-ch2-l3-a8",
          "focus": -1
         },
@@ -15370,23 +15401,28 @@
           "talking pot",
           "one hundred"
          ],
-         "prompt": "What number does the talking Pot say after 99?",
+         "prompt": "Bholu has 65 and wants to make 100. How many more must he move?",
          "options": [
-          "99",
-          "70",
-          "100",
-          "65"
+          "25",
+          "45",
+          "165",
+          "35"
          ],
-         "answer": 2,
-         "explanation": "The talking Pot says 100 after 99.",
+         "answer": 3,
+         "explanation": "65 + 35 = 100, so Bholu moves 35 more; 165 comes from adding 100 to 65 instead of finding the missing part, because the question asks how much is still needed to reach 100.",
          "src": [
           {
            "ch": 3,
            "p": 18
           }
          ],
-         "anchor": "mathematics-g3-ch3-l2-a1",
-         "focus": -1
+         "why": {
+          "45": "65 + 45 = 110, which passes 100 by 10.",
+          "25": "65 + 25 = 90, which is still 10 short of 100.",
+          "165": "165 is 100 + 65, not the amount still needed."
+         },
+         "anchor": "mathematics-g3-ch3-l2-a7",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -15462,7 +15498,7 @@
           "computed"
          ],
          "prompt": "There are 20 marbles. How many more marbles are needed to make 100?",
-         "explanation": "There are 20 marbles already. To make 100, subtract the marbles already there. 100 - 20 = 80 marbles.",
+         "explanation": "Eighty more marbles are needed to make 100 with 20 marbles. This is because 20 and 80 are a number pair that completes one hundred.",
          "steps": [
           "There are 20 marbles already.",
           "To make 100, subtract the marbles already there.",
@@ -15510,12 +15546,12 @@
           ]
          },
          "options": [
-          "120",
           "80",
           "20",
+          "120",
           "10"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
           "10": "You subtracted 10 instead of finding the missing part.",
           "20": "You gave the number already there instead of the missing part.",
@@ -15993,18 +16029,18 @@
          ],
          "prompt": "One box has ten packets of ten bindis. Another has beads that make 100. What do both boxes show?",
          "options": [
-          "Both boxes show seventy beads.",
           "Both boxes show one hundred.",
           "Both boxes show ten beads.",
+          "Both boxes show seventy beads.",
           "Both boxes show thirty beads."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Both boxes show ten beads.": "This counts one group instead of every group.",
-          "Both boxes show seventy beads.": "This uses the first part of the 70-and-30 pair.",
+          "Both boxes show seventy beads.": "This counts one group instead of every group.",
+          "Both boxes show ten beads.": "Ten packets make 100, and the other beads also make 100.",
           "Both boxes show thirty beads.": "This uses the second part of the 70-and-30 pair."
          },
-         "explanation": "Ten packets make 100, and the other beads also make 100.",
+         "explanation": "Both boxes show one hundred. This is because ten packets of ten bindis make 100, and the beads also make 100.",
          "f": [
           "2.5",
           "2.6",
@@ -16250,7 +16286,7 @@
           "computed"
          ],
          "prompt": "One hundred and 2 means 100 and 2. Write the number.",
-         "explanation": "The number has two parts: 100 and 2. Add the two parts to write the number above 100. The number is 102.",
+         "explanation": "One hundred and 2 shows 100 and 2, and the number is 102. This is because number words show hundreds and the remaining part, so 100 and 2 are written as 102.",
          "steps": [
           "The number has two parts: 100 and 2.",
           "Add the two parts to write the number above 100.",
@@ -16299,9 +16335,9 @@
          },
          "options": [
           "102",
+          "2",
           "98",
-          "20",
-          "2"
+          "20"
          ],
          "answer": 0,
          "why": {
@@ -17898,8 +17934,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At a market laddoo counter, one clap shows 100 rupees, one snap shows 10 rupees, and one pat shows 1 rupee. The card shows 3 claps, 6 snaps, and 6 pats; what total is shown in rupees?",
-         "explanation": "The claps and snaps together show 360 rupees: 300 + 60 = 360. Now add the pats: 360 + 6 = 366. The total shown is 366 rupees.",
+         "prompt": "Claps show 100 rupees, snaps 10 and pats 1. What do 3 claps, 6 snaps and 6 pats show?",
+         "explanation": "3 claps make 300 rupees and 6 snaps make 60, so together 360; adding the 6 pats gives 366, because each pat adds one more rupee.",
          "steps": [
           "The claps and snaps together show 360 rupees: 300 + 60 = 360.",
           "Now add the pats: 360 + 6 = 366.",
@@ -17973,14 +18009,14 @@
          "options": [
           "15",
           "366",
-          "42",
-          "312"
+          "312",
+          "42"
          ],
          "answer": 1,
          "why": {
-          "15": "You counted the claps, snaps, and pats without using their values.",
-          "42": "You used the value of a snap for the claps and the value of a pat for the snaps.",
-          "312": "You used the value of a pat for the snaps."
+          "312": "This uses 1 for a snap and 10 for a pat, which swaps the values of snaps and pats.",
+          "42": "42 counts the claps and snaps without their place values.",
+          "15": "15 counts the number of sounds, not the rupees they show."
          },
          "id": "mathematics-g3-ch3-l4-c8",
          "src": [
@@ -17998,7 +18034,7 @@
           }
          ],
          "anchor": "mathematics-g3-ch3-l4-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -18161,18 +18197,18 @@
          ],
          "prompt": "A child has one hundred and forty. Which action adds sixty to reach 200?",
          "options": [
-          "two claps",
-          "six claps",
+          "six snaps",
           "six pats",
-          "six snaps"
+          "two claps",
+          "six claps"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "six pats": "This treats the snap value like a pat.",
-          "six claps": "This treats the snap value like a clap.",
-          "two claps": "Two claps show 200, but do not add sixty."
+          "two claps": "This treats the snap value like a pat.",
+          "six claps": "Six snaps show 60, and 140 plus 60 makes 200.",
+          "six pats": "This treats the snap value like a clap."
          },
-         "explanation": "Six snaps show 60, and 140 plus 60 makes 200.",
+         "explanation": "Six snaps make sixty, and one hundred and forty plus sixty makes 200. This is because one snap represents 10, so six snaps represent 60.",
          "f": [
           "4.2",
           "4.12"
@@ -19276,15 +19312,15 @@
           "table"
          ],
          "title": "Find One More",
-         "prompt": "What is one more than 187?",
+         "prompt": "Which number is one more than 187?",
          "options": [
-          "160",
-          "134",
-          "188",
-          "187"
+          "287",
+          "197",
+          "186",
+          "188"
          ],
-         "answer": 2,
-         "explanation": "One more means add 1 to 187, giving 188.",
+         "answer": 3,
+         "explanation": "One more means the next number in counting, so 187 becomes 188; 186 is one less, 197 adds ten and 287 adds a hundred, because only 188 is exactly one step ahead.",
          "derived": [
           "188 = 187 + 1"
          ],
@@ -19298,8 +19334,13 @@
            "p": 26
           }
          ],
+         "why": {
+          "186": "186 is one less than 187, not one more.",
+          "197": "197 is ten more than 187, not one more.",
+          "287": "287 is a hundred more than 187, not one more."
+         },
          "anchor": "mathematics-g3-ch3-l5-a6",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -19775,13 +19816,13 @@
          "title": "Choose a First-List Number",
          "prompt": "Which number is included on the first marking list?",
          "options": [
-          "125",
           "198",
+          "109",
           "155",
-          "109"
+          "125"
          ],
-         "answer": 3,
-         "explanation": "109 is one of the numbers on the first marking list.",
+         "answer": 1,
+         "explanation": "109 is one of the numbers on the first marking list. This is because the first list has 109, 112, 124, 134 and 146, so 109 is a first-list number.",
          "src": [
           {
            "ch": 3,
@@ -20425,18 +20466,18 @@
          ],
          "prompt": "The first list is 109, 112, 124, 134, 146. A line shows 109, 112, and 124. Which two marks are missing?",
          "options": [
-          "125 and 142",
-          "155 and 163",
           "178 and 189",
-          "134 and 146"
+          "155 and 163",
+          "134 and 146",
+          "125 and 142"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "125 and 142": "These are the missing numbers from the first list.",
           "155 and 163": "These numbers belong to the second list, not the first.",
-          "125 and 142": "These numbers belong to the third list, not the first.",
-          "178 and 189": "These numbers belong to the second list, not the first."
+          "178 and 189": "These numbers belong to the third list, not the first."
          },
-         "explanation": "These are the missing numbers from the first list.",
+         "explanation": "The two missing marks are 134 and 146. This is because the first list has 109, 112, 124, 134 and 146, so with 109, 112 and 124 shown, 134 and 146 are the two not shown.",
          "f": [
           "6.1",
           "6.2",
@@ -20556,20 +20597,20 @@
           "deep",
           "match lists"
          ],
-         "prompt": "The first list is 109, 112, 124, 134, 146. The second list is 155, 163, 178, 189, 198. The third list is 125, 142, 153, 174, 199. Which pair has one third-list number and one second-list number?",
+         "prompt": "Third list: 125, 142, 153, 174, 199. Second list: 155, 163, 178, 189, 198. Which pair takes one number from each?",
          "options": [
-          "124 and 163",
-          "125 and 155",
           "109 and 142",
+          "125 and 155",
+          "124 and 163",
           "134 and 153"
          ],
          "answer": 1,
          "why": {
-          "109 and 142": "109 comes from the first list, not the second or third.",
-          "124 and 163": "124 comes from the first list, not the second or third.",
-          "134 and 153": "134 comes from the first list, not the second or third."
+          "124 and 163": "124 is on the first list, so this pair is not third-and-second.",
+          "109 and 142": "109 is on the first list, so this pair is not third-and-second.",
+          "134 and 153": "134 is on the first list, so this pair is not third-and-second."
          },
-         "explanation": "125 comes from the third list, and 155 comes from the second.",
+         "explanation": "125 is on the third list and 155 is on the second, so this pair has one from each; the other pairs start with 124, 109 or 134, which are all on the first list, because only the correct pair avoids the first list.",
          "f": [
           "6.1",
           "6.2",
@@ -20640,20 +20681,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "The first list is 109, 112, 124, 134, 146. The second list is 155, 163, 178, 189, 198. The third list is 125, 142, 153, 174, 199. A child says 142 belongs in the first list. What is the best reply?",
+         "prompt": "The third list is 125, 142, 153, 174, 199. A child says 142 belongs in the first list. What is the best reply?",
          "options": [
-          "Add 142 to the first list too.",
-          "Leave 142 in the third list.",
-          "Move 142 to no list.",
-          "Move 142 to the second list."
+          "Take it off all the lists",
+          "It is already on the third list",
+          "Move it to the second list instead",
+          "Move it to the first list as well"
          ],
          "answer": 1,
          "why": {
-          "Move 142 to the second list.": "142 belongs to the third list, not the second.",
-          "Move 142 to no list.": "The third list already gives 142 a place.",
-          "Add 142 to the first list too.": "The first list does not include 142."
+          "Move it to the first list as well": "The first list does not contain 142, so adding it there would put it in the wrong list.",
+          "Move it to the second list instead": "142 is not a second-list number, so moving it there swaps one mistake for another.",
+          "Take it off all the lists": "142 already has a place on the third list, so removing it loses a correct answer."
          },
-         "explanation": "142 is already on the third list.",
+         "explanation": "142 is printed in the third list, so it stays there; moving it would take it out of the list it belongs to, because each list holds its own set of numbers.",
          "f": [
           "6.1",
           "6.2",
@@ -20756,18 +20797,18 @@
          "context": "Tens of thousands of years ago, people began counting. They made marks on cave walls and tree bark. They grouped records in fives, tens, twenties and sixties. Ancient Indians made a ten-symbol method for writing any number. The symbol ‘0’ means nothing or the absence of something, and number zero made the numeral system work. It made possible the invention of TVs and computers. It helped make mobile phones possible and is now used everywhere in the world.",
          "prompt": "If the symbol ‘0’ were removed from the number-writing method, what would happen?",
          "options": [
-          "People could still group records in fives.",
           "TVs and computers would still be invented in the same way.",
+          "The method for writing numbers would break down.",
           "The method would become easier to use.",
-          "The method for writing numbers would break down."
+          "People could still group records in fives."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "People could still group records in fives.": "Grouping records does not replace the numeral system.",
-          "The method would become easier to use.": "Removing a needed symbol would not simplify the method.",
-          "TVs and computers would still be invented in the same way.": "The method helped make these inventions possible."
+          "People could still group records in fives.": "Zero makes the numeral system work.",
+          "TVs and computers would still be invented in the same way.": "Grouping records does not replace the numeral system.",
+          "The method would become easier to use.": "Removing a needed symbol would not simplify the method."
          },
-         "explanation": "Zero makes the numeral system work.",
+         "explanation": "Without the symbol 0, the method for writing numbers would break down. This is because 0 means nothing and makes the numeral system work, so the method needs it.",
          "anchor": "mathematics-g3-ch3-l1-a1",
          "focus": -1
         },
@@ -20975,18 +21016,18 @@
          "context": "A teacher gives students three lists of numbers to mark on number lines. The first list has 109, 112, 124, 134, and 146. The second list has 155, 163, 178, 189, and 198. The third list has 125, 142, 153, 174, and 199. The students compare the positions, check which numbers are closer together, and explain how the marks change when a list is rearranged.",
          "prompt": "After marking the second list, a student observes that 155 and 163 are closer together than 178 and 189. Why?",
          "options": [
+          "The distance between 155 and 163 is larger than the distance between 178 and 189.",
           "The number of entries in a list determines the gaps between its numbers.",
           "The distance between 155 and 163 is smaller than the distance between 178 and 189.",
-          "The distance between 155 and 163 is larger than the distance between 178 and 189.",
           "Numbers written earlier in a list must always be closer together."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The distance between 155 and 163 is larger than the distance between 178 and 189.": "This reverses the sizes of the two gaps.",
-          "The number of entries in a list determines the gaps between its numbers.": "The number of entries in a list does not determine the gaps.",
+          "The number of entries in a list determines the gaps between its numbers.": "The gap between 155 and 163 is smaller than the gap between 178 and 189.",
+          "The distance between 155 and 163 is larger than the distance between 178 and 189.": "The number of entries in a list does not determine the gaps.",
           "Numbers written earlier in a list must always be closer together.": "Writing order does not determine distance on a number line."
          },
-         "explanation": "The gap between 155 and 163 is smaller than the gap between 178 and 189.",
+         "explanation": "The numbers 155 and 163 are closer together than 178 and 189. This is because 163 is 8 more than 155, while 189 is 11 more than 178, so the first gap is smaller.",
          "anchor": "mathematics-g3-ch3-l6-t1",
          "focus": 2
         },
@@ -22344,13 +22385,13 @@
          ],
          "prompt": "Chirag had 5 balushahi, and Nandini had 7. How many balushahi did they have altogether?",
          "options": [
-          "7",
+          "13",
           "12",
-          "5",
-          "9"
+          "57",
+          "2"
          ],
          "answer": 1,
-         "explanation": "Add 5 and 7 to find 12 balushahi altogether.",
+         "explanation": "5 + 7 = 12, so together they have 12; 2 is the difference between their shares, because only the two amounts added give the total.",
          "derived": [
           "12 balushahi = 5 + 7"
          ],
@@ -22364,6 +22405,11 @@
            "p": 30
           }
          ],
+         "why": {
+          "2": "2 is 7 − 5, the difference between them, not the total.",
+          "13": "13 is one more than 12, which is what 5 + 7 gives.",
+          "57": "57 puts the digits side by side instead of adding the amounts."
+         },
          "anchor": "mathematics-g3-ch4-l1-a1",
          "focus": -1
         },
@@ -23017,13 +23063,13 @@
          ],
          "prompt": "The frog starts at 7. Where is it after one jump of 10 beads?",
          "options": [
-          "27",
-          "17",
           "10",
+          "17",
+          "27",
           "37"
          ],
          "answer": 1,
-         "explanation": "Adding 10 beads to 7 gives 17.",
+         "explanation": "The frog starts at 7 and one jump of 10 beads lands it on 17. This is because moving forward 10 beads from 7 adds 10, which means 7 + 10 = 17.",
          "derived": [
           "17 = 7 + 10"
          ],
@@ -24854,21 +24900,26 @@
           "tomatoes",
           "box"
          ],
-         "prompt": "How many tomatoes are in Nani Maa's box?",
+         "prompt": "Nani Maa's box holds 100 tomatoes and carrots. 65 are tomatoes. How many are carrots?",
          "options": [
-          "65",
-          "85",
-          "67",
-          "100"
+          "35",
+          "45",
+          "165",
+          "25"
          ],
          "answer": 0,
-         "explanation": "Nani Maa put 65 tomatoes in the box.",
+         "explanation": "100 − 65 = 35, so 35 of the vegetables are carrots; 165 comes from adding 65 to 100 instead of subtracting, because the carrots are the part left over when the tomatoes are taken out.",
          "src": [
           {
            "ch": 4,
            "p": 39
           }
          ],
+         "why": {
+          "45": "45 is 100 − 55, not 100 − 65.",
+          "165": "165 is 100 + 65, which counts the tomatoes twice instead of taking them out.",
+          "25": "25 is 90 − 65, not 100 − 65."
+         },
          "anchor": "mathematics-g3-ch4-l5-a1",
          "focus": 0
         },
@@ -26944,20 +26995,20 @@
           "case"
          ],
          "context": "Chirag and Nandini take turns rolling two dice and making a two-digit number on a grid with tables labelled Jump 5, Jump 6 and Jump 9. Chirag is at 19 and gets 54 on the dice. Nandini is at 23 and gets 11 and is thinking of two ways of moving to 34. They can move forward or backward. The first player to reach between 91 and 100 wins.",
-         "prompt": "Chirag moves forward from 19 by the number 54 on the dice. Which calculation shows his new position?",
+         "prompt": "Chirag moves forward from 19 by 54. Which calculation shows his new position?",
          "options": [
-          "54 - 19 = 34",
-          "19 + 54 = 73",
-          "19 + 54 = 34",
-          "54 - 19 = 73"
+          "Take 54 from 19 to get 73",
+          "Add 54 to 19 to get 73",
+          "Take 19 from 54 to get 35",
+          "Add 54 to 19 to get 34"
          ],
          "answer": 1,
          "why": {
-          "54 - 19 = 73": "Subtracting 19 from 54 does not show a forward move from 19.",
-          "19 + 54 = 34": "Adding 54 to 19 does not give 34.",
-          "54 - 19 = 34": "Reversing the subtraction and using 34 does not locate Chirag's counter."
+          "Add 54 to 19 to get 34": "Adding is the right move, but 19 + 54 is 73, not 34.",
+          "Take 19 from 54 to get 35": "This subtracts, so it moves him backwards instead of forwards.",
+          "Take 54 from 19 to get 73": "This both subtracts and swaps the numbers, so it does not show a forward move."
          },
-         "explanation": "Moving forward means adding 54 to 19.",
+         "explanation": "Moving forward on the number line means adding, so 19 + 54 = 73; the subtraction lines move him backwards instead, because a forward move adds the die number to his position.",
          "anchor": "mathematics-g3-ch4-l3-a1",
          "focus": -1
         },
@@ -27031,20 +27082,20 @@
           "case"
          ],
          "context": "Nani Maa puts tomatoes and carrots in a box, writes 100 on it, and put in 65 tomatoes. The children need not count the carrots. They estimate them, circle the matching bundle of sticks, and solve on a number line, starting subtraction at 100. Nani Maa asks Nandini and Chirag to pluck ripe apples. The children collect 85 apples and pluck 67. They use 80 and 20 to make 100, while the two apple amounts together are more than 100.",
-         "prompt": "On the number line, what should the children do to estimate the carrots in the box?",
+         "prompt": "The box holds 100 vegetables. 65 are tomatoes. How do the children find the carrots on a number line?",
          "options": [
-          "Start at 65 and move forward by 100 for the tomatoes.",
-          "Start at 100 and move forward by 65 for the tomatoes.",
-          "Start at 100 and move back by 65 for the tomatoes.",
-          "Start at 67 and move back by 85 for the tomatoes."
+          "start at 65 and move forward 100",
+          "start at 100 and count 65 forward",
+          "start at 100 and move back 65",
+          "start at 35 and move back 65"
          ],
          "answer": 2,
          "why": {
-          "Start at 65 and move forward by 100 for the tomatoes.": "The number line should begin with the whole amount, not with the tomatoes.",
-          "Start at 100 and move forward by 65 for the tomatoes.": "Subtracting moves backward from the starting number, not forward.",
-          "Start at 67 and move back by 85 for the tomatoes.": "67 and 85 are apple amounts, not the tomato amount to subtract."
+          "start at 65 and move forward 100": "This adds instead of taking the tomatoes out, so it does not give the carrots.",
+          "start at 100 and count 65 forward": "Counting forward adds 65, which makes the total bigger instead of smaller.",
+          "start at 35 and move back 65": "This starts at the answer it is meant to find, so the move has no basis."
          },
-         "explanation": "Subtraction begins at 100, and 65 represents the tomatoes already in the box.",
+         "explanation": "The box holds 100 altogether and 65 are tomatoes, so the carrots are what is left: start at 100 and move back 65, because subtracting the known part gives the unknown part.",
          "anchor": "mathematics-g3-ch4-l5-a1",
          "focus": -1
         },
@@ -27770,7 +27821,7 @@
           "computed"
          ],
          "prompt": "At a craft table, 4 trays hold 5 shape cut-outs each. How many shape cut-outs are there altogether?",
-         "explanation": "There are 4 trays and 5 cut-outs in each tray. Multiply the number of trays by the number of cut-outs in one tray. 4 x 5 = 20 cut-outs.",
+         "explanation": "4 trays with 5 cut-outs each make 4 × 5 = 20; 9 comes from adding 4 and 5 instead of multiplying, because multiplication adds equal groups of 5 four times.",
          "steps": [
           "There are 4 trays and 5 cut-outs in each tray.",
           "Multiply the number of trays by the number of cut-outs in one tray.",
@@ -27829,16 +27880,16 @@
           "size": 5
          },
          "options": [
-          "4",
-          "9",
-          "-1",
-          "20"
+          "25",
+          "20",
+          "16",
+          "9"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "4": "You counted only the trays.",
-          "9": "You added instead of multiplying.",
-          "-1": "You subtracted instead of multiplying."
+          "9": "9 is 4 + 5, which adds the numbers instead of multiplying the groups.",
+          "25": "25 is 5 × 5, which uses five trays instead of four.",
+          "16": "16 is 4 × 4, which uses four cut-outs in a tray instead of five."
          },
          "id": "mathematics-g3-ch5-l1-c2",
          "src": [
@@ -28250,18 +28301,18 @@
          ],
          "prompt": "A circle is drawn on a paper rangoli. The outline is ready. What should the child do next?",
          "options": [
-          "Fold the circle, because a flat shape must become solid.",
-          "Cut the circle, because cutting must happen before any colouring.",
+          "Colour outside the outline, because the space around it is part.",
           "Colour inside the outline, because it shows where the colour belongs.",
-          "Colour outside the outline, because the space around it is part."
+          "Fold the circle, because a flat shape must become solid.",
+          "Cut the circle, because cutting must happen before any colouring."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Colour outside the outline, because the space around it is part.": "This mistakes the space outside the outline for the shape.",
-          "Cut the circle, because cutting must happen before any colouring.": "This thinks cutting is needed before the outlined colouring task.",
-          "Fold the circle, because a flat shape must become solid.": "This confuses colouring the outline with folding the paper."
+          "Fold the circle, because a flat shape must become solid.": "The outline shows where the object should be coloured.",
+          "Cut the circle, because cutting must happen before any colouring.": "This mistakes the space outside the outline for the shape.",
+          "Colour outside the outline, because the space around it is part.": "This confuses colouring the outline with folding the paper."
          },
-         "explanation": "The outline shows where the object should be coloured.",
+         "explanation": "When the circle's outline is ready, the child should colour inside it, which is the shape drawn around the object. This is because an outline is made by drawing around an object, so it shows where the colour belongs.",
          "f": [
           "1.4"
          ],
@@ -28551,21 +28602,26 @@
           "tracing"
          ],
          "title": "Trace a Matchbox",
-         "prompt": "What does tracing a matchbox give?",
+         "prompt": "A matchbox is traced on paper. Which shapes does the tracing give?",
          "options": [
-          "six equal rectangles",
-          "four square faces",
+          "six rectangles that are all equal",
+          "four square faces of the same size",
           "three different rectangles",
-          "three square faces"
+          "three square faces of the same size"
          ],
          "answer": 2,
-         "explanation": "Tracing a matchbox gives three different rectangles. Great start!",
+         "explanation": "A matchbox is a cuboid, and three faces of different sizes meet at a corner, so tracing it gives three different rectangles; six equal rectangles would need a cube, because all six of its faces are the same square.",
          "src": [
           {
            "ch": 5,
            "p": 47
           }
          ],
+         "why": {
+          "six rectangles that are all equal": "Six equal rectangles come from tracing all the faces of a cube, not a matchbox.",
+          "four square faces of the same size": "A matchbox has rectangles of different sizes, not four equal squares.",
+          "three square faces of the same size": "The three faces you can see on a matchbox are rectangles, and they differ in size."
+         },
          "anchor": "mathematics-g3-ch5-l2-a1",
          "focus": 0
         },
@@ -33746,13 +33802,13 @@
          ],
          "prompt": "What is one more than 298?",
          "options": [
-          "300",
           "299",
-          "271",
-          "298"
+          "300",
+          "298",
+          "271"
          ],
-         "answer": 1,
-         "explanation": "Adding one to 298 gives 299. You have spotted the next count.",
+         "answer": 0,
+         "explanation": "One more than 298 is 299. This is because adding one to 298 gives the next number, and the numbers 298, 299 and 300 show what comes next.",
          "src": [
           {
            "ch": 6,
@@ -33774,7 +33830,7 @@
           "computed"
          ],
          "prompt": "A market stall has 250 triangular torans altogether. It sells 40 torans in the morning. How many triangular torans are left?",
-         "explanation": "The stall began with 250 triangular torans and sold 40 of them. The torans left are found by subtracting the number sold from the total. 250 - 40 = 210 triangular torans.",
+         "explanation": "There are 210 triangular torans left. This is because 40 torans are taken away from the total of 250, so 250 take away 40 leaves 210.",
          "steps": [
           "The stall began with 250 triangular torans and sold 40 of them.",
           "The torans left are found by subtracting the number sold from the total.",
@@ -33821,12 +33877,12 @@
           ]
          },
          "options": [
-          "40",
-          "290",
           "209",
-          "210"
+          "40",
+          "210",
+          "290"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
           "40": "You gave the number sold instead of the number left.",
           "209": "You subtracted one extra toran that was not sold.",
@@ -34087,18 +34143,18 @@
          ],
          "prompt": "The bangle count reaches 270. How should the child count the last ten?",
          "options": [
-          "One by one from 270 to 280",
-          "By tens from 270 to 280",
+          "One by one from 271 to 280",
           "By tens from 271 to 280",
-          "One by one from 271 to 280"
+          "By tens from 270 to 280",
+          "One by one from 270 to 280"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "By tens from 271 to 280": "Counting by tens does not match the last-ten rule.",
-          "By tens from 270 to 280": "Starting at 270 by tens does not follow the rule.",
-          "One by one from 270 to 280": "Starting at 270 counts the 270 again."
+          "One by one from 270 to 280": "The last ten are counted one by one from 271 to 280.",
+          "By tens from 270 to 280": "Counting by tens does not match the last-ten rule.",
+          "By tens from 271 to 280": "Starting at 270 by tens does not follow the rule."
          },
-         "explanation": "The last ten are counted one by one from 271 to 280.",
+         "explanation": "The last ten bangles are counted one by one from 271 to 280. This is because counting by tens stops at 270, so the last ten are counted one by one.",
          "f": [
           "1.5",
           "1.6"
@@ -34126,18 +34182,18 @@
          ],
          "prompt": "A child says 299 is one more than 299. How should the child fix this?",
          "options": [
+          "Subtract one from 299",
           "Add ten to 299",
           "Add one to 299",
-          "Subtract one from 299",
           "Keep the number 299"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Subtract one from 299": "Subtracting one gives 298, which is smaller.",
-          "Add ten to 299": "Adding ten does not make one more.",
+          "Add ten to 299": "Adding one to 299 gives 300.",
+          "Subtract one from 299": "Adding ten does not make one more.",
           "Keep the number 299": "Keeping 299 does not move to the next number."
          },
-         "explanation": "Adding one to 299 gives 300.",
+         "explanation": "Add one to 299 so the number changes to 300. This is because adding one to 299 gives the next number, 300.",
          "f": [
           "1.9",
           "1.11"
@@ -34367,12 +34423,12 @@
          "prompt": "Which number sentence shows 15 less than 250?",
          "options": [
           "250 – 15",
-          "200 + 35",
           "300 + 16",
-          "250 + 15"
+          "250 + 15",
+          "200 + 35"
          ],
          "answer": 0,
-         "explanation": "Great choice! “15 less than 250” is written as 250 – 15.",
+         "explanation": "The number sentence 250 – 15 shows 15 taken away from 250. This is because less than means a decrease, and a decrease is shown by taking away how many from the number.",
          "src": [
           {
            "ch": 6,
@@ -36446,18 +36502,18 @@
          ],
          "prompt": "A number line marks 423, 487, 438, 476 and 500. Which order goes from least to greatest?",
          "options": [
-          "438, 423, 476, 487, 500",
-          "423, 476, 438, 487, 500",
           "487, 423, 438, 476, 500",
-          "423, 438, 476, 487, 500"
+          "423, 476, 438, 487, 500",
+          "423, 438, 476, 487, 500",
+          "438, 423, 476, 487, 500"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "438, 423, 476, 487, 500": "Each number comes after every number smaller than it.",
           "423, 476, 438, 487, 500": "This puts 476 before 438, but 438 is smaller.",
-          "438, 423, 476, 487, 500": "This puts 438 before 423, but 423 is smaller.",
-          "487, 423, 438, 476, 500": "This puts 487 first, but 423 is the smallest."
+          "487, 423, 438, 476, 500": "This puts 438 before 423, but 423 is smaller."
          },
-         "explanation": "Each number comes after every number smaller than it.",
+         "explanation": "The least-to-greatest order is 423, 438, 476, 487, 500. This is because each number is greater than the one before it, so the smallest comes first and the greatest comes last.",
          "f": [
           "4.5",
           "4.6"
@@ -37339,18 +37395,18 @@
          ],
          "prompt": "House 201 is on a lower floor. House 211 is above it. House 212 is one house right of 211. Which house is on the upper floor and right column?",
          "options": [
-          "House 211.",
           "House 201.",
-          "House 105.",
-          "House 212."
+          "House 211.",
+          "House 212.",
+          "House 105."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "House 201.": "It is on the lower floor, not the upper floor.",
-          "House 211.": "It is above 201, but it is not the column to the right.",
-          "House 105.": "It belongs to the other house-number pattern."
+          "House 211.": "It is on the lower floor, not the upper floor.",
+          "House 201.": "It is above 201, but it is not the column to the right.",
+          "House 105.": "It has the upper floor and the column right of 211."
          },
-         "explanation": "It has the upper floor and the column right of 211.",
+         "explanation": "House 212 is on the upper floor and in the right column. This is because one floor above 201 is 211, and moving one house to the right can reach 212.",
          "f": [
           "5.4",
           "5.5",
@@ -38729,18 +38785,18 @@
          "context": "Jojo is counting triangular torans and bangles for a celebration. The triangular torans are more than one hundred, and there are 250 altogether. The bangles total 280. Counting begins with 10 and increases by tens until 270. The last ten bangles are then counted one by one after 270. Jojo also holds two toffees while checking the count, and he practices counting on from 298.",
          "prompt": "Jojo is counting on from 299. What should he say after adding one?",
          "options": [
-          "Start again at 10",
+          "Say 300",
           "Say 299 again",
           "Go back to 298",
-          "Say 300"
+          "Start again at 10"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Start again at 10": "One more than 299 is 300.",
           "Say 299 again": "299 would repeat the same number.",
-          "Go back to 298": "298 would count backward.",
-          "Start again at 10": "10 would restart the counting on."
+          "Go back to 298": "298 would count backward."
          },
-         "explanation": "One more than 299 is 300.",
+         "explanation": "Jojo should say 300 after adding one to 299. This is because 300 comes next after 299 when counting on by one.",
          "anchor": "mathematics-g3-ch6-l1-a1",
          "focus": 0
         },
@@ -38869,18 +38925,18 @@
          "context": "Teji and Jojo do number-line work. One line shows 216, 243 and 257; another shows 329, 332, 337, 375 and 387; one shows 370, 380, 387 and 390. They see 423, 487, 438 and 476, with Five Hundred, written as 500, marked. The exercise asks how far 387 is from 400. Hungry after all the running around, they go to Farooq Chacha’s sweet shop to count mysore pak in one tray and the total number of mysore pak.",
          "prompt": "How should Teji and Jojo calculate how far 387 is from 400?",
          "options": [
-          "400 + 387",
-          "390 − 387",
           "387 − 400",
-          "400 − 387"
+          "400 − 387",
+          "390 − 387",
+          "400 + 387"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "387 − 400": "This reverses the subtraction and gives a negative distance.",
-          "400 + 387": "Adding the values finds a sum rather than the gap between them.",
-          "390 − 387": "This calculation uses 390 instead of the value paired with 400."
+          "400 + 387": "The distance is found by subtracting the smaller value from the larger value.",
+          "390 − 387": "This reverses the subtraction and gives a negative distance.",
+          "387 − 400": "Adding the values finds a sum rather than the gap between them."
          },
-         "explanation": "The distance is found by subtracting the smaller value from the larger value.",
+         "explanation": "To find how far 387 is from 400, take 387 away from 400. This is because the distance from 387 to 400 is what is left when the smaller number is taken from the larger number.",
          "anchor": "mathematics-g3-ch6-l4-a5",
          "focus": -1
         },
@@ -42425,7 +42481,7 @@
           "computed"
          ],
          "prompt": "One time five is five. What is 5 times five?",
-         "explanation": "There are 5 equal groups of five. Counting by five 5 times gives 25. The answer is 25.",
+         "explanation": "Five times five is 25. This is because repeated addition means adding five five times, so the total is 25.",
          "steps": [
           "There are 5 equal groups of five.",
           "Counting by five 5 times gives 25.",
@@ -42482,8 +42538,8 @@
           "size": 5
          },
          "options": [
-          "26",
           "0",
+          "26",
           "25",
           "10"
          ],
@@ -43995,18 +44051,18 @@
          "context": "A shopkeeper puts laddoos into boxes. In the first box, the laddoos are counted as three plus three plus three, so the multiplication fact is 3 × 3 = 9. The shopkeeper then has two boxes, with 9 + 9 = 18 laddoos. When the 18 laddoos are shared among nine people, each person receives two laddoos.",
          "prompt": "The shopkeeper counts nine laddoos in each of the two boxes. What should be done next to find their combined total?",
          "options": [
-          "The combined total is nine.",
           "The combined total is two.",
           "The combined total is six.",
-          "The combined total is eighteen."
+          "The combined total is eighteen.",
+          "The combined total is nine."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The combined total is nine.": "Nine is the count in one box, not both boxes.",
-          "The combined total is two.": "Two is each person's share when 18 laddoos are shared among nine people.",
-          "The combined total is six.": "Six is not the total obtained by adding the two box counts."
+          "The combined total is nine.": "Adding 9 and 9 gives 18.",
+          "The combined total is two.": "Nine is the count in one box, not both boxes.",
+          "The combined total is six.": "Two is each person's share when 18 laddoos are shared among nine people."
          },
-         "explanation": "Adding 9 and 9 gives 18.",
+         "explanation": "Two boxes with nine laddoos each have a combined total of eighteen laddoos. This is because adding 9 and 9 gives 18.",
          "anchor": "mathematics-g3-ch7-l2-t1",
          "focus": 3
         },
@@ -44720,23 +44776,28 @@
           "sharing"
          ],
          "title": "At Lunch",
-         "prompt": "Who is enjoying the lunch break?",
+         "prompt": "Shabnam shares a paratha. One piece is bigger than the other. How can she check that the two pieces are equal?",
          "options": [
-          "Shabnam and Mukta",
-          "Someone else",
-          "The text",
-          "No one"
+          "Place one piece over the other and see if they match",
+          "Look at both pieces quickly and guess which is bigger",
+          "Give the bigger piece to Mukta and keep the smaller one",
+          "Count how many bites each piece would take"
          ],
          "answer": 0,
-         "explanation": "The text says Shabnam and Mukta enjoy their lunch break.",
+         "explanation": "Placing one piece over the other shows whether they match: any part that hangs over means the pieces are not equal, because a fair share needs two same-sized pieces.",
          "src": [
           {
            "ch": 8,
            "p": 107
           }
          ],
+         "why": {
+          "Give the bigger piece to Mukta and keep the smaller one": "This gives away a bigger piece, so the two shares stay unequal.",
+          "Look at both pieces quickly and guess which is bigger": "Guessing does not compare the pieces, and a bigger part is not a fair share.",
+          "Count how many bites each piece would take": "Counting bites measures eating, not whether the two pieces are the same size."
+         },
          "anchor": "mathematics-g3-ch8-l1-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "worked",
@@ -45977,13 +46038,13 @@
          "title": "Complete the Picture",
          "prompt": "What must be completed by drawing its other half?",
          "options": [
-          "A different shape",
-          "A separate paratha",
+          "The whole picture",
           "The eaten chikki",
-          "The whole picture"
+          "A separate paratha",
+          "A different shape"
          ],
-         "answer": 3,
-         "explanation": "Excellent! The whole picture is completed by drawing its other half.",
+         "answer": 0,
+         "explanation": "The whole picture is completed by drawing its other half. This is because a half is one of two equal parts, so two halves make one whole.",
          "src": [
           {
            "ch": 8,
@@ -47168,18 +47229,18 @@
          ],
          "prompt": "Two paper pieces make a half. What is missing from this claim?",
          "options": [
-          "The two pieces must instead have different sizes.",
           "The sheet must be folded again before checking its size.",
+          "The two pieces must also have the same size.",
           "The pieces must both become hidden under the fold.",
-          "The two pieces must also have the same size."
+          "The two pieces must instead have different sizes."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The two pieces must instead have different sizes.": "This mistake thinks the two parts of a half must differ.",
-          "The pieces must both become hidden under the fold.": "This mistake thinks hidden pieces are needed for a half.",
-          "The sheet must be folded again before checking its size.": "This mistake thinks another fold is needed before checking."
+          "The two pieces must instead have different sizes.": "A half needs equal parts, not just two pieces.",
+          "The sheet must be folded again before checking its size.": "This mistake thinks the two parts of a half must differ.",
+          "The pieces must both become hidden under the fold.": "This mistake thinks hidden pieces are needed for a half."
          },
-         "explanation": "A half needs equal parts, not just two pieces.",
+         "explanation": "Two paper pieces make a half only when both pieces have the same size. This is because a half means two equal parts, and equal parts have the same size.",
          "f": [
           "3.1",
           "3.2"
@@ -47316,17 +47377,17 @@
          "prompt": "Amit says he will keep the blanket for half the year in winter. Why might this help sharing?",
          "options": [
           "It lets both children have a turn keeping the blanket.",
-          "It means neither child needs to share the blanket.",
+          "It lets Amit keep the blanket during every winter.",
           "It gives Bala the lamp and the mango tree.",
-          "It lets Amit keep the blanket during every winter."
+          "It means neither child needs to share the blanket."
          ],
          "answer": 0,
          "why": {
-          "It lets Amit keep the blanket during every winter.": "This mistake turns half the year into every year.",
+          "It means neither child needs to share the blanket.": "This mistake turns half the year into every year.",
           "It gives Bala the lamp and the mango tree.": "This mistake mixes up the blanket with the lamp and tree.",
-          "It means neither child needs to share the blanket.": "This mistake thinks sharing by turns means no sharing."
+          "It lets Amit keep the blanket during every winter.": "This mistake thinks sharing by turns means no sharing."
          },
-         "explanation": "Half the year for Amit leaves a turn for Bala too.",
+         "explanation": "Keeping the blanket for half the year lets both children have a turn. This is because a half is one of two equal parts, so the other half of the year can be Bala's turn.",
          "f": [
           "3.9",
           "3.10",
@@ -47692,7 +47753,7 @@
           "computed"
          ],
          "prompt": "A child has 4 marbles. Another child has 8 marbles, and 8 is double 4. How many more marbles does the second child have than the first?",
-         "explanation": "The two marble counts are 4 and 8. To find how many more, subtract the smaller count from the larger count: 8 - 4 = 4. The second child has 4 more marbles.",
+         "explanation": "The second child has 4 more marbles than the first child. This is because 8 is double 4, so it is two equal parts of 4, which means the second child has one more part of 4.",
          "steps": [
           "The two marble counts are 4 and 8.",
           "To find how many more, subtract the smaller count from the larger count: 8 - 4 = 4.",
@@ -47770,12 +47831,12 @@
           ]
          },
          "options": [
-          "4",
-          "5",
           "3",
+          "5",
+          "4",
           "8"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
           "8": "You used the larger count instead of subtracting."
          },
@@ -49709,7 +49770,7 @@
           "computed"
          ],
          "prompt": "Mukta has 10 birds, which is double Shabnam's number. How many birds does Shabnam have?",
-         "explanation": "Mukta has 10 birds and this is double Shabnam's number. To find Shabnam's number, find half of 10. Shabnam has 5 birds.",
+         "explanation": "Shabnam has 5 birds, which is half of Mukta's 10 birds. This is because a half is one of two equal parts, so 10 has two equal parts of 5.",
          "steps": [
           "Mukta has 10 birds and this is double Shabnam's number.",
           "To find Shabnam's number, find half of 10.",
@@ -49781,12 +49842,12 @@
           ]
          },
          "options": [
-          "5",
           "20",
-          "40",
-          "10"
+          "5",
+          "10",
+          "40"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
           "10": "You ignored the double relationship.",
           "20": "You doubled instead of finding the half.",
@@ -50597,18 +50658,18 @@
          ],
          "prompt": "Shabnam’s bird picture shows one quarter. Mukta’s bird count is double Shabnam’s. Which picture can show Mukta’s birds?",
          "options": [
-          "The same picture as Shabnam’s bird picture.",
+          "Three quarters of Shabnam’s bird picture.",
           "One quarter of Shabnam’s bird picture.",
-          "One half of Shabnam’s bird picture.",
-          "Three quarters of Shabnam’s bird picture."
+          "The same picture as Shabnam’s bird picture.",
+          "One half of Shabnam’s bird picture."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "The same picture as Shabnam’s bird picture.": "One half is double one quarter in the comparison.",
           "One quarter of Shabnam’s bird picture.": "This gives the same count instead of a double count.",
-          "Three quarters of Shabnam’s bird picture.": "Three quarters would be more than double one quarter.",
-          "The same picture as Shabnam’s bird picture.": "The same picture cannot show a double count."
+          "Three quarters of Shabnam’s bird picture.": "The same picture cannot show a double count."
          },
-         "explanation": "One half is double one quarter in the comparison.",
+         "explanation": "One half of Shabnam's bird picture can show Mukta's birds. This is because Mukta's count is double Shabnam's, so double one quarter is two quarters, which means one half.",
          "f": [
           "6.1",
           "6.2"
@@ -50792,18 +50853,18 @@
          "context": "Shabnam and Mukta are enjoying their lunch break. Chocolates are offered during the lunch. Someone asks for the paratha to be shared. The lunch shows a polite exchange about sharing. The text asks how to share the chocolate and paratha equally. Shabnam is folding the paratha, and readers are asked why. The text promises to show how to do things equally and how a strategy can help check whether two pieces are equal.",
          "prompt": "What should Shabnam and Mukta do if one part of the paratha is bigger than the other?",
          "options": [
-          "Give both parts to one person",
-          "Adjust the sharing until the two parts are equal",
           "Keep the bigger part and give away the smaller one",
+          "Adjust the sharing until the two parts are equal",
+          "Give both parts to one person",
           "Avoid checking the two parts"
          ],
          "answer": 1,
          "why": {
-          "Keep the bigger part and give away the smaller one": "Keeping the bigger part would not make the sharing equal.",
-          "Give both parts to one person": "Giving both parts to one person would not share them.",
+          "Give both parts to one person": "Keeping the bigger part would not make the sharing equal.",
+          "Keep the bigger part and give away the smaller one": "Giving both parts to one person would not share them.",
           "Avoid checking the two parts": "Not checking would leave the unequal parts unnoticed."
          },
-         "explanation": "Comparing and adjusting the parts helps make the sharing equal.",
+         "explanation": "Shabnam and Mukta should adjust the sharing until both parts of the paratha are equal. This is because a bigger part is not a fair share, so fair sharing needs equal parts.",
          "anchor": "mathematics-g3-ch8-l1-a1",
          "focus": 2
         },
@@ -50819,17 +50880,17 @@
          "prompt": "What would happen if one person received the bigger part of the chocolate?",
          "options": [
           "The equal-sharing goal would not be met",
-          "The polite exchange would become fairer",
           "The sharing strategy would work better",
-          "The two parts would become equal"
+          "The two parts would become equal",
+          "The polite exchange would become fairer"
          ],
          "answer": 0,
          "why": {
-          "The two parts would become equal": "Receiving the bigger part does not make the parts equal.",
-          "The polite exchange would become fairer": "An unequal sharing would not be a fair share.",
-          "The sharing strategy would work better": "The strategy checks equality; it does not make unequal parts equal."
+          "The polite exchange would become fairer": "Receiving the bigger part does not make the parts equal.",
+          "The sharing strategy would work better": "An unequal sharing would not be a fair share.",
+          "The two parts would become equal": "The strategy checks equality; it does not make unequal parts equal."
          },
-         "explanation": "A bigger part would mean the two shares were not equal.",
+         "explanation": "If one person receives the bigger part of the chocolate, the equal-sharing goal is not met. This is because a bigger part is not a fair share, so the two shares are not equal.",
          "anchor": "mathematics-g3-ch8-l1-a1",
          "focus": 2
         },
@@ -50958,18 +51019,18 @@
          "context": "During a lesson, children folded a rectangular sheet in half and tried different ways of making a half. They also folded a square paper in half. An old man asked Amit and Bala to share a mango tree, a solar lamp, and a woollen blanket. Amit offered the fruits, the lamp at night, and the blanket for half the year in winter. Bala kept the tree, the mangoes were shared equally, and the class asked whether the plan was fair.",
          "prompt": "The children have folded a rectangular sheet and a square paper in half. What should they do to continue finding different ways of making a half?",
          "options": [
-          "Use only the rectangular sheet and ignore the square.",
           "Stop looking as soon as a half has been made.",
           "Choose whichever shape is folded without checking the result.",
-          "Compare their folds and try another way of folding."
+          "Compare their folds and try another way of folding.",
+          "Use only the rectangular sheet and ignore the square."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Use only the rectangular sheet and ignore the square.": "The square paper is also part of the text.",
-          "Stop looking as soon as a half has been made.": "The children continue looking for different ways.",
-          "Choose whichever shape is folded without checking the result.": "The result of the folds should be checked."
+          "Use only the rectangular sheet and ignore the square.": "Comparing and trying again helps find different ways.",
+          "Stop looking as soon as a half has been made.": "The square paper is also part of the text.",
+          "Choose whichever shape is folded without checking the result.": "The children continue looking for different ways."
          },
-         "explanation": "Comparing and trying again helps find different ways.",
+         "explanation": "The children should compare their folds and try another way of folding. This is because different folds can make a half, so trying another way helps find a different fold for a half.",
          "anchor": "mathematics-g3-ch8-l3-t1",
          "focus": -1
         },
@@ -51609,13 +51670,13 @@
          ],
          "prompt": "Who wanted to know how many crows there were?",
          "options": [
+          "Akbar",
           "The number line",
-          "Birbal",
           "The rice",
-          "Akbar"
+          "Birbal"
          ],
-         "answer": 3,
-         "explanation": "Akbar wanted to know how many crows there were.",
+         "answer": 0,
+         "explanation": "Akbar is the one who wanted to know the number of crows. This is because Akbar offered a prize to know their number, which means he was the one who wanted to know.",
          "src": [
           {
            "ch": 9,
@@ -52730,17 +52791,17 @@
          "prompt": "One child uses two jumps. Another uses three jumps. Both reach the food. Which judgement is fair?",
          "options": [
           "Both plans fit the crane's jump rule.",
-          "Neither plan fits the crane's jump rule.",
+          "The two-jump plan fits the crane's rule.",
           "The three-jump plan fits the crane's rule.",
-          "The two-jump plan fits the crane's rule."
+          "Neither plan fits the crane's jump rule."
          ],
          "answer": 0,
          "why": {
-          "The two-jump plan fits the crane's rule.": "Two jumps fit, but the three-jump plan does not.",
+          "Neither plan fits the crane's jump rule.": "Two jumps fit, but the three-jump plan does not.",
           "The three-jump plan fits the crane's rule.": "Three jumps fit, but the two-jump plan does not.",
-          "Neither plan fits the crane's jump rule.": "Both jump counts are inside the allowed two or three."
+          "The two-jump plan fits the crane's rule.": "Both jump counts are inside the allowed two or three."
          },
-         "explanation": "The crane can reach its food in two or three jumps.",
+         "explanation": "Both plans fit the crane's jump rule. This is because the crane can reach its food in two or three jumps.",
          "f": [
           "2.7",
           "2.8"
@@ -53073,13 +53134,13 @@
          "title": "The Tens Digit",
          "prompt": "Which number has 1 as its tens digit?",
          "options": [
-          "597",
           "610",
           "368",
-          "625"
+          "625",
+          "597"
          ],
-         "answer": 1,
-         "explanation": "The tens digit of 610 is 1. Well spotted!",
+         "answer": 0,
+         "explanation": "610 has 1 ten, so it matches the clue for 1 as the tens digit. This is because 610 is 6 hundreds, 1 ten and 0 ones.",
          "src": [
           {
            "ch": 9,
@@ -55560,18 +55621,18 @@
          ],
          "prompt": "Teji likes numbers with zeroes, such as 210, 404 and 800. The numbers 353 and 868 look the same both ways. Which number has both features?",
          "options": [
-          "800",
-          "210",
           "353",
-          "404"
+          "800",
+          "404",
+          "210"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "210": "It has zeroes, but its ends do not match.",
           "800": "It has zeroes, but its ends do not match.",
-          "353": "It looks the same both ways, but it has no zero."
+          "210": "404 has zeroes and looks the same both ways.",
+          "353": "It has zeroes, but its ends do not match."
          },
-         "explanation": "404 has zeroes and looks the same both ways.",
+         "explanation": "404 has zeroes and reads the same in both directions. This is because its zero sits between the same digit on each side, which means it contains zeroes and reads the same both ways.",
          "f": [
           "5.8",
           "5.9"
@@ -56568,18 +56629,18 @@
          ],
          "prompt": "Three new cards show 15, 27, and 94. How should they be placed?",
          "options": [
-          "15, 27, 94",
           "94, 15, 27",
-          "94, 27, 15",
-          "27, 15, 94"
+          "27, 15, 94",
+          "15, 27, 94",
+          "94, 27, 15"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "94, 27, 15": "This starts with the greatest number and ends with the smallest.",
-          "27, 15, 94": "This puts 27 before 15, but 15 is smaller.",
-          "94, 15, 27": "This puts 94 first, but 94 is the greatest."
+          "94, 15, 27": "15, 27, then 94 follows the smaller-to-greater rule.",
+          "94, 27, 15": "This puts 27 before 15, but 15 is smaller.",
+          "27, 15, 94": "This puts 94 first, but 94 is the greatest."
          },
-         "explanation": "15, 27, then 94 follows the smaller-to-greater rule.",
+         "explanation": "15, 27, and 94 are placed from smaller to greater. This is because 15 is less than 27 and 27 is less than 94, so the smaller-to-greater order is 15, 27, 94.",
          "f": [
           "6.8",
           "6.11"
@@ -56771,16 +56832,16 @@
          "options": [
           "Add 30 to the previous number.",
           "Keep adding 25 to the previous number.",
-          "Subtract 30 from the previous number.",
-          "Add 15 to the previous number."
+          "Add 15 to the previous number.",
+          "Subtract 30 from the previous number."
          ],
          "answer": 0,
          "why": {
           "Keep adding 25 to the previous number.": "This keeps the original rule unchanged.",
-          "Add 15 to the previous number.": "This uses the rule for the +15 pattern.",
-          "Subtract 30 from the previous number.": "This moves in the opposite direction."
+          "Subtract 30 from the previous number.": "This uses the rule for the +15 pattern.",
+          "Add 15 to the previous number.": "This moves in the opposite direction."
          },
-         "explanation": "This follows the changed +30 rule.",
+         "explanation": "For a +30 pattern, Jojo fills each empty box by adding 30 to the previous number. This is because a pattern is continued by adding the stated amount, and here the stated amount is 30.",
          "anchor": "mathematics-g3-ch9-l4-a1",
          "focus": -1
         },
@@ -62497,13 +62558,13 @@
          ],
          "prompt": "What do children measure after throwing a ball or disc?",
          "options": [
-          "How fast the throw went",
-          "How high the ball rose",
           "How heavy the disc felt",
-          "How far the throw went"
+          "How high the ball rose",
+          "How far the throw went",
+          "How fast the throw went"
          ],
-         "answer": 3,
-         "explanation": "They measure how far the ball or disc travelled.",
+         "answer": 2,
+         "explanation": "Children measure each throw with a metre rope, which means they find how far the throw went. This is because metres help you measure lengths.",
          "src": [
           {
            "ch": 10,
@@ -62813,18 +62874,18 @@
          ],
          "prompt": "A child throws a ball. How can the class find how far the ball went?",
          "options": [
+          "Measure the ball's width with a rope.",
           "Measure the throw distance with a rope.",
-          "Measure the ball's height with a rope.",
           "Measure the class wall with a rope.",
-          "Measure the ball's width with a rope."
+          "Measure the ball's height with a rope."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Measure the ball's height with a rope.": "Height is not the distance of the throw.",
-          "Measure the ball's width with a rope.": "Width does not tell how far the ball went.",
-          "Measure the class wall with a rope.": "This finds a wall length, not the ball's distance."
+          "Measure the ball's height with a rope.": "Width does not tell how far the ball went.",
+          "Measure the class wall with a rope.": "This finds a wall length, not the ball's distance.",
+          "Measure the ball's width with a rope.": "The rope can measure the distance that the ball travelled."
          },
-         "explanation": "The rope can measure the distance that the ball travelled.",
+         "explanation": "The class can use a rope to measure the distance of a throw, which means they find how far the ball went. This is because metre ropes measure lengths.",
          "f": [
           "5.5",
           "5.8"
@@ -62953,17 +63014,17 @@
          "prompt": "What should Shelly and Adi do next to complete their check?",
          "options": [
           "Compare the breadth of the table with the width of the door.",
+          "Ignore the breadth and decide from the length alone.",
           "Build a bridge from boxes before checking the breadth.",
-          "Push the table toward the door because the length has already been checked.",
-          "Ignore the breadth and decide from the length alone."
+          "Push the table toward the door because the length has already been checked."
          ],
          "answer": 0,
          "why": {
-          "Push the table toward the door because the length has already been checked.": "Checking the length alone does not complete the check.",
-          "Ignore the breadth and decide from the length alone.": "Ignoring the breadth leaves out one of the measurements.",
-          "Build a bridge from boxes before checking the breadth.": "A bridge is needed if both measurements are more than the door's width, which is not yet known."
+          "Build a bridge from boxes before checking the breadth.": "Checking the length alone does not complete the check.",
+          "Push the table toward the door because the length has already been checked.": "Ignoring the breadth leaves out one of the measurements.",
+          "Ignore the breadth and decide from the length alone.": "A bridge is needed if both measurements are more than the door's width, which is not yet known."
          },
-         "explanation": "The breadth must also be compared with the door's width.",
+         "explanation": "Compare the breadth of the table with the width of the door. This is because the breadth also has to be checked against the door's width to know if the table can pass through.",
          "anchor": "mathematics-g3-ch10-l2-t1",
          "focus": 3
         },
@@ -63092,18 +63153,18 @@
          "context": "A shopkeeper makes a rope to measure cloth when the metre rod is not handy. She ties a knot at one end, lays the metre rod along the rope, and makes another knot at the one-metre mark. She checks the distance between the knots. Later, children mark one metre on the classroom wall so they can measure their height.",
          "prompt": "After keeping the metre rod along the rope, what should the shopkeeper do next?",
          "options": [
-          "Make another knot anywhere along the rope.",
+          "Make another knot where the one-metre mark reaches.",
           "Make another knot at the same place as the first knot.",
           "Make another knot beyond the one-metre mark.",
-          "Make another knot where the one-metre mark reaches."
+          "Make another knot anywhere along the rope."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Make another knot anywhere along the rope.": "This marks one metre on the rope.",
           "Make another knot at the same place as the first knot.": "This would not mark a one-metre length.",
-          "Make another knot beyond the one-metre mark.": "This would make the rope too long.",
-          "Make another knot anywhere along the rope.": "A knot must be made at the one-metre mark."
+          "Make another knot beyond the one-metre mark.": "This would make the rope too long."
          },
-         "explanation": "This marks one metre on the rope.",
+         "explanation": "Make another knot where the one-metre mark reaches. This is because the length between the first knot and this knot is one metre.",
          "anchor": "mathematics-g3-ch10-l4-a1",
          "focus": -1
         },
@@ -67047,12 +67108,12 @@
          "prompt": "What does the game ask you to find?",
          "options": [
           "Whether objects are heavy or light",
+          "Whether objects are tall or short",
           "Whether objects are round or flat",
-          "Whether objects are warm or cold",
-          "Whether objects are tall or short"
+          "Whether objects are warm or cold"
          ],
          "answer": 0,
-         "explanation": "The game asks which object is heavier and which is lighter.",
+         "explanation": "The game asks which object is heavier and which is lighter. This is because holding objects in both hands helps children compare them, and the heavier hand tends to be lower.",
          "src": [
           {
            "ch": 11,
@@ -69684,20 +69745,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "Three same-sized balls lie in a game box. Their weights are all different. One is red, one is orange, and one is green. Red and orange are weighed. Red's pan goes down. What do we know?",
+         "prompt": "Red and orange balls are weighed. Red's pan goes down. What can we tell about the balls?",
          "options": [
-          "The green ball is heavier than both, but red's place is unknown.",
-          "The red ball is heavier than green, but orange's place is unknown.",
-          "The orange ball is heavier than red, but green's place is unknown.",
-          "The red ball is heavier than orange, but green's place is unknown."
+          "Green was not weighed, so red must be the heaviest.",
+          "Orange is heavier than red, since red's pan went down.",
+          "Green must be the heaviest, because red was not weighed.",
+          "Red is heavier than orange, but green was not weighed."
          ],
          "answer": 3,
          "why": {
-          "The orange ball is heavier than red, but green's place is unknown.": "This reverses the result of the lower red pan.",
-          "The red ball is heavier than green, but orange's place is unknown.": "This compares red with green, although only red and orange were weighed.",
-          "The green ball is heavier than both, but red's place is unknown.": "This guesses that green is heaviest without weighing green."
+          "Green must be the heaviest, because red was not weighed.": "Green was never weighed, so nothing can make it the heaviest.",
+          "Orange is heavier than red, since red's pan went down.": "A lower pan means that side is heavier, so orange is lighter, not heavier.",
+          "Green was not weighed, so red must be the heaviest.": "Red and green were never weighed together, and orange was weighed."
          },
-         "explanation": "Red beats orange, but green was not compared with either ball.",
+         "explanation": "The heavier ball pulls its pan down, so red is heavier than orange. Green was never put on the balance, which is why its place stays unknown.",
          "f": [
           "6.6",
           "6.7",
@@ -69784,18 +69845,18 @@
          ],
          "prompt": "Three same-sized balls have three different weights. A pan-balance can compare them without extra weights. Why is one weighing not always enough?",
          "options": [
-          "One weighing compares all three, so every weight is known.",
           "One weighing always finds the lightest ball first.",
           "One weighing compares two balls, so the third stays unknown.",
+          "One weighing compares all three, so every weight is known.",
           "One weighing cannot compare any balls at all."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "One weighing compares all three, so every weight is known.": "This assumes one weighing places all three balls in order.",
-          "One weighing always finds the lightest ball first.": "This assumes one weighing always selects the lightest ball.",
+          "One weighing compares all three, so every weight is known.": "One weighing compares only two balls, leaving the third ball unknown.",
+          "One weighing always finds the lightest ball first.": "This assumes one weighing places all three balls in order.",
           "One weighing cannot compare any balls at all.": "This mistakes the pan-balance for one that cannot compare balls."
          },
-         "explanation": "One weighing compares only two balls, leaving the third ball unknown.",
+         "explanation": "A single weighing can compare only two balls, leaving the third ball unweighed. This is because a pan-balance has two pans, so one weighing cannot compare all three balls at once.",
          "f": [
           "6.6",
           "6.8",
@@ -69875,17 +69936,17 @@
          "prompt": "Nita pours the measured one litre of milk into her empty jug. What will happen?",
          "options": [
           "The jug will be full, and all the measured milk will fit inside it.",
-          "The jug will overflow because the measuring cup holds more than the jug.",
           "The jug will need the milk poured in more than once to become full.",
-          "Part of the jug will be filled, so some milk will remain."
+          "Part of the jug will be filled, so some milk will remain.",
+          "The jug will overflow because the measuring cup holds more than the jug."
          ],
          "answer": 0,
          "why": {
-          "Part of the jug will be filled, so some milk will remain.": "Wrong: the jug’s capacity matches the milk.",
-          "The jug will overflow because the measuring cup holds more than the jug.": "Wrong: the measuring cup does not hold more.",
-          "The jug will need the milk poured in more than once to become full.": "Wrong: one measured litre is enough."
+          "The jug will overflow because the measuring cup holds more than the jug.": "Wrong: the jug’s capacity matches the milk.",
+          "The jug will need the milk poured in more than once to become full.": "Wrong: the measuring cup does not hold more.",
+          "Part of the jug will be filled, so some milk will remain.": "Wrong: one measured litre is enough."
          },
-         "explanation": "Correct: both amounts are exactly one litre.",
+         "explanation": "Nita’s jug will be full, and all the measured milk will fit inside it. This is because the measuring cup measures one litre of milk and Nita’s jug holds exactly one litre.",
          "anchor": "mathematics-g3-ch11-l2-a1",
          "focus": 1
         },
@@ -70014,17 +70075,17 @@
          "prompt": "What would the position of Chintu's hands suggest after he holds the textbooks and the pencil box?",
          "options": [
           "Chintu's textbook hand should hang below the other one.",
+          "Both hands should stay at exactly the same height.",
           "Neither hand gives any clue about the objects.",
-          "Chintu's pencil-box hand should hang below the other one.",
-          "Both hands should stay at exactly the same height."
+          "Chintu's pencil-box hand should hang below the other one."
          ],
          "answer": 0,
          "why": {
-          "Chintu's pencil-box hand should hang below the other one.": "The pencil box is in Chintu's other hand.",
-          "Both hands should stay at exactly the same height.": "Nothing shows that both hands must be equally low.",
-          "Neither hand gives any clue about the objects.": "The hand positions can give a comparison clue."
+          "Neither hand gives any clue about the objects.": "The pencil box is in Chintu's other hand.",
+          "Chintu's pencil-box hand should hang below the other one.": "Nothing shows that both hands must be equally low.",
+          "Both hands should stay at exactly the same height.": "The hand positions can give a comparison clue."
          },
-         "explanation": "The hand with the textbooks tends to be lower.",
+         "explanation": "Chintu’s textbook hand should hang below the other one. This is because the hand with the textbooks is the heavier hand, and the heavier hand tends to be lower.",
          "anchor": "mathematics-g3-ch11-l4-a7",
          "focus": -1
         },
@@ -70039,18 +70100,18 @@
          "context": "Chintu holds three textbooks in one hand. He holds a pencil box in his other hand for 30 seconds. The hand holding the textbooks tends to be lower. Children in the group hold different objects in both hands, compare them, and decide which is heavier and which is lighter. They use coins or unused erasers as weights and list the objects from lightest to heaviest.",
          "prompt": "Why does Chintu hold the objects in both hands during the game?",
          "options": [
-          "The heavier object can be found without holding both objects.",
-          "The objects become easier to compare if only one hand is used.",
           "The hands give no useful clue about the objects' weight.",
-          "Using two hands makes the comparison easier."
+          "The objects become easier to compare if only one hand is used.",
+          "Using two hands makes the comparison easier.",
+          "The heavier object can be found without holding both objects."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "The heavier object can be found without holding both objects.": "Holding objects in both hands helps children compare them.",
           "The objects become easier to compare if only one hand is used.": "Using one hand removes the side-by-side comparison.",
-          "The heavier object can be found without holding both objects.": "The two-handed comparison helps the game.",
-          "The hands give no useful clue about the objects' weight.": "The lower hand can show which object is heavier."
+          "The hands give no useful clue about the objects' weight.": "The two-handed comparison helps the game."
          },
-         "explanation": "Holding objects in both hands helps children compare them.",
+         "explanation": "Using two hands makes the comparison easier. This is because the heavier hand tends to be lower, so holding one object in each hand shows which object is heavier.",
          "anchor": "mathematics-g3-ch11-l4-a7",
          "focus": -1
         },
@@ -70083,18 +70144,18 @@
          "context": "At home, you have a one-kilogram salt packet. You also have daal and tea packets for the measuring tasks. You feel the packets and guess which may be lighter or heavier than one kilogram. When unsure, you can read a weight written on a packet. The one-kilogram salt packet is also used as a measuring tool to check guesses about the other objects.",
          "prompt": "You feel that the tea packet is lighter than the salt packet but cannot decide which tea-packet choice is correct. What should you do?",
          "options": [
+          "Use the salt packet to decide without checking the tea packet's label.",
           "Check the daal packet's label and use it as the tea packet's weight.",
           "Look for the tea packet's written weight, then use that information to choose.",
-          "Choose half kilogram or kilogram using only the first feeling.",
-          "Use the salt packet to decide without checking the tea packet's label."
+          "Choose half kilogram or kilogram using only the first feeling."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Choose half kilogram or kilogram using only the first feeling.": "A feeling alone may not identify the exact choice.",
-          "Use the salt packet to decide without checking the tea packet's label.": "The salt packet may show lighter without showing the exact weight.",
-          "Check the daal packet's label and use it as the tea packet's weight.": "The daal packet's label cannot tell the tea packet's weight."
+          "Check the daal packet's label and use it as the tea packet's weight.": "The label gives a direct basis for choosing.",
+          "Choose half kilogram or kilogram using only the first feeling.": "The salt packet may show lighter without showing the exact weight.",
+          "Use the salt packet to decide without checking the tea packet's label.": "The daal packet's label cannot tell the tea packet's weight."
          },
-         "explanation": "The label gives a direct basis for choosing.",
+         "explanation": "Look for the tea packet’s written weight, then use that to choose. This is because checking labels when you can helps you check your guesses about an object’s weight.",
          "anchor": "mathematics-g3-ch11-l5-a1",
          "focus": -1
         },
@@ -70953,13 +71014,13 @@
          ],
          "prompt": "What does Kishan change when taking away 5 ones?",
          "options": [
-          "two tens",
           "one ten",
-          "five ones",
-          "one hundred"
+          "two tens",
+          "one hundred",
+          "five ones"
          ],
-         "answer": 1,
-         "explanation": "One ten changes into 10 ones.",
+         "answer": 0,
+         "explanation": "When taking away 5 ones, Kishan changes one ten. This is because one ten can become 10 ones, so the 5 ones can be taken away.",
          "src": [
           {
            "ch": 12,
@@ -71736,13 +71797,13 @@
          ],
          "prompt": "Kishan had 456 saplings and distributed 63. How many saplings are left?",
          "options": [
+          "456",
           "270",
-          "393",
           "309",
-          "456"
+          "393"
          ],
-         "answer": 1,
-         "explanation": "Subtract 63 from 456. Kishan has 393 saplings left.",
+         "answer": 3,
+         "explanation": "When Kishan distributes 63 from 456 saplings, 393 saplings remain. This is because distributing means taking away, so we subtract 63 from 456 to find what remains.",
          "derived": [
           "393 = 456 - 63"
          ],
@@ -73243,13 +73304,13 @@
          "title": "Shaamu Kaka's exchange",
          "prompt": "What did Shaamu Kaka give to Dariya Didi?",
          "options": [
+          "ten sacks of vegetables",
           "five sacks of onions",
-          "five sacks of rice",
           "two sarees",
-          "ten sacks of vegetables"
+          "five sacks of rice"
          ],
-         "answer": 1,
-         "explanation": "Shaamu Kaka gave five sacks of rice. This was part of an exchange for vegetables.",
+         "answer": 3,
+         "explanation": "Shaamu Kaka gave five sacks of rice to Dariya Didi. This is because people exchanged things according to what they needed, so rice was given for vegetables.",
          "src": [
           {
            "ch": 12,
@@ -73340,13 +73401,13 @@
          "title": "Vegetables for rice",
          "prompt": "What did Dariya Didi give Shaamu Kaka in return for the rice?",
          "options": [
-          "ten sacks of vegetables",
           "two sarees",
           "five sacks of onions",
+          "ten sacks of vegetables",
           "five sacks of rice"
          ],
-         "answer": 0,
-         "explanation": "Dariya Didi gave ten sacks of vegetables. She received the rice from Shaamu Kaka.",
+         "answer": 2,
+         "explanation": "Dariya Didi gave ten sacks of vegetables to Shaamu Kaka in return for the rice. This is because people exchanged things according to what they needed, so vegetables were exchanged for rice.",
          "src": [
           {
            "ch": 12,
@@ -73521,16 +73582,16 @@
          "options": [
           "Swap rice for vegetables.",
           "Swap rice for pomegranates.",
-          "Keep the rice and give nothing.",
-          "Swap rice for bottles of milk."
+          "Swap rice for bottles of milk.",
+          "Keep the rice and give nothing."
          ],
          "answer": 0,
          "why": {
           "Swap rice for pomegranates.": "The second child has no pomegranates to swap.",
-          "Swap rice for bottles of milk.": "The second child has no milk bottles to swap.",
-          "Keep the rice and give nothing.": "Keeping the rice does not meet the first child's need."
+          "Keep the rice and give nothing.": "The second child has no milk bottles to swap.",
+          "Swap rice for bottles of milk.": "Keeping the rice does not meet the first child's need."
          },
-         "explanation": "This gives each child the thing they need.",
+         "explanation": "Rice and vegetables can be exchanged between the two children. This is because people exchanged things according to what they needed, so each child gets what they need.",
          "f": [
           "4.1"
          ],
@@ -74761,18 +74822,18 @@
          ],
          "prompt": "A payment task needs at least two ways. A helper writes one way for 55 rupees. What should the helper do next?",
          "options": [
-          "Repeat the same way and stop there.",
-          "Stop, because one payment way is enough.",
           "Write one more rupee amount only.",
-          "Write another different payment way."
+          "Write another different payment way.",
+          "Stop, because one payment way is enough.",
+          "Repeat the same way and stop there."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Write one more rupee amount only.": "More digits do not make a second payment way.",
-          "Repeat the same way and stop there.": "Repeating one way still leaves only one way.",
-          "Stop, because one payment way is enough.": "This ignores the task's need for at least two ways."
+          "Repeat the same way and stop there.": "A second different way reaches the needed two ways.",
+          "Stop, because one payment way is enough.": "More digits do not make a second payment way.",
+          "Write one more rupee amount only.": "Repeating one way still leaves only one way."
          },
-         "explanation": "A second different way reaches the needed two ways.",
+         "explanation": "The helper should make a second, different way to pay for the task. This is because the task needs at least two ways of paying, and one payment way is only one way.",
          "f": [
           "5.1",
           "5.2"
@@ -75049,12 +75110,12 @@
          "prompt": "Which pair is equal?",
          "options": [
           "615 – 200 / 400 + 15",
+          "350 + 50 / 400 + 15",
           "516 + 100 / 350 + 50",
-          "516 + 100 / 615 – 200",
-          "350 + 50 / 400 + 15"
+          "516 + 100 / 615 – 200"
          ],
          "answer": 0,
-         "explanation": "Both expressions in the correct pair have the same value, 415.",
+         "explanation": "615 – 200 and 400 + 15 are equal, so this pair matches. This is because taking 200 from 615 leaves 415, and adding 15 to 400 also makes 415.",
          "derived": [
           "615 – 200 = 415",
           "400 + 15 = 415"
@@ -76306,13 +76367,13 @@
          "title": "What Happens Next?",
          "prompt": "What do the children do after making their July 2024 calendar?",
          "options": [
-          "write January dates",
           "observe July",
-          "buy a calendar",
-          "close the school"
+          "write January dates",
+          "close the school",
+          "buy a calendar"
          ],
-         "answer": 1,
-         "explanation": "After making the calendar, the children observe July and answer questions. They also write the July Thursday dates.",
+         "answer": 0,
+         "explanation": "After making the July 2024 calendar, the children observe July and answer questions about it. This is because they need to look at July to write down the July dates that are Thursdays.",
          "src": [
           {
            "ch": 13,
@@ -77193,18 +77254,18 @@
          ],
          "prompt": "The children collected two calendars. What should they compare?",
          "options": [
-          "Find only months with less than 30 days.",
-          "Compare only the names of the months.",
           "Circle only festivals on the same date.",
-          "Compare the months, days, weeks, and festivals."
+          "Compare only the names of the months.",
+          "Compare the months, days, weeks, and festivals.",
+          "Find only months with less than 30 days."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "Find only months with less than 30 days.": "This uses all the parts that the children compare.",
           "Compare only the names of the months.": "This misses the days, weeks, and festivals.",
-          "Find only months with less than 30 days.": "This checks only the months with less than 30 days.",
-          "Circle only festivals on the same date.": "This checks only festivals on the same dates."
+          "Circle only festivals on the same date.": "This checks only the months with less than 30 days."
          },
-         "explanation": "This uses all the parts that the children compare.",
+         "explanation": "The children should compare the months, days, weeks, and festivals in the two calendars. This is because comparing all these parts shows what is the same and what changes.",
          "f": [
           "2.1",
           "2.2",
@@ -78835,15 +78896,15 @@
           "breakfast",
           "morning"
          ],
-         "prompt": "Hetal finished her breakfast at which time?",
+         "prompt": "Hetal writes her breakfast time as 07:15. Which words name the same time?",
          "options": [
-          "7 o’clock in the morning",
-          "eight thirty",
           "eight fifteen",
-          "07:15 in the morning"
+          "seven forty-five",
+          "seven fifty",
+          "seven fifteen"
          ],
          "answer": 3,
-         "explanation": "Hetal finished breakfast at 07:15. She started it at 7 o’clock.",
+         "explanation": "The digits after the colon are minutes, so 07:15 reads as seven fifteen; eight fifteen would be 08:15, because the hour is the number before the colon.",
          "src": [
           {
            "ch": 13,
@@ -78854,6 +78915,11 @@
            "p": 171
           }
          ],
+         "why": {
+          "eight fifteen": "Eight fifteen is 08:15, a different hour.",
+          "seven fifty": "The minutes are 15, not 50, so the time is not seven fifty.",
+          "seven forty-five": "The minutes are 15, not 45, so this is a different time."
+         },
          "anchor": "mathematics-g3-ch13-l4-a1",
          "focus": -1
         },
@@ -81728,18 +81794,18 @@
          ],
          "prompt": "At a friend's home, a child wants to measure how long a game lasts. Which tool should the child use?",
          "options": [
-          "A fine needle, to measure the duration.",
-          "A sand clock, to measure the duration.",
           "Strong glue, to show time with digits.",
-          "A bottle cap, to join the sand clock."
+          "A fine needle, to measure the duration.",
+          "A bottle cap, to join the sand clock.",
+          "A sand clock, to measure the duration."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "A bottle cap, to join the sand clock.": "Bottle caps are joined together when making a sand clock.",
-          "A fine needle, to measure the duration.": "A fine needle makes a small hole during the making.",
-          "Strong glue, to show time with digits.": "Strong glue joins caps; digits show time on a digital clock."
+          "A fine needle, to measure the duration.": "A sand clock can measure the duration of time.",
+          "Strong glue, to show time with digits.": "A fine needle makes a small hole during the making.",
+          "A bottle cap, to join the sand clock.": "Strong glue joins caps; digits show time on a digital clock."
          },
-         "explanation": "A sand clock can measure the duration of time.",
+         "explanation": "A sand clock is the tool to measure how long the game lasts. This is because a sand clock measures duration of time, which means how long something takes.",
          "f": [
           "6.5",
           "6.2",
@@ -82706,21 +82772,26 @@
           "malas",
           "beads"
          ],
-         "prompt": "How many beads does each mala have?",
+         "prompt": "A mala has eight beads. Which arrangement makes the mala symmetrical?",
          "options": [
-          "Two",
-          "Six",
-          "Four",
-          "Eight"
+          "four red beads on each half, in the same order",
+          "three red beads on one half and five on the other",
+          "six red beads on one half and two on the other",
+          "eight beads, each a different colour"
          ],
-         "answer": 3,
-         "explanation": "The text says that each mala is made with eight beads.",
+         "answer": 0,
+         "explanation": "Symmetry means one exact half fits over the other, so both halves need the same beads in the same order; a 4-and-4 split matches, since 6-and-2 and 3-and-5 give halves of different sizes.",
          "src": [
           {
            "ch": 14,
            "p": 178
           }
          ],
+         "why": {
+          "six red beads on one half and two on the other": "Six beads against two cannot fit over each other, so the halves are not equal.",
+          "three red beads on one half and five on the other": "Three beads against five give two different halves, which is not symmetrical.",
+          "eight beads, each a different colour": "All eight colours different still needs matching halves; colour alone does not make them match."
+         },
          "anchor": "mathematics-g3-ch14-l1-a7",
          "focus": 2
         },
@@ -83174,17 +83245,17 @@
          "prompt": "A made mala has one half that exactly fits over the other. What kind of mala is it?",
          "options": [
           "It is symmetrical because the exact halves fit together.",
+          "It is not symmetrical because only one half has beads.",
           "It is symmetrical because the beads have different colours.",
-          "It is not symmetrical because the halves touch each other.",
-          "It is not symmetrical because only one half has beads."
+          "It is not symmetrical because the halves touch each other."
          ],
          "answer": 0,
          "why": {
-          "It is not symmetrical because the halves touch each other.": "Touching does not show that one exact half fits over the other.",
-          "It is not symmetrical because only one half has beads.": "This wrongly assumes that one half of a mala has no beads.",
-          "It is symmetrical because the beads have different colours.": "This wrongly thinks different colours prevent an exact fit."
+          "It is symmetrical because the beads have different colours.": "Touching does not show that one exact half fits over the other.",
+          "It is not symmetrical because the halves touch each other.": "This wrongly assumes that one half of a mala has no beads.",
+          "It is not symmetrical because only one half has beads.": "This wrongly thinks different colours prevent an exact fit."
          },
-         "explanation": "One exact half fitting over the other is the test for symmetry.",
+         "explanation": "The mala is symmetrical. This is because one exact half fits over the other half, so the two halves match.",
          "f": [
           "1.7",
           "1.8",
@@ -83217,18 +83288,18 @@
          ],
          "prompt": "A mala has two halves with the same number of beads. The halves do not match exactly. What should we conclude?",
          "options": [
-          "The mala is symmetrical because the beads use two colours.",
-          "The mala is symmetrical because both halves have the same number.",
           "The mala is not symmetrical because the two colours are different.",
-          "The mala is not symmetrical because the exact halves do not match."
+          "The mala is symmetrical because both halves have the same number.",
+          "The mala is not symmetrical because the exact halves do not match.",
+          "The mala is symmetrical because the beads use two colours."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "The mala is symmetrical because the beads use two colours.": "One exact half must fit over the other for symmetry.",
           "The mala is symmetrical because both halves have the same number.": "This confuses equal bead counts with an exact fit of halves.",
-          "The mala is symmetrical because the beads use two colours.": "Using two colours does not make the exact halves match.",
-          "The mala is not symmetrical because the two colours are different.": "Different colours can still appear in matching exact halves."
+          "The mala is not symmetrical because the two colours are different.": "Using two colours does not make the exact halves match."
          },
-         "explanation": "One exact half must fit over the other for symmetry.",
+         "explanation": "The mala is not symmetrical. This is because its two halves are different and one exact half does not fit over the other.",
          "f": [
           "1.9",
           "1.10",
@@ -83261,18 +83332,18 @@
          ],
          "prompt": "A basket has six beads of one colour and two of another. Can these beads make a symmetrical mala?",
          "options": [
-          "No, because a mala must have four beads of each colour.",
           "No, because every colour must have an equal bead count.",
           "Yes, because the exact halves can fit over each other.",
+          "No, because a mala must have four beads of each colour.",
           "Yes, because the beads can be arranged in any order."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "No, because a mala must have four beads of each colour.": "This wrongly says every symmetrical mala must have four of each colour.",
-          "No, because every colour must have an equal bead count.": "This mistakes equal colour counts for the exact fit of halves.",
+          "No, because a mala must have four beads of each colour.": "A six-and-two mala can be symmetrical when its exact halves fit.",
+          "No, because every colour must have an equal bead count.": "This wrongly says every symmetrical mala must have four of each colour.",
           "Yes, because the beads can be arranged in any order.": "Any order may leave halves that do not fit exactly."
          },
-         "explanation": "A six-and-two mala can be symmetrical when its exact halves fit.",
+         "explanation": "Yes, these beads can make a symmetrical mala. This is because a mala with six beads of one colour and two of another can have exact halves that fit over each other.",
          "f": [
           "1.4",
           "1.11",
@@ -83305,18 +83376,18 @@
          ],
          "prompt": "Which action best checks whether a made mala is symmetrical?",
          "options": [
-          "Count all the beads and check that there are eight beads.",
           "Check that four beads have one colour and four have another.",
           "Place one exact half over the other and see if they fit.",
+          "Count all the beads and check that there are eight beads.",
           "Compare the two halves only by the colours of their beads."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Count all the beads and check that there are eight beads.": "Having eight beads alone does not show that the exact halves match.",
-          "Check that four beads have one colour and four have another.": "A four-and-four split alone does not show that exact halves match.",
+          "Count all the beads and check that there are eight beads.": "Symmetry is checked by seeing whether one exact half fits the other.",
+          "Check that four beads have one colour and four have another.": "Having eight beads alone does not show that the exact halves match.",
           "Compare the two halves only by the colours of their beads.": "Matching colours alone does not show that one half fits exactly."
          },
-         "explanation": "Symmetry is checked by seeing whether one exact half fits the other.",
+         "explanation": "Place one exact half over the other and see if they fit. This is because symmetry means that one exact half fits over the other half.",
          "f": [
           "1.4",
           "1.12"
@@ -83346,16 +83417,16 @@
          "options": [
           "You are wrong because exact halves may still fit together.",
           "You are right because symmetrical beads need equal colours.",
-          "You are wrong because bead colours do not matter at all.",
-          "You are right because every symmetrical mala needs four and four."
+          "You are right because every symmetrical mala needs four and four.",
+          "You are wrong because bead colours do not matter at all."
          ],
          "answer": 0,
          "why": {
           "You are right because symmetrical beads need equal colours.": "This wrongly assumes symmetry needs equal colour counts.",
-          "You are right because every symmetrical mala needs four and four.": "This wrongly assumes every symmetrical mala has four of each colour.",
-          "You are wrong because bead colours do not matter at all.": "This wrongly says colour matching has no part in an exact fit."
+          "You are wrong because bead colours do not matter at all.": "This wrongly assumes every symmetrical mala has four of each colour.",
+          "You are right because every symmetrical mala needs four and four.": "This wrongly says colour matching has no part in an exact fit."
          },
-         "explanation": "A six-and-two mala can be symmetrical when its exact halves fit.",
+         "explanation": "A six-and-two mala can be symmetrical. This is because its exact halves can fit over each other even when the two colours have different bead counts.",
          "f": [
           "1.11",
           "1.12"
@@ -83383,18 +83454,18 @@
          ],
          "prompt": "A paper shape has one exact half that fits over the other. Which conclusion about the shape is correct?",
          "options": [
-          "The shape is symmetrical because both halves have the same size.",
-          "The shape is not symmetrical because the halves are made of paper.",
           "The shape is not symmetrical because the halves touch each other.",
-          "The shape is symmetrical because one exact half fits the other."
+          "The shape is not symmetrical because the halves are made of paper.",
+          "The shape is symmetrical because one exact half fits the other.",
+          "The shape is symmetrical because both halves have the same size."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "The shape is symmetrical because both halves have the same size.": "One exact half fitting the other makes the whole shape symmetrical.",
           "The shape is not symmetrical because the halves are made of paper.": "The material does not change the test for exact matching.",
-          "The shape is symmetrical because both halves have the same size.": "Having the same size alone does not show an exact match.",
-          "The shape is not symmetrical because the halves touch each other.": "Touching alone does not show that one exact half fits."
+          "The shape is not symmetrical because the halves touch each other.": "Having the same size alone does not show an exact match."
          },
-         "explanation": "One exact half fitting the other makes the whole shape symmetrical.",
+         "explanation": "The shape is symmetrical. This is because one exact half fits over the other half, so the two halves match.",
          "f": [
           "1.12"
          ],
@@ -83700,13 +83771,13 @@
          ],
          "prompt": "What makes a rangoli symmetrical?",
          "options": [
-          "One open half",
-          "Two different halves",
           "Many tiny pieces",
-          "Two equal halves"
+          "Two different halves",
+          "Two equal halves",
+          "One open half"
          ],
-         "answer": 3,
-         "explanation": "A symmetrical rangoli has two equal halves.",
+         "answer": 2,
+         "explanation": "A symmetrical rangoli is made of two equal halves. This is because one half lies exactly over the other when the paper is folded, so the matching halves show symmetry.",
          "src": [
           {
            "ch": 14,
@@ -83866,7 +83937,7 @@
           "computed"
          ],
          "prompt": "The left half of a symmetrical rangoli outline has 4 line segments. How many line segments are in the whole outline?",
-         "explanation": "The left half has 4 line segments. The matching right half has the same number of line segments. Adding the two equal halves gives 8 line segments.",
+         "explanation": "The whole outline has 8 line segments. This is because the left half has 4 line segments and the matching half has the same number, so the two equal halves add to 8.",
          "steps": [
           "The left half has 4 line segments.",
           "The matching right half has the same number of line segments.",
@@ -83924,11 +83995,11 @@
          },
          "options": [
           "4",
+          "8",
           "3",
-          "5",
-          "8"
+          "5"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
           "3": "You counted the matching half and incorrectly removed one segment.",
           "4": "You counted only one half.",
@@ -85714,18 +85785,18 @@
          ],
          "prompt": "In the mirror game, Soni places counters at different distances from the line. What should Avi do?",
          "options": [
-          "Match her distances on the same side.",
           "Move every counter close to the line.",
           "Place one counter on each side.",
-          "Match her distances on the opposite side."
+          "Match her distances on the opposite side.",
+          "Match her distances on the same side."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Match her distances on the same side.": "Matching on the same side does not make a mirror image.",
-          "Move every counter close to the line.": "Moving counters changes the positions that should match.",
-          "Place one counter on each side.": "One counter on each side misses the matching distances."
+          "Match her distances on the same side.": "A mirror image puts matching positions on the opposite side.",
+          "Move every counter close to the line.": "Matching on the same side does not make a mirror image.",
+          "Place one counter on each side.": "Moving counters changes the positions that should match."
          },
-         "explanation": "A mirror image puts matching positions on the opposite side.",
+         "explanation": "Avi should match Soni's distances on the opposite side. This is because a mirror completes a half picture with an identical half, so the other half is exactly the same.",
          "f": [
           "3.11"
          ],

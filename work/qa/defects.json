@@ -1,5 +1,5 @@
 {
- "next": 214,
+ "next": 216,
  "items": [
   {
    "id": 1,
@@ -4260,6 +4260,28 @@
    "found_at": "2026-12-03 17:41",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 214,
+   "title": "Mathematics in-lesson cards ask about the story's people and props instead of doing maths",
+   "where": "mathematics-g3 sample: ch8-l1-a2 'Who is enjoying the lunch break?', ch14-l1-a2 'How many beads does each mala have?', ch1-l3-a2 'What are you asked to write down?', ch1-l6-a3 'How many ponytails does Mala have?', ch2-l2-a2 'What is Jaya building?', ch2-l3-a2 'What are the toys made up of?', ch2-l4-a2 'Which shape do children put a cross against?', ch4-l5-a2 'How many tomatoes are in Nani Maa's box?'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-03 18:31",
+   "status": "open",
+   "evidence": "7 of the 30 worst mathematics-g3 cards ask for a name, a prop or a story count; the answer is in the story rather than in a sum, so a child who cannot add can still answer and a child who can add learns nothing. Distinct from 107 (too-long prompts) and 181 (English literature furniture): here the maths book's own -a layer never asks the child to compute or reason with a number.",
+   "history": []
+  },
+  {
+   "id": 215,
+   "title": "Bulk explanation-only fix files sit unapplied in the book directories, so 93 science-g9 and 69 mathematics-g3 fixes never reached a child",
+   "where": "work/qa/question-fixes/science-g9 (93 files dated 3 Dec), work/qa/question-fixes/mathematics-g3 (69 dated 2 Dec); sources work/science-g9, work/mathematics-g3",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-03 18:31",
+   "status": "open",
+   "evidence": "Live https://hooty.org/content/packs/science-g9/pack.json read at 18:5x IST: prompt and correct option match all 93 files, the explanation matches none (old text). The 69 mathematics-g3 files were still unapplied when the 3 Dec pass opened the directory; all 69 were applied with this pass's 30 and the book fell 669 -> 535 faults. Same root as 206 (hindi-g2's 124); nothing applies the bulk lane's files unless a critic pass happens to run the applier on that book.",
    "history": []
   }
  ]

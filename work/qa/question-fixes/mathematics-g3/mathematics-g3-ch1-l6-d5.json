@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch1-l6",
+ "id": "mathematics-g3-ch1-l6-d5",
+ "fails": [
+  "too-long-for-the-grade",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The teacher asks children to suggest more things and place them in groups. A child says, \"Only the first grouping method works.\" How should the teacher respond?",
+  "options": [
+   "Other methods cannot work because groups must stay unchanged.",
+   "Other methods work if every object can join both groups.",
+   "Other methods work when all objects stay in one group.",
+   "Other methods work if every object stays in one group."
+  ],
+  "answer": 3,
+  "explanation": "It is valid when each object belongs to one of two groups."
+ },
+ "after": {
+  "prompt": "The teacher asks for another way to group the class by hair style. Which rule must the groups follow?",
+  "options": [
+   "Every child must belong to exactly one group.",
+   "Every child must belong to both groups.",
+   "All the children must sit in one group.",
+   "Each group must have the same number of children."
+  ],
+  "answer": 0,
+  "explanation": "Grouping works when every object belongs to one of the groups, so each child goes in exactly one group; a child in both groups would be counted twice, because the groups must not overlap.",
+  "why": {
+   "Every child must belong to both groups.": "A child in both groups is counted twice, so the groups overlap.",
+   "All the children must sit in one group.": "One group is not a grouping into two, so nothing is compared.",
+   "Each group must have the same number of children.": "Group sizes may differ; the rule is that every child belongs to one group."
+  }
+ },
+ "why": "two of the old options said the same thing one after the other (\"all objects stay in one group\"), so one marked a true answer wrong; the new options are four distinct rules and the feedback names the overlap error"
+}

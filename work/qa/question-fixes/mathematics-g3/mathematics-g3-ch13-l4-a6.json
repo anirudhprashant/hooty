@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch13-l4",
+ "id": "mathematics-g3-ch13-l4-a6",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Hetal finished her breakfast at which time?",
+  "options": [
+   "7 o’clock in the morning",
+   "eight thirty",
+   "eight fifteen",
+   "07:15 in the morning"
+  ],
+  "answer": 3,
+  "explanation": "Hetal finished breakfast at 07:15. She started it at 7 o’clock."
+ },
+ "after": {
+  "prompt": "Hetal writes her breakfast time as 07:15. Which words name the same time?",
+  "options": [
+   "seven fifteen",
+   "eight fifteen",
+   "seven fifty",
+   "seven forty-five"
+  ],
+  "answer": 0,
+  "explanation": "The digits after the colon are minutes, so 07:15 reads as seven fifteen; eight fifteen would be 08:15, because the hour is the number before the colon.",
+  "why": {
+   "eight fifteen": "Eight fifteen is 08:15, a different hour.",
+   "seven fifty": "The minutes are 15, not 50, so the time is not seven fifty.",
+   "seven forty-five": "The minutes are 15, not 45, so this is a different time."
+  }
+ },
+ "why": "the old card asked which time she finished, which the lesson never says, so it could not be answered from the page; the new one tests reading the same clock time in words"
+}

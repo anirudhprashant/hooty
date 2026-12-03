@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch1-l3",
+ "id": "mathematics-g3-ch1-l3-a2",
+ "fails": [
+  "recall-only",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "What are you asked to write down?",
+  "options": [
+   "your friends' names",
+   "your daily lessons",
+   "your school timetable",
+   "your favourite games"
+  ],
+  "answer": 0,
+  "explanation": "The names task asks you to write down some friends' names."
+ },
+ "after": {
+  "prompt": "Anu writes her friends' names: Rita, Sam, Meena, Rahul. Which starting letter is used twice?",
+  "options": [
+   "S",
+   "R",
+   "M",
+   "A"
+  ],
+  "answer": 1,
+  "explanation": "Rita and Rahul both begin with R, so R is used twice; counting the first letter of each name shows the repeat, because Sam starts with S and Meena with M.",
+  "why": {
+   "S": "Only Sam starts with S, so it is used once.",
+   "M": "Only Meena starts with M, so it is used once.",
+   "A": "No name in the list starts with A, because Anu is not one of the listed names."
+  }
+ },
+ "why": "the old prompt asked what the task told the child to write down; the new one counts first letters, which is the lesson's own data task"
+}

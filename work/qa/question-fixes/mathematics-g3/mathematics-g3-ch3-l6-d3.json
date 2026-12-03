@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch3-l6",
+ "id": "mathematics-g3-ch3-l6-d3",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The first list is 109, 112, 124, 134, 146. The second list is 155, 163, 178, 189, 198. The third list is 125, 142, 153, 174, 199. Which pair has one third-list number and one second-list number?",
+  "options": [
+   "124 and 163",
+   "125 and 155",
+   "109 and 142",
+   "134 and 153"
+  ],
+  "answer": 1,
+  "explanation": "125 comes from the third list, and 155 comes from the second."
+ },
+ "after": {
+  "prompt": "Third list: 125, 142, 153, 174, 199. Second list: 155, 163, 178, 189, 198. Which pair takes one number from each?",
+  "options": [
+   "125 and 155",
+   "124 and 163",
+   "109 and 142",
+   "134 and 153"
+  ],
+  "answer": 0,
+  "explanation": "125 is on the third list and 155 is on the second, so this pair has one from each; the other pairs start with 124, 109 or 134, which are all on the first list, because only the correct pair avoids the first list.",
+  "why": {
+   "124 and 163": "124 is on the first list, so this pair is not third-and-second.",
+   "109 and 142": "109 is on the first list, so this pair is not third-and-second.",
+   "134 and 153": "134 is on the first list, so this pair is not third-and-second."
+  }
+ },
+ "why": "the stem listed all three lists and ran 34 words; it now prints only the two lists needed, and the feedback says where each wrong pair's first number really sits"
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch3-l4",
+ "id": "mathematics-g3-ch3-l4-c8",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "At a market laddoo counter, one clap shows 100 rupees, one snap shows 10 rupees, and one pat shows 1 rupee. The card shows 3 claps, 6 snaps, and 6 pats; what total is shown in rupees?",
+  "options": [
+   "15",
+   "366",
+   "42",
+   "312"
+  ],
+  "answer": 1,
+  "explanation": "The claps and snaps together show 360 rupees: 300 + 60 = 360. Now add the pats: 360 + 6 = 366. The total shown is 366 rupees."
+ },
+ "after": {
+  "prompt": "Claps show 100 rupees, snaps 10 and pats 1. What do 3 claps, 6 snaps and 6 pats show?",
+  "options": [
+   "366",
+   "312",
+   "42",
+   "15"
+  ],
+  "answer": 0,
+  "explanation": "3 claps make 300 rupees and 6 snaps make 60, so together 360; adding the 6 pats gives 366, because each pat adds one more rupee.",
+  "why": {
+   "312": "This uses 1 for a snap and 10 for a pat, which swaps the values of snaps and pats.",
+   "42": "42 counts the claps and snaps without their place values.",
+   "15": "15 counts the number of sounds, not the rupees they show."
+  }
+ },
+ "why": "the arithmetic and per-option lines were sound, but the stem ran 31 words; the new stem is 19 and the summary says why each pat adds one rupee"
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch4-l5",
+ "id": "mathematics-g3-ch4-l5-a2",
+ "fails": [
+  "recall-only",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "How many tomatoes are in Nani Maa's box?",
+  "options": [
+   "65",
+   "85",
+   "67",
+   "100"
+  ],
+  "answer": 0,
+  "explanation": "Nani Maa put 65 tomatoes in the box."
+ },
+ "after": {
+  "prompt": "Nani Maa's box holds 100 tomatoes and carrots. 65 are tomatoes. How many are carrots?",
+  "options": [
+   "35",
+   "45",
+   "165",
+   "25"
+  ],
+  "answer": 0,
+  "explanation": "100 − 65 = 35, so 35 of the vegetables are carrots; 165 comes from adding 65 to 100 instead of subtracting, because the carrots are the part left over when the tomatoes are taken out.",
+  "why": {
+   "45": "45 is 100 − 55, not 100 − 65.",
+   "165": "165 is 100 + 65, which counts the tomatoes twice instead of taking them out.",
+   "25": "25 is 90 − 65, not 100 − 65."
+  }
+ },
+ "why": "the old card asked a number the story states; the new one uses the box total and asks for the unknown part, which is the subtraction the lesson teaches"
+}

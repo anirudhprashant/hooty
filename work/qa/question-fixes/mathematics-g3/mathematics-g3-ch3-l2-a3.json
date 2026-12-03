@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch3-l2",
+ "id": "mathematics-g3-ch3-l2-a3",
+ "fails": [
+  "recall-only",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "What number does the talking Pot say after 99?",
+  "options": [
+   "99",
+   "70",
+   "100",
+   "65"
+  ],
+  "answer": 2,
+  "explanation": "The talking Pot says 100 after 99."
+ },
+ "after": {
+  "prompt": "Bholu has 65 and wants to make 100. How many more must he move?",
+  "options": [
+   "35",
+   "45",
+   "25",
+   "165"
+  ],
+  "answer": 0,
+  "explanation": "65 + 35 = 100, so Bholu moves 35 more; 165 comes from adding 100 to 65 instead of finding the missing part, because the question asks how much is still needed to reach 100.",
+  "why": {
+   "45": "65 + 45 = 110, which passes 100 by 10.",
+   "25": "65 + 25 = 90, which is still 10 short of 100.",
+   "165": "165 is 100 + 65, not the amount still needed."
+  }
+ },
+ "why": "the old card asked what number the Pot says after 99, which is recall; the new one uses the lesson's 65-and-35 pair and the feedback names what each wrong number does"
+}

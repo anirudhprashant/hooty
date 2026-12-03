@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch14-l1",
+ "id": "mathematics-g3-ch14-l1-a2",
+ "fails": [
+  "recall-only",
+  "evidence-only"
+ ],
+ "before": {
+  "prompt": "How many beads does each mala have?",
+  "options": [
+   "Two",
+   "Six",
+   "Four",
+   "Eight"
+  ],
+  "answer": 3,
+  "explanation": "The text says that each mala is made with eight beads."
+ },
+ "after": {
+  "prompt": "A mala has eight beads. Which arrangement makes the mala symmetrical?",
+  "options": [
+   "four red beads on each half, in the same order",
+   "six red beads on one half and two on the other",
+   "three red beads on one half and five on the other",
+   "eight beads, each a different colour"
+  ],
+  "answer": 0,
+  "explanation": "Symmetry means one exact half fits over the other, so both halves need the same beads in the same order; a 4-and-4 split matches, since 6-and-2 and 3-and-5 give halves of different sizes.",
+  "why": {
+   "six red beads on one half and two on the other": "Six beads against two cannot fit over each other, so the halves are not equal.",
+   "three red beads on one half and five on the other": "Three beads against five give two different halves, which is not symmetrical.",
+   "eight beads, each a different colour": "All eight colours different still needs matching halves; colour alone does not make them match."
+  }
+ },
+ "why": "the old card asked for a number from the story; the new one uses the lesson's symmetry idea and the feedback says what makes a half fit over the other"
+}
