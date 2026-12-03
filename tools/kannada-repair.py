@@ -1240,12 +1240,14 @@ def report(slug=None):
         for item in lesson.get('damaged', []):
             totals[lesson['title']] += 1
             text = residual(item['text'])
-            # A line that opens on a sign lost its head: the letters in front of it were printed on the line
-            # above and never reached this line. Measured 3 Dec: none of the 41 sits at the top of a page, so
-            # the head is on the preceding *line*, not the preceding page, and `--join` has already tried
-            # that pair and refused it — the line above is torn as well, so no joined word can be proved.
-            # What would move these is a reading for the token that blocks the join, not a mapping here.
-            if text and ('\u0CBE' <= text[0] <= '\u0CD6' or text[0] in 'À\u0CCD'):
+            # A line that opens on a sign or the head stroke lost its head: the letters in front of it were
+            # printed on the line above and never reached this line. mid_word() reads the raw line for this
+            # (residual() deletes the stroke), and after that fix the count is 55, not the 41 the report said
+            # while the stroke was invisible. The head is on the preceding *line*, not the preceding page, and
+            # `--join` has already tried that pair and refused it — the line above is torn as well, so no
+            # joined word can be proved. What would move these is a reading for the token that blocks the
+            # join, not a mapping here.
+            if mid_word(item['text']):
                 headless += 1
             for found in stray.finditer(text):
                 start = max(0, found.start() - 10)
