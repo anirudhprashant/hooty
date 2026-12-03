@@ -1518,7 +1518,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-29 18:25",
-   "status": "open",
+   "status": "verified",
    "evidence": "social-science-g7-ch6-l5-x2 live text: explanation 'Option 0: Indo-Greek contact produced a mixture of both kinds of elements.' and why 'Option 1: This overlooks the Indian elements'. The numbers refer to no order a child sees, because assemble-pack.py reshuffles options per question id.",
    "history": [
     {
@@ -1526,11 +1526,26 @@
      "to": "open",
      "why": "Rebuilt packs at publish cbad6c72 brought all 54 'Option N:' strings back: live social-science-g7 18, social-science-g10 8, social-science-g9 8, class6-science 8, english-g3 8, mathematics-g6 4. The 3 Dec fix stripped them in the built packs only; the copies live in work/ sources (work/social-science-g7/ch06,ch14,ch16/deep.json; social-science-g9/ch01; social-science-g10/ch09; english-g3/ch10; science/ch10; 14 files in all), so assemble-pack.py regenerates them. Pack-level edits are not durable.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-03 21:19",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Stripped the label in the 11 work/ source files (82 strings incl. work/plain/mathematics-g6.json) before the publish, so a full rebuild cannot restore it; after publish tools/fix-option-prefix.py --check reads 0 in 0 packs."
+    },
+    {
+     "at": "2026-12-03 21:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build cd499fb8: 'Option N:' 0 across all 10 books that carried the 54 labels (checked live packs for the 6 worst + 4 more); local rebuilt packs 0."
     }
    ],
-   "verified_at": "2026-12-03 05:15",
-   "verify_evidence": "",
-   "reopened_why": "Rebuilt packs at publish cbad6c72 brought all 54 'Option N:' strings back: live social-science-g7 18, social-science-g10 8, social-science-g9 8, class6-science 8, english-g3 8, mathematics-g6 4. The 3 Dec fix stripped them in the built packs only; the copies live in work/ sources (work/social-science-g7/ch06,ch14,ch16/deep.json; social-science-g9/ch01; social-science-g10/ch09; english-g3/ch10; science/ch10; 14 files in all), so assemble-pack.py regenerates them. Pack-level edits are not durable."
+   "verified_at": "2026-12-03 21:19",
+   "verify_evidence": "Live build cd499fb8: 'Option N:' 0 across all 10 books that carried the 54 labels (checked live packs for the 6 worst + 4 more); local rebuilt packs 0.",
+   "reopened_why": "Rebuilt packs at publish cbad6c72 brought all 54 'Option N:' strings back: live social-science-g7 18, social-science-g10 8, social-science-g9 8, class6-science 8, english-g3 8, mathematics-g6 4. The 3 Dec fix stripped them in the built packs only; the copies live in work/ sources (work/social-science-g7/ch06,ch14,ch16/deep.json; social-science-g9/ch01; social-science-g10/ch09; english-g3/ch10; science/ch10; 14 files in all), so assemble-pack.py regenerates them. Pack-level edits are not durable.",
+   "fixed_at": "2026-12-03 21:19",
+   "fix_commit": "cd499fb8",
+   "fix_evidence": "Stripped the label in the 11 work/ source files (82 strings incl. work/plain/mathematics-g6.json) before the publish, so a full rebuild cannot restore it; after publish tools/fix-option-prefix.py --check reads 0 in 0 packs."
   },
   {
    "id": 75,
@@ -4057,7 +4072,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-03 01:51",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4065,11 +4080,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/unfair-audit.py (new) measures the same rule lifted from assemble-pack.py by ast; 44 chapter-challenge questions repaired in source, rebuilt 22 packs, 0 boss rows still rejected in the built packs, 22/22 validate-pack All good, lesson-audit 1437->1431"
+    },
+    {
+     "at": "2026-12-03 21:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build cd499fb8 carries the repaired questions ('फूल और काँटा किसके प्रतीक', 'बिस्मिल की दो बड़ी खूबियाँ'); python3 tools/unfair-audit.py --boss-only -> 0 dropped across 0 books after the rebuild."
     }
    ],
    "fixed_at": "2026-12-03 17:41",
    "fix_commit": "ee85dbe4",
-   "fix_evidence": "tools/unfair-audit.py (new) measures the same rule lifted from assemble-pack.py by ast; 44 chapter-challenge questions repaired in source, rebuilt 22 packs, 0 boss rows still rejected in the built packs, 22/22 validate-pack All good, lesson-audit 1437->1431"
+   "fix_evidence": "tools/unfair-audit.py (new) measures the same rule lifted from assemble-pack.py by ast; 44 chapter-challenge questions repaired in source, rebuilt 22 packs, 0 boss rows still rejected in the built packs, 22/22 validate-pack All good, lesson-audit 1437->1431",
+   "verified_at": "2026-12-03 21:19",
+   "verify_evidence": "Live build cd499fb8 carries the repaired questions ('फूल और काँटा किसके प्रतीक', 'बिस्मिल की दो बड़ी खूबियाँ'); python3 tools/unfair-audit.py --boss-only -> 0 dropped across 0 books after the rebuild."
   },
   {
    "id": 201,
@@ -4312,7 +4335,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-03 20:00",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4320,11 +4343,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "praise-lead --check exit 0: 918 of 9253 graded no-why cards lose a praise clause on a miss, 0 unlisted clauses; played hindi-g10-ch2-l1 q2 wrong (pick सोरों): 'ग़लत' + 'तुलसीदास का जन्म बाँदा जिले के राजापुर गाँव में हुआ था।'; english-g10-ch5-l1 wrong: 'The elders remember those days fondly, with warm feelings.'; correct sheet still shows its praise (WATCH on hindi-g10-ch1-l2)"
+    },
+    {
+     "at": "2026-12-03 21:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live hindi-g10-ch2-l1 q2, wrong pick सोरों: heading ग़लत, body 'तुलसीदास का जन्म बाँदा जिले के राजापुर गाँव में हुआ था।', no praise; screenshot /tmp/live-praise/wrong-11.png. Build cd499fb8."
     }
    ],
    "fixed_at": "2026-12-03 20:00",
    "fix_commit": "7f9416ec",
-   "fix_evidence": "praise-lead --check exit 0: 918 of 9253 graded no-why cards lose a praise clause on a miss, 0 unlisted clauses; played hindi-g10-ch2-l1 q2 wrong (pick सोरों): 'ग़लत' + 'तुलसीदास का जन्म बाँदा जिले के राजापुर गाँव में हुआ था।'; english-g10-ch5-l1 wrong: 'The elders remember those days fondly, with warm feelings.'; correct sheet still shows its praise (WATCH on hindi-g10-ch1-l2)"
+   "fix_evidence": "praise-lead --check exit 0: 918 of 9253 graded no-why cards lose a praise clause on a miss, 0 unlisted clauses; played hindi-g10-ch2-l1 q2 wrong (pick सोरों): 'ग़लत' + 'तुलसीदास का जन्म बाँदा जिले के राजापुर गाँव में हुआ था।'; english-g10-ch5-l1 wrong: 'The elders remember those days fondly, with warm feelings.'; correct sheet still shows its praise (WATCH on hindi-g10-ch1-l2)",
+   "verified_at": "2026-12-03 21:19",
+   "verify_evidence": "Live hindi-g10-ch2-l1 q2, wrong pick सोरों: heading ग़लत, body 'तुलसीदास का जन्म बाँदा जिले के राजापुर गाँव में हुआ था।', no praise; screenshot /tmp/live-praise/wrong-11.png. Build cd499fb8."
   },
   {
    "id": 218,
@@ -4333,7 +4364,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-03 20:00",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4341,11 +4372,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "assemble-pack hindi-g7 + glossary-pages: pack glossary 'निभर्य' 0, 'निर्भय' 3, term 'निर्भय विचरण', meaning corrected; https page regenerated 0/2; hindi-scan 0 lessons; 772 activities unchanged"
+    },
+    {
+     "at": "2026-12-03 21:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live hindi-g7 glossary.html: निर्भय 2, निभर्य 0; python3 tools/hindi-scan.py --live -> 0 lessons. Build cd499fb8."
     }
    ],
    "fixed_at": "2026-12-03 20:00",
    "fix_commit": "7f9416ec",
-   "fix_evidence": "assemble-pack hindi-g7 + glossary-pages: pack glossary 'निभर्य' 0, 'निर्भय' 3, term 'निर्भय विचरण', meaning corrected; https page regenerated 0/2; hindi-scan 0 lessons; 772 activities unchanged"
+   "fix_evidence": "assemble-pack hindi-g7 + glossary-pages: pack glossary 'निभर्य' 0, 'निर्भय' 3, term 'निर्भय विचरण', meaning corrected; https page regenerated 0/2; hindi-scan 0 lessons; 772 activities unchanged",
+   "verified_at": "2026-12-03 21:19",
+   "verify_evidence": "Live hindi-g7 glossary.html: निर्भय 2, निभर्य 0; python3 tools/hindi-scan.py --live -> 0 lessons. Build cd499fb8."
   },
   {
    "id": 219,
@@ -4354,7 +4393,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-03 20:06",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4362,11 +4401,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "distractor now लखनऊ (options अयोध्या/बाँदा/लखनऊ/राजापुर, answer राजापुर); played at 390, card and wrong sheet checked"
+    },
+    {
+     "at": "2026-12-03 21:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live hindi-g10 ch2-l1-a2 options: अयोध्या / बाँदा / लखनऊ / राजापुर; सोरों gone from the distractor. Build cd499fb8."
     }
    ],
    "fixed_at": "2026-12-03 20:06",
    "fix_commit": "e0d8e25a",
-   "fix_evidence": "distractor now लखनऊ (options अयोध्या/बाँदा/लखनऊ/राजापुर, answer राजापुर); played at 390, card and wrong sheet checked"
+   "fix_evidence": "distractor now लखनऊ (options अयोध्या/बाँदा/लखनऊ/राजापुर, answer राजापुर); played at 390, card and wrong sheet checked",
+   "verified_at": "2026-12-03 21:19",
+   "verify_evidence": "Live hindi-g10 ch2-l1-a2 options: अयोध्या / बाँदा / लखनऊ / राजापुर; सोरों gone from the distractor. Build cd499fb8."
   },
   {
    "id": 220,
@@ -4375,7 +4422,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-03 20:06",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4383,11 +4430,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "option now 'Bela suddenly appears again when Bishu looks.'; walker picked it at 390 and got Correct!; pack 1133 activities unchanged"
+    },
+    {
+     "at": "2026-12-03 21:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live the-world-around-us-g3 pack: 'when Bishu looks' present, 'before Bishu looks' gone. Build cd499fb8."
     }
    ],
    "fixed_at": "2026-12-03 20:06",
    "fix_commit": "e0d8e25a",
-   "fix_evidence": "option now 'Bela suddenly appears again when Bishu looks.'; walker picked it at 390 and got Correct!; pack 1133 activities unchanged"
+   "fix_evidence": "option now 'Bela suddenly appears again when Bishu looks.'; walker picked it at 390 and got Correct!; pack 1133 activities unchanged",
+   "verified_at": "2026-12-03 21:19",
+   "verify_evidence": "Live the-world-around-us-g3 pack: 'when Bishu looks' present, 'before Bishu looks' gone. Build cd499fb8."
   }
  ]
 }
