@@ -1,5 +1,5 @@
 {
- "next": 200,
+ "next": 203,
  "items": [
   {
    "id": 1,
@@ -3976,9 +3976,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-02 21:16",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-03 01:51",
+     "to": "fixed",
+     "why": "",
+     "evidence": "12 chapters reordered so the pretest (app.js takes the first three graded boss questions) asks about the text; hindi-g6-ch1-l1 step 3 read 'इस कविता के लेखक कौन हैं?' before the poem, now 'मलय पवन मलय पर्वत से चलने वाली सुगंधित हवा है।' (played at 390). tools/precheck-audit.py: 14 chapters flagged from sources -> 0 in built packs."
+    }
+   ],
+   "fixed_at": "2026-12-03 01:51",
+   "fix_commit": "b31923c5",
+   "fix_evidence": "12 chapters reordered so the pretest (app.js takes the first three graded boss questions) asks about the text; hindi-g6-ch1-l1 step 3 read 'इस कविता के लेखक कौन हैं?' before the poem, now 'मलय पवन मलय पर्वत से चलने वाली सुगंधित हवा है।' (played at 390). tools/precheck-audit.py: 14 chapters flagged from sources -> 0 in built packs."
   },
   {
    "id": 196,
@@ -4022,6 +4032,39 @@
    "found_at": "2026-12-03 00:59",
    "status": "open",
    "evidence": "tools/vendor/ascii2unicode/mappings/nudi.py has Â only inside 'tÂ' -> ಣಿ, so pdftotext leaves it raw and tools/kannada-repair.py refuses the line. p021 line 13 is 'Â iÉುೀ! ನೀನು ಮಾನª£' where the page prints 'ಛೀ' clean at line 8 of the same page; with that token blocked, the three-line join 12-15 that would make 'ಛೀ! ನೀನು ಮಾನವನನ್ನು ಅವಿವೇಕಿ ಎನ್ನುವೆಯಾ?' (ch02 damaged items 2-3) cannot pass clean_candidate. p022/p023 'Â ¼' and p009 'Â ಲ' sit between a letter and a vowel sign and have no certain reading from context, so no override was written.",
+   "history": []
+  },
+  {
+   "id": 200,
+   "title": "51 graded chapter-challenge questions never reach a child: assemble-pack's unfair() drops them, including the chapter's idea question",
+   "where": "boss sources vs built packs, all 43 books: 21 'answer is the longest by far', 13 'prompt contains the answer', 10 'no blank', 7 'no single order'; e.g. hindi-g7 ch3-boss-a5 'फूल और काँटा किसके प्रतीक हैं?' and hindi-g6 ch6-boss-a1 'बिस्मिल की दो बड़ी खूबियाँ क्या थीं?' (both repaired 3 Dec by balancing options)",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-03 01:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 201,
+   "title": "hindi-scan's word layer misses a word-internal matra reorder: वर्षा was stored as वषार् in a hindi-g7 ch7 boss question and shipped",
+   "where": "work/hindi-g7/ch07/ship/boss.json (6 occurrences, repaired 3 Dec: question, explanation, options and a match pair), live hindi-g7 pack before this build",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-12-03 01:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 202,
+   "title": "The chapter pretest is the first three graded boss questions, so content order and silent drops decide what a child is asked before the chapter",
+   "where": "public/engine/app.js screenLesson() pool = boss.activities.filter(mcq|truefalse).slice(0,3); measured by tools/precheck-audit.py (14 chapters carried an author/bibliography question in the pretest)",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-03 01:51",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
