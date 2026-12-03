@@ -4195,7 +4195,7 @@
    "found_by": "text-repair",
    "found_at": "2026-12-03 16:54",
    "status": "open",
-   "evidence": "kannada-repair.py --report = 97 after --apply put back 1 (98 at the start; the line was '4. ನªುÀ ್ಮ ದೇಶªುÀ 1947 ಆಗಸ್್ಟ' -> '4. ನಮ್ಮ ದೇಶವು 1947 ಆಗಸ್ಟ್'). New --normalize wrote the font's virama order into 383 page lines of 289 files, so 4 clean paragraphs that read 'ಆಗಸ್್ಟ' now read 'ಆಗಸ್ಟ್' and a re-cut cannot reintroduce it. The 97 need the page, not a rule: --join at depth 3 rejoined 0 of them; letting read_line try two token merges repaired 0; extending the corpus with 607 clean tokens from damaged lines repaired 0. Exact examples: 'À ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ' (g3 ch02, headless), 'ಹೆg¼' (g1 ch10, word torn at the line end), 'ಬೆ¸£್ತÀ ುÀ' (g1 ch17, the letters of ಬೆಸ್ತನು drawn out of order).",
+   "evidence": "kannada-repair.py --report = 97 after --apply put back 1 (98 at the start; the line was '4. ನªುÀ ್ಮ ದೇಶªುÀ 1947 ಆಗಸ್್ಟ' -> '4. ನಮ್ಮ ದೇಶವು 1947 ಆಗಸ್ಟ್'). New --normalize wrote the font's virama order into the page text: 383 lines in 289 files on the first run, then the ರ pairs were excluded (ಮಾಚ್್ರ can be ಮಾರ್ಚ್ or a ಸ್ರ conjunct, so only the word says which) and the final run wrote 280 lines in 225 files, so 4 clean paragraphs that read 'ಆಗಸ್್ಟ' now read 'ಆಗಸ್ಟ್' and a re-cut cannot reintroduce it. The 97 need the page, not a rule: --join at depth 3 rejoined 0 of them; letting read_line try two token merges repaired 0; extending the corpus with 607 clean tokens from damaged lines repaired 0. Exact examples: 'À ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ' (g3 ch02, headless), 'ಹೆg¼' (g1 ch10, word torn at the line end), 'ಬೆ¸£್ತÀ ುÀ' (g1 ch17, the letters of ಬೆಸ್ತನು drawn out of order).",
    "history": []
   },
   {
