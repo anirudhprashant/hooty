@@ -1,5 +1,5 @@
 {
- "next": 209,
+ "next": 211,
  "items": [
   {
    "id": 1,
@@ -4185,6 +4185,28 @@
    "found_at": "2026-12-03 05:15",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 209,
+   "title": "3 Dec pass: 97 Kannada lines still wait, and clean paragraphs carry damage the damaged list never sees",
+   "where": "work/kannada-g3/kn/ch05.json paragraph 150 '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ' keeps the font's v key inside a clean paragraph; 97 damaged lines: kannada-g3 ch05 (40), ch02 (15), ch03 (13), kannada-sl-g3 ch01 (12), kannada-g1 ch17 (4), ch10 (3), ch11 (2), ch15 (2), kannada-g3 ch01 (2), ch04 (2)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-03 16:54",
+   "status": "open",
+   "evidence": "kannada-repair.py --report = 97 after --apply put back 1 (98 at the start; the line was '4. ನªುÀ ್ಮ ದೇಶªುÀ 1947 ಆಗಸ್್ಟ' -> '4. ನಮ್ಮ ದೇಶವು 1947 ಆಗಸ್ಟ್'). New --normalize wrote the font's virama order into 383 page lines of 289 files, so 4 clean paragraphs that read 'ಆಗಸ್್ಟ' now read 'ಆಗಸ್ಟ್' and a re-cut cannot reintroduce it. The 97 need the page, not a rule: --join at depth 3 rejoined 0 of them; letting read_line try two token merges repaired 0; extending the corpus with 607 clean tokens from damaged lines repaired 0. Exact examples: 'À ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ' (g3 ch02, headless), 'ಹೆg¼' (g1 ch10, word torn at the line end), 'ಬೆ¸£್ತÀ ುÀ' (g1 ch17, the letters of ಬೆಸ್ತನು drawn out of order).",
+   "history": []
+  },
+  {
+   "id": 210,
+   "title": "hindi-g7 glossary prints 'निभर्य विचरण' for निर्भय विचरण",
+   "where": "work/hindi-g7/ch09/glossary.json term and meaning (live copy public/content/packs/hindi-g7/glossary.json)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-03 16:55",
+   "status": "open",
+   "evidence": "hindi-scan.py --live 3 Dec: hindi-g7/glossary, 'निभर्य विचरण', reordered-cluster x2. The page prints 'िनभर्यिवचरण' (ch 9, p 117) and the entry's own aka already held 'निर्भय विचरण'. Source corrected in work/hindi-g7/ch09/glossary.json and facts_raw.json; the live pack keeps the wrong term until the next publish rebuilds hindi-g7. Re-check with python3 tools/hindi-scan.py --live after that publish.",
    "history": []
   }
  ]

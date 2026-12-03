@@ -13,6 +13,7 @@ makes the next pass fix every occurrence at once.
   python3 tools/kannada-repair.py --apply                # repair what the current rules cover
   python3 tools/kannada-repair.py --polish               # clean the alphabet band out of lines that converted
   python3 tools/kannada-repair.py --join --book kannada-g3   # stitch lines pdftotext split in two
+  python3 tools/kannada-repair.py --normalize            # fix the font's sign order in the pages themselves
   python3 tools/kannada-repair.py --apply --book kannada-g1
 
 Exit 0 only when nothing is left. A line that cannot be repaired stays in `damaged`: it is never dropped.
@@ -419,8 +420,9 @@ def tidy(text):
     text = re.sub('([\u0CBE-\u0CCC\u0CCE-\u0CD6])\\1+', r'\1', text)
     # The font draws a vowel sign before the consonant it belongs to when they are joined: C + u + virama + C
     # means C + virama + C + u in Unicode. The same swap the converter makes inside one word, applied when the
-    # PDF split the pair across tokens.
-    return swap_marks(text)
+    # PDF split the pair across tokens. font_order() also moves a word-final virama beside its consonant, which
+    # is the same class of fix (see DOUBLE_VIRAMA below).
+    return font_order(text)
 
 
 def swap_marks(text):
@@ -435,6 +437,29 @@ def swap_marks(text):
         previous = text
         text = swap.sub(lambda m: m.group(1) + '\u0CCD' + m.group(3) + m.group(2), text)
     return text
+
+
+# The font draws a word-final virama in front of the consonant it closes instead of after it, and where the
+# word ends in a consonant cluster it prints the stroke twice: `ಆಗಸ್್ಟ` is ಆಗಸ್ಟ್, `ಫೀಲ್್ಡ` is ಫೀಲ್ಡ್,
+# `ಈಸ್್ಟ` is ಈಸ್ಟ್. The double virama is not a guess and cannot be one — two viramas in a row cannot occur in
+# Kannada, because a virama already joins its consonant to the next one and there is no second consonant
+# between them. So a word-final pair is always one stroke printed twice, and it belongs beside the last
+# consonant. Moving it there changes no letter, adds none and drops none (the character count is identical),
+# which is why it is safe over the page text itself (--normalize) and not only inside the repair.
+# Words where the second consonant is followed by anything else in the Kannada block are left alone: there the
+# extra stroke starts another glyph run, not a word-final mark.
+DOUBLE_VIRAMA = re.compile('([\u0C95-\u0CB9])\u0CCD\u0CCD([\u0C95-\u0CB9])(?=[^\u0C80-\u0CFF]|$)')
+
+
+def font_order(text):
+    """The two order fixes the Nudi font needs on already-converted Kannada: word-final virama, then signs.
+
+    Both are provable from Unicode alone and both are no-ops on text already in the right order, so this is
+    safe to run over every page line. swap_marks runs last because the moved virama can make a sign/virama
+    pair that only then needs putting back in order.
+    """
+    text = DOUBLE_VIRAMA.sub(lambda m: m.group(1) + '\u0CCD' + m.group(2) + '\u0CCD', text)
+    return swap_marks(text)
 
 
 def close_tails(text, fixups=None):
@@ -1286,6 +1311,48 @@ def polish(slug=None, dry=False):
     return changed
 
 
+def normalize(slug=None, dry=False):
+    """Write the font's two order fixes into the page text, so no cut or repair has to redo them.
+
+    `--polish` cleans the cut, but `tools/ktbs-book.py` rebuilds every lesson from `work/kn/<book>/*.txt` on
+    each run, so a fix that lives only in the cut is gone by the next pass (defect #85). The pages are the
+    source, and both rules in font_order() only move a stroke that is already in the line: the letters, the
+    signs and the number of characters are unchanged, so nothing the page printed can be lost here. A line is
+    left exactly as it was when the fix is a no-op, which is every line already in Unicode order.
+    """
+    files = 0
+    lines = 0
+    examples = []
+    for page in sorted(glob.glob(f'{ROOT}/work/kn/*/*.txt')):
+        book = page.split('/work/kn/')[1].split('/')[0]
+        if slug and book != slug:
+            continue
+        with open(page, encoding='utf-8') as handle:
+            original = handle.read()
+        out = []
+        changed = False
+        for line in original.splitlines():
+            fixed = font_order(line)
+            if fixed != line and sorted(fixed) == sorted(line):
+                lines += 1
+                changed = True
+                if len(examples) < 5:
+                    examples.append((book, line, fixed))
+            elif fixed != line:
+                # A fix that would not preserve every character is not this rule's business: leave the line.
+                fixed = line
+            out.append(fixed)
+        if changed:
+            files += 1
+            if not dry:
+                with open(page, 'w', encoding='utf-8') as handle:
+                    handle.write('\n'.join(out) + '\n')
+    print(f'{lines} page lines normalized in {files} files' + (' (dry run)' if dry else ''))
+    for book, before, after in examples:
+        print(f'  {book}: {before[:60]!r} -> {after[:60]!r}')
+    return lines
+
+
 def write_pages(fixes):
     """Put every repaired line back into the page it came from, so the next cut keeps it.
 
@@ -1375,9 +1442,13 @@ def main():
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--polish', action='store_true')
     parser.add_argument('--join', action='store_true')
+    parser.add_argument('--normalize', action='store_true')
     parser.add_argument('--book')
     parser.add_argument('--dry', action='store_true')
     args = parser.parse_args()
+    if args.normalize:
+        normalize(args.book, args.dry)
+        sys.exit(0)
     if args.join:
         fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
         join_pages(fixups, args.book, args.dry)
