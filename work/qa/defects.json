@@ -1,5 +1,5 @@
 {
- "next": 216,
+ "next": 217,
  "items": [
   {
    "id": 1,
@@ -4282,6 +4282,17 @@
    "found_at": "2026-12-03 18:31",
    "status": "open",
    "evidence": "Live https://hooty.org/content/packs/science-g9/pack.json read at 18:5x IST: prompt and correct option match all 93 files, the explanation matches none (old text). The 69 mathematics-g3 files were still unapplied when the 3 Dec pass opened the directory; all 69 were applied with this pass's 30 and the book fell 669 -> 535 faults. Same root as 206 (hindi-g2's 124); nothing applies the bulk lane's files unless a critic pass happens to run the applier on that book.",
+   "history": []
+  },
+  {
+   "id": 216,
+   "title": "The permutation check drops operators, so different calculations with the same numbers are flagged as one option repeated",
+   "where": "tools/question-audit.py permutation token bag; e.g. mathematics-g3-ch4-l3-x1 '19 + 54 = 73' against '54 - 19 = 73', mathematics-g5-ch6-l4-a2 '35 + 42' against '42 ÷ 35'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-03 18:36",
+   "status": "open",
+   "evidence": "72 option sets site-wide were flagged only because +, -, x and ÷ were stripped before the bags were compared; adding operators as tokens clears them (site permutations 877 -> 811) with no question text changed. Found while judging ch4-l3-x1, which the flag made look like four copies of one calculation.",
    "history": []
   }
  ]

@@ -165,7 +165,10 @@ def faults(activity, grade):
         if not templated and 2 <= len(options) <= 4 and all(str(o).strip() for o in options):
             bags = {}
             for o in options:
-                toks = re.findall(r'[a-z0-9\u0900-\u097F]+', str(o).lower())
+                # Operators are tokens too: "19 + 54 = 73" and "54 − 19 = 73" have the same numbers but
+                # are different calculations, and dropping +/− made the check call them a permutation
+                # (mathematics-g3 ch4-l3-x1, 72 such option sets site-wide).
+                toks = re.findall(r'[a-z0-9\u0900-\u097F]+|[+\-−×÷*/=<>]', str(o).lower())
                 if len(toks) >= 2:
                     bags.setdefault(tuple(sorted(toks)), []).append(o)
             if any(len(v) > 1 for v in bags.values()):
