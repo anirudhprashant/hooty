@@ -160,7 +160,12 @@ def faults(activity, grade):
                 if len(digit_sets) == 2 and len(str(options[answer]).strip().lstrip('-')) not in {
                         len(str(o).strip().lstrip('-')) for i, o in enumerate(options) if i != answer}:
                     out.append('answer-is-the-longest-option')
-            elif others and lengths[answer] > 1.4 * statistics.median(others):
+            # Compare the answer with the longest alternative, not the median of them: a child judging
+            # "the longest option" compares it with the longest other choice. The median flagged cards
+            # whose answer is not longest at all whenever two distractors were short — 816 of the 1,243
+            # live flags at the 3 Dec build had a distractor longer than the keyed answer (46-char answer
+            # beside a 44-char distractor, e.g.), because the median of three others sits on a short one.
+            elif others and lengths[answer] > 1.4 * max(others):
                 out.append('answer-is-the-longest-option')
         if len(set(o.strip().lower() for o in options)) < len(options):
             out.append('duplicate-options')
