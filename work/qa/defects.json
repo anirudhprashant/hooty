@@ -4291,9 +4291,19 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-03 18:36",
-   "status": "open",
+   "status": "fixed",
    "evidence": "72 option sets site-wide were flagged only because +, -, x and ÷ were stripped before the bags were compared; adding operators as tokens clears them (site permutations 877 -> 811) with no question text changed. Found while judging ch4-l3-x1, which the flag made look like four copies of one calculation.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-03 18:36",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/question-audit.py permutation check now tokenises +, -, x, /, = and < > as tokens; site permutations 877 -> 811, mathematics-g3 27 -> 20, no question text changed"
+    }
+   ],
+   "fixed_at": "2026-12-03 18:36",
+   "fix_commit": "1ef91992",
+   "fix_evidence": "tools/question-audit.py permutation check now tokenises +, -, x, /, = and < > as tokens; site permutations 877 -> 811, mathematics-g3 27 -> 20, no question text changed"
   }
  ]
 }
