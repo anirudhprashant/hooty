@@ -6204,37 +6204,141 @@ export const WIDGETS = {
   },
   budget: {
     subject: 'social',
-    about: 'One hundred people, each earning ₹1,00,000 a year: set the tax rate and how much of it goes to schools, and see what is left for roads and health. For governance, public money, taxes and the public services a government provides.',
+    about: 'A town lane with the tax office, a school, a health centre and a road being laid: raise the income tax and watch the money on the tax board turn into coin piles at each doorstep, then send more of it to schools and watch roads and health shrink. For governance, public money, taxes and the public services a government provides.',
     params: {},
     sliders: [['tax', 'Income tax (%)', 5, 40, 1, 20], ['schools', 'Share going to schools (%)', 0, 100, 10, 30]],
+    // Both controls choose a quantity, so the line under each track says what the number means: "20% income tax".
+    sliderText: (v, key) => ({ tax: `${v.tax}% income tax`, schools: `${v.schools}% to schools` })[key] ?? String(v[key]),
+    // The board carries the total and the coin's value and every pile is countable, so the sentence is spoken and
+    // announced but not printed: as a third text line under the card it cost a completed card 71 px it did not have.
+    cardReadout: true,
     draw(v) {
-      const tax = v.tax, share = v.schools;
-      const revenue = 100 * 100000 * tax / 100;
+      const tax = Math.max(5, Math.min(40, Math.round(Number(v.tax) || 20)));
+      const share = Math.max(0, Math.min(100, Math.round(Number(v.schools) || 0)));
+      const revenue = tax * 100000;                              // 100 people, each paying tax% on ₹1,00,000
       const school = Math.round(revenue * share / 100);
       const rest = Math.round(revenue * (1 - share / 100) / 2);
-      const parts = [
-        { name: 'Schools', worth: school, colour: C.b },
-        { name: 'Roads', worth: rest, colour: C.o },
-        { name: 'Health', worth: revenue - school - rest, colour: C.g },
+      const health = revenue - school - rest;                    // the odd rupee of a rounding falls to health
+      const COIN = 100000, PER = 5;                              // one coin at a doorstep is ₹1,00,000
+      const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+      const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'bd-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFE1A6' }), s('stop', { offset: '56%', 'stop-color': '#FFF2D2' }), s('stop', { offset: '100%', 'stop-color': '#FFFDF6' })]),
+        s('linearGradient', { id: 'bd-grass', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#C9E0A8' }), s('stop', { offset: '100%', 'stop-color': '#A9CD8B' })]),
+        s('linearGradient', { id: 'bd-lane', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#EEDBB4' }), s('stop', { offset: '100%', 'stop-color': '#D9BE91' })]),
+        s('linearGradient', { id: 'bd-coin', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F8D275' }), s('stop', { offset: '100%', 'stop-color': '#DDA53C' })]),
+        s('linearGradient', { id: 'bd-roof', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#DD9269' }), s('stop', { offset: '100%', 'stop-color': '#C4784E' })]),
+      ]), R(0, 0, W, H, 'url(#bd-sky)', { w: 0 })];
+      // ---- sky: a low sun, two slow clouds
+      const cloud = (x, y, k) => [
+        s('ellipse', { cx: x, cy: y, rx: 26 * k, ry: 8 * k, fill: '#FFFFFF', opacity: '.82' }),
+        s('ellipse', { cx: x - 15 * k, cy: y - 5 * k, rx: 11 * k, ry: 7 * k, fill: '#FFFFFF', opacity: '.82' }),
+        s('ellipse', { cx: x + 15 * k, cy: y - 4 * k, rx: 10 * k, ry: 6.4 * k, fill: '#FFFFFF', opacity: '.82' }),
       ];
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, '100 people, ₹1,00,000 each', { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, `tax ${tax}%`, { z: 14, w: 700, a: 'end', f: INK }));
-      kids.push(T(16, 66, `The government collects ₹${revenue.toLocaleString('en-IN')}`, { z: 18, w: 800, a: 'start', f: INK }));
-      let x = 16;
-      parts.forEach((p) => {
-        const w = revenue ? Math.max(p.worth / revenue * 568, p.worth > 0 ? 4 : 0) : 0;
-        if (w > 0) kids.push(R(x, 84, w, 34, p.colour, { w: 0, r: 6 }));
-        x += w;
+      const drift = (dist, dur, nodes) => s('g', {}, calm ? nodes : [s('animateTransform', { attributeName: 'transform', type: 'translate', values: `0 0; ${dist} 0; 0 0`, dur: `${dur}s`, repeatCount: 'indefinite' }), ...nodes]);
+      kids.push(drift(24, 12, cloud(104, 42, 0.9)), drift(-20, 15, cloud(360, 24, 0.62)));
+      kids.push(CIRC(498, 46, 34, 'url(#bd-sun)', { w: 0 }), CIRC(498, 46, 12, '#FFD451', { w: 0 }));
+      // ---- far hills, a few trees behind the frontages, the grass verge and the lane
+      kids.push(s('path', { d: 'M 0 178 Q 92 142 192 170 Q 262 188 336 172 L 336 210 L 0 210 Z', fill: '#E3EFCC', stroke: 'none' }));
+      kids.push(s('path', { d: 'M 300 176 Q 402 140 502 168 Q 554 182 600 166 L 600 210 L 300 210 Z', fill: '#D3E6B4', stroke: 'none' }));
+      for (const [tx, ty, tr] of [[176, 206, 11], [324, 204, 10], [440, 207, 11], [584, 205, 12]]) {
+        kids.push(L(tx, ty + 8, tx, ty - tr * 0.7, '#8C6B45', 2.2));
+        kids.push(CIRC(tx, ty - tr * 0.55, tr, '#8FB96E', { w: 0 }));
+        kids.push(CIRC(tx - tr * 0.4, ty - tr * 0.2, tr * 0.68, '#9CC57A', { w: 0 }));
+      }
+      kids.push(R(0, 204, W, 32, 'url(#bd-grass)', { w: 0 }));
+      kids.push(R(0, 236, W, 64, 'url(#bd-lane)', { w: 0 }));
+      kids.push(L(0, 236, W, 236, '#C7AD80', 2));
+      // ---- a person small enough to stand on the lane
+      const person = (x, feet, shirt, k = 1) => [
+        s('ellipse', { cx: x, cy: feet + 1.5, rx: 7 * k, ry: 2.4 * k, fill: 'rgba(90,70,40,.22)' }),
+        L(x - 2.3 * k, feet, x - 2.3 * k, feet - 7 * k, '#5B4A78', 2.4 * k),
+        L(x + 2.3 * k, feet, x + 2.3 * k, feet - 7 * k, '#5B4A78', 2.4 * k),
+        R(x - 5.2 * k, feet - 21 * k, 10.4 * k, 15 * k, shirt, { w: 1.2, s: '#6B5A8A', r: 4.6 * k }),
+        CIRC(x, feet - 25 * k, 4.8 * k, '#F3C89C', { w: 1.2, s: '#C08E5E' }),
+      ];
+      // ---- the tax office: the board that says what the 100 people have paid, the clerk, and the queue paying him
+      kids.push(s('ellipse', { cx: 86, cy: 238, rx: 76, ry: 5, fill: 'rgba(88,108,58,.20)' }));
+      kids.push(R(12, 88, 154, 148, '#FBF1DE', { w: 1.8, s: '#C6A87C' }));
+      kids.push(R(6, 78, 166, 11, '#E9D3AE', { w: 1.8, s: '#B99A6E' }));
+      kids.push(R(18, 86, 144, 80, '#FFF9EA', { w: 2, s: '#C9A96E', r: 5 }));
+      kids.push(s('text', { x: 90, y: 116, 'text-anchor': 'middle', 'font-size': 25, 'font-weight': 700, fill: '#8A5A1E', 'font-family': 'Fredoka, sans-serif' }, `₹${fmt(revenue)}`));
+      kids.push(T(90, 138, 'collected in tax', { z: 16, w: 700, f: '#6b5c88' }));
+      kids.push(T(90, 158, '1 coin = ₹1,00,000', { z: 14, w: 700, f: '#8a7aa8' }));
+      kids.push(R(30, 178, 46, 34, '#BFE3FB', { w: 1.8, s: '#C6A87C' }));
+      kids.push(L(53, 178, 53, 212, '#C6A87C', 1.4));
+      kids.push(CIRC(53, 191, 6, '#F3C89C', { w: 1.2, s: '#C08E5E' }));
+      kids.push(R(44, 196, 18, 16, '#79B98F', { w: 1.2, s: '#4E7F63', r: 5 }));
+      kids.push(R(128, 196, 30, 40, '#8A5A34', { w: 1.8, s: '#5E3720', r: 3 }));
+      kids.push(R(122, 234, 42, 5, '#E3C9A0', { w: 1.4, s: '#B99A6E' }));
+      // three of the hundred, waiting at the window with their tax in a coin
+      [[48, '#6FA8DC'], [74, '#E08A62'], [100, '#79B98F']].forEach(([qx, shirt]) => {
+        kids.push(...person(qx, 268, shirt));
+        kids.push(CIRC(qx + 6.5, 254, 3, 'url(#bd-coin)', { w: 0.8, s: '#C08A2E' }));
       });
-      kids.push(R(16, 84, 568, 34, 'none', { w: 2, s: '#d8cdbb', r: 6 }));
-      parts.forEach((p, i) => {
-        const y = 146 + i * 40;
-        kids.push(R(18, y, 16, 16, p.colour, { w: 0, r: 4 }));
-        kids.push(T(44, y + 14, p.name, { z: 16, w: 700, a: 'start', f: INK }));
-        kids.push(T(584, y + 14, `₹${p.worth.toLocaleString('en-IN')}`, { z: 16, w: 800, a: 'end', f: INK }));
-      });
-      return { kids, say: `At ${tax}% tax, 100 people pay ₹${revenue.toLocaleString('en-IN')}. With ${share}% to schools, schools get ₹${school.toLocaleString('en-IN')}, and roads and health get ₹${rest.toLocaleString('en-IN')} each. Public services are paid for out of taxes, so the rate decides how much can be done.` };
+      // ---- the school: a tiled roof and the flag, with two children at the gate
+      kids.push(s('ellipse', { cx: 242, cy: 238, rx: 64, ry: 5, fill: 'rgba(88,108,58,.20)' }));
+      kids.push(R(184, 176, 116, 60, '#FBF1DE', { w: 1.8, s: '#C6A87C' }));
+      kids.push(s('path', { d: 'M 178 178 L 242 148 L 306 178 Z', fill: 'url(#bd-roof)', stroke: '#9C5B39', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      kids.push(L(242, 148, 242, 116, '#8A6D3B', 2.6));
+      kids.push(s('path', { d: 'M 243 118 q 9 -3 18 1 l 0 12 q -9 -4 -18 -1 Z', fill: '#FF9933', stroke: '#C87A2C', 'stroke-width': 1.2 }));
+      kids.push(s('path', { d: 'M 243 125 q 9 -3 18 1 l 0 4 q -9 -4 -18 -1 Z', fill: '#FFFFFF', stroke: '#C87A2C', 'stroke-width': 1 }));
+      kids.push(s('path', { d: 'M 243 129 q 9 -3 18 1 l 0 5 q -9 -4 -18 -1 Z', fill: '#138808', stroke: '#0E6605', 'stroke-width': 1 }));
+      // the school's nameboard, so the building says what it is without a caption under the card
+      kids.push(R(206, 180, 88, 16, '#FFF9EA', { w: 1.4, s: '#C9A96E', r: 3 }));
+      kids.push(T(250, 192, 'school', { z: 17, w: 700, f: '#6b4a2a' }));
+      kids.push(s('path', { d: 'M 230 236 L 230 216 Q 242 206 254 216 L 254 236 Z', fill: '#8A5A34', stroke: '#5E3720', 'stroke-width': 1.8 }));
+      for (const [wx, wy] of [[196, 198], [276, 198]]) {
+        kids.push(R(wx, wy, 24, 20, '#BFE3FB', { w: 1.8, s: '#C6A87C' }));
+        kids.push(L(wx + 12, wy, wx + 12, wy + 20, '#C6A87C', 1.4));
+      }
+      // ---- the health centre: a white block with a red cross on its roof, and a mother waiting with her child
+      kids.push(s('ellipse', { cx: 372, cy: 238, rx: 58, ry: 5, fill: 'rgba(88,108,58,.20)' }));
+      kids.push(R(320, 168, 104, 68, '#FDFBF5', { w: 1.8, s: '#C6A87C' }));
+      kids.push(R(314, 160, 116, 9, '#E9D3AE', { w: 1.8, s: '#B99A6E' }));
+      kids.push(R(344, 122, 52, 34, '#FFF7E6', { w: 2, s: '#D06A4E', r: 4 }));
+      kids.push(R(364, 128, 10, 22, '#D06A4E', { w: 0 }));
+      kids.push(R(359, 134, 20, 10, '#D06A4E', { w: 0 }));
+      kids.push(R(362, 204, 26, 32, '#8A5A34', { w: 1.8, s: '#5E3720', r: 3 }));
+      for (const [wx, wy] of [[332, 190], [388, 190]]) {
+        kids.push(R(wx, wy, 24, 20, '#BFE3FB', { w: 1.8, s: '#C6A87C' }));
+        kids.push(L(wx + 12, wy, wx + 12, wy + 20, '#C6A87C', 1.4));
+      }
+      // ---- the road: the lane's last stretch being surfaced, with a roller and cones on it
+      kids.push(s('path', { d: 'M 442 238 L 592 238 L 600 244 L 600 276 L 432 276 Z', fill: '#B3AA9B', stroke: '#8C8477', 'stroke-width': 1.8 }));
+      kids.push(L(448, 256, 594, 256, '#FFFDF6', 2.4, { 'stroke-dasharray': '9 8' }));
+      kids.push(s('path', { d: 'M 450 274 L 458 252 L 466 274 Z', fill: '#E8853A', stroke: '#C0612B', 'stroke-width': 1.4 }));
+      kids.push(s('path', { d: 'M 524 274 L 532 252 L 540 274 Z', fill: '#E8853A', stroke: '#C0612B', 'stroke-width': 1.4 }));
+      kids.push(CIRC(500, 250, 11, '#A9A296', { w: 1.6, s: '#6B6459' }));
+      kids.push(R(510, 234, 30, 17, '#E8853A', { w: 1.6, s: '#B06748', r: 3 }));
+      kids.push(R(536, 224, 5, 12, '#6B6459', { w: 0 }));
+      kids.push(CIRC(540, 254, 6, '#6B6459', { w: 0 }));
+      // ---- the children at the school gate, and the two at the clinic door
+      kids.push(...person(226, 266, '#E08A62', 0.8), ...person(292, 266, '#6FA8DC', 0.8));
+      kids.push(R(296, 250, 7, 9, '#3f5d4a', { w: 1, s: '#28361F', r: 1 }));
+      kids.push(...person(346, 268, '#B08BD0'), ...person(357, 268, '#D9A24E', 0.62));
+      // ---- the money: one pile on a tray at each doorstep, on one fixed scale, and nothing at all when the share is zero
+      const coinPile = (x, rupees) => {
+        const base = 262, h = (rupees / COIN) * PER, w = 20 + Math.min(10, h / 26);
+        const out = [s('ellipse', { cx: x + 1.5, cy: base + 2, rx: w / 2 + 4, ry: 3.4, fill: 'rgba(90,70,40,.24)' }),
+          R(x - w / 2 - 4, base - 1, w + 8, 4.5, '#E3C9A0', { w: 1.3, s: '#B99A6E', r: 2 })];
+        const n = Math.floor(h / PER + 1e-6);
+        for (let i = 0; i < n; i++) out.push(R(x - w / 2, base - (i + 1) * PER, w, PER, 'url(#bd-coin)', { w: 1, s: '#C08A2E', r: 2 }));
+        const part = h - n * PER;
+        if (part > 0.8) out.push(R(x - w / 2, base - h, w, part, '#F6CE73', { w: 1, s: '#C08A2E', r: 1.4 }));
+        return out;
+      };
+      kids.push(...coinPile(200, school), ...coinPile(398, rest), ...coinPile(566, health));
+      // ---- a few ruts and tufts, so the lane has a foreground
+      kids.push(s('path', { d: 'M -10 276 Q 180 268 400 278', fill: 'none', stroke: 'rgba(120,92,52,.10)', 'stroke-width': 5 }));
+      for (const [gx, gh] of [[12, 9], [340, 7], [430, 8], [584, 6]]) kids.push(s('path', { d: `M ${gx} 292 q 2 -${gh} 8 -${gh + 2}`, fill: 'none', stroke: '#6E9A4E', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+      // ---- what a child can say about the street
+      const say = share === 0
+        ? `At ${tax}% income tax these 100 people pay ₹${fmt(revenue)}, but none of it is sent to schools: roads and health get ₹${fmt(rest)} each. One coin on a doorstep is ₹1,00,000.`
+        : share === 50
+          ? `Half of the ₹${fmt(revenue)} the 100 people pay goes to schools, so roads and health get a quarter each: ₹${fmt(rest)}. One coin on a doorstep is ₹1,00,000.`
+          : `At ${tax}% income tax these 100 people pay ₹${fmt(revenue)}: schools get ₹${fmt(school)}, and roads and health get ₹${fmt(rest)} each. One coin on a doorstep is ₹1,00,000, so raise the tax and every pile grows.`;
+      return { kids, say };
     },
   },
   neighbours: {
