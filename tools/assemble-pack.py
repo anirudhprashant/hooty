@@ -241,7 +241,10 @@ def unfair(a):
         if '__' not in pr and 'computed' not in a.get('tags', []): return 'no blank'   # a computed problem asks for a number
         # A word-boundary test, not a substring one: 'ports' is not given away by 'airports', and a
         # checker that says it is deletes a good question (7 of the 78 were this shape).
-        if any(len(x) > 3 and re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', pr, re.I) for x in a.get('answers', [])):
+        # A `computed` card prints the generated value in its own stem by design (copy-the-number,
+        # read-the-price), so the answer is in the prompt on purpose: reading is the exercise. Exempt
+        # it, exactly as the blank rule above is exempted.
+        if 'computed' not in a.get('tags', []) and any(len(x) > 3 and re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', pr, re.I) for x in a.get('answers', [])):
             return 'prompt contains the answer'
     if t == 'matchpairs' and not all(isinstance(x, str) for pair in a.get('pairs', []) for x in pair): return 'a pair is not text'
     # \blogical\b, because 'chronological' contains 'logical': the old test threw out every sound
