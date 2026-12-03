@@ -1,3 +1,71 @@
+# Fix lane handoff — 2026-12-03 20:00 IST pass
+
+Branch `shift/fix`, merged main at start (fast-forward to `7015e957`, so the 03:45 fixes are on main now).
+Worked from `work/qa/verify-2026-12-03-1908.md` (live build `b10aafec`). Commits: `7f9416ec` (engine + tool +
+hindi-g7 glossary) and the pack/handoff commit after it.
+
+## #217 — a wrong pick opened the feedback with praise (918 graded cards, 42 books)
+
+**Defect:** the sheet printed `activity.explanation` under both verdicts. Cards written as a compliment
+("बहुत बढ़िया! …", "Well done! …", sometimes as the *last* sentence) congratulated a child under the red
+"ग़लत / Wrong" heading — confirmed live on `hindi-g10-ch2-l1` q2: `{"title":"ग़लत","body":"बहुत बढ़िया! …"}`.
+
+**Changed:** `public/engine/app.js` — `withoutPraise()` splits the explanation into clauses and, **on a miss
+only**, drops the praise clauses; the reason they were wrapped around stays. The right sheet is untouched
+(`WATCH="गीत के अनुसार"` on hindi-g10-ch1-l2 still returns `… आई है। बहुत बढ़िया!` on a correct pick). The
+read-aloud button uses the same cleaned text. 124 clauses, each measured in the packs, compared with
+punctuation stripped (Devanagari danda and invisible joiners normalised) so a sentence that merely begins
+with a praise word is not touched. Nothing was emptied: 0 of 9253 cards lost all their text.
+New `tools/praise-lead.py` reads the clause list **out of app.js** (one source of truth) and `--check`
+exits 1 on a praise-ish clause the engine does not strip; seven clauses the marker words flag were read and
+ruled out as statements of fact (`Good microbes at work!`, `उनका शक सही निकला!`, …) and are named in
+`REVIEWED_NOT_PRAISE` rather than hidden.
+
+**Seen at 390×844** (`WRONG=` on the real lessons, screenshots `/tmp/praise/`):
+- `hindi-g10-ch2-l1` q2, pick सोरों → `ग़लत` + "तुलसीदास का जन्म बाँदा जिले के राजापुर गाँव में हुआ था।" (was "बहुत बढ़िया! …")
+- `english-g10-ch5-l1`, wrong pick → `Not quite` + "The elders remember those days fondly, with warm feelings." (was "Well done! …")
+- `hindi-g10-ch1-l2`, wrong pick → "गीत में गंगा और यमुना के बहने की बात आई है।" (trailing praise gone)
+`python3 tools/praise-lead.py --check` → 918 cards stripped, 42 books, 0 unlisted clauses, exit 0.
+
+## #218 — hindi-g7 glossary headword was the misspelling "निभर्य विचरण"
+
+**Changed:** the chapter source `work/hindi-g7/ch09/glossary.json` already said "निर्भय विचरण" (fixed in an
+earlier pass); the **built** pack glossary and the `/books/hindi-g7/glossary.html` page were stale. Rebuilt
+with `SPARKLE_SUBJECT=hindi-g7 python3 tools/assemble-pack.py` and `python3 tools/glossary-pages.py`.
+
+**Seen:** pack glossary and page: "निभर्य" 0, "निर्भय" 3, term `निर्भय विचरण`, meaning corrected; 772
+activities unchanged; `hindi-scan --book hindi-g7` → 0 lessons (6 garbled provenance quotes remain, never
+shown to a child).
+
+## Verify report minors 5 and 6
+
+- **#5** `hindi-g10-ch2-l1-a2` offered सोरों as a distractor while the concept card says some scholars name
+  it — a careful child could pick it and be marked wrong. Replaced with `लखनऊ` in `ship/1.json` and
+  `draft/l1.json`, then one line changed in the pack (a full rebuild would also have shipped unrelated
+  ch06 boss cards that source has and the pack does not — see below). Seen at 390: the card now reads
+  अयोध्या / बाँदा / लखनऊ / राजापुर and the wrong sheet gives the राजापुर reason.
+- **#6** `the-world-around-us-g3-ch1-l1-d3` option "Bela suddenly appears again before Bishu looks" →
+  "when Bishu looks" (it is the correct option; the walker picked it at 390 and got `Correct!`).
+
+**Pitfall for the next lane:** `work/hindi-g10` has source ahead of its pack — ch06 boss questions,
+`estimatedMinutes` and scene captions differ. A full `assemble-pack hindi-g10` adds them (about 175 lines);
+they have not been through a verify pass, so they were left out of this commit. Worth assembling and
+verifying deliberately, not as a side effect of a one-line fix.
+
+## Still open
+
+- **#172** three-option questions: hindi-g10 36, english-g10 30, hindi-g8 11, maths-g9 7, maths-g2 6,
+  social-science-g9 6.
+- **#5** maths-g9 thin wrong-answer feedback (250 of 702) — teach lane.
+- **#196/#197** third-person Class 1-3; **#194** Class 1 picture card; **#12/#13** Kannada reph.
+- Verify report finding 3 (street-of-homes income card) is the design branch `b1b91a76` not merged: not a
+  fix-lane edit.
+
+## Publish
+
+`cronjob_manage` is not in this session's toolset, so nothing was published by hand. `work/qa/PUBLISH_NOW`
+carries the line for this pass.
+
 # Fix lane handoff — 2026-12-03 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`792471f6`). Worked from
