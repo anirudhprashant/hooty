@@ -380,6 +380,16 @@ def band_free(text, chart_debris=False):
             # itself ("ಅಗಲ ಕಲರವ ... ಈಗ ಈರ ಈಚಲ ಊಟ"), and widening the run test there would delete the lesson.
             chart = chart or any(debris(t) for t in band)
         if run - index >= 2 and chart and all(not NUMBERING.match(t) for t in band):
+            # A band run that follows a torn word is not the chart: the font sets a broken word as a scatter
+            # of one- and two-letter pieces (`¸ÀqUÀgÀ` reached the page as `ಸqU À g À`), and the chart shapes
+            # never continue a word. Dropping the run there threw the rest of the word away — the Class 1
+            # sentence `ಸಡಗರವೋ ಸಡಗರ` came back as nothing but `ಆ ದಿನ`, and with the pieces kept it reads.
+            # Keeping the fragments can only give the vocabulary gate more to refuse, never authorise a line:
+            # a chart shape that slips in here becomes a Latin-stained token and accepts() rejects the line.
+            if keep and torn_token(keep[-1]):
+                keep.extend(band)
+                index = run
+                continue
             index = run
             continue
         token = tokens[index]
@@ -413,11 +423,21 @@ def tidy(text):
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
     # which put `ಕುಳಿತಿತು.್ತ` in prose (it is ಕುಳಿತಿತ್ತು); dropping the dot lets swap_marks() put the pair back.
     text = text.replace('.\u0CCD', '\u0CCD')
+    # The same dot before a vowel sign is the same artifact: a dependent vowel sign hangs off the letter before
+    # it, so a sentence break can never sit between a letter and its sign. The font prints `ಪೊದರ` as `ಪೆ.Çದರ`
+    # and `ಆಚರಣೆ` as `ಆಚ gu .É`, where the dot arrives on its own after the sign's letter; `ಆಚರಣೆ` stayed
+    # damaged for that dot alone. Dropping it can only weld the sign to its letter, which is the fix.
+    text = re.sub(r'\.(?=[\u0CBE-\u0CD6\u0CE2-\u0CE3])', '', text)
     text = re.sub(r'\s+(?=[\u0CBE-\u0CD6\u0CE2-\u0CE3])', '', text)
     # No Kannada word writes the same dependent vowel sign twice: a doubled one is the font's two copies of
     # the same stroke (ವೀಣಾ + ಾ from the fragment after it). The one pair that is real, ೆ + ಾ (= ೇ), is two
     # different signs and is left alone.
     text = re.sub('([\u0CBE-\u0CCC\u0CCE-\u0CD6])\\1+', r'\1', text)
+    # ೊ + ೀ is one sign, ೋ (U+0CCB): a letter carries one vowel sign, so a long ೀ printed after ೊ cannot be a
+    # second syllable's stroke. The font splits ೋ into its two halves and pdftotext often lands them on either
+    # side of a space (`ಸqUª ೊ ೀ` is ಸಡಗರವೋ), so the pair only becomes adjacent after the weld above and has
+    # to be collapsed here, after it. ೆ + ೀ (= ೇ) is handled in COMPOUND, which runs earlier.
+    text = re.sub('\u0CCA\u0CC0', '\u0CCB', text)
     # The font draws a vowel sign before the consonant it belongs to when they are joined: C + u + virama + C
     # means C + virama + C + u in Unicode. The same swap the converter makes inside one word, applied when the
     # PDF split the pair across tokens. font_order() also moves a word-final virama beside its consonant, which
@@ -708,7 +728,7 @@ def readings(token, fixups):
     # A vowel sign the page drew one syllable late, and a ು that is the next glyph's head stroke: same idea,
     # every position offered and the vocabulary gate keeps the one the books print.
     for reading in list(out):
-        for variant in sign_moved(reading) + trail_u(reading):
+        for variant in sign_moved(reading) + trail_u(reading) + shift_signs(reading) + conjunct_swap(reading):
             if variant not in out:
                 out.append(variant)
     # A dependent vowel sign can never follow the anusvara or the visarga: those two close a syllable that
@@ -935,6 +955,56 @@ def trail_u(reading):
     if reading.endswith('\u0CC1') and len(reading) > 3:
         return [reading[:-1]]
     return []
+
+
+CONJUNCT = re.compile(r'([\u0C95-\u0CB9])([\u0CBE-\u0CCC\u0CCE-\u0CD6\u0CE2-\u0CE3]?)'
+                      r'([\u0C95-\u0CB9])\u0CCD([\u0C95-\u0CB9])')
+
+
+def conjunct_swap(reading):
+    """Swap the two halves of a half-form the font printed in reverse: ಸನ್ತ -> ಸ್ತನ.
+
+    The Nudi font builds a conjunct out of its two letters and then the virama, so `ಬೆಸ್ತನು` reached the
+    page as `ಬೆಸನ್ತ` (ಸ + ನ + ್ + ತ) instead of ಸ + ್ + ತ + ನ. The letters are all there and only their
+    order is wrong, which is why the word failed the gate while every glyph in it was certain. Only the
+    nearest reading is offered and the vocabulary gate keeps it: `ಕನ್ನಡ` swaps into `ಕ್ಡನ`, which no book
+    prints and is refused.
+    """
+    out = []
+    for match in CONJUNCT.finditer(reading):
+        first, sign, second, third = match.group(1), match.group(2), match.group(3), match.group(4)
+        variant = (reading[:match.start()] + first + sign + '\u0CCD' + third + second
+                   + reading[match.end():])
+        if variant != reading and variant not in out:
+            out.append(variant)
+    return out
+
+
+def shift_signs(reading):
+    """Move a dependent vowel sign back onto the nearest letter before it that carries none.
+
+    The font sets a word as separate glyph runs, so a sign can reach the page after the letter that follows
+    it: `ತೆಗೆದುಕೊಂಡು` arrived as `ತೆಗದೆು` (ತ + ೆ + ಗ + ದ + ೆ + ು), where the second ೆ belongs to ಗ.
+    Every sign is offered one home earlier, and only a reading whose word the books print is kept, so
+    `ತೆಗೆದು` (printed) survives and a move that makes no printed word is refused.
+    """
+    out = []
+    for position, char in enumerate(reading):
+        if char not in SIGNCHARS:
+            continue
+        for earlier in range(position - 2, -1, -1):
+            letter = reading[earlier]
+            if not ('\u0C95' <= letter <= '\u0CB9'):
+                continue
+            following = reading[earlier + 1] if earlier + 1 < len(reading) else ''
+            if following in SIGNCHARS or following == '\u0CCD':
+                continue
+            variant = (reading[:earlier + 1] + char + reading[earlier + 1:position]
+                       + reading[position + 1:])
+            if variant != reading and variant not in out:
+                out.append(variant)
+            break
+    return out
 
 
 def clean_candidate(text, fixups, chart=True, band=True):
