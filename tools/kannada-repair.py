@@ -630,6 +630,13 @@ def accepts(text):
     first = text.split()[0]
     if first in ENDINGS or first.rstrip('.,;?!') in ENDINGS:
         return None
+    # A plural suffix cannot stand alone in prose, mid-line or not: `ಗಳು` and `ಗಳಲಿ` are the page's own space
+    # printed inside a word (ಅಕ್ಷರಗಳಲ್ಲಿ reached the page as `ಅಕ್ಷರ ಗಳಲಿ`, and a join then wrote it back as
+    # two words). The space is a wrong split that reads as real words and passes the corpus test, so it is
+    # refused here and the line waits for a proof that puts the word back together. Only these two exact
+    # tokens are named: a word may start with `ಗಳ` (ಗಳಿಸು, ಗಳಿಕೆ), so the test cannot be a prefix.
+    if any(token.strip(PUNCT) in ('ಗಳು', 'ಗಳಲಿ') for token in tokens[1:]):
+        return None
     # Three of the line's words must already stand somewhere in a clean paragraph. That is what separates a
     # repaired sentence from a plausible-looking pile of syllables: the chart debris above can never pass it.
     # Three, not two, since the corpus began taking anusvara words: a torn line could hit two by luck
