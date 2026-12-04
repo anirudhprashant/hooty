@@ -1,4 +1,59 @@
-# Fix lane handoff — 2026-12-04 04:00 IST pass
+# Fix lane handoff — 2026-12-04 19:45 IST pass
+
+Branch `shift/fix`, merged main at start. Worked from `work/qa/verify-2026-12-04-1900.md`. Commits: the
+cloze commit below (tools + 9 rebuilt packs + index).
+
+## Verified item 1 — two Hindi cloze cards were chopped mid-word, live
+
+**Defect:** `hindi-g7-ch2-l2` printed `चूँकि पेटी ____ क ओर से लाई गई है` (bare `क` left from `की`) and
+`राजा ने उसी समय अपने ____ ी को बल` (bare `ी`, answer misspelt `मत्रं`); `hindi-g2-ch8-l2` printed
+`रंग की ____ ों को` and `____ /कप में …`. Root cause is not the splitter (it has known `\p{M}` since #201):
+the chapter's glossary `ev` is a term-centred **window** around the word, cut at a character count, so it
+slices `की` in half and can stop mid-sentence (`अवलोकन से वे बातें भी जान`, `मंत्री को बल`).
+
+**Changed:**
+- `tools/cloze-check.py` — new gate. A token that is only combining marks, a bare consonant (not न/व) before
+  an independent-vowel word or a particle, an English tail ending on a function word, and prose that ends
+  mid-clause with no full stop. `--self-test` 11/11 (4 real broken lines + 7 real clean ones).
+- `tools/explore-kits.mjs` (clozeline) — refuses all four shapes at build time, plus a card that opens
+  mid-clause (`sat on the ____ of a low hill`) or opens on a preposition, and an instruction line
+  (`Circle the word that means…`). Measured first: the bare-consonant rule has exactly one hit in all 695
+  live cloze items, and it is this defect, so it costs nothing.
+- `tools/regen-cloze.mjs` — new: rebuild one lesson's card from the chapter's own glossary through the same
+  kit, so no sentence is hand-written. Writes `work/<book>/chNN/explore.json`.
+
+**Before → after (built packs):**
+- `hindi-g7-ch2-l2`: `…क ओर…` / `…ी को बल` / `मत्रं` → 3 clean items: `मैंने ऐसा ____ लगाया`,
+  `मंत्री तुरंत ____ के बाहर चला गया`, `ऐसे रूपों को ____ या परसर्ग कहते हैं।` (अनुमान/महल/कारक).
+- `hindi-g2-ch8-l2`: `बँदू`/`ों को`/`/कप` → 4 clean items: रंग / पीला / दोस्त / बारिश.
+- `english-g7-ch4-l2` (2), `english-g1-ch6-l2` (4), `the-world-around-us-g3-ch2-l2` (2) regenerated clean.
+- **Dropped, not patched:** `english-g10 ch1-l2`, `english-g9 ch1-l2`, `english-g4 ch2-l2`,
+  `social-science-g7 ch14-l2`. Their glossary `ev` is a window, not a sentence, so every candidate was a
+  fragment; the honest card is no card. `assemble-pack` removes the explore card when the record is
+  `{"widget": null}` — confirmed 0 explore activities in those four lessons.
+
+**Seen at 390×844, local fix build on :8123**, walker text read back from the DOM:
+- `hindi-g7-ch2-l2` PAGER 2 → `ऐसे रूपों को ________ या परसर्ग कहते हैं।` with कारक / महल / अवलोकन / अनुमान;
+  lesson played through cleanly and celebrated (25 steps, 10/10).
+- `hindi-g2-ch8-l2` PAGER 1 → `लाल, ________ और नीला!` (पीला / ग्लास / सूरज / नीला); PAGER 3 →
+  `पेड़ों से टपकती ________ भी नीली ही थी।` (बारिश); played through, 100%.
+
+**Tools still see:** `python3 tools/cloze-check.py --self-test` → 11/11; `text-gate.py --self-test` → 8/12/2/2.
+`validate-pack` All good on all nine rebuilt packs.
+
+## Still open — the family is bigger than the two sampled lessons
+
+`python3 tools/cloze-check.py` reads **133 broken cloze items in 81 lessons** across the 43 packs (worst:
+`hindi-g6 ch13`, `hindi-g7 ch5-l2/ch6-l2/ch8-l2`, `hindi-g9 ch4-l2`; mostly Hindi prose whose quote was cut
+at the term, plus a few rhyme lines that legitimately run on). The fix is source re-extraction — rebuild
+`glossary.json src.ev` as the whole sentence for those chapters, then `regen-cloze.mjs` each — not 133 edits.
+Queued at the top of PLAYBOOK.
+
+## Publish
+
+`cronjob_manage` is not in this session's toolset, so nothing was published by hand. `work/qa/PUBLISH_NOW`
+carries the line for this pass; the watchdog publishes `shift/fix`.
+
 
 Branch `shift/fix`, merged main at start. Worked from `work/qa/verify-2026-12-04-0300.md` (live build
 `380d1e60`). Commit: `a43dcb82`.
