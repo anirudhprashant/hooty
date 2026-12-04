@@ -6,6 +6,12 @@ let pending = null;
 
 export const widgetsLoaded = () => !!loaded;
 
+// A widget whose drawing is the lesson's own opening picture, with the values the hook opens it on. A chapter's
+// `topicScene` is a stock cover for every lesson in it, so a Class 1 lesson asking "where is the ball hiding" opened
+// on a photo of a cow and a hayrick: the first thing a child saw contradicted the first thing they read. `position`
+// draws the room the question is about, and opens with the ball under the table, because that is the hiding.
+export const HOOK_ART = { position: { place: 2 } };
+
 export function loadWidgets() {
   if (loaded) return Promise.resolve(loaded);
   if (!pending) {

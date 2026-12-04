@@ -3685,23 +3685,67 @@ export const WIDGETS = {
       return { kids, say: v.n === 0 ? 'There are none yet. Add one and there is one.' : `${names[v.n][0].toUpperCase()}${names[v.n].slice(1)}: ${v.n}. ${v.n < 20 ? `One more makes ${names[v.n + 1]}` : 'That is twenty'}, and one less is ${names[v.n - 1]}.` };
     },
   },
+  // The room is held still and the ball moves through it: a wall with a window, a floor, a wooden table and a woven
+  // basket. One drawing, six places, so "above" and "near" are comparisons a child can make rather than a word printed
+  // over a box. The position word lives under the slider and the sentence under the card, so the picture carries no
+  // label of its own -- the thing a child reads to act is never shrunk to fit beside an old version of it.
+  // `public/engine/core/widgets.js` (HOOK_ART) opens a lesson's hook screen on this card with the ball under the table.
   position: {
     subject: 'maths', about: 'Where is the red ball? Move it above a table, on it, under it or near it, or put it in or out of a basket, and the words follow: above, on, under, near, in (inside), out (outside). For position words, above, below, on, under, inside, outside, near.',
     sliders: [['place', 'Where is the ball?', 0, 5, 1, 1]],
     sliderText: (v, key) => (key === 'place' ? ['above','on','under','near','in','out'][v.place] : ''),
     draw(v) {
-      const kids = [L(30, 262, 570, 262, '#c9b8e8', 3)], ball = (x, y) => CIRC(x, y, 18, '#e2583e', { w: 3 });
-      const words = ['above', 'on', 'under', 'near', 'in', 'out'], sent = ['The ball is above the table.', 'The ball is on the table.', 'The ball is under the table.', 'The ball is near the table.', 'The ball is in the basket (inside).', 'The ball is out of the basket (outside).'];
-      if (v.place <= 3) {
-        kids.push(R(110, 170, 200, 14, '#c9a46a', { w: 3, r: 3 }), R(124, 184, 12, 78, '#c9a46a', { w: 3 }), R(284, 184, 12, 78, '#c9a46a', { w: 3 }), T(210, 292, 'table', { z: 16, w: 600, f: '#6b5a8a' }));
-        const pos = [[210, 96], [210, 152], [210, 240], [360, 242]][v.place];
-        if (v.place === 0) kids.push(L(210, 120, 210, 160, '#6b45c8', 2, { 'stroke-dasharray': '4 4' }));
-        kids.push(ball(...pos));
-      } else {
-        kids.push(s('path', { d: 'M 130 196 L 150 262 L 270 262 L 290 196 Z', fill: '#e8d7a8', stroke: INK, 'stroke-width': 3 }), s('ellipse', { cx: 210, cy: 196, rx: 80, ry: 12, fill: 'none', stroke: INK, 'stroke-width': 3 }), T(210, 292, 'basket', { z: 16, w: 600, f: '#6b5a8a' }));
-        kids.push(v.place === 4 ? ball(210, 236) : ball(350, 242));
+      const sent = ['The ball is above the table.', 'The ball is on the table.', 'The ball is under the table.', 'The ball is near the table.', 'The ball is in the basket (inside).', 'The ball is out of the basket (outside).'];
+      const kids = [];
+      // The room: wall over floor, with the join drawn once so the two planes read as depth and not as bands.
+      kids.push(R(0, 0, 600, 214, '#FFF3DC', { w: 0 }));
+      kids.push(R(0, 214, 600, 86, '#EFDFBE', { w: 0 }));
+      kids.push(L(0, 214.5, 600, 214.5, '#DBC49C', 3));
+      // A window with sky and a hill outside: the wall is a room, and every shadow on the floor falls the same way.
+      // Kept clear of the tabletop (a sill touching it read as a framed picture standing on the table).
+      kids.push(R(40, 20, 120, 92, '#F8EDD3', { w: 3, r: 7 }));
+      kids.push(R(48, 28, 104, 76, C.sky, { w: 0 }));
+      kids.push(s('path', { d: 'M 48 104 Q 84 60 128 104 Z', fill: '#A9CD8B', stroke: 'none' }));
+      kids.push(CIRC(132, 44, 9, C.y, { w: 0 }));
+      kids.push(L(96, 28, 96, 104, '#F8EDD3', 4), L(48, 64, 152, 64, '#F8EDD3', 4));
+      kids.push(R(32, 111, 136, 8, '#E7CE9E', { w: 3, r: 3 }));
+      // The floor shadows, both cast to the right: the light comes through that window.
+      kids.push(s('ellipse', { cx: 196, cy: 252, rx: 118, ry: 14, fill: '#C2A46C', 'fill-opacity': '0.32', stroke: 'none' }));
+      kids.push(s('ellipse', { cx: 452, cy: 258, rx: 58, ry: 10, fill: '#C2A46C', 'fill-opacity': '0.32', stroke: 'none' }));
+      // The table, three parts in the order a child's eye needs them: the back legs behind the ball, the top above it,
+      // and the front legs in front, so a ball under the table sits inside the legs instead of on top of the drawing.
+      const back = [R(112, 166, 12, 74, '#AD7C40', { w: 2, r: 2 }), R(258, 166, 12, 74, '#AD7C40', { w: 2, r: 2 })];
+      const top = [R(78, 154, 224, 15, '#CFA062', { w: 3, r: 5 }), L(84, 168.5, 296, 168.5, '#B6854A', 2)];
+      const front = [R(92, 168, 15, 86, '#C4914F', { w: 3, r: 3 }), R(273, 168, 15, 86, '#C4914F', { w: 3, r: 3 })];
+      // The basket: a woven belly and one solid rim band drawn last, so a ball inside it peeks over the lip with the
+      // band crossing in front of it rather than floating on top.
+      const belly = [s('path', { d: 'M 396 216 L 408 252 Q 446 260 484 252 L 496 216 Z', fill: '#D9B36A', stroke: INK, 'stroke-width': 3 }),
+        s('path', { d: 'M 400 230 Q 446 236 492 230', fill: 'none', stroke: '#B98C47', 'stroke-width': 2 }),
+        s('path', { d: 'M 404 242 Q 446 248 488 242', fill: 'none', stroke: '#B98C47', 'stroke-width': 2 })];
+      const rim = [s('ellipse', { cx: 446, cy: 214, rx: 54, ry: 9, fill: '#E7C98C', stroke: INK, 'stroke-width': 3 })];
+      const ball = (x, y) => [CIRC(x, y, 21, '#E2583E', { w: 3 }),
+        s('path', { d: `M ${x - 21} ${y} Q ${x} ${y + 7} ${x + 21} ${y}`, fill: 'none', stroke: '#B33A26', 'stroke-width': 2.5 }),
+        CIRC(x - 7, y - 8, 5.5, '#FFD9CB', { w: 0 })];
+      // A soft-edged pool on the tabletop (a hard ellipse read as a hole): the cue that says "above", not "pasted on".
+      const pool = [s('radialGradient', { id: 'pos-pool' }, [
+        s('stop', { offset: '0.45', 'stop-color': '#6B4A20', 'stop-opacity': '0.5' }),
+        s('stop', { offset: '1', 'stop-color': '#6B4A20', 'stop-opacity': '0' }),
+      ]), s('ellipse', { cx: 254, cy: 161, rx: 26, ry: 8, fill: 'url(#pos-pool)', stroke: 'none' })];
+      kids.push(...back, ...top);
+      if (v.place === 2) kids.push(...ball(240, 231));
+      kids.push(...front, ...belly);
+      if (v.place === 4) kids.push(...ball(446, 199));
+      kids.push(...rim);
+      // A soft pool under a ball that is not touching the top: the cue that says "above", not "floating pasted on".
+      if (v.place === 0) kids.push(...pool);
+      if (v.place === 1) kids.push(s('ellipse', { cx: 246, cy: 156, rx: 18, ry: 4.5, fill: '#7A5228', 'fill-opacity': '0.4', stroke: 'none' }));
+      if (v.place === 0) kids.push(...ball(240, 110));
+      if (v.place === 1) kids.push(...ball(240, 134));
+      if (v.place === 3) {
+        kids.push(s('ellipse', { cx: 352, cy: 256, rx: 18, ry: 5, fill: '#C2A46C', 'fill-opacity': '0.3', stroke: 'none' }));
+        kids.push(...ball(346, 234));
       }
-      kids.push(T(470, 120, words[v.place].toUpperCase(), { z: 40, w: 700, f: '#6b45c8' }), T(470, 170, v.place >= 4 ? 'say IN or OUT' : 'a position word', { z: 16, w: 600, f: '#6b5a8a' }));
+      if (v.place === 5) kids.push(...ball(538, 232));
       return { kids, say: sent[v.place] };
     },
   },
