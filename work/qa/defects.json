@@ -4322,9 +4322,18 @@
    "kind": "design",
    "found_by": "teach",
    "found_at": "2026-12-03 17:41",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-05 05:13",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 6d767e9c: hindi-g10-ch6-boss step 0 at 390x844 shows no cover photo, question and all four options fit (page 844/0, option D fully visible); order step's feedback sheet keeps the continue button on screen; 14 steps celebrated."
+    }
+   ],
+   "verified_at": "2026-12-05 05:13",
+   "verify_evidence": "Live build 6d767e9c: hindi-g10-ch6-boss step 0 at 390x844 shows no cover photo, question and all four options fit (page 844/0, option D fully visible); order step's feedback sheet keeps the continue button on screen; 14 steps celebrated."
   },
   {
    "id": 214,
@@ -4830,7 +4839,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-05 03:12",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4838,11 +4847,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "english-g1 ch06 ship/2.json; rebuilt pack; local build at 390 read back 'Five red apples hang on the tree. The tree gives one apple to the traveller, who rests under the tree.'"
+    },
+    {
+     "at": "2026-12-05 05:13",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 6d767e9c: english-g1-ch6-l2 step 1 reads 'The tree gives one apple to the traveller' (screenshot live-2339-g1-1-concept.png), no 'The text gives'."
     }
    ],
    "fixed_at": "2026-12-05 04:04",
    "fix_commit": "8b84520b",
-   "fix_evidence": "english-g1 ch06 ship/2.json; rebuilt pack; local build at 390 read back 'Five red apples hang on the tree. The tree gives one apple to the traveller, who rests under the tree.'"
+   "fix_evidence": "english-g1 ch06 ship/2.json; rebuilt pack; local build at 390 read back 'Five red apples hang on the tree. The tree gives one apple to the traveller, who rests under the tree.'",
+   "verified_at": "2026-12-05 05:13",
+   "verify_evidence": "Live build 6d767e9c: english-g1-ch6-l2 step 1 reads 'The tree gives one apple to the traveller' (screenshot live-2339-g1-1-concept.png), no 'The text gives'."
   },
   {
    "id": 246,
@@ -4851,7 +4868,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-05 03:12",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4859,11 +4876,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/carets.py (self-test 7/7) rewrote 8 source files (g8 ch02/ch06/ch11, g9 ch04, g10 ch02/ch12); carets.py --check 0 in sources, packs and glossaries; pack d4 now '10⁵³ … 10⁵, 10⁷, 10⁹, 10⁶', seen at 390 in the DOM and screenshot"
+    },
+    {
+     "at": "2026-12-05 05:13",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 6d767e9c: mathematics-g8-ch2-l6-d4 renders 10⁵³/10⁵/10⁷/10⁹ as superscripts in stem and all options (screenshot live-2339-m8-37-mcq.png); pack plus rendered card checked."
     }
    ],
    "fixed_at": "2026-12-05 04:04",
    "fix_commit": "8b84520b",
-   "fix_evidence": "tools/carets.py (self-test 7/7) rewrote 8 source files (g8 ch02/ch06/ch11, g9 ch04, g10 ch02/ch12); carets.py --check 0 in sources, packs and glossaries; pack d4 now '10⁵³ … 10⁵, 10⁷, 10⁹, 10⁶', seen at 390 in the DOM and screenshot"
+   "fix_evidence": "tools/carets.py (self-test 7/7) rewrote 8 source files (g8 ch02/ch06/ch11, g9 ch04, g10 ch02/ch12); carets.py --check 0 in sources, packs and glossaries; pack d4 now '10⁵³ … 10⁵, 10⁷, 10⁹, 10⁶', seen at 390 in the DOM and screenshot",
+   "verified_at": "2026-12-05 05:13",
+   "verify_evidence": "Live build 6d767e9c: mathematics-g8-ch2-l6-d4 renders 10⁵³/10⁵/10⁷/10⁹ as superscripts in stem and all options (screenshot live-2339-m8-37-mcq.png); pack plus rendered card checked."
   },
   {
    "id": 247,
@@ -4872,7 +4897,7 @@
    "kind": "service",
    "found_by": "verify",
    "found_at": "2026-12-05 03:12",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4880,11 +4905,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "cloze-check.py --live now fetches index and packs with one Mozilla UA; ran live: 133 items in 81 lessons, no 403, self-test 11/11"
+    },
+    {
+     "at": "2026-12-05 05:13",
+     "to": "verified",
+     "why": "",
+     "evidence": "tools/cloze-check.py --live runs against hooty.org now, returns 132 broken items in 80 lessons instead of HTTP 403 (self-test 11/11)."
     }
    ],
    "fixed_at": "2026-12-05 04:04",
    "fix_commit": "8b84520b",
-   "fix_evidence": "cloze-check.py --live now fetches index and packs with one Mozilla UA; ran live: 133 items in 81 lessons, no 403, self-test 11/11"
+   "fix_evidence": "cloze-check.py --live now fetches index and packs with one Mozilla UA; ran live: 133 items in 81 lessons, no 403, self-test 11/11",
+   "verified_at": "2026-12-05 05:13",
+   "verify_evidence": "tools/cloze-check.py --live runs against hooty.org now, returns 132 broken items in 80 lessons instead of HTTP 403 (self-test 11/11)."
   },
   {
    "id": 248,
