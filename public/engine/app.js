@@ -19,7 +19,7 @@ import { icon } from './core/icons.js';
 import { bookWord } from './core/bookwords.js';
 import { saveBook, getBook, deleteBook, listBooks } from './core/mybooks.js';
 import { buildMatcher, annotate, openTermCard, markKeys, plain } from './core/glossary.js';
-import { loadWidgets, widgetsLoaded } from './core/widgets.js';
+import { loadWidgets, widgetsLoaded, HOOK_ART } from './core/widgets.js';
 
 const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
@@ -1095,7 +1095,26 @@ function screenLesson() {
   // The picture and Hooty share one column, so on wide screens they scroll as one piece and can never overlap.
   const side = el('div', { class: 'lesson__side' });
   wrap.append(side);
-  if (lesson.topicScene) {
+  // A lesson whose question is about its own simulation opens on that drawing: the chapter photo is a cover shared by
+  // every lesson under it, and when it shows something the question never mentions the opening screen argues with
+  // itself. `HOOK_ART` names the widgets whose card is the truer picture and the values to open it on.
+  const simAct = (lesson.activities || []).find((a) => a.type === 'explore' && HOOK_ART[a.widget]);
+  if (simAct) {
+    const holder = el('div', { class: 'lesson__scene-sim', 'aria-hidden': 'true' });
+    side.append(el('figure', { class: 'lesson__scene lesson__scene--sim' }, [holder]));
+    loadWidgets().then((kit) => {
+      const w = kit.WIDGETS[simAct.widget];
+      if (!w || !holder.isConnected) return;
+      const params = { ...(w.params || {}), ...(simAct.params || {}) };
+      const sl = kit.slidersOf(simAct.widget, params);
+      const v = Object.fromEntries(sl.map(([key, , , , , start]) => [key, start]));
+      Object.assign(v, HOOK_ART[simAct.widget]);
+      const out = w.draw(v, params, 0, sl, new Set());
+      const art = kit.s('svg', { viewBox: `0 0 ${kit.W} ${kit.H}`, class: 'lesson__scene-sim-svg', role: 'img', 'aria-label': out.say || lesson.title || '' });
+      art.replaceChildren(...out.kids.filter(Boolean));
+      holder.replaceWith(art);
+    }).catch(() => {});
+  } else if (lesson.topicScene) {
     const scene = el('img', {
       class: `lesson__scene-img${/-diagram-[0-9a-f]+\.svg$/.test(lesson.topicScene) ? ' lesson__scene-img--diagram' : ''}`,
       src: resolveMediaPath(lesson.topicScene, lesson),
