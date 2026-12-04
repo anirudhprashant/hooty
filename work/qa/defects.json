@@ -1,5 +1,5 @@
 {
- "next": 230,
+ "next": 238,
  "items": [
   {
    "id": 1,
@@ -3808,7 +3808,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-02 03:14",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
    "history": [
     {
@@ -3828,11 +3828,17 @@
      "to": "open",
      "why": "the mixed-voice half is fixed and live (english-g1 'You hear mother and moon…'), but the item's own scope is not: live mathematics-g1-ch1-l2-t1 still asks 'What should the child say?' and answers 'You say IN…', and 1,743 'the child'/'A child' strings remain across the Class 1-5 packs; #192 carries the remainder and #196 the Class 1 worked card",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-04 17:46",
+     "to": "fixed",
+     "why": "",
+     "evidence": "The reopened half is closed by the #192 reader pass: 990 third-person reader strings now address the child, including the live example the verify pass named ('What should the child say?' -> 'What should you say?'), and person-voice --check reads 0 mixed/ungrammatical across the seven Class 1-3 books. The pronoun-held remainder is #233."
     }
    ],
-   "fixed_at": "2026-12-02 20:03",
-   "fix_commit": "74561d04",
-   "fix_evidence": "The broken half is fixed across all seven Class 1-3 books: 226 strings that changed person mid-sentence (112 mixed + 114 in the case/think scene they belong to) were rewritten to one second-person voice with the verb conjugated, via new tools/person-voice.py and 45 hand fixes in work/qa/person-voice-overrides.json. person-voice.py --check now reads 0 mixed and 0 'does/is you' (was 112 mixed and 1,534 child-referencing strings). All seven books rebuilt from source: chapters/lessons/activities identical to main; lesson-audit 1,438 unchanged; validate-pack All good; 215 keyed why dicts still match their options. Read at 390x844 on english-g1-ch8-exam (WRONG='Why do you feel cool again'): passage 'you look up and see monsoon clouds', first miss 'Enjoying a sunny winter day is a winter idea, not the monsoon cause.', green 0 / crossed 2. The twin of each card (the consistently third-person strings) is now #189 with its split.",
+   "fixed_at": "2026-12-04 17:46",
+   "fix_commit": "f3f33ef7",
+   "fix_evidence": "The reopened half is closed by the #192 reader pass: 990 third-person reader strings now address the child, including the live example the verify pass named ('What should the child say?' -> 'What should you say?'), and person-voice --check reads 0 mixed/ungrammatical across the seven Class 1-3 books. The pronoun-held remainder is #233.",
    "verified_at": "2026-12-02 21:17",
    "verify_evidence": "",
    "reopened_why": "the mixed-voice half is fixed and live (english-g1 'You hear mother and moon…'), but the item's own scope is not: live mathematics-g1-ch1-l2-t1 still asks 'What should the child say?' and answers 'You say IN…', and 1,743 'the child'/'A child' strings remain across the Class 1-5 packs; #192 carries the remainder and #196 the Class 1 worked card"
@@ -3950,9 +3956,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-02 20:01",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-04 17:46",
+     "to": "fixed",
+     "why": "",
+     "evidence": "990 of the reader-facing strings rewritten to 'you' by tools/person-voice.py --reader (147 lines, card-level cast guard, why re-keying); child references in the 7 packs 1,757 -> 587; all 7 packs validate-pack All good, chapters/lessons/activities unchanged, why entries identical (582/1206/1248/1157/1045/1241/1098), lesson-audit 1,437 -> 1,432, person-voice --check 0 mixed; read at 390 on english-g1-ch7-l1 ('You have chilla. Where is the chilla?', 28 steps 8/9 celebrated) and mathematics-g1-ch2-l4 ('You have 3 rolling marbles...', 44 steps 12/13). The 440 remaining strings are filed as #233 with their four families."
+    }
+   ],
+   "fixed_at": "2026-12-04 17:46",
+   "fix_commit": "f3f33ef7",
+   "fix_evidence": "990 of the reader-facing strings rewritten to 'you' by tools/person-voice.py --reader (147 lines, card-level cast guard, why re-keying); child references in the 7 packs 1,757 -> 587; all 7 packs validate-pack All good, chapters/lessons/activities unchanged, why entries identical (582/1206/1248/1157/1045/1241/1098), lesson-audit 1,437 -> 1,432, person-voice --check 0 mixed; read at 390 on english-g1-ch7-l1 ('You have chilla. Where is the chilla?', 28 steps 8/9 celebrated) and mathematics-g1-ch2-l4 ('You have 3 rolling marbles...', 44 steps 12/13). The 440 remaining strings are filed as #233 with their four families."
   },
   {
    "id": 193,
@@ -4622,6 +4638,94 @@
    "fixed_at": "2026-12-04 05:27",
    "fix_commit": "caafc3a1",
    "fix_evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1."
+  },
+  {
+   "id": 230,
+   "title": "Kannada cut files 11 lines as clean though they still print a Nudi key inside a Kannada word",
+   "where": "work/kannada-g3/kn/ch05.json (+ ch02, ch03, sl-g3 ch01); page lines work/kn/kannada-g3/p1-01-p032.txt:1, p068:16, p021 etc",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "ktbs-book.py clean_line() rejects only latin-1 residue (U+0080-U+00FF), so a key that survived conversion as a plain letter passes as clean reading text. On 4 Dec 11 such paragraphs are in the cut: 'ಶಾಲಾ ಮೈದಾನzಲಿ' (p032), 'ಒಂದೊಂದು ವಿಶೇಷತೆ ಇರುತz' (p068), '• ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ', 'ಬೇರೆ ಭಾಷೆUಳಿ', 'ಕೋಪUೂ', '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ', 'ಎನ್ನುತ್ತ ಟೆಂಪೋ ಹತಿz', plus 4 more. The repair tool now counts and attempts them (work/qa/kannada-overrides.json unchanged) but all 11 are line fragments whose head or tail sits on the neighbouring line, so none passes the vocabulary gate yet. Fix belongs in ktbs-book.py clean_line: a token holding both Kannada and Latin is damage.",
+   "history": []
+  },
+  {
+   "id": 231,
+   "title": "Kannada g3 40 lines cannot be repaired because their page is set one glyph per token (letter-spaced)",
+   "where": "work/kn/kannada-g3/p1-01-p048.txt:33, p053:37-38, p031, p022; lessons work/kannada-g3/kn/ch02/ch03/ch05.json",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "Examples copied verbatim: 'À ುÀ ್ನ ಶುದ್ಧ ಬರೆºz' (p048:33), 'ಚ ¼ À ು ವ ು ಕ ್ಕ ¼ É ೂ ಳ ರಿ ಲೆ ್ಲ ಂ ದ g À ¸ À' (p053), 'ಸೋಲುತ್ತಿgುÀ ವುದು ಮನªರಿ' (p022). pdftotext emitted a space between every glyph run, so the line arrives as 10-20 single-key tokens; the repair's join_tails only closes 'key + À', and a whole-line weld produces one token no gate can read. 55 of the 95 damaged lines open mid-word for the same reason (their head is on the line above, which is torn too). 18 joins are still pending in the uncut books (g7 6, g8 3, sl-g5 3, sl-g9 3, g9 2, sl-g1 2, g10/g2/g3/g6/sl-g4 1 each) if the join is ever widened to glyph runs.",
+   "history": []
+  },
+  {
+   "id": 232,
+   "title": "Kannada-g10 old-Kannada quotations use a second Nudi font subset the vendored table cannot read",
+   "where": "work/kn/kannada-g10/p1-01-p089..p092, p2-01-p040..p041; sources/kannada-g10-download/p1-01.pdf",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "205 'Â' plus 258 '¾', 159 '¿', 86 'õ' glyphs appear in the g10 poems and are absent from every other Kannada book. Sample lines: 'ನೆಲಕಿ¾Âವೆನೆಂದು ಬಗೆದಿರೆ' (p089), 'ಸಮರದೊಳೆನಗಜ್ಜ ಪೇ¿Âಮಾವುದು ಕಜ್ಜಂ' (p088), 'ಹುಚ್ಚು ಹುಚ್ಚಾಗಿ ಆಡ¨ೀÉ ಡ' (p085). These are variants of ಳ/ಛ etc. in a differently encoded font run; no mapping is attempted because the same byte does not mean one letter across that subset, and g10 is not cut into lessons yet so the damage is not in the 95-line count.",
+   "history": []
+  },
+  {
+   "id": 233,
+   "title": "440 Class 1-3 child-referencing strings are untouched: 177 carry he/she/they/them/their, 137 sit in cards with a cast, 31 are relative clauses, 95 are quotes or other children",
+   "where": "english-g2 118, mathematics-g1 96, mathematics-g2 62, mathematics-g3 55, english-g3 55, the-world-around-us-g3 28, english-g1 26; e.g. english-g2 ch1 'A child covers their eyes', mathematics-g1 'A child has 13 toy blocks. She gives 5 blocks to a friend', english-g2 matchpairs 'Find the child from Rajasthan'",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-04 17:46",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 234,
+   "title": "mathematics-g1 chapter-case cards bolt sums onto story lessons that never taught them",
+   "where": "work/mathematics-g1/ch*/deep.json extras.case (pack -c cards)",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 18:29",
+   "status": "open",
+   "evidence": "ch10-l2-c6 asks 5 rows x 2 books in Pihu's day-of-the-day lesson; ch2-l1-c8 asks a centimetre sum in the long-vs-round lesson; ch2-l3-c3 asks 15 cm divided into 5 stretches in the lamb-and-dholak story. Three of the three -c cards in the 30-question sample, so a child could not answer any of them from the page.",
+   "history": []
+  },
+  {
+   "id": 235,
+   "title": "Class 1 maths MCQ cards tell the child to circle, tick or colour things the tap screen does not draw",
+   "where": "public/content/packs/mathematics-g1, 24 mcq prompts; likely every Class 1-3 maths book from the same generator",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 18:29",
+   "status": "open",
+   "evidence": "mathematics-g1-ch3-l4-c5 'Circle all the laddoos in the collection that shows...', ch3-l4-c7 'Circle all the buses in the larger group', ch4-l6-c3 'Circle the biggest number: 6, 8, 10'; the card is four text options with no picture, so the instruction cannot be carried out as written.",
+   "history": []
+  },
+  {
+   "id": 236,
+   "title": "apply-question-fixes refuses a fix written against the live pack text once the voice lane has rewritten the source",
+   "where": "tools/apply-question-fixes.py matches(); work/mathematics-g1/ch01/deep.json, ch02/deep.json",
+   "kind": "service",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 18:29",
+   "status": "open",
+   "evidence": "mathematics-g1-ch1-l4-d2 and ch2-l2-d4: the live pack says 'What should the child colour?' and 'A child says', the source was rewritten to 'you' earlier today, so both fixes were refused as 'does not hold the text the critic saw' until before.prompt was re-recorded from the source.",
+   "history": []
+  },
+  {
+   "id": 237,
+   "title": "133 cloze items in 81 lessons still print half a sentence; the generator now refuses new ones but the sources hold the old windows",
+   "where": "hindi-g6 ch13, hindi-g7 ch5-l2/ch6-l2/ch8-l2, hindi-g9 ch4-l2 worst; full list: python3 tools/cloze-check.py",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-12-04 21:13",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }

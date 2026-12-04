@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l1",
+ "id": "mathematics-g1-ch6-l1-a3",
+ "fails": [
+  "evidence-only",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many tomatoes were in the basket with seven tomatoes?",
+  "options": [
+   "5",
+   "9",
+   "7",
+   "12"
+  ],
+  "answer": 2,
+  "explanation": "The text says that one basket had 7 tomatoes."
+ },
+ "after": {
+  "prompt": "One basket had 7 tomatoes and the other had 5. How many tomatoes altogether?",
+  "options": [
+   "12",
+   "13",
+   "7",
+   "2"
+  ],
+  "answer": 0,
+  "explanation": "Seven and five make twelve altogether, because 7 + 5 = 12. Thirteen would be one too many, and two would be the difference between the baskets, not the total.",
+  "why": {
+   "13": "Thirteen is one more than 7 + 5.",
+   "7": "Seven is only one basket; the five in the other still count.",
+   "2": "Two is the difference between the baskets, not the total."
+  }
+ },
+ "why": "the old card was circular ('the basket with seven tomatoes'); this asks the actual total and explains the off-by-one and difference traps"
+}

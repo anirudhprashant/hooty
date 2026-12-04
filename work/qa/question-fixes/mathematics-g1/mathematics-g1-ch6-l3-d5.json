@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l3",
+ "id": "mathematics-g1-ch6-l3-d5",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The pencils make 18 altogether. Gauri split 12 into 10 and 2. Sapna says that 10 + 6 shows all the pencils. What is missing?",
+  "options": [
+   "The 6 from Gauri's pencils.",
+   "The 12 from Sapna's pencils.",
+   "The 8 from Gauri's regrouping.",
+   "The 2 from Gauri's split."
+  ],
+  "answer": 3,
+  "explanation": "The split has 10 and 2, but this way only uses 10.",
+  "why": {
+   "The 8 from Gauri's regrouping.": "The 8 is the combined part, not the missing part.",
+   "The 12 from Sapna's pencils.": "Adding 12 again would count Sapna's pencils twice.",
+   "The 6 from Gauri's pencils.": "Adding 6 again would count Gauri's pencils twice."
+  }
+ },
+ "after": {
+  "prompt": "Sapna has 12 pencils and Gauri has 6. Sapna adds 10 + 6 and stops. What did she leave out?",
+  "options": [
+   "the 2 from her 12",
+   "the whole 12",
+   "the whole 6",
+   "nothing at all"
+  ],
+  "answer": 0,
+  "explanation": "Sapna split her 12 into 10 and 2, then added only the 10 to Gauri's 6, so the 2 she left out is missing. Adding it makes 18, because 10 + 2 + 6 = 18.",
+  "why": {
+   "the whole 12": "The 10 from the 12 is already in the sum; only the 2 is missing.",
+   "the whole 6": "Gauri's 6 is already in the 10 + 6 sum.",
+   "nothing at all": "10 + 6 is 16, not 18, so something is missing."
+  }
+ },
+ "why": "the old prompt tangled three people and four long options; this keeps Gauri's split and asks what the 10 + 6 leaves out"
+}

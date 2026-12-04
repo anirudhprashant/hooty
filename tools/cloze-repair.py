@@ -75,7 +75,9 @@ def sentences(text):
     return out
 
 
-BAD_LEAD = {'example', 'incorrect', 'wrong', 'correct', 'why', 'answer', 'hint', 'note', 'tip', 'e.g', 'i.e', 'for example'}
+BAD_LEAD = {'example', 'incorrect', 'wrong', 'correct', 'why', 'answer', 'hint', 'note', 'tip', 'e.g', 'i.e', 'for example',
+            'circle', 'choose', 'fill', 'match', 'tick', 'underline', 'read', 'write', 'say', 'tell'}
+
 BAD_START = {'because', 'and', 'but', 'so', 'which', 'that', 'while', 'when', 'where', 'who', 'whom',
              'क्योंकि', 'कि', 'पर', 'और', 'लेकिन', 'तथा', 'जो', 'जब', 'जहाँ', 'वह', 'यह'}
 
