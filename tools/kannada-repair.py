@@ -1225,8 +1225,29 @@ def blockers(text, fixups):
     return 'gate', tokens
 
 
+def key_damage(text):
+    """True when a word that is Kannada still holds a Nudi key: a Latin letter or a latin-1 glyph.
+
+    `tools/ktbs-book.py` drops a line only when it carries the converter's latin-1 residue, so a key that came
+    through as a plain Latin letter (`g` for ರ, `U` for ಗ, `z` for ದ, `P` for ಕ) passes every test and the line
+    is filed as clean reading text. These lines were invisible to `--report`: the site's damage count said 95
+    while eleven more paragraphs, already in the cut, still print a font key inside a Kannada word (on 4 Dec:
+    `ಮೈದಾನzಲಿ`, `ಪತಿP್ರ ಂ`, `ಕೋಪUೂ`). A token holding both Kannada and Latin is damage in every book here,
+    and no shipped paragraph has one except these, so the test is exact: an all-Latin token (a code, a name)
+    is left alone, a mixed one is not.
+    """
+    for token in text.split():
+        core = token.strip(PUNCT)
+        if not any('\u0C80' <= char <= '\u0CFF' for char in core):
+            continue
+        if re.search('[A-Za-z\u0080-\u00FF]', core):
+            return True
+    return False
+
+
 def report(slug=None):
     totals = collections.Counter()
+    keyed = []
     contexts = collections.Counter()
     # Half the damage is not a latin-1 glyph at all: the font's base key survives as a plain letter (`U` for
     # ಗ, `g` for ರ) inside an otherwise Kannada word. `--report` used to show only the latin-1 residue, so
@@ -1257,6 +1278,11 @@ def report(slug=None):
             why[kind] += 1
             if kind == 'unproven':
                 unproven[detail] += 1
+        # A paragraph filed as clean can still carry a font key (see key_damage). Those lines are damage the
+        # count above cannot see, so they are counted here instead of being left out of the total.
+        for paragraph in lesson.get('paragraphs', []):
+            if key_damage(paragraph):
+                keyed.append((lesson['title'], paragraph))
     damaged = sum(totals.values())
     print(f'{damaged} damaged lines waiting')
     for title, count in totals.most_common(10):
@@ -1275,7 +1301,12 @@ def report(slug=None):
         print('  the words no book prints, most common first (a glyph override cannot make these read):')
         for detail, count in unproven.most_common(8):
             print(f'    {count:3} {detail}')
-    return damaged
+    if keyed:
+        print(f'{len(keyed)} more lines are filed as clean but still print a font key inside a Kannada word '
+              f'(the cut only drops the latin-1 residue, not a key that survived as a plain letter):')
+        for title, paragraph in keyed[:12]:
+            print(f'    {title}: {paragraph[:90]!r}')
+    return damaged + len(keyed)
 
 
 def keeps_printed(text, candidate):
@@ -1422,7 +1453,7 @@ def write_pages(fixes):
 
 def apply(slug=None, dry=False):
     fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
-    repaired = remaining = 0
+    repaired = remaining = keyed_left = 0
     fixes = []
     for path, lesson in lessons(slug):
         book = path.split('/work/')[1].split('/')[0]
@@ -1449,6 +1480,25 @@ def apply(slug=None, dry=False):
             else:
                 keep.append(item)
                 remaining += 1
+        # A paragraph filed as clean that still carries a font key is repaired here in place. Without this the
+        # count lied: the cut only drops latin-1 residue, so eleven lines on 4 Dec were printing a stray `g`,
+        # `U` or `P` inside a Kannada word and the report called them clean. The same proof decides: a
+        # candidate that cannot keep every printed word stays exactly as it was.
+        for index, paragraph in enumerate(paragraphs):
+            if not key_damage(paragraph):
+                continue
+            candidate = clean_candidate(paragraph, fixups, chart=False, band=False)
+            if candidate and not keeps_words(paragraph, candidate):
+                candidate = None
+            if candidate and not keeps_letters(paragraph, candidate):
+                candidate = None
+            if candidate:
+                paragraphs[index] = candidate
+                repaired += 1
+                touched = True
+                fixes.append((book, paragraph, candidate))
+            else:
+                keyed_left += 1
         # Write this lesson when it changed. The old test asked whether *any* lesson had been repaired yet,
         # so a damaged line that was the only one in its lesson never went back: 53 lines were put back while
         # four stayed in `damaged` even though the rules could read them.
@@ -1463,8 +1513,9 @@ def apply(slug=None, dry=False):
         print(f'{written} of them written back into the page text, so the next cut keeps them')
         if written != len(fixes):
             print(f'  {len(fixes) - written} had no page line left to match: they live in the cut only')
-    print(f'{repaired} lines put back, {remaining} still damaged')
-    return remaining
+    print(f'{repaired} lines put back, {remaining} still damaged'
+          + (f', {keyed_left} clean-labelled lines still carry a font key' if keyed_left else ''))
+    return remaining + keyed_left
 
 
 def main():

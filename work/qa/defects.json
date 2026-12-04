@@ -1,5 +1,5 @@
 {
- "next": 230,
+ "next": 233,
  "items": [
   {
    "id": 1,
@@ -4622,6 +4622,39 @@
    "fixed_at": "2026-12-04 05:27",
    "fix_commit": "caafc3a1",
    "fix_evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1."
+  },
+  {
+   "id": 230,
+   "title": "Kannada cut files 11 lines as clean though they still print a Nudi key inside a Kannada word",
+   "where": "work/kannada-g3/kn/ch05.json (+ ch02, ch03, sl-g3 ch01); page lines work/kn/kannada-g3/p1-01-p032.txt:1, p068:16, p021 etc",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "ktbs-book.py clean_line() rejects only latin-1 residue (U+0080-U+00FF), so a key that survived conversion as a plain letter passes as clean reading text. On 4 Dec 11 such paragraphs are in the cut: 'ಶಾಲಾ ಮೈದಾನzಲಿ' (p032), 'ಒಂದೊಂದು ವಿಶೇಷತೆ ಇರುತz' (p068), '• ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ', 'ಬೇರೆ ಭಾಷೆUಳಿ', 'ಕೋಪUೂ', '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ', 'ಎನ್ನುತ್ತ ಟೆಂಪೋ ಹತಿz', plus 4 more. The repair tool now counts and attempts them (work/qa/kannada-overrides.json unchanged) but all 11 are line fragments whose head or tail sits on the neighbouring line, so none passes the vocabulary gate yet. Fix belongs in ktbs-book.py clean_line: a token holding both Kannada and Latin is damage.",
+   "history": []
+  },
+  {
+   "id": 231,
+   "title": "Kannada g3 40 lines cannot be repaired because their page is set one glyph per token (letter-spaced)",
+   "where": "work/kn/kannada-g3/p1-01-p048.txt:33, p053:37-38, p031, p022; lessons work/kannada-g3/kn/ch02/ch03/ch05.json",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "Examples copied verbatim: 'À ುÀ ್ನ ಶುದ್ಧ ಬರೆºz' (p048:33), 'ಚ ¼ À ು ವ ು ಕ ್ಕ ¼ É ೂ ಳ ರಿ ಲೆ ್ಲ ಂ ದ g À ¸ À' (p053), 'ಸೋಲುತ್ತಿgುÀ ವುದು ಮನªರಿ' (p022). pdftotext emitted a space between every glyph run, so the line arrives as 10-20 single-key tokens; the repair's join_tails only closes 'key + À', and a whole-line weld produces one token no gate can read. 55 of the 95 damaged lines open mid-word for the same reason (their head is on the line above, which is torn too). 18 joins are still pending in the uncut books (g7 6, g8 3, sl-g5 3, sl-g9 3, g9 2, sl-g1 2, g10/g2/g3/g6/sl-g4 1 each) if the join is ever widened to glyph runs.",
+   "history": []
+  },
+  {
+   "id": 232,
+   "title": "Kannada-g10 old-Kannada quotations use a second Nudi font subset the vendored table cannot read",
+   "where": "work/kn/kannada-g10/p1-01-p089..p092, p2-01-p040..p041; sources/kannada-g10-download/p1-01.pdf",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "205 'Â' plus 258 '¾', 159 '¿', 86 'õ' glyphs appear in the g10 poems and are absent from every other Kannada book. Sample lines: 'ನೆಲಕಿ¾Âವೆನೆಂದು ಬಗೆದಿರೆ' (p089), 'ಸಮರದೊಳೆನಗಜ್ಜ ಪೇ¿Âಮಾವುದು ಕಜ್ಜಂ' (p088), 'ಹುಚ್ಚು ಹುಚ್ಚಾಗಿ ಆಡ¨ೀÉ ಡ' (p085). These are variants of ಳ/ಛ etc. in a differently encoded font run; no mapping is attempted because the same byte does not mean one letter across that subset, and g10 is not cut into lessons yet so the damage is not in the 95-line count.",
+   "history": []
   }
  ]
 }
