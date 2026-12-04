@@ -1,5 +1,5 @@
 {
- "next": 225,
+ "next": 233,
  "items": [
   {
    "id": 1,
@@ -4050,9 +4050,25 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-02 21:16",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-04 16:38",
+     "to": "fixed",
+     "why": "",
+     "evidence": "position rebuilt as one room (window, table, basket, moving ball) and the lesson hook now opens on that card with the ball under the table instead of the chapter photo of a cow and hayrick. At 390: hook page 844 with the CTA at 538-594, explore Next 581-637 untouched and 628-684 with all challenges ticked; design-audit 181/0, fold-audit 181/0; lesson 21 steps 9/9 celebrated."
+    },
+    {
+     "at": "2026-12-04 16:45",
+     "to": "fixed",
+     "why": "",
+     "evidence": "position rebuilt as one room (window, table with its four legs, handled basket, moving ball) in b92a193a + a358b7bd; the lesson hook now opens on that card with the ball under the table instead of the chapter photo of a cow and hayrick. At 390: hook page 844 with the CTA at 538-594, explore Next 581-637 untouched and 628-684 with all challenges ticked; design-audit 181/0, fold-audit 181/0; lesson 21 steps 9/9 celebrated."
+    }
+   ],
+   "fixed_at": "2026-12-04 16:45",
+   "fix_commit": "a358b7bd",
+   "fix_evidence": "position rebuilt as one room (window, table with its four legs, handled basket, moving ball) in b92a193a + a358b7bd; the lesson hook now opens on that card with the ball under the table instead of the chapter photo of a cow and hayrick. At 390: hook page 844 with the CTA at 538-594, explore Next 581-637 untouched and 628-684 with all challenges ticked; design-audit 181/0, fold-audit 181/0; lesson 21 steps 9/9 celebrated."
   },
   {
    "id": 199,
@@ -4486,6 +4502,158 @@
    "found_at": "2026-12-04 01:53",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 225,
+   "title": "The bulk explanation-only template appends 'यह इसलिए है क्योंकि' to the same fact, so the feedback is still a restatement",
+   "where": "work/qa/question-fixes/hindi-g1/_unapplied-bulk (68 files, 2 Dec lane); 12 with 60-75% content overlap between the two halves, e.g. ch1-l1-d4, ch7-l1-d1, ch15-l3-a5; ch4-l2-d3 takes its reason from a later lesson and ch7-l2-a2 invents one",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 02:32",
+   "status": "open",
+   "evidence": "read all 68 before applying; 12 circular by content-word overlap, 1 cross-lesson, 1 invented; held back from apply so they cannot ship",
+   "history": []
+  },
+  {
+   "id": 226,
+   "title": "The fix applier refuses a correct fix when the pack's Devanagari is NFC and the source's is not: बड़ा against बड़ा",
+   "where": "tools/apply-question-fixes.py normalise()/matches(); work/hindi-g1/ch06/ship/4.json ch6-l4-a6 and ch06/deep.json case[1] ch6-l4-x2 refused on 4 Dec",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 02:32",
+   "status": "fixed",
+   "evidence": "two of 24 fixes refused with 'does not hold the text the critic saw'; the only difference was U+095C against U+0921+U+093C",
+   "history": [
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+    },
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+    },
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+    }
+   ],
+   "fixed_at": "2026-12-04 02:34",
+   "fix_commit": "07d7b672",
+   "fix_evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+  },
+  {
+   "id": 227,
+   "title": "The permutation check flags order, poetry-line and letter-sound questions, where offering the same words in a different order is the whole skill",
+   "where": "tools/question-audit.py permutation test; with the exemption, 50 site-wide, e.g. hindi-g1 ch7-l3-d1/d2/x2 and ch1-l4-x1, class6-sst ch4-l2-d1, english-g3 ch5-l5-d3, mathematics-g3 ch6-l4-d2",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-04 02:32",
+   "status": "fixed",
+   "evidence": "the 4 Hindi cards passed the bar in the 4 Dec sample and the audit was still counting them; ORDERED exemption added, site permutations 811 -> 761, order question scores clean, genuine 2x2x7 sets still flagged",
+   "history": [
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
+    },
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
+    },
+    {
+     "at": "2026-12-04 02:34",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
+    }
+   ],
+   "fixed_at": "2026-12-04 02:34",
+   "fix_commit": "07d7b672",
+   "fix_evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
+  },
+  {
+   "id": 228,
+   "title": "Seven #211 restored questions keyed a wrong answer: the repair moved a padded distractor into the answer slot",
+   "where": "work/qa/unfair-fixes-lessons.json: english-g6 ch5-l2-a4, hindi-g10 ch2-l1-a8/ch7-l2-a3, hindi-g8 ch4-l4-a2, science-g10 ch1-l5-a7/ch11-l4-a2, mathematics-g6 ch7-l3-a7",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-04 05:18",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-04 05:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Integrator pass 4 Dec: restored the page's own correct option at its index and moved the padded text into a distractor slot on all 7 cards (english-g6 ch5-l2-a4, hindi-g10 ch2-l1-a8/ch7-l2-a3, hindi-g8 ch4-l4-a2, science-g10 ch1-l5-a7/ch11-l4-a2, mathematics-g6 ch7-l3-a7), and corrected those entries in work/qa/unfair-fixes-lessons.json so a re-apply cannot undo it. Live publish caafc3a1 (built 2026-12-03T23:49:15Z): science-g10 reads 'A white insoluble substance', hindi-g10 offers 'मानवीय मर्यादाओं और आदर्शों के', english-g6 'poured onto a wax figure', hindi-g8 'गंगा के किनारे, पानी के बहुत पास'; all five packs checked by curl."
+    }
+   ],
+   "fixed_at": "2026-12-04 05:27",
+   "fix_commit": "caafc3a1",
+   "fix_evidence": "Integrator pass 4 Dec: restored the page's own correct option at its index and moved the padded text into a distractor slot on all 7 cards (english-g6 ch5-l2-a4, hindi-g10 ch2-l1-a8/ch7-l2-a3, hindi-g8 ch4-l4-a2, science-g10 ch1-l5-a7/ch11-l4-a2, mathematics-g6 ch7-l3-a7), and corrected those entries in work/qa/unfair-fixes-lessons.json so a re-apply cannot undo it. Live publish caafc3a1 (built 2026-12-03T23:49:15Z): science-g10 reads 'A white insoluble substance', hindi-g10 offers 'मानवीय मर्यादाओं और आदर्शों के', english-g6 'poured onto a wax figure', hindi-g8 'गंगा के किनारे, पानी के बहुत पास'; all five packs checked by curl."
+  },
+  {
+   "id": 229,
+   "title": "Quality gate measured 'answer is the longest option' against the median of the others, so 816 of 1,243 live flags were cards whose answer was shorter than a distractor",
+   "where": "tools/question-audit.py answer-is-the-longest-option rule",
+   "kind": "data",
+   "found_by": "integrator",
+   "found_at": "2026-12-04 05:18",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-04 05:27",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1."
+    }
+   ],
+   "fixed_at": "2026-12-04 05:27",
+   "fix_commit": "caafc3a1",
+   "fix_evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1."
+  },
+  {
+   "id": 230,
+   "title": "Kannada cut files 11 lines as clean though they still print a Nudi key inside a Kannada word",
+   "where": "work/kannada-g3/kn/ch05.json (+ ch02, ch03, sl-g3 ch01); page lines work/kn/kannada-g3/p1-01-p032.txt:1, p068:16, p021 etc",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "ktbs-book.py clean_line() rejects only latin-1 residue (U+0080-U+00FF), so a key that survived conversion as a plain letter passes as clean reading text. On 4 Dec 11 such paragraphs are in the cut: 'ಶಾಲಾ ಮೈದಾನzಲಿ' (p032), 'ಒಂದೊಂದು ವಿಶೇಷತೆ ಇರುತz' (p068), '• ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ', 'ಬೇರೆ ಭಾಷೆUಳಿ', 'ಕೋಪUೂ', '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ', 'ಎನ್ನುತ್ತ ಟೆಂಪೋ ಹತಿz', plus 4 more. The repair tool now counts and attempts them (work/qa/kannada-overrides.json unchanged) but all 11 are line fragments whose head or tail sits on the neighbouring line, so none passes the vocabulary gate yet. Fix belongs in ktbs-book.py clean_line: a token holding both Kannada and Latin is damage.",
+   "history": []
+  },
+  {
+   "id": 231,
+   "title": "Kannada g3 40 lines cannot be repaired because their page is set one glyph per token (letter-spaced)",
+   "where": "work/kn/kannada-g3/p1-01-p048.txt:33, p053:37-38, p031, p022; lessons work/kannada-g3/kn/ch02/ch03/ch05.json",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "Examples copied verbatim: 'À ುÀ ್ನ ಶುದ್ಧ ಬರೆºz' (p048:33), 'ಚ ¼ À ು ವ ು ಕ ್ಕ ¼ É ೂ ಳ ರಿ ಲೆ ್ಲ ಂ ದ g À ¸ À' (p053), 'ಸೋಲುತ್ತಿgುÀ ವುದು ಮನªರಿ' (p022). pdftotext emitted a space between every glyph run, so the line arrives as 10-20 single-key tokens; the repair's join_tails only closes 'key + À', and a whole-line weld produces one token no gate can read. 55 of the 95 damaged lines open mid-word for the same reason (their head is on the line above, which is torn too). 18 joins are still pending in the uncut books (g7 6, g8 3, sl-g5 3, sl-g9 3, g9 2, sl-g1 2, g10/g2/g3/g6/sl-g4 1 each) if the join is ever widened to glyph runs.",
+   "history": []
+  },
+  {
+   "id": 232,
+   "title": "Kannada-g10 old-Kannada quotations use a second Nudi font subset the vendored table cannot read",
+   "where": "work/kn/kannada-g10/p1-01-p089..p092, p2-01-p040..p041; sources/kannada-g10-download/p1-01.pdf",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-04 16:53",
+   "status": "open",
+   "evidence": "205 'Â' plus 258 '¾', 159 '¿', 86 'õ' glyphs appear in the g10 poems and are absent from every other Kannada book. Sample lines: 'ನೆಲಕಿ¾Âವೆನೆಂದು ಬಗೆದಿರೆ' (p089), 'ಸಮರದೊಳೆನಗಜ್ಜ ಪೇ¿Âಮಾವುದು ಕಜ್ಜಂ' (p088), 'ಹುಚ್ಚು ಹುಚ್ಚಾಗಿ ಆಡ¨ೀÉ ಡ' (p085). These are variants of ಳ/ಛ etc. in a differently encoded font run; no mapping is attempted because the same byte does not mean one letter across that subset, and g10 is not cut into lessons yet so the damage is not in the 95-line count.",
    "history": []
   }
  ]

@@ -18125,7 +18125,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch4-l1-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -20105,7 +20105,7 @@
       {
        "id": "mathematics-g4-ch4-l3",
        "title": "The Indian Number System and Large Numbers",
-       "estimatedMinutes": 15,
+       "estimatedMinutes": 16,
        "activities": [
         {
          "type": "hook",
@@ -20168,53 +20168,44 @@
          "tags": [
           "worked"
          ],
-         "prompt": "The number list shows 1035. What is the next whole number after 1035?",
+         "prompt": "Copy the number shown on the number-list card: 1100. What number should you write?",
          "steps": [
-          "The given number is 1035.",
-          "The next whole number comes after counting one more.",
-          "1035 + 1 = 1036."
+          "The number-list card shows 1100.",
+          "Copy the same digits in the same order.",
+          "1100 = 1100."
          ],
          "modelSpec": null,
-         "result": "1036",
+         "result": "1100",
          "gen": {
-          "template": "The number list shows {n}. What is the next whole number after {n}?",
+          "template": "Copy the number shown on the number-list card: {n}. What number should you write?",
           "params": {
-           "n": {
-            "min": 1000,
-            "max": 1099
-           }
+           "n": [
+            1000,
+            1001,
+            1010,
+            1025,
+            1100
+           ]
           },
           "where": [],
-          "answer": "n+1",
+          "answer": "n",
           "vals": {
-           "next_number": "n+1"
+           "written": "n"
           },
           "steps": [
-           "The given number is {n}.",
-           "The next whole number comes after counting one more.",
-           "{n} + 1 = {answer}."
+           "The number-list card shows {n}.",
+           "Copy the same digits in the same order.",
+           "{n} = {answer}."
           ],
           "model": null,
-          "hint": "Count one more after the given number.",
-          "wrong": [
-           "n-1",
-           "n+10",
-           "n"
-          ],
-          "wrongWhy": [
-           "You moved to the number before the given one.",
-           "You jumped forward ten numbers instead of one.",
-           "You stayed on the given number instead of moving to the next one."
-          ]
+          "hint": "Copy the digits from left to right.",
+          "wrong": [],
+          "wrongWhy": []
          },
          "explanation": "Watch how it is solved.",
          "f": [],
          "derived": [
-          "1 (generated problem)",
-          "1034 (generated problem)",
-          "1035 (generated problem)",
-          "1036 (generated problem)",
-          "1045 (generated problem)"
+          "1100 (generated problem)"
          ]
         },
         {
@@ -20363,6 +20354,85 @@
          ],
          "anchor": "mathematics-g4-ch4-l3-a1",
          "focus": 0
+        },
+        {
+         "type": "mcq",
+         "difficulty": 1,
+         "tags": [
+          "practice",
+          "computed"
+         ],
+         "prompt": "The number list shows 1035. What is the next whole number after 1035?",
+         "explanation": "The given number is 1035. The next whole number comes after counting one more. 1035 + 1 = 1036.",
+         "steps": [
+          "The given number is 1035.",
+          "The next whole number comes after counting one more.",
+          "1035 + 1 = 1036."
+         ],
+         "hint": "Count one more after the given number.",
+         "derived": [
+          "1 (generated problem)",
+          "1034 (generated problem)",
+          "1035 (generated problem)",
+          "1036 (generated problem)",
+          "1045 (generated problem)"
+         ],
+         "gen": {
+          "template": "The number list shows {n}. What is the next whole number after {n}?",
+          "params": {
+           "n": {
+            "min": 1000,
+            "max": 1099
+           }
+          },
+          "where": [],
+          "answer": "n+1",
+          "vals": {
+           "next_number": "n+1"
+          },
+          "steps": [
+           "The given number is {n}.",
+           "The next whole number comes after counting one more.",
+           "{n} + 1 = {answer}."
+          ],
+          "model": null,
+          "hint": "Count one more after the given number.",
+          "wrong": [
+           "n-1",
+           "n+10",
+           "n"
+          ],
+          "wrongWhy": [
+           "You moved to the number before the given one.",
+           "You jumped forward ten numbers instead of one.",
+           "You stayed on the given number instead of moving to the next one."
+          ]
+         },
+         "options": [
+          "1035",
+          "1045",
+          "1036",
+          "1034"
+         ],
+         "answer": 2,
+         "why": {
+          "1034": "You moved to the number before the given one.",
+          "1035": "You stayed on the given number instead of moving to the next one.",
+          "1045": "You jumped forward ten numbers instead of one."
+         },
+         "id": "mathematics-g4-ch4-l3-c2",
+         "src": [
+          {
+           "ch": 4,
+           "p": 43
+          },
+          {
+           "ch": 4,
+           "p": 43
+          }
+         ],
+         "anchor": "mathematics-g4-ch4-l3-a7",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -20573,6 +20643,70 @@
          ],
          "anchor": "mathematics-g4-ch4-l3-a1",
          "focus": 2
+        },
+        {
+         "type": "fillblank",
+         "difficulty": 2,
+         "tags": [
+          "practice",
+          "computed"
+         ],
+         "prompt": "A market price card shows 10000 rupees. What number of rupees is written on the card?",
+         "explanation": "The price card shows 10000 rupees. Read its digits from left to right and copy them correctly. 10000 = 10000 rupees.",
+         "steps": [
+          "The price card shows 10000 rupees.",
+          "Read its digits from left to right and copy them correctly.",
+          "10000 = 10000 rupees."
+         ],
+         "hint": "Read and copy the digits shown on the card.",
+         "derived": [
+          "10000 (generated problem)"
+         ],
+         "gen": {
+          "template": "A market price card shows {n} rupees. What number of rupees is written on the card?",
+          "params": {
+           "n": [
+            1200,
+            1500,
+            10000,
+            25000
+           ]
+          },
+          "where": [],
+          "answer": "n",
+          "vals": {
+           "price": "n"
+          },
+          "steps": [
+           "The price card shows {n} rupees.",
+           "Read its digits from left to right and copy them correctly.",
+           "{n} = {answer} rupees."
+          ],
+          "model": null,
+          "hint": "Read and copy the digits shown on the card.",
+          "wrong": [],
+          "wrongWhy": []
+         },
+         "answers": [
+          "10000"
+         ],
+         "id": "mathematics-g4-ch4-l3-c5",
+         "src": [
+          {
+           "ch": 4,
+           "p": 43
+          },
+          {
+           "ch": 4,
+           "p": 43
+          },
+          {
+           "ch": 4,
+           "p": 43
+          }
+         ],
+         "anchor": "mathematics-g4-ch4-l3-a7",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -22145,6 +22279,30 @@
          ]
         },
         {
+         "type": "fillblank",
+         "id": "mathematics-g4-ch4-l5-a4",
+         "difficulty": 1,
+         "tags": [
+          "tens",
+          "ones",
+          "thirty-four"
+         ],
+         "prompt": "Three Tens and ______ Ones make 34.",
+         "answers": [
+          "four"
+         ],
+         "hint": "Count the Ones in the number.",
+         "explanation": "Three Tens and four Ones make thirty-four.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 48
+          }
+         ],
+         "anchor": "mathematics-g4-ch4-l5-a1",
+         "focus": 0
+        },
+        {
          "type": "mcq",
          "id": "mathematics-g4-ch4-l5-a2",
          "difficulty": 1,
@@ -22401,49 +22559,6 @@
          ],
          "anchor": "mathematics-g4-ch4-l5-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g4-ch4-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "hundreds",
-          "tens",
-          "two-hundred-fifty"
-         ],
-         "prompt": "Two Hundred plus fifty equals which number?",
-         "options": [
-          "one hundred six",
-          "two hundred fifty",
-          "one thousand",
-          "thirty-four"
-         ],
-         "answer": 1,
-         "explanation": "Two Hundreds and five Tens make 250.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 46
-          },
-          {
-           "ch": 4,
-           "p": 48
-          },
-          {
-           "ch": 4,
-           "p": 48
-          },
-          {
-           "ch": 4,
-           "p": 48
-          },
-          {
-           "ch": 4,
-           "p": 49
-          }
-         ],
-         "anchor": "mathematics-g4-ch4-l5-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -23995,7 +24110,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch4-l1-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -24367,7 +24482,7 @@
           "p": 57
          }
         ],
-        "anchor": "mathematics-g4-ch4-l6-t1",
+        "anchor": "mathematics-g4-ch4-l6-a1",
         "focus": 0
        },
        {
@@ -59623,58 +59738,25 @@
          "focus": -1
         },
         {
-         "type": "matchpairs",
-         "id": "mathematics-g4-ch9-l6-a7",
+         "type": "fillblank",
+         "id": "mathematics-g4-ch9-l6-a6",
          "difficulty": 2,
          "tags": [
+          "rafting",
           "division",
-          "number-statements",
-          "patterns"
+          "equal-sharing"
          ],
-         "title": "Match the Division Sums",
-         "prompt": "Match each division sum to its answer.",
-         "pairs": [
-          [
-           "80 ÷ 5",
-           "16"
-          ],
-          [
-           "600 ÷ 10",
-           "60"
-          ],
-          [
-           "88 ÷ 8",
-           "11"
-          ],
-          [
-           "45 ÷ 5",
-           "9"
-          ]
+         "title": "Rafts for VentureOut",
+         "prompt": "VentureOut takes 259 people rafting, 7 in each raft. The number of rafts needed is ______.",
+         "answers": [
+          "37"
          ],
-         "explanation": "Divide each starting number to find its answer.",
+         "hint": "Divide 259 people into groups of 7.",
+         "explanation": "259 ÷ 7 = 37, so 37 rafts are needed.",
          "derived": [
-          "16 = 80 / 5",
-          "60 = 600 / 10",
-          "11 = 88 / 8",
-          "9 = 45 / 5"
+          "37 rafts = 259 / 7"
          ],
          "src": [
-          {
-           "ch": 9,
-           "p": 146
-          },
-          {
-           "ch": 9,
-           "p": 146
-          },
-          {
-           "ch": 9,
-           "p": 147
-          },
-          {
-           "ch": 9,
-           "p": 147
-          },
           {
            "ch": 9,
            "p": 147
@@ -59685,7 +59767,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch9-l6-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",

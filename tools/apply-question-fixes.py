@@ -35,6 +35,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXES = f'{ROOT}/work/qa/question-fixes'
@@ -64,6 +65,10 @@ def source_files(book):
 
 def normalise(text):
     text = (text or '').strip()
+    # The pack build writes Devanagari in NFC; a source file may hold the same word as a base letter
+    # plus a combining nukta (बड़ा against बड़ा). They are the same word, and refusing a fix over that
+    # difference lost two of the 24 hindi-g1 fixes on 4 Dec (defect 226).
+    text = unicodedata.normalize('NFC', text)
     for pattern, replacement in BUILD_PHRASES:
         text = re.sub(pattern, replacement, text, flags=re.I)
     return text

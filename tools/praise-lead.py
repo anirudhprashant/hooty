@@ -28,7 +28,7 @@ PACKS = os.path.join(ROOT, 'public/content/packs')
 # Words that mark a clause as a compliment rather than a statement of fact. Broad on purpose: the gate is
 # allowed to ask a human, it is not allowed to miss a card.
 MARKERS = re.compile(
-    r"(correct|right|yes|well done|well spotted|well thought|good |great |nice |perfect|exactly|spot on|"
+    r"(correct|right|yes|well done|well spotted|well thought|good\b|great\b|nice\b|perfect|exactly|spot on|"
     r"brilliant|amazing|excellent|superb|lovely|clever|sharp observation|you got|you found|you spotted|"
     r"you chose|that is right|that's right|that\u2019s right|that's it|keep going|"
     r"सही|शाबाश|बढ़िया|बढिया|अच्छ|वाह|शानदार|बिलकुल|बिल्कुल|खूब|ठीक|ध्यान से)",
@@ -36,6 +36,18 @@ MARKERS = re.compile(
 )
 
 SENTENCE = re.compile(r'[^!।.]+[!।.]?')
+
+# Words that, on their own, are a compliment and nothing else. A clause built only from these is praise even if
+# the engine's list has not met its exact wording yet; that is the residue the gate exists to catch. Whole words
+# only, so "Correct simplification makes all three methods give the same answer" is not mistaken for "Correct!".
+PRAISE_ONLY = re.compile(
+    r'^((great|good|nice|excellent|well|done|perfect|brilliant|superb|amazing|lovely|clever|right|exactly|'
+    r'correct|yes|spot|on|that|it|is|you|got|found|spotted|chose|memory|recall|remembering|remember|'
+    r'job|work|thinking|choice|start|keep|going|listening|measuring|spotting|sharing|counting|'
+    r'बहुत|बढ़िया|बढिया|शाबाश|सही|वाह|शानदार|बिलकुल|अच्छा|अच्छे|खूब|ठीक|सोचा|पहचाना|किया|दिया)'
+    r'(?![a-z])[!\s.,;:।…]*)+$',
+    re.I,
+)
 
 # Clauses the marker words flag but a human has read and ruled out: statements of fact that happen to contain
 # "right", "good" or "अच्छा", not compliments. Each one is named, so adding to this set is a decision, never a
@@ -53,7 +65,14 @@ REVIEWED_NOT_PRAISE = {
 
 def praise_key(s):
     """The comparison key the engine uses: punctuation and Devanagari joiners dropped, case folded."""
-    return re.sub('[!।.,;:…"\'‘’“”\\s\\u200c\\u200d\\u093c]+', '', str(s)).lower()
+    return re.sub('[!।.,;:…"\'‘’“”\\s\u200c\u200d\u093c]+', '', str(s)).lower()
+
+
+def without_praise(text, known):
+    """The engine's withoutPraise(), in Python: whole clauses whose key is a known compliment come out, and the
+    reason they were wrapped around stays. Read off public/engine/app.js so the two cannot drift."""
+    parts = SENTENCE.findall(str(text))
+    return re.sub(r'\s+', ' ', ''.join(p for p in parts if praise_key(p) not in known)).strip()
 
 
 def engine_clauses():
@@ -89,6 +108,7 @@ def main():
     known = engine_clauses()
     stripped = 0          # cards whose wrong sheet loses at least one clause
     unknown = []          # (book, lesson, card, clause) the gate wants a human to see
+    residue = []          # (book, lesson, card, clause) praise still standing after the engine's own strip
     books = {}
     seen = 0
     for book, lesson, card, explanation in cards():
@@ -106,11 +126,25 @@ def main():
                 continue
             if MARKERS.search(clause):
                 unknown.append((book, lesson, card, clause))
+        # What a miss actually shows: the engine's own strip, run against the list it reads from app.js. A clause
+        # left behind that is nothing but praise is the defect, whatever wording it uses.
+        for rest in SENTENCE.findall(without_praise(explanation, known)):
+            rest = rest.strip()
+            if rest and PRAISE_ONLY.match(rest) and rest not in REVIEWED_NOT_PRAISE:
+                residue.append((book, lesson, card, rest))
 
     print('praise-lead: %d graded no-why cards keep an explanation; %d lose a praise clause on a miss'
           % (seen, stripped))
     top = ', '.join(sorted(books, key=lambda b: books[b], reverse=True)[:5])
     print('books touched: %d  top: %s' % (len(books), top))
+    if residue:
+        print('\n%d praise clause(s) still standing after the engine\'s strip (a miss would show these):' % len(residue))
+        for book, lesson, card, clause in residue[:40]:
+            print('  %s %s %s  %r' % (book, lesson, card, clause))
+        if len(residue) > 40:
+            print('  ... %d more' % (len(residue) - 40))
+        if args.check:
+            sys.exit(1)
     if unknown:
         print('\n%d praise-ish clause(s) the engine does not know (a miss would still show these):' % len(unknown))
         for book, lesson, card, clause in unknown[:40]:

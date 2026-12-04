@@ -1,0 +1,37 @@
+{
+ "book": "hindi-g1",
+ "lesson": "hindi-g1-ch1-l1",
+ "id": "hindi-g1-ch1-l1-a2",
+ "fails": [
+  "recall-only",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "मीना का छोटा भाई कौन है?",
+  "options": [
+   "दादा",
+   "चाचा",
+   "दिवाकर",
+   "पिता"
+  ],
+  "answer": 2,
+  "explanation": "दिवाकर मीना का छोटा भाई है।"
+ },
+ "after": {
+  "prompt": "मीना के परिवार में सात लोग हैं। दादा, दादी, माता, पिता और चाचा पाँच लोग हैं। बाकी दो कौन हैं?",
+  "options": [
+   "मीना और दिवाकर",
+   "दादा और दादी",
+   "चाचा और पिता",
+   "माता और चाचा"
+  ],
+  "answer": 0,
+  "explanation": "सात में से दादा, दादी, माता, पिता और चाचा हटाएँ तो मीना और दिवाकर बचते हैं, इसलिए बाकी दो वही हैं।",
+  "why": {
+   "दादा और दादी": "दादा और दादी पहले पाँच में गिने जा चुके हैं।",
+   "चाचा और पिता": "चाचा और पिता भी पहले पाँच में हैं।",
+   "माता और चाचा": "माता और चाचा भी पहले पाँच में हैं।"
+  }
+ },
+ "why": "the old card asked for a name and handed the fact back; the new one makes the child subtract the five named members from seven, which is what the page's seven-member family actually asks them to do"
+}
