@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch3-l5",
+ "id": "mathematics-g1-ch3-l5-d2",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "We make cards from one to nine. We put the same number of objects on each card. There are four cups and seven spoons. What do we find about the cards, cups, and spoons?",
+  "options": [
+   "Every card has a different number of objects, and spoons are fewer.",
+   "Every card has a different number of objects, and cups are fewer.",
+   "Every card has the same number of objects, and spoons are fewer.",
+   "Every card has the same number of objects, and cups are fewer."
+  ],
+  "answer": 3,
+  "explanation": "The cards use equal numbers, and four is less than seven.",
+  "why": {
+   "Every card has the same number of objects, and spoons are fewer.": "The card part is right, but seven is more than four.",
+   "Every card has a different number of objects, and cups are fewer.": "The comparison is right, but equal card counts do not change.",
+   "Every card has a different number of objects, and spoons are fewer.": "The card part is wrong, and seven is more than four."
+  }
+ },
+ "after": {
+  "prompt": "There are 4 cups and 7 spoons. Which is true?",
+  "options": [
+   "There are fewer cups than spoons.",
+   "There are more cups than spoons.",
+   "There are the same number.",
+   "There are 11 spoons."
+  ],
+  "answer": 0,
+  "explanation": "Four is less than seven, so the cups are fewer than the spoons. Seven is more than four, the counts are not equal, and the spoons are 7, not 11.",
+  "why": {
+   "There are more cups than spoons.": "Four is smaller than seven, so the cups are not more.",
+   "There are the same number.": "Four and seven are different counts.",
+   "There are 11 spoons.": "The page gives 7 spoons; 11 would be the cups and spoons added."
+  }
+ },
+ "why": "the old prompt bundled cards, cups and spoons into 29 words; this asks the lesson's own cups-versus-spoons comparison in one idea"
+}

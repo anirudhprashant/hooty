@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l2",
+ "id": "mathematics-g1-ch1-l2-a9",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The ball goes outside the basket. What do children say?",
+  "options": [
+   "They say IN.",
+   "They aim again.",
+   "They say OUT.",
+   "They hide it."
+  ],
+  "answer": 2,
+  "explanation": "Children say OUT when the ball goes outside the basket."
+ },
+ "after": {
+  "prompt": "The ball goes outside the basket. What do the children say?",
+  "options": [
+   "OUT",
+   "IN",
+   "aim again",
+   "hide it"
+  ],
+  "answer": 0,
+  "explanation": "The ball is outside the basket, so the children say OUT. IN is for a ball that lands inside, aiming again is what they do next and not the word they say, and hiding the ball would not tell anyone where it went.",
+  "why": {
+   "IN": "The ball did not go in; it went outside, so IN is the wrong word.",
+   "aim again": "Aiming again is what a child might do next, but the question asks what they say.",
+   "hide it": "Hiding the ball does not say where it is; outside is the position word."
+  }
+ },
+ "why": "the old feedback restated OUT and never met IN or aim-again; the new one explains why each wrong choice is wrong"
+}

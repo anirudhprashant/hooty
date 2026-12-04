@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l5",
+ "id": "mathematics-g1-ch6-l5-d4",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "On a number strip, 8 is before 17. A child adds 7 to 8. Another child jumps 2 back from 17. Where do both answers match?",
+  "options": [
+   "They match on 16.",
+   "They match on 15.",
+   "They match on 17.",
+   "They match on 9."
+  ],
+  "answer": 1,
+  "explanation": "8 + 7 and 17 − 2 both match 15.",
+  "why": {
+   "They match on 9.": "This forgets the 7 that was added to 8.",
+   "They match on 16.": "This adds one extra to 15.",
+   "They match on 17.": "This uses only the second starting number."
+  }
+ },
+ "after": {
+  "prompt": "A child adds 7 to 8. Another takes 2 away from 17. Where do both answers land?",
+  "options": [
+   "15",
+   "16",
+   "17",
+   "9"
+  ],
+  "answer": 0,
+  "explanation": "Eight plus seven is fifteen, and seventeen take away two is also fifteen, so both land on 15. Sixteen is one jump too many, 17 is where the second child starts, and 9 is just the two moves added together.",
+  "why": {
+   "16": "Sixteen comes from 8 + 8, one more than the seven that was added.",
+   "17": "Seventeen is where the second child starts, before the jump back.",
+   "9": "Nine adds the two moves, 7 and 2, instead of using the starting numbers."
+  }
+ },
+ "why": "the old prompt ran 26 words and named positions on a strip the card never draws; this asks the same matching in 18 words with every distractor explained"
+}

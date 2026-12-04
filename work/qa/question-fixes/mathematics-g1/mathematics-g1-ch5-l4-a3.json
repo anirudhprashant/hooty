@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch5-l4",
+ "id": "mathematics-g1-ch5-l4-a3",
+ "fails": [
+  "no-reason-given",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many shells do Raghav and Sarita have altogether?",
+  "options": [
+   "four",
+   "six",
+   "five",
+   "nine"
+  ],
+  "answer": 3,
+  "explanation": "Add four and five to get nine shells."
+ },
+ "after": {
+  "prompt": "Raghav has 4 shells and Sarita has 5. How many shells altogether?",
+  "options": [
+   "9",
+   "4",
+   "5",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "Four shells and five shells make nine altogether, because 4 + 5 = 9. One would be the difference between their shells, not the total.",
+  "why": {
+   "4": "Four is only Raghav's shells; Sarita's five are still to be added.",
+   "5": "Five is only Sarita's shells; Raghav's four are still to be added.",
+   "1": "One is the difference between 4 and 5, not the total."
+  }
+ },
+ "why": "the old card left the numbers out of the prompt; this names both children's shells and explains why 1 is the difference"
+}

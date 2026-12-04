@@ -1,0 +1,45 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l4",
+ "id": "mathematics-g1-ch1-l4-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A red bogie has blue bogies before it. It has orange bogies after it. What should you colour?",
+  "options": [
+   "The blue bogies before red and the orange bogies after red.",
+   "The blue bogies after red and the orange bogies before red.",
+   "Every blue bogie and every orange bogie on the train.",
+   "The red bogie and no other bogies at all."
+  ],
+  "answer": 0,
+  "explanation": "Blue goes before red, and orange goes after it.",
+  "why": {
+   "The blue bogies after red and the orange bogies before red.": "This swaps the before and after colour rules.",
+   "Every blue bogie and every orange bogie on the train.": "This colours all coloured bogies, not only the asked groups.",
+   "The red bogie and no other bogies at all.": "This ignores both required colour groups."
+  }
+ },
+ "after": {
+  "prompt": "Blue bogies are before the red bogie and orange ones are after it. Which groups should you colour?",
+  "options": [
+   "the blue and the orange",
+   "only the blue",
+   "only the orange",
+   "the red and the blue"
+  ],
+  "answer": 0,
+  "explanation": "Blue goes before the red bogie and orange goes after it, so both groups are coloured. Choosing only blue or only orange leaves one side of the red bogie plain.",
+  "why": {
+   "only the blue": "Blue is only the group before red; the orange group after it would stay plain.",
+   "only the orange": "Orange is only the group after red; the blue group before it would stay plain.",
+   "the red and the blue": "The page gives colours to the groups on either side of the red bogie, not to red as a group."
+  }
+ },
+ "why": "the old options were four reversed sentences, one of which was also defensible; this asks which groups to colour with one clear rule (The live pack still shows the third-person wording 'What should the child colour?'; the lesson source now says 'you', so the before here is the source text and before_live is what a child saw.)",
+ "before_live": {
+  "prompt": "A red bogie has blue bogies before it. It has orange bogies after it. What should the child colour?"
+ }
+}
