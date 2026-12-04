@@ -1,5 +1,5 @@
 {
- "next": 245,
+ "next": 248,
  "items": [
   {
    "id": 1,
@@ -191,9 +191,18 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-11-28 17:54",
-   "status": "open",
+   "status": "verified",
    "evidence": "reported by the team; needs a live re-test",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-05 03:12",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 295c3c4d, play-lesson at 390x844: mathematics-g7-ch1-l1 explore 'next -210px' vs the fold, controls=4 tray=yes, heights stage 172/tray 160/actions 56; option D of the 24/26 MCQ fully visible. Explorables.js unchanged since 4d8b3fb-era build; fixed holds."
+    }
+   ],
+   "verified_at": "2026-12-05 03:12",
+   "verify_evidence": "Live build 295c3c4d, play-lesson at 390x844: mathematics-g7-ch1-l1 explore 'next -210px' vs the fold, controls=4 tray=yes, heights stage 172/tray 160/actions 56; option D of the 24/26 MCQ fully visible. Explorables.js unchanged since 4d8b3fb-era build; fixed holds."
   },
   {
    "id": 10,
@@ -4812,6 +4821,39 @@
    "found_at": "2026-12-05 02:28",
    "status": "open",
    "evidence": "Six cards ask a count, a prop or the first line; three option sets are phrases no child would weigh; the feedback then restates the fact. The idea the lesson teaches is not tested.",
+   "history": []
+  },
+  {
+   "id": 245,
+   "title": "Class 1 concept says 'The text gives one apple' where the story's tree gives it",
+   "where": "english-g1-ch6-l2 step 1 concept body; source work/english-g1/ch06/ship/1.json; live build 295c3c4d",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-05 03:12",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 246,
+   "title": "24 maths prompts print raw carets instead of powers, and one lesson mixes ^2 with ² two cards apart",
+   "where": "mathematics-g8-ch2-l6 d4 (10^53, 10^5, 10^7…), mathematics-g10 ch1-l4 ('3x^2 + 5x + 4'), mathematics-g9-ch4-l2-a13 ('(5x + 2y)^2') vs a11 '²'; live build 295c3c4d",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-05 03:12",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 247,
+   "title": "cloze-check.py --live dies with HTTP 403: index.json is fetched without a User-Agent",
+   "where": "tools/cloze-check.py main() --live branch, urllib.request.urlopen('https://hooty.org/content/index.json')",
+   "kind": "service",
+   "found_by": "verify",
+   "found_at": "2026-12-05 03:12",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
