@@ -165,6 +165,79 @@ def fix_agreement(s):
 VERB_IRREGULAR = {'lies': 'lie', 'dies': 'die', 'ties': 'tie', 'flies': 'fly', 'tries': 'try',
                    'goes': 'go', 'does': 'do', 'has': 'have', 'is': 'are', 'was': 'were'}
 
+# defect #192: the same generator wrote scenario cards about "a child" instead of addressing the reader.
+# The mixed-voice half (#183) is closed; this half rewrites a card that speaks about the reader's own
+# scenario into the app's own voice. The exemptions below are the strings that are NOT the reader:
+# a child in the book's poem or picture, another child in the queue, a quoted line, a definition.
+RELATIVE = re.compile(r"\b(?:the|a|The|A)\s+child\s+(?:who|that|which|whose)\b")
+MULTI_CHILD = re.compile(r"\bchildren\b|\bchild(?:ren)?\s+(?:who|with|from|whose)\b"
+                         r"|\beach child\b|\bthe child with\b|\bFind the child\b", re.I)
+PERSONAL = re.compile(r"\b(?:he|she|his|her|him|hers|they|them|their|theirs|themselves|themself)\b", re.I)
+# a comma-joined verb list under the new subject ("you bounce it, throws it"): reporting verbs with an
+# inverted subject (", says Mother") are excluded because they keep their -s.
+COMMA = re.compile(r"(,\s*)(?!says\b|asks\b|writes\b|tells\b|reads\b)([A-Za-z]+)\b", re.I)
+COORD = re.compile(r"(?<![A-Za-z])((?:and|or|then|but|so|also|still))\s+"
+                   r"((?:also|often|then|now|later|first|next|still|always|usually|sometimes|never|just|"
+                   r"really|quickly|slowly|both)\s+)?([A-Za-z]+)\b", re.I)
+
+
+def is_reader_string(s):
+    """A child reference that is the reading child, written in the third person."""
+    if not CHILD.search(s) or RELATIVE.search(s) or PERSONAL.search(s):
+        return False
+    for rx in (QUOTE, REPORTED, SOURCE, OTHER):
+        if rx.search(s):
+            return False
+    if is_a_child(s):
+        return False
+    return True
+
+
+def convert_reader(s):
+    """Rewrite one reader-facing string into the app's 'you' voice, conjugating the verbs that move."""
+    s = fix_pronouns(s)
+    if not CHILD.search(s):
+        return s
+    if QUOTE.search(s) or SOURCE.search(s) or is_a_child(s):
+        return s
+    out = s
+    out = re.sub(ART + r"\s+child['’]s\b",
+                 lambda m: 'Your' if m.group(0)[0].isupper() else 'your', out)
+    out = re.sub(r"\b(is|was|does|did|has)\s+" + ART + r"\s+child\b",
+                 lambda m: {'is': 'are', 'was': 'were', 'does': 'do', 'did': 'did',
+                            'has': 'have'}[m.group(1).lower()] + ' you', out)
+
+    def subj(m):
+        v = m.group('v')
+        base = VERB_3P.get(v.lower()) or de3(v)
+        return ('You' if m.group('art')[0].isupper() else 'you') + ' ' + base
+
+    out = re.sub(r"\b(?P<art>" + ART + r")\s+child\s+(?P<v>[A-Za-z]+)", subj, out)
+    out = re.sub(r"\bThe child\b", 'You', out)
+    out = re.sub(r"\bA child\b", 'You', out)
+    out = re.sub(r"\b(?:the|a) child\b", 'you', out)
+
+    def coord(sent):
+        if not YOU.search(sent):
+            return sent
+
+        def rep(m):
+            verb = m.group(3)
+            if verb.lower() in VERB_3P:
+                return m.group(0)[:m.start(3) - m.start(0)] + VERB_3P[verb.lower()]
+            return m.group(0)
+        sent = COORD.sub(rep, sent)
+
+        def crep(m):
+            verb = m.group(2)
+            if verb.lower() in VERB_3P:
+                return m.group(1) + VERB_3P[verb.lower()]
+            return m.group(0)
+        return COMMA.sub(crep, sent)
+
+    out = ' '.join(coord(x) for x in sentences(out))
+    return fix_agreement(out)
+
 
 def de3(w):
     """Third-person singular -> base form, for a verb the table does not list."""
@@ -276,6 +349,77 @@ def process(obj, in_scene, pre, post, grammar, apply_):
     return walk(obj), hits, mixed
 
 
+def is_card(o):
+    return isinstance(o, dict) and ('type' in o or 'gen' in o or ('options' in o and 'prompt' in o))
+
+
+READER_COUNTS = {'multi_card': 0, 'relative': 0, 'pronoun': 0, 'exempt': 0, 'converted': 0}
+
+
+def reader_walk(o, multi, hits):
+    """Convert reader-facing strings inside `o`, card by card, and re-key a card's `why` when an option moves."""
+    if isinstance(o, str):
+        if multi:
+            if CHILD.search(o):
+                READER_COUNTS['multi_card'] += 1
+            return o
+        if not CHILD.search(o):
+            return o
+        if RELATIVE.search(o):
+            READER_COUNTS['relative'] += 1
+            return o
+        if PERSONAL.search(o):
+            READER_COUNTS['pronoun'] += 1
+            return o
+        if not is_reader_string(o):
+            READER_COUNTS['exempt'] += 1
+            return o
+        new = convert_reader(o)
+        if new != o:
+            READER_COUNTS['converted'] += 1
+            hits.append({'before': o, 'after': new})
+        return new
+    if isinstance(o, dict):
+        m = multi or (is_card(o) and bool(MULTI_CHILD.search(json.dumps(o, ensure_ascii=False))))
+        new = {k: reader_walk(v, m, hits) for k, v in o.items()}
+        # keys of a why dict are option texts: a moved option must keep its feedback line
+        if isinstance(o.get('options'), list) and isinstance(o.get('why'), dict):
+            mapping = {}
+            for a, b in zip(o['options'], new.get('options', [])):
+                if isinstance(a, str) and isinstance(b, str) and a != b:
+                    mapping[a] = b
+            new['why'] = {mapping.get(k, k): v for k, v in (new.get('why') or {}).items()}
+        return new
+    if isinstance(o, list):
+        return [reader_walk(v, multi, hits) for v in o]
+    return o
+
+
+def reader_pass(books, apply_, list_, dry, json_path):
+    for k in READER_COUNTS:
+        READER_COUNTS[k] = 0
+    report, total = {}, 0
+    for b in books:
+        rows = []
+        for p in book_paths(b):
+            d = json.load(open(p))
+            hits = []
+            new = reader_walk(d, False, hits)
+            for h in hits:
+                if list_ or dry or apply_:
+                    print(f"--- {b} {os.path.relpath(p, ROOT)}\n  - {h['before']}\n  + {h['after']}")
+            total += len(hits)
+            rows += [dict(h, file=os.path.relpath(p, ROOT)) for h in hits]
+            if apply_ and new != d:
+                json.dump(new, open(p, 'w'), indent=1, ensure_ascii=False)
+        report[b] = rows
+    if json_path:
+        json.dump(report, open(json_path, 'w'), indent=1, ensure_ascii=False)
+    print(f"\n#192 reader pass: {total} strings rewritten; " +
+          ', '.join(f"{k} {v}" for k, v in READER_COUNTS.items() if v))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--book', action='append')
@@ -283,6 +427,7 @@ def main():
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--reader', action='store_true')
     ap.add_argument('--json', default=None)
     a = ap.parse_args()
     ov = load_overrides()
@@ -290,6 +435,8 @@ def main():
     post = [tuple(x) for x in ov.get('post', [])]
     grammar = [tuple(x) for x in ov.get('grammar', [])]
     books = a.book or BOOKS
+    if a.reader:
+        return reader_pass(books, a.apply, a.list, a.dry, a.json)
     report, total, changed, unresolved = {}, 0, 0, 0
     for b in books:
         scene = set()
