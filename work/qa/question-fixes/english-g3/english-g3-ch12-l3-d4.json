@@ -1,0 +1,43 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch12-l3",
+ "id": "english-g3-ch12-l3-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "You draw ___ girl near ___ village. Which sentence is correct?",
+  "options": [
+   "An girl near an village.",
+   "A girl near an village.",
+   "An girl near a village.",
+   "A girl near a village."
+  ],
+  "answer": 3,
+  "explanation": "Girl needs a, and village needs a.",
+  "why": {
+   "An girl near an village.": "You think both words begin with vowel sounds.",
+   "A girl near an village.": "You wrongly give an to village.",
+   "An girl near a village.": "You wrongly give an to girl."
+  }
+ },
+ "after": {
+  "prompt": "Which sentence about a girl and a village is correct?",
+  "options": [
+   "A girl lives near a green village.",
+   "An girl lives near a green village.",
+   "A girl lives near an green village.",
+   "An girl lives near an green village."
+  ],
+  "answer": 0,
+  "explanation": "Girl and village both begin with consonant sounds, so both take a; an is only for vowel sounds like elephant.",
+  "why": {
+   "A girl lives near a green village.": "Girl and village both begin with consonant sounds, so both take a.",
+   "An girl lives near a green village.": "An is wrong before girl because girl begins with a consonant sound.",
+   "A girl lives near an green village.": "An is wrong before green because green begins with a consonant sound.",
+   "An girl lives near an green village.": "Both articles are wrong: girl and green begin with consonant sounds, so both need a."
+  }
+ },
+ "why": "the old feedback only said which article each word needs; the new one gives the sound rule and the options no longer share one word bag."
+}

@@ -1,0 +1,43 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch3-exam",
+ "id": "english-g3-ch3-l4-x2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "If an eagle replaced the sparrow, which sentence would use a and an correctly?",
+  "options": [
+   "A eagle could build a nest on a mango tree.",
+   "An eagle could build a nest on an mango tree.",
+   "An eagle could build an nest on a mango tree.",
+   "An eagle could build a nest on a mango tree."
+  ],
+  "answer": 3,
+  "explanation": "An is correct before eagle, and a is correct before nest.",
+  "why": {
+   "A eagle could build a nest on a mango tree.": "A is wrong before the vowel sound of eagle.",
+   "An eagle could build an nest on a mango tree.": "An is wrong before the consonant sound of nest.",
+   "An eagle could build a nest on an mango tree.": "An is wrong before the consonant sound of mango."
+  }
+ },
+ "after": {
+  "prompt": "If an eagle replaced the sparrow, which sentence is correct?",
+  "options": [
+   "An eagle could build a nest on a mango tree.",
+   "A eagle could build a nest on a big mango tree.",
+   "An eagle could build an nest on a tall mango tree.",
+   "A eagle could build an nest on a tall mango tree."
+  ],
+  "answer": 0,
+  "explanation": "Eagle begins with a vowel sound, so it takes an, and nest and mango begin with consonant sounds, so they take a.",
+  "why": {
+   "An eagle could build a nest on a mango tree.": "Eagle begins with a vowel sound, so it takes an; nest and mango begin with consonant sounds, so they take a.",
+   "A eagle could build a nest on a big mango tree.": "A is wrong before eagle because eagle begins with a vowel sound.",
+   "An eagle could build an nest on a tall mango tree.": "An is wrong before nest because nest begins with a consonant sound.",
+   "A eagle could build an nest on a tall mango tree.": "Both articles are wrong: eagle needs an and nest needs a."
+  }
+ },
+ "why": "the old summary said which articles were right but not why; the new one names the vowel and consonant sounds and the options are no longer one word bag."
+}

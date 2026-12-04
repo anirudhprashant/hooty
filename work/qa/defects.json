@@ -1,5 +1,5 @@
 {
- "next": 237,
+ "next": 248,
  "items": [
   {
    "id": 1,
@@ -191,9 +191,18 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-11-28 17:54",
-   "status": "open",
+   "status": "verified",
    "evidence": "reported by the team; needs a live re-test",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-05 03:12",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 295c3c4d, play-lesson at 390x844: mathematics-g7-ch1-l1 explore 'next -210px' vs the fold, controls=4 tray=yes, heights stage 172/tray 160/actions 56; option D of the 24/26 MCQ fully visible. Explorables.js unchanged since 4d8b3fb-era build; fixed holds."
+    }
+   ],
+   "verified_at": "2026-12-05 03:12",
+   "verify_evidence": "Live build 295c3c4d, play-lesson at 390x844: mathematics-g7-ch1-l1 explore 'next -210px' vs the fold, controls=4 tray=yes, heights stage 172/tray 160/actions 56; option D of the 24/26 MCQ fully visible. Explorables.js unchanged since 4d8b3fb-era build; fixed holds."
   },
   {
    "id": 10,
@@ -4679,9 +4688,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-04 17:46",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-05 02:03",
+     "to": "fixed",
+     "why": "",
+     "evidence": "the pronoun family is closed: 131 strings rewritten in the seven Class 1-3 books (child-referencing strings 467->336, child+pronoun 192->88); all seven packs validate; the 21 remaining held strings are named in work/qa/person-voice-overrides.json; the other three families are re-scoped as the next item"
+    }
+   ],
+   "fixed_at": "2026-12-05 02:03",
+   "fix_commit": "17aa3d8a",
+   "fix_evidence": "the pronoun family is closed: 131 strings rewritten in the seven Class 1-3 books (child-referencing strings 467->336, child+pronoun 192->88); all seven packs validate; the 21 remaining held strings are named in work/qa/person-voice-overrides.json; the other three families are re-scoped as the next item"
   },
   {
    "id": 234,
@@ -4714,6 +4733,127 @@
    "found_at": "2026-12-04 18:29",
    "status": "open",
    "evidence": "mathematics-g1-ch1-l4-d2 and ch2-l2-d4: the live pack says 'What should the child colour?' and 'A child says', the source was rewritten to 'you' earlier today, so both fixes were refused as 'does not hold the text the critic saw' until before.prompt was re-recorded from the source.",
+   "history": []
+  },
+  {
+   "id": 237,
+   "title": "133 cloze items in 81 lessons still print half a sentence; the generator now refuses new ones but the sources hold the old windows",
+   "where": "hindi-g6 ch13, hindi-g7 ch5-l2/ch6-l2/ch8-l2, hindi-g9 ch4-l2 worst; full list: python3 tools/cloze-check.py",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-12-04 21:13",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 238,
+   "title": "Kannada repair 5 Dec: 91 damaged lines still wait after 4 put back; the rest are page heads lost or words no clean page prints",
+   "where": "work/kannada-g3/kn/ch05.json (38 lines), ch02 (13), ch03 (11), kannada-sl-g3/kn/ch01.json (12), kannada-g1 kn ch17 (4), ch10 (3), ch11/ch15 (2 each); counts supersede the 97 in #209",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-05 01:07",
+   "status": "open",
+   "evidence": "95 waiting at the start of the pass, 91 after; 6 damage lines put back as 3 paragraphs (the 2 keyed lines are #230's). Exact remaining blocker examples: 'À ುÀ ಮಾಡಿಕೊ. ಇಲ್ಲಿ ವಿದ್ಯಾಥ್ರಿಯೊಬ್ಬ ಕಂಡ ಕ£ಸಿ' in kannada-g3 ch02 (its head was printed on the line above and is not in the page text at all); ': ಹೌದು, ಅದಕ್ಕಾಗಿ ಈಗಿನಿಂದ¯ೀÉ ಸಿದ್ಧತೆ ಮಾಡಿಕೊಳ¨' in ch03 (word not in corpus); kannada-sl-g3 ch01 '3. ಚಿಟ್ಟೆ (ಪದ್ಯ) ... ಇಆ ಮುಟ್ಟಲು ಬಂದರೆ Sಊ ತಟ್ಟನೆ' (chart band inside a poem). 51 lines open mid-word, 38 blocked by a rebuilt word no clean page prints, 2 by sign order.",
+   "history": []
+  },
+  {
+   "id": 239,
+   "title": "Three more Hindi glossary provenance quotes are broken Devanagari after #27's five",
+   "where": "work/hindi-g7/ch*/glossary.json provenance quotes, live word bank: चित्रात्मक भाषा, हेमंत, आत्मनिर्भर",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-05 01:07",
+   "status": "open",
+   "evidence": "hindi-scan.py --live reports 9 provenance quotes (page references, never shown to a child), 3 beyond #27: 'लेखन में इसे ‘िचत्रात्मक भाषा’ कहते हैं।', 'हेमंत ॠतु (सामान्यत: नवंबर–िदसंबर)', 'ताकि वे आत्मिनभर् हो सकें।'",
+   "history": []
+  },
+  {
+   "id": 240,
+   "title": "336 child-referencing strings remain in the seven Class 1-3 books in named families the reader pass leaves alone",
+   "where": "english-g1/2/3, mathematics-g1/2/3, the-world-around-us-g3: 246 in cast cards, 10 cast strings, 2 relative clauses, 23 held pronouns (poem/definition/misconception), 37 quotes/definitions, 18 picture captions",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-05 02:03",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 241,
+   "title": "english-g3 article cards name the article but not the sound rule, and one states a false rule",
+   "where": "english-g3-ch3-l4-d4 (says mother begins with a vowel sound), ch3-l4-x2, ch12-l3-d2, ch12-l3-d4; live pack before this pass",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-05 02:28",
+   "status": "open",
+   "evidence": "ch3-l4-d4 explanation 'Eagle and mother begin with vowel sounds' is wrong: mother begins with the consonant /m/, and the correct list is 'An eagle, a sparrow, a mother.' The other three say only 'Elephant needs an, and hanky needs a' without naming the vowel or consonant sound.",
+   "history": []
+  },
+  {
+   "id": 242,
+   "title": "english-g3 chapter-exam case cards turn a task checklist into 100-character options, so the complete set is the longest",
+   "where": "english-g3-ch3-l5-x2 (writing-about-a-friend case), live pack before this pass",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-05 02:28",
+   "status": "open",
+   "evidence": "The correct option ran 108 characters ('Include the name, gender, preferred play, future ambition, favourite colour, and loving closing sentence.') against three near-identical 100-character lists, so a child picks by length and endurance, not by the task.",
+   "history": []
+  },
+  {
+   "id": 243,
+   "title": "Three english-g3 cards explain the next step instead of the answer the question asked",
+   "where": "english-g3-ch5-l5-a7, ch5-l6-x1, ch10-l3-d4, live pack before this pass",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-05 02:28",
+   "status": "open",
+   "evidence": "ch5-l5-a7 asks what comes first in drawing the bird and answers 'Yes. The next step is to draw a sleeping v inside the B.'; ch5-l6-x1 and ch10-l3-d4 have the same 'next step' shape.",
+   "history": []
+  },
+  {
+   "id": 244,
+   "title": "english-g3 in-lesson cards ask about the story's furniture and offer filler distractors",
+   "where": "english-g3 sample: ch3-l3-a2 'How many friends', ch4-l1-a3 'What are the boys playing with', ch8-l5-a2 'Who begins the poem', ch3-l6-a7 dog/cat/lion beside elephant, ch10-l6-a7 count the groups/circle shoes/find the sky; 10 of the 30 sampled",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-05 02:28",
+   "status": "open",
+   "evidence": "Six cards ask a count, a prop or the first line; three option sets are phrases no child would weigh; the feedback then restates the fact. The idea the lesson teaches is not tested.",
+   "history": []
+  },
+  {
+   "id": 245,
+   "title": "Class 1 concept says 'The text gives one apple' where the story's tree gives it",
+   "where": "english-g1-ch6-l2 step 1 concept body; source work/english-g1/ch06/ship/1.json; live build 295c3c4d",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-05 03:12",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 246,
+   "title": "24 maths prompts print raw carets instead of powers, and one lesson mixes ^2 with ² two cards apart",
+   "where": "mathematics-g8-ch2-l6 d4 (10^53, 10^5, 10^7…), mathematics-g10 ch1-l4 ('3x^2 + 5x + 4'), mathematics-g9-ch4-l2-a13 ('(5x + 2y)^2') vs a11 '²'; live build 295c3c4d",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-05 03:12",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 247,
+   "title": "cloze-check.py --live dies with HTTP 403: index.json is fetched without a User-Agent",
+   "where": "tools/cloze-check.py main() --live branch, urllib.request.urlopen('https://hooty.org/content/index.json')",
+   "kind": "service",
+   "found_by": "verify",
+   "found_at": "2026-12-05 03:12",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]

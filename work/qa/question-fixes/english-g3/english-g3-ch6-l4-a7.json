@@ -1,0 +1,38 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch6-l4",
+ "id": "english-g3-ch6-l4-a7",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which word is not a writing clue?",
+  "options": [
+   "Playing",
+   "Happy",
+   "Garden",
+   "See-saw"
+  ],
+  "answer": 2,
+  "explanation": "Playing, See-saw and Happy are all writing clues."
+ },
+ "after": {
+  "prompt": "The writing clues are park, children, playing, see-saw, swings, slide, enjoying and happy. Which word is NOT a clue?",
+  "options": [
+   "garden",
+   "playing",
+   "happy",
+   "see-saw"
+  ],
+  "answer": 0,
+  "explanation": "The clue list has park, not garden, so garden is the word that is not a clue even though it is about a playground.",
+  "why": {
+   "garden": "The clue list has park, not garden, so garden is not one of the writing clues.",
+   "playing": "Playing is on the clue list.",
+   "happy": "Happy is on the clue list.",
+   "see-saw": "See-saw is on the clue list."
+  }
+ },
+ "why": "the old feedback listed the three clues but never said why garden was not one; the new prompt prints the list and the explanation points at park."
+}

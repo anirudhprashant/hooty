@@ -130,7 +130,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "The poem says the cat was scratching the bottom of the jar. A child hears a scratching sound there. Where might the furry cat have been?",
+         "prompt": "The poem says the cat was scratching the bottom of the jar. You hear a scratching sound there. Where might the furry cat have been?",
          "steps": [
           "The poem says the cat was scratching the bottom of the jar.",
           "The sound is at the bottom of the jar, so it matches that action.",
@@ -514,9 +514,9 @@
            "distance": "a+b-c"
           },
           "steps": [
-           "The child starts at the window.",
+           "You start at the window.",
            "The distance walked away from the window is {forward} cm, found by adding the first two parts of the journey.",
-           "The child then walks {back} cm back toward the window.",
+           "You then walk {back} cm back toward the window.",
            "{forward} - {back} = {answer} cm."
           ],
           "model": {
@@ -617,7 +617,7 @@
           "deep",
           "infer"
          ],
-         "prompt": "A child hears scratching at the bottom of a jar. What can we say about the furry cat?",
+         "prompt": "You hear scratching at the bottom of a jar. What can we say about the furry cat?",
          "options": [
           "The furry cat is sleeping under the bed today.",
           "The furry cat is hiding below the mat today.",
@@ -782,7 +782,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child throws a ball. It goes inside a basket. What should the child say, and why?",
+         "prompt": "You throw a ball. It goes inside a basket. What should you say, and why?",
          "steps": [
           "The ball went into the basket, so it is inside.",
           "The school word for inside is IN.",
@@ -998,21 +998,26 @@
           "outside",
           "out"
          ],
-         "prompt": "The ball goes outside the basket. What do children say?",
+         "prompt": "The ball goes outside the basket. What do the children say?",
          "options": [
-          "They say IN.",
-          "They aim again.",
-          "They say OUT.",
-          "They hide it."
+          "OUT",
+          "hide it",
+          "IN",
+          "aim again"
          ],
-         "answer": 2,
-         "explanation": "Children say OUT when the ball goes outside the basket.",
+         "answer": 0,
+         "explanation": "The ball is outside the basket, so the children say OUT. IN is for a ball that lands inside, aiming again is what they do next and not the word they say, and hiding the ball would not tell anyone where it went.",
          "src": [
           {
            "ch": 1,
            "p": 4
           }
          ],
+         "why": {
+          "IN": "The ball did not go in; it went outside, so IN is the wrong word.",
+          "aim again": "Aiming again is what a child might do next, but the question asks what they say.",
+          "hide it": "Hiding the ball does not say where it is; outside is the position word."
+         },
          "anchor": "mathematics-g1-ch1-l2-a1",
          "focus": 2
         },
@@ -1258,23 +1263,28 @@
           "tiranga",
           "national flag"
          ],
-         "prompt": "What is another name for the National Flag?",
+         "prompt": "The tiranga has saffron at the top, white below it and green at the bottom. How many colours is that?",
          "options": [
-          "colour flag",
-          "school flag",
-          "festival flag",
-          "tiranga"
+          "4",
+          "3",
+          "5",
+          "2"
          ],
-         "answer": 3,
-         "explanation": "Tiranga is another name for the National Flag.",
+         "answer": 1,
+         "explanation": "Saffron, white and green are three colours, so the flag has three bands. Two would miss one band, and four or five would add a colour the page does not name.",
          "src": [
           {
            "ch": 1,
            "p": 6
           }
          ],
+         "why": {
+          "2": "Two would leave out one of the three bands named.",
+          "4": "The page names three colours: saffron, white and green.",
+          "5": "The page names three colours, not five."
+         },
          "anchor": "mathematics-g1-ch1-l3-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -1524,7 +1534,7 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "A child writes “tiranga” on a National Flag drawing. What does this tell us?",
+         "prompt": "You write “tiranga” on a National Flag drawing. What does this tell us?",
          "options": [
           "One word names the National Flag.",
           "These words name the National Anthem.",
@@ -1658,7 +1668,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "Blue bogies are before red. Orange bogies are after it. What should the child colour?",
+         "prompt": "Blue bogies are before red. Orange bogies are after it. What should you colour?",
          "steps": [
           "Find the red bogie in the chain, because both colour rules use it.",
           "Colour the blue bogies before it, because blue must be coloured before red.",
@@ -1849,15 +1859,15 @@
           "colour"
          ],
          "title": "Choose the Correct Colouring",
-         "prompt": "Which pair of colouring tasks is correct?",
+         "prompt": "Which colour goes before the red bogie?",
          "options": [
-          "Orange bogies after blue; red bogies before blue",
-          "Green bogies after red; blue bogies before red",
-          "Orange bogies after red; blue bogies before red",
-          "Orange bogies before red; blue bogies after red"
+          "green",
+          "red",
+          "blue",
+          "orange"
          ],
          "answer": 2,
-         "explanation": "Orange bogies come after the red bogie, and blue bogies come before it.",
+         "explanation": "The blue bogies go before the red one, and the orange ones go after it, so blue is the colour before red. Choosing orange would reverse the two rules.",
          "src": [
           {
            "ch": 1,
@@ -1868,6 +1878,11 @@
            "p": 7
           }
          ],
+         "why": {
+          "orange": "Orange goes after the red bogie, not before it.",
+          "red": "Red is the bogie the others are compared with, not a colour before it.",
+          "green": "The page gives blue before red and orange after; green is not in that rule."
+         },
          "anchor": "mathematics-g1-ch1-l4-a1",
          "focus": 2
         },
@@ -1969,8 +1984,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "During cricket practice, a toy train has 3 carriages before the red carriage and 4 carriages after it. How many more carriages come after the red carriage than before it?",
-         "explanation": "There are 4 carriages after the red carriage. There are 3 carriages before the red carriage. Find how many more by subtracting: 4 - 3 = 1. There are 1 more carriages after the red carriage.",
+         "prompt": "A train has 3 bogies before the red one and 4 after it. How many more are after it than before it?",
+         "explanation": "There are 4 after and 3 before, and 4 - 3 = 1, so one more bogie is after the red one. Seven would be the whole train, not the difference.",
          "steps": [
           "There are 4 carriages after the red carriage.",
           "There are 3 carriages before the red carriage.",
@@ -2046,16 +2061,16 @@
           ]
          },
          "options": [
-          "1",
           "7",
           "4",
-          "-1"
+          "3",
+          "1"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "4": "You used only the number of carriages after the red carriage.",
-          "7": "You added the groups instead of finding their difference.",
-          "-1": "You subtracted the larger group from the smaller group."
+          "4": "Four is how many are after, but the question asks how many more than before.",
+          "7": "Seven counts every bogie on the train, not the difference between the two sides.",
+          "3": "Three is how many are before; the question compares it with the four after."
          },
          "id": "mathematics-g1-ch1-l4-c2",
          "src": [
@@ -2113,20 +2128,20 @@
           "deep",
           "apply rules"
          ],
-         "prompt": "A red bogie has blue bogies before it. It has orange bogies after it. What should the child colour?",
+         "prompt": "Blue bogies are before the red bogie and orange ones are after it. Which groups should you colour?",
          "options": [
-          "The blue bogies before red and the orange bogies after red.",
-          "The blue bogies after red and the orange bogies before red.",
-          "Every blue bogie and every orange bogie on the train.",
-          "The red bogie and no other bogies at all."
+          "the blue and the orange",
+          "only the blue",
+          "only the orange",
+          "the red and the blue"
          ],
          "answer": 0,
          "why": {
-          "The blue bogies after red and the orange bogies before red.": "This swaps the before and after colour rules.",
-          "Every blue bogie and every orange bogie on the train.": "This colours all coloured bogies, not only the asked groups.",
-          "The red bogie and no other bogies at all.": "This ignores both required colour groups."
+          "only the blue": "Blue is only the group before red; the orange group after it would stay plain.",
+          "only the orange": "Orange is only the group after red; the blue group before it would stay plain.",
+          "the red and the blue": "The page gives colours to the groups on either side of the red bogie, not to red as a group."
          },
-         "explanation": "Blue goes before red, and orange goes after it.",
+         "explanation": "Blue goes before the red bogie and orange goes after it, so both groups are coloured. Choosing only blue or only orange leaves one side of the red bogie plain.",
          "f": [
           "4.9",
           "4.10"
@@ -2152,7 +2167,7 @@
           "deep",
           "check counting"
          ],
-         "prompt": "A child counts the engine again. The classmate calls this the count after the engine. Is the classmate right?",
+         "prompt": "You count the engine again. The classmate calls this the count after the engine. Is the classmate right?",
          "options": [
           "Yes. Count the engine with the bogies after it.",
           "No. Count only the bogies that come after the engine.",
@@ -2196,7 +2211,7 @@
           "deep",
           "find error"
          ],
-         "prompt": "A child says, \"The bogies before the red bogie are after it.\" What should the child do?",
+         "prompt": "You say, \"The bogies before the red bogie are after it.\" What should you do?",
          "options": [
           "Count the bogies after the red bogie instead.",
           "Check the chain and count the bogies before red.",
@@ -2209,7 +2224,7 @@
           "Count the bogies after the red bogie instead.": "This counts the wrong group for the red bogie.",
           "Keep the claim because before means after.": "This accepts before and after as the same."
          },
-         "explanation": "The claim swaps the group, so the child must count before red.",
+         "explanation": "The claim swaps the group, so you must count before red.",
          "f": [
           "4.5",
           "4.8"
@@ -3230,7 +3245,7 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A child says Meera is before the singer. Which fact shows that claim is wrong?",
+         "prompt": "You say Meera is before the singer. Which fact shows that claim is wrong?",
          "options": [
           "Meera is the first child in the train.",
           "Meera is after the singer, not before.",
@@ -3711,8 +3726,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "Suwali puts 18 buttons equally into 3 groups. How many buttons are in each group?",
-         "explanation": "There are 18 buttons and 3 equal groups. Share equally by dividing the number of buttons by the number of groups. 18 ÷ 3 = 6 buttons in each group.",
+         "prompt": "Suwali puts her buttons into 3 equal groups. Each group has 6 buttons. How many buttons are there altogether?",
+         "explanation": "Three equal groups of 6 make 18 altogether, because 6 + 6 + 6 = 18. Nine would be 6 + 3, which does not make three equal groups.",
          "steps": [
           "There are 18 buttons and 3 equal groups.",
           "Share equally by dividing the number of buttons by the number of groups.",
@@ -3772,13 +3787,17 @@
           "size": 6
          },
          "options": [
-          "15",
-          "6",
+          "9",
           "18",
-          "54"
+          "6",
+          "12"
          ],
          "answer": 1,
-         "why": {},
+         "why": {
+          "12": "Twelve is only two groups of 6, but there are three groups.",
+          "9": "Nine is 6 + 3, which is not three equal groups.",
+          "6": "Six is the size of one group, not the total of all three."
+         },
          "id": "mathematics-g1-ch1-l6-c2",
          "src": [
           {
@@ -4484,7 +4503,7 @@
           "case"
          ],
          "context": "A child is looking for the furry cat. A poem asks whether the cat is sitting on the window, sleeping under the bed, outside the red rack, or inside the backpack. It says the cat was scratching the bottom of the jar, playing at the top of the car, hiding below the mat, and hopping above the hat. The poem tells the child to keep looking and says the furry cat has come.",
-         "prompt": "The poem ends by saying the furry cat has come. How should the child use that line when reading the poem?",
+         "prompt": "The poem ends by saying the furry cat has come. How should you use that line when reading the poem?",
          "options": [
           "You should ignore every earlier line in the poem.",
           "You should read it as the poem’s final news about the cat’s arrival.",
@@ -4510,12 +4529,12 @@
           "written"
          ],
          "prompt": "How does the poem help the child decide where to look?",
-         "answer": "The poem gives many places to check. It asks about the window, bed, red rack, and backpack. It also mentions the jar, car, mat, and hat. The instruction to keep looking helps the child check these places instead of stopping too soon.",
+         "answer": "The poem gives many places to check. It asks about the window, bed, red rack, and backpack. It also mentions the jar, car, mat, and hat. The instruction to keep looking helps you check these places instead of stopping too soon.",
          "points": [
           "Names several places to check",
           "Uses both questions and actions as clues",
           "Includes an instruction to keep looking",
-          "Explains why the child should continue"
+          "Explains why you should continue"
          ],
          "explanation": "Compare your answer with the points a teacher looks for."
         },
@@ -4528,7 +4547,7 @@
           "case"
          ],
          "context": "During one class activity, one team hides some things while another team tries to find them. The children use words such as inside, outside, near and above to give directions. They also discuss what is above, below, on or under. Each child then aims and throws a ball into the basket. The children say IN when the ball goes inside the basket and OUT when the ball goes outside the basket.",
-         "prompt": "A child's ball goes outside the basket. Which description identifies the word the child should say?",
+         "prompt": "Your ball goes outside the basket. Which description identifies the word you should say?",
          "options": [
           "The word used when a ball is near",
           "The word used when a ball is above",
@@ -4580,7 +4599,7 @@
           "written"
          ],
          "prompt": "Explain how the words IN and OUT help children describe a ball throw.",
-         "answer": "The words IN and OUT tell other children whether the ball entered the basket. A child says IN when the ball goes inside the basket. A child says OUT when the ball goes outside the basket. The words give a clear result for each throw.",
+         "answer": "The words IN and OUT tell other children whether the ball entered the basket. You say IN when the ball goes inside the basket. You say OUT when the ball goes outside the basket. The words give a clear result for each throw.",
          "points": [
           "IN means the ball entered the basket",
           "OUT means the ball did not enter",
@@ -4598,22 +4617,22 @@
           "case"
          ],
          "context": "At school, children gathered for a National celebration. The class discussed when, where and why the National Flag should be hoisted. One group had not made its tiranga yet. They made their own tirangas, then sang the National Anthem while standing and facing the tiranga. The children also shared their feelings about National celebrations.",
-         "prompt": "At the start of the celebration, the National Flag has not been raised, but the children are ready to sing. What should they do next?",
+         "prompt": "The children are ready to sing the National Anthem. What should they do?",
          "options": [
-          "Put up the National Flag and sing while standing with their backs to it.",
-          "Begin the anthem first, then put up the National Flag while everyone remains seated.",
-          "Put up the National Flag before beginning the anthem, with everyone on their feet and looking toward it.",
-          "Leave the National Flag unraised and sing while facing a wall."
+          "Stand with their backs to it.",
+          "Sit and face the wall.",
+          "Stand and face the tiranga.",
+          "Sing before it is raised."
          ],
          "answer": 2,
          "why": {
-          "Begin the anthem first, then put up the National Flag while everyone remains seated.": "The anthem should be sung facing the raised tiranga, not before it is raised.",
-          "Put up the National Flag and sing while standing with their backs to it.": "Children must face the tiranga while singing, so turning their backs is wrong.",
-          "Leave the National Flag unraised and sing while facing a wall.": "The children should sing while facing the raised tiranga, not ignore it."
+          "Sit and face the wall.": "The anthem is sung standing and facing the flag, not sitting facing a wall.",
+          "Stand with their backs to it.": "Facing away ignores the tiranga the anthem faces.",
+          "Sing before it is raised.": "The flag is raised first, and the anthem follows facing it."
          },
-         "explanation": "This follows the expected order: hoist the flag, then sing while facing it.",
+         "explanation": "The anthem is sung standing and facing the tiranga, so the flag is raised first. Sitting, turning their backs or singing before the flag goes up would each miss the respect the page describes.",
          "anchor": "mathematics-g1-ch1-l3-a1",
-         "focus": -1
+         "focus": 3
         },
         {
          "type": "mcq",
@@ -4790,20 +4809,20 @@
           "case"
          ],
          "context": "Suwali and Rohit are making groups. Suwali puts all the leaves in one group and the chalk pieces in another group. She puts all the pebbles together. She has put all the buttons in three groups. Children can sort seeds, leaves, and beads. The book asks why Suwali made these groups. They should arrange the classroom cupboard and use words that show where objects are placed. Two objects can be put on the bottom rack, and one on the top rack.",
-         "prompt": "Two objects are ready for the bottom rack, and one object is ready for the top rack. What should the children do?",
+         "prompt": "Two books go on the bottom shelf and one bag goes on the top shelf. Where does each go?",
          "options": [
-          "Put all three objects together on the upper rack.",
-          "Put the pair on the upper rack and the single object on the lower rack.",
-          "Put both objects on the lower rack and leave the single object out.",
-          "Put the pair on the lower rack and the single object on the upper rack."
+          "Put the bag under the books.",
+          "Put all three on one shelf.",
+          "Leave the bag off the shelf.",
+          "Books below, bag above."
          ],
          "answer": 3,
          "why": {
-          "Put the pair on the upper rack and the single object on the lower rack.": "This swaps the correct racks for the objects.",
-          "Put both objects on the lower rack and leave the single object out.": "This leaves the single object without a rack.",
-          "Put all three objects together on the upper rack.": "Only one object can be placed on the top rack."
+          "Put all three on one shelf.": "One shelf cannot hold the two places the page gives.",
+          "Leave the bag off the shelf.": "The bag has a place on the top shelf, so leaving it out is wrong.",
+          "Put the bag under the books.": "That puts the bag below, where the books belong, not on the top shelf."
          },
-         "explanation": "This places two objects at the bottom and one at the top.",
+         "explanation": "The books belong on the bottom shelf and the bag on the top shelf, so the books go below the bag. Putting all three on one shelf or leaving the bag out would not use both places the page gives, and the bag under the books would put it in the wrong place.",
          "anchor": "mathematics-g1-ch1-l6-a1",
          "focus": -1
         },
@@ -5374,7 +5393,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child asks, “Is my tumbler long or round?”",
+         "prompt": "You ask, “Is my tumbler long or round?”",
          "steps": [
           "Look from more than one view, because both views matter.",
           "Use tall or wide to show why, because one dimension can help.",
@@ -6055,8 +6074,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At the market, the long basket is 10 cm long and the round pot is 6 cm wide. What is the sum of the basket's length and the pot's width in cm?",
-         "explanation": "The basket's length is 10 cm and the pot's width is 6 cm. Add 10 cm and 6 cm because both measurements are needed. The sum is 16 cm, so the answer is 16 cm.",
+         "prompt": "One child says a tumbler is long. Another says it is round. Who is right?",
+         "explanation": "A tumbler looks long from the side and round from above, so both children can be right about different features. The page says to consider both views and explain the choice.",
          "steps": [
           "The basket's length is 10 cm and the pot's width is 6 cm.",
           "Add 10 cm and 6 cm because both measurements are needed.",
@@ -6130,13 +6149,17 @@
           "total": "?"
          },
          "options": [
-          "-4",
-          "16",
-          "6",
-          "4"
+          "Neither child.",
+          "Only the second child.",
+          "Only the first child.",
+          "Both, from different sides."
          ],
-         "answer": 1,
-         "why": {},
+         "answer": 3,
+         "why": {
+          "Only the first child.": "The tumbler also looks round from above, so the second view is not wrong.",
+          "Only the second child.": "From the side the tumbler looks long, so the first view is not wrong either.",
+          "Neither child.": "Both descriptions fit one view of the tumbler, so neither is wrong."
+         },
          "id": "mathematics-g1-ch2-l1-c8",
          "src": [
           {
@@ -6149,7 +6172,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch2-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -6415,7 +6438,7 @@
           "deep",
           "explain"
          ],
-         "prompt": "A child says, “My pencil box is long.” What makes this answer complete?",
+         "prompt": "You say, “My pencil box is long.” What makes this answer complete?",
          "options": [
           "Adding the word round, without any reason.",
           "Adding another copy of the word long.",
@@ -6459,7 +6482,7 @@
           "deep",
           "apply"
          ],
-         "prompt": "A child wants to name one long thing and one round thing. What should the child do?",
+         "prompt": "You want to name one long thing and one round thing. What should you do?",
          "options": [
           "Choose only long things, and stop after naming them.",
           "Choose only round things, and stop after naming them.",
@@ -6581,7 +6604,7 @@
           "deep",
           "correct labels"
          ],
-         "prompt": "A child swaps the ball and pencil box labels. What should the child do?",
+         "prompt": "You swap the ball and pencil box labels. What should you do?",
          "options": [
           "Call both things long, then explain why each fits.",
           "Call the ball long and the pencil box round, then explain why.",
@@ -6919,7 +6942,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child draws 5 round objects and 4 long objects. How many objects are drawn in all?",
+         "prompt": "You draw 5 round objects and 4 long objects. How many objects are drawn in all?",
          "explanation": "There are 5 round drawings and 4 long drawings. Add both groups to find the total number of drawings. 5 + 4 = 9 objects.",
          "steps": [
           "There are 5 round drawings and 4 long drawings.",
@@ -6933,7 +6956,7 @@
           "9 (generated problem)"
          ],
          "gen": {
-          "template": "A child draws {round_count} round objects and {long_count} long objects. How many objects are drawn in all?",
+          "template": "You draw {round_count} round objects and {long_count} long objects. How many objects are drawn in all?",
           "params": {
            "round_count": [
             2,
@@ -7807,7 +7830,7 @@
           "deep",
           "apply rule"
          ],
-         "prompt": "A child has one round thing. What shape should another thing have?",
+         "prompt": "You have one round thing. What shape should another thing have?",
          "options": [
           "A shape like the first thing",
           "A shape with no clear pattern",
@@ -7841,7 +7864,7 @@
           "deep",
           "combine rules"
          ],
-         "prompt": "A child makes a house from waste things. Which things should the child choose?",
+         "prompt": "You make a house from waste things. Which things should you choose?",
          "options": [
           "Things that have the same shape",
           "Things that have different shapes",
@@ -7880,7 +7903,7 @@
           "deep",
           "find error"
          ],
-         "prompt": "The teacher asks for a long object. A child draws a round thing. What should the child do?",
+         "prompt": "The teacher asks for a long object. You draw a round thing. What should you do?",
          "options": [
           "match different shaped things",
           "draw a long thing instead",
@@ -7919,20 +7942,20 @@
           "deep",
           "find error"
          ],
-         "prompt": "A child says, “I can only use these things.” A notebook, book, pencil box and water bottle are shown. What is wrong?",
+         "prompt": "A child says, 'I can only use these four things.' What is wrong with that?",
          "options": [
-          "They should only be used for drawing.",
-          "They can be used, but they are not the only choices.",
-          "They must all be used together.",
-          "They cannot be used for any model."
+          "They are only for drawing.",
+          "Other things can be used too.",
+          "They must all be joined.",
+          "Nothing can be used."
          ],
          "answer": 1,
          "why": {
-          "They cannot be used for any model.": "This wrongly says useful materials cannot be used.",
-          "They must all be used together.": "This wrongly thinks all listed things must be joined.",
-          "They should only be used for drawing.": "This confuses drawing activities with making models."
+          "Nothing can be used.": "The page uses these very things, so they are not forbidden.",
+          "They must all be joined.": "The page says to match shapes, not to join every single thing.",
+          "They are only for drawing.": "They are for making models, not only for drawing."
          },
-         "explanation": "These things can be used, and other same-shaped things are choices.",
+         "explanation": "The four things can be used, but they are not the only choices: any used or waste object with a matching shape works, so a child can pick others too. Saying nothing can be used or that all must be joined is the opposite of the page's advice.",
          "f": [
           "2.1",
           "2.2",
@@ -8353,8 +8376,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A sloping path is 15 cm long and is divided into 5 equal stretches. A round dholak rolls one stretch at a time. How many cm is one stretch?",
-         "explanation": "The whole sloping path is 15 cm long. There are 5 equal stretches, so divide the total length by 5. One stretch is 3 cm, since 15 divided by 5 is 3.",
+         "prompt": "The grandmother rolls the lamb home inside a dholak. Why does the dholak roll?",
+         "explanation": "A round thing rolls because its curved side turns over and over on the ground. A flat or cornered thing would slide or stop, which is why a round dholak could roll all the way home.",
          "steps": [
           "The whole sloping path is 15 cm long.",
           "There are 5 equal stretches, so divide the total length by 5.",
@@ -8417,13 +8440,17 @@
           "cols": 3
          },
          "options": [
-          "-10",
-          "10",
-          "3",
-          "20"
+          "It is round.",
+          "It is long.",
+          "It is flat.",
+          "It has corners."
          ],
-         "answer": 2,
-         "why": {},
+         "answer": 0,
+         "why": {
+          "It is long.": "Long things can slide, but rolling needs a curved, round side.",
+          "It is flat.": "A flat side rests on the ground and slides instead of turning over.",
+          "It has corners.": "Corners catch the ground and stop a thing from rolling."
+         },
          "id": "mathematics-g1-ch2-l3-c3",
          "src": [
           {
@@ -8439,8 +8466,8 @@
            "p": 15
           }
          ],
-         "anchor": "mathematics-g1-ch2-l3-a6",
-         "focus": -1
+         "anchor": "mathematics-g1-ch2-l3-a1",
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -9385,7 +9412,7 @@
          "tags": [
           "worked"
          ],
-         "prompt": "A child has 3 rolling marbles and 2 sliding marbles. How many marbles are there altogether?",
+         "prompt": "You have 3 rolling marbles and 2 sliding marbles. How many marbles are there altogether?",
          "steps": [
           "The rolling group has 3 marbles.",
           "The sliding group has 2 marbles.",
@@ -9407,7 +9434,7 @@
          },
          "result": "5",
          "gen": {
-          "template": "A child has {r} rolling marbles and {s} sliding marbles. How many marbles are there altogether?",
+          "template": "You have {r} rolling marbles and {s} sliding marbles. How many marbles are there altogether?",
           "params": {
            "r": [
             2,
@@ -9494,7 +9521,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child finds a carrom gotti on a flat board. It rolls instead of sliding. How should we name the movement?",
+         "prompt": "You find a carrom gotti on a flat board. It rolls instead of sliding. How should we name the movement?",
          "steps": [
           "It rolled, so the movement was rolling.",
           "Rolling objects get an R, so we use R.",
@@ -9531,15 +9558,15 @@
           "gotti",
           "carrom"
          ],
-         "prompt": "What is the striker also called?",
+         "prompt": "Why does a ball roll but a box does not?",
          "options": [
-          "a gotti",
-          "a flat surface",
-          "a carrom",
-          "a corner"
+          "the box's weight",
+          "the box's smoothness",
+          "the ball's shape",
+          "the ball's size"
          ],
-         "answer": 0,
-         "explanation": "Great choice! A gotti is another name for the striker.",
+         "answer": 2,
+         "explanation": "A ball rolls because it is round, and a round shape turns over as it moves. A box is flat, so it slides instead. Weight, size and smoothness do not make the difference.",
          "src": [
           {
            "ch": 2,
@@ -9550,8 +9577,13 @@
            "p": 16
           }
          ],
+         "why": {
+          "the box's weight": "A heavy round ball still rolls; weight is not what decides it.",
+          "the ball's size": "A small box still slides and a big ball still rolls, so size is not the reason.",
+          "the box's smoothness": "A smoother box would slide more easily, not roll."
+         },
          "anchor": "mathematics-g1-ch2-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -9718,7 +9750,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child has 3 toys that roll only and 5 toys that can both roll and slide. How many toys can roll?",
+         "prompt": "You have 3 toys that roll only and 5 toys that can both roll and slide. How many toys can roll?",
          "explanation": "The 3 toys roll only. The 5 toys can do both, so they can roll too. Add these rolling groups: 3 + 5 = 8. The answer is 8 toys.",
          "steps": [
           "The 3 toys roll only.",
@@ -9733,7 +9765,7 @@
           "8 (generated problem)"
          ],
          "gen": {
-          "template": "A child has {r} toys that roll only and {b} toys that can both roll and slide. How many toys can roll?",
+          "template": "You have {r} toys that roll only and {b} toys that can both roll and slide. How many toys can roll?",
           "params": {
            "r": [
             2,
@@ -10195,7 +10227,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child sorts 5 objects that roll only, 5 objects that slide only, and 2 objects that can do both. How many objects can roll or slide?",
+         "prompt": "You sort 5 objects that roll only, 5 objects that slide only, and 2 objects that can do both. How many objects can roll or slide?",
          "explanation": "First add the objects that roll only and slide only: 5 + 5 = 10. Now add the 2 objects that can do both: 10 + 2 = 12. Every object in the three groups can roll or slide. The answer is 12 objects.",
          "steps": [
           "First add the objects that roll only and slide only: 5 + 5 = 10.",
@@ -10211,7 +10243,7 @@
           "5 (generated problem)"
          ],
          "gen": {
-          "template": "A child sorts {r} objects that roll only, {s} objects that slide only, and {b} objects that can do both. How many objects can roll or slide?",
+          "template": "You sort {r} objects that roll only, {s} objects that slide only, and {b} objects that can do both. How many objects can roll or slide?",
           "params": {
            "r": [
             2,
@@ -10386,7 +10418,7 @@
           "deep",
           "classify"
          ],
-         "prompt": "A coin rolls on a flat table. What letter should the child use?",
+         "prompt": "A coin rolls on a flat table. What letter should you use?",
          "options": [
           "It gets an R because it rolls.",
           "It gets an R because it slides.",
@@ -10566,7 +10598,7 @@
          "tags": [
           "worked"
          ],
-         "prompt": "A child has 4 cardboard boxes on the table and 4 cardboard boxes on the floor. How many cardboard boxes are there altogether?",
+         "prompt": "You have 4 cardboard boxes on the table and 4 cardboard boxes on the floor. How many cardboard boxes are there altogether?",
          "steps": [
           "There are 4 boxes on the table and 4 boxes on the floor.",
           "Add the two groups because we need the total number of boxes.",
@@ -10587,7 +10619,7 @@
          },
          "result": "8",
          "gen": {
-          "template": "A child has {a} cardboard boxes on the table and {b} cardboard boxes on the floor. How many cardboard boxes are there altogether?",
+          "template": "You have {a} cardboard boxes on the table and {b} cardboard boxes on the floor. How many cardboard boxes are there altogether?",
           "params": {
            "a": [
             2,
@@ -11462,7 +11494,7 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A child only draws a face on a puppet box. What puppet-making step is missing?",
+         "prompt": "You only draws a face on a puppet box. What puppet-making step is missing?",
          "options": [
           "Find a favourite story for puppets",
           "Make a slit in the front",
@@ -11624,7 +11656,7 @@
           "case"
          ],
          "context": "A class is preparing a model display. One child draws round objects, while another draws long objects. The children look at notebooks, books, a pencil box and a water bottle, then gather used or waste objects whose shapes look alike. They make a house, a toy or a robot, and place all their collected things on a classroom table. Before the display, each child tells the group why those objects were chosen.",
-         "prompt": "The teacher now asks for long objects instead of round objects. What should the child do next?",
+         "prompt": "The teacher now asks for long objects instead of round objects. What should you do next?",
          "options": [
           "Sketch the long-shaped items instead.",
           "Draw every item without looking at its shape.",
@@ -11790,7 +11822,7 @@
           "case"
          ],
          "context": "Children bring cardboard boxes for project work. They decorate the fronts with eyes, mouths and noses. With help from a parent or teacher, one child makes a puppet and plays with it. The class uses favourite stories as ideas for more puppets, then puts on a puppet show in the classroom. Another group makes towers with different objects to find which shapes give taller, stable towers. They also use clay to create different shapes and objects.",
-         "prompt": "What should the child do if the front of the cardboard box does not have a slit?",
+         "prompt": "What should you do if the front of the cardboard box does not have a slit?",
          "options": [
           "Make an opening in the front of the box.",
           "Cover the front of the box with clay.",
@@ -12425,21 +12457,26 @@
           "birds"
          ],
          "title": "Who Is Eating?",
-         "prompt": "Who is eating the mango when the birds first watch?",
+         "prompt": "The squirrel is eating a mango. One bird joins it. What happens to the number of eaters?",
          "options": [
-          "group",
-          "squirrel",
-          "mango",
-          "bird"
+          "It becomes zero.",
+          "It grows by one.",
+          "It shrinks by one.",
+          "It stays the same."
          ],
          "answer": 1,
-         "explanation": "The birds watch a squirrel eating the mango.",
+         "explanation": "The squirrel was one eater, and the joining bird makes two, so the group grows by one. Nothing is taken away, which is why it cannot shrink or stay the same.",
          "src": [
           {
            "ch": 3,
            "p": 18
           }
          ],
+         "why": {
+          "It stays the same.": "The bird joins the squirrel, so the group is bigger, not the same size.",
+          "It shrinks by one.": "Joining adds an eater; nothing leaves the mango.",
+          "It becomes zero.": "Two birds and animals are eating, so the number is not zero."
+         },
          "anchor": "mathematics-g1-ch3-l1-a1",
          "focus": 0
         },
@@ -12581,21 +12618,26 @@
           "counting"
          ],
          "title": "The Final Count",
-         "prompt": "How many birds and animals ate the mango at the end?",
+         "prompt": "When the first bird joined, 2 were eating. At the end, 9 had eaten. How many more joined after that?",
          "options": [
+          "11",
+          "2",
           "9",
-          "8",
-          "7",
-          "6"
+          "7"
          ],
-         "answer": 0,
-         "explanation": "Nine birds and animals ate the mango at the end.",
+         "answer": 3,
+         "explanation": "Nine ate at the end and two were eating when the first bird joined, and 9 - 2 = 7, so seven more joined after that. Eleven would add the two numbers instead of finding the difference.",
          "src": [
           {
            "ch": 3,
            "p": 19
           }
          ],
+         "why": {
+          "9": "Nine is how many ate at the end, not how many more joined later.",
+          "2": "Two were already eating; the question asks for the later joiners.",
+          "11": "Eleven adds 9 and 2 instead of finding the difference."
+         },
          "anchor": "mathematics-g1-ch3-l1-a1",
          "focus": 2
         },
@@ -12724,7 +12766,7 @@
           "deep",
           "checking claims"
          ],
-         "prompt": "Nine birds and animals ate a mango. A child says nine birds ate. Why is that wrong?",
+         "prompt": "Nine birds and animals ate a mango. You say nine birds ate. Why is that wrong?",
          "options": [
           "The squirrel never ate the mango.",
           "The squirrel is left out of it.",
@@ -13007,6 +13049,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch3-l2-a3",
+         "difficulty": 1,
+         "tags": [
+          "fingers",
+          "friends"
+         ],
+         "prompt": "A child shows 3 fingers on one hand and 2 on the other. How many fingers is that altogether?",
+         "options": [
+          "5",
+          "6",
+          "2",
+          "3"
+         ],
+         "answer": 0,
+         "explanation": "Three fingers and two fingers make five altogether, because 3 + 2 = 5. Six would be 3 + 3, which uses the same hand twice.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 21
+          }
+         ],
+         "why": {
+          "3": "Three is only the first hand; the second hand adds two more.",
+          "2": "Two is only the second hand; the first hand adds three more.",
+          "6": "Six is 3 + 3, which counts the first hand twice."
+         },
+         "anchor": "mathematics-g1-ch3-l2-a1",
+         "focus": 2
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g1-ch3-l2-a2",
          "difficulty": 1,
@@ -13026,32 +13099,6 @@
          ],
          "anchor": "mathematics-g1-ch3-l2-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch3-l2-a3",
-         "difficulty": 1,
-         "tags": [
-          "fingers",
-          "friends"
-         ],
-         "prompt": "How many fingers does one child show to a friend?",
-         "options": [
-          "four",
-          "two",
-          "nine",
-          "three"
-         ],
-         "answer": 3,
-         "explanation": "Great spotting! One child shows three fingers to a friend.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 21
-          }
-         ],
-         "anchor": "mathematics-g1-ch3-l2-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -13231,7 +13278,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child claps in sets of four, saying “four” for each set, and there are 8 claps in all. How many fours does the child say?",
+         "prompt": "You clap in sets of four, saying “four” for each set, and there are 8 claps in all. How many fours do you say?",
          "explanation": "There are 8 claps in all. Each complete set has 4 claps and is called one four. Counting complete sets of four gives 2 fours. You say 2 fours.",
          "steps": [
           "There are 8 claps in all.",
@@ -13246,7 +13293,7 @@
           "8 (generated problem)"
          ],
          "gen": {
-          "template": "A child claps in sets of four, saying “four” for each set, and there are {a} claps in all. How many fours does the child say?",
+          "template": "You clap in sets of four, saying “four” for each set, and there are {a} claps in all. How many fours do you say?",
           "params": {
            "a": [
             4,
@@ -13264,7 +13311,7 @@
            "There are {a} claps in all.",
            "Each complete set has {group_size} claps and is called one four.",
            "Counting complete sets of four gives {groups} fours.",
-           "The child says {answer} fours."
+           "You say {answer} fours."
           ],
           "model": {
            "type": "groups",
@@ -14002,23 +14049,28 @@
           "drawing event",
           "ekta diwas"
          ],
-         "prompt": "What is held for children on Ekta Diwas?",
+         "prompt": "On Ekta Diwas, Ravi draws 4 lines and Meera draws fewer than 4. How many lines might Meera draw?",
          "options": [
-          "a reading event",
-          "a cooking event",
-          "a drawing event",
-          "a singing event"
+          "4",
+          "6",
+          "3",
+          "5"
          ],
          "answer": 2,
-         "explanation": "A drawing event is held on Ekta Diwas.",
+         "explanation": "Fewer than four means a number below 4, and 3 is below 4, so Meera might draw 3 lines. Four is equal, and five or six are more, which is why they do not fit 'fewer'.",
          "src": [
           {
            "ch": 3,
            "p": 23
           }
          ],
+         "why": {
+          "4": "Four is equal to Ravi's lines, not fewer.",
+          "5": "Five is more than four, not fewer.",
+          "6": "Six is more than four, not fewer."
+         },
          "anchor": "mathematics-g1-ch3-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -17209,20 +17261,20 @@
           "deep",
           "equal groups"
          ],
-         "prompt": "We make cards from one to nine. We put the same number of objects on each card. There are four cups and seven spoons. What do we find about the cards, cups, and spoons?",
+         "prompt": "There are 4 cups and 7 spoons. Which is true?",
          "options": [
-          "Every card has a different number of objects, and spoons are fewer.",
-          "Every card has a different number of objects, and cups are fewer.",
-          "Every card has the same number of objects, and spoons are fewer.",
-          "Every card has the same number of objects, and cups are fewer."
+          "There are 11 spoons.",
+          "There are the same number.",
+          "There are more cups than spoons.",
+          "There are fewer cups than spoons."
          ],
          "answer": 3,
          "why": {
-          "Every card has the same number of objects, and spoons are fewer.": "The card part is right, but seven is more than four.",
-          "Every card has a different number of objects, and cups are fewer.": "The comparison is right, but equal card counts do not change.",
-          "Every card has a different number of objects, and spoons are fewer.": "The card part is wrong, and seven is more than four."
+          "There are more cups than spoons.": "Four is smaller than seven, so the cups are not more.",
+          "There are the same number.": "Four and seven are different counts.",
+          "There are 11 spoons.": "The page gives 7 spoons; 11 would be the cups and spoons added."
          },
-         "explanation": "The cards use equal numbers, and four is less than seven.",
+         "explanation": "Four is less than seven, so the cups are fewer than the spoons. Seven is more than four, the counts are not equal, and the spoons are 7, not 11.",
          "f": [
           "5.10",
           "5.11",
@@ -17518,7 +17570,7 @@
           "case"
          ],
          "context": "During a mathematics activity, you are given pictures of objects to sort. You circle the objects that are one in number, then continue through two, three, four, five, six, seven, eight, and nine. You first colour eight stars, next colour five flowers, and then colour six balls. The pictures help you practise noticing how many objects are shown before circling or colouring them.",
-         "prompt": "Why does the child circle the objects that are three in number?",
+         "prompt": "Why do you circle the objects that are three in number?",
          "options": [
           "Because the number of objects matches two.",
           "Because the number of objects matches nine.",
@@ -17543,7 +17595,7 @@
           "exam",
           "written"
          ],
-         "prompt": "How does the child decide which objects to circle?",
+         "prompt": "How do you decide which objects to circle?",
          "answer": "You look at the number of objects in each group and matches it with the matching counting fact. The matching objects are circled. You check each number from one to nine, so an object group is circled for the correct number only.",
          "points": [
           "Looks at how many objects there are.",
@@ -18109,7 +18161,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child sees a dot card and wants to know its number without counting every dot. What should the child do?",
+         "prompt": "You see a dot card and want to know its number without counting every dot. What should you do?",
          "steps": [
           "You look at the whole card because flash cards help children recognise numbers.",
           "You name the number at once because recognition without counting is called subitisation.",
@@ -18688,7 +18740,7 @@
           "deep",
           "explain"
          ],
-         "prompt": "A child looks at a flash card and names its number at once. Which action shows subitisation?",
+         "prompt": "You look at a flash card and name its number at once. Which action shows subitisation?",
          "options": [
           "Counting every dot on the card one by one.",
           "Recognising the number without counting every dot.",
@@ -18886,23 +18938,28 @@
           "buttons",
           "gola"
          ],
-         "prompt": "How many buttons are on Gola's shirt at first?",
+         "prompt": "Gola's shirt has 4 buttons. One pops off and rolls away. How many buttons are left?",
          "options": [
-          "1",
+          "3",
           "5",
-          "2",
+          "0",
           "4"
          ],
-         "answer": 3,
-         "explanation": "The text says that Gola's shirt has four buttons.",
+         "answer": 0,
+         "explanation": "Four buttons take away one leaves three, because 4 - 1 = 3. The shirt only shows zero after every button has gone, not after one.",
          "src": [
           {
            "ch": 4,
            "p": 35
           }
          ],
+         "why": {
+          "4": "No button was lost in this answer; one did pop off.",
+          "5": "Losing a button makes fewer, not more.",
+          "0": "Zero comes only when all four have gone."
+         },
          "anchor": "mathematics-g1-ch4-l2-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -20611,7 +20668,7 @@
          "tags": [
           "worked"
          ],
-         "prompt": "A child shows 3 fingers on one hand. How many fingers must a friend show on the other hand to make 5 fingers in all?",
+         "prompt": "You show 3 fingers on one hand. How many fingers must a friend show on the other hand to make 5 fingers in all?",
          "steps": [
           "The first child shows 3 fingers.",
           "To make 5 fingers together, the friend shows 5 - 3 = 2 fingers.",
@@ -20633,7 +20690,7 @@
          },
          "result": "2",
          "gen": {
-          "template": "A child shows {n} fingers on one hand. How many fingers must a friend show on the other hand to make 5 fingers in all?",
+          "template": "You show {n} fingers on one hand. How many fingers must a friend show on the other hand to make 5 fingers in all?",
           "params": {
            "n": [
             2,
@@ -20789,7 +20846,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "There are 10 fingers on two hands. A child shows 2 fingers, while the other fingers are folded. How many fingers are folded?",
+         "prompt": "There are 10 fingers on two hands. You show 2 fingers, while the other fingers are folded. How many fingers are folded?",
          "explanation": "One child shows 2 fingers. The shown and folded fingers make 10, so 2 + 8 = 10 fingers. Therefore, 8 fingers are folded.",
          "steps": [
           "One child shows 2 fingers.",
@@ -20805,7 +20862,7 @@
           "8 (generated problem)"
          ],
          "gen": {
-          "template": "There are 10 fingers on two hands. A child shows {n} fingers, while the other fingers are folded. How many fingers are folded?",
+          "template": "There are 10 fingers on two hands. You show {n} fingers, while the other fingers are folded. How many fingers are folded?",
           "params": {
            "n": [
             2,
@@ -20894,7 +20951,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch4-l4-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -20903,7 +20960,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "One hand has 5 fingers in all. A child shows 2 fingers and folds the other fingers. How many fingers are folded?",
+         "prompt": "One hand has 5 fingers in all. You show 2 fingers and fold the other fingers. How many fingers are folded?",
          "explanation": "One hand has 5 fingers, and 2 of them are shown. The folded fingers are 5 - 2 = 3. Therefore, 3 fingers are folded.",
          "steps": [
           "One hand has 5 fingers, and 2 of them are shown.",
@@ -20917,7 +20974,7 @@
           "5 (generated problem)"
          ],
          "gen": {
-          "template": "One hand has 5 fingers in all. A child shows {n} fingers and folds the other fingers. How many fingers are folded?",
+          "template": "One hand has 5 fingers in all. You show {n} fingers and fold the other fingers. How many fingers are folded?",
           "params": {
            "n": [
             2,
@@ -21020,7 +21077,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "At a market, a child puts 5 laddoos in a basket and holds 2 laddoos in one hand. How many laddoos are in the other hand so the two hands make 5?",
+         "prompt": "At a market, you put 5 laddoos in a basket and hold 2 laddoos in one hand. How many laddoos are in the other hand so the two hands make 5?",
          "explanation": "There are 5 laddoos, and one hand holds 2. The other hand holds 5 - 2 = 3. So the other hand holds 3 laddoos.",
          "steps": [
           "There are 5 laddoos, and one hand holds 2.",
@@ -21034,7 +21091,7 @@
           "5 (generated problem)"
          ],
          "gen": {
-          "template": "At a market, a child puts 5 laddoos in a basket and holds {n} laddoos in one hand. How many laddoos are in the other hand so the two hands make 5?",
+          "template": "At a market, you put 5 laddoos in a basket and hold {n} laddoos in one hand. How many laddoos are in the other hand so the two hands make 5?",
           "params": {
            "n": [
             2,
@@ -21220,7 +21277,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "At a bus stop, a child has 10 bus tickets and puts 4 tickets in the left hand. How many tickets are in the right hand so the two hands hold all 10 tickets?",
+         "prompt": "At a bus stop, you have 10 bus tickets and put 4 tickets in the left hand. How many tickets are in the right hand so the two hands hold all 10 tickets?",
          "explanation": "The left hand holds 4 tickets. The two hands must hold 10, so 10 - 4 = 6. The right hand holds 6 tickets.",
          "steps": [
           "The left hand holds 4 tickets.",
@@ -21234,7 +21291,7 @@
           "6 (generated problem)"
          ],
          "gen": {
-          "template": "At a bus stop, a child has 10 bus tickets and puts {n} tickets in the left hand. How many tickets are in the right hand so the two hands hold all 10 tickets?",
+          "template": "At a bus stop, you have 10 bus tickets and put {n} tickets in the left hand. How many tickets are in the right hand so the two hands hold all 10 tickets?",
           "params": {
            "n": [
             2,
@@ -21452,7 +21509,7 @@
            "unfolded": "10-folded"
           },
           "steps": [
-           "The child folds {n} fingers on one hand and {m} fingers on the other.",
+           "You fold {n} fingers on one hand and {m} fingers on the other.",
            "Altogether, {n} + {m} = {folded} fingers are folded.",
            "The unfolded fingers are 10 - {folded} = {answer} fingers."
           ],
@@ -21529,7 +21586,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child shows 2 fingers on one hand and 3 fingers on the other. How many more fingers must be shown to make 10 fingers in all?",
+         "prompt": "You show 2 fingers on one hand and 3 fingers on the other. How many more fingers must be shown to make 10 fingers in all?",
          "explanation": "You show 2 fingers on one hand and 3 fingers on the other. Together, the two hands show 2 + 3 = 5 fingers. To reach 10 fingers, we need 10 - 5 = 5 more fingers.",
          "steps": [
           "You show 2 fingers on one hand and 3 fingers on the other.",
@@ -21544,7 +21601,7 @@
           "5 (generated problem)"
          ],
          "gen": {
-          "template": "A child shows {n} fingers on one hand and {m} fingers on the other. How many more fingers must be shown to make 10 fingers in all?",
+          "template": "You show {n} fingers on one hand and {m} fingers on the other. How many more fingers must be shown to make 10 fingers in all?",
           "params": {
            "n": [
             2,
@@ -21566,7 +21623,7 @@
            "needed": "10-shown"
           },
           "steps": [
-           "The child shows {n} fingers on one hand and {m} fingers on the other.",
+           "You show {n} fingers on one hand and {m} fingers on the other.",
            "Together, the two hands show {n} + {m} = {shown} fingers.",
            "To reach 10 fingers, we need 10 - {shown} = {answer} more fingers."
           ],
@@ -22877,7 +22934,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child counts 15 red blocks and 11 blue blocks. Which group has more?",
+         "prompt": "You count 15 red blocks and 11 blue blocks. Which group has more?",
          "steps": [
           "Count the red blocks because counting gives each group a number.",
           "Count the blue blocks because its number must be known too.",
@@ -23034,8 +23091,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "Circle the biggest number: 6, 8, 10.",
-         "explanation": "The three numbers are 6, 8, and 10. Compare them from biggest to smallest. The biggest number is 10. The answer is 10.",
+         "prompt": "Which number is the biggest: 6, 8 or 10?",
+         "explanation": "Ten is the biggest of the three numbers, because counting 6, 8, 10 goes up. Twelve is larger than ten, but it is not one of the numbers you were asked to compare.",
          "steps": [
           "The three numbers are 6, 8, and 10.",
           "Compare them from biggest to smallest.",
@@ -23135,14 +23192,14 @@
          "options": [
           "6",
           "10",
-          "9",
+          "12",
           "8"
          ],
          "answer": 1,
          "why": {
-          "6": "You chose the smallest number instead of the biggest.",
-          "8": "You chose the middle number instead of the biggest.",
-          "9": "You chose the number just below the biggest instead of the biggest."
+          "12": "Twelve is bigger than ten, but the question asks for the biggest of 6, 8 and 10.",
+          "8": "Eight is bigger than 6 but smaller than 10.",
+          "6": "Six is the smallest of the three numbers."
          },
          "id": "mathematics-g1-ch4-l6-c3",
          "src": [
@@ -24053,7 +24110,7 @@
           "case"
          ],
          "context": "During a Dotty Bug game, a coloured box shows the same number of dots as the dice. Two children take turns and roll the dice again. One child has four coloured boxes and the other has six. The children also examine Dotty Bug, write the number of dots on each bug, and make a dot design with tamarind seeds. Flash cards with patterns from 1 to 9 help them recognise each number quickly.",
-         "prompt": "A flash card shows four dots. What best shows that the child can use subitisation?",
+         "prompt": "A flash card shows four dots. What best shows that you can use subitisation?",
          "options": [
           "You count the dots but does not name a number.",
           "You name one because only one dot was noticed.",
@@ -24185,7 +24242,7 @@
           "case"
          ],
          "context": "At a finger game, children use both hands and follow a pattern. One child shows 3 fingers. The friend shows some fingers so their fingers make 5. Next, one child shows some fingers, and the other child shows the fingers that are folded. The children write their number pairs in a table. Each number pair is of 10, and the pattern helps them write more pairs.",
-         "prompt": "A child has shown 3 fingers. What should the friend do next?",
+         "prompt": "You have shown 3 fingers. What should the friend do next?",
          "options": [
           "Add just enough fingers to make the total 5.",
           "Keep every remaining finger folded.",
@@ -24254,7 +24311,7 @@
           "exam",
           "written"
          ],
-         "prompt": "How does colouring a tens frame and matching a group of ten help a child show a number?",
+         "prompt": "How does colouring a tens frame and matching a group of ten help you show a number?",
          "answer": "Colouring a tens frame helps you show a number. You can encircle a group of ten and match it with the correct number card. You can count what is shown and write the number as the answer.",
          "points": [
           "A tens frame shows the number.",
@@ -26273,7 +26330,7 @@
           "How many fingers are on both hands and feet",
           "How many brothers and sisters the parents have",
           "How many numbers can be counted on the fingers",
-          "How many family members the child and friend have"
+          "How many family members you and friend have"
          ],
          "answer": 1,
          "explanation": "It asks for the parents' brothers and sisters together.",
@@ -26293,7 +26350,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child has 4 fingers on one hand and 4 fingers on the other hand. How many fingers are on both hands?",
+         "prompt": "You have 4 fingers on one hand and 4 fingers on the other hand. How many fingers are on both hands?",
          "explanation": "One hand has 4 fingers and the other has 4 fingers. To find the number on both hands, add the two counts. 4 + 4 = 8 fingers.",
          "steps": [
           "One hand has 4 fingers and the other has 4 fingers.",
@@ -26306,7 +26363,7 @@
           "8 (generated problem)"
          ],
          "gen": {
-          "template": "A child has {a} fingers on one hand and {b} fingers on the other hand. How many fingers are on both hands?",
+          "template": "You have {a} fingers on one hand and {b} fingers on the other hand. How many fingers are on both hands?",
           "params": {
            "a": [
             4,
@@ -26504,7 +26561,7 @@
           "answer": "n",
           "vals": {},
           "steps": [
-           "The child counts from 1 to {n}.",
+           "You count from 1 to {n}.",
            "Each whole number gives one counting step, so the number of numbers counted is the last number.",
            "The count reaches {answer}."
           ],
@@ -26564,7 +26621,7 @@
           ],
           [
            "Friends' question",
-           "The child and friend's family members"
+           "You and friend's family members"
           ],
           [
            "Hands and feet question",
@@ -26739,7 +26796,7 @@
           "answer": "child_family+friend_family",
           "vals": {},
           "steps": [
-           "The child has {child_family} family members.",
+           "You have {child_family} family members.",
            "The friend has {friend_family} family members.",
            "Adding the two groups gives {answer} family members altogether."
           ],
@@ -26756,7 +26813,7 @@
             }
            ]
           },
-          "hint": "Add the child's family members and the friend's family members.",
+          "hint": "Add your family members and the friend's family members.",
           "wrong": [],
           "wrongWhy": []
          },
@@ -27216,15 +27273,15 @@
           "sums",
           "totals"
          ],
-         "prompt": "What is the total in the first bead sum?",
+         "prompt": "The first bead sum is 3 beads and 4 beads. How many beads altogether?",
          "options": [
           "6",
-          "9",
-          "5",
-          "7"
+          "3",
+          "7",
+          "4"
          ],
-         "answer": 3,
-         "explanation": "Three and four make seven. You added both parts of the sum.",
+         "answer": 2,
+         "explanation": "Three beads and four beads make seven altogether, because 3 + 4 = 7. Counting on from three: four, five, six, seven. Six would be one short.",
          "derived": [
           "first bead total = 3 + 4 = 7"
          ],
@@ -27234,6 +27291,11 @@
            "p": 53
           }
          ],
+         "why": {
+          "6": "Six is one short of the total; counting on from 3 reaches 7.",
+          "4": "Four is only the second group of beads.",
+          "3": "Three is only the first group of beads."
+         },
          "anchor": "mathematics-g1-ch5-l3-a1",
          "focus": 0
         },
@@ -27271,7 +27333,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child takes 2 hops and then 5 more hops along a number strip. How many hops does the child take altogether?",
+         "prompt": "You take 2 hops and then 5 more hops along a number strip. How many hops do you take altogether?",
          "explanation": "You take 2 hops first. You then take 5 more hops. Adding both parts gives 7 hops altogether.",
          "steps": [
           "You take 2 hops first.",
@@ -27285,7 +27347,7 @@
           "7 (generated problem)"
          ],
          "gen": {
-          "template": "A child takes {a} hops and then {b} more hops along a number strip. How many hops does the child take altogether?",
+          "template": "You take {a} hops and then {b} more hops along a number strip. How many hops do you take altogether?",
           "params": {
            "a": [
             2,
@@ -27306,8 +27368,8 @@
            "total": "a+b"
           },
           "steps": [
-           "The child takes {a} hops first.",
-           "The child then takes {b} more hops.",
+           "You take {a} hops first.",
+           "You then take {b} more hops.",
            "Adding both parts gives {answer} hops altogether."
           ],
           "model": {
@@ -28558,15 +28620,15 @@
           "altogether",
           "addition"
          ],
-         "prompt": "How many shells do Raghav and Sarita have altogether?",
+         "prompt": "Raghav has 4 shells and Sarita has 5. How many shells altogether?",
          "options": [
-          "four",
-          "six",
-          "five",
-          "nine"
+          "5",
+          "9",
+          "1",
+          "4"
          ],
-         "answer": 3,
-         "explanation": "Add four and five to get nine shells.",
+         "answer": 1,
+         "explanation": "Four shells and five shells make nine altogether, because 4 + 5 = 9. One would be the difference between their shells, not the total.",
          "derived": [
           "9 shells = 4 + 5"
          ],
@@ -28580,6 +28642,11 @@
            "p": 57
           }
          ],
+         "why": {
+          "4": "Four is only Raghav's shells; Sarita's five are still to be added.",
+          "5": "Five is only Sarita's shells; Raghav's four are still to be added.",
+          "1": "One is the difference between 4 and 5, not the total."
+         },
          "anchor": "mathematics-g1-ch5-l4-a1",
          "focus": -1
         },
@@ -28802,7 +28869,7 @@
           "We need one total, so we add the two amounts.",
           "2 + 5 = 7 books."
          ],
-         "hint": "Add the books that the child and the friend have.",
+         "hint": "Add the books that you and the friend have.",
          "derived": [
           "2 (generated problem)",
           "5 (generated problem)",
@@ -28826,7 +28893,7 @@
           "answer": "a+b",
           "vals": {},
           "steps": [
-           "The child has {a} books and the friend has {b} books.",
+           "You have {a} books and the friend has {b} books.",
            "We need one total, so we add the two amounts.",
            "{a} + {b} = {answer} books."
           ],
@@ -28843,7 +28910,7 @@
             }
            ]
           },
-          "hint": "Add the books that the child and the friend have.",
+          "hint": "Add the books that you and the friend have.",
           "wrong": [],
           "wrongWhy": []
          },
@@ -30491,7 +30558,7 @@
           "deep",
           "explain"
          ],
-         "prompt": "Six frogs sit. Two jump away. A child says three remain. Why?",
+         "prompt": "Six frogs sit. Two jump away. You say three remain. Why?",
          "options": [
           "Two leave, so six minus one is three.",
           "Two leave, so six minus two is four.",
@@ -30520,7 +30587,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch5-l5-a1",
-         "focus": 1
+         "focus": 0
         }
        ],
        "topicScene": "media/ch5-l5-india-faces-rural-kids-on-th-374a80.webp",
@@ -30829,7 +30896,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child starts at 7 on the number strip and hops backwards 2 steps. Which number does the child land on?",
+         "prompt": "You start at 7 on the number strip and hop backwards 2 steps. Which number do you land on?",
          "explanation": "You start at 7 on the number strip. Hopping backwards 2 steps means counting back 2 numbers. You land on 5.",
          "steps": [
           "You start at 7 on the number strip.",
@@ -30843,7 +30910,7 @@
           "7 (generated problem)"
          ],
          "gen": {
-          "template": "A child starts at {n} on the number strip and hops backwards {k} steps. Which number does the child land on?",
+          "template": "You start at {n} on the number strip and hop backwards {k} steps. Which number do you land on?",
           "params": {
            "n": [
             7,
@@ -30864,9 +30931,9 @@
            "landing": "n-k"
           },
           "steps": [
-           "The child starts at {n} on the number strip.",
+           "You start at {n} on the number strip.",
            "Hopping backwards {k} steps means counting back {k} numbers.",
-           "The child lands on {answer}."
+           "You land on {answer}."
           ],
           "model": {
            "type": "numberline",
@@ -31347,7 +31414,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child sees 10 balloons before some fly away. 3 balloons are left. How many balloons flew away?",
+         "prompt": "You see 10 balloons before some fly away. 3 balloons are left. How many balloons flew away?",
          "explanation": "There were 10 balloons before the balloons flew away. After the flight, 3 balloons are left. The number that flew away is 7.",
          "steps": [
           "There were 10 balloons before the balloons flew away.",
@@ -31361,7 +31428,7 @@
           "7 (generated problem)"
          ],
          "gen": {
-          "template": "A child sees {n} balloons before some fly away. {left} balloons are left. How many balloons flew away?",
+          "template": "You see {n} balloons before some fly away. {left} balloons are left. How many balloons flew away?",
           "params": {
            "n": [
             7,
@@ -31799,7 +31866,7 @@
           "The two dice are rolled together.",
           "The dots on both dice are counted.",
           "The two totals are compared.",
-          "The child with the larger total scores more."
+          "You with the larger total scores more."
          ],
          "explanation": "Compare your answer with the points a teacher looks for."
         },
@@ -32372,28 +32439,35 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g1-ch6-l1-a2",
+         "type": "mcq",
+         "id": "mathematics-g1-ch6-l1-a3",
          "difficulty": 1,
          "tags": [
-          "baskets",
-          "vegetables"
+          "tomatoes",
+          "baskets"
          ],
-         "prompt": "Each child took a basket and plucked vegetables.",
-         "answer": true,
-         "explanation": "Yes. Rumi and Shami each took a basket and plucked vegetables.",
+         "prompt": "One basket had 7 tomatoes and the other had 5. How many tomatoes altogether?",
+         "options": [
+          "13",
+          "2",
+          "12",
+          "7"
+         ],
+         "answer": 2,
+         "explanation": "Seven and five make twelve altogether, because 7 + 5 = 12. Thirteen would be one too many, and two would be the difference between the baskets, not the total.",
          "src": [
           {
            "ch": 6,
-           "p": 64
-          },
-          {
-           "ch": 6,
-           "p": 64
+           "p": 65
           }
          ],
+         "why": {
+          "13": "Thirteen is one more than 7 + 5.",
+          "7": "Seven is only one basket; the five in the other still count.",
+          "2": "Two is the difference between the baskets, not the total."
+         },
          "anchor": "mathematics-g1-ch6-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "worked",
@@ -32448,30 +32522,28 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g1-ch6-l1-a3",
+         "type": "truefalse",
+         "id": "mathematics-g1-ch6-l1-a2",
          "difficulty": 1,
          "tags": [
-          "tomatoes",
-          "baskets"
+          "baskets",
+          "vegetables"
          ],
-         "prompt": "How many tomatoes were in the basket with seven tomatoes?",
-         "options": [
-          "5",
-          "9",
-          "7",
-          "12"
-         ],
-         "answer": 2,
-         "explanation": "The text says that one basket had 7 tomatoes.",
+         "prompt": "Each child took a basket and plucked vegetables.",
+         "answer": true,
+         "explanation": "Yes. Rumi and Shami each took a basket and plucked vegetables.",
          "src": [
           {
            "ch": 6,
-           "p": 65
+           "p": 64
+          },
+          {
+           "ch": 6,
+           "p": 64
           }
          ],
          "anchor": "mathematics-g1-ch6-l1-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -33065,8 +33137,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A bus carries 3 schoolchildren, and each child has a basket with 5 radishes. How many radishes are on the bus altogether?",
-         "explanation": "There are 3 children, and each basket has 5 radishes. Count equal groups by multiplying: 3 x 5 = 15 radishes. The bus has 15 radishes altogether.",
+         "prompt": "One basket had 8 radishes and the other also had 8. How many radishes altogether?",
+         "explanation": "Eight radishes and eight more make sixteen altogether, because 8 + 8 = 16. Fifteen or seventeen would be one off, and eight is only one basket.",
          "steps": [
           "There are 3 children, and each basket has 5 radishes.",
           "Count equal groups by multiplying: 3 x 5 = 15 radishes.",
@@ -33129,13 +33201,17 @@
           "size": 5
          },
          "options": [
+          "16",
+          "8",
           "15",
-          "-2",
-          "2",
-          "8"
+          "17"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "8": "Eight is only one basket; the other eight still count.",
+          "15": "Fifteen is one short of 8 + 8.",
+          "17": "Seventeen is one more than 8 + 8."
+         },
          "id": "mathematics-g1-ch6-l1-c7",
          "src": [
           {
@@ -33157,8 +33233,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "For a cricket match, one team's vegetable basket has 8 carrots and the other team's basket has 7 carrots. How many more carrots does the first team have?",
-         "explanation": "The first team's basket has 8 carrots and the second team's basket has 7 carrots. Subtract the smaller count from the larger count: 8 - 7 = 1. The first team has 1 more carrots.",
+         "prompt": "One basket had 9 carrots and the other had 4. How many more carrots are in the first basket?",
+         "explanation": "Nine is five more than four, because 9 - 4 = 5. Thirteen would be the two baskets added together, not the difference between them.",
          "steps": [
           "The first team's basket has 8 carrots and the second team's basket has 7 carrots.",
           "Subtract the smaller count from the larger count: 8 - 7 = 1.",
@@ -33237,13 +33313,17 @@
           ]
          },
          "options": [
-          "1",
-          "56",
-          "-1",
-          "15"
+          "9",
+          "4",
+          "13",
+          "5"
          ],
-         "answer": 0,
-         "why": {},
+         "answer": 3,
+         "why": {
+          "13": "Thirteen adds the baskets instead of comparing them.",
+          "9": "Nine is the first basket on its own; the question asks how much more than four.",
+          "4": "Four is the second basket; the question asks for the difference."
+         },
          "id": "mathematics-g1-ch6-l1-c8",
          "src": [
           {
@@ -33768,7 +33848,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "There are 12 beads on a ginladi. A child counts 4 more. How many beads are counted?",
+         "prompt": "There are 12 beads on a ginladi. You count 4 more. How many beads are counted?",
          "steps": [
           "Start with 12 beads because that is the first group.",
           "Count 4 more beads because they must also be included.",
@@ -34495,7 +34575,7 @@
           "deep",
           "apply addition"
          ],
-         "prompt": "A child shows 6 beads on a ginladi. Then the child shows 8 more. How many beads are shown altogether?",
+         "prompt": "You show 6 beads on a ginladi. Then you show 8 more. How many beads are shown altogether?",
          "options": [
           "13 beads",
           "15 beads",
@@ -34534,7 +34614,7 @@
           "deep",
           "apply addition"
          ],
-         "prompt": "A child shows 8 beads on a ginladi. Then the child shows 5 more. How many beads are shown altogether?",
+         "prompt": "You show 8 beads on a ginladi. Then you show 5 more. How many beads are shown altogether?",
          "options": [
           "15 beads",
           "13 beads",
@@ -34757,15 +34837,15 @@
           "addition"
          ],
          "title": "All the Pencils",
-         "prompt": "How many coloured pencils do Sapna and Gauri have altogether?",
+         "prompt": "Sapna has 12 pencils and Gauri has 6. How many pencils altogether?",
          "options": [
-          "18",
-          "10",
           "12",
+          "8",
+          "18",
           "6"
          ],
-         "answer": 0,
-         "explanation": "Sapna has 12 and Gauri has 6. Adding them gives 18.",
+         "answer": 2,
+         "explanation": "Twelve pencils and six pencils make eighteen, because 12 + 6 = 18. Eight would come from Gauri adding 6 to the 2 in her split of 12, which counts only part of Sapna's pencils.",
          "src": [
           {
            "ch": 6,
@@ -34784,6 +34864,11 @@
            "p": 67
           }
          ],
+         "why": {
+          "12": "Twelve is only Sapna's pencils; Gauri's six still count.",
+          "6": "Six is only Gauri's pencils; Sapna's twelve still count.",
+          "8": "Eight is 6 + 2, which uses only part of Sapna's 12."
+         },
          "anchor": "mathematics-g1-ch6-l3-a1",
          "focus": 0
         },
@@ -35249,20 +35334,20 @@
           "deep",
           "spot mistake"
          ],
-         "prompt": "The pencils make 18 altogether. Gauri split 12 into 10 and 2. Sapna says that 10 + 6 shows all the pencils. What is missing?",
+         "prompt": "Sapna has 12 pencils and Gauri has 6. Sapna adds 10 + 6 and stops. What did she leave out?",
          "options": [
-          "The 6 from Gauri's pencils.",
-          "The 12 from Sapna's pencils.",
-          "The 8 from Gauri's regrouping.",
-          "The 2 from Gauri's split."
+          "nothing at all",
+          "the whole 6",
+          "the whole 12",
+          "the 2 from her 12"
          ],
          "answer": 3,
          "why": {
-          "The 8 from Gauri's regrouping.": "The 8 is the combined part, not the missing part.",
-          "The 12 from Sapna's pencils.": "Adding 12 again would count Sapna's pencils twice.",
-          "The 6 from Gauri's pencils.": "Adding 6 again would count Gauri's pencils twice."
+          "the whole 12": "The 10 from the 12 is already in the sum; only the 2 is missing.",
+          "the whole 6": "Gauri's 6 is already in the 10 + 6 sum.",
+          "nothing at all": "10 + 6 is 16, not 18, so something is missing."
          },
-         "explanation": "The split has 10 and 2, but this way only uses 10.",
+         "explanation": "Sapna split her 12 into 10 and 2, then added only the 10 to Gauri's 6, so the 2 she left out is missing. Adding it makes 18, because 10 + 2 + 6 = 18.",
          "f": [
           "3.1",
           "3.2",
@@ -35298,7 +35383,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch6-l3-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -35621,23 +35706,28 @@
           "subtraction",
           "sums"
          ],
-         "prompt": "What is 15 − 9?",
+         "prompt": "Count on from 9 to reach 15. How many steps is that?",
          "options": [
-          "6",
-          "9",
           "5",
-          "4"
+          "24",
+          "9",
+          "6"
          ],
-         "answer": 0,
-         "explanation": "Take 9 from 15. The answer is 6.",
+         "answer": 3,
+         "explanation": "Nine and six more make fifteen, so the answer is six. Counting on: 10, 11, 12, 13, 14, 15 is six steps, which is why 15 - 9 = 6.",
          "src": [
           {
            "ch": 6,
            "p": 69
           }
          ],
+         "why": {
+          "5": "Five steps would stop at 14, one short of 15.",
+          "9": "Nine is where the count starts, not how many steps it takes.",
+          "24": "Twenty-four adds 15 and 9 instead of counting the steps between them."
+         },
          "anchor": "mathematics-g1-ch6-l4-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -35902,7 +35992,7 @@
            "left": "a-b"
           },
           "steps": [
-           "The child has {a} toy blocks and gives away {b}.",
+           "You have {a} toy blocks and give away {b}.",
            "We need to find what she has now, so subtract the given blocks.",
            "{a} - {b} = {left}.",
            "She has {answer} toy blocks now."
@@ -35976,15 +36066,15 @@
           "subtraction",
           "sums"
          ],
-         "prompt": "What is 12 − 5?",
+         "prompt": "Count on from 5 to reach 12. How many steps is that?",
          "options": [
           "8",
-          "7",
-          "9",
-          "6"
+          "6",
+          "17",
+          "7"
          ],
-         "answer": 1,
-         "explanation": "Take 5 from 12. The answer is 7.",
+         "answer": 3,
+         "explanation": "Five and seven more make twelve, so the answer is seven. Counting on: 6, 7, 8, 9, 10, 11, 12 is seven steps, which is why 12 - 5 = 7.",
          "derived": [
           "7 = 12 - 5"
          ],
@@ -35994,8 +36084,13 @@
            "p": 69
           }
          ],
+         "why": {
+          "6": "Six steps would stop at 11, one short of 12.",
+          "8": "Eight steps would go past 12 to 13.",
+          "17": "Seventeen adds 12 and 5 instead of counting the steps between them."
+         },
          "anchor": "mathematics-g1-ch6-l4-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -36967,7 +37062,7 @@
           "deep",
           "check claim"
          ],
-         "prompt": "A child says 17 − 9 = 9. Which answer shows the correct thinking?",
+         "prompt": "You say 17 − 9 = 9. Which answer shows the correct thinking?",
          "options": [
           "Start at 17 and take away 9.",
           "Start at 17 and take away 17.",
@@ -38353,20 +38448,20 @@
           "deep",
           "match methods"
          ],
-         "prompt": "On a number strip, 8 is before 17. A child adds 7 to 8. Another child jumps 2 back from 17. Where do both answers match?",
+         "prompt": "A child adds 7 to 8. Another takes 2 away from 17. Where do both answers land?",
          "options": [
-          "They match on 16.",
-          "They match on 15.",
-          "They match on 17.",
-          "They match on 9."
+          "17",
+          "15",
+          "9",
+          "16"
          ],
          "answer": 1,
          "why": {
-          "They match on 9.": "This forgets the 7 that was added to 8.",
-          "They match on 16.": "This adds one extra to 15.",
-          "They match on 17.": "This uses only the second starting number."
+          "16": "Sixteen comes from 8 + 8, one more than the seven that was added.",
+          "17": "Seventeen is where the second child starts, before the jump back.",
+          "9": "Nine adds the two moves, 7 and 2, instead of using the starting numbers."
          },
-         "explanation": "8 + 7 and 17 − 2 both match 15.",
+         "explanation": "Eight plus seven is fifteen, and seventeen take away two is also fifteen, so both land on 15. Sixteen is one jump too many, 17 is where the second child starts, and 9 is just the two moves added together.",
          "f": [
           "5.5",
           "5.6",
@@ -38387,7 +38482,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch6-l5-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -38397,7 +38492,7 @@
           "deep",
           "compare matches"
          ],
-         "prompt": "A child makes a number strip at home. The strip shows 17. Which two actions both match 17?",
+         "prompt": "You make a number strip at home. The strip shows 17. Which two actions both match 17?",
          "options": [
           "16 + 1 and 9 + 9.",
           "18 − 1 and 15 − 3.",
@@ -39581,22 +39676,27 @@
           "tomatoes",
           "baskets"
          ],
-         "prompt": "How many tomatoes were in the basket with seven tomatoes?",
+         "prompt": "One basket had 7 tomatoes and the other had 5. How many tomatoes altogether?",
          "options": [
-          "9",
-          "12",
+          "2",
           "7",
-          "5"
+          "12",
+          "13"
          ],
          "answer": 2,
-         "explanation": "The text says that one basket had 7 tomatoes.",
+         "explanation": "Seven and five make twelve altogether, because 7 + 5 = 12. Thirteen would be one too many, and two would be the difference between the baskets, not the total.",
          "src": [
           {
            "ch": 6,
            "p": 65
           }
          ],
-         "anchor": "mathematics-g1-ch6-l1-a1",
+         "why": {
+          "13": "Thirteen is one more than 7 + 5.",
+          "7": "Seven is only one basket; the five in the other still count.",
+          "2": "Two is the difference between the baskets, not the total."
+         },
+         "anchor": "mathematics-g1-ch6-l1-t1",
          "focus": 1
         },
         {
@@ -41417,8 +41517,8 @@
            "difference": "a-b"
           },
           "steps": [
-           "The child is {a} metres from the school bus.",
-           "The child is {b} metres from the school.",
+           "You are {a} metres from the school bus.",
+           "You are {b} metres from the school.",
            "The difference between these distances is {a} - {b}.",
            "{a} - {b} = {answer} metres."
           ],
@@ -41489,7 +41589,7 @@
            "the red roof house"
           ],
           [
-           "the child",
+           "you",
            "the school bus"
           ]
          ],
@@ -42133,13 +42233,13 @@
          "options": [
           "Whether Lina’s house is near to or far from the school.",
           "Whether Lina’s house is near to or far from the shop.",
-          "Whether the child is near to or far from the school bus.",
+          "Whether you are near to or far from the school bus.",
           "Whether the school is near to or far from the red roof house."
          ],
          "answer": 0,
          "why": {
           "Whether Lina’s house is near to or far from the shop.": "Checking house and shop misses the house-school question.",
-          "Whether the child is near to or far from the school bus.": "You and bus do not tell the distance between house and school.",
+          "Whether you are near to or far from the school bus.": "You and bus do not tell the distance between house and school.",
           "Whether the school is near to or far from the red roof house.": "The red roof house does not tell the distance between house and school."
          },
          "explanation": "Shape and hills cannot give distance, so check house and school.",
@@ -42178,12 +42278,12 @@
           "Whether the house is near to or far from the shop.",
           "Whether the school is near to or far from the red roof house.",
           "Whether the school is near to or far from the shop.",
-          "Whether the child is near to or far from the school bus."
+          "Whether you are near to or far from the school bus."
          ],
          "answer": 2,
          "why": {
           "Whether the house is near to or far from the shop.": "This checks house and shop, but Lina needs school and shop.",
-          "Whether the child is near to or far from the school bus.": "This checks child and bus, but Lina needs school and shop.",
+          "Whether you are near to or far from the school bus.": "This checks child and bus, but Lina needs school and shop.",
           "Whether the school is near to or far from the red roof house.": "This checks school and red roof house, but Lina needs school and shop."
          },
          "explanation": "Near school does not decide near shop, so check school and shop.",
@@ -42216,13 +42316,13 @@
          "options": [
           "Whether the house is near to or far from the shop.",
           "Whether the school is near to or far from the red roof house.",
-          "Whether the child is near to or far from the school bus.",
+          "Whether you are near to or far from the school bus.",
           "Whether the school is near to or far from the shop."
          ],
          "answer": 1,
          "why": {
           "Whether the house is near to or far from the shop.": "This checks house and shop, but the red roof house needs school.",
-          "Whether the child is near to or far from the school bus.": "This checks child and bus, but the red roof house needs school.",
+          "Whether you are near to or far from the school bus.": "This checks child and bus, but the red roof house needs school.",
           "Whether the school is near to or far from the shop.": "This checks school and shop, but the red roof house needs school."
          },
          "explanation": "Near school does not decide the red roof house, so check that pair.",
@@ -42251,7 +42351,7 @@
           "deep",
           "explain"
          ],
-         "prompt": "Imagine two statues stand together. One is the Statue of Unity. A child says the other cannot be taller. What makes the child right?",
+         "prompt": "Imagine two statues stand together. One is the Statue of Unity. You say the other cannot be taller. What makes you right?",
          "options": [
           "The Statue of Unity is the tallest statue in the world.",
           "The Statue of Unity shows Sardar Vallabhbhai Patel.",
@@ -43510,7 +43610,7 @@
           "deep",
           "separate concepts"
          ],
-         "prompt": "A child says the longest stick must also be the thickest. What is the best answer?",
+         "prompt": "You say the longest stick must also be the thickest. What is the best answer?",
          "options": [
           "Yes, longer sticks must always be thicker.",
           "No, length and thickness are different comparisons.",
@@ -45364,7 +45464,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "On a bus, a child measures from a seat to the bus door with a footspan. The count is 4. How many footspans long is the distance from the seat to the door?",
+         "prompt": "On a bus, you measure from a seat to the bus door with a footspan. The count is 4. How many footspans long is the distance from the seat to the door?",
          "explanation": "The bus seat and the bus door are 4 footspans apart. The number of footspans used is the distance in footspans. The distance is 4 footspans.",
          "steps": [
           "The bus seat and the bus door are 4 footspans apart.",
@@ -45376,7 +45476,7 @@
           "4 (generated problem)"
          ],
          "gen": {
-          "template": "On a bus, a child measures from a seat to the bus door with a footspan. The count is {n}. How many footspans long is the distance from the seat to the door?",
+          "template": "On a bus, you measure from a seat to the bus door with a footspan. The count is {n}. How many footspans long is the distance from the seat to the door?",
           "params": {
            "n": [
             3,
@@ -49198,7 +49298,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child places number cards in a row, beginning with Thirty One. What words should come next through Thirty Five?",
+         "prompt": "You place number cards in a row, beginning with Thirty One. What words should come next through Thirty Five?",
          "steps": [
           "Start with Thirty One because this count starts at Thirty One.",
           "Put Thirty Two next because it follows Thirty One.",
@@ -50262,7 +50362,7 @@
           "deep",
           "find gap"
          ],
-         "prompt": "A child says Thirty Three, Thirty Four, then Thirty Six. What word should come between Thirty Four and Thirty Six?",
+         "prompt": "You say Thirty Three, Thirty Four, then Thirty Six. What word should come between Thirty Four and Thirty Six?",
          "options": [
           "Forty",
           "Thirty Nine",
@@ -50601,7 +50701,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child has the numbers 34, 39, 42 and 46. How can the child find the gaps and count backward alone?",
+         "prompt": "You have the numbers 34, 39, 42 and 46. How can you find the gaps and count backward alone?",
          "steps": [
           "They count and write each number, because the task asks for both.",
           "They check gaps with tens frames, because the frames show the number.",
@@ -51571,7 +51671,7 @@
           "deep",
           "sequence"
          ],
-         "prompt": "The missing-number task shows 34, 39, 42 and 46. What should a child do with a blank?",
+         "prompt": "The missing-number task shows 34, 39, 42 and 46. What should you do with a blank?",
          "options": [
           "Choose the first number shown.",
           "Use one number for all the blanks.",
@@ -51875,7 +51975,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child is sorting number cards and wonders what follows the Fifty Six card.",
+         "prompt": "You are sorting number cards and wonder what follows the Fifty Six card.",
          "steps": [
           "The list covers Fifty One through Sixty, so it starts and ends there.",
           "After Fifty Six comes Fifty Seven because the list counts on.",
@@ -52526,7 +52626,7 @@
           "deep",
           "predict"
          ],
-         "prompt": "Fifty One comes before Fifty Two in the list. A child starts at Fifty Five. Which word comes next?",
+         "prompt": "Fifty One comes before Fifty Two in the list. You start at Fifty Five. Which word comes next?",
          "options": [
           "Fifty Four",
           "Fifty Eight",
@@ -52555,7 +52655,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch8-l4-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -52565,7 +52665,7 @@
           "deep",
           "count back"
          ],
-         "prompt": "Fifty Eight comes before Fifty Nine in the list. A child starts there and counts back one. Which word comes next?",
+         "prompt": "Fifty Eight comes before Fifty Nine in the list. You start there and count back one. Which word comes next?",
          "options": [
           "Fifty Six",
           "Fifty Eight",
@@ -52604,7 +52704,7 @@
           "deep",
           "skip count"
          ],
-         "prompt": "Fifty Three is followed by Fifty Four. A child skips one card. Which word comes next?",
+         "prompt": "Fifty Three is followed by Fifty Four. You skip one card. Which word comes next?",
          "options": [
           "Fifty Six",
           "Fifty Five",
@@ -52614,7 +52714,7 @@
          "answer": 1,
          "why": {
           "Fifty Two": "Fifty Two goes backward instead of moving forward.",
-          "Fifty Four": "Fifty Four is the card the child skips.",
+          "Fifty Four": "Fifty Four is the card you skip.",
           "Fifty Six": "Fifty Six skips both Fifty Four and Fifty Five."
          },
          "explanation": "Fifty Five comes after the skipped Fifty Four card.",
@@ -52861,7 +52961,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child makes a counting path from Sixty One to Seventy. Which card comes after Sixty Nine?",
+         "prompt": "You make a counting path from Sixty One to Seventy. Which card comes after Sixty Nine?",
          "steps": [
           "Start at Sixty Nine because we need the next count.",
           "Move forward in the counting order because the path goes upward.",
@@ -53096,7 +53196,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child counts on from 66 to 71. How many one-step counting jumps does the child make?",
+         "prompt": "You count on from 66 to 71. How many one-step counting jumps do you make?",
          "explanation": "The counting starts at 66 and ends at 71. Subtract the starting number from the ending number: 71 - 66 = 5. You make 5 counting jumps.",
          "steps": [
           "The counting starts at 66 and ends at 71.",
@@ -53110,7 +53210,7 @@
           "71 (generated problem)"
          ],
          "gen": {
-          "template": "A child counts on from {n} to {m}. How many one-step counting jumps does the child make?",
+          "template": "You count on from {n} to {m}. How many one-step counting jumps do you make?",
           "params": {
            "n": {
             "min": 61,
@@ -53129,7 +53229,7 @@
           "steps": [
            "The counting starts at {n} and ends at {m}.",
            "Subtract the starting number from the ending number: {m} - {n} = {answer}.",
-           "The child makes {answer} counting jumps."
+           "You make {answer} counting jumps."
           ],
           "model": {
            "type": "numberline",
@@ -53363,7 +53463,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "Buses are numbered from 61 to 80. The last bus number a child saw was 72. What is the next bus number?",
+         "prompt": "Buses are numbered from 61 to 80. The last bus number you saw was 72. What is the next bus number?",
          "explanation": "The bus number is 72. The next bus number is one more: 72 + 1 = 73. The next bus number is 73.",
          "steps": [
           "The bus number is 72.",
@@ -53379,7 +53479,7 @@
           "80 (generated problem)"
          ],
          "gen": {
-          "template": "Buses are numbered from 61 to 80. The last bus number a child saw was {n}. What is the next bus number?",
+          "template": "Buses are numbered from 61 to 80. The last bus number you saw was {n}. What is the next bus number?",
           "params": {
            "n": {
             "min": 61,
@@ -55087,8 +55187,8 @@
           "exam",
           "written"
          ],
-         "prompt": "How does the packing fact help the child check the box?",
-         "answer": "The box can hold ten oranges, so the child can check that the box has reached its limit. The writing list starts with 21 and ends with 30. Writing each number in order helps the child continue the list without skipping an entry.",
+         "prompt": "How does the packing fact help you check the box?",
+         "answer": "The box can hold ten oranges, so you can check that the box has reached its limit. The writing list starts with 21 and ends with 30. Writing each number in order helps you continue the list without skipping an entry.",
          "points": [
           "States that the box holds ten oranges.",
           "Uses the limit of ten oranges.",
@@ -55817,7 +55917,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child sees sunny days returning. Why does the family celebrate Uttarayan?",
+         "prompt": "You see sunny days returning. Why does the family celebrate Uttarayan?",
          "steps": [
           "Uttarayan matters because it marks the change from winters to summers.",
           "Sunny days are returning, which explains the family's happy celebration.",
@@ -57653,7 +57753,7 @@
           "deep",
           "extend pattern"
          ],
-         "prompt": "A festival picture has a row of repeated shapes. What should the child draw next?",
+         "prompt": "A festival picture has a row of repeated shapes. What should you draw next?",
          "options": [
           "Continue the same order with a matching shape.",
           "Change the order after a matching shape appears.",
@@ -57977,7 +58077,7 @@
          "steps": [
           "Munna likes colouring, so making a pattern suits his interest.",
           "He used thumb and finger impressions because both helped make the pattern.",
-          "A child can make a similar pattern because a finger print can be used in the given space.",
+          "You can make a similar pattern because a finger print can be used in the given space.",
           "A child can choose their own pattern, so it need not match Munna’s exactly."
          ],
          "explanation": "Think it through with Hooty.",
@@ -61831,7 +61931,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "How can a child use shapes and patterns to explore India's rich heritage?",
+         "prompt": "How can you use shapes and patterns to explore India's rich heritage?",
          "steps": [
           "Look around because the world around us is full of shapes.",
           "Explore temples, mosques, churches, gurudwaras, and monuments for beautiful patterns.",
@@ -62350,7 +62450,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child arranges 3 rows of 9 patterned marbles in a school art activity. How many patterned marbles are used altogether?",
+         "prompt": "You arrange 3 rows of 9 patterned marbles in a school art activity. How many patterned marbles are used altogether?",
          "explanation": "You make 3 equal rows. Each row has 9 patterned marbles. 3 x 9 = 27 patterned marbles.",
          "steps": [
           "You make 3 equal rows.",
@@ -62364,7 +62464,7 @@
           "9 (generated problem)"
          ],
          "gen": {
-          "template": "A child arranges {n} rows of {k} patterned marbles in a school art activity. How many patterned marbles are used altogether?",
+          "template": "You arrange {n} rows of {k} patterned marbles in a school art activity. How many patterned marbles are used altogether?",
           "params": {
            "n": {
             "min": 2,
@@ -62379,7 +62479,7 @@
           "answer": "n*k",
           "vals": {},
           "steps": [
-           "The child makes {n} equal rows.",
+           "You make {n} equal rows.",
            "Each row has {k} patterned marbles.",
            "{n} x {k} = {answer} patterned marbles."
           ],
@@ -65225,8 +65325,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "In the afternoon at school, Pihu arranges 5 rows with 2 exercise books in each row for her classmates. How many exercise books are there altogether?",
-         "explanation": "Pihu makes 5 rows and puts 2 exercise books in each row. Multiply the rows by the books in each row: 5 x 2 = 10 exercise books. There are 10 exercise books altogether.",
+         "prompt": "The sun is high in the sky. Which part of Pihu's day is it?",
+         "explanation": "The sun is high at midday, so this is the afternoon. In the morning the sun is low and rising, and at night the moon and stars come out instead.",
          "steps": [
           "Pihu makes 5 rows and puts 2 exercise books in each row.",
           "Multiply the rows by the books in each row: 5 x 2 = 10 exercise books.",
@@ -65288,16 +65388,16 @@
           "cols": 2
          },
          "options": [
-          "10",
-          "7",
-          "5",
-          "3"
+          "night",
+          "afternoon",
+          "evening",
+          "morning"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "3": "You subtracted instead of multiplying.",
-          "5": "You used only the number of rows and forgot the books in each row.",
-          "7": "You added the rows and books instead of multiplying."
+          "morning": "The morning sun is low and coming up, not high in the sky.",
+          "evening": "In the evening the sun is setting low, not high overhead.",
+          "night": "At night the moon and stars are out, and the sun is not in the sky."
          },
          "id": "mathematics-g1-ch10-l2-c6",
          "src": [
@@ -65865,7 +65965,7 @@
           "deep",
           "find error"
          ],
-         "prompt": "A child says Pihu eats dinner at school in the afternoon. What correction explains the mistake?",
+         "prompt": "You say Pihu eats dinner at school in the afternoon. What correction explains the mistake?",
          "options": [
           "Dinner is in the evening with friends.",
           "Dinner is in the afternoon at school.",
@@ -67702,7 +67802,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child has 6 season-name cards and 6 suitable season pictures. Every card is matched with one picture. How many season names are matched?",
+         "prompt": "You have 6 season-name cards and 6 suitable season pictures. Every card is matched with one picture. How many season names are matched?",
          "explanation": "There are 6 season-name cards and 6 suitable pictures. Each season name is matched with one suitable picture. The number of matched season names is 6.",
          "steps": [
           "There are 6 season-name cards and 6 suitable pictures.",
@@ -67714,7 +67814,7 @@
           "6 (generated problem)"
          ],
          "gen": {
-          "template": "A child has {n} season-name cards and {n} suitable season pictures. Every card is matched with one picture. How many season names are matched?",
+          "template": "You have {n} season-name cards and {n} suitable season pictures. Every card is matched with one picture. How many season names are matched?",
           "params": {
            "n": [
             3,
@@ -68601,7 +68701,7 @@
           "deep",
           "apply"
          ],
-         "prompt": "Favourite foods come from different seasons. What should the child do?",
+         "prompt": "Favourite foods come from different seasons. What should you do?",
          "options": [
           "Remove one because a project can hold one food.",
           "Remove both because every food must match a festival.",
@@ -68738,7 +68838,7 @@
           "deep",
           "apply"
          ],
-         "prompt": "The same unchecked picture is placed under two season names. What should the child check?",
+         "prompt": "The same unchecked picture is placed under two season names. What should you check?",
          "options": [
           "Whether the one picture shows a favourite food.",
           "Whether local festival cards should replace both names.",
@@ -69087,7 +69187,7 @@
           "case"
          ],
          "context": "The children are finishing their “My season project.” They write summer, spring, monsoon and winter, then match each season name with a suitable picture. Their pictures show favourite food items, including foods from different seasons. They also add local festivals that are celebrated during the seasons. The finished display brings favourite foods together with seasons and festivals.",
-         "prompt": "A child writes “summer” beside a suitable picture of monsoon. What should the child do?",
+         "prompt": "You write “summer” beside a suitable picture of monsoon. What should you do?",
          "options": [
           "Keep “summer” because it is the first season listed.",
           "Remove the monsoon picture from the project.",
@@ -71846,7 +71946,7 @@
           "deep",
           "explain"
          ],
-         "prompt": "Six snack plates have three jalebi pieces each. A child says six pieces. Which counting fixes the mistake?",
+         "prompt": "Six snack plates have three jalebi pieces each. You say six pieces. Which counting fixes the mistake?",
          "options": [
           "Six plates make two groups of three pieces.",
           "Six plates make six groups of one piece.",
@@ -72808,7 +72908,7 @@
           "6 (generated problem)"
          ],
          "gen": {
-          "template": "A child counts forward on a number line in jumps of {jumpSize}, starting at 0. The child makes {jumps} jumps. What is the final number?",
+          "template": "You count forward on a number line in jumps of {jumpSize}, starting at 0. You make {jumps} jumps. What is the final number?",
           "params": {
            "jumpSize": [
             2,
@@ -72830,7 +72930,7 @@
            "finalNumber": "jumps*jumpSize"
           },
           "steps": [
-           "The child starts at 0 and makes {jumps} equal jumps.",
+           "You start at 0 and make {jumps} equal jumps.",
            "Each jump is {jumpSize}, so multiply the jumps by the size of one jump.",
            "{jumps} x {jumpSize} = {answer}."
           ],
@@ -73252,7 +73352,7 @@
           "deep",
           "fix an error"
          ],
-         "prompt": "Nine groups each have two people. A child says there are nine people. How should the child count again?",
+         "prompt": "Nine groups each have two people. You say there are nine people. How should you count again?",
          "options": [
           "Count one person in every group.",
           "Count every bottle crate once.",
@@ -74848,7 +74948,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "How can a child finish the cycle-wheel project with every cycle?",
+         "prompt": "How can you finish the cycle-wheel project with every cycle?",
          "steps": [
           "Draw the cycle wheel first because it comes before the friends question.",
           "Ask friends how many cycles they have for useful information.",
@@ -75400,7 +75500,7 @@
           "deep",
           "complete total"
          ],
-         "prompt": "A child counts wheels from friends' cycles only. The total must include every cycle. What should the child do?",
+         "prompt": "You count wheels from friends' cycles only. The total must include every cycle. What should you do?",
          "options": [
           "Draw another cycle wheel instead of counting cycles.",
           "Ask friends again, but still leave out home cycles.",
@@ -77338,7 +77438,7 @@
           "deep",
           "explain grouping"
          ],
-         "prompt": "Coins have values 1, 2, 5 and 10. Notes have value 20. A child puts 20 among the coin denominations. Why is that wrong?",
+         "prompt": "Coins have values 1, 2, 5 and 10. Notes have value 20. You put 20 among the coin denominations. Why is that wrong?",
          "options": [
           "It belongs in both groups because it is a value.",
           "It is a note denomination, so it belongs with notes.",
@@ -77382,7 +77482,7 @@
           "deep",
           "distinguish kinds"
          ],
-         "prompt": "Coins can have value 10. Notes can also have value 10. A child says the coin belongs with the note. Why is that wrong?",
+         "prompt": "Coins can have value 10. Notes can also have value 10. You say the coin belongs with the note. Why is that wrong?",
          "options": [
           "Equal values do not change what each kind is.",
           "Coins can have the value 10.",
@@ -78639,7 +78739,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child pays the 8-rupee bus fare with a 20-rupee note. How much change should the child receive?",
+         "prompt": "You pay the 8-rupee bus fare with a 20-rupee note. How much change should you receive?",
          "explanation": "The fare is 8 rupees and the note given is 20 rupees. Subtract the fare from the note because the remaining money is the change. The change is 12 rupees, so the answer is 12 rupees.",
          "steps": [
           "The fare is 8 rupees and the note given is 20 rupees.",
@@ -78655,7 +78755,7 @@
           "8 (generated problem)"
          ],
          "gen": {
-          "template": "A child pays the {fare}-rupee bus fare with a {note}-rupee note. How much change should the child receive?",
+          "template": "You pay the {fare}-rupee bus fare with a {note}-rupee note. How much change should you receive?",
           "params": {
            "fare": [
             5,
@@ -79626,7 +79726,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child must fill and draw ₹20. How can different combinations show the same amount?",
+         "prompt": "You must fill and draw ₹20. How can different combinations show the same amount?",
          "steps": [
           "Fill ₹20 with the given currency, because we should fill an amount.",
           "Draw the filled ₹20, because we should draw an amount.",
@@ -80010,7 +80110,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "A child draws a bus fare of ₹40 using notes of ₹10. How many notes are needed?",
+         "prompt": "You draw a bus fare of ₹40 using notes of ₹10. How many notes are needed?",
          "explanation": "The bus fare to draw is ₹40. Each note is worth ₹10, so divide the fare by 10. 40 ÷ 10 = 4 notes.",
          "steps": [
           "The bus fare to draw is ₹40.",
@@ -80024,7 +80124,7 @@
           "40 (generated problem)"
          ],
          "gen": {
-          "template": "A child draws a bus fare of ₹{fare} using notes of ₹10. How many notes are needed?",
+          "template": "You draw a bus fare of ₹{fare} using notes of ₹10. How many notes are needed?",
           "params": {
            "fare": [
             20,
@@ -80199,7 +80299,7 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A child says, “Only one way can fill ₹20.” Which reply is best?",
+         "prompt": "You say, “Only one way can fill ₹20.” Which reply is best?",
          "options": [
           "Try different combinations, because one amount has different ways.",
           "Keep just one way, because one amount has only one way.",
@@ -80400,7 +80500,7 @@
          "tags": [
           "worked"
          ],
-         "prompt": "A child puts 3 rupees in a coin purse and 3 rupees in a spare box. How many rupees are saved altogether?",
+         "prompt": "You put 3 rupees in a coin purse and 3 rupees in a spare box. How many rupees are saved altogether?",
          "steps": [
           "The two saving amounts are 3 rupees and 3 rupees.",
           "Add them to find the total amount saved.",
@@ -80422,7 +80522,7 @@
          },
          "result": "6",
          "gen": {
-          "template": "A child puts {a} rupees in a coin purse and {b} rupees in a spare box. How many rupees are saved altogether?",
+          "template": "You put {a} rupees in a coin purse and {b} rupees in a spare box. How many rupees are saved altogether?",
           "params": {
            "a": {
             "min": 2,
@@ -80888,7 +80988,7 @@
           "practice",
           "computed"
          ],
-         "prompt": "At home, a child puts 6 rupees in a spare box to make a gullak, and an elder adds 6 rupees. How many rupees are in the gullak?",
+         "prompt": "At home, you put 6 rupees in a spare box to make a gullak, and an elder adds 6 rupees. How many rupees are in the gullak?",
          "explanation": "You put 6 rupees in the spare box. An elder adds 6 rupees to help make the gullak. Add the two contributions to find the amount in the gullak. 6 + 6 = 12, so the gullak has 12 rupees.",
          "steps": [
           "You put 6 rupees in the spare box.",
@@ -80902,7 +81002,7 @@
           "6 (generated problem)"
          ],
          "gen": {
-          "template": "At home, a child puts {a} rupees in a spare box to make a gullak, and an elder adds {b} rupees. How many rupees are in the gullak?",
+          "template": "At home, you put {a} rupees in a spare box to make a gullak, and an elder adds {b} rupees. How many rupees are in the gullak?",
           "params": {
            "a": {
             "min": 2,
@@ -80917,7 +81017,7 @@
           "answer": "a+b",
           "vals": {},
           "steps": [
-           "The child puts {a} rupees in the spare box.",
+           "You put {a} rupees in the spare box.",
            "An elder adds {b} rupees to help make the gullak.",
            "Add the two contributions to find the amount in the gullak.",
            "{a} + {b} = {answer}, so the gullak has {answer} rupees."
@@ -80936,7 +81036,7 @@
            ],
            "total": "a+b"
           },
-          "hint": "Add the child's amount and the elder's amount.",
+          "hint": "Add your amount and the elder's amount.",
           "wrong": [],
           "wrongWhy": []
          },
@@ -84091,7 +84191,7 @@
           "deep",
           "missing number"
          ],
-         "prompt": "Anaya hid number cards for 1 to 10 under bowls. One number cannot be found. What should the child do?",
+         "prompt": "Anaya hid number cards for 1 to 10 under bowls. One number cannot be found. What should you do?",
          "options": [
           "Stop now because enough number cards are showing.",
           "Count the bowls and call that the missing number.",
@@ -86323,7 +86423,7 @@
           "deep",
           "maximum score"
          ],
-         "prompt": "Three balls are chosen to get a maximum score. What should the child compare before choosing?",
+         "prompt": "Three balls are chosen to get a maximum score. What should you compare before choosing?",
          "options": [
           "Compare the possible clues and choose the first clue.",
           "Compare the ball counts and choose the highest count.",
@@ -86362,7 +86462,7 @@
           "deep",
           "minimum score"
          ],
-         "prompt": "Three balls must be chosen to get a minimum score. The balls look hard to match. What should the child do?",
+         "prompt": "Three balls must be chosen to get a minimum score. The balls look hard to match. What should you do?",
          "options": [
           "Choose more than three balls so the score is smaller.",
           "Choose the highest score because it is easier to see.",
@@ -86505,7 +86605,7 @@
           "case"
          ],
          "context": "During the Colourful Flowers activity, you look at the garden picture and write the number of each colour of flowers. You check whether red flowers are more than blue flowers and whether orange flowers are less than purple flowers. The class will also make a card with a colourful flower border. For the name survey, children need to count classmates whose names have three letters, four letters, or more than four letters.",
-         "prompt": "What should the child compare before deciding the true-or-false statement about red and blue flowers?",
+         "prompt": "What should you compare before deciding the true-or-false statement about red and blue flowers?",
          "options": [
           "The red flower total and the orange flower total",
           "The red flower total and the blue flower total",
