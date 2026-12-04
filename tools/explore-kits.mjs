@@ -1871,12 +1871,53 @@ export const KITS = {
         return prev === 'V' || prev === 'N';
       };
       const pool = (glossaryWords || []).filter((t) => t && t.term && t.meaning);
+      // A sentence the extractor cut is not a sentence, and three shapes of the cut shipped to children:
+      //   orphan-mark     a token made only of matras ("ी को बल", "____ ों को"): a word lost its letters
+      //   cut-letter      a bare consonant standing as its own word before a word that opens with a vowel
+      //                   ("पेटी क ओर" for "पेटी की ओर"); measured over 695 live cloze items, this shape
+      //                   occurs once and it is the defect, so the rule costs nothing
+      //   dangling-tail   an English tail that stops on a function word ("A plague of ____ would",
+      //                   "…railway embankment where"); the sentence has to be readable on its own
+      const MARK_ONLY = /^[\u0900-\u0903\u093A-\u094F\u0951-\u0957\u0962\u0963\u200c\u200d]+$/;
+      const CUT_AFTER = new Set(('a an the and or but of to in on at with from for by as than that which who whom ' +
+        'whose when where while if because his her its their our my your would had has have was were is are will ' +
+        'can could should must may might do does did there then so').split(' '));
+      const cutLetter = /(?<![\u0900-\u097F\u200c\u200d])(?![नव])[\u0915-\u0939\u0958-\u095F](?![\u0900-\u097F\u200c\u200d]) (?:[\u0905-\u0914]|भी|को|से|में|पर|का|की|के|ने|तो|ही|और|या)/u;
+      const broken = (str) => {
+        for (const m of String(str || '').matchAll(/[\u0900-\u097F\u200c\u200d]+/gu)) if (MARK_ONLY.test(m[0])) return true;
+        return cutLetter.test(str || '');
+      };
+      const cutTail = (tail) => {
+        const t = clean(tail);
+        if (!t) return true;
+        if (/[,\u2013\u2014-]$/.test(t)) return true;                       // stops on a comma or a dash
+        if (/[\u0900-\u097F]/.test(t) && !/[.!?\u0964\u0965]$/.test(t)) {
+          // Hindi prose ends a sentence on a finite verb. A card that stops on "जान" or "को बल" is an
+          // extractor cut, not a sentence: measured over the 43 packs, every complete clause here ends
+          // on one of these forms or on a danda.
+          const last = t.split(/\s+/).pop();
+          if (!/(है|हैं|था|थी|थे|गा|गी|गे|या|यी|ये|ता|ती|ते|रहा|रही|रहे|चला|चली|चले|सकते|देते|लेते|जानते|कहते|लगाया)$/.test(last)) return true;
+          return false;
+        }
+        const last = (t.match(/[A-Za-z]+/gu) || []).pop() || '';
+        return CUT_AFTER.has(last.toLowerCase()) && !/[.!?]$/.test(t);   // "A plague of ____ would"
+      };
+      const longCut = (sent, after) => /[A-Za-z]/.test(sent) && !/[.!?]$/.test(clean(after))
+        && !/[.!?]$/.test(clean(sent)) && clean(sent).split(/\s+/).length > 7;   // long prose with no full stop: a clause cut in half
+
+      const headCut = (before) => {
+        const b = clean(before);
+        if (!b || !/[A-Za-z]/.test(b)) return false;
+        return !/^["'\u201c\u2018([]?[A-Z0-9]/.test(b);      // an English card opens where a sentence opens
+      };
       const found = [];
       for (const t of pool) {
         const src = (t.src || []).find((x) => x && x.ev);
         if (!src) continue;
         const sent = clean(src.ev);
         if (sent.length < MINLEN || sent.length > MAXLEN) continue;
+        if (broken(sent)) continue;                      // the extractor lost letters inside this sentence
+        if (/^(circle|choose|fill|match|tick|underline|read|write|say|tell|example|answer|note|hint)\b/i.test(sent)) continue; // an instruction, not the book's sentence
         const term = norm(t.term);
         if (term.length < 2) continue;
         const words = [];
@@ -1890,9 +1931,14 @@ export const KITS = {
         const before = clean(sent.slice(0, at)), after = clean(sent.slice(at + len));
         if (!after) continue;                             // the line must carry on past the gap
         if (!before && words.length < 4) continue;        // a gap that opens the line needs a longer rest to pin it
+        if (!before && /(?:^|\s)(of|with|in|on|and|or|but|to|for|from|by|as|at|that|which)(?:\s|$)/i.test(clean(after).split(' ')[0])) continue; // a gap that opens on a preposition is the cut, not the sentence
         if (before.length + after.length < MINCTX) continue;
         if (/[:\uFF1A]\s*$/.test(before)) continue;       // a headword with a gloss after it, not a sentence
         if (!/^[\p{L}\p{N}]/u.test(after)) continue;      // a gloss follows the gap, not the rest of the sentence
+        if (cutTail(after)) continue;                     // the sentence stops mid-clause: read the words around the gap
+        if (longCut(sent, after)) continue;               // long English prose with no full stop: half a sentence
+        if (headCut(before)) continue;                    // the sentence starts mid-clause: "sat on the ____ of a low hill"
+        if (/^to\s+\w+$/.test(clean(after))) continue;     // "asked the shopkeeper ____ to show": an infinitive with no object
         if (sent.includes('\uFFFD')) continue;            // broken characters in the extracted text
         if (/([\u0900-\u097F])\1/u.test(sent)) continue;   // a doubled mark: copied matra, the sentence is garbled
         if (/\s[\u093E-\u094C\u0962\u0963]/u.test(sent)) continue; // a matra cannot open a word: reordered text

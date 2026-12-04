@@ -12314,48 +12314,26 @@
          "params": {
           "items": [
            {
-            "before": "Heat waves",
-            "after": "along the railway embankment where",
-            "options": [
-             "shimmered",
-             "swishing",
-             "cutting",
-             "scrub-covered"
-            ],
-            "answer": 0
-           },
-           {
-            "before": "Suraj stood near the",
-            "after": ", waiting for the midday train.",
-            "options": [
-             "cutting",
-             "flinch",
-             "instinctively",
-             "shisham"
-            ],
-            "answer": 0
-           },
-           {
             "before": "Even the trees seemed to",
             "after": "from the noise and heat.",
             "options": [
-             "scrub-covered",
+             "dazzled",
              "flinch",
-             "railway embankment",
-             "swishing"
+             "shisham",
+             "cutting"
             ],
             "answer": 1
            },
            {
-            "before": "Instead, it drifted lazily over the tall",
-            "after": "trees.",
+            "before": "A lizard",
+            "after": "between the lines.",
             "options": [
-             "scrub-covered",
-             "flinch",
-             "shisham",
-             "railway embankment"
+             "cutting",
+             "swishing",
+             "dazzled",
+             "scuttled"
             ],
-            "answer": 2
+            "answer": 3
            }
           ],
           "labels": {
@@ -12372,13 +12350,13 @@
          "tasks": [
           {
            "say": "Choose the word that completes the sentence.",
-           "when": "item == 0 and choice == 1",
-           "then": "The sentence is: Heat waves ____ along the railway embankment where"
+           "when": "item == 0 and choice == 2",
+           "then": "The sentence is: Even the trees seemed to flinch from the noise and heat."
           },
           {
            "say": "Choose the word that completes the sentence.",
-           "when": "item == 1 and choice == 1",
-           "then": "The sentence is: Suraj stood near the ____ , waiting for the midday train."
+           "when": "item == 1 and choice == 4",
+           "then": "The sentence is: A lizard scuttled between the lines."
           }
          ],
          "takeaway": "The words on either side of a gap tell you what fits in it. Read the whole sentence before choosing, and the meaning of the sentence is the clue.",
