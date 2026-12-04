@@ -70,6 +70,10 @@ added at the top of `work/PLAYBOOK.md`.
 `cronjob_manage` is absent from this session's toolset, so `work/qa/PUBLISH_NOW` carries the line and the
 watchdog publishes `shift/fix`.
 
+**Correction to the 03:00 verify's item 5:** `eb0d9159` (the #213 design fix) is **only on `shift/design`**
+— `git branch --contains eb0d9159` lists nothing else — so publishing `shift/fix` does **not** carry it.
+#213 still needs the integrator to merge `shift/design`.
+
 # Fix lane handoff — 2026-12-04 19:45 IST pass
 
 Branch `shift/fix`, merged main at start. Worked from `work/qa/verify-2026-12-04-1900.md`. Commits: the
