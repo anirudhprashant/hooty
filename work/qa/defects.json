@@ -1,5 +1,5 @@
 {
- "next": 233,
+ "next": 234,
  "items": [
   {
    "id": 1,
@@ -3808,7 +3808,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-02 03:14",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
    "history": [
     {
@@ -3828,11 +3828,17 @@
      "to": "open",
      "why": "the mixed-voice half is fixed and live (english-g1 'You hear mother and moon…'), but the item's own scope is not: live mathematics-g1-ch1-l2-t1 still asks 'What should the child say?' and answers 'You say IN…', and 1,743 'the child'/'A child' strings remain across the Class 1-5 packs; #192 carries the remainder and #196 the Class 1 worked card",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-04 17:46",
+     "to": "fixed",
+     "why": "",
+     "evidence": "The reopened half is closed by the #192 reader pass: 990 third-person reader strings now address the child, including the live example the verify pass named ('What should the child say?' -> 'What should you say?'), and person-voice --check reads 0 mixed/ungrammatical across the seven Class 1-3 books. The pronoun-held remainder is #233."
     }
    ],
-   "fixed_at": "2026-12-02 20:03",
-   "fix_commit": "74561d04",
-   "fix_evidence": "The broken half is fixed across all seven Class 1-3 books: 226 strings that changed person mid-sentence (112 mixed + 114 in the case/think scene they belong to) were rewritten to one second-person voice with the verb conjugated, via new tools/person-voice.py and 45 hand fixes in work/qa/person-voice-overrides.json. person-voice.py --check now reads 0 mixed and 0 'does/is you' (was 112 mixed and 1,534 child-referencing strings). All seven books rebuilt from source: chapters/lessons/activities identical to main; lesson-audit 1,438 unchanged; validate-pack All good; 215 keyed why dicts still match their options. Read at 390x844 on english-g1-ch8-exam (WRONG='Why do you feel cool again'): passage 'you look up and see monsoon clouds', first miss 'Enjoying a sunny winter day is a winter idea, not the monsoon cause.', green 0 / crossed 2. The twin of each card (the consistently third-person strings) is now #189 with its split.",
+   "fixed_at": "2026-12-04 17:46",
+   "fix_commit": "f3f33ef7",
+   "fix_evidence": "The reopened half is closed by the #192 reader pass: 990 third-person reader strings now address the child, including the live example the verify pass named ('What should the child say?' -> 'What should you say?'), and person-voice --check reads 0 mixed/ungrammatical across the seven Class 1-3 books. The pronoun-held remainder is #233.",
    "verified_at": "2026-12-02 21:17",
    "verify_evidence": "",
    "reopened_why": "the mixed-voice half is fixed and live (english-g1 'You hear mother and moon…'), but the item's own scope is not: live mathematics-g1-ch1-l2-t1 still asks 'What should the child say?' and answers 'You say IN…', and 1,743 'the child'/'A child' strings remain across the Class 1-5 packs; #192 carries the remainder and #196 the Class 1 worked card"
@@ -3950,9 +3956,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-02 20:01",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-04 17:46",
+     "to": "fixed",
+     "why": "",
+     "evidence": "990 of the reader-facing strings rewritten to 'you' by tools/person-voice.py --reader (147 lines, card-level cast guard, why re-keying); child references in the 7 packs 1,757 -> 587; all 7 packs validate-pack All good, chapters/lessons/activities unchanged, why entries identical (582/1206/1248/1157/1045/1241/1098), lesson-audit 1,437 -> 1,432, person-voice --check 0 mixed; read at 390 on english-g1-ch7-l1 ('You have chilla. Where is the chilla?', 28 steps 8/9 celebrated) and mathematics-g1-ch2-l4 ('You have 3 rolling marbles...', 44 steps 12/13). The 440 remaining strings are filed as #233 with their four families."
+    }
+   ],
+   "fixed_at": "2026-12-04 17:46",
+   "fix_commit": "f3f33ef7",
+   "fix_evidence": "990 of the reader-facing strings rewritten to 'you' by tools/person-voice.py --reader (147 lines, card-level cast guard, why re-keying); child references in the 7 packs 1,757 -> 587; all 7 packs validate-pack All good, chapters/lessons/activities unchanged, why entries identical (582/1206/1248/1157/1045/1241/1098), lesson-audit 1,437 -> 1,432, person-voice --check 0 mixed; read at 390 on english-g1-ch7-l1 ('You have chilla. Where is the chilla?', 28 steps 8/9 celebrated) and mathematics-g1-ch2-l4 ('You have 3 rolling marbles...', 44 steps 12/13). The 440 remaining strings are filed as #233 with their four families."
   },
   {
    "id": 193,
@@ -4654,6 +4670,17 @@
    "found_at": "2026-12-04 16:53",
    "status": "open",
    "evidence": "205 'Â' plus 258 '¾', 159 '¿', 86 'õ' glyphs appear in the g10 poems and are absent from every other Kannada book. Sample lines: 'ನೆಲಕಿ¾Âವೆನೆಂದು ಬಗೆದಿರೆ' (p089), 'ಸಮರದೊಳೆನಗಜ್ಜ ಪೇ¿Âಮಾವುದು ಕಜ್ಜಂ' (p088), 'ಹುಚ್ಚು ಹುಚ್ಚಾಗಿ ಆಡ¨ೀÉ ಡ' (p085). These are variants of ಳ/ಛ etc. in a differently encoded font run; no mapping is attempted because the same byte does not mean one letter across that subset, and g10 is not cut into lessons yet so the damage is not in the 95-line count.",
+   "history": []
+  },
+  {
+   "id": 233,
+   "title": "440 Class 1-3 child-referencing strings are untouched: 177 carry he/she/they/them/their, 137 sit in cards with a cast, 31 are relative clauses, 95 are quotes or other children",
+   "where": "english-g2 118, mathematics-g1 96, mathematics-g2 62, mathematics-g3 55, english-g3 55, the-world-around-us-g3 28, english-g1 26; e.g. english-g2 ch1 'A child covers their eyes', mathematics-g1 'A child has 13 toy blocks. She gives 5 blocks to a friend', english-g2 matchpairs 'Find the child from Rajasthan'",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-04 17:46",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
