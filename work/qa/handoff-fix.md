@@ -1,3 +1,75 @@
+# Fix lane handoff — 2026-12-05 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`2406c164`). Worked from `work/qa/verify-2026-12-05-0300.md`.
+Commits: `8b84520b` (tools + 5 rebuilt packs + index). Publish requested via `work/qa/PUBLISH_NOW`
+(`cronjob_manage` is not in this session's toolset).
+
+## #245 — a Class 1 concept said "The text gives one apple"
+
+**Defect:** `english-g1-ch6-l2` step 1 body: "Five red apples hang on the tree. **The text gives one
+apple** to the traveller…" — corpus talk on the first teaching card a six-year-old reads. **Changed:**
+`work/english-g1/ch06/ship/2.json` — "The tree gives one apple…", the a1 explanation likewise, and the
+third key point rewritten ("One apple is for each one who rests, nests, runs or lives near the tree.",
+it used to say "The text shows what each one does"). Rebuilt `english-g1` (`validate-pack` All good).
+
+**Seen:** local build at 390 (deep link `#/lesson/english-g1/english-g1-ch6-l2`), step 1 reads
+"Five red apples hang on the tree. The tree gives one apple to the traveller, who rests under the tree."
+Screenshot `/tmp/g1-step1.png`. Lesson plays through, 10/10.
+
+## #246 — 24 maths prompts printed raw carets
+
+**Defect:** `3^2`, `10^53`, `cm^2` went to the child as typed. **Changed:** new `tools/carets.py`
+(self-test 7/7) converts `^<digits>` to Unicode superscripts in the sources that feed the packs
+(`chNN/ship/*.json`, `chNN/deep.json`) and refuses if a caret survives in sources, packs or glossaries.
+8 files rewritten (mathematics-g8 ch02/ch06/ch11, g9 ch04, g10 ch02/ch12 = 201 carets); g8/g9/g10
+rebuilt.
+
+**Before → after:** `…odd powers of 10 up to 10^53. The text gives 10^5, 10^7, 10^9, and 10^6.` →
+`…up to 10⁵³. The text gives 10⁵, 10⁷, 10⁹, and 10⁶.`; options likewise; `3x^2 + 5x + 4` → `3x² + 5x + 4`;
+`(5x + 2y)^2` → `(5x + 2y)²`. `python3 tools/carets.py --check` → none, exit 0.
+
+**Seen:** local build at 390 — `mathematics-g8-ch2-l6-d4` reads superscripts in the stem and all four
+options (`1-34-mcq.png`), `mathematics-g9-ch4-l2` a4 reads "Which expression equals (x + y)²?" with
+x² + 2xy + y² options (`1-13-mcq.png`); both lessons played to the celebration.
+`validate-pack` All good on both.
+
+**Filed #248 (teaching, open):** the same g8 d4 stem is self-answering — it says the text gives
+10⁵, 10⁷, 10⁹ **and 10⁶**, then asks which power is not among its names. The notation is right now; the
+question is broken. Teach lane.
+
+## #247 — the live cloze gate died HTTP 403
+
+**Changed:** `tools/cloze-check.py` fetches `content/index.json` with the same Mozilla User-Agent the
+packs already used. **Seen:** `python3 tools/cloze-check.py --live` runs clean against hooty.org and
+reads **133 items in 81 lessons** — the number the verifier measured by hand, now from the gate itself.
+Self-test 11/11.
+
+## #237 — 133 broken cloze items: one real prose card dropped, the rest measured
+
+**Changed:** `tools/regen-ev.py` (new) re-extracts a glossary `src.ev` as the whole sentence from the
+chapter's `reading.json`, never from rewritten `say` lines, and refuses a sentence that does not open and
+close like one. `tools/regen-cloze.mjs` now **deletes the lesson key** when the kit has fewer than two
+usable items, so the build drops the card instead of leaving the sentence the gate just refused on the
+page. `class6-sst ch8 lesson 2` card (the "…immense ____ in its landscapes, people," real damage the
+03:00 verify named) is dropped and the pack rebuilt; `validate-pack` All good.
+
+**Measured after:** local gate **132 items in 80 lessons** (was 133/81). Breakdown for the next lane:
+82 do not end on a comma (real cuts), 50 end on a comma/dash and are mostly poem lines that read fine
+(#139). Source material exists for only 5 packs (class6-sst, class6-science, english-g6, hindi-g6,
+mathematics-g6); hindi-g1..g5 hold 100 of the 132 items and only have `facts_raw.json` verse lines, so
+they need a PDF re-ingest (or a kit-side sentence source) before any re-extraction can happen. Queue note
+added at the top of `work/PLAYBOOK.md`.
+
+## Gates run
+
+`text-gate.py --self-test` 8/12/2/2; `carets.py --self-test` 7/7; `cloze-check.py --self-test` 11/11;
+`validate-pack` All good on class6-sst, english-g1, mathematics-g8, g9, g10. No PNG junk left in the tree.
+
+## Publish
+
+`cronjob_manage` is absent from this session's toolset, so `work/qa/PUBLISH_NOW` carries the line and the
+watchdog publishes `shift/fix`.
+
 # Fix lane handoff — 2026-12-04 19:45 IST pass
 
 Branch `shift/fix`, merged main at start. Worked from `work/qa/verify-2026-12-04-1900.md`. Commits: the
