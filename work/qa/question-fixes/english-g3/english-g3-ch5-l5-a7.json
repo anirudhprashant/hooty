@@ -1,0 +1,38 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch5-l5",
+ "id": "english-g3-ch5-l5-a7",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "What comes first when you draw the bird?",
+  "options": [
+   "Draw a circle and dot",
+   "Draw a w",
+   "Add a small branch",
+   "Write a capital B"
+  ],
+  "answer": 3,
+  "explanation": "Yes. The next step is to draw a sleeping v inside the B."
+ },
+ "after": {
+  "prompt": "You draw the bird step by step. Which step comes first?",
+  "options": [
+   "Write a capital B.",
+   "Draw a sleeping v.",
+   "Draw a circle and a dot.",
+   "Add a small branch."
+  ],
+  "answer": 0,
+  "explanation": "The steps start with a capital B, and the sleeping v comes next inside it, so the other parts are drawn after the B.",
+  "why": {
+   "Write a capital B.": "The steps start with a capital B, and the sleeping v comes next inside it.",
+   "Draw a sleeping v.": "The sleeping v is the second step, drawn inside the B.",
+   "Draw a circle and a dot.": "The circle and dot are drawn in the upper loop after the B.",
+   "Add a small branch.": "The branch is added at the end, after the bird is drawn."
+  }
+ },
+ "why": "the old feedback described the next step instead of the step asked; the new explanation puts the drawing steps in order."
+}

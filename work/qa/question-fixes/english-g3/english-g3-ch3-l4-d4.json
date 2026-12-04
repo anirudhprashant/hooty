@@ -1,0 +1,43 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch3-l4",
+ "id": "english-g3-ch3-l4-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "You write about three words: eagle, sparrow, mother. Which articles are correct?",
+  "options": [
+   "A eagle, a sparrow, an mother.",
+   "A eagle, an sparrow, a mother.",
+   "An eagle, an sparrow, an mother.",
+   "An eagle, a sparrow, a mother."
+  ],
+  "answer": 3,
+  "explanation": "Eagle and mother begin with vowel sounds, while sparrow begins with a consonant sound.",
+  "why": {
+   "A eagle, an sparrow, a mother.": "This wrongly uses a and an before the wrong sounds.",
+   "An eagle, an sparrow, an mother.": "This wrongly uses an before sparrow and mother.",
+   "A eagle, a sparrow, an mother.": "This wrongly uses a before eagle and an before mother."
+  }
+ },
+ "after": {
+  "prompt": "Which sentence uses a and an correctly with eagle, sparrow and mother?",
+  "options": [
+   "An eagle sits near a sparrow and a mother.",
+   "A eagle sits near a sparrow and a mother.",
+   "An eagle sits near an sparrow and a mother.",
+   "An eagle sits near a sparrow and an mother."
+  ],
+  "answer": 0,
+  "explanation": "Eagle begins with a vowel sound, so it takes an; sparrow and mother begin with consonant sounds, so they take a.",
+  "why": {
+   "An eagle sits near a sparrow and a mother.": "Eagle begins with a vowel sound, so it takes an; sparrow and mother begin with consonant sounds, so they take a.",
+   "A eagle sits near a sparrow and a mother.": "A is wrong before eagle because eagle begins with a vowel sound.",
+   "An eagle sits near an sparrow and a mother.": "An is wrong before sparrow because sparrow begins with a consonant sound.",
+   "An eagle sits near a sparrow and an mother.": "An is wrong before mother because mother begins with a consonant sound."
+  }
+ },
+ "why": "the old explanation said mother begins with a vowel sound, which is false; the new one names the vowel and consonant sounds correctly and the options are complete sentences."
+}
