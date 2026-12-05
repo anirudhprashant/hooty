@@ -1,5 +1,5 @@
 {
- "next": 261,
+ "next": 263,
  "items": [
   {
    "id": 1,
@@ -4989,9 +4989,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-05 17:46",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-06 01:54",
+     "to": "fixed",
+     "why": "",
+     "evidence": "english-g3 ch4 l3 a4 ships: rebuilt pack english-g3-ch4-l3 carries a4 as an mcq — 'The poem opens Out in the garden, I like to play. Where do the child's sliding and swinging happen?' (In the garden / Indoors at home / In a classroom; a why on each wrong option; facts 2.1 and 2.11, pp 39-40). The old trueFalse only restated the poem, so the card taught nothing new; the cut that hid it was the deep recall cap, now named on every build. Played at 390: two deliberate wrong picks each showed their own why ('The poem puts the child out in the garden, so the sliding and swinging are not indoors.'), 23 steps, celebrated 11/12. english-g3 now reads 0 lint drops and 0 invalid drops; validate-pack All good; activities 1290 -> 1292, chapters 12 / lessons 92 unchanged."
+    }
+   ],
+   "fixed_at": "2026-12-06 01:54",
+   "fix_commit": "03a139a1",
+   "fix_evidence": "english-g3 ch4 l3 a4 ships: rebuilt pack english-g3-ch4-l3 carries a4 as an mcq — 'The poem opens Out in the garden, I like to play. Where do the child's sliding and swinging happen?' (In the garden / Indoors at home / In a classroom; a why on each wrong option; facts 2.1 and 2.11, pp 39-40). The old trueFalse only restated the poem, so the card taught nothing new; the cut that hid it was the deep recall cap, now named on every build. Played at 390: two deliberate wrong picks each showed their own why ('The poem puts the child out in the garden, so the sliding and swinging are not indoors.'), 23 steps, celebrated 11/12. english-g3 now reads 0 lint drops and 0 invalid drops; validate-pack All good; activities 1290 -> 1292, chapters 12 / lessons 92 unchanged."
   },
   {
    "id": 250,
@@ -5106,9 +5116,19 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-05 20:24",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-06 01:54",
+     "to": "fixed",
+     "why": "",
+     "evidence": "english-g1 ch5 l1 a9 ships: the E-I-E-I-O letter ordering could never validate (dragorder items must be unique), so it is now 'Put the moo-moo lines in the order the song sings them.' with 'A moo-moo here' / 'A moo-moo there' / 'Everywhere a moo-moo' (facts 1.4, 1.5, 1.7, p75). Rebuilt pack carries the order card, validate-pack All good, no 'dropping invalid activities' line; played at 390: 27 steps, 10/10, celebrated, the order card's Next 336 px above the fold and its sheet reads 'The song sings a moo-moo here, then a moo-moo there, and then everywhere a moo-moo.'"
+    }
+   ],
+   "fixed_at": "2026-12-06 01:54",
+   "fix_commit": "03a139a1",
+   "fix_evidence": "english-g1 ch5 l1 a9 ships: the E-I-E-I-O letter ordering could never validate (dragorder items must be unique), so it is now 'Put the moo-moo lines in the order the song sings them.' with 'A moo-moo here' / 'A moo-moo there' / 'Everywhere a moo-moo' (facts 1.4, 1.5, 1.7, p75). Rebuilt pack carries the order card, validate-pack All good, no 'dropping invalid activities' line; played at 390: 27 steps, 10/10, celebrated, the order card's Next 336 px above the fold and its sheet reads 'The song sings a moo-moo here, then a moo-moo there, and then everywhere a moo-moo.'"
   },
   {
    "id": 259,
@@ -5131,6 +5151,38 @@
    "status": "open",
    "evidence": "python3 tools/kannada-repair.py --report after the 6 Dec pass: 91 damaged lines, blockers 38 unproven / 38 fragment / 14 gate / 1 refused; 51 open mid-word. e.g. g3 ch05 at=5 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ' and at=14 'ಚಿಗುರು ಜೂನ್ 2024 ... ಶಾಲಾ ಪತ್ರಿಕೆ'. The glyph map is already right: with the head stroke dropped, readings() now proves ಗ್ರಾಮ, ಅಧಿಕಾರಿಗಳು, ಮಾಡಿದರು, ಹೇಳಿದಳು, but every line also holds a word no clean page prints (ದಾಳಿಯಿಟ್ಟರು, ಮುಂದುವರಿಸುವಳು, ದೇಶವಾಯಿತು) because the corpus refuses whole lines that carry any key. So no mapping helps; the page must complete the words (see ch05's two-column magazine page, defect #48) or the corpus needs an independent source. Counts fall from #14 122 / #36 145 / #58 150 to 91.",
    "history": []
+  },
+  {
+   "id": 261,
+   "title": "The deep recall cap cuts 2,620 written cards across 1,677 lessons, and picks them by type rather than by value",
+   "where": "tools/assemble-pack.py, deep block: if len(qs) >= 3 and len(recall) > 6 (sort key a['type']=='truefalse' puts every true/false last); 43 books",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-06 01:53",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 262,
+   "title": "play-lesson.mjs TARGET photographed the card after the target, so a shot named the wrong card",
+   "where": "tools/play-lesson.mjs TARGET branch; seen 5 Dec on english-g3-ch4-l3-a4 (shot showed the a6 match card)",
+   "kind": "data",
+   "found_by": "teach",
+   "found_at": "2026-12-06 01:53",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-06 01:54",
+     "to": "fixed",
+     "why": "",
+     "evidence": "play-lesson reads data-activity-id off .activity on the stage and only touches/shoots the named card; re-run TARGET=-a4 on english-g3-ch4-l3 shot english-g3-ch4-l3-a4 (prompt and three options read at 390), not the follow-up match card."
+    }
+   ],
+   "fixed_at": "2026-12-06 01:54",
+   "fix_commit": "03a139a1",
+   "fix_evidence": "play-lesson reads data-activity-id off .activity on the stage and only touches/shoots the named card; re-run TARGET=-a4 on english-g3-ch4-l3 shot english-g3-ch4-l3-a4 (prompt and three options read at 390), not the follow-up match card."
   }
  ]
 }
