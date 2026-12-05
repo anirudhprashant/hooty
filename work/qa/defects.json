@@ -1,5 +1,5 @@
 {
- "next": 258,
+ "next": 259,
  "items": [
   {
    "id": 1,
@@ -4888,7 +4888,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-05 03:12",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4908,13 +4908,19 @@
      "to": "open",
      "why": "live build 6d767e9c, mathematics-g8-ch2-l3 step 26 at 390: options B-D print 3^(2 x 5), 3^(5 - 2), 3^(2 + 5) with literal carets while the stem and option A use superscripts; the fix rewrote prompts only",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-05 20:23",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build dba82c4c (2026-12-05T14:45Z): all 43 live packs fetched with curl -A, zero raw '^digit' left; mathematics-g8-ch2-l3-d1 options read 3² × 3⁵, 3² × 5, 3⁵ ÷ 3², 3² + 3⁵"
     }
    ],
    "fixed_at": "2026-12-05 04:04",
    "fix_commit": "8b84520b",
    "fix_evidence": "tools/carets.py (self-test 7/7) rewrote 8 source files (g8 ch02/ch06/ch11, g9 ch04, g10 ch02/ch12); carets.py --check 0 in sources, packs and glossaries; pack d4 now '10⁵³ … 10⁵, 10⁷, 10⁹, 10⁶', seen at 390 in the DOM and screenshot",
-   "verified_at": "2026-12-05 19:08",
-   "verify_evidence": "",
+   "verified_at": "2026-12-05 20:23",
+   "verify_evidence": "hooty.org build dba82c4c (2026-12-05T14:45Z): all 43 live packs fetched with curl -A, zero raw '^digit' left; mathematics-g8-ch2-l3-d1 options read 3² × 3⁵, 3² × 5, 3⁵ ÷ 3², 3² + 3⁵",
    "reopened_why": "live build 6d767e9c, mathematics-g8-ch2-l3 step 26 at 390: options B-D print 3^(2 x 5), 3^(5 - 2), 3^(2 + 5) with literal carets while the stem and option A use superscripts; the fix rewrote prompts only"
   },
   {
@@ -4953,7 +4959,7 @@
    "kind": "teaching",
    "found_by": "fix",
    "found_at": "2026-12-05 04:04",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4961,12 +4967,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "mathematics-g8-ch2-l6-d4 no longer prints its answer: 'The Lalitavistara ... names odd powers of ten up to 10^53. Which of these powers of ten would appear in its list?' (10^11 / 10^6 / 10^14 / 10^20, answer 10^11, a why per option naming the even-power misconception). Its concept card now teaches the fact in the book's words, so fact-coverage --book mathematics-g8 dropped its ch2-l6 row; rebuilt pack validate-pack All good; played at 390, 36 steps 11/13 celebrated, card reads as written."
+    },
+    {
+     "at": "2026-12-05 20:24",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build dba82c4c: live mathematics-g8-ch2-l6-d4 asks 'names odd powers of ten up to 10⁵³. Which of these powers of ten would appear in its list?' with 10¹¹/10⁶/10¹⁴/10²⁰, answer 10¹¹; answer no longer printed in the stem"
     }
    ],
    "fixed_at": "2026-12-05 17:55",
    "fix_commit": "97fada0a",
    "fix_evidence": "mathematics-g8-ch2-l6-d4 no longer prints its answer: 'The Lalitavistara ... names odd powers of ten up to 10^53. Which of these powers of ten would appear in its list?' (10^11 / 10^6 / 10^14 / 10^20, answer 10^11, a why per option naming the even-power misconception). Its concept card now teaches the fact in the book's words, so fact-coverage --book mathematics-g8 dropped its ch2-l6 row; rebuilt pack validate-pack All good; played at 390, 36 steps 11/13 celebrated, card reads as written.",
-   "commit": "14c69b21d"
+   "commit": "14c69b21d",
+   "verified_at": "2026-12-05 20:24",
+   "verify_evidence": "hooty.org build dba82c4c: live mathematics-g8-ch2-l6-d4 asks 'names odd powers of ten up to 10⁵³. Which of these powers of ten would appear in its list?' with 10¹¹/10⁶/10¹⁴/10²⁰, answer 10¹¹; answer no longer printed in the stem"
   },
   {
    "id": 249,
@@ -5030,9 +5044,18 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-05 19:08",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-05 20:23",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build dba82c4c: live english-g1 pack has 0 'the text says'; the 36 short feedbacks now carry a grounded reason line (gate: 39138 questions, no class worse)"
+    }
+   ],
+   "verified_at": "2026-12-05 20:23",
+   "verify_evidence": "hooty.org build dba82c4c: live english-g1 pack has 0 'the text says'; the 36 short feedbacks now carry a grounded reason line (gate: 39138 questions, no class worse)"
   },
   {
    "id": 255,
@@ -5063,6 +5086,26 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-05 19:08",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-05 20:23",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build dba82c4c: live hindi-g1 pack has 11× मालपुए and 0× मालपएु"
+    }
+   ],
+   "verified_at": "2026-12-05 20:23",
+   "verify_evidence": "hooty.org build dba82c4c: live hindi-g1 pack has 11× मालपुए and 0× मालपएु"
+  },
+  {
+   "id": 258,
+   "title": "english-g1 ch5-l1-a9 (dragorder, 'Put the letters in the song sound in order') is dropped by the assembler as invalid and never reaches a child",
+   "where": "work/english-g1/ch05/ship/1.json; absent from live pack since at least build 6d767e9c",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-05 20:24",
    "status": "open",
    "evidence": "",
    "history": []
