@@ -48,6 +48,10 @@ family in those two books were rescued.
   lesson entered same-shape (`english-g3-ch12-l3`, 8 of 11 mcq) because the card a7 came back; the
   total is flat.
 - `precheck-audit --packs` **0**; `person-voice --check` **0 mixed, 0 coherence**.
+- `fact-coverage --book english-g3` **12 flagged / 14 unanswerable → 11 / 12**: the restored a7 asks
+  about the eagle and the building, so the lesson's concept card now carries the page's own examples
+  ("A sparrow builds its nest on a mango tree, and an eagle sat on a building."), which also clears the
+  pre-existing a6 row. `english-g1` unchanged (3 flagged, none in our lessons).
 - Both packs `validate-pack` **All good**; **0 lint drops, 0 invalid drops** on rebuild (was 5 and 1).
   Chapters and lessons unchanged (english-g1 9/66, english-g3 12/92); activities 868 -> 872 and
   1,290 -> 1,292 (a4 replaces a2 inside its lesson, so that lesson's count is net 0).
