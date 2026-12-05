@@ -2363,7 +2363,7 @@ export const WIDGETS = {
     steppers: true,
     subject: 'maths', about: 'Build a large number from crores, lakhs, thousands and ones. It is written with Indian commas (12,34,567) and international commas (1,234,567), shown in a place-value chart, and named in both systems (lakh and crore, million). For large numbers, place value, the Indian and international number systems, number names, lakhs and crores.',
     sliders: [['crores', 'Crores', 0, 9, 1, 0], ['lakhs', 'Lakhs', 0, 99, 1, 3], ['thousands', 'Thousands', 0, 99, 1, 45], ['ones', 'Ones', 0, 999, 1, 678]],
-    // Both number names are printed on the card, big enough to read, so a paragraph restating them under it only
+    // Both number names are chalked on the board, big enough to read, so a paragraph restating them under it only
     // pushed Next off a phone. The sentence stays for the screen reader and the narrator.
     cardReadout: true,
     draw(v) {
@@ -2377,31 +2377,8 @@ export const WIDGETS = {
       // The two ways of writing the same digits: the Indian one groups the last three and then pairs.
       const indianOf = (d) => (d.length > 3 ? `${d.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',')},${d.slice(-3)}` : d);
       const intlOf = (d) => d.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      const kids = [s('defs', {}, [
-        s('linearGradient', { id: 'pv-paper', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFFDF6' }), s('stop', { offset: '100%', 'stop-color': '#FBEED9' })]),
-        s('radialGradient', { id: 'pv-glow' }, [s('stop', { offset: '0%', 'stop-color': '#FFE7B4', 'stop-opacity': '0.5' }), s('stop', { offset: '100%', 'stop-color': '#FFE7B4', 'stop-opacity': '0' })]),
-      ]), R(0, 0, W, H, 'url(#pv-paper)', { w: 0 })];
-      kids.push(s('ellipse', { cx: 300, cy: 34, rx: 280, ry: 96, fill: 'url(#pv-glow)' }));
-      const inForm = indianOf(str), intlForm = intlOf(str);
-      // The digits sit on one fixed grid in both rows — same columns, same spacing — so the only thing that moves
-      // between the Indian row and the world row is where the commas fall. A comma is drawn in the gutter between two
-      // columns and shifts nothing, which is exactly the point the lesson is making.
-      const numGrid = (digits, commasAt, baseY, fs, ink) => {
-        const cw = fs * 0.75, len = digits.length, right = 561;
-        // a soft band behind each group of digits, so the grouping is a shape a child can see and not just a mark
-        // between two glyphs. The bands are cut where the commas fall, and nowhere else.
-        const edges = [0, ...commasAt, len].sort((a, b) => a - b);
-        for (let g = 0; g < edges.length - 1; g++) {
-          const x0 = right - cw * edges[g + 1] + 1.5, x1 = right - cw * edges[g] - 1.5;
-          kids.push(R(x0, baseY - 36, x1 - x0, 48, 'rgba(255,201,77,0.24)', { w: 0, r: 9 }));
-        }
-        for (let i = 0; i < len; i++) {
-          kids.push(s('text', { x: right - cw * (i + 0.5), y: baseY, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, fill: ink, 'font-family': 'Fredoka, sans-serif' }, digits[len - 1 - i]));
-        }
-        for (const c of commasAt) {
-          kids.push(s('text', { x: right - cw * c, y: baseY + 3, 'text-anchor': 'middle', 'font-size': fs * 0.72, 'font-weight': 700, fill: '#9C5F0C', 'font-family': 'Fredoka, sans-serif' }, ','));
-        }
-      };
+      const inForm = indianOf(str), intlForm = intlOf(str), hasIntl = intlForm !== inForm;
+
       // The digit groups of a plain digit string, for one system: ["3","45","678"] or ["345","678"].
       const groupsOf = (d, system) => {
         const out = []; let i = d.length;
@@ -2412,36 +2389,83 @@ export const WIDGETS = {
       };
       // Where each system puts its commas, counted in digits from the right.
       const commaStops = (groups) => { const out = []; let at = 0; for (let i = groups.length - 1; i > 0; i--) { at += groups[i].length; out.push(at); } return out; };
-      // A number name breaks where the number breaks: "three lakh forty-five thousand" then "six hundred ...".
-      // The last group is always the three-digit tail, so it gets its own line, and both systems then read as the
-      // same shape of block instead of one running to a second line and the other not.
-      const packName = (words) => (!words.length ? ['zero'] : words.length >= 2 ? [words.slice(0, -1).join(' '), words.at(-1)] : [words.join(' ')]);
-      const nameWords = (parts) => parts.filter(([k]) => k).map(([k, w]) => (w === 'ones' ? three(k) : `${three(k)} ${w}`));
-      // One block per system: its label, its number, and how that number is read.
-      const inRows = packName(nameWords([[v.crores, 'crore'], [v.lakhs, 'lakh'], [v.thousands, 'thousand'], [v.ones, 'ones']]));
-      const intRows = packName(nameWords([[Math.floor(n / 1e9), 'billion'], [Math.floor(n / 1e6) % 1000, 'million'], [Math.floor(n / 1e3) % 1000, 'thousand'], [n % 1000, 'ones']]));
-      const hasIntl = intlForm !== inForm;
-      // Lay the two blocks out from their real heights, so the card stays centred whether a name runs to one line
-      // or two, and the divider always sits exactly between them.
-      const hOf = (rows) => 74 + 23 * (rows.length - 1), gapBetween = 36;
-      const total = hOf(inRows) + (hasIntl ? gapBetween + hOf(intRows) : 0);
-      const top = Math.max(14, (H - total) / 2 + (hasIntl ? 0 : 4)), base1 = top + 39, last1 = base1 + 30 + 23 * (inRows.length - 1);
-      const drawBlock = (tag, form, rows, baseY, ink) => {
-        kids.push(s('text', { x: 44, y: baseY - 3, 'font-size': 15.5, 'font-weight': 800, fill: '#6A5537', 'font-family': 'Nunito, sans-serif' }, tag));
-        const plain = form.replace(/,/g, '');
-        numGrid(plain, commaStops(groupsOf(plain, tag.startsWith('International') ? 'world' : 'indian')), baseY, 40, ink);
-        rows.forEach((l, i) => kids.push(s('text', { x: 44, y: baseY + 30 + i * 23, 'font-size': 17, 'font-weight': 600, fill: ink, 'font-family': 'Nunito, sans-serif', opacity: 0.86 }, l)));
+      // A number name is chalked over two lines. The break goes between two whole groups ("… ninety-nine lakh" /
+      // "ninety-nine thousand …"), never inside a group: a break between "ninety-nine" and "thousand" makes the
+      // scale word start a new line and a child reads it as a separate number.
+      const partsIn = [[v.crores, 'crore'], [v.lakhs, 'lakh'], [v.thousands, 'thousand'], [v.ones, 'ones']].filter(([k]) => k);
+      const partsWorld = [[Math.floor(n / 1e9), 'billion'], [Math.floor(n / 1e6) % 1000, 'million'], [Math.floor(n / 1e3) % 1000, 'thousand'], [n % 1000, 'ones']].filter(([k]) => k);
+      const groupWords = (parts) => parts.map(([k, w]) => (w === 'ones' ? three(k) : `${three(k)} ${w}`));
+      const twoLines = (parts) => {
+        const ws = groupWords(parts);
+        const whole = ws.join(' ');
+        if (ws.length < 2 || whole.length <= 40) return [whole || 'zero'];
+        let best = [whole], bestOf = Infinity;
+        for (let k = 1; k < ws.length; k++) {
+          const a = ws.slice(0, k).join(' '), b = ws.slice(k).join(' '), m = Math.max(a.length, b.length);
+          if (m < bestOf) { bestOf = m; best = [a, b]; }
+        }
+        return best;
       };
-      drawBlock(hasIntl ? 'Indian grouping' : 'Both systems', inForm, inRows, base1, '#3A2A52');
+
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'pv-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF9EC' }), s('stop', { offset: '100%', 'stop-color': '#F1DBB8' })]),
+        s('linearGradient', { id: 'pv-wood', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#D2A774' }), s('stop', { offset: '45%', 'stop-color': '#BC8A58' }), s('stop', { offset: '100%', 'stop-color': '#9C6640' })]),
+        s('linearGradient', { id: 'pv-board', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#43664A' }), s('stop', { offset: '100%', 'stop-color': '#2E4A38' })]),
+        s('radialGradient', { id: 'pv-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFE7B4', 'stop-opacity': '0.55' }), s('stop', { offset: '100%', 'stop-color': '#FFE7B4', 'stop-opacity': '0' })]),
+      ]), R(0, 0, W, H, 'url(#pv-wall)', { w: 0 })];
+      kids.push(s('ellipse', { cx: 300, cy: 16, rx: 340, ry: 126, fill: 'url(#pv-sun)' }));
+
+      // The board hangs on the wall: a soft shadow behind it, a wooden frame, the green face, then its ledge and
+      // the duster and chalk resting on it. Depth comes from the layers, not from a flat panel holding text.
+      kids.push(R(40, 28, 528, 246, 'rgba(78,54,30,0.15)', { w: 0, r: 20 }));
+      kids.push(R(26, 10, 548, 256, 'url(#pv-wood)', { w: 0, r: 18 }));
+      kids.push(R(38, 22, 524, 232, 'url(#pv-board)', { w: 0, r: 9 }));
+      kids.push(R(38, 22, 524, 232, 'none', { w: 2.4, s: 'rgba(255,253,246,0.10)', r: 9 }));
+      // One soft sweep of the eraser low on the left corner, where no chalk writing sits.
+      kids.push(s('ellipse', { cx: 120, cy: 242, rx: 46, ry: 8, fill: '#FFFDF6', opacity: 0.045 }));
+
+      const fs = 36, cw = fs * 0.76, right = 540;
+      // One chalked row: its tag on the same line as the digits, on one fixed column grid, then the number name.
+      // Putting the tag beside the number (rather than above it) gives the two names a full line each and keeps the
+      // row inside the board's lower edge; the columns still line up so only the commas move between the rows.
+      const rowAt = (top, tag, form, rows, ink) => {
+        kids.push(s('text', { x: 54, y: top + 34, 'font-size': 16.5, 'font-weight': 800, fill: '#FFD98A', 'letter-spacing': 1.1, 'font-family': 'Nunito, sans-serif' }, tag));
+        const plain = form.replace(/,/g, '');
+        const stops = commaStops(groupsOf(plain, tag === 'World commas' ? 'world' : 'indian'));
+        // One chalk underline under each group, cut where the commas fall: the grouping is a shape a child can see,
+        // where a pale band behind the digits reads as a text selection on the board.
+        const edges = [0, ...stops, plain.length].sort((a, b) => a - b);
+        // An underline marks a group. With one group there is nothing to separate, and a dash under a lone digit
+        // reads as a stray chalk mark.
+        if (edges.length > 2) for (let g = 0; g < edges.length - 1; g++) {
+          const x0 = right - cw * edges[g + 1] + 6, x1 = right - cw * edges[g] - 6;
+          if (x1 > x0) kids.push(L(x0, top + 45, x1, top + 45, 'rgba(255,217,138,0.78)', 3.2));
+        }
+        for (let i = 0; i < plain.length; i++) kids.push(s('text', { x: right - cw * (i + 0.5), y: top + 40, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, fill: '#FFFDF6', 'font-family': 'Fredoka, sans-serif' }, plain[plain.length - 1 - i]));
+        for (const c of stops) kids.push(s('text', { x: right - cw * c, y: top + 42, 'text-anchor': 'middle', 'font-size': fs * 0.74, 'font-weight': 700, fill: '#FFC94D', 'font-family': 'Fredoka, sans-serif' }, ','));
+        rows.forEach((line, i) => kids.push(s('text', { x: 54, y: top + 75 + i * 21, 'font-size': 20, 'font-weight': 600, fill: ink, 'font-family': 'Nunito, sans-serif' }, line)));
+      };
+
       if (hasIntl) {
-        const divY = last1 + 5 + gapBetween / 2, base2 = base1 + hOf(inRows) + gapBetween;
-        kids.push(L(44, divY, 556, divY, 'rgba(42,26,74,0.14)', 1.6));
-        drawBlock('International grouping', intlForm, intRows, base2, '#54437A');
+        rowAt(26, 'Indian commas', inForm, twoLines(partsIn), '#FFFDF6');
+        kids.push(L(54, 134, 546, 134, 'rgba(255,253,246,0.20)', 1.5));
+        rowAt(142, 'World commas', intlForm, twoLines(partsWorld), 'rgba(255,253,246,0.92)');
       } else {
-        // One to three digits: the two systems write exactly the same thing, so there is nothing to compare and the
-        // card says so once instead of printing two identical rows.
-        kids.push(s('text', { x: 44, y: last1 + 44, 'font-size': 16, 'font-weight': 600, fill: '#7A6A55', 'font-family': 'Nunito, sans-serif' }, 'Under a thousand, both systems write a number the same way.'));
+        rowAt(46, 'Both systems', inForm, twoLines(partsIn), '#FFFDF6');
+        kids.push(L(54, 170, 546, 170, 'rgba(255,253,246,0.20)', 1.5));
+        kids.push(s('text', { x: 300, y: 196, 'text-anchor': 'middle', 'font-size': 18.5, 'font-weight': 700, fill: '#FFD98A', 'font-family': 'Nunito, sans-serif' }, 'Under a thousand, both systems'));
+        kids.push(s('text', { x: 300, y: 217, 'text-anchor': 'middle', 'font-size': 18.5, 'font-weight': 700, fill: '#FFD98A', 'font-family': 'Nunito, sans-serif' }, 'write the number the same way.'));
       }
+
+      // The ledge, the duster, two sticks of chalk, and the shadow the ledge throws on the wall.
+      kids.push(R(38, 266, 524, 12, '#8E5B35', { w: 0, r: 5 }));
+      kids.push(L(44, 267.5, 556, 267.5, '#D9B081', 2.4));
+      kids.push(R(474, 248, 54, 18, '#A9B7C4', { w: 0, r: 4 }));
+      kids.push(R(479, 260, 44, 5, '#798797', { w: 0, r: 2.5 }));
+      kids.push(R(62, 259, 38, 7, '#FFFDF6', { w: 0, r: 3.5, x: { transform: 'rotate(-2 81 262.5)' } }));
+      kids.push(R(110, 260, 26, 6, '#FFC94D', { w: 0, r: 3 }));
+      kids.push(R(44, 282, 512, 9, 'rgba(78,54,30,0.16)', { w: 0, r: 4 }));
+
       const say = `${indianOf(str)} is read "${nameIn}". The world writes the same digits ${intlOf(str)} and reads them "${nameInt}". Indian commas group the digits in twos after the first three; the world groups them in threes.`;
       return { kids, say };
     },
