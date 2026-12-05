@@ -1090,6 +1090,41 @@ function screenLesson() {
   wrap.append(el('h1', { class: 'visually-hidden', text: lesson.title || t('path') }));
   wrap.append(lessonBar(activities.length));
 
+  // The whole photograph behind a dialog: the strip on a phone is a thumbnail, and a chapter photo cropped
+  // to a 210 px band cut the child and the kite out of the frame. Kept in the body while open (a fixed child
+  // of the screen's own animation would ride the page), removed on close so a revisit starts clean.
+  const openPicture = (src, alt, credit) => {
+    const restoreTo = document.activeElement;
+    const closeBtn = el('button', {
+      class: 'icon-btn picture-sheet__close', type: 'button', 'aria-label': t('closePicture'), title: t('closePicture'),
+    }, [icon('close')]);
+    const sheet = el('div', { class: 'picture-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('pictureSheet') }, [
+      el('div', { class: 'picture-sheet__panel' }, [
+        el('img', { class: 'picture-sheet__img', src, alt: alt || t('pictureCredit') }),
+        credit ? el('p', { class: 'picture-sheet__credit', text: credit }) : null,
+        closeBtn,
+      ]),
+    ]);
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+    };
+    const close = () => {
+      sheet.remove();
+      document.documentElement.classList.remove('picture-open');
+      document.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('hashchange', close);
+      if (restoreTo && restoreTo.focus) restoreTo.focus();
+    };
+    closeBtn.addEventListener('click', close);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+    document.addEventListener('keydown', onKey, true);
+    window.addEventListener('hashchange', close);
+    document.documentElement.classList.add('picture-open');
+    document.body.append(sheet);
+    closeBtn.focus();
+  };
+
   // A picture of what this lesson is about, so the child sees the topic
   // before reading a word of it.
   // The picture and Hooty share one column, so on wide screens they scroll as one piece and can never overlap.
@@ -1115,9 +1150,11 @@ function screenLesson() {
       holder.replaceWith(art);
     }).catch(() => {});
   } else if (lesson.topicScene) {
+    const sceneSrc = resolveMediaPath(lesson.topicScene, lesson);
+    const creditText = lesson.sceneCredit ? (lesson.sceneCredit.url ? `${t('pictureCredit')}: ${lesson.sceneCredit.text}` : lesson.sceneCredit.text) : '';
     const scene = el('img', {
       class: `lesson__scene-img${/-diagram-[0-9a-f]+\.svg$/.test(lesson.topicScene) ? ' lesson__scene-img--diagram' : ''}`,
-      src: resolveMediaPath(lesson.topicScene, lesson),
+      src: sceneSrc,
       alt: lesson.sceneAlt || '',
       loading: 'eager',
       decoding: 'async',
@@ -1129,22 +1166,34 @@ function screenLesson() {
       const ar = scene.naturalWidth / Math.max(1, scene.naturalHeight);
       if (ar >= 2.2) scene.classList.add('lesson__scene-img--wide');
     });
+    // A child on a question card needs the chapter picture, not 300 px of cover above the options: the
+    // strip is a thumbnail and a tap, and the photograph opens whole instead of cropped to a 210 px band
+    // that cut the girl and the kite out of the frame. The caption stays out of that sheet, because on a
+    // chapter challenge ("where are the children playing in the picture?") the caption answers it.
+    const pictureBtn = el('button', {
+      class: 'lesson__picture-btn', type: 'button', 'aria-haspopup': 'dialog',
+      onclick: () => openPicture(sceneSrc, lesson.sceneAlt || '', creditText),
+    }, [
+      el('img', { class: 'lesson__picture-btn-thumb', src: sceneSrc, alt: '', 'aria-hidden': 'true', loading: 'lazy', decoding: 'async' }),
+      el('span', { class: 'lesson__picture-btn-text', text: t('seePicture') }),
+      el('span', { class: 'lesson__picture-btn-go', 'aria-hidden': 'true' }, [icon('search', { size: 20 })]),
+    ]);
     side.append(el('figure', { class: 'lesson__scene' }, [
+      pictureBtn,
       scene,
       lesson.sceneCaption || lesson.sceneCredit ? el('figcaption', { class: 'lesson__scene-cap' }, [
         lesson.sceneCaption ? el('span', { text: lesson.sceneCaption }) : null,
         // Credit, not a door: a lesson never sends a child out of the app. The licence and its link are on the
         // grown-ups screen, where someone can follow it.
-        lesson.sceneCredit ? el('span', { class: 'credit-note', text: lesson.sceneCredit.url ? `${t('pictureCredit')}: ${lesson.sceneCredit.text}` : lesson.sceneCredit.text }) : null,
+        lesson.sceneCredit ? el('span', { class: 'credit-note', text: creditText }) : null,
       ]) : null,
     ]));
   }
 
-  // A question that asks about the picture has to keep it on a phone. On every other question the
-  // chapter cover, its caption and its credit are 300 units above the options, and a chapter
-  // challenge's fourth option landed 113 px under the fold. The stylesheet does the rest.
+  // A question that asks about the picture keeps it on a phone and a tablet, as a strip rather than 300 px of
+  // cover; every other question card shows the card alone, exactly as before. The stylesheet does the switch.
   const firstCard = activities[0];
-  const asksPicture = !!firstCard && /picture|image|photo|photograph|चित्र|तस्वीर|फोटो/i.test(firstCard.prompt || '');
+  const asksPicture = !!firstCard && /picture|image|photo|photograph|चित्र(?![कार])|तस्वीर|फोटो/i.test(firstCard.prompt || '');
   wrap.classList.toggle('lesson--asks-picture', asksPicture);
 
   const strip = el('div', { class: 'mascot-strip' });
