@@ -1,3 +1,65 @@
+# Fix lane handoff — 2026-12-06 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`49fb20ee`). Worked from `work/qa/verify-2026-12-06-0300.md` finding 2.
+Commit: `2d966a43` (tool + 13 rebuilt packs + index).
+
+## #265 filed and fixed — teaching prose no longer calls the lesson "this text"
+
+**Defect (verify 03:00, finding 2), now filed as #265:** the corpus voice that says a child is holding a "text"
+survived #254 because the earlier tool only caught "the text says" in feedback. `english-g1-ch1-l2` step 1 read
+"In this text, you learn parts of the body from a song." The same voice ran through 92 source lines in 10 books
+(english-g1 12, g2 24, g3 12, g4 10, g5 16, g10 9, g9 3, g6 2, g7 2, g8 1, social-science-g10 1), and six card
+bodies the report named still said "The text says" (mathematics-g9, english-g2, english-g4).
+
+**Changed:**
+- `tools/text-talk.py` — new `clean_this` family: sentence-initial "In this text, you …" → "You …";
+  "This text helps you <verb>" → "You <verb>"; "This text gives you/us" → "You learn"; other sentence-initial
+  "This text" → "It"; mid-sentence "in this text" removed; "this text sentence" → "this sentence";
+  "this text's" → "its"; "for this text" dropped. `--check` now fails on any "this text" (case-insensitive)
+  as well as "the text says"; `--dry-run` shows the proposed before/after; self-test 17/17.
+- 92 lines rewritten across the 10 books, then 8 body/feedback lines polished by hand where "It …" was a
+  weak sentence opening ("Join sentences using “and”.", "Use drawing and writing.", "Here is a lesson full of
+  fun tasks.", "You learn three new words…").
+- The six "The text says" bodies closed by hand: english-g2 "We count u next.", english-g4 yoga body and the
+  rhyme-vs-spelling answer, english-g5 "Not quite — it was a hockey ball.", and mathematics-g9's six
+  explanations plus one body ("a is the slope in y = ax + b, because a multiplies x.", "Divisors are also
+  called factors.", etc.).
+- Feedback lines that lost their evidence marker were given a real reason or the real object instead
+  ("The story says …", "The poem says …", "The passage says …", "The chapter says …", ", so …"): 50 lines,
+  so the question audit keeps its classifications honest rather than getting quieter.
+
+**Before → after (the card the verifier reproduced):**
+`"In this text, you learn parts of the body from a song."` → `"You learn parts of the body from a song."`
+
+**Seen:**
+- source scan: **0 `this text` in all 12 books** (was 92 lines).
+- `text-talk.py --check`: none in english-g1/g2/g4/g5/g7/g8/mathematics-g9; the five books that still report
+  lines are the *other* family (`the text says` mid-sentence, 59 lines: english-g9 12, english-g10 17,
+  english-g6 11, english-g3 10, social-science-g10 9) — #254's known backlog, not this defect.
+- walked `english-g1-ch1-l2` at 390×844 to the celebration (21 steps, 9/9): step-1 concept body reads
+  "You learn parts of the body from a song." (`/tmp/fix254b-1-concept.png`).
+- `question-audit` over all 43 packs: **39,144 questions, no class worse than the live baseline**
+  (evidence-only 537→511, no-reason-given 16,694→16,676, feedback-is-not-a-reason 282→284 = +0.05/1,000,
+  answer-is-the-longest 392→387, recall-only 317→313).
+- `validate-pack`: All good on all rebuilt packs.
+
+## Left
+
+- **#254 backlog unchanged**: "The text says" mid-sentence forms in 5+ books (59 lines in the 12 books this
+  pass touched; 30 books site-wide). The tool only rewrites the quoted sentence-initial form; extending it to
+  "… and the text says X" needs the mid-sentence reason rewrite, one book per pass as before.
+- **Verify finding 1 (checkpoint reveals the wrong answer)** is teach's (`class6-sst ch1-l6` step 10, ch12-l1
+  step 3, ch1-l1 step 11; 569/2,352 candidates to sweep) — untouched here.
+- **Verify finding 3**: the place-value chalkboard (`shift/design` `9cfb8b6d`) is still unpublished; my publish
+  request should carry it if the integrator merges design.
+- `english-g2/ch11/ship/3` still carries the title "Words for the text" (title, not prose) — a later pass.
+
+## Publish
+
+Commit `2d966a43`. `cronjob_manage` is not in this session's toolset, so `work/qa/PUBLISH_NOW` is written and
+`hermes cron run 5d42a68983a6` (integrator) was started; if the run did not fire, the watchdog publishes
+shift/fix.
+
 # Fix lane handoff — 2026-12-05 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`ff22f3a0`). Worked from `work/qa/verify-2026-12-05-1900.md`.

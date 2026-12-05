@@ -1,5 +1,5 @@
 {
- "next": 265,
+ "next": 266,
  "items": [
   {
    "id": 1,
@@ -5205,6 +5205,27 @@
    "status": "open",
    "evidence": "26 of 30 sampled cards were one-step recall ('Who lived with Kaveri', 'What did Kashi Yatre first appear as', 'Where was the family sleeping'), and their explanations restate the option ('The text identifies Triveni as a popular Kannada writer'); 14 of the book's 476 mcq explanations still open with praise ('Yes!', 'Good thinking!'). The deep cards in the same lessons ask for inference and carry per-option lines, so the gap is the in-lesson layer, not the lesson material.",
    "history": []
+  },
+  {
+   "id": 265,
+   "title": "Teaching prose still says the text is an object: 'In this text…' 52 cards in 7 books, and 6 card bodies still say 'The text says'",
+   "where": "english-g1-ch1-l2 step 1 (first concept) … english-g1 19, english-g2 10, english-g10 6, english-g4 6, english-g5 5, english-g3 4, english-g8 2; 'The text says' bodies in mathematics-g9, english-g2, english-g4",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-06 04:03",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-06 04:03",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/text-talk.py now rewrites the 'this text' family (opener, mid-sentence, possessive, 'this text sentence') and --check fails on any 'this text'; 92 lines across 10 books rewritten + 8 bodies/feedback polished by hand; packs rebuilt; source scan: 0 'this text' in all 12 books; question-audit global 39144 questions, no class worse than live baseline (evidence-only 537→511, no-reason-given 16694→16676); walked english-g1-ch1-l2 at 390 reads 'You learn parts of the body from a song.'"
+    }
+   ],
+   "fixed_at": "2026-12-06 04:03",
+   "fix_commit": "2d966a43",
+   "fix_evidence": "tools/text-talk.py now rewrites the 'this text' family (opener, mid-sentence, possessive, 'this text sentence') and --check fails on any 'this text'; 92 lines across 10 books rewritten + 8 bodies/feedback polished by hand; packs rebuilt; source scan: 0 'this text' in all 12 books; question-audit global 39144 questions, no class worse than live baseline (evidence-only 537→511, no-reason-given 16694→16676); walked english-g1-ch1-l2 at 390 reads 'You learn parts of the body from a song.'"
   }
  ]
 }
