@@ -1,3 +1,93 @@
+# Fix lane handoff — 2026-12-05 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`ff22f3a0`). Worked from `work/qa/verify-2026-12-05-1900.md`.
+Commit: `b19dd081` (tools + 4 rebuilt packs + index).
+
+Live build when this pass started was still `6d767e9c` (published 2026-12-04T23:34Z), so the 03:45 pass
+(`8b84520b`) had never gone out — `work/qa/PUBLISH_NOW` is only *reported* by the watchdog
+(`tools/shift-watch.py` lines 181-190), never acted on. `cronjob_manage` is not in this session's
+toolset, so the integrator was triggered with `hermes cron run 5d42a68983a6`; run
+`d2484252494e4e159818358ac6fd17c8` was `running` at 14:37Z holding the repo lock. Those commits now go
+out together: `8b84520b` + `b19dd081`.
+
+## #246 (reopened) — the second half of the carets
+
+**Why it came back:** the 03:45 pass converted `^<digits>` only, and its `--check` used the same narrow
+pattern, so it could not see what it had missed: `2^-6` (negative exponent, the hyphen was never
+matched) and the `3^(2 × 5)` family (a caret before a bracket has no Unicode superscript form). The
+verifier saw `3^(2 × 5)`, `3^(5 − 2)`, `3^(2 + 5)` on `mathematics-g8-ch2-l3` step 26.
+
+**Changed:** `tools/carets.py`
+- converts `^-<digits>` to `⁻` + superscripts (`2^-6` → `2⁻⁶`); 13 carets rewritten in
+  `mathematics-g8/ch02/deep.json` (passage, two assertion prompts, answers/steps and a why).
+- `--check` now fails on **any** `^` in the sources or the maths packs and prints the line, instead of
+  running the regex it converts with. Targets are scoped to the maths packs (a science-g7 photo credit
+  carries a `^` in its image title, which is not maths notation).
+- the bracketed options on `mathematics-g8-ch2-l3` step 26 rewritten by hand so the notation is plain
+  text, keeping the answer index: `3^(2 + 5)` → `3² × 3⁵` (correct, index 0), `3^(2 × 5)` → `3² × 5`,
+  `3^(5 − 2)` → `3⁵ ÷ 3²`, `3² + 3⁵` unchanged; two why-lines now name those expressions.
+- `mathematics-g9/ch08/ship/6.json`: `3 x 3^(3 - 1) = 27 buses` → `3 × 3² = 27 buses`, and the
+  generator template `{a} x {r}^({n} - 1) = {answer}` → `{a} × {r}, multiplied by itself {n} − 1 times,
+  gives {answer} buses.`
+
+**Seen:** local build at 390 (`http://127.0.0.1:8123/?x=1#/lesson/mathematics-g8/mathematics-g8-ch2-l3`),
+step 26 options read `3² × 5`, `3⁵ ÷ 3²`, `3² + 3⁵`, `3² × 3⁵` — no caret, option D fully visible
+(`/tmp/fix-246-26-mcq.png`); lesson played 33 steps to "Quest complete", 14/14.
+`carets.py --check` → none, `--self-test` 10/10, `validate-pack` All good on g8 and g9; both rebuilt.
+
+**Step 32 (`#256`) is still cut off** at 140px — answered-card overflow, not notation. The option's
+prose is fine; the card is 140px over 844 once answered.
+
+## #257 — the scrambled Hindi word
+
+**Changed:** `मालपएु` → `मालपुए` in `work/hindi-g1/ch15` (39 replacements across `explore.json`,
+`facts_raw.json`, `facts.json`, `deep.json`, `glossary.json` plus `built/`/`draft/` copies), and
+`hindi-g1` rebuilt. Item 2 reads "मेले के मटर, [मक्का] और मावा मालपुए"; item 3 "…मक्का और [मावा] मालपुए".
+The review note `ch15/review/boss.md` had already flagged it; it had never reached the source.
+
+**Seen:** pack `hindi-g1` has 0 `मालपएु` and 11 `मालपुए`; the lesson played at 390 to "पाठ पूरा!" 9/9
+(`/tmp/fix-257-6-explore.png` is its page-1 clozeline).
+
+## #254 — english-g1 stops saying "the text" (one book done, 30 to go)
+
+**Changed:** new `tools/text-talk.py` (self-test 8/8) rewrites the mechanical forms in a book's sources
+— sentence-initial "The text says …", "Yes/No, the text says …", "The text says, …",
+"because/since the text says …" — then prints every remaining "the text says" so leftovers are visible.
+Ran on `english-g1`: 34 files, 89 lines rewritten, 9 leftovers hand-fixed, then the last 12 "the text"
+mentions became "the story" (the book is stories and songs). `english-g1` rebuilt.
+
+**Before → after (the walked lesson, `english-g1-ch6-l2`):**
+`"The text says the bird nests on the tree."` → `"The bird nests on the tree."`;
+`"Yes, the text says the squirrel runs up the tree."` → `"Yes, the squirrel runs up the tree."`;
+`"The text says one apple is for you to share with me."` → `"One apple is for you to share with me."`;
+prompt `"…in the order the text names them."` → `"…in the order the story names them."`.
+
+**Seen:** `python3 tools/text-talk.py --check english-g1` → none (pack contains 0 "the text"); the
+lesson played at 390 to "Quest complete", and a deliberately wrong answer played clean ("One tricky idea
+is fixed…"). `validate-pack` All good.
+
+**Left:** 422 "The text says" lines in 30 other books (social-science-g7 37,
+the-world-around-us-g3 30, social-science-g10 27, english-g3 20, english-g10 19, mathematics-g3 19,
+the-world-around-us-g4 18, english-g2 18 …). One book per pass: `python3 tools/text-talk.py <book>`,
+hand-fix the leftovers it prints, rebuild. Queue note at the top of `work/PLAYBOOK.md`.
+
+## Gates run
+
+`carets.py --self-test` 10/10; `text-talk.py --self-test` 8/8; `carets.py --check` none;
+`text-talk.py --check english-g1` none; `validate-pack` All good on english-g1, hindi-g1,
+mathematics-g8, mathematics-g9.
+
+## Publish
+
+Commit `b19dd081` on `shift/fix`. `cronjob_manage` absent, so `hermes cron run 5d42a68983a6` (integrator)
+was started at 14:37Z and was still running when this was written; `PUBLISH_NOW` carries the fallback.
+
+## Note on the local server
+
+`127.0.0.1:8111` serves `/home/ubuntu/agent-workspace/learning-game/public` (a different worktree). This
+pass served the fix worktree at `127.0.0.1:8123` (`python3 -m http.server 8123 --directory public`).
+Mention it so the next lane does not measure another tree's build.
+
 # Fix lane handoff — 2026-12-05 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`2406c164`). Worked from `work/qa/verify-2026-12-05-0300.md`.
