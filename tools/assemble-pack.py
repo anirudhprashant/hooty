@@ -118,6 +118,9 @@ for u in pack['units']:
         f = f'{WORK}/ch{num(c):02d}/explore.json'
         if os.path.exists(f): EXPLORE[num(c)] = json.load(open(f))
 
+# The deep pass keeps the lesson short by capping recall at six. That cap used to cut cards with no trace;
+# 2,620 written questions (mostly true/false) left the site that way. Every cut is named now.
+trim_log = []
 # understanding (tools/deepen.py): a think-it-through card after the opening explanation, then the recall questions (capped),
 # then reasoning questions whose wrong options each explain the misunderstanding behind them.
 for u in pack['units']:
@@ -148,7 +151,11 @@ for u in pack['units']:
                 idea = sorted((a for a in recall if 'concept-practice' in (a.get('tags') or [])), key=lambda a: a.get('difficulty', 2))[:4]
                 rest = [a for a in recall if 'concept-practice' not in (a.get('tags') or [])]
                 rest.sort(key=lambda a: a['type'] == 'truefalse')
-                recall = idea + sorted(rest[:max(2, 6 - len(idea))], key=lambda a: a.get('difficulty', 2))
+                kept = idea + sorted(rest[:max(2, 6 - len(idea))], key=lambda a: a.get('difficulty', 2))
+                # A written question that never reaches a child is a content loss, not a tidy-up. Name every one.
+                for a in recall:
+                    if a not in kept: trim_log.append((lesson['id'], a.get('id'), a.get('type')))
+                recall = kept
             cards = [{'type': 'mcq', 'id': f"{lesson['id']}-d{j}", 'difficulty': 3, 'tags': ['deep', q.get('skill') or 'reasoning'], 'prompt': q['prompt'], 'options': q['options'], 'answer': q['answer'],
                       'why': {o: q['why'][i] for i, o in enumerate(q['options']) if i != q['answer'] and i < len(q.get('why', []))},
                       'explanation': (q['why'][q['answer']] if q['answer'] < len(q.get('why', [])) else '') or 'Think about why, using the idea from the lesson.', 'f': q.get('f', []), 'src': src(q.get('f', []))} for j, q in enumerate(qs, 1) if not is_meta(q.get('prompt'))]
@@ -287,6 +294,7 @@ def separate_worked(acts):
         acts.insert(pick, moved)
     return acts
 dropped = {}
+drop_log = []   # every lint-drop by card, not just a count: a card that never reaches a child must be nameable
 for u in pack['units']:
     for c in u['chapters']:
         n = num(c)
@@ -303,6 +311,7 @@ for u in pack['units']:
                 seen.add(pr)
                 if why and (not GRADED(a) or sum(GRADED(x) for x in keep) > 5):
                     keep.remove(a); dropped[why] = dropped.get(why, 0) + 1
+                    drop_log.append((why, a.get('id'), lesson.get('id')))
             lesson['activities'] = keep
             # Mathematics is learned by doing sums: where a lesson has a good set of computed problems, they lead and
             # recall questions are capped, so the lesson is mostly numbers and word problems and not definitions.
@@ -389,7 +398,16 @@ for u in pack['units']:
                     if grade <= 3: card['spoken'] = True
                     card = {k: v for k, v in card.items() if v is not None}
                     acts.insert(last_concept + 1, card)
-if dropped: print('lint:', dropped)
+if dropped:
+    print('lint:', dropped)
+    for why, aid, lid in drop_log: print(f'lint dropped: {aid} in {lid} — {why}')
+if trim_log:
+    # Name them, but keep the build log readable: the full list goes to a file, the log gets the count and eight.
+    _tf = f"{ROOT}/work/qa/recall-trimmed-{SUBJ['pack']}.json"
+    json.dump([{'lesson': l, 'card': c, 'type': t} for l, c, t in trim_log], open(_tf, 'w'), indent=1, ensure_ascii=False)
+    _ids = ', '.join(f'{c} in {l}' for l, c, t in trim_log[:8])
+    if len(trim_log) > 8: _ids += f' … (+{len(trim_log) - 8} more)'
+    print(f'recall cap trimmed {len(trim_log)} written cards ({_tf}): {_ids}')
 
 # a chapter cannot cite a page past its own end (answer-key pages at the back of a PDF have no printed number)
 if KEY != 'sst6':

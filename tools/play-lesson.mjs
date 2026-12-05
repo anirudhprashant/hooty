@@ -146,30 +146,37 @@ for (; steps < 60; steps++) {
   }
   if (SHOTS && state.kind !== lastActivity) await page.screenshot({ path: `${SHOTS}-${steps}-${state.kind}.png` });
   // TARGET=<id suffix> shoots the exact card a defect names, not just the first card of its kind.
-  if (process.env.TARGET && state.id.endsWith(process.env.TARGET)) {
-    // A worked example hides its steps behind "Show me how": reveal them, then shoot the card a child actually sees.
-    for (let k = 0; k < 4; k++) {
-      const b = page.locator('.activity__actions .btn--primary, .activity__actions .btn--block').first();
-      const label = (await b.textContent().catch(() => '')) || '';
-      if (!/show me|next step/i.test(label)) break;
-      await b.click().catch(() => {});
-      await page.waitForTimeout(250);
+  // The id is read back from the DOM before shooting: after a second miss the app swaps in a different
+  // question about the same idea, so the walker's remembered id can lag by a card and the shot then shows
+  // the follow-up card while claiming to be the named one (seen 5 Dec, teach pass, a4 -> the match card).
+  if (process.env.TARGET) {
+    // Read the id off the card on screen first; only the named card is touched.
+    const stageId = await page.evaluate(() => document.querySelector('.activity')?.getAttribute('data-activity-id') || '');
+    if (stageId.endsWith(process.env.TARGET)) {
+      // A worked example hides its steps behind "Show me how": reveal them, then shoot the card a child actually sees.
+      for (let k = 0; k < 4; k++) {
+        const b = page.locator('.activity__actions .btn--primary, .activity__actions .btn--block').first();
+        const label = (await b.textContent().catch(() => '')) || '';
+        if (!/show me|next step/i.test(label)) break;
+        await b.click().catch(() => {});
+        await page.waitForTimeout(250);
+      }
+      await page.evaluate(() => { document.querySelector('.lesson__stage')?.scrollTo?.(0, 0); window.scrollTo(0, 0); });
+      const cardInfo = await page.evaluate(() => {
+        const a = document.querySelector('.activity');
+        const svg = a?.querySelector('svg');
+        return {
+          id: a?.getAttribute('data-activity-id'),
+          prompt: (a?.querySelector('.worked__problem, .worked__prompt, .activity__prompt, .activity__title')?.textContent || '').trim(),
+          steps: [...(a?.querySelectorAll('.worked__steps li') || [])].map((li) => li.textContent.trim()),
+          picture: svg ? [...svg.querySelectorAll('text')].map((t) => t.textContent).join(' | ') : null,
+          next: (() => { const n = a?.querySelector('.activity__actions .btn'); const r = n?.getBoundingClientRect(); return r ? Math.round(r.bottom - window.innerHeight) : null; })(),
+          rects: svg ? [...svg.querySelectorAll('rect')].map((r) => Math.round(Number(r.getAttribute('width')))) : null,
+        };
+      });
+      await page.screenshot({ path: `${SHOTS || join(OUT, 'lesson')}-target-${cardInfo.id}.png` });
+      console.log(`  TARGET ${cardInfo.id}\n  prompt: ${cardInfo.prompt}\n  picture: ${cardInfo.picture}\n  steps: ${JSON.stringify(cardInfo.steps)}\n  Next bottom vs fold: ${cardInfo.next}px\n  rect widths: ${JSON.stringify(cardInfo.rects)}`);
     }
-    await page.evaluate(() => { document.querySelector('.lesson__stage')?.scrollTo?.(0, 0); window.scrollTo(0, 0); });
-    await page.screenshot({ path: `${SHOTS || join(OUT, 'lesson')}-target-${state.id}.png` });
-    const cardInfo = await page.evaluate(() => {
-      const a = document.querySelector('.activity');
-      const svg = a?.querySelector('svg');
-      return {
-        id: a?.getAttribute('data-activity-id'),
-        prompt: (a?.querySelector('.worked__problem, .worked__prompt, .activity__prompt, .activity__title')?.textContent || '').trim(),
-        steps: [...(a?.querySelectorAll('.worked__steps li') || [])].map((li) => li.textContent.trim()),
-        picture: svg ? [...svg.querySelectorAll('text')].map((t) => t.textContent).join(' | ') : null,
-        next: (() => { const n = a?.querySelector('.activity__actions .btn'); const r = n?.getBoundingClientRect(); return r ? Math.round(r.bottom - window.innerHeight) : null; })(),
-        rects: svg ? [...svg.querySelectorAll('rect')].map((r) => Math.round(Number(r.getAttribute('width')))) : null,
-      };
-    });
-    console.log(`  TARGET ${cardInfo.id}\n  prompt: ${cardInfo.prompt}\n  picture: ${cardInfo.picture}\n  steps: ${JSON.stringify(cardInfo.steps)}\n  Next bottom vs fold: ${cardInfo.next}px\n  rect widths: ${JSON.stringify(cardInfo.rects)}`);
   }
   if (SHOTS && (await page.locator('.sheet').count()) && !globalThis.__sheetShot?.has(state.kind)) {
     (globalThis.__sheetShot ||= new Set()).add(state.kind);
