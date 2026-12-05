@@ -481,6 +481,33 @@ def is_card(o):
     return isinstance(o, dict) and ('type' in o or 'gen' in o or ('options' in o and 'prompt' in o))
 
 
+def words(o):
+    """Every string under one card field, in order (a hint can be a list, steps a list of lists)."""
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, list):
+        for v in o:
+            yield from words(v)
+    elif isinstance(o, dict):
+        for v in o.values():
+            yield from words(v)
+
+
+def cards_in(o):
+    """(id, card) for every activity card inside a pack or a chapter file."""
+    if isinstance(o, dict):
+        if is_card(o) and o.get('type'):
+            yield o.get('id', '?'), o
+            for v in o.values():          # nested cards (an activity inside a groups card)
+                yield from cards_in(v)
+        else:
+            for v in o.values():
+                yield from cards_in(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from cards_in(v)
+
+
 MIDCAP = re.compile(r"(?<![.!?] )(?<!^)\b[A-Z][a-z]{2,}\b")
 SAFE_KEY = ('explanation', 'hint', 'steps', 'gen')
 
@@ -700,13 +727,26 @@ def main():
         resid = 0
         for b in books:
             for p in book_paths(b):
-                for path, s in strings(json.load(open(p))):
+                d = json.load(open(p))
+                for path, s in strings(d):
                     if re.search(r"\b(?:does|is|was)\s+you\b", s, re.I):
                         resid += 1
                         print(f'GRAMMAR {b} {os.path.relpath(p, ROOT)} {path}: {s[:120]}')
                     if is_flip(s):
                         resid += 1
                         print(f'MIXED   {b} {os.path.relpath(p, ROOT)} {path}: {s[:120]}')
+                # a card whose question talks about "the child" cannot then answer the reader as "you":
+                # the two persons inside one card disagree and a young reader loses who is being asked (5 Dec)
+                for cid, body in cards_in(d):
+                    pr = body.get('prompt')
+                    if not (isinstance(pr, str) and CHILD.search(pr) and not YOU.search(pr)):
+                        continue
+                    lines = [s for k in ('explanation', 'hint', 'steps') if k in body
+                             for s in words(body[k])]
+                    if any(YOU.search(s) and not CHILD.search(s) for s in lines):
+                        resid += 1
+                        print(f'COHERENCE {b} {os.path.relpath(p, ROOT)} {cid}: prompt third person, '
+                              f'explanation/steps second person ({pr[:80]})')
         print(f'{resid} strings still mixed or ungrammatical')
         if resid:
             return 1
