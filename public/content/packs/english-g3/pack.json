@@ -1404,7 +1404,7 @@
          "prompt": "A card says YELLOW, and the child reads GREEN. Why?",
          "options": [
           "You change every letter.",
-          "The game asks the child to read a colour.",
+          "The game asks you to read a colour.",
           "You read the written word.",
           "You do not know colours."
          ],
@@ -1576,7 +1576,7 @@
           "deep",
           "context clue"
          ],
-         "prompt": "A child moves through water using their arms. Which action word fits?",
+         "prompt": "You move through water using your arms. Which action word fits?",
          "options": [
           "cry",
           "laugh",
@@ -2780,7 +2780,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child sorts ox, fox, and box together. Why are they word friends?",
+         "prompt": "You sort ox, fox, and box together. Why are they word friends?",
          "steps": [
           "Their first letters differ, so those letters cannot join the words.",
           "Their last letters match because every word ends with X.",
@@ -5422,15 +5422,15 @@
           "moti"
          ],
          "title": "Moti Finds the Pit",
-         "prompt": "What did Moti follow to reach the pit?",
+         "prompt": "Why could Moti lead the neighbours to Badal in the pit?",
          "options": [
-          "The rope",
-          "The lane",
-          "The rain",
-          "Badal's scent"
+          "He followed Badal's scent.",
+          "He heard Badal calling.",
+          "He had seen Badal fall.",
+          "He followed the rope."
          ],
-         "answer": 3,
-         "explanation": "Moti followed Badal's scent to the pit and started barking.",
+         "answer": 0,
+         "explanation": "Moti caught Badal's scent, and a scent is a smell, so he could follow the smell to the pit even when Badal was out of sight.",
          "src": [
           {
            "ch": 2,
@@ -5441,6 +5441,11 @@
            "p": 17
           }
          ],
+         "why": {
+          "He had seen Badal fall.": "Moti was waiting at the gate, so he did not see Badal fall into the pit.",
+          "He heard Badal calling.": "The story says Moti followed a scent and barked; it never says Badal called out.",
+          "He followed the rope.": "The neighbours used the rope to pull Badal out, so Moti did not follow it to find him."
+         },
          "anchor": "english-g3-ch2-l3-a1",
          "focus": 1
         },
@@ -8906,15 +8911,15 @@
           "star",
           "friends"
          ],
-         "prompt": "What did the star do before asking why the friends were fighting?",
+         "prompt": "The star looked at all the friends before it spoke. What did the star help them understand?",
          "options": [
-          "It ran away",
-          "It laughed at them",
-          "It looked at all the friends",
-          "It created wonders"
+          "That Rectangle was the best shape.",
+          "That each friend was the best.",
+          "That they could create wonders together.",
+          "That they should keep arguing."
          ],
          "answer": 2,
-         "explanation": "The star looked at all the friends before asking about their fighting.",
+         "explanation": "The star told the friends they were friends and could create wonders together, so they saw their mistake and stopped fighting.",
          "src": [
           {
            "ch": 3,
@@ -8925,6 +8930,11 @@
            "p": 28
           }
          ],
+         "why": {
+          "That each friend was the best.": "That was the friends' own claim, and it is what started the argument.",
+          "That Rectangle was the best shape.": "The star did not pick a winner among the shapes.",
+          "That they should keep arguing.": "The star asked them to stop fighting, not to continue."
+         },
          "anchor": "english-g3-ch3-l2-a5",
          "focus": 0
         },
@@ -9357,23 +9367,28 @@
           "friends",
           "story"
          ],
-         "prompt": "How many friends are in the story?",
+         "prompt": "Why did the friends stop fighting after they met the star?",
          "options": [
-          "five",
-          "four",
-          "three",
-          "two"
+          "The star gave each friend a prize.",
+          "The star showed they could create wonders together.",
+          "The star said Rectangle was the best.",
+          "The star told them to ask more people."
          ],
          "answer": 1,
-         "explanation": "The story tells us that there are four friends.",
+         "explanation": "The star helped them see that they were friends and could create wonders together, so they realised their mistake and stopped fighting.",
          "src": [
           {
            "ch": 3,
            "p": 25
           }
          ],
+         "why": {
+          "The star said Rectangle was the best.": "The star did not choose a best friend; it told them to stop fighting.",
+          "The star gave each friend a prize.": "The star gave no prizes; it asked them why they were fighting.",
+          "The star told them to ask more people.": "They had already asked the first person they met, and the star settled it."
+         },
          "anchor": "english-g3-ch3-l3-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -10210,20 +10225,20 @@
           "deep",
           "choose articles"
          ],
-         "prompt": "You write about three words: eagle, sparrow, mother. Which articles are correct?",
+         "prompt": "Which sentence uses a and an correctly with eagle, sparrow and mother?",
          "options": [
-          "A eagle, a sparrow, an mother.",
-          "A eagle, an sparrow, a mother.",
-          "An eagle, an sparrow, an mother.",
-          "An eagle, a sparrow, a mother."
+          "An eagle sits near a sparrow and an mother.",
+          "A eagle sits near a sparrow and a mother.",
+          "An eagle sits near an sparrow and a mother.",
+          "An eagle sits near a sparrow and a mother."
          ],
          "answer": 3,
          "why": {
-          "A eagle, an sparrow, a mother.": "This wrongly uses a and an before the wrong sounds.",
-          "An eagle, an sparrow, an mother.": "This wrongly uses an before sparrow and mother.",
-          "A eagle, a sparrow, an mother.": "This wrongly uses a before eagle and an before mother."
+          "A eagle sits near a sparrow and a mother.": "A is wrong before eagle because eagle begins with a vowel sound.",
+          "An eagle sits near an sparrow and a mother.": "An is wrong before sparrow because sparrow begins with a consonant sound.",
+          "An eagle sits near a sparrow and an mother.": "An is wrong before mother because mother begins with a consonant sound."
          },
-         "explanation": "Eagle and mother begin with vowel sounds, while sparrow begins with a consonant sound.",
+         "explanation": "Eagle begins with a vowel sound, so it takes an; sparrow and mother begin with consonant sounds, so they take a.",
          "f": [
           "4.3",
           "4.4",
@@ -11151,21 +11166,26 @@
           "elephants",
           "raising"
          ],
-         "prompt": "Which animal raises its trunk?",
+         "prompt": "The rhyme says, 'Elephants raise their trunks.' What does raise mean?",
          "options": [
-          "dog",
-          "cat",
-          "lion",
-          "elephant"
+          "drop",
+          "hide",
+          "wash",
+          "lift"
          ],
          "answer": 3,
-         "explanation": "Elephants raise their trunks.",
+         "explanation": "Raise means to lift, so an elephant raising its trunk is lifting it up, not dropping or hiding it.",
          "src": [
           {
            "ch": 3,
            "p": 35
           }
          ],
+         "why": {
+          "wash": "The rhyme is about lifting the trunk, not washing it.",
+          "hide": "A raised trunk is lifted up in the open, not hidden.",
+          "drop": "Raise is the opposite of drop; it means to lift."
+         },
          "anchor": "english-g3-ch3-l6-a1",
          "focus": 1
         },
@@ -11557,20 +11577,20 @@
           "case"
          ],
          "context": "For the monsoon, the umbrella is opened. In the evenings, an ice-cream man brings his cart. A sparrow builds its nest on the mango tree near the house. A mother gives chapattis to a cow. A dog barks at the postman.",
-         "prompt": "If an eagle replaced the sparrow, which sentence would use a and an correctly?",
+         "prompt": "If an eagle replaced the sparrow, which sentence is correct?",
          "options": [
-          "A eagle could build a nest on a mango tree.",
-          "An eagle could build a nest on an mango tree.",
-          "An eagle could build an nest on a mango tree.",
+          "A eagle could build a nest on a big mango tree.",
+          "A eagle could build an nest on a tall mango tree.",
+          "An eagle could build an nest on a tall mango tree.",
           "An eagle could build a nest on a mango tree."
          ],
          "answer": 3,
          "why": {
-          "A eagle could build a nest on a mango tree.": "A is wrong before the vowel sound of eagle.",
-          "An eagle could build an nest on a mango tree.": "An is wrong before the consonant sound of nest.",
-          "An eagle could build a nest on an mango tree.": "An is wrong before the consonant sound of mango."
+          "A eagle could build a nest on a big mango tree.": "A is wrong before eagle because eagle begins with a vowel sound.",
+          "An eagle could build an nest on a tall mango tree.": "An is wrong before nest because nest begins with a consonant sound.",
+          "A eagle could build an nest on a tall mango tree.": "Both articles are wrong: eagle needs an and nest needs a."
          },
-         "explanation": "An is correct before eagle, and a is correct before nest."
+         "explanation": "Eagle begins with a vowel sound, so it takes an, and nest and mango begin with consonant sounds, so they take a."
         },
         {
          "type": "explain",
@@ -11625,22 +11645,22 @@
           "case"
          ],
          "context": "For the task, you paste a picture of a friend. You then write several lines about that friend. The writing gives the friend’s name, identifies whether the friend is a boy or a girl, mentions what the friend likes to play, what the friend wants to become, the friend’s favourite colour, and ends with “I love my friend.” You also draw the four friends met in Chapter 3 and use pictures to show them.",
-         "prompt": "Which set of details should you include so the writing follows every instruction?",
+         "prompt": "Riya writes about Arjun, a boy who likes cricket and the colour green. She ends, 'I love my friend.' Which detail is missing?",
          "options": [
-          "Include the name, gender, preferred play, future ambition, favourite colour, and loving closing sentence.",
-          "Include the name, gender, preferred play, future ambition, favourite colour, and end with the favourite colour.",
-          "Include the name, gender, favourite colour, future ambition, and loving closing sentence, but leave out the preferred play.",
-          "Include the name, gender, future ambition, favourite colour, and loving closing sentence, but leave out the preferred play."
+          "What Arjun wants to become",
+          "What Arjun likes to play",
+          "Arjun's name",
+          "Arjun's favourite colour"
          ],
          "answer": 0,
          "why": {
-          "Include the name, gender, favourite colour, future ambition, and loving closing sentence, but leave out the preferred play.": "The first set leaves out what the friend likes to play.",
-          "Include the name, gender, preferred play, future ambition, favourite colour, and end with the favourite colour.": "The third set gives the wrong final sentence.",
-          "Include the name, gender, future ambition, favourite colour, and loving closing sentence, but leave out the preferred play.": "The fourth set also leaves out what the friend likes to play."
+          "Arjun's name": "Riya begins with Arjun, so the friend's name is there.",
+          "What Arjun likes to play": "Riya says Arjun likes cricket, so this detail is there.",
+          "Arjun's favourite colour": "Riya says green, so the favourite colour is there."
          },
-         "explanation": "This set includes every required detail and the correct ending.",
-         "anchor": "english-g3-ch3-l5-t1",
-         "focus": 1
+         "explanation": "The task asks what the friend wants to become, and Riya never says it, so one required detail is missing.",
+         "anchor": "english-g3-ch3-l5-a1",
+         "focus": -1
         },
         {
          "type": "explain",
@@ -12331,15 +12351,15 @@
           "tops",
           "kite"
          ],
-         "prompt": "What are the boys playing with?",
+         "prompt": "A boy in the picture is blindfolded. What does blindfolded mean?",
          "options": [
-          "hopscotch",
-          "kite",
-          "top",
-          "marbles"
+          "His hands are tied.",
+          "He cannot hear.",
+          "His eyes are covered.",
+          "He is wearing a cap."
          ],
-         "answer": 3,
-         "explanation": "The boys in the picture are playing with marbles.",
+         "answer": 2,
+         "explanation": "A blindfold covers the eyes, so a blindfolded boy cannot see, even though he can still hear.",
          "src": [
           {
            "ch": 4,
@@ -12358,8 +12378,13 @@
            "p": 38
           }
          ],
+         "why": {
+          "He is wearing a cap.": "A cap sits on the head; a blindfold covers the eyes.",
+          "He cannot hear.": "A blindfold blocks sight, not hearing.",
+          "His hands are tied.": "The picture shows a blindfold over the eyes, not tied hands."
+         },
          "anchor": "english-g3-ch4-l1-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -13047,15 +13072,15 @@
           "catches"
          ],
          "title": "Catch the action",
-         "prompt": "Which action belongs to the ball?",
+         "prompt": "The poem says, 'You bounce the ball.' Which other actions belong to the ball?",
          "options": [
-          "tugs it",
-          "pulls it",
-          "flies it",
-          "catches it"
+          "tug and pull",
+          "run and skip",
+          "slide and swing",
+          "throw and catch"
          ],
          "answer": 3,
-         "explanation": "You catch the ball in the text.",
+         "explanation": "The ball is bounced, thrown and caught, so throw and catch belong to it; tug and pull belong to the kite.",
          "src": [
           {
            "ch": 4,
@@ -13082,8 +13107,13 @@
            "p": 40
           }
          ],
+         "why": {
+          "tug and pull": "Tugging and pulling are what you do with the kite, not the ball.",
+          "run and skip": "Run and skip are the child's own movements, not actions on the ball.",
+          "slide and swing": "Slide and swing are playground actions, not actions on the ball."
+         },
          "anchor": "english-g3-ch4-l2-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -13095,15 +13125,15 @@
           "pulls"
          ],
          "title": "Kite actions",
-         "prompt": "What do you do with the kite?",
+         "prompt": "The poem says, 'You fly the kite.' Which actions help the kite fly?",
          "options": [
-          "bounces and catches",
-          "runs and skips",
-          "jumps and sways",
-          "tugs and pulls"
+          "bounce and catch",
+          "slide and swing",
+          "jump and sway",
+          "tug and pull"
          ],
          "answer": 3,
-         "explanation": "You tug and pull the kite.",
+         "explanation": "Tugging and pulling the string make the kite fly, so those are the kite's actions; bounce and catch belong to the ball.",
          "src": [
           {
            "ch": 4,
@@ -13134,8 +13164,13 @@
            "p": 40
           }
          ],
+         "why": {
+          "bounce and catch": "Bouncing and catching are what you do with the ball.",
+          "slide and swing": "Slide and swing are playground actions, not ways to fly a kite.",
+          "jump and sway": "Jump and sway are the child's movements, not actions on the kite."
+         },
          "anchor": "english-g3-ch4-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -13340,7 +13375,7 @@
           "deep",
           "infer"
          ],
-         "prompt": "The kite rises as the child tugs and pulls. What is the child doing?",
+         "prompt": "The kite rises as you tug and pull. What are you doing?",
          "options": [
           "Fly the kite.",
           "Catch the ball.",
@@ -14350,21 +14385,26 @@
           "word pairs"
          ],
          "title": "Find the joined sentence",
-         "prompt": "Which sentence joins two naming words with “and”?",
+         "prompt": "Which pair joins two naming words with 'and'?",
          "options": [
-          "I ran fast.",
-          "I saw a cat and a dog.",
-          "The cat sat.",
-          "A dog barked."
+          "jump and sway",
+          "cat and dog",
+          "run and skip",
+          "sit and stand"
          ],
          "answer": 1,
-         "explanation": "“Cat” and “dog” are naming words joined by “and”.",
+         "explanation": "'Cat' and 'dog' are both naming words, so 'and' joins them; jump, sway, run, skip, sit and stand are doing words.",
          "src": [
           {
            "ch": 4,
            "p": 43
           }
          ],
+         "why": {
+          "jump and sway": "Jump and sway are doing words, not naming words.",
+          "run and skip": "Run and skip are doing words, not naming words.",
+          "sit and stand": "Sit and stand are doing words, not naming words."
+         },
          "anchor": "english-g3-ch4-l4-a1",
          "focus": 0
         },
@@ -14904,20 +14944,20 @@
           "deep",
           "spatial reasoning"
          ],
-         "prompt": "You draw the upper lip but places the lower lip above it. What should you change?",
+         "prompt": "You draw the lower lip above the upper lip. Why will the puppet's mouth look wrong?",
          "options": [
-          "Move the lower lip near the woollen thread.",
-          "Move the lower lip below the upper lip.",
-          "Move the upper lip below the lower lip.",
-          "Move the lower lip inside the base flap."
+          "The bag must be held upright.",
+          "The lower lip must sit below the upper lip.",
+          "The upper lip must be drawn last.",
+          "The lips must be the same colour."
          ],
          "answer": 1,
          "why": {
-          "Move the upper lip below the lower lip.": "This would put the upper lip in the lower position.",
-          "Move the lower lip inside the base flap.": "The flap is part of the bag base, not the face.",
-          "Move the lower lip near the woollen thread.": "The thread is not placed on the face."
+          "The upper lip must be drawn last.": "The steps draw the upper lip first, so this reverses the order.",
+          "The lips must be the same colour.": "The colour does not change where the lips sit.",
+          "The bag must be held upright.": "The bag is held upside down, and that is not what moves the lip."
          },
-         "explanation": "The lower lip belongs below the upper lip.",
+         "explanation": "The steps draw the upper lip first and the lower lip below it, so putting the lower lip above turns the mouth upside down.",
          "f": [
           "5.6",
           "5.7",
@@ -17934,15 +17974,15 @@
           "drawing"
          ],
          "title": "Begin the Bird",
-         "prompt": "What comes first when you draw the bird?",
+         "prompt": "You draw the bird step by step. Which step comes first?",
          "options": [
-          "Draw a circle and dot",
-          "Draw a w",
-          "Add a small branch",
-          "Write a capital B"
+          "Draw a circle and a dot.",
+          "Add a small branch.",
+          "Write a capital B.",
+          "Draw a sleeping v."
          ],
-         "answer": 3,
-         "explanation": "Yes. The next step is to draw a sleeping v inside the B.",
+         "answer": 2,
+         "explanation": "The steps start with a capital B, and the sleeping v comes next inside it, so the other parts are drawn after the B.",
          "src": [
           {
            "ch": 5,
@@ -17965,6 +18005,11 @@
            "p": 53
           }
          ],
+         "why": {
+          "Draw a sleeping v.": "The sleeping v is the second step, drawn inside the B.",
+          "Draw a circle and a dot.": "The circle and dot are drawn in the upper loop after the B.",
+          "Add a small branch.": "The branch is added at the end, after the bird is drawn."
+         },
          "anchor": "english-g3-ch5-l5-a1",
          "focus": 2
         },
@@ -19089,7 +19134,7 @@
           "case"
          ],
          "context": "You have a top that goes round and round. Every day, you play with it and jump around. A baby bird wants to fly a kite. The clues are gum from a tree and a leaf blade from a palm tree. The drawing starts with a capital B, then a sleeping v, a circle and dot in the upper loop, and a w in the lower loop. Then it gets feet and a branch to sit on.",
-         "prompt": "To place the circle and dot as the case describes, where should the child draw them?",
+         "prompt": "To place the circle and dot as the case describes, where should you draw them?",
          "options": [
           "Within the upper curved section of the capital letter.",
           "In the lower curved section of the capital letter.",
@@ -21135,7 +21180,7 @@
           "deep",
           "word meaning"
          ],
-         "prompt": "Meena is here. A child says, “___ is here.” Who is the child talking about?",
+         "prompt": "Meena is here. You say, “___ is here.” Who are you talking about?",
          "options": [
           "He points to Meena.",
           "It points to Meena.",
@@ -21169,7 +21214,7 @@
           "deep",
           "pronoun referent"
          ],
-         "prompt": "Sahil has a top. A child says, “___ has a top.” Who is the child talking about?",
+         "prompt": "Sahil has a top. You say, “___ has a top.” Who are you talking about?",
          "options": [
           "He points to Sahil.",
           "They point to Sahil.",
@@ -21208,7 +21253,7 @@
           "deep",
           "context clue"
          ],
-         "prompt": "Rani likes playing outside. A child says, “___ likes playing outside.” Who is the child talking about?",
+         "prompt": "Rani likes playing outside. You say, “___ likes playing outside.” Who are you talking about?",
          "options": [
           "It points to Rani.",
           "They point to Rani.",
@@ -21247,7 +21292,7 @@
           "deep",
           "context clue"
          ],
-         "prompt": "Ranjit goes to school regularly. A child says, “___ goes to school regularly.” Who is the child talking about?",
+         "prompt": "Ranjit goes to school regularly. You say, “___ goes to school regularly.” Who are you talking about?",
          "options": [
           "She points to Ranjit.",
           "They point to Ranjit.",
@@ -21627,15 +21672,15 @@
           "happy",
           "clues"
          ],
-         "prompt": "Which word is not a writing clue?",
+         "prompt": "The writing clues are park, children, playing, see-saw, swings, slide, enjoying and happy. Which word is NOT a clue?",
          "options": [
-          "Playing",
-          "Happy",
-          "Garden",
-          "See-saw"
+          "garden",
+          "see-saw",
+          "playing",
+          "happy"
          ],
-         "answer": 2,
-         "explanation": "Playing, See-saw and Happy are all writing clues.",
+         "answer": 0,
+         "explanation": "The clue list has park, not garden, so garden is the word that is not a clue even though it is about a playground.",
          "src": [
           {
            "ch": 6,
@@ -21650,8 +21695,13 @@
            "p": 64
           }
          ],
+         "why": {
+          "playing": "Playing is on the clue list.",
+          "happy": "Happy is on the clue list.",
+          "see-saw": "See-saw is on the clue list."
+         },
          "anchor": "english-g3-ch6-l4-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -22708,20 +22758,20 @@
           "case"
          ],
          "context": "After finishing a toys-and-games crossword, a learner checked the clues about the spinning object, the ball game, the hitting object, and the round playthings. The learner also thought about reading a story alone and telling one with the teacher’s help. The learner planned to speak with an elder about the games they had played and to assess what they could read and tell.",
-         "prompt": "The learner finds a clue about a round object that spins on a needle. What kind of entry should they expect in the toys-and-games crossword?",
+         "prompt": "A clue says, 'It is round and spins on a needle.' Which answer fits this toys-and-games crossword?",
          "options": [
-          "A round toy",
-          "A spinning game",
-          "A game for an elder",
-          "A story about a game"
+          "a kite",
+          "a top",
+          "a ball",
+          "a swing"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "A spinning game": "The clue describes an object, not a game.",
-          "A game for an elder": "An elder is someone to talk to, not the object described.",
-          "A story about a game": "A story is something to read or tell, not the object in the clue."
+          "a kite": "A kite flies on a string; it is not round and does not spin on a needle.",
+          "a ball": "A ball is round, but it does not spin on a needle.",
+          "a swing": "A swing is a seat on ropes, not a round object on a needle."
          },
-         "explanation": "The spinning object is a toy, and all the crossword answers are about toys and games.",
+         "explanation": "A top is the round toy that spins on a needle, so the clue points to a top; a kite, ball and swing do not spin on a needle.",
          "anchor": "english-g3-ch6-l5-t1",
          "focus": -1
         },
@@ -24517,7 +24567,7 @@
           "deep",
           "infer motive"
          ],
-         "prompt": "A child watches a feather in water and waits. What is the child checking?",
+         "prompt": "You watch a feather in water and wait. What are you checking?",
          "options": [
           "Whether the feather matches a lioness.",
           "Whether the feather is the first word.",
@@ -24649,7 +24699,7 @@
           "deep",
           "notice blends"
          ],
-         "prompt": "A child sees blue and blanket together. Which blend can they notice?",
+         "prompt": "You see blue and blanket together. Which blend can you notice?",
          "options": [
           "The shared blend cl.",
           "The shared blend pl.",
@@ -24683,7 +24733,7 @@
           }
          ],
          "anchor": "english-g3-ch7-l3-a1",
-         "focus": -1
+         "focus": 1
         }
        ],
        "topicScene": "media/ch7-l3-dsc-9974-a-close-up-of-ripe--cbd088.webp",
@@ -24843,15 +24893,15 @@
           "dish",
           "sankranti"
          ],
-         "prompt": "What is khichdi?",
+         "prompt": "Khichdi is usually cooked with which two foods together?",
          "options": [
-          "A popular dish",
-          "A traditional lentil",
-          "A festival season",
-          "A harvest festival"
+          "rice and sugar",
+          "milk and rice",
+          "lentils and sugar",
+          "rice and lentils"
          ],
-         "answer": 0,
-         "explanation": "Khichdi is a popular and traditional dish. It is often prepared during festivals.",
+         "answer": 3,
+         "explanation": "Khichdi is usually cooked with rice and lentils together, so rice and lentils is the right pair; vegetables are only added by some people.",
          "src": [
           {
            "ch": 7,
@@ -24862,6 +24912,11 @@
            "p": 76
           }
          ],
+         "why": {
+          "rice and sugar": "Sugar is not one of the two foods the lesson names.",
+          "milk and rice": "Milk is not one of the two foods the lesson names.",
+          "lentils and sugar": "Sugar is not one of the two foods the lesson names."
+         },
          "anchor": "english-g3-ch7-l4-a1",
          "focus": 0
         },
@@ -25753,20 +25808,20 @@
           "case"
          ],
          "context": "During the text, a child imagines that all the laddoos have joined together to become one huge laddoo. You also imagine that all the children have become one big child and that all the seas have joined together to form one big sea. The big child picks up the huge laddoo and throw it into the big sea. The class must then think about what happens next.",
-         "prompt": "What would happen next when the huge laddoo enters the big sea?",
+         "prompt": "What happens next when the huge laddoo enters the big sea?",
          "options": [
-          "The laddoo would stay above the sea.",
-          "A big splish-splash would occur where the laddoo hits the sea.",
-          "The sea would turn into a laddoo.",
-          "The laddoo would become another big child."
+          "It floats like a boat.",
+          "It makes a big splish-splash.",
+          "It melts into a puddle.",
+          "It bounces back to the child."
          ],
          "answer": 1,
          "why": {
-          "The laddoo would stay above the sea.": "The poem does not say that the laddoo stays above the sea.",
-          "The sea would turn into a laddoo.": "The joining happens to the laddoos, children, and seas, not the other way around.",
-          "The laddoo would become another big child.": "The laddoo does not change into a child."
+          "It floats like a boat.": "A laddoo is food, and the poem does not say it floats.",
+          "It melts into a puddle.": "The poem says it splashes; it does not melt.",
+          "It bounces back to the child.": "The poem does not say the laddoo bounces back."
          },
-         "explanation": "The poem says that the laddoo makes a big splish-splash.",
+         "explanation": "The poem says the huge laddoo makes a big splish-splash when it lands in the sea, so that is what happens next.",
          "anchor": "english-g3-ch7-l1-t1",
          "focus": 1
         },
@@ -28801,23 +28856,28 @@
           "poem",
           "elephant"
          ],
-         "prompt": "Who begins the poem?",
+         "prompt": "The elephant goes to the shop for a handkerchief. Why does the shop not have one for him?",
          "options": [
-          "a cold",
-          "a hanky",
-          "a shop",
-          "an elephant"
+          "The shop is closed for the day.",
+          "The shop only sells sheets.",
+          "The elephant forgot his money.",
+          "No handkerchief is big enough."
          ],
          "answer": 3,
-         "explanation": "Good choice! The poem begins with a mighty elephant.",
+         "explanation": "The shop had no handkerchief of the elephant's size, so the elephant asked for a sheet instead.",
          "src": [
           {
            "ch": 8,
            "p": 85
           }
          ],
+         "why": {
+          "The shop is closed for the day.": "The shop is open; the sales girl is there and is surprised.",
+          "The elephant forgot his money.": "The poem never says the elephant forgot his money.",
+          "The shop only sells sheets.": "The shop sells handkerchiefs, just not one of the elephant's size."
+         },
          "anchor": "english-g3-ch8-l5-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -33857,7 +33917,7 @@
           "deep",
           "apply pattern"
          ],
-         "prompt": "A child uses their name to make an Apples word group. Their name begins with A. What rule fits the group?",
+         "prompt": "You use your name to make an Apples word group. Your name begins with A. What rule fits the group?",
          "options": [
           "Every word ends with the letter A.",
           "Every word begins with the letter A.",
@@ -33896,7 +33956,7 @@
           "deep",
           "infer purpose"
          ],
-         "prompt": "A child has fruit and vegetable pictures and coloured paper. What can the child make with them?",
+         "prompt": "You have fruit and vegetable pictures and coloured paper. What can you make with them?",
          "options": [
           "A box for food pictures.",
           "A colourful table mat.",
@@ -34084,20 +34144,20 @@
           "case"
          ],
          "context": "Madhu suddenly got hiccups while he was eating. He wanted water and looked around for it, but food was everywhere and there was no water. The tree said that Madhu had asked only for food. Madhu thought about sharbat, kheer and badam milk, and the three drinks appeared in jugs. His hiccups did not stop after he drank them, so he became desperate for water.",
-         "prompt": "What should Madhu ask the tree for next?",
+         "prompt": "Madhu's hiccups did not stop after sharbat, kheer or badam milk. What does this show he really needed?",
          "options": [
+          "A bigger jug",
           "More kheer",
-          "More sharbat",
-          "More badam milk",
-          "Water for Madhu to drink"
+          "Something sweet",
+          "Water"
          ],
          "answer": 3,
          "why": {
-          "More sharbat": "He had already tried sharbat, and his hiccups continued.",
-          "More kheer": "He had already tried kheer, and his hiccups continued.",
-          "More badam milk": "He had already tried badam milk, and his hiccups continued."
+          "More kheer": "Kheer was already tried, and his hiccups continued.",
+          "A bigger jug": "A bigger jug of the same drink would not stop the hiccups.",
+          "Something sweet": "Sweet drinks were already tried, and they did not help."
          },
-         "explanation": "Drinking water stopped his hiccups and ended his thirst.",
+         "explanation": "Those drinks did not stop his hiccups, and only water did, so water was what he really needed.",
          "anchor": "english-g3-ch9-l3-a1",
          "focus": -1
         },
@@ -34154,20 +34214,20 @@
           "case"
          ],
          "context": "Madhu had enjoyed a list of foods and wanted to eat everything. Even so, he shared his food with an old man. The old man then gave Madhu a special gift. Pramod was also mentioned in the text, but he did not share his toys with anyone. Madhu’s sharing and Pramod’s refusal made their behaviour clearly different.",
-         "prompt": "Why did the old man give Madhu a special gift?",
+         "prompt": "The old man gave Madhu a special gift. Why?",
          "options": [
-          "Madhu chose generosity rather than keeping everything for himself.",
-          "The old man planned to ask Madhu for more food.",
-          "Madhu was upset that the old man had eaten.",
-          "Pramod wanted the old man to have his toys."
+          "Madhu shared his food with him.",
+          "The old man was still hungry.",
+          "Madhu wanted to eat everything.",
+          "Pramod shared his toys."
          ],
          "answer": 0,
          "why": {
-          "Madhu was upset that the old man had eaten.": "Madhu was not angry; he shared willingly.",
-          "Pramod wanted the old man to have his toys.": "Pramod did not share his toys with anyone.",
-          "The old man planned to ask Madhu for more food.": "The text does not say that the old man wanted more food."
+          "Madhu wanted to eat everything.": "That is why sharing was kind, not why the old man gave a gift.",
+          "Pramod shared his toys.": "Pramod did not share his toys with anyone.",
+          "The old man was still hungry.": "The text does not say the old man wanted more food."
          },
-         "explanation": "Madhu shared his food even though he wanted to eat everything.",
+         "explanation": "Madhu shared his food even though he wanted it all, so the old man gave him a special gift in return.",
          "anchor": "english-g3-ch9-l4-t1",
          "focus": 2
         },
@@ -34224,21 +34284,21 @@
           "case"
          ],
          "context": "Madhu wanted different types of food and nothing else. A basket of laddoos appeared at once. Thinking about fruit brought baskets of fruit, and savoury snacks appeared. Madhu got hiccups while eating. Food was everywhere, but there was no water. He thought about drinks, then prayed for the food to disappear and water to appear. A jug of water appeared, and his hiccups stopped. Vijaya, a young girl, lived with her father, mother, grandmother and grandfather.",
-         "prompt": "Madhu still has food everywhere, but there is no water. What should he do next, based on what worked in the case?",
+         "prompt": "Madhu has food everywhere but no water, and his hiccups have started. What worked last time?",
          "options": [
-          "He should keep eating until his hiccups stop.",
-          "He should think about more savoury snacks.",
-          "He should think only about laddoos.",
-          "He should ask for the unwanted food to go and for water to come."
+          "Asking for more sharbat",
+          "Eating more laddoos",
+          "Waiting for the hiccups to stop",
+          "Asking for food to go and water to come"
          ],
          "answer": 3,
          "why": {
-          "He should keep eating until his hiccups stop.": "Eating more food does not give him the water he needs.",
-          "He should think about more savoury snacks.": "Thinking about snacks would bring more food, not water.",
-          "He should think only about laddoos.": "Thinking about laddoos would also bring food, not water."
+          "Asking for more sharbat": "Sharbat was tried, and his hiccups continued.",
+          "Eating more laddoos": "Food does not stop hiccups; water did.",
+          "Waiting for the hiccups to stop": "Waiting does not give him the water he needs."
          },
-         "explanation": "This repeats the prayer that led to a jug of water appearing.",
-         "anchor": "english-g3-ch9-l1-t1",
+         "explanation": "Only water stopped the hiccups, so he should ask for the food to go and water to come, just as he did before.",
+         "anchor": "english-g3-ch9-l2-a1",
          "focus": -1
         },
         {
@@ -34779,7 +34839,7 @@
           "think"
          ],
          "kicker": "Let us think it through",
-         "prompt": "A child wants to check the dustbins in the picture. How can their colours help?",
+         "prompt": "You want to check the dustbins in the picture. How can their colours help?",
          "steps": [
           "Look at the dustbins because their colours help you count them.",
           "You find one blue dustbin, so one of the bins is blue.",
@@ -36255,14 +36315,15 @@
           "sky",
           "night"
          ],
-         "prompt": "Which pair contains two ideas about seeing things in the sky?",
+         "prompt": "The poem says the sun sinks behind a hill and the world grows dark. What happens in the morning?",
          "options": [
-          "Where the sun goes after day ends; how we feel when we open our eyes",
-          "Things we can see in the sky; things we can see at night",
-          "Which choice needs the sun and why; the colours during sunrise and sunset"
+          "The sun stays behind the hill.",
+          "The moon shines instead of the sun.",
+          "The day peeps and the sun shines again.",
+          "The world stays dark and still."
          ],
-         "answer": 1,
-         "explanation": "Both correct ideas ask what we can see in the sky.",
+         "answer": 2,
+         "explanation": "In the poem, morning brings the day peeping and the sun shining down again, so the dark night ends.",
          "src": [
           {
            "ch": 10,
@@ -36273,8 +36334,13 @@
            "p": 106
           }
          ],
+         "why": {
+          "The sun stays behind the hill.": "The poem says the sun is shining down again in the morning.",
+          "The moon shines instead of the sun.": "The moon shines at night; morning brings the sun back.",
+          "The world stays dark and still.": "The world is dark and still at night, but morning brings the light back."
+         },
          "anchor": "english-g3-ch10-l3-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -36284,7 +36350,7 @@
           "deep",
           "infer feeling"
          ],
-         "prompt": "A child opens their eyes in the morning and smiles. How might the child feel?",
+         "prompt": "You open your eyes in the morning and smile. How might you feel?",
          "options": [
           "You feel happy.",
           "You feel cross.",
@@ -36308,7 +36374,7 @@
           }
          ],
          "anchor": "english-g3-ch10-l3-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -37694,15 +37760,15 @@
           "sun",
           "new-words"
          ],
-         "prompt": "What is the aim of adding Sun to words?",
+         "prompt": "The lesson adds Sun to the front of light. What new word does that make?",
          "options": [
-          "count the groups",
-          "make new words",
-          "circle shoes",
-          "find the sky"
+          "Light sun",
+          "Sunlight",
+          "Sunlite",
+          "Sun light"
          ],
          "answer": 1,
-         "explanation": "Yes! Adding Sun to words helps us make new words.",
+         "explanation": "Adding Sun to the front of light joins them into one word, sunlight, so 'sun light' and 'light sun' are not the new word.",
          "src": [
           {
            "ch": 10,
@@ -37713,6 +37779,11 @@
            "p": 108
           }
          ],
+         "why": {
+          "Sun light": "The lesson joins the words into one word, not two.",
+          "Light sun": "The lesson adds Sun at the front, not at the end.",
+          "Sunlite": "Sunlite is not the spelling the lesson shows; the new word is sunlight."
+         },
          "anchor": "english-g3-ch10-l6-a1",
          "focus": 2
         },
@@ -39037,15 +39108,15 @@
           "counting",
           "stars"
          ],
-         "prompt": "Chanda Mama begins counting the stars again. What happens next?",
+         "prompt": "Chanda Mama starts counting the stars again. Why does he have to begin all over?",
          "options": [
-          "He forgets his stopping point.",
-          "He counts only one cloud.",
-          "He starts counting the Sun.",
-          "He remembers each number."
+          "He cannot remember where he stopped.",
+          "He has forgotten how to count.",
+          "The Sun has counted them already.",
+          "The stars have moved in the sky."
          ],
          "answer": 0,
-         "explanation": "He cannot remember where he stopped counting.",
+         "explanation": "Chanda Mama fell asleep while counting, so when he wakes he cannot remember his stopping point and must begin again.",
          "src": [
           {
            "ch": 11,
@@ -39056,8 +39127,13 @@
            "p": 110
           }
          ],
+         "why": {
+          "The stars have moved in the sky.": "The story does not say the stars moved.",
+          "The Sun has counted them already.": "The Sun comes out in the morning; it does not count the stars.",
+          "He has forgotten how to count.": "He can still count; he has forgotten only where he stopped."
+         },
          "anchor": "english-g3-ch11-l1-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -40508,7 +40584,7 @@
           "deep",
           "word context"
          ],
-         "prompt": "Students are playing kabaddi. A child says, “They are playing there.” What does “there” tell us?",
+         "prompt": "Students are playing kabaddi. You say, “They are playing there.” What does “there” tell us?",
          "options": [
           "It tells us the students are sitting down.",
           "It tells us the students are far away.",
@@ -40536,7 +40612,7 @@
            "p": 114
           }
          ],
-         "anchor": "english-g3-ch11-l3-a6",
+         "anchor": "english-g3-ch11-l3-a1",
          "focus": -1
         },
         {
@@ -40940,15 +41016,15 @@
           "fingers"
          ],
          "title": "Find the List Items",
-         "prompt": "Which pair has both items in the teacher's list?",
+         "prompt": "Why do 'fingers on the right hand' and 'stars' go in different columns?",
          "options": [
-          "Children in the classroom and fingers on the right hand",
-          "Pages in an English notebook and stars",
-          "Books in the library and stars",
-          "Flowers in a garden and stars"
+          "Fingers are too many, but stars can be counted.",
+          "Both belong in the too many column.",
+          "Fingers can be counted, but stars are too many.",
+          "Both belong in the can count column."
          ],
-         "answer": 0,
-         "explanation": "Well done! Classroom children and right-hand fingers are both list items.",
+         "answer": 2,
+         "explanation": "You can count five fingers one by one, but the stars are too many to count, so they belong in different columns.",
          "src": [
           {
            "ch": 11,
@@ -40975,8 +41051,13 @@
            "p": 115
           }
          ],
+         "why": {
+          "Fingers are too many, but stars can be counted.": "Fingers on one hand are five, while the stars are too many to count.",
+          "Both belong in the too many column.": "Fingers are easy to count, so they do not belong with the stars.",
+          "Both belong in the can count column.": "The stars are too many to count, so they do not belong with the fingers."
+         },
          "anchor": "english-g3-ch11-l4-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -42333,7 +42414,7 @@
           "exam",
           "case"
          ],
-         "context": "A child studies Chanda Mama, round like a circle at some times. He begins counting stars. He counts from one to ten, then twenty-one, forty-five, ninety-nine and one hundred. He counts three hundred and eleven, five hundred and sixteen and eight hundred and ninety. After yawning, he counts up to nine hundred and ninety-nine. Chanda Mama falls asleep while counting. The Sun peeps out from behind the clouds. It is morning. He counts again but cannot remember where he stopped.",
+         "context": "You study Chanda Mama, round like a circle at some times. You begin counting stars. You count from one to ten, then twenty-one, forty-five, ninety-nine and one hundred. You count three hundred and eleven, five hundred and sixteen and eight hundred and ninety. After yawning, you count up to nine hundred and ninety-nine. Chanda Mama falls asleep while counting. The Sun peeps out from behind the clouds. It is morning. You count again but cannot remember where you stopped.",
          "prompt": "What best explains why Chanda Mama cannot remember where he stopped counting?",
          "options": [
           "He fell asleep before his counting was finished.",
@@ -42359,7 +42440,7 @@
           "exam",
           "case"
          ],
-         "context": "A child studies Chanda Mama, round like a circle at some times. He begins counting stars. He counts from one to ten, then twenty-one, forty-five, ninety-nine and one hundred. He counts three hundred and eleven, five hundred and sixteen and eight hundred and ninety. After yawning, he counts up to nine hundred and ninety-nine. Chanda Mama falls asleep while counting. The Sun peeps out from behind the clouds. It is morning. He counts again but cannot remember where he stopped.",
+         "context": "You study Chanda Mama, round like a circle at some times. You begin counting stars. You count from one to ten, then twenty-one, forty-five, ninety-nine and one hundred. You count three hundred and eleven, five hundred and sixteen and eight hundred and ninety. After yawning, you count up to nine hundred and ninety-nine. Chanda Mama falls asleep while counting. The Sun peeps out from behind the clouds. It is morning. You count again but cannot remember where you stopped.",
          "prompt": "If Chanda Mama had remembered exactly where he stopped, what should he do next?",
          "options": [
           "Stop the counting for good.",
@@ -42735,7 +42816,7 @@
           "written"
          ],
          "prompt": "Explain how the crescent-shaped moon and the stars are made.",
-         "answer": "The moon is made by cutting a crescent shape from cardboard. The stars are made in two steps: the child draws them on cardboard and then cuts them out. Both the moon and the stars become shapes that can be attached to the wind chime.",
+         "answer": "The moon is made by cutting a crescent shape from cardboard. The stars are made in two steps: you draw them on cardboard and then cut them out. Both the moon and the stars become shapes that can be attached to the wind chime.",
          "points": [
           "The moon is cut from cardboard.",
           "The moon has a crescent shape.",
@@ -43835,15 +43916,15 @@
           "dates",
           "journey"
          ],
-         "prompt": "Which dates match Chandrayaan's journey correctly?",
+         "prompt": "Chandrayaan left Earth on 14 July 2023 and reached the Moon on 23 August 2023. Which sentence is right?",
          "options": [
-          "Launch: 23 August 2023; Landing: 14 July 2023",
-          "Launch: 23 August 2023; Landing: 23 August 2023",
-          "Launch: 14 July 2023; Landing: 14 July 2023",
-          "Launch: 14 July 2023; Landing: 23 August 2023"
+          "It landed before it was launched.",
+          "It went to the Sun, not the Moon.",
+          "It launched and landed on the same day.",
+          "It was launched before it landed."
          ],
          "answer": 3,
-         "explanation": "Chandrayaan was launched on 14 July 2023 and landed on 23 August 2023.",
+         "explanation": "Launch means leaving Earth, and 14 July comes before 23 August, so Chandrayaan was launched before it landed.",
          "src": [
           {
            "ch": 12,
@@ -43854,8 +43935,13 @@
            "p": 121
           }
          ],
+         "why": {
+          "It landed before it was launched.": "That reverses the dates: the launch was on 14 July, the landing on 23 August.",
+          "It launched and landed on the same day.": "The two dates are more than a month apart.",
+          "It went to the Sun, not the Moon.": "Chandrayaan went to the Moon, not the Sun."
+         },
          "anchor": "english-g3-ch12-l2-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -44400,20 +44486,20 @@
           "deep",
           "apply articles"
          ],
-         "prompt": "You draw ___ elephant holding ___ hanky. Which sentence is correct?",
+         "prompt": "Which sentence uses a and an correctly?",
          "options": [
-          "An elephant holds a hanky.",
+          "An elephant holds a big hanky.",
           "A elephant holds an hanky.",
           "An elephant holds an hanky.",
-          "A elephant holds a hanky."
+          "A elephant holds a big hanky."
          ],
          "answer": 0,
          "why": {
-          "A elephant holds an hanky.": "You think both words begin with vowel sounds.",
-          "An elephant holds an hanky.": "You wrongly give an to hanky.",
-          "A elephant holds a hanky.": "You wrongly give a to elephant."
+          "A elephant holds an hanky.": "A is wrong before elephant's vowel sound, and an is wrong before hanky's consonant sound.",
+          "An elephant holds an hanky.": "An is right for elephant, but an is wrong before hanky's consonant sound.",
+          "A elephant holds a big hanky.": "A is wrong before elephant's vowel sound; the article before big hanky is right."
          },
-         "explanation": "Elephant needs an, and hanky needs a.",
+         "explanation": "Elephant begins with a vowel sound, so it takes an, and hanky begins with a consonant sound, so it takes a.",
          "f": [
           "3.1",
           "3.2",
@@ -44488,20 +44574,20 @@
           "deep",
           "apply articles"
          ],
-         "prompt": "You draw ___ girl near ___ village. Which sentence is correct?",
+         "prompt": "Which sentence about a girl and a village is correct?",
          "options": [
-          "An girl near an village.",
-          "A girl near an village.",
-          "An girl near a village.",
-          "A girl near a village."
+          "An girl lives near a green village.",
+          "A girl lives near an green village.",
+          "An girl lives near an green village.",
+          "A girl lives near a green village."
          ],
          "answer": 3,
          "why": {
-          "An girl near an village.": "You think both words begin with vowel sounds.",
-          "A girl near an village.": "You wrongly give an to village.",
-          "An girl near a village.": "You wrongly give an to girl."
+          "An girl lives near a green village.": "An is wrong before girl because girl begins with a consonant sound.",
+          "A girl lives near an green village.": "An is wrong before green because green begins with a consonant sound.",
+          "An girl lives near an green village.": "Both articles are wrong: girl and green begin with consonant sounds, so both need a."
          },
-         "explanation": "Girl needs a, and village needs a.",
+         "explanation": "Girl and village both begin with consonant sounds, so both take a; an is only for vowel sounds like elephant.",
          "f": [
           "3.1",
           "3.3",

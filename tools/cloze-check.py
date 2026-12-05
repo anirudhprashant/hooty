@@ -110,11 +110,14 @@ def main():
         sys.exit(0 if self_test() else 1)
     rows, total = [], 0
     if '--live' in args:
-        index = json.load(urllib.request.urlopen('https://hooty.org/content/index.json'))
+        # hooty.org 403s urllib's default agent on the index as well as on the packs, which left this
+        # gate blind on live (defect #247). One UA for both halves of the fetch.
+        def fetch(url):
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})))
+        index = fetch('https://hooty.org/content/index.json')
         books = [p['id'] for p in index.get('packs', [])]
         for b in books:
-            req = urllib.request.Request(f'https://hooty.org/content/packs/{b}/pack.json', headers={'User-Agent': 'Mozilla/5.0'})
-            rows += scan_pack(json.load(urllib.request.urlopen(req)), b)
+            rows += scan_pack(fetch(f'https://hooty.org/content/packs/{b}/pack.json'), b)
     else:
         for f in sorted(glob.glob(f'{ROOT}/public/content/packs/*/pack.json')):
             rows += scan_pack(json.load(open(f, encoding='utf-8')), os.path.basename(os.path.dirname(f)))
