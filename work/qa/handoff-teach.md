@@ -1,89 +1,96 @@
-# teach handoff — 5 Dec, pass 1 (#233, the pronoun half: the reader is "you")
+# teach handoff — 5 Dec, pass 2 (#240 the reader-avatar cards, and #248)
 
 ## What this pass was
 
-Queue head: **#233**, the 177 Class 1-3 strings that still carried he/she/they/them/their for the child.
-The previous pass closed the plain "A child has chilla" family and held these; this pass resolves the
-referent instead of guessing.
+Queue: **#240** (the 336 Class 1-3 strings that still talk about "a child") and **#248** the integrator
+named as teach's first item (`mathematics-g8-ch2-l6-d4` listed its own answer in the stem). Both are
+finished and measured; the rest of #240 is closed as by-design with reasons, not left vague.
 
 ## What changed
 
-- **`tools/person-voice.py --reader` now rewrites the pronoun family.** `personal_rewrite()` decides per
-  string: a named character (Meenakshi, Lina, Pihu, Munna, Riya, Sarah, Ritu…), a poem/song line, a card
-  with a cast, a quoted line and a definition are held and counted; otherwise the child is the reader and
-  `she/he` → `you`, `his/her/their` + a body-word → `your`, `what they …` → `what you …`, `should they` /
-  `can they` (except *differ*) → `you`, `when they enter` → `when you enter`.
-- **The referent is checked, not assumed.** `reader_is_nearest()` looks back from the pronoun: the
-  nearest referent must be the child or "you", not a name — this is what keeps "Munna used **his** thumb"
-  and "Meenakshi … **her** home state" third person while "A child can choose **their** own pattern" moves.
-- **A converted card finishes the job.** If a card's prompt is second person, its `explanation`, `hint`,
-  `steps` and `gen` strings cannot still say "she" about the same reader (the generated subtraction cards
-  read "You have 13 toy blocks … what **she** has now"). `force_pronouns()` closes that, only when the
-  card has no proper name anywhere.
-- **Guards tightened after reading their false positives** (each now has a comment saying what it
-  wrongly held): `REPORTED` no longer treats "tells the child to sit" as a line of the book; `is_a_child`
-  no longer reads "was the child born?" or "the same as the child" as a definition; `is_reader_string`
-  now honours the cast guard too; held strings are held on every path, not only the pronoun path.
-- **`work/qa/person-voice-overrides.json`** carries 21 `reader_hold` strings, each held for a named
-  reason (a poem's child, a story child, a definition, a hypothetical child stating a wrong belief),
-  and a dead-hold/dead-post check so an override that stops matching fails the run instead of pretending.
+- **#240, the reader-avatar cards.** The cards where the child IS the solver had been held only because
+  the card also mentioned other children ("children" is a cast word, so the whole card was held).
+  `mathematics-g1 ch1 l5 c4/c8/c9/c10` (the train position problems) and `mathematics-g2 ch9 l6 c2` now
+  say **you** in the prompt, the hint, the steps and the generated template:
+  "In the train, 2 children are before you. What position are you in?" and
+  "There are 2 children before you. Counting them and you gives position 3." ("Adding the child
+  themself gives position 4" is gone). Answers and `gen` formulas untouched (`b+1`, `n-a-1`, `b+a+1`).
+- Two smaller incoherences of the same family: `mathematics-g2 ch2 l4 a5` asked about "the child who is
+  guessing" and hinted "This covers **your** eyes" (now "This covers the eyes"), and `english-g3 ch4
+  l3 a4` answered a question about the poem's child as "you" (now "In the poem, the child goes out into
+  the garden to play"). That card **never ships** — see #249.
+- **`tools/person-voice.py --check` now refuses a card whose prompt is third person while its
+  explanation, hint or steps say "you"** (a card that swaps the person mid-answer loses a young reader).
+  It found exactly 5 cards; all are fixed. Tested both ways: a synthetic third-person-prompt card with a
+  "you" explanation is flagged, the clean version is not.
+- **#248.** `mathematics-g8-ch2-l6-d4` said "The text gives 10⁵, 10⁷, 10⁹, and 10⁶. Which power is not
+  among its names?" — the answer was printed in the stem, so a child answered by scanning, not by
+  reading. It now asks the pattern: "The Lalitavistara … names odd powers of ten up to 10⁵³. Which of
+  these powers of ten would appear in its list?" (10¹¹ / 10⁶ / 10¹⁴ / 10²⁰, answer 10¹¹, a why line per
+  option). The lesson's concept card now teaches the fact in the book's words ("names odd powers of ten
+  up to 10⁵³"); `fact-coverage --book mathematics-g8` no longer flags ch2-l6.
 
-## Numbers (seven books: english-g1/2/3, mathematics-g1/2/3, the-world-around-us-g3)
+## Numbers
 
-- Child-referencing strings in the packs **467 → 336**; strings with a child **and** a he/she/they
-  pronoun **192 → 88**.
-- **131 strings converted** (119 carrying a child reference, 12 pronoun lines in the two generated
-  subtraction cards). Exact counts per book: english-g1 20→13, english-g2 136→106, english-g3 75→56,
-  mathematics-g1 103→78, mathematics-g2 66→39, mathematics-g3 52→38, the-world-around-us-g3 15→6.
-- All seven packs rebuilt from source, `validate-pack` **All good**; chapters / lessons / activities
-  unchanged; the two `dropping invalid` lines (`english-g1-ch5-l1-a9`, `mathematics-g3-ch9-l4-a6`) are
-  **pre-existing** (both ids absent from the published pack too).
-- `why` dicts identical per book (582 / 1,209 / 1,254 / 1,220 / 1,048 / 1,241 / 1,098), **0 orphan keys**.
-- `lesson-audit` **1,429** (1,139 same-shape / 617 no-interaction / **191** feedback-thin / 122 long-prompt;
-  the pass brief's gate was 1,437 and the last published build read 1,432 with 194 thin). Nothing rose.
-- `precheck-audit --packs` **0**; `person-voice.py --check` **0 mixed or ungrammatical**;
-  `person-voice.py --reader --dry` now reads **0 strings rewritten** (idempotent, exit 0).
+- Child-referencing strings in the seven Class 1-3 packs **336 → 309** (per book: english-g1 13,
+  english-g2 106, english-g3 55, mathematics-g1 78→54, mathematics-g2 39→37, mathematics-g3 38,
+  the-world-around-us-g3 6). 27 strings in 6 cards; 3 more converted by the tool (`english-g3 ch04
+  ship/2`, `ch07 deep`).
+- `person-voice --reader --dry` **0 rewritten** (idempotent, exit 0); `person-voice --check`
+  **0 mixed or ungrammatical, 0 coherence faults**.
+- `lesson-audit` **1,429** — unchanged (1,139 same-shape / 617 no-interaction / **191** feedback-thin /
+  122 long-prompt). The brief's gate was 1,437; nothing rose. `precheck-audit --packs` **0**.
+- Four books rebuilt (`mathematics-g1`, `mathematics-g2`, `english-g3`, `mathematics-g8`),
+  `validate-pack` **All good** on each; no `dropping invalid` line on any of them.
+- `fact-coverage --book mathematics-g8` lost its ch2-l6 row; three older rows remain (ch3-l1-a8,
+  ch3-l3-a5, ch6-l4-a2) — pre-existing, not touched.
 
-## What was read (390×844, played, not inferred)
+## What was read (390×844, played)
 
-- `english-g1-ch4-l2`, `WRONG="shakes its fists"`: the card asks **"You shake your fists. A monkey shakes
-  its fists after. Why does the monkey do this?"**; a wrong pick opens `Not quite. Have another go!` and
-  the line **"Wrong: shaking fists may look angry, but here it is copying."** (sheet opened, nothing
-  clipped); 25 steps, 9/10, celebrated.
-- `mathematics-g3-ch13-l4`: 43 steps, 14/15, celebrated; `c2` prints **"Your birth certificate is made in
-  2021, when you are 7 years old. In which year were you born?"** and `c9` **"Your birth certificate is
-  made in 2021, when you are 7. You entered Class 1 in 2017…"**.
-- `mathematics-g1-ch6-l4`: plays cleanly; `c4` prints **"You have 13 toy blocks. You give 5 blocks to a
-  friend. How many toy blocks do you have now?"** (template and rendered step agree).
+- `mathematics-g1-ch1-l5-c4`: "In the train, 2 children are before you. What position are you in?",
+  answered 3, sheet reads "There are 2 children before you. Counting them and you gives position 3.
+  The answer is 3." Nothing clipped. Lesson played 44 steps, celebrated.
+- `mathematics-g2-ch9-l6-c2`: "You follow 4 right directions and 2 straight directions. Then danger is
+  said. How many directions have you followed?" — the prompt no longer repeats the game's rule twice.
+  The card's fold probe improved but is not clean: **143 → 47 px over at the question, 313 → 217 at the
+  answer**; the same lesson's worked card is +218 and its checkpoint +167. Those are not this pass's
+  edits, so they are filed as **#250** (design lane) with the measured px.
+- `mathematics-g8-ch2-l6` at 390: the concept card reads "… The Lalitavistara, a Buddhist treatise from
+  the first century BCE, names odd powers of ten up to 10⁵³. The text also connects these ideas with the
+  Chola dynasty period." The new d4 renders as written; lesson 36 steps, 11/13 (the walker's own guesses
+  miss two), celebrated.
 
 ## What is left, honestly
 
-The other three families of #233 are **measured, not guessed** (rebuilt packs, classification by the
-tool's own guards): **246 strings sit in cards with a cast** ("children", "the child who…", "Find the
-child"), **10 are strings with a cast** ("another child", "the child with the longest name"), **2 are
-relative clauses**, **23 hold a pronoun on purpose** (poem/song children, definitions, misconception
-foils), **37 are quotes or definitions**, and **18 are picture captions/glossary definitions** ("A child
-sorts colourful wooden blocks") that address the image, not the reader. That is the new item **#240**.
-Also: **#224** (8 MCQ of 11), **#223** (51 misplaced `why` keys in social-science-g10), **#142** at
-social-science-g8, **#206** (124 hindi-g2 fix files) still unapplied.
+- **#240 is closed as by-design for the tail.** The remaining 309 strings are a story child, a poem's
+  child, "A child says '…'. Why is this claim wrong?" misconception foils, quoted book text, glossary
+  definitions and picture captions ("A child sorts colourful wooden blocks") that describe the image,
+  not the reader. Converting those would rename the person a question is about. The tool's guards and
+  the new coherence check keep them honest; `--reader --dry` stays 0.
+- **#249 filed:** `english-g3 ch4 l3 a4` is written but never reaches a child. The rebuilt pack
+  `english-g3-ch4-l3` has a1,a2,a3,a5,a6,a7,a9; the assembler's lint reported 2 drops for the book
+  (`answer is the longest by far` 1, `repeated in this lesson` 1) and names no card, so a written
+  question is silently missing. Needs the lint to print the card id.
+- **#250 filed:** the fold overflow above, which belongs to the design lane's card height.
 
 ## How to check this pass
 
 ```bash
-python3 tools/person-voice.py --reader --dry     # 0 rewritten, 0 dead holds, exit 0
-python3 tools/person-voice.py --check            # 0 mixed or ungrammatical
+python3 tools/person-voice.py --reader --dry     # 0 rewritten, exit 0
+python3 tools/person-voice.py --check            # 0 mixed, 0 coherence faults
 node tools/lesson-audit.mjs --json /tmp/la.json  # 1,429
-VW=390 VH=844 SHOTS=/tmp/look WRONG="shakes its fists" \
-  node tools/play-lesson.mjs 'http://127.0.0.1:8129/#/lesson/english-g1/english-g1-ch4-l2'
+python3 tools/fact-coverage.py --book mathematics-g8   # no ch2-l6 row
+VW=390 VH=844 SHOTS=/tmp/x TARGET="-d4" \
+  node tools/play-lesson.mjs 'http://127.0.0.1:8129/#/lesson/mathematics-g8/mathematics-g8-ch2-l6'
 ```
 
-Tool commit **`17aa3d8a`** on `shift/teach`; the `work/<book>` sources, the overrides, the register and this
-handoff go to the private work repo with `bash tools/backup-work.sh`. Nothing pushed, nothing published.
-The rebuilt `public/content/packs/*` are left dirty on purpose — build artefacts the publish regenerates.
+Tool commit **`ef21a920`** on `shift/teach`; the chapter sources, the register and this handoff go to
+the private work repo with `bash tools/backup-work.sh`. Nothing pushed, nothing published. The rebuilt
+`public/content/packs/*` are left dirty on purpose — build artefacts the publish regenerates.
 
 ## Rules that cost money
 
 - Under ~50 tool calls and an hour: cost is calls x context, so the tail of a long pass is the expensive part.
 - One call that returns ten things, not ten calls that return one. Never paste a whole pack or a whole audit log into the conversation.
 - One item, finished, committed, handoff written. Half a card is worse than none.
-- The 8127 dev server belongs to the **design lane**; this lane played on **8129**.
+- The 8127 dev server belongs to the design lane; this lane played on 8129.
