@@ -506,3 +506,8 @@
 2026-12-05 05:13 verified #245 Class 1 concept says 'The text gives one apple' where the story's tree gives it
 2026-12-05 05:13 verified #246 24 maths prompts print raw carets instead of powers, and one lesson mixes ^2 with ² two cards apart
 2026-12-05 05:13 verified #247 cloze-check.py --live dies with HTTP 403: index.json is fetched without a User-Agent
+2026-12-05 17:07 fixed #13 Kannada reph is written after its cluster, so ಸಾಮರ್ಥ್ಯ prints as ಸಾಮಥ್ಯ್ರ and ಕರ್ನಾಟಕ as ಕನ್ರಾಟಕ
+2026-12-05 17:07 open #36 145 Kannada lines still cannot be read: torn glyph runs the font table cannot prove
+2026-12-05 17:07 open #14 122 Kannada lesson lines still carry stray Nudi glyphs after the repair pass (visual order torn across spaces)
+2026-12-05 17:07 add #249 [text] Eight Kannada paragraphs are filed as clean but still print a Nudi key inside a word, so they would ship as garbage @ work/kannada-g3/kn/ch02.json and ch05.json (6 lines), work/kannada-sl-g3/kn/ch01.json (2 lines); ktbs-book.py drops a line only on latin-1 residue, not on a key that survived as a plain ASCII letter
+2026-12-05 17:08 open #37 english-scan --live flags rare vocabulary as shredded English and names no torn word

@@ -1,5 +1,5 @@
 {
- "next": 249,
+ "next": 250,
  "items": [
   {
    "id": 1,
@@ -244,9 +244,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
-   "status": "open",
+   "status": "fixed",
    "evidence": "paragraph reads 'ಸಾಮಥ್ಯ್ರ: ಸರಿಯಾದ ಉಚ್ಚಾರದೊಂದಿಗೆ ಮಾತನಾಡುವುದು' where the book prints ಸಾಮರ್ಥ್ಯ; also 'ಕನ್ರಾಟಕ' (ಕರ್ನಾಟಕ), 'ಪದಾಥ್ರ' (ಪದಾರ್ಥ), 'ಅಥ್ರ' (ಅರ್ಥ). The Nudi reph key maps to virama+ರ in visual order; Unicode Kannada wants ರ+virama BEFORE the cluster it sits on. The converter in tools/vendor/ascii2unicode has no reph swap at all, so this is in the clean text, not only the damaged list.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-05 17:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Fixed in the page text, not just the cut. tools/kannada-repair.py now carries --fixups, which writes the overrides file into pages already extracted (a re-extract would wipe the lines --apply wrote back), and work/qa/kannada-overrides.json holds the reph mappings: ಸಕ್ರಾರ->ಸರ್ಕಾರ, ಕನ್ರಾಟಕ->ಕರ್ನಾಟಕ, ಪೂವ್ರ->ಪೂರ್ವ, ಸಾಮಥ್ಯ್ರ->ಸಾಮರ್ಥ್ಯ, ಮಾಗ್ರ->ಮಾರ್ಗ, ಚಚ್ರ->ಚರ್ಚ, ದಶ್ರ->ದರ್ಶ, ನಿಮ್ರ->ನಿರ್ಮ, ನಿದ್ರೇಶ->ನಿರ್ದೇಶ, ಕಾಯ್ರ->ಕಾರ್ಯ, ನಿವ್ರ->ನಿರ್ವ, ಸಂವಧ್ರ->ಸಂವರ್ಧ, ಅಧ್ರ->ಅರ್ಧ, and the whole-cluster ones ಥ್ರ->ರ್ಥ, ಣ್ರ->ರ್ಣ, ಷ್ರ->ರ್ಷ. Measured after the cut: 7,376 replacements on 5,792 page lines across all 20 books, line count unchanged (118,241 before and after), corrected forms now present (ಸರ್ಕಾರ 478, ಕರ್ನಾಟಕ 849, ಅರ್ಥ 940, ವರ್ಷ 244, ವಿದ್ಯಾರ್ಥಿ 323, ಸಾಮರ್ಥ್ಯ 347), every wrong form 0 left, and untouched correct conjuncts identical (ರಾಷ್ಟ್ರ 359, ಸ್ವಾತಂತ್ರ್ಯ 203, ಪ್ರಥಮ 144, ಆಂಧ್ರ 22, ಕ್ರಮ 549, ಧ್ರುವ 11)."
+    }
+   ],
+   "fixed_at": "2026-12-05 17:07",
+   "fix_commit": "3b37c2f0",
+   "fix_evidence": "Fixed in the page text, not just the cut. tools/kannada-repair.py now carries --fixups, which writes the overrides file into pages already extracted (a re-extract would wipe the lines --apply wrote back), and work/qa/kannada-overrides.json holds the reph mappings: ಸಕ್ರಾರ->ಸರ್ಕಾರ, ಕನ್ರಾಟಕ->ಕರ್ನಾಟಕ, ಪೂವ್ರ->ಪೂರ್ವ, ಸಾಮಥ್ಯ್ರ->ಸಾಮರ್ಥ್ಯ, ಮಾಗ್ರ->ಮಾರ್ಗ, ಚಚ್ರ->ಚರ್ಚ, ದಶ್ರ->ದರ್ಶ, ನಿಮ್ರ->ನಿರ್ಮ, ನಿದ್ರೇಶ->ನಿರ್ದೇಶ, ಕಾಯ್ರ->ಕಾರ್ಯ, ನಿವ್ರ->ನಿರ್ವ, ಸಂವಧ್ರ->ಸಂವರ್ಧ, ಅಧ್ರ->ಅರ್ಧ, and the whole-cluster ones ಥ್ರ->ರ್ಥ, ಣ್ರ->ರ್ಣ, ಷ್ರ->ರ್ಷ. Measured after the cut: 7,376 replacements on 5,792 page lines across all 20 books, line count unchanged (118,241 before and after), corrected forms now present (ಸರ್ಕಾರ 478, ಕರ್ನಾಟಕ 849, ಅರ್ಥ 940, ವರ್ಷ 244, ವಿದ್ಯಾರ್ಥಿ 323, ಸಾಮರ್ಥ್ಯ 347), every wrong form 0 left, and untouched correct conjuncts identical (ರಾಷ್ಟ್ರ 359, ಸ್ವಾತಂತ್ರ್ಯ 203, ಪ್ರಥಮ 144, ಆಂಧ್ರ 22, ಕ್ರಮ 549, ಧ್ರುವ 11)."
   },
   {
    "id": 14,
@@ -257,7 +267,17 @@
    "found_at": "2026-11-28 21:56",
    "status": "open",
    "evidence": "example, kannada-g3 ch01: '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' and ch05: 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ'. The glyphs are a visual-order stream that the PDF split into blocks, so each block converts on its own and the pieces no longer join; 80 lines in the same books were put back this pass by the reorder rule and the torn-key map, and the rest are refused rather than guessed because the result would not be a word the books use.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-05 17:07",
+     "to": "open",
+     "why": "still open after the 5 Dec text-repair pass: 91 damaged lines now (66 kannada-g3, 13 kannada-g1, 12 kannada-sl-g3), was 122 when filed. Four of the books named in this defect (kannada-g6..g10, sl-g1..g10) no longer cut lessons, so their 91+17+13+1 split is stale. Same cause: the PDF is a visual-order glyph stream split into blocks, and the repair refuses rather than guesses.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-05 17:07",
+   "verify_evidence": "",
+   "reopened_why": "still open after the 5 Dec text-repair pass: 91 damaged lines now (66 kannada-g3, 13 kannada-g1, 12 kannada-sl-g3), was 122 when filed. Four of the books named in this defect (kannada-g6..g10, sl-g1..g10) no longer cut lessons, so their 91+17+13+1 split is stale. Same cause: the PDF is a visual-order glyph stream split into blocks, and the repair refuses rather than guesses."
   },
   {
    "id": 15,
@@ -840,11 +860,17 @@
      "to": "open",
      "why": "still open after the 30 Nov text-repair pass: 124 waiting now, was 129 at the start and 145 when filed. 5 lines put back this pass (the ೆ+ೂ -> ೊ compound sign, the Ë = ೌ sign, the torn-tail shard join, and a band-stripper guard that no longer eats the tail of a torn word). Every repair must now keep every clean word and 75% of the line's letters, so a shredded line waits instead of shipping. The remainder is diagnosed in #122.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-05 17:07",
+     "to": "open",
+     "why": "still open after the 5 Dec text-repair pass: 91 waiting now, was 124 at the 30 Nov pass and 145 when filed. Distribution: kannada-g3 66 (ಪಾಠ 5 38, ಪಾಠ 2 13, ಪಾಠ 3 11, ಪಾಠ 1 2), kannada-g1 13, kannada-sl-g3 12. 51 of the 91 open mid-word (the head sat on the page line above, e.g. kannada-g3/kn/ch03 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ'), so no override or vocabulary change can reach them; --join proves 0 of the 5,869 mid-word page pairs this pass. The other 40 are word-completion cases the gate refuses rather than guesses (kannada-g3/kn/ch02 'ದಿನಾಚgu' for ದಿನಾಚರಣ, ch05 'ದಾಳಿಯಿಟ್ಟgು' for ದಾಳಿಯಿಟ್ಟರು). 0 put back this pass; the reph class that made many blockers unprovable is fixed in #13, and the corpus now holds the right forms.",
+     "evidence": ""
     }
    ],
-   "verified_at": "2026-11-30 14:07",
+   "verified_at": "2026-12-05 17:07",
    "verify_evidence": "",
-   "reopened_why": "still open after the 30 Nov text-repair pass: 124 waiting now, was 129 at the start and 145 when filed. 5 lines put back this pass (the ೆ+ೂ -> ೊ compound sign, the Ë = ೌ sign, the torn-tail shard join, and a band-stripper guard that no longer eats the tail of a torn word). Every repair must now keep every clean word and 75% of the line's letters, so a shredded line waits instead of shipping. The remainder is diagnosed in #122."
+   "reopened_why": "still open after the 5 Dec text-repair pass: 91 waiting now, was 124 at the 30 Nov pass and 145 when filed. Distribution: kannada-g3 66 (ಪಾಠ 5 38, ಪಾಠ 2 13, ಪಾಠ 3 11, ಪಾಠ 1 2), kannada-g1 13, kannada-sl-g3 12. 51 of the 91 open mid-word (the head sat on the page line above, e.g. kannada-g3/kn/ch03 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ'), so no override or vocabulary change can reach them; --join proves 0 of the 5,869 mid-word page pairs this pass. The other 40 are word-completion cases the gate refuses rather than guesses (kannada-g3/kn/ch02 'ದಿನಾಚgu' for ದಿನಾಚರಣ, ch05 'ದಾಳಿಯಿಟ್ಟgು' for ದಾಳಿಯಿಟ್ಟರು). 0 put back this pass; the reph class that made many blockers unprovable is fixed in #13, and the corpus now holds the right forms."
   },
   {
    "id": 37,
@@ -855,7 +881,17 @@
    "found_at": "2026-11-29 05:47",
    "status": "open",
    "evidence": "It reports 'possible shredded English' 664 lessons, but every example it prints is a once-used word ('tiniest', 'unknowns', 'playgrounds'), which is a rarity signal, not shredding. A direct scan of the 3,637 lesson files for short orphan token runs ('s rro nded') finds none: every hit is normal prose or a multiplication ('6 x 5 = 30'). So either there is no shredded English on the site or the checker is looking for the wrong thing, and at 664 hits nobody can tell. Wanted: the check should print the actual torn text and exit 0 when the count is zero, the way hindi-scan does.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-05 17:08",
+     "to": "open",
+     "why": "still open after the 5 Dec run: english-scan --live reports 680 lessons / 1,326 hits across 18 books, and every one is a 'single-use word' flag (tiniest, playgrounds, stemmed, monocotyledon, IAST spellings idi/riy/vih/hiv from names), not shredded English. The one 'sentence opens on a fragment' hit is english-g10 ch2-l1 'roofless building with rows of seats rising in steps', which is the glossary meaning of a word, not damage. So there is still no real English split in the live text, and the scanner still cannot separate rare vocabulary from damage.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-05 17:08",
+   "verify_evidence": "",
+   "reopened_why": "still open after the 5 Dec run: english-scan --live reports 680 lessons / 1,326 hits across 18 books, and every one is a 'single-use word' flag (tiniest, playgrounds, stemmed, monocotyledon, IAST spellings idi/riy/vih/hiv from names), not shredded English. The one 'sentence opens on a fragment' hit is english-g10 ch2-l1 'roofless building with rows of seats rising in steps', which is the glossary meaning of a word, not damage. So there is still no real English split in the live text, and the scanner still cannot separate rare vocabulary from damage."
   },
   {
    "id": 38,
@@ -4928,6 +4964,17 @@
    "found_at": "2026-12-05 04:04",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 249,
+   "title": "Eight Kannada paragraphs are filed as clean but still print a Nudi key inside a word, so they would ship as garbage",
+   "where": "work/kannada-g3/kn/ch02.json and ch05.json (6 lines), work/kannada-sl-g3/kn/ch01.json (2 lines); ktbs-book.py drops a line only on latin-1 residue, not on a key that survived as a plain ASCII letter",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-05 17:07",
+   "status": "open",
+   "evidence": "python3 tools/kannada-repair.py --report lists them after '8 more lines are filed as clean but still print a font key inside a Kannada word': kannada-g3 ch02 '(ಏಳು, ಎದ್ದೇಳು ಎಂಬ ಕೂಗಿಗೆ ರಾಜು ಎಚg' (ಎಚ್ಚರ cut after g=ರ), ch05 '• ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ' and 'ಊ) ಚುಕ್ಕಿ ಚಿನ್ನ-ಶಾಲಾ ಪತಿP್ರ U' (ಪತ್ರಿಕೆ, only the head reaches the line; ಪತ್ರಿಕೆ prints as ಪತಿP್ರ + a tail that sits on the next page line), ch05 '್ಪ ಣ್ಣ ಹಚಿg', ch05 'ಕೋಪUೂ' and '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ' (ಕೋಪಗೊಂಡರು and ಸ್ವತಂತ್ರ, split mid-word at the page line), and kannada-sl-g3 ch01 'ಎನ್ನುತ್ತ ಟೆಂಪೋ ಹತಿz'. One such line was fixed this pass (kannada-g3 ch04 'ಶಾಲಾ ಮೈದಾನzಲಿ' -> 'ಶಾಲಾ ಮೈದಾನದಲ್ಲಿ' via the zಲಿ override), 8 remain because each stops mid-word and the continuation is a different page line; joining them needs the page, which --join refuses for the same proof reason as #36.",
    "history": []
   }
  ]
