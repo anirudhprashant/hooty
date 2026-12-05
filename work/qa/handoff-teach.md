@@ -77,7 +77,7 @@ VW=390 VH=844 SHOTS=/tmp/look WRONG="shakes its fists" \
   node tools/play-lesson.mjs 'http://127.0.0.1:8129/#/lesson/english-g1/english-g1-ch4-l2'
 ```
 
-Tool commit **`<sha>`** on `shift/teach`; the `work/<book>` sources, the overrides, the register and this
+Tool commit **`17aa3d8a`** on `shift/teach`; the `work/<book>` sources, the overrides, the register and this
 handoff go to the private work repo with `bash tools/backup-work.sh`. Nothing pushed, nothing published.
 The rebuilt `public/content/packs/*` are left dirty on purpose — build artefacts the publish regenerates.
 
