@@ -14,6 +14,7 @@ makes the next pass fix every occurrence at once.
   python3 tools/kannada-repair.py --polish               # clean the alphabet band out of lines that converted
   python3 tools/kannada-repair.py --join --book kannada-g3   # stitch lines pdftotext split in two
   python3 tools/kannada-repair.py --normalize            # fix the font's sign order in the pages themselves
+  python3 tools/kannada-repair.py --fixups               # write the overrides file into pages already extracted
   python3 tools/kannada-repair.py --apply --book kannada-g1
 
 Exit 0 only when nothing is left. A line that cannot be repaired stays in `damaged`: it is never dropped.
@@ -1450,6 +1451,69 @@ def polish(slug=None, dry=False):
     return changed
 
 
+def fixups_into_pages(slug=None, dry=False):
+    """Write the overrides file into the pages that are already on disk.
+
+    `tools/kannada-text.py` applies the overrides at conversion time, but the pages on disk were
+    converted before a mapping existed, and re-extracting a book rebuilds every line from the PDF and
+    wipes the lines `--apply` has written back into them (see the note under polish()). So an override
+    added later never reaches the cut unless every affected book is extracted again, and a book whose
+    pages carry a hundred earlier repairs pays for its one mapping with a full re-extract.
+
+    This does the same replacement in place. It cannot lose a repaired line: it only ever replaces the
+    exact strings in the overrides file, and an override is only allowed into that file when the same
+    string stands for the same Kannada everywhere it occurs in the twenty books (that standard is what
+    the context list in `--report` is read for). A line is written only when it changed.
+
+    The font's reph was printed after the letter it belongs over, so the converted text carries
+    `ಸಕ್ರಾರ`, `ಪೂವ್ರ`, `ಅಥ್ರ`, `ಕನ್ರಾಟಕ` for ಸರ್ಕಾರ, ಪೂರ್ವ, ಅರ್ಥ, ಕರ್ನಾಟಕ. Those are not glyphs this
+    table could place, they are whole words in the wrong mark order, and the vocabulary gate cannot
+    correct them: `corpus()` is built from the same converted pages, so the wrong form is the only
+    form it has ever seen and the right one is refused as unproven. The mappings correct the page
+    first; after the next cut the corpus carries the right forms, and the repair gate can prove words
+    it used to refuse.
+    """
+    fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+    files = lines = replacements = 0
+    books = collections.Counter()
+    examples = []
+    for page in sorted(glob.glob(f'{ROOT}/work/kn/*/*.txt')):
+        book = page.split('/work/kn/')[1].split('/')[0]
+        if slug and book != slug:
+            continue
+        with open(page, encoding='utf-8') as handle:
+            original = handle.read()
+        out = []
+        changed = False
+        for line in original.splitlines():
+            fixed, count = line, 0
+            for glyph, replacement in fixups.items():
+                if glyph in fixed:
+                    count += fixed.count(glyph)
+                    fixed = fixed.replace(glyph, replacement)
+            if fixed != line:
+                lines += 1
+                replacements += count
+                books[book] += 1
+                changed = True
+                if len(examples) < 10:
+                    examples.append((book, line, fixed))
+            out.append(fixed)
+        if changed:
+            files += 1
+            if not dry:
+                with open(page, 'w', encoding='utf-8') as handle:
+                    handle.write('\n'.join(out) + '\n')
+    print(f'{replacements} replacements on {lines} page lines in {files} files'
+          + (' (dry run)' if dry else ''))
+    for book, count in books.most_common(8):
+        print(f'  {count:4} {book}')
+    for book, before, after in examples:
+        print(f'  {book}: {before[:70]!r}')
+        print(f'  {"":>{len(book)}}  -> {after[:70]!r}')
+    return lines
+
+
 def normalize(slug=None, dry=False):
     """Write the font's two order fixes into the page text, so no cut or repair has to redo them.
 
@@ -1602,11 +1666,15 @@ def main():
     parser.add_argument('--polish', action='store_true')
     parser.add_argument('--join', action='store_true')
     parser.add_argument('--normalize', action='store_true')
+    parser.add_argument('--fixups', action='store_true')
     parser.add_argument('--book')
     parser.add_argument('--dry', action='store_true')
     args = parser.parse_args()
     if args.normalize:
         normalize(args.book, args.dry)
+        sys.exit(0)
+    if args.fixups:
+        fixups_into_pages(args.book, args.dry)
         sys.exit(0)
     if args.join:
         fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
