@@ -1,5 +1,5 @@
 {
- "next": 267,
+ "next": 268,
  "items": [
   {
    "id": 1,
@@ -5213,7 +5213,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-06 04:03",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5221,11 +5221,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/text-talk.py now rewrites the 'this text' family (opener, mid-sentence, possessive, 'this text sentence') and --check fails on any 'this text'; 92 lines across 10 books rewritten + 8 bodies/feedback polished by hand; packs rebuilt; source scan: 0 'this text' in all 12 books; question-audit global 39144 questions, no class worse than live baseline (evidence-only 537→511, no-reason-given 16694→16676); walked english-g1-ch1-l2 at 390 reads 'You learn parts of the body from a song.'"
+    },
+    {
+     "at": "2026-12-06 04:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build b88dbd66 (2026-12-05T22:40:12Z, 43 books): english-g1 pack carries 0 'this text' and 0 'the text says'; english-g1-ch1-l2 step 1 body reads 'You learn parts of the body from a song.' at 390 (screenshot /tmp/e1live-1-concept.png); all five rebuilt packs (english-g1/g2/g3, mathematics-g9, social-science-g10) hash-identical live vs local"
     }
    ],
    "fixed_at": "2026-12-06 04:03",
    "fix_commit": "2d966a43",
-   "fix_evidence": "tools/text-talk.py now rewrites the 'this text' family (opener, mid-sentence, possessive, 'this text sentence') and --check fails on any 'this text'; 92 lines across 10 books rewritten + 8 bodies/feedback polished by hand; packs rebuilt; source scan: 0 'this text' in all 12 books; question-audit global 39144 questions, no class worse than live baseline (evidence-only 537→511, no-reason-given 16694→16676); walked english-g1-ch1-l2 at 390 reads 'You learn parts of the body from a song.'"
+   "fix_evidence": "tools/text-talk.py now rewrites the 'this text' family (opener, mid-sentence, possessive, 'this text sentence') and --check fails on any 'this text'; 92 lines across 10 books rewritten + 8 bodies/feedback polished by hand; packs rebuilt; source scan: 0 'this text' in all 12 books; question-audit global 39144 questions, no class worse than live baseline (evidence-only 537→511, no-reason-given 16694→16676); walked english-g1-ch1-l2 at 390 reads 'You learn parts of the body from a song.'",
+   "verified_at": "2026-12-06 04:17",
+   "verify_evidence": "live build b88dbd66 (2026-12-05T22:40:12Z, 43 books): english-g1 pack carries 0 'this text' and 0 'the text says'; english-g1-ch1-l2 step 1 body reads 'You learn parts of the body from a song.' at 390 (screenshot /tmp/e1live-1-concept.png); all five rebuilt packs (english-g1/g2/g3, mathematics-g9, social-science-g10) hash-identical live vs local"
   },
   {
    "id": 266,
@@ -5234,6 +5242,17 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-06 04:09",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 267,
+   "title": "The rest of the corpus still calls the lesson 'this text': class6-sst 10 corpus-voice hits and mathematics-g6 1 (the fix tool ran only on the 12 english/maths-g9/sst-g10 books)",
+   "where": "class6-sst units 0-4 (explanations, prompts, two bodies: 'This text shows the sources we use to study India's past', 'Which statement best matches this text's focus?'); mathematics-g6 unit 4 ch1 l5 a12",
+   "kind": "text",
+   "found_by": "integrator",
+   "found_at": "2026-12-06 04:17",
    "status": "open",
    "evidence": "",
    "history": []
