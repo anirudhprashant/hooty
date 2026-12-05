@@ -2629,20 +2629,20 @@
           "practice",
           "computed"
          ],
-         "prompt": "In the train, 3 children are before a child. What position is that child in?",
-         "explanation": "There are 3 children before the child. Adding the child themself gives position 4. The answer is 4.",
+         "prompt": "In the train, 3 children are before you. What position are you in?",
+         "explanation": "There are 3 children before you. Counting them and you gives position 4. The answer is 4.",
          "steps": [
-          "There are 3 children before the child.",
-          "Adding the child themself gives position 4.",
+          "There are 3 children before you.",
+          "Counting them and you gives position 4.",
           "The answer is 4."
          ],
-         "hint": "Count the children before the child, then include the child.",
+         "hint": "Count the children before you, then count yourself.",
          "derived": [
           "3 (generated problem)",
           "4 (generated problem)"
          ],
          "gen": {
-          "template": "In the train, {b} children are before a child. What position is that child in?",
+          "template": "In the train, {b} children are before you. What position are you in?",
           "params": {
            "b": [
             2,
@@ -2657,12 +2657,12 @@
            "position": "b+1"
           },
           "steps": [
-           "There are {b} children before the child.",
-           "Adding the child themself gives position {position}.",
+           "There are {b} children before you.",
+           "Counting them and you gives position {position}.",
            "The answer is {answer}."
           ],
           "model": null,
-          "hint": "Count the children before the child, then include the child.",
+          "hint": "Count the children before you, then count yourself.",
           "wrong": [],
           "wrongWhy": []
          },
@@ -2681,7 +2681,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch1-l5-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -2912,20 +2912,20 @@
           "practice",
           "computed"
          ],
-         "prompt": "At cricket practice, a child has 6 children before them in the train. What position is the child in?",
-         "explanation": "There are 6 children before you. You are in position 7. The answer is 7.",
+         "prompt": "At cricket practice, 6 children are before you in the train. What position are you in?",
+         "explanation": "There are 6 children before you. Counting them and you gives position 7. The answer is 7.",
          "steps": [
-          "There are 6 children before the child.",
-          "You are in position 7.",
+          "There are 6 children before you.",
+          "Counting them and you gives position 7.",
           "The answer is 7."
          ],
-         "hint": "Count the children before the child and then include the child.",
+         "hint": "Count the children before you, then count yourself.",
          "derived": [
           "6 (generated problem)",
           "7 (generated problem)"
          ],
          "gen": {
-          "template": "At cricket practice, a child has {b} children before them in the train. What position is the child in?",
+          "template": "At cricket practice, {b} children are before you in the train. What position are you in?",
           "params": {
            "b": [
             2,
@@ -2941,12 +2941,12 @@
            "position": "b+1"
           },
           "steps": [
-           "There are {b} children before the child.",
-           "The child is in position {position}.",
+           "There are {b} children before you.",
+           "Counting them and you gives position {position}.",
            "The answer is {answer}."
           ],
           "model": null,
-          "hint": "Count the children before the child and then include the child.",
+          "hint": "Count the children before you, then count yourself.",
           "wrong": [],
           "wrongWhy": []
          },
@@ -2965,7 +2965,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch1-l5-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -2974,21 +2974,21 @@
           "practice",
           "computed"
          ],
-         "prompt": "At the school gate, 8 children form a train. A child has 4 children after them. How many children are before that child?",
-         "explanation": "The train has 8 children, and 4 children are after the chosen child. The chosen child's position is 4. The number before the child is 3, so the answer is 3 children.",
+         "prompt": "At the school gate, 8 children form a train. You have 4 children after you. How many children are before you?",
+         "explanation": "The train has 8 children, and 4 children are after you. Counting you as well, your position is 4. The children before you number 3, so the answer is 3 children.",
          "steps": [
-          "The train has 8 children, and 4 children are after the chosen child.",
-          "The chosen child's position is 4.",
-          "The number before the child is 3, so the answer is 3 children."
+          "The train has 8 children, and 4 children are after you.",
+          "Counting you as well, your position is 4.",
+          "The children before you number 3, so the answer is 3 children."
          ],
-         "hint": "Find your position from the number of children after them, then count before them.",
+         "hint": "Find your position from the children after you, then count the children before you.",
          "derived": [
           "3 (generated problem)",
           "4 (generated problem)",
           "8 (generated problem)"
          ],
          "gen": {
-          "template": "At the school gate, {n} children form a train. A child has {a} children after them. How many children are before that child?",
+          "template": "At the school gate, {n} children form a train. You have {a} children after you. How many children are before you?",
           "params": {
            "n": {
             "min": 4,
@@ -3010,12 +3010,12 @@
            "before": "n-a-1"
           },
           "steps": [
-           "The train has {n} children, and {a} children are after the chosen child.",
-           "The chosen child's position is {position}.",
-           "The number before the child is {before}, so the answer is {answer} children."
+           "The train has {n} children, and {a} children are after you.",
+           "Counting you as well, your position is {position}.",
+           "The children before you number {before}, so the answer is {answer} children."
           ],
           "model": null,
-          "hint": "Find the child's position from the number of children after them, then count before them.",
+          "hint": "Find your position from the children after you, then count the children before you.",
           "wrong": [],
           "wrongWhy": []
          },
@@ -3047,16 +3047,16 @@
          "tags": [
           "worked"
          ],
-         "prompt": "At the market, a child in the train has 5 children before them and 3 children after them. How many children are in the whole train?",
+         "prompt": "At the market, you have 5 children before you and 3 children after you. How many children are in the whole train?",
          "steps": [
-          "There are 5 children before the chosen child and 3 children after the chosen child.",
+          "There are 5 children before you and 3 children after you.",
           "Adding the two groups gives 8.",
-          "Including the chosen child gives 9, so the answer is 9 children."
+          "Counting you as well gives 9, so the answer is 9 children."
          ],
          "modelSpec": null,
          "result": "9",
          "gen": {
-          "template": "At the market, a child in the train has {b} children before them and {a} children after them. How many children are in the whole train?",
+          "template": "At the market, you have {b} children before you and {a} children after you. How many children are in the whole train?",
           "params": {
            "b": [
             2,
@@ -3078,12 +3078,12 @@
            "total": "b+a+1"
           },
           "steps": [
-           "There are {b} children before the chosen child and {a} children after the chosen child.",
+           "There are {b} children before you and {a} children after you.",
            "Adding the two groups gives {together}.",
-           "Including the chosen child gives {total}, so the answer is {answer} children."
+           "Counting you as well gives {total}, so the answer is {answer} children."
           ],
           "model": null,
-          "hint": "Add the children before and after, then include the chosen child.",
+          "hint": "Add the children before and after you, then count yourself.",
           "wrong": [],
           "wrongWhy": []
          },
