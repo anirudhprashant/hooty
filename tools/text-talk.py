@@ -29,6 +29,39 @@ def _upper_first(s):
     return s
 
 
+# The same corpus voice in teaching prose: "In this text, you learn parts of the body from a song"
+# (verify 6 Dec 03:00, finding 2). A child has never been shown a "text" as an object, so the card
+# speaks about the thing itself — the song, the story, the steps — or says the fact and lets it stand.
+START = r'(["“]|[.!?]\s)'
+PHRASES = [
+    # sentence-initial openers: "In this text, you learn" -> "You learn"
+    (START + r'In this text,? ([a-z])', lambda m: m.group(1) + m.group(2).upper()),
+    # "This text helps you speak clearly" -> "You speak clearly" (infinitive after help you)
+    (START + r'This text helps you (\w)', lambda m: m.group(1) + 'You ' + m.group(2)),
+    (START + r'This text gives (?:you|us) ', lambda m: m.group(1) + 'You learn '),
+    (START + r'This text ', lambda m: m.group(1) + 'It '),
+    # mid-sentence "in this text" that only names the container
+    (r' in this text,? ', ' '),
+    (r'\s+in this text\.', '.'),
+    (r'\s+in this text!', '!'),
+    (r'\s+in this text\?', '?'),
+    (r' in this text (?=(?:is|are|end|ends|has|have|comes|come|begins|begin|includes|include|appears|appear|means|works|work)\b)',
+     ' '),
+    (r'this text sentence', 'this sentence'),
+    (r' for this text', ''),
+    (r"this text(?:'|’)?s", 'its'),
+]
+
+
+def clean_this(raw):
+    for pat, rep in PHRASES:
+        raw = re.sub(pat, rep, raw)
+    # the sentence-initial opener leaves "In this text you will meet ..." (no comma)
+    raw = re.sub(r'(["“]|[.!?]\s)In this text ([a-z])', lambda m: m.group(1) + m.group(2).upper(), raw)
+    raw = re.sub(r'In this text,? ', '', raw)
+    return raw
+
+
 def clean_text(raw):
     # Yes/No first: "Yes, the text says …" must not be hit by the sentence-initial rule.
     raw = re.sub(r'"(\s*)(Yes|No), the text says ', lambda m: '"' + m.group(1) + m.group(2) + ', ', raw)
@@ -36,7 +69,10 @@ def clean_text(raw):
     raw = re.sub(r'"(\s*)The text says ([\s\S])',
                  lambda m: '"' + m.group(1) + _upper_first(m.group(2)), raw)
     raw = re.sub(r'(because|since) the text says ', lambda m: m.group(1) + ' ', raw)
-    return raw
+    return clean_this(raw)
+
+
+DEFECT = re.compile(r'this text', re.I)
 
 
 def sources(book):
@@ -49,13 +85,13 @@ def fix(book):
     changed = 0
     for path in sources(book):
         raw = open(path, encoding='utf-8').read()
-        n = len(re.findall(r'(?:the|The) text says', raw))
+        n = len(re.findall(r'(?:the|The) text says', raw)) + len(DEFECT.findall(raw))
         if not n:
             continue
         out = clean_text(raw)
         if out != raw:
             open(path, 'w', encoding='utf-8').write(out)
-            left = len(re.findall(r'(?:the|The) text says', out))
+            left = len(re.findall(r'(?:the|The) text says', out)) + len(DEFECT.findall(out))
             print(f'{os.path.relpath(path, ROOT)}: {n} → {left} left')
             changed += 1
     print(f'{changed} files rewritten')
@@ -72,8 +108,30 @@ def check(book):
         for m in re.finditer(r'[^"\n]{0,70}(?:the|The) text says[^"\n]{0,90}', raw):
             bad += 1
             print(f'{os.path.relpath(path, ROOT)}: …{m.group(0).strip()}')
-    print(f'the text says: {bad} left' if bad else 'the text says: none')
+        for m in DEFECT.finditer(raw):
+            bad += 1
+            print(f'{os.path.relpath(path, ROOT)}: …{raw[max(0, m.start() - 70):m.end() + 80].strip()}')
+    print(f'text talk: {bad} left' if bad else 'text talk: none')
     return 0 if bad == 0 else 1
+
+
+def dry(book):
+    total = 0
+    for path in sources(book):
+        raw = open(path, encoding='utf-8').read()
+        out = clean_text(raw)
+        if out == raw:
+            continue
+        for m in re.finditer(r'[^\n]{0,75}this text[^\n]{0,85}', raw, re.I):
+            old = m.group(0).strip()
+            new = clean_text(old)
+            if new != old:
+                print(f'{os.path.relpath(path, ROOT)}')
+                print(f'  - {old}')
+                print(f'  + {new}')
+                total += 1
+    print(f'{total} passages would change')
+    return total
 
 
 def self_test():
@@ -87,6 +145,23 @@ def self_test():
          '"This is right because Anandi was sleeping deeply."'),
         ('"a plain sentence with no text talk"', '"a plain sentence with no text talk"'),
         ('"The text says, \'One clothes word is cap.\' Which word?"', '"\x27One clothes word is cap.\x27 Which word?"'),
+        ('"In this text, you learn parts of the body from a song."',
+         '"You learn parts of the body from a song."'),
+        ('"Action words tell what someone does. In this text, hide is an action."',
+         '"Action words tell what someone does. Hide is an action."'),
+        ('"People say faith can move mountains. In this text you will meet Lencho."',
+         '"People say faith can move mountains. You will meet Lencho."'),
+        ('"These are the senses in this text. The steps use the tap and water."',
+         '"These are the senses. The steps use the tap and water."'),
+        ('"Some words in this text end with ed."', '"Some words end with ed."'),
+        ('"This text helps you speak clearly and listen carefully."',
+         '"You speak clearly and listen carefully."'),
+        ('"This text shows how different children choose and buy different toys."',
+         '"It shows how different children choose and buy different toys."'),
+        ('"Which word completes this text sentence: \'A bicycle has a ___\'?"',
+         '"Which word completes this sentence: \'A bicycle has a ___\'?"'),
+        ('"yes, the text says that they go to school after breakfast."',
+         '"yes, the text says that they go to school after breakfast."'),
     ]
     ok = 0
     for before, want in cases:
@@ -103,8 +178,10 @@ if __name__ == '__main__':
     if '--self-test' in sys.argv:
         sys.exit(0 if self_test() else 1)
     if not args:
-        print('usage: text-talk.py [--check] <book>'); sys.exit(2)
+        print('usage: text-talk.py [--check|--dry-run] <book>'); sys.exit(2)
     book = args[0]
+    if '--dry-run' in sys.argv:
+        sys.exit(0 if dry(book) else 0)
     if '--check' in sys.argv:
         sys.exit(check(book))
     fix(book)
