@@ -1140,6 +1140,13 @@ function screenLesson() {
     ]));
   }
 
+  // A question that asks about the picture has to keep it on a phone. On every other question the
+  // chapter cover, its caption and its credit are 300 units above the options, and a chapter
+  // challenge's fourth option landed 113 px under the fold. The stylesheet does the rest.
+  const firstCard = activities[0];
+  const asksPicture = !!firstCard && /picture|image|photo|photograph|चित्र|तस्वीर|फोटो/i.test(firstCard.prompt || '');
+  wrap.classList.toggle('lesson--asks-picture', asksPicture);
+
   const strip = el('div', { class: 'mascot-strip' });
   const mascotImg = el('img', { class: 'mascot-strip__img', src: mascotAvatar('idle'), alt: '', 'aria-hidden': 'true' });
   const bubble = el('div', { class: 'mascot-strip__bubble', text: lesson.title });

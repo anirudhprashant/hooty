@@ -1,0 +1,43 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch12-l3",
+ "id": "english-g3-ch12-l3-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "You draw ___ elephant holding ___ hanky. Which sentence is correct?",
+  "options": [
+   "An elephant holds a hanky.",
+   "A elephant holds an hanky.",
+   "An elephant holds an hanky.",
+   "A elephant holds a hanky."
+  ],
+  "answer": 0,
+  "explanation": "Elephant needs an, and hanky needs a.",
+  "why": {
+   "A elephant holds an hanky.": "You think both words begin with vowel sounds.",
+   "An elephant holds an hanky.": "You wrongly give an to hanky.",
+   "A elephant holds a hanky.": "You wrongly give a to elephant."
+  }
+ },
+ "after": {
+  "prompt": "Which sentence uses a and an correctly?",
+  "options": [
+   "An elephant holds a big hanky.",
+   "A elephant holds an hanky.",
+   "An elephant holds an hanky.",
+   "A elephant holds a big hanky."
+  ],
+  "answer": 0,
+  "explanation": "Elephant begins with a vowel sound, so it takes an, and hanky begins with a consonant sound, so it takes a.",
+  "why": {
+   "An elephant holds a big hanky.": "Elephant begins with a vowel sound, so it takes an; hanky begins with a consonant sound, so it takes a.",
+   "A elephant holds an hanky.": "A is wrong before elephant's vowel sound, and an is wrong before hanky's consonant sound.",
+   "An elephant holds an hanky.": "An is right for elephant, but an is wrong before hanky's consonant sound.",
+   "A elephant holds a big hanky.": "A is wrong before elephant's vowel sound; the article before big hanky is right."
+  }
+ },
+ "why": "the old feedback only said which article each word needs; the new one names the vowel and consonant sounds and the options no longer share one word bag."
+}

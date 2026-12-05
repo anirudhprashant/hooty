@@ -487,10 +487,39 @@
 .match-item--wrong { animation: shake 0.4s ease-in-out; }
 
 .order-answer {
-  min-height: 72px; display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4);
+  display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--s4);
   padding: var(--s3); border-radius: var(--radius-md); background: var(--bg);
 }
+/* An empty answer strip is a blank box above the chips with nothing to read: it only exists once
+   something is placed, and `display` beats `[hidden]` here, so say both states plainly. */
+.order-answer[hidden] { display: none; }
+/* A placed event is one quiet numbered line inside the strip, not a second pill the height of the
+   pool chip it came from. Six long sentences fit under a phone screen this way. */
+.order-entry {
+  display: flex; align-items: center; gap: var(--s3); width: 100%;
+  padding: 6px var(--s2); border: 0; border-radius: 10px; background: transparent;
+  color: var(--text); text-align: left; font-weight: 700; line-height: 1.3;
+}
+.order-entry + .order-entry { box-shadow: inset 0 1px 0 var(--tone-2); }
+.order-entry__text { flex: 1; min-width: 0; }
+.order-entry__undo { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; color: var(--text-muted); }
+.order-entry.is-new { animation: order-in 0.24s var(--ease-out) both; }
+.order-entry--correct { background: var(--success-soft); }
+.order-entry--correct .order-num { background: var(--success); }
+.order-entry--wrong { background: var(--danger-soft); }
+.order-entry--wrong .order-num { background: var(--danger); }
+@keyframes order-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .order-entry.is-new { animation: none; } }
 .order-pool { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.order-pool[hidden] { display: none; }
+/* On a phone an order card carries five or six whole sentences, and the disabled check button sat 21 px
+   under the fold before the first tap. The list is a list, not a stack of cards: a little less air between
+   rows buys the button back without shrinking the text a child has to read. */
+@media (max-width: 959px) {
+  .activity--order .order-pool { gap: 6px; }
+  .activity--order .order-chip { padding: 6px var(--s3); }
+  .activity--order .activity__actions { margin-top: var(--s3); }
+}
 .order-chip, .label-chip {
   min-height: 48px; padding: 8px var(--s4); border-radius: var(--radius-pill);
   display: inline-flex; align-items: center; gap: var(--s2); font-weight: 700;
@@ -1093,6 +1122,13 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 /* The topic picture is worth showing once per lesson on a phone, not on all sixteen cards. */
 @media (max-width: 959px) {
   .lesson__side--opened .lesson__scene { display: none; }
+}
+/* On a phone the picture belongs to the reading cards. On a question it is 300 px of chapter cover,
+   caption and credit, and it pushed the fourth option of a chapter challenge 113 px under the fold.
+   A question that asks about the picture keeps it (`lesson--asks-picture`, set by the lesson screen);
+   portrait tablets keep the shorter picture below (700-959). */
+@media (max-width: 699px) {
+  .lesson:has(.activity):not(:has(.activity--concept, .activity--hook, .activity--passage)):not(.lesson--asks-picture) .lesson__scene { display: none; }
 }
 /* a worked example has its own picture: on phones and portrait tablets the topic picture and Hooty's strip would push it off screen */
 @media (max-width: 959px), (orientation: portrait) {

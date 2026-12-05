@@ -40,7 +40,16 @@ const gloss = existsSync(glossFile) ? (JSON.parse(readFileSync(glossFile, 'utf8'
 const words = gloss.filter((t) => (t.src || []).some((x) => x && Number(x.ch) === chapter));
 const kit = KITS.clozeline;
 const params = kit.params('', [], chapter, grade, lang, words);
-if (!kit.usable(params)) { console.error(`${book} ch${chapter} lesson ${lesson}: only ${params.items ? params.items.length : 0} usable items, card not written`); process.exit(1); }
+if (!kit.usable(params)) {
+  // No usable sentence is a real answer: the honest card is no card. Removing the old entry is what makes
+  // the build drop it, instead of leaving the sentence the gate just refused on the page.
+  const have = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : {};
+  const key = String(lesson);
+  delete have[key];
+  if (!dry) writeFileSync(out, JSON.stringify(have, null, 1));
+  console.error(`${book} ch${chapter} lesson ${lesson}: only ${params.items ? params.items.length : 0} usable items, card dropped`);
+  process.exit(1);
+}
 const tasks = kit.tasks(params, lang);
 const have = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : {};
 const key = String(lesson);
