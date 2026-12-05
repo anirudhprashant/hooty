@@ -1,0 +1,38 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch04-l6",
+ "id": "science-g8-ch4-l6-a8",
+ "fails": [
+  "two-ideas-in-one-question",
+  "recall-only",
+  "dense-prompt"
+ ],
+ "before": {
+  "prompt": "Which pair matches both clues: solid materials replace electrolytes; most common rechargeable type?",
+  "options": [
+   "Lithium-ion battery; solid-state battery",
+   "Dry cell; lithium-ion battery",
+   "Solid-state battery; lithium-ion battery",
+   "Solid-state battery; dry cell"
+  ],
+  "answer": 2,
+  "explanation": "Solid-state batteries use solid materials instead of liquid or paste. Lithium-ion is the most common rechargeable type."
+ },
+ "after": {
+  "prompt": "A battery uses a solid material instead of a liquid or paste electrolyte. Which type of battery is it?",
+  "options": [
+   "A solid-state battery",
+   "A dry cell",
+   "A lithium-ion battery",
+   "A Voltaic cell"
+  ],
+  "answer": 0,
+  "explanation": "A solid-state battery is called that because it replaces the liquid or paste electrolyte with a solid material. A dry cell uses a thick paste, and a Voltaic cell uses a liquid electrolyte.",
+  "why": {
+   "A dry cell": "A dry cell uses a thick paste, not a solid material.",
+   "A lithium-ion battery": "A lithium-ion battery is rechargeable but still uses a liquid or paste electrolyte.",
+   "A Voltaic cell": "A Voltaic cell uses a liquid electrolyte, not a solid material."
+  }
+ },
+ "why": "the old prompt packed two clues into one pair-matching question; the new one asks one thing and uses the other battery types as the real distinctions"
+}
