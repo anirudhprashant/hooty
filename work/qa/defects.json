@@ -1,5 +1,5 @@
 {
- "next": 259,
+ "next": 261,
  "items": [
   {
    "id": 1,
@@ -5108,6 +5108,28 @@
    "found_at": "2026-12-05 20:24",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 259,
+   "title": "Seven Kannada paragraphs ship a stray Nudi key inside a prose word (cut files them clean)",
+   "where": "work/kannada-g3/kn/ch05.json p6,p35,p43,p85,p151 and ch02 p54; work/kannada-sl-g3/kn/ch01.json p63",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-06 00:56",
+   "status": "open",
+   "evidence": "cut paragraphs, printed from a child's page: g3 ch02 p54 '...ರಾಜು ಎಚg'; ch05 p6 '• ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ'; p35 '್ಪ ಣ್ಣ ಹಚಿg'; p43 'ಊ) ಚುಕ್ಕಿ ಚಿನ್ನ-ಶಾಲಾ ಪತಿP್ರ U'; p85 '...ಅಧಿಕಾರಿಗಳು ಕೋಪUೂ'; p151 '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ'; sl-g3 ch01 p63 'ಎನ್ನುತ್ತ ಟೆಂಪೋ ಹತಿz'. ktbs-book only drops latin-1 residue, so a key that survived as a plain letter (g,U,P,v,z) is filed clean and ships. Each needs its page line joined with the next (the tail is on the following line), which the gate cannot prove yet.",
+   "history": []
+  },
+  {
+   "id": 260,
+   "title": "Kannada repair: 91 lines still wait because the proof corpus excludes the damaged pages, not for a missing glyph mapping",
+   "where": "work/kannada-g3/kn (ch05 38, ch02 13, ch03 11, ch01 2, ch04 2); work/kannada-g1/kn (13 across ch07,ch08,ch10,ch11,ch15,ch17); work/kannada-sl-g3/kn ch01 (12)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-06 00:56",
+   "status": "open",
+   "evidence": "python3 tools/kannada-repair.py --report after the 6 Dec pass: 91 damaged lines, blockers 38 unproven / 38 fragment / 14 gate / 1 refused; 51 open mid-word. e.g. g3 ch05 at=5 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ' and at=14 'ಚಿಗುರು ಜೂನ್ 2024 ... ಶಾಲಾ ಪತ್ರಿಕೆ'. The glyph map is already right: with the head stroke dropped, readings() now proves ಗ್ರಾಮ, ಅಧಿಕಾರಿಗಳು, ಮಾಡಿದರು, ಹೇಳಿದಳು, but every line also holds a word no clean page prints (ದಾಳಿಯಿಟ್ಟರು, ಮುಂದುವರಿಸುವಳು, ದೇಶವಾಯಿತು) because the corpus refuses whole lines that carry any key. So no mapping helps; the page must complete the words (see ch05's two-column magazine page, defect #48) or the corpus needs an independent source. Counts fall from #14 122 / #36 145 / #58 150 to 91.",
    "history": []
   }
  ]

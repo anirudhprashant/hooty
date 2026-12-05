@@ -708,7 +708,17 @@ def rebuild_signs(text):
 
 
 def readings(token, fixups):
-    """Every way the font's torn keys in one token could read as the Kannada the books print."""
+    """Every way the font's torn keys in one token could read as the Kannada the books print.
+
+    The head stroke `À` is dropped first. It is the stroke the font draws in front of every consonant
+    and it carries no letter at all (tidy() already deletes it from the finished line), but pdftotext
+    often glues it to the end of a torn token: `ಗ್ರಾªುÀ` is ಗ್ರಾಮ and `ಅಧಿಕಾರಿಗ¼ುÀ` is ಅಧಿಕಾರಿಗಳು.
+    The vocabulary test compared those readings with a trailing `À` still attached, which no printed
+    word has, so every one of them was reported "unproven" even though the letters were already right.
+    Dropping the stroke here costs nothing — it is never a letter — and lets the gate judge the word
+    the page actually printed.
+    """
+    token = token.replace('À', '')
     fixups = fixups or {}
     out = []
     for reading in expand(token):
@@ -1033,7 +1043,16 @@ def clean_candidate(text, fixups, chart=True, band=True):
     # a bare `£` that the vocabulary gate then has to read as a whole letter on its own.
     text = close_tails(text, fixups)
     text = shards(join_tails(text), fixups).replace('À', '')
-    line = read_line(drop_stray(tidy(text)), fixups)
+    text = drop_stray(tidy(text))
+    # The overrides file is defined as exact strings that always stand for the same Kannada, and
+    # fixups_into_pages() already writes it into the page text under that contract. A converted form
+    # can only exist *after* rebuild_signs has put the lost vowel signs back (`ಪಾಠಪÇವ್ರ` is
+    # ಪಾಠಪೂವ್ರ, and only then does the file's `ಪೂವ್ರ` -> `ಪೂರ್ವ` rule match), so the same
+    # substitution is applied to the whole line here. Without it a damaged line kept the wrong reph
+    # order the corpus had already learned, and the vocabulary gate refused the right word.
+    for glyph, replacement in (fixups or {}).items():
+        text = text.replace(glyph, replacement)
+    line = read_line(text, fixups)
     if line:
         # read_line() closes a space the page opened inside a word. Two printed words joined into one printed
         # word is the only proof it accepts, but the join still costs a word of the line, and accepts() wants
