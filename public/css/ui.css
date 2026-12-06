@@ -953,6 +953,21 @@ body.hl-on .key {
   .concept-talk__bubble::before { display: none; }
   .concept-card__body, .concept-card__points { max-width: none; }
 }
+/* ===== the question card on a phone: one hand, one screen ===================
+   A deep question carries a long prompt and four full-sentence options. At the base sizes (22 px prompt,
+   17 px options, a 34 px key badge, 14 px tile padding, 12 px gaps) the card ran 140 px past an 844 screen
+   on mathematics-g8-ch2-l3 d5 and the last option was cut mid-sentence. Nothing here is a new style: the
+   same card is set for the width it is actually read on, so a comma never falls off the bottom. */
+@media (max-width: 480px) {
+  .lesson .activity { padding: var(--s4); }
+  .lesson .activity__prompt { font-size: 1.1875rem; line-height: 1.32; margin-bottom: var(--s4); }
+  .lesson .options { gap: var(--s2); }
+  .lesson .option { min-height: 48px; padding: 10px var(--s3); gap: 10px; }
+  .lesson .option__text { font-size: 1rem; line-height: 1.3; }
+  .lesson .option__key { width: 28px; height: 28px; flex-basis: 28px; font-size: var(--fs-xs); }
+  .lesson .activity__actions { margin-top: var(--s4); }
+}
+
 /* the caption on a phone: it is a sentence about the picture, then a quiet licence line, not two equal paragraphs */
 @media (max-width: 520px) {
   .lesson__scene-cap { padding: var(--s2) var(--s3) 10px; gap: 3px; }
