@@ -6,6 +6,7 @@ import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from subjects import S as SUBJ, KEY
 from meta_questions import is_meta   # one rule for 'questions that ask about the task, not the subject'
+from checkpoint_text import choose   # one rule for 'the revealed paragraph must answer the question asked'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = f"{ROOT}/public/content/packs/{SUBJ['pack']}/"
 # The words the scaffolding adds around the model's own text. A Hindi book must not say them in English.
@@ -375,29 +376,9 @@ for u in pack['units']:
                         'explanation': 'अब कुछ सवाल करते हैं।' if hi else 'Now try some questions.',
                         'src': [{'ch': n, 'p': f['p']} for f in fl[:5]]})
                     dropped['opening card rebuilt'] = dropped.get('opening card rebuilt', 0) + 1
-            # A child who skimmed the page should be caught at the teaching, not at the test. Straight after the
-            # last concept card comes a checkpoint: the lesson's own opening question, answered in the child's
-            # words, with the page's own text revealed as the good answer and its key points to tick off.
-            # Classes 1-3 say it aloud instead of typing, because a six-year-old on a phone keyboard is a
-            # usability bug, not a learning activity.
-            if lesson is not c['boss'] and not lesson['id'].endswith('-exam'):
-                acts = lesson['activities']
-                cps = [a for a in acts if 'checkpoint' in (a.get('tags') or [])]
-                last_concept = max((i for i, a in enumerate(acts) if a.get('type') == 'concept'), default=-1)
-                concept = acts[last_concept] if last_concept >= 0 else None
-                hook = next((a for a in acts if a.get('type') == 'hook' and a.get('prompt')), None)
-                if not cps and concept and concept.get('body'):
-                    grade = int(str(SUBJ.get('grade', '6')).split('.')[0] or 6)
-                    # The kicker already says 'in your own words', so the question itself is the hook's own question,
-                    # not that phrase stacked twice.
-                    prompt = hook['prompt'] if hook else (W('say_back') + (concept.get('title') or ''))
-                    card = {'type': 'explain', 'id': f"{lesson['id']}-chk", 'difficulty': 1, 'tags': ['checkpoint'],
-                            'kicker': W('say_aloud') if grade <= 3 else None,
-                            'prompt': prompt, 'answer': concept['body'], 'explanation': W('check_note'), 'hint': W('write_first'),
-                            'points': (concept.get('keyPoints') or [])[:4]}
-                    if grade <= 3: card['spoken'] = True
-                    card = {k: v for k, v in card.items() if v is not None}
-                    acts.insert(last_concept + 1, card)
+            # The checkpoint card is built in the post-pass below (refresh_checkpoints), not here: chapter 1 of
+            # class6-sst is hand-assembled and skipped by this loop, and it kept a checkpoint that asked about
+            # clocks and revealed India's latitude range. A pack-level pass reaches every lesson in the book.
 if dropped:
     print('lint:', dropped)
     for why, aid, lid in drop_log: print(f'lint dropped: {aid} in {lid} — {why}')
@@ -420,6 +401,65 @@ if KEY != 'sst6':
                     for a in lesson['activities']:
                         for x in a.get('src', []):
                             if x.get('p', 0) >= later[0]: x['p'] = later[0] - 1
+
+# A child who skimmed the page should be caught at the teaching, not at the test. Straight after the last
+# concept card comes a checkpoint: the lesson's own opening question, answered in the child's words, with the
+# paragraph of the page that actually answers it revealed as the good answer and its points to tick off.
+# This is a pack-level pass, not a per-chapter one: class6-sst chapter 1 is hand-assembled and skipped by the
+# loop above, and it shipped a checkpoint that asked why clocks differ and revealed India's latitude range,
+# an answer to a different question (#266). Every checkpoint in every pack is ours (id ends -chk), so
+# rebuilding them all is idempotent and no hand-written card can be clobbered.
+GRADE = int(str(SUBJ.get('grade', '6')).split('.')[0] or 6)
+
+
+def refresh_checkpoints(pack):
+    counts = {'kept': 0, 'rebuilt': 0, 'added': 0, 'none': 0}
+    for u in pack['units']:
+        for c in u['chapters']:
+            for lesson in c['lessons']:
+                if lesson.get('id', '').endswith('-exam'):
+                    continue
+                acts = lesson['activities']
+                last_concept = max((i for i, a in enumerate(acts) if a.get('type') == 'concept'), default=-1)
+                if last_concept < 0:
+                    continue
+                cps = [(i, a) for i, a in enumerate(acts) if 'checkpoint' in (a.get('tags') or [])]
+                cpi = cps[0][0] if cps else -1
+                hook = next((a for a in acts if a.get('type') == 'hook' and a.get('prompt')), None)
+                later = []
+                for x in acts[(cpi + 1) if cpi >= 0 else (last_concept + 1):]:
+                    if x.get('type') not in ('fillblank', 'mcq', 'truefalse', 'matchpairs', 'dragorder', 'short'):
+                        continue
+                    for k in ('answer', 'answers', 'correct'):
+                        v = x.get(k)
+                        for y in (v if isinstance(v, (list, tuple)) else [v]):
+                            if isinstance(y, str) and len(y) >= 12:
+                                later.append(y)
+                pick = choose(acts, hook.get('prompt') if hook else None, W('say_back'), later)
+                if not pick:
+                    counts['none'] += 1
+                    continue
+                if (cpi >= 0 and cps[0][1].get('prompt') == pick['prompt'] and cps[0][1].get('answer') == pick['answer']
+                        and cps[0][1].get('points') == pick['points']):
+                    counts['kept'] += 1
+                    continue
+                # The kicker already says 'in your own words', so the question is the hook's own question,
+                # not that phrase stacked twice.
+                card = {'type': 'explain', 'id': f"{lesson['id']}-chk", 'difficulty': 1, 'tags': ['checkpoint'],
+                        'kicker': W('say_aloud') if GRADE <= 3 else None,
+                        'prompt': pick['prompt'], 'answer': pick['answer'], 'explanation': W('check_note'),
+                        'hint': W('write_first'), 'points': pick['points']}
+                if GRADE <= 3: card['spoken'] = True
+                card = {k: v for k, v in card.items() if v is not None}
+                if cpi >= 0:
+                    acts[cpi] = card
+                    for _, old in cps[1:]: acts.remove(old)
+                    counts['rebuilt'] += 1
+                else:
+                    acts.insert(last_concept + 1, card)
+                    counts['added'] += 1
+    return counts
+
 
 # every book but the first needs its own ids: progress is stored by lesson id, and "ch1-l1" exists in every book
 if KEY != 'sst6':
@@ -451,6 +491,9 @@ for u in pack['units']:
     for c in u['chapters']:
         for lesson in c['lessons'] + [c['boss']]:
             lesson['activities'] = separate_worked(lesson['activities'])
+# Checkpoints last, so the revealed paragraph is copied AFTER the plain-English rewrite: a checkpoint built
+# earlier kept the pre-rewrite wording and stopped matching the page it quotes.
+print('checkpoints:', refresh_checkpoints(pack))
 
 # The right answer was the first option in nearly three quarters of multiple-choice cards, so a child could score
 # without reading. Shuffle the options per activity id (stable across rebuilds) and move the answer index with them.
