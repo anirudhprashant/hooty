@@ -1,5 +1,5 @@
 {
- "next": 275,
+ "next": 276,
  "items": [
   {
    "id": 1,
@@ -5085,7 +5085,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-05 19:08",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5093,11 +5093,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "ui.css phone card rule: mathematics-g8-ch2-l3 d5 at 390 now scrollH 844 (was 984, +140); card 543px, four options 3 lines each, option D fully visible; design-audit 181/0, fold-audit 181/0"
+    },
+    {
+     "at": "2026-12-06 20:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 1dfd0317 (2026-12-06T14:45Z): mathematics-g8-ch2-l3 played at 390 to 33 steps; step 32 (d5) reports no page overflow, all four options fully readable, D no longer cut (/tmp/liveG8-32-mcq.png)"
     }
    ],
    "fixed_at": "2026-12-06 16:43",
    "fix_commit": "99e52a4b",
-   "fix_evidence": "ui.css phone card rule: mathematics-g8-ch2-l3 d5 at 390 now scrollH 844 (was 984, +140); card 543px, four options 3 lines each, option D fully visible; design-audit 181/0, fold-audit 181/0"
+   "fix_evidence": "ui.css phone card rule: mathematics-g8-ch2-l3 d5 at 390 now scrollH 844 (was 984, +140); card 543px, four options 3 lines each, option D fully visible; design-audit 181/0, fold-audit 181/0",
+   "verified_at": "2026-12-06 20:25",
+   "verify_evidence": "live build 1dfd0317 (2026-12-06T14:45Z): mathematics-g8-ch2-l3 played at 390 to 33 steps; step 32 (d5) reports no page overflow, all four options fully readable, D no longer cut (/tmp/liveG8-32-mcq.png)"
   },
   {
    "id": 257,
@@ -5252,7 +5260,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-06 04:09",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5260,11 +5268,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/checkpoint_text.py picks the paragraph of the lesson's own page (concept bodies + reading passage) that answers the checkpoint question, so the reveal is an answer to what was asked; when nothing on the page answers the hook the card asks the child to explain the section the page does teach. Built as a pack-level pass after the plain-English rewrite, so it reaches class6-sst ch1 (hand-assembled, skipped by the chapter loop). tools/checkpoint-match.py measures the built cards: 251 no-answer of 3091 before; rebuilt class6-sst 12->0 and 4->0 reveal-ahead, hindi-g1 8->0, mathematics-g5 10->0, science-g10 12->0 (1 reveal-ahead left). class6-sst ch1-l6 now asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' Played at 390: 14 steps, celebrated, ticks and Next on screen."
+    },
+    {
+     "at": "2026-12-06 20:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "live pack class6-sst ch1-l6 checkpoint asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' with two distinct ticks; checkpoint-match --check reads 0 no-answer across 3,091"
     }
    ],
    "fixed_at": "2026-12-06 17:50",
    "fix_commit": "3b663c55",
-   "fix_evidence": "tools/checkpoint_text.py picks the paragraph of the lesson's own page (concept bodies + reading passage) that answers the checkpoint question, so the reveal is an answer to what was asked; when nothing on the page answers the hook the card asks the child to explain the section the page does teach. Built as a pack-level pass after the plain-English rewrite, so it reaches class6-sst ch1 (hand-assembled, skipped by the chapter loop). tools/checkpoint-match.py measures the built cards: 251 no-answer of 3091 before; rebuilt class6-sst 12->0 and 4->0 reveal-ahead, hindi-g1 8->0, mathematics-g5 10->0, science-g10 12->0 (1 reveal-ahead left). class6-sst ch1-l6 now asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' Played at 390: 14 steps, celebrated, ticks and Next on screen."
+   "fix_evidence": "tools/checkpoint_text.py picks the paragraph of the lesson's own page (concept bodies + reading passage) that answers the checkpoint question, so the reveal is an answer to what was asked; when nothing on the page answers the hook the card asks the child to explain the section the page does teach. Built as a pack-level pass after the plain-English rewrite, so it reaches class6-sst ch1 (hand-assembled, skipped by the chapter loop). tools/checkpoint-match.py measures the built cards: 251 no-answer of 3091 before; rebuilt class6-sst 12->0 and 4->0 reveal-ahead, hindi-g1 8->0, mathematics-g5 10->0, science-g10 12->0 (1 reveal-ahead left). class6-sst ch1-l6 now asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' Played at 390: 14 steps, celebrated, ticks and Next on screen.",
+   "verified_at": "2026-12-06 20:25",
+   "verify_evidence": "live pack class6-sst ch1-l6 checkpoint asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' with two distinct ticks; checkpoint-match --check reads 0 no-answer across 3,091"
   },
   {
    "id": 267,
@@ -5349,7 +5365,7 @@
    "kind": "text",
    "found_by": "verify-2026-12-06-1900 finding 5",
    "found_at": "2026-12-06 19:58",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "सकुमार -> सुकुमार in all 11 chapter files (83 occurrences); glossary/wordlab entries repaired: सखू -> सूखे ('जो सूख गया हो, जिसमें नमी न हो।'), पख -> पंख, संसार -> 'पूरा जगत, सारी दुनिया।' (no संजगत), अभ्यास -> 'बार-बार करके किसी काम में निपुण होना।'; wordlab swapped सुकुमार for इतना-सा (a word with a real book sentence). Pack rebuilt; validate-pack All good; hindi-scan over all packs still 0 lessons (it cannot see legal-looking reorders, which is why the word matcher matters); walked hindi-g4-ch1-l1 at 390 to the celebration: trail reads 'संसार पूरा जगत, सारी दुनिया।', 'पंख उड़ते समय चिड़िया इन्हें फैलाती है।' and no सकुमार/पख/संजगत anywhere in the pack. Rest of hindi-g4 still carries the same extraction family (शद्ध for शुद्ध, खरबजू/तरबजू, धम्म, चपुना, सनु, 'कै मरे') — filed separately.",
    "history": [
     {
@@ -5357,8 +5373,16 @@
      "to": "fixed",
      "why": "",
      "evidence": "ch01 repaired and rebuilt; source scan 0 सकुमार, 0 पख, 0 संजगत; pack glossary/wordlab verified; lesson played 29 steps 10/10 at 390"
+    },
+    {
+     "at": "2026-12-06 20:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hindi-g4 glossary: सकुमार 0, सुकुमार 1, संजगत 0, पख 0; hindi-g4-ch1-l1 played 29 steps to पाठ पूरा at 390, trail reads 'संसार पूरा जगत, सारी दुनिया।' and 'पंख उड़ते समय चिड़िया इन्हें फैलाती है।'"
     }
-   ]
+   ],
+   "verified_at": "2026-12-06 20:25",
+   "verify_evidence": "live hindi-g4 glossary: सकुमार 0, सुकुमार 1, संजगत 0, पख 0; hindi-g4-ch1-l1 played 29 steps to पाठ पूरा at 390, trail reads 'संसार पूरा जगत, सारी दुनिया।' and 'पंख उड़ते समय चिड़िया इन्हें फैलाती है।'"
   },
   {
    "id": 274,
@@ -5367,7 +5391,7 @@
    "kind": "units",
    "found_by": "verify-2026-12-06-1900 finding 6",
    "found_at": "2026-12-06 19:58",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "label 'Temperature (°C)', readout '… °C: water is a liquid.' and the about text '0 °C / 100 °C'; walked science-g7-ch1-l3 at 390 to step 4: label and readout both carry the degree sign (shot /tmp/fixtemp-4-explore.png). No pack rebuild needed (engine file).",
    "history": [
     {
@@ -5375,8 +5399,27 @@
      "to": "fixed",
      "why": "",
      "evidence": "degree sign on label, readout and about text; verified on the science-g7 particles card at 390"
+    },
+    {
+     "at": "2026-12-06 20:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "live science-g7-ch1-l3 step 4 at 390 reads 'Temperature (°C)' and '20 °C: water is a liquid. Particles slide past each other.' (/tmp/liveSG7-4-explore.png)"
     }
-   ]
+   ],
+   "verified_at": "2026-12-06 20:25",
+   "verify_evidence": "live science-g7-ch1-l3 step 4 at 390 reads 'Temperature (°C)' and '20 °C: water is a liquid. Particles slide past each other.' (/tmp/liveSG7-4-explore.png)"
+  },
+  {
+   "id": 275,
+   "title": "A checkpoint's good answer repeats the question instead of answering it",
+   "where": "science-g7-ch1-l3-chk live; 25 of 3,091 checkpoints where the reveal repeats 80%+ of the question's content words (mathematics-g1 3, mathematics-g6 3, science-g10 2, english-g4 2, english-g5 2, 13 more books 1 each)",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-06 20:25",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }
