@@ -1,5 +1,5 @@
 {
- "next": 269,
+ "next": 270,
  "items": [
   {
    "id": 1,
@@ -5252,9 +5252,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-06 04:09",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-06 17:50",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/checkpoint_text.py picks the paragraph of the lesson's own page (concept bodies + reading passage) that answers the checkpoint question, so the reveal is an answer to what was asked; when nothing on the page answers the hook the card asks the child to explain the section the page does teach. Built as a pack-level pass after the plain-English rewrite, so it reaches class6-sst ch1 (hand-assembled, skipped by the chapter loop). tools/checkpoint-match.py measures the built cards: 251 no-answer of 3091 before; rebuilt class6-sst 12->0 and 4->0 reveal-ahead, hindi-g1 8->0, mathematics-g5 10->0, science-g10 12->0 (1 reveal-ahead left). class6-sst ch1-l6 now asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' Played at 390: 14 steps, celebrated, ticks and Next on screen."
+    }
+   ],
+   "fixed_at": "2026-12-06 17:50",
+   "fix_commit": "3b663c55",
+   "fix_evidence": "tools/checkpoint_text.py picks the paragraph of the lesson's own page (concept bodies + reading passage) that answers the checkpoint question, so the reveal is an answer to what was asked; when nothing on the page answers the hook the card asks the child to explain the section the page does teach. Built as a pack-level pass after the plain-English rewrite, so it reaches class6-sst ch1 (hand-assembled, skipped by the chapter loop). tools/checkpoint-match.py measures the built cards: 251 no-answer of 3091 before; rebuilt class6-sst 12->0 and 4->0 reveal-ahead, hindi-g1 8->0, mathematics-g5 10->0, science-g10 12->0 (1 reveal-ahead left). class6-sst ch1-l6 now asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' Played at 390: 14 steps, celebrated, ticks and Next on screen."
   },
   {
    "id": 267,
@@ -5287,6 +5297,17 @@
    "fixed_at": "2026-12-06 17:04",
    "fix_commit": "07471279",
    "fix_evidence": "Same 91 lines as #260 (g3 66, g1 13, sl-g3 12); this pass adds the s-aspirate key, the chart-run word guard and the compound-after-weld rule on the proof path, and shows the exact page-break example on p1-01-p062. Left open on #260."
+  },
+  {
+   "id": 269,
+   "title": "Hooks ask questions the page never answers, so the checkpoint has to ask about a section instead",
+   "where": "work/*/chNN/reading.json hook prompts; 236 checkpoints now in section form after #266 (e.g. class6-sst ch2-l1 'What secrets can you discover while touring our planet from space?')",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-06 17:52",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }
