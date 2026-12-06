@@ -926,8 +926,8 @@ export const WIDGETS = {
     },
   },
   particles: {
-    subject: 'science', about: 'Particles of water that are held in place, slide past each other, or fly apart as temperature changes (ice below 0 C, steam above 100 C). For states of matter, melting, boiling, evaporation, particle nature of matter.',
-    sliders: [['temp', 'Temperature (C)', -20, 140, 5, 20]], animated: true,
+    subject: 'science', about: 'Particles of water that are held in place, slide past each other, or fly apart as temperature changes (ice below 0 °C, steam above 100 °C). For states of matter, melting, boiling, evaporation, particle nature of matter.',
+    sliders: [['temp', 'Temperature (°C)', -20, 140, 5, 20]], animated: true,
     draw(v, p, t = 0) {
       const state = v.temp <= 0 ? 'solid' : v.temp < 100 ? 'liquid' : 'gas', kids = [R(90, 20, 420, 250, C.cream, { w: 4, r: 12 })], n = 42;
       for (let i = 0; i < n; i++) {
@@ -938,7 +938,7 @@ export const WIDGETS = {
         else { x = 300 + 195 * Math.sin(t * 1.3 * (1 + (i % 5) / 4) + ph); y = 145 + 110 * Math.cos(t * 1.7 * (1 + (i % 4) / 5) + ph * 2); }
         kids.push(CIRC(x, y, 10, state === 'solid' ? C.b : state === 'liquid' ? '#4cc9f0' : C.o, { w: 1.5 }));
       }
-      return { kids, say: `${v.temp} C: water is a ${state}. ${{ solid: 'Particles are held in place and only jiggle.', liquid: 'Particles slide past each other.', gas: 'Particles fly far apart, fast.' }[state]}` };
+      return { kids, say: `${v.temp} °C: water is a ${state}. ${{ solid: 'Particles are held in place and only jiggle.', liquid: 'Particles slide past each other.', gas: 'Particles fly far apart, fast.' }[state]}` };
     },
   },
   reflection: {
