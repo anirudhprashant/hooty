@@ -1222,6 +1222,13 @@ def carry_head(out, line, fixups):
     rest = tokens[count:]
     if rest and torn_token(rest[0]):
         return line
+    # And the carried head is only the end of the previous line's word when what stays behind is a word of
+    # its own. If the remainder opens on a vowel sign or a virama, the head was not the previous word's tail
+    # at all: the same word continues into what is left (`ಕ¯ೂ` + `É ್ಲೀ ಮಣ್ಣೋ` carried the ೆ up and left
+    # `್ಲೀ` behind, writing `ಕೊಲೆ` for a game name that is not that word). mid_word() is the tool's own
+    # statement of that rule, so a carry that leaves a mid-word remainder is refused rather than guessed.
+    if rest and mid_word(' '.join(rest)):
+        return line
     out[-1] = repaired
     return ' '.join(rest) if rest else None
 
