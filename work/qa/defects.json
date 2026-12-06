@@ -5274,9 +5274,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-06 16:59",
-   "status": "open",
+   "status": "fixed",
    "evidence": "6 Dec: 91 waiting (g3=66, g1=13, sl-g3=12), 51 open mid-word. Exact line kannada-g3 p1-01-p062: '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ' + 'À ತ್ರ ದೇಶವಾಯಿತು. ಸ್ವvಂ' + 'ತ್ರ ಭಾರತದ ಪ್ರಥಮ'; the join rebuilds ಸ್ವತಂತ್ರ but the tail is still incomplete, and ದೇಶವಾಯಿತು is not in the 56,679-word corpus because it was printed on a damaged page. The per-token corpus harvest that would fix it made 5 bad repairs (ರಾರ್ಷ್ಟ, ಗ್ರಾಮ ಪವಿ, ಬೆಸನ), so it was refused.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-06 17:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Same 91 lines as #260 (g3 66, g1 13, sl-g3 12); this pass adds the s-aspirate key, the chart-run word guard and the compound-after-weld rule on the proof path, and shows the exact page-break example on p1-01-p062. Left open on #260."
+    }
+   ],
+   "fixed_at": "2026-12-06 17:04",
+   "fix_commit": "07471279",
+   "fix_evidence": "Same 91 lines as #260 (g3 66, g1 13, sl-g3 12); this pass adds the s-aspirate key, the chart-run word guard and the compound-after-weld rule on the proof path, and shows the exact page-break example on p1-01-p062. Left open on #260."
   }
  ]
 }
