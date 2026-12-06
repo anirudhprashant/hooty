@@ -1,0 +1,43 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch5-l2",
+ "id": "english-g4-ch5-l2-d3",
+ "fails": [
+  "no-reason-given",
+  "rule-2-distractors-no-child-would-weigh"
+ ],
+ "before": {
+  "prompt": "You are ill. A deer asks how you are. You say you are too weak to meet everyone. Why do you say this?",
+  "options": [
+   "You think the deer is unwell.",
+   "You want to frighten the deer.",
+   "Meeting everyone would use too much strength.",
+   "You are angry with the deer."
+  ],
+  "answer": 2,
+  "explanation": "Your weakness makes meeting everyone too hard.",
+  "why": {
+   "Meeting everyone would use too much strength.": "Your weakness makes meeting everyone too hard.",
+   "You are angry with the deer.": "This mistake reads weakness as anger, but no anger is given.",
+   "You want to frighten the deer.": "This mistake thinks your answer was meant to scare the deer.",
+   "You think the deer is unwell.": "This mistake swaps who was unwell, but you were ill."
+  }
+ },
+ "after": {
+  "prompt": "The stag was ill and could not greet his friends. Why did he tell the deer he was too weak to meet everyone?",
+  "options": [
+   "Meeting everyone would take strength he did not have.",
+   "He was angry with the deer for coming to visit.",
+   "He wanted the deer to feel frightened and leave.",
+   "He thought the deer was the one who was ill."
+  ],
+  "answer": 0,
+  "explanation": "The stag had been ill and could barely reach the hillock, so meeting a crowd would use strength he did not have. Nothing in the page shows anger, a wish to frighten the deer, or confusion about who was ill.",
+  "why": {
+   "He was angry with the deer for coming to visit.": "The friends worried and came to check on him, so the page gives no anger.",
+   "He wanted the deer to feel frightened and leave.": "The stag is the one who is ill and weak; he is not trying to scare a visitor.",
+   "He thought the deer was the one who was ill.": "This swaps the two: the stag is ill, and the deer came to ask how he was."
+  }
+ },
+ "why": "two options (frighten the deer, thinking the deer is ill) were absurd; the rewrite keeps the inference and its per-option lines now name each mistake"
+}

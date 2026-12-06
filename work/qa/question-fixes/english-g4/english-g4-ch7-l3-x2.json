@@ -1,0 +1,43 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch7-exam",
+ "id": "english-g4-ch7-l3-x2",
+ "fails": [
+  "no-reason-given",
+  "rule-8-case-passage-contradicts-the-body"
+ ],
+ "before": {
+  "prompt": "A learner has a blank that ends with the naming word sky. The learner wants to complete it with a suitable first word. Which action should the learner take?",
+  "options": [
+   "Put the naming word children first and the describing word green second.",
+   "Put the describing word blue first and the naming word sky second.",
+   "Put the describing word sky first and the naming word blue second.",
+   "Put the naming word leaves first and the describing word blue second."
+  ],
+  "answer": 1,
+  "explanation": "Blue describes sky, and this order gives an adjective with a noun.",
+  "why": {
+   "Put the describing word blue first and the naming word sky second.": "Blue describes sky, and this order gives an adjective with a noun.",
+   "Put the describing word sky first and the naming word blue second.": "Sky is the naming word, so it should come second.",
+   "Put the naming word children first and the describing word green second.": "Green is matched with children, not sky.",
+   "Put the naming word leaves first and the describing word blue second.": "Blue is matched with leaves, not sky."
+  }
+ },
+ "after": {
+  "prompt": "Which phrase shows the right word order for a describing word and the naming word it describes?",
+  "options": [
+   "hardworking children",
+   "children hardworking",
+   "children are hardworking",
+   "hardworking are the children"
+  ],
+  "answer": 0,
+  "explanation": "An adjective comes before the noun it describes, so hardworking children is the matching order. Children hardworking reverses the pair, and the last two turn the pair into a sentence with are instead of a describing phrase.",
+  "why": {
+   "children hardworking": "This reverses the pair: the naming word comes first and the describing word after.",
+   "children are hardworking": "This is a sentence with are, not a describing word placed before its noun.",
+   "hardworking are the children": "This also adds are and puts the describing word before the verb, not directly before the noun."
+  }
+ },
+ "why": "the case passage put blue beside leaves while the body says blue sky; the rewrite tests adjective-before-noun order without the confused passage"
+}
