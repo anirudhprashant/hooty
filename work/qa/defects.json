@@ -1,5 +1,5 @@
 {
- "next": 268,
+ "next": 269,
  "items": [
   {
    "id": 1,
@@ -5265,6 +5265,17 @@
    "found_at": "2026-12-06 04:17",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 268,
+   "title": "Kannada repair: 91 damaged lines cannot be rebuilt without joining a word across a page break",
+   "where": "work/kannada-g1, kannada-g3, kannada-sl-g3 (work/*/kn/ch*.json damaged lists)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-06 16:59",
+   "status": "open",
+   "evidence": "6 Dec: 91 waiting (g3=66, g1=13, sl-g3=12), 51 open mid-word. Exact line kannada-g3 p1-01-p062: '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ' + 'À ತ್ರ ದೇಶವಾಯಿತು. ಸ್ವvಂ' + 'ತ್ರ ಭಾರತದ ಪ್ರಥಮ'; the join rebuilds ಸ್ವತಂತ್ರ but the tail is still incomplete, and ದೇಶವಾಯಿತು is not in the 56,679-word corpus because it was printed on a damaged page. The per-token corpus harvest that would fix it made 5 bad repairs (ರಾರ್ಷ್ಟ, ಗ್ರಾಮ ಪವಿ, ಬೆಸನ), so it was refused.",
    "history": []
   }
  ]

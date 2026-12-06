@@ -103,7 +103,12 @@ ASPIRATE = {'z': 'ಧ', '¥': 'ಫ', '¨': 'ಭ'}
 # print wins; a line where both readings survive is left alone rather than guessed.
 DOUBTFUL = {'g': ('ರ', 'ಝ'), 'z': ('ದ', 'ಧ'), '¥': ('ಪ', 'ಫ'), 'q': ('ಡ', 'ಢ'), '¨': ('ಬ', 'ಭ'), 'ª': ('ವ', 'ಮ')}
 # Characters of the font that can stand inside a torn word but are never a word on their own.
-GLYPH = set(BASE) | set(ASPIRATE) | set(DOUBTFUL) | set('ÀÁÉËïÄÅÃÈÆÊ')
+# `s` belongs here because it is the second half of the four aspirate keys and nothing else: the table's
+# only keys carrying it are qs (ಢ), zs (ಧ), ¥s (ಫ) and ¨s (ಭ). pdftotext splits those keys often
+# (`¨ s É` for ಭೆ), and while `s` was left out of this set shards() would not put the halves back together,
+# so the aspirate came out as its unaspirated letter (¨ alone is ಬ) with the s side dropped — a wrong letter
+# in a child's book, which is worse than a line still waiting.
+GLYPH = set(BASE) | set(ASPIRATE) | set(DOUBTFUL) | set('ÀÁÉËïÄÅÃÈÆÊs')
 # The font's stand-alone vowel-sign glyphs (see rebuild_signs). They carry no letter, so a short token holding
 # them plus Kannada letters is a word fragment and not a chart shape.
 SIGNKEYS = {ord(char): None for char in 'ÀÁÉÇË'}
@@ -380,7 +385,15 @@ def band_free(text, chart_debris=False):
             # `polish` does not use it: on the alphabet lessons the book prints single letters as the exercise
             # itself ("ಅಗಲ ಕಲರವ ... ಈಗ ಈರ ಈಚಲ ಊಟ"), and widening the run test there would delete the lesson.
             chart = chart or any(debris(t) for t in band)
-        if run - index >= 2 and chart and all(not NUMBERING.match(t) for t in band):
+        if (run - index >= 2 and chart and all(not NUMBERING.match(t) for t in band)
+                and not any(known(t.strip(PUNCT)) for t in band)):
+            # Two things are not the chart, whatever a chart tell says. A band run that follows a torn word
+            # continues the word (below). And a run that holds a word the books print is prose the font set
+            # one syllable to a token (`ಕೆ ೈ ಬರೆ ... ಗ ು ರ ು ತಿಸ ಲ ು` is ಕೈ ಬರೆಯಲು ... ಗುರುತಿಸಲು), not
+            # the alphabet band: the band prints chart letters like ಖಿ and ಇಆ, and none of those is a word
+            # any book prints. Dropping such a run deleted a whole printed sentence and left the line in
+            # `damaged` (the `refused` line of the 6 Dec report came back as `ಬರೆ ಒಂದ ತಿಸ`). Keeping it can
+            # only hold a line back, never authorise one: a surviving Latin key still fails accepts().
             # A band run that follows a torn word is not the chart: the font sets a broken word as a scatter
             # of one- and two-letter pieces (`¸ÀqUÀgÀ` reached the page as `ಸqU À g À`), and the chart shapes
             # never continue a word. Dropping the run there threw the rest of the word away — the Class 1
@@ -439,6 +452,13 @@ def tidy(text):
     # side of a space (`ಸqUª ೊ ೀ` is ಸಡಗರವೋ), so the pair only becomes adjacent after the weld above and has
     # to be collapsed here, after it. ೆ + ೀ (= ೇ) is handled in COMPOUND, which runs earlier.
     text = re.sub('\u0CCA\u0CC0', '\u0CCB', text)
+    # The font splits a compound sign across a space too (`U ೂ ೆ` reached the page as ಗ + ೂ + ೆ, and it is
+    # ಗೊ: the table prints ೊ as ೆ + ೂ in either order). The halves only become adjacent after the weld
+    # above, so this runs after it. A consonant carries one vowel sign, so two signs touching are always the
+    # font's two halves of one compound and never two syllables: `pairsign` in accepts() already refuses
+    # every pair that is not one of these, so this can only finish a word that was stuck, never invent one.
+    for (first, second), compound in COMPOUND.items():
+        text = text.replace(first + second, compound)
     # The font draws a vowel sign before the consonant it belongs to when they are joined: C + u + virama + C
     # means C + virama + C + u in Unicode. The same swap the converter makes inside one word, applied when the
     # PDF split the pair across tokens. font_order() also moves a word-final virama beside its consonant, which
@@ -665,8 +685,9 @@ COMPOUND = {('\u0CC6', '\u0CBE'): '\u0CCA', ('\u0CBE', '\u0CC6'): '\u0CCA',
             ('\u0CC6', '\u0CC0'): '\u0CC7', ('\u0CC0', '\u0CC6'): '\u0CC7',
             ('\u0CC6', '\u0CC2'): '\u0CCA', ('\u0CC2', '\u0CC6'): '\u0CCA'}
 
-# Every character of the font that can stand inside a torn word.
-LETTERKEYS = set(BASE) | set(ASPIRATE) | set(DOUBTFUL) | set(TORN)
+# Every character of the font that can stand inside a torn word. `s`, the second half of the qs/zs/¥s/¨s
+# aspirate keys, is in the glyph set above for the reason given there; a lone `s` in Kannada text is damage.
+LETTERKEYS = set(BASE) | set(ASPIRATE) | set(DOUBTFUL) | set(TORN) | {'s'}
 
 
 def rebuild_signs(text):
