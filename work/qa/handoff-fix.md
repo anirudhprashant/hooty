@@ -1,3 +1,71 @@
+# Fix lane handoff — 2026-12-06 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`46e93ffa`). Worked from `work/qa/verify-2026-12-06-1900.md`.
+Commits: `22a57eaf` (hindi-g4 ch1), `0196a4a5` (particles units), `76d0948b` (book-asks family + 14 packs).
+
+## Verify finding 5 — hindi-g4 ch1 taught non-words (#273, fixed)
+
+`संसार` was glossed "यह वह बड़ा **संजगत** है…" (संजगत is not a word), and the wordlab card served the same
+line; `सखू` (aka "मज़बूत") glossed a dry-leaf word as "strong", `पख` was `पंख` with the anusvara lost, and
+`सकुमार` — `सुकुमार` with its ु dropped — appeared **83 times** in 11 chapter files, including the lesson that
+teaches "'सुकुमार' शब्द 'सु' और 'कुमार' के मेल से बना है" (the word it was explaining was misspelt in its own
+rule).
+
+Changed in `work/hindi-g4/ch01`: `सकुमार`→`सुकुमार` (83 lines); glossary + facts_raw entries rewritten —
+`सखू`→`सूखे` ("जो सूख गया हो, जिसमें नमी न हो।"), `पख`→`पंख`, `संसार`→"पूरा जगत, सारी दुनिया।",
+`अभ्यास`→"बार-बार करके किसी काम में निपुण होना।"; the wordlab card swapped `सुकुमार` (no usable book
+sentence) for `इतना-सा` ("बस इतना-सा ही है संसार।"). Pack rebuilt (`SPARKLE_SUBJECT=hindi-g4`),
+`validate-pack` All good, hindi-scan all packs still **0 lessons**.
+
+Seen: `hindi-g4-ch1-l1` at 390×844, 29 steps 10/10 to the celebration; trail reads "संसार पूरा जगत, सारी
+दुनिया।", "पंख उड़ते समय चिड़िया इन्हें फैलाती है।"; pack has **0** सकुमार, 0 पख, 0 संजगत. Shot
+`/tmp/fixhindi-10-explore.png`.
+
+**Left in this book (filed under #273):** the same extraction family elsewhere in hindi-g4 — "शद्ध" for शुद्ध,
+"खरबजू/तरबजू", "धम्म", "चपुना", "सनु", "कै मरे" — legal-looking reorders that only `tools/hindi-repair.py`'s
+word matcher can prove; one chapter per pass.
+
+## Verify finding 6 — particles sim units (#274, fixed)
+
+`explorables.js` particles widget: label "Temperature (C)", readout "20 C: water is a liquid." and the about
+text "0 C / 100 C". Now "Temperature (°C)", "20 °C: water is a liquid.", "0 °C / 100 °C". Seen on
+`science-g7-ch1-l3` step 4 at 390: label and readout both carry the degree sign (`/tmp/fixtemp-4-explore.png`).
+10 lessons use this widget.
+
+## Verify finding 4 (book self-reference) — the "asks" slab closed in card fields (#272 filed)
+
+40 `The book/text/chapter/lesson asks` in shipped card fields (18 concept bodies/keyPoints — including
+**science-g7 ch1-l3's reveal the verifier quoted**, which now reads "Materials have properties we can examine.
+Why are some fruits sour, and what happens when a haldi stain is washed?"; 22 explanations; a matchpairs pair
+and dragorder items) rewritten to the task or the question itself, e.g. "The text asks you to add ed to a verb."
+→ "Add ed to a verb, and use lived, loved, and played for Badal and Moti."; "The question asks which numbers
+will be stepped on." kept as the real question. Also repaired the mangled pair "You not at a corner" →
+"Anyone not at a corner", and the title "The text Sequence" → "Story Sequence".
+
+**Seen:** source scan `work/*/ch*/ship/*.json` has **0** "…asks"; 14 packs rebuilt, `validate-pack` All good
+on each; `question-audit` 39,144 questions, **no class worse than the live baseline** (no-reason-given
+16,694→16,648, evidence-only 511→509, feedback-is-not-a-reason 284→283, answer-is-the-longest 387→380,
+recall-only 313→302); played science-g7-ch1-l3 (25 steps, 12/12) and hindi-g4-ch1-l1 at 390.
+
+**Left (#272, open):** 587 `…asks|says|gives|tells` remain outside the fields fixed here — ship
+explanations 322 (says 224, gives 81, tells 17, mostly feedback citing "the text says X" where the reason
+should stand alone), deep-card prompts/passages/answers 111, facts `say` narration 154. Next pass: one book
+at a time, rewrite as the thing itself, rebuild, and extend `text-talk.py --check` to cover asks/gives/tells
+(it currently gates only "the text says"/"this text").
+
+## Not mine, still open
+
+- Verify finding 1 (checkpoint reveal +408 px past 844) is teach's `3b663c55`, committed and unpublished.
+- Verify finding 3 (mathematics-g8 step 32) is design's `99e52a4b`, committed and unpublished.
+- Verify finding 2 (reveal describes the book) is #266's trimming, teach's; science-g7's reveal no longer
+  says "The book asks" after this pass, but it is still a chapter digest until `3b663c55` is published.
+
+## Publish
+
+Commits `22a57eaf`, `0196a4a5`, `76d0948b` on `shift/fix`. `cronjob_manage` is not in this session's
+toolset, so `work/qa/PUBLISH_NOW` is updated and `hermes cron run 5d42a68983a6` (integrator) is started;
+if it does not fire, the watchdog publishes shift/fix.
+
 # Fix lane handoff — 2026-12-06 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`49fb20ee`). Worked from `work/qa/verify-2026-12-06-0300.md` finding 2.
