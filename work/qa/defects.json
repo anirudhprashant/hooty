@@ -1,5 +1,5 @@
 {
- "next": 272,
+ "next": 275,
  "items": [
   {
    "id": 1,
@@ -5330,6 +5330,53 @@
    "status": "open",
    "evidence": "ch11-l4 body: 'they heard a Santoor under a tree' and names no player; a2's key and feedback say 'The old man sitting under a tree was playing the Santoor.' ch8-l1 body says only 'Guneet wanted Prakash because he was a good runner'; a9 keys 'Guneet and Deepa' and its feedback adds 'Deepa said he was quick', which appears nowhere in the lesson. Both are text-only packs, so a detail read off the printed picture or a later chapter cannot be answered from the page; both rewritten this pass to facts the body gives.",
    "history": []
+  },
+  {
+   "id": 272,
+   "title": "The corpus still narrates the book to the child: 587 'The text/book/chapter/lesson asks|says|gives|tells' in shipped cards, deep cards and explorable narration",
+   "where": "work/*/ch*/ship/*.json explanation+body+keyPoints+matchpairs (322: says 224, gives 81, tells 17; books 28), work/*/ch*/deep.json (111: says 57, asks 27, gives 27; books 25), work/*/ch*/facts.json say lines (154: asks 127, gives 17, says 10; books 23)",
+   "kind": "text",
+   "found_by": "verify-2026-12-06-1900 finding 4",
+   "found_at": "2026-12-06 19:58",
+   "status": "open",
+   "evidence": "This pass closed every 'asks' occurrence in ship card fields (40: 18 concept keyPoints/bodies incl science-g7 ch1-l3 'The book asks why some fruits are sour' which was the reveal the verifier quoted, 22 explanations, matchpairs pair, dragorder items), so ship asks = 0. Remaining: the 'says/gives/tells' slab in ship explanations (322, mostly feedback citing 'the text says X' where the reason should stand on its own), 111 deep-card prompts/passages/answers and 154 explorable 'say' lines that narrate 'The chapter asks whether…'. Next pass: one book at a time, rewrite the sentence as the thing itself ('Say every water word that comes to mind', 'Does the plan seem fair?') and rebuild; text-talk.py --check is the gate for 'the text says' but does not yet cover asks/gives/tells.",
+   "history": []
+  },
+  {
+   "id": 273,
+   "title": "hindi-g4 ch1 glossary and wordlab taught non-words: सकुमार (for सुकुमार) in 83 lines, पख (for पंख), सखू with a wrong 'मज़बूत' sense, and संसार glossed with 'संजगत'",
+   "where": "work/hindi-g4/ch01 glossary.json + explore.json + ship/deep/facts/facts_raw/lessons/built (83 सकुमार occurrences in 11 files)",
+   "kind": "text",
+   "found_by": "verify-2026-12-06-1900 finding 5",
+   "found_at": "2026-12-06 19:58",
+   "status": "fixed",
+   "evidence": "सकुमार -> सुकुमार in all 11 chapter files (83 occurrences); glossary/wordlab entries repaired: सखू -> सूखे ('जो सूख गया हो, जिसमें नमी न हो।'), पख -> पंख, संसार -> 'पूरा जगत, सारी दुनिया।' (no संजगत), अभ्यास -> 'बार-बार करके किसी काम में निपुण होना।'; wordlab swapped सुकुमार for इतना-सा (a word with a real book sentence). Pack rebuilt; validate-pack All good; hindi-scan over all packs still 0 lessons (it cannot see legal-looking reorders, which is why the word matcher matters); walked hindi-g4-ch1-l1 at 390 to the celebration: trail reads 'संसार पूरा जगत, सारी दुनिया।', 'पंख उड़ते समय चिड़िया इन्हें फैलाती है।' and no सकुमार/पख/संजगत anywhere in the pack. Rest of hindi-g4 still carries the same extraction family (शद्ध for शुद्ध, खरबजू/तरबजू, धम्म, चपुना, सनु, 'कै मरे') — filed separately.",
+   "history": [
+    {
+     "at": "2026-12-06 19:58",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ch01 repaired and rebuilt; source scan 0 सकुमार, 0 पख, 0 संजगत; pack glossary/wordlab verified; lesson played 29 steps 10/10 at 390"
+    }
+   ]
+  },
+  {
+   "id": 274,
+   "title": "The water-particles sim printed temperatures without a degree sign ('Temperature (C)', '20 C: water is a liquid')",
+   "where": "public/engine/core/explorables.js particles widget (line 930 slider label, say builder); 10 lessons use it (class6-science 3, science-g7 3, science-g8 2, the-world-around-us-g3 1, g5 1)",
+   "kind": "units",
+   "found_by": "verify-2026-12-06-1900 finding 6",
+   "found_at": "2026-12-06 19:58",
+   "status": "fixed",
+   "evidence": "label 'Temperature (°C)', readout '… °C: water is a liquid.' and the about text '0 °C / 100 °C'; walked science-g7-ch1-l3 at 390 to step 4: label and readout both carry the degree sign (shot /tmp/fixtemp-4-explore.png). No pack rebuild needed (engine file).",
+   "history": [
+    {
+     "at": "2026-12-06 19:58",
+     "to": "fixed",
+     "why": "",
+     "evidence": "degree sign on label, readout and about text; verified on the science-g7 particles card at 390"
+    }
+   ]
   }
  ]
 }
