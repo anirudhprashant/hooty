@@ -1,0 +1,43 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch4-l4",
+ "id": "english-g4-ch4-l4-d2",
+ "fails": [
+  "no-reason-given",
+  "rule-7-prompt-gives-the-order-away"
+ ],
+ "before": {
+  "prompt": "Your day begins at an a.m. time. Your mother helps you before you leave for school. What order is right?",
+  "options": [
+   "Get help, leave for school, then start school.",
+   "Leave for school, get help, then start school.",
+   "Start school, get help, then leave for school.",
+   "Get help, start school, then leave for school."
+  ],
+  "answer": 0,
+  "explanation": "Help comes first, then you leave and school starts.",
+  "why": {
+   "Get help, leave for school, then start school.": "Help comes first, then you leave and school starts.",
+   "Leave for school, get help, then start school.": "Leaving for school comes before getting help in this choice.",
+   "Start school, get help, then leave for school.": "This choice puts school before your mother's help.",
+   "Get help, start school, then leave for school.": "You must start school before leaving for it."
+  }
+ },
+ "after": {
+  "prompt": "You are filling the routine table. Which entry belongs in the 'time' column?",
+  "options": [
+   "8 a.m.",
+   "Waking up",
+   "Reading a lesson",
+   "Playing in the playground"
+  ],
+  "answer": 0,
+  "explanation": "The time column holds a clock time, so 8 a.m. belongs there. Waking up is the activity, reading a lesson is work, and playing in the playground is play, so those go in the other columns.",
+  "why": {
+   "Waking up": "Waking up is what happens, so it belongs in the activity column, not time.",
+   "Reading a lesson": "Reading a lesson is school work, so it goes in the work column.",
+   "Playing in the playground": "Playing in the playground is play, so it goes in the play column."
+  }
+ },
+ "why": "the prompt gave the morning order away and one option was impossible; the rewrite asks which entry belongs in the time column"
+}

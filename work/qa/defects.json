@@ -1,5 +1,5 @@
 {
- "next": 270,
+ "next": 282,
  "items": [
   {
    "id": 1,
@@ -5074,9 +5074,19 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-05 19:08",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-08 00:28",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Answered state measured at 390x844 with the sheet's own box: page overflow after answering 0 on english-g1-ch6-l2 step 18 (was +92), mathematics-g2-ch9-l6 c2 (was +20) and mathematics-g8-ch2-l3 order (was +85); the pinned sheet puts the way-forward button 16 px above the fold and leaves the typed word fully in view (input 494-550, sheet top 561). Short cards keep the in-page panel (static, CTA 233 px above fold)."
+    }
+   ],
+   "fixed_at": "2026-12-08 00:28",
+   "fix_commit": "93348f9c",
+   "fix_evidence": "Answered state measured at 390x844 with the sheet's own box: page overflow after answering 0 on english-g1-ch6-l2 step 18 (was +92), mathematics-g2-ch9-l6 c2 (was +20) and mathematics-g8-ch2-l3 order (was +85); the pinned sheet puts the way-forward button 16 px above the fold and leaves the typed word fully in view (input 494-550, sheet top 561). Short cards keep the in-page panel (static, CTA 233 px above fold)."
   },
   {
    "id": 256,
@@ -5085,7 +5095,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-05 19:08",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5093,11 +5103,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "ui.css phone card rule: mathematics-g8-ch2-l3 d5 at 390 now scrollH 844 (was 984, +140); card 543px, four options 3 lines each, option D fully visible; design-audit 181/0, fold-audit 181/0"
+    },
+    {
+     "at": "2026-12-06 20:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 1dfd0317 (2026-12-06T14:45Z): mathematics-g8-ch2-l3 played at 390 to 33 steps; step 32 (d5) reports no page overflow, all four options fully readable, D no longer cut (/tmp/liveG8-32-mcq.png)"
     }
    ],
    "fixed_at": "2026-12-06 16:43",
    "fix_commit": "99e52a4b",
-   "fix_evidence": "ui.css phone card rule: mathematics-g8-ch2-l3 d5 at 390 now scrollH 844 (was 984, +140); card 543px, four options 3 lines each, option D fully visible; design-audit 181/0, fold-audit 181/0"
+   "fix_evidence": "ui.css phone card rule: mathematics-g8-ch2-l3 d5 at 390 now scrollH 844 (was 984, +140); card 543px, four options 3 lines each, option D fully visible; design-audit 181/0, fold-audit 181/0",
+   "verified_at": "2026-12-06 20:25",
+   "verify_evidence": "live build 1dfd0317 (2026-12-06T14:45Z): mathematics-g8-ch2-l3 played at 390 to 33 steps; step 32 (d5) reports no page overflow, all four options fully readable, D no longer cut (/tmp/liveG8-32-mcq.png)"
   },
   {
    "id": 257,
@@ -5252,7 +5270,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-06 04:09",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5260,11 +5278,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/checkpoint_text.py picks the paragraph of the lesson's own page (concept bodies + reading passage) that answers the checkpoint question, so the reveal is an answer to what was asked; when nothing on the page answers the hook the card asks the child to explain the section the page does teach. Built as a pack-level pass after the plain-English rewrite, so it reaches class6-sst ch1 (hand-assembled, skipped by the chapter loop). tools/checkpoint-match.py measures the built cards: 251 no-answer of 3091 before; rebuilt class6-sst 12->0 and 4->0 reveal-ahead, hindi-g1 8->0, mathematics-g5 10->0, science-g10 12->0 (1 reveal-ahead left). class6-sst ch1-l6 now asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' Played at 390: 14 steps, celebrated, ticks and Next on screen."
+    },
+    {
+     "at": "2026-12-06 20:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "live pack class6-sst ch1-l6 checkpoint asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' with two distinct ticks; checkpoint-match --check reads 0 no-answer across 3,091"
     }
    ],
    "fixed_at": "2026-12-06 17:50",
    "fix_commit": "3b663c55",
-   "fix_evidence": "tools/checkpoint_text.py picks the paragraph of the lesson's own page (concept bodies + reading passage) that answers the checkpoint question, so the reveal is an answer to what was asked; when nothing on the page answers the hook the card asks the child to explain the section the page does teach. Built as a pack-level pass after the plain-English rewrite, so it reaches class6-sst ch1 (hand-assembled, skipped by the chapter loop). tools/checkpoint-match.py measures the built cards: 251 no-answer of 3091 before; rebuilt class6-sst 12->0 and 4->0 reveal-ahead, hindi-g1 8->0, mathematics-g5 10->0, science-g10 12->0 (1 reveal-ahead left). class6-sst ch1-l6 now asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' Played at 390: 14 steps, celebrated, ticks and Next on screen."
+   "fix_evidence": "tools/checkpoint_text.py picks the paragraph of the lesson's own page (concept bodies + reading passage) that answers the checkpoint question, so the reveal is an answer to what was asked; when nothing on the page answers the hook the card asks the child to explain the section the page does teach. Built as a pack-level pass after the plain-English rewrite, so it reaches class6-sst ch1 (hand-assembled, skipped by the chapter loop). tools/checkpoint-match.py measures the built cards: 251 no-answer of 3091 before; rebuilt class6-sst 12->0 and 4->0 reveal-ahead, hindi-g1 8->0, mathematics-g5 10->0, science-g10 12->0 (1 reveal-ahead left). class6-sst ch1-l6 now asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' Played at 390: 14 steps, celebrated, ticks and Next on screen.",
+   "verified_at": "2026-12-06 20:25",
+   "verify_evidence": "live pack class6-sst ch1-l6 checkpoint asks 'Why might clocks look different as you travel around the world?' and reveals 'Now, begin at Greenwich with the clock showing noon. Moving east, you add one hour for every 15 degrees.' with two distinct ticks; checkpoint-match --check reads 0 no-answer across 3,091"
   },
   {
    "id": 267,
@@ -5307,6 +5333,168 @@
    "found_at": "2026-12-06 17:52",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 270,
+   "title": "english-g4 ch7 l3 keys a false answer correct: 'hardworking' is marked as the word matched with sky, but the lesson says blue sky",
+   "where": "english-g4-ch7-l3-a4 (live pack before this pass); the same lesson's a8 explanation says blue is matched with leaves, and the case passage puts blue beside leaves",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-06 18:28",
+   "status": "open",
+   "evidence": "Lesson body: 'The phrase blue sky shows an adjective with a noun. The phrase hardworking children gives another example.' a4: options blue/hardworking/green/healthy, answer=1 ('hardworking'), feedback 'Good choice! Hardworking is matched with sky.' a8: answer false, explanation 'Blue is matched with leaves, while green is matched with children.' Case passage: 'The card blue is beside leaves, while hardworking is beside sky.' The body, a8 and the case cannot all be true; the body is the authority, so a4 marked a correct answer wrong. Rewritten this pass to pair blue with sky.",
+   "history": []
+  },
+  {
+   "id": 271,
+   "title": "english-g4 keys two cards to details the pack never gives: an old man playing the Santoor, and Deepa praising Prakash",
+   "where": "english-g4-ch11-l4-a2 and english-g4-ch8-l1-a9 (live pack before this pass)",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-06 18:28",
+   "status": "open",
+   "evidence": "ch11-l4 body: 'they heard a Santoor under a tree' and names no player; a2's key and feedback say 'The old man sitting under a tree was playing the Santoor.' ch8-l1 body says only 'Guneet wanted Prakash because he was a good runner'; a9 keys 'Guneet and Deepa' and its feedback adds 'Deepa said he was quick', which appears nowhere in the lesson. Both are text-only packs, so a detail read off the printed picture or a later chapter cannot be answered from the page; both rewritten this pass to facts the body gives.",
+   "history": []
+  },
+  {
+   "id": 272,
+   "title": "The corpus still narrates the book to the child: 587 'The text/book/chapter/lesson asks|says|gives|tells' in shipped cards, deep cards and explorable narration",
+   "where": "work/*/ch*/ship/*.json explanation+body+keyPoints+matchpairs (322: says 224, gives 81, tells 17; books 28), work/*/ch*/deep.json (111: says 57, asks 27, gives 27; books 25), work/*/ch*/facts.json say lines (154: asks 127, gives 17, says 10; books 23)",
+   "kind": "text",
+   "found_by": "verify-2026-12-06-1900 finding 4",
+   "found_at": "2026-12-06 19:58",
+   "status": "open",
+   "evidence": "This pass closed every 'asks' occurrence in ship card fields (40: 18 concept keyPoints/bodies incl science-g7 ch1-l3 'The book asks why some fruits are sour' which was the reveal the verifier quoted, 22 explanations, matchpairs pair, dragorder items), so ship asks = 0. Remaining: the 'says/gives/tells' slab in ship explanations (322, mostly feedback citing 'the text says X' where the reason should stand on its own), 111 deep-card prompts/passages/answers and 154 explorable 'say' lines that narrate 'The chapter asks whether…'. Next pass: one book at a time, rewrite the sentence as the thing itself ('Say every water word that comes to mind', 'Does the plan seem fair?') and rebuild; text-talk.py --check is the gate for 'the text says' but does not yet cover asks/gives/tells.",
+   "history": []
+  },
+  {
+   "id": 273,
+   "title": "hindi-g4 ch1 glossary and wordlab taught non-words: सकुमार (for सुकुमार) in 83 lines, पख (for पंख), सखू with a wrong 'मज़बूत' sense, and संसार glossed with 'संजगत'",
+   "where": "work/hindi-g4/ch01 glossary.json + explore.json + ship/deep/facts/facts_raw/lessons/built (83 सकुमार occurrences in 11 files)",
+   "kind": "text",
+   "found_by": "verify-2026-12-06-1900 finding 5",
+   "found_at": "2026-12-06 19:58",
+   "status": "verified",
+   "evidence": "सकुमार -> सुकुमार in all 11 chapter files (83 occurrences); glossary/wordlab entries repaired: सखू -> सूखे ('जो सूख गया हो, जिसमें नमी न हो।'), पख -> पंख, संसार -> 'पूरा जगत, सारी दुनिया।' (no संजगत), अभ्यास -> 'बार-बार करके किसी काम में निपुण होना।'; wordlab swapped सुकुमार for इतना-सा (a word with a real book sentence). Pack rebuilt; validate-pack All good; hindi-scan over all packs still 0 lessons (it cannot see legal-looking reorders, which is why the word matcher matters); walked hindi-g4-ch1-l1 at 390 to the celebration: trail reads 'संसार पूरा जगत, सारी दुनिया।', 'पंख उड़ते समय चिड़िया इन्हें फैलाती है।' and no सकुमार/पख/संजगत anywhere in the pack. Rest of hindi-g4 still carries the same extraction family (शद्ध for शुद्ध, खरबजू/तरबजू, धम्म, चपुना, सनु, 'कै मरे') — filed separately.",
+   "history": [
+    {
+     "at": "2026-12-06 19:58",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ch01 repaired and rebuilt; source scan 0 सकुमार, 0 पख, 0 संजगत; pack glossary/wordlab verified; lesson played 29 steps 10/10 at 390"
+    },
+    {
+     "at": "2026-12-06 20:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hindi-g4 glossary: सकुमार 0, सुकुमार 1, संजगत 0, पख 0; hindi-g4-ch1-l1 played 29 steps to पाठ पूरा at 390, trail reads 'संसार पूरा जगत, सारी दुनिया।' and 'पंख उड़ते समय चिड़िया इन्हें फैलाती है।'"
+    }
+   ],
+   "verified_at": "2026-12-06 20:25",
+   "verify_evidence": "live hindi-g4 glossary: सकुमार 0, सुकुमार 1, संजगत 0, पख 0; hindi-g4-ch1-l1 played 29 steps to पाठ पूरा at 390, trail reads 'संसार पूरा जगत, सारी दुनिया।' and 'पंख उड़ते समय चिड़िया इन्हें फैलाती है।'"
+  },
+  {
+   "id": 274,
+   "title": "The water-particles sim printed temperatures without a degree sign ('Temperature (C)', '20 C: water is a liquid')",
+   "where": "public/engine/core/explorables.js particles widget (line 930 slider label, say builder); 10 lessons use it (class6-science 3, science-g7 3, science-g8 2, the-world-around-us-g3 1, g5 1)",
+   "kind": "units",
+   "found_by": "verify-2026-12-06-1900 finding 6",
+   "found_at": "2026-12-06 19:58",
+   "status": "verified",
+   "evidence": "label 'Temperature (°C)', readout '… °C: water is a liquid.' and the about text '0 °C / 100 °C'; walked science-g7-ch1-l3 at 390 to step 4: label and readout both carry the degree sign (shot /tmp/fixtemp-4-explore.png). No pack rebuild needed (engine file).",
+   "history": [
+    {
+     "at": "2026-12-06 19:58",
+     "to": "fixed",
+     "why": "",
+     "evidence": "degree sign on label, readout and about text; verified on the science-g7 particles card at 390"
+    },
+    {
+     "at": "2026-12-06 20:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "live science-g7-ch1-l3 step 4 at 390 reads 'Temperature (°C)' and '20 °C: water is a liquid. Particles slide past each other.' (/tmp/liveSG7-4-explore.png)"
+    }
+   ],
+   "verified_at": "2026-12-06 20:25",
+   "verify_evidence": "live science-g7-ch1-l3 step 4 at 390 reads 'Temperature (°C)' and '20 °C: water is a liquid. Particles slide past each other.' (/tmp/liveSG7-4-explore.png)"
+  },
+  {
+   "id": 275,
+   "title": "A checkpoint's good answer repeats the question instead of answering it",
+   "where": "science-g7-ch1-l3-chk live; 25 of 3,091 checkpoints where the reveal repeats 80%+ of the question's content words (mathematics-g1 3, mathematics-g6 3, science-g10 2, english-g4 2, english-g5 2, 13 more books 1 each)",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-06 20:25",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 276,
+   "title": "Concept cards are chapter digests: eleven sentences and six ideas on one card, so a child has nothing to hold",
+   "where": "science-g7-ch1-l3 concept card (live build 44192919); the same summariser builds every book's concept body from a chapter's facts",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-06 21:02",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 277,
+   "title": "english-g7 in-lesson cards ask about the story's furniture (a count, a day, a crown) and offer fillers no child would weigh",
+   "where": "work/english-g7/ch01/ch02/ch04/ch05 ship cards; 15 of the 30 sampled, the whole top of the audit's list",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-07 18:36",
+   "status": "open",
+   "evidence": "ch1-l1-a5 'How many brothers', ch1-l5-a5 'When did Helen want to rise', ch1-l3-a3 'What did King Bruce wear' (crown beside spider/web), ch4-l6-a2 'Where did Suraj sit', ch5-l3-a3 'What is the Amar Chakra called' (three invented circle names); feedback restates after praise ('Great choice!'); same shape as #181 (english-g6) and #244 (english-g3), still present in this book",
+   "history": []
+  },
+  {
+   "id": 278,
+   "title": "english-g7 ships two cards whose keyed fact the lesson never gives",
+   "where": "work/english-g7/ch01/lessons/5.json ch1-l5-a9 and ch02/lessons/2.json ch2-l2-a9; live pack before this pass",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-07 18:36",
+   "status": "open",
+   "evidence": "ch1-l5-a9 asks what Helen advised people to do, but the lesson's concept body and keyPoints give only her three days' wishes, never the advice; ch2-l2-a9 asks the animal clinic's address, which exists only in ch2/facts_raw.json ('The animal clinic announcement gives its location as 12, Rose Lane, Woodstock'), not in the lesson the child reads; same rule-8 shape as #271 (english-g4)",
+   "history": []
+  },
+  {
+   "id": 279,
+   "title": "15 questions in the-world-around-us-g3 ask what the page never states, so their wrong picks have no honest line",
+   "where": "the-world-around-us-g3, 14 lessons (ch1-l4-a6, ch2-l1-a9, ch2-l3-a8/-a9, ch4-l1-a7, ch5-l5-a8, ch7-l1-a2, ch8-l1-a7, ch8-l5-a9, ch9-l2-a9, ch9-l3-a9, ch11-l2-a9, ch11-l3-a8, ch12-l1-a8, ch12-l6-a3)",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-12-07 20:18",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 280,
+   "title": "A third of wrong answers still explain nothing in 3 books: 1,389 empty wrong-option lines (science-g7 610, hindi-g5 546, mathematics-g6 233)",
+   "where": "science-g7 610/1801, hindi-g5 546/1638, mathematics-g6 233/1190; whole MCQs with a zero-length why map: 207/186/79; the-world-around-us-g3 is done (557->42)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-07 20:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 281,
+   "title": "Kannada repair: a forward line-join (a torn line merged with the line after it) reads many sentences but also writes wrong ones, so it must not be added to --join",
+   "where": "tools/kannada-repair.py join_pages(); measured over work/kn/*/*.txt on 8 Dec",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-08 00:58",
+   "status": "open",
+   "evidence": "8 Dec 00:35 pass: 91 damaged lines still wait (unchanged, see #260). A forward join was prototyped (join a torn line with the next 1-2 lines, same clean_candidate/keeps_words gates) and it changed 279 page lines. Most read correctly (e.g. p053 'ಕೋಪUೂ' + 'É ಂಡgುÀ .' -> 'ಕೋಪಗೊಂಡರು.', g3 p032 'À ಮಾಡಿದgುÀ . ಎಲ್ಲgೂ À ರಾಷ್ಟ್ರಗೀತೆ' -> 'ಮಾಡಿದರು . ಎಲ್ಲರೂ ರಾಷ್ಟ್ರಗೀತೆ'), but it also approved wrong text: g3 p042 'ಪತಿP್ರ ಂ' + 'É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ' -> 'ಪತ್ರಿಕೆಯಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪಕ್ರಟ' (ಪಕ್ರಟ for ಪ್ರಕಟ), g3 p003 'À ತ್ರ ಭಾರvz À À ಸ್ವಸ್ಥಸಮಾಜದ' -> 'ತ್ರ ಭಾರತದ ಸ್ವಸ್ಥಸಮಾಜದ' (ಸ್ವತಂತ್ರ dropped; keeps_letters' 75% floor lets 2 letters go), sl-g9 p040 'À ª À ÇÀ ಅಲ್ಲ' -> 'ಮೂ ಅಲ್ಲ'. Requiring the letter count to stay identical still leaves fragment heads ('À ನೆ ಮಾಡಿದವು' -> 'ನೆ ಮಾಡಿದವು'). The existing backwards join stays; a forward join needs a proof the corpus cannot give these pages.",
    "history": []
   }
  ]

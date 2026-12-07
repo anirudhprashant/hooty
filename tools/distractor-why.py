@@ -105,9 +105,10 @@ How the line must work:
 - It names what the child's choice assumes and the one fact on the page that settles it. "You counted one drum too few" style: the specific slip, not the topic.
 - Do NOT simply repeat the option back. Say the idea behind it, then the fact that rules it out.
 - 8 to 26 words. One sentence. Plain English a 15-year-old reads without stopping.
-- Vary the shape between lines: "This treats ... but the page shows ...", "Close, except the page says ...", "That is what happened after ... not what the summit was for". At most one line in three may begin with "You".
+- Vary the shape between lines: "This treats ... but the children play ... outside", "Close, except the rain falls in ...", "That is what happened after ... not what the summit was for". At most one line in three may begin with "You".
 - Never say not quite, try again, incorrect, wrong answer, or tell the child to read again.
-- Use no fact that is not on the page above. If the page does not settle it, say the closest thing the page does say.
+- Never mention the page, book, text, lesson or picture: state the fact itself, the way a teacher speaks.
+- Use no fact that is not in the lesson above. If it does not settle the point, say the closest true thing it does show.
 - If an option is a joke or an absurdity rather than something a child could believe, replace that option with a wrong idea a child could plausibly hold, built from the page's own words, no longer than the other options and clearly ruled out by the page. Keep the number of options, keep the correct option's text exactly.
 
 Reply with ONLY this JSON, one entry per question id:
@@ -394,8 +395,11 @@ def main():
             for e in entries for u in (e.get('unanswerable') or [])]
     # merge with what earlier passes found, and drop entries for questions that no longer exist here
     # (the critic rewrote or removed them), so the list stays a live list and not a graveyard.
+    # Every lesson of the book, not just this run's chapter: a `--chapter 3` pass used to filter the
+    # side list against chapter 3 alone and drop every other chapter's held questions, so running the
+    # book chapter by chapter lost the list it had just built.
     alive = set()
-    for f in files:
+    for f in sorted(glob.glob(f'{ROOT}/work/{args.book}/ch*/ship/*.json')):
         for a in json.load(open(f)).get('activities', []):
             if a.get('type') == 'mcq':
                 alive.add((a.get('id'), a.get('prompt')))

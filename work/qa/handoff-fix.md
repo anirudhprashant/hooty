@@ -1,3 +1,115 @@
+# Fix lane handoff — 2026-12-07 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`f9a05f19`). Worked from `work/qa/verify-2026-12-07-1900.md` finding 1
+(the empty-`why` sweep). Commit names the pack and the three tools.
+
+## Verify finding 1 — a third of wrong answers explained nothing (fixed for the-world-around-us-g3)
+
+**Before:** in the rebuilt-from-live pack, **557 of 1,655** wrong options carried no line, and **186 whole MCQs**
+had an empty `why` map; the first MCQ of the first Class 3 lesson (`ch1-l1-a3`, "Which game are they playing?")
+answered a wrong pick with the generic hint only.
+
+**Changed:**
+- `tools/distractor-why.py the-world-around-us-g3`, all 12 chapters (78 lessons): **616 of 660** wrong option
+  slots now carry a line written from the lesson's own text; 0 refusals; 3 mute distractors replaced
+  ("They never care for any trees" → "They care only for people", and two park ones).
+- **15 questions** whose correct answer the page never states were held back instead of given an invented reason
+  (counting questions with no numbers on the page, "nine tickets", a parrots/cats/goats list, "combing does not
+  follow toilet use") — filed **#279** for the question critic. The recall cap then trimmed one, so **14**
+  questions / 42 slots remain empty in the pack.
+- The tool's first 482 lines all said "the page says …": 505 of them in 89% of lines, against 3.7% of the 49,720
+  per-option lines already on the site, so a new `tools/why-voice.py` rewrote **430** of them (0 refused) and
+  `distractor-why.py`'s prompt no longer models or allows that voice.
+- Tool bugs fixed on the way: a `--chapter` pass filtered the unanswerable list against that chapter alone and
+  dropped every other chapter's held questions; `tools/question-audit.py` gains the class
+  **`no-line-on-wrong-option`**, because `per_option_why` gave up as soon as one line was missing and every
+  audit read these cards as covered.
+
+**Seen at 390×844** on `http://127.0.0.1:8131` (this worktree's public), `/tmp/g3why/wrong-14.png` and
+`wrong-15.png`: the first wrong tap now reads "The visitors' garden talk is being treated as the brothers' game,
+though relatives and neighbours share jokes there." and the second sheet leads with "This takes the home hiding
+game with Bishu as the brothers' outside game, but the brothers play chhupan-chhupai outside." The whole lesson
+played 29 steps, 9/10, celebration, no errors.
+
+**Numbers:** pack wrong-slot holes **557 → 42** (34% → 2.5%); whole MCQs with an empty `why` map **186 → 14**;
+`question-audit --book the-world-around-us-g3` now reads **14 no-line-on-wrong-option** where the class did not
+exist; site-wide the new class measures **7,756 of 39,144** questions, which is the size of the remaining sweep.
+`hindi-scan`/text gates untouched; no checker was made quieter.
+
+**Left:** #279 (15 questions to rewrite from the source, then their lines can be written); the other books the
+verifier measured — science-g7 610/1,801, hindi-g5 546/1,638, mathematics-g6 233/1,190 — are untouched, one book
+per pass with the same tool. Note for the next pass: `distractor-why.py`'s report JSON is rewritten per chapter
+run, so evidence lives here and in the sources, not in that file.
+
+**Publish:** `cronjob_manage` is not in this session's toolset, so `work/qa/PUBLISH_NOW` is written and
+`hermes cron run 5d42a68983a6` was started; publish off this branch.
+# Fix lane handoff — 2026-12-06 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`46e93ffa`). Worked from `work/qa/verify-2026-12-06-1900.md`.
+Commits: `22a57eaf` (hindi-g4 ch1), `0196a4a5` (particles units), `76d0948b` (book-asks family + 14 packs).
+## Verify finding 5 — hindi-g4 ch1 taught non-words (#273, fixed)
+
+`संसार` was glossed "यह वह बड़ा **संजगत** है…" (संजगत is not a word), and the wordlab card served the same
+line; `सखू` (aka "मज़बूत") glossed a dry-leaf word as "strong", `पख` was `पंख` with the anusvara lost, and
+`सकुमार` — `सुकुमार` with its ु dropped — appeared **83 times** in 11 chapter files, including the lesson that
+teaches "'सुकुमार' शब्द 'सु' और 'कुमार' के मेल से बना है" (the word it was explaining was misspelt in its own
+rule).
+
+Changed in `work/hindi-g4/ch01`: `सकुमार`→`सुकुमार` (83 lines); glossary + facts_raw entries rewritten —
+`सखू`→`सूखे` ("जो सूख गया हो, जिसमें नमी न हो।"), `पख`→`पंख`, `संसार`→"पूरा जगत, सारी दुनिया।",
+`अभ्यास`→"बार-बार करके किसी काम में निपुण होना।"; the wordlab card swapped `सुकुमार` (no usable book
+sentence) for `इतना-सा` ("बस इतना-सा ही है संसार।"). Pack rebuilt (`SPARKLE_SUBJECT=hindi-g4`),
+`validate-pack` All good, hindi-scan all packs still **0 lessons**.
+
+Seen: `hindi-g4-ch1-l1` at 390×844, 29 steps 10/10 to the celebration; trail reads "संसार पूरा जगत, सारी
+दुनिया।", "पंख उड़ते समय चिड़िया इन्हें फैलाती है।"; pack has **0** सकुमार, 0 पख, 0 संजगत. Shot
+`/tmp/fixhindi-10-explore.png`.
+
+**Left in this book (filed under #273):** the same extraction family elsewhere in hindi-g4 — "शद्ध" for शुद्ध,
+"खरबजू/तरबजू", "धम्म", "चपुना", "सनु", "कै मरे" — legal-looking reorders that only `tools/hindi-repair.py`'s
+word matcher can prove; one chapter per pass.
+
+## Verify finding 6 — particles sim units (#274, fixed)
+
+`explorables.js` particles widget: label "Temperature (C)", readout "20 C: water is a liquid." and the about
+text "0 C / 100 C". Now "Temperature (°C)", "20 °C: water is a liquid.", "0 °C / 100 °C". Seen on
+`science-g7-ch1-l3` step 4 at 390: label and readout both carry the degree sign (`/tmp/fixtemp-4-explore.png`).
+10 lessons use this widget.
+
+## Verify finding 4 (book self-reference) — the "asks" slab closed in card fields (#272 filed)
+
+40 `The book/text/chapter/lesson asks` in shipped card fields (18 concept bodies/keyPoints — including
+**science-g7 ch1-l3's reveal the verifier quoted**, which now reads "Materials have properties we can examine.
+Why are some fruits sour, and what happens when a haldi stain is washed?"; 22 explanations; a matchpairs pair
+and dragorder items) rewritten to the task or the question itself, e.g. "The text asks you to add ed to a verb."
+→ "Add ed to a verb, and use lived, loved, and played for Badal and Moti."; "The question asks which numbers
+will be stepped on." kept as the real question. Also repaired the mangled pair "You not at a corner" →
+"Anyone not at a corner", and the title "The text Sequence" → "Story Sequence".
+
+**Seen:** source scan `work/*/ch*/ship/*.json` has **0** "…asks"; 14 packs rebuilt, `validate-pack` All good
+on each; `question-audit` 39,144 questions, **no class worse than the live baseline** (no-reason-given
+16,694→16,648, evidence-only 511→509, feedback-is-not-a-reason 284→283, answer-is-the-longest 387→380,
+recall-only 313→302); played science-g7-ch1-l3 (25 steps, 12/12) and hindi-g4-ch1-l1 at 390.
+
+**Left (#272, open):** 587 `…asks|says|gives|tells` remain outside the fields fixed here — ship
+explanations 322 (says 224, gives 81, tells 17, mostly feedback citing "the text says X" where the reason
+should stand alone), deep-card prompts/passages/answers 111, facts `say` narration 154. Next pass: one book
+at a time, rewrite as the thing itself, rebuild, and extend `text-talk.py --check` to cover asks/gives/tells
+(it currently gates only "the text says"/"this text").
+
+## Not mine, still open
+
+- Verify finding 1 (checkpoint reveal +408 px past 844) is teach's `3b663c55`, committed and unpublished.
+- Verify finding 3 (mathematics-g8 step 32) is design's `99e52a4b`, committed and unpublished.
+- Verify finding 2 (reveal describes the book) is #266's trimming, teach's; science-g7's reveal no longer
+  says "The book asks" after this pass, but it is still a chapter digest until `3b663c55` is published.
+
+## Publish
+
+Commits `22a57eaf`, `0196a4a5`, `76d0948b` on `shift/fix`. `cronjob_manage` is not in this session's
+toolset, so `work/qa/PUBLISH_NOW` is updated and `hermes cron run 5d42a68983a6` (integrator) is started;
+if it does not fire, the watchdog publishes shift/fix.
+
 # Fix lane handoff — 2026-12-06 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`49fb20ee`). Worked from `work/qa/verify-2026-12-06-0300.md` finding 2.

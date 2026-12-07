@@ -443,6 +443,13 @@ def tidy(text):
     # damaged for that dot alone. Dropping it can only weld the sign to its letter, which is the fix.
     text = re.sub(r'\.(?=[\u0CBE-\u0CD6\u0CE2-\u0CE3])', '', text)
     text = re.sub(r'\s+(?=[\u0CBE-\u0CD6\u0CE2-\u0CE3])', '', text)
+    # A dependent vowel sign can never follow punctuation. Every sign in Kannada hangs off the consonant
+    # before it, so a comma, semicolon or colon printed in front of one was set before the sign's letter,
+    # not between two words: the Class 1 word list prints `ಸೆ¼,É` for ಸೆಳೆ, and the Class 5 glossary prints
+    # `ಜುಲ್ಮಾ£;É` for ಜುಲ್ಮಾನೆ;. Moving the mark after the sign keeps the word whole and keeps the page's
+    # punctuation where it belongs. It adds no letter and drops none, and a comma can never be the letter a
+    # sign hangs on, so the move is right wherever the pair occurs.
+    text = re.sub(r'([,;:])([\u0CBE-\u0CCC\u0CCE-\u0CD6\u0CE2-\u0CE3]+)', r'\2\1', text)
     # No Kannada word writes the same dependent vowel sign twice: a doubled one is the font's two copies of
     # the same stroke (ವೀಣಾ + ಾ from the fragment after it). The one pair that is real, ೆ + ಾ (= ೇ), is two
     # different signs and is left alone.

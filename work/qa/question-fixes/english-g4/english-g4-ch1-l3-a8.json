@@ -1,0 +1,38 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch1-l3",
+ "id": "english-g4-ch1-l3-a8",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "rule-1-asks-what-came-first-on-the-page"
+ ],
+ "before": {
+  "prompt": "What is the first completed example?",
+  "options": [
+   "pack of wolves",
+   "bouquet of flowers",
+   "herd of sheep",
+   "bundle of sticks"
+  ],
+  "answer": 3,
+  "explanation": "The first completed example is a bundle of sticks."
+ },
+ "after": {
+  "prompt": "Bees gather together in large numbers. What is a group of bees called?",
+  "options": [
+   "a swarm",
+   "a herd",
+   "a pack",
+   "a bouquet"
+  ],
+  "answer": 0,
+  "explanation": "The lesson's word box gives swarm for bees: bees gather in a swarm, just as sheep gather in a herd and wolves in a pack. A bouquet is a bunch of flowers, so it belongs to flowers, not bees.",
+  "why": {
+   "a herd": "A herd is the lesson's group name for sheep, not bees.",
+   "a pack": "A pack is the lesson's group name for wolves.",
+   "a bouquet": "A bouquet is a bunch of flowers, so it names a group of flowers."
+  }
+ },
+ "why": "asked which example was printed first, not what group names do; the rewrite asks for the group name of bees using the word box"
+}
