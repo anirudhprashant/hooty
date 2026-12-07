@@ -1,4 +1,102 @@
-# teach handoff — 6 Dec, pass 2 (#266: the checkpoint reveals an answer to the question it asks)
+# teach handoff — 8 Dec, pass 1 (#279: 15 questions the page never states)
+
+*Previous pass (#266, commit `3b663c55`) is kept below under "Pass 2 — checkpoints".*
+
+## What this pass was
+
+Queue head **#279**, filed by the fix lane: `distractor-why.py` could not write an honest line for 15
+questions in `the-world-around-us-g3`, because the wrong options were absurdities no child could hold
+("A small hut", "Only for water to drink", "Making more waste", "Only leopard spots"). A why line for a
+joke distractor invents a misconception nobody has. Reading all 15 against their pages showed three
+faults, not one: six cards were fine except that nobody had written the lines yet; seven offered
+distractors from a different idea than the page's own (trees and plants beside animals, the hair cleaner
+beside the tooth twig, the orange-cleaner recipe beside watching animals); two asked the wrong thing
+("Which actions are described for leaves in the text?", "Which group shows the nature examples in the
+text?" — corpus voice, and "A butterfly sips nectar, a bird nests in a bush" gave its own answer away).
+
+## What changed
+
+- **14 questions rewritten in the chapter source** (`work/the-world-around-us-g3/chNN/ship/*.json` and
+  the `lessons/` mirror, so a chapter rebuild cannot revert them), every answer and every why line
+  resting on a named fact from that lesson's page. Each card now carries a `why` on every wrong option
+  and an explanation in the shape learning-design asks for: the fact in the page's words, then
+  "This is because…" for the reason.
+  - `ch1-l4-a6` distractor set rebuilt: trees, plants and grandparents are what the page *cares for*;
+    parrots, cats and goats are the *animals* it names.
+  - `ch2-l1-a9` options rebuilt so each maps to a real page line (the group's size, the mela being far,
+    Dadiji's own question about the bottles).
+  - `ch4-l1-a7` now asks what you do with a leaf, not what "the text" describes.
+  - `ch5-l5-a8` replaced: the old stem handed over "food and homes"; it now asks what the butterfly did
+    at the end, and the distractors are the real misconceptions (going back into the cocoon, eating on).
+  - `ch7-l1-a2` is now "What can raindrops be like?", with "Heavy or light" as the discriminator — the
+    old version had two true options, because rain is heavy or light and raindrops are big or small.
+  - `ch8-l1-a7`, `ch8-l5-a9`, `ch9-l2-a9`, `ch9-l3-a9`, `ch11-l2-a9`, `ch11-l3-a8`, `ch12-l1-a8`,
+    `ch12-l6-a3`: absurd distractors swapped for the page's neighbouring ideas (kiln / mould / pot,
+    the three plant parts, the orange-cleaner steps, burning plastic, roadside waste).
+  - `ch2-l3-a8`: answer text brought back to the page's own words ("Both are helping her get on the bus").
+- **One card deleted, not rewritten: `ch2-l3-a9`.** Rewriting it exposed that the deep card
+  `the-world-around-us-g3-ch2-l3-d5` already asks the same two facts (five full and four half tickets)
+  in almost the same words. Two near-identical cards in one child's lesson is worse than one, so a9
+  went; d5 keeps the arithmetic and its own four options.
+- **`tools/rewrite-g3-held-questions.py`** applies the 14 and writes
+  `work/qa/g3-unanswerable-fixes.json`: before/after per card, the fact ids each answer rests on, and
+  the deletion with its reason. Re-running it is idempotent and does not resurrect a9.
+
+## Numbers
+
+| Measure | before | after |
+|---|---|---|
+| g3 whole MCQs with a wrong option and no line (live pack vs rebuilt pack) | **14** | **0** |
+| `question-audit` `faults()` on these cards | 14 of 15 flagged | **0** |
+| book `no-reason-given` | 413 | **400** |
+| book `recall-only` | 11 | **10** |
+| lesson-audit catalogue (43 books) | 1,140 / 616 / 186 / 122 = 1,425 | identical |
+| activities in the book | 1,135 | 1,135 |
+
+`no-checkpoint` 0. `precheck-audit --packs` 0. `fact-coverage --book` 66 lessons / 0 flagged / 0
+unanswerable. `child-safety --book` 0 hard, 0 soft. `validate-pack` All good. All 14 rewritten cards are
+in the rebuilt `pack.json`; the pack is a build artefact, so the integrator's publish carries them.
+
+## What was read (390x844, played, answered wrongly on purpose)
+
+- `ch2-l1` step 22, pick "He says the mela is very near their home" → *"The mela is a little far from
+  home, so he does not say this; he promises to look after her."* 29 steps, celebrated.
+- `ch2-l3` step 18, pick "The conductor is checking Dadiji's ticket." → *"The conductor is holding the
+  door for her, and Rohit's father buys the tickets."* 28 steps, celebrated.
+- `ch7-l1` step 3, pick "Clean or dirty" → *"You check whether collected rainwater looks clean or
+  dirty. That is about the water you gather, not the size of the drops."* 28 steps, celebrated.
+- `ch12-l6`, pick "Burning the waste in the room" → *"Burning plastic releases harmful gases, so it
+  makes the air worse instead of cleaning the room."* 26 steps, celebrated.
+- Screenshots in `/tmp/g3play` and `/tmp/g3a9`. The answered `ch2-l1` card still reports +225 px of
+  document below the fold *behind* the feedback sheet — the same number for four different feedback
+  texts, and the screenshot shows the sheet with "Try a different question" and "Later" fully on
+  screen. That is **#255's** family (design's fix is on `shift/design`, unpublished), not this card's
+  text.
+
+## What is left, honestly
+
+- **400 `no-reason-given` remain in this book** — other cards, the fix lane's empty-why sweep, not these
+  14. Nothing here claims the book's feedback is finished.
+- **#261:** the recall cap still trims 65 written cards in this book. a9 is now a deliberate deletion
+  rather than a silent trim, which is why that count moved 66 → 65.
+- **Queue next: #275** (25 checkpoints reveal the question back instead of answering it), then **#261**
+  (the cap's 2,620 named trims), then **#269** (hooks that ask what the page never answers), then #276.
+
+## How to check this pass
+
+```bash
+python3 tools/rewrite-g3-held-questions.py                       # 14 rewritten, none missing
+SPARKLE_SUBJECT=the-world-around-us-g3 python3 tools/assemble-pack.py
+node tools/validate-pack.mjs public/content/packs/the-world-around-us-g3/pack.json
+python3 tools/question-audit.py --book the-world-around-us-g3    # no no-line-on-wrong-option line
+VW=390 VH=844 WRONG="Which detail best shows" TARGET=a9 \
+  node tools/play-lesson.mjs 'http://127.0.0.1:8147/#/lesson/the-world-around-us-g3/the-world-around-us-g3-ch2-l1'
+```
+
+
+---
+
+## Pass 2 — 6 Dec (#266) (#266: the checkpoint reveals an answer to the question it asks)
 
 *Previous pass (#249 / #258, commit `03a139a1`) is kept below under "Pass 1".*
 
