@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py, fewest fixes already written. The reader may override a ranking the audit itself gets wrong, and must say so under 'overrides'.",
  "books": {
   "english-g10": {
@@ -271,6 +271,16 @@
    "note": "25 of the 30 rewritten; 5 passed (ch2-l2-d2 bird-language/flowerpots, ch2-l6-d6 suffix/intonation, ch1-l1-d3 the River-and-moon inference, ch1-l1-d5 the strong-but-delayed dream, ch1-l4-d2 metaphor recognition). The sample was top-heavy in ch1 (15 of 30) because the audit ranks by faults. The book's fault is the in-lesson -a card: it asks for a count, a prop or a day (three brothers, 'What did King Bruce wear', 'When did Helen rise') and the feedback hands the fact back, often after 'Great choice!'; three of four options are fillers no child would weigh ('A spider', 'A web', 'Circle of Battle'). The ch1-l1 -d cards are the exception: real inferences with a line under each option, which is why five passed. Two cards keyed facts the lesson never gives: ch1-l5-a9's advice (the body gives only her wishes) and ch2-l2-a9's clinic address (only in facts_raw), defect 278. 25 rewrites (21 ship cards, 3 deep, 1 case), 218 -> 180 faults on the rebuilt pack (59.6 -> 49.2), every rewrite scoring clean under tools/question-audit.py, and all 25 read back from public/content/packs/english-g7/pack.json with prompt, correct option, explanation and every per-option line. The 26 explanation-only files dated 2 Dec were moved to _unapplied-bulk (defect 225 pattern) and not applied. Not on hooty.org yet: the integrator's publish is what reaches a child.",
    "published": null,
    "live_verified": "Not checked live in this pass: the integrator had not published the 25 rewrites by the end of the run; they are in the locally rebuilt pack only. Previous pass verified live first: english-g4 30 of 30 match https://hooty.org/content/packs/english-g4/pack.json on prompt, correct option and explanation (checked by script across all 30)."
+  },
+  "hindi-g10": {
+   "last_reviewed": "2026-12-08",
+   "questions_read": 30,
+   "fixes_written": 30,
+   "faults_per_100_before": 83.0,
+   "faults_per_100_after": 68.1,
+   "note": "30 of the 30 rewritten; none passed. The in-lesson layer is one shape: a name, date, place or remembered phrase from the text, distractors built from neighbouring words, and feedback that praises and restates the fact. 28 of the 30 asked for a recalled fact; four keyed facts the concept body never gives (ch1-l3-a9 farmers and herders, ch1-l3-k2 three works, ch1-l6-k7 the mind turned back, ch2-l1-a8 Rama as human ideals), so they were replaced with facts the body does state. The rewrites keep each lesson's own fact and turn it into meaning or discrimination: the doha's metaphor, the two faces of the cloud, the pair of languages, the order of need and thought. Every card now carries a line for each wrong option and an explanation with a reason word. 83.0 -> 68.1 on the locally rebuilt pack (434 -> 356 faults); all 30 score clean under tools/question-audit.py. The 27 explanation-only files dated 2 Dec were moved to _unapplied-bulk (pattern of defect 225), not applied.",
+   "published": null,
+   "live_verified": "Not on hooty.org yet at 02:20 IST on 8 Dec: the 30 are in the locally rebuilt pack (public/content/packs/hindi-g10/pack.json, 337 mcq, count unchanged) with the new prompt, correct option, explanation and per-option lines; the integrator's publish is what reaches a child."
   }
  },
  "overrides": [
@@ -537,12 +547,24 @@
    "was": "the 30 sampled questions, taken as the audit ranked them",
    "is": "25 rewritten, 5 passed",
    "why": "The five passes are the kind the bar protects: a paired open/closed word-building card and a suffix/intonation card whose four options are the real combinations with a line under each, and three ch1-l1 inference cards (the moon-and-River conclusion, the strong-but-delayed dream, the metaphor recognition) that do real work. Cutting them to raise a count would have been cosmetic."
+  },
+  {
+   "book": "hindi-g10",
+   "was": "hindi-g8 at 78.7 was the highest-rate unread book in the pre-pass table; hindi-g10 at 83.0 was higher but carries 27 fix files",
+   "is": "hindi-g10 taken at 83.0",
+   "why": "The 27 files in its fix directory are all the 2 Dec explanation-only template ('the old feedback restated the fact; this gives the reason the page gives'), never applied and not critic rewrites, so the book counts as zero-fix. That makes it the highest faults-per-100 with no critic pass on today's audit, and no Hindi pass has run since hindi-g1 on 4 Dec; the last six passes were English, English, English, science, English, maths. hindi-g8 stays next at 78.7."
+  },
+  {
+   "book": "hindi-g10",
+   "was": "the 30 sampled questions, taken as the audit ranked them",
+   "is": "30 rewritten, none passed",
+   "why": "Nothing reached the bar. The closest were ch1-l4-a8 (a genuine why-question about the bee, but its distractors were filler and the feedback only restated the answer) and ch6-l2-a9 (a real why-question, but the answer was the only long option and the feedback praised instead of explaining); both were rewritten for those gaps. Cutting them to raise a pass count would have been cosmetic."
   }
  ],
  "next": {
-  "book": "hindi-g6",
-  "faults_per_100": 51.5,
-  "why": "english-g7 completes the English set: all eight English books now have a critic pass. hindi-g6 is the highest-rate book with no critic pass (894 questions, 460 faults, the largest unread block on the site) and no Hindi pass has run since hindi-g2 on 2 Dec, so the spread rule and the ranked rule now agree. english-g8 is still the highest rate overall (59.9) but already has a pass and 55 fix files, so a second english pass is not next."
+  "book": "hindi-g8",
+  "faults_per_100": 78.7,
+  "why": "hindi-g8 is the highest-rate book with no critic pass on the 8 Dec audit (474 questions, 373 faults) and its 30 fix files are the 2 Dec explanation-only template, not rewrites. english-g2 is the highest unread non-Hindi book (70.2, 838 questions) and follows after it."
  },
  "trail": [
   "work/qa/question-fixes/english-g10/*.json — one file per rewritten question, with the exact text that was there before",
@@ -576,6 +598,7 @@
   "5 Dec 18:20 IST: 30 science-g8 questions read; 4 passed (ch1-l3-d1, ch4-l4-x1, ch6-l3-d1, ch9-l4-x2); 26 rewritten and applied to work/science-g8 (apply-question-fixes.py, 26 applied, 0 refused, 0 missing). The pack was rebuilt locally (SPARKLE_SUBJECT=science-g8 assemble-pack.py, 943 questions, count unchanged) and all 26 read back with the new prompt, correct option and explanation; 23 score clean and the other 3 keep the permutation flag by design (paired comparisons, defect 253). Book 55.1 -> 49.7 faults per 100, 520 -> 469 faults. Defects 251 (filler distractors), 252 (circular correct-option line), 253 (paired-comparison permutation false positive) opened. The 73 explanation-only science-g8 files from the 2 Dec lane were moved to _unapplied-bulk (pattern of defect 225) and not applied. Previous pass verified live first: english-g3 ch10-l3-a8 and ch10-l6-a7 match https://hooty.org/content/packs/english-g3/pack.json on prompt, correct option and explanation.",
   "6 Dec 02:20 IST: 30 english-g9 questions read; 7 passed (ch1-l6-d5, ch4-l5-d2, ch1-l3-d1/d2/d3/d5/d6); 23 rewritten and applied to work/english-g9 (apply-question-fixes.py, 23 applied, 0 refused, 0 missing). The pack was rebuilt locally (SPARKLE_SUBJECT=english-g9 assemble-pack.py, 632 questions, count unchanged) and all 23 read back with the new prompt, the correct option, the explanation and every per-option line, each scoring clean under tools/question-audit.py. Book 60.8 -> 55.5 faults per 100, 384 -> 351 faults. Defects 263 (ch1-l3-d4 keys an answer the page does not give: comfort during a sad moment, where Avva tells her life story) and 264 (the in-lesson layer is one-step recall with same-page fillers and restating feedback: 26 of 30 sampled) opened. The 61 explanation-only english-g9 files dated 2 Dec were moved to _unapplied-bulk (pattern of defect 225) and not applied. Previous pass verified live first: science-g8 ch1-l1-a2 and ch4-l2-a3 match https://hooty.org/content/packs/science-g8/pack.json on prompt, correct option and explanation.",
   "6 Dec 18:20 IST: 30 english-g4 questions read; none passed; 30 rewritten and applied to work/english-g4 (apply-question-fixes.py, 30 applied, 0 refused, 0 missing). The pack was rebuilt locally (SPARKLE_SUBJECT=english-g4 assemble-pack.py, 802 questions, count unchanged) and all 30 read back with the new prompt, the correct option, the explanation and every per-option line, each scoring clean under tools/question-audit.py. Book 59.7 -> 52.2 faults per 100 (479 -> 419 faults). Defects 270 (ch7-l3-a4 keys 'hardworking' with sky while the body says blue sky, and a8/case disagree) and 271 (ch11-l4-a2 and ch8-l1-a9 key facts the pack never gives: an old man playing the Santoor, Deepa praising Prakash) opened. The 66 explanation-only english-g4 files dated 2 Dec were moved to _unapplied-bulk (pattern of defect 225) and not applied. Previous pass verified live first: english-g9 23 of 23 on prompt and correct option, 18 of 23 explanations verbatim (5 reworded by a later text pass in the same sense).",
-  "7 Dec 18:20 IST: 30 english-g7 questions read; 25 rewritten and 5 passed; 25 fix files (21 ship cards, 3 deep, 1 case) applied to work/english-g7 (apply-question-fixes.py, 25 applied, 0 refused, 0 missing). The pack was rebuilt locally (SPARKLE_SUBJECT=english-g7 assemble-pack.py, 366 questions, count unchanged) and all 25 read back with the new prompt, correct option, explanation and every per-option line, each scoring clean under tools/question-audit.py; book 59.6 -> 49.2 (218 -> 180 faults). Defects 277 (in-lesson furniture with filler distractors) and 278 (two cards keyed to facts the lesson never gives) opened. The 26 explanation-only english-g7 files dated 2 Dec were moved to _unapplied-bulk with a README (pattern of defect 225), not applied. Previous pass verified live first: english-g4 30 of 30 match https://hooty.org/content/packs/english-g4/pack.json on prompt, correct option and explanation."
+  "7 Dec 18:20 IST: 30 english-g7 questions read; 25 rewritten and 5 passed; 25 fix files (21 ship cards, 3 deep, 1 case) applied to work/english-g7 (apply-question-fixes.py, 25 applied, 0 refused, 0 missing). The pack was rebuilt locally (SPARKLE_SUBJECT=english-g7 assemble-pack.py, 366 questions, count unchanged) and all 25 read back with the new prompt, correct option, explanation and every per-option line, each scoring clean under tools/question-audit.py; book 59.6 -> 49.2 (218 -> 180 faults). Defects 277 (in-lesson furniture with filler distractors) and 278 (two cards keyed to facts the lesson never gives) opened. The 26 explanation-only english-g7 files dated 2 Dec were moved to _unapplied-bulk with a README (pattern of defect 225), not applied. Previous pass verified live first: english-g4 30 of 30 match https://hooty.org/content/packs/english-g4/pack.json on prompt, correct option and explanation.",
+  "8 Dec 02:20 IST: 30 hindi-g10 questions read; none passed; 30 rewritten and applied to work/hindi-g10 (apply-question-fixes.py, 30 applied, 0 refused, 0 missing). The pack was rebuilt locally (SPARKLE_SUBJECT=hindi-g10 assemble-pack.py, 337 mcq, count unchanged) and all 30 read back with the new prompt, correct option, explanation and every per-option line, each scoring clean under tools/question-audit.py. Book 83.0 -> 68.1 (434 -> 356 faults). Defects 282 (the in-lesson recall-and-praise layer) and 283 (four cards key facts the body never gives) opened. The 27 explanation-only hindi-g10 files dated 2 Dec were moved to _unapplied-bulk (pattern of 225), not applied. Previous pass verified live first: english-g7 25 of 25 fix files match https://hooty.org/content/packs/english-g7/pack.json on prompt and correct-option text."
  ]
 }
