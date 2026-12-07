@@ -1,5 +1,5 @@
 {
- "next": 281,
+ "next": 282,
  "items": [
   {
    "id": 1,
@@ -5484,6 +5484,17 @@
    "found_at": "2026-12-07 20:39",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 281,
+   "title": "Kannada repair: a forward line-join (a torn line merged with the line after it) reads many sentences but also writes wrong ones, so it must not be added to --join",
+   "where": "tools/kannada-repair.py join_pages(); measured over work/kn/*/*.txt on 8 Dec",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-08 00:58",
+   "status": "open",
+   "evidence": "8 Dec 00:35 pass: 91 damaged lines still wait (unchanged, see #260). A forward join was prototyped (join a torn line with the next 1-2 lines, same clean_candidate/keeps_words gates) and it changed 279 page lines. Most read correctly (e.g. p053 'ಕೋಪUೂ' + 'É ಂಡgುÀ .' -> 'ಕೋಪಗೊಂಡರು.', g3 p032 'À ಮಾಡಿದgುÀ . ಎಲ್ಲgೂ À ರಾಷ್ಟ್ರಗೀತೆ' -> 'ಮಾಡಿದರು . ಎಲ್ಲರೂ ರಾಷ್ಟ್ರಗೀತೆ'), but it also approved wrong text: g3 p042 'ಪತಿP್ರ ಂ' + 'É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ' -> 'ಪತ್ರಿಕೆಯಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪಕ್ರಟ' (ಪಕ್ರಟ for ಪ್ರಕಟ), g3 p003 'À ತ್ರ ಭಾರvz À À ಸ್ವಸ್ಥಸಮಾಜದ' -> 'ತ್ರ ಭಾರತದ ಸ್ವಸ್ಥಸಮಾಜದ' (ಸ್ವತಂತ್ರ dropped; keeps_letters' 75% floor lets 2 letters go), sl-g9 p040 'À ª À ÇÀ ಅಲ್ಲ' -> 'ಮೂ ಅಲ್ಲ'. Requiring the letter count to stay identical still leaves fragment heads ('À ನೆ ಮಾಡಿದವು' -> 'ನೆ ಮಾಡಿದವು'). The existing backwards join stays; a forward join needs a proof the corpus cannot give these pages.",
    "history": []
   }
  ]
