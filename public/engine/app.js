@@ -1899,6 +1899,29 @@ function hintFor(activity, response = {}) {
   return null;
 }
 
+// A feedback panel is a sheet only when the card leaves it no room. On a phone, if the card and the panel fit on
+// one screen the panel belongs under the card, where the page already puts it, and the page does not grow; if
+// they do not, the panel is pinned to the bottom of the screen as a sheet over the page, so the card stays where
+// the child left it and nothing is added to the page to scroll for. Above 699 px the sheet stays in the page
+// exactly as before.
+function placePhoneSheet(s, sheet) {
+  if (typeof window.matchMedia !== 'function' || !window.matchMedia('(max-width: 699px)').matches) return;
+  const act = s.stage.querySelector('.activity');
+  // .main--focus keeps 48 px under the last card and .screen another 24; the panel's own margin is 24. All of
+  // that is part of "does this fit in one screen" — if it does, the panel belongs under the card in the page, the
+  // way it always looked, and the page does not grow.
+  const BREATH = 72;
+  const GAP = 24;
+  const cardBottom = act ? act.getBoundingClientRect().bottom : 0;
+  // Measure the panel as it will look in the page: the in-page panel has a wider padding than the bottom sheet.
+  sheet.classList.add('sheet--inline');
+  const panel = sheet.getBoundingClientRect().height;
+  if (act && cardBottom + GAP + panel + BREATH <= window.innerHeight) return;
+  // It does not fit: the panel becomes a sheet pinned to the bottom of the screen, over the page, so the card
+  // stays where it is and the page adds nothing to scroll for.
+  sheet.classList.remove('sheet--inline');
+}
+
 function showHint(s, activity, hint) {
   const sheet = el('div', { class: 'sheet sheet--hint', role: 'status' }, [
     el('div', { class: 'sheet__head' }, [el('span', { class: 'sheet__mark' }, [icon('cross')]), el('h2', { class: 'sheet__title', text: bw('Not quite. Have another go!') })]),
@@ -1908,9 +1931,12 @@ function showHint(s, activity, hint) {
   again.addEventListener('click', () => { s.retry = { activity, hint }; renderActivity(); });
   sheet.append(el('div', { class: 'activity__actions' }, [again]));
   s.stage.append(sheet);
+  placePhoneSheet(s, sheet);
   markWords(sheet);
   again.focus({ preventScroll: true });
-  requestAnimationFrame(() => sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+  // A sheet pinned to the bottom of the screen is already in view; scrolling to it would drag the card the child is
+  // reading off the top of the page for nothing.
+  requestAnimationFrame(() => { if (getComputedStyle(sheet).position !== 'fixed') sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
 }
 
 // Cross out the choices the hint has ruled out. Used on the retry and, below, the moment the hint is shown.
@@ -2076,11 +2102,15 @@ function showFeedback(s, activity, correct, response = {}, opts = {}) {
       el('h2', { class: 'sheet__title', id: 'sheet-title', text: correct ? t('correct') : t('wrong') }),
       saySheet,
     ]),
-    slip ? el('p', { class: 'sheet__why', text: slip }) : null,
-    model ? el('figure', { class: 'model-fig' }, [model]) : null,
-    steps ? el('ol', { class: 'sheet__steps' }, steps.map((x) => el('li', { text: x })))
-      : (body ? el('p', { class: 'sheet__body', text: body }) : null),
-    reveal ? rememberBlock(reveal, w) : null,
+    // On a phone the sheet is a fixed panel at the bottom of the screen and the middles scroll inside it, so the
+    // verdict and the way forward stay put while the explanation moves: one reading column, one tap target.
+    el('div', { class: 'sheet__scroll' }, [
+      slip ? el('p', { class: 'sheet__why', text: slip }) : null,
+      model ? el('figure', { class: 'model-fig' }, [model]) : null,
+      steps ? el('ol', { class: 'sheet__steps' }, steps.map((x) => el('li', { text: x })))
+        : (body ? el('p', { class: 'sheet__body', text: body }) : null),
+      reveal ? rememberBlock(reveal, w) : null,
+    ]),
   ]);
   const actions = el('div', { class: 'activity__actions' });
   if (retake) {
@@ -2098,6 +2128,7 @@ function showFeedback(s, activity, correct, response = {}, opts = {}) {
   }
   sheet.append(actions);
   s.stage.append(sheet);
+  placePhoneSheet(s, sheet);
   markWords(sheet);
   attachWordTap(sheet, speechLang());
   // Escape is what a keyboard user reaches for to dismiss a panel that took over the screen. It does what the main
@@ -2108,7 +2139,7 @@ function showFeedback(s, activity, correct, response = {}, opts = {}) {
     (actions.querySelector('button') || sheet).click();
   });
   (actions.querySelector('button') || sheet).focus({ preventScroll: true });
-  requestAnimationFrame(() => sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+  requestAnimationFrame(() => { if (getComputedStyle(sheet).position !== 'fixed') sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
 }
 
 function screenPractice() {
