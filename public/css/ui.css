@@ -146,7 +146,12 @@
 .btn--danger { background: var(--danger); color: var(--on-danger); box-shadow: 0 var(--edge) 0 color-mix(in srgb, var(--danger) 70%, #000); }
 
 /* ===== headings and text ================================================== */
-.screen { padding-bottom: var(--s5); animation: rise 0.4s var(--ease-out) both; }
+/* The screen rises in, but it must not keep a filled transform afterwards: a finished animation with fill-mode
+   both leaves an identity matrix on the element, and a transform of any kind makes it the containing block for
+   anything position: fixed inside it. The lesson's feedback sheet is fixed to the bottom of the screen on a
+   phone, so with `both` here it pinned itself to the bottom of the page box instead of the viewport. No
+   fill-mode needed: the keyframe's end state is the element's own (opacity 1, no transform). */
+.screen { padding-bottom: var(--s5); animation: rise 0.4s var(--ease-out); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .section-title { font-size: var(--fs-xl); margin: var(--s6) 0 var(--s2); }
@@ -967,6 +972,40 @@ body.hl-on .key {
   .lesson .option__key { width: 28px; height: 28px; flex-basis: 28px; font-size: var(--fs-xs); }
   .lesson .activity__actions { margin-top: var(--s4); }
 }
+
+/* ===== the feedback sheet on a phone: it comes up from the bottom ===========
+   After an answer the sheet sat in the page under the card, sticky to the bottom edge. Card and sheet together
+   ran 68-218 px past an 844 screen (mathematics-g2-ch9-l6: worked +218, a fillblank +194, an order card +74),
+   so the page became a scroller under a button that never moved, and on a tall worked card the last steps slid
+   behind the panel. The sheet now does what its own comment always claimed: on a phone it is fixed to the bottom
+   of the screen and slides up over the page, the card staying exactly where the child left it. It adds nothing to
+   the page height, so nothing has to be scrolled to reach the way forward; the verdict, the read-aloud button and
+   the actions stay pinned, and only the explanation scrolls inside the panel. Above 699 px the in-flow sheet is
+   unchanged. */
+@media (max-width: 699px) {
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    margin: 0; max-height: min(72vh, calc(100dvh - 88px));
+    display: flex; flex-direction: column;
+    padding: var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    box-shadow: 0 -1px 0 color-mix(in srgb, var(--text) 12%, transparent), 0 -20px 36px -18px color-mix(in srgb, var(--text) 55%, transparent);
+    animation: sheet-up 0.36s var(--ease-spring) both;
+  }
+  .sheet__head { flex: 0 0 auto; margin-bottom: var(--s2); }
+  .sheet__scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .sheet .activity__actions { flex: 0 0 auto; margin-top: var(--s3); }
+  /* the card and the panel fit on one screen: the panel is the rounded card under the card, as it always was,
+     with no border shadow because it is part of the page rather than over it */
+  .sheet--inline {
+    position: static; margin-top: var(--s5); max-height: none;
+    border-radius: var(--radius-lg);
+    padding: var(--s4) var(--s5) var(--s5);
+    box-shadow: none; animation: sheet-in 0.4s var(--ease-spring) both;
+  }
+  .sheet--inline .sheet__scroll { overflow: visible; }
+}
+@keyframes sheet-up { from { transform: translateY(105%); } to { transform: none; } }
 
 /* the caption on a phone: it is a sentence about the picture, then a quiet licence line, not two equal paragraphs */
 @media (max-width: 520px) {
