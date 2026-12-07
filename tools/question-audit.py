@@ -66,6 +66,18 @@ EVIDENCE = re.compile(
     r'|पाठ में|कविता में|कहानी में|पाठ के अनुसार|कवि कहते|लेखक कहते'
     r'|ಪಾಠದಲ್ಲಿ|ಕವನದಲ್ಲಿ|ಕಥೆಯಲ್ಲಿ|ಪಾಠದ ಪ್ರಕಾರ', re.I)
 
+# The book is not on the screen. A dragorder card whose ordering key is a page or a book position cannot
+# be answered by a child holding a phone: 39 such cards shipped ("the order shown on page 6"), and
+# figure-refs counts Table/Figure numbers, not page numbers, so neither gate saw them.
+BOOK_ORDER = re.compile(r"\bpage\s*\d+\b|\bin (?:your|the) book\b|\bbook['\u2019]s? (?:instructions|page order)\b"
+                        r'|\bpage order\b', re.I)
+# The book as a speaker ("your book says", "the book asks you to") turns a teaching card into a pointer
+# at a page the child does not have. Same family as #272's "the text says", which the tools did not
+# cover for "book". Counted in its own section: it measures the remaining sweep, not one card's fault.
+BOOK_VOICE = re.compile(r'\b(?:the|your|this) book (?:says|tells|asks|shows|uses|mentions|calls|gives|names|'
+                        r'describes|lists|compares|marks|warns|divides|explains)\b'
+                        r"|(?:the|your) book['\u2019]s (?:instructions|other name|page order|history)\b", re.I)
+
 
 def questions(pack):
     for unit in pack.get('units', []):
@@ -140,6 +152,12 @@ def faults(activity, grade):
     prompt = (activity.get('prompt') or activity.get('title') or '').strip()
     explanation = (activity.get('explanation') or '').strip()
     options = activity.get('options') or []
+
+    if activity.get('type') == 'dragorder' and BOOK_ORDER.search(prompt):
+        items = [str(i).strip() for i in activity.get('items') or []]
+        # "Put these page numbers in order" gives the numbers on the card, so the order is answerable.
+        if not items or not all(re.fullmatch(r'-?\d+', i) for i in items):
+            out.append('page-order-key-offscreen')
 
     if activity.get('type') == 'mcq':
         answer = activity.get('answer')
@@ -235,8 +253,25 @@ def faults(activity, grade):
     return out
 
 
+def corpus_voice(activity):
+    """Child-facing text that speaks as the book instead of about the thing being taught."""
+    fields = [activity[k] for k in ('prompt', 'title', 'body', 'hint', 'explanation')
+              if isinstance(activity.get(k), str)]
+    for k in ('items', 'options', 'steps', 'points', 'keyPoints'):
+        fields += [v for v in activity.get(k) or [] if isinstance(v, str)]
+    for pair in activity.get('pairs') or []:
+        if isinstance(pair, list):
+            fields += [str(x) for x in pair]
+    why = activity.get('why')
+    if isinstance(why, dict):
+        fields += [v for v in why.values() if isinstance(v, str)]
+    elif isinstance(why, list):
+        fields += [v for v in why if isinstance(v, str)]
+    return ['book-voice'] if any(BOOK_VOICE.search(f) for f in fields) else []
+
+
 def audit(book_filter=None):
-    rows, all_faults = [], collections.Counter()
+    rows, all_faults, all_voice = [], collections.Counter(), collections.Counter()
     for path in sorted(glob.glob(f'{PACKS}/*/pack.json')):
         pack = json.load(open(path))
         book = pack.get('id') or os.path.basename(os.path.dirname(path))
@@ -247,9 +282,11 @@ def audit(book_filter=None):
         seen = collections.Counter()
         answers = collections.Counter()
         total = 0
+        voice = collections.Counter()
         for chapter_id, lesson_id, activity in questions(pack):
             total += 1
             counts.update(faults(activity, grade))
+            voice.update(corpus_voice(activity))
             # A repeat only matters inside one lesson: "match each thing with its description" is the
             # instruction for a different matchpairs card in every lesson, and counting it book-wide
             # reported 17 duplicates in english-g10 that a child never meets twice.
@@ -266,8 +303,10 @@ def audit(book_filter=None):
             if top is not None and answers[top] / max(1, sum(answers.values())) > 0.45:
                 counts['answer-slot-bias'] = answers[top]
         all_faults.update(counts)
-        rows.append({'book': book, 'grade': grade, 'questions': total, 'faults': dict(counts)})
-    return rows, all_faults
+        all_voice.update(voice)
+        rows.append({'book': book, 'grade': grade, 'questions': total, 'faults': dict(counts),
+                     'voice': dict(voice)})
+    return rows, all_faults, all_voice
 
 
 def sample(book, limit):
@@ -302,12 +341,14 @@ def main():
         sample(args.sample[0], int(args.sample[1]))
         return
 
-    rows, totals = audit(args.book)
+    rows, totals, voice_totals = audit(args.book)
     if args.json:
-        json.dump({'books': rows, 'totals': dict(totals)}, open(args.json, 'w'), indent=1)
+        json.dump({'books': rows, 'totals': dict(totals), 'voice': dict(voice_totals)},
+                  open(args.json, 'w'), indent=1)
     if args.book:
         for name, count in totals.most_common():
             print(f'{count:6} {name}')
+        print(f'{sum(voice_totals.values()):6} book-voice (counted separately)')
         return
     questions_total = sum(row['questions'] for row in rows)
     print(f'{"book":22}{"Q":>6}{"faults":>8}{"per 100":>9}')
@@ -319,6 +360,10 @@ def main():
     print()
     for name, count in totals.most_common():
         print(f'{count:7} {name}')
+    if voice_totals:
+        worst = sorted(((sum(r['voice'].values()), r['book']) for r in rows), reverse=True)
+        print(f'\nbook-voice, counted separately ({sum(voice_totals.values())} cards site-wide; '
+              f'worst {", ".join(f"{b} {n}" for n, b in worst[:5] if n)})')
 
 
 if __name__ == '__main__':
