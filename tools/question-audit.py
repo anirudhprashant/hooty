@@ -110,6 +110,30 @@ def per_option_why(activity, options):
     return lines
 
 
+def missing_wrong_lines(activity, options):
+    """How many wrong options have no `why` line of their own.
+
+    `per_option_why` gives up and returns [] as soon as one line is missing, so a card that explains
+    its answer but nothing else read as fully covered and the child who picks a wrong option saw only
+    the generic try-again sheet. The verifier found 557 of 1,655 wrong picks in the first Class 3 book
+    with no line at all (verify 2026-12-07 19:00) while every audit read the card as covered. Counted
+    per wrong option, the unit the child meets, and never for the answer slot: the build keeps that
+    line in `explanation` by design.
+    """
+    why = activity.get('why')
+    answer = activity.get('answer')
+    if isinstance(answer, int) and 0 <= answer < len(options):
+        if isinstance(why, dict):
+            lines = [why.get(option) for option in options]
+        elif isinstance(why, list):
+            lines = [why[i] if i < len(why) else None for i in range(len(options))]
+        else:
+            return len(options) - 1
+        return sum(1 for i, line in enumerate(lines)
+                   if i != answer and not (isinstance(line, str) and line.strip()))
+    return 0
+
+
 def faults(activity, grade):
     """Every checkable thing wrong with one question. Empty list means nothing obvious is wrong."""
     out = []
@@ -146,6 +170,11 @@ def faults(activity, grade):
                 out.append('feedback-ignores-the-answer')
         if seen and 'feedback-is-not-a-reason' not in out and not REASON.search(seen):
             out.append('evidence-only' if EVIDENCE.search(seen) else 'no-reason-given')
+        # A card can explain the right answer and still leave a wrong pick with nothing: the app
+        # shows `why[option]`, so that child only meets the generic hint. Counted on its own line
+        # so the hole the per-lesson 40% floor hid cannot hide again.
+        if explanation and missing_wrong_lines(activity, options):
+            out.append('no-line-on-wrong-option')
         lengths = [len(o) for o in options]
         templated = sum(1 for o in options if ASSERTION.match(str(o).strip())) >= 3
         # Bare numbers measure digit count, not wording. "12" against 6, 8 and 6 is the odd one out
