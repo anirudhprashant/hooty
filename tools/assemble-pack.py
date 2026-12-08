@@ -119,8 +119,131 @@ for u in pack['units']:
         f = f'{WORK}/ch{num(c):02d}/explore.json'
         if os.path.exists(f): EXPLORE[num(c)] = json.load(open(f))
 
-# The deep pass keeps the lesson short by capping recall at six. That cap used to cut cards with no trace;
-# 2,620 written questions (mostly true/false) left the site that way. Every cut is named now.
+# The deep pass keeps the lesson short by capping recall at six. That cap used to sort by type (every
+# true/false last), so a lesson's best misconception card could be cut while a definition with no feedback
+# stayed — 2,620 written cards left the site that way with only their names recorded (defect #261). The
+# cards that survive are now the six that teach most, and every cut names its value and why.
+def unfair(a):
+    t, pr = a['type'], a.get('prompt') or ''
+    if re.search(r'(?<![1\d])[123]th\b', pr): return 'broken ordinal'
+    if 'computed' in a.get('tags', []) and re.search(r'formula|expression|equation|variable', pr, re.I): return 'teacher talk in a practice problem'
+    if t == 'mcq':
+        o = a.get('options') or []
+        if not all(isinstance(x, str) for x in o): return 'an option is not text'
+        if len({x.lower() for x in o}) < len(o): return 'repeated options'
+        if not isinstance(a.get('answer'), int) or not 0 <= a['answer'] < len(o): return 'bad answer index'
+        r, rest = o[a['answer']], [x for i, x in enumerate(o) if i != a['answer']]
+        if rest and len(r) > 25 and len(r) > 1.6 * max(map(len, rest)): return 'answer is the longest by far'
+        if re.search(r'all of the above|none of the above', ' '.join(o), re.I): return 'all/none of the above'
+    if t == 'fillblank':
+        if '__' not in pr and 'computed' not in a.get('tags', []): return 'no blank'   # a computed problem asks for a number
+        # A word-boundary test, not a substring one: 'ports' is not given away by 'airports', and a
+        # checker that says it is deletes a good question (7 of the 78 were this shape).
+        # A `computed` card prints the generated value in its own stem by design (copy-the-number,
+        # read-the-price), so the answer is in the prompt on purpose: reading is the exercise. Exempt
+        # it, exactly as the blank rule above is exempted.
+        if 'computed' not in a.get('tags', []) and any(len(x) > 3 and re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', pr, re.I) for x in a.get('answers', [])):
+            return 'prompt contains the answer'
+    if t == 'matchpairs' and not all(isinstance(x, str) for pair in a.get('pairs', []) for x in pair): return 'a pair is not text'
+    # \blogical\b, because 'chronological' contains 'logical': the old test threw out every sound
+    # chronology card (7 of them) for saying "chronological order".
+    if t == 'dragorder' and re.search(r'\blogical\b|\bbroad\b|\bdetail\b|most important|\bspecific\b', pr, re.I): return 'no single true order'
+    return None
+# A card the plain-English pass has already judged broken (work/plain/<pack>.json) never reaches a child, so the
+# cap must not spend one of its six slots on it: class6-sst ch2-l4's a9 took a slot and the plain pass then removed
+# it, leaving the lesson with five. Reads the same store and the same key as tools/plain.py.
+try:
+    import plain as _plain
+    _BROKEN = _plain.load(SUBJ['pack']).get('broken', {})
+except Exception:
+    _plain, _BROKEN = None, {}
+def _is_broken(a):
+    if not _plain or not _BROKEN: return False
+    try: return _plain.key(a) in _BROKEN
+    except Exception: return False
+
+_VAL_PRAISE = re.compile(r'^\s*(yes\b|no\b|keep going|well done|good job|correct\b|right\b|great\b)', re.I)
+_VAL_DEFINE = re.compile(r'^\s*(what (is|are|do you mean by)|define\b|which is the (meaning|definition)|give the (meaning|definition))', re.I)
+_VAL_APPLY = re.compile(r'\b(why|how (do|does|did|can|would)|what happens|what would|what should|suppose)\b', re.I)
+
+def card_value(a):
+    """How much one recall card teaches, with the reasons named so a cut can be read rather than trusted.
+
+    Worth a place among the six: it explains every wrong answer, it makes the child produce or handle
+    something instead of picking a label, it asks why or how rather than what-is, and its explanation is a
+    reason rather than praise.
+    """
+    v, why = 0.0, []
+    t = a.get('type') or ''
+    opts = a.get('options') or []
+    ans = a.get('answer')
+    whys = a.get('why') or {}
+    if t == 'mcq' and opts:
+        wrong = [o for i, o in enumerate(opts) if i != ans]
+        got = sum(1 for o in wrong if (whys.get(o) or '').strip())
+        if wrong and got == len(wrong):
+            v += 2.0; why.append('every wrong option explains itself')
+        elif got:
+            v += 0.75; why.append(f'{got} of {len(wrong)} wrong options explained')
+        else:
+            why.append('no per-option feedback')            # the sheet still shows the card's explanation
+    if t in ('matchpairs', 'dragorder'):
+        v += 1.5; why.append('the child does something with the pieces')
+    if t == 'fillblank':
+        v += 1.0; why.append('the child writes the answer')
+    if t == 'truefalse':
+        why.append('a guess is worth half, kept only for variety')
+    d = a.get('difficulty', 2) or 2
+    if d >= 2:
+        v += 0.5; why.append(f'difficulty {d}')
+    ex = (a.get('explanation') or '').strip()
+    if len(ex) >= 40 and not _VAL_PRAISE.match(ex):
+        v += 0.5; why.append('the explanation gives a reason')
+    pr = (a.get('prompt') or '').strip()
+    if _VAL_DEFINE.match(pr):
+        v -= 0.5; why.append('asks for a definition rather than the idea')
+    elif _VAL_APPLY.search(pr):
+        v += 0.5; why.append('asks why or how, not just what')
+    return round(v, 2), why
+
+
+def keep_best(recall, cap=6):
+    """Keep the lesson's own idea first, then the cards that teach most.
+
+    Value decides; a type the set does not have yet gets a half-point nudge, so a mixed practice set wins a
+    tie without a strong card ever losing to a weak one for its shape. True/false is the one hard limit
+    (two), because past two a set is half guessable.
+    """
+    idea = sorted((a for a in recall if 'concept-practice' in (a.get('tags') or [])),
+                  key=lambda a: a.get('difficulty', 2))[:4]
+    idea_ids = {id(a) for a in idea}
+    ranked = sorted((a for a in recall if id(a) not in idea_ids and not unfair(a) and not _is_broken(a)),
+                    key=lambda a: (-card_value(a)[0], a.get('difficulty', 2)))
+    # The lint below drops a card whose prompt repeats one already on the lesson, so choosing a duplicate
+    # would waste a slot and leave the lesson a card short (seen in five class6-sst lessons).
+    def prompt_key(a): return re.sub(r'\W+', ' ', (a.get('prompt') or '').lower()).strip()
+    kept = list(idea); types = {}
+    for a in idea:
+        types[a.get('type')] = types.get(a.get('type'), 0) + 1
+    kept_keys = {prompt_key(a) for a in kept}
+    remaining = list(ranked)
+    while remaining and len(kept) < cap:
+        pool = [i for i in range(len(remaining)) if prompt_key(remaining[i]) not in kept_keys] or list(range(len(remaining)))
+        best_i = max(pool, key=lambda i: (card_value(remaining[i])[0] + (0.5 if remaining[i].get('type') not in types else 0.0), remaining[i].get('difficulty', 2)))
+        a = remaining.pop(best_i)
+        t = a.get('type')
+        if t == 'truefalse' and types.get(t, 0) >= 2:
+            continue
+        kept.append(a); types[t] = types.get(t, 0) + 1; kept_keys.add(prompt_key(a))
+    if len(kept) < min(cap, len(recall)):   # a set made only of true/false must not shrink
+        for a in ranked:
+            if id(a) in {id(x) for x in kept}: continue
+            kept.append(a)
+            if len(kept) >= cap: break
+    others = sorted((a for a in kept if id(a) not in idea_ids), key=lambda a: a.get('difficulty', 2))
+    return idea + others
+
+
 trim_log = []
 # understanding (tools/deepen.py): a think-it-through card after the opening explanation, then the recall questions (capped),
 # then reasoning questions whose wrong options each explain the misunderstanding behind them.
@@ -145,17 +268,14 @@ for u in pack['units']:
             recall = [a for a in acts if a not in teach and 'computed' not in a.get('tags', [])]
             comp = [a for a in acts if 'computed' in a.get('tags', [])]
             qs = rec.get('questions', [])
-            if len(qs) >= 3 and len(recall) > 6:      # keep variety: one true/false too many goes first
-                # A card tagged 'concept-practice' asks the lesson's idea rather than recalling a definition, so it is
-                # never the card this cap throws away: mathematics-g6-ch2-l2's four idea questions came out here before
-                # they reached the maths cap below (defect #153).
-                idea = sorted((a for a in recall if 'concept-practice' in (a.get('tags') or [])), key=lambda a: a.get('difficulty', 2))[:4]
-                rest = [a for a in recall if 'concept-practice' not in (a.get('tags') or [])]
-                rest.sort(key=lambda a: a['type'] == 'truefalse')
-                kept = idea + sorted(rest[:max(2, 6 - len(idea))], key=lambda a: a.get('difficulty', 2))
+            if len(qs) >= 3 and len(recall) > 6:      # keep the six that teach most, not the six that came first
+                kept = keep_best(recall)
+                kept_ids = {id(a) for a in kept}
                 # A written question that never reaches a child is a content loss, not a tidy-up. Name every one.
                 for a in recall:
-                    if a not in kept: trim_log.append((lesson['id'], a.get('id'), a.get('type')))
+                    if id(a) not in kept_ids:
+                        _v, _w = card_value(a)
+                        trim_log.append((lesson['id'], a.get('id'), a.get('type'), _v, '; '.join(_w) or 'nothing to recommend it'))
                 recall = kept
             cards = [{'type': 'mcq', 'id': f"{lesson['id']}-d{j}", 'difficulty': 3, 'tags': ['deep', q.get('skill') or 'reasoning'], 'prompt': q['prompt'], 'options': q['options'], 'answer': q['answer'],
                       'why': {o: q['why'][i] for i, o in enumerate(q['options']) if i != q['answer'] and i < len(q.get('why', []))},
@@ -233,32 +353,6 @@ def clean(o):
     if isinstance(o, list): return [clean(x) for x in o]
     if isinstance(o, dict): return {k: (v if k in ('id', 'type', 'src', 'tags', 'gen') else clean(v)) for k, v in o.items()}
     return o
-def unfair(a):
-    t, pr = a['type'], a.get('prompt') or ''
-    if re.search(r'(?<![1\d])[123]th\b', pr): return 'broken ordinal'
-    if 'computed' in a.get('tags', []) and re.search(r'formula|expression|equation|variable', pr, re.I): return 'teacher talk in a practice problem'
-    if t == 'mcq':
-        o = a.get('options') or []
-        if not all(isinstance(x, str) for x in o): return 'an option is not text'
-        if len({x.lower() for x in o}) < len(o): return 'repeated options'
-        if not isinstance(a.get('answer'), int) or not 0 <= a['answer'] < len(o): return 'bad answer index'
-        r, rest = o[a['answer']], [x for i, x in enumerate(o) if i != a['answer']]
-        if rest and len(r) > 25 and len(r) > 1.6 * max(map(len, rest)): return 'answer is the longest by far'
-        if re.search(r'all of the above|none of the above', ' '.join(o), re.I): return 'all/none of the above'
-    if t == 'fillblank':
-        if '__' not in pr and 'computed' not in a.get('tags', []): return 'no blank'   # a computed problem asks for a number
-        # A word-boundary test, not a substring one: 'ports' is not given away by 'airports', and a
-        # checker that says it is deletes a good question (7 of the 78 were this shape).
-        # A `computed` card prints the generated value in its own stem by design (copy-the-number,
-        # read-the-price), so the answer is in the prompt on purpose: reading is the exercise. Exempt
-        # it, exactly as the blank rule above is exempted.
-        if 'computed' not in a.get('tags', []) and any(len(x) > 3 and re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', pr, re.I) for x in a.get('answers', [])):
-            return 'prompt contains the answer'
-    if t == 'matchpairs' and not all(isinstance(x, str) for pair in a.get('pairs', []) for x in pair): return 'a pair is not text'
-    # \blogical\b, because 'chronological' contains 'logical': the old test threw out every sound
-    # chronology card (7 of them) for saying "chronological order".
-    if t == 'dragorder' and re.search(r'\blogical\b|\bbroad\b|\bdetail\b|most important|\bspecific\b', pr, re.I): return 'no single true order'
-    return None
 GRADED = lambda a: a['type'] not in ('concept', 'hook', 'passage', 'media', 'worked', 'explore', 'explain')
 
 
@@ -384,11 +478,14 @@ if dropped:
     for why, aid, lid in drop_log: print(f'lint dropped: {aid} in {lid} — {why}')
 if trim_log:
     # Name them, but keep the build log readable: the full list goes to a file, the log gets the count and eight.
+    # Each entry carries the card's value and the reasons, so a cut can be read rather than trusted (#261).
     _tf = f"{ROOT}/work/qa/recall-trimmed-{SUBJ['pack']}.json"
-    json.dump([{'lesson': l, 'card': c, 'type': t} for l, c, t in trim_log], open(_tf, 'w'), indent=1, ensure_ascii=False)
-    _ids = ', '.join(f'{c} in {l}' for l, c, t in trim_log[:8])
+    json.dump([{'lesson': l, 'card': c, 'type': t, 'value': v, 'because': b} for l, c, t, v, b in trim_log], open(_tf, 'w'), indent=1, ensure_ascii=False)
+    _ids = ', '.join(f'{c} in {l}' for l, c, t, v, b in trim_log[:8])
     if len(trim_log) > 8: _ids += f' … (+{len(trim_log) - 8} more)'
-    print(f'recall cap trimmed {len(trim_log)} written cards ({_tf}): {_ids}')
+    _n = sum(1 for x in trim_log if x[2] == 'truefalse')
+    _weak = sum(1 for x in trim_log if x[3] <= 1.0)
+    print(f'recall cap trimmed {len(trim_log)} written cards ({_n} true/false, {_weak} valued at 1.0 or less) ({_tf}): {_ids}')
 
 # a chapter cannot cite a page past its own end (answer-key pages at the back of a PDF have no printed number)
 if KEY != 'sst6':
