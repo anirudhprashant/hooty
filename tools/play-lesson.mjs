@@ -245,6 +245,37 @@ for (; steps < 60; steps++) {
     if (process.env.FOLD_STRICT) folds.push(line);
   }
 
+  // PROBE_ID=<activity id> prints that card's own boxes when it is on screen, so a layout fix is measured rather
+  // than guessed at: the card, the panel that scrolls, the action bar and the button inside it.
+  if (process.env.PROBE_ID && process.env.PROBE_ID === state.id) {
+    const geom = await page.evaluate((sel) => {
+      const box = (e) => {
+        if (!e) return null;
+        const b = e.getBoundingClientRect();
+        return { top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height), sh: e.scrollHeight, ch: e.clientHeight };
+      };
+      const act = document.querySelector(sel);
+      const bar = act?.querySelector('.activity__actions');
+      return {
+        cut: act ? act.classList.contains('is-cut') : null,
+        act: box(act),
+        bubble: box(act?.querySelector('.concept-talk__bubble, .worked__steps, .explain__reveal')),
+        bar: box(bar),
+        next: box(bar?.querySelector('.btn--primary')),
+        doc: document.documentElement.scrollHeight,
+        win: innerHeight,
+        stage: box(document.querySelector('.lesson__stage')),
+        tail: [...(document.querySelector('.lesson__stage')?.children || [])]
+          .filter((e) => !e.matches('.activity, .visually-hidden'))
+          .map((e) => ({ cls: e.className.toString().slice(0, 40), ...box(e) })),
+        stagePad: (() => { const s = getComputedStyle(document.querySelector('.lesson__stage') || document.body); return `${s.paddingTop}/${s.paddingBottom}`; })(),
+        bodyTail: [...document.body.children].map((e) => ({ cls: e.tagName + '.' + e.className.toString().slice(0, 30), ...box(e) })),
+        lessonBox: box(document.querySelector('.lesson')),
+      };
+    }, `.activity[data-activity-id="${process.env.PROBE_ID}"]`);
+    console.log(`  PROBE ${JSON.stringify(geom)}`);
+  }
+
   // The same activity rendering three times in a row means the walker is
   // stuck in a loop rather than progressing.
   const marker = `${state.kind}|${state.id}|${state.prompt}|${state.progress || ''}`;

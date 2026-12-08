@@ -64,6 +64,12 @@ export default {
       if (i === 0) content.append(el('p', { class: 'concept-line__hint', text: w('Tap any word to hear it.') }));
       bubble.replaceChildren(content);
       ctx.markWords?.(bubble);
+      // On a phone the bubble is its own panel: a new line opens at its top, and a line longer than the panel says
+      // so with a fade at its foot rather than hiding the rest behind a hard edge. Wide screens never scroll here.
+      requestAnimationFrame(() => {
+        bubble.scrollTop = 0;
+        root.classList.toggle('is-cut', bubble.scrollHeight > bubble.clientHeight + 2);
+      });
       dots.childNodes.forEach((d, n) => d.classList.toggle('is-on', n <= i));
       next.textContent = i === steps.length - 1 ? w('Got it, continue') : w('Next');
       back.hidden = i === 0 && !ctx.canGoBack?.();
