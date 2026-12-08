@@ -1349,10 +1349,27 @@ function renderActivity() {
     if (first) first.focus({ preventScroll: true });
   });
   // A case study: the same short passage sits above each of its questions.
-  if (activity.context) rendered.root.querySelector('.activity__prompt')?.before(el('div', { class: 'case-box' }, [
-    el('p', { class: 'worked__kicker', text: bookWord(packById(s.lesson.packId)?.language, 'Read this first') }),
-    el('p', { class: 'case-box__text', text: activity.context }),
-  ]));
+  if (activity.context) {
+    const box = el('div', { class: 'case-box' }, [
+      el('p', { class: 'worked__kicker', text: bookWord(packById(s.lesson.packId)?.language, 'Read this first') }),
+      el('p', { class: 'case-box__text', text: activity.context }),
+    ]);
+    // On a phone the passage is the card's one scrolling panel, so a long case still leaves the question and
+    // every option on screen. While more of the passage is below the edge, a small down chevron sits on the
+    // panel's foot and the last line fades under it: the child is told to scroll instead of finding a sentence
+    // that stops mid-thought. It goes away the moment the end is reached, and above 699 px it never appears.
+    const cue = el('span', { class: 'case-box__more', 'aria-hidden': 'true' }, [icon('down', { size: 20 })]);
+    // Tapping the cue scrolls the passage a panel's worth: a child who reads it as a button still gets there,
+    // and a screen reader skips it because the panel itself scrolls natively.
+    cue.addEventListener('click', () => box.scrollBy({ top: box.clientHeight * 0.8, behavior: 'smooth' }));
+    rendered.root.querySelector('.activity__prompt')?.before(el('div', { class: 'case-wrap' }, [box, cue]));
+    const markCut = () => {
+      const more = box.scrollHeight - box.clientHeight - Math.round(box.scrollTop) > 2;
+      rendered.root.classList.toggle('is-cut', more);
+    };
+    box.addEventListener('scroll', markCut, { passive: true });
+    requestAnimationFrame(markCut);
+  }
   // Warm-up problems come with a picture of the situation; harder ones show it afterwards, with the worked steps.
   if (activity.modelSpec && activity.type !== 'worked' && activity.difficulty === 1) {
     const m = renderModel(activity.modelSpec);

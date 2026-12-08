@@ -1307,6 +1307,49 @@ html.picture-open, html.picture-open body { overflow: hidden; }
   .explain__points { gap: 4px; }
 }
 
+/* ===== a case-study question on a phone: the passage reads, the choices stay =====
+   An exam case card puts a 300-460 character passage above the question and its four options. With Hooty's
+   strip above it the card measured 708 px at 390 and the page 960 (+116): option D sat under the bottom edge
+   cut mid-sentence, so a child chose from four choices while only three and a half were visible. The strip
+   goes, for the same reason a worked example has none on a phone, and the passage becomes the card's one
+   scrolling panel — the question and every option stay put. Nothing is dropped: while more of the passage is
+   below the edge a small down chevron sits on the panel's foot and the last line fades under it, so the cut
+   reads as "scroll" and not as a sentence that stops mid-thought. Above 699 px nothing changes here. */
+.case-wrap { margin: 0 0 var(--s4); }
+.case-wrap .case-box { margin: 0; }
+.case-box__more { display: none; }
+@media (max-width: 699px) {
+  .lesson:has(.case-box) .mascot-strip { display: none; }
+  .lesson .activity:has(.case-box) {
+    display: flex; flex-direction: column;
+    max-height: calc(100dvh - 88px);
+  }
+  .lesson .activity:has(.case-box) > :not(.case-wrap) { flex: 0 0 auto; }
+  .lesson .activity:has(.case-box) .case-wrap {
+    position: relative; flex: 0 1 auto; min-height: 96px;
+    display: flex;
+  }
+  .lesson .activity:has(.case-box) .case-box {
+    flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  }
+  /* the chevron is the cue, and the passage dissolves into the panel's foot under it: text fades out over
+     the last 28 px and the 26 px behind the chevron is fully clear, so the cue never sits on a visible letter */
+  .lesson .activity:has(.case-box).is-cut .case-box {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 54px), transparent calc(100% - 26px));
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 54px), transparent calc(100% - 26px));
+  }
+  .lesson .activity:has(.case-box).is-cut .case-box__more {
+    display: grid; place-items: center;
+    position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%);
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--surface); color: var(--text-muted);
+    box-shadow: 0 2px 7px rgba(40, 24, 60, 0.18);
+    cursor: pointer;
+  }
+  .case-box__more .icon { width: 20px; height: 20px; }
+}
+
 /* explorables: a simulation with sliders and self-ticking challenges */
 .explore__stage { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: #fff7e8; margin: var(--s2) 0; touch-action: pan-y; }
 /* A simulation is the thing a child looks at, so it takes the card's full width instead of the 16px gutter the
