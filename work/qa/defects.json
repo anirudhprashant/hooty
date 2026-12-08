@@ -1,5 +1,5 @@
 {
- "next": 294,
+ "next": 306,
  "items": [
   {
    "id": 1,
@@ -5652,7 +5652,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-08 21:04",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5660,11 +5660,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "at 390x844 (tools/play-lesson.mjs WRONG=bushy on the-world-around-us-g3-ch4-l2) step 21 went from page 960 (+116, option D cut mid-sentence) to page 860 (+16 = the app's own bottom padding): the case card is 80-788 and every option ends at 772; the same fix takes every chapter-exam case card from +116..+214 to +16..+64 with all four options inside 844"
+    },
+    {
+     "at": "2026-12-09 04:38",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b8f842c: the-world-around-us-g3-ch4-l2-d3 at 390x844 page overflow +116 -> +16, passage complete and all four options visible (last ends 772, card 80-788)."
     }
    ],
    "fixed_at": "2026-12-09 01:53",
    "fix_commit": "b0f9bb69",
-   "fix_evidence": "at 390x844 (tools/play-lesson.mjs WRONG=bushy on the-world-around-us-g3-ch4-l2) step 21 went from page 960 (+116, option D cut mid-sentence) to page 860 (+16 = the app's own bottom padding): the case card is 80-788 and every option ends at 772; the same fix takes every chapter-exam case card from +116..+214 to +16..+64 with all four options inside 844"
+   "fix_evidence": "at 390x844 (tools/play-lesson.mjs WRONG=bushy on the-world-around-us-g3-ch4-l2) step 21 went from page 960 (+116, option D cut mid-sentence) to page 860 (+16 = the app's own bottom padding): the case card is 80-788 and every option ends at 772; the same fix takes every chapter-exam case card from +116..+214 to +16..+64 with all four options inside 844",
+   "verified_at": "2026-12-09 04:38",
+   "verify_evidence": "hooty.org build 0b8f842c: the-world-around-us-g3-ch4-l2-d3 at 390x844 page overflow +116 -> +16, passage complete and all four options visible (last ends 772, card 80-788)."
   },
   {
    "id": 291,
@@ -5697,6 +5705,210 @@
    "found_at": "2026-12-09 02:33",
    "status": "open",
    "evidence": "Four rewritten cards in the 9 Dec social-science-g7 pass keep options-are-permutations after every other check clears: each option is a different pairing of two facts, so the child must know which pairing is true. Same false-positive family as #253 (paired comparisons) but for swapped pairs.",
+   "history": []
+  },
+  {
+   "id": 294,
+   "title": "The tall-card phone ceiling was 64px short, so a concept card clipped the Next button (+101px) and a revealed worked card still scrolled (+55px)",
+   "where": "science-g9-ch1-l1 step 5 concept a1; mathematics-g7-ch2-l1 w2 revealed at 390x844; live build 5cc5476d",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-09 04:38",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-09 04:38",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Concept cards use the worked card's one-screen treatment; both card families now cap at calc(100dvh - 152px) after measuring 24px stage foot + 48px tab bar under the card. PROBE at 390: science-g9-ch1-l1-a1 doc 844 = win, Next 700-756; mathematics-g7-ch2-l1-w2 page +55 -> 0."
+    },
+    {
+     "at": "2026-12-09 04:38",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b8f842c (2026-12-08T22:58:45Z): Concept cards use the worked card's one-screen treatment; both card families now cap at calc(100dvh - 152px) after measuring 24px stage foot + 48px tab bar under the card. PROBE at 390: science-g9-ch1-l1-a1 doc 844 = win, Next 700-756; mathematics-g7-ch2-l1-w2 page +55 -> 0."
+    }
+   ],
+   "fixed_at": "2026-12-09 04:38",
+   "fix_commit": "8d3c0509",
+   "fix_evidence": "Concept cards use the worked card's one-screen treatment; both card families now cap at calc(100dvh - 152px) after measuring 24px stage foot + 48px tab bar under the card. PROBE at 390: science-g9-ch1-l1-a1 doc 844 = win, Next 700-756; mathematics-g7-ch2-l1-w2 page +55 -> 0.",
+   "verified_at": "2026-12-09 04:38",
+   "verify_evidence": "hooty.org build 0b8f842c (2026-12-08T22:58:45Z): Concept cards use the worked card's one-screen treatment; both card families now cap at calc(100dvh - 152px) after measuring 24px stage foot + 48px tab bar under the card. PROBE at 390: science-g9-ch1-l1-a1 doc 844 = win, Next 700-756; mathematics-g7-ch2-l1-w2 page +55 -> 0."
+  },
+  {
+   "id": 295,
+   "title": "A Grade 7 maths worked example taught \"4 - 2 times 10 = 20 seats\", which reads left to right as 6 - 24",
+   "where": "mathematics-g7-ch2-l1 w1/w2 (steps 8 and 34), live build 5cc5476d",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-09 04:38",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-09 04:38",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Card and gen template now read \"(4 - 2) x 10 = 20 seats\" / \"({a} - {c}) x {b} = {answer} seats\"; rebuilt mathematics-g7 and read the generator draw \"(6 - 2) x 10 = 40 seats\" at 390."
+    },
+    {
+     "at": "2026-12-09 04:38",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b8f842c (2026-12-08T22:58:45Z): Card and gen template now read \"(4 - 2) x 10 = 20 seats\" / \"({a} - {c}) x {b} = {answer} seats\"; rebuilt mathematics-g7 and read the generator draw \"(6 - 2) x 10 = 40 seats\" at 390."
+    }
+   ],
+   "fixed_at": "2026-12-09 04:38",
+   "fix_commit": "8d3c0509",
+   "fix_evidence": "Card and gen template now read \"(4 - 2) x 10 = 20 seats\" / \"({a} - {c}) x {b} = {answer} seats\"; rebuilt mathematics-g7 and read the generator draw \"(6 - 2) x 10 = 40 seats\" at 390.",
+   "verified_at": "2026-12-09 04:38",
+   "verify_evidence": "hooty.org build 0b8f842c (2026-12-08T22:58:45Z): Card and gen template now read \"(4 - 2) x 10 = 20 seats\" / \"({a} - {c}) x {b} = {answer} seats\"; rebuilt mathematics-g7 and read the generator draw \"(6 - 2) x 10 = 40 seats\" at 390."
+  },
+  {
+   "id": 296,
+   "title": "A second वषार् ऋतु instance sat in hindi-g7 ch07 deep.json and the rebuilt pack surfaced it; the Hindi gate refused the publish",
+   "where": "work/hindi-g7/ch07/deep.json, option of the Hemant-to-next-season recall card, publish 9 Dec 04:25",
+   "kind": "text",
+   "found_by": "integrator",
+   "found_at": "2026-12-09 04:38",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-09 04:38",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Source option repaired to वर्षा ऋतु; hindi-g7 rebuilt, local hindi-scan 0 lessons; live pack has 0 वषार् and 302 clean वर्षा."
+    },
+    {
+     "at": "2026-12-09 04:38",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b8f842c (2026-12-08T22:58:45Z): Source option repaired to वर्षा ऋतु; hindi-g7 rebuilt, local hindi-scan 0 lessons; live pack has 0 वषार् and 302 clean वर्षा."
+    }
+   ],
+   "fixed_at": "2026-12-09 04:38",
+   "fix_commit": "0b8f842c",
+   "fix_evidence": "Source option repaired to वर्षा ऋतु; hindi-g7 rebuilt, local hindi-scan 0 lessons; live pack has 0 वषार् and 302 clean वर्षा.",
+   "verified_at": "2026-12-09 04:38",
+   "verify_evidence": "hooty.org build 0b8f842c (2026-12-08T22:58:45Z): Source option repaired to वर्षा ऋतु; hindi-g7 rebuilt, local hindi-scan 0 lessons; live pack has 0 वषार् and 302 clean वर्षा."
+  },
+  {
+   "id": 297,
+   "title": "hindi-g9 ch4-l2 a9 showed Latin HMV in a child-facing Hindi true/false card, which the Hindi gate flags as unreadable",
+   "where": "work/hindi-g9/ch04/ship/2.json activity ch4-l2-a9, publish 9 Dec 04:25",
+   "kind": "text",
+   "found_by": "integrator",
+   "found_at": "2026-12-09 04:38",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-09 04:38",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Card prompt and explanation rewritten in Devanagari as एच.एम.वी.; hindi-g9 rebuilt, live pack has 0 HMV and 2 एच.एम.वी., hindi-scan --live 0 lessons."
+    },
+    {
+     "at": "2026-12-09 04:38",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b8f842c (2026-12-08T22:58:45Z): Card prompt and explanation rewritten in Devanagari as एच.एम.वी.; hindi-g9 rebuilt, live pack has 0 HMV and 2 एच.एम.वी., hindi-scan --live 0 lessons."
+    }
+   ],
+   "fixed_at": "2026-12-09 04:38",
+   "fix_commit": "0b8f842c",
+   "fix_evidence": "Card prompt and explanation rewritten in Devanagari as एच.एम.वी.; hindi-g9 rebuilt, live pack has 0 HMV and 2 एच.एम.वी., hindi-scan --live 0 lessons.",
+   "verified_at": "2026-12-09 04:38",
+   "verify_evidence": "hooty.org build 0b8f842c (2026-12-08T22:58:45Z): Card prompt and explanation rewritten in Devanagari as एच.एम.वी.; hindi-g9 rebuilt, live pack has 0 HMV and 2 एच.एम.वी., hindi-scan --live 0 lessons."
+  },
+  {
+   "id": 298,
+   "title": "english-g2 feedback mostly restates the fact: 357 no-reason-given, 175 wrong options with no line, 14 praise-only lines, 2 that ignore the chosen option",
+   "where": "work/english-g2/ch*/ship/*.json -a cards; 838 questions, 71 faults per 100; ch1-l1-a2 offers Red/Black/Green and explains Blue only",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-09 04:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 299,
+   "title": "english-g2 option shapes give the answer away: 7 permutation option sets and 8 cards where the correct option is the longest",
+   "where": "ch6-l3 a5/a9 and ch7-l1-a9 permutations; ch2-l1-a9, ch1-l2-x2, ch2-l4-a7, ch10-l2-a4, ch10-l3-a3 longest",
+   "kind": "data",
+   "found_by": "critic",
+   "found_at": "2026-12-09 04:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 300,
+   "title": "english-g2 asks 7 pure-recall questions on a story book: colour and place details a child holds rather than thinks about",
+   "where": "ch1-l1-a2, ch6-l3-a5, ch4-l3-a2 and four more in the critic's 9 Dec sample",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-09 04:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 301,
+   "title": "hindi-g9 in-lesson feedback never names a cause (427) and 270 wrong options have no line, so a wrong pick gets the generic sheet",
+   "where": "work/hindi-g9/ch*/ship/*.json; worst ch1 all lessons, ch3-l2..l5, ch5-l4/l5, ch12-l4/l5",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-09 04:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 302,
+   "title": "hindi-g9 has 8 cards testing facts its lesson body never gives: Lucknow University, three poetry collections, the Girija Devi book, MangalGaur, Ram's fourteen years",
+   "where": "ch4-l1-a4/a6/a8, ch2-l1-a9, ch4-l5-a7/a9, ch9-l4-a2/a6",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-09 04:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 303,
+   "title": "hindi-g9 repeats four facts across two cards in one lesson, and 6 recall questions use dates/places the audit only checks in English",
+   "where": "ch1-l3 a2+d2, ch3-l3 a2+d2, ch5-l4 a6+d2, ch4-l6 a9+d3; ch2-l1-a2 etc.",
+   "kind": "data",
+   "found_by": "critic",
+   "found_at": "2026-12-09 04:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 304,
+   "title": "science-g9 explanations restate the answer instead of teaching: 464 of 968 give no reason and 281 questions carry no wrong-option line",
+   "where": "work/science-g9/ch*/ship/*.json; worst ch13 51 of 76 faulted",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-09 04:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 305,
+   "title": "science-g9 formula cards offer the same two words in four arrangements (21 permutations), so the shape gives the answer away",
+   "where": "ch7-l5 work/time, ch7-l6 load/effort, ch10-l5 wavelength x frequency",
+   "kind": "data",
+   "found_by": "critic",
+   "found_at": "2026-12-09 04:39",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
