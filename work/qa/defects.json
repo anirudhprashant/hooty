@@ -1,5 +1,5 @@
 {
- "next": 286,
+ "next": 287,
  "items": [
   {
    "id": 1,
@@ -5010,9 +5010,19 @@
    "kind": "design",
    "found_by": "teach",
    "found_at": "2026-12-05 17:46",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-08 17:22",
+     "to": "fixed",
+     "why": "",
+     "evidence": "390x844 card box after: worked mathematics-g2-ch9-l6 w1 80-833 with the step panel at 0 scroll (page was 1062/+218), worked mathematics-g8-ch8-l5 w2 80-836 with a 7px panel scroll, explain mathematics-g8-ch2-l3 chk revealed 80-827 with the reveal 344=content (page was 1050/+206); question stays above the answer, buttons on screen, Hindi hindi-g4-ch1-l1 4 steps 80-592 no clipped matra; 375x667 and 1280x900 play clean; gates design-audit 181/0 fold-audit 181/0."
+    }
+   ],
+   "fixed_at": "2026-12-08 17:22",
+   "fix_commit": "7f86dd59",
+   "fix_evidence": "390x844 card box after: worked mathematics-g2-ch9-l6 w1 80-833 with the step panel at 0 scroll (page was 1062/+218), worked mathematics-g8-ch8-l5 w2 80-836 with a 7px panel scroll, explain mathematics-g8-ch2-l3 chk revealed 80-827 with the reveal 344=content (page was 1050/+206); question stays above the answer, buttons on screen, Hindi hindi-g4-ch1-l1 4 steps 80-592 no clipped matra; 375x667 and 1280x900 play clean; gates design-audit 181/0 fold-audit 181/0."
   },
   {
    "id": 251,
@@ -5564,6 +5574,17 @@
    "found_at": "2026-12-08 03:45",
    "status": "open",
    "evidence": "question-audit's new book-voice section counts 78 cards site-wide (counted separately from faults so it does not shift any book's baseline). The 03:00 verify named 20 by a narrower pattern; two were real harm and are fixed (mathematics-g1-ch1-l2-a3 true/false, the ch1-l3 worked reason, english-g3-ch4-l3-d6 and its case passage)."
+  },
+  {
+   "id": 286,
+   "title": "Kannada carry cannot tell whether a virama-led head belongs to the line before or the word after: 26 candidates, 6 read as nonsense",
+   "where": "tools/kannada-repair.py leading_fragment()/carry_head(); measured over work/kn/*/*.txt on 8 Dec",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-08 16:53",
+   "status": "open",
+   "evidence": "8 Dec 16:35 pass: 91 damaged lines still wait (#260), 0 repairable. The one untried move was letting leading_fragment count a token that opens on the virama (mid_word() already says a line cannot open on one), so 'À ುÀ ್ನ' would complete the word above. Prototyped: 26 carries pass clean_candidate/keeps_words/keeps_letters. Nine read right — work/kn/kannada-g1/p1-01-p074 'ಮಾತುಗಳಿಗೆ ಅರ್ಥ ಬರುತz' + '್ತ .É' -> 'ಮಾತುಗಳಿಗೆ ಅರ್ಥ ಬರುತ್ತದೆ', p2-01-p068 'ಕಂಬ ಎಂದು ಕgಂÉ iÀುಲಾಗುತz' + '್ತ .É' -> 'ಕಂಬ ಎಂದು ಕರೆಯಲಾಗುತ್ತದೆ', p2-01-p020 'ವ್ಯಂಜನಾಕg' + '್ಷ À' -> 'ವ್ಯಂಜನಾಕ್ಷರ', p2-01-p014 'ಗº' + '್ರ À' -> 'ಗ್ರಹ'. But six are wrong because the same head can be the start of the NEXT word: kannada-sl-g3/p1-01-p011 'ಸಂಬಂಧಿಸಿದ ಪ±' + '್ರ ್ನÉ' -> 'ಸಂಬಂಧಿಸಿದ ಪ್ರಶ್ನೆ', leaving 'ಗಳಿಗೆ' behind (ಪ್ರಶ್ನೆಗಳಿಗೆ split in two; the printed page sets the red instruction on one line), and p035 'ಚPª' + '್ರÀ ುÀ' -> 'ಟೆಂಪೋದ ಒಂದು ಚಕ್ರವು' (sentence cut at a word boundary the print does not use); g3 'ಆಧುನಿಕ ಶಿಕಣ' + '್ಷ' -> 'ಶಿಕಣ್ಷ' (ಕ್ಷ belongs to ಕ್ಷೇತ್ರ next), 'ಪಬ' + '್ರ' -> 'ಪಬ್ರ' (ಪ್ರಬಂಧ). The ENDINGS guard refuses the ಗಳಿಗೆ case but not the others, so the rule was reverted and both pages restored from the work repo. What is needed is the printed line's own extent (page-level reassembly that knows where the print broke), not another token rule.",
+   "history": []
   }
  ]
 }
