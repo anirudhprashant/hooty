@@ -1,0 +1,39 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch7-l5",
+ "id": "english-g1-ch7-l5-a8",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "You cut the riddle vegetable. What may happen?",
+  "options": [
+   "You may cry when cut.",
+   "It turns green.",
+   "It turns purple.",
+   "It comes in a bunch."
+  ],
+  "answer": 0,
+  "explanation": "Yes. The riddle vegetable makes you cry if you cut it."
+ },
+ "after": {
+  "prompt": "You cut the riddle vegetable. What may happen?",
+  "options": [
+   "It turns green inside.",
+   "You may cry when cut.",
+   "It turns purple inside.",
+   "It comes in a bunch."
+  ],
+  "answer": 1,
+  "explanation": "Cutting an onion stings your eyes, so you may cry. Green and purple are colour clues, and 'comes in a bunch' is the banana clue, so none of those happen when you cut it.",
+  "why": {
+   "It turns green inside.": "Green is a colour clue for another riddle, not what happens when you cut it.",
+   "You may cry when cut.": null,
+   "It turns purple inside.": "Purple is only a colour clue here.",
+   "It comes in a bunch.": "A bunch is the banana clue, not the cutting clue."
+  }
+ },
+ "why": "the old feedback said 'Yes' and never met the child who picked a clue from another riddle; the new one sends each wrong clue back where it came from"
+}

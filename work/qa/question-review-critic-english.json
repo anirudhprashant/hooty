@@ -12,23 +12,78 @@
    "live_verified": "not yet: the 12 rewrites are in work/qa/question-fixes/english-g2 only, unapplied to the lesson source; the teach lane applies, the integrator publishes. Next pass reads them back from https://hooty.org/content/packs/english-g2/pack.json.",
    "note": "First pass on this book, so it started at 71 faults per 100 with no fixes. Twelve rewrites, all answerable from the lesson's own body, each checked against the audit's own REASON regex and against the correct-option-is-longest test; answers spread over slots 0/1/2/3 (2,3,1,2,3,1,2,0,3,1,2,0) so the pass does not add slot bias. The 3 page-order dragorder cards (ch3-l1-a8, ch4-l4-a7, ch11-l6-a6) are flagged as needs-source in the finds file: they cannot be rewritten without a new ordering key."
   },
-  "english-g10": {"last_reviewed": "2026-11-28", "questions_read": 30, "fixes_written": 12},
-  "english-g8": {"last_reviewed": "2026-11-29", "questions_read": 30, "fixes_written": 20},
-  "english-g5": {"last_reviewed": "2026-11-30", "questions_read": 30, "fixes_written": 26},
-  "english-g6": {"last_reviewed": "2026-12-02", "questions_read": 30, "fixes_written": 30},
-  "english-g3": {"last_reviewed": "2026-12-05", "questions_read": 30, "fixes_written": 28},
-  "english-g9": {"last_reviewed": "2026-12-06", "questions_read": 30, "fixes_written": 23},
-  "english-g4": {"last_reviewed": "2026-12-06", "questions_read": 30, "fixes_written": 30},
-  "english-g7": {"last_reviewed": "2026-12-07", "questions_read": 30, "fixes_written": 25}
+  "english-g10": {
+   "last_reviewed": "2026-11-28",
+   "questions_read": 30,
+   "fixes_written": 12
+  },
+  "english-g8": {
+   "last_reviewed": "2026-11-29",
+   "questions_read": 30,
+   "fixes_written": 20
+  },
+  "english-g5": {
+   "last_reviewed": "2026-11-30",
+   "questions_read": 30,
+   "fixes_written": 26
+  },
+  "english-g6": {
+   "last_reviewed": "2026-12-02",
+   "questions_read": 30,
+   "fixes_written": 30
+  },
+  "english-g3": {
+   "last_reviewed": "2026-12-05",
+   "questions_read": 30,
+   "fixes_written": 28
+  },
+  "english-g9": {
+   "last_reviewed": "2026-12-06",
+   "questions_read": 30,
+   "fixes_written": 23
+  },
+  "english-g4": {
+   "last_reviewed": "2026-12-06",
+   "questions_read": 30,
+   "fixes_written": 30
+  },
+  "english-g7": {
+   "last_reviewed": "2026-12-07",
+   "questions_read": 30,
+   "fixes_written": 25
+  },
+  "english-g1": {
+   "last_reviewed": "2026-12-09",
+   "questions_read": 60,
+   "fixes_written": 13,
+   "faults_per_100_before": 65,
+   "faults_per_100_after": null,
+   "published": null,
+   "live_verified": "not yet: 13 rewrites in work/qa/question-fixes/english-g1 only; the teach lane applies, the integrator publishes. Read back from https://hooty.org/content/packs/english-g1/pack.json next pass.",
+   "note": "First pass on the book. Read all 60 of the audit sample against the eight rules. Rewrote 13, each answerable from the lesson body, each passing the audit REASON regex, correct option never uniquely longest by the 1.4x test, answers at slots 2,2,1,3,3,1,3,1,2,1,0,1,2 so no slot bias is added. Marked nothing needs-source; the one order card needs a non-page key and is logged in finds."
+  }
  },
  "live_check_this_pass": {
-  "book": "english-g7",
-  "checked_at": "2026-12-09T02:20+05:30",
-  "result": "2 of 2 sampled rewrites are live in https://hooty.org/content/packs/english-g7/pack.json: ch1-l1-a2 carries the new prompt 'Which words tell you that Jahnavi lives near the sea?' with the coastal explanation, and ch1-l1-a5 carries 'Which detail best shows that Jahnavi is curious about the world?' with the curiosity explanation. Option order differs from the fix files because the build reshuffles options; the correct option text and the explanation match.",
-  "note": "The previous pass left this as 'not checked live'. It is live now; the 25 english-g7 rewrites shipped."
+  "book": "english-g2",
+  "checked_at": "2026-12-09T04:35+05:30",
+  "result": "0 of 2 sampled rewrites are live in https://hooty.org/content/packs/english-g2/pack.json: english-g2-ch1-l1-a2 still shows the old prompt 'What colour is the bicycle seat?' with Red/Blue/Black/Green, and english-g2-ch1-l6-a4 still shows 'What do you do with the magic bicycle in the box?' with Draws it / Sells it / Hides it / Carries it. Neither new text is there.",
+  "note": "The 12 english-g2 fixes from the 9 Dec pass have not reached the live site. They are written but not applied to the lesson source and not published. A fix that never ships is not a fix."
  },
- "next": "english-g1 (65 faults per 100, never reviewed) and english-g2 again once the 12 rewrites are applied: its explanation line still fails on 357 cards, which is the biggest single teaching gap in the English books. english-g10 is the oldest review (28 Nov) and has only 12 fixes against 77 faults per 100.",
+ "next": "english-g2's 12 rewrites still need applying and publishing before any more g2 work counts; after that, english-g3 (72 faults per 100, 28 fixes) and english-g4 (73, 30) are the highest remaining, and english-g1 wants a second pass once these 13 ship, because its 177 no-reason explanations are the biggest English teaching gap after g2's 357.",
  "trail": [
-  {"date": "2026-12-09", "book": "english-g2", "read": 60, "wrote": 12, "note": "first pass on the book; live check of english-g7 done in the same run"}
+  {
+   "date": "2026-12-09",
+   "book": "english-g2",
+   "read": 60,
+   "wrote": 12,
+   "note": "first pass on the book; live check of english-g7 done in the same run"
+  },
+  {
+   "date": "2026-12-09",
+   "book": "english-g1",
+   "read": 60,
+   "wrote": 13,
+   "note": "live check of english-g2: the previous pass's rewrites are NOT live"
+  }
  ]
 }

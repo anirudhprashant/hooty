@@ -1,0 +1,39 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch2-l4",
+ "id": "english-g1-ch2-l4-a8",
+ "fails": [
+  "options-are-permutations",
+  "evidence-only",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which pair has two correct picture sentences?",
+  "options": [
+   "The boy is dancing. / The dog is walking.",
+   "Seema is stretching. / Kumar is running.",
+   "Seema is running. / Kumar is stretching.",
+   "Vittal is sleeping. / The dog is bending."
+  ],
+  "answer": 2,
+  "explanation": "Seema is running and Kumar is stretching in the story."
+ },
+ "after": {
+  "prompt": "In the picture story, what is Seema doing?",
+  "options": [
+   "Stretching",
+   "Running",
+   "Sleeping",
+   "Dancing"
+  ],
+  "answer": 1,
+  "explanation": "Seema is running. It is Kumar who is stretching, so 'stretching' is the swap to watch for. Sleeping belongs to Vittal, and dancing is the boy's picture.",
+  "why": {
+   "Stretching": "That is Kumar's action, not Seema's.",
+   "Running": null,
+   "Sleeping": "Vittal is the one sleeping.",
+   "Dancing": "The dancing picture is the boy's."
+  }
+ },
+ "why": "the old card asked a child to hold two sentences in mind and compare pairs; the new one asks a single thing and names the swap that catches children out"
+}
