@@ -1,3 +1,71 @@
+# Fix lane handoff — 2026-12-09 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`b06456e3`). Worked from `work/qa/verify-2026-12-09-0300.md`
+findings 1, 2 and 3. One commit, `8d3c0509`.
+
+## Finding 1 (child-blocking) and finding 3 — the card ceiling was 64 px short for every tall card
+
+**Before:** `science-g9-ch1-l1` step 5 (concept) measured `page overflow +101px` at 390x844 and the yellow
+Next button ran y=801 to beyond the screen edge, so its bottom was cut off. A revealed worked card carried
+the same residue: `mathematics-g7-ch2-l1` w2 was still **+55px** of page scroll after "Show me how", even
+though #250's panel fix was live and Next sat 33 px above the fold.
+
+**Cause, measured not guessed:** both cards are capped at `calc(100dvh - 88px)`, which counts the 80 px
+sticky lesson bar and stops. The card does not end the page: 24 px of stage foot and a 48 px tab bar sit
+under it, so a full-height card makes the document 908 px on an 844 screen. The real ceiling is
+`calc(100dvh - 152px)`, and that is now the number in both rules (`public/css/ui.css`). With it a
+full-height card ends exactly at the fold, so there is nothing to scroll into.
+
+**Concept card gets #250's treatment** (`public/css/ui.css`, `public/engine/activities/concept.js`): below
+700 px the activity is a flex column capped at that ceiling; the title stays put, the talk bubble is the one
+scrolling panel (it opens at its top on every new line) and wears a 22 px fade while more of the line is
+below, and the Back / Listen / Next row never leaves the card. No sentence is dropped or rewritten; the
+card still holds its six ideas, which is #156/#276's content half and stays with teach.
+
+**After, measured at 390x844 (PROBE_ID in `tools/play-lesson.mjs`):**
+
+| card | before | after |
+|---|---|---|
+| `science-g9-ch1-l1-a1` concept | page +101, Next 801-843+ (cut) | page **0** (doc 844), Next **700-756**, bubble 337 of 502 px with fade |
+| `science-g9-ch1-l1-chk` explain | page +30 | page **0** |
+| `mathematics-g7-ch2-l1-w2` revealed | page +55 | page **0** (doc 844), Next 700-756, steps 239 of 294 px with fade |
+
+Also clean at 375x667-class sizes: 360x740 and 412x915 both read `doc == win`, no overflow on the concept
+card, lesson played 27 steps to the celebration each time. `design-audit` local **181/181 clean**,
+`text-gate --self-test` 8 / 12 / 2 / 2, `lesson-audit` **1,413** (main's number; teach's #261 that takes it
+to 1,103 is still on `shift/teach`, not main). Hindi concept card checked at 390: Devanagari whole, no matra
+clipped at the fade, button on screen.
+
+## Finding 2 — the bus card taught the wrong notation
+
+**Before:** `mathematics-g7-ch2-l1` w2 printed **"4 – 2 times 10 = 20 seats."** Read left to right that is
+6 − 24. The card is a computed one (`core/gen.js` draws new numbers each time it is shown), so the text a
+child sees is materialised from `gen.steps`, and the template itself carried the fault.
+
+**Changed:** `work/mathematics-g7/ch02/ship/1.json` (source; `work/` is gitignored, the rebuilt pack is the
+tracked artefact) - the static steps and explanation, and the template, now read
+`"(4 – 2) × 10 = 20 seats."` and `"({a} – {c}) × {b} = {answer} seats."`. Pack rebuilt
+(`SPARKLE_SUBJECT=mathematics-g7 python3 tools/assemble-pack.py`, `validate-pack` All good); `index.json`
+was reverted so the published index keeps its version field. **Seen live in the local build:** the generator
+drew 6 buses and the card read **"(6 – 2) × 10 = 40 seats."** with brackets and × on screen, 20/28 steps,
+CTA fully visible.
+
+## Left, sized honestly
+
+- **#156 / #276 content half:** the g9 concept card still carries six chapter-level facts in one paragraph,
+  so a child now scrolls a 337 px panel instead of hunting for the button. Splitting it (and the 923 cards
+  with 8+ sentences) is teach's, and it wants regenerated audio because clips are keyed per paragraph.
+- **#285** `the text says` / `the poem says` family, and **#284**'s page-order cards, are untouched this pass.
+- **Design's #290 case cards** cap at `calc(100dvh - 88px)` on `shift/design` and measured +16 residual; the
+  same 152 px ceiling would take them to 0. Worth aligning when that branch merges.
+- `360x740` hook step 0 (`science-g9-ch1-l1-prehook`) still overflows +116; hook cards are design's, not
+  touched here.
+
+## Publish
+
+Packs changed, so `work/qa/PUBLISH_NOW` written and `hermes cron run 5d42a68983a6` started in the
+background (the integrator takes the repo lock, merges `shift/fix` and publishes).
+
 # Fix lane handoff — 2026-12-08 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`298287d7`). Worked from `work/qa/verify-2026-12-08-1900.md`
