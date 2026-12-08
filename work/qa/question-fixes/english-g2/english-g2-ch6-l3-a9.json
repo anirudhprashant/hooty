@@ -1,0 +1,37 @@
+{
+ "book": "english-g2",
+ "lesson": "english-g2-ch6-l3",
+ "id": "english-g2-ch6-l3-a9",
+ "fails": [
+  "options-are-permutations",
+  "rule-4-answer-not-guessable-by-shape"
+ ],
+ "before": {
+  "prompt": "What does the children’s drawing show?",
+  "options": [
+   "the new chart behind the chair",
+   "the route from school to home",
+   "the lunch that Ravi brought",
+   "the route from home to school"
+  ],
+  "answer": 3,
+  "explanation": "Their drawing shows the route from home to school."
+ },
+ "after": {
+  "prompt": "The lesson says a route shows the way from home to school. Which drawing is a route?",
+  "options": [
+   "the path from your house to school",
+   "a picture of your classroom",
+   "a list of the things in your bag",
+   "the name of your school on the cover"
+  ],
+  "answer": 0,
+  "explanation": "A route is the way from one place to another, so it shows the path between your house and your school. A room picture, a bag list and a school name show no way at all, because nothing in them joins two places.",
+  "why": {
+   "a picture of your classroom": "It shows one room, not the way between two places.",
+   "a list of the things in your bag": "A list names things; it does not show a path.",
+   "the name of your school on the cover": "A name tells you which school, not how to get there."
+  }
+ },
+ "why": "the old options were 'the route from school to home' against 'the route from home to school', which is the same road, so the answer was unfair"
+}
