@@ -75,6 +75,47 @@ def paragraphs(card):
     return parts or [body]
 
 
+def _split(text):
+    """Sentences including short ones: a two-word question still has to be recognised as a question."""
+    parts = re.split(r'(?<=[.?!\u0964])\s+|\n+', text or '')
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _is_ask(s):
+    """The page's own question. A page often opens a section by asking the very thing the card asks,
+    and the old picker scored that sentence highest (it shares every content word with the hook), so
+    the child wrote an answer and was shown their question back: science-g7-ch1-l3 revealed "Why are
+    some fruits sour, and what happens when a haldi stain is washed?" as the good answer (#275)."""
+    t = (s or '').strip().rstrip('"\'”’)] ')
+    return t.endswith('?') or t.endswith('\uff1f')
+
+
+def answers_only(text):
+    """The page's text with its own questions removed: only statements can answer a question.
+    Returns '' when the passage is nothing but questions -- then it cannot be the reveal."""
+    sents = [s for s in _split(text) if not _is_ask(s)]
+    return ' '.join(sents).strip()
+
+
+def after_ask(text, question):
+    """The page's statements, starting with the one that follows the question the page itself asks.
+    When the answer shares no word with the question ("why do organisms reproduce?" / "reproduction
+    makes copies of the blueprints of body design"), the sentence after the question is the answer,
+    and the reveal is trimmed from the page's order -- so put that sentence first."""
+    sents = _split(text)
+    best, bi = 0, -1
+    for i, s in enumerate(sents):
+        if _is_ask(s):
+            sc = overlap(question, s)
+            if sc > best:
+                best, bi = sc, i
+    if bi < 0:
+        return answers_only(text)
+    after = [s for s in sents[bi + 1:] if not _is_ask(s)]
+    before = [s for s in sents[:bi] if not _is_ask(s)]
+    return ' '.join(after + before).strip()
+
+
 def _nplain(s):
     return re.sub(r'[^a-z0-9 ]', ' ', (s or '').lower())
 
@@ -94,25 +135,39 @@ def choose(acts, hook_prompt, say_back='In your own words: ', later_answers=None
     if not cards:
         return None
     hook = (hook_prompt or '').strip()
-    best = None  # (score, clean, -length, card, para)
+    orig = hook  # the question the child has to answer, whatever the card ends up asking
+    # A paragraph is scored exactly as before -- on its WHOLE text, because the page often signals
+    # which section it is by asking the hook there -- but only its statements may be revealed: a
+    # question is not an answer (#275). A passage that is nothing but questions cannot be the reveal.
+    cands = []
     for a in cards:
         for para in paragraphs(a):
             sc = overlap(hook, para) if hook else 0
             if not sc:
                 continue
-            clean = 0 if any(x in _nplain(para) for x in later) else 1
-            cand = (sc, clean, -len(para), a, para)
-            if best is None or cand[:3] > best[:3]:
-                best = cand
+            body = answers_only(para)
+            if not body:
+                continue
+            clean = 0 if any(x in _nplain(body) for x in later) else 1
+            cands.append((sc, clean, -len(para), a, body, para))
     title = (cards[-1].get('title') or '').strip()
-    if hook and best:
-        a, para = best[3], best[4]
+    pick = max(cands, key=lambda c: c[:3]) if cands else None
+    if pick:
+        a, para = pick[3], pick[4]
+        if hook and not overlap(orig, para):
+            name = (a.get('title') or '').strip()
+            if not name:
+                return None
+            hook = say_back + name
+            # Nothing in the section repeats the question's words: lead with the sentence the page
+            # gives after it asks that question, which is where the answer lives.
+            para = after_ask(pick[5], orig) or para
     else:
-        # Nothing on the page answers the hook. Explain the section the page does teach, and name it.
+        # Nothing on the page touches the hook at all: explain the section the page does teach.
         rich = max(cards, key=lambda c: (len(c.get('keyPoints') or []), len(c.get('body') or '')))
         a = rich
-        paras = sorted(paragraphs(a), key=len, reverse=True)
-        para = paras[0] if paras else a.get('body', '')
+        paras = sorted((p for p in (answers_only(x) for x in paragraphs(a)) if p), key=len, reverse=True)
+        para = paras[0] if paras else answers_only(a.get('body', ''))
         name = (a.get('title') or rich.get('title') or title).strip()
         if name:
             hook = say_back + name
@@ -152,18 +207,22 @@ def _trim(para, question, cap=130):
     return ' '.join(sents[lo:hi + 1])
 
 
-def _finish(hook, card, para, title, acts=None):
+def _finish(hook, card, para, title, acts=None, question=None):
     """The card needs at least two points (validate-pack refuses an explain with fewer). Authored key
     points are kept; when the chosen section has fewer than two, its own other sentences top it up to
-    two -- no more, because the reveal plus a long tick list is what pushes Next off a phone screen."""
-    para = _trim(para, hook)
+    two -- no more, because the reveal plus a long tick list is what pushes Next off a phone screen.
+
+    `question` is the hook the child must answer; when the card asks them to explain a section instead,
+    the reveal is still trimmed around the sentence that answers the original question."""
+    q = question or hook
+    para = _trim(para, q)
     pts = [p.strip() for p in (card.get('keyPoints') or []) if p.strip()][:4]
     if len(pts) < 2:
         # Top up with the section's OWN other sentences, never the ones already revealed: a tick list that
         # repeats the answer word for word is a second copy of the card, and it is what pushed Next off a
         # phone screen. Distinct sentences keep the list worth ticking.
         extra = [s for s in _sentences(card.get('body') or '') if s not in _sentences(para)]
-        for s in sorted(extra, key=lambda s: (-(2 * overlap(hook, s) + overlap(para, s)), len(s))):
+        for s in sorted(extra, key=lambda s: (-(2 * overlap(q, s) + overlap(para, s)), len(s))):
             if s not in pts:
                 pts.append(s)
             if len(pts) >= 2:
@@ -193,6 +252,7 @@ if __name__ == '__main__':
             {'type': 'concept', 'title': 'Where is India on the globe?', 'body':
              'India’s **latitudes** go from about **8°N to 37°N**.\n\nIts **longitudes** go from about **68°E to 97°E**.'}]
     c = choose(acts, acts[0]['prompt'])
+    assert c, 'self-test: no checkpoint chosen'
     print(c['prompt'])
     print('---')
     print(c['answer'][:300])

@@ -22,9 +22,33 @@ cards with the question and the first line of the reveal, so a count can be read
 import argparse, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from checkpoint_text import overlap, tokens
+from checkpoint_text import overlap, tokens, key, _split, _is_ask
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def echo_kind(prompt, answer):
+    """A reveal that hands the question back teaches nothing (#275).
+
+    echo         the last thing the child reads is a question, not an answer
+    echo-prompt  a sentence of the reveal is the question itself: 85%+ of its content words come
+                 from the prompt and it adds at most one new idea (printed as advisory only)
+    """
+    sents = _split(answer)
+    if not sents:
+        return None
+    if _is_ask(sents[-1]):
+        return 'echo'
+    q = {key(w) for w in tokens(prompt)}
+    if not q:
+        return None
+    for s in sents:
+        st = {key(w) for w in tokens(s)}
+        if not st:
+            continue
+        if len(q & st) / len(q) >= 0.85 and len(st - q) <= 1:
+            return 'echo-prompt'
+    return None
 
 
 def norm(s):
@@ -91,6 +115,9 @@ def main():
                                     break
                         if not kinds:
                             kinds.append('no-answer')
+                        ek = echo_kind(prompt, answer)
+                        if ek:
+                            kinds.append(ek)
                         la = later_answers(acts[i + 1:])
                         an = norm(answer)
                         if any(x in an for x in la):
@@ -99,18 +126,20 @@ def main():
                             rows.append({'book': slug, 'lesson': lesson.get('id'), 'step': i + 1,
                                          'kinds': kinds, 'prompt': flat(prompt)[:240],
                                          'answer': flat(answer)[:240]})
-    bybook, kinds = {}, {'no-answer': 0, 'reveal-ahead': 0}
+    bybook, kinds = {}, {'no-answer': 0, 'reveal-ahead': 0, 'echo': 0, 'echo-prompt': 0}
     for r in rows:
-        bybook.setdefault(r['book'], {'no-answer': 0, 'reveal-ahead': 0})
+        bybook.setdefault(r['book'], {'no-answer': 0, 'reveal-ahead': 0, 'echo': 0, 'echo-prompt': 0})
         for k in r['kinds']:
             if k in kinds:
                 kinds[k] += 1
                 bybook[r['book']][k] += 1
-    fails = sum(1 for r in rows if 'no-answer' in r['kinds'])
+    fails = sum(1 for r in rows if {'no-answer', 'echo'} & set(r['kinds']))
     print(f"checkpoints: {tot}  answered {seen['words']} by words + {seen['section']} by section, "
-          f"no-answer {fails}, reveal-ahead {kinds['reveal-ahead']}")
-    for k, v in sorted(bybook.items(), key=lambda x: -(x[1]['no-answer'] * 2 + x[1]['reveal-ahead'])):
-        if v['no-answer'] or v['reveal-ahead']:
+          f"no-answer {sum(1 for r in rows if 'no-answer' in r['kinds'])}, echo {kinds['echo']}, "
+          f"echo-prompt {kinds['echo-prompt']} (advisory: an answer re-uses the question's words by nature), "
+          f"reveal-ahead {kinds['reveal-ahead']}")
+    for k, v in sorted(bybook.items(), key=lambda x: -(x[1]['no-answer'] * 2 + x[1]['reveal-ahead'] + 2 * (x[1]['echo'] + x[1]['echo-prompt']))):
+        if any(v.values()):
             print(f"  {k}: " + ', '.join(f'{x} {y}' for x, y in v.items() if y))
     for r in rows[:a.sample]:
         print(f"\n{r['book']} {r['lesson']} step {r['step']} [{','.join(r['kinds'])}]")
