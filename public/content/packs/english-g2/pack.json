@@ -230,48 +230,65 @@
           "blue"
          ],
          "title": "The Blue Seat",
-         "prompt": "What colour is the bicycle seat?",
+         "prompt": "The bicycle is red. Which part of it is blue?",
          "options": [
-          "Red",
-          "Blue",
-          "Black",
-          "Green"
+          "the pedals",
+          "the tyres",
+          "the seat",
+          "the bell"
          ],
-         "answer": 1,
-         "explanation": "The bicycle seat is blue. You can spot it easily.",
+         "answer": 2,
+         "explanation": "The text says the bicycle has 'a blue seat', so the seat is the blue part. The tyres and pedals are black, because it says 'black tyres, and black pedals', and the bell is never given a colour at all.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "the tyres": "Tyres are the black rings that touch the road; the text gives them as black.",
+          "the pedals": "Pedals are the parts your feet push; the text gives them as black too.",
+          "the bell": "The bell is the part that rings; the text never says what colour it is."
+         },
          "anchor": "english-g2-ch1-l1-a1",
          "focus": 0
         },
         {
-         "type": "fillblank",
-         "id": "english-g2-ch1-l1-a4",
+         "type": "mcq",
+         "id": "english-g2-ch1-l1-a6",
          "difficulty": 2,
          "tags": [
-          "bicycle",
-          "red",
-          "colour"
+          "bell",
+          "friends",
+          "sound"
          ],
-         "title": "The Bicycle’s Colour",
-         "prompt": "The bicycle is ______.",
-         "answers": [
-          "red"
+         "title": "The Bell Rings",
+         "prompt": "Why do your friends move aside when your bell rings?",
+         "options": [
+          "because the ring warns them",
+          "because they want a turn",
+          "because your bicycle is slow",
+          "because the bell has stopped"
          ],
-         "hint": "Choose a colour.",
-         "explanation": "Good try! Your bicycle is red.",
+         "answer": 0,
+         "explanation": "The ring tells your friends a bicycle is coming, so they step aside and you can pass safely. The text says 'The sound makes your friends move aside', which means the ring is a warning, not a game.",
          "src": [
+          {
+           "ch": 1,
+           "p": 1
+          },
           {
            "ch": 1,
            "p": 1
           }
          ],
+         "why": {
+          "because they want a turn": "They step out of the way; nothing in the text says they want a turn.",
+          "because your bicycle is slow": "A slow bicycle is easy to avoid, so slowness is not what the ring is for.",
+          "because the bell has stopped": "A bell that has stopped makes no sound, so it could not move anyone."
+         },
          "anchor": "english-g2-ch1-l1-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -325,36 +342,29 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch1-l1-a6",
+         "type": "fillblank",
+         "id": "english-g2-ch1-l1-a4",
          "difficulty": 2,
          "tags": [
-          "bell",
-          "friends",
-          "sound"
+          "bicycle",
+          "red",
+          "colour"
          ],
-         "title": "The Bell Rings",
-         "prompt": "What happens when the bicycle bell rings?",
-         "options": [
-          "The friends stop the bicycle.",
-          "The friends move aside.",
-          "The friends ride away.",
-          "The friends ring the bell."
+         "title": "The Bicycle’s Colour",
+         "prompt": "The bicycle is ______.",
+         "answers": [
+          "red"
          ],
-         "answer": 1,
-         "explanation": "The bell sound makes the friends move aside.",
+         "hint": "Choose a colour.",
+         "explanation": "Good try! Your bicycle is red.",
          "src": [
-          {
-           "ch": 1,
-           "p": 1
-          },
           {
            "ch": 1,
            "p": 1
           }
          ],
          "anchor": "english-g2-ch1-l1-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -467,18 +477,18 @@
          ],
          "prompt": "You ride past the friends. The bell goes “Trin… trin… trin…”. Why should you ring it?",
          "options": [
-          "The friends can hear it and ride away.",
           "The friends can hear it and stop it.",
           "The friends can hear it and move aside.",
+          "The friends can hear it and ride away.",
           "The friends can hear it and follow it."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The friends can hear it and ride away.": "Ringing the bell does not send the friends away.",
-          "The friends can hear it and stop it.": "The bell makes friends move aside, not stop the bicycle.",
+          "The friends can hear it and ride away.": "The bell sound makes the friends move aside.",
+          "The friends can hear it and stop it.": "Ringing the bell does not send the friends away.",
           "The friends can hear it and follow it.": "The friends move aside to make room, not to follow."
          },
-         "explanation": "The bell sound makes the friends move aside.",
+         "explanation": "When you ring the bell, your friends move aside. This is because the sound of the bell makes your friends move aside.",
          "f": [
           "1.2",
           "1.3",
@@ -1582,18 +1592,18 @@
          ],
          "prompt": "“Yes, I have seen a bicycle.” Which question came first?",
          "options": [
-          "Have you seen a wheelchair?",
-          "Have you seen a bicycle?",
           "Where have you seen a bicycle?",
-          "Have you seen a tricycle?"
+          "Have you seen a wheelchair?",
+          "Have you seen a tricycle?",
+          "Have you seen a bicycle?"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Have you seen a tricycle?": "This asks about a tricycle, not a bicycle.",
-          "Have you seen a wheelchair?": "This asks about a wheelchair, not a bicycle.",
-          "Where have you seen a bicycle?": "A where question needs a place, but the reply says yes."
+          "Have you seen a wheelchair?": "The reply begins with yes about a bicycle.",
+          "Where have you seen a bicycle?": "This asks about a wheelchair, not a bicycle.",
+          "Have you seen a tricycle?": "A where question needs a place, but the reply says yes."
          },
-         "explanation": "The reply begins with yes about a bicycle.",
+         "explanation": "The first question asks if you have seen a bicycle. This is because the reply “Yes, I have” answers whether the person has seen a bicycle.",
          "f": [
           "3.1",
           "3.2",
@@ -2469,56 +2479,6 @@
          "focus": 0
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch1-l5-a3",
-         "difficulty": 1,
-         "tags": [
-          "pedal",
-          "bicycle parts"
-         ],
-         "title": "True or False?",
-         "prompt": "A bicycle has a pedal.",
-         "answer": true,
-         "explanation": "Yes, a bicycle has a pedal, because you push it with your foot to move.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 5
-          }
-         ],
-         "anchor": "english-g2-ch1-l5-a1",
-         "focus": 0
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch1-l5-a4",
-         "difficulty": 2,
-         "tags": [
-          "bell",
-          "handle",
-          "lesson list"
-         ],
-         "title": "Find the Next Name",
-         "prompt": "In the text list, 'handle' comes after the ______.",
-         "answers": [
-          "bell"
-         ],
-         "hint": "Look at the names on the concept card.",
-         "explanation": "In the text list, 'bell' comes directly before 'handle'.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 5
-          },
-          {
-           "ch": 1,
-           "p": 5
-          }
-         ],
-         "anchor": "english-g2-ch1-l5-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch1-l5-a5",
          "difficulty": 2,
@@ -2571,6 +2531,35 @@
          "focus": 0
         },
         {
+         "type": "fillblank",
+         "id": "english-g2-ch1-l5-a4",
+         "difficulty": 2,
+         "tags": [
+          "bell",
+          "handle",
+          "lesson list"
+         ],
+         "title": "Find the Next Name",
+         "prompt": "In the text list, 'handle' comes after the ______.",
+         "answers": [
+          "bell"
+         ],
+         "hint": "Look at the names on the concept card.",
+         "explanation": "In the text list, 'bell' comes directly before 'handle'.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 5
+          },
+          {
+           "ch": 1,
+           "p": 5
+          }
+         ],
+         "anchor": "english-g2-ch1-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "mcq",
          "id": "english-g2-ch1-l5-a7",
          "difficulty": 2,
@@ -2582,13 +2571,13 @@
          "title": "Spell the Part Name",
          "prompt": "Which spelling names the bicycle part?",
          "options": [
+          "braks",
           "braek",
           "brake",
-          "break",
-          "braks"
+          "break"
          ],
-         "answer": 1,
-         "explanation": "The text uses the spelling 'brake'.",
+         "answer": 2,
+         "explanation": "The spelling that names the bicycle part is “brake.” This is because “brake” is a named bicycle part, so it is the exact spelling for that part.",
          "src": [
           {
            "ch": 1,
@@ -2640,6 +2629,32 @@
            "ch": 1,
            "p": 5
           },
+          {
+           "ch": 1,
+           "p": 5
+          },
+          {
+           "ch": 1,
+           "p": 5
+          }
+         ],
+         "anchor": "english-g2-ch1-l5-a1",
+         "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch1-l5-a8",
+         "difficulty": 3,
+         "tags": [
+          "carrier",
+          "brake",
+          "bicycle parts"
+         ],
+         "title": "Two Part Names",
+         "prompt": "Both a carrier and a brake are bicycle parts.",
+         "answer": true,
+         "explanation": "The text lists both 'carrier' and 'brake' as bicycle parts.",
+         "src": [
           {
            "ch": 1,
            "p": 5
@@ -2991,6 +3006,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch1-l6-a4",
+         "difficulty": 1,
+         "tags": [
+          "drawing",
+          "box",
+          "magic bicycle"
+         ],
+         "prompt": "The lesson says your visit can be imaginary. What does that let you do?",
+         "options": [
+          "Visit only your own school.",
+          "Visit only places a map shows.",
+          "Visit a made-up place.",
+          "Stay home and visit nowhere."
+         ],
+         "answer": 2,
+         "explanation": "Imaginary means the place is only in your mind, so you can invent it. The lesson says the visit can be imaginary or real, which means you may choose a made-up place as well as a real one.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 6
+          }
+         ],
+         "why": {
+          "Visit only your own school.": "Your school is a real place; the lesson allows made-up places too.",
+          "Visit only places a map shows.": "A map shows real places, so this leaves out the imaginary ones the lesson allows.",
+          "Stay home and visit nowhere.": "The lesson asks you to go somewhere, real or imaginary, not to stay home."
+         },
+         "anchor": "english-g2-ch1-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "english-g2-ch1-l6-a3",
          "difficulty": 1,
@@ -3013,64 +3060,6 @@
          ],
          "anchor": "english-g2-ch1-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch1-l6-a4",
-         "difficulty": 1,
-         "tags": [
-          "drawing",
-          "box",
-          "magic bicycle"
-         ],
-         "prompt": "What do you do with the magic bicycle in the box?",
-         "options": [
-          "Draws it",
-          "Sells it",
-          "Hides it",
-          "Carries it"
-         ],
-         "answer": 0,
-         "explanation": "You draw the magic bicycle in the box.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "english-g2-ch1-l6-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch1-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "places",
-          "imagination",
-          "travel"
-         ],
-         "prompt": "Where can you go with the magic bicycle?",
-         "options": [
-          "Real places only",
-          "Real or imaginary",
-          "Nowhere at all",
-          "Imaginary places only"
-         ],
-         "answer": 1,
-         "explanation": "The places you visit can be imaginary or real.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          },
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "english-g2-ch1-l6-a1",
-         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -3107,6 +3096,27 @@
            "ch": 1,
            "p": 7
           },
+          {
+           "ch": 1,
+           "p": 2
+          }
+         ],
+         "anchor": "english-g2-ch1-l6-a1",
+         "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch1-l6-a7",
+         "difficulty": 2,
+         "tags": [
+          "tyres",
+          "pedals",
+          "colours"
+         ],
+         "prompt": "The tyres and pedals are red.",
+         "answer": false,
+         "explanation": "The tyres and pedals are black, not red.",
+         "src": [
           {
            "ch": 1,
            "p": 2
@@ -3563,17 +3573,17 @@
          "prompt": "If the teacher changes one recorded sound to the sound of another bell, what should the children do next?",
          "options": [
           "They should listen carefully and say which bell they hear.",
-          "They should say where they saw a tricycle.",
           "They should say who generally rides a bicycle.",
-          "They should describe the colour of the bicycle."
+          "They should describe the colour of the bicycle.",
+          "They should say where they saw a tricycle."
          ],
          "answer": 0,
          "why": {
-          "They should describe the colour of the bicycle.": "Wrong: gives an answer from the bicycle speaking activity.",
-          "They should say where they saw a tricycle.": "Wrong: gives an answer from the tricycle speaking activity.",
-          "They should say who generally rides a bicycle.": "Wrong: gives an answer from the bicycle-riding speaking activity."
+          "They should say where they saw a tricycle.": "Wrong: gives an answer from the bicycle speaking activity.",
+          "They should say who generally rides a bicycle.": "Wrong: gives an answer from the tricycle speaking activity.",
+          "They should describe the colour of the bicycle.": "Wrong: gives an answer from the bicycle-riding speaking activity."
          },
-         "explanation": "Correct: the children listen and identify the bell’s sound.",
+         "explanation": "They should listen carefully and identify which bell they hear. This is because the teacher records sounds of different bells, so careful listening helps them identify the new bell sound.",
          "anchor": "english-g2-ch1-l3-a1",
          "focus": 1
         },
@@ -4468,13 +4478,13 @@
          ],
          "prompt": "Why did the game stop?",
          "options": [
-          "Babli felt tired.",
-          "They could not find the ball.",
-          "The sky became dark.",
-          "Jeet went home."
+          "The sky grew dark.",
+          "Babli was too tired to play.",
+          "The ball was lost.",
+          "Jeet had to go home."
          ],
-         "answer": 1,
-         "explanation": "The ball was in Mohit's garden and the house was locked, so they stopped.",
+         "answer": 2,
+         "explanation": "Babli hit the ball into Mohit's garden, and Mohit's house was locked, so nobody could fetch it. Without a ball the game stopped. Nothing in the story says Babli was tired, the sky grew dark, or Jeet went home.",
          "src": [
           {
            "ch": 2,
@@ -4489,6 +4499,11 @@
            "p": 11
           }
          ],
+         "why": {
+          "Babli was too tired to play.": "The story never says Babli was tired; it says they were playing happily.",
+          "The sky grew dark.": "There is no mention of evening or dark sky in the story.",
+          "Jeet had to go home.": "It was a holiday and they were together all day; the story does not send Jeet home."
+         },
          "anchor": "english-g2-ch2-l1-a1",
          "focus": 2
         },
@@ -4600,18 +4615,18 @@
          ],
          "prompt": "A ball rolls into a neighbour’s garden. What does this tell the players?",
          "options": [
-          "They have already won the game.",
           "The garden is part of their game.",
           "They no longer have the ball.",
+          "They have already won the game.",
           "The ball belongs to the garden."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "They have already won the game.": "This mistake confuses the ball leaving with winning the game.",
-          "The garden is part of their game.": "This mistake assumes the garden was planned as part of the game.",
+          "They have already won the game.": "Once the ball rolls away, the players cannot keep playing with it.",
+          "The garden is part of their game.": "This mistake confuses the ball leaving with winning the game.",
           "The ball belongs to the garden.": "This mistake assumes ownership, but the story only says where it went."
          },
-         "explanation": "Once the ball rolls away, the players cannot keep playing with it.",
+         "explanation": "The players no longer have the ball when it rolls into Mohit's garden. This is because his house was locked, so they could not find the ball.",
          "f": [
           "1.10"
          ],
@@ -4634,18 +4649,18 @@
          ],
          "prompt": "The children cannot find their game ball, so they stop. How might one child feel?",
          "options": [
-          "calm or sleepy",
+          "sad or disappointed",
           "happy or excited",
           "angry or afraid",
-          "sad or disappointed"
+          "calm or sleepy"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "calm or sleepy": "Losing the ball and stopping the game may cause disappointment.",
           "happy or excited": "This mistake treats a stopped game as a happy ending.",
-          "angry or afraid": "The situation suggests disappointment, not anger or fear.",
-          "calm or sleepy": "The missing ball may worry a child, but sleepiness is not shown."
+          "angry or afraid": "The situation suggests disappointment, not anger or fear."
          },
-         "explanation": "Losing the ball and stopping the game may cause disappointment.",
+         "explanation": "A child may feel sad or disappointed when the game stops. This is because they could not find the ball in Mohit's garden, so they could not go on playing.",
          "f": [
           "1.12"
          ],
@@ -4896,26 +4911,6 @@
          "focus": -1
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch2-l2-a3",
-         "difficulty": 1,
-         "tags": [
-          "sight words",
-          "how"
-         ],
-         "prompt": "The word “How” is a sight word.",
-         "answer": true,
-         "explanation": "“How” is a sight word. Well done!",
-         "src": [
-          {
-           "ch": 2,
-           "p": 11
-          }
-         ],
-         "anchor": "english-g2-ch2-l2-a1",
-         "focus": 0
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch2-l2-a5",
          "difficulty": 2,
@@ -4981,6 +4976,29 @@
          "focus": -1
         },
         {
+         "type": "fillblank",
+         "id": "english-g2-ch2-l2-a7",
+         "difficulty": 2,
+         "tags": [
+          "new words",
+          "spelling"
+         ],
+         "prompt": "Copy the new word that starts with the letter g: ______.",
+         "answers": [
+          "gathered"
+         ],
+         "hint": "It is on the new word list.",
+         "explanation": "“Gathered” is one of the new words. You spelled it correctly!",
+         "src": [
+          {
+           "ch": 2,
+           "p": 11
+          }
+         ],
+         "anchor": "english-g2-ch2-l2-a1",
+         "focus": 2
+        },
+        {
          "type": "mcq",
          "id": "english-g2-ch2-l2-a6",
          "difficulty": 2,
@@ -5019,29 +5037,6 @@
          "focus": 0
         },
         {
-         "type": "fillblank",
-         "id": "english-g2-ch2-l2-a7",
-         "difficulty": 2,
-         "tags": [
-          "new words",
-          "spelling"
-         ],
-         "prompt": "Copy the new word that starts with the letter g: ______.",
-         "answers": [
-          "gathered"
-         ],
-         "hint": "It is on the new word list.",
-         "explanation": "“Gathered” is one of the new words. You spelled it correctly!",
-         "src": [
-          {
-           "ch": 2,
-           "p": 11
-          }
-         ],
-         "anchor": "english-g2-ch2-l2-a1",
-         "focus": 2
-        },
-        {
          "type": "dragorder",
          "id": "english-g2-ch2-l2-a9",
          "difficulty": 3,
@@ -5059,6 +5054,34 @@
          ],
          "explanation": "The alphabetical order is brought, courtyard, gathered, picked, then skipped. Well done!",
          "src": [
+          {
+           "ch": 2,
+           "p": 11
+          }
+         ],
+         "anchor": "english-g2-ch2-l2-a1",
+         "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch2-l2-a8",
+         "difficulty": 3,
+         "tags": [
+          "sight words",
+          "new words"
+         ],
+         "prompt": "“Gathered” and “brought” are both sight words.",
+         "answer": false,
+         "explanation": "“Gathered” and “brought” are both new words. They are not on the sight word list.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 11
+          },
+          {
+           "ch": 2,
+           "p": 11
+          },
           {
            "ch": 2,
            "p": 11
@@ -5927,37 +5950,6 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch2-l4-a4",
-         "difficulty": 1,
-         "tags": [
-          "garden",
-          "ball"
-         ],
-         "title": "Where did the ball go?",
-         "prompt": "Where did the ball go after Babli hit it?",
-         "options": [
-          "Jeet’s hands",
-          "Mohit’s garden",
-          "Babli’s pocket",
-          "The old tyre"
-         ],
-         "answer": 1,
-         "explanation": "The ball went into Mohit’s garden.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 11
-          },
-          {
-           "ch": 2,
-           "p": 11
-          }
-         ],
-         "anchor": "english-g2-ch2-l4-a1",
-         "focus": 0
-        },
-        {
          "type": "truefalse",
          "id": "english-g2-ch2-l4-a3",
          "difficulty": 1,
@@ -5981,6 +5973,45 @@
          ],
          "anchor": "english-g2-ch2-l4-a1",
          "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "english-g2-ch2-l4-a7",
+         "difficulty": 2,
+         "tags": [
+          "picture words"
+         ],
+         "title": "Picture words",
+         "prompt": "The lesson says an old bicycle tyre can become a wheel. What does that example teach?",
+         "options": [
+          "Old things can become something new.",
+          "Old tyres should be thrown away at once.",
+          "A wheel is only a kind of old tyre.",
+          "Tyres make a bicycle go much faster."
+         ],
+         "answer": 0,
+         "explanation": "The tyre is waste once it leaves the bicycle, and turning it into a wheel gives it a new use. That is why the lesson says things around us can help us have fun: you make something from what is already there.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 14
+          },
+          {
+           "ch": 2,
+           "p": 14
+          },
+          {
+           "ch": 2,
+           "p": 14
+          }
+         ],
+         "why": {
+          "Tyres make a bicycle go much faster.": "The example is about reusing a tyre, not about speed.",
+          "Old tyres should be thrown away at once.": "The lesson does the opposite and turns the tyre into a wheel.",
+          "A wheel is only a kind of old tyre.": "The tyre becomes a wheel here, so the two are not the same thing."
+         },
+         "anchor": "english-g2-ch2-l4-a1",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -6007,27 +6038,18 @@
          "focus": -1
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch2-l4-a7",
+         "type": "truefalse",
+         "id": "english-g2-ch2-l4-a8",
          "difficulty": 2,
          "tags": [
+          "an",
           "picture words"
          ],
-         "title": "Picture words",
-         "prompt": "Which three words are all in the picture-word list?",
-         "options": [
-          "rag, wool, string",
-          "Jeet, Babli, Mohit",
-          "tyre, ball, garden",
-          "egg, engine, elephant"
-         ],
-         "answer": 3,
-         "explanation": "Egg, engine and elephant are picture words.",
+         "title": "Choose an or an",
+         "prompt": "The word “an” comes before “kettle”.",
+         "answer": false,
+         "explanation": "“An” comes before words beginning with “e”, not “k”.",
          "src": [
-          {
-           "ch": 2,
-           "p": 14
-          },
           {
            "ch": 2,
            "p": 14
@@ -6038,7 +6060,7 @@
           }
          ],
          "anchor": "english-g2-ch2-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "dragorder",
@@ -6514,13 +6536,13 @@
          "title": "The speaker’s sentence",
          "prompt": "Which sentence correctly shows what the speaker likes?",
          "options": [
-          "The speaker likes grapes and tables.",
-          "The speaker likes mangoes and grapes.",
           "The speaker likes grapes and dots.",
-          "The speaker likes mangoes and chairs."
+          "The speaker likes grapes and tables.",
+          "The speaker likes mangoes and chairs.",
+          "The speaker likes mangoes and grapes."
          ],
-         "answer": 1,
-         "explanation": "The speaker likes both mangoes and grapes.",
+         "answer": 3,
+         "explanation": "The speaker likes both mangoes and grapes. This is because “and” joins two parts into one sentence and both joined parts make sense.",
          "src": [
           {
            "ch": 2,
@@ -6819,36 +6841,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch2-l6-a3",
-         "difficulty": 1,
-         "tags": [
-          "partner",
-          "materials"
-         ],
-         "prompt": "What should you do first?",
-         "options": [
-          "Provide materials",
-          "Ask a grandparent",
-          "Choose a partner",
-          "Talk in class"
-         ],
-         "answer": 2,
-         "explanation": "Choose a partner with your teacher's help and work in pairs. This is because you act as Babli and Jeet and use story words in your dialogue.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 17
-          },
-          {
-           "ch": 2,
-           "p": 17
-          }
-         ],
-         "anchor": "english-g2-ch2-l6-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch2-l6-a4",
          "difficulty": 1,
@@ -6870,37 +6862,6 @@
          ],
          "anchor": "english-g2-ch2-l6-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch2-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "imagine",
-          "babli",
-          "jeet"
-         ],
-         "prompt": "Who should you imagine that you are?",
-         "options": [
-          "Babli and Jeet",
-          "The teacher and class",
-          "A grandparent and parent",
-          "The children and teacher"
-         ],
-         "answer": 0,
-         "explanation": "Imagine that you are Babli and Jeet. This is because you enact the story and use story words in your dialogue.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 17
-          },
-          {
-           "ch": 2,
-           "p": 17
-          }
-         ],
-         "anchor": "english-g2-ch2-l6-a1",
-         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -6953,6 +6914,62 @@
          "focus": -1
         },
         {
+         "type": "truefalse",
+         "id": "english-g2-ch2-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "grandparent",
+          "game",
+          "teacher"
+         ],
+         "prompt": "The teacher should ask each child about a childhood game.",
+         "answer": false,
+         "explanation": "The children should ask a grandparent or parent. They should then find out about the game in detail.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 17
+          },
+          {
+           "ch": 2,
+           "p": 17
+          }
+         ],
+         "anchor": "english-g2-ch2-l6-a1",
+         "focus": 2
+        },
+        {
+         "type": "mcq",
+         "id": "english-g2-ch2-l6-a5",
+         "difficulty": 2,
+         "tags": [
+          "imagine",
+          "babli",
+          "jeet"
+         ],
+         "prompt": "Who should you imagine that you are?",
+         "options": [
+          "Babli and Jeet",
+          "The teacher and class",
+          "A grandparent and parent",
+          "The children and teacher"
+         ],
+         "answer": 0,
+         "explanation": "Imagine that you are Babli and Jeet. This is because you enact the story and use story words in your dialogue.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 17
+          },
+          {
+           "ch": 2,
+           "p": 17
+          }
+         ],
+         "anchor": "english-g2-ch2-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "dragorder",
          "id": "english-g2-ch2-l6-a8",
          "difficulty": 3,
@@ -6996,13 +7013,13 @@
          ],
          "prompt": "After asking about a childhood game, what should you do the next day?",
          "options": [
-          "Choose a game partner",
           "Talk in class about it",
+          "Choose a game partner",
           "Act out the story again",
           "Give out play materials"
          ],
-         "answer": 1,
-         "explanation": "You should talk about the game in class the next day. Try to use English as much as possible.",
+         "answer": 0,
+         "explanation": "You should talk in class about the game the next day. This is because when you find out about a game in detail, you know enough to talk about it in class.",
          "src": [
           {
            "ch": 2,
@@ -8037,15 +8054,15 @@
           "hop"
          ],
          "title": "Who Can Hop?",
-         "prompt": "Which animal can hop?",
+         "prompt": "The poem gives each animal its own action. Which action does it give the horse?",
          "options": [
-          "A lamb",
-          "A fish",
-          "A frog",
-          "A bird"
+          "It leaps.",
+          "It trots.",
+          "It hops.",
+          "It flies."
          ],
-         "answer": 2,
-         "explanation": "A frog can hop. The other animals have different actions.",
+         "answer": 1,
+         "explanation": "The poem says 'A horse can trot'. Leaping belongs to the lamb and hopping to the frog, because the poem gives each animal one action of its own. Real birds can hop, but this poem gives the bird flying.",
          "src": [
           {
            "ch": 3,
@@ -8064,8 +8081,13 @@
            "p": 19
           }
          ],
+         "why": {
+          "It leaps.": "The lamb leaps in the poem; the horse is given a different action.",
+          "It hops.": "Hopping is the frog's action here, not the horse's.",
+          "It flies.": "Flying is given to the bird in the poem."
+         },
          "anchor": "english-g2-ch3-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -8234,13 +8256,13 @@
          "title": "True Animal Actions",
          "prompt": "Which group has the correct animal actions?",
          "options": [
-          "Frog-climb, horse-hop, lamb-swim",
-          "Lamb-leap, frog-hop, horse-trot",
           "Cat-swim, fish-fly, bird-leap",
+          "Lamb-leap, frog-hop, horse-trot",
+          "Frog-climb, horse-hop, lamb-swim",
           "Horse-trot, fish-fly, bird-climb"
          ],
          "answer": 1,
-         "explanation": "A lamb can leap, a frog can hop, and a horse can trot.",
+         "explanation": "A lamb can leap, a frog can hop, and a horse can trot. This is because each animal has a special action, so these actions match the right animals.",
          "src": [
           {
            "ch": 3,
@@ -9581,46 +9603,26 @@
           "horse",
           "trots"
          ],
-         "prompt": "What does the horse do?",
+         "prompt": "Which animal and action pair is right?",
          "options": [
-          "It leaps",
-          "It swings",
-          "It trots",
-          "It crawls"
+          "the monkey, it runs",
+          "the squirrel, it swings",
+          "the snake, it crawls",
+          "the lamb, it crawls"
          ],
          "answer": 2,
-         "explanation": "Good spotting! The horse trots.",
+         "explanation": "The lesson says the snake crawls. The lamb leaps, the squirrel runs and the monkey swings, so each of the other three pairs gives one animal's action to a different animal.",
          "src": [
           {
            "ch": 3,
            "p": 19
           }
          ],
-         "anchor": "english-g2-ch3-l4-a1",
-         "focus": 0
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g2-ch3-l4-a3",
-         "difficulty": 1,
-         "tags": [
-          "snake",
-          "lamb",
-          "actions"
-         ],
-         "prompt": "The snake leaps.",
-         "answer": false,
-         "explanation": "The lamb leaps, while the snake crawls.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 18
-          },
-          {
-           "ch": 3,
-           "p": 24
-          }
-         ],
+         "why": {
+          "the lamb, it crawls": "The lamb leaps; crawling belongs to the snake.",
+          "the squirrel, it swings": "The squirrel runs; swinging belongs to the monkey.",
+          "the monkey, it runs": "The monkey swings; running belongs to the squirrel."
+         },
          "anchor": "english-g2-ch3-l4-a1",
          "focus": -1
         },
@@ -9727,6 +9729,31 @@
          "answer": 3,
          "explanation": "Well done! An inch is one of the picture words.",
          "src": [
+          {
+           "ch": 3,
+           "p": 25
+          }
+         ],
+         "anchor": "english-g2-ch3-l4-a1",
+         "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch3-l4-a7",
+         "difficulty": 3,
+         "tags": [
+          "pictures",
+          "read",
+          "words"
+         ],
+         "prompt": "Children read the words below each picture.",
+         "answer": true,
+         "explanation": "Yes! You look at each picture and read the word below it.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 25
+          },
           {
            "ch": 3,
            "p": 25
@@ -10108,34 +10135,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch3-l5-a2",
-         "difficulty": 1,
-         "tags": [
-          "song",
-          "letter",
-          "word"
-         ],
-         "title": "What Is I?",
-         "prompt": "What does the song say that “I” is?",
-         "options": [
-          "a word and a sound",
-          "a letter and a song",
-          "a letter and a word",
-          "a letter and a number"
-         ],
-         "answer": 2,
-         "explanation": "The song says that “I” is both a letter and a word. Great listening!",
-         "src": [
-          {
-           "ch": 3,
-           "p": 25
-          }
-         ],
-         "anchor": "english-g2-ch3-l5-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch3-l5-a4",
          "difficulty": 1,
@@ -10172,21 +10171,26 @@
           "oneself"
          ],
          "title": "The Meaning of I",
-         "prompt": "What does “I” mean in the song?",
+         "prompt": "The song says you use 'I' and not your name. What does 'I' mean?",
          "options": [
-          "your name",
-          "your friend",
-          "your teacher",
-          "oneself"
+          "the letter at the start of the alphabet",
+          "the person you are speaking to",
+          "the name written on your book",
+          "the person who is speaking"
          ],
          "answer": 3,
-         "explanation": "In the song, “I” means oneself. It is the word you use for yourself.",
+         "explanation": "'I' is the word a speaker uses for himself or herself, so it means the person who is speaking. Your name is what other people call you, and 'you' is the person you are speaking to.",
          "src": [
           {
            "ch": 3,
            "p": 25
           }
          ],
+         "why": {
+          "the person you are speaking to": "That is the meaning of 'you', not 'I'.",
+          "the name written on your book": "A name is used by others to call you; the song says 'I' is used instead of the name.",
+          "the letter at the start of the alphabet": "The song says 'I' is also a letter, but here it is the word that means the speaker."
+         },
          "anchor": "english-g2-ch3-l5-a1",
          "focus": 0
         },
@@ -10266,6 +10270,32 @@
          "focus": 2
         },
         {
+         "type": "truefalse",
+         "id": "english-g2-ch3-l5-a8",
+         "difficulty": 3,
+         "tags": [
+          "rangoli",
+          "draw",
+          "colour"
+         ],
+         "title": "Draw and Colour",
+         "prompt": "Children are asked to draw the rangoli, but not to colour it.",
+         "answer": false,
+         "explanation": "Children are asked to draw the rangoli and colour it. You remembered both actions!",
+         "src": [
+          {
+           "ch": 3,
+           "p": 26
+          },
+          {
+           "ch": 3,
+           "p": 26
+          }
+         ],
+         "anchor": "english-g2-ch3-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "mcq",
          "id": "english-g2-ch3-l5-a9",
          "difficulty": 3,
@@ -10277,13 +10307,13 @@
          "title": "The text Plan",
          "prompt": "Which plan matches the actions in the text?",
          "options": [
-          "Read, clap, draw and colour.",
           "Sing, read, draw and colour.",
           "Sing, clap, draw and colour.",
-          "Sing, clap, draw and fold."
+          "Sing, clap, draw and fold.",
+          "Read, clap, draw and colour."
          ],
-         "answer": 2,
-         "explanation": "The teacher asks children to sing. They clap three times, then draw and colour a rangoli.",
+         "answer": 1,
+         "explanation": "The actions are to sing, clap three times, draw and colour. This is because the teacher asks for a song, the song uses claps, and then you draw and colour a rangoli.",
          "src": [
           {
            "ch": 3,
@@ -11291,34 +11321,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch4-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "teacher",
-          "new boy",
-          "front desk"
-         ],
-         "title": "Help the Boy Sit",
-         "prompt": "Where did the teacher help the new boy sit?",
-         "options": [
-          "On the stairs",
-          "At the front desk",
-          "At the back desk",
-          "Beside the door"
-         ],
-         "answer": 1,
-         "explanation": "The teacher helped the new boy sit at the front desk.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 27
-          }
-         ],
-         "anchor": "english-g2-ch4-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch4-l1-a4",
          "difficulty": 1,
@@ -11344,46 +11346,24 @@
          "focus": 0
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch4-l1-a3",
+         "type": "mcq",
+         "id": "english-g2-ch4-l1-a2",
          "difficulty": 1,
          "tags": [
-          "Onshangla",
-          "quiet",
-          "door"
-         ],
-         "title": "A Quiet Entrance",
-         "prompt": "Onshangla opened the door quietly.",
-         "answer": true,
-         "explanation": "Yes, Onshangla opened the door quietly.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 27
-          }
-         ],
-         "anchor": "english-g2-ch4-l1-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch4-l1-a6",
-         "difficulty": 2,
-         "tags": [
+          "teacher",
           "new boy",
-          "glasses",
-          "black"
+          "front desk"
          ],
-         "title": "Which Glasses?",
-         "prompt": "Which glasses does the new boy wear?",
+         "title": "Help the Boy Sit",
+         "prompt": "Where did the teacher help the new boy sit?",
          "options": [
-          "Green glasses",
-          "Black glasses",
-          "Clear glasses",
-          "Blue glasses"
+          "On the stairs",
+          "At the front desk",
+          "At the back desk",
+          "Beside the door"
          ],
          "answer": 1,
-         "explanation": "The new boy wears black glasses and cannot see.",
+         "explanation": "The teacher helped the new boy sit at the front desk.",
          "src": [
           {
            "ch": 4,
@@ -11429,6 +11409,34 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch4-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "new boy",
+          "glasses",
+          "black"
+         ],
+         "title": "Which Glasses?",
+         "prompt": "Which glasses does the new boy wear?",
+         "options": [
+          "Green glasses",
+          "Black glasses",
+          "Clear glasses",
+          "Blue glasses"
+         ],
+         "answer": 1,
+         "explanation": "The new boy wears black glasses and cannot see.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 27
+          }
+         ],
+         "anchor": "english-g2-ch4-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "english-g2-ch4-l1-a8",
          "difficulty": 3,
@@ -11444,6 +11452,28 @@
          ],
          "hint": "What will they play after eating?",
          "explanation": "Ava says they will play a new game after eating.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 27
+          }
+         ],
+         "anchor": "english-g2-ch4-l1-a1",
+         "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch4-l1-a9",
+         "difficulty": 3,
+         "tags": [
+          "Ava",
+          "old game",
+          "new game"
+         ],
+         "title": "Which Game?",
+         "prompt": "Ava says they will play an old game after eating.",
+         "answer": false,
+         "explanation": "Ava says they will play a new game after eating, not an old game.",
          "src": [
           {
            "ch": 4,
@@ -12497,12 +12527,12 @@
          "prompt": "What do children do after they finish drawing?",
          "options": [
           "Keep the drawings to themselves.",
+          "Share the drawings with a friend.",
           "Draw two more things.",
-          "Give the drawings to Ava.",
-          "Share the drawings with a friend."
+          "Give the drawings to Ava."
          ],
-         "answer": 3,
-         "explanation": "Children share their drawings with a friend.",
+         "answer": 1,
+         "explanation": "Children share the drawings with a friend after they finish drawing. This is because sharing is the final step, so it comes after they draw two things to smell and two things to taste.",
          "src": [
           {
            "ch": 4,
@@ -12799,36 +12829,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch4-l4-a3",
-         "difficulty": 1,
-         "tags": [
-          "game",
-          "words"
-         ],
-         "prompt": "Which word from the box names something you play?",
-         "options": [
-          "game",
-          "milk",
-          "quiet",
-          "boy"
-         ],
-         "answer": 0,
-         "explanation": "The word game names something you play.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 33
-          },
-          {
-           "ch": 4,
-           "p": 33
-          }
-         ],
-         "anchor": "english-g2-ch4-l4-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch4-l4-a4",
          "difficulty": 1,
@@ -12872,32 +12872,6 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch4-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "family",
-          "questions"
-         ],
-         "prompt": "What does the family question ask about?",
-         "options": [
-          "family activities",
-          "food on tables",
-          "words from boxes",
-          "new pupils"
-         ],
-         "answer": 0,
-         "explanation": "The family question asks about activities with family members.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 33
-          }
-         ],
-         "anchor": "english-g2-ch4-l4-a1",
-         "focus": 1
-        },
-        {
          "type": "dragorder",
          "id": "english-g2-ch4-l4-a7",
          "difficulty": 2,
@@ -12929,6 +12903,56 @@
          ],
          "anchor": "english-g2-ch4-l4-a1",
          "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "english-g2-ch4-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "family",
+          "questions"
+         ],
+         "prompt": "What does the family question ask about?",
+         "options": [
+          "family activities",
+          "food on tables",
+          "words from boxes",
+          "new pupils"
+         ],
+         "answer": 0,
+         "explanation": "The family question asks about activities with family members.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 33
+          }
+         ],
+         "anchor": "english-g2-ch4-l4-a1",
+         "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch4-l4-a9",
+         "difficulty": 3,
+         "tags": [
+          "alone",
+          "family"
+         ],
+         "prompt": "Children must write five things they can do with family members.",
+         "answer": false,
+         "explanation": "Children write five things they can do by themselves, not with family members.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 33
+          },
+          {
+           "ch": 4,
+           "p": 34
+          }
+         ],
+         "anchor": "english-g2-ch4-l4-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -13265,48 +13289,6 @@
            "p": 34
           }
          ]
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch4-l5-a2",
-         "difficulty": 1,
-         "tags": [
-          "reading",
-          "habits"
-         ],
-         "prompt": "Which is a good habit for your eyes?",
-         "options": [
-          "Staring at the sun",
-          "Playing for a long time on the mobile",
-          "Sitting very close to the TV",
-          "Reading in good light"
-         ],
-         "answer": 3,
-         "explanation": "Reading in good light helps us take care of our eyes.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 34
-          },
-          {
-           "ch": 4,
-           "p": 34
-          },
-          {
-           "ch": 4,
-           "p": 34
-          },
-          {
-           "ch": 4,
-           "p": 34
-          },
-          {
-           "ch": 4,
-           "p": 34
-          }
-         ],
-         "anchor": "english-g2-ch4-l5-a1",
-         "focus": 1
         },
         {
          "type": "truefalse",
@@ -13828,33 +13810,6 @@
          "spoken": true
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch4-l6-a2",
-         "difficulty": 1,
-         "tags": [
-          "ox",
-          "animals",
-          "reading"
-         ],
-         "prompt": "Which word is an ox?",
-         "options": [
-          "ox",
-          "otter",
-          "orange",
-          "fox"
-         ],
-         "answer": 0,
-         "explanation": "The picture shows an ox, so the word ox names it.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 36
-          }
-         ],
-         "anchor": "english-g2-ch4-l6-a6",
-         "focus": 2
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch4-l6-a4",
          "difficulty": 1,
@@ -13883,17 +13838,23 @@
          "focus": 0
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch4-l6-a3",
+         "type": "mcq",
+         "id": "english-g2-ch4-l6-a2",
          "difficulty": 1,
          "tags": [
-          "an",
-          "letter-o",
+          "ox",
+          "animals",
           "reading"
          ],
-         "prompt": "The word an comes before words beginning with o.",
-         "answer": true,
-         "explanation": "Yes, an comes before words beginning with o.",
+         "prompt": "Which word is an ox?",
+         "options": [
+          "fox",
+          "otter",
+          "orange",
+          "ox"
+         ],
+         "answer": 3,
+         "explanation": "Ox is the word under the picture that shows an ox. This is because each new word means what its picture shows.",
          "src": [
           {
            "ch": 4,
@@ -13995,6 +13956,31 @@
          ],
          "anchor": "english-g2-ch4-l6-a6",
          "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch4-l6-a8",
+         "difficulty": 3,
+         "tags": [
+          "vowel-sound",
+          "clock",
+          "reading"
+         ],
+         "prompt": "The page teaches the vowel sound o as in clock.",
+         "answer": false,
+         "explanation": "The page teaches the vowel sound o as in top, not clock.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 36
+          },
+          {
+           "ch": 4,
+           "p": 36
+          }
+         ],
+         "anchor": "english-g2-ch4-l6-a6",
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -14512,18 +14498,18 @@
          "context": "You sit very close to the TV and play for a long time on the mobile. You also stare at the sun. Later, you read in good light, sit upright while drawing, and eat carrots and lots of vegetables. In class, you splash water on the eyelids and close the eyes. The teacher then asks you to repeat eye movements, looking up, down, right and left while only the eyes move.",
          "prompt": "You are about to read. Which action should you choose to take care of the eyes?",
          "options": [
-          "Read while playing for a long time on the mobile.",
+          "Read after staring at the sun.",
           "Read while sitting very close to the TV.",
-          "Read where the light is good.",
-          "Read after staring at the sun."
+          "Read while playing for a long time on the mobile.",
+          "Read where the light is good."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "Read while playing for a long time on the mobile.": "Reading in good light helps you take care of the eyes.",
           "Read while sitting very close to the TV.": "Sitting very close to the TV is not a good reading habit.",
-          "Read after staring at the sun.": "Staring at the sun should not be done while reading.",
-          "Read while playing for a long time on the mobile.": "Long mobile play should not be combined with reading."
+          "Read after staring at the sun.": "Long mobile play should not be combined with reading."
          },
-         "explanation": "Reading in good light helps you take care of the eyes.",
+         "explanation": "You should read where the light is good. This is because reading in good light is a good habit that takes care of your eyes.",
          "anchor": "english-g2-ch4-l5-a1",
          "focus": -1
         },
@@ -15184,32 +15170,6 @@
         },
         {
          "type": "mcq",
-         "id": "english-g2-ch5-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "sight words",
-          "take"
-         ],
-         "prompt": "Which word is included among the poem's sight words?",
-         "options": [
-          "boat",
-          "taxi",
-          "rocket",
-          "take"
-         ],
-         "answer": 3,
-         "explanation": "Well done! Take is included in the poem's sight words.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 37
-          }
-         ],
-         "anchor": "english-g2-ch5-l1-a1",
-         "focus": 3
-        },
-        {
-         "type": "mcq",
          "id": "english-g2-ch5-l1-a4",
          "difficulty": 1,
          "tags": [
@@ -15233,51 +15193,6 @@
          ],
          "anchor": "english-g2-ch5-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g2-ch5-l1-a3",
-         "difficulty": 1,
-         "tags": [
-          "travel",
-          "taxi",
-          "car"
-         ],
-         "prompt": "A taxi or a car is another travel choice.",
-         "answer": true,
-         "explanation": "Yes! A taxi or a car is another travel choice in the poem.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 37
-          }
-         ],
-         "anchor": "english-g2-ch5-l1-a1",
-         "focus": 1
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch5-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "rocket",
-          "moon",
-          "journey"
-         ],
-         "prompt": "The rocket trip is a journey to the ______.",
-         "answers": [
-          "moon"
-         ],
-         "hint": "A rocket can take you there.",
-         "explanation": "Great! The rocket trip is a journey to the moon.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 38
-          }
-         ],
-         "anchor": "english-g2-ch5-l1-a1",
-         "focus": 3
         },
         {
          "type": "matchpairs",
@@ -15328,6 +15243,52 @@
          "focus": 3
         },
         {
+         "type": "fillblank",
+         "id": "english-g2-ch5-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "rocket",
+          "moon",
+          "journey"
+         ],
+         "prompt": "The rocket trip is a journey to the ______.",
+         "answers": [
+          "moon"
+         ],
+         "hint": "A rocket can take you there.",
+         "explanation": "Great! The rocket trip is a journey to the moon.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 38
+          }
+         ],
+         "anchor": "english-g2-ch5-l1-a1",
+         "focus": 3
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch5-l1-a7",
+         "difficulty": 2,
+         "tags": [
+          "new words",
+          "train",
+          "boat",
+          "plane"
+         ],
+         "prompt": "Train, boat and plane are among the poem's new words.",
+         "answer": true,
+         "explanation": "Correct! All three words are in the poem's new words.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 38
+          }
+         ],
+         "anchor": "english-g2-ch5-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "mcq",
          "id": "english-g2-ch5-l1-a8",
          "difficulty": 3,
@@ -15350,6 +15311,26 @@
           {
            "ch": 5,
            "p": 37
+          }
+         ],
+         "anchor": "english-g2-ch5-l1-a1",
+         "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch5-l1-a9",
+         "difficulty": 3,
+         "tags": [
+          "come back",
+          "poem"
+         ],
+         "prompt": "The poem tells you to come back soon.",
+         "answer": true,
+         "explanation": "Correct! The poem asks you to come back soon.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 38
           }
          ],
          "anchor": "english-g2-ch5-l1-a1",
@@ -16258,33 +16239,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch5-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "poem",
-          "reading"
-         ],
-         "title": "What do we read?",
-         "prompt": "What does your teacher ask everyone to do?",
-         "options": [
-          "Read a poem silently",
-          "Copy a poem",
-          "Read a poem aloud",
-          "Write a poem"
-         ],
-         "answer": 2,
-         "explanation": "The teacher asks everyone to read a poem aloud.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 39
-          }
-         ],
-         "anchor": "english-g2-ch5-l3-a1",
-         "focus": 0
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch5-l3-a4",
          "difficulty": 1,
@@ -16343,16 +16297,23 @@
          "focus": 1
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch5-l3-a3",
+         "type": "mcq",
+         "id": "english-g2-ch5-l3-a2",
          "difficulty": 1,
          "tags": [
           "poem",
-          "actions"
+          "reading"
          ],
-         "prompt": "Throughout the poem everybody stands up, sits down and raises a hand.",
-         "answer": true,
-         "explanation": "Yes — stop, stand, sit, raise a hand, jump, run, then stop again.",
+         "title": "What do we read?",
+         "prompt": "What does your teacher ask everyone to do?",
+         "options": [
+          "Read a poem silently",
+          "Copy a poem",
+          "Read a poem aloud",
+          "Write a poem"
+         ],
+         "answer": 2,
+         "explanation": "The teacher asks everyone to read a poem aloud.",
          "src": [
           {
            "ch": 5,
@@ -16360,7 +16321,7 @@
           }
          ],
          "anchor": "english-g2-ch5-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -16420,6 +16381,30 @@
          ],
          "anchor": "english-g2-ch5-l3-a1",
          "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch5-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "actions",
+          "order"
+         ],
+         "prompt": "Everybody raises a hand before sitting down.",
+         "answer": false,
+         "explanation": "No. The poem has everybody sit first, and then raise a hand.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 39
+          },
+          {
+           "ch": 5,
+           "p": 39
+          }
+         ],
+         "anchor": "english-g2-ch5-l3-a1",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -16883,33 +16868,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch5-l4-a2",
-         "difficulty": 1,
-         "tags": [
-          "drawing",
-          "vehicle"
-         ],
-         "title": "What should you draw?",
-         "prompt": "Which vehicle are you asked to draw?",
-         "options": [
-          "A vehicle chosen for you",
-          "The vehicle you like most",
-          "A vehicle your teacher draws",
-          "The vehicle named in class"
-         ],
-         "answer": 1,
-         "explanation": "You are asked to draw the vehicle you like most.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 39
-          }
-         ],
-         "anchor": "english-g2-ch5-l4-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch5-l4-a4",
          "difficulty": 1,
@@ -16939,29 +16897,31 @@
          "focus": -1
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch5-l4-a3",
+         "type": "mcq",
+         "id": "english-g2-ch5-l4-a2",
          "difficulty": 1,
          "tags": [
-          "vehicle",
-          "real"
+          "drawing",
+          "vehicle"
          ],
-         "title": "Real or imaginary?",
-         "prompt": "Your vehicle may be real.",
-         "answer": true,
-         "explanation": "Your drawing may show either a real or an imaginary vehicle.",
+         "title": "What should you draw?",
+         "prompt": "Which vehicle are you asked to draw?",
+         "options": [
+          "A vehicle chosen for you",
+          "The vehicle you like most",
+          "A vehicle your teacher draws",
+          "The vehicle named in class"
+         ],
+         "answer": 1,
+         "explanation": "You are asked to draw the vehicle you like most.",
          "src": [
-          {
-           "ch": 5,
-           "p": 39
-          },
           {
            "ch": 5,
            "p": 39
           }
          ],
          "anchor": "english-g2-ch5-l4-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -16974,13 +16934,13 @@
          "title": "Accepting your ideas",
          "prompt": "What should the teacher do with your drawing ideas?",
          "options": [
-          "Accept only the first idea",
-          "Accept every idea",
+          "Accept only vehicles with wheels",
           "Accept only real vehicles",
-          "Accept only vehicles with wheels"
+          "Accept only the first idea",
+          "Accept every idea"
          ],
-         "answer": 1,
-         "explanation": "The teacher should accept all your ideas.",
+         "answer": 3,
+         "explanation": "The teacher should accept every idea you have for your drawing. This is because your vehicle may be real or imaginary, so all your ideas should be accepted.",
          "src": [
           {
            "ch": 5,
@@ -17049,6 +17009,35 @@
          "answer": 0,
          "explanation": "The teacher should accept a drawing of a vehicle that is not real. This is because a drawing may show an imaginary vehicle, and the teacher should accept all ideas.",
          "src": [
+          {
+           "ch": 5,
+           "p": 39
+          },
+          {
+           "ch": 5,
+           "p": 39
+          }
+         ],
+         "anchor": "english-g2-ch5-l4-a1",
+         "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch5-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "vehicle",
+          "drawing"
+         ],
+         "title": "Only real vehicles",
+         "prompt": "Only real vehicles are allowed in your drawing.",
+         "answer": false,
+         "explanation": "Your drawing may also show a vehicle that is not real.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 39
+          },
           {
            "ch": 5,
            "p": 39
@@ -17444,6 +17433,55 @@
          "spoken": true
         },
         {
+         "type": "fillblank",
+         "id": "english-g2-ch5-l5-a4",
+         "difficulty": 1,
+         "tags": [
+          "sorting",
+          "surface"
+         ],
+         "title": "Complete the sentence",
+         "prompt": "Vehicles are sorted by the ______ on which they move.",
+         "answers": [
+          "surface"
+         ],
+         "hint": "Think about the ground, water or sky.",
+         "explanation": "Vehicles are sorted by the surface on which they move.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 40
+          }
+         ],
+         "anchor": "english-g2-ch5-l5-a1",
+         "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch5-l5-a3",
+         "difficulty": 1,
+         "tags": [
+          "bus",
+          "first example"
+         ],
+         "title": "First example",
+         "prompt": "The tractor is the first example to complete.",
+         "answer": false,
+         "explanation": "The bus is the first example to complete, not the tractor.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 40
+          },
+          {
+           "ch": 5,
+           "p": 40
+          }
+         ],
+         "anchor": "english-g2-ch5-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "mcq",
          "id": "english-g2-ch5-l5-a2",
          "difficulty": 1,
@@ -17472,80 +17510,6 @@
          ],
          "anchor": "english-g2-ch5-l5-a1",
          "focus": 0
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch5-l5-a4",
-         "difficulty": 1,
-         "tags": [
-          "sorting",
-          "surface"
-         ],
-         "title": "Complete the sentence",
-         "prompt": "Vehicles are sorted by the ______ on which they move.",
-         "answers": [
-          "surface"
-         ],
-         "hint": "Think about the ground, water or sky.",
-         "explanation": "Vehicles are sorted by the surface on which they move.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 40
-          }
-         ],
-         "anchor": "english-g2-ch5-l5-a1",
-         "focus": 0
-        },
-        {
-         "type": "matchpairs",
-         "id": "english-g2-ch5-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "vehicle list",
-          "groups"
-         ],
-         "title": "Match each clue",
-         "prompt": "Match each clue to the matching word or phrase.",
-         "pairs": [
-          [
-           "sorting rule",
-           "the surface"
-          ],
-          [
-           "surface groups",
-           "land, air and water"
-          ],
-          [
-           "first example",
-           "bus"
-          ],
-          [
-           "also included",
-           "tractor"
-          ]
-         ],
-         "explanation": "Each clue comes directly from the text about sorting vehicles.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 40
-          },
-          {
-           "ch": 5,
-           "p": 40
-          },
-          {
-           "ch": 5,
-           "p": 40
-          },
-          {
-           "ch": 5,
-           "p": 40
-          }
-         ],
-         "anchor": "english-g2-ch5-l5-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -17580,6 +17544,57 @@
          ],
          "anchor": "english-g2-ch5-l5-a6",
          "focus": 0
+        },
+        {
+         "type": "matchpairs",
+         "id": "english-g2-ch5-l5-a9",
+         "difficulty": 3,
+         "tags": [
+          "teacher",
+          "vehicle words",
+          "list"
+         ],
+         "title": "Match the text clues",
+         "prompt": "Match each clue to the matching word or phrase.",
+         "pairs": [
+          [
+           "teacher",
+           "helps children sort vehicles"
+          ],
+          [
+           "vehicle words",
+           "may be new"
+          ],
+          [
+           "unfamiliar words",
+           "teacher may describe"
+          ],
+          [
+           "vehicle list",
+           "includes the tractor"
+          ]
+         ],
+         "explanation": "Your teacher helps with vehicles, new words and the vehicle list.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 40
+          },
+          {
+           "ch": 5,
+           "p": 40
+          },
+          {
+           "ch": 5,
+           "p": 40
+          },
+          {
+           "ch": 5,
+           "p": 40
+          }
+         ],
+         "anchor": "english-g2-ch5-l5-a6",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -17965,6 +17980,29 @@
          ]
         },
         {
+         "type": "fillblank",
+         "id": "english-g2-ch5-l6-a4",
+         "difficulty": 1,
+         "tags": [
+          "an",
+          "u"
+         ],
+         "prompt": "The word ______ comes before words beginning with ‘u’.",
+         "answers": [
+          "an"
+         ],
+         "hint": "Think of the word before a ‘u’ word.",
+         "explanation": "That ‘an’ comes before words beginning with ‘u’.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 41
+          }
+         ],
+         "anchor": "english-g2-ch5-l6-a1",
+         "focus": 2
+        },
+        {
          "type": "mcq",
          "id": "english-g2-ch5-l6-a3",
          "difficulty": 1,
@@ -17989,79 +18027,6 @@
          ],
          "anchor": "english-g2-ch5-l6-a1",
          "focus": 1
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch5-l6-a4",
-         "difficulty": 1,
-         "tags": [
-          "an",
-          "u"
-         ],
-         "prompt": "The word ______ comes before words beginning with ‘u’.",
-         "answers": [
-          "an"
-         ],
-         "hint": "Think of the word before a ‘u’ word.",
-         "explanation": "That ‘an’ comes before words beginning with ‘u’.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 41
-          }
-         ],
-         "anchor": "english-g2-ch5-l6-a1",
-         "focus": 2
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g2-ch5-l6-a2",
-         "difficulty": 1,
-         "tags": [
-          "vowel sound",
-          "hut"
-         ],
-         "prompt": "The vowel sound ‘u’ can be heard in the word ‘hut’.",
-         "answer": true,
-         "explanation": "Yes! The vowel sound ‘u’ can be heard in ‘hut’.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 41
-          },
-          {
-           "ch": 5,
-           "p": 41
-          }
-         ],
-         "anchor": "english-g2-ch5-l6-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch5-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "word groups",
-          "hut"
-         ],
-         "prompt": "Which word is in the group with a bus and a rug?",
-         "options": [
-          "jug",
-          "hut",
-          "duck",
-          "truck"
-         ],
-         "answer": 1,
-         "explanation": "Hut is the word in the group with a bus and a rug. This is because that last group is made of a bus, a rug and a hut.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 41
-          }
-         ],
-         "anchor": "english-g2-ch5-l6-a1",
-         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -18092,6 +18057,56 @@
            "ch": 5,
            "p": 41
           },
+          {
+           "ch": 5,
+           "p": 41
+          },
+          {
+           "ch": 5,
+           "p": 41
+          }
+         ],
+         "anchor": "english-g2-ch5-l6-a1",
+         "focus": -1
+        },
+        {
+         "type": "mcq",
+         "id": "english-g2-ch5-l6-a5",
+         "difficulty": 2,
+         "tags": [
+          "word groups",
+          "hut"
+         ],
+         "prompt": "Which word is in the group with a bus and a rug?",
+         "options": [
+          "jug",
+          "hut",
+          "duck",
+          "truck"
+         ],
+         "answer": 1,
+         "explanation": "Hut is the word in the group with a bus and a rug. This is because that last group is made of a bus, a rug and a hut.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 41
+          }
+         ],
+         "anchor": "english-g2-ch5-l6-a1",
+         "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch5-l6-a7",
+         "difficulty": 2,
+         "tags": [
+          "word groups",
+          "jug"
+         ],
+         "prompt": "The last word group has a cup, a jug and a mug.",
+         "answer": false,
+         "explanation": "The last group has a bus, a rug and a hut. The jug, mug and cup form another group.",
+         "src": [
           {
            "ch": 5,
            "p": 41
@@ -19285,57 +19300,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch6-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "school",
-          "walking"
-         ],
-         "title": "How Do They Go?",
-         "prompt": "How do Ravi and his friend go to school?",
-         "options": [
-          "On foot",
-          "By car",
-          "By bus",
-          "By train"
-         ],
-         "answer": 0,
-         "explanation": "Ravi and his friend walk to school on foot.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 42
-          }
-         ],
-         "anchor": "english-g2-ch6-l1-a1",
-         "focus": 0
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch6-l1-a4",
-         "difficulty": 2,
-         "tags": [
-          "paddy",
-          "fields"
-         ],
-         "title": "A Place on the Walk",
-         "prompt": "They walk through the ______ fields.",
-         "answers": [
-          "paddy"
-         ],
-         "hint": "Say the place-name before 'fields'.",
-         "explanation": "They walk through the paddy fields on their way to school.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 42
-          }
-         ],
-         "anchor": "english-g2-ch6-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch6-l1-a5",
          "difficulty": 2,
@@ -19389,6 +19353,30 @@
           {
            "ch": 6,
            "p": 43
+          }
+         ],
+         "anchor": "english-g2-ch6-l1-a1",
+         "focus": 1
+        },
+        {
+         "type": "fillblank",
+         "id": "english-g2-ch6-l1-a4",
+         "difficulty": 2,
+         "tags": [
+          "paddy",
+          "fields"
+         ],
+         "title": "A Place on the Walk",
+         "prompt": "They walk through the ______ fields.",
+         "answers": [
+          "paddy"
+         ],
+         "hint": "Say the place-name before 'fields'.",
+         "explanation": "They walk through the paddy fields on their way to school.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 42
           }
          ],
          "anchor": "english-g2-ch6-l1-a1",
@@ -19455,6 +19443,27 @@
          ],
          "anchor": "english-g2-ch6-l1-a1",
          "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch6-l1-a8",
+         "difficulty": 3,
+         "tags": [
+          "route",
+          "shortest"
+         ],
+         "title": "The Longest Route",
+         "prompt": "Ravi and his friend take the longest route to school.",
+         "answer": false,
+         "explanation": "Their route to school is the shortest one they take.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 42
+          }
+         ],
+         "anchor": "english-g2-ch6-l1-a1",
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -20253,34 +20262,6 @@
         },
         {
          "type": "mcq",
-         "id": "english-g2-ch6-l3-a3",
-         "difficulty": 1,
-         "tags": [
-          "ravi",
-          "upma",
-          "lunch"
-         ],
-         "title": "Ravi’s Lunch",
-         "prompt": "Which word completes this sentence? Ravi has brought ______ for lunch.",
-         "options": [
-          "upma",
-          "chart",
-          "chips",
-          "box"
-         ],
-         "answer": 0,
-         "explanation": "Ravi has brought upma for lunch, so ‘upma’ completes the sentence.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 44
-          }
-         ],
-         "anchor": "english-g2-ch6-l3-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
          "id": "english-g2-ch6-l3-a5",
          "difficulty": 2,
          "tags": [
@@ -20290,15 +20271,15 @@
           "chair"
          ],
          "title": "Find the New Chart",
-         "prompt": "Where is the new chart?",
+         "prompt": "Fill the blank with the right letters: 'Ravi ate his lun__.'",
          "options": [
-          "under the banana chip box",
-          "on the wall behind the chair",
-          "inside the box behind the chart",
-          "beside the upma lunch box"
+          "ck",
+          "th",
+          "sh",
+          "ch"
          ],
-         "answer": 1,
-         "explanation": "The new chart is on the wall behind the chair.",
+         "answer": 3,
+         "explanation": "The word is 'lunch', and the last sound is the one 'ch' spells in this lesson. 'Lunsh', 'lunth' and 'lunck' are not words, which is why only 'ch' finishes it.",
          "src": [
           {
            "ch": 6,
@@ -20309,8 +20290,13 @@
            "p": 44
           }
          ],
+         "why": {
+          "sh": "'lunsh' is not a word; 'sh' spells a quieter sound than the one at the end of lunch.",
+          "th": "'lunth' is not a word, and 'th' is not the sound the lesson practises.",
+          "ck": "'ck' comes after a short vowel, as in 'back', not here."
+         },
          "anchor": "english-g2-ch6-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -20369,22 +20355,24 @@
          "focus": -1
         },
         {
-         "type": "fillblank",
-         "id": "english-g2-ch6-l3-a8",
-         "difficulty": 3,
+         "type": "truefalse",
+         "id": "english-g2-ch6-l3-a7",
+         "difficulty": 2,
          "tags": [
           "route",
-          "box",
-          "drawing"
+          "drawing",
+          "home",
+          "school"
          ],
-         "title": "Where Do You Draw?",
-         "prompt": "The children draw their route inside the ______.",
-         "answers": [
-          "box"
-         ],
-         "hint": "Look for the place named in the text.",
-         "explanation": "The children draw their route inside the box.",
+         "title": "Check the Route",
+         "prompt": "Their drawing shows the route from school to home.",
+         "answer": false,
+         "explanation": "The route starts at home and ends at school.",
          "src": [
+          {
+           "ch": 6,
+           "p": 45
+          },
           {
            "ch": 6,
            "p": 45
@@ -20404,20 +20392,50 @@
           "school"
          ],
          "title": "What Does the Drawing Show?",
-         "prompt": "What does the children’s drawing show?",
+         "prompt": "The lesson says a route shows the way from home to school. Which drawing is a route?",
          "options": [
-          "the new chart behind the chair",
-          "the route from school to home",
-          "the lunch that Ravi brought",
-          "the route from home to school"
+          "a picture of your classroom",
+          "the path from your house to school",
+          "the name of your school on the cover",
+          "a list of the things in your bag"
          ],
-         "answer": 3,
-         "explanation": "Their drawing shows the route from home to school.",
+         "answer": 1,
+         "explanation": "A route is the way from one place to another, so it shows the path between your house and your school. A room picture, a bag list and a school name show no way at all, because nothing in them joins two places.",
          "src": [
           {
            "ch": 6,
            "p": 45
           },
+          {
+           "ch": 6,
+           "p": 45
+          }
+         ],
+         "why": {
+          "a picture of your classroom": "It shows one room, not the way between two places.",
+          "a list of the things in your bag": "A list names things; it does not show a path.",
+          "the name of your school on the cover": "A name tells you which school, not how to get there."
+         },
+         "anchor": "english-g2-ch6-l3-a1",
+         "focus": 2
+        },
+        {
+         "type": "fillblank",
+         "id": "english-g2-ch6-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "route",
+          "box",
+          "drawing"
+         ],
+         "title": "Where Do You Draw?",
+         "prompt": "The children draw their route inside the ______.",
+         "answers": [
+          "box"
+         ],
+         "hint": "Look for the place named in the text.",
+         "explanation": "The children draw their route inside the box.",
+         "src": [
           {
            "ch": 6,
            "p": 45
@@ -20804,74 +20822,6 @@
          "focus": 0
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch6-l4-a3",
-         "difficulty": 1,
-         "tags": [
-          "list",
-          "paddy",
-          "fields"
-         ],
-         "prompt": "The list of things includes paddy fields.",
-         "answer": true,
-         "explanation": "Yes. Paddy fields are one of the things on the list.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 42
-          }
-         ],
-         "anchor": "english-g2-ch6-l4-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch6-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "family",
-          "journey",
-          "jumbled"
-         ],
-         "prompt": "What do the children ask family members about?",
-         "options": [
-          "the main road and the trees",
-          "the jumbled letters and words",
-          "someone with a long journey",
-          "the mango grove and the canals"
-         ],
-         "answer": 2,
-         "explanation": "They ask about someone who had a long journey.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 46
-          },
-          {
-           "ch": 6,
-           "p": 47
-          },
-          {
-           "ch": 6,
-           "p": 42
-          },
-          {
-           "ch": 6,
-           "p": 46
-          },
-          {
-           "ch": 6,
-           "p": 46
-          },
-          {
-           "ch": 6,
-           "p": 43
-          }
-         ],
-         "anchor": "english-g2-ch6-l4-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch6-l4-a6",
          "difficulty": 2,
@@ -20934,6 +20884,74 @@
            "ch": 6,
            "p": 47
           },
+          {
+           "ch": 6,
+           "p": 47
+          }
+         ],
+         "anchor": "english-g2-ch6-l4-a1",
+         "focus": 2
+        },
+        {
+         "type": "mcq",
+         "id": "english-g2-ch6-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "family",
+          "journey",
+          "jumbled"
+         ],
+         "prompt": "What do the children ask family members about?",
+         "options": [
+          "someone with a long journey",
+          "the jumbled letters and words",
+          "the main road and the trees",
+          "the mango grove and the canals"
+         ],
+         "answer": 0,
+         "explanation": "The children ask family members about someone with a long journey. This is because they write about where that person had gone and the transport modes used for going and returning.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 46
+          },
+          {
+           "ch": 6,
+           "p": 47
+          },
+          {
+           "ch": 6,
+           "p": 42
+          },
+          {
+           "ch": 6,
+           "p": 46
+          },
+          {
+           "ch": 6,
+           "p": 46
+          },
+          {
+           "ch": 6,
+           "p": 43
+          }
+         ],
+         "anchor": "english-g2-ch6-l4-a1",
+         "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch6-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "jumbled",
+          "words",
+          "lesson"
+         ],
+         "prompt": "The jumbled words come from a different text.",
+         "answer": false,
+         "explanation": "The jumbled words come from the lesson, not from a different one.",
+         "src": [
           {
            "ch": 6,
            "p": 47
@@ -21543,13 +21561,13 @@
          "title": "Make a Chart",
          "prompt": "What can the teacher use the pictures to do?",
          "options": [
-          "Prepare a chart",
           "Write vehicle names",
           "Paste pictures on paper",
-          "Make sentences with words"
+          "Make sentences with words",
+          "Prepare a chart"
          ],
-         "answer": 0,
-         "explanation": "The teacher can use the pictures to prepare a chart.",
+         "answer": 3,
+         "explanation": "The teacher can use the pictures to prepare a chart. This is because the teacher may take one picture from each student and make a chart grouping pictures.",
          "src": [
           {
            "ch": 6,
@@ -21816,18 +21834,18 @@
          "context": "Ravi and his friend reach school on time. The speaking task asks when the children leave home for school and when their school starts. The children tell their classmates about the fun on their way to school. For the listening task, the teacher reads words. Ravi looks at a listening chart showing chalk and a chair, ready to point to the object that represents each word.",
          "prompt": "Why should Ravi listen to the words read by the teacher?",
          "options": [
-          "To find out when school begins.",
+          "To recall the fun on the way to school.",
           "To know when children leave their homes.",
-          "To know which object stands for each word he hears.",
-          "To recall the fun on the way to school."
+          "To find out when school begins.",
+          "To know which object stands for each word he hears."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "To find out when school begins.": "He must match each word with an object.",
           "To know when children leave their homes.": "This concerns the speaking task.",
-          "To recall the fun on the way to school.": "This concerns what children say about their journey.",
-          "To find out when school begins.": "This concerns the speaking task."
+          "To recall the fun on the way to school.": "This concerns the speaking task."
          },
-         "explanation": "He must match each word with an object.",
+         "explanation": "Ravi should listen to the words read by the teacher to know which object stands for each word he hears. This is because after hearing each word, the children point to an object for that word.",
          "anchor": "english-g2-ch6-l4-a1",
          "focus": -1
         },
@@ -22843,13 +22861,13 @@
          ],
          "prompt": "Which path shows why the basket is in the room?",
          "options": [
-          "The basket is on the bed, and the bed is in the room.",
-          "The basket is on the bed, and the room is on the bed.",
           "The bed is on the basket, and the basket is in the room.",
+          "The basket is on the bed, and the room is on the bed.",
+          "The basket is on the bed, and the bed is in the room.",
           "The bed is on the basket, and the room is in the house."
          ],
-         "answer": 0,
-         "explanation": "The basket rests on the bed, and the bed is kept in the room.",
+         "answer": 2,
+         "explanation": "The basket is on the bed, and the bed is kept in the room. This is because the basket is placed on the bed, so it is in the room too.",
          "src": [
           {
            "ch": 7,
@@ -24092,6 +24110,29 @@
          "focus": 0
         },
         {
+         "type": "fillblank",
+         "id": "english-g2-ch7-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "counting",
+          "writing"
+         ],
+         "prompt": "Write the number that you counted in the ______ given.",
+         "answers": [
+          "space"
+         ],
+         "hint": "It is the place where you put your answer.",
+         "explanation": "The number we counted must be written in the space given.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 51
+          }
+         ],
+         "anchor": "english-g2-ch7-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "mcq",
          "id": "english-g2-ch7-l4-a4",
          "difficulty": 2,
@@ -24122,29 +24163,6 @@
          "focus": 1
         },
         {
-         "type": "fillblank",
-         "id": "english-g2-ch7-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "counting",
-          "writing"
-         ],
-         "prompt": "Write the number that you counted in the ______ given.",
-         "answers": [
-          "space"
-         ],
-         "hint": "It is the place where you put your answer.",
-         "explanation": "The number we counted must be written in the space given.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 51
-          }
-         ],
-         "anchor": "english-g2-ch7-l4-a1",
-         "focus": -1
-        },
-        {
          "type": "mcq",
          "id": "english-g2-ch7-l4-a6",
          "difficulty": 2,
@@ -24173,40 +24191,6 @@
          ],
          "anchor": "english-g2-ch7-l4-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch7-l4-a7",
-         "difficulty": 3,
-         "tags": [
-          "observation",
-          "differences"
-         ],
-         "prompt": "Before we spot the differences, what must we do?",
-         "options": [
-          "Hide the two pictures",
-          "Count the two pictures",
-          "Look at the two pictures",
-          "Draw the two pictures"
-         ],
-         "answer": 2,
-         "explanation": "We look at both pictures carefully before spotting their differences.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 51
-          },
-          {
-           "ch": 7,
-           "p": 51
-          },
-          {
-           "ch": 7,
-           "p": 51
-          }
-         ],
-         "anchor": "english-g2-ch7-l4-a1",
-         "focus": 2
         },
         {
          "type": "dragorder",
@@ -24254,6 +24238,40 @@
          ],
          "anchor": "english-g2-ch7-l4-a1",
          "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "english-g2-ch7-l4-a7",
+         "difficulty": 3,
+         "tags": [
+          "observation",
+          "differences"
+         ],
+         "prompt": "Before we spot the differences, what must we do?",
+         "options": [
+          "Hide the two pictures",
+          "Count the two pictures",
+          "Look at the two pictures",
+          "Draw the two pictures"
+         ],
+         "answer": 2,
+         "explanation": "We look at both pictures carefully before spotting their differences.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 51
+          },
+          {
+           "ch": 7,
+           "p": 51
+          },
+          {
+           "ch": 7,
+           "p": 51
+          }
+         ],
+         "anchor": "english-g2-ch7-l4-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -24561,32 +24579,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch7-l5-a3",
-         "difficulty": 1,
-         "tags": [
-          "pointing",
-          "objects"
-         ],
-         "prompt": "What must you do when the teacher reads out a word?",
-         "options": [
-          "Bring the objects",
-          "Point to it",
-          "Polish the shoes",
-          "Fold the shawl"
-         ],
-         "answer": 1,
-         "explanation": "You must point to the object that shows the word.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 53
-          }
-         ],
-         "anchor": "english-g2-ch7-l5-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch7-l5-a4",
          "difficulty": 1,
@@ -24687,27 +24679,30 @@
          "focus": -1
         },
         {
-         "type": "fillblank",
-         "id": "english-g2-ch7-l5-a8",
-         "difficulty": 3,
+         "type": "truefalse",
+         "id": "english-g2-ch7-l5-a7",
+         "difficulty": 2,
          "tags": [
-          "reading",
-          "blanks"
+          "grandmother",
+          "uncle",
+          "shawl",
+          "shoes"
          ],
-         "prompt": "After filling the blanks, we must read the ______ aloud.",
-         "answers": [
-          "sentences"
-         ],
-         "hint": "This comes after you fill the blanks.",
-         "explanation": "You must read the completed sentences aloud.",
+         "prompt": "The uncle is folding a shawl.",
+         "answer": false,
+         "explanation": "No. The grandmother folds the shawl, and the uncle polishes his shoes.",
          "src": [
+          {
+           "ch": 7,
+           "p": 53
+          },
           {
            "ch": 7,
            "p": 53
           }
          ],
          "anchor": "english-g2-ch7-l5-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "dragorder",
@@ -24747,6 +24742,29 @@
          ],
          "anchor": "english-g2-ch7-l5-a1",
          "focus": 1
+        },
+        {
+         "type": "fillblank",
+         "id": "english-g2-ch7-l5-a8",
+         "difficulty": 3,
+         "tags": [
+          "reading",
+          "blanks"
+         ],
+         "prompt": "After filling the blanks, we must read the ______ aloud.",
+         "answers": [
+          "sentences"
+         ],
+         "hint": "This comes after you fill the blanks.",
+         "explanation": "You must read the completed sentences aloud.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 53
+          }
+         ],
+         "anchor": "english-g2-ch7-l5-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -25066,17 +25084,17 @@
          "prompt": "If the teacher says a word unclearly, what should the child do?",
          "options": [
           "Ask the teacher to say one word clearly from each row.",
-          "Ask the teacher to say all the words in each row clearly.",
-          "Ask the teacher to encircle the words for you.",
-          "Ask the teacher to say one word clearly from only one column."
+          "Ask the teacher to encircle the words for the child.",
+          "Ask the teacher to say one word clearly from only one column.",
+          "Ask the teacher to say all the words in each row clearly."
          ],
          "answer": 0,
          "why": {
-          "Ask the teacher to say one word clearly from only one column.": "The game uses words from each column, not only one column.",
-          "Ask the teacher to say all the words in each row clearly.": "Only one word from each row is needed, not all the words.",
-          "Ask the teacher to encircle the words for you.": "You must encircle the words, not the teacher."
+          "Ask the teacher to say all the words in each row clearly.": "The game uses words from each column, not only one column.",
+          "Ask the teacher to encircle the words for the child.": "Only one word from each row is needed, not all the words.",
+          "Ask the teacher to say one word clearly from only one column.": "You must encircle the words, not the teacher."
          },
-         "explanation": "The teacher must say one word clearly from each row.",
+         "explanation": "The child should ask the teacher to say one word clearly from each row. This is because the listening game needs one clear word from each row so the child can encircle every word heard.",
          "anchor": "english-g2-ch7-l3-a1",
          "focus": -1
         },
@@ -25109,18 +25127,18 @@
          "context": "The teacher brings the relevant objects and places them in the classroom. The teacher reads out words. The first sentence says that the sun is shining today. The next sentence describes a speaker wearing a T-shirt and shorts. The children listen to the words, point to the objects, write sh to fill in the blanks, and then read the sentences aloud.",
          "prompt": "The teacher has brought the relevant objects, but they are not placed in the classroom yet. What should happen next?",
          "options": [
-          "The teacher should let the children fill in the blanks before placing the objects in the classroom.",
-          "The children should point to the objects before the teacher places them in the classroom.",
           "The teacher should skip placing the objects and read the sentences aloud again.",
-          "The teacher should put the items in the classroom before the children begin pointing to them."
+          "The children should point to the objects before the teacher places them in the classroom.",
+          "The teacher should put the items in the classroom before the children begin pointing to them.",
+          "The teacher should let the children fill in the blanks before placing the objects in the classroom."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "The teacher should let the children fill in the blanks before placing the objects in the classroom.": "The objects must be placed in the classroom before the children point to them.",
           "The children should point to the objects before the teacher places them in the classroom.": "The children cannot point to objects that are not yet in the classroom.",
-          "The teacher should let the children fill in the blanks before placing the objects in the classroom.": "The children must point to the objects before writing sh.",
-          "The teacher should skip placing the objects and read the sentences aloud again.": "The teacher must place the objects even if the sentences are read again."
+          "The teacher should skip placing the objects and read the sentences aloud again.": "The children must point to the objects before writing sh."
          },
-         "explanation": "The objects must be placed in the classroom before the children point to them.",
+         "explanation": "The teacher should put the items in the classroom before the children begin pointing to them. This is because the objects must be placed in the classroom, so the children can point to the object that shows each word.",
          "anchor": "english-g2-ch7-l5-t1",
          "focus": 0
         },
@@ -25644,59 +25662,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch8-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "bear",
-          "clouds"
-         ],
-         "prompt": "Which animal do you see in the clouds?",
-         "options": [
-          "A big white bear",
-          "A grey elephant",
-          "A small brown dog",
-          "A long green snake"
-         ],
-         "answer": 0,
-         "explanation": "You see a big white bear in the clouds. This is because the clouds change shape and hold a bear looking down at you.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 54
-          }
-         ],
-         "anchor": "english-g2-ch8-l1-a1",
-         "focus": 1
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch8-l1-a4",
-         "difficulty": 2,
-         "tags": [
-          "ship",
-          "sea"
-         ],
-         "prompt": "The ship sails on a ______ sea.",
-         "answers": [
-          "white"
-         ],
-         "hint": "Look at the colour of the sea in the poem.",
-         "explanation": "Well done! The ship sails on a white sea.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 54
-          },
-          {
-           "ch": 8,
-           "p": 54
-          }
-         ],
-         "anchor": "english-g2-ch8-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch8-l1-a5",
          "difficulty": 2,
@@ -25743,6 +25708,33 @@
          "focus": 1
         },
         {
+         "type": "fillblank",
+         "id": "english-g2-ch8-l1-a4",
+         "difficulty": 2,
+         "tags": [
+          "ship",
+          "sea"
+         ],
+         "prompt": "The ship sails on a ______ sea.",
+         "answers": [
+          "white"
+         ],
+         "hint": "Look at the colour of the sea in the poem.",
+         "explanation": "Well done! The ship sails on a white sea.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 54
+          },
+          {
+           "ch": 8,
+           "p": 54
+          }
+         ],
+         "anchor": "english-g2-ch8-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "mcq",
          "id": "english-g2-ch8-l1-a6",
          "difficulty": 2,
@@ -25758,7 +25750,7 @@
           "Waves its trunk"
          ],
          "answer": 3,
-         "explanation": "The elephant waves its trunk in the clouds. This is because the clouds change shape, so you see an elephant with a trunk that waves.",
+         "explanation": "The elephant waves its trunk in the clouds. This is because the clouds change shape, so the child sees an elephant with a trunk that waves.",
          "src": [
           {
            "ch": 8,
@@ -25828,6 +25820,26 @@
          ],
          "anchor": "english-g2-ch8-l1-a1",
          "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch8-l1-a8",
+         "difficulty": 3,
+         "tags": [
+          "clouds",
+          "fun"
+         ],
+         "prompt": "You find it boring to watch the clouds.",
+         "answer": false,
+         "explanation": "Not quite! You find it fun to watch the clouds.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 55
+          }
+         ],
+         "anchor": "english-g2-ch8-l1-a1",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -26365,54 +26377,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch8-l2-a2",
-         "difficulty": 1,
-         "tags": [
-          "sight words"
-         ],
-         "prompt": "Which word is one of the six sight words?",
-         "options": [
-          "run",
-          "red",
-          "sky",
-          "sea"
-         ],
-         "answer": 2,
-         "explanation": "Sky is in the sight word group: as, up, at, my, sky and back. This is because as, up, at, my and back are the other five sight words, so sky is the sixth.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 56
-          }
-         ],
-         "anchor": "english-g2-ch8-l2-a1",
-         "focus": 0
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch8-l2-a4",
-         "difficulty": 2,
-         "tags": [
-          "clouds",
-          "colours"
-         ],
-         "prompt": "The cloud colour choices include white, grey, red, green, ______ and blue.",
-         "answers": [
-          "black"
-         ],
-         "hint": "This colour comes between green and blue in the list.",
-         "explanation": "Black is one of the six cloud colour choices.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 56
-          }
-         ],
-         "anchor": "english-g2-ch8-l2-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch8-l2-a5",
          "difficulty": 2,
@@ -26459,6 +26423,29 @@
         },
         {
          "type": "fillblank",
+         "id": "english-g2-ch8-l2-a4",
+         "difficulty": 2,
+         "tags": [
+          "clouds",
+          "colours"
+         ],
+         "prompt": "The cloud colour choices include white, grey, red, green, ______ and blue.",
+         "answers": [
+          "black"
+         ],
+         "hint": "This colour comes between green and blue in the list.",
+         "explanation": "Black is one of the six cloud colour choices.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 56
+          }
+         ],
+         "anchor": "english-g2-ch8-l2-a1",
+         "focus": 1
+        },
+        {
+         "type": "fillblank",
          "id": "english-g2-ch8-l2-a7",
          "difficulty": 2,
          "tags": [
@@ -26470,6 +26457,26 @@
          ],
          "hint": "You can give your answer using just one word.",
          "explanation": "The teacher accepts an answer of one word.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 56
+          }
+         ],
+         "anchor": "english-g2-ch8-l2-a1",
+         "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch8-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "speaking",
+          "explaining"
+         ],
+         "prompt": "The teacher does not ask the children to explain their answers.",
+         "answer": false,
+         "explanation": "The teacher does ask the children to explain their answers.",
          "src": [
           {
            "ch": 8,
@@ -26901,40 +26908,6 @@
          "focus": 1
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch8-l3-a3",
-         "difficulty": 1,
-         "tags": [
-          "first",
-          "ground",
-          "sky"
-         ],
-         "title": "The first child's answer",
-         "prompt": "The first child answers what is seen on the ground.",
-         "answer": false,
-         "explanation": "The first child answers what is seen in the sky.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 57
-          },
-          {
-           "ch": 8,
-           "p": 57
-          },
-          {
-           "ch": 8,
-           "p": 57
-          },
-          {
-           "ch": 8,
-           "p": 57
-          }
-         ],
-         "anchor": "english-g2-ch8-l3-a1",
-         "focus": 0
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch8-l3-a6",
          "difficulty": 2,
@@ -26990,32 +26963,29 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch8-l3-a8",
-         "difficulty": 3,
+         "type": "truefalse",
+         "id": "english-g2-ch8-l3-a5",
+         "difficulty": 2,
          "tags": [
-          "regularly",
-          "sentences",
-          "practice"
+          "closed eyes",
+          "third"
          ],
-         "title": "What do the children practise?",
-         "prompt": "What do the children do regularly?",
-         "options": [
-          "Change every answer into a question",
-          "Answer only with one word",
-          "Skip the sentence structures",
-          "Practise the sentence structures"
-         ],
-         "answer": 3,
-         "explanation": "They practise the sentence structures regularly.",
+         "title": "The third child's answer",
+         "prompt": "The third child answers what is seen with closed eyes.",
+         "answer": true,
+         "explanation": "The third child answers the question about closed eyes.",
          "src": [
+          {
+           "ch": 8,
+           "p": 57
+          },
           {
            "ch": 8,
            "p": 57
           }
          ],
          "anchor": "english-g2-ch8-l3-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -27050,6 +27020,34 @@
          ],
          "anchor": "english-g2-ch8-l3-a1",
          "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "english-g2-ch8-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "regularly",
+          "sentences",
+          "practice"
+         ],
+         "title": "What do the children practise?",
+         "prompt": "What do the children do regularly?",
+         "options": [
+          "Change every answer into a question",
+          "Answer only with one word",
+          "Skip the sentence structures",
+          "Practise the sentence structures"
+         ],
+         "answer": 3,
+         "explanation": "They practise the sentence structures regularly.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 57
+          }
+         ],
+         "anchor": "english-g2-ch8-l3-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -27906,37 +27904,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch8-l5-a4",
-         "difficulty": 1,
-         "tags": [
-          "ck sound",
-          "word list"
-         ],
-         "title": "What do you listen for?",
-         "prompt": "What sound is common in the listed words?",
-         "options": [
-          "ck",
-          "back",
-          "poem",
-          "teacher"
-         ],
-         "answer": 0,
-         "explanation": "The common sound in the listed words is ck. This is because each listed word has c and k at the end, and those letters make the ck sound.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 60
-          },
-          {
-           "ch": 8,
-           "p": 60
-          }
-         ],
-         "anchor": "english-g2-ch8-l5-a1",
-         "focus": 0
-        },
-        {
          "type": "dragorder",
          "id": "english-g2-ch8-l5-a5",
          "difficulty": 2,
@@ -28003,20 +27970,17 @@
          "focus": 1
         },
         {
-         "type": "fillblank",
-         "id": "english-g2-ch8-l5-a8",
-         "difficulty": 3,
+         "type": "truefalse",
+         "id": "english-g2-ch8-l5-a7",
+         "difficulty": 2,
          "tags": [
-          "repeat",
+          "meanings",
           "words"
          ],
-         "title": "Repeat the words",
-         "prompt": "The children repeat the words ______ at a time.",
-         "answers": [
-          "one"
-         ],
-         "hint": "Use the small counting word.",
-         "explanation": "The children repeat the words one at a time.",
+         "title": "Do you need the meanings?",
+         "prompt": "The children need to know the meanings of the words.",
+         "answer": false,
+         "explanation": "No. The children do not need to know the meanings of the words.",
          "src": [
           {
            "ch": 8,
@@ -28024,7 +27988,7 @@
           }
          ],
          "anchor": "english-g2-ch8-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -28065,6 +28029,30 @@
            "ch": 8,
            "p": 60
           },
+          {
+           "ch": 8,
+           "p": 60
+          }
+         ],
+         "anchor": "english-g2-ch8-l5-a1",
+         "focus": -1
+        },
+        {
+         "type": "fillblank",
+         "id": "english-g2-ch8-l5-a8",
+         "difficulty": 3,
+         "tags": [
+          "repeat",
+          "words"
+         ],
+         "title": "Repeat the words",
+         "prompt": "The children repeat the words ______ at a time.",
+         "answers": [
+          "one"
+         ],
+         "hint": "Use the small counting word.",
+         "explanation": "The children repeat the words one at a time.",
+         "src": [
           {
            "ch": 8,
            "p": 60
@@ -28284,15 +28272,15 @@
           "Keep watching and look for another sight in the clouds.",
           "Stop looking because there is nothing to see.",
           "Look only at the white sea and wait for the ship.",
-          "Look for the elephant behind you instead of in the sky."
+          "Look for the elephant behind the child instead of in the sky."
          ],
          "answer": 0,
          "why": {
-          "Look for the elephant behind you instead of in the sky.": "The clouds do not become uninteresting when one sight is missing.",
+          "Look for the elephant behind the child instead of in the sky.": "The clouds do not become uninteresting when one sight is missing.",
           "Look only at the white sea and wait for the ship.": "The ship is only one of the sights in the clouds.",
           "Stop looking because there is nothing to see.": "The elephant appears among the clouds, not behind you."
          },
-         "explanation": "You should keep watching and look for another sight in the clouds. This is because clouds change shape, so everyone finds different pictures in the same sky.",
+         "explanation": "The child should keep watching and look for another sight in the clouds. This is because clouds change shape, so everyone finds different pictures in the same sky.",
          "anchor": "english-g2-ch8-l1-a1",
          "focus": -1
         },
@@ -29082,36 +29070,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch9-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "fly",
-          "name"
-         ],
-         "prompt": "What happened to the fly one day?",
-         "options": [
-          "He lost the ant.",
-          "He climbed a cow.",
-          "He forgot his name.",
-          "He slept under a tree."
-         ],
-         "answer": 2,
-         "explanation": "The fly could not remember his name, so he had forgotten it.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 61
-          },
-          {
-           "ch": 9,
-           "p": 61
-          }
-         ],
-         "anchor": "english-g2-ch9-l1-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch9-l1-a4",
          "difficulty": 1,
@@ -29198,37 +29156,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch9-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "fly",
-          "name",
-          "ant"
-         ],
-         "prompt": "Why did the fly ask the ant?",
-         "options": [
-          "He had forgotten his name.",
-          "He wanted the ant's name.",
-          "He could not climb the tree.",
-          "He was sleeping in the shade."
-         ],
-         "answer": 0,
-         "explanation": "The fly asked the ant for help with his name. This is because he had forgotten it, and he tried and tried but did not remember.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 61
-          },
-          {
-           "ch": 9,
-           "p": 61
-          }
-         ],
-         "anchor": "english-g2-ch9-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "dragorder",
          "id": "english-g2-ch9-l1-a7",
          "difficulty": 2,
@@ -29271,6 +29198,66 @@
          ],
          "anchor": "english-g2-ch9-l1-a1",
          "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "english-g2-ch9-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "fly",
+          "name",
+          "ant"
+         ],
+         "prompt": "Why did the fly ask the ant?",
+         "options": [
+          "He had forgotten his name.",
+          "He wanted the ant's name.",
+          "He could not climb the tree.",
+          "He was sleeping in the shade."
+         ],
+         "answer": 0,
+         "explanation": "The fly asked the ant for help with his name. This is because he had forgotten it, and he tried and tried but did not remember.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 61
+          },
+          {
+           "ch": 9,
+           "p": 61
+          }
+         ],
+         "anchor": "english-g2-ch9-l1-a1",
+         "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch9-l1-a8",
+         "difficulty": 3,
+         "tags": [
+          "tree",
+          "name",
+          "advice"
+         ],
+         "prompt": "After asking the tree, the fly learned that it knew his name.",
+         "answer": false,
+         "explanation": "The tree did not know his name. It told him to ask the cow sleeping in its shade.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 61
+          },
+          {
+           "ch": 9,
+           "p": 61
+          },
+          {
+           "ch": 9,
+           "p": 61
+          }
+         ],
+         "anchor": "english-g2-ch9-l1-a1",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -29741,37 +29728,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch9-l2-a3",
-         "difficulty": 1,
-         "tags": [
-          "cow",
-          "grass",
-          "leaves"
-         ],
-         "prompt": "What did the cow tell the fly to do?",
-         "options": [
-          "Ask the leaves.",
-          "Ask the cow.",
-          "Ask the grass.",
-          "Ask the wind."
-         ],
-         "answer": 2,
-         "explanation": "The cow told the fly to ask the grass. The grass sent him to the fallen leaves.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 62
-          },
-          {
-           "ch": 9,
-           "p": 62
-          }
-         ],
-         "anchor": "english-g2-ch9-l2-a1",
-         "focus": 0
-        },
-        {
          "type": "truefalse",
          "id": "english-g2-ch9-l2-a2",
          "difficulty": 1,
@@ -29826,6 +29782,35 @@
          ],
          "anchor": "english-g2-ch9-l2-a1",
          "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch9-l2-a7",
+         "difficulty": 2,
+         "tags": [
+          "leaf",
+          "wind",
+          "answer"
+         ],
+         "prompt": "The fallen leaf answered the fly’s question.",
+         "answer": false,
+         "explanation": "The leaf was about to answer when the wind blew. Then it began to fly.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 62
+          },
+          {
+           "ch": 9,
+           "p": 62
+          },
+          {
+           "ch": 9,
+           "p": 62
+          }
+         ],
+         "anchor": "english-g2-ch9-l2-a1",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -32290,18 +32275,18 @@
          ],
          "prompt": "Blue, black, and blanket share a group. Why is this correct?",
          "options": [
-          "They all start with the pl blend.",
           "They all start with the bl blend.",
-          "They all show one model sentence.",
-          "They all name the same color."
+          "They all start with the pl blend.",
+          "They all name the same color.",
+          "They all show one model sentence."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "They all start with the pl blend.": "This mistake swaps the bl and pl groups.",
-          "They all name the same color.": "This mistake thinks grouping depends on meaning.",
-          "They all show one model sentence.": "This mistake thinks model sentences make word groups."
+          "They all start with the pl blend.": "These three words all start with bl.",
+          "They all show one model sentence.": "This mistake thinks grouping depends on meaning.",
+          "They all name the same color.": "This mistake thinks model sentences make word groups."
          },
-         "explanation": "These three words all start with bl.",
+         "explanation": "Blue, black and blanket are the three bl words. This is because they are the bl group, which means each word starts with the bl blend.",
          "f": [
           "6.2",
           "6.4",
@@ -33286,34 +33271,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch10-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "crow",
-          "colour",
-          "black"
-         ],
-         "title": "The Crow's Colour",
-         "prompt": "What colour was the crow in the story?",
-         "options": [
-          "white",
-          "black",
-          "grey",
-          "brown"
-         ],
-         "answer": 1,
-         "explanation": "The story tells us that the crow was black.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 68
-          }
-         ],
-         "anchor": "english-g2-ch10-l1-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch10-l1-a4",
          "difficulty": 1,
@@ -33387,6 +33344,32 @@
          ],
          "anchor": "english-g2-ch10-l1-a1",
          "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch10-l1-a7",
+         "difficulty": 2,
+         "tags": [
+          "crow",
+          "feathers",
+          "collecting"
+         ],
+         "title": "Only One Feather",
+         "prompt": "The crow found only one feather.",
+         "answer": false,
+         "explanation": "He found another feather and picked up all the feathers without fail.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 68
+          },
+          {
+           "ch": 10,
+           "p": 68
+          }
+         ],
+         "anchor": "english-g2-ch10-l1-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -33938,57 +33921,6 @@
          "focus": 1
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch10-l2-a3",
-         "difficulty": 1,
-         "tags": [
-          "crow",
-          "feather",
-          "head"
-         ],
-         "title": "A Feather on His Head",
-         "prompt": "The crow put one feather on his head.",
-         "answer": true,
-         "explanation": "He put one feather on his head.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 69
-          }
-         ],
-         "anchor": "english-g2-ch10-l2-a1",
-         "focus": 0
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch10-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "crows",
-          "laugh",
-          "fool"
-         ],
-         "title": "What Did They Call Him?",
-         "prompt": "The other crows laughed at the crow and called him a ______.",
-         "answers": [
-          "fool"
-         ],
-         "hint": "They thought his new look was silly.",
-         "explanation": "They laughed at him and called him a fool.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 69
-          },
-          {
-           "ch": 10,
-           "p": 69
-          }
-         ],
-         "anchor": "english-g2-ch10-l2-a1",
-         "focus": 2
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch10-l2-a6",
          "difficulty": 2,
@@ -34038,6 +33970,35 @@
          "focus": 0
         },
         {
+         "type": "fillblank",
+         "id": "english-g2-ch10-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "crows",
+          "laugh",
+          "fool"
+         ],
+         "title": "What Did They Call Him?",
+         "prompt": "The other crows laughed at the crow and called him a ______.",
+         "answers": [
+          "fool"
+         ],
+         "hint": "They thought his new look was silly.",
+         "explanation": "They laughed at him and called him a fool.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 69
+          },
+          {
+           "ch": 10,
+           "p": 69
+          }
+         ],
+         "anchor": "english-g2-ch10-l2-a1",
+         "focus": 2
+        },
+        {
          "type": "truefalse",
          "id": "english-g2-ch10-l2-a7",
          "difficulty": 2,
@@ -34058,6 +34019,28 @@
          ],
          "anchor": "english-g2-ch10-l2-a1",
          "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch10-l2-a8",
+         "difficulty": 2,
+         "tags": [
+          "crows",
+          "beautiful",
+          "colour"
+         ],
+         "title": "What Was Beautiful?",
+         "prompt": "The other crows said that only bright colours were beautiful.",
+         "answer": false,
+         "explanation": "They said that black was beautiful.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 69
+          }
+         ],
+         "anchor": "english-g2-ch10-l2-a1",
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -34202,18 +34185,18 @@
          ],
          "prompt": "Two children laugh at a child's feathered look. What do they think about its beauty?",
          "options": [
-          "They think the feathers make the child look beautiful",
           "They think the child needs many more feathers",
           "They think the child should dance and shout",
-          "They think the feathers make the child look silly"
+          "They think the feathers make the child look silly",
+          "They think the feathers make the child look beautiful"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "They think the feathers make the child look beautiful": "They laugh instead of saying the feathers make him beautiful.",
-          "They think the child needs many more feathers": "The story does not say that he needs more feathers.",
-          "They think the child should dance and shout": "Dancing and praise come from the crow, not the children."
+          "They think the feathers make the child look beautiful": "Laughing and calling him a fool suggests they see his look as silly.",
+          "They think the child needs many more feathers": "They laugh instead of saying the feathers make him beautiful.",
+          "They think the child should dance and shout": "The story does not say that he needs more feathers."
          },
-         "explanation": "Laughing and calling him a fool suggests they see his look as silly.",
+         "explanation": "They think the feathers make the child look silly. This is because the other crows laughed and called the crow a fool, which means they saw his feathered look as silly.",
          "f": [
           "2.5",
           "2.6"
@@ -34533,15 +34516,15 @@
           "qualities",
           "skin tones"
          ],
-         "prompt": "What matters for real beauty?",
+         "prompt": "Rohit says a boy in his class is not beautiful because his skin is dark. What does the lesson say?",
          "options": [
-          "Fair skin",
-          "Skin tone",
-          "Good qualities",
-          "Dark skin"
+          "His skin colour decides how beautiful he is.",
+          "Beauty is decided by the shape of his face.",
+          "Real beauty lies in his good qualities.",
+          "Only children with fair skin are beautiful."
          ],
          "answer": 2,
-         "explanation": "Good qualities matter. Fair or dark skin does not decide real beauty.",
+         "explanation": "The lesson says fair or dark skin is not what matters, because real beauty lies in good qualities. So the colour of the boy's skin says nothing about his beauty; the way he behaves and treats others does.",
          "src": [
           {
            "ch": 10,
@@ -34552,6 +34535,11 @@
            "p": 70
           }
          ],
+         "why": {
+          "His skin colour decides how beautiful he is.": "The lesson says skin colour is not what matters.",
+          "Only children with fair skin are beautiful.": "The lesson names both fair and dark skin as beside the point.",
+          "Beauty is decided by the shape of his face.": "The lesson points to qualities, not to a face shape."
+         },
          "anchor": "english-g2-ch10-l3-a1",
          "focus": 0
         },
@@ -34670,13 +34658,13 @@
          ],
          "prompt": "What should you write in the given spaces?",
          "options": [
-          "Their good qualities",
-          "Their skin tones",
           "The box's colours",
-          "The birds' names"
+          "Their skin tones",
+          "The birds' names",
+          "Their good qualities"
          ],
-         "answer": 3,
-         "explanation": "First identify each bird. Then write that bird's name in a space.",
+         "answer": 2,
+         "explanation": "In the spaces, write the birds' names. This is because you look in the box and identify the birds, so their names are what you write.",
          "src": [
           {
            "ch": 10,
@@ -38608,59 +38596,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch11-l5-a3",
-         "difficulty": 1,
-         "tags": [
-          "monkey",
-          "banana"
-         ],
-         "prompt": "What did the monkey have?",
-         "options": [
-          "A mango",
-          "An apple",
-          "A pear",
-          "A banana"
-         ],
-         "answer": 3,
-         "explanation": "The monkey had a banana above the girls. This is because it sat above them with a banana, peeled it, and ate it.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 77
-          }
-         ],
-         "anchor": "english-g2-ch11-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch11-l5-a4",
-         "difficulty": 2,
-         "tags": [
-          "dustbin",
-          "monkey",
-          "banana"
-         ],
-         "prompt": "What did the monkey throw into the dustbin?",
-         "options": [
-          "A paper bag",
-          "A water bottle",
-          "A banana peel",
-          "A juice cup"
-         ],
-         "answer": 2,
-         "explanation": "The monkey threw the banana peel into the dustbin. Good job!",
-         "src": [
-          {
-           "ch": 11,
-           "p": 77
-          }
-         ],
-         "anchor": "english-g2-ch11-l5-a1",
-         "focus": -1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch11-l5-a6",
          "difficulty": 2,
@@ -38711,19 +38646,23 @@
          "focus": -1
         },
         {
-         "type": "fillblank",
-         "id": "english-g2-ch11-l5-a7",
-         "difficulty": 3,
+         "type": "mcq",
+         "id": "english-g2-ch11-l5-a4",
+         "difficulty": 2,
          "tags": [
-          "juice",
-          "drink"
+          "dustbin",
+          "monkey",
+          "banana"
          ],
-         "prompt": "The girls drank ______.",
-         "answers": [
-          "juice"
+         "prompt": "What did the monkey throw into the dustbin?",
+         "options": [
+          "A paper bag",
+          "A water bottle",
+          "A banana peel",
+          "A juice cup"
          ],
-         "hint": "Look at the story of the girls resting under the tree.",
-         "explanation": "Yes, the girls drank juice. Well done!",
+         "answer": 2,
+         "explanation": "The monkey threw the banana peel into the dustbin. Good job!",
          "src": [
           {
            "ch": 11,
@@ -38732,6 +38671,31 @@
          ],
          "anchor": "english-g2-ch11-l5-a1",
          "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch11-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "bird",
+          "branch",
+          "monkey"
+         ],
+         "prompt": "There was a bird on the branch of the tree.",
+         "answer": false,
+         "explanation": "No, it was the monkey on the branch. A bird on the branch is a wrong sentence.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 81
+          },
+          {
+           "ch": 11,
+           "p": 76
+          }
+         ],
+         "anchor": "english-g2-ch11-l5-a1",
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -38763,6 +38727,29 @@
            "ch": 11,
            "p": 77
           },
+          {
+           "ch": 11,
+           "p": 77
+          }
+         ],
+         "anchor": "english-g2-ch11-l5-a1",
+         "focus": -1
+        },
+        {
+         "type": "fillblank",
+         "id": "english-g2-ch11-l5-a7",
+         "difficulty": 3,
+         "tags": [
+          "juice",
+          "drink"
+         ],
+         "prompt": "The girls drank ______.",
+         "answers": [
+          "juice"
+         ],
+         "hint": "Look at the story of the girls resting under the tree.",
+         "explanation": "Yes, the girls drank juice. Well done!",
+         "src": [
           {
            "ch": 11,
            "p": 77
@@ -38937,18 +38924,18 @@
          ],
          "prompt": "Anju says there was a bird on the branch. How should she correct this sentence?",
          "options": [
-          "There was a bird there.",
           "There was a girl there.",
+          "There was a monkey there.",
           "There were two birds there.",
-          "There was a monkey there."
+          "There was a bird there."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "There was a bird there.": "The bird is the animal that made the sentence incorrect.",
-          "There were two birds there.": "The story had one monkey, not two birds.",
-          "There was a girl there.": "The girls sat under the tree, not on its branch."
+          "There was a bird there.": "The story says a monkey was on the branch.",
+          "There was a girl there.": "The bird is the animal that made the sentence incorrect.",
+          "There were two birds there.": "The story had one monkey, not two birds."
          },
-         "explanation": "The story says a monkey was on the branch.",
+         "explanation": "There was a monkey there in the tree above the girls. This is because the monkey sat above them with a banana and later climbed down with a banana peel.",
          "f": [
           "5.4",
           "5.6",
@@ -39218,40 +39205,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch11-l6-a3",
-         "difficulty": 1,
-         "tags": [
-          "picture words",
-          "clock"
-         ],
-         "prompt": "Which picture word appears in the example sentence about the classroom?",
-         "options": [
-          "cloud",
-          "flag",
-          "floor",
-          "clock"
-         ],
-         "answer": 3,
-         "explanation": "The example sentence says that there is a clock in the classroom.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 83
-          },
-          {
-           "ch": 11,
-           "p": 83
-          },
-          {
-           "ch": 11,
-           "p": 83
-          }
-         ],
-         "anchor": "english-g2-ch11-l6-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch11-l6-a4",
          "difficulty": 2,
@@ -39302,33 +39255,6 @@
          "focus": 2
         },
         {
-         "type": "fillblank",
-         "id": "english-g2-ch11-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "blends",
-          "practice"
-         ],
-         "prompt": "Children should get regular ______ with the blends.",
-         "answers": [
-          "practice"
-         ],
-         "hint": "Use the word that means doing something regularly.",
-         "explanation": "Regular practice helps children say the blends correctly.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 83
-          },
-          {
-           "ch": 11,
-           "p": 83
-          }
-         ],
-         "anchor": "english-g2-ch11-l6-a1",
-         "focus": 2
-        },
-        {
          "type": "dragorder",
          "id": "english-g2-ch11-l6-a6",
          "difficulty": 2,
@@ -39357,6 +39283,33 @@
          ],
          "anchor": "english-g2-ch11-l6-a1",
          "focus": 1
+        },
+        {
+         "type": "fillblank",
+         "id": "english-g2-ch11-l6-a5",
+         "difficulty": 2,
+         "tags": [
+          "blends",
+          "practice"
+         ],
+         "prompt": "Children should get regular ______ with the blends.",
+         "answers": [
+          "practice"
+         ],
+         "hint": "Use the word that means doing something regularly.",
+         "explanation": "Regular practice helps children say the blends correctly.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 83
+          },
+          {
+           "ch": 11,
+           "p": 83
+          }
+         ],
+         "anchor": "english-g2-ch11-l6-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -39388,6 +39341,31 @@
          ],
          "anchor": "english-g2-ch11-l6-a1",
          "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch11-l6-a8",
+         "difficulty": 3,
+         "tags": [
+          "teacher",
+          "blends",
+          "writing"
+         ],
+         "prompt": "The teacher only needs to check that children write picture-word sentences.",
+         "answer": false,
+         "explanation": "Children also need to say the blends correctly. The teacher should check this.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 83
+          },
+          {
+           "ch": 11,
+           "p": 83
+          }
+         ],
+         "anchor": "english-g2-ch11-l6-a1",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -39683,18 +39661,18 @@
          "context": "Farida and Anju took out the groundnuts and started eating. They threw the packet down. They drank the juice and threw down the bottle. The monkey climbed down with the banana peel. There was a dustbin nearby. The monkey put the banana peel in the dustbin. Farida and Anju saw the monkey and felt ashamed. They picked up the packet and the empty bottle and threw them into the dustbin.",
          "prompt": "After seeing the monkey put the banana peel in the dustbin, what should Farida and Anju do?",
          "options": [
-          "Wait for the monkey to collect their packet and bottle.",
           "Put their litter somewhere else for the monkey to find.",
+          "Clean up their own litter.",
           "Leave their litter because the monkey has already finished.",
-          "Clean up their own litter."
+          "Wait for the monkey to collect their packet and bottle."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Wait for the monkey to collect their packet and bottle.": "The monkey should not clean up after them.",
-          "Leave their litter because the monkey has already finished.": "One clean action does not remove their litter.",
-          "Put their litter somewhere else for the monkey to find.": "Leaving it elsewhere would still leave rubbish on the ground."
+          "Wait for the monkey to collect their packet and bottle.": "They should put their packet and bottle in the dustbin.",
+          "Put their litter somewhere else for the monkey to find.": "The monkey should not clean up after them.",
+          "Leave their litter because the monkey has already finished.": "One clean action does not remove their litter."
          },
-         "explanation": "They should put their packet and bottle in the dustbin.",
+         "explanation": "Farida and Anju should clean up their own rubbish by picking up the packet and bottle and putting them in the dustbin. This is because they saw the monkey put the banana peel in the dustbin and felt ashamed, so they picked up their rubbish.",
          "anchor": "english-g2-ch11-l2-a1",
          "focus": 1
         },
@@ -41359,13 +41337,13 @@
          ],
          "prompt": "Which choice fits the drawing instructions?",
          "options": [
-          "Many harmless things",
           "One helpful thing for Earth",
+          "Many harmless things",
           "One harmful thing",
           "One thing for yourself"
          ],
-         "answer": 1,
-         "explanation": "Draw one thing that you feel would help and make Earth more beautiful.",
+         "answer": 0,
+         "explanation": "Draw one helpful thing for Earth. This is because a helpful drawing can make the earth more beautiful.",
          "src": [
           {
            "ch": 12,
@@ -41932,13 +41910,13 @@
          ],
          "prompt": "What should children do with the words for “drops of”?",
          "options": [
-          "Write only one word",
-          "Skip every listed word",
           "Read them backwards",
-          "Circle suitable words"
+          "Skip every listed word",
+          "Circle suitable words",
+          "Write only one word"
          ],
-         "answer": 3,
-         "explanation": "That’s right! Children circle the words for which they can use “drops of”.",
+         "answer": 2,
+         "explanation": "Children circle the words that fit “drops of”. This is because “drops of” is used with liquid, so only words for liquids fit the phrase.",
          "src": [
           {
            "ch": 12,
@@ -43396,18 +43374,18 @@
          "context": "During a class activity, one pupil chose little words of love and little acts of kindness. The pupil also showed little deeds of warmth. The class became peaceful, and smiles and happiness spread among the people. The poem begins with little drops of water and also mentions little grains of sand. Its message is that small things can make a difference.",
          "prompt": "Why did smiles and happiness spread among the people?",
          "options": [
-          "Because the pupil showed warmth without any kindness",
           "Because small acts of care can have a happy effect",
+          "Because the pupil showed warmth without any kindness",
           "Because the poem says kindness has no effect on others",
           "Because water and sand were the only examples of small things"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Because the pupil showed warmth without any kindness": "The case includes kindness as well as warmth.",
+          "Because the pupil showed warmth without any kindness": "Words of love, acts of kindness, and deeds of warmth can spread happiness.",
           "Because the poem says kindness has no effect on others": "This contradicts the poem's message about kindness.",
           "Because water and sand were the only examples of small things": "The poem also gives words of love, acts of kindness, and deeds of warmth as examples."
          },
-         "explanation": "Words of love, acts of kindness, and deeds of warmth can spread happiness.",
+         "explanation": "Words of love, acts of kindness, and deeds of warmth can spread smiles and make others happy. This is because these small things can make others happy, so smiles and happiness spread.",
          "anchor": "english-g2-ch12-l1-a1",
          "focus": -1
         },
@@ -43466,18 +43444,18 @@
          "context": "In the Water Words and Pictures lesson, children think of many water words and say every word that comes to their mind. They look at the pictures and describe what they can see. The class discusses how everyone uses water for many things. The children also notice that day and night are different in the pictures. The teacher asks whether they can see colours at night.",
          "prompt": "During the word-sharing part of the text, what should the children do when another water word comes to mind?",
          "options": [
-          "Wait for the teacher to choose which word to say.",
           "Speak it so every word they think of is shared.",
-          "Say the word only if it names a use of water.",
-          "Say only one word and leave out the rest."
+          "Wait for the teacher to choose which word to say.",
+          "Say only one word and leave out the rest.",
+          "Say the word only if it names a use of water."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Wait for the teacher to choose which word to say.": "Waiting would stop children from sharing every word.",
-          "Say only one word and leave out the rest.": "Saying only one word would leave out other words.",
-          "Say the word only if it names a use of water.": "Water words can be shared even when they do not name a use of water."
+          "Wait for the teacher to choose which word to say.": "Children should say all the words that come to their mind.",
+          "Say the word only if it names a use of water.": "Saying only one word would leave out other words.",
+          "Say only one word and leave out the rest.": "Water words can be shared even when they do not name a use of water."
          },
-         "explanation": "Children should say all the words that come to their mind.",
+         "explanation": "Children should say all the water words that come to mind, so every word they think of is shared. This is because everyone uses water in many ways, so the class can discuss how people use it.",
          "anchor": "english-g2-ch12-l2-t1",
          "focus": 3
         },
@@ -44342,45 +44320,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch13-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "gujarat",
-          "ramu"
-         ],
-         "title": "Find Ramu",
-         "prompt": "Which child comes from Gujarat?",
-         "options": [
-          "Ramu",
-          "Badal",
-          "Gulabo",
-          "Meenakshi"
-         ],
-         "answer": 0,
-         "explanation": "Ramu comes from Gujarat, so Ramu is the correct match.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 91
-          },
-          {
-           "ch": 13,
-           "p": 91
-          },
-          {
-           "ch": 13,
-           "p": 92
-          },
-          {
-           "ch": 13,
-           "p": 92
-          }
-         ],
-         "anchor": "english-g2-ch13-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch13-l1-a4",
          "difficulty": 1,
@@ -44456,6 +44395,34 @@
         },
         {
          "type": "mcq",
+         "id": "english-g2-ch13-l1-a7",
+         "difficulty": 2,
+         "tags": [
+          "gulabo",
+          "camel",
+          "travel"
+         ],
+         "title": "Gulabo's Journey",
+         "prompt": "How does Gulabo travel?",
+         "options": [
+          "By bus",
+          "By boat",
+          "By camel",
+          "By train"
+         ],
+         "answer": 2,
+         "explanation": "Gulabo travels by camel, so that answer is correct.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 92
+          }
+         ],
+         "anchor": "english-g2-ch13-l1-a1",
+         "focus": -1
+        },
+        {
+         "type": "mcq",
          "id": "english-g2-ch13-l1-a6",
          "difficulty": 2,
          "tags": [
@@ -44495,34 +44462,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch13-l1-a7",
-         "difficulty": 2,
-         "tags": [
-          "gulabo",
-          "camel",
-          "travel"
-         ],
-         "title": "Gulabo's Journey",
-         "prompt": "How does Gulabo travel?",
-         "options": [
-          "By bus",
-          "By boat",
-          "By camel",
-          "By train"
-         ],
-         "answer": 2,
-         "explanation": "Gulabo travels by camel, so that answer is correct.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 92
-          }
-         ],
-         "anchor": "english-g2-ch13-l1-a1",
-         "focus": -1
-        },
-        {
          "type": "dragorder",
          "id": "english-g2-ch13-l1-a8",
          "difficulty": 3,
@@ -44560,6 +44499,57 @@
          ],
          "anchor": "english-g2-ch13-l1-a1",
          "focus": 1
+        },
+        {
+         "type": "matchpairs",
+         "id": "english-g2-ch13-l1-a9",
+         "difficulty": 3,
+         "tags": [
+          "favourites",
+          "hobbies",
+          "matching"
+         ],
+         "title": "Favourite Details",
+         "prompt": "Match each child with the thing they like.",
+         "pairs": [
+          [
+           "Meenakshi",
+           "Pongal"
+          ],
+          [
+           "Ramu",
+           "Garba"
+          ],
+          [
+           "Gulabo",
+           "Puppet shows"
+          ],
+          [
+           "Badal",
+           "Painting and music"
+          ]
+         ],
+         "explanation": "The right clues name each child's favourite festival, dance, show, or hobby.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 91
+          },
+          {
+           "ch": 13,
+           "p": 91
+          },
+          {
+           "ch": 13,
+           "p": 92
+          },
+          {
+           "ch": 13,
+           "p": 92
+          }
+         ],
+         "anchor": "english-g2-ch13-l1-a1",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -45464,26 +45454,6 @@
          "focus": 1
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch13-l3-a3",
-         "difficulty": 1,
-         "tags": [
-          "listening",
-          "sunny day"
-         ],
-         "prompt": "The listening example describes a bright, sunny day.",
-         "answer": true,
-         "explanation": "The listening example clearly describes a bright, sunny day.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 100
-          }
-         ],
-         "anchor": "english-g2-ch13-l3-a1",
-         "focus": -1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch13-l3-a5",
          "difficulty": 2,
@@ -45551,6 +45521,34 @@
            "ch": 13,
            "p": 98
           },
+          {
+           "ch": 13,
+           "p": 98
+          },
+          {
+           "ch": 13,
+           "p": 98
+          },
+          {
+           "ch": 13,
+           "p": 98
+          }
+         ],
+         "anchor": "english-g2-ch13-l3-a1",
+         "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch13-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "mother tongue",
+          "languages"
+         ],
+         "prompt": "A child may answer only in English.",
+         "answer": false,
+         "explanation": "A child may answer in their mother tongue, and children can speak more than one language.",
+         "src": [
           {
            "ch": 13,
            "p": 98
@@ -45920,56 +45918,6 @@
          "focus": 1
         },
         {
-         "type": "truefalse",
-         "id": "english-g2-ch13-l4-a3",
-         "difficulty": 1,
-         "tags": [
-          "charkha",
-          "handle",
-          "teacher's table"
-         ],
-         "title": "Does It Have a Handle?",
-         "prompt": "The object on the teacher’s table has a handle.",
-         "answer": false,
-         "explanation": "That the object has no handle.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 103
-          },
-          {
-           "ch": 13,
-           "p": 103
-          }
-         ],
-         "anchor": "english-g2-ch13-l4-a1",
-         "focus": 0
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g2-ch13-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "gandhi",
-          "father of the nation"
-         ],
-         "title": "A Famous Title",
-         "prompt": "Mahatma Gandhi is called the Father of the ______.",
-         "answers": [
-          "nation"
-         ],
-         "hint": "It is a word for a country.",
-         "explanation": "Mahatma Gandhi is called the Father of the nation.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 104
-          }
-         ],
-         "anchor": "english-g2-ch13-l4-a1",
-         "focus": -1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g2-ch13-l4-a6",
          "difficulty": 2,
@@ -46013,6 +45961,30 @@
            "ch": 13,
            "p": 104
           },
+          {
+           "ch": 13,
+           "p": 104
+          }
+         ],
+         "anchor": "english-g2-ch13-l4-a1",
+         "focus": -1
+        },
+        {
+         "type": "fillblank",
+         "id": "english-g2-ch13-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "gandhi",
+          "father of the nation"
+         ],
+         "title": "A Famous Title",
+         "prompt": "Mahatma Gandhi is called the Father of the ______.",
+         "answers": [
+          "nation"
+         ],
+         "hint": "It is a word for a country.",
+         "explanation": "Mahatma Gandhi is called the Father of the nation.",
+         "src": [
           {
            "ch": 13,
            "p": 104
@@ -46075,6 +46047,32 @@
          ],
          "anchor": "english-g2-ch13-l4-a1",
          "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch13-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "charkha",
+          "pedals",
+          "handle"
+         ],
+         "title": "Has the Charkha Pedals?",
+         "prompt": "The charkha has pedals.",
+         "answer": false,
+         "explanation": "The object has no pedals, just as it has no handle.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 103
+          },
+          {
+           "ch": 13,
+           "p": 103
+          }
+         ],
+         "anchor": "english-g2-ch13-l4-a1",
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -46193,18 +46191,18 @@
          ],
          "prompt": "Gandhiji, the Father of the nation, led the Indian Freedom movement. He taught non-violence and peaceful existence. What can we infer?",
          "options": [
-          "He sought no freedom for the nation.",
-          "He sought freedom through non-violence.",
           "He sought to end all peaceful work.",
-          "He sought freedom through violent fights."
+          "He sought no freedom for the nation.",
+          "He sought freedom through violent fights.",
+          "He sought freedom through non-violence."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "He sought freedom through violent fights.": "This mistake believes peaceful leadership meant violent action.",
-          "He sought no freedom for the nation.": "This mistake confuses freedom with having no freedom.",
-          "He sought to end all peaceful work.": "This mistake mistakes peaceful existence for doing nothing."
+          "He sought no freedom for the nation.": "Correct: His peaceful message guided the freedom movement.",
+          "He sought to end all peaceful work.": "This mistake confuses freedom with having no freedom.",
+          "He sought freedom through violent fights.": "This mistake mistakes peaceful existence for doing nothing."
          },
-         "explanation": "Correct: His peaceful message guided the freedom movement.",
+         "explanation": "Gandhiji sought freedom through non-violence. This is because he led the Indian Freedom movement and taught us to live without violence.",
          "f": [
           "4.5",
           "4.6",
@@ -46430,32 +46428,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g2-ch13-l5-a2",
-         "difficulty": 1,
-         "tags": [
-          "phool dei",
-          "flowers"
-         ],
-         "prompt": "Which festival celebrates flowers?",
-         "options": [
-          "Aadi Perukku",
-          "Pang Lhabsol",
-          "Sharad Poornima",
-          "Phool Dei"
-         ],
-         "answer": 3,
-         "explanation": "Phool Dei is a festival of flowers. Well done!",
-         "src": [
-          {
-           "ch": 13,
-           "p": 106
-          }
-         ],
-         "anchor": "english-g2-ch13-l5-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "english-g2-ch13-l5-a4",
          "difficulty": 1,
@@ -46477,57 +46449,6 @@
          ],
          "anchor": "english-g2-ch13-l5-a1",
          "focus": 0
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g2-ch13-l5-a3",
-         "difficulty": 1,
-         "tags": [
-          "flowers",
-          "elders"
-         ],
-         "prompt": "Children offer collected flowers to the elders.",
-         "answer": true,
-         "explanation": "Children collect flowers and offer them to the elders.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 106
-          },
-          {
-           "ch": 13,
-           "p": 106
-          }
-         ],
-         "anchor": "english-g2-ch13-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch13-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "sharad poornima",
-          "september",
-          "october"
-         ],
-         "prompt": "Sharad Poornima is celebrated during which time?",
-         "options": [
-          "Sikkim",
-          "the Aadi month",
-          "the Spring beginning",
-          "September-October"
-         ],
-         "answer": 3,
-         "explanation": "Sharad Poornima is celebrated during September-October.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 106
-          }
-         ],
-         "anchor": "english-g2-ch13-l5-a1",
-         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -46581,6 +46502,57 @@
         },
         {
          "type": "mcq",
+         "id": "english-g2-ch13-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "sharad poornima",
+          "september",
+          "october"
+         ],
+         "prompt": "Sharad Poornima is celebrated during which time?",
+         "options": [
+          "Sikkim",
+          "the Aadi month",
+          "the Spring beginning",
+          "September-October"
+         ],
+         "answer": 3,
+         "explanation": "Sharad Poornima is celebrated during September-October.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 106
+          }
+         ],
+         "anchor": "english-g2-ch13-l5-a1",
+         "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch13-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "aadi perukku",
+          "sikkim"
+         ],
+         "prompt": "Aadi Perukku is a festival of Sikkim.",
+         "answer": false,
+         "explanation": "Aadi Perukku is a Tamil monsoon festival. Pang Lhabsol is Sikkim's festival.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 107
+          },
+          {
+           "ch": 13,
+           "p": 107
+          }
+         ],
+         "anchor": "english-g2-ch13-l5-a1",
+         "focus": 2
+        },
+        {
+         "type": "mcq",
          "id": "english-g2-ch13-l5-a8",
          "difficulty": 3,
          "tags": [
@@ -46609,6 +46581,31 @@
          ],
          "anchor": "english-g2-ch13-l5-a1",
          "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g2-ch13-l5-a9",
+         "difficulty": 3,
+         "tags": [
+          "pang lhabsol",
+          "kanchenjunga",
+          "protector"
+         ],
+         "prompt": "Worshippers consider Mt Kanchenjunga a protector.",
+         "answer": true,
+         "explanation": "Mt Kanchenjunga is considered a protector by the worshippers.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 107
+          },
+          {
+           "ch": 13,
+           "p": 107
+          }
+         ],
+         "anchor": "english-g2-ch13-l5-a1",
+         "focus": -1
         },
         {
          "type": "mcq",
