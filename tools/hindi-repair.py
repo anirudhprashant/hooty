@@ -553,6 +553,25 @@ def repair_text(text, vocab, anagrams, by_length, log, path, dictionary, cases, 
             text = text.replace(bad, good)
             log['repaired'].append({'file': path, 'from': bad[:60], 'to': good[:60],
                                     'how': 'reviewed phrase'})
+    # A reviewed word case is a person's reading of the page, not a shape. The shape detector below does
+    # not see every break — वषार् passes `anomalies()` while tools/hindi-scan.py flags it (reph at end),
+    # so the case was in the file and still never applied — and the same gate once left every reviewed
+    # phrase dead (see above). Apply the word cases here, before the gate, so a human decision always
+    # reaches the text; `tokens()` keeps the replacement to whole words, never a substring.
+    if cases:
+        applied = set()
+
+        def case_sub(match):
+            word = match.group(0)
+            tail = word[len(word.rstrip('।॥')):]
+            bare = word[:len(word) - len(tail)] if tail else word
+            if bare in cases and bare not in applied:
+                applied.add(bare)
+                log['repaired'].append({'file': path, 'from': bare, 'to': cases[bare],
+                                        'how': 'reviewed case'})
+                return cases[bare] + tail
+            return word
+        text = WORD_SPAN.sub(case_sub, text)
     if not anomalies(text):
         return text
     fixed = JOIN_SPACE.sub('', text)
@@ -637,6 +656,7 @@ def main():
     vocab = load_vocabulary(books)
     anagrams, by_length = index(vocab, dictionary)
     log = {'repaired': [], 'review': [], 'files': 0}
+    case_regex = re.compile('|'.join(map(re.escape, cases))) if cases else None
 
     for book in books:
         files = glob.glob(f'{ROOT}/work/{book}/ch*/**/*.json', recursive=True)
@@ -653,7 +673,11 @@ def main():
                 data = json.loads(open(filename, encoding='utf-8').read())
             except (ValueError, OSError):
                 continue
-            if not any(anomalies(text) or any(bad in text for bad in phrases)
+            # The gate must know every reason repair_text might change this file, or a file whose only
+            # defect is a reviewed word case (वषार्, a reph at the end that `anomalies()` accepts) is
+            # skipped before the walk and the case never applies.
+            case_probe = case_regex.search if case_regex else (lambda _t: None)
+            if not any(anomalies(text) or any(bad in text for bad in phrases) or case_probe(text)
                        for text in strings(data)):
                 continue
             fixed = walk(data, vocab, anagrams, by_length, log, rel, dictionary, cases, phrases)
