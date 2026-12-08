@@ -1,0 +1,34 @@
+{
+ "updated": "2026-12-09",
+ "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the books with the fewest fixes already written, spreading across grades. A book never reviewed counts as zero fixes.",
+ "books": {
+  "english-g2": {
+   "last_reviewed": "2026-12-09",
+   "questions_read": 60,
+   "fixes_written": 12,
+   "faults_per_100_before": 71,
+   "faults_per_100_after": null,
+   "published": null,
+   "live_verified": "not yet: the 12 rewrites are in work/qa/question-fixes/english-g2 only, unapplied to the lesson source; the teach lane applies, the integrator publishes. Next pass reads them back from https://hooty.org/content/packs/english-g2/pack.json.",
+   "note": "First pass on this book, so it started at 71 faults per 100 with no fixes. Twelve rewrites, all answerable from the lesson's own body, each checked against the audit's own REASON regex and against the correct-option-is-longest test; answers spread over slots 0/1/2/3 (2,3,1,2,3,1,2,0,3,1,2,0) so the pass does not add slot bias. The 3 page-order dragorder cards (ch3-l1-a8, ch4-l4-a7, ch11-l6-a6) are flagged as needs-source in the finds file: they cannot be rewritten without a new ordering key."
+  },
+  "english-g10": {"last_reviewed": "2026-11-28", "questions_read": 30, "fixes_written": 12},
+  "english-g8": {"last_reviewed": "2026-11-29", "questions_read": 30, "fixes_written": 20},
+  "english-g5": {"last_reviewed": "2026-11-30", "questions_read": 30, "fixes_written": 26},
+  "english-g6": {"last_reviewed": "2026-12-02", "questions_read": 30, "fixes_written": 30},
+  "english-g3": {"last_reviewed": "2026-12-05", "questions_read": 30, "fixes_written": 28},
+  "english-g9": {"last_reviewed": "2026-12-06", "questions_read": 30, "fixes_written": 23},
+  "english-g4": {"last_reviewed": "2026-12-06", "questions_read": 30, "fixes_written": 30},
+  "english-g7": {"last_reviewed": "2026-12-07", "questions_read": 30, "fixes_written": 25}
+ },
+ "live_check_this_pass": {
+  "book": "english-g7",
+  "checked_at": "2026-12-09T02:20+05:30",
+  "result": "2 of 2 sampled rewrites are live in https://hooty.org/content/packs/english-g7/pack.json: ch1-l1-a2 carries the new prompt 'Which words tell you that Jahnavi lives near the sea?' with the coastal explanation, and ch1-l1-a5 carries 'Which detail best shows that Jahnavi is curious about the world?' with the curiosity explanation. Option order differs from the fix files because the build reshuffles options; the correct option text and the explanation match.",
+  "note": "The previous pass left this as 'not checked live'. It is live now; the 25 english-g7 rewrites shipped."
+ },
+ "next": "english-g1 (65 faults per 100, never reviewed) and english-g2 again once the 12 rewrites are applied: its explanation line still fails on 357 cards, which is the biggest single teaching gap in the English books. english-g10 is the oldest review (28 Nov) and has only 12 fixes against 77 faults per 100.",
+ "trail": [
+  {"date": "2026-12-09", "book": "english-g2", "read": 60, "wrote": 12, "note": "first pass on the book; live check of english-g7 done in the same run"}
+ ]
+}
