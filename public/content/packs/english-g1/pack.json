@@ -772,23 +772,28 @@
           "song",
           "shoulders"
          ],
-         "prompt": "Which part does the song name?",
+         "prompt": "The song puts two body parts together. Which pair is in the song?",
          "options": [
-          "table",
-          "window",
-          "shoulders",
-          "chair"
+          "hands and feet",
+          "shoulders and toes",
+          "noses and knees",
+          "eyes and ears"
          ],
-         "answer": 2,
-         "explanation": "The song names shoulders. You can sing about them.",
+         "answer": 3,
+         "explanation": "The song puts eyes and ears together, and it puts mouth and nose together. Shoulders and toes are named in the song, but not as a pair, so that pair is wrong, and hands are not in the song at all.",
          "src": [
           {
            "ch": 1,
            "p": 3
           }
          ],
+         "why": {
+          "hands and feet": "Hands are not named in this song, and feet are not the pair either.",
+          "noses and knees": "Both words are in the song, but the song never joins nose with knee.",
+          "shoulders and toes": "The song sings them one after another, not as a pair."
+         },
          "anchor": "english-g1-ch1-l2-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -1328,21 +1333,26 @@
           "nitin",
           "body"
          ],
-         "prompt": "Who says these are his shoulders?",
+         "prompt": "Nitin speaks about his body. Which parts does he name?",
          "options": [
-          "Neha",
-          "neither",
-          "Nitin",
-          "both"
+          "nose and mouth",
+          "eyes and ears",
+          "hands and legs",
+          "shoulders and ears"
          ],
-         "answer": 2,
-         "explanation": "Nitin says these are his shoulders.",
+         "answer": 3,
+         "explanation": "Nitin names his shoulders and ears. Neha is the one who names her nose, mouth, hands and legs, so the first two pairs belong to her.",
          "src": [
           {
            "ch": 1,
            "p": 5
           }
          ],
+         "why": {
+          "nose and mouth": "Nose and mouth are named by Neha, not Nitin.",
+          "hands and legs": "Hands and legs are Neha's parts in the lesson.",
+          "eyes and ears": "Eyes are not named by Nitin; he names shoulders and ears."
+         },
          "anchor": "english-g1-ch1-l3-a1",
          "focus": 2
         },
@@ -5363,15 +5373,15 @@
           "sentences",
           "matching"
          ],
-         "prompt": "Which pair has two correct picture sentences?",
+         "prompt": "In the picture story, what is Seema doing?",
          "options": [
-          "Seema is running. / Kumar is stretching.",
-          "The boy is dancing. / The dog is walking.",
-          "Vittal is sleeping. / The dog is bending.",
-          "Seema is stretching. / Kumar is running."
+          "Sleeping",
+          "Stretching",
+          "Dancing",
+          "Running"
          ],
-         "answer": 0,
-         "explanation": "Seema is running and Kumar is stretching are correct picture sentences. This is because each sentence names who is in the picture and ends with an action word that tells what the person is doing.",
+         "answer": 3,
+         "explanation": "Seema is running. It is Kumar who is stretching, so 'stretching' is the swap to watch for. Sleeping belongs to Vittal, and dancing is the boy's picture.",
          "src": [
           {
            "ch": 2,
@@ -5402,6 +5412,11 @@
            "p": 24
           }
          ],
+         "why": {
+          "Stretching": "That is Kumar's action, not Seema's.",
+          "Sleeping": "Vittal is the one sleeping.",
+          "Dancing": "The dancing picture is the boy's."
+         },
          "anchor": "english-g1-ch2-l4-a1",
          "focus": 0
         },
@@ -8314,6 +8329,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g1-ch3-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "monkeys",
+          "counting"
+         ],
+         "prompt": "How many little monkeys are jumping at the start of the story?",
+         "options": [
+          "five",
+          "three",
+          "four",
+          "six"
+         ],
+         "answer": 0,
+         "explanation": "At the start there are five little monkeys. Four is the number only after one monkey falls down, so four is right later but wrong at the start.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 50
+          }
+         ],
+         "why": {
+          "four": "Four comes after one monkey falls, not at the start.",
+          "six": "The story never has six monkeys.",
+          "three": "The story never counts down to three."
+         },
+         "anchor": "english-g1-ch3-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g1-ch3-l3-a4",
          "difficulty": 1,
@@ -8326,31 +8372,6 @@
           "five"
          ],
          "hint": "It is the number in the first monkey line.",
-         "explanation": "The story starts with five little monkeys jumping on a tree.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 50
-          }
-         ],
-         "anchor": "english-g1-ch3-l3-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g1-ch3-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "monkeys",
-          "counting"
-         ],
-         "prompt": "How many little monkeys are jumping on a tree at the start?",
-         "options": [
-          "four",
-          "one",
-          "five"
-         ],
-         "answer": 2,
          "explanation": "The story starts with five little monkeys jumping on a tree.",
          "src": [
           {
@@ -8411,6 +8432,26 @@
          "focus": 0
         },
         {
+         "type": "truefalse",
+         "id": "english-g1-ch3-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "monkeys",
+          "falling"
+         ],
+         "prompt": "In the four-monkey part, no monkey fell down.",
+         "answer": false,
+         "explanation": "The four-monkey part says one monkey fell down.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 50
+          }
+         ],
+         "anchor": "english-g1-ch3-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "mcq",
          "id": "english-g1-ch3-l3-a6",
          "difficulty": 2,
@@ -8438,26 +8479,6 @@
          ],
          "anchor": "english-g1-ch3-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g1-ch3-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "monkeys",
-          "falling"
-         ],
-         "prompt": "In the four-monkey part, no monkey fell down.",
-         "answer": false,
-         "explanation": "The four-monkey part says one monkey fell down.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 50
-          }
-         ],
-         "anchor": "english-g1-ch3-l3-a1",
-         "focus": -1
         },
         {
          "type": "dragorder",
@@ -9416,23 +9437,28 @@
           "rhyming",
           "songs"
          ],
-         "prompt": "Which is a rhyming pair from the songs?",
+         "prompt": "Which pair of words rhymes? Rhyming words end with the same sound.",
          "options": [
-          "class-parents",
-          "holding-fell",
-          "tree-knee",
-          "little-Ten"
+          "little and ten",
+          "knee and monkey",
+          "five and tree",
+          "tree and knee"
          ],
-         "answer": 2,
-         "explanation": "Tree and knee are a rhyming pair in the songs. This is because rhyming words end with the same sound, and tree and knee end with the same sound.",
+         "answer": 3,
+         "explanation": "Tree and knee end with the same /ee/ sound, so they rhyme. Five and tree end in different sounds, and so do knee and monkey.",
          "src": [
           {
            "ch": 3,
            "p": 52
           }
          ],
+         "why": {
+          "five and tree": "They end in different sounds, so they do not rhyme.",
+          "knee and monkey": "Monkey ends in /ee/ but knee begins with it; the words do not rhyme.",
+          "little and ten": "Little ends in /l/ and ten in /n/, so they do not rhyme."
+         },
          "anchor": "english-g1-ch3-l5-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -14198,23 +14224,28 @@
           "farm",
           "hen"
          ],
-         "prompt": "Which animal did Grandpa have on his farm?",
+         "prompt": "What sound does the hen make in the song?",
          "options": [
-          "A song",
-          "A hen",
-          "A sound",
-          "A cluck"
+          "moo-moo",
+          "cluck-cluck",
+          "baa-baa",
+          "quack-quack"
          ],
          "answer": 1,
-         "explanation": "Grandpa had a hen on that farm.",
+         "explanation": "The song says the hen makes 'cluck-cluck here' and 'cluck-cluck there'. Moo is a cow's sound, baa is a sheep's and quack is a duck's, so none of those are the hen's.",
          "src": [
           {
            "ch": 5,
            "p": 75
           }
          ],
+         "why": {
+          "moo-moo": "Moo is the cow's sound, not the hen's.",
+          "baa-baa": "Baa belongs to a sheep.",
+          "quack-quack": "Quack is a duck's sound."
+         },
          "anchor": "english-g1-ch5-l2-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -16784,15 +16815,15 @@
           "mangoes",
           "tree"
          ],
-         "prompt": "What is hanging on the tree?",
+         "prompt": "One mango is kept for the traveller. What does the traveller do?",
          "options": [
-          "Five yellow mangoes",
-          "One nesting bird",
-          "One running squirrel",
-          "One resting traveller"
+          "nests on the tree",
+          "lives under the tree",
+          "runs up the tree",
+          "rests under the tree"
          ],
-         "answer": 0,
-         "explanation": "Five yellow mangoes are hanging on the tree.",
+         "answer": 3,
+         "explanation": "The traveller's mango is for resting under the tree. It is the bird that nests on the tree, so 'nests' belongs to the bird, not the traveller.",
          "src": [
           {
            "ch": 6,
@@ -16811,8 +16842,13 @@
            "p": 86
           }
          ],
+         "why": {
+          "nests on the tree": "That is what the bird does with its mango.",
+          "runs up the tree": "The story never says the traveller climbs.",
+          "lives under the tree": "The story says he rests there, not that he lives there."
+         },
          "anchor": "english-g1-ch6-l1-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -16902,13 +16938,13 @@
          ],
          "prompt": "Which is true about the bird?",
          "options": [
-          "The bird runs up the tree.",
-          "The bird rests under the tree.",
+          "The bird nests on the tree.",
           "The bird lives under the tree.",
-          "The bird nests on the tree."
+          "The bird rests under the tree.",
+          "The bird runs up the tree."
          ],
-         "answer": 3,
-         "explanation": "The bird nests on the tree.",
+         "answer": 0,
+         "explanation": "The bird nests on the tree. Resting under the tree is what the traveller does, so that line belongs to him and not to the bird. The story never says the bird runs or lives there.",
          "src": [
           {
            "ch": 6,
@@ -16927,6 +16963,11 @@
            "p": 86
           }
          ],
+         "why": {
+          "The bird runs up the tree.": "The story gives no running to the bird.",
+          "The bird rests under the tree.": "Resting under the tree is the traveller's part.",
+          "The bird lives under the tree.": "The story says the bird nests on the tree, not under it."
+         },
          "anchor": "english-g1-ch6-l1-a1",
          "focus": 1
         },
@@ -22133,19 +22174,24 @@
          ],
          "prompt": "You cut the riddle vegetable. What may happen?",
          "options": [
+          "It turns purple inside.",
           "You may cry when cut.",
-          "It turns green.",
-          "It turns purple.",
-          "It comes in a bunch."
+          "It comes in a bunch.",
+          "It turns green inside."
          ],
-         "answer": 0,
-         "explanation": "Yes. The riddle vegetable makes you cry if you cut it.",
+         "answer": 1,
+         "explanation": "Cutting an onion stings your eyes, so you may cry. Green and purple are colour clues, and 'comes in a bunch' is the banana clue, so none of those happen when you cut it.",
          "src": [
           {
            "ch": 7,
            "p": 105
           }
          ],
+         "why": {
+          "It turns green inside.": "Green is a colour clue for another riddle, not what happens when you cut it.",
+          "It turns purple inside.": "Purple is only a colour clue here.",
+          "It comes in a bunch.": "A bunch is the banana clue, not the cutting clue."
+         },
          "anchor": "english-g1-ch7-l5-a1",
          "focus": 1
         },
@@ -24103,6 +24149,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g1-ch8-l3-a3",
+         "difficulty": 1,
+         "tags": [
+          "hyderabad",
+          "hot"
+         ],
+         "prompt": "Which sentence is true about Brinda?",
+         "options": [
+          "She is visiting her grandparents in a cold place.",
+          "She is visiting her grandparents in a hot place.",
+          "She is visiting her friend in a hot place.",
+          "She lives in Hyderabad with her parents."
+         ],
+         "answer": 1,
+         "explanation": "The text says her grandparents live in Hyderabad and that Hyderabad is hot, so she is visiting them in a hot place. The story calls it a visit, so she does not live there.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 109
+          }
+         ],
+         "why": {
+          "She is visiting her grandparents in a cold place.": "Hyderabad is hot in the story, not cold.",
+          "She lives in Hyderabad with her parents.": "The story calls it a visit to her grandparents.",
+          "She is visiting her friend in a hot place.": "She visits her grandparents, not a friend."
+         },
+         "anchor": "english-g1-ch8-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g1-ch8-l3-a4",
          "difficulty": 1,
@@ -24129,28 +24206,6 @@
          ],
          "anchor": "english-g1-ch8-l3-a1",
          "focus": 2
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g1-ch8-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "brinda",
-          "family",
-          "hyderabad",
-          "visit"
-         ],
-         "prompt": "Brinda and her family are visiting Hyderabad.",
-         "answer": true,
-         "explanation": "Brinda and her family are visiting Hyderabad.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 109
-          }
-         ],
-         "anchor": "english-g1-ch8-l3-a1",
-         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -25763,15 +25818,15 @@
           "summer",
           "winter"
          ],
-         "prompt": "Which pair shows the season links in the story?",
+         "prompt": "The song links summer and winter with words. Which pair of links is right?",
          "options": [
-          "Summer - clouds, Winter - rain",
-          "Summer - hot, Winter - cold",
-          "Summer - cold, Winter - hot",
-          "Summer - umbrella, Winter - holidays"
+          "Summer is hot; winter is cold.",
+          "Summer is rainy; winter is snowy.",
+          "Summer is cold; winter is hot.",
+          "Summer is snowy; winter is rainy."
          ],
-         "answer": 1,
-         "explanation": "The story links summer with hot and winter with cold.",
+         "answer": 0,
+         "explanation": "The word bank links hot with summer and cold with winter, and it puts the woollen cap with the cold, so the second pair is the right link. The rainy and snowy pairs are not the links the song makes.",
          "src": [
           {
            "ch": 8,
@@ -25782,6 +25837,11 @@
            "p": 114
           }
          ],
+         "why": {
+          "Summer is cold; winter is hot.": "The two seasons are swapped.",
+          "Summer is rainy; winter is snowy.": "Rain is not a summer link in this song.",
+          "Summer is snowy; winter is rainy.": "Snow belongs to the cold season, not the hot one."
+         },
          "anchor": "english-g1-ch8-l6-a1",
          "focus": 2
         },
@@ -27718,15 +27778,15 @@
           "light",
           "size"
          ],
-         "prompt": "Which is true about the rainbow?",
+         "prompt": "What does the story say about the sky around the rainbow?",
          "options": [
-          "It was not big.",
-          "It had no light.",
-          "It was big and bright.",
-          "It was not in the sky."
+          "It is dark and grey.",
+          "It is raining hard.",
+          "It is clear and blue.",
+          "It is full of clouds."
          ],
          "answer": 2,
-         "explanation": "The rainbow was very big and bright. This is because it was full of light and stretched over the clear blue sky.",
+         "explanation": "The text says the sky has no clouds and the sky is blue, so it is clear and blue. A sky full of clouds would hide the rainbow, which is the opposite of this story.",
          "src": [
           {
            "ch": 9,
@@ -27745,8 +27805,13 @@
            "p": 115
           }
          ],
+         "why": {
+          "It is full of clouds.": "The text says there are no clouds.",
+          "It is dark and grey.": "The sky in the story is blue and bright, not grey.",
+          "It is raining hard.": "This rainbow comes after rain, in a clear sky."
+         },
          "anchor": "english-g1-ch9-l2-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -27976,15 +28041,15 @@
           "cat",
           "pet"
          ],
-         "prompt": "Who is Milli?",
+         "prompt": "Anandi ran into the garden. Who is Milli?",
          "options": [
-          "Anandi's rainbow colour",
-          "Anandi's pet cat",
           "Anandi's garden flower",
-          "Anandi's own drawing"
+          "Anandi's teacher",
+          "Anandi's pet cat",
+          "Anandi's sister"
          ],
-         "answer": 1,
-         "explanation": "Milli is the pet cat who ran beside Anandi.",
+         "answer": 2,
+         "explanation": "The story says Milli is Anandi's pet cat and she ran beside Anandi. Nothing in the story makes Milli a person, so sister and teacher are wrong.",
          "src": [
           {
            "ch": 9,
@@ -27999,6 +28064,11 @@
            "p": 115
           }
          ],
+         "why": {
+          "Anandi's teacher": "The story never puts a teacher in the garden.",
+          "Anandi's sister": "The story gives Anandi a pet, not a sister.",
+          "Anandi's garden flower": "The flowers are what she wants to paint; Milli runs beside her."
+         },
          "anchor": "english-g1-ch9-l3-a1",
          "focus": 1
         },
