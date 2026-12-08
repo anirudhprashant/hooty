@@ -1,3 +1,96 @@
+# teach handoff — 8 Dec, pass 2 (#275: a checkpoint no longer hands the question back)
+
+*Previous pass (#279, commit `1f14f63a`) is kept below under "Pass 1".*
+
+## What this pass was
+
+Queue head **#275**: 25 checkpoints revealed the question back instead of answering it. The live case was
+`science-g7-ch1-l3`, where the child wrote an answer and the "good answer" they compared against was
+*"Materials have properties we can examine. Why are some fruits sour, and what happens when a haldi stain is
+washed?"* — the hook itself. The picker scores every paragraph of the page against the hook, and a page that
+opens a section by asking the hook scores highest on the sentence that asks it; the reveal was then trimmed
+around that sentence, so the question came back as the answer.
+
+## What changed
+
+`tools/checkpoint_text.py` — the one rule both the assembler and the checker import:
+
+- **`answers_only()` / `_is_ask()` / `_split()`**: a reveal is built from the page's *statements* only. A
+  sentence ending in `?` is dropped from the reveal, whether it is the hook verbatim or the page's own
+  neighbouring question ("Which is larger?"). A paragraph that is nothing but questions cannot be the reveal.
+- **Scoring is unchanged** (paragraph vs. hook, whole text, same tie-break), so the catalogue is not
+  reshuffled: only cards whose chosen paragraph contained a question move.
+- **The section ask now covers the "answer shares no word with the question" case.** When the chosen
+  section's statements carry not one content word of the hook (the dam card: "A dam is like a giant wall
+  that blocks a river's flow" answers "Where does the tap water come from?"), the card asks
+  `In your own words: <section>` and reveals that section — the honest reading — instead of pretending the
+  hook was answered.
+- **`after_ask()`**: in that case the reveal leads with the sentence the page gives *after* it asks the
+  question, because that is where the answer lives even when it shares no word with the question
+  (`science-g10-ch7-l1` now reveals "At its most basic, reproduction makes copies of the blueprints of body
+  design", not "You eat, breathe and remove waste to stay alive").
+
+`tools/checkpoint-match.py` — two new measured kinds, so this cannot come back silently:
+
+- **`echo`** (hard failure): the reveal's last sentence is a question.
+- **`echo-prompt`** (advisory): a reveal sentence reproduces 85%+ of the question's content words with at
+  most one new idea. Advisory, not a failure, because a focused answer must re-use the question's words
+  ("फूल और फल मिलकर एक मीठा बनाते हैं" answers "एक फूल और एक फल मिलकर क्या बनाते हैं?"); the 8 cards it
+  prints today all read as genuine answers, and making it fail would be a checker that cries wolf.
+
+## Numbers
+
+| Measure | before | after |
+|---|---|---|
+| checkpoints whose reveal ends in a question (`echo`) | **9** | **0** |
+| `echo-prompt` (advisory) | 8 | 8 (unchanged, read as answers) |
+| `checkpoint-match --check` failures (no-answer + echo) | 9 | **0** |
+| answered by shared words / by section | 3,068 / 23 | 3,067 / 24 |
+| checkpoint cards whose text changed | — | **21, across 12 books** |
+| of those: old reveal contained a question / new reveal contains one | 19 / — | — / **0** |
+| prompts switched to the section ask | — | 4 (`science-g7-ch1-l3`, `science-g10-ch7-l1`, `-ch8-l5`, `mathematics-g6-ch9-l6`) |
+| new reveal length (min / median / max) | — | 53 / 108 / 129 chars (130 cap holds) |
+| `lesson-audit` catalogue | 1,418 (1,140 / 616 / 179 / 122) | 1,418 identical, `no-checkpoint` 0 |
+| `validate-pack` on all 12 changed books | All good | All good |
+| `precheck-audit --packs` | 0 | 0 |
+
+All 43 packs rebuilt from source (`SPARKLE_SUBJECT=… tools/assemble-pack.py`, no failures, `none: 0`, no new
+`dropping invalid activities`). Packs are build artefacts, so the integrator's publish carries the 21 changed
+cards; only `tools/**` is committed.
+
+## What was read (390x844, driven by hand)
+
+`science-g7-ch1-l3` on a local server on 8137: typed an answer into the checkpoint, pressed "Show a good
+answer", read the reveal — *"Heating can speed up some changes. Batteries, lamps and wires help us
+investigate materials."* over four distinct tick points, **Next fully on screen** (`/tmp/chksg7/1-revealed.png`),
+and the lesson played 25 steps to the celebration 12/12. The card reports +110 px of document under the fold;
+the screenshot shows reveal, ticks and Next all on the phone, so that is page scroll, not a clipped control.
+
+The 21 changed cards were each read old-vs-new. Examples: `hindi-g6-ch3-l5` now reveals *"जल और धर मिलकर जलधर
+बनाते हैं। इसका शाब्दिक अर्थ है जल को धारण करने वाला।"* instead of opening with *"जलधर शब्द का रहस्य सुनोगे?"*;
+`the-world-around-us-g5-ch2-l4` reveals the dam and the reservoir instead of "Have you ever wondered where tap
+water comes from?"; `english-g10-ch8-l5` drops the Buddha's quoted question and keeps the answer beside it.
+
+## What is left, honestly
+
+- **`mathematics-g6-ch7-l6` is still thin**: the chosen paragraph's only statement is "Imagine meeting
+  fractional pieces on a maths journey." The real material is in later paragraphs that share no word with the
+  hook. Needs the picker to prefer an answering paragraph over a posing one — a rule, not a hand edit.
+- **`class6-sst-ch11-l2`** reveals "Imagine you live in a village and want decisions to begin very near your
+  home." — a scene-setter, because "The Gram Sabha chooses its members" does not outscore it. Same family.
+- **`echo-prompt` is advisory on purpose** — read the 8 cards before turning it into a failure.
+- **Queue next: #261** (the deep recall cap's 2,620 named trims), then #269, then #276.
+
+## How to check this pass
+
+```bash
+python3 tools/checkpoint_text.py                       # self-test prints a real reveal
+python3 tools/checkpoint-match.py --check              # 3,091 checkpoints, no-answer 0, echo 0, exit 0
+for k in science-g7 science-g10 hindi-g6 mathematics-g6; do SPARKLE_SUBJECT=$k python3 tools/assemble-pack.py; done
+node tools/lesson-audit.mjs                            # 1,418, no-checkpoint 0
+node /tmp/chk_shot.mjs 'http://127.0.0.1:8137/#/lesson/science-g7/science-g7-ch1-l3' /tmp/chksg7
+```
+
 # teach handoff — 8 Dec, pass 1 (#279: 15 questions the page never states)
 
 *Previous pass (#266, commit `3b663c55`) is kept below under "Pass 2 — checkpoints".*
