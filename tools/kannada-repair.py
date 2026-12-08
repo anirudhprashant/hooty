@@ -595,27 +595,44 @@ def drop_stray(text):
     return text
 
 
+REFUSAL = None
+
+
+def refuse(reason):
+    """Refuse the line and remember why, so `--report` can name the rule that stopped it.
+
+    The report used to print a bare `gate` for every line that had no glyph left and every word printed,
+    which sent the next pass looking for a glyph override that did not exist. The reason is recorded here,
+    one per return, because the rule that fires is the whole answer to "why does this line still wait".
+    """
+    global REFUSAL
+    REFUSAL = reason
+    return None
+
+
 def accepts(text):
     """The line as reading text, or None when a stray glyph or a broken mark order is still in it."""
+    global REFUSAL
+    REFUSAL = None
     text = ' '.join(text.split())
     if RESIDUE.search(text):
-        return None
+        return refuse('residue')
     if re.search(r'[A-Za-z]', text):
-        return None                                   # a Latin letter left inside Kannada is still damage
+        return refuse('latin')            # a Latin letter left inside Kannada is still damage
     if text[:1] and '\u0CBE' <= text[0] <= '\u0CD6':
-        return None                                   # the line starts mid-word; its head never reached the page
+        return refuse('headless')         # the line starts mid-word; its head never reached the page
     # ಅನುಸ್ವಾರ and ವಿಸರ್ಗ close a syllable that already carries its letter, so `ಂ` and `ಃ` can never stand
     # on their own: a bare one at the head of a line or after a space is a mark whose letter was lost. The
     # join in kannada-sl-g3 p026 left `ವಜ್ರದ ಂ` and this gate let it through, because both marks live below
     # U+0CBE and so were never inside MARK — the "a sign must follow a letter" test above could not see them.
     for index, char in enumerate(text):
         if char in '\u0C82\u0C83' and (index == 0 or not '\u0C80' <= text[index - 1] <= '\u0CFF'):
-            return None
+            return refuse('bare-mark')
     # A vowel sign only ever hangs off the letter before it. A sign that follows a space, a comma or a digit
     # is a repair that put the sign back but lost the letter it belonged to, so the line is still not text.
     for sign in MARK.finditer(text):
         if sign.start() == 0 or not ('\u0C80' <= text[sign.start() - 1] <= '\u0CFF'):
-            return None
+            return refuse('sign-after-gap')
     # A virama joins the letter before it to the letter after it; it can never follow a vowel sign. `ಸು್ಸ`
     # is the font's two halves of one syllable printed out of order, which the swap in tidy() did not reach.
     # Anusvara and visarga belong in the same class for the same reason: they close a syllable, and a
@@ -623,12 +640,12 @@ def accepts(text):
     # forty page lines that carried the pair was damage (no shipped paragraph has it), and the joins built
     # from them read as `ಆಶಂ್ರ`, which is exactly the plausible-looking noise this gate exists to refuse.
     if re.search('[\u0C82\u0C83\u0CBE-\u0CD6\u0CE2-\u0CE3]\u0CCD', text):
-        return None
+        return refuse('sign-then-virama')
     # A word can end on a virama: the books print `ಸೆಪ್ಟಂಬರ್`, `ಪೊಲೀಸ್`, `ಸರ್`, `ಪಟೇಲ್` and seventy more like
     # them in clean type, so "no word ends on a bare virama" was false and held back whole lines of month names.
     # What a torn line produces is a token ending in a virama that is not a word, so the vocabulary decides.
     if any(token.strip(PUNCT).endswith('\u0CCD') and not known(token.strip(PUNCT)) for token in text.split()):
-        return None
+        return refuse('bare-virama')
     # The PDF sometimes prints the same ending twice in a row ("ನನ್ನ ನ್ನು" for ನನ್ನನ್ನು). The tell is the
     # overlap: the next token opens with the conjunct the previous one closes on. A real pair of words that
     # share a start ("ಮನ ಮನೆ") does not share three characters across the space, and a real word never ends
@@ -637,7 +654,7 @@ def accepts(text):
     if any(re.search('[\u0C95-\u0CB9]\u0CCD[\u0C95-\u0CB9]$', earlier)
            and later.startswith(earlier[-3:]) and len(earlier) >= 3
            for earlier, later in zip(tokens, tokens[1:])):
-        return None
+        return refuse('doubled-ending')
     # A consonant carries one vowel sign, never two. The font builds three compound signs out of two halves
     # (ೆ + ಾ is ೊ, ೆ + ೀ is ೇ, ೆ + ೈ is ೈ), and any other pair is the font's two strokes of different syllables
     # printed together: "ನೀನುಾಕೆ" is ು and ಾ on one letter and cannot be read.
@@ -648,30 +665,30 @@ def accepts(text):
         if (earlier in MARKSIGNS and later in MARKSIGNS
                 and earlier not in '\u0C82\u0C83' and later not in '\u0C82\u0C83'
                 and (earlier, later) not in LEGAL_PAIRS):
-            return None
+            return refuse('two-signs')
     words = [word for word in WORD.findall(text) if len(word) >= 2]
     if len(words) < 3:
-        return None
+        return refuse('too-few-words')
     # No Kannada line opens on a case ending. `ದಲ್ಲಿ ನೀಡಿರುವ ಅಕ್ಷರಗಳ` is the tail of a sentence whose head was
     # cut off at the page break, and every word in it is real; the tell is the first: a bare `ದಲ್ಲಿ`, `ಗಳ` or
     # `ನ್ನು` only ever hangs off a word before it. Without this the gate put a dozen such tails back.
     first = text.split()[0]
     if first in ENDINGS or first.rstrip('.,;?!') in ENDINGS:
-        return None
+        return refuse('opens-on-ending')
     # A plural suffix cannot stand alone in prose, mid-line or not: `ಗಳು` and `ಗಳಲಿ` are the page's own space
     # printed inside a word (ಅಕ್ಷರಗಳಲ್ಲಿ reached the page as `ಅಕ್ಷರ ಗಳಲಿ`, and a join then wrote it back as
     # two words). The space is a wrong split that reads as real words and passes the corpus test, so it is
     # refused here and the line waits for a proof that puts the word back together. Only these two exact
     # tokens are named: a word may start with `ಗಳ` (ಗಳಿಸು, ಗಳಿಕೆ), so the test cannot be a prefix.
     if any(token.strip(PUNCT) in ('ಗಳು', 'ಗಳಲಿ') for token in tokens[1:]):
-        return None
+        return refuse('plural-split')
     # Three of the line's words must already stand somewhere in a clean paragraph. That is what separates a
     # repaired sentence from a plausible-looking pile of syllables: the chart debris above can never pass it.
     # Three, not two, since the corpus began taking anusvara words: a torn line could hit two by luck
     # (`ಕೈ ಬರೆ ಒಂದ ತಿಸ ಲು` did, and every letter in that line is debris), while no line the books print in
     # clean type has fewer than three.
     if sum(1 for word in words if word in corpus()) < 3:
-        return None
+        return refuse('few-known-words')
     # And every word of four letters or more must be one the books print. A repaired line is a series of
     # choices between readings (`ಚಚ್ರ` against `ಚರ್ಚ`, `ಕುಳ` against `ಕಳು`), and a choice that lands on a word
     # no book prints is a guess that reads like a word — the exact failure this gate exists to refuse. Three
@@ -679,7 +696,7 @@ def accepts(text):
     # good words), so the bar is every long word. Short words are left to the three-word floor above: a
     # two-or-three letter token can be an initial, a number word or a fragment of the alphabet band.
     if any(word not in corpus() for word in words if len(word) >= 4):
-        return None
+        return refuse('unprinted-long-word')
     return text
 
 
@@ -1352,9 +1369,19 @@ def blockers(text, fixups):
             continue
         options = [reading for reading in readings(token, fixups) if known(reading)]
         if not options:
+            # read_line_words() offers the signs a word can be missing when its last one was printed on the
+            # next page line, so the same offer is made here. A token that only needs its final sign is
+            # blocked by the line gate, never by a glyph a mapping could supply, and calling it `unproven`
+            # sent earlier passes looking for an override that cannot exist (7 lines on 9 Dec).
+            options = [reading + sign for reading in readings(token, fixups)
+                       for sign in SIGNTAIL if known(reading + sign)]
+        if not options:
             guesses = readings(token, fixups)
             return 'unproven', f'{token} → {" / ".join(guesses[:2])}'
-    return 'gate', tokens
+    # Every token reads; what is left is the line test, so name the rule that fired (accepts() records it
+    # in REFUSAL). `gate` alone said nothing about whether a head was missing or an ending was split.
+    accepts(swap_marks(tokens))
+    return 'gate:' + (REFUSAL or 'unknown'), tokens
 
 
 def key_damage(text):
