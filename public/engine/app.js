@@ -1366,6 +1366,9 @@ function renderActivity() {
     const markCut = () => {
       const more = box.scrollHeight - box.clientHeight - Math.round(box.scrollTop) > 2;
       rendered.root.classList.toggle('is-cut', more);
+      // A short phone leaves the passage a window of a line or two; at that size the "Read this first" label
+      // costs a third of the reading room, so it goes and the passage gets the space.
+      rendered.root.classList.toggle('is-tight', box.clientHeight < 132);
     };
     box.addEventListener('scroll', markCut, { passive: true });
     requestAnimationFrame(markCut);
