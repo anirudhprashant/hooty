@@ -35,6 +35,12 @@ OWNERS = [
                'tools/apply-question-fixes.py', 'work/*/ch*/**', 'work/*/deep.json',
                'work/*/sections.json', 'work/plain/**', 'work/funfacts/**']),
     ('design', ['public/engine/**', 'public/css/**', 'public/js/**', 'tools/design-audit.mjs']),
+    ('critic-english', ['work/qa/question-fixes/english-*', 'work/qa/question-review-critic-english.json',
+                        'work/qa/finds-critic-english.md']),
+    ('critic-hindi', ['work/qa/question-fixes/hindi-*', 'work/qa/question-review-critic-hindi.json',
+                      'work/qa/finds-critic-hindi.md']),
+    ('critic-science', ['work/qa/question-fixes/science-*', 'work/qa/question-fixes/class6-science/**',
+                        'work/qa/question-review-critic-science.json', 'work/qa/finds-critic-science.md']),
     ('question critic', ['work/qa/question-fixes/**', 'work/qa/question-review.json']),
     ('text repair', ['tools/kannada-repair.py', 'work/qa/kannada-overrides.json']),
     ('nobody', ['tools/publish.py', 'tools/pack-counts.py', 'tools/lane-preflight.py',
@@ -42,7 +48,9 @@ OWNERS = [
                 'work/qa/defects.json', 'work/qa/QUESTION-BAR.md']),
 ]
 
-BRANCHES = {'shift/design': 'design', 'shift/teach': 'teach', 'shift/fix': 'fix'}
+BRANCHES = {'shift/design': 'design', 'shift/teach': 'teach', 'shift/fix': 'fix',
+            'shift/critic-english': 'critic-english', 'shift/critic-hindi': 'critic-hindi',
+            'shift/critic-science': 'critic-science'}
 
 
 def owner_of(path):
