@@ -1,3 +1,107 @@
+# Fix lane handoff — 2026-12-08 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`298287d7`). Worked from `work/qa/verify-2026-12-08-1900.md`
+findings 1 and 3. Commits `341a8c2a` (cherry-pick of the design fix) and `706d11d5` (rebuilt packs).
+
+## Verify finding 1 — #250 was not live: worked and revealed cards still grew the page (fixed)
+
+**Before:** tapping **Show me how** on `mathematics-g5-ch3-l2-w2` (fan strip, 14 cm) measured
+`page overflow +38px at step 29` on the live site, and the explain checkpoint at step 3 measured **+124px**.
+The fix existed only on `shift/design` (`7f86dd59`); the live stylesheet had none of it
+(`curl https://hooty.org/css/ui.css | grep -c 'max-height: calc(100dvh - 88px)'` → **0**).
+
+**Changed:** cherry-picked `7f86dd59` onto `shift/fix` (`341a8c2a`): below 700px the worked example and the
+revealed checkpoint become one-screen flex columns, the steps / good answer scroll in their own panel, the
+engine brings the newest line into that panel, the setup and the way forward stay put, and a masked edge marks
+more content. Above 700px nothing changes.
+
+**After, measured at 390x844 on the built pack:** w2 `page overflow 38 -> 0`, Next sits **153px above the fold**;
+the explain checkpoint `+124 -> +23`. The w1 card reads `+17` with Next **71px above the fold** and no text
+clipped (shot `/tmp/t250loc-w2-target-mathematics-g5-ch3-l2-w2.png`: all three steps, the answer bar and
+"Got it, my turn" on screen). The residual +17/+19 on this lesson is the shell's ordinary page scroll (the
+concept card at step 1 measures +19 with no reveal at all), not the reveal; untouched.
+
+## Verify finding 3 — #285 in mathematics-g1: the pack spoke as the book (fixed for this pack)
+
+**Before:** the live pack carried `the book asks` x2, `the book says` x3, plus `the task asks` and a
+"poem asks you". Eleven strings, including the two the verifier called worst.
+
+**Changed:** the eight remaining book-voice strings rewritten to the teaching, in the source files
+(`work/mathematics-g1/ch01/ship/1.json`, `ch03/ship/4.json`, `ch09/ship/boss.json`, `ch01/deep.json`,
+`ch07/deep.json`, `ch08/deep.json`): "Colour five flowers and six balls.", "There are eight stars to colour.",
+"When a pattern skips numbers, work out the step and fill in the missing numbers.", "Suppose Lina's house is
+near school.", "Think about why Suwali made these groups…", "Keep looking until the poem shows that the cat has
+come.", "They count each number and write it, so both jobs are done." Pack rebuilt, `validate-pack` All good,
+lesson `mathematics-g1-ch3-l4` played 43 steps to the celebration, 12/14, no errors.
+
+**Numbers:** built pack now reads `the book asks/says/mentions/uses` **0**, `the task asks` **0**.
+Not touched, and bigger than the register says: `the text says` / `the poem says` is a **27-card family** in
+this single book ("The text says that both views about an object should be considered."), which is the real
+size of #285's next pass, not 12.
+
+**Left:** #285's `the text/poem says` sweep (27 in mathematics-g1, then the other five packs); #284's 34
+page-order cards (one book a pass); #2 and #12 are teach-lane.
+
+**Publish:** `cronjob_manage` is not in this session's toolset; `work/qa/PUBLISH_NOW` written and
+`hermes cron run 5d42a68983a6` started in the background at 19:55 IST.
+
+# Fix lane handoff — 2026-12-08 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`ab83f8e2`). Worked from `work/qa/verify-2026-12-08-0300.md`
+findings 1 and 2. Commit `5d10f344` names the five packs and the tool.
+
+## Verify finding 1 — four order cards whose order existed only in the book (fixed)
+
+**Before:** `mathematics-g1-ch1-l3-a8` said "Put these questions in the order shown on page 6", and the same
+shape sat on `mathematics-g4-ch11-l4-a8` (page 168), `social-science-g8-ch12-l3-a7` (page 157) and
+`english-g2-ch2-l2-a5` ("match each sight word with the next sight word on page 11"). A child with a phone and
+no book could only guess, and a guess is marked wrong. `figure-refs` counts Table/Figure numbers and
+`lesson-audit` does not look at ordering keys, so nothing measured it.
+
+**Changed (each now answers from its own screen):**
+- `mathematics-g1-ch1-l3-a8` → "Put these parts of the tiranga in the order they sit, from the top of the flag
+  to the bottom", items saffron / white with the ashoka chakra on it / green. The first version kept the chakra
+  as its own band; at 390 the middle layer was ambiguous (two items claim the white band), so it is one item.
+- `mathematics-g4-ch11-l4-a8` → the procedure key is stated on the card (set up the mirror, test digits 0-9,
+  circle the ones that work, then the puzzles smallest first); items are in that order.
+- `social-science-g8-ch12-l3-a7` → matchpairs, each Fundamental Duty against what it protects (freedom
+  struggle ideals / the country whole / safety in war or disaster / respect for all / culture handed down).
+- `english-g2-ch2-l2-a5` → matchpairs, each sight word against the job it does (This points, How asks, They
+  stands for more than one, And joins).
+
+## Verify finding 2 — the book as a speaker (the named harms fixed)
+
+- `mathematics-g1-ch1-l2-a3` asked whether **the book** mentions cats, dogs and cows; it now asks whether
+  above/below/on/under tell you where something is. The ch1-l2 concept body no longer says "The book uses
+  cats, dogs and cows", and `ch1-l3`'s worked reason is no longer "because the book asks children to make one"
+  but what cutting and joining the bands teaches.
+- `english-g3-ch4-l3-d6` and its case passage no longer narrate what the book shows or asks.
+
+## New measurements so the family cannot hide again
+
+`tools/question-audit.py` gains **`page-order-key-offscreen`** (a dragorder whose ordering key is a page or the
+book position; cards whose items are bare page numbers stay exempt because those are orderable) and a separate
+**`book-voice`** section (the book as speaker in child-facing fields), reported outside the per-book fault
+totals so no book's baseline moves. Current readings: **31 page-order cards** and **78 book-voice cards**
+site-wide. Filed **#284** (the remaining 34 page-order cards, 16 books; worst the-world-around-us-g3 4 and
+mathematics-g3 4) and **#285** (book-voice, worst social-science-g7 41, mathematics-g1 7).
+
+## Seen and measured
+
+Five packs rebuilt (`mathematics-g1`, `mathematics-g4`, `social-science-g8`, `english-g2`, `english-g3`),
+`validate-pack` All good on each. `node tools/play-lesson.mjs` on `mathematics-g1-ch1-l3` (25 steps, 9/10,
+celebration) and `ch1-l2` (clean except a pre-existing explore-card overflow: "Next sits 55 px below the fold",
+present before this pass and not this defect). At 390 on `127.0.0.1:8131` the order card reads its key and the
+three bands (`/tmp/g1order/s-15-order.png`); the true/false shows the new statement (`/tmp/g1tf/s-10-truefalse.png`).
+`question-audit --book mathematics-g1` no longer carries the "book mentions" card; `text-gate --self-test` 8/8.
+
+**Left:** #284 one book a pass with the same rewrite pattern (the-world-around-us-g3 and mathematics-g3 next);
+#285 after that, book by book. Not touched: the 19 leftover `no-line-on-wrong-option`-heavy books in this lane's
+queue (#280), which is a different sweep.
+
+**Publish:** `cronjob_manage` is not in this session's toolset, so `work/qa/PUBLISH_NOW` is written and
+`hermes cron run 5d42a68983a6` is started; the watchdog falls back to it.
+
 # Fix lane handoff — 2026-12-07 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`f9a05f19`). Worked from `work/qa/verify-2026-12-07-1900.md` finding 1

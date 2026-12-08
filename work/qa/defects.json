@@ -1,5 +1,5 @@
 {
- "next": 288,
+ "next": 292,
  "items": [
   {
    "id": 1,
@@ -5010,9 +5010,27 @@
    "kind": "design",
    "found_by": "teach",
    "found_at": "2026-12-05 17:46",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-08 17:22",
+     "to": "fixed",
+     "why": "",
+     "evidence": "390x844 card box after: worked mathematics-g2-ch9-l6 w1 80-833 with the step panel at 0 scroll (page was 1062/+218), worked mathematics-g8-ch8-l5 w2 80-836 with a 7px panel scroll, explain mathematics-g8-ch2-l3 chk revealed 80-827 with the reveal 344=content (page was 1050/+206); question stays above the answer, buttons on screen, Hindi hindi-g4-ch1-l1 4 steps 80-592 no clipped matra; 375x667 and 1280x900 play clean; gates design-audit 181/0 fold-audit 181/0."
+    },
+    {
+     "at": "2026-12-08 20:13",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 2026-12-08T14:36:04Z (5cc5476d): mathematics-g5-ch3-l2 played at 390x844 on hooty.org, 42 steps celebrated; the w2 worked reveal no longer grows the page (verify 19:00 measured +38), live ui.css carries the max-height: calc(100dvh - 88px) phone layout"
+    }
+   ],
+   "fixed_at": "2026-12-08 17:22",
+   "fix_commit": "7f86dd59",
+   "fix_evidence": "390x844 card box after: worked mathematics-g2-ch9-l6 w1 80-833 with the step panel at 0 scroll (page was 1062/+218), worked mathematics-g8-ch8-l5 w2 80-836 with a 7px panel scroll, explain mathematics-g8-ch2-l3 chk revealed 80-827 with the reveal 344=content (page was 1050/+206); question stays above the answer, buttons on screen, Hindi hindi-g4-ch1-l1 4 steps 80-592 no clipped matra; 375x667 and 1280x900 play clean; gates design-audit 181/0 fold-audit 181/0.",
+   "verified_at": "2026-12-08 20:13",
+   "verify_evidence": "Live build 2026-12-08T14:36:04Z (5cc5476d): mathematics-g5-ch3-l2 played at 390x844 on hooty.org, 42 steps celebrated; the w2 worked reveal no longer grows the page (verify 19:00 measured +38), live ui.css carries the max-height: calc(100dvh - 88px) phone layout"
   },
   {
    "id": 251,
@@ -5435,7 +5453,7 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-06 20:25",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5443,11 +5461,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Statements-only reveals in tools/checkpoint_text.py (a question is never the reveal); section ask when the chosen section carries none of the hook's words, leading with the sentence after the page's question; new 'echo' check in tools/checkpoint-match.py. checkpoints 3,091: echo 9 -> 0, checkpoint-match --check failures 9 -> 0; 21 cards changed across 12 books, 19 had a question in the old reveal, 0 do now. lesson-audit 1,418 unchanged, no-checkpoint 0; validate-pack All good on all 12; science-g7-ch1-l3 played at 390 with the reveal and Next on screen (/tmp/chksg7/1-revealed.png)."
+    },
+    {
+     "at": "2026-12-08 20:13",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live pack science-g7-ch1-l3 checkpoint reveals 'Heating can speed up some changes. Batteries, lamps and wires help us investigate materials.' (statements only, no question); checkpoint-match --check on the published packs exit 0, no-answer 0 and echo 0 across 3,091 checkpoints"
     }
    ],
    "fixed_at": "2026-12-08 17:51",
    "fix_commit": "bdd4cc54",
-   "fix_evidence": "Statements-only reveals in tools/checkpoint_text.py (a question is never the reveal); section ask when the chosen section carries none of the hook's words, leading with the sentence after the page's question; new 'echo' check in tools/checkpoint-match.py. checkpoints 3,091: echo 9 -> 0, checkpoint-match --check failures 9 -> 0; 21 cards changed across 12 books, 19 had a question in the old reveal, 0 do now. lesson-audit 1,418 unchanged, no-checkpoint 0; validate-pack All good on all 12; science-g7-ch1-l3 played at 390 with the reveal and Next on screen (/tmp/chksg7/1-revealed.png)."
+   "fix_evidence": "Statements-only reveals in tools/checkpoint_text.py (a question is never the reveal); section ask when the chosen section carries none of the hook's words, leading with the sentence after the page's question; new 'echo' check in tools/checkpoint-match.py. checkpoints 3,091: echo 9 -> 0, checkpoint-match --check failures 9 -> 0; 21 cards changed across 12 books, 19 had a question in the old reveal, 0 do now. lesson-audit 1,418 unchanged, no-checkpoint 0; validate-pack All good on all 12; science-g7-ch1-l3 played at 390 with the reveal and Next on screen (/tmp/chksg7/1-revealed.png).",
+   "verified_at": "2026-12-08 20:13",
+   "verify_evidence": "Live pack science-g7-ch1-l3 checkpoint reveals 'Heating can speed up some changes. Batteries, lamps and wires help us investigate materials.' (statements only, no question); checkpoint-match --check on the published packs exit 0, no-answer 0 and echo 0 across 3,091 checkpoints"
   },
   {
    "id": 276,
@@ -5595,6 +5621,50 @@
    "found_at": "2026-12-08 17:51",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 288,
+   "title": "hindi-g8 in-lesson cards ask for one remembered word, prop or place and the feedback hands the same fact back",
+   "where": "work/hindi-g8/ch01,ch02,ch04,ch07,ch09,ch10 ship cards; 30-card sample 8 Dec: 24 of 30 asked who/what/where, e.g. ch1-l1-k2 'ज्ञानी लोग किस पर मरते हैं?', ch2-l1-k5 'पक्षी आम के पेड़ पर क्या बनाते हैं?', ch1-l4-a9 'इस कविता का शीर्षक कौन-सा है?', ch2-l2-k1 'गौरैये घर में कैसे आईं?'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-08 18:38",
+   "status": "open",
+   "evidence": "30 of 30 sampled cards scored 2-3 faults each; 195 no-reason-given and 150 no-line-on-wrong-option in a 474-question book (78.7 per 100). The rewrite of the same 30 as decisions and causes reads 63.7, 302 faults, all 30 scoring clean.",
+   "history": []
+  },
+  {
+   "id": 289,
+   "title": "A place-chain card offers the nested containers as options, so three of four are transitively true",
+   "where": "hindi-g8-ch9-l1-a2 'कमरा किसके अंदर स्थित है?' with घर/मोहल्ला/शहर/क्षेत्र: the room is inside the house, and the house is inside the mohalla, the city and the region, so every option is true under the poem's own chain",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-08 18:38",
+   "status": "open",
+   "evidence": "live pack hindi-g8 ch9-l1, audit flagged it only as no-reason-given and no-line-on-wrong-option; the rewrite asks why the poet builds the chain instead, and scores clean",
+   "history": []
+  },
+  {
+   "id": 290,
+   "title": "A wrong pick's first feedback nudge grows the page +116px on a Class 3 lesson, and that state is measured by nobody",
+   "where": "the-world-around-us-g3-ch4-l2 step 21 (mcq the-world-around-us-g3-ch4-l2-d3) at VW=390 VH=844, WRONG=\"bushy\"; verify-2026-12-08-1900.md item 1b. May be an intended scroller: design to decide",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-08 21:04",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 291,
+   "title": "9 Dec Kannada pass: the 91 waiting lines need the page, not a rule; measurement of four untried widenings, all refused",
+   "where": "work/kn/kannada-g3/p1-01-p053.txt:34 ('ಬ್ರಿಟಿಷ್ ಅಧಿಕಾರಿಗ¼ುÀ ಗ್ರಾªುÀ ಪª', its word-tail on line 35); p1-01-p020.txt:14-15 ('À ುÀ ಮಾಡಿಕೊ. ಇಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿಯೊಬ್ಬ ಕಂಡ ಕ£ಸಿ' / 'À ದೆ. ಅದು ಏನಿರಬಹುದು ಎಂಬ', letter-spaced page); p1-01-p062.txt (1947/svātantrya lines); lessons kannada-g3 kn/ch05 (38), ch02 (13), ch03 (11), kannada-sl-g3 kn/ch01 (12), kannada-g1 kn/ch10/ch11/ch15/ch17 (13)",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-09 00:47",
+   "status": "open",
+   "evidence": "9 Dec 00:35 pass: ktbs-book --all then kannada-repair --report = 91 damaged + 8 keyed, --apply put back 0 (same as 5/6/8 Dec; see #260 #281 #286). Report now splits the wait honestly: 38 fragment, 34 unproven, 9 gate:residue, 5 gate:latin, 2 gate:few-known-words, 1 each gate:bare-virama/two-signs/opens-on-ending. Four widenings measured and refused today: (1) 4-letter corpus test applied only to rebuilt words + known() for the 3-word floor -> 3 candidates, 2 wrong ('ನೀನಾಕೆ ಒಣಗ ಲಿ ಲ್ಲ', 'ಖಾತೆ-ಕಿದ್ರಿ ಪುಸ್ತಕವ' instead of ಪುಸ್ತಕವನ್ನು), refused; (2) 13 extra verb endings in ENDINGS -> 0; (3) join with the previous/next page line, including across a page file -> 172 tries, 0; (4) the one near-miss 'ಪಾಠಪÇವ್ರ' ch10 line reads as '(ಪಾಠ - 11 : ಪಾಠಪೂರ್ವ ಚಟುವಟಿಕೆ) ... ಬಾಬಾ ಸಾಹೇಬ ಡಾ. ಬಿ.ಆರ್. ಅಂಬೇಡ್ಕರ್ರವರ ...' but carries ಅಂಬೇಡ್ಕರ್ರವರ (should be ಅಂಬೇಡ್ಕರ್ ಅವರ) and a stray ಓ, so it stays out. Fix needs the printed page (two-column/letter-spaced, #231/#48) or an independent Kannada word list as proof.",
    "history": []
   }
  ]
