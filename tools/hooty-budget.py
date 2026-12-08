@@ -47,6 +47,9 @@ LANES = {
     'd5fbe248bac5': 'verify',
     '49f1cfb63689': 'fix',
     '5d42a68983a6': 'integrate + publish',
+    '3253cdd96942': 'critic english',
+    '1ca54ea61826': 'critic hindi',
+    '73d17efb105b': 'critic science',
 }
 
 HOOTY = ("(lower(coalesce(cwd,'')) like '%hooty%' "
