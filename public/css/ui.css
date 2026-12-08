@@ -1269,11 +1269,15 @@ html.picture-open, html.picture-open body { overflow: hidden; }
    own panel: the engine brings the newest line into view, so a child taps and reads and never has to hunt, and the
    way forward never moves. A soft fade on the panel's last 16 px is the "more below" cue, shown only while there
    is more. Above 699 px every rule below is off. */
+/* The budget is the phone minus the chrome a card really sits in, measured at 390x844: the sticky lesson bar is
+   80 px, and 72 px of page remain under the card (24 px of stage foot, 48 px of tab bar). Capping at
+   `100dvh - 88px` counted the bar and stopped there, so a full-height card still pushed the document 64 px past
+   the screen and a child could scroll into blank space under the actions (verify 9 Dec, findings 1 and 3). */
 @media (max-width: 699px) {
   .lesson .activity--worked,
   .lesson .activity--explain.is-revealed {
     display: flex; flex-direction: column;
-    max-height: calc(100dvh - 88px);
+    max-height: calc(100dvh - 152px);
   }
   .lesson .activity--worked > :not(.worked__steps),
   .lesson .activity--explain > :not(.explain__reveal) { flex: 0 0 auto; }
@@ -1305,6 +1309,35 @@ html.picture-open, html.picture-open body { overflow: hidden; }
   .explain__head { margin-bottom: 6px; }
   .explain__answer { margin-bottom: var(--s3); line-height: 1.5; }
   .explain__points { gap: 4px; }
+}
+
+/* ===== the concept card on a phone: one idea, one screen ====================
+   A concept card is already a conversation (one idea per tap), but a paragraph written as a single block lands as
+   thirteen lines: science-g9-ch1-l1 carries six chapter-level facts in one paragraph, the page ran 101 px past an
+   844 screen and the bottom edge of the Next button was cut by the screen. Nothing is dropped and no line is
+   rewritten: the title stays at the top, the talk bubble fits the screen and reads in its own panel when a line is
+   longer than that, and the way forward never leaves the card. The fade on the bubble's foot appears only while
+   there is more of the line to read. Above 699 px the card is unchanged. */
+@media (max-width: 699px) {
+  .lesson .activity--concept {
+    display: flex; flex-direction: column;
+    max-height: calc(100dvh - 152px);
+  }
+  .lesson .activity--concept > * { flex: 0 0 auto; }
+  .lesson .activity--concept .concept-talk {
+    display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0;
+  }
+  .lesson .activity--concept .concept-talk__col {
+    display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0;
+  }
+  .activity--concept .concept-talk__bubble {
+    flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  }
+  .activity--concept.is-cut .concept-talk__bubble {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  }
+  .activity--concept .concept-talk__dots { flex: 0 0 auto; }
 }
 
 /* explorables: a simulation with sliders and self-ticking challenges */
