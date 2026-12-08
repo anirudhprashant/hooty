@@ -36,11 +36,22 @@ export default {
       next.textContent = w(done ? 'Got it, my turn' : shown === 0 ? 'Show me how' : 'Next step');
       back.hidden = shown === 0 && !ctx.canGoBack?.();
       ctx.markWords?.(list);
-      // The bar is pinned, so a step revealed near the bottom of the card can land behind it. Bring the step that
-      // has just appeared into view instead; the button stays where the child's thumb left it.
+      // The bar is pinned, so a step revealed near the bottom of the card can land behind it. On a phone the steps
+      // live in their own panel, so scroll that panel to the new step instead: the problem above it stays where it
+      // is and the button under it never moves. The fade at the panel's foot appears only while there is more to
+      // read below, so a cut chip reads as "scroll" rather than as a clipped one.
       const fresh = list.lastElementChild;
       const tail = done && !answer.hidden ? answer : fresh;
-      if (tail && shown > 1) requestAnimationFrame(() => tail.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+      requestAnimationFrame(() => {
+        const panel = list.scrollHeight > list.clientHeight + 2;
+        root.classList.toggle('is-cut', panel);
+        if (shown <= 1) return;
+        // On a phone the steps have their own panel, and a step revealed under its edge would look like nothing
+        // happened: bring it into the panel. The answer sits below the panel, outside it, so it needs no help.
+        if (panel && fresh) fresh.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (done) tail.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        else if (!panel && tail) tail.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
     };
     next.addEventListener('click', () => { stopSpeech(); if (shown < steps.length) { shown += 1; paint(); } else ctx.submit({ read: true }); });
     back.addEventListener('click', () => { stopSpeech(); if (shown > 0) { shown -= 1; paint(); } else ctx.back?.(); });

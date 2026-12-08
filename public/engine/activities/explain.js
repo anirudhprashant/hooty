@@ -48,6 +48,13 @@ export default {
         // forward already in reach. Measured after the panel has laid out, or the reveal's height is still zero.
         root.classList.add('is-revealed');
         requestAnimationFrame(() => {
+          // A long good answer now reads in its own panel on a phone, so the question above it stays on screen. The
+          // fade marks that there are more points below only while that is true; on a wide screen the panel is not
+          // a scroller at all and the class never lands.
+          root.classList.toggle('is-cut', reveal.scrollHeight > reveal.clientHeight + 2);
+          // On a phone the card is one screen and the answer reads in its own panel under the question, so there is
+          // nothing to scroll to: moving the page here would only slide the question up under the lesson bar.
+          if (window.matchMedia?.('(max-width: 699px)')?.matches) return;
           const head = document.querySelector('.lesson__bar');
           const under = head ? head.getBoundingClientRect().bottom : 0;
           const delta = reveal.getBoundingClientRect().top - (under + 10);
