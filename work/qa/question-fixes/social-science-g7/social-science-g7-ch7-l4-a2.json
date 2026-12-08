@@ -1,0 +1,38 @@
+{
+ "book": "social-science-g7",
+ "lesson": "social-science-g7-ch7-l4",
+ "id": "social-science-g7-ch7-l4-a2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which group lists only Gupta tax sources?",
+  "options": [
+   "Armies, temples and roads",
+   "Kings, battles and grants",
+   "Land, mines and trade",
+   "Mines, temples and kings"
+  ],
+  "answer": 2,
+  "explanation": "These are all sources listed for Gupta taxes."
+ },
+ "after": {
+  "prompt": "The Gupta government collected taxes from several sources. Which group lists only sources of that tax?",
+  "options": [
+   "Land, mines, irrigation and trade",
+   "Land, temples and armies",
+   "Kings, battles and grants",
+   "Mines, temples and roads"
+  ],
+  "answer": 0,
+  "explanation": "Taxes came from land, mines, irrigation and trade, while temples, armies and roads were paid for out of that revenue, so those were where the money went, not where it came from.",
+  "why": {
+   "Land, temples and armies": "Temples and armies were paid for by the revenue, not taxed as sources of it.",
+   "Kings, battles and grants": "Kings, battles and grants are not sources of tax revenue.",
+   "Mines, temples and roads": "Mines were taxed, but temples and roads used the revenue; they did not produce it."
+  }
+ },
+ "why": "the old feedback said 'these are all sources' without meeting the chosen set; the new one separates where tax came from from where it was spent, which is the mistake the wrong options carry"
+}

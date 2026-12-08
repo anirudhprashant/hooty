@@ -1,0 +1,38 @@
+{
+ "book": "social-science-g7",
+ "lesson": "social-science-g7-ch15-l1",
+ "id": "social-science-g7-ch15-l1-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which pair is fully supported by the text?",
+  "options": [
+   "Harṣha supported Xuanzang; Bāṇa wrote a travelogue.",
+   "Harṣha supported Bāṇabhaṭṭa; Xuanzang wrote a travelogue.",
+   "Xuanzang supported Harṣha; Bāṇa wrote a travelogue.",
+   "Bāṇa supported Harṣha; Xuanzang wrote Kādambarī."
+  ],
+  "answer": 1,
+  "explanation": "Harṣha supported Bāṇabhaṭṭa. Xuanzang's own travelogue recorded his journey details."
+ },
+ "after": {
+  "prompt": "Harsha supported scholars, and one of them wrote Kādambarī. Who wrote it, and who recorded his own journey?",
+  "options": [
+   "Bāṇa wrote Kādambarī; Xuanzang wrote a travelogue.",
+   "Xuanzang wrote Kādambarī; Bāṇa wrote a travelogue.",
+   "Bāṇa wrote a travelogue; Xuanzang wrote Kādambarī.",
+   "Harsha wrote Kādambarī; Bāṇa wrote a travelogue."
+  ],
+  "answer": 0,
+  "explanation": "Harsha supported Bāṇabhaṭṭa, who wrote Kādambarī, while Xuanzang's own travelogue recorded his journey, which is why the two men are not the same author.",
+  "why": {
+   "Xuanzang wrote Kādambarī; Bāṇa wrote a travelogue.": "This swaps the two: Xuanzang wrote the travelogue, not Kādambarī.",
+   "Bāṇa wrote a travelogue; Xuanzang wrote Kādambarī.": "This swaps the works: Bāṇa wrote Kādambarī and Xuanzang the travelogue.",
+   "Harsha wrote Kādambarī; Bāṇa wrote a travelogue.": "Harsha supported the scholar; he did not write Kādambarī himself."
+  }
+ },
+ "why": "the old prompt asked what 'the text' supports and the correct option was the only fully accurate pair; the new one asks the same fact as two named works, so a child has to keep author and work together"
+}

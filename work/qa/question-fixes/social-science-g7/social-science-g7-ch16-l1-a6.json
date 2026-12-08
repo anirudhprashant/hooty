@@ -1,0 +1,38 @@
+{
+ "book": "social-science-g7",
+ "lesson": "social-science-g7-ch16-l1",
+ "id": "social-science-g7-ch16-l1-a6",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Suheldev successfully resisted Sālār Masūd at which place?",
+  "options": [
+   "Ghazna",
+   "Bahraich",
+   "Mathura",
+   "Khyber Pass"
+  ],
+  "answer": 1,
+  "explanation": "Suheldev resisted Sālār Masūd there, and Sālār Masūd fell."
+ },
+ "after": {
+  "prompt": "At Bahraich, Suheldev faced Sālār Masūd. What happened?",
+  "options": [
+   "Suheldev resisted him, and Sālār Masūd fell in battle.",
+   "Suheldev joined him and marched on Ghazna.",
+   "Suheldev fled, and the town was spared.",
+   "Suheldev was defeated and taken to Ghazna."
+  ],
+  "answer": 0,
+  "explanation": "Suheldev resisted Sālār Masūd at Bahraich, and Sālār Masūd fell in battle, so the resistance held.",
+  "why": {
+   "Suheldev joined him and marched on Ghazna.": "Suheldev resisted Sālār Masūd; he did not join him.",
+   "Suheldev fled, and the town was spared.": "He stood and resisted; the battle ended with Sālār Masūd falling.",
+   "Suheldev was defeated and taken to Ghazna.": "It was Sālār Masūd who fell, not Suheldev."
+  }
+ },
+ "why": "the old feedback said 'there' and never named the place or the outcome; the new one states who fell, and each wrong option is a different ending a child might remember"
+}

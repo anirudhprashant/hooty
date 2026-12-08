@@ -1,5 +1,5 @@
 {
- "next": 292,
+ "next": 294,
  "items": [
   {
    "id": 1,
@@ -5665,6 +5665,28 @@
    "found_at": "2026-12-09 00:47",
    "status": "open",
    "evidence": "9 Dec 00:35 pass: ktbs-book --all then kannada-repair --report = 91 damaged + 8 keyed, --apply put back 0 (same as 5/6/8 Dec; see #260 #281 #286). Report now splits the wait honestly: 38 fragment, 34 unproven, 9 gate:residue, 5 gate:latin, 2 gate:few-known-words, 1 each gate:bare-virama/two-signs/opens-on-ending. Four widenings measured and refused today: (1) 4-letter corpus test applied only to rebuilt words + known() for the 3-word floor -> 3 candidates, 2 wrong ('ನೀನಾಕೆ ಒಣಗ ಲಿ ಲ್ಲ', 'ಖಾತೆ-ಕಿದ್ರಿ ಪುಸ್ತಕವ' instead of ಪುಸ್ತಕವನ್ನು), refused; (2) 13 extra verb endings in ENDINGS -> 0; (3) join with the previous/next page line, including across a page file -> 172 tries, 0; (4) the one near-miss 'ಪಾಠಪÇವ್ರ' ch10 line reads as '(ಪಾಠ - 11 : ಪಾಠಪೂರ್ವ ಚಟುವಟಿಕೆ) ... ಬಾಬಾ ಸಾಹೇಬ ಡಾ. ಬಿ.ಆರ್. ಅಂಬೇಡ್ಕರ್ರವರ ...' but carries ಅಂಬೇಡ್ಕರ್ರವರ (should be ಅಂಬೇಡ್ಕರ್ ಅವರ) and a stray ಓ, so it stays out. Fix needs the printed page (two-column/letter-spaced, #231/#48) or an independent Kannada word list as proof.",
+   "history": []
+  },
+  {
+   "id": 292,
+   "title": "social-science-g7 in-lesson cards ask for a name, a definition or a remembered place, offer filler options and hand the fact back as feedback",
+   "where": "work/social-science-g7/ch*/ship/*.json -a cards; 30-card sample 9 Dec: ch1-l1-a2 'Which statement is true?', ch8-l1-a8 'What are Takhts?', ch8-l2-a6 the Sabarimala count, ch8-l3-a7 the Sikkim list, ch8-l5-a5 'Where is the Kumbh Mela', ch9-l4-a7, ch10-l5-a2, ch10-l6-a2, ch18-l2-a2, ch20-l5-a2",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-09 02:33",
+   "status": "open",
+   "evidence": "30-card sample of the worst cards in the 1,424-question book: 22 of 30 asked for a definition, a place, a count or a remembered name; three or four options were other lessons' vocabulary ('Shops, roads, buses and bridges', 'Toys, games, books and pens', 'A state lasting after elections'); every feedback restated the fact, six after a praise word ('Well spotted!', 'Good spotting!', 'Good choice!'). 45 rewritten in this pass, 1,175 -> 1,059 faults on the rebuilt pack.",
+   "history": []
+  },
+  {
+   "id": 293,
+   "title": "The permutation check flags swapped clause-pair option sets, where building all four combinations of two facts is the skill",
+   "where": "tools/question-audit.py permutation test; social-science-g7-ch1-l1-d3 (north mountains / west desert-and-sea), ch1-l6-a9 (coral vs volcanic island groups), ch10-l3-a8 (France/Ireland source pair), ch15-l1-a8 (Bana/Xuanzang author pair)",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-12-09 02:33",
+   "status": "open",
+   "evidence": "Four rewritten cards in the 9 Dec social-science-g7 pass keep options-are-permutations after every other check clears: each option is a different pairing of two facts, so the child must know which pairing is true. Same false-positive family as #253 (paired comparisons) but for swapped pairs.",
    "history": []
   }
  ]
