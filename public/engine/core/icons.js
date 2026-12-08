@@ -25,6 +25,7 @@ const PATHS = {
   speaker: `<path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path ${STROKE} d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/>`,
   palette: `<path ${STROKE} d="M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.5-2.2-.6-1.4.2-2.6 1.7-2.6H17a3.5 3.5 0 0 0 3.5-3.5C20.5 7 16.8 3.5 12 3.5z"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="11.2" cy="7.6" r="1.3" fill="currentColor"/><circle cx="15.6" cy="8.6" r="1.3" fill="currentColor"/>`,
   download: `<path ${STROKE} d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 20h14"/>`,
+  down: `<path ${STROKE} d="M6 9.5 12 15.5l6-6"/>`,
   upload: `<path ${STROKE} d="M12 15V4M7.5 8.2 12 3.7l4.5 4.5M5 20h14"/>`,
   book: `<path ${STROKE} d="M4 5.5C6 4.6 9.5 4.6 12 6.4c2.5-1.8 6-1.8 8-.9V19c-2-.9-5.5-.9-8 .9-2.5-1.8-6-1.8-8-.9z"/><path ${STROKE} d="M12 6.4V19.9"/>`,
   crown: `<path d="M3.5 8.2 8 12l4-6.2L16 12l4.5-3.8-1.6 9.3H5.1z" fill="currentColor"/><rect x="5" y="19" width="14" height="2.2" rx="1.1" fill="currentColor"/>`,
