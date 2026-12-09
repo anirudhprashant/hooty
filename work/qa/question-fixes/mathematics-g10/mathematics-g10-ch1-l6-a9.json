@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch1-l6",
+ "id": "mathematics-g10-ch1-l6-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which statement about three-number results is correct?",
+  "options": [
+   "The HCF-LCM rule holds for every triple",
+   "The LCM formula uses p, q, r and HCF",
+   "The HCF formula uses two pairwise LCMs",
+   "Every composite number has two factorisations"
+  ],
+  "answer": 1,
+  "explanation": "Good choice! The three-number LCM formula includes p, q, r and their HCF."
+ },
+ "after": {
+  "prompt": "For three positive integers p, q and r, does HCF × LCM equal p × q × r?",
+  "options": [
+   "No, the two-number rule does not carry over.",
+   "Yes, it holds for any number of integers.",
+   "Yes, but only when all three are prime.",
+   "No, because HCF is undefined for three numbers."
+  ],
+  "answer": 0,
+  "explanation": "The rule HCF × LCM = product holds for two integers, not three. With three numbers the pairwise factors overlap, so p × q × r is not generally HCF × LCM, because the two-number identity does not extend that way.",
+  "why": {
+   "Yes, it holds for any number of integers.": "The identity is for two numbers; three numbers need pairwise HCFs and LCMs.",
+   "Yes, but only when all three are prime.": "Primality does not restore the two-number rule for three numbers.",
+   "No, because HCF is undefined for three numbers.": "HCF is defined for three numbers; the failure is the product identity, not the definition."
+  }
+ },
+ "why": "the old card was a four-statement memory test with 'Good choice!'; the new one asks the rule's actual limit and the wrong options are the overgeneralisation and the false definition error"
+}

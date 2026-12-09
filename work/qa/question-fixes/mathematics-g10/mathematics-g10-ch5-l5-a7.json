@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch5-l5",
+ "id": "mathematics-g10-ch5-l5-a7",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the nth term in the text’s notation?",
+  "options": [
+   "Sₙ + Sₙ₋₁",
+   "Sₙ – Sₙ₋₁",
+   "Sₙ × Sₙ₋₁",
+   "Sₙ ÷ Sₙ₋₁"
+  ],
+  "answer": 1,
+  "explanation": "The nth term is the difference between Sₙ and Sₙ₋₁."
+ },
+ "after": {
+  "prompt": "S₂₀ is the sum of the first 20 terms and S₁₉ the sum of the first 19. If S₂₀ = 210 and S₁₉ = 190, what is the 20th term?",
+  "options": [
+   "20",
+   "400",
+   "10",
+   "190"
+  ],
+  "answer": 0,
+  "explanation": "S₂₀ contains all 19 terms that S₁₉ contains, plus the 20th term. So the 20th term is S₂₀ − S₁₉ = 210 − 190 = 20, because the extra term is the difference between the two sums.",
+  "why": {
+   "400": "This adds the sums instead of subtracting the first 19 terms.",
+   "10": "This takes half the difference; the whole difference is the extra term.",
+   "190": "This is S₁₉, the sum of the first 19 terms, not the 20th term."
+  }
+ },
+ "why": "the old card asked for the Sₙ − Sₙ₋₁ formula, a relation the lesson body never gives; the new one uses the meaning of S₂₀ and S₁₉, which the lesson does teach, to find the 20th term"
+}

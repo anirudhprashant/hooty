@@ -197,21 +197,26 @@
           "euclid",
           "divisibility"
          ],
-         "prompt": "What is Euclid’s division algorithm mainly about?",
+         "prompt": "Euclid's division algorithm divides a by b. Which statement must be true?",
          "options": [
-          "multiplication of prime factors",
-          "decimal expansions",
-          "irrational numbers",
-          "divisibility of integers"
+          "a = bq + r, where r is larger than b.",
+          "b = aq + r, where r is smaller than a.",
+          "a = bq − r, where r equals b.",
+          "a = bq + r, where r is smaller than b."
          ],
          "answer": 3,
-         "explanation": "Euclid’s division algorithm is about the divisibility of integers.",
+         "explanation": "The algorithm writes a as b times the quotient q plus a remainder r, and r must be smaller than b, because otherwise another full b could be taken out.",
          "src": [
           {
            "ch": 1,
            "p": 1
           }
          ],
+         "why": {
+          "a = bq + r, where r is larger than b.": "A remainder larger than b means another b could be removed.",
+          "b = aq + r, where r is smaller than a.": "This swaps the dividend and the divisor: the division is of a by b, not b by a.",
+          "a = bq − r, where r equals b.": "The remainder is added, not subtracted, and it cannot equal the divisor."
+         },
          "anchor": "mathematics-g10-ch1-l1-a1",
          "focus": 0
         },
@@ -1098,23 +1103,28 @@
           "factors"
          ],
          "title": "Meaning of factorise",
-         "prompt": "What does factorising a positive integer mean?",
+         "prompt": "Which of these is the prime factorisation of 36?",
          "options": [
-          "Change its order",
-          "Break it into factors",
-          "Make it larger",
-          "Remove its primes"
+          "4 × 9",
+          "2² × 3²",
+          "6 × 6",
+          "2 × 18"
          ],
          "answer": 1,
-         "explanation": "Factorising means breaking a positive integer into factors.",
+         "explanation": "A prime factorisation uses only primes. 36 = 2 × 2 × 3 × 3 = 2² × 3², and the other products still contain the composite numbers 6, 4, 9 or 18, because those factors can be broken down further.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "6 × 6": "6 is composite, so this is not a prime factorisation.",
+          "4 × 9": "Both 4 and 9 are composite, so the factors are not all prime.",
+          "2 × 18": "18 is composite; it still has factors 2 and 9."
+         },
          "anchor": "mathematics-g10-ch1-l2-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -1146,23 +1156,28 @@
           "factorisation"
          ],
          "title": "A helpful tool",
-         "prompt": "Which tool can be used to factorise a number?",
+         "prompt": "Which prime factorisation of 60 is correct?",
          "options": [
-          "A repeated factor",
-          "A different prime order",
-          "A factor tree",
-          "A prime combination"
+          "2 × 2 × 3 × 5",
+          "2 × 3 × 15",
+          "3 × 4 × 5",
+          "2 × 2 × 3 × 3 × 5"
          ],
-         "answer": 2,
-         "explanation": "A factor tree can be used to factorise a number.",
+         "answer": 0,
+         "explanation": "60 = 2 × 2 × 3 × 5, so the prime factorisation is 2² × 3 × 5. The other products give 30, 180 or 90, because a missing or extra factor changes the value.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "3 × 4 × 5": "This gives 60, but 4 is composite, so it is not a prime factorisation.",
+          "2 × 2 × 3 × 3 × 5": "This gives 180, so it has an extra factor of 3.",
+          "2 × 3 × 15": "15 is composite; it must be split into 3 × 5."
+         },
          "anchor": "mathematics-g10-ch1-l2-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -1225,21 +1240,26 @@
           "repeated factors"
          ],
          "title": "Repeated prime factors",
-         "prompt": "What may happen to a prime factor during factorisation?",
+         "prompt": "Which prime factorisation of 24 is correct?",
          "options": [
-          "It may be replaced",
-          "It may be omitted",
-          "It may be repeated",
-          "It may be removed"
+          "2 × 12",
+          "2³ × 3",
+          "3 × 8",
+          "2² × 6"
          ],
-         "answer": 2,
-         "explanation": "Prime factors may be repeated as many times as needed.",
+         "answer": 1,
+         "explanation": "24 = 2 × 2 × 2 × 3, so the prime factorisation is 2³ × 3. The other products contain 6, 8 or 12, which are composite, because a prime factorisation may repeat a prime but never a composite.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "2² × 6": "6 is composite; it should be split into 2 × 3.",
+          "3 × 8": "8 is composite; it should be split into 2 × 2 × 2.",
+          "2 × 12": "12 is composite; it still has factors 2, 2 and 3."
+         },
          "anchor": "mathematics-g10-ch1-l2-a1",
          "focus": 2
         },
@@ -1253,21 +1273,26 @@
           "order"
          ],
          "title": "What stays unchanged?",
-         "prompt": "What can change in a number’s unique prime factorisation?",
+         "prompt": "24 = 2 × 2 × 2 × 3 and 24 = 3 × 2 × 2 × 2. What does this show?",
          "options": [
-          "Different prime factors appear",
-          "Only the factor order changes",
-          "Repeated factors can disappear",
-          "Any prime factor can change"
+          "The two factorisations give different products.",
+          "The same primes appear; only their order changed.",
+          "3 is not a prime factor of 24.",
+          "24 has two different prime factorisations."
          ],
          "answer": 1,
-         "explanation": "The prime factors stay the same; only their order can change.",
+         "explanation": "Both products contain three 2s and one 3. Uniqueness allows the order to change but not the primes, so the two lists are the same factorisation, because order does not affect the product.",
          "src": [
           {
            "ch": 1,
            "p": 3
           }
          ],
+         "why": {
+          "24 has two different prime factorisations.": "The primes are identical; only their order differs, so there is one factorisation.",
+          "3 is not a prime factor of 24.": "3 is prime and appears in both products, so it is a prime factor.",
+          "The two factorisations give different products.": "Both multiply to 24, because multiplication is commutative."
+         },
          "anchor": "mathematics-g10-ch1-l2-a1",
          "focus": 2
         },
@@ -1881,6 +1906,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch1-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "prime-factorisation",
+          "composite-numbers"
+         ],
+         "prompt": "Using 6 = 2 × 3 and 20 = 2² × 5, what is the HCF?",
+         "options": [
+          "60",
+          "2",
+          "4",
+          "10"
+         ],
+         "answer": 1,
+         "explanation": "The HCF takes each common prime to its lowest power. Only 2 is common, so the HCF is 2, because 3 and 5 appear in only one number.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 4
+          }
+         ],
+         "why": {
+          "4": "4 = 2², but 6 has only one 2.",
+          "10": "10 = 2 × 5, but 5 is not a factor of 6.",
+          "60": "This is the LCM, not the HCF."
+         },
+         "anchor": "mathematics-g10-ch1-l3-a6",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g10-ch1-l3-a4",
          "difficulty": 1,
@@ -1906,32 +1962,6 @@
          ],
          "anchor": "mathematics-g10-ch1-l3-a6",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch1-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "prime-factorisation",
-          "composite-numbers"
-         ],
-         "prompt": "What does prime factorisation do to a composite number?",
-         "options": [
-          "Changes it into a prime factor",
-          "Splits it into prime factors",
-          "Adds its equal prime factors",
-          "Removes its largest prime factor"
-         ],
-         "answer": 1,
-         "explanation": "Prime factorisation splits a composite number into prime factors. You are getting ready to use them well!",
-         "src": [
-          {
-           "ch": 1,
-           "p": 4
-          }
-         ],
-         "anchor": "mathematics-g10-ch1-l3-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -3059,6 +3089,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch1-l4-a4",
+         "difficulty": 2,
+         "tags": [
+          "irrational numbers",
+          "prime numbers"
+         ],
+         "prompt": "The lesson proves √p is irrational when p is prime. Which number is therefore irrational?",
+         "options": [
+          "√36",
+          "√16",
+          "√25",
+          "√11"
+         ],
+         "answer": 3,
+         "explanation": "11 is prime, so √11 is irrational by the rule. 16, 25 and 36 are perfect squares, so their roots are the rational numbers 4, 5 and 6, because each is a whole number times itself.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 6
+          }
+         ],
+         "why": {
+          "√16": "16 = 4², so √16 = 4, a rational number.",
+          "√25": "25 = 5², so √25 = 5, a rational number.",
+          "√36": "36 = 6², so √36 = 6, a rational number."
+         },
+         "anchor": "mathematics-g10-ch1-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch1-l4-a5",
          "difficulty": 2,
@@ -3127,32 +3188,6 @@
          ],
          "anchor": "mathematics-g10-ch1-l4-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch1-l4-a4",
-         "difficulty": 2,
-         "tags": [
-          "irrational numbers",
-          "prime numbers"
-         ],
-         "prompt": "What does the text say about √p when p is prime?",
-         "options": [
-          "√p is irrational only when q is zero.",
-          "√p is never irrational.",
-          "√p is irrational only sometimes.",
-          "√p is always irrational."
-         ],
-         "answer": 3,
-         "explanation": "Exactly. √p is irrational whenever p is prime.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "mathematics-g10-ch1-l4-a1",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -3651,28 +3686,40 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch1-l5-a5",
+         "type": "mcq",
+         "id": "mathematics-g10-ch1-l5-a6",
          "difficulty": 2,
          "tags": [
-          "rational",
-          "integers"
+          "squares",
+          "divisibility"
          ],
-         "title": "Complete the fraction",
-         "prompt": "In the proof, √2 equals ______ divided by s.",
-         "answers": [
-          "r"
+         "title": "Follow the algebra",
+         "prompt": "The proof reaches 2b² = a². What does Theorem 1.2 then show?",
+         "options": [
+          "a and b are both irrational.",
+          "2 divides b, because 2 divides b².",
+          "r and s have no common factor.",
+          "2 divides a, because 2 divides a²."
          ],
-         "hint": "Use the first integer.",
-         "explanation": "The starting representation uses the integers r and s.",
+         "answer": 3,
+         "explanation": "2 divides a² because a² = 2b². Theorem 1.2 says that if a prime divides a square, it divides the number itself, so 2 divides a, because 2 is prime.",
          "src": [
+          {
+           "ch": 1,
+           "p": 7
+          },
           {
            "ch": 1,
            "p": 7
           }
          ],
+         "why": {
+          "2 divides b, because 2 divides b².": "At this step 2 divides a²; 2 dividing b follows later from a separate substitution.",
+          "a and b are both irrational.": "a and b are integers in this proof, so neither is irrational.",
+          "r and s have no common factor.": "That is the coprime step before this one, not what 2b² = a² shows."
+         },
          "anchor": "mathematics-g10-ch1-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "worked",
@@ -3747,35 +3794,28 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g10-ch1-l5-a6",
+         "type": "fillblank",
+         "id": "mathematics-g10-ch1-l5-a5",
          "difficulty": 2,
          "tags": [
-          "squares",
-          "divisibility"
+          "rational",
+          "integers"
          ],
-         "title": "Follow the algebra",
-         "prompt": "After 2b squared equals a squared, what does Theorem 1.2 show?",
-         "options": [
-          "a and b are irrational.",
-          "2 divides b.",
-          "r and s have no factor.",
-          "2 divides a."
+         "title": "Complete the fraction",
+         "prompt": "In the proof, √2 equals ______ divided by s.",
+         "answers": [
+          "r"
          ],
-         "answer": 3,
-         "explanation": "Theorem 1.2 shows that 2 divides a.",
+         "hint": "Use the first integer.",
+         "explanation": "The starting representation uses the integers r and s.",
          "src": [
-          {
-           "ch": 1,
-           "p": 7
-          },
           {
            "ch": 1,
            "p": 7
           }
          ],
          "anchor": "mathematics-g10-ch1-l5-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -4537,6 +4577,37 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch1-l6-a4",
+         "difficulty": 2,
+         "tags": [
+          "irrational",
+          "difference"
+         ],
+         "prompt": "A child says 5 − √3 must be rational because 5 is rational. What is wrong with that?",
+         "options": [
+          "√3 is rational, so the difference is irrational.",
+          "The irrational part remains, so 5 − √3 is irrational.",
+          "5 is irrational, so the difference is rational.",
+          "Subtracting always keeps a number rational."
+         ],
+         "answer": 1,
+         "explanation": "√3 has no exact rational value, so subtracting it from 5 cannot remove that part. The lesson proves 5 − √3 is irrational, because assuming it rational would make √3 rational, which is false.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 8
+          }
+         ],
+         "why": {
+          "Subtracting always keeps a number rational.": "Subtraction does not remove an irrational part; 5 minus √3 still contains √3.",
+          "√3 is rational, so the difference is irrational.": "√3 is irrational; a rational minus a rational would be rational, but √3 is not rational.",
+          "5 is irrational, so the difference is rational.": "5 is rational, and subtracting an irrational gives an irrational, not a rational."
+         },
+         "anchor": "mathematics-g10-ch1-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch1-l6-a7",
          "difficulty": 2,
@@ -4616,29 +4687,48 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g10-ch1-l6-a4",
-         "difficulty": 2,
+         "id": "mathematics-g10-ch1-l6-a9",
+         "difficulty": 3,
          "tags": [
-          "irrational",
-          "difference"
+          "hcf",
+          "lcm",
+          "summary",
+          "factorisation"
          ],
-         "prompt": "What is the difference between 5 and √3?",
+         "prompt": "For three positive integers p, q and r, does HCF × LCM equal p × q × r?",
          "options": [
-          "Composite",
-          "Rational",
-          "Prime",
-          "Irrational"
+          "No, because HCF is undefined for three numbers.",
+          "No, the two-number rule does not carry over.",
+          "Yes, but only when all three are prime.",
+          "Yes, it holds for any number of integers."
          ],
-         "answer": 3,
-         "explanation": "Well done! This difference is irrational.",
+         "answer": 1,
+         "explanation": "The rule HCF × LCM = product holds for two integers, not three. With three numbers the pairwise factors overlap, so p × q × r is not generally HCF × LCM, because the two-number identity does not extend that way.",
          "src": [
           {
            "ch": 1,
-           "p": 8
+           "p": 3
+          },
+          {
+           "ch": 1,
+           "p": 9
+          },
+          {
+           "ch": 1,
+           "p": 9
+          },
+          {
+           "ch": 1,
+           "p": 9
           }
          ],
-         "anchor": "mathematics-g10-ch1-l6-a1",
-         "focus": 1
+         "why": {
+          "Yes, it holds for any number of integers.": "The identity is for two numbers; three numbers need pairwise HCFs and LCMs.",
+          "Yes, but only when all three are prime.": "Primality does not restore the two-number rule for three numbers.",
+          "No, because HCF is undefined for three numbers.": "HCF is defined for three numbers; the failure is the product identity, not the definition."
+         },
+         "anchor": "mathematics-g10-ch1-l6-a6",
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -4677,46 +4767,6 @@
          ],
          "anchor": "mathematics-g10-ch1-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch1-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "hcf",
-          "lcm",
-          "summary",
-          "factorisation"
-         ],
-         "prompt": "Which statement about three-number results is correct?",
-         "options": [
-          "Every composite number has two factorisations",
-          "The HCF-LCM rule holds for every triple",
-          "The HCF formula uses two pairwise LCMs",
-          "The LCM formula uses p, q, r and HCF"
-         ],
-         "answer": 3,
-         "explanation": "Good choice! The three-number LCM formula includes p, q, r and their HCF.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 3
-          },
-          {
-           "ch": 1,
-           "p": 9
-          },
-          {
-           "ch": 1,
-           "p": 9
-          },
-          {
-           "ch": 1,
-           "p": 9
-          }
-         ],
-         "anchor": "mathematics-g10-ch1-l6-a6",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -6516,15 +6566,15 @@
           "powers"
          ],
          "title": "Find the leading coefficient",
-         "prompt": "In ax3 + bx2 + cx + d, which coefficient leads the polynomial?",
+         "prompt": "For 4x³ − x + 7, which number is the leading coefficient?",
          "options": [
-          "b",
-          "d",
-          "c",
-          "a"
+          "7",
+          "3",
+          "4",
+          "−1"
          ],
-         "answer": 3,
-         "explanation": "Coefficient a multiplies x3, the highest power in the general cubic.",
+         "answer": 2,
+         "explanation": "The leading coefficient multiplies the highest power. Here x³ has coefficient 4, so 4 leads the polynomial, because degree 3 is the highest power.",
          "src": [
           {
            "ch": 2,
@@ -6539,8 +6589,13 @@
            "p": 11
           }
          ],
+         "why": {
+          "3": "3 is the degree, the highest power, not the coefficient.",
+          "−1": "−1 multiplies x, not the highest power x³.",
+          "7": "7 is the constant term, with no x."
+         },
          "anchor": "mathematics-g10-ch2-l1-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -6633,20 +6688,20 @@
           "deep",
           "compare degrees"
          ],
-         "prompt": "A path rule has highest power x. Another path rule has highest power y². A child says both are linear because each uses one variable. What is the flaw in your claim?",
+         "prompt": "One rule has highest power x, and another has highest power y². A child says both are linear because each uses one variable. What is the flaw?",
          "options": [
-          "Both are linear, because the powers use letters.",
-          "Both are cubic, because both rules contain variables.",
-          "One is quadratic, but the other is linear.",
-          "One is linear, but the other is quadratic."
+          "Both are cubic, because variables are present.",
+          "The first is quadratic, but the second is linear.",
+          "Both are linear, because each rule uses one variable.",
+          "x has degree 1, but y² has degree 2, so only the first is linear."
          ],
          "answer": 3,
          "why": {
-          "One is quadratic, but the other is linear.": "It reverses the degrees of the two rules.",
-          "Both are linear, because the powers use letters.": "It mistakes letters used for powers with the highest power.",
-          "Both are cubic, because both rules contain variables.": "It wrongly treats any rule with a variable as cubic."
+          "Both are linear, because each rule uses one variable.": "One variable does not make a rule linear; the highest power decides.",
+          "Both are cubic, because variables are present.": "A variable alone does not make a cubic; these powers are 1 and 2.",
+          "The first is quadratic, but the second is linear.": "This reverses the degrees: x is degree 1 and y² is degree 2."
          },
-         "explanation": "Right: x has degree one, while y² has degree two.",
+         "explanation": "Degree is the highest power, not the number of variables. x means x¹, so the first rule is linear; y² has degree 2, so the second is quadratic, because its highest power is 2.",
          "f": [
           "1.1",
           "1.4",
@@ -7820,21 +7875,26 @@
           "linear graph",
           "x-axis"
          ],
-         "prompt": "Where does the graph of y = 2x + 3 meet the x-axis?",
+         "prompt": "Where does the graph of y = 2x + 3 cross the x-axis?",
          "options": [
-          "Between 2 and 7",
-          "At x = 4",
-          "Between –2 and –1",
-          "At x = 2"
+          "x = −3",
+          "x = 3",
+          "x = 1.5",
+          "x = −1.5"
          ],
-         "answer": 2,
-         "explanation": "The meeting point lies between –2 and –1.",
+         "answer": 3,
+         "explanation": "The x-axis is where y = 0. Solving 2x + 3 = 0 gives x = −1.5, because subtracting 3 and dividing by 2 isolates x. A linear graph has exactly one zero.",
          "src": [
           {
            "ch": 2,
            "p": 12
           }
          ],
+         "why": {
+          "x = 1.5": "This drops the minus sign; 2x = −3 gives a negative x.",
+          "x = 3": "This reads the constant term as the crossing point.",
+          "x = −3": "This is the constant term negated, not the solution of 2x + 3 = 0."
+         },
          "anchor": "mathematics-g10-ch2-l3-a1",
          "focus": 0
         },
@@ -8601,21 +8661,26 @@
           "zeroes",
           "x-axis"
          ],
-         "prompt": "What happens when a quadratic graph cuts the x-axis at two different points?",
+         "prompt": "A quadratic graph touches the x-axis at exactly one point. What are its zeroes?",
          "options": [
-          "It meets the x-axis once.",
-          "It has two distinct zeroes.",
-          "It has no zero.",
-          "It has one repeated zero."
+          "Three zeroes",
+          "One repeated zero",
+          "No zero",
+          "Two distinct zeroes"
          ],
          "answer": 1,
-         "explanation": "Two different crossings give two different zeroes.",
+         "explanation": "Touching at one point means the two zeroes coincide, so it is one repeated zero. Two distinct zeroes would need two crossings, because each crossing marks a different x-value.",
          "src": [
           {
            "ch": 2,
            "p": 14
           }
          ],
+         "why": {
+          "Two distinct zeroes": "Two distinct zeroes need two crossing points, not a touch.",
+          "No zero": "The graph touches the x-axis, so it does have a zero.",
+          "Three zeroes": "A quadratic has at most two zeroes."
+         },
          "anchor": "mathematics-g10-ch2-l4-a1",
          "focus": 0
         },
@@ -9812,15 +9877,15 @@
           "factorisation",
           "coefficients"
          ],
-         "prompt": "Which product must the two new terms have after splitting −8x?",
+         "prompt": "To factorise 2x² − 8x + 6, the middle term −8x splits into two terms. What must their product be?",
          "options": [
+          "−12x²",
           "8x²",
-          "12x²",
           "6x²",
-          "2x²"
+          "12x²"
          ],
-         "answer": 1,
-         "explanation": "The two new terms must have product 12x². This is the required check after splitting −8x.",
+         "answer": 3,
+         "explanation": "The split terms must multiply to a × c = 2 × 6 = 12x². They must also add to −8x, and −2x and −6x do both, because (−2x)(−6x) = 12x².",
          "src": [
           {
            "ch": 2,
@@ -9831,8 +9896,13 @@
            "p": 18
           }
          ],
+         "why": {
+          "−12x²": "The product a × c is positive 12x²; the negative sign belongs to the sum.",
+          "8x²": "This uses the middle coefficient 8, not a × c.",
+          "6x²": "This uses only c = 6, not a × c."
+         },
          "anchor": "mathematics-g10-ch2-l5-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -10333,6 +10403,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch2-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "cubic",
+          "zeroes"
+         ],
+         "prompt": "A cubic polynomial has zeroes at x = 1, 2 and 3. What can you say about a fourth zero?",
+         "options": [
+          "It must exist, because every cubic has three zeroes.",
+          "It can exist if it is also 0.",
+          "It cannot exist, because a cubic has at most three zeroes.",
+          "It cannot exist, because a cubic has at most two zeroes."
+         ],
+         "answer": 2,
+         "explanation": "A polynomial of degree n has at most n zeroes, so a cubic can have no more than three. Three are already used, so a fourth cannot exist, because the degree caps the count.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 21
+          }
+         ],
+         "why": {
+          "It must exist, because every cubic has three zeroes.": "A cubic has at most three zeroes, not exactly three; it cannot gain a fourth.",
+          "It can exist if it is also 0.": "The zero x = 0 would still be a fourth distinct value, which the degree rule forbids.",
+          "It cannot exist, because a cubic has at most two zeroes.": "A cubic can have three zeroes; the cap is three, not two."
+         },
+         "anchor": "mathematics-g10-ch2-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g10-ch2-l6-a4",
          "difficulty": 1,
@@ -10357,29 +10458,38 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g10-ch2-l6-a2",
-         "difficulty": 1,
+         "id": "mathematics-g10-ch2-l6-a6",
+         "difficulty": 2,
          "tags": [
-          "cubic",
-          "zeroes"
+          "zeroes",
+          "polynomial"
          ],
-         "prompt": "How many zeroes can a cubic polynomial have at most?",
+         "prompt": "Which pair are both zeroes of p(x) = 3x³ − 5x² − 11x − 3?",
          "options": [
-          "Two",
-          "Four",
-          "Three",
-          "No limit"
+          "3 and −3",
+          "3 and 1",
+          "3 and −1",
+          "1 and −1"
          ],
          "answer": 2,
-         "explanation": "A cubic polynomial can have at most three zeroes.",
+         "explanation": "Substituting 3 gives 81 − 45 − 33 − 3 = 0, and −1 gives −3 − 5 + 11 − 3 = 0, so both are zeroes. The other pairs contain a value that does not give zero, because a zero must make the whole polynomial 0.",
          "src": [
           {
            "ch": 2,
-           "p": 21
+           "p": 22
+          },
+          {
+           "ch": 2,
+           "p": 22
           }
          ],
+         "why": {
+          "3 and 1": "p(1) = 3 − 5 − 11 − 3 = −16, not zero.",
+          "3 and −3": "p(−3) = −81 − 45 + 33 − 3 = −96, not zero.",
+          "1 and −1": "−1 is a zero, but p(1) = −16, so the pair fails."
+         },
          "anchor": "mathematics-g10-ch2-l6-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -10428,36 +10538,6 @@
          "focus": -1
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g10-ch2-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "zeroes",
-          "polynomial"
-         ],
-         "prompt": "Which pair are two zeroes of p(x) = 3x³ − 5x² − 11x − 3?",
-         "options": [
-          "3 and −3",
-          "3 and 1",
-          "3 and −1",
-          "3 and 2"
-         ],
-         "answer": 2,
-         "explanation": "The text takes 3 and −1 as two zeroes of this polynomial.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 22
-          },
-          {
-           "ch": 2,
-           "p": 22
-          }
-         ],
-         "anchor": "mathematics-g10-ch2-l6-a1",
-         "focus": -1
-        },
-        {
          "type": "truefalse",
          "id": "mathematics-g10-ch2-l6-a7",
          "difficulty": 2,
@@ -10486,15 +10566,15 @@
           "calculation",
           "summary"
          ],
-         "prompt": "Which statement gives the zero checks for 3 and −1?",
+         "prompt": "A cubic polynomial already has zeroes at 3 and −1. How many more zeroes can it have at most?",
          "options": [
-          "Neither p(3) nor p(−1) ends in zero.",
-          "p(3) and p(−1) both end in zero.",
-          "p(3) ends in zero, but p(−1) does not.",
-          "p(3) ends in one, and p(−1) ends in two."
+          "Three",
+          "One",
+          "Two",
+          "None"
          ],
          "answer": 1,
-         "explanation": "Both calculations end in zero, matching the two stated zeroes.",
+         "explanation": "A cubic has at most three zeroes. Two are already used, so at most one more remains, because the degree caps the total at three.",
          "src": [
           {
            "ch": 2,
@@ -10509,8 +10589,13 @@
            "p": 22
           }
          ],
+         "why": {
+          "Two": "Two more would make four zeroes, which a cubic cannot have.",
+          "Three": "Three more would make five; the cubic's cap is three in total.",
+          "None": "A cubic can have three zeroes, so one more is possible; it is not forced to stop at two."
+         },
          "anchor": "mathematics-g10-ch2-l6-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -13078,6 +13163,43 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch3-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "solutions",
+          "first example",
+          "equations"
+         ],
+         "title": "Reading the solution",
+         "prompt": "Both lines cross at B(6, 0). What does that point tell you about the two equations?",
+         "options": [
+          "x = 6 and y = 0 makes both equations true.",
+          "The two equations have infinitely many solutions.",
+          "x = 6 and y = 0 makes only the first equation true.",
+          "The two equations have no common solution."
+         ],
+         "answer": 0,
+         "explanation": "A point on both lines satisfies both equations at once, so x = 6, y = 0 is the common solution. That is why the crossing of the two lines is the solution of the pair.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 27
+          },
+          {
+           "ch": 3,
+           "p": 27
+          }
+         ],
+         "why": {
+          "x = 6 and y = 0 makes only the first equation true.": "The point lies on both lines, so it satisfies the second equation too.",
+          "The two equations have no common solution.": "A crossing point exists, so the two equations do have a common solution.",
+          "The two equations have infinitely many solutions.": "Infinite solutions belong to coincident lines, which are the same line; these two cross once."
+         },
+         "anchor": "mathematics-g10-ch3-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch3-l3-a5",
          "difficulty": 2,
@@ -13137,38 +13259,6 @@
          ],
          "anchor": "mathematics-g10-ch3-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch3-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "solutions",
-          "first example",
-          "equations"
-         ],
-         "title": "Reading the solution",
-         "prompt": "What is the solution of the first graphical example?",
-         "options": [
-          "x = 6 and y = 0",
-          "x = 0 and y = 1",
-          "x = 0 and y = 6",
-          "x = 1 and y = 0"
-         ],
-         "answer": 0,
-         "explanation": "Both lines pass through B at (6, 0). This gives x = 6 and y = 0.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 27
-          },
-          {
-           "ch": 3,
-           "p": 27
-          }
-         ],
-         "anchor": "mathematics-g10-ch3-l3-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -18027,6 +18117,45 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l2-a9",
+         "difficulty": 3,
+         "tags": [
+          "toys",
+          "quadratic-equations"
+         ],
+         "prompt": "A toy costs 55 minus the number x produced, and the total cost is 750. Which equation must x satisfy?",
+         "options": [
+          "x(55 − x) = 750",
+          "x(55 + x) = 750",
+          "55 − x = 750",
+          "55x = 750"
+         ],
+         "answer": 0,
+         "explanation": "Each toy costs 55 − x, so x toys cost x(55 − x). Setting that equal to 750 gives 55x − x² = 750, which rearranges to x² − 55x + 750 = 0, because the total is the number of toys times the cost of each.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 39
+          },
+          {
+           "ch": 4,
+           "p": 39
+          },
+          {
+           "ch": 4,
+           "p": 40
+          }
+         ],
+         "why": {
+          "x(55 + x) = 750": "The cost per toy is 55 minus x, not 55 plus x.",
+          "55x = 750": "This forgets that the cost per toy falls as x rises.",
+          "55 − x = 750": "This keeps the total cost on its own and forgets to multiply by the number of toys."
+         },
+         "anchor": "mathematics-g10-ch4-l2-a7",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g10-ch4-l2-a8",
          "difficulty": 3,
@@ -18052,40 +18181,6 @@
           }
          ],
          "anchor": "mathematics-g10-ch4-l2-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch4-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "toys",
-          "quadratic-equations"
-         ],
-         "prompt": "Which information matches x² – 55x + 750 = 0?",
-         "options": [
-          "Cost uses 45 minus count; total is 324.",
-          "Cost uses 55 minus count; total is 750.",
-          "Cost uses 750 minus count; total is 55.",
-          "Cost uses 5 minus count; total is 45."
-         ],
-         "answer": 1,
-         "explanation": "The toy equation uses 55 minus the number produced and total cost 750.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 39
-          },
-          {
-           "ch": 4,
-           "p": 39
-          },
-          {
-           "ch": 4,
-           "p": 40
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l2-a7",
          "focus": 2
         },
         {
@@ -19300,6 +19395,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "factorisation",
+          "middle terms"
+         ],
+         "prompt": "Which split matches the middle term of 2x² − 5x + 3?",
+         "options": [
+          "−2x − 3x",
+          "−5x + 0x",
+          "−2x + 3x",
+          "−4x − x"
+         ],
+         "answer": 0,
+         "explanation": "The split terms must add to −5x and multiply to 2x² × 3 = 6x². Only −2x and −3x do both, because (−2x)(−3x) = 6x² and −2x − 3x = −5x.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 42
+          },
+          {
+           "ch": 4,
+           "p": 42
+          }
+         ],
+         "why": {
+          "−2x + 3x": "These add to +x, not −5x.",
+          "−5x + 0x": "The product is 0, not 6x²; keeping all of −5x in one term does not split it.",
+          "−4x − x": "These add to −5x but multiply to 4x², not 6x²."
+         },
+         "anchor": "mathematics-g10-ch4-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g10-ch4-l4-a7",
          "difficulty": 2,
@@ -19328,36 +19458,6 @@
          ],
          "anchor": "mathematics-g10-ch4-l4-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch4-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "factorisation",
-          "middle terms"
-         ],
-         "prompt": "Which split matches the middle term of 2x² – 5x + 3?",
-         "options": [
-          "–2x –3x",
-          "–5x +0x",
-          "–2x +3x",
-          "–3x +2x"
-         ],
-         "answer": 0,
-         "explanation": "The middle term –5x is split as –2x –3x.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 42
-          },
-          {
-           "ch": 4,
-           "p": 42
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l4-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -20732,6 +20832,45 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "distance",
+          "gate"
+         ],
+         "prompt": "The equation gives x = 5 or x = −12 for the pole's distance. Why is only 5 kept?",
+         "options": [
+          "−12 is not a root of the equation.",
+          "A distance cannot be negative, so reject −12.",
+          "5 is the larger of the two roots.",
+          "The formula gives only one value."
+         ],
+         "answer": 1,
+         "explanation": "Both 5 and −12 satisfy the algebra, but a distance must be positive. So −12 is rejected as a physical length, because it would place the pole on the wrong side.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 46
+          },
+          {
+           "ch": 4,
+           "p": 46
+          },
+          {
+           "ch": 4,
+           "p": 46
+          }
+         ],
+         "why": {
+          "−12 is not a root of the equation.": "−12 does satisfy the equation; it is rejected for being a negative distance.",
+          "5 is the larger of the two roots.": "Size alone is not the test; the negative value is rejected because a length cannot be negative.",
+          "The formula gives only one value.": "The quadratic gives two values, 5 and −12; the context removes one."
+         },
+         "anchor": "mathematics-g10-ch4-l6-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch4-l6-a7",
          "difficulty": 2,
@@ -20780,40 +20919,6 @@
          ],
          "anchor": "mathematics-g10-ch4-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch4-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "distance",
-          "gate"
-         ],
-         "prompt": "Which value is the pole's distance from gate B?",
-         "options": [
-          "5 metres",
-          "12 metres",
-          "–12 metres",
-          "7 metres"
-         ],
-         "answer": 0,
-         "explanation": "The valid value is x = 5. This places the pole 5 metres from gate B.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 46
-          },
-          {
-           "ch": 4,
-           "p": 46
-          },
-          {
-           "ch": 4,
-           "p": 46
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l6-a1",
-         "focus": 2
         },
         {
          "type": "dragorder",
@@ -27135,6 +27240,39 @@
         },
         {
          "type": "mcq",
+         "id": "mathematics-g10-ch5-l5-a7",
+         "difficulty": 3,
+         "tags": [
+          "sum",
+          "terms",
+          "notation"
+         ],
+         "title": "Finding the nth Term",
+         "prompt": "S₂₀ is the sum of the first 20 terms and S₁₉ the sum of the first 19. If S₂₀ = 210 and S₁₉ = 190, what is the 20th term?",
+         "options": [
+          "190",
+          "400",
+          "20",
+          "10"
+         ],
+         "answer": 2,
+         "explanation": "S₂₀ contains all 19 terms that S₁₉ contains, plus the 20th term. So the 20th term is S₂₀ − S₁₉ = 210 − 190 = 20, because the extra term is the difference between the two sums.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 65
+          }
+         ],
+         "why": {
+          "400": "This adds the sums instead of subtracting the first 19 terms.",
+          "10": "This takes half the difference; the whole difference is the extra term.",
+          "190": "This is S₁₉, the sum of the first 19 terms, not the 20th term."
+         },
+         "anchor": "mathematics-g10-ch5-l5-a1",
+         "focus": -1
+        },
+        {
+         "type": "mcq",
          "id": "mathematics-g10-ch5-l5-a9",
          "difficulty": 3,
          "tags": [
@@ -27158,34 +27296,6 @@
            "ch": 5,
            "p": 64
           },
-          {
-           "ch": 5,
-           "p": 65
-          }
-         ],
-         "anchor": "mathematics-g10-ch5-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch5-l5-a7",
-         "difficulty": 3,
-         "tags": [
-          "sum",
-          "terms",
-          "notation"
-         ],
-         "title": "Finding the nth Term",
-         "prompt": "What is the nth term in the text’s notation?",
-         "options": [
-          "Sₙ ÷ Sₙ₋₁",
-          "Sₙ – Sₙ₋₁",
-          "Sₙ + Sₙ₋₁",
-          "Sₙ × Sₙ₋₁"
-         ],
-         "answer": 1,
-         "explanation": "The nth term is the difference between Sₙ and Sₙ₋₁.",
-         "src": [
           {
            "ch": 5,
            "p": 65
@@ -34916,23 +35026,28 @@
           "angles",
           "sides"
          ],
-         "prompt": "What is the first requirement of SAS similarity?",
+         "prompt": "Two triangles have two pairs of sides in the same ratio, but the equal angles are not between those sides. Can SAS similarity be used?",
          "options": [
-          "The included sides are proportional.",
-          "Both triangles have two equal angles.",
-          "One angle in each triangle is equal.",
-          "The included sides are equal."
+          "Yes, any equal angle is enough.",
+          "No, because the sides must be equal, not proportional.",
+          "Yes, if the third sides are also equal.",
+          "No, the equal angle must lie between the proportional sides."
          ],
-         "answer": 2,
-         "explanation": "The SAS rule starts with one equal angle in each triangle.",
+         "answer": 3,
+         "explanation": "SAS means side-angle-side: the equal angle must be included between the two proportional sides. With a non-included angle the shape is not fixed, so SAS does not apply, because the ratio alone does not lock the triangle.",
          "src": [
           {
            "ch": 6,
            "p": 90
           }
          ],
+         "why": {
+          "Yes, any equal angle is enough.": "An angle outside the two proportional sides does not fix the triangle's shape.",
+          "Yes, if the third sides are also equal.": "SAS does not require the third sides; it requires the included angle.",
+          "No, because the sides must be equal, not proportional.": "SAS uses proportional sides, not equal ones; the fault here is the angle's position."
+         },
          "anchor": "mathematics-g10-ch6-l6-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "worked",
@@ -39676,6 +39791,41 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch7-l4-a4",
+         "difficulty": 2,
+         "tags": [
+          "coordinates",
+          "equations"
+         ],
+         "prompt": "P divides AB in the ratio 1 : 2. Which statement about the distances is true?",
+         "options": [
+          "AP equals BP, so P is the midpoint.",
+          "BP is twice AP, so P is closer to A.",
+          "BP is three times AP.",
+          "AP is twice BP, so P is closer to B."
+         ],
+         "answer": 1,
+         "explanation": "The ratio AP : PB = 1 : 2 means one part from A and two parts from B, so BP is twice AP. That places P closer to A, because the A-side part is smaller.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 106
+          },
+          {
+           "ch": 7,
+           "p": 106
+          }
+         ],
+         "why": {
+          "AP is twice BP, so P is closer to B.": "This reverses the ratio: AP is the 1 part and BP the 2 parts.",
+          "AP equals BP, so P is the midpoint.": "Equal parts would be 1 : 1, not 1 : 2.",
+          "BP is three times AP.": "The ratio adds to three parts, but BP is two of them, not three."
+         },
+         "anchor": "mathematics-g10-ch7-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch7-l4-a6",
          "difficulty": 2,
@@ -39798,36 +39948,6 @@
          ],
          "anchor": "mathematics-g10-ch7-l4-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch7-l4-a4",
-         "difficulty": 2,
-         "tags": [
-          "coordinates",
-          "equations"
-         ],
-         "prompt": "Which coordinates are found for the tower position P?",
-         "options": [
-          "(12, 12)",
-          "(12, 5)",
-          "(5, 5)",
-          "(5, 12)"
-         ],
-         "answer": 1,
-         "explanation": "The equations from the derivation give x = 12 and y = 5.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 106
-          },
-          {
-           "ch": 7,
-           "p": 106
-          }
-         ],
-         "anchor": "mathematics-g10-ch7-l4-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -42872,6 +42992,38 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch8-l1-a8",
+         "difficulty": 3,
+         "tags": [
+          "engineering",
+          "physical-science",
+          "applications"
+         ],
+         "prompt": "You stand 50 m from the Qutub Minar and measure the angle to its top. Why can trigonometry find its height?",
+         "options": [
+          "It links the angle and the 50 m distance to the height.",
+          "It only works for flat rectangles.",
+          "It measures the tower directly with a tape.",
+          "It gives the tower's area instead."
+         ],
+         "answer": 0,
+         "explanation": "Trigonometry relates the sides and angles of a right triangle. The angle of elevation and the 50 m base fix the vertical side, so the height can be found, because a right triangle's sides and angles are linked.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 114
+          }
+         ],
+         "why": {
+          "It measures the tower directly with a tape.": "Trigonometry works from a distance; it does not climb or measure the tower.",
+          "It only works for flat rectangles.": "It works on right triangles, which the tower, the ground and the line of sight form.",
+          "It gives the tower's area instead.": "The right triangle gives lengths such as the height, not the tower's area."
+         },
+         "anchor": "mathematics-g10-ch8-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g10-ch8-l1-a7",
          "difficulty": 3,
@@ -42911,33 +43063,6 @@
          "prompt": "The earliest known work on trigonometry was recorded in Egypt and Babylon.",
          "answer": true,
          "explanation": "The text says the earliest known work was recorded in Egypt and Babylon.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 114
-          }
-         ],
-         "anchor": "mathematics-g10-ch8-l1-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch8-l1-a8",
-         "difficulty": 3,
-         "tags": [
-          "engineering",
-          "physical-science",
-          "applications"
-         ],
-         "prompt": "Which area uses many advanced trigonometrical ideas?",
-         "options": [
-          "Engineering and physical science",
-          "Storytelling and songs",
-          "Gardening and cooking",
-          "Drawing and painting"
-         ],
-         "answer": 0,
-         "explanation": "Many advanced methods in engineering and physical science use trigonometrical ideas.",
          "src": [
           {
            "ch": 8,
@@ -46325,6 +46450,39 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch8-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "example 6",
+          "hypotenuse",
+          "lengths"
+         ],
+         "title": "Example 6 lengths",
+         "prompt": "As an angle grows from 0° to 90°, what happens to sine and cosine?",
+         "options": [
+          "Sine rises while cosine falls.",
+          "Both ratios rise from 0 to 1.",
+          "Both ratios stay fixed at 1.",
+          "Sine goes down while cosine goes up."
+         ],
+         "answer": 0,
+         "explanation": "At 0°, sine is 0 and cosine is 1; at 90°, sine is 1 and cosine is 0. So sine increases and cosine decreases, because the two values swap over the quarter turn.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 126
+          }
+         ],
+         "why": {
+          "Both ratios rise from 0 to 1.": "Cosine starts at 1 and falls; only sine rises.",
+          "Sine goes down while cosine goes up.": "This reverses the two: sine goes up, cosine goes down.",
+          "Both ratios stay fixed at 1.": "Only cosine is 1 at 0°, and it does not stay there."
+         },
+         "anchor": "mathematics-g10-ch8-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch8-l5-a5",
          "difficulty": 2,
@@ -46391,34 +46549,6 @@
          ],
          "anchor": "mathematics-g10-ch8-l5-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch8-l5-a6",
-         "difficulty": 2,
-         "tags": [
-          "example 6",
-          "hypotenuse",
-          "lengths"
-         ],
-         "title": "Example 6 lengths",
-         "prompt": "In Example 6, which length is 10 centimetres?",
-         "options": [
-          "side BC",
-          "side AC",
-          "angle QPR",
-          "angle PRQ"
-         ],
-         "answer": 1,
-         "explanation": "In Example 6, the hypotenuse AC is 10 centimetres.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 126
-          }
-         ],
-         "anchor": "mathematics-g10-ch8-l5-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -51229,6 +51359,46 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch9-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "chimney",
+          "observer",
+          "distance"
+         ],
+         "prompt": "An observer 1.5 m tall stands 28.5 m from a chimney. The top is seen at 45°. How tall is the chimney?",
+         "options": [
+          "30 m",
+          "31.5 m",
+          "1.5 m",
+          "28.5 m"
+         ],
+         "answer": 0,
+         "explanation": "At 45°, the height above eye level equals the horizontal distance, so it is 28.5 m. Adding the observer's 1.5 m gives 30 m, because the angle is measured from the observer's eyes, not the ground.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 136
+          },
+          {
+           "ch": 9,
+           "p": 136
+          },
+          {
+           "ch": 9,
+           "p": 137
+          }
+         ],
+         "why": {
+          "28.5 m": "This is the height above the observer's eyes; the chimney also includes the 1.5 m below eye level.",
+          "1.5 m": "This is the observer's height, not the chimney's.",
+          "31.5 m": "This adds the observer's height twice."
+         },
+         "anchor": "mathematics-g10-ch9-l3-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g10-ch9-l3-a6",
          "difficulty": 3,
@@ -51300,41 +51470,6 @@
            "ch": 9,
            "p": 136
           },
-          {
-           "ch": 9,
-           "p": 136
-          },
-          {
-           "ch": 9,
-           "p": 136
-          },
-          {
-           "ch": 9,
-           "p": 137
-          }
-         ],
-         "anchor": "mathematics-g10-ch9-l3-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch9-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "chimney",
-          "observer",
-          "distance"
-         ],
-         "prompt": "Which description matches the chimney observer?",
-         "options": [
-          "The observer is 1.5 metres away and stands 28.5 metres tall.",
-          "The observer is 1.5 metres tall and stands 28.5 metres away.",
-          "The observer is 1.5 metres tall and stands 4.28 metres away.",
-          "The observer is 2.14 metres tall and stands 28.5 metres away."
-         ],
-         "answer": 1,
-         "explanation": "The observer is 1.5 metres tall and stands 28.5 metres away.",
-         "src": [
           {
            "ch": 9,
            "p": 136
@@ -51698,6 +51833,42 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch9-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "flagstaff",
+          "length",
+          "height"
+         ],
+         "prompt": "From P, 10√3 m from the building, the flagstaff's top is seen at 45°. What is AD?",
+         "options": [
+          "10 m",
+          "10√3 + 10 m",
+          "10√3 m",
+          "10/√3 m"
+         ],
+         "answer": 2,
+         "explanation": "At 45°, tan 45° = 1, so the opposite side AD equals the adjacent side PA. Since PA is 10√3 m, AD is also 10√3 m, because the two legs of a 45° right triangle are equal.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 138
+          },
+          {
+           "ch": 9,
+           "p": 138
+          }
+         ],
+         "why": {
+          "10 m": "This stops at the building's height and ignores the flagstaff.",
+          "10√3 + 10 m": "This adds the building instead of seeing that AD equals PA.",
+          "10/√3 m": "This divides the distance instead of using tan 45° = 1."
+         },
+         "anchor": "mathematics-g10-ch9-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch9-l4-a6",
          "difficulty": 2,
@@ -51779,37 +51950,6 @@
          ],
          "anchor": "mathematics-g10-ch9-l4-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch9-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "flagstaff",
-          "length",
-          "height"
-         ],
-         "prompt": "Which expression gives the full height AD?",
-         "options": [
-          "10 minus x metres",
-          "x minus 10 metres",
-          "10 plus x metres",
-          "x plus 10 metres"
-         ],
-         "answer": 2,
-         "explanation": "AD includes the 10-metre building and the x-metre flagstaff.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 138
-          },
-          {
-           "ch": 9,
-           "p": 138
-          }
-         ],
-         "anchor": "mathematics-g10-ch9-l4-a1",
-         "focus": 2
         },
         {
          "type": "dragorder",
@@ -57509,20 +57649,26 @@
           "inside point",
           "tangents"
          ],
-         "prompt": "How many tangents can pass through a point inside the circle?",
+         "prompt": "Why can no tangent pass through a point inside a circle?",
          "options": [
-          "No tangent",
-          "Two tangents",
-          "One tangent"
+          "Every line through an inside point cuts the circle twice.",
+          "Tangents can only pass through the centre.",
+          "A tangent needs two points of contact.",
+          "The inside point is too small for a tangent."
          ],
          "answer": 0,
-         "explanation": "No tangent can pass through a point inside a circle.",
+         "explanation": "A tangent touches the circle at exactly one point. Any line through an inside point crosses the circle at two points, so it is a secant, not a tangent, because a chord through an inside point has two ends on the circle.",
          "src": [
           {
            "ch": 10,
            "p": 148
           }
          ],
+         "why": {
+          "The inside point is too small for a tangent.": "Size is not the issue; the line's two crossings are.",
+          "Tangents can only pass through the centre.": "A tangent never passes through the centre; it touches the outer edge.",
+          "A tangent needs two points of contact.": "A tangent has one point of contact; two points would make it a secant."
+         },
          "anchor": "mathematics-g10-ch10-l4-a1",
          "focus": 2
         },
@@ -62495,6 +62641,38 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch11-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "arc",
+          "angle",
+          "formula"
+         ],
+         "prompt": "A circle has radius 7 cm. What is the length of its 90° arc?",
+         "options": [
+          "14π cm",
+          "7π cm",
+          "3.5π cm",
+          "49π cm"
+         ],
+         "answer": 2,
+         "explanation": "A 90° arc is a quarter of the circle, so its length is a quarter of 2πr = 14π, which is 3.5π cm. This works because 90° is 90/360 = 1/4 of the whole turn.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 155
+          }
+         ],
+         "why": {
+          "7π cm": "This takes half the circumference, as if the angle were 180°.",
+          "14π cm": "This is the whole circumference; the 90° arc is only a quarter of it.",
+          "49π cm": "This is πr², the area of the circle, not a length."
+         },
+         "anchor": "mathematics-g10-ch11-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch11-l3-a5",
          "difficulty": 2,
@@ -62573,33 +62751,6 @@
          ],
          "anchor": "mathematics-g10-ch11-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch11-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "arc",
-          "angle",
-          "formula"
-         ],
-         "prompt": "What is the length of an arc with angle q?",
-         "options": [
-          "q × 2πr × 360",
-          "q + 2πr ÷ 360",
-          "q × 2πr ÷ 360",
-          "360 × 2πr ÷ q"
-         ],
-         "answer": 2,
-         "explanation": "Use the formula q multiplied by 2πr and divided by 360.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 155
-          }
-         ],
-         "anchor": "mathematics-g10-ch11-l3-a1",
-         "focus": 0
         },
         {
          "type": "dragorder",
@@ -64741,6 +64892,37 @@
          "focus": 3
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch11-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "sector area",
+          "formula"
+         ],
+         "prompt": "A sector has radius 6 cm and angle 60°. What is its area in terms of π?",
+         "options": [
+          "π cm²",
+          "6π cm²",
+          "36π cm²",
+          "12π cm²"
+         ],
+         "answer": 1,
+         "explanation": "The full circle is πr² = 36π cm², and 60° is one sixth of 360°. So the sector is 36π ÷ 6 = 6π cm², because its angle is that fraction of the whole turn.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 160
+          }
+         ],
+         "why": {
+          "36π cm²": "This is the whole circle's area; the sector is only one sixth.",
+          "12π cm²": "This uses half the circle instead of one sixth.",
+          "π cm²": "This divides by 36, not by 6; 60/360 = 1/6."
+         },
+         "anchor": "mathematics-g10-ch11-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g10-ch11-l6-a4",
          "difficulty": 2,
@@ -64763,32 +64945,6 @@
          ],
          "anchor": "mathematics-g10-ch11-l6-a1",
          "focus": 3
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch11-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "sector area",
-          "formula"
-         ],
-         "prompt": "Which expression gives a sector’s area?",
-         "options": [
-          "q ÷ πr² × 360",
-          "q × πr² ÷ 360",
-          "q × πr² × 360",
-          "360q × πr²"
-         ],
-         "answer": 1,
-         "explanation": "The text gives the area as q × πr² ÷ 360.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 160
-          }
-         ],
-         "anchor": "mathematics-g10-ch11-l6-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -67137,23 +67293,28 @@
           "familiar problems"
          ],
          "title": "Start with a Plan",
-         "prompt": "What is a good first step for a difficult surface-area problem?",
+         "prompt": "A cone is joined to a hemisphere of the same radius. Which surfaces make the total surface area?",
          "options": [
-          "Split into familiar problems.",
-          "Use one total area.",
-          "Add all hidden faces.",
-          "Name each hidden face."
+          "The two curved surfaces only.",
+          "All faces, including the hidden join.",
+          "Both curved surfaces and both flat circles.",
+          "Only the two flat circles."
          ],
          "answer": 0,
-         "explanation": "Breaking a difficult problem into smaller familiar problems makes it easier.",
+         "explanation": "The flat circular faces touch and end up inside the joined solid, so they are hidden. Only the two curved surfaces remain visible, because the join removes the two circles from the outside.",
          "src": [
           {
            "ch": 12,
            "p": 162
           }
          ],
+         "why": {
+          "Both curved surfaces and both flat circles.": "The flat circles touch at the join and are no longer on the outside.",
+          "Only the two flat circles.": "The outer surface is curved, not flat.",
+          "All faces, including the hidden join.": "Hidden faces do not count in a total surface area."
+         },
          "anchor": "mathematics-g10-ch12-l2-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -72690,15 +72851,15 @@
           "class mark"
          ],
          "title": "Finding the numerator",
-         "prompt": "What is added to find the numerator of a grouped mean?",
+         "prompt": "In a class of 10 students, the class mark is 25. What does the direct method add for this class?",
          "options": [
-          "Frequency and class mark products",
-          "Lower limit and width totals",
-          "Class width and limit products",
-          "Empty class and width totals"
+          "10 × 25 = 250",
+          "10",
+          "10 + 25 = 35",
+          "25 ÷ 10 = 2.5"
          ],
          "answer": 0,
-         "explanation": "Multiply each frequency by its class mark, then add all these products.",
+         "explanation": "The method assumes all 10 observations sit at the class mark 25, so the class contributes 10 × 25 = 250 to the total. The mean then divides that total by the number of observations, because each student is counted at the class mark.",
          "src": [
           {
            "ch": 13,
@@ -72713,8 +72874,13 @@
            "p": 174
           }
          ],
+         "why": {
+          "10 + 25 = 35": "This adds the frequency and the mark instead of multiplying them.",
+          "25 ÷ 10 = 2.5": "This divides the mark by the frequency; the class total is the product.",
+          "10": "This is only the frequency, not the class's contribution to the total."
+         },
          "anchor": "mathematics-g10-ch13-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -73019,7 +73185,7 @@
           "computed"
          ],
          "prompt": "The deviation of a class mark from the assumed mean is 5 cm and its frequency is 3. What is its weighted deviation in cm?",
-         "explanation": "The deviation is 5 cm and the frequency is 3. Multiply the deviation by the frequency: 5 x 3 = 15 cm.",
+         "explanation": "Each of the 3 observations is represented by the same class mark, so its deviation of 5 cm counts 3 times: 3 × 5 = 15 cm. The frequency multiplies the deviation because the class contributes one deviation per observation.",
          "steps": [
           "The deviation is 5 cm and the frequency is 3.",
           "Multiply the deviation by the frequency: 5 x 3 = 15 cm."
@@ -73076,13 +73242,17 @@
           "size": 5
          },
          "options": [
-          "5",
-          "8",
-          "-2",
-          "15"
+          "15 cm",
+          "8 cm",
+          "5 cm",
+          "-2 cm"
          ],
-         "answer": 3,
-         "why": {},
+         "answer": 0,
+         "why": {
+          "5 cm": "This is one observation's deviation; the class has 3 observations.",
+          "8 cm": "This adds 3 and 5 instead of multiplying them.",
+          "-2 cm": "This subtracts the frequency from the deviation; the frequency scales it."
+         },
          "id": "mathematics-g10-ch13-l3-c2",
          "src": [
           {
@@ -75852,14 +76022,15 @@
           "extreme-values"
          ],
          "title": "Choose a suitable measure",
-         "prompt": "A group has extreme values. Which measure is more suitable for a typical value?",
+         "prompt": "A shop's sales are usually ₹800–₹900 a day, but one day brought ₹50,000. Which measure best describes a typical day?",
          "options": [
-          "mean",
-          "median",
-          "mode"
+          "Median",
+          "Mean",
+          "Range",
+          "Mode"
          ],
-         "answer": 1,
-         "explanation": "The median is more suitable when extreme values are present.",
+         "answer": 0,
+         "explanation": "The mean is pulled up by the ₹50,000 day, so it overstates a typical day. The median depends on position and stays near ₹850, because one extreme value cannot drag the middle value far.",
          "src": [
           {
            "ch": 13,
@@ -75870,8 +76041,13 @@
            "p": 197
           }
          ],
+         "why": {
+          "Mean": "The mean uses every value, so the ₹50,000 day pulls it far above the usual range.",
+          "Mode": "The mode gives the most frequent value, not a typical value when one day is extreme.",
+          "Range": "The range only measures the spread; it is not a typical value."
+         },
          "anchor": "mathematics-g10-ch13-l6-a5",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -78028,21 +78204,26 @@
           "trials",
           "event"
          ],
-         "prompt": "What is empirical probability based on?",
+         "prompt": "A die is rolled 50 times and 6 comes up 8 times. What is the empirical probability of 6?",
          "options": [
-          "The number of all experiments",
-          "The assumptions about outcomes",
-          "The cost of repeating trials",
-          "The trials producing the event"
+          "8/6",
+          "6/50",
+          "1/6",
+          "8/50"
          ],
          "answer": 3,
-         "explanation": "Empirical probability uses the results of trials. It is based on how many trials produced the event.",
+         "explanation": "Empirical probability counts the trials where the event happened, 8, out of all trials, 50, so it is 8/50. The 1/6 is the theoretical probability, which the experiment need not match, because real trials vary.",
          "src": [
           {
            "ch": 14,
            "p": 203
           }
          ],
+         "why": {
+          "6/50": "This uses the face number 6 instead of the 8 times it appeared.",
+          "8/6": "This divides the successes by the face number, not by the total trials.",
+          "1/6": "This is the theoretical probability for a fair die, not the result of the 50 trials."
+         },
          "anchor": "mathematics-g10-ch14-l2-a1",
          "focus": 0
         },
@@ -80740,21 +80921,26 @@
           "marbles",
           "outcomes"
          ],
-         "prompt": "How many possible marble outcomes are there?",
+         "prompt": "Two coins are tossed. The event is 'at least one head'. Which event is its complement?",
          "options": [
-          "8",
-          "9",
-          "7",
-          "12"
+          "Head-head",
+          "One head and one tail",
+          "Tail-tail",
+          "At least one tail"
          ],
-         "answer": 1,
-         "explanation": "The possible marble outcomes total 3 + 2 + 4 = 9.",
+         "answer": 2,
+         "explanation": "'At least one head' fails only when both coins show tails. So tail-tail is the complement, because together the two events cover all four outcomes.",
          "src": [
           {
            "ch": 14,
            "p": 209
           }
          ],
+         "why": {
+          "Head-head": "Head-head is inside 'at least one head', not outside it.",
+          "One head and one tail": "That has a head, so it is inside the event, not its complement.",
+          "At least one tail": "That overlaps with 'at least one head' (head-tail), so it is not the complement."
+         },
          "anchor": "mathematics-g10-ch14-l5-a0",
          "focus": -1
         },

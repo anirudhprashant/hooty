@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch2-l6",
+ "id": "mathematics-g10-ch2-l6-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many zeroes can a cubic polynomial have at most?",
+  "options": [
+   "Three",
+   "Two",
+   "Four",
+   "No limit"
+  ],
+  "answer": 0,
+  "explanation": "A cubic polynomial can have at most three zeroes."
+ },
+ "after": {
+  "prompt": "A cubic polynomial has zeroes at x = 1, 2 and 3. What can you say about a fourth zero?",
+  "options": [
+   "It cannot exist, because a cubic has at most three zeroes.",
+   "It must exist, because every cubic has three zeroes.",
+   "It can exist if it is also 0.",
+   "It cannot exist, because a cubic has at most two zeroes."
+  ],
+  "answer": 0,
+  "explanation": "A polynomial of degree n has at most n zeroes, so a cubic can have no more than three. Three are already used, so a fourth cannot exist, because the degree caps the count.",
+  "why": {
+   "It must exist, because every cubic has three zeroes.": "A cubic has at most three zeroes, not exactly three; it cannot gain a fourth.",
+   "It can exist if it is also 0.": "The zero x = 0 would still be a fourth distinct value, which the degree rule forbids.",
+   "It cannot exist, because a cubic has at most two zeroes.": "A cubic can have three zeroes; the cap is three, not two."
+  }
+ },
+ "why": "the old card asked for the maximum count as a definition; the new one applies the degree cap to a cubic that already has three zeroes, so a child has to reason about the rule"
+}

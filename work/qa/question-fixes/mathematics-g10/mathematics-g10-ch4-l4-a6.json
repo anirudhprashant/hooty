@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l4",
+ "id": "mathematics-g10-ch4-l4-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which split matches the middle term of 2x² – 5x + 3?",
+  "options": [
+   "–2x –3x",
+   "–2x +3x",
+   "–3x +2x",
+   "–5x +0x"
+  ],
+  "answer": 0,
+  "explanation": "The middle term –5x is split as –2x –3x."
+ },
+ "after": {
+  "prompt": "Which split matches the middle term of 2x² − 5x + 3?",
+  "options": [
+   "−2x − 3x",
+   "−2x + 3x",
+   "−4x − x",
+   "−5x + 0x"
+  ],
+  "answer": 0,
+  "explanation": "The split terms must add to −5x and multiply to 2x² × 3 = 6x². Only −2x and −3x do both, because (−2x)(−3x) = 6x² and −2x − 3x = −5x.",
+  "why": {
+   "−2x + 3x": "These add to +x, not −5x.",
+   "−5x + 0x": "The product is 0, not 6x²; keeping all of −5x in one term does not split it.",
+   "−4x − x": "These add to −5x but multiply to 4x², not 6x²."
+  }
+ },
+ "why": "the old feedback just restated the split; the new one gives both checks (sum −5x, product 6x²), and each wrong option is a real sign or product error"
+}

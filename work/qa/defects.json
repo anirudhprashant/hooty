@@ -1,5 +1,5 @@
 {
- "next": 323,
+ "next": 325,
  "items": [
   {
    "id": 1,
@@ -6172,6 +6172,28 @@
    "found_at": "2026-12-10 01:50",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 323,
+   "title": "mathematics-g10 in-lesson cards ask for a remembered formula or a worked example's step, and the feedback hands it back",
+   "where": "work/mathematics-g10/ch*/ship/*.json -a mcq; 38-card sample 10 Dec, e.g. ch11-l3-a6 'What is the length of an arc with angle q?', ch11-l6-a6 'Which expression gives a sector's area?', ch5-l5-a7 'What is the nth term in the text's notation?', ch4-l4-a6 the middle-term split, ch3-l3-a6 'What is the solution of the first graphical example?'",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-10 02:37",
+   "status": "open",
+   "evidence": "8 of the 38 rewrites in the 10 Dec pass were this shape; each asked a child to recall a formula or a step the concept body had just stated, so a wrong pick only met the same sentence again. Every one was replaced with a calculation, a decision or a why-question the lesson supports (e.g. a 7 cm circle's 90-degree arc, the area of a 6 cm 60-degree sector, the 20th term from S20 and S19).",
+   "history": []
+  },
+  {
+   "id": 324,
+   "title": "Generated mathematics-g10 practice cards drop the wrong-answer lines their own generator holds",
+   "where": "work/mathematics-g10/ch*/ship/*.json: 14 generated mcq carry a populated gen.wrongWhy and an empty why map, e.g. ch13-l3-c2 holds d, d+f and f-d in the generator while the shipped card explains only the answer",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-10 02:37",
+   "status": "open",
+   "evidence": "A scan of the book's 57 generated mcq found 14 with gen.wrongWhy non-empty and why {}; the audit counts all 14 as no-line-on-wrong-option. The 10 Dec pass rewrote ch13-l3-c2 with the three lines its generator already held; the other 13 still show a wrong pick only the generic sheet.",
    "history": []
   }
  ]

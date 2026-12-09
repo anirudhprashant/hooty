@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch9-l3",
+ "id": "mathematics-g10-ch9-l3-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which description matches the chimney observer?",
+  "options": [
+   "The observer is 1.5 metres away and stands 28.5 metres tall.",
+   "The observer is 2.14 metres tall and stands 28.5 metres away.",
+   "The observer is 1.5 metres tall and stands 4.28 metres away.",
+   "The observer is 1.5 metres tall and stands 28.5 metres away."
+  ],
+  "answer": 3,
+  "explanation": "The observer is 1.5 metres tall and stands 28.5 metres away."
+ },
+ "after": {
+  "prompt": "An observer 1.5 m tall stands 28.5 m from a chimney. The top is seen at 45°. How tall is the chimney?",
+  "options": [
+   "30 m",
+   "28.5 m",
+   "1.5 m",
+   "31.5 m"
+  ],
+  "answer": 0,
+  "explanation": "At 45°, the height above eye level equals the horizontal distance, so it is 28.5 m. Adding the observer's 1.5 m gives 30 m, because the angle is measured from the observer's eyes, not the ground.",
+  "why": {
+   "28.5 m": "This is the height above the observer's eyes; the chimney also includes the 1.5 m below eye level.",
+   "1.5 m": "This is the observer's height, not the chimney's.",
+   "31.5 m": "This adds the observer's height twice."
+  }
+ },
+ "why": "the old card asked a child to pick the worked example's description out of four permutations; the new one asks for the chimney's height, and the wrong options are the two ways to mishandle the observer's height"
+}

@@ -1,0 +1,39 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch9-l4",
+ "id": "mathematics-g10-ch9-l4-a5",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which expression gives the full height AD?",
+  "options": [
+   "10 plus x metres",
+   "10 minus x metres",
+   "x minus 10 metres",
+   "x plus 10 metres"
+  ],
+  "answer": 0,
+  "explanation": "AD includes the 10-metre building and the x-metre flagstaff."
+ },
+ "after": {
+  "prompt": "From P, 10√3 m from the building, the flagstaff's top is seen at 45°. What is AD?",
+  "options": [
+   "10√3 m",
+   "10 m",
+   "10√3 + 10 m",
+   "10/√3 m"
+  ],
+  "answer": 0,
+  "explanation": "At 45°, tan 45° = 1, so the opposite side AD equals the adjacent side PA. Since PA is 10√3 m, AD is also 10√3 m, because the two legs of a 45° right triangle are equal.",
+  "why": {
+   "10 m": "This stops at the building's height and ignores the flagstaff.",
+   "10√3 + 10 m": "This adds the building instead of seeing that AD equals PA.",
+   "10/√3 m": "This divides the distance instead of using tan 45° = 1."
+  }
+ },
+ "why": "the old card restated the worked example's 10 + x step; the new one applies the 45° angle the lesson gives, and the wrong options are the errors that step produces"
+}

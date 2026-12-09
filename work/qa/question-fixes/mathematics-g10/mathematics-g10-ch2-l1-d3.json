@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch2-l1",
+ "id": "mathematics-g10-ch2-l1-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A path rule has highest power x. Another path rule has highest power y². A child says both are linear because each uses one variable. What is the flaw in your claim?",
+  "options": [
+   "One is linear, but the other is quadratic.",
+   "One is quadratic, but the other is linear.",
+   "Both are linear, because the powers use letters.",
+   "Both are cubic, because both rules contain variables."
+  ],
+  "answer": 0,
+  "explanation": "Right: x has degree one, while y² has degree two."
+ },
+ "after": {
+  "prompt": "One rule has highest power x, and another has highest power y². A child says both are linear because each uses one variable. What is the flaw?",
+  "options": [
+   "x has degree 1, but y² has degree 2, so only the first is linear.",
+   "Both are linear, because each rule uses one variable.",
+   "Both are cubic, because variables are present.",
+   "The first is quadratic, but the second is linear."
+  ],
+  "answer": 0,
+  "explanation": "Degree is the highest power, not the number of variables. x means x¹, so the first rule is linear; y² has degree 2, so the second is quadratic, because its highest power is 2.",
+  "why": {
+   "Both are linear, because each rule uses one variable.": "One variable does not make a rule linear; the highest power decides.",
+   "Both are cubic, because variables are present.": "A variable alone does not make a cubic; these powers are 1 and 2.",
+   "The first is quadratic, but the second is linear.": "This reverses the degrees: x is degree 1 and y² is degree 2."
+  }
+ },
+ "why": "the old prompt said 'your claim' when the claim was a child's, and its correct line was the only one in the right order; the prompt now names the child and the options keep the reversed-degree confusion"
+}

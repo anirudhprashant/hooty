@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch6-l6",
+ "id": "mathematics-g10-ch6-l6-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the first requirement of SAS similarity?",
+  "options": [
+   "The included sides are equal.",
+   "The included sides are proportional.",
+   "One angle in each triangle is equal.",
+   "Both triangles have two equal angles."
+  ],
+  "answer": 2,
+  "explanation": "The SAS rule starts with one equal angle in each triangle."
+ },
+ "after": {
+  "prompt": "Two triangles have two pairs of sides in the same ratio, but the equal angles are not between those sides. Can SAS similarity be used?",
+  "options": [
+   "No, the equal angle must lie between the proportional sides.",
+   "Yes, any equal angle is enough.",
+   "Yes, if the third sides are also equal.",
+   "No, because the sides must be equal, not proportional."
+  ],
+  "answer": 0,
+  "explanation": "SAS means side-angle-side: the equal angle must be included between the two proportional sides. With a non-included angle the shape is not fixed, so SAS does not apply, because the ratio alone does not lock the triangle.",
+  "why": {
+   "Yes, any equal angle is enough.": "An angle outside the two proportional sides does not fix the triangle's shape.",
+   "Yes, if the third sides are also equal.": "SAS does not require the third sides; it requires the included angle.",
+   "No, because the sides must be equal, not proportional.": "SAS uses proportional sides, not equal ones; the fault here is the angle's position."
+  }
+ },
+ "why": "the old card asked for the 'first requirement' as a remembered list; the new one tests what 'included angle' actually means by putting the equal angle in the wrong place"
+}

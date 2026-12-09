@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch13-l3",
+ "id": "mathematics-g10-ch13-l3-c2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "The deviation of a class mark from the assumed mean is 5 cm and its frequency is 3. What is its weighted deviation in cm?",
+  "options": [
+   "5",
+   "-2",
+   "8",
+   "15"
+  ],
+  "answer": 3,
+  "explanation": "The deviation is 5 cm and the frequency is 3. Multiply the deviation by the frequency: 5 x 3 = 15 cm."
+ },
+ "after": {
+  "prompt": "The deviation of a class mark from the assumed mean is 5 cm and its frequency is 3. What is its weighted deviation in cm?",
+  "options": [
+   "15 cm",
+   "5 cm",
+   "8 cm",
+   "-2 cm"
+  ],
+  "answer": 0,
+  "explanation": "Each of the 3 observations is represented by the same class mark, so its deviation of 5 cm counts 3 times: 3 × 5 = 15 cm. The frequency multiplies the deviation because the class contributes one deviation per observation.",
+  "why": {
+   "5 cm": "This is one observation's deviation; the class has 3 observations.",
+   "8 cm": "This adds 3 and 5 instead of multiplying them.",
+   "-2 cm": "This subtracts the frequency from the deviation; the frequency scales it."
+  }
+ },
+ "why": "the card's own generator already held the three wrong-answer lines but the shipped why map was empty; the explanation now says why the frequency multiplies, and the units keep the answer from being the only two-digit shape"
+}

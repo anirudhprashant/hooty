@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch1-l2",
+ "id": "mathematics-g10-ch1-l2-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which tool can be used to factorise a number?",
+  "options": [
+   "A repeated factor",
+   "A factor tree",
+   "A prime combination",
+   "A different prime order"
+  ],
+  "answer": 1,
+  "explanation": "A factor tree can be used to factorise a number."
+ },
+ "after": {
+  "prompt": "Which prime factorisation of 60 is correct?",
+  "options": [
+   "2 × 2 × 3 × 5",
+   "3 × 4 × 5",
+   "2 × 2 × 3 × 3 × 5",
+   "2 × 3 × 15"
+  ],
+  "answer": 0,
+  "explanation": "60 = 2 × 2 × 3 × 5, so the prime factorisation is 2² × 3 × 5. The other products give 30, 180 or 90, because a missing or extra factor changes the value.",
+  "why": {
+   "3 × 4 × 5": "This gives 60, but 4 is composite, so it is not a prime factorisation.",
+   "2 × 2 × 3 × 3 × 5": "This gives 180, so it has an extra factor of 3.",
+   "2 × 3 × 15": "15 is composite; it must be split into 3 × 5."
+  }
+ },
+ "why": "the old card asked which tool can factorise and reused 'factor tree' from the textbook, a term the lesson body never gives; the new one asks for a correct prime factorisation with real missing/extra/composite errors"
+}

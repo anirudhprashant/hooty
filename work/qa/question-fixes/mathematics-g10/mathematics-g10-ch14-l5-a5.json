@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch14-l5",
+ "id": "mathematics-g10-ch14-l5-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many possible marble outcomes are there?",
+  "options": [
+   "7",
+   "8",
+   "9",
+   "12"
+  ],
+  "answer": 2,
+  "explanation": "The possible marble outcomes total 3 + 2 + 4 = 9."
+ },
+ "after": {
+  "prompt": "Two coins are tossed. The event is 'at least one head'. Which event is its complement?",
+  "options": [
+   "Tail-tail",
+   "Head-head",
+   "One head and one tail",
+   "At least one tail"
+  ],
+  "answer": 0,
+  "explanation": "'At least one head' fails only when both coins show tails. So tail-tail is the complement, because together the two events cover all four outcomes.",
+  "why": {
+   "Head-head": "Head-head is inside 'at least one head', not outside it.",
+   "One head and one tail": "That has a head, so it is inside the event, not its complement.",
+   "At least one tail": "That overlaps with 'at least one head' (head-tail), so it is not the complement."
+  }
+ },
+ "why": "the old card counted marbles the lesson never describes; the new one uses the two-coin outcomes the lesson lists and the complement idea its first card teaches"
+}

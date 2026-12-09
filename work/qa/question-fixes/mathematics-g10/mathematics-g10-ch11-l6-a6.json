@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch11-l6",
+ "id": "mathematics-g10-ch11-l6-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which expression gives a sector’s area?",
+  "options": [
+   "q × πr² ÷ 360",
+   "q × πr² × 360",
+   "360q × πr²",
+   "q ÷ πr² × 360"
+  ],
+  "answer": 0,
+  "explanation": "The text gives the area as q × πr² ÷ 360."
+ },
+ "after": {
+  "prompt": "A sector has radius 6 cm and angle 60°. What is its area in terms of π?",
+  "options": [
+   "6π cm²",
+   "36π cm²",
+   "12π cm²",
+   "π cm²"
+  ],
+  "answer": 0,
+  "explanation": "The full circle is πr² = 36π cm², and 60° is one sixth of 360°. So the sector is 36π ÷ 6 = 6π cm², because its angle is that fraction of the whole turn.",
+  "why": {
+   "36π cm²": "This is the whole circle's area; the sector is only one sixth.",
+   "12π cm²": "This uses half the circle instead of one sixth.",
+   "π cm²": "This divides by 36, not by 6; 60/360 = 1/6."
+  }
+ },
+ "why": "the old card asked for the formula and gave it back; the new one uses the lesson's own exercise values (radius 6 cm, angle 60°) and the wrong options are the whole-circle, half-circle and wrong-divisor errors"
+}

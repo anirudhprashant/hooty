@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l2",
+ "id": "mathematics-g10-ch4-l2-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which information matches x² – 55x + 750 = 0?",
+  "options": [
+   "Cost uses 45 minus count; total is 324.",
+   "Cost uses 55 minus count; total is 750.",
+   "Cost uses 5 minus count; total is 45.",
+   "Cost uses 750 minus count; total is 55."
+  ],
+  "answer": 1,
+  "explanation": "The toy equation uses 55 minus the number produced and total cost 750."
+ },
+ "after": {
+  "prompt": "A toy costs 55 minus the number x produced, and the total cost is 750. Which equation must x satisfy?",
+  "options": [
+   "x(55 − x) = 750",
+   "x(55 + x) = 750",
+   "55x = 750",
+   "55 − x = 750"
+  ],
+  "answer": 0,
+  "explanation": "Each toy costs 55 − x, so x toys cost x(55 − x). Setting that equal to 750 gives 55x − x² = 750, which rearranges to x² − 55x + 750 = 0, because the total is the number of toys times the cost of each.",
+  "why": {
+   "x(55 + x) = 750": "The cost per toy is 55 minus x, not 55 plus x.",
+   "55x = 750": "This forgets that the cost per toy falls as x rises.",
+   "55 − x = 750": "This keeps the total cost on its own and forgets to multiply by the number of toys."
+  }
+ },
+ "why": "the old card offered four clause-combinations to match to the equation; the new one makes a child form the equation from the story, which is the skill the lesson teaches"
+}

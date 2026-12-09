@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch1-l1",
+ "id": "mathematics-g10-ch1-l1-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is Euclid’s division algorithm mainly about?",
+  "options": [
+   "divisibility of integers",
+   "multiplication of prime factors",
+   "decimal expansions",
+   "irrational numbers"
+  ],
+  "answer": 0,
+  "explanation": "Euclid’s division algorithm is about the divisibility of integers."
+ },
+ "after": {
+  "prompt": "Euclid's division algorithm divides a by b. Which statement must be true?",
+  "options": [
+   "a = bq + r, where r is smaller than b.",
+   "a = bq + r, where r is larger than b.",
+   "b = aq + r, where r is smaller than a.",
+   "a = bq − r, where r equals b."
+  ],
+  "answer": 0,
+  "explanation": "The algorithm writes a as b times the quotient q plus a remainder r, and r must be smaller than b, because otherwise another full b could be taken out.",
+  "why": {
+   "a = bq + r, where r is larger than b.": "A remainder larger than b means another b could be removed.",
+   "b = aq + r, where r is smaller than a.": "This swaps the dividend and the divisor: the division is of a by b, not b by a.",
+   "a = bq − r, where r equals b.": "The remainder is added, not subtracted, and it cannot equal the divisor."
+  }
+ },
+ "why": "the old card asked what the algorithm is 'mainly about' and repeated the definition; the new one asks for the division statement itself, with the swapped-divisor and oversize-remainder errors as options"
+}

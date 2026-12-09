@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch13-l6",
+ "id": "mathematics-g10-ch13-l6-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A group has extreme values. Which measure is more suitable for a typical value?",
+  "options": [
+   "mean",
+   "median",
+   "mode"
+  ],
+  "answer": 1,
+  "explanation": "The median is more suitable when extreme values are present."
+ },
+ "after": {
+  "prompt": "A shop's sales are usually ₹800–₹900 a day, but one day brought ₹50,000. Which measure best describes a typical day?",
+  "options": [
+   "Median",
+   "Mean",
+   "Mode",
+   "Range"
+  ],
+  "answer": 0,
+  "explanation": "The mean is pulled up by the ₹50,000 day, so it overstates a typical day. The median depends on position and stays near ₹850, because one extreme value cannot drag the middle value far.",
+  "why": {
+   "Mean": "The mean uses every value, so the ₹50,000 day pulls it far above the usual range.",
+   "Mode": "The mode gives the most frequent value, not a typical value when one day is extreme.",
+   "Range": "The range only measures the spread; it is not a typical value."
+  }
+ },
+ "why": "the old card was a three-option definition of which measure suits extreme values; the new one sticks an extreme day into a shop's week, and each wrong option has a line saying why it fails"
+}

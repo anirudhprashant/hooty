@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch1-l5",
+ "id": "mathematics-g10-ch1-l5-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "After 2b squared equals a squared, what does Theorem 1.2 show?",
+  "options": [
+   "2 divides a.",
+   "2 divides b.",
+   "a and b are irrational.",
+   "r and s have no factor."
+  ],
+  "answer": 0,
+  "explanation": "Theorem 1.2 shows that 2 divides a."
+ },
+ "after": {
+  "prompt": "The proof reaches 2b² = a². What does Theorem 1.2 then show?",
+  "options": [
+   "2 divides a, because 2 divides a².",
+   "2 divides b, because 2 divides b².",
+   "a and b are both irrational.",
+   "r and s have no common factor."
+  ],
+  "answer": 0,
+  "explanation": "2 divides a² because a² = 2b². Theorem 1.2 says that if a prime divides a square, it divides the number itself, so 2 divides a, because 2 is prime.",
+  "why": {
+   "2 divides b, because 2 divides b².": "At this step 2 divides a²; 2 dividing b follows later from a separate substitution.",
+   "a and b are both irrational.": "a and b are integers in this proof, so neither is irrational.",
+   "r and s have no common factor.": "That is the coprime step before this one, not what 2b² = a² shows."
+  }
+ },
+ "why": "the old feedback only said 'Theorem 1.2 shows that 2 divides a'; the new one gives the theorem's content and why it applies, and the options are the proof's real neighbouring steps"
+}

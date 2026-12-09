@@ -1,0 +1,39 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch11-l3",
+ "id": "mathematics-g10-ch11-l3-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the length of an arc with angle q?",
+  "options": [
+   "q × 2πr ÷ 360",
+   "q + 2πr ÷ 360",
+   "q × 2πr × 360",
+   "360 × 2πr ÷ q"
+  ],
+  "answer": 0,
+  "explanation": "Use the formula q multiplied by 2πr and divided by 360."
+ },
+ "after": {
+  "prompt": "A circle has radius 7 cm. What is the length of its 90° arc?",
+  "options": [
+   "3.5π cm",
+   "7π cm",
+   "14π cm",
+   "49π cm"
+  ],
+  "answer": 0,
+  "explanation": "A 90° arc is a quarter of the circle, so its length is a quarter of 2πr = 14π, which is 3.5π cm. This works because 90° is 90/360 = 1/4 of the whole turn.",
+  "why": {
+   "7π cm": "This takes half the circumference, as if the angle were 180°.",
+   "14π cm": "This is the whole circumference; the 90° arc is only a quarter of it.",
+   "49π cm": "This is πr², the area of the circle, not a length."
+  }
+ },
+ "why": "the old card asked for the arc-length formula and gave it back; the new one makes a child use it on a 90° arc, with the classic half-circle and whole-circle errors as distractors"
+}

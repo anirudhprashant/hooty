@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l6",
+ "id": "mathematics-g10-ch4-l6-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which value is the pole's distance from gate B?",
+  "options": [
+   "12 metres",
+   "5 metres",
+   "–12 metres",
+   "7 metres"
+  ],
+  "answer": 1,
+  "explanation": "The valid value is x = 5. This places the pole 5 metres from gate B."
+ },
+ "after": {
+  "prompt": "The equation gives x = 5 or x = −12 for the pole's distance. Why is only 5 kept?",
+  "options": [
+   "A distance cannot be negative, so reject −12.",
+   "−12 is not a root of the equation.",
+   "5 is the larger of the two roots.",
+   "The formula gives only one value."
+  ],
+  "answer": 0,
+  "explanation": "Both 5 and −12 satisfy the algebra, but a distance must be positive. So −12 is rejected as a physical length, because it would place the pole on the wrong side.",
+  "why": {
+   "−12 is not a root of the equation.": "−12 does satisfy the equation; it is rejected for being a negative distance.",
+   "5 is the larger of the two roots.": "Size alone is not the test; the negative value is rejected because a length cannot be negative.",
+   "The formula gives only one value.": "The quadratic gives two values, 5 and −12; the context removes one."
+  }
+ },
+ "why": "the old card asked which value is the distance and restated 5; the new one asks the lesson's real teaching point, why the algebraic root −12 is thrown away"
+}
