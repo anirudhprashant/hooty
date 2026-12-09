@@ -1,5 +1,5 @@
 {
- "next": 325,
+ "next": 327,
  "items": [
   {
    "id": 1,
@@ -6194,6 +6194,28 @@
    "found_at": "2026-12-10 02:37",
    "status": "open",
    "evidence": "A scan of the book's 57 generated mcq found 14 with gen.wrongWhy non-empty and why {}; the audit counts all 14 as no-line-on-wrong-option. The 10 Dec pass rewrote ch13-l3-c2 with the three lines its generator already held; the other 13 still show a wrong pick only the generic sheet.",
+   "history": []
+  },
+  {
+   "id": 325,
+   "title": "On a 360x740 phone the start button is cut off on 28 of 43 books' first screens",
+   "where": "every book's first lesson step 0; science-g7-ch1-l1 at 360x740; english-g8-ch1-l1 at 390 (+12px)",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-10 03:19",
+   "status": "open",
+   "evidence": "first-screen-probe over /tmp/pairs.json at 360x740: SUMMARY 43 checked, 28 with the action bar below the fold, over 9-28px, document 856 vs 740; at 390x844 it is 0/43 (doc 856 on the-world-around-us-g5 only). Seen at 360: /tmp/2200-hook-0-hook.png, the yellow Let's find out is cut by the bottom edge, text half visible. play-lesson prints page overflow +116px at step 0 on science-g7-ch1-l1; english-g8-ch1-l1 prints +12px at 390.",
+   "history": []
+  },
+  {
+   "id": 326,
+   "title": "Four checkpoint reveals still do not explain the question they ask (#287 family)",
+   "where": "science-g8-ch2-l1-chk, science-g8-ch9-l4-chk, class6-science science-ch7-l1-chk, hindi-g7-ch7-l6-chk",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-10 03:19",
+   "status": "open",
+   "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; class6-science ch7-l1 still reveals the procedure 'Next, you place both hands together in the tap water'; hindi-g7-ch7-l6 asks when seasons come and how fields change after rain, reveals only the months. checkpoint-match --check is still green (0 no-answer, 0 echo) because these share the question's words while not answering it.",
    "history": []
   }
  ]
