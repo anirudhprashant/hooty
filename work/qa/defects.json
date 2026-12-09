@@ -1,5 +1,5 @@
 {
- "next": 310,
+ "next": 311,
  "items": [
   {
    "id": 1,
@@ -5213,9 +5213,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-06 01:53",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-09 17:31",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Assemble-pack: card_value + keep_best (value-ordered selection, type nudge, true/false cap 2, skips unfair/duplicate/plain-broken, cut log records value+reason). 43 packs rebuilt: 2,778 cuts in 1,776 lessons, true/false kept 686->1,637, cards worth >=1.5 cut 48->21; no lesson lost a card; lesson-audit 1413->1103; validate-pack All good; precheck 0."
+    }
+   ],
+   "fixed_at": "2026-12-09 17:31",
+   "fix_commit": "f6fe11ad",
+   "fix_evidence": "Assemble-pack: card_value + keep_best (value-ordered selection, type nudge, true/false cap 2, skips unfair/duplicate/plain-broken, cut log records value+reason). 43 packs rebuilt: 2,778 cuts in 1,776 lessons, true/false kept 686->1,637, cards worth >=1.5 cut 48->21; no lesson lost a card; lesson-audit 1413->1103; validate-pack All good; precheck 0."
   },
   {
    "id": 262,
@@ -5357,9 +5367,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-06 17:52",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-09 18:35",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/hook-repair.py: lists every lesson whose hook no paragraph answers (checkpoint_text's own rule), drafts a replacement in the page's words through llm_route with a mechanical gate (<=14 words, a question, no digit, no meta talk, shares >=2 content words with a page statement, choose() must ask the hook and reveal >=2 shared words), writes it into work/<book>/chNN/reading.json --apply, and --check exits 1 while any remain. 115 hooks rewritten across 32 books (4 hand-written after review: ch4-l1, english-g10-ch4-l5, hindi-g9-ch2-l1, hindi-g9-ch6-l1); residual 38 hooks + 86 lessons with no hook card filed as #310. Measure: checkpoint-match --check now counts a section ask as a section (it used to pass as 'answered by words' because the section title sits in the reveal), so the same built site reads 2,852 by words / 239 by section before and 2,967 / 124 after; no-answer 0, echo 0; lesson-audit 1,102 unchanged; all 32 books rebuilt, validate ok, no card dropped that was not already dropped."
+    }
+   ],
+   "fixed_at": "2026-12-09 18:35",
+   "fix_commit": "d82467e3",
+   "fix_evidence": "tools/hook-repair.py: lists every lesson whose hook no paragraph answers (checkpoint_text's own rule), drafts a replacement in the page's words through llm_route with a mechanical gate (<=14 words, a question, no digit, no meta talk, shares >=2 content words with a page statement, choose() must ask the hook and reveal >=2 shared words), writes it into work/<book>/chNN/reading.json --apply, and --check exits 1 while any remain. 115 hooks rewritten across 32 books (4 hand-written after review: ch4-l1, english-g10-ch4-l5, hindi-g9-ch2-l1, hindi-g9-ch6-l1); residual 38 hooks + 86 lessons with no hook card filed as #310. Measure: checkpoint-match --check now counts a section ask as a section (it used to pass as 'answered by words' because the section title sits in the reveal), so the same built site reads 2,852 by words / 239 by section before and 2,967 / 124 after; no-answer 0, echo 0; lesson-audit 1,102 unchanged; all 32 books rebuilt, validate ok, no card dropped that was not already dropped."
   },
   {
    "id": 270,
@@ -5953,6 +5973,17 @@
    "found_at": "2026-12-09 16:56",
    "status": "open",
    "evidence": "9 Dec pass: the report counts 8 paragraphs filed as clean that still print a Nudi key (key_damage), and 6 of them end mid-word, i.e. the page set one printed line across two page lines. ktbs-book.py keeps the head as a clean paragraph and parks the tail in damaged[]; kannada-repair.py --apply fixes items one at a time so the pair is never joined, and --join only rejoins page lines whose neighbour is also torn in work/kn, which is already done for these books (0 rejoins left). Each pair reads correctly when joined by hand (ಪತ್ರಿಕೆಯಲ್ಲಿ, ಸ್ವಾತಂತ್ರ್ಯ); the fix is a lesson-level head+tail join with the same keeps_words/keeps_letters/vocabulary proof the page join uses.",
+   "history": []
+  },
+  {
+   "id": 310,
+   "title": "38 hooks still ask what their page does not answer, and 86 lessons carry no hook card at all",
+   "where": "work/*/chNN/reading.json; 38 with a hook (social-science-g8 6, hindi-g2 4, science-g7 4, ...), 86 with none (hindi-g10 ch1/ch2/ch4/ch11/ch12, hindi-g2 ch2/ch23/ch24, hindi-g3 ch13/14/16, ...)",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-09 18:35",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
