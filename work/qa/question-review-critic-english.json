@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the books with the fewest fixes already written, spreading across grades. A book never reviewed counts as zero fixes.",
  "books": {
   "english-g2": {
@@ -13,9 +13,14 @@
    "note": "First pass on this book, so it started at 71 faults per 100 with no fixes. Twelve rewrites, all answerable from the lesson's own body, each checked against the audit's own REASON regex and against the correct-option-is-longest test; answers spread over slots 0/1/2/3 (2,3,1,2,3,1,2,0,3,1,2,0) so the pass does not add slot bias. The 3 page-order dragorder cards (ch3-l1-a8, ch4-l4-a7, ch11-l6-a6) are flagged as needs-source in the finds file: they cannot be rewritten without a new ordering key."
   },
   "english-g10": {
-   "last_reviewed": "2026-11-28",
-   "questions_read": 30,
-   "fixes_written": 12
+   "last_reviewed": "2026-12-10",
+   "questions_read": 60,
+   "fixes_written": 27,
+   "faults_per_100_before": 77,
+   "faults_per_100_after": null,
+   "published": null,
+   "live_verified": "not yet: the 15 rewrites of this pass live in work/qa/question-fixes/english-g10 only. The teach lane applies them, the integrator publishes; read them back from https://hooty.org/content/packs/english-g10/pack.json next pass.",
+   "note": "Second pass on the book (12 fixes existed at 28 Nov, 15 added now). Read all 60 of the audit sample against the eight rules. Fourteen cards got a new prompt, options and explanation built from the lesson body; ch7-l3-a9 was a good question with a restatement for feedback, so it is an explanation-only fix. Every rewrite passes the audit's own faults() with no fault left, carries a why line for each wrong option, keeps the answer at 0.78 to 1.32 times the longest distractor, and answers land 4/4/4/3 across slots 0-3."
   },
   "english-g8": {
    "last_reviewed": "2026-11-29",
@@ -64,12 +69,12 @@
   }
  },
  "live_check_this_pass": {
-  "book": "english-g2",
-  "checked_at": "2026-12-09T04:35+05:30",
-  "result": "0 of 2 sampled rewrites are live in https://hooty.org/content/packs/english-g2/pack.json: english-g2-ch1-l1-a2 still shows the old prompt 'What colour is the bicycle seat?' with Red/Blue/Black/Green, and english-g2-ch1-l6-a4 still shows 'What do you do with the magic bicycle in the box?' with Draws it / Sells it / Hides it / Carries it. Neither new text is there.",
-  "note": "The 12 english-g2 fixes from the 9 Dec pass have not reached the live site. They are written but not applied to the lesson source and not published. A fix that never ships is not a fix."
+  "book": "english-g1",
+  "checked_at": "2026-12-10T04:20+05:30",
+  "result": "2 of 2 sampled rewrites are live in https://hooty.org/content/packs/english-g1/pack.json: english-g1-ch1-l2-a2 now reads 'The song puts two body parts together. Which pair is in the song?' and english-g1-ch1-l3-a6 reads 'Nitin speaks about his body. Which parts does he name?', both with the new explanations. The 9 Dec pass shipped.",
+  "note": "Options were re-ordered by the build and the answer index moved with them, which is expected."
  },
- "next": "english-g2's 12 rewrites still need applying and publishing before any more g2 work counts; after that, english-g3 (72 faults per 100, 28 fixes) and english-g4 (73, 30) are the highest remaining, and english-g1 wants a second pass once these 13 ship, because its 177 no-reason explanations are the biggest English teaching gap after g2's 357.",
+ "next": "english-g10's 15 rewrites need applying (teach lane) and publishing (integrator); the exam assertion-reason cards in g10 are the next highest-value fix and need only why lines. After that english-g9 (83 faults per 100, 23 fixes) and english-g5 (78, 26) are the worst untouched English books, and english-g2's 12 rewrites from 9 Dec are still unshipped.",
  "trail": [
   {
    "date": "2026-12-09",
@@ -84,6 +89,13 @@
    "read": 60,
    "wrote": 13,
    "note": "live check of english-g2: the previous pass's rewrites are NOT live"
+  },
+  {
+   "date": "2026-12-10",
+   "book": "english-g10",
+   "read": 60,
+   "wrote": 15,
+   "note": "15 rewrites; live check of english-g1 passed, both sampled rewrites are on the site"
   }
  ]
 }
