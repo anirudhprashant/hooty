@@ -2155,14 +2155,46 @@ export const KITS = {
         ? { heading: 'एक शब्द, एक वाक्य', pickWord: 'शब्द चुनिए', pickMeaning: 'इसका अर्थ क्या है?', yes: 'हाँ!', no: 'यह नहीं।', means: 'का अर्थ है', readAgain: 'ऊपर का वाक्य फिर पढ़िए, फिर दूसरा अर्थ चुनिए।', pick: 'इस वाक्य में "{w}" का कौन-सा अर्थ फिट बैठता है?', sentence: 'किताब से', empty: 'इस अध्याय के शब्द अभी तैयार नहीं हैं।' }
         : { heading: 'One word, one sentence', pickWord: 'Pick a word', pickMeaning: 'Which meaning fits?', yes: 'Yes.', no: 'Not this one.', means: 'means', readAgain: 'Read the sentence again, then try another meaning.', pick: 'Which meaning fits "{w}" here?', sentence: 'From the book', empty: 'No words for this chapter yet.' };
       const say = String(text || '').toLowerCase();
+      // A sample sentence must be one a child can read to the end. The glossary's ev is the book's line *up to*
+      // the headword, so a window cut there ends mid-clause ("A large body of land is called a"): 225 of 619
+      // wordlab samples printed a cut clause (#313). A line is whole when it ends on a terminal mark or a Hindi
+      // finite verb, and never when the quote itself was cut at a comma, dash or a word that cannot end a line.
+      // Verse is not a defect: a poem line without a verb ("To swim like a fish") is a real line and is kept.
+      const END = /[.!?।॥]["'”’)]?$/;
+      const HI_FIN = /(है|हैं|था|थी|थे|गा|गी|गे|या|यी|ये|ता|ती|ते|रहा|रही|रहे|सकते|होता|होती|होते|करता|करती|करते|बनता|बनती|बनते|पाता|पाती|पाते|देता|देती|देते|लेता|लेती|लेते)$/;
+      const DANGLING = /(?:^|\s)(of|the|a|an|and|or|but|to|for|in|on|at|by|with|from|that|which|who|whose|whom|was|were|is|are|be|been|being|has|have|had|do|does|did|can|could|will|would|shall|should|may|might|must|called|named|known|such|like|as|than|then|when|where|while|because|so|if|his|her|their|its|he|she|they|it|we|you|i|my|your|our|this|these|those|some|any|each|every|no|not|into|onto|over|under|between|after|before|during|through|towards|toward|upon|about|against|among|along|across)$/i;
+      const whole = (x, cut) => END.test(x) || (lang === 'hi' ? HI_FIN.test(x) : (!cut && !DANGLING.test(x)));
+      // Two vowel signs on one consonant is the extractor's scrambling ("मिू" for "मू"), not Hindi: a child
+      // must never be taught a word that does not exist (#322, seen as 'एक पितभृ मिू है' in hindi-g3 ch18).
+      const devScrambled = (t) => {
+        for (const w of String(t).split(/\s+/)) {
+          let signs = 0;
+          for (const ch of w) {
+            if (/[\u0915-\u0939\u0958-\u095F]/.test(ch)) signs = 0;                 // a consonant starts a new base
+            else if (/[\u093E-\u094C\u0962\u0963]/.test(ch)) { if (++signs > 1) return true; }
+            else if (ch === '\u093C' || /[\u0900-\u0903]/.test(ch)) continue;       // nukta, anusvara, candrabindu
+            else signs = 0;                                                          // any other letter (vowel) resets
+          }
+        }
+        return false;
+      };
       const pool = (glossaryWords || [])
         .filter((t) => t && t.term && t.meaning && String(t.term).length > 1 && String(t.meaning).length > 3)
         .map((t) => {
           const raw = String(((t.src || []).find((x) => x && x.ev) || {}).ev || '').trim();
-          // an excerpt often ends at a dash or a comma; a broken one starts on a vowel sign or mid-word
-          const clean = raw.replace(/[\s,;:\u2014\u2013-]+$/, '');
-          const okStart = /^["'(]?[A-Z\u0904-\u0939]/.test(clean);
-          return { w: String(t.term), m: String(t.meaning), s: clean.length >= 15 && okStart ? clean : '', own: say.includes(String(t.term).toLowerCase()) ? 1 : 0 };
+          // an excerpt ending at a comma or a dash was cut by a character count, not by the book
+          const cutWindow = /[,;:\u2014\u2013-]$/.test(raw);
+          let sent = raw.replace(/[\s,;:\u2014\u2013-]+$/, '');
+          const okStart = /^["'(]?[A-Z\u0904-\u0939]/.test(sent);
+          if (sent.length < 15 || !okStart || devScrambled(sent)) sent = '';
+          else if (!whole(sent, cutWindow)) {
+            // The window stops where the headword begins, so a line ending on "called a" is finished by the word
+            // itself ("… is called a landmass"). Anywhere else we cannot know the rest, and a false quote is worse
+            // than none: the card shows the word and its meanings, and this word simply carries no sentence.
+            const done = `${sent} ${String(t.term)}`;
+            sent = /(?:^|\s)(a|an|the|called|named|known|means?)$/i.test(sent) && whole(done, false) ? done : '';
+          }
+          return { w: String(t.term), m: String(t.meaning), s: sent, own: say.includes(String(t.term).toLowerCase()) ? 1 : 0 };
         });
       // one meaning per card, so no card ever has two right answers; the lesson's own words come first.
       // A word with a real sentence outranks one without, and two words would rather not share a sentence:

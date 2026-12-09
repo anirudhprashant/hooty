@@ -19,6 +19,9 @@ const SUBJECTS = JSON.parse(execFileSync('python3', ['-c', 'import sys,json; sys
 const dry = process.argv.includes('--dry');
 const books = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const only = Number((process.argv.find((a) => a.startsWith('--ch=')) || '').slice(5)) || 0;   // one chapter, so parallel chapters never write each other's files
+// Recompute one kit's params in place for cards already placed, without letting placement change (#313: the
+// word lab's sample sentence is built from the glossary quote, and the quote was repaired after the card was made).
+const refresh = (process.argv.find((a) => a.startsWith('--refresh=')) || '').slice(10);
 
 // a challenge must be false at the start and reachable with the sliders (tools/reach.mjs)
 const canReach = (widget, params, when) => reachable(slidersOf(widget, params), when);
@@ -77,6 +80,27 @@ for (const slug of books) {
       return true;
     };
     const open = (facts.lessons || []).filter((l) => !have[l.id.slice(1)]?.widget && !have[l.id.slice(1)]?.skip);
+    if (refresh && KITS[refresh]) {
+      const kit = KITS[refresh];
+      let refreshed = 0;
+      for (const lesson of facts.lessons || []) {
+        const key = lesson.id.slice(1), cur = have[key];
+        if (!cur || cur.widget !== refresh) continue;
+        const title = lesson.title || '', text = (lesson.facts || []).map((f) => f.say).join(' ');
+        const params = kit.params ? kit.params(`${title} ${text}`.toLowerCase(), lesson.facts || [], (facts.lessons || []).flatMap((l) => l.facts || []), grade, lang, words) : {};
+        if (kit.usable && !kit.usable(params)) continue;      // never replace a working card with an unusable one
+        const full = { ...(WIDGETS[refresh].params || {}), ...params };
+        const tasks = (typeof kit.tasks === 'function' ? kit.tasks(params, lang) : kit.tasks)
+          .map((t) => ({ ...t, say: pick(t.say, lang), then: pick(t.then, lang) }))
+          .filter((t) => { try { return t.ok || canReach(refresh, full, t.when); } catch { return false; } });
+        if (!tasks.length) continue;
+        have[key] = { widget: refresh, params, title: cur.title, tasks: tasks.map(({ ok, ...t }) => t), takeaway: cur.takeaway, auto: true };
+        refreshed++;
+      }
+      if (refreshed && !dry) writeFileSync(out, JSON.stringify(have, null, 1));
+      if (refreshed) console.log(`${slug} ${ch}: ${refresh} params refreshed on ${refreshed} lesson(s)`);
+      continue;
+    }
     // First pass: the kits that are about an idea. A fallback kit is never chosen on words.
     for (const lesson of open) {
       const key = lesson.id.slice(1);
