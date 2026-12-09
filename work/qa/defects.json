@@ -1,5 +1,5 @@
 {
- "next": 309,
+ "next": 310,
  "items": [
   {
    "id": 1,
@@ -5942,6 +5942,17 @@
    "found_at": "2026-12-09 05:10",
    "status": "open",
    "evidence": "A phone cannot show the printed book page; apply-question-fixes.py only rewrites mcq options, so this is the teach lane's.",
+   "history": []
+  },
+  {
+   "id": 309,
+   "title": "A Kannada printed line split across the page break is cut into a clean paragraph plus a damaged head, and nothing rejoins them at the lesson level",
+   "where": "work/kannada-g3/kn/ch05.json (5 paragraphs) and ch02.json (1); e.g. ch05 paragraph '• ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ' whose tail is damaged at='É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ'; ch05 '1947 ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ದೇಶ ಸ್ವvಂ' + tail 'À ತ್ರ ದೇಶವಾಯಿತು'",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-09 16:56",
+   "status": "open",
+   "evidence": "9 Dec pass: the report counts 8 paragraphs filed as clean that still print a Nudi key (key_damage), and 6 of them end mid-word, i.e. the page set one printed line across two page lines. ktbs-book.py keeps the head as a clean paragraph and parks the tail in damaged[]; kannada-repair.py --apply fixes items one at a time so the pair is never joined, and --join only rejoins page lines whose neighbour is also torn in work/kn, which is already done for these books (0 rejoins left). Each pair reads correctly when joined by hand (ಪತ್ರಿಕೆಯಲ್ಲಿ, ಸ್ವಾತಂತ್ರ್ಯ); the fix is a lesson-level head+tail join with the same keeps_words/keeps_letters/vocabulary proof the page join uses.",
    "history": []
   }
  ]
