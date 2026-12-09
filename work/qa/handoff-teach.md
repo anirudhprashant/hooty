@@ -30,20 +30,26 @@ renderer punctuates for itself).
   unchanged. The new flag recomputes one kit's params and its tasks in place on cards already placed,
   and **never changes which card sits where** (`usable` and a reachable task are still required, or the
   existing card is left alone). **201 cards refreshed across 28 books.**
+- **A scrambled Devanagari guard, found while rebuilding:** refreshing `hindi-g3 ch18-l1` surfaced a
+  word-lab sample `एक पितभृ मिू है` — two vowel signs on one consonant, the extractor's scrambling, not
+  Hindi. `hindi-scan` went from 0 to 1 lesson on the local packs. Word-lab now refuses any sample with
+  two vowel signs on one consonant (nukta/anusvara/candrabindu do not count), the pack is clean and
+  `hindi-scan` reads **0 lessons** again. Filed **#322** for the quote itself in the fix lane.
 
 ## Numbers
 
 | Measure | before | after |
 |---|---|---|
-| word-lab samples printed | 619 | **599** |
+| word-lab samples printed | 619 | **598** |
 | samples that stop mid-clause | **225** | **0** |
 | samples replaced with the book's own whole sentence | — | **203** |
-| samples dropped (no whole sentence exists for that word) | — | 132 |
-| word-lab cards with no sentence at all | 0 | 17 (of 209) |
+| samples dropped (no whole sentence exists for that word) | — | 132, one of them a scrambled Devanagari quote |
+| word-lab cards with no sentence at all | 0 | 15 (of 209) |
 | `glossary src.ev` rewritten from chapter prose | — | **279 in 49 chapters** |
 | books rebuilt | — | 28, `assemble-pack` rc=0, **0 `dropping invalid activities`**, `validate-pack` clean |
 | `lesson-audit` catalogue | 1,103 | **1,103** (821 / 616 / 163 / 122, no-checkpoint 0) |
 | `precheck-audit --packs` | 0 | **0** |
+| `hindi-scan` (local packs) | 0 | **0** (the refresh briefly made it 1, hindi-g3 ch18; guarded now) |
 
 ## What was read (390×844, local server 8141)
 
