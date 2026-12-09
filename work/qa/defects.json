@@ -1,5 +1,5 @@
 {
- "next": 311,
+ "next": 314,
  "items": [
   {
    "id": 1,
@@ -5982,6 +5982,59 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-09 18:35",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 311,
+   "title": "hindi-g4-ch2-l1 keys 'पूरे दो दिन' but no teaching card gives the two-day crossing",
+   "where": "hindi-g4-ch2-l1 a7 (step 22), live 1a16197c",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-09 19:59",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-09 19:59",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Concept body now says 'फिर भी सामने वाले छोर तक पहुँचने में उसे पूरे दो दिन लग जाते थे।' plus the keyPoint; pack rebuilt. Seen at 390x844 on 127.0.0.1:8131: sentence on screen, no word clipped, Next fully visible; lesson 31 steps, celebrated, no page-overflow line."
+    }
+   ],
+   "fixed_at": "2026-12-09 19:59",
+   "fix_commit": "8e6fa7a1",
+   "fix_evidence": "Concept body now says 'फिर भी सामने वाले छोर तक पहुँचने में उसे पूरे दो दिन लग जाते थे।' plus the keyPoint; pack rebuilt. Seen at 390x844 on 127.0.0.1:8131: sentence on screen, no word clipped, Next fully visible; lesson 31 steps, celebrated, no page-overflow line."
+  },
+  {
+   "id": 312,
+   "title": "hindi-g4-ch2-l1 word lab shows the शंख sentence cut mid-phrase at 'अपने शंख'",
+   "where": "hindi-g4-ch2-l1-play params.sents[1], live 1a16197c",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-09 19:59",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-09 19:59",
+     "to": "fixed",
+     "why": "",
+     "evidence": "work/hindi-g4/ch02/explore.json sents[1] = 'उसने अपना सामान अपने शंख में बाँध लिया।'; rebuilt pack. Seen at 390, PAGER=1: card reads किताब से: \"उसने अपना सामान अपने शंख में बाँध लिया\". with the meaning question under it, nothing clipped."
+    }
+   ],
+   "fixed_at": "2026-12-09 19:59",
+   "fix_commit": "8e6fa7a1",
+   "fix_evidence": "work/hindi-g4/ch02/explore.json sents[1] = 'उसने अपना सामान अपने शंख में बाँध लिया।'; rebuilt pack. Seen at 390, PAGER=1: card reads किताब से: \"उसने अपना सामान अपने शंख में बाँध लिया\". with the meaning question under it, nothing clipped."
+  },
+  {
+   "id": 313,
+   "title": "Word-lab sentences come from glossary excerpts that stop before the headword, so 311 of 835 are cut or unpunctuated",
+   "where": "tools/explore-kits.mjs wordlab params (src.ev); 546 chapters, 311 of 835 sents",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-09 19:59",
    "status": "open",
    "evidence": "",
    "history": []

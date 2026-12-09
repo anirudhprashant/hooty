@@ -1,3 +1,54 @@
+# Fix lane handoff — 2026-12-09 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`4d3b8f2d`). Worked from `work/qa/verify-2026-12-09-1900.md`
+findings 1 and 2. One commit, `8e6fa7a1`. Register: #311 and #312 fixed, #313 filed for teach.
+
+## Finding 1 — a Hindi recall card keyed a fact the page never gave
+
+**Before:** `hindi-g4-ch2-l1` step 22 (`a7`, top of the lesson's question set) asked "सामने वाले छोर तक जाने
+में घोंघे को कितना समय लगता था?" with the keyed answer "पूरे दो दिन". The concept body (`a1`) ran five
+sentences about the garden, the mother and the decision, and never mentioned the far end or the time, so a
+child could only guess; the feedback then asserted the missing fact.
+
+**Changed:** `work/hindi-g4/ch02/ship/1.json` (mirrored into `draft/l1.json`, `lessons/1.json`,
+`built/1.json`) — the concept body gains "फिर भी सामने वाले छोर तक पहुँचने में उसे पूरे दो दिन लग जाते थे।"
+right after the sentence that says he knew every corner, and the same fact becomes a keyPoint.
+
+## Finding 2 — the word-lab sentence for शंख stopped mid-phrase
+
+**Before:** `work/hindi-g4/ch02/explore.json` `1.params.sents[1]` was "उसने अपना सामान अपने शंख" — no
+"में बाँध लिया।", no danda, so a child who picked शंख read a broken sentence. The same chapter's dragorder
+card already carried the full line.
+
+**Changed:** `sents[1]` is now "उसने अपना सामान अपने शंख में बाँध लिया।".
+
+**Seen, 390x844, rebuilt pack on `127.0.0.1:8131`:** the concept card shows the new sentence in the bubble
+(`/tmp/hfix/v2-5-concept.png`), no word cut at the panel edge, Next fully on screen; the word lab turned to
+page 2 reads **किताब से: "उसने अपना सामान अपने शंख में बाँध लिया".** with the meaning question under it and
+nothing clipped. The lesson plays **31 steps to the celebration**, no `page overflow` line at 390x844.
+`hindi-scan` local unchanged (1 lesson, hindi-g7, pre-existing; 9 provenance quotes).
+
+## Why cut sentences are common in the word lab — sized, filed as #313 for teach
+
+The word lab quotes the glossary excerpt (`src.ev`), and that excerpt is the chapter text **before the
+headword**: `sst6 ch02` Ocean → "The largest water bodies we see on the globe are called" (the word itself
+is missing), Landmass → "A large body of land is called a". Across the 546 chapters, **311 of 835** wordlab
+sentences do not end on a sentence mark; a sample read as hard cuts ("Valli would stare wistfully at the
+people"), the rest are complete lines that merely lack a full stop ("I need a hundred pesos"). Two honest
+routes, both teach's: rebuild the sentence from the chapter text inside `explore-kits.mjs`'s wordlab
+`params` (that function already receives `text`), or fix the ingest that writes `src.ev`. Not touched this
+pass: one lesson's sentence was fixed by hand, the class was not.
+
+## Left
+
+- Verify finding 3 untouched: `mathematics-g4-ch1-l2` step 9 `+15px`, step 16 `c2` `+31px` (+55 after
+  feedback) — blank scroll under the action bar, Next stays above the fold, not blocking. Design's shell.
+- #284/#285/#308 untouched, unchanged from the verify counts.
+
+## Publish
+
+Packs changed (hindi-g4), so `work/qa/PUBLISH_NOW` written and the integrator triggered from this pass.
+
 # Fix lane handoff — 2026-12-09 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`b06456e3`). Worked from `work/qa/verify-2026-12-09-0300.md`
