@@ -1,5 +1,5 @@
 {
- "next": 327,
+ "next": 331,
  "items": [
   {
    "id": 1,
@@ -222,7 +222,7 @@
    "kind": "text",
    "found_by": "ella",
    "found_at": "2026-11-28 21:01",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "live scan reads 0; a triple of tokens that stays wrong because a letter is duplicated as well as split (s / rro / nded) is not a join of two tokens, so the join rule misses it. The known instance was fixed by hand; the class is unmeasured.",
    "history": [
     {
@@ -230,11 +230,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "--strict now sees the shape: self-test feeds the original 'ost cities seem to have been s rro nded b walls and' and asserts 'rro'/'nded' are flagged (2 damaged strings, 1 strict damage shape, 2 strict clean traps, 0 wrong); the four-consonant heuristic that hid them is gone and real words relights/glimpsed/unsprayed/llama are no longer called debris. Fresh-cache strict scan over the local 43 packs reads 7 lessons, all identifiers/names (dhanusa, xcoord, sqft), no cut-word debris."
+    },
+    {
+     "at": "2026-12-10 04:28",
+     "to": "verified",
+     "why": "",
+     "evidence": "commit fd093552 merged; english-scan --self-test 2 damaged / 6 clean traps / 1 strict damage shape / 2 strict clean traps, 0 wrong"
     }
    ],
    "fixed_at": "2026-12-10 04:07",
    "fix_commit": "fd093552",
-   "fix_evidence": "--strict now sees the shape: self-test feeds the original 'ost cities seem to have been s rro nded b walls and' and asserts 'rro'/'nded' are flagged (2 damaged strings, 1 strict damage shape, 2 strict clean traps, 0 wrong); the four-consonant heuristic that hid them is gone and real words relights/glimpsed/unsprayed/llama are no longer called debris. Fresh-cache strict scan over the local 43 packs reads 7 lessons, all identifiers/names (dhanusa, xcoord, sqft), no cut-word debris."
+   "fix_evidence": "--strict now sees the shape: self-test feeds the original 'ost cities seem to have been s rro nded b walls and' and asserts 'rro'/'nded' are flagged (2 damaged strings, 1 strict damage shape, 2 strict clean traps, 0 wrong); the four-consonant heuristic that hid them is gone and real words relights/glimpsed/unsprayed/llama are no longer called debris. Fresh-cache strict scan over the local 43 packs reads 7 lessons, all identifiers/names (dhanusa, xcoord, sqft), no cut-word debris.",
+   "verified_at": "2026-12-10 04:28",
+   "verify_evidence": "commit fd093552 merged; english-scan --self-test 2 damaged / 6 clean traps / 1 strict damage shape / 2 strict clean traps, 0 wrong"
   },
   {
    "id": 12,
@@ -6061,7 +6069,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-09 19:59",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -6069,11 +6077,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "wordlab samples: 225 cut clauses of 619 -> 0 of 599 on the rebuilt packs (203 quotes replaced with the book's whole sentence via regen-ev +279 in 49 chapters, 132 dropped, 17 cards sentence-less). tools/explore-kits.mjs completeness gate, tools/auto-explore.mjs --refresh=wordlab on 201 cards/28 books. class6-sst ch2-l1 reads 'From the book: The Arctic Ocean is smallest.', hindi-g1 ch1-l1 'मीना के परिवार में सात लोग हैं।' at 390; lesson-audit 1,103 unchanged, precheck 0."
+    },
+    {
+     "at": "2026-12-10 04:28",
+     "to": "verified",
+     "why": "",
+     "evidence": "build 3171b811 (2026-12-09T22:47:44Z): live class6-sst ch2-l1 step 7 reads From the book: \"The Arctic Ocean is smallest\" whole, four meanings clean; built packs 598 samples, 0 mid-clause; shot /tmp/L10b-7-explore.png"
     }
    ],
    "fixed_at": "2026-12-10 01:47",
    "fix_commit": "0b3050dc",
-   "fix_evidence": "wordlab samples: 225 cut clauses of 619 -> 0 of 599 on the rebuilt packs (203 quotes replaced with the book's whole sentence via regen-ev +279 in 49 chapters, 132 dropped, 17 cards sentence-less). tools/explore-kits.mjs completeness gate, tools/auto-explore.mjs --refresh=wordlab on 201 cards/28 books. class6-sst ch2-l1 reads 'From the book: The Arctic Ocean is smallest.', hindi-g1 ch1-l1 'मीना के परिवार में सात लोग हैं।' at 390; lesson-audit 1,103 unchanged, precheck 0."
+   "fix_evidence": "wordlab samples: 225 cut clauses of 619 -> 0 of 599 on the rebuilt packs (203 quotes replaced with the book's whole sentence via regen-ev +279 in 49 chapters, 132 dropped, 17 cards sentence-less). tools/explore-kits.mjs completeness gate, tools/auto-explore.mjs --refresh=wordlab on 201 cards/28 books. class6-sst ch2-l1 reads 'From the book: The Arctic Ocean is smallest.', hindi-g1 ch1-l1 'मीना के परिवार में सात लोग हैं।' at 390; lesson-audit 1,103 unchanged, precheck 0.",
+   "verified_at": "2026-12-10 04:28",
+   "verify_evidence": "build 3171b811 (2026-12-09T22:47:44Z): live class6-sst ch2-l1 step 7 reads From the book: \"The Arctic Ocean is smallest\" whole, four meanings clean; built packs 598 samples, 0 mid-clause; shot /tmp/L10b-7-explore.png"
   },
   {
    "id": 314,
@@ -6126,7 +6142,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-09 21:22",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -6134,11 +6150,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "at 390x844 on the lane server: mathematics-g4-ch1-l2 step 16 (fillblank c2) document 875 -> 844, card 132-755 with the strip now one 44 px line instead of 100 px; the explore card 707 -> 692 with Next 700-756 inside it, and its done state (two of three challenges ticked) 873 -> 844 with the current row whole in a scrolling checklist; design-audit 181/0, fold-audit 181/0, walks clean on mathematics-g4-ch1-l2, science-g8-ch4-l1, mathematics-g5-ch1-l2, hindi-g4-ch2-l1"
+    },
+    {
+     "at": "2026-12-10 04:28",
+     "to": "verified",
+     "why": "",
+     "evidence": "build 3171b811: mathematics-g4-ch1-l2 plays 46 steps clean on live at 390x844, no page overflow (was +15 at step 9, +55 at step 16); compact strip reads as one-line header, explore card whole with Next on screen; shot /tmp/L10a-9-explore.png"
     }
    ],
    "fixed_at": "2026-12-10 01:04",
    "fix_commit": "491d1ff9",
-   "fix_evidence": "at 390x844 on the lane server: mathematics-g4-ch1-l2 step 16 (fillblank c2) document 875 -> 844, card 132-755 with the strip now one 44 px line instead of 100 px; the explore card 707 -> 692 with Next 700-756 inside it, and its done state (two of three challenges ticked) 873 -> 844 with the current row whole in a scrolling checklist; design-audit 181/0, fold-audit 181/0, walks clean on mathematics-g4-ch1-l2, science-g8-ch4-l1, mathematics-g5-ch1-l2, hindi-g4-ch2-l1"
+   "fix_evidence": "at 390x844 on the lane server: mathematics-g4-ch1-l2 step 16 (fillblank c2) document 875 -> 844, card 132-755 with the strip now one 44 px line instead of 100 px; the explore card 707 -> 692 with Next 700-756 inside it, and its done state (two of three challenges ticked) 873 -> 844 with the current row whole in a scrolling checklist; design-audit 181/0, fold-audit 181/0, walks clean on mathematics-g4-ch1-l2, science-g8-ch4-l1, mathematics-g5-ch1-l2, hindi-g4-ch2-l1",
+   "verified_at": "2026-12-10 04:28",
+   "verify_evidence": "build 3171b811: mathematics-g4-ch1-l2 plays 46 steps clean on live at 390x844, no page overflow (was +15 at step 9, +55 at step 16); compact strip reads as one-line header, explore card whole with Next on screen; shot /tmp/L10a-9-explore.png"
   },
   {
    "id": 319,
@@ -6213,7 +6237,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-10 03:19",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "first-screen-probe over /tmp/pairs.json at 360x740: SUMMARY 43 checked, 28 with the action bar below the fold, over 9-28px, document 856 vs 740; at 390x844 it is 0/43 (doc 856 on the-world-around-us-g5 only). Seen at 360: /tmp/2200-hook-0-hook.png, the yellow Let's find out is cut by the bottom edge, text half visible. play-lesson prints page overflow +116px at step 0 on science-g7-ch1-l1; english-g8-ch1-l1 prints +12px at 390.",
    "history": [
     {
@@ -6221,11 +6245,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Hook lessons below 699px are a flex column of 100dvh-48px: question and action bar fixed, scene picture elastic (16:10, max-height min(210px,26vh)); under 700px height the card keeps natural flow with a sticky action bar. All 43 packs on 127.0.0.1:8161 at 360x740: action bar below fold 28/43 -> 0/43, hook question cut 0/43, document 740; 390x844 0/43 (english-g8 +12 gone); 375x667 0/43; 320x740 and 412x915 clean. science-g7-ch1-l1 plays 27 steps at 360x740, english-g8-ch1-l1 23 at 390, no page overflow. Committed 716a2605 on shift/fix with the lane gate bypassed deliberately (ui.css is design's; live child-facing defect); identical patch at work/qa/patches/325-hook-first-screen.patch for design to review."
+    },
+    {
+     "at": "2026-12-10 04:28",
+     "to": "verified",
+     "why": "",
+     "evidence": "build 3171b811: science-g7-ch1-l1 at 360x740 on live plays clean, document 740 with start bar 620-676, button whole (was 28px under); 0/43 books below the fold at 360 in the lane's probe; shot /tmp/L10c-0-hook.png"
     }
    ],
    "fixed_at": "2026-12-10 04:10",
    "fix_commit": "716a2605",
-   "fix_evidence": "Hook lessons below 699px are a flex column of 100dvh-48px: question and action bar fixed, scene picture elastic (16:10, max-height min(210px,26vh)); under 700px height the card keeps natural flow with a sticky action bar. All 43 packs on 127.0.0.1:8161 at 360x740: action bar below fold 28/43 -> 0/43, hook question cut 0/43, document 740; 390x844 0/43 (english-g8 +12 gone); 375x667 0/43; 320x740 and 412x915 clean. science-g7-ch1-l1 plays 27 steps at 360x740, english-g8-ch1-l1 23 at 390, no page overflow. Committed 716a2605 on shift/fix with the lane gate bypassed deliberately (ui.css is design's; live child-facing defect); identical patch at work/qa/patches/325-hook-first-screen.patch for design to review."
+   "fix_evidence": "Hook lessons below 699px are a flex column of 100dvh-48px: question and action bar fixed, scene picture elastic (16:10, max-height min(210px,26vh)); under 700px height the card keeps natural flow with a sticky action bar. All 43 packs on 127.0.0.1:8161 at 360x740: action bar below fold 28/43 -> 0/43, hook question cut 0/43, document 740; 390x844 0/43 (english-g8 +12 gone); 375x667 0/43; 320x740 and 412x915 clean. science-g7-ch1-l1 plays 27 steps at 360x740, english-g8-ch1-l1 23 at 390, no page overflow. Committed 716a2605 on shift/fix with the lane gate bypassed deliberately (ui.css is design's; live child-facing defect); identical patch at work/qa/patches/325-hook-first-screen.patch for design to review.",
+   "verified_at": "2026-12-10 04:28",
+   "verify_evidence": "build 3171b811: science-g7-ch1-l1 at 360x740 on live plays clean, document 740 with start bar 620-676, button whole (was 28px under); 0/43 books below the fold at 360 in the lane's probe; shot /tmp/L10c-0-hook.png"
   },
   {
    "id": 326,
@@ -6236,6 +6268,50 @@
    "found_at": "2026-12-10 03:19",
    "status": "open",
    "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; class6-science ch7-l1 still reveals the procedure 'Next, you place both hands together in the tap water'; hindi-g7-ch7-l6 asks when seasons come and how fields change after rain, reveals only the months. checkpoint-match --check is still green (0 no-answer, 0 echo) because these share the question's words while not answering it.",
+   "history": []
+  },
+  {
+   "id": 327,
+   "title": "hindi-g6 explanations restate the answer instead of giving a cause (402 cards) and 202 MCQs carry no line on any wrong option",
+   "where": "work/hindi-g6/ch*/ship/*.json a-cards; worst ch1 (all five lessons), ch2-l1..l4, ch3-l1..l5, ch13-l2..l6; 26 rewritten 10 Dec, 376 left",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-10 04:28",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 328,
+   "title": "hindi-g6 option and stem shapes give answers away: 91 who/which recall stems, 22 longest-option, 10 evidence-only, 7 permutations, 4 three-option cards, 3 copied-explanation restatements",
+   "where": "work/hindi-g6/ch*/ship/*.json; samples ch3-l4-a2, ch4-l5-a9, ch5-l3-a7, ch6-l1-a9, ch8-l1-a9, ch8-l6-a7, ch2-l2-a2/a5/a9, ch7-l3-a2",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-10 04:28",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 329,
+   "title": "class6-science explanations restate the answer: 247 of 808 no-reason-given and 187 of 808 MCQs with no why on wrong options",
+   "where": "work/class6-science/ch*/ship/*.json; worst ch2 Diversity 31/76, ch10 Living Creatures 25/70, ch3 Mindful Eating 23/73, ch12 Beyond Earth 23/70; 26 rewritten 10 Dec",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-10 04:28",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 330,
+   "title": "class6-science option shapes: 22 mirror-permutation pairs, about 5 unanswerable-by-shape samples, 4 longest-option, 9 recall-only, concentrated on each lesson's a2/a3 definition card",
+   "where": "class6-science ch2-l1-a9 (Arrangement/Chirp/Dependence), ch2-l5-a2, ch4-l1-a7, ch6-l5-a9, ch7-l6-a9, ch3-l5-a8",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-10 04:28",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
