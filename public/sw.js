@@ -2,7 +2,7 @@
 // after the first visit. Never caches anything that identifies a child:
 // there is nothing to cache but static files.
 
-const CACHE = 'sparkle-db2b0e1092';
+const CACHE = 'sparkle-d138becf41';
 
 const SHELL = [
   './',
@@ -42,6 +42,7 @@ const SHELL = [
   './engine/core/models.js',
   './engine/core/mybooks.js',
   './engine/core/sfx.js',
+  './engine/core/south-asia.js',
   './engine/core/srs.js',
   './engine/core/state.js',
   './engine/core/store.js',
