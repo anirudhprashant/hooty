@@ -7,7 +7,7 @@ gate bypassed, see that commit's message and the note below) and `771cb883` plus
 `work/qa/patches/325-hook-first-screen.patch` and at the top of `work/PLAYBOOK.md` for design to review or
 amend; nothing is hidden.
 
-## #325 (verify finding 1, design's file) — the hook screen fitted to a 360 phone
+## #325 (verify finding 1, design's file) — the hook screen fitted to a 360 phone — LIVE, 0/43
 
 **Before:** at 360x740 `science-g7-ch1-l1` step 0 measured document **856** against a 740 viewport, the
 action bar **712-768** — the yellow "Let's find out" 28 px under the fold. The verifier's probe found the
@@ -28,9 +28,7 @@ reworded or hidden.
 | 375x667 | **0/43** (sticky bar, page scrolls 880) | 0/43 |
 | 320x740, 412x915 | clean | clean |
 
-**Seen at 360:** button whole on screen, question ending "…It is fine not to know yet!" complete, caption
-and credit whole, the photo a 110 px band that still reads as a photograph. Walks: `science-g7-ch1-l1`
-27 steps at 360x740, `english-g8-ch1-l1` 23 steps at 390, no `page overflow` line.
+**Live, build `3171b811` (22:47Z):** the 43-book probe at 360x740 and at 390x844 reads **0 below the fold, 0 hook questions cut**; `science-g7-ch1-l1` on hooty.org measures document 740, bar 620-676, bubble 187 of 187 px. **Seen at 360:** button whole on screen, question ending "…It is fine not to know yet!" complete, caption and credit whole, the photo a 110 px band that still reads as a photograph. Walks: `science-g7-ch1-l1` 27 steps at 360x740, `english-g8-ch1-l1` 23 steps at 390, no `page overflow` line.
 
 ## #11 — the English scanner's blind spot is closed
 
