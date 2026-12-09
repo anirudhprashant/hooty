@@ -1,5 +1,5 @@
 {
- "next": 321,
+ "next": 323,
  "items": [
   {
    "id": 1,
@@ -6051,9 +6051,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-09 19:59",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-10 01:47",
+     "to": "fixed",
+     "why": "",
+     "evidence": "wordlab samples: 225 cut clauses of 619 -> 0 of 599 on the rebuilt packs (203 quotes replaced with the book's whole sentence via regen-ev +279 in 49 chapters, 132 dropped, 17 cards sentence-less). tools/explore-kits.mjs completeness gate, tools/auto-explore.mjs --refresh=wordlab on 201 cards/28 books. class6-sst ch2-l1 reads 'From the book: The Arctic Ocean is smallest.', hindi-g1 ch1-l1 'मीना के परिवार में सात लोग हैं।' at 390; lesson-audit 1,103 unchanged, precheck 0."
+    }
+   ],
+   "fixed_at": "2026-12-10 01:47",
+   "fix_commit": "0b3050dc",
+   "fix_evidence": "wordlab samples: 225 cut clauses of 619 -> 0 of 599 on the rebuilt packs (203 quotes replaced with the book's whole sentence via regen-ev +279 in 49 chapters, 132 dropped, 17 cards sentence-less). tools/explore-kits.mjs completeness gate, tools/auto-explore.mjs --refresh=wordlab on 201 cards/28 books. class6-sst ch2-l1 reads 'From the book: The Arctic Ocean is smallest.', hindi-g1 ch1-l1 'मीना के परिवार में सात लोग हैं।' at 390; lesson-audit 1,103 unchanged, precheck 0."
   },
   {
    "id": 314,
@@ -6140,6 +6150,28 @@
    "found_at": "2026-12-10 01:19",
    "status": "open",
    "evidence": "Before the overrides the pages held ವೊದಲ 609 / ಮೊದಲ 0, ಸವ್ರ 289 / ಸರ್ವ 0, ಧಮ್ರ 249 / ಧರ್ಮ 0, ಸಂದಭ್ರ 245 / ಸಂದರ್ಭ 0 and the gate accepted them as printed words. After --fixups (1,760 replacements on 1,638 page lines) and a re-cut the wrong forms are 0 and the right ones are present (ಮೊದಲ 609, ಸರ್ವ 289, ಧರ್ಮ 249, ಸಂದರ್ಭ 245, ಸೂರ್ಯ 206). Any future systematic tear will still be trusted the same way: the corpus has no independent word list.",
+   "history": []
+  },
+  {
+   "id": 321,
+   "title": "The ingest writes a glossary term's src.ev as a term-centred window, so most word quotes stop mid-clause upstream",
+   "where": "glossary ingest -> work/<book>/chNN/glossary.json src.ev; 3,704 terms still fail regen-ev's whole-sentence test, 132 wordlab samples now carry no quote",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-12-10 01:47",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 322,
+   "title": "hindi-g3 ch18's 'पितृ' quote is reordered Devanagari and reached a wordlab sample, so a card taught a non-word",
+   "where": "work/hindi-g3/ch18/glossary.json src.ev 'एक पितभृ मिू है'; tools/explore-kits.mjs now refuses it",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-12-10 01:50",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
