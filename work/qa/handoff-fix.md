@@ -1,3 +1,69 @@
+# Fix lane handoff — 2026-12-10 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`23cb68a2`). Worked the 03:00 verify report. One commit,
+`fd093552` (`tools/english-scan.py`). #325 (the worst finding) is measured and solved but **cannot be
+committed from this lane**: `public/css/ui.css` is design's and the pre-commit gate refuses it
+(`fix: public/css/ui.css -> design`). The patch and the full evidence sit at the top of
+`work/PLAYBOOK.md` for design; nothing is lost.
+
+## #325 (verify finding 1, design's file) — the hook screen fitted to a 360 phone, patch ready
+
+**Before:** at 360x740 `science-g7-ch1-l1` step 0 measured document **856** against a 740 viewport, the
+action bar **712-768** — the yellow "Let's find out" 28 px under the fold. The verifier's probe found the
+same on **28 of 43** first screens (9-28 px), and `english-g8-ch1-l1` overflowed **+12 px at 390**.
+
+**Change (in `work/qa/patches/325-hook-first-screen.patch`, applies to main's ui.css at the hook block):**
+hook lessons under 699 px become a flex column of `100dvh - 48px` — the question and its action bar are
+fixed parts, the scene picture is the one elastic part (`aspect-ratio: 16/10`,
+`max-height: min(210px, 26vh)`, cover); on viewports shorter than 700 px the card keeps natural flow with
+the action bar `position: sticky; bottom: 0`, the same decision the explain card already makes. No text is
+reworded or hidden.
+
+**Measured, 43 packs on 127.0.0.1:8161:**
+| viewport | action bar below the fold | hook question cut |
+|---|---|---|
+| 360x740 | 28/43 → **0/43** (doc 740, bar 620-676) | **0/43** |
+| 390x844 | **0/43** (english-g8's +12 gone) | 0/43 |
+| 375x667 | **0/43** (sticky bar, page scrolls 880) | 0/43 |
+| 320x740, 412x915 | clean | clean |
+
+**Seen at 360:** button whole on screen, question ending "…It is fine not to know yet!" complete, caption
+and credit whole, the photo a 110 px band that still reads as a photograph. Walks: `science-g7-ch1-l1`
+27 steps at 360x740, `english-g8-ch1-l1` 23 steps at 390, no `page overflow` line.
+
+## #11 — the English scanner's blind spot is closed
+
+**Before:** `--strict` saw nothing in "…been s rro nded b walls…" because `plausible()` called any token
+with a vowel and no four-consonant run English; `rro` has an `o`, `nded` has an `e`, so the shape the
+scanner exists for (#11) was invisible in the one mode a repair pass reads.
+
+**Changed:** `tools/english-scan.py` — a token the word list does not hold is implausible when it has no
+vowel **or opens on a consonant cluster no English word opens with** (`rr`, `nd`, `sr`, `ll`/`rh`/`mn`
+allowed). The four-consonant test is gone; it was hiding real words (`relights`, `glimpsed`, `unsprayed`).
+The head-of-sentence rule now honours the same test under `--strict`.
+
+**Proved:** `--self-test` **2 damaged / 6 clean traps / 1 strict damage shape / 2 strict clean traps,
+0 wrong** — it feeds the original dam sentence through strict and fails if `rro`/`nded` stop firing, and
+fails if `relights`, `llama`, `glimpsed`, `unsprayed` get flagged. Normal mode unchanged (1,986 lessons).
+Fresh-cache `--strict` over the local 43 packs reads **7 lessons**, every hit an identifier or name
+(`dhanusa`, `xcoord`, `sqft`), no cut-word debris; the same run against the stale main cache read 99, which
+is cache age, not signal.
+
+## Left
+
+- **#326** (verify finding 2) untouched: four checkpoint reveals that do not answer their question —
+  teach's content, `science-g8-ch2-l1-chk`, `science-g8-ch9-l4-chk`, `class6-science ch7-l1-chk`,
+  `hindi-g7-ch7-l6-chk`.
+- **#313/#318** are fixed in source but not live per the verifier: re-measure after the next publish, do
+  not reopen.
+- **#5** recount (230 of 678 mathematics-g9 MCQs with an unexplained wrong option), **#284/#285/#308**,
+  **#12/#14** Kannada: unchanged this pass.
+
+## Publish
+
+No child-visible change on this branch, so no `PUBLISH_NOW` was written and the integrator was not
+triggered. #325 needs design's commit (patch in PLAYBOOK) and then a publish.
+
 # Fix lane handoff — 2026-12-09 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`4d3b8f2d`). Worked from `work/qa/verify-2026-12-09-1900.md`
