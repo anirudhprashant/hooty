@@ -22,3 +22,16 @@ One line each: book, count, where to look. The integrator moves these into the r
 - science-g10 — the fact "metal + acid gives salt + hydrogen" is asked twice, in ch2-l2-a2 and ch3-l3-a2, and the second card was rewritten to test the reactivity series instead; check chapter 2 for the other copy.
 - science-g10 ch5-l6 — the lesson text never defines transpiration, yet a5 asks for the definition: the question was answered from general knowledge, not from the page (rule 8). Any card that leans on a word the lesson never introduces needs checking in `work/science-g10/ch05/ship/`.
 
+
+## class6-science, pass of 2026-12-10 (60 read, 26 rewritten)
+
+- class6-science — 247 of 808 explanations give no reason: the line repeats the answer as a fact ("A habitat is the place where plants and animals live.", "Paper is one material used to make everyday things."). Worst chapters: ch2 Diversity 31 of 76, ch10 Living Creatures 25 of 70, ch3 Mindful Eating 23 of 73, ch12 Beyond Earth 23 of 70. Of the 60 cards read, 26 were rewritten this pass and 23 of those were of this kind; nothing below the bar was left as a note.
+- class6-science — 187 of 808 multiple-choice cards put no `why` line on any wrong option, so a wrong pick gets a generic retry sheet. Worst: ch6 Materials 20 of 68, ch12 Beyond Earth 19 of 70, ch11 Nature's Treasures 18 of 75. The applier takes a `why` dict keyed by option text, and every replacement written this pass carries one.
+- class6-science — 22 `options-are-permutations`, and most are mirror pairs: "temperature rises towards summer and falls during winter" against "falls towards summer and rises during winter", kilograms against cubic metres, starch against fat. ch7 Temperature 5, ch6 Materials 4, ch10 Living Creatures 3. Reword one side instead of flipping the same words (`science-ch6-l5-a9`, `science-ch7-l6-a9`, `science-ch3-l5-a8` show the shape).
+- class6-science — about 5 of the sampled 60 were unanswerable-by-shape because two or three distractors are impossible answers: ch2-l1-a9 offered "Arrangement", "Chirp" and "Dependence" for biodiversity, ch2-l5-a2 offered "A hump" and "A thick, juicy stem" for habitat, ch4-l1-a7 "Because it is a different magnet shape". Look at the a2 and a9 card of each ch1-ch4 lesson; these need the lesson's other vocabulary as distractors, which the lesson always supplies.
+- class6-science — 4 `answer-is-the-longest-option` ("which statement is true" frames) and 9 `recall-only`; small, but they sit on the a2/a3 definition card of nearly every lesson.
+- class6-science — 26 rewrites are written and audited clean (0 faults on re-run) but none is live: `work/qa/question-fixes/class6-science/` still needs the teach lane to apply and the integrator to publish. Check two of them in `https://hooty.org/content/packs/class6-science/pack.json` next pass.
+
+## Live check, 2026-12-10
+
+- science-g9 — the 2026-12-09 rewrites did ship. `science-g9-ch2-l6-a6` (contact inhibition), `science-g9-ch4-l4-a6` (steeper position-time line) and `science-g9-ch4-l2-a9` (80 m east then 80 m back) all show the new prompt and explanation in the live pack, so the apply-then-publish path is working for that book.
