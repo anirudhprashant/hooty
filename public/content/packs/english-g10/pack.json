@@ -259,21 +259,50 @@
           "lencho",
           "farmer"
          ],
-         "prompt": "What work does Lencho do?",
+         "prompt": "Lencho writes to God asking for a hundred pesos. What is he hoping God will do?",
          "options": [
-          "He is a doctor.",
-          "He is a farmer.",
-          "He is a teacher."
+          "To send money so he can sow his field again",
+          "To punish the people who took his crop",
+          "To send rain for the standing corn",
+          "To teach him to read and write"
          ],
-         "answer": 1,
-         "explanation": "Well done! Lencho is a farmer, and his crops are ruined.",
+         "answer": 0,
+         "explanation": "Lencho asks for a hundred pesos to sow his field again, because the hail has left him nothing to harvest and the letter is his only plan. Rain is no use now that the storm has passed, and no one took the crop from him.",
          "src": [
           {
            "ch": 1,
            "p": 1
           }
          ],
+         "why": {
+          "To send rain for the standing corn": "The storm has already passed and the corn is gone, so rain cannot repair it.",
+          "To punish the people who took his crop": "Nobody took the crop; hail ruined it, and his letter asks for help, not revenge.",
+          "To teach him to read and write": "He writes the letter himself, so learning to write cannot be what he asks for."
+         },
          "anchor": "english-g10-ch1-l1-a1",
+         "focus": 2
+        },
+        {
+         "type": "fillblank",
+         "id": "english-g10-ch1-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "form",
+          "sections"
+         ],
+         "prompt": "The money order form has ______ sections.",
+         "answers": [
+          "six"
+         ],
+         "hint": "It is one more than five.",
+         "explanation": "Yes, the form has six sections. You will fill them one by one.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 3
+          }
+         ],
+         "anchor": "english-g10-ch1-l1-a7",
          "focus": 1
         },
         {
@@ -297,29 +326,6 @@
           {
            "ch": 1,
            "p": 1
-          }
-         ],
-         "anchor": "english-g10-ch1-l1-a7",
-         "focus": 1
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g10-ch1-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "form",
-          "sections"
-         ],
-         "prompt": "The money order form has ______ sections.",
-         "answers": [
-          "six"
-         ],
-         "hint": "It is one more than five.",
-         "explanation": "Yes, the form has six sections. You will fill them one by one.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 3
           }
          ],
          "anchor": "english-g10-ch1-l1-a7",
@@ -1300,23 +1306,28 @@
           "envelope"
          ],
          "title": "On the Envelope",
-         "prompt": "What did Lencho write on the envelope?",
+         "prompt": "The family kept telling each other that no one dies of hunger. What did that saying do for Lencho that night?",
          "options": [
-          "To God",
-          "His own name",
-          "Help needed",
-          "The post office address"
+          "It told him where to find food",
+          "It made him forget the ruined crop",
+          "It stopped the hail from falling again",
+          "It kept one hope alive so he could act at daybreak"
          ],
-         "answer": 0,
-         "explanation": "He wrote 'To God' on the envelope before posting it.",
+         "answer": 3,
+         "explanation": "The saying kept one hope alive, because it promised that hunger would not kill them, so Lencho still had a reason to write his letter at daybreak. The crop is not forgotten in it; the loss is exactly what sends him to the envelope.",
          "src": [
           {
            "ch": 1,
            "p": 5
           }
          ],
+         "why": {
+          "It made him forget the ruined crop": "He never forgets it; the ruined crop is the reason the letter exists.",
+          "It told him where to find food": "It is a hope shared in the house, not directions to food.",
+          "It stopped the hail from falling again": "The hail had already stopped; the saying changed his hope, not the weather."
+         },
          "anchor": "english-g10-ch1-l3-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -5286,6 +5297,38 @@
          "focus": 3
         },
         {
+         "type": "mcq",
+         "id": "english-g10-ch2-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "pledge",
+          "poverty",
+          "discrimination"
+         ],
+         "prompt": "Mandela called the day a common victory for justice, peace and human dignity. Why call it common?",
+         "options": [
+          "Because the victory belonged to all the people together",
+          "Because other countries had won it for South Africa",
+          "Because only the ANC had won it",
+          "Because the army and the police had joined the struggle"
+         ],
+         "answer": 0,
+         "explanation": "He calls it common because the freedom was won by the people together, so the victory belongs to all of them and not to one leader or one party. His own speech says his people won political emancipation.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 18
+          }
+         ],
+         "why": {
+          "Because the army and the police had joined the struggle": "The army saluted him that day, but the speech gives the victory to the people, not the army.",
+          "Because other countries had won it for South Africa": "No other country is named as winning it; his people won it themselves.",
+          "Because only the ANC had won it": "That would make it one party's victory, which is the opposite of common."
+         },
+         "anchor": "english-g10-ch2-l3-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "english-g10-ch2-l3-a7",
          "difficulty": 2,
@@ -5353,33 +5396,6 @@
          ],
          "anchor": "english-g10-ch2-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g10-ch2-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "pledge",
-          "poverty",
-          "discrimination"
-         ],
-         "prompt": "What did Mandela and his people pledge to liberate all people from?",
-         "options": [
-          "The continuing bondage of poverty and discrimination",
-          "The duty to speak more than one language",
-          "The need to travel to other countries",
-          "The habit of forgetting old friendships"
-         ],
-         "answer": 0,
-         "explanation": "Mandela and his people pledged to liberate all people from the continuing bondage of poverty and discrimination. This is because they promised to fight poverty and unfair treatment, so the freedom they won had to fight these too.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 18
-          }
-         ],
-         "anchor": "english-g10-ch2-l3-a1",
-         "focus": -1
         },
         {
          "type": "dragorder",
@@ -5815,6 +5831,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g10-ch2-l4-a2",
+         "difficulty": 1,
+         "tags": [
+          "jets",
+          "formation"
+         ],
+         "prompt": "The jets flew in perfect formation and the top generals saluted Mandela. What did the display show?",
+         "options": [
+          "That South Africa had bought new aircraft",
+          "That the army was now loyal to democracy",
+          "That the army had more power than the new president",
+          "That the army still supported apartheid"
+         ],
+         "answer": 1,
+         "explanation": "The flypast and the salute showed that the army was loyal to democracy, because the same generals would have arrested Mandela not long before and now promised him their loyalty. A show of force on its own would prove nothing about who ruled.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 19
+          }
+         ],
+         "why": {
+          "That the army had more power than the new president": "The generals saluted and promised loyalty, so the day shows the reverse.",
+          "That the army still supported apartheid": "They were saluting the first democratic president, which is what makes the moment surprising.",
+          "That South Africa had bought new aircraft": "No new aircraft are mentioned, and the machines are not the point of the salute."
+         },
+         "anchor": "english-g10-ch2-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g10-ch2-l4-a4",
          "difficulty": 1,
@@ -5836,32 +5883,6 @@
          ],
          "anchor": "english-g10-ch2-l4-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g10-ch2-l4-a2",
-         "difficulty": 1,
-         "tags": [
-          "jets",
-          "formation"
-         ],
-         "prompt": "What flew over the Union Buildings in perfect formation?",
-         "options": [
-          "Trains crossing a long bridge",
-          "Ships sailing up a wide river",
-          "South African jets, helicopters and troop carriers",
-          "Balloons filled with bright colours"
-         ],
-         "answer": 2,
-         "explanation": "Well done! The text says jets, helicopters and troop carriers roared over the Union Buildings.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 19
-          }
-         ],
-         "anchor": "english-g10-ch2-l4-a1",
-         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -6866,21 +6887,26 @@
          "tags": [
           "obligations"
          ],
-         "prompt": "In the text, what twin obligations does every man have?",
+         "prompt": "Mandela says a man of his birth and colour could hardly honour both obligations. Why was that?",
          "options": [
-          "To family and to people, community, country",
-          "To work and to rest",
-          "To himself and to his teacher",
-          "To school and to friends"
+          "Because the law allowed him only one duty",
+          "Because he refused to work for his community",
+          "Because his family had moved away",
+          "Because serving his people tore him from his family"
          ],
-         "answer": 0,
-         "explanation": "Every person owes one duty to family and one to the people, community and country. This is because serving the people can pull a person away from family, so both duties are real and often hard to hold together.",
+         "answer": 3,
+         "explanation": "Serving his people tore him from his family, because under apartheid a man could not do both at once, so each duty cost him the other. That is why he calls the freedom he was born with an illusion.",
          "src": [
           {
            "ch": 2,
            "p": 21
           }
          ],
+         "why": {
+          "Because the law allowed him only one duty": "The law did not choose one duty for him; the system made both impossible to hold together.",
+          "Because his family had moved away": "Nothing in the lesson says his family moved away.",
+          "Because he refused to work for his community": "He did serve his people; that service is exactly what pulled him from his family."
+         },
          "anchor": "english-g10-ch2-l6-a1",
          "focus": 0
         },
@@ -12185,6 +12211,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g10-ch4-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "anne frank",
+          "name"
+         ],
+         "prompt": "Anne's family left Germany for Amsterdam. Why did they go?",
+         "options": [
+          "Otto Frank was given a better job there",
+          "They wanted to live near the sea",
+          "The Nazis had gained power in Germany",
+          "Anne's school in Germany had closed"
+         ],
+         "answer": 2,
+         "explanation": "They moved because the Nazis had gained power in Germany and life there was turning dangerous for a Jewish family, so Amsterdam looked safer. Work and school are not given as reasons, and in time the danger followed them into hiding.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 48
+          }
+         ],
+         "why": {
+          "Otto Frank was given a better job there": "No new job is mentioned; the move follows the Nazi rise.",
+          "Anne's school in Germany had closed": "No school closing appears in the lesson.",
+          "They wanted to live near the sea": "The lesson gives no such wish; persecution is the cause."
+         },
+         "anchor": "english-g10-ch4-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g10-ch4-l1-a4",
          "difficulty": 1,
@@ -12339,36 +12396,6 @@
          ],
          "anchor": "english-g10-ch4-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g10-ch4-l1-a9",
-         "difficulty": 3,
-         "tags": [
-          "diary",
-          "otto frank"
-         ],
-         "prompt": "What did Otto Frank do after he returned to Amsterdam?",
-         "options": [
-          "He had her diary published in English",
-          "He wrote a new diary himself",
-          "He burned Anne's diary",
-          "He moved back to Germany"
-         ],
-         "answer": 0,
-         "explanation": "Otto had Anne's diary published in English as The Diary of a Young Girl. The whole world could then read her words.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 48
-          },
-          {
-           "ch": 4,
-           "p": 48
-          }
-         ],
-         "anchor": "english-g10-ch4-l1-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -12675,27 +12702,32 @@
         },
         {
          "type": "mcq",
-         "id": "english-g10-ch4-l2-a2",
+         "id": "english-g10-ch4-l2-a4",
          "difficulty": 1,
          "tags": [
-          "diary",
-          "friend"
+          "friends",
+          "family"
          ],
-         "prompt": "Why did Anne start writing a diary?",
+         "prompt": "Anne has about thirty people she can call friends. Why does she start a diary instead of talking to them?",
          "options": [
-          "Her teacher told her to",
-          "She loved writing stories",
-          "She did not have a friend",
-          "She wanted to win a prize"
+          "Because her friends have all moved away",
+          "Because she wants to practise for school",
+          "Because none of them is a friend she can confide in",
+          "Because she is not allowed to write letters"
          ],
          "answer": 2,
-         "explanation": "Anne started the diary because she did not have a friend. Well done!",
+         "explanation": "She starts the diary because none of those thirty is a real friend she can confide in, so she needs to get things off her chest on paper. That is why she quotes the saying that paper has more patience than people.",
          "src": [
           {
            "ch": 4,
            "p": 50
           }
          ],
+         "why": {
+          "Because she is not allowed to write letters": "Nothing forbids her writing; the diary is her own choice.",
+          "Because her friends have all moved away": "The thirty are still around her; the trouble is that none is close.",
+          "Because she wants to practise for school": "School practice is never mentioned; she writes to be heard."
+         },
          "anchor": "english-g10-ch4-l2-a1",
          "focus": 1
         },
@@ -13116,6 +13148,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g10-ch4-l3-a5",
+         "difficulty": 1,
+         "tags": [
+          "margot",
+          "frankfurt",
+          "birth"
+         ],
+         "prompt": "Anne gives a brief sketch of her life before she begins her stories. Why?",
+         "options": [
+          "Because her stories would make no sense to a stranger",
+          "Because Mr Keesing asked for her life story",
+          "Because the first pages of the diary were empty",
+          "Because her father told her to write it"
+         ],
+         "answer": 0,
+         "explanation": "She writes the sketch because her stories would mean little to a reader who did not know her family, so she introduces her parents, Margot and the move from Germany to Holland first. Nothing in the lesson says a teacher or her father asked for it.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 51
+          }
+         ],
+         "why": {
+          "Because Mr Keesing asked for her life story": "Mr Keesing sets essays about a chatterbox, not her life.",
+          "Because her father told her to write it": "No such instruction appears; the wish is her own.",
+          "Because the first pages of the diary were empty": "She is not filling space; she wants Kitty to understand her."
+         },
+         "anchor": "english-g10-ch4-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g10-ch4-l3-a4",
          "difficulty": 1,
@@ -13138,33 +13202,6 @@
          ],
          "anchor": "english-g10-ch4-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g10-ch4-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "anne",
-          "kitty",
-          "sketch"
-         ],
-         "prompt": "Why does Anne write a brief sketch of her life?",
-         "options": [
-          "No one would understand her stories to Kitty",
-          "She wanted to win a writing prize",
-          "Her teacher asked her to write it",
-          "Her sister Margot asked her for it"
-         ],
-         "answer": 0,
-         "explanation": "Anne gives a brief sketch of her life so her stories to Kitty can be understood. This is because a reader who knows nothing about her life cannot understand those stories.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 51
-          }
-         ],
-         "anchor": "english-g10-ch4-l3-a1",
-         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -18367,21 +18404,26 @@
           "adventure",
           "view"
          ],
-         "prompt": "Why would a visitor climb to the Brahmagiri hills?",
+         "prompt": "A visitor climbs to the Brahmagiri hills. What waits at the top?",
          "options": [
-          "To see a panoramic view of the misty landscape",
-          "To buy a firearm licence",
-          "To swim with the mahaseer",
-          "To bathe elephants in the river"
+          "A mahout bathing his elephant",
+          "A panoramic view of the misty landscape",
+          "A catch of mahaseer in the Kaveri",
+          "A licence to carry a firearm"
          ],
-         "answer": 0,
-         "explanation": "The climb to Brahmagiri hills gives a panoramic view of the misty landscape of Coorg. What a reward!",
+         "answer": 1,
+         "explanation": "The top gives a panoramic view of the misty landscape, because that sight is the whole reason for the climb. The licensed firearms, the bathing elephants and the mahaseer all belong to Coorgi homes and the river below, not to the hill.",
          "src": [
           {
            "ch": 5,
            "p": 8
           }
          ],
+         "why": {
+          "A licence to carry a firearm": "Only Kodavus may carry arms without a licence, and no visitor is handed one on the hill.",
+          "A mahout bathing his elephant": "Elephants are bathed in the Kaveri, not at the top of a hill.",
+          "A catch of mahaseer in the Kaveri": "The mahaseer are in the river, so fishing is not the reward of the climb."
+         },
          "anchor": "english-g10-ch5-l5-a6",
          "focus": 3
         },
@@ -18793,23 +18835,28 @@
           "pranjol",
           "assam"
          ],
-         "prompt": "Where is Pranjol from?",
+         "prompt": "Pranjol invites Rajvir to his home in Assam for the summer. Why is Pranjol's family there?",
          "options": [
-          "Bengal",
-          "China",
-          "Delhi",
-          "Assam"
+          "He is studying tea-making at a school there",
+          "His mother works in a tea factory",
+          "His family owns a paddy field near Delhi",
+          "His father manages a tea-garden in Upper Assam"
          ],
          "answer": 3,
-         "explanation": "Pranjol is a youngster from Assam. Well done!",
+         "explanation": "The family lives in Assam because Pranjol's father manages a tea-garden in Upper Assam, which is how a Delhi classmate comes to see the tea country. The paddy fields are only what the train passes on the way.",
          "src": [
           {
            "ch": 5,
            "p": 10
           }
          ],
+         "why": {
+          "His family owns a paddy field near Delhi": "The paddy fields are scenery on the journey, and the family lives in Assam.",
+          "His mother works in a tea factory": "A factory never appears; it is his father and a garden.",
+          "He is studying tea-making at a school there": "Pranjol studies in Delhi with Rajvir and is home for the holiday."
+         },
          "anchor": "english-g10-ch5-l6-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -21845,6 +21892,37 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "english-g10-ch6-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "box",
+          "preparation"
+         ],
+         "prompt": "Maxwell booked a flight to Paris instead of England. Why?",
+         "options": [
+          "The Paris flight was cheaper",
+          "The English flight was fully booked",
+          "The British airline would not fly animals",
+          "He wanted Mij to see Paris first"
+         ],
+         "answer": 2,
+         "explanation": "He chose Paris because the British airline would not fly animals, so England was shut to Mij by air. That is also why the next airline's rule about the box matters so much: every carrier has its own condition.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 85
+          }
+         ],
+         "why": {
+          "The Paris flight was cheaper": "Cost is never given as the reason; the animal rule is.",
+          "He wanted Mij to see Paris first": "Paris is a detour forced on him, not a sightseeing plan.",
+          "The English flight was fully booked": "Seats were not the trouble; the airline refused animals outright."
+         },
+         "anchor": "english-g10-ch6-l4-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g10-ch6-l4-a7",
          "difficulty": 2,
@@ -21900,32 +21978,6 @@
          ],
          "anchor": "english-g10-ch6-l4-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g10-ch6-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "box",
-          "preparation"
-         ],
-         "prompt": "Why did Maxwell put Mij in the box an hour before the flight?",
-         "options": [
-          "So Mij could get used to the box.",
-          "So the airline could weigh the box.",
-          "So Mij could sleep before flying.",
-          "So the box could be cleaned nicely."
-         ],
-         "answer": 0,
-         "explanation": "Maxwell hoped an hour inside would help Mij feel calm about the box.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 85
-          }
-         ],
-         "anchor": "english-g10-ch6-l4-a1",
-         "focus": 3
         },
         {
          "type": "truefalse",
@@ -24816,6 +24868,41 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "english-g10-ch7-l3-a9",
+         "difficulty": 3,
+         "tags": [
+          "valli",
+          "independence"
+         ],
+         "prompt": "Valli said she could get on by herself. What does this show about her?",
+         "options": [
+          "She was proud and independent",
+          "She did not want a seat",
+          "She had no money for the fare",
+          "She was afraid of the conductor"
+         ],
+         "answer": 0,
+         "explanation": "She shows that she is proud and independent, because she has planned this trip herself and means to manage it alone, so she answers the conductor instead of shrinking from him. Money is not the reason: she has saved her fare and offers it. She is not afraid either, and when the conductor jokes with her she takes the front seat gladly.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 97
+          },
+          {
+           "ch": 7,
+           "p": 97
+          }
+         ],
+         "why": {
+          "She had no money for the fare": "She has saved the fare and pays it herself, so money is not the reason.",
+          "She was afraid of the conductor": "She speaks up to him rather than shrinking away.",
+          "She did not want a seat": "She is pleased with the front seat he gives her."
+         },
+         "anchor": "english-g10-ch7-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "english-g10-ch7-l3-a8",
          "difficulty": 3,
@@ -24857,36 +24944,6 @@
          ],
          "anchor": "english-g10-ch7-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g10-ch7-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "valli",
-          "independence"
-         ],
-         "prompt": "Valli said she could get on by herself. What does this show about her?",
-         "options": [
-          "She was proud and independent",
-          "She had no money for the fare",
-          "She was afraid of the conductor",
-          "She did not want a seat"
-         ],
-         "answer": 0,
-         "explanation": "She showed her coins and said she could manage alone. Valli liked doing things herself!",
-         "src": [
-          {
-           "ch": 7,
-           "p": 97
-          },
-          {
-           "ch": 7,
-           "p": 97
-          }
-         ],
-         "anchor": "english-g10-ch7-l3-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -26289,6 +26346,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g10-ch7-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "money",
+          "savings"
+         ],
+         "prompt": "Valli laughed at a young cow on the way into town. Why did the journey home feel so different?",
+         "options": [
+          "She was late and her family would scold her",
+          "She saw the same cow lying dead by the road",
+          "She had spent all her money in the town",
+          "The conductor had teased her about the cow"
+         ],
+         "answer": 1,
+         "explanation": "The return trip turns sad because she sees the same cow lying dead by the roadside, and that memory haunts her all the way home. Her fare was planned in advance, the conductor is friendly, and the bus reaches her village on time, so none of those is the cause.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 100
+          }
+         ],
+         "why": {
+          "She had spent all her money in the town": "Her sixty paise went on the fare, and money plays no part in her sadness.",
+          "The conductor had teased her about the cow": "He jokes with her on the way in, not on the way back.",
+          "She was late and her family would scold her": "The bus reaches her village at three forty, as she planned."
+         },
+         "anchor": "english-g10-ch7-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "english-g10-ch7-l6-a5",
          "difficulty": 1,
@@ -26310,26 +26398,6 @@
          ],
          "anchor": "english-g10-ch7-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g10-ch7-l6-a3",
-         "difficulty": 1,
-         "tags": [
-          "merry-go-round",
-          "desire"
-         ],
-         "prompt": "Valli enjoyed a ride on the merry-go-round in town.",
-         "answer": false,
-         "explanation": "She felt a strong wish to ride it, but she stopped herself and did not ride.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 100
-          }
-         ],
-         "anchor": "english-g10-ch7-l6-a1",
-         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -32896,30 +32964,35 @@
         },
         {
          "type": "mcq",
-         "id": "english-g10-ch9-l3-a2",
+         "id": "english-g10-ch9-l3-a3",
          "difficulty": 1,
          "tags": [
-          "setting",
-          "drawing-room"
+          "lomov",
+          "clothes"
          ],
-         "title": "Where Are We?",
-         "prompt": "Where does this scene take place?",
+         "title": "Dressed for the Day",
+         "prompt": "Chubukov greets Lomov warmly, but inside he is uneasy. What does he fear the visit is about?",
          "options": [
-          "In a market square",
-          "In a drawing-room",
-          "In a garden shed",
-          "In a school hall"
+          "That Lomov has come to ask for Natalya's hand",
+          "That Lomov has come to sell him some land",
+          "That Lomov has fallen ill and needs help",
+          "That Lomov has come to borrow money"
          ],
-         "answer": 1,
-         "explanation": "The scene takes place in a drawing-room in Chubukov's house. This is because Lomov walks into Chubukov's drawing-room, which means the action happens in that room.",
+         "answer": 3,
+         "explanation": "He fears a request for a loan, because a neighbour arriving dressed so grandly sets him thinking of money, while Lomov's real errand is a proposal of marriage. That gap between the worry and the purpose is where the scene's comedy comes from.",
          "src": [
           {
            "ch": 9,
            "p": 122
           }
          ],
+         "why": {
+          "That Lomov has come to ask for Natalya's hand": "That is the real errand, and Chubukov has not guessed it yet.",
+          "That Lomov has come to sell him some land": "No sale is mentioned; his fear is money going out, not coming in.",
+          "That Lomov has fallen ill and needs help": "Lomov's health is not on his mind at this point."
+         },
          "anchor": "english-g10-ch9-l3-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -34701,6 +34774,38 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "english-g10-ch9-l6-a9",
+         "difficulty": 3,
+         "tags": [
+          "ending",
+          "quarrel"
+         ],
+         "title": "What Happens at the Very End?",
+         "prompt": "Chubukov puts Lomov's hand into Natalya's and the engagement is made. What does this ending show?",
+         "options": [
+          "Lomov admits that Guess is the weaker dog",
+          "They agree that Squeezer is the better dog",
+          "The marriage settles nothing about the dogs",
+          "They decide to buy a third dog to settle it"
+         ],
+         "answer": 2,
+         "explanation": "The engagement settles nothing, because Natalya goes on saying Guess is worse than Squeezer even after the kiss, so the quarrel outlives the match. That is the joke of the last line: the dogs matter more than the wedding.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 134
+          }
+         ],
+         "why": {
+          "They agree that Squeezer is the better dog": "No agreement is reached; the same quarrel starts up again.",
+          "Lomov admits that Guess is the weaker dog": "Lomov never gives way about his own dog.",
+          "They decide to buy a third dog to settle it": "No third dog is mentioned anywhere in the play."
+         },
+         "anchor": "english-g10-ch9-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "dragorder",
          "id": "english-g10-ch9-l6-a8",
          "difficulty": 3,
@@ -34735,32 +34840,6 @@
            "ch": 9,
            "p": 134
           },
-          {
-           "ch": 9,
-           "p": 134
-          }
-         ],
-         "anchor": "english-g10-ch9-l6-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g10-ch9-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "ending",
-          "quarrel"
-         ],
-         "title": "What Happens at the Very End?",
-         "prompt": "Even after the engagement, what does Natalya keep saying?",
-         "options": [
-          "That Squeezer is worse than Guess.",
-          "That both dogs are equally good.",
-          "That Guess is worse than Squeezer."
-         ],
-         "answer": 2,
-         "explanation": "Yes! Even at the happy end, Natalya still says Guess is worse than Squeezer. The quarrel never truly stops.",
-         "src": [
           {
            "ch": 9,
            "p": 134
