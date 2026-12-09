@@ -32,6 +32,16 @@ export default {
     const readout = el('p', { class: `explore__say${widget.cardReadout ? ' explore__say--sr' : ''}`, 'aria-live': 'polite' });
     const tasks = (activity.tasks || []).map((t) => ({ ...t, done: false }));
     const list = el('ol', { class: 'explore__tasks' });
+    // On a phone the card is capped at the screen, so on a long card the checklist can outgrow its room even with
+    // the drawing at its floor: it then scrolls in its own panel. While more rows are below the edge the panel's
+    // foot fades (`.is-cut`), so a half row reads as "scroll" and not as a line cut off mid-sentence.
+    const markCut = () => {
+      // 4 px of slack: the panel's own foot padding leaves the last row a few px short of scrollTop's maximum, and
+      // a fade over a row that is in fact whole reads as a clipped line.
+      const more = list.scrollHeight - list.clientHeight - Math.round(list.scrollTop) > 4;
+      root.classList.toggle('is-cut', more);
+    };
+    list.addEventListener('scroll', markCut, { passive: true });
     // The takeaway is the one panel on a finished card: a tick on it says the challenges above are done, so the
     // card does not jump from the last slider straight to a block of text with no completion cue.
     const finished = el('p', { class: 'explore__done', hidden: true }, [icon('check', { size: 18 }), el('span', { text: activity.takeaway || t('wellExplored') })]);
@@ -108,6 +118,9 @@ export default {
         el('span', {}, [el('span', { class: 'explore__ask', text: t.say }), t.done && t.then && (!long || i === justDone) ? el('span', { class: 'explore__then', text: t.then }) : null]),
       ]) : null)).filter(Boolean));
       finished.hidden = left >= 0;
+      // A row that has just ticked can land under the panel's edge; bring the line the child just earned into view.
+      if (list.scrollHeight > list.clientHeight + 2) list.querySelector('.explore__task.is-now')?.scrollIntoView({ block: 'nearest' });
+      requestAnimationFrame(markCut);
     };
     // A widget can say which controls belong to the current position of another one ("the meaning choice belongs to
     // the word you are on"): moving the word then starts from a clean choice instead of judging the old one against
