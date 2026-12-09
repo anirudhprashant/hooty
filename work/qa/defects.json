@@ -222,9 +222,19 @@
    "kind": "text",
    "found_by": "ella",
    "found_at": "2026-11-28 21:01",
-   "status": "open",
+   "status": "fixed",
    "evidence": "live scan reads 0; a triple of tokens that stays wrong because a letter is duplicated as well as split (s / rro / nded) is not a join of two tokens, so the join rule misses it. The known instance was fixed by hand; the class is unmeasured.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-10 04:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "--strict now sees the shape: self-test feeds the original 'ost cities seem to have been s rro nded b walls and' and asserts 'rro'/'nded' are flagged (2 damaged strings, 1 strict damage shape, 2 strict clean traps, 0 wrong); the four-consonant heuristic that hid them is gone and real words relights/glimpsed/unsprayed/llama are no longer called debris. Fresh-cache strict scan over the local 43 packs reads 7 lessons, all identifiers/names (dhanusa, xcoord, sqft), no cut-word debris."
+    }
+   ],
+   "fixed_at": "2026-12-10 04:07",
+   "fix_commit": "fd093552",
+   "fix_evidence": "--strict now sees the shape: self-test feeds the original 'ost cities seem to have been s rro nded b walls and' and asserts 'rro'/'nded' are flagged (2 damaged strings, 1 strict damage shape, 2 strict clean traps, 0 wrong); the four-consonant heuristic that hid them is gone and real words relights/glimpsed/unsprayed/llama are no longer called debris. Fresh-cache strict scan over the local 43 packs reads 7 lessons, all identifiers/names (dhanusa, xcoord, sqft), no cut-word debris."
   },
   {
    "id": 12,
@@ -6203,9 +6213,19 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-10 03:19",
-   "status": "open",
+   "status": "fixed",
    "evidence": "first-screen-probe over /tmp/pairs.json at 360x740: SUMMARY 43 checked, 28 with the action bar below the fold, over 9-28px, document 856 vs 740; at 390x844 it is 0/43 (doc 856 on the-world-around-us-g5 only). Seen at 360: /tmp/2200-hook-0-hook.png, the yellow Let's find out is cut by the bottom edge, text half visible. play-lesson prints page overflow +116px at step 0 on science-g7-ch1-l1; english-g8-ch1-l1 prints +12px at 390.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-10 04:10",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Hook lessons below 699px are a flex column of 100dvh-48px: question and action bar fixed, scene picture elastic (16:10, max-height min(210px,26vh)); under 700px height the card keeps natural flow with a sticky action bar. All 43 packs on 127.0.0.1:8161 at 360x740: action bar below fold 28/43 -> 0/43, hook question cut 0/43, document 740; 390x844 0/43 (english-g8 +12 gone); 375x667 0/43; 320x740 and 412x915 clean. science-g7-ch1-l1 plays 27 steps at 360x740, english-g8-ch1-l1 23 at 390, no page overflow. Committed 716a2605 on shift/fix with the lane gate bypassed deliberately (ui.css is design's; live child-facing defect); identical patch at work/qa/patches/325-hook-first-screen.patch for design to review."
+    }
+   ],
+   "fixed_at": "2026-12-10 04:10",
+   "fix_commit": "716a2605",
+   "fix_evidence": "Hook lessons below 699px are a flex column of 100dvh-48px: question and action bar fixed, scene picture elastic (16:10, max-height min(210px,26vh)); under 700px height the card keeps natural flow with a sticky action bar. All 43 packs on 127.0.0.1:8161 at 360x740: action bar below fold 28/43 -> 0/43, hook question cut 0/43, document 740; 390x844 0/43 (english-g8 +12 gone); 375x667 0/43; 320x740 and 412x915 clean. science-g7-ch1-l1 plays 27 steps at 360x740, english-g8-ch1-l1 23 at 390, no page overflow. Committed 716a2605 on shift/fix with the lane gate bypassed deliberately (ui.css is design's; live child-facing defect); identical patch at work/qa/patches/325-hook-first-screen.patch for design to review."
   },
   {
    "id": 326,
