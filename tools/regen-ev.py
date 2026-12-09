@@ -73,7 +73,14 @@ def sentences(prose):
 
 def term_forms(t):
     forms = [t.get('term')] + list(t.get('aka') or [])
-    return [f for f in (clean(x) for x in forms) if f and len(norm(f)) >= 2]
+    out = []
+    for f in (clean(x) for x in forms):
+        if not f or len(norm(f)) < 2:
+            continue
+        out += [f, f + 's', f + 'es']
+        if f.lower().endswith('s') and len(f) > 3:
+            out.append(f[:-1])
+    return list(dict.fromkeys(out))
 
 
 def best_sentence(forms, sents):
