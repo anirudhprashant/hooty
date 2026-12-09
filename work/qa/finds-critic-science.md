@@ -12,3 +12,13 @@ One line each: book, count, where to look. The integrator moves these into the r
 ## Lane fault
 
 - work/qa/QUESTION-BAR.md is missing from this worktree and from main; the only copy is design/work/qa/QUESTION-BAR.md. The brief tells every critic to read it there.
+## science-g10, pass of 2026-12-09 (60 read, 27 rewritten)
+
+- science-g10 — 430 of 992 questions flagged `no-reason-given`; the heaviest are definition cards whose explanation just repeats the answer ("The SI unit of electric power is the watt.", "Transpiration is the loss of water vapour..."). Look at `explanation` on the a2/a3 card of every lesson in ch2 and ch3 ship cards.
+- science-g10 — 244 of the 685 multiple-choice cards carry no `why` line on the wrong options, so a child who picks a wrong answer gets praise instead of being told what was wrong. 441 cards already have a `why` dict keyed by option text, so the applier supports it; the missing quarter is the fix.
+- science-g10 — 113 explanations open with praise ("Well done!", "Spot on! You got it!", "Great thinking!") and that praise sits where the reason should be. Whole-book, concentrated in ch1 and ch2.
+- science-g10 — 25 `answer-is-the-longest-option` by the audit rule; counting any card where the correct option is the strictly longest gives 323 of 685. Worst chapters: Control and Coordination, How do Organisms Reproduce, Our Environment.
+- science-g10 — 45 multiple-choice cards offer only three options (45 cards), so one distractor is missing and guessing pays better. Look for `len(options) == 3` across ch1-ch4.
+- science-g10 — the fact "metal + acid gives salt + hydrogen" is asked twice, in ch2-l2-a2 and ch3-l3-a2, and the second card was rewritten to test the reactivity series instead; check chapter 2 for the other copy.
+- science-g10 ch5-l6 — the lesson text never defines transpiration, yet a5 asks for the definition: the question was answered from general knowledge, not from the page (rule 8). Any card that leans on a word the lesson never introduces needs checking in `work/science-g10/ch05/ship/`.
+
