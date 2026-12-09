@@ -1,5 +1,5 @@
 {
- "next": 319,
+ "next": 321,
  "items": [
   {
    "id": 1,
@@ -6106,8 +6106,40 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-09 21:22",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-10 01:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "at 390x844 on the lane server: mathematics-g4-ch1-l2 step 16 (fillblank c2) document 875 -> 844, card 132-755 with the strip now one 44 px line instead of 100 px; the explore card 707 -> 692 with Next 700-756 inside it, and its done state (two of three challenges ticked) 873 -> 844 with the current row whole in a scrolling checklist; design-audit 181/0, fold-audit 181/0, walks clean on mathematics-g4-ch1-l2, science-g8-ch4-l1, mathematics-g5-ch1-l2, hindi-g4-ch2-l1"
+    }
+   ],
+   "fixed_at": "2026-12-10 01:04",
+   "fix_commit": "491d1ff9",
+   "fix_evidence": "at 390x844 on the lane server: mathematics-g4-ch1-l2 step 16 (fillblank c2) document 875 -> 844, card 132-755 with the strip now one 44 px line instead of 100 px; the explore card 707 -> 692 with Next 700-756 inside it, and its done state (two of three challenges ticked) 873 -> 844 with the current row whole in a scrolling checklist; design-audit 181/0, fold-audit 181/0, walks clean on mathematics-g4-ch1-l2, science-g8-ch4-l1, mathematics-g5-ch1-l2, hindi-g4-ch2-l1"
+  },
+  {
+   "id": 319,
+   "title": "37 Kannada damaged lines open mid-word; the head is 2-4 physical lines up and the join stops at three",
+   "where": "work/kannada-g3/kn/ch02.json damaged at=4 'À ುÀ ಮಾಡಿಕೊ...', at=18 'À ುÀ ್ನ ಅವಿವೇಕಿ...', at=25, at=50; kannada-sl-g3/kn/ch01.json; example page work/kn/kannada-g1/p1-01-p056.txt lines 50-54",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-10 01:19",
+   "status": "open",
+   "evidence": "10 Dec pass: report 90 waiting, 37 fragment. The five-line window p056 50-54 renders 'ಬಿಟ್ಟಿರುವ ಅಕ್ಷರಗಳನ್ನು ಆವರಣದಲ್ಲಿ ನೀಡಿರುವ ಅಕ್ಷರಗಳಲ್ಲಿ ಸೂಕ್ತವಾದುದನ್ನು ಗುರುತಿಸಿ' but join_pages() refuses it: line 51 is a clean long line, and the old depth-4 test welded a stray anusvara before (kannada-sl-g3 p026). Needs a page-level merge, not another glyph rule.",
+   "history": []
+  },
+  {
+   "id": 320,
+   "title": "The Kannada repair's vocabulary proof is built from the same damaged pages, so a systematic wrong form becomes 'a word the books print'",
+   "where": "tools/kannada-repair.py corpus(); 12 forms corrected this pass in work/qa/kannada-overrides.json: ವೊದಲ->ಮೊದಲ, ಸವ್ರ->ಸರ್ವ, ಧಮ್ರ->ಧರ್ಮ, ಸಂದಭ್ರ->ಸಂದರ್ಭ, ಸೂಯ್ರ->ಸೂರ್ಯ, ಕತ್ರವ್ಯ->ಕರ್ತವ್ಯ, ನಿದ್ರಿಷ್ಟ->ನಿರ್ದಿಷ್ಟ, ಅಂತಗ್ರತ->ಅಂತರ್ಗತ, ಚಮ್ರ->ಚರ್ಮ, ಗ್ರಾª->ಗ್ರಾಮ",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-10 01:19",
+   "status": "open",
+   "evidence": "Before the overrides the pages held ವೊದಲ 609 / ಮೊದಲ 0, ಸವ್ರ 289 / ಸರ್ವ 0, ಧಮ್ರ 249 / ಧರ್ಮ 0, ಸಂದಭ್ರ 245 / ಸಂದರ್ಭ 0 and the gate accepted them as printed words. After --fixups (1,760 replacements on 1,638 page lines) and a re-cut the wrong forms are 0 and the right ones are present (ಮೊದಲ 609, ಸರ್ವ 289, ಧರ್ಮ 249, ಸಂದರ್ಭ 245, ಸೂರ್ಯ 206). Any future systematic tear will still be trusted the same way: the corpus has no independent word list.",
    "history": []
   }
  ]

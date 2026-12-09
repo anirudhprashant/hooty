@@ -404,10 +404,25 @@ def band_free(text, chart_debris=False):
                 keep.extend(band)
                 index = run
                 continue
+            # The same word the other way round: the font set `ಮಾಡು` as its glyph runs and the token after
+            # the run is the rest of that word (`ತ್ತಿgು ವೆ`). A run before a torn token continues
+            # it, so keeping the run gives the repair more letters to prove, never a wrong word.
+            if run < len(tokens) and torn_token(tokens[run]):
+                keep.extend(band)
+                index = run
+                continue
             index = run
             continue
         token = tokens[index]
         if not debris(token):
+            keep.append(token)
+        elif (chart_debris and keep and re.fullmatch('[\u0CBE-\u0CD6\u0CE2-\u0CE3]+', token)
+              and re.search('[\u0C95-\u0CB9]$', keep[-1].strip(PUNCT))):
+            # A lone dependent vowel sign the font printed as its own run is the sign of the consonant just
+            # before it: a word is set as separate glyph runs, so `ಮಾಡು` reaches the page as `ಮಾಡ` +
+            # `ು`, and tidy()'s weld puts the sign back on that consonant. Only the repair path keeps it:
+            # on the alphabet lessons a bare sign is chart furniture, and polish() must not weld one into
+            # the paragraph it is cleaning (defect #164).
             keep.append(token)
         elif keep and torn_token(keep[-1]) and re.fullmatch('[\u0C80-\u0CFF]{1,4}', token.translate(SIGNKEYS)):
             # A short Kannada fragment right after a torn token is the tail of that word, not chart furniture.
@@ -466,6 +481,12 @@ def tidy(text):
     # every pair that is not one of these, so this can only finish a word that was stuck, never invent one.
     for (first, second), compound in COMPOUND.items():
         text = text.replace(first + second, compound)
+    # A dependent vowel sign printed in front of a virama cannot be read: a consonant that carries a sign can
+    # never take a virama (the virama removes the vowel), so the sign was drawn before the consonant it
+    # belongs to. `ು ್ನ` is the `ನ್ನು` ending, torn at a glyph-run boundary; moving the sign past the virama
+    # and onto that consonant is the only reading Kannada has for it. It adds no letter and drops none.
+    text = re.sub('([\u0CBE-\u0CCC-\u0CCE-\u0CD6\u0CE2-\u0CE3])\u0CCD([\u0C95-\u0CB9])',
+                  lambda m: chr(0x0CCD) + m.group(2) + m.group(1), text)
     # The font draws a vowel sign before the consonant it belongs to when they are joined: C + u + virama + C
     # means C + virama + C + u in Unicode. The same swap the converter makes inside one word, applied when the
     # PDF split the pair across tokens. font_order() also moves a word-final virama beside its consonant, which
@@ -1070,6 +1091,47 @@ def shift_signs(reading):
     return out
 
 
+def merge_torn(text, fixups):
+    """Join a torn token to the clean fragments either side when the joined word is one the books print.
+
+    The font sets a word as separate glyph runs and pdftotext opens a space at the run boundary, so a torn
+    word can arrive as `ಮಾಡು` + `ತ್ತಿgು` + `ವೆ`: the middle token holds the key, and neither it nor the pair is a
+    printed word, while the three together are (`ಮಾಡುತ್ತಿರುವೆ`). Only a window holding a token with a font key is offered
+    -- two clean words that happen to join into a third printed word is the `ನಡೆ ನುಡಿ` mistake mend_spaces()
+    documents -- and only a joined reading the books print is kept, so a wrong window changes nothing.
+    The window covering the most tokens wins: a shorter one can close on a real but different inflection
+    (`ಮಾಡುತ್ತಿರು`) and leave the rest of the word orphaned.
+    """
+    tokens = text.split()
+    best = None
+    for index, token in enumerate(tokens):
+        core = token.strip(PUNCT)
+        if not any(char in LETTERKEYS for char in core):
+            continue
+        if any(known(reading) for reading in readings(core, fixups)):
+            continue
+        for left in (0, 1, 2):
+            for right in (0, 1, 2):
+                if left == 0 and right == 0:
+                    continue
+                start, end = index - left, index + right + 1
+                if start < 0 or end > len(tokens):
+                    continue
+                chunk = ''.join(part.strip(PUNCT) for part in tokens[start:end])
+                if len(chunk) < 4 or not re.search('[ಀ-೿]', chunk):
+                    continue
+                if best and end - start <= best[0]:
+                    continue
+                for reading in readings(chunk, fixups):
+                    if known(reading):
+                        best = (end - start, index, start, end, reading)
+                        break
+    if not best:
+        return []
+    _, index, start, end, reading = best
+    return [' '.join(tokens[:start] + [reading] + tokens[end:])]
+
+
 def clean_candidate(text, fixups, chart=True, band=True):
     """A repaired line, or None while a stray glyph is still in it, or when the result is not real Kannada.
 
@@ -1098,6 +1160,11 @@ def clean_candidate(text, fixups, chart=True, band=True):
     for glyph, replacement in (fixups or {}).items():
         text = text.replace(glyph, replacement)
     line = read_line(text, fixups)
+    if not line:
+        for variant in merge_torn(text, fixups):
+            line = read_line(variant, fixups)
+            if line:
+                break
     if line:
         # read_line() closes a space the page opened inside a word. Two printed words joined into one printed
         # word is the only proof it accepts, but the join still costs a word of the line, and accepts() wants
@@ -1257,6 +1324,32 @@ def carry_head(out, line, fixups):
     return ' '.join(rest) if rest else None
 
 
+SUFFIX_START = set(ENDINGS) | {'ನನ್ನ', 'ನ್ನ', 'ಯನ್ನು', 'ಗಳು', 'ಗಳ', 'ಲ್ಲ'}
+
+
+def whole_start(candidate, counts):
+    """True when a joined line opens on a whole printed word, not the tail of the line before.
+
+    A join that starts mid-word writes wrong text that still reads: `ನ್ನ ತದ್ಭವ ಎಂದು` and `ಸಿದ ಸಮಿತಿಯ` have
+    only real words, so the vocabulary gate cannot see the wound. The head word has to be one the lessons
+    print twice (a fragment or a name typed once is not a sentence opening), may not be a bare case
+    ending, and a single letter is only a word when it is an independent vowel (`ಈ`, `ಆ` are words; a lone
+    consonant is a torn glyph).
+    """
+    for token in candidate.split():
+        core = token.strip(PUNCT + '`‘’“”')
+        if not re.search('[\u0C80-\u0CFF]', core):
+            continue
+        if core.isdigit():
+            return True
+        if len(core) == 1:
+            return 'ಅ' <= core <= 'ಔ'
+        if core in SUFFIX_START:
+            return False
+        return counts.get(core, 0) >= 2
+    return False
+
+
 def join_pages(fixups, slug=None, dry=False, depth=3):
     """Put a printed line back together after pdftotext cut it in two.
 
@@ -1270,9 +1363,15 @@ def join_pages(fixups, slug=None, dry=False, depth=3):
     ಗುರುತಿಸಿ`), so a two-line window never sees a whole word and the run stays damaged. At three, 25 lines come
     back as real sentences (`ಹಿಂದಿನ, ಮುಂದಿನ ಪದಗಳನ್ನು`, `ಜಲಚರಗಳನ್ನು ನೋಡಿ ದೋಣಿ, ಹಡಗ`) against 6 at two. Every
     candidate still has to pass keeps_words, keeps_letters and the vocabulary gate, and only lines that are
-    torn on *every* part are joined, so reaching further only ever offers more text to the same proof. Beyond
+    torn on every part are joined, so reaching further only ever offers more text to the same proof. Beyond
     three it starts to bridge two separate blocks: at four it welded the stray `ಂ` of the next block onto
     `ವಜ್ರದ` (kannada-sl-g3 p026), which is why the window stops here.
+
+    A short Kannada line inside the window is a glyph run of the same sentence (`ಲಿ`, `À ್ಲ ಸೂಕª`), not a
+    line of its own, so it may stand beside the torn lines. Without that allowance the commonest shape of the
+    damage — one sentence broken over four physical lines — can never be closed. The guard that keeps the
+    join honest is the line's opening: a joined line must begin on a whole printed word (whole_start), or
+    the join has put the tail of the previous sentence at the head of a new one.
 
     The page is what gets rewritten, so the cut has to be rebuilt for the book afterwards:
       python3 tools/kannada-repair.py --join --book kannada-g3
@@ -1282,6 +1381,12 @@ def join_pages(fixups, slug=None, dry=False, depth=3):
     joined = collections.Counter()
     carried = collections.Counter()
     books = collections.Counter()
+    # The lessons' own clean text says which words open a sentence: a token printed twice is a word, a
+    # fragment printed once is not. Built once, because whole_start() runs on every candidate.
+    counts = collections.Counter()
+    for _path, lesson in lessons():
+        for paragraph in lesson.get('paragraphs', []):
+            counts.update(WORD.findall(paragraph))
     for page in sorted(glob.glob(f'{ROOT}/work/kn/*/*.txt')):
         book = page.split('/work/kn/')[1].split('/')[0]
         if slug and book != slug:
@@ -1306,10 +1411,14 @@ def join_pages(fixups, slug=None, dry=False, depth=3):
                     if len(out) < back:
                         break
                     head = ' '.join(out[-back:])
-                    if back > 1 and not all(is_torn(part) for part in out[-back:]):
+                    if back > 1 and not all(
+                            is_torn(part) or (len(part.strip()) <= 3 and re.search('[\u0C80-\u0CFF]', part)
+                                              and not part.strip().isdigit())
+                            for part in out[-back:]):
                         continue
                     candidate = clean_candidate(head + ' ' + line, fixups, band=False)
-                    if candidate and not mid_word(candidate) and keeps_words(head + ' ' + line, candidate):
+                    if (candidate and not mid_word(candidate) and whole_start(candidate, counts)
+                            and keeps_words(head + ' ' + line, candidate)):
                         del out[-back:]
                         out.append(candidate)
                         joined[book] += 1
@@ -1379,9 +1488,23 @@ def blockers(text, fixups):
             guesses = readings(token, fixups)
             return 'unproven', f'{token} → {" / ".join(guesses[:2])}'
     # Every token reads; what is left is the line test, so name the rule that fired (accepts() records it
-    # in REFUSAL). `gate` alone said nothing about whether a head was missing or an ending was split.
-    accepts(swap_marks(tokens))
-    return 'gate:' + (REFUSAL or 'unknown'), tokens
+    # in REFUSAL). The reading of each keyed token is put in place first: judging the raw page line made
+    # accepts() stop on its Latin key and every such line was reported `gate:latin`, which named a glyph that
+    # was already read instead of the rule that actually stops the line.
+    resolved = []
+    for token in tokens.split():
+        core = token.strip(PUNCT)
+        if re.search('[\u0C80-\u0CFF]', token) and any(char in LETTERKEYS for char in core):
+            options = [reading for reading in readings(core, fixups) if known(reading)]
+            if not options:
+                options = [reading + sign for reading in readings(core, fixups)
+                           for sign in SIGNTAIL if known(reading + sign)]
+            if options:
+                token = token.replace(core, options[0])
+        resolved.append(token)
+    reading = swap_marks(' '.join(resolved))
+    accepts(reading)
+    return 'gate:' + (REFUSAL or 'unknown'), reading
 
 
 def key_damage(text):
