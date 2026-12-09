@@ -944,6 +944,41 @@ body.hl-on .key {
   .hook__bubble::before { display: none; }
   .hook__lead { padding-left: 56px; min-height: 30px; display: flex; align-items: center; font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.06em; }
 }
+/* ===== the first screen fits every phone, not just a 390 one =================
+   The hook screen is picture + caption + Hooty's question + "Let's find out". The picture was a fixed
+   210 px band, so the card's height was whatever the room left over was not: on a 360x740 phone the
+   document ran 856 px and the yellow start button sat 9-28 px under the fold on 28 of 43 books (verify
+   10 Dec, #325), and english-g8 still overflowed +12 px at 390. Nothing here is dropped: the question
+   and its button are the card's fixed parts, the picture gives way first (it is the cover, not the
+   question), and on phones shorter than 700 px, where even a thumbnail cannot fit beside a full
+   question, the page scrolls as it always did and the button is pinned to the bottom of the screen
+   instead of sitting under the fold. Scoped to hook lessons so question and concept cards are untouched. */
+@media (max-width: 699px) and (min-height: 700px) {
+  .lesson:has(.activity--hook) {
+    height: calc(100dvh - 48px); /* the 48 px below is the bar/space under a focused lesson */
+    padding-bottom: 0;
+    display: flex; flex-direction: column;
+  }
+  .lesson:has(.activity--hook) > .lesson__bar { flex: 0 0 auto; }
+  .lesson:has(.activity--hook) > .lesson__stage { flex: 1 0 auto; min-height: 0; display: flex; flex-direction: column; }
+  .lesson:has(.activity--hook) > .lesson__stage > .activity { flex: 1 0 auto; min-height: 0; display: flex; flex-direction: column; }
+  .lesson:has(.activity--hook) .lesson__scene { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .lesson:has(.activity--hook) .lesson__scene-img { flex: 0 1 auto; min-height: 0; height: auto; aspect-ratio: 16 / 10; max-height: min(210px, 26vh); }
+  .lesson:has(.activity--hook) .lesson__scene-cap { flex: 0 0 auto; }
+  .activity--hook .hook { flex: 0 0 auto; }
+  .activity--hook .hook__bubble { min-height: 0; }
+  .activity--hook .activity__actions { flex: 0 0 auto; margin-top: auto; }
+}
+@media (max-width: 699px) and (max-height: 699px) {
+  /* a short phone cannot hold a picture, a caption and a whole question at once: keep the page natural,
+     pin the way in, and let the caption and question scroll under it exactly as the explain card does */
+  .lesson:has(.activity--hook) .activity--hook .activity__actions {
+    position: sticky; bottom: 0; z-index: 15;
+    margin-top: var(--s4); padding-block: var(--s3) calc(var(--s3) + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    box-shadow: 0 -14px 16px -14px color-mix(in srgb, var(--text) 35%, transparent);
+  }
+}
 /* ===== the concept card on a phone: the reading column is the card ==========
    The teaching card is the one a child reads most. Beside an 84 px Hooty the paragraph had a ~190 px column,
    so a single sentence broke into 21 choppy lines and the Next button fell 189 px under the fold on 19 of 25

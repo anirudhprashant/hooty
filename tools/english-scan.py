@@ -98,17 +98,36 @@ STRICT = [False]
 _WORDS_FILE = f'{HERE}/vendor/english-words.txt'
 ENGLISH_WORDS = set(open(_WORDS_FILE).read().split()) if os.path.exists(_WORDS_FILE) else set()
 
+# A word fragment cut off the front keeps the rest of the word's first consonant cluster: `rro` from
+# "surrounded", `nded` likewise. An ordinary English word opens on one of these (or on a vowel), so a
+# token that does not is debris, whatever vowels it carries. Four consonants in a row are NOT debris:
+# real words hold them across a syllable break (`relights`' ghts, `glimpsed`' mpss, `unsprayed`' nspr),
+# which is why the old "four consonants" test hid the very shape this scanner exists for (#11).
+ENGLISH_ONSETS = {
+    'bl', 'br', 'ch', 'chr', 'cl', 'cr', 'cz', 'dr', 'dw', 'fl', 'fr', 'gh', 'gl', 'gn', 'gr', 'gy',
+    'jh', 'jn', 'kh', 'kl', 'kn', 'kr', 'kv', 'll', 'mb', 'mn', 'ng', 'ph', 'pl', 'pn', 'pr', 'ps',
+    'qu', 'rh', 'sc', 'scr', 'sh', 'shl', 'shr', 'sk', 'sl', 'sm', 'sn', 'sp', 'sph', 'spl', 'spr',
+    'sq', 'squ', 'st', 'str', 'sv', 'sw', 'th', 'thr', 'thw', 'tr', 'ts', 'tw', 'vr', 'wh', 'wr',
+}
+
 
 def plausible(word):
-    """Could this be an English word at all? A cut word is usually not: `rro` has no vowel, `nded` starts
-    on four consonants. A real word is settled by the 51k ordinary-English list rather than a vowel guess
-    (`unobstructed`, `anthropologist` are words and must not be reported). Used only to narrow the review
-    list under --strict, never to clear a hit outside it."""
-    if word.lower() in ENGLISH_WORDS:
+    """Could this be an English word at all? Settled by the 51k ordinary-English list first, so real
+    words the old heuristic threw away (`relights`, `anthropologist`) are never reported. A token the
+    list does not hold is implausible when it has no vowel or opens on a consonant cluster no English
+    word opens on (`rro`, `nded`, `srro`); anything else stays plausible, because our corpus carries
+    names and borrowings the list has never seen. Used only to narrow the review list under --strict,
+    never to clear a hit outside it."""
+    low = word.lower()
+    if low in ENGLISH_WORDS:
         return True
-    if set(word) & set('aeiouy'):
-        return not re.search(r'[bcdfghjklmnpqrstvwxz]{4}', word)
-    return False
+    if not re.search(r'[aeiouy]', low):
+        return False
+    onset = re.match(r"[^aeiouy']+", low)
+    if onset and len(onset.group(0)) >= 2 and onset.group(0) not in ENGLISH_ONSETS:
+        return False
+    return True
+
 
 
 SHORT_OK = {'a', 'i', 'an', 'of', 'to', 'in', 'on', 'at', 'by', 'is', 'it', 'as', 'or', 'no', 'so', 'we',
@@ -178,7 +197,8 @@ def scan_string(text, counts, rank):
     if tokens and len(tokens) >= 5:
         head = tokens[0]
         if head.islower() and head.isalpha() and len(head) >= 2 and counts[head] <= 1:
-            hits.append(f'sentence opens on a fragment {head!r}')
+            if not (STRICT[0] and plausible(head)):
+                hits.append(f'sentence opens on a fragment {head!r}')
     return hits
 
 
@@ -221,7 +241,25 @@ def self_test():
         if hits:
             print(f'  FAIL it now flags {why}: {text[:58]} -> {hits[0]}')
             bad += 1
-    print(f'  self-test: {len(DAMAGED)} damaged strings, {len(CLEAN)} clean traps, {bad} wrong')
+    # --strict has to see the shape #11 was filed for (two fragments whose letters were duplicated as
+    # well as split, which no pair/triple join can prove) and must not see real words with four
+    # consonants in a row, which the old heuristic treated as debris.
+    STRICT[0] = True
+    try:
+        dam = scan_string(DAMAGED[0][0], counts, {})
+        if not any('rro' in h or 'nded' in h for h in dam):
+            print(f'  FAIL --strict can no longer see a split word with duplicated letters: {dam}')
+            bad += 1
+        for text in ('The street lamp relights itself and a llama glimpsed the stream.',
+                     'The farmer unsprayed the rows and the class sketched a shrub.'):
+            hits = scan_string(text, counts, {})
+            if hits:
+                print(f'  FAIL --strict flags real four-consonant words: {text[:40]} -> {hits[0]}')
+                bad += 1
+    finally:
+        STRICT[0] = False
+    print(f'  self-test: {len(DAMAGED)} damaged strings, {len(CLEAN)} clean traps, 1 strict damage '
+          f'shape, 2 strict clean traps, {bad} wrong')
     return bad
 
 
@@ -234,7 +272,7 @@ def main():
     parser.add_argument('--rebuild', action='store_true', help='rebuild the cached word list first')
     parser.add_argument('--self-test', action='store_true', help='prove the shapes still see damage')
     parser.add_argument('--strict', action='store_true',
-                        help='only words that could not be English at all (no vowel, four consonants in a row)')
+                        help='only words that could not be English at all (no vowel, or a consonant group no word opens on)')
     args = parser.parse_args()
 
     if args.self_test:
