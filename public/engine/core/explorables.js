@@ -5,6 +5,7 @@
 
 import { t as words } from './i18n.js';   // `t` is already a draw() parameter name
 import { WORLD_LAND } from './world-land.js';
+import { SOUTH_ASIA } from './south-asia.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const INK = '#2a1a4a', C = { o: '#ff7a59', y: '#ffb703', b: '#3a86ff', g: '#06a77d', p: '#8338ec', sky: '#bde0fe', cream: '#fff7e8' };
@@ -5841,35 +5842,187 @@ export const WIDGETS = {
     about: 'Moving one tonne of goods 100 to 2,000 km by road, rail, air or water, with the cost and the time each takes. The cheapest way is slow; the fastest is dear. For transport, roadways, railways, airways, waterways, and the lifelines of a country.',
     params: {},
     sliders: [['mode', 'How is it carried?', 0, 3, 1, 0], ['km', 'Distance (km)', 100, 2000, 100, 500]],
-    sliderText: (v, key) => (key === 'mode' ? ['by road','by rail','by air','by water'][v.mode] : ''),
+    sliderText: (v, key) => (key === 'mode' ? ['by road', 'by rail', 'by air', 'by water'][v.mode] : ''),
+    // The load's cost and time are printed on the card, in the tag hanging on the load, so the sentence is spoken and
+    // not printed a second time under the card where it would push Next off a phone.
+    cardReadout: true,
     draw(v) {
-      const km = v.km, mode = Math.max(0, Math.min(3, v.mode | 0));
+      const km = Math.max(100, Math.min(2000, Math.round((v.km || 500) / 100) * 100));
+      const mode = Math.max(0, Math.min(3, v.mode | 0));
       const ways = [
-        { n: 'Road', rate: 8, speed: 45, load: 2 },
-        { n: 'Rail', rate: 2, speed: 55, load: 6 },
-        { n: 'Air', rate: 25, speed: 700, load: 4 },
-        { n: 'Water', rate: 1.2, speed: 20, load: 12 },
+        { n: 'Road', rate: 8, speed: 45, load: 2, tint: '#E8853A' },
+        { n: 'Rail', rate: 2, speed: 55, load: 6, tint: '#3A7BD5' },
+        { n: 'Air', rate: 25, speed: 700, load: 4, tint: '#8338EC' },
+        { n: 'Water', rate: 1.2, speed: 20, load: 12, tint: '#0E8A6B' },
       ];
-      const rows = ways.map((w, i) => ({ ...w, i, cost: Math.round(w.rate * km), hours: Math.round((km / w.speed + w.load) * 10) / 10 }));
-      const maxCost = Math.max(...rows.map((r) => r.cost));
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, `One tonne of goods, ${km} km`, { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, 'cost and time by each way', { z: 14, w: 600, a: 'end', f: '#7a6b99' }));
-      rows.forEach((r, j) => {
-        const y = 52 + j * 52, sel = j === mode;
-        kids.push(R(12, y, 576, 44, sel ? '#fff3d6' : '#ffffff', { w: sel ? 3 : 1.5, s: sel ? '#e8b44a' : '#e3dccb', r: 12 }));
-        kids.push(T(30, y + 28, r.n, { z: 17, w: 800, a: 'start', f: INK }));
-        const bw = Math.max(6, (r.cost / maxCost) * 240);
-        kids.push(R(116, y + 15, 240, 14, '#f1ecdf', { w: 0, r: 7 }));
-        kids.push(R(116, y + 15, bw, 14, sel ? C.o : C.b, { w: 0, r: 7 }));
-        kids.push(T(368, y + 28, `₹${r.cost.toLocaleString('en-IN')}`, { z: 15, w: 700, a: 'start', f: sel ? '#a05600' : '#4a3b6b' }));
-        kids.push(T(500, y + 28, `${r.hours} h`, { z: 15, w: 700, a: 'start', f: '#4a3b6b' }));
-      });
-      kids.push(T(300, 282, 'road: door to door · rail: bulk · air: urgent · water: heavy and slow', { z: 14, w: 600, f: '#8a7aa8' }));
-      const r = rows[mode];
+      const rows = ways.map((w) => ({ ...w, cost: Math.round(w.rate * km), hours: Math.round((km / w.speed + w.load) * 10) / 10 }));
+      const now = rows[mode];
       const cheap = rows.reduce((a, x) => (x.cost < a.cost ? x : a), rows[0]);
       const fast = rows.reduce((a, x) => (x.hours < a.hours ? x : a), rows[0]);
-      return { kids, say: `By ${r.n.toLowerCase()}: about ₹${r.cost.toLocaleString('en-IN')} and ${r.hours} hours for one tonne over ${km} km. ${cheap.n.toLowerCase()} is the cheapest way and ${fast.n.toLowerCase()} the fastest, so the choice depends on what the goods are and how soon they are needed.` };
+      const rupees = (n) => `₹${n.toLocaleString('en-IN')}`;
+      const spell = (h) => (h >= 48 ? `${Math.round(h / 24)} days` : h >= 10 ? `${Math.round(h)} hours` : `${h} hours`);
+
+      // ---- the valley, seen from the bank: sky, two hill layers with a town, a railway on the far slope, a river
+      // that runs across the middle, and the near bank the load stands on. The bands are not parallel rulers: the
+      // road curves up to meet the river's edge at the right, which is what makes it a place rather than a chart.
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'fr-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFE2B0' }), s('stop', { offset: '100%', 'stop-color': '#FFF9EC' })]),
+        s('linearGradient', { id: 'fr-water', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#CBE7F7' }), s('stop', { offset: '60%', 'stop-color': '#9AC8E8' }), s('stop', { offset: '100%', 'stop-color': '#7CB2D8' })]),
+        s('linearGradient', { id: 'fr-bank', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#E8D3A6' }), s('stop', { offset: '100%', 'stop-color': '#D3B985' })]),
+        s('radialGradient', { id: 'fr-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '0.55' }), s('stop', { offset: '70%', 'stop-color': '#FFD451', 'stop-opacity': '0.16' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+        s('linearGradient', { id: 'fr-tag', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFFDF6' }), s('stop', { offset: '100%', 'stop-color': '#FBF3DF' })]),
+      ]), R(0, 0, W, H, '#FFFDF6', { w: 0 })];
+      kids.push(R(0, 0, W, 190, 'url(#fr-sky)', { w: 0 }));
+      kids.push(CIRC(516, 52, 34, 'url(#fr-sun)', { w: 0 }));
+      kids.push(CIRC(516, 52, 15, '#FFC94D', { w: 0 }));
+      kids.push(CIRC(516, 52, 15, 'none', { s: '#F0A93B', w: 2 }));
+      for (const [cx, cy, rx] of [[286, 44, 32], [326, 38, 21], [92, 78, 25], [124, 73, 17]]) {
+        kids.push(s('ellipse', { cx, cy, rx, ry: rx * 0.4, fill: '#FFFDF6', opacity: '0.9' }));
+      }
+      // far ridge, then the nearer one the town stands on; the near ridge is drawn over the rail line later
+      kids.push(s('path', { d: 'M 0 158 Q 70 96 148 132 Q 214 162 280 128 Q 352 90 424 126 Q 486 156 546 122 Q 578 104 600 116 L 600 210 L 0 210 Z', fill: '#D9E9C6' }));
+      kids.push(s('path', { d: 'M 0 186 Q 108 150 214 172 Q 312 194 404 168 Q 486 146 600 166 L 600 220 L 0 220 Z', fill: '#B4D497' }));
+      for (const [tx, ty, ts] of [[62, 190, 0.95], [104, 182, 0.7]]) {
+        kids.push(L(tx, ty, tx, ty - 11 * ts, '#7A5A32', 3.2 * ts));
+        kids.push(CIRC(tx, ty - 16 * ts, 9.5 * ts, '#6E9B4E', { w: 1.5 * ts, s: '#557B3A' }));
+      }
+      const town = (cx, by, sc) => {
+        kids.push(s('ellipse', { cx, cy: by + 1, rx: 44 * sc, ry: 3.2 * sc, fill: 'rgba(70,60,20,0.15)' }));
+        for (const [dx, w, h, c] of [[-26, 22, 14, '#F7E7C6'], [-2, 18, 18, '#EFD9AE'], [20, 24, 12, '#F7E7C6']]) {
+          const x = cx + dx * sc, y = by - h * sc;
+          kids.push(R(x, y, w * sc, h * sc, c, { w: 1.5 * sc, s: '#8A6B43', r: 1.2 * sc }));
+          kids.push(s('path', { d: `M ${x - 3 * sc} ${y} L ${x + (w / 2) * sc} ${y - 7.5 * sc} L ${x + (w + 3) * sc} ${y} Z`, fill: '#C0533A', stroke: '#8C3626', 'stroke-width': 1.3 * sc, 'stroke-linejoin': 'round' }));
+        }
+        kids.push(L(cx + 34 * sc, by, cx + 34 * sc, by - 18 * sc, '#8A6B43', 1.8 * sc));
+        kids.push(R(cx + 28 * sc, by - 24 * sc, 12 * sc, 7 * sc, '#B9CBD4', { w: 1.2 * sc, s: '#6E7F88', r: 1 * sc }));
+      };
+      town(468, 168, 0.8);
+      // ---- the railway: a sleeper bed with two steel rails, running along the far slope
+      const railY = (x) => 200 - x * 0.016;
+      for (let x = 4; x < 600; x += 24) {
+        const y = railY(x);
+        kids.push(R(x, y - 4.6, 11, 10, '#8A6A3E', { w: 0, r: 2 }));
+      }
+      kids.push(s('path', { d: `M 0 ${railY(0) - 3.2} L 600 ${railY(600) - 3.2}`, fill: 'none', stroke: '#9C9C98', 'stroke-width': 3 }));
+      kids.push(s('path', { d: `M 0 ${railY(0) + 3.2} L 600 ${railY(600) + 3.2}`, fill: 'none', stroke: '#9C9C98', 'stroke-width': 3 }));
+      // ---- the river: a broad band with a meandering far edge and a hard near edge, the near edge the bank the
+      // road and the load stand on
+      kids.push(s('path', { d: 'M 0 206 Q 120 198 240 204 Q 360 210 470 200 Q 540 194 600 198 L 600 268 Q 470 262 360 266 Q 220 271 120 266 Q 60 263 0 264 Z', fill: 'url(#fr-water)' }));
+      kids.push(s('path', { d: 'M 0 206 Q 120 198 240 204 Q 360 210 470 200 Q 540 194 600 198', fill: 'none', stroke: '#6E9448', 'stroke-width': 4.5 }));
+      for (let i = 0; i < 10; i++) {
+        const y = 216 + (i % 5) * 9, x = 20 + ((i * 149) % 500);
+        kids.push(L(x, y, x + 30 - (i % 3) * 6, y, '#FFFFFF', 1.8, { opacity: String(0.34 - (i % 5) * 0.04), 'stroke-linecap': 'round' }));
+      }
+      // the sun's reflection sits under it, broken into short strokes
+      for (let i = 0; i < 5; i++) {
+        kids.push(L(500 - i * 4, 214 + i * 9, 534 + i * 3, 214 + i * 9, '#FFF3C9', 2.6, { opacity: String(0.5 - i * 0.07), 'stroke-linecap': 'round' }));
+      }
+      // ---- the near bank: the road curves up from the bottom-left and meets the water's edge at the right
+      kids.push(s('path', { d: 'M 0 264 Q 120 260 220 268 Q 360 278 600 266 L 600 300 L 0 300 Z', fill: 'url(#fr-bank)' }));
+      kids.push(s('path', { d: 'M 0 264 Q 120 260 220 268 Q 360 278 600 266', fill: 'none', stroke: '#B59A68', 'stroke-width': 3 }));
+      // the road itself: a pale track worn into the bank, its two ruts following the curve
+      kids.push(s('path', { d: 'M 0 284 Q 150 276 300 288 Q 460 300 600 288 L 600 300 L 0 300 Z', fill: '#E8D2A4' }));
+      for (const off of [2, 8]) {
+        kids.push(s('path', { d: `M 0 ${290 + off} Q 150 ${282 + off} 300 ${294 + off} Q 460 ${306 + off} 600 ${294 + off}`, fill: 'none', stroke: '#CBB083', 'stroke-width': 2.4, opacity: '0.75' }));
+      }
+      // grass tufts on the near bank, so the frame has something at its own edge
+      for (const [gx, gy] of [[26, 296], [58, 299], [404, 296], [470, 299], [540, 297]]) {
+        kids.push(s('path', { d: `M ${gx} ${gy} q 2 -9 4 -1 q 3 -8 5 0 q 3 -6 4 1 Z`, fill: '#8FB86A', stroke: '#557B3A', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }));
+      }
+
+      // ---- one tonne of goods: the same crate, on whichever way carries it
+      const crate = (cx, by, w, tint) => {
+        const h = w * 0.76, x = cx - w / 2, y = by - h;
+        kids.push(R(x, y, w, h, '#E0AE63', { w: 2.2, s: '#8A5A2B', r: 2 }));
+        kids.push(L(x + 3, y + 3, x + w - 3, y + h - 3, '#B9803C', 2.6));
+        kids.push(L(x + w - 3, y + 3, x + 3, y + h - 3, '#B9803C', 2.6));
+        kids.push(R(x, y + h * 0.42, w, 3.4, tint, { w: 0 }));
+      };
+      const shadow = (cx, by, w, a = 0.2) => kids.push(s('ellipse', { cx, cy: by + 2, rx: w * 0.55, ry: 5, fill: `rgba(70,54,20,${a})` }));
+
+      if (mode === 0) {
+        // a flatbed lorry in the near foreground, the crate lashed down behind the cab. Every part is measured off
+        // the bed, so the load sits on it and the wheels stand on the bank at any scale.
+        const bx = 226, by = 294, sc = 1.5;
+        const bed = by - 15 * sc, bedW = 54 * sc, bedX = bx - 38 * sc;
+        shadow(bx, by, 64 * sc);
+        kids.push(R(bedX, bed, bedW, 8 * sc, '#4A3B6B', { w: 2.2, s: '#2F2440', r: 2 * sc }));
+        crate(bx - 14 * sc, bed, 22 * sc, '#E8853A');
+        kids.push(L(bx - 24 * sc, bed - 2, bx - 24 * sc, bed - 19 * sc, '#8A5A2B', 2.6));
+        kids.push(L(bx - 4 * sc, bed - 2, bx - 4 * sc, bed - 19 * sc, '#8A5A2B', 2.6));
+        kids.push(s('path', { d: `M ${bedX + bedW} ${by - 4} L ${bedX + bedW} ${by - 28 * sc} L ${bx + 26 * sc} ${by - 34 * sc} L ${bx + 38 * sc} ${by - 33 * sc} L ${bx + 42 * sc} ${by - 6} Z`, fill: '#F2A03C', stroke: '#9A4A0C', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+        // the cab has to look like a cab: a door, a handle, a mirror, a lamp and a driver in the glass
+        kids.push(R(bx + 24 * sc, by - 30 * sc, 9.4 * sc, 9.4 * sc, '#CFE6F2', { w: 1.8, s: '#6E7F88', r: 1.4 }));
+        kids.push(CIRC(bx + 27.4 * sc, by - 24.6 * sc, 2.1 * sc, '#6B5A8A', { w: 0 }));
+        kids.push(s('path', { d: `M ${bx + 24.6 * sc} ${by - 21 * sc} q ${2.4 * sc} ${-3.4 * sc} ${5 * sc} 0 Z`, fill: '#6B5A8A', stroke: 'none' }));
+        kids.push(L(bedX + bedW + 8 * sc, by - 30 * sc, bedX + bedW + 8 * sc, by - 9 * sc, '#C97C24', 1.8));
+        kids.push(L(bedX + bedW + 10 * sc, by - 17 * sc, bedX + bedW + 13 * sc, by - 17 * sc, '#8A4A0C', 1.8, { 'stroke-linecap': 'round' }));
+        kids.push(L(bx + 40 * sc, by - 30 * sc, bx + 47 * sc, by - 30 * sc, '#4A3B6B', 1.6));
+        kids.push(R(bx + 45 * sc, by - 33 * sc, 4 * sc, 6 * sc, '#4A3B6B', { w: 1.2, s: '#2F2440', r: 1 }));
+        kids.push(CIRC(bx + 39 * sc, by - 11 * sc, 2.3 * sc, '#FFE9A8', { w: 1.2, s: '#C98A20' }));
+        kids.push(R(bx + 40 * sc, by - 8 * sc, 5 * sc, 4 * sc, '#2F2440', { w: 0, r: 1 }));
+        for (const wx of [bx - 26 * sc, bx + 26 * sc]) {
+          kids.push(s('path', { d: `M ${wx - 10.5 * sc} ${by - 10 * sc} A ${10.5 * sc} ${10.5 * sc} 0 0 1 ${wx + 10.5 * sc} ${by - 10 * sc}`, fill: 'none', stroke: '#2F2440', 'stroke-width': 2.4 * sc }));
+          kids.push(CIRC(wx, by - 7 * sc, 7 * sc, '#2F2440', { w: 0 }));
+          kids.push(CIRC(wx, by - 7 * sc, 3 * sc, '#B9B2C6', { w: 0 }));
+        }
+      } else if (mode === 1) {
+        // a goods engine with an open wagon, on the rails
+        const bx = 320, sc = 1.25, by = railY(bx) - 8.6;
+        shadow(bx - 26, by, 128, 0.16);
+        kids.push(R(bx - 86, by - 17, 56, 12, '#4A3B6B', { w: 2.2, s: '#2F2440', r: 2 }));
+        crate(bx - 72, by - 18, 26, '#3A7BD5');
+        crate(bx - 44, by - 18, 22, '#3A7BD5');
+        kids.push(s('path', { d: `M ${bx - 22} ${by - 4} L ${bx - 22} ${by - 28} L ${bx - 6} ${by - 35} L ${bx + 10} ${by - 35} L ${bx + 15} ${by - 4} Z`, fill: '#3A7BD5', stroke: '#1E4E8C', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+        kids.push(R(bx - 4, by - 31, 11, 9, '#CFE6F2', { w: 1.5, s: '#6E7F88', r: 1.2 }));
+        kids.push(L(bx - 15, by - 36, bx - 15, by - 44, '#4A3B6B', 4.5, { 'stroke-linecap': 'round' }));
+        kids.push(s('ellipse', { cx: bx - 15, cy: by - 47, rx: 7, ry: 4.6, fill: '#E6E1EE', opacity: '0.9' }));
+        kids.push(R(bx - 24, by - 7, 42, 4, '#2F2440', { w: 0, r: 1 }));
+        for (const wx of [bx - 76, bx - 56, bx - 36, bx - 12, bx + 6]) {
+          kids.push(CIRC(wx, by, 5.4, '#2F2440', { w: 0 }));
+          kids.push(CIRC(wx, by, 2.2, '#B9B2C6', { w: 0 }));
+        }
+      } else if (mode === 2) {
+        // a cargo plane climbing over the valley, the crate in its open hold
+        const bx = 322, by = 92, sc = 1.15;
+        kids.push(s('path', { d: `M ${bx - 58} ${by} Q ${bx - 50} ${by - 13} ${bx - 18} ${by - 14} L ${bx + 32} ${by - 13} Q ${bx + 54} ${by - 13} ${bx + 60} ${by - 2} Q ${bx + 56} ${by + 7} ${bx + 36} ${by + 8} L ${bx - 28} ${by + 9} Q ${bx - 54} ${by + 9} ${bx - 58} ${by} Z`, fill: '#FBF7EE', stroke: '#4A3B6B', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+        kids.push(s('path', { d: `M ${bx - 8} ${by + 5} L ${bx + 28} ${by + 24} L ${bx + 44} ${by + 24} L ${bx + 20} ${by + 4} Z`, fill: '#DCD3C6', stroke: '#4A3B6B', 'stroke-width': 2.1, 'stroke-linejoin': 'round' }));
+        kids.push(s('path', { d: `M ${bx - 32} ${by + 1} L ${bx - 44} ${by - 24} L ${bx - 28} ${by - 24} L ${bx - 14} ${by - 3} Z`, fill: '#8338EC', stroke: '#4A1F86', 'stroke-width': 2.1, 'stroke-linejoin': 'round' }));
+        kids.push(s('path', { d: `M ${bx + 22} ${by - 12} L ${bx + 24} ${by - 27} L ${bx + 33} ${by - 26} L ${bx + 33} ${by - 11} Z`, fill: '#8338EC', stroke: '#4A1F86', 'stroke-width': 2.1, 'stroke-linejoin': 'round' }));
+        kids.push(CIRC(bx + 63, by - 1, 7, '#E8E2F2', { w: 0, x: { opacity: 0.5 } }));
+        kids.push(L(bx + 61, by - 9, bx + 61, by + 7, '#4A3B6B', 2.2));
+        for (let i = 0; i < 3; i++) kids.push(R(bx - 2 + i * 12, by - 5, 5, 4, '#4A3B6B', { w: 0, r: 1 }));
+        kids.push(R(bx + 26, by - 8, 10, 8, '#E0AE63', { w: 1.5, s: '#8A5A2B', r: 1 }));
+        // speed lines behind the tail
+        for (let i = 0; i < 3; i++) kids.push(L(bx - 70 - i * 10, by - 6 + i * 5, bx - 56 - i * 10, by - 6 + i * 5, '#C9BCA6', 2.2, { opacity: String(0.5 - i * 0.12), 'stroke-linecap': 'round' }));
+      } else {
+        // a barge on the river, the crate on its deck
+        const bx = 330, by = 236, sc = 1.3;
+        shadow(bx, by + 10, 108, 0.14);
+        kids.push(s('path', { d: `M ${bx - 66} ${by - 7} L ${bx + 56} ${by - 11} L ${bx + 70} ${by + 3} L ${bx + 60} ${by + 12} L ${bx - 60} ${by + 14} L ${bx - 72} ${by + 4} Z`, fill: '#6B5A8A', stroke: '#33284F', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+        kids.push(R(bx - 58, by - 9, 9, 18, '#8A7AA8', { w: 1.8, s: '#33284F', r: 1 }));
+        kids.push(R(bx - 44, by - 23, 28, 13, '#F7E7C6', { w: 2, s: '#8A6B43', r: 2 }));
+        kids.push(R(bx - 37, by - 19, 8, 7, '#CFE6F2', { w: 1.3, s: '#6E7F88', r: 1 }));
+        crate(bx + 6, by - 11, 36, '#0E8A6B');
+        kids.push(L(bx - 72, by + 19, bx - 44, by + 19, '#FFFFFF', 2.6, { opacity: '0.75', 'stroke-linecap': 'round' }));
+        kids.push(L(bx - 82, by + 26, bx - 50, by + 26, '#FFFFFF', 2.2, { opacity: '0.45', 'stroke-linecap': 'round' }));
+      }
+
+      // A few birds over the water and a bush at the near corner: the frame has something of its own, which is what
+      // stops a landscape of bands reading as a chart.
+      for (const [bx0, by0, bw] of [[150, 50, 7], [170, 43, 5.6], [188, 52, 6.4]]) {
+        kids.push(s('path', { d: `M ${bx0 - bw} ${by0} q ${bw * 0.5} ${-bw * 0.55} ${bw} 0 q ${bw * 0.5} ${-bw * 0.55} ${bw} 0`, fill: 'none', stroke: '#6B5A8A', 'stroke-width': 1.7, 'stroke-linecap': 'round', opacity: '0.75' }));
+      }
+      kids.push(s('path', { d: 'M -6 300 Q 6 268 26 262 Q 44 258 52 276 Q 60 292 56 300 Z', fill: '#7FA95E', stroke: '#4F7238', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      kids.push(s('path', { d: 'M 18 300 Q 22 282 34 280 Q 44 279 46 292 Q 47 298 45 300 Z', fill: '#93BC72', stroke: '#4F7238', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
+      // ---- the tag, hanging on the load: paper with a punched eyelet, cost and time in large type
+      kids.push(R(16, 14, 208, 90, 'rgba(60,44,18,0.16)', { w: 0, r: 13, x: { transform: 'translate(1.5 3)' } }));
+      kids.push(R(16, 14, 208, 90, 'url(#fr-tag)', { w: 2, s: '#D8B96A', r: 13 }));
+      kids.push(CIRC(34, 30, 5, '#FFFDF6', { w: 2, s: '#C9A24A' }));
+      kids.push(T(50, 37, `ONE TONNE · ${km} KM`, { z: 14, w: 700, a: 'start', f: '#8A7AA8' }));
+      kids.push(T(50, 75, rupees(now.cost), { z: 31, w: 800, a: 'start', f: '#2F2440' }));
+      kids.push(T(50, 96, spell(now.hours), { z: 18, w: 700, a: 'start', f: '#4A3B6B' }));
+      return { kids, say: `By ${now.n.toLowerCase()}: about ${rupees(now.cost)} and ${spell(now.hours)} for one tonne over ${km} km. ${cheap.n.toLowerCase()} is the cheapest way and ${fast.n.toLowerCase()} the fastest, so the choice depends on what the goods are and how soon they are needed.` };
     },
   },
   cropyear: {
@@ -6415,57 +6568,115 @@ export const WIDGETS = {
     subject: 'social',
     about: 'India in the middle of a compass: which country lies in each direction, whether the border is on land or across the sea, and how far each one reaches. For India and her neighbours, directions, land borders and maritime neighbours.',
     params: {},
-    sliders: [['pick', 'Which neighbour? (slide to look around)', 0, 7, 1, 0]],
+    sliders: [['pick', 'Which neighbour?', 0, 7, 1, 0]],
+    // A child turns the page between countries. A slider dragged to "the fifth neighbour" is a form field, and the
+    // number the engine used to print (the range is 7, so it counted) told a child nothing: the card prints the name.
+    pagedControl: 'pick',
+    // The map carries the read-out: the picked country lights up, and its name and direction sit on the plate, so a
+    // sentence repeated under the card would only push Next down a phone screen.
+    cardReadout: true,
     draw(v) {
       const all = [
-        { n: 'Pakistan', dir: 'north-west', sea: false, note: 'It shares a long land border with India.' },
-        { n: 'Afghanistan', dir: 'north-west', sea: false, note: 'It lies beyond the north-west, on land.' },
-        { n: 'China', dir: 'north', sea: false, note: 'It is the largest neighbour, with the Himalayas between.' },
-        { n: 'Nepal', dir: 'north', sea: false, note: 'It is a Himalayan land neighbour.' },
-        { n: 'Bhutan', dir: 'north-east', sea: false, note: 'It is a small Himalayan land neighbour.' },
-        { n: 'Bangladesh', dir: 'east', sea: false, note: 'It shares history, culture and language with India.' },
-        { n: 'Myanmar', dir: 'east', sea: false, note: 'It is India\u2019s eastern land neighbour.' },
-        { n: 'Sri Lanka', dir: 'south', sea: true, note: 'It is an island across the sea.' },
+        { id: 'pakistan', n: 'Pakistan', dir: 'north-west', sea: false, note: 'It shares a long land border with India.' },
+        { id: 'afghanistan', n: 'Afghanistan', dir: 'north-west', sea: false, note: 'It lies beyond the north-west, on land.' },
+        { id: 'china', n: 'China', dir: 'north', sea: false, note: 'It is the largest neighbour, with the Himalayas between.' },
+        { id: 'nepal', n: 'Nepal', dir: 'north', sea: false, note: 'It is a Himalayan land neighbour.' },
+        { id: 'bhutan', n: 'Bhutan', dir: 'north-east', sea: false, note: 'It is a small Himalayan land neighbour.' },
+        { id: 'bangladesh', n: 'Bangladesh', dir: 'east', sea: false, note: 'It shares history, culture and language with India.' },
+        { id: 'myanmar', n: 'Myanmar', dir: 'east', sea: false, note: 'It is India\u2019s eastern land neighbour.' },
+        { id: 'sri-lanka', n: 'Sri Lanka', dir: 'south', sea: true, note: 'It is an island across the sea.' },
       ];
       const pick = Math.max(0, Math.min(7, v.pick | 0));
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, 'India and her neighbours', { z: 16, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, 'N up the page', { z: 15, w: 600, a: 'end', f: '#7a6b99' }));
-      // a three by three compass: the cells hold the neighbours that lie that way
-      const cells = [
-        { gx: 0, gy: 0, title: 'north-west', names: [0, 1] },
-        { gx: 1, gy: 0, title: 'north', names: [2, 3] },
-        { gx: 2, gy: 0, title: 'north-east', names: [4] },
-        { gx: 0, gy: 1, title: 'west', names: [] },
-        { gx: 1, gy: 1, title: 'India', names: [] },
-        { gx: 2, gy: 1, title: 'east', names: [5, 6] },
-        { gx: 0, gy: 2, title: 'south-west', names: [] },
-        { gx: 1, gy: 2, title: 'south', names: [7] },
-        { gx: 2, gy: 2, title: 'south-east', names: [] },
-      ];
-      cells.forEach((c) => {
-        const x = 18 + c.gx * 190, y = 42 + c.gy * 72;
-        const isIndia = c.title === 'India';
-        kids.push(R(x, y, 176, 64, isIndia ? '#f1e6ff' : '#ffffff', { w: 2, s: isIndia ? '#9b7bd0' : '#e3dccb', r: 12 }));
-        kids.push(T(x + 88, y + 17, c.title, { z: 15, w: 700, f: isIndia ? '#6b4a9e' : '#8d80a8' }));
-        if (isIndia) {
-          kids.push(T(x + 88, y + 46, 'India', { z: 19, w: 800, f: '#4b2597' }));
-          return;
+      // A window on the subcontinent, drawn from real coastlines and borders at equal scale across and down, so the
+      // shapes are the ones on an atlas and not a diagram of them. 600 units is 71 degrees of longitude at India's
+      // latitude; the same 8.95 units a degree down puts the card's 300 at 33 degrees, which holds Nepal to Lanka.
+      const K = 8.95, CL = Math.cos((21 * Math.PI) / 180), LAT1 = 38.2, LON0 = 55, X0 = 98;
+      const lonX = (lon) => +(X0 + (lon - LON0) * K * CL).toFixed(1);
+      const latY = (lat) => +((LAT1 - lat) * K).toFixed(1);
+      const ring = (a) => {
+        let d = '';
+        for (let i = 0; i < a.length; i += 2) d += `${i ? ' L ' : 'M '}${lonX(a[i])} ${latY(a[i + 1])}`;
+        return `${d} Z`;
+      };
+      // Where each name sits, and how big. A name is print on a map, not a label on a card: 15 units is the floor and
+      // the picked one grows to 18, which is what makes the choice read without colour.
+      const NAME = {
+        pakistan: [69.6, 29.9, 17], afghanistan: [65.9, 34.2, 16], china: [85.2, 34.8, 17],
+        nepal: [83.9, 28.15, 15.5], bhutan: [90.4, 27.45, 15], bangladesh: [90.1, 23.4, 16],
+        myanmar: [96.4, 21.0, 16], 'sri-lanka': [86.2, 6.7, 16],
+      };
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'nb-sea', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+          s('stop', { offset: '0%', 'stop-color': '#DCEFFC' }),
+          s('stop', { offset: '55%', 'stop-color': '#B6DAF0' }),
+          s('stop', { offset: '100%', 'stop-color': '#A2CBE9' }),
+        ]),
+        s('radialGradient', { id: 'nb-glow' }, [
+          s('stop', { offset: '0%', 'stop-color': '#FFE0A0', 'stop-opacity': '0.85' }),
+          s('stop', { offset: '65%', 'stop-color': '#FFD98A', 'stop-opacity': '0.34' }),
+          s('stop', { offset: '100%', 'stop-color': '#FFD98A', 'stop-opacity': '0' }),
+        ]),
+      ]), R(0, 0, W, H, 'url(#nb-sea)', { w: 0 })];
+      // A few long swells, so the sea is water and not a blue rectangle.
+      for (let i = 0; i < 3; i++) {
+        kids.push(s('path', {
+          d: `M -20 ${206 + i * 36} q 46 -8 92 0 t 92 0 t 92 0 t 92 0 t 92 0 t 92 0 t 92 0`,
+          fill: 'none', stroke: '#ffffff', 'stroke-opacity': String(0.2 - i * 0.05), 'stroke-width': 2,
+        }));
+      }
+      // India is where the child stands: a warm pool of light behind it, no invented border.
+      kids.push(CIRC(lonX(79), latY(22), 104, 'url(#nb-glow)', { w: 0 }));
+      // Land casts a shadow on the sea, the one depth cue a flat map can carry.
+      kids.push(s('g', { transform: 'translate(2 3.6)' },
+        SOUTH_ASIA.flatMap((c) => c.rings.map((a) => s('path', { d: ring(a), fill: 'rgba(24,54,58,0.20)', stroke: 'none' })))));
+      const ORDER = ['china', 'myanmar', 'bangladesh', 'nepal', 'bhutan', 'pakistan', 'afghanistan', 'sri-lanka', 'india'];
+      for (const id of ORDER) {
+        const c = SOUTH_ASIA.find((o) => o.id === id);
+        const idx = all.findIndex((o) => o.id === id);
+        const on = idx === pick;
+        const fill = on ? '#FFA24D' : id === 'india' ? '#FBE7C4' : id === 'china' ? '#C9DFAC' : '#A9CD8B';
+        const line = on ? '#9A4A0C' : id === 'india' ? '#C08A2A' : '#6E9448';
+        for (const a of c.rings) {
+          const node = s('path', { d: ring(a), fill, stroke: line, 'stroke-width': on ? 2.6 : 1.3, 'stroke-linejoin': 'round' });
+          // The map is a control too: a tap picks that country (the page-turner below is the keyboard's way in).
+          if (idx >= 0) node.setAttribute('data-choice', `pick:${idx}`);
+          kids.push(node);
         }
-        if (!c.names.length) {
-          const sea = c.title === 'south-east' ? 'Bay of Bengal' : 'Arabian Sea';
-          kids.push(T(x + 88, y + 44, sea, { z: 15, w: 600, f: '#5f8dc0' }));
-          return;
-        }
-        c.names.forEach((idx, k) => {
-          const on = idx === pick;
-          const cy = y + 37 + k * 16;
-          kids.push(T(x + 88, cy, all[idx].n, { z: on ? 17 : 15, w: on ? 800 : 600, f: on ? '#a05600' : INK }));
-        });
-      });
+      }
+      // The picked country is lifted off the map: a white band round its border, so the choice reads by shape and
+      // not only by colour, then the darker fill on top. Drawn after India so the band is not cut where they touch.
+      {
+        const c = SOUTH_ASIA.find((o) => o.id === all[pick].id);
+        for (const a of c.rings) kids.push(s('path', { d: ring(a), fill: 'none', stroke: '#FFFDF6', 'stroke-width': 7, 'stroke-linejoin': 'round' }));
+        for (const a of c.rings) kids.push(s('path', { d: ring(a), fill: '#FFA24D', stroke: '#9A4A0C', 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'data-choice': `pick:${pick}` }));
+      }
+      // Names, in the halo style an atlas uses so a word over land or sea still reads.
+      const mapTag = (x, y, str, o = {}) => s('text', {
+        x, y, 'text-anchor': 'middle', 'font-size': o.z || 15, 'font-weight': o.w || 700,
+        fill: o.f || '#33502a', 'font-family': 'Nunito, sans-serif', stroke: o.h || '#F7FCF3',
+        'stroke-width': o.hw || 4.2, 'stroke-linejoin': 'round', 'paint-order': 'stroke',
+      }, str);
+      kids.push(mapTag(lonX(79.0), latY(21.4), 'INDIA', { z: 25, w: 800, f: '#3A2A1E', h: '#FBEBCF', hw: 6 }));
+      for (const c of all) {
+        const [lo, la, z] = NAME[c.id];
+        const on = c.id === all[pick].id;
+        kids.push(mapTag(lonX(lo), latY(la), c.n, { z: on ? z + 3 : z, f: on ? '#7A3E00' : '#33502a', h: on ? '#FFF3DF' : '#F7FCF3' }));
+      }
+      // Sri Lanka is small enough that its name has to stand in the sea: a hairline says which shape it names.
+      if (all[pick].id === 'sri-lanka') kids.push(L(lonX(84.6), latY(7.6), lonX(81.6), latY(7.8), '#8A5A16', 1.4, { 'stroke-dasharray': '2 3' }));
       const it = all[pick];
-      kids.push(T(300, 272, `${it.n}: to the ${it.dir}, ${it.sea ? 'across the sea' : 'on land'}`, { z: 16, w: 700, f: '#4a3b6b' }));
-      kids.push(T(300, 292, it.note, { z: 15, w: 600, f: '#6b5a8a' }));
+      // The plate is the atlas key: the name and the way it borders India, over water the map leaves empty.
+      kids.push(R(8, 226, 214, 60, '#FFFDF6', { w: 1.6, s: '#D8B96A', r: 12, x: { 'fill-opacity': 0.95 } }));
+      kids.push(s('text', { x: 20, y: 250, 'font-family': 'Nunito, sans-serif', 'font-size': 19, 'font-weight': 800, fill: '#7A3E00' }, it.n));
+      kids.push(s('text', { x: 20, y: 273, 'font-family': 'Nunito, sans-serif', 'font-size': 15, 'font-weight': 600, fill: '#4A3B6B' }, `${it.dir} \u00b7 ${it.sea ? 'by sea' : 'by land'}`));
+      // A compass, so "north" is a direction on the page and not a word.
+      kids.push(s('g', { transform: 'translate(552 252)' }, [
+        CIRC(0, 0, 25, '#FFFDF6', { w: 1.4, s: '#7FA95E', x: { 'fill-opacity': 0.92 } }),
+        CIRC(0, 0, 19, 'none', { w: 1, s: '#C4D6BB' }),
+        s('path', { d: 'M 0 -16 L 5.2 -2.6 L 0 -6 L -5.2 -2.6 Z', fill: '#E8853A', stroke: '#8C3626', 'stroke-width': 1 }),
+        s('path', { d: 'M 0 16 L 5.2 2.6 L 0 6 L -5.2 2.6 Z', fill: '#C4D6BB', stroke: 'none' }),
+        s('text', { x: 0, y: -21, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 800, fill: '#33502a', 'font-family': 'Nunito, sans-serif' }, 'N'),
+      ]));
       return { kids, say: `${it.n} lies to the ${it.dir} of India${it.sea ? ', across the sea' : ''}. ${it.note}` };
     },
   },
