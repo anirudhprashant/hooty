@@ -99,11 +99,19 @@ def main():
                         tot += 1
                         prompt, answer = card.get('prompt') or '', card.get('answer') or ''
                         kinds, why = [], ''
-                        if overlap(prompt, answer) >= 1:
+                        # A section ask names the section it reveals, so the shared word is the title,
+                        # not an answer: it must be counted as a section, or 215 of them read as
+                        # "answered by words" (#269). The reveal still has to be that section's text.
+                        if prompt.strip().startswith(('In your own words', 'अपने शब्दों में')):
+                            head = norm(answer)[:80]
+                            if head and any(head in norm(o.get('body') or '') for o in acts):
+                                kinds.append('section')
+                                seen['section'] += 1
+                        if not kinds and overlap(prompt, answer) >= 1:
                             kinds.append('words')
                             seen['words'] += 1
-                        else:
-                            # section form: prompt ends in a card's own title and shows that card's text
+                        if not kinds:
+                            # section form: prompt names a card's own title and shows that card's text
                             body_norm = norm(answer)[:400]
                             for other in acts:
                                 t = (other.get('title') or '').strip()
