@@ -1395,6 +1395,59 @@ html.picture-open, html.picture-open body { overflow: hidden; }
   .activity--concept .concept-talk__dots { flex: 0 0 auto; }
 }
 
+/* ===== a question card on a phone spends its height on the question =========
+   Hooty's strip above a question (his face and the lesson's title) measured 84 px of face plus a 16 px gap
+   at 390: 100 px, an eighth of the phone, spent on a title the child is already inside. The fill-in card with
+   its keypad then ran 31 px past an 844 screen (mathematics-g4-ch1-l2 step 16, verify 9 Dec #318), which
+   reads as blank scroll under the action bar. Below 699 px the strip is one compact line — a 44 px face,
+   a 13 px title, 8 px of air — so Hooty is still on the card and the question gets 44 px more. The cards
+   that need the whole screen (concept, hook, passage, worked, explain, explore, case) already hide the
+   strip below 699 px; this is the same decision for the ones that keep it. */
+@media (max-width: 699px) {
+  .lesson .mascot-strip { margin: 0 0 var(--s2); gap: var(--s2); }
+  .lesson .mascot-strip__img { width: 44px; height: 44px; flex: 0 0 44px; }
+  .lesson .mascot-strip__bubble { padding: 6px 10px; font-size: 0.8125rem; line-height: 1.3; }
+  .lesson .mascot-strip__bubble::before { left: -5px; margin-top: -6px; width: 12px; height: 12px; }
+  /* the two rows above a keypad question take a step less air, so the card ends at the fold with room to spare
+     rather than exactly on it */
+  .lesson .term-hint { margin-bottom: var(--s2); padding: 6px 10px; }
+  .lesson .activity.has-keypad { padding-block: 14px; }
+}
+
+/* ===== an explore card on a phone: the drawing stays, the checklist gives =====
+   A simulation card is title, stage, readout, controls, challenges, Next, and only part of it can bend.
+   `mathematics-g4-ch1-l2-play` at 390 measured 707 px against the 692 the phone leaves under its bar, so the
+   document ran 15 px long on arrival (verify 9 Dec #318); with two of its three challenges ticked the rows made
+   the card 873 and Next sat 29 px under the fold, which is the state nothing measured before. The card is capped
+   at the phone's own budget and the checklist is the one elastic part: it shrinks, then reads in its own panel.
+   The drawing never shrinks — squeezed to 96 px the card's own labels drew at 9 px, and legible beats fitting —
+   and no label, tick or challenge is dropped. Under the cap nothing changes: a short card keeps its full stage
+   and its rows in flow. */
+@media (max-width: 699px) {
+  .lesson .activity--explore {
+    display: flex; flex-direction: column;
+    max-height: calc(100dvh - 152px);
+    /* in flow these blocks share their air through collapsing margins; a flex column adds them instead, which
+       cost 32 px of a card that had none. One rhythm for the column, and the blocks keep their own side margins
+       (the stage runs full-bleed on negative side margins). */
+    row-gap: 8px;
+  }
+  .lesson .activity--explore > * { flex: 0 0 auto; margin-top: 0; margin-bottom: 0; }
+  /* The row the child is working on has to be whole inside that panel: at 0.9375rem a two-line challenge is
+     73 px and the panel gets 57, so the rows are set a step smaller on a phone (14 px, the floor). */
+  .lesson .activity--explore .explore__task { padding: 8px 10px; font-size: 0.875rem; line-height: 1.35; gap: var(--s2); }
+  .lesson .activity--explore .explore__tasks {
+    flex: 0 1 auto; min-height: 52px;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    scroll-padding-block: 6px 10px;
+  }
+  /* more rows below the edge: the panel's foot fades, so a half row reads as scroll and not as a cut sentence */
+  .lesson .activity--explore.is-cut .explore__tasks {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  }
+}
+
 /* explorables: a simulation with sliders and self-ticking challenges */
 .explore__stage { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: #fff7e8; margin: var(--s2) 0; touch-action: pan-y; }
 /* A simulation is the thing a child looks at, so it takes the card's full width instead of the 16px gutter the
