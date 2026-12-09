@@ -2164,6 +2164,20 @@ export const KITS = {
       const HI_FIN = /(है|हैं|था|थी|थे|गा|गी|गे|या|यी|ये|ता|ती|ते|रहा|रही|रहे|सकते|होता|होती|होते|करता|करती|करते|बनता|बनती|बनते|पाता|पाती|पाते|देता|देती|देते|लेता|लेती|लेते)$/;
       const DANGLING = /(?:^|\s)(of|the|a|an|and|or|but|to|for|in|on|at|by|with|from|that|which|who|whose|whom|was|were|is|are|be|been|being|has|have|had|do|does|did|can|could|will|would|shall|should|may|might|must|called|named|known|such|like|as|than|then|when|where|while|because|so|if|his|her|their|its|he|she|they|it|we|you|i|my|your|our|this|these|those|some|any|each|every|no|not|into|onto|over|under|between|after|before|during|through|towards|toward|upon|about|against|among|along|across)$/i;
       const whole = (x, cut) => END.test(x) || (lang === 'hi' ? HI_FIN.test(x) : (!cut && !DANGLING.test(x)));
+      // Two vowel signs on one consonant is the extractor's scrambling ("मिू" for "मू"), not Hindi: a child
+      // must never be taught a word that does not exist (#322, seen as 'एक पितभृ मिू है' in hindi-g3 ch18).
+      const devScrambled = (t) => {
+        for (const w of String(t).split(/\s+/)) {
+          let signs = 0;
+          for (const ch of w) {
+            if (/[\u0915-\u0939\u0958-\u095F]/.test(ch)) signs = 0;                 // a consonant starts a new base
+            else if (/[\u093E-\u094C\u0962\u0963]/.test(ch)) { if (++signs > 1) return true; }
+            else if (ch === '\u093C' || /[\u0900-\u0903]/.test(ch)) continue;       // nukta, anusvara, candrabindu
+            else signs = 0;                                                          // any other letter (vowel) resets
+          }
+        }
+        return false;
+      };
       const pool = (glossaryWords || [])
         .filter((t) => t && t.term && t.meaning && String(t.term).length > 1 && String(t.meaning).length > 3)
         .map((t) => {
@@ -2172,7 +2186,7 @@ export const KITS = {
           const cutWindow = /[,;:\u2014\u2013-]$/.test(raw);
           let sent = raw.replace(/[\s,;:\u2014\u2013-]+$/, '');
           const okStart = /^["'(]?[A-Z\u0904-\u0939]/.test(sent);
-          if (sent.length < 15 || !okStart) sent = '';
+          if (sent.length < 15 || !okStart || devScrambled(sent)) sent = '';
           else if (!whole(sent, cutWindow)) {
             // The window stops where the headword begins, so a line ending on "called a" is finished by the word
             // itself ("… is called a landmass"). Anywhere else we cannot know the rest, and a false quote is worse
