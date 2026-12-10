@@ -369,11 +369,14 @@ def c_lanes_isolated():
             cur = line.split(' ', 1)[1].strip()
         elif line.startswith('branch ') and cur:
             pairs.append((cur, line.split(' ', 1)[1].strip().replace('refs/heads/', '')))
-    for path, branch in pairs:
+    for index, (path, branch) in enumerate(pairs):
         m = re.search(r'hooty-wt/([\w-]+)$', path)
         if not m:
-            if branch != 'main':
+            # git lists the main worktree first; anything else without a lane name is a stray checkout
+            if index == 0 and branch != 'main':
                 problems.append(f'the main worktree is on {branch}, not main')
+            elif index:
+                problems.append(f'{path} is not a lane worktree but sits on {branch}')
             continue
         want = f'shift/{m.group(1)}'
         if branch != want:
