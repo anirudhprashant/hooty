@@ -1,5 +1,5 @@
 {
- "next": 353,
+ "next": 356,
  "items": [
   {
    "id": 1,
@@ -6656,6 +6656,39 @@
    "found_at": "2026-12-10 20:50",
    "status": "open",
    "evidence": "Sweep of every checkpoint answer on the 14:45Z build: 73 begin 'You begin/You meet/You can/You will/You see/Finally, remember/In this' instead of answering. Two are plainly wrong in class6-science: science-ch7-l2 asks 'What could help us compare how hot or cold our bodies feel?' and reveals 'You begin your science tour by wondering how people compare hotness and coldness.'; science-ch7-l4 asks 'Why do temperature scales use such different symbols?' and reveals 'Finally, remember the plural degrees...' Full list with prompts and answers: work/qa/checkpoint-narration.json (written by the fix lane, still on disk). Cause is the picker (#326/#342 family): the reveal is the best-overlapping sentence, and in second-person passages the narration shares the question's words. Too big for one pass; teach owns checkpoint_text.py and the book sources. Order: class6-science ch7-l2/l4/l5 first (wrong answers), then by book. Re-measure with the same rule after each reword.",
+   "history": []
+  },
+  {
+   "id": 353,
+   "title": "english-g8 explanations restate the fact with no reason: 225 of 401 cards (87 faults per 100, the worst English book)",
+   "where": "english-g8 all chapters, worst ch5-exam 13, ch4-exam 12, ch2-exam 10, ch3-exam 10; explanation on the a-cards in work/english-g8/ch*/ship",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-10 21:04",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 354,
+   "title": "english-g8 puts no why line on any wrong option in 108 cards, 39 of them in the four exam lessons",
+   "where": "english-g8 ch3-exam 7, ch5-exam 7, ch1-exam 6, ch2-exam 6; the -r1/-r2 assertion-reason cards have feedback for the key only",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-10 21:04",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 355,
+   "title": "work/qa/questions.json is 99 commits behind the live pack, so critic audits read stale ids and understate faults",
+   "where": "work/qa/questions.json vs https://hooty.org/content/packs/*/pack.json; english-g8 lost 11 of 60 sampled ids, science-g7 shows 404 faulted on live vs 692 in the stored table",
+   "kind": "data",
+   "found_by": "critic",
+   "found_at": "2026-12-10 21:04",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]

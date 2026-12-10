@@ -2,7 +2,7 @@
 // after the first visit. Never caches anything that identifies a child:
 // there is nothing to cache but static files.
 
-const CACHE = 'sparkle-ad03963cb6';
+const CACHE = 'sparkle-8727b2e9d0';
 
 const SHELL = [
   './',
