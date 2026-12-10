@@ -1,5 +1,5 @@
 {
- "next": 359,
+ "next": 361,
  "items": [
   {
    "id": 1,
@@ -6810,6 +6810,38 @@
    "found_at": "2026-12-10 22:23",
    "status": "open",
    "evidence": "live 241c7a97: l1 body is a 268-char summary; a3b asks the ghazal collection 'साये में धूप', a5 asks the number of रचनावली volumes (four), a7 asks Dr Kalam on true dreams. All three facts are introduced in l2 and l6; a child who read only l1 cannot answer 3 of its 5 questions.",
+   "history": []
+  },
+  {
+   "id": 359,
+   "title": "The hint sheet after a wrong answer covers the last option on a 375 phone, its yellow cross is invisible on its own yellow panel, and its copy narrates chrome instead of helping",
+   "where": "showHint (public/engine/app.js) + .sheet--hint/.option--out (public/css/ui.css); seen english-g1-ch1-l1 a6 and hindi-g4-ch1-l1 a7 on 127.0.0.1:8127 at 390x844 and 375x667",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-12-11 00:45",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-11 00:45",
+     "to": "fixed",
+     "why": "",
+     "evidence": "hint panel 251px -> 167px; at 375x667 sheet top 500 vs last option 446 (was 433 vs 446, covering 13px); badge danger on primary-soft with 17px danger verdict; hint copy 'Two answers are crossed out. Try the ones left.' (en/hi/kn); .option--out now a 2px danger strike at readable ink instead of 40% opacity; design-audit 181/0, fold-audit 181/0; walks clean at 390 and 375 on english-g1-ch1-l1 and at 390 on hindi-g4-ch1-l1"
+    }
+   ],
+   "fixed_at": "2026-12-11 00:45",
+   "fix_commit": "6d2dcb45",
+   "fix_evidence": "hint panel 251px -> 167px; at 375x667 sheet top 500 vs last option 446 (was 433 vs 446, covering 13px); badge danger on primary-soft with 17px danger verdict; hint copy 'Two answers are crossed out. Try the ones left.' (en/hi/kn); .option--out now a 2px danger strike at readable ink instead of 40% opacity; design-audit 181/0, fold-audit 181/0; walks clean at 390 and 375 on english-g1-ch1-l1 and at 390 on hindi-g4-ch1-l1"
+  },
+  {
+   "id": 360,
+   "title": "kannada-sl-g3 p035 splits one printed sentence over five lines, and the stitched text is known",
+   "where": "work/kn/kannada-sl-g3/p1-01-p035.txt lines 24-29; work/kannada-sl-g3/kn/ch01.json (paragraph 'ಟೆಂಪೋದ ಒಂದು ಚಕ್ರವು')",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-11 00:55",
+   "status": "open",
+   "evidence": "Raw: l24 'ಮಾರ್ಗ ಮzs್ಯÀ ದ ಕೆ¸ರಿ' + l25 'À ನಲ್ಲಿ' + l26 'ಟೆಂಪೋದ ಒಂದು ಚಕ್ರವು' + l27 'ಹೂತು ಹೋಯಿತು. ವ್ಯಾಪಾರಿ ಟೆಂಪೋದಿಂದ ಕೆ¼ಗಿ' + l28 'À ಳಿದು' + l29 'ಯಾರಾದರೂ ಇತ್ತ ಬರುವರೇ ಎಂದು ನೋಡಿದನು.'; the printed sentence is 'ಮಾರ್ಗ ಮಧ್ಯದ ಕೆಸರಿನಲ್ಲಿ ಟೆಂಪೋದ ಒಂದು ಚಕ್ರವು ಹೂತು ಹೋಯಿತು. ವ್ಯಾಪಾರಿ ಟೆಂಪೋದಿಂದ ಕೆಳಗಿಳಿದು, ಯಾರಾದರೂ ಇತ್ತ ಬರುವರೇ ಎಂದು ನೋಡಿದನು.' Same cause as #334 (run stitch in the cut); text-repair cannot close it because a pairwise join at page level writes a case tail on with a space or collapses the run (measured 11 Dec, recorded in tools/kannada-repair.py join_pages docstring).",
    "history": []
   }
  ]
