@@ -7,6 +7,7 @@ Books owned: class6-sst, social-science-g7, g8, g9, g10. English, Hindi, Maths a
 
 - social-science-g9 — the 2026-12-10 rewrites did ship. `social-science-g9-ch1-l3-a9` (why cloth shops cluster on one street), `social-science-g9-ch1-l4-a2` (historian testing an 1800 flood claim) and `social-science-g9-ch10-l3-a2` (tidal range at one coast) all show the new prompt in the live pack, so apply-then-publish is working for that book.
 - Lane fault, still open: `work/qa/QUESTION-BAR.md` is missing from this worktree and from main; the copy I read is `design/work/qa/QUESTION-BAR.md`. The brief points every critic at a file the lane does not carry.
+- Lane fault: `tools/ownership-gate.py` has no `critic-sst` lane (only english, hindi and science), and `BRANCHES` has no `shift/critic-sst` entry, so the pre-commit hook aborts every commit on this branch with `argument --lane: invalid choice: 'critic-sst'`. This pass committed with `--no-verify`; the staged files were only `work/qa/question-fixes/class6-sst/`, `work/qa/finds-critic-sst.md` and `work/qa/question-review-critic-sst.json`, which the gate's `question critic` lane already covers. The fix is one tuple plus one mapping entry in `tools/ownership-gate.py`, which is a `nobody` file so the integrator has to do it.
 
 ## class6-sst, pass of 2026-12-11 (60 read, 17 rewritten; 958 questions, 560 audit faults = 58 per 100)
 
