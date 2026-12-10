@@ -2806,6 +2806,9 @@ function screenSettings() {
     row(t('dyslexiaFont'), t('fontHint'), dysSwitch),
     SHOW_GUIDE_PICKER ? row(t('guideLabel'), t('guideHint'), guidePicker) : null,
     row(t('language'), null, langSel),
+    // Anonymous feedback: a page, not a modal, so it needs no script in the engine and no third party.
+    row(t('feedbackLabel'), t('feedbackHint'),
+      el('a', { class: 'btn btn--ghost btn--sm', href: '/feedback/', text: t('feedbackOpen') })),
   ]));
 
   // Picture credits: every real picture in the lessons, with its licence.

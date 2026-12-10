@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="enchanted-kingdom">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tell us what you think · Hooty</title>
+<meta name="description" content="Tell Hooty what you think. Anonymous: no name, no email, no account, no tracking.">
+<meta name="theme-color" content="#fff3f8">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hooty.org/feedback/">
+<link rel="icon" href="../assets/icons/favicon-64.png?v=blob1" sizes="64x64" type="image/png">
+<link rel="preload" href="../assets/fonts/nunito-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fredoka-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Nunito;src:url(../assets/fonts/nunito-latin-wght.woff2) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../assets/fonts/fredoka-latin-wght.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{
+  --bg:#fff3f8; --surface:#fff; --surface-alt:#fbe4ef; --text:#2b1349; --muted:#5b4676;
+  --primary:#ffc635; --primary-edge:#d99a00; --line:rgba(43,19,73,.14);
+  --radius-lg:26px; --radius-md:18px; --radius-sm:12px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#ffe9f4 0%,var(--bg) 55%) no-repeat,var(--bg);
+  color:var(--text);font-family:Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%;
+  min-height:100dvh;padding:var(--s5) var(--s4) calc(var(--s6) + env(safe-area-inset-bottom));
+}
+.wrap{max-width:620px;margin:0 auto}
+.top{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s5)}
+.top a{display:inline-flex;align-items:center;gap:var(--s2);color:var(--muted);text-decoration:none;font-weight:700;font-size:15px;min-height:44px}
+.top a:hover{color:var(--text)}
+.blob{width:44px;height:44px;border-radius:16px;background:var(--primary);border-bottom:4px solid var(--primary-edge);position:relative;flex:0 0 auto}
+.blob:before,.blob:after{content:"";position:absolute;top:16px;width:6px;height:8px;border-radius:50%;background:var(--text)}
+.blob:before{left:12px}.blob:after{right:12px}
+h1{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(26px,7vw,34px);line-height:1.15;margin:0 0 var(--s2)}
+.lede{margin:0 0 var(--s5);color:var(--muted);font-size:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--s5);box-shadow:0 10px 30px rgba(43,19,73,.06)}
+.field{margin-bottom:var(--s5)}
+.field:last-of-type{margin-bottom:var(--s4)}
+.label{display:block;font-weight:800;font-size:16px;margin-bottom:var(--s2)}
+.hint{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-top:2px}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2)}
+.face{min-width:0;min-height:56px;border-radius:var(--radius-md);border:2px solid var(--line);background:var(--surface-alt);font-size:clamp(20px,6vw,26px);line-height:1;cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.face[aria-pressed="true"]{border-color:var(--primary-edge);background:var(--primary);transform:translateY(-2px)}
+.face:focus-visible,.chip:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+@media (min-width:440px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chip{min-height:44px;padding:0 var(--s3);border-radius:999px;border:2px solid var(--line);background:var(--surface-alt);color:var(--text);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--primary-edge);background:var(--primary)}
+textarea,input[type=text],input[type=email],input[type=tel]{
+  width:100%;font:inherit;color:var(--text);background:var(--surface-alt);border:2px solid var(--line);
+  border-radius:var(--radius-md);padding:var(--s3) var(--s4);min-height:48px
+}
+textarea{min-height:132px;resize:vertical}
+textarea:focus,input:focus{background:var(--surface)}
+.counter{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:var(--s1)}
+.send{width:100%;min-height:56px;border:0;border-radius:var(--radius-md);background:var(--primary);color:var(--text);border-bottom:4px solid var(--primary-edge);font:inherit;font-weight:800;font-size:19px;cursor:pointer}
+.send:hover{filter:brightness(1.03)}
+.send[disabled]{opacity:.6;cursor:progress}
+.note{font-size:13.5px;color:var(--muted);margin:var(--s4) 0 0}
+.note strong{color:var(--text)}
+.thanks{display:none;text-align:center;padding:var(--s6) var(--s4)}
+.thanks.on{display:block}
+.thanks h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:24px;margin:0 0 var(--s2)}
+.thanks p{margin:0;color:var(--muted)}
+.err{display:none;margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--radius-sm);background:#ffe3e3;color:#7d1d1d;font-weight:700;font-size:15px}
+.err.on{display:block}
+.count{margin:var(--s5) 0 0;text-align:center;font-size:14.5px;color:var(--muted)}
+.langs{display:flex;gap:var(--s1);margin-left:auto}
+.langs button{min-height:36px;padding:0 var(--s3);border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--text);color:#fff;border-color:var(--text)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="blob" aria-hidden="true"></div>
+    <a href="/" id="back">Back to Hooty</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+      <button type="button" data-lang="kn" aria-pressed="false">ಕ</button>
+    </div>
+  </div>
+
+  <h1 id="title">Tell us what you think</h1>
+  <p class="lede" id="lede">It is anonymous. No name, no account, and no tracking. We only want to know how to make Hooty better for children.</p>
+
+  <form class="card" id="form" novalidate>
+    <div class="field">
+      <span class="label" id="rating-label">How is Hooty for you?</span>
+      <div class="faces" role="group" aria-labelledby="rating-label" id="faces">
+        <button type="button" class="face" data-value="1" aria-pressed="false" aria-label="Very bad">☹️</button>
+        <button type="button" class="face" data-value="2" aria-pressed="false" aria-label="Not good">🙁</button>
+        <button type="button" class="face" data-value="3" aria-pressed="false" aria-label="Fine">😐</button>
+        <button type="button" class="face" data-value="4" aria-pressed="false" aria-label="Good">🙂</button>
+        <button type="button" class="face" data-value="5" aria-pressed="false" aria-label="Very good">😄</button>
+      </div>
+      <span class="hint" id="rating-hint">Optional. One tap is enough.</span>
+    </div>
+
+    <div class="field">
+      <span class="label" id="role-label">Who are you?</span>
+      <div class="chips" role="group" aria-labelledby="role-label" id="roles">
+        <button type="button" class="chip" data-value="child" aria-pressed="false">A child</button>
+        <button type="button" class="chip" data-value="parent" aria-pressed="false">A parent</button>
+        <button type="button" class="chip" data-value="teacher" aria-pressed="false">A teacher</button>
+        <button type="button" class="chip" data-value="other" aria-pressed="false">Someone else</button>
+      </div>
+      <span class="hint" id="role-hint">Optional. It only tells us whose words these are.</span>
+    </div>
+
+    <div class="field">
+      <label class="label" for="message" id="message-label">What should we know?</label>
+      <textarea id="message" name="message" required minlength="4" maxlength="2000" placeholder="A book that helped, a question that confused you, something that felt wrong, anything at all." aria-describedby="message-hint"></textarea>
+      <span class="counter" id="counter">0 / 2000</span>
+      <span class="hint" id="message-hint">This is the part we read. Write in English, हिन्दी or ಕನ್ನಡ.</span>
+    </div>
+
+    <div class="field">
+      <label class="label" for="contact" id="contact-label">Want a reply? <span class="hint" style="display:inline;font-weight:600">Optional</span></label>
+      <input type="text" id="contact" name="contact" maxlength="120" autocomplete="off" inputmode="email" placeholder="Email or phone, only if you want a reply" aria-describedby="contact-hint">
+      <span class="hint" id="contact-hint">This is the only thing that could ever identify you. Leave it empty to stay fully anonymous.</span>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="website">Leave this empty</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button class="send" type="submit" id="send">Send it</button>
+    <div class="err" id="err" role="alert"></div>
+    <p class="note" id="note"><strong>What we keep:</strong> your words, the page you came from, the language and the country. No IP address, no name, no device fingerprint. 20 messages a day per person, so one person cannot fill the box.</p>
+  </form>
+
+  <div class="card thanks" id="thanks" role="status">
+    <h2 id="thanks-title">Thank you.</h2>
+    <p id="thanks-body">Nobody knows it was you. If you left a way to reach you, a person will read it and reply.</p>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+</div>
+<script src="./feedback.js" defer></script>
+</body>
+</html>
