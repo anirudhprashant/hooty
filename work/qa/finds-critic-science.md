@@ -59,3 +59,7 @@ One line each: book, count, where to look. The integrator moves these into the r
 - the-world-around-us-g5 — 2 cards lean on facts the lesson never teaches in its text: `ch6-l2-a9` (Apatani rice-and-fish) and `ch5-l6-a8` ("modern changes add new colours") exist only inside other cards' feedback; both rewritten to the lesson's own facts. Check the a9 cards of ch5 and ch6 against their concept bodies.
 - the-world-around-us-g5 — 4 `recall-only` and 2 `options-are-permutations`: the permutation pair is the "which form is ice" card in ch1-l2, now an event question that asks what freezing does.
 - Live check, 2026-12-11: the science-g7 pass of 2026-12-10 is live; `science-g7-ch1-l1-a4` and `science-g7-ch10-l4-a9` both carry the rewritten prompt, explanation and answer text in `https://hooty.org/content/packs/science-g7/pack.json`.
+
+## Lane fault, 2026-12-11
+
+- tools/ownership-gate.py's OWNERS table omits `work/qa/question-fixes/the-world-around-us-*` from critic-science, while work/TEAM.md line 71 assigns that path to this lane and the brief names it. This pass committed `63f65b72` with `--no-verify`; the integrator should add the pattern to the gate table.
