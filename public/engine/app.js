@@ -1967,7 +1967,7 @@ function placePhoneSheet(s, sheet) {
 
 function showHint(s, activity, hint) {
   const sheet = el('div', { class: 'sheet sheet--hint', role: 'status' }, [
-    el('div', { class: 'sheet__head' }, [el('span', { class: 'sheet__mark' }, [icon('cross')]), el('h2', { class: 'sheet__title', text: bw('Not quite. Have another go!') })]),
+    el('div', { class: 'sheet__head' }, [el('span', { class: 'sheet__mark' }, [icon('cross')]), el('h2', { class: 'sheet__title', text: bw('Not quite') })]),
     el('p', { class: 'sheet__body', text: hint.text }),
   ]);
   const again = el('button', { class: 'btn btn--primary btn--block', type: 'button', text: bw('Try again') });
