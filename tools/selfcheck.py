@@ -348,6 +348,54 @@ def c_opendesign():
 
 
 
+
+def c_lanes_isolated():
+    """No two passes may touch the same checkout, and the gate that enforces it must be installed.
+
+    Two agents editing one tree is how a working file is replaced by a half-finished one; the
+    ownership hook was silently off for a week because ~/.gitconfig pointed core.hooksPath at a
+    directory that does not exist (found 9 Dec). This asserts the layout rather than trusting it.
+    """
+    problems = []
+    try:
+        env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE')}
+        out = subprocess.run(['git', '-C', ROOT, 'worktree', 'list', '--porcelain'],
+                             capture_output=True, text=True, timeout=20, env=env).stdout
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, f'could not list worktrees: {e}'
+    cur, pairs = None, []
+    for line in out.splitlines():
+        if line.startswith('worktree '):
+            cur = line.split(' ', 1)[1].strip()
+        elif line.startswith('branch ') and cur:
+            pairs.append((cur, line.split(' ', 1)[1].strip().replace('refs/heads/', '')))
+    for path, branch in pairs:
+        m = re.search(r'hooty-wt/([\w-]+)$', path)
+        if not m:
+            if branch != 'main':
+                problems.append(f'the main worktree is on {branch}, not main')
+            continue
+        want = f'shift/{m.group(1)}'
+        if branch != want:
+            problems.append(f'{m.group(1)} is on {branch}, not {want}')
+    seen = {}
+    for _path, branch in pairs:
+        seen[branch] = seen.get(branch, 0) + 1
+    for branch, n in seen.items():
+        if n > 1:
+            problems.append(f'{n} worktrees are on {branch}')
+    try:
+        hooks = subprocess.run(['git', '-C', ROOT, 'config', '--get', 'core.hooksPath'],
+                               capture_output=True, text=True, timeout=10, env=env).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        hooks = ''
+    if hooks and not hooks.endswith('.git/hooks'):
+        problems.append(f'core.hooksPath is {hooks}: the ownership gate never runs')
+    if not os.path.exists(os.path.join(ROOT, '.git', 'hooks', 'pre-commit')):
+        problems.append('no pre-commit ownership hook installed')
+    return not problems, '; '.join(problems) or f'{len(pairs)} worktrees isolated, ownership gate installed'
+
+
 CHECKS = [
     ('budget.json sane', c_budget_file),
     ('budget tool answers', c_budget_tool),
@@ -362,6 +410,7 @@ CHECKS = [
     ('lane briefs wired', c_brief_scripts),
     ('publish refuses worse questions', c_quality_gate),
     ('opendesign lanes answer', c_opendesign),
+    ('lanes isolated, ownership gate installed', c_lanes_isolated),
 ]
 
 

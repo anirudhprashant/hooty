@@ -136,6 +136,11 @@ def build_brief(lane):
                 parts.append(f"- #{d.get('id')} [{d.get('kind')}] {d.get('title','')[:120]}  @ {d.get('where','')[:80]}")
             parts.append('Verify from the live site and mark them `verified` with what you saw; if one is '
                          'still broken, `reopen` it with the reason. Eight a pass clears the pile.\n')
+    if lane == 'integrator':
+        parts.append('## Prove the work moved something\n'
+                     'After the publish, run `python3 tools/progress-ledger.py --record` and put the deltas it '
+                     'reports for question faults and lesson flags in your report. A pass that leaves both flat '
+                     'says so instead of implying progress.\n')
     parts.append(f'## Last handoff for this lane\n{handoff(lane)}\n')
     parts.append('## Rules that cost money\n'
                  '- Under ~50 tool calls and an hour: cost is calls x context, so the tail of a '
