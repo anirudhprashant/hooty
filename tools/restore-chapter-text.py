@@ -40,6 +40,25 @@ def pdf_for(slug, chapter):
     raise SystemExit(f'cannot tell which PDF in {folder} is chapter {chapter} (no "{wanted}" in any name)')
 
 
+# A combining mark doubled on one consonant is never a correct spelling in Devanagari: the extractor
+# splits a glyph into two copies of its mark ("स््वप््न" for "स्वप्न", "बड़़े" for "बड़े"). The Hindi repair
+# rules collapse a doubled vowel sign or anusvara; these three marks were left behind and read as broken
+# text to a child.
+DOUBLED_MARK = re.compile('([\u094D\u093C\u0901])\\1+')
+
+# Devanagari letters, as opposed to the danda, the digits and the marks OCR leaves behind on a decorative
+# heading ("05%50॥|॥॥ 2"): a line of book prose carries at least a few of these.
+DEV_LETTER = re.compile('[\u0904-\u0939\u0958-\u0961]')
+
+# OCR misreads that a person has to settle: a stylised name or a digit in a display face comes out as
+# something else, and no rule can recover it. Kept in tools/chapter-text-fixes.json with the reason.
+FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chapter-text-fixes.json')
+
+
+def collapse_marks(text):
+    return DOUBLED_MARK.sub(r'\1', text)
+
+
 def repair_with_hindi(tools_dir, text, path):
     """Run the Hindi repair rules over extracted text, reusing tools/hindi-repair.py exactly.
 
@@ -97,11 +116,14 @@ def main():
         import tempfile
         tmp = tempfile.mkdtemp(prefix='hooty-ocr-')
         try:
-            subprocess.run(['pdftoppm', '-r', '300', '-png', pdf, os.path.join(tmp, 'pg')], check=True)
+            subprocess.run(['pdftoppm', '-r', '600', '-png', pdf, os.path.join(tmp, 'pg')], check=True)
             for p, image in enumerate(sorted(globmod.glob(os.path.join(tmp, 'pg-*.png'))), 1):
                 text = subprocess.run(['tesseract', image, 'stdout', '-l', 'hin'],
                                       capture_output=True, text=True).stdout
-                text = '\n'.join(line for line in text.splitlines() if line.strip())
+                # OCR reads the printed page furniture as letters too: a decorative chapter number comes
+                # out as "087 | (.॥03". A line with no Devanagari letter in it cannot be book prose.
+                text = '\n'.join(line for line in text.splitlines()
+                                 if line.strip() and len(DEV_LETTER.findall(line)) >= 3)
                 if text:
                     blocks.append(f'=== BOOK PAGE {p} ===\n{text}')
         finally:
@@ -114,6 +136,8 @@ def main():
             if text:
                 blocks.append(f'=== BOOK PAGE {p} ===\n{text}')
     body = '\n'.join(blocks)
+    before_marks = len(DOUBLED_MARK.findall(body))
+    body = collapse_marks(body)
     if args.repair:
         matra = re.compile(r'([\u093E-\u094C])\1')
         before = sum(1 for line in body.splitlines() if matra.search(line))
@@ -124,9 +148,22 @@ def main():
               f'doubled vowel sign {before} -> {after}; {len({r["word"] for r in log["review"]})} words left for review')
         for row in sorted(distinct)[:8]:
             print(f'  [{row[2]}] {row[0]} -> {row[1]}')
+    if os.path.exists(FIXES):
+        try:
+            rules = json.load(open(FIXES, encoding='utf-8'))
+        except ValueError as e:
+            raise SystemExit(f'{FIXES} is not valid JSON: {e}')
+        for key in (f'{args.slug}/ch{args.chapter:02d}', f'{args.slug}/*'):
+            for row in rules.get(key, []):
+                count = body.count(row['from'])
+                if count:
+                    body = body.replace(row['from'], row['to'])
+                    print(f'fix [{key}] {row["from"]!r} -> {row["to"]!r} ({count})')
+                else:
+                    print(f'fix [{key}] NOT FOUND: {row["from"]!r} (already fixed, or the text changed)')
     chars = len(re.sub(r'\s+', '', body))
     print(f'{args.slug} ch{args.chapter:02d}: {pdf.split("/")[-1]}, {pages} pages, {len(blocks)} with '
-          f'text, {chars} characters')
+          f'text, {chars} characters, {before_marks} doubled halant/nukta/chandrabindu collapsed')
     if args.check:
         return 0
     if chars < 2000:
