@@ -168,13 +168,29 @@ def main():
                        'design-audit.mjs', 'solve-explore.mjs', 'slider-words.mjs', 'lane-preflight.py',
                        'distractor-why.py', 'hindi-scan.py', 'question-audit.py', 'ingest-book.py')
             working = any(marker in ps for marker in markers)
+            # A running integrator session is work, even in the ten minutes it spends writing its
+            # handoff after the publish exits. The old process-only test cleared a live lock here on
+            # 10 Dec at 11:50, 17 minutes into a pass whose publish had finished at 11:46.
+            live_session = False
+            try:
+                lcon = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
+                row = lcon.execute("select started_at from executions where job_id = ? and status = 'running' "
+                                   "order by started_at desc limit 1", (LANES['integrate'][0],)).fetchone()
+                lcon.close()
+                if row and row[0]:
+                    started = (dt.datetime.fromtimestamp(row[0], dt.timezone.utc)
+                               if isinstance(row[0], (int, float))
+                               else dt.datetime.fromisoformat(str(row[0])).astimezone(dt.timezone.utc))
+                    live_session = (dt.datetime.now(dt.timezone.utc) - started).total_seconds() < 3 * 3600
+            except Exception:
+                pass
             held = os.path.expanduser('~/agent-workspace/hooty-env/ella.held')
             try:
                 age = (now - dt.datetime.strptime(open(held).read().strip(), '%Y-%m-%dT%H:%M:%SZ')
                        .replace(tzinfo=dt.timezone.utc)).total_seconds()
             except Exception:
                 age = 0
-            if not working and age > 600:
+            if not working and not live_session and age > 900:
                 subprocess.run(['systemctl', '--user', 'stop', 'hooty-ella-lock'], capture_output=True)
                 problems.append(f'a repo lock held {age/60:.0f} min with nothing working; released it')
     except Exception as e:
