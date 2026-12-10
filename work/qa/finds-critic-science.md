@@ -35,3 +35,17 @@ One line each: book, count, where to look. The integrator moves these into the r
 ## Live check, 2026-12-10
 
 - science-g9 — the 2026-12-09 rewrites did ship. `science-g9-ch2-l6-a6` (contact inhibition), `science-g9-ch4-l4-a6` (steeper position-time line) and `science-g9-ch4-l2-a9` (80 m east then 80 m back) all show the new prompt and explanation in the live pack, so the apply-then-publish path is working for that book.
+
+## science-g7, pass of 2026-12-10 (60 read, 29 rewritten, measured on the live pack)
+
+- science-g7 — 322 of 856 live explanations give no reason: the line restates the answer ("Conduction moves heat from a hotter part of an object to a colder part.", "Copper is one of the best electrical conductors."). Worst chapters: ch1 46 faulted cards, ch10 39, ch5 38, ch12 36. Look at `explanation` on the a2/a9 card of every lesson in `work/science-g7/ch*/lessons/*.json`. This is the biggest single fault in the book and rewriting the prompt does not touch it.
+- science-g7 — 172 cards put no line under any wrong option, so a wrong pick gets the generic retry sheet. The applier already takes a `why` dict keyed by option text (29 replacements carry one); the hole is ch2, ch3 and ch11.
+- science-g7 — 26 `options-are-permutations`, concentrated in the "which statement is correct" cards: ch3-l5 (LED symbol, four rearrangements of two words), ch7-l3 (land breeze written twice round), ch8-l5 (speed formula), ch12-l1-d4, ch12-l6-a2 and ch12-l6-d1 (who blocks whom). Look at `work/science-g7/ch03/ship/5.json` and `ch12/ship/6.json`.
+- science-g7 — 9 live cards offer only three options, so one distractor is missing: ch11-l2-a7, ch11-l2-a9, ch11-l3-a6, ch11-l3-a9 are the four in the chapters read this pass; ch1-l3-a7, ch1-l4-a2, ch2-l3-a9, ch4-l1-a8, ch4-l5-a9 are the rest.
+- science-g7 ch9-l6-a5 — the lesson never mentions blood vessels on gills, yet the card asked what is found on gill surfaces and keyed "richly supplied blood vessels": answerable only from outside knowledge (rule 8). Rewritten to the earthworm's moist skin, which the lesson does teach. Check `work/science-g7/ch09/lessons/6.json` against every card in that lesson.
+- science-g7 ch2-l5 — three cards (a2, a7, a9) opened their feedback with "Great choice!", "Exactly right!", "You got it!" and then restated the colour, which is why the neutralisation lesson read as praise rather than teaching. Whole-book count of praise-in-place-of-reason is 7.
+- Lane note — the live pack is 99 commits ahead of this worktree: 93 science-g7 explanations already differ from `work/qa/questions.json`, so that snapshot understates the faults (it shows 404 faulted of 856 on live, 692 by the stored table). Audit the live pack until the integrator refresh lands.
+
+## Live check, 2026-12-10 (class6-science)
+
+- class6-science — last pass's rewrites did ship: `science-ch2-l1-a9` (pond biodiversity) and `science-ch7-l6-a9` (January vs July) both carry the new prompt and explanation in the live pack. The 26 files are in the site, not just on the branch.
