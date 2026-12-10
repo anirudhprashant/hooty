@@ -1,5 +1,5 @@
 {
- "next": 336,
+ "next": 337,
  "items": [
   {
    "id": 1,
@@ -6275,9 +6275,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-10 03:19",
-   "status": "open",
+   "status": "fixed",
    "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; class6-science ch7-l1 still reveals the procedure 'Next, you place both hands together in the tap water'; hindi-g7-ch7-l6 asks when seasons come and how fields change after rain, reveals only the months. checkpoint-match --check is still green (0 no-answer, 0 echo) because these share the question's words while not answering it.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-10 18:03",
+     "to": "fixed",
+     "why": "",
+     "evidence": "checkpoint_text.choose/_trim now reject a reveal that is a strict restatement of the question or a step of the investigation, and look for the sentence carrying the means/cause only inside the same paragraph, only when it touches the question. All four cited cards read correctly at 390x844 with REVEAL= (Next bottom 737/711/737/740 of 844): science-g8-ch2-l1 'Tools such as magnifying glasses and microscopes help us see tiny things.', science-g8-ch9-l4 'Objects that float are lighter than the liquid.', class6-science ch7-l1 'Touch cannot always tell us how hot or cold something is.', hindi-g7-ch7-l6 the six-season timetable. Restatement reveals 23 -> 1 across 1,482 explain checkpoints; lesson-audit 1,103 unchanged (823/616/161/122), precheck-audit 0, checkpoint-match no-answer 0."
+    }
+   ],
+   "fixed_at": "2026-12-10 18:03",
+   "fix_commit": "2082cf8d",
+   "fix_evidence": "checkpoint_text.choose/_trim now reject a reveal that is a strict restatement of the question or a step of the investigation, and look for the sentence carrying the means/cause only inside the same paragraph, only when it touches the question. All four cited cards read correctly at 390x844 with REVEAL= (Next bottom 737/711/737/740 of 844): science-g8-ch2-l1 'Tools such as magnifying glasses and microscopes help us see tiny things.', science-g8-ch9-l4 'Objects that float are lighter than the liquid.', class6-science ch7-l1 'Touch cannot always tell us how hot or cold something is.', hindi-g7-ch7-l6 the six-season timetable. Restatement reveals 23 -> 1 across 1,482 explain checkpoints; lesson-audit 1,103 unchanged (823/616/161/122), precheck-audit 0, checkpoint-match no-answer 0."
   },
   {
    "id": 327,
@@ -6392,6 +6402,17 @@
    "kind": "data",
    "found_by": "ella",
    "found_at": "2026-12-10 17:39",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 336,
+   "title": "hindi-g7 ch7's concept body is two textbook instructions, and the checkpoint now ticks them as key points",
+   "where": "work/hindi-g7/ch07 concept body: 'बारिश के बाद खेतों में नई फसल आने की बात कही गई है।' and 'पाठ बारिश के दौरान स्कूल आने-जाने के अनुभव साझा करने को कहता है।'; the checkpoint ticks carry 'वर्षा आने पर खेत में गीत गाते किसान का साक्षात्कार करने को कहा गया है।'",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-12-10 18:04",
    "status": "open",
    "evidence": "",
    "history": []
