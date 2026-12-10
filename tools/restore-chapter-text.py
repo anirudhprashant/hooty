@@ -77,6 +77,8 @@ def main():
     ap.add_argument('chapter', type=int)
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--repair', action='store_true', help='also run the Hindi repair rules over the text')
+    ap.add_argument('--ocr', action='store_true',
+                    help='read the pages with tesseract instead of the PDF text layer (legacy Hindi fonts)')
     args = ap.parse_args()
     out = f'{ROOT}/sources/{args.slug}/chapters/ch{args.chapter:02d}.txt'
     pdf = pdf_for(args.slug, args.chapter)
@@ -86,12 +88,31 @@ def main():
         raise SystemExit(f'pdfinfo did not report a page count for {pdf}')
     pages = int(found.group(1))
     blocks = []
-    for p in range(1, pages + 1):
-        text = subprocess.run(['pdftotext', '-f', str(p), '-l', str(p), pdf, '-'],
-                              capture_output=True, text=True).stdout
-        text = FOOTER.sub('', text).strip()
-        if text:
-            blocks.append(f'=== BOOK PAGE {p} ===\n{text}')
+    if args.ocr:
+        # A legacy Hindi font (Kruti Dev and friends) extracts as Latin nonsense: "dk tUe lu~~ 1903 esa
+        # iatkc" for "का जन्म सन् 1903 में पंजाब". The repair rules cannot help because there is no
+        # Devanagari to repair, so the page has to be read as a picture.
+        import glob as globmod
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp(prefix='hooty-ocr-')
+        try:
+            subprocess.run(['pdftoppm', '-r', '300', '-png', pdf, os.path.join(tmp, 'pg')], check=True)
+            for p, image in enumerate(sorted(globmod.glob(os.path.join(tmp, 'pg-*.png'))), 1):
+                text = subprocess.run(['tesseract', image, 'stdout', '-l', 'hin'],
+                                      capture_output=True, text=True).stdout
+                text = '\n'.join(line for line in text.splitlines() if line.strip())
+                if text:
+                    blocks.append(f'=== BOOK PAGE {p} ===\n{text}')
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    else:
+        for p in range(1, pages + 1):
+            text = subprocess.run(['pdftotext', '-f', str(p), '-l', str(p), pdf, '-'],
+                                  capture_output=True, text=True).stdout
+            text = FOOTER.sub('', text).strip()
+            if text:
+                blocks.append(f'=== BOOK PAGE {p} ===\n{text}')
     body = '\n'.join(blocks)
     if args.repair:
         matra = re.compile(r'([\u093E-\u094C])\1')

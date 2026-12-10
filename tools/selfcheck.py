@@ -24,6 +24,7 @@ Checks:
 import datetime
 import importlib.util
 import json
+import glob
 import os
 import re
 import subprocess
@@ -399,6 +400,36 @@ def c_lanes_isolated():
     return not problems, '; '.join(problems) or f'{len(pairs)} worktrees isolated, ownership gate installed'
 
 
+DOUBLED_MATRA = re.compile(r'([\u093E-\u094C\u0962-\u0963])\1+')
+
+
+def doubled_matras_in(text):
+    """Every place a Hindi vowel sign is doubled, which is never a correct spelling.
+
+    "हरी-भरीी" shipped in the hindi-g8 Haridwar summary and no gate looked inside a word: hindi-scan wants a
+    whole broken shape and text-gate compares against the baseline, so a doubled ी in an otherwise real
+    word passed both. The summary is carried over from the previous pack, so it stayed.
+    """
+    return DOUBLED_MATRA.findall(text or '')
+
+
+def c_no_doubled_matras():
+    packs = sorted(glob.glob(os.path.join(ROOT, 'public', 'content', 'packs', '*', 'pack.json')))
+    if not packs:
+        return False, 'no packs on disk to scan'
+    bad = []
+    for path in packs:
+        try:
+            text = open(path, encoding='utf-8').read()
+        except OSError as e:
+            bad.append(f'{os.path.basename(os.path.dirname(path))}: {e}')
+            continue
+        hits = doubled_matras_in(text)
+        if hits:
+            bad.append(f'{os.path.basename(os.path.dirname(path))}: {len(hits)} doubled vowel signs')
+    return not bad, '; '.join(bad) or f'{len(packs)} packs, no doubled vowel sign anywhere'
+
+
 def _shared_owner_problems(touched):
     """touched: {path: {lanes}} -> complaints about a file two lanes may both write."""
     import importlib.util
@@ -466,6 +497,7 @@ CHECKS = [
     ('opendesign lanes answer', c_opendesign),
     ('lanes isolated, ownership gate installed', c_lanes_isolated),
     ('no file shared without an owner', c_shared_files_owned),
+    ('no doubled Hindi vowel sign in a pack', c_no_doubled_matras),
 ]
 
 

@@ -6403,7 +6403,7 @@
   },
   {
    "id": 335,
-   "title": "hindi-g10 ch09 and hindi-g8 ch03 never shipped: the facts stage wants 4 lessons and the model groups the chapter into 2 or 3",
+   "title": "hindi-g10 ch09 and hindi-g8 ch03 are not served: their source text was deleted and what remains extracts broken",
    "where": "work/hindi-g10/run-ch09.log (kept 46, dropped 7, lessons [7,17]); work/hindi-g8/run-ch03.log (kept 45, dropped 37, lessons [8,8,6])",
    "kind": "data",
    "found_by": "ella",
@@ -6422,14 +6422,20 @@
      "to": "open",
      "why": "marked fixed in error by the second session: this is the unshipped hindi-g10 ch09 / hindi-g8 ch03 chapter defect, untouched by the checkpoint pass",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-10 18:39",
+     "to": "open",
+     "why": "Wrong diagnosis, reopened with the real one: the two chapters are not missing lessons, they have no usable source text. hindi-g8 ch03 and hindi-g10 ch09 are absent from sources/<book>/index.json, and the chapter texts under sources/<book>/chapters/ were deleted in a cleanup (121 source folders, none with a chapters/ dir). ch03's PDF text layer is 59% broken (matras doubled and reordered: 'एक आशीीर्वाा?द'), and ch09's PDF is a legacy Kruti Dev font that extracts as Latin ('dk tUe lu~~ 1903 esa iatkc'). The facts stage compares every evidence phrase character for character, so a broken source drops nearly all of them, which is what 'kept 45, dropped 37' and 'too few lessons survived' actually meant. tools/restore-chapter-text.py now rebuilds the text (pdftotext + tools/hindi-repair.py, or --ocr with tesseract -l hin for a legacy font) and both chapters have text again; ch09's OCR still misreads proper nouns ('ख्युशणल'), so its text needs a read-through before it feeds cards.",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-10 18:08",
    "fix_commit": "2082cf8d",
    "fix_evidence": "source edit: work/hindi-g7/ch07/{ship,built,draft,lessons}/6.json concept body now ends 'बारिश के बाद खेतों में नई फसल आती है।' (the two textbook instructions removed) and the checkpoint tick that quoted the interview task is replaced by that fact; facts_raw.json left verbatim; hindi-g7 rebuilt, checkpoint-match no-answer 0, hindi-scan 0 lessons. Work/ edits are backed up by backup-work.sh, not in a product commit.",
-   "verified_at": "2026-12-10 18:08",
+   "verified_at": "2026-12-10 18:39",
    "verify_evidence": "",
-   "reopened_why": "marked fixed in error by the second session: this is the unshipped hindi-g10 ch09 / hindi-g8 ch03 chapter defect, untouched by the checkpoint pass"
+   "reopened_why": "Wrong diagnosis, reopened with the real one: the two chapters are not missing lessons, they have no usable source text. hindi-g8 ch03 and hindi-g10 ch09 are absent from sources/<book>/index.json, and the chapter texts under sources/<book>/chapters/ were deleted in a cleanup (121 source folders, none with a chapters/ dir). ch03's PDF text layer is 59% broken (matras doubled and reordered: 'एक आशीीर्वाा?द'), and ch09's PDF is a legacy Kruti Dev font that extracts as Latin ('dk tUe lu~~ 1903 esa iatkc'). The facts stage compares every evidence phrase character for character, so a broken source drops nearly all of them, which is what 'kept 45, dropped 37' and 'too few lessons survived' actually meant. tools/restore-chapter-text.py now rebuilds the text (pdftotext + tools/hindi-repair.py, or --ocr with tesseract -l hin for a legacy font) and both chapters have text again; ch09's OCR still misreads proper nouns ('ख्युशणल'), so its text needs a read-through before it feeds cards."
   },
   {
    "id": 336,
