@@ -44,7 +44,8 @@ OWNERS = [
     ('question critic', ['work/qa/question-fixes/**', 'work/qa/question-review.json']),
     ('text repair', ['tools/kannada-repair.py', 'work/qa/kannada-overrides.json']),
     ('nobody', ['tools/publish.py', 'tools/pack-counts.py', 'tools/lane-preflight.py',
-                'tools/shift-watch.py', 'tools/ownership-gate.py', '.gitattributes', 'work/TEAM.md',
+                'tools/shift-watch.py', 'tools/ownership-gate.py', 'tools/merge-check.py',
+                'tools/gap-audit.py', 'tools/progress-ledger.py', '.gitattributes', 'work/TEAM.md',
                 'work/qa/defects.json', 'work/qa/QUESTION-BAR.md']),
 ]
 

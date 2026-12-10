@@ -137,6 +137,11 @@ def build_brief(lane):
             parts.append('Verify from the live site and mark them `verified` with what you saw; if one is '
                          'still broken, `reopen` it with the reason. Eight a pass clears the pile.\n')
     if lane == 'integrator':
+        parts.append('## Before you merge\n'
+                     'Run `python3 tools/merge-check.py` and read it: a branch that carries another lane\'s file '
+                     'is not merged as it stands (the pre-commit hook can be bypassed, and a lane that merged '
+                     'main can carry a file it did not write). Send the file back to its owner via '
+                     'work/PLAYBOOK.md, or take it out of the branch, and say which.\n')
         parts.append('## Prove the work moved something\n'
                      'After the publish, run `python3 tools/progress-ledger.py --record` and put the deltas it '
                      'reports for question faults and lesson flags in your report. A pass that leaves both flat '
