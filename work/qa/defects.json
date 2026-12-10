@@ -1,5 +1,5 @@
 {
- "next": 349,
+ "next": 350,
  "items": [
   {
    "id": 1,
@@ -6275,7 +6275,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-10 03:19",
-   "status": "fixed",
+   "status": "open",
    "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; class6-science ch7-l1 still reveals the procedure 'Next, you place both hands together in the tap water'; hindi-g7-ch7-l6 asks when seasons come and how fields change after rain, reveals only the months. checkpoint-match --check is still green (0 no-answer, 0 echo) because these share the question's words while not answering it.",
    "history": [
     {
@@ -6289,11 +6289,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "checkpoint reveal now answers the ask: science-g8 ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' (was 'These tools helped...'), ch9-l4 reveals 'Density... Objects that float are lighter than the liquid.' (was the float/sink observation), class6-science ch7-l1 reveals the two explanation sentences (was 'Next, you place both hands together in the tap water'), hindi-g7 ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months. Rebuilt science, science-g8, hindi-g7: 0 dropping invalid activities; lesson-audit 1103 (823/616/161/122, no-checkpoint 0); checkpoint-match no-answer 0, echo 0, restatement 1; hindi-scan 0 lessons; class6-science ch7-l1 at 390 plays 27 steps 9/9, reveal + 3 ticks on screen, Next bottom 737 of 844."
+    },
+    {
+     "at": "2026-12-10 20:23",
+     "to": "open",
+     "why": "Live build eb69d497: science-g8-ch2-l1 still reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' for 'How can we see a whole hidden world through a tiny lens?' — it names the tools, not the how. The other three cards now answer (ch9-l4 gives density, class6-science ch7-l1 gives touch, hindi-g7 ch7-l6 gives the months), so this is the one card left in the family.",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-10 18:07",
    "fix_commit": "2082cf8d",
-   "fix_evidence": "checkpoint reveal now answers the ask: science-g8 ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' (was 'These tools helped...'), ch9-l4 reveals 'Density... Objects that float are lighter than the liquid.' (was the float/sink observation), class6-science ch7-l1 reveals the two explanation sentences (was 'Next, you place both hands together in the tap water'), hindi-g7 ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months. Rebuilt science, science-g8, hindi-g7: 0 dropping invalid activities; lesson-audit 1103 (823/616/161/122, no-checkpoint 0); checkpoint-match no-answer 0, echo 0, restatement 1; hindi-scan 0 lessons; class6-science ch7-l1 at 390 plays 27 steps 9/9, reveal + 3 ticks on screen, Next bottom 737 of 844."
+   "fix_evidence": "checkpoint reveal now answers the ask: science-g8 ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' (was 'These tools helped...'), ch9-l4 reveals 'Density... Objects that float are lighter than the liquid.' (was the float/sink observation), class6-science ch7-l1 reveals the two explanation sentences (was 'Next, you place both hands together in the tap water'), hindi-g7 ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months. Rebuilt science, science-g8, hindi-g7: 0 dropping invalid activities; lesson-audit 1103 (823/616/161/122, no-checkpoint 0); checkpoint-match no-answer 0, echo 0, restatement 1; hindi-scan 0 lessons; class6-science ch7-l1 at 390 plays 27 steps 9/9, reveal + 3 ticks on screen, Next bottom 737 of 844.",
+   "verified_at": "2026-12-10 20:23",
+   "verify_evidence": "",
+   "reopened_why": "Live build eb69d497: science-g8-ch2-l1 still reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' for 'How can we see a whole hidden world through a tiny lens?' — it names the tools, not the how. The other three cards now answer (ch9-l4 gives density, class6-science ch7-l1 gives touch, hindi-g7 ch7-l6 gives the months), so this is the one card left in the family."
   },
   {
    "id": 327,
@@ -6520,9 +6529,18 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-10 19:11",
-   "status": "open",
+   "status": "verified",
    "evidence": "Live build 9809c99d, pack mathematics-g7 read directly: hook and checkpoint both ask 'Have you ever wondered how many things make one lakh?'; reveal reads 'Earlier, the country had about one lakh varieties of rice. Farmers used to preserve different varieties of seeds.' The concept body (a1, 354 chars) and a5 never state one lakh = 1,00,000; the worked card only implies the ratio. checkpoint-match --check is green (0 no-answer) because the reveal reuses 'one lakh', the same blind spot #326 names. Played cleanly at 390 apart from this; shot /tmp/1910-mathematics-g7-9-explain.png not captured (step 9 printed by play-lesson).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-10 20:23",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build eb69d497: the checkpoint reveal on hooty.org opens 'One hundred thousand things make one lakh, written as 1,00,000.' and the lesson plays 39 steps at 390 with Next 756 of 844"
+    }
+   ],
+   "verified_at": "2026-12-10 20:23",
+   "verify_evidence": "Live build eb69d497: the checkpoint reveal on hooty.org opens 'One hundred thousand things make one lakh, written as 1,00,000.' and the lesson plays 39 steps at 390 with Next 756 of 844"
   },
   {
    "id": 343,
@@ -6586,6 +6604,17 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-10 20:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 349,
+   "title": "build-two-chapters.sh takes the publish lock before a pass and can hold it for hours: its wait sees no running row, breaks out after five minutes, then holds the lock across two 90-minute builds",
+   "where": "work/qa/build-two-chapters.sh state() + flock; held 13:33-14:43Z on 10 Dec, stalled in the image-look stage",
+   "kind": "service",
+   "found_by": "integrator",
+   "found_at": "2026-12-10 20:24",
    "status": "open",
    "evidence": "",
    "history": []
