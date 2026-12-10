@@ -42,14 +42,13 @@ USD_IN, USD_CACHE, USD_OUT = 0.09, 0.0018, 0.36
 LANES = {
     'bef7b64d4018': 'design',
     '9c70c69f3991': 'teach',
-    'f227a039aaf7': 'question critic',
-    '4d1dd81d7117': 'text repair',
+    'f227a039aaf7': 'critic maths',
     'd5fbe248bac5': 'verify',
     '49f1cfb63689': 'fix',
-    '5d42a68983a6': 'integrate + publish',
     '3253cdd96942': 'critic english',
     '1ca54ea61826': 'critic hindi',
     '73d17efb105b': 'critic science',
+    '42b512ee4440': 'critic sst',
 }
 
 HOOTY = ("(lower(coalesce(cwd,'')) like '%hooty%' "
@@ -155,7 +154,9 @@ def save_state(s):
 
 
 def cron(cmd, job_id):
-    return subprocess.run(['hermes', 'cron', cmd, job_id], capture_output=True, text=True, timeout=120)
+    import shutil
+    hermes_bin = shutil.which('hermes') or '/home/ubuntu/.local/bin/hermes'
+    return subprocess.run([hermes_bin, 'cron', cmd, job_id], capture_output=True, text=True, timeout=120)
 
 
 def enforce(cfg):

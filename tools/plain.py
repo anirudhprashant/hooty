@@ -122,7 +122,9 @@ def apply(pack_id, pack):
                 if right_text is not None and right_text in c['options']:
                     c['answer'] = c['options'].index(right_text)
             if isinstance(c.get('why'), list) and c.get('options'): c['why'] = dict(zip(c['options'], c['why']))
-            elif isinstance(c.get('why'), dict) and old_options and c.get('options'):   # rewrite left the notes alone: follow the new option text
+            elif ('why' not in n and isinstance(c.get('why'), dict) and old_options and c.get('options')
+                  and old_options is not c.get('options') and len(old_options) == len(c['options'])
+                  and not any(opt in c['why'] for opt in c['options'])):   # rewrite left the notes alone: follow the new option text
                 c['why'] = {new: c['why'].get(old, '') for old, new in zip(old_options, c['options'])}
         changed += 1
     return changed, removed

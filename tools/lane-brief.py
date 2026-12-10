@@ -50,13 +50,26 @@ def read(path, limit=None):
 
 
 def queue_head(lane):
-    """The first queue paragraph whose tag names the lane, else the first one at all."""
+    """The newest queue paragraph from the top of PLAYBOOK matching the lane or Queue: line."""
     text = read(PLAYBOOK)
-    try:
-        body = text.split('## Queue, highest value first', 1)[1]
-    except IndexError:
-        return ''
-    paras = [p.strip() for p in re.split(r'\n\s*\n', body) if p.strip().startswith('**Added')]
+    if '## Queue, highest value first' in text:
+        body_top, body_rest = text.split('## Queue, highest value first', 1)
+    else:
+        body_top, body_rest = text, ''
+    top_paras = [p.strip() for p in re.split(r'\n\s*\n', body_top) if p.strip().startswith('**Added')]
+    for p in top_paras:
+        m = re.search(r'\*\*Queue:\*\*\s*([^\n]+)', p)
+        if m and re.search(rf'\b{lane}\b', m.group(1), re.I):
+            return p
+    mine_top = [p for p in top_paras if re.search(rf'\({lane}\b', p, re.I)]
+    if mine_top:
+        return mine_top[0]
+    with_q = [p for p in top_paras if '**Queue:' in p]
+    if with_q:
+        return with_q[0]
+    if top_paras:
+        return top_paras[0]
+    paras = [p.strip() for p in re.split(r'\n\s*\n', body_rest) if p.strip().startswith('**Added')]
     mine = [p for p in paras if re.search(rf'\({lane}', p, re.I)] or paras
     return mine[0] if mine else ''
 
