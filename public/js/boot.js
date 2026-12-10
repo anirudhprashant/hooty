@@ -43,7 +43,7 @@
     if (typeof fetch !== 'function') return;
     var early = {};
     window.__earlyPacks = early;
-    fetch('./content/index.json', { credentials: 'omit' })
+    fetch('./content/index.json')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (idx) {
         var packs = (idx && idx.packs) || [];
