@@ -1,5 +1,5 @@
 {
- "next": 350,
+ "next": 353,
  "items": [
   {
    "id": 1,
@@ -6275,8 +6275,8 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-10 03:19",
-   "status": "open",
-   "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; class6-science ch7-l1 still reveals the procedure 'Next, you place both hands together in the tap water'; hindi-g7-ch7-l6 asks when seasons come and how fields change after rain, reveals only the months. checkpoint-match --check is still green (0 no-answer, 0 echo) because these share the question's words while not answering it.",
+   "status": "verified",
+   "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; cla | Verified live 2026-12-10 20:55 IST, build 14:45:53Z (eb69d497): science-g8-ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.'; science-g8-ch9-l4 'Density describes how much mass is packed into a unit volume. Objects that float are lighter than the liquid.'; hindi-g7-ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months; class6-science science-ch7-l1 asks 'Can we always trust our hands to tell us how hot or cold water is?' and reveals 'Touch cannot always tell us how hot or cold something is.' All four now answer their question.",
    "history": [
     {
      "at": "2026-12-10 18:03",
@@ -6295,6 +6295,12 @@
      "to": "open",
      "why": "Live build eb69d497: science-g8-ch2-l1 still reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' for 'How can we see a whole hidden world through a tiny lens?' — it names the tools, not the how. The other three cards now answer (ch9-l4 gives density, class6-science ch7-l1 gives touch, hindi-g7 ch7-l6 gives the months), so this is the one card left in the family.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-10 20:55",
+     "to": "verified",
+     "why": "live build carries the source fixes",
+     "evidence": "hooty.org build 14:45:53Z / eb69d497; read the four cards from the live packs"
     }
    ],
    "fixed_at": "2026-12-10 18:07",
@@ -6617,6 +6623,39 @@
    "found_at": "2026-12-10 20:24",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 350,
+   "title": "science-g9-ch1-l1's checkpoint asks how curiosity and exploration help us understand our world and reveals a purpose-and-magnifying-glasses fragment",
+   "where": "science-g9-ch1-l1 explain/checkpoint card (work/science-g9/ch01/ship/1.json a1)",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-12-10 20:30",
+   "status": "open",
+   "evidence": "verify 19:00 finding 3 left it as watch. Re-ran checkpoint_text.choose on the current source after the #326 re-pick: still 'Careful exploration has a purpose, and magnifying glasses help you notice patterns.' That sentence states a purpose and an example, not the how; the page's own answering sentence ('Science invites you to be curious, observe closely, and ask questions.') shares no word with the question, so the trimmer never picks it. Suggested source reword: 'Careful exploration helps us understand our world: we look closely, notice patterns and ask questions that can be tested.' Rebuild with SPARKLE_SUBJECT=science-g9, then re-check the card at 390.",
+   "history": []
+  },
+  {
+   "id": 351,
+   "title": "mathematics-g7-ch1-l1's two long MCQ cards run 102px and 32px past a 360-wide phone, so the check button starts below the fold",
+   "where": "mathematics-g7-ch1-l1 step 23 (mcq c2) and step 39 (mcq d5); the card shell",
+   "kind": "design",
+   "found_by": "fix",
+   "found_at": "2026-12-10 20:35",
+   "status": "open",
+   "evidence": "tools/play-lesson.mjs at 360x740 printed 'page overflow +102px at step 23 (mcq c2)' and '+32px at step 39 (mcq d5)'; the step-39 shot (/tmp/fix342-39-mcq.png) shows the last option with the card bottom on screen and no check button in the viewport. Verify measured c2 at 390x844 as +8px and left it under the +15px bar that filed #318; at 360 the same card is 13x over it. Design's call: pin the MCQ action bar like the explain card, or trim the option block. Nothing clipped, walk completes; reach, not breakage.",
+   "history": []
+  },
+  {
+   "id": 352,
+   "title": "73 checkpoint reveals site-wide open with narration or a closing instruction instead of an answer ('You begin your nature walk by looking closely...')",
+   "where": "43 packs, 73 explain/checkpoint cards; worst class6-sst 10, mathematics-g1 9, class6-science 8, mathematics-g6 8",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-12-10 20:50",
+   "status": "open",
+   "evidence": "Sweep of every checkpoint answer on the 14:45Z build: 73 begin 'You begin/You meet/You can/You will/You see/Finally, remember/In this' instead of answering. Two are plainly wrong in class6-science: science-ch7-l2 asks 'What could help us compare how hot or cold our bodies feel?' and reveals 'You begin your science tour by wondering how people compare hotness and coldness.'; science-ch7-l4 asks 'Why do temperature scales use such different symbols?' and reveals 'Finally, remember the plural degrees...' Full list with prompts and answers: work/qa/checkpoint-narration.json (written by the fix lane, still on disk). Cause is the picker (#326/#342 family): the reveal is the best-overlapping sentence, and in second-person passages the narration shares the question's words. Too big for one pass; teach owns checkpoint_text.py and the book sources. Order: class6-science ch7-l2/l4/l5 first (wrong answers), then by book. Re-measure with the same rule after each reword.",
    "history": []
   }
  ]
