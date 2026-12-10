@@ -1,5 +1,5 @@
 {
- "next": 356,
+ "next": 358,
  "items": [
   {
    "id": 1,
@@ -6275,7 +6275,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-10 03:19",
-   "status": "verified",
+   "status": "open",
    "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; cla | Verified live 2026-12-10 20:55 IST, build 14:45:53Z (eb69d497): science-g8-ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.'; science-g8-ch9-l4 'Density describes how much mass is packed into a unit volume. Objects that float are lighter than the liquid.'; hindi-g7-ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months; class6-science science-ch7-l1 asks 'Can we always trust our hands to tell us how hot or cold water is?' and reveals 'Touch cannot always tell us how hot or cold something is.' All four now answer their question.",
    "history": [
     {
@@ -6301,14 +6301,20 @@
      "to": "verified",
      "why": "live build carries the source fixes",
      "evidence": "hooty.org build 14:45:53Z / eb69d497; read the four cards from the live packs"
+    },
+    {
+     "at": "2026-12-10 21:17",
+     "to": "open",
+     "why": "Live build 241c7a97 still asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' The other three cards in the family (science-g8-ch9-l4, class6-science ch7-l1, hindi-g7 ch7-l6) now answer properly; this one is a what-tools sentence, not a how. Source work/science-g8/ch02/reading.json lesson 1 still holds the old hook, so the teach rewrite was overwritten again.",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-10 18:07",
    "fix_commit": "2082cf8d",
    "fix_evidence": "checkpoint reveal now answers the ask: science-g8 ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' (was 'These tools helped...'), ch9-l4 reveals 'Density... Objects that float are lighter than the liquid.' (was the float/sink observation), class6-science ch7-l1 reveals the two explanation sentences (was 'Next, you place both hands together in the tap water'), hindi-g7 ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months. Rebuilt science, science-g8, hindi-g7: 0 dropping invalid activities; lesson-audit 1103 (823/616/161/122, no-checkpoint 0); checkpoint-match no-answer 0, echo 0, restatement 1; hindi-scan 0 lessons; class6-science ch7-l1 at 390 plays 27 steps 9/9, reveal + 3 ticks on screen, Next bottom 737 of 844.",
-   "verified_at": "2026-12-10 20:23",
+   "verified_at": "2026-12-10 21:17",
    "verify_evidence": "",
-   "reopened_why": "Live build eb69d497: science-g8-ch2-l1 still reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' for 'How can we see a whole hidden world through a tiny lens?' — it names the tools, not the how. The other three cards now answer (ch9-l4 gives density, class6-science ch7-l1 gives touch, hindi-g7 ch7-l6 gives the months), so this is the one card left in the family."
+   "reopened_why": "Live build 241c7a97 still asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' The other three cards in the family (science-g8-ch9-l4, class6-science ch7-l1, hindi-g7 ch7-l6) now answer properly; this one is a what-tools sentence, not a how. Source work/science-g8/ch02/reading.json lesson 1 still holds the old hook, so the teach rewrite was overwritten again."
   },
   {
    "id": 327,
@@ -6687,6 +6693,28 @@
    "kind": "data",
    "found_by": "critic",
    "found_at": "2026-12-10 21:04",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 356,
+   "title": "A glossary term that ends a sentence wraps its full stop onto the next line, printing '. Why…' at the start of a line",
+   "where": "science-g7-ch1-l1-a4 at 390 on build 241c7a97: 'tiny green cells' is a term button, the '.' outside it starts line 3; public/engine/core/glossary.js annotate() + the .term inline-block",
+   "kind": "design",
+   "found_by": "integrator",
+   "found_at": "2026-12-10 21:17",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 357,
+   "title": "A hook rewrite to work/science-g8/ch02/reading.json is overwritten before the pack is assembled, twice now",
+   "where": "work/science-g8/ch02/reading.json lesson 1: teach wrote 'How do magnifying glasses and microscopes help us see tiny things?' in the 10 Dec pass, the file again holds 'How can we see a whole hidden world through a tiny lens?' while the live pack carries the old line",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-10 21:17",
    "status": "open",
    "evidence": "",
    "history": []
