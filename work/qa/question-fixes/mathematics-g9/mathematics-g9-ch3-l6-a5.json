@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch3-l6",
+ "id": "mathematics-g9-ch3-l6-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which calculation is correct?",
+  "options": [
+   "142857 divided by 2 gives 285714.",
+   "142857 plus 2 gives 285714.",
+   "142857 times 2 gives 285714.",
+   "285714 times 2 gives 142857."
+  ],
+  "answer": 2,
+  "explanation": "Multiplying 142857 by 2 gives 285714."
+ },
+ "after": {
+  "prompt": "Which calculation is correct for the block 142857?",
+  "options": [
+   "142857 × 2 = 285714",
+   "142857 ÷ 2 = 285714",
+   "142857 + 2 = 285714",
+   "285714 × 2 = 142857"
+  ],
+  "answer": 0,
+  "explanation": "Doubling 142857 gives 285714, because 2 × 7 = 14, write 4 and carry 1, and the same carrying runs through the digits. Halving would make the number smaller, adding 2 changes only the last digit, and 285714 × 2 is more than 570000, not 142857.",
+  "why": {
+   "142857 ÷ 2 = 285714": "Halving a number makes it smaller, so it cannot grow to 285714.",
+   "142857 + 2 = 285714": "Adding 2 changes only the last digit, so the first five digits would stay 14285.",
+   "285714 × 2 = 142857": "Doubling 285714 gives 571428, not 142857."
+  }
+ },
+ "why": "the feedback repeated the fact with no reason; the new one shows the doubling step and why each other calculation cannot produce 285714."
+}

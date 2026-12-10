@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch7-l4",
+ "id": "mathematics-g9-ch7-l4-a3",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which expression gives theoretical probability?",
+  "options": [
+   "Favourable outcomes + possible outcomes.",
+   "Favourable outcomes ÷ possible outcomes.",
+   "Favourable outcomes − possible outcomes.",
+   "Possible outcomes ÷ favourable outcomes."
+  ],
+  "answer": 1,
+  "explanation": "The rule divides favourable outcomes by possible outcomes."
+ },
+ "after": {
+  "prompt": "A bag has 3 red and 5 blue marbles, all equally likely. What is the theoretical probability of drawing red?",
+  "options": [
+   "3 ÷ 8",
+   "5 ÷ 8",
+   "3 ÷ 5",
+   "8 ÷ 3"
+  ],
+  "answer": 0,
+  "explanation": "Theoretical probability divides favourable outcomes by possible outcomes. Three of the eight equally likely marbles are red, so P(red) = 3 ÷ 8. Dividing by 5 uses only the blue marbles, 3 ÷ 5 compares red with blue rather than with all outcomes, and 8 ÷ 3 is greater than 1.",
+  "why": {
+   "5 ÷ 8": "This is the probability of drawing blue, not red.",
+   "3 ÷ 5": "This compares red with blue; the denominator must be all 8 outcomes.",
+   "8 ÷ 3": "This puts the total on top, giving more than 1, which no probability can be."
+  }
+ },
+ "why": "the old card asked which expression defines theoretical probability, and the options were the same two quantities added, subtracted or reversed; the new one applies the rule to a bag and names each wrong fraction."
+}

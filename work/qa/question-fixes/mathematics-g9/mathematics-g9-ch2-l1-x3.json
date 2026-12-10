@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l1",
+ "id": "mathematics-g9-ch2-l1-x3",
+ "fails": [
+  "answer-is-the-longest-option",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "If the length is changed from x cm to (10 – x) cm while the width remains (10 – x) cm, which expression gives the new area?",
+  "options": [
+   "10x – x2",
+   "x(10 – x)",
+   "10x + x2",
+   "(10 – x)(10 – x)"
+  ],
+  "answer": 3,
+  "explanation": "This multiplies the new length by the unchanged width."
+ },
+ "after": {
+  "prompt": "A rectangle has length x cm and width (10 – x) cm. Its length is changed to (10 – x) cm while the width stays the same. Which expression gives the new area?",
+  "options": [
+   "(10 – x)(10 – x)",
+   "(10 – x)(x – 10)",
+   "x(10 – x)",
+   "(10 + x)(10 – x)"
+  ],
+  "answer": 0,
+  "explanation": "The new length is (10 – x) and the width is still (10 – x), so the area is (10 – x)(10 – x). The pair (10 – x)(x – 10) is the negative of that product, because the second bracket is reversed, x(10 – x) keeps the old length, and (10 + x)(10 – x) changes the width to (10 + x).",
+  "why": {
+   "(10 – x)(x – 10)": "Reversing the second bracket changes the sign, so this gives the negative of the area.",
+   "x(10 – x)": "This uses x, the old length, in one factor where the new length (10 – x) belongs.",
+   "(10 + x)(10 – x)": "This keeps a length of (10 + x), which is not the width the card describes."
+  }
+ },
+ "why": "the prompt repeated the same change twice and the keyed answer was the only long option; the sentence is now one change, the options are level, and each wrong product has its reason."
+}

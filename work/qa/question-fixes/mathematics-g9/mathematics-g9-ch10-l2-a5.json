@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch10-l2",
+ "id": "mathematics-g9-ch10-l2-a5",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Is the final concentration always the simple average of the original concentrations?",
+  "options": [
+   "No, the amounts matter",
+   "Yes, for every drink",
+   "Yes, in every mixture"
+  ],
+  "answer": 0,
+  "explanation": "When quantities differ, the mixture is nearer the larger quantity."
+ },
+ "after": {
+  "prompt": "One cup of 10% jaggery lemonade is mixed with three cups of 30% jaggery lemonade. Which concentration is the mixture closest to?",
+  "options": [
+   "25%, because the mixture is nearer the larger amount.",
+   "20%, the simple average of 10% and 30%.",
+   "30%, because the larger amount is 30%.",
+   "40%, because the amounts add to four cups."
+  ],
+  "answer": 0,
+  "explanation": "The mixture is a weighted mean, so it lies nearer the concentration of the larger amount. The weighted result is (1 × 10 + 3 × 30) ÷ 4 = 100 ÷ 4 = 25%. The simple average, 20%, would only be right if the two amounts were equal.",
+  "why": {
+   "20%, the simple average of 10% and 30%.": "This ignores the amounts; with three cups of the stronger drink the result must sit above the midpoint.",
+   "30%, because the larger amount is 30%.": "The mixture is pulled towards 30% but not all the way; the one cup of 10% still counts.",
+   "40%, because the amounts add to four cups.": "Adding the concentrations has no meaning; the result must lie between 10% and 30%."
+  }
+ },
+ "why": "the old card offered three answers, two of them near-identical yeses; the new one gives a weighted-mean case where the simple average is the main misconception, and shows the arithmetic."
+}

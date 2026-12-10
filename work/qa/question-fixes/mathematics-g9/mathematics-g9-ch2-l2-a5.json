@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l2",
+ "id": "mathematics-g9-ch2-l2-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "When x is 4, what is the value of 2x + 3?",
+  "options": [
+   "2x",
+   "4x",
+   "11",
+   "3x"
+  ],
+  "answer": 2,
+  "explanation": "For x = 4, the expression 2x + 3 gives 11."
+ },
+ "after": {
+  "prompt": "When x = 4, what is the value of 2x + 3?",
+  "options": [
+   "11",
+   "9",
+   "14",
+   "7"
+  ],
+  "answer": 0,
+  "explanation": "2x means 2 × x, so with x = 4 the expression is 2 × 4 + 3 = 8 + 3 = 11. The answer 9 comes from adding 2 + 4 + 3, 14 from doubling the sum 4 + 3, and 7 from adding only 4 + 3.",
+  "why": {
+   "9": "This adds 2, 4 and 3 instead of multiplying 2 by 4 first.",
+   "14": "This works out 2 × (4 + 3), doubling the sum instead of doubling x.",
+   "7": "This drops the coefficient 2 and adds only 4 + 3."
+  }
+ },
+ "why": "the old options were other expressions (2x, 4x, 3x), not values a child could mistake for the answer; the new options are the arithmetic errors the substitution actually produces."
+}

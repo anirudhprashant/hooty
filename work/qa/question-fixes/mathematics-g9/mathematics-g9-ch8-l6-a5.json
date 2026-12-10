@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch8-l6",
+ "id": "mathematics-g9-ch8-l6-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which expression gives the nth term of a GP?",
+  "options": [
+   "a × rⁿ⁻¹",
+   "a + r",
+   "a − r",
+   "rⁿ − a"
+  ],
+  "answer": 0,
+  "explanation": "The nth term of a GP is written as a × rⁿ⁻¹."
+ },
+ "after": {
+  "prompt": "A geometric progression starts at 2 and multiplies by 3 each time: 2, 6, 18, ... Which expression gives its 5th term?",
+  "options": [
+   "2 × 3⁴",
+   "2 × 3⁵",
+   "2 + 4 × 3",
+   "3 × 2⁴"
+  ],
+  "answer": 0,
+  "explanation": "Each step multiplies by the common ratio 3, so the nth term is a × rⁿ⁻¹. For the 5th term, r is used 4 times, giving 2 × 3⁴ = 162. Using 3⁵ multiplies one time too many, 2 + 4 × 3 is the arithmetic-sequence rule, and 3 × 2⁴ swaps the first term and the ratio.",
+  "why": {
+   "2 × 3⁵": "This uses the ratio five times; the first term already counts as the first position.",
+   "2 + 4 × 3": "This adds a constant difference instead of multiplying by a ratio.",
+   "3 × 2⁴": "This swaps the first term 2 with the ratio 3."
+  }
+ },
+ "why": "the old options were a + r, a – r and rⁿ − a, which no child would weigh beside the formula; the new ones are the real powers-of-n errors and the arithmetic-sequence confusion."
+}

@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch8-l6",
+ "id": "mathematics-g9-ch8-l6-d4",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Rows contain 3, 6, 12, and 24 cards. A child claims the common ratio is 24. Why is this wrong?",
+  "options": [
+   "The first term times two is the common ratio.",
+   "The number of terms shown is the common ratio.",
+   "The largest term in the sequence is the common ratio.",
+   "The multiplier between every pair of terms is 2."
+  ],
+  "answer": 3,
+  "explanation": "Think about why, using the idea from the lesson."
+ },
+ "after": {
+  "prompt": "Rows contain 3, 6, 12 and 24 cards. A child says the common ratio is 24. Which reasoning answers the child?",
+  "options": [
+   "The ratio is 2, because each row doubles the one before it.",
+   "The ratio is 24, because that is the last term.",
+   "The ratio is 4, because there are four rows.",
+   "The ratio is 6, because the second term is 6."
+  ],
+  "answer": 0,
+  "explanation": "A common ratio is the number each term is multiplied by to get the next. 3 × 2 = 6, 6 × 2 = 12 and 12 × 2 = 24, so the ratio is 2. The last term is an output of the rule, not the rule itself; the number of rows and the second term are also not multipliers.",
+  "why": {
+   "The ratio is 24, because that is the last term.": "This reads the final value as the multiplier; the last term is the result of multiplying four times.",
+   "The ratio is 4, because there are four rows.": "This counts the terms; a count is not a multiplier.",
+   "The ratio is 6, because the second term is 6.": "The second term is what you get after one multiplication from 3, not the multiplier itself."
+  }
+ },
+ "why": "the old feedback said only 'Think about why, using the idea from the lesson' and ignored the child's answer entirely; the new one names the multiplier and meets each wrong claim."
+}
