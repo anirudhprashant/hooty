@@ -839,7 +839,7 @@
    "kind": "service",
    "found_by": "integrator",
    "found_at": "2026-11-29 04:19",
-   "status": "fixed",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -847,11 +847,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "marker list widened to the lock's own set (lesson-audit, design-audit, solve-explore, slider-words, lane-preflight, distractor-why, hindi-scan, question-audit, ingest-book) and the same 10-minute grace on ella.held applied before clearing; python3 tools/shift-watch.py --verbose runs clean"
+    },
+    {
+     "at": "2026-12-10 17:18",
+     "to": "open",
+     "why": "Still live on 10 Dec: at 11:50 shift-watch stopped hooty-ella-lock 17 minutes into the running integrator pass (publish had exited at 11:46, the session was writing its handoff). A pass that spends its tail thinking looks identical to a corpse under a process-only test. Fixed in tools/shift-watch.py: a running integrator execution in the cron ledger now counts as work, and the grace went 600s -> 900s. Proved by acquiring the lock with the pass running: watchdog left it held.",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-11-29 04:19",
    "fix_commit": "07eeb547",
-   "fix_evidence": "marker list widened to the lock's own set (lesson-audit, design-audit, solve-explore, slider-words, lane-preflight, distractor-why, hindi-scan, question-audit, ingest-book) and the same 10-minute grace on ella.held applied before clearing; python3 tools/shift-watch.py --verbose runs clean"
+   "fix_evidence": "marker list widened to the lock's own set (lesson-audit, design-audit, solve-explore, slider-words, lane-preflight, distractor-why, hindi-scan, question-audit, ingest-book) and the same 10-minute grace on ella.held applied before clearing; python3 tools/shift-watch.py --verbose runs clean",
+   "verified_at": "2026-12-10 17:18",
+   "verify_evidence": "",
+   "reopened_why": "Still live on 10 Dec: at 11:50 shift-watch stopped hooty-ella-lock 17 minutes into the running integrator pass (publish had exited at 11:46, the session was writing its handoff). A pass that spends its tail thinking looks identical to a corpse under a process-only test. Fixed in tools/shift-watch.py: a running integrator execution in the cron ledger now counts as work, and the grace went 600s -> 900s. Proved by acquiring the lock with the pass running: watchdog left it held."
   },
   {
    "id": 36,
@@ -6343,7 +6352,7 @@
    "kind": "design",
    "found_by": "design",
    "found_at": "2026-12-10 16:49",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -6351,11 +6360,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "commit bcdf6a7f — cap 88->152px: english-g10-ch6-l1-x3 card 80-756, document 844 (was 908); worded Read-the-whole-case button opens the 25-line case on its own page (660 px, 24 lines); cut test now counts text not padding (hindi-g4-ch1-l1-x1 9 lines, no button). design-audit 181/0, fold-audit 181/0, english-g10-ch6-exam and hindi-g4-ch1-exam walk clean at 390x844."
+    },
+    {
+     "at": "2026-12-10 17:20",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 2026-12-10T11:43:20Z commit 9809c99d: english-g10-ch6-exam at 390 document 844 (was 908), options 386-756; 'Read the whole case' opens a 660px case page at doc 844 with a working 'Back to the question'; hindi-g4-ch1-exam's 9-line case whole with no false fade"
     }
    ],
    "fixed_at": "2026-12-10 16:49",
    "fix_commit": "bcdf6a7f",
-   "fix_evidence": "cap 88->152px: english-g10-ch6-l1-x3 card 80-756, document 844 (was 908); worded Read-the-whole-case button opens the 25-line case on its own page (660 px, 24 lines); cut test now counts text not padding (hindi-g4-ch1-l1-x1 9 lines, no button). design-audit 181/0, fold-audit 181/0, english-g10-ch6-exam and hindi-g4-ch1-exam walk clean at 390x844."
+   "fix_evidence": "cap 88->152px: english-g10-ch6-l1-x3 card 80-756, document 844 (was 908); worded Read-the-whole-case button opens the 25-line case on its own page (660 px, 24 lines); cut test now counts text not padding (hindi-g4-ch1-l1-x1 9 lines, no button). design-audit 181/0, fold-audit 181/0, english-g10-ch6-exam and hindi-g4-ch1-exam walk clean at 390x844.",
+   "verified_at": "2026-12-10 17:20",
+   "verify_evidence": "live build 2026-12-10T11:43:20Z commit 9809c99d: english-g10-ch6-exam at 390 document 844 (was 908), options 386-756; 'Read the whole case' opens a 660px case page at doc 844 with a working 'Back to the question'; hindi-g4-ch1-exam's 9-line case whole with no false fade"
   },
   {
    "id": 334,
