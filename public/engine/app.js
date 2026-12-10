@@ -1350,21 +1350,38 @@ function renderActivity() {
   });
   // A case study: the same short passage sits above each of its questions.
   if (activity.context) {
-    const box = el('div', { class: 'case-box' }, [
-      el('p', { class: 'worked__kicker', text: bookWord(packById(s.lesson.packId)?.language, 'Read this first') }),
+    const w = (text) => bookWord(packById(s.lesson.packId)?.language, text);
+    const box = el('div', { class: 'case-box', id: `case-${activity.id || 'card'}` }, [
+      el('p', { class: 'worked__kicker', text: w('Read this first') }),
       el('p', { class: 'case-box__text', text: activity.context }),
     ]);
     // On a phone the passage is the card's one scrolling panel, so a long case still leaves the question and
-    // every option on screen. While more of the passage is below the edge, a small down chevron sits on the
-    // panel's foot and the last line fades under it: the child is told to scroll instead of finding a sentence
-    // that stops mid-thought. It goes away the moment the end is reached, and above 699 px it never appears.
-    const cue = el('span', { class: 'case-box__more', 'aria-hidden': 'true' }, [icon('down', { size: 20 })]);
-    // Tapping the cue scrolls the passage a panel's worth: a child who reads it as a button still gets there,
-    // and a screen reader skips it because the panel itself scrolls natively.
-    cue.addEventListener('click', () => box.scrollBy({ top: box.clientHeight * 0.8, behavior: 'smooth' }));
+    // every option on screen. That window is honest but it is a window: an 820-character Class 10 case is 25
+    // lines shown six at a time, and a child answering a question about it scrolls a letterbox four times and
+    // loses their place. So the panel's foot carries a worded button, not a bare chevron: it opens the case on
+    // its own page — the card's whole height, question and options away — and the same button comes back. The
+    // child who never taps it still sees the excerpt fade out under it and reads the rest by dragging, and
+    // above 699 px none of this exists because the passage is printed whole.
+    const label = el('span', { class: 'case-box__more-label', text: w('Read the whole case') });
+    const cue = el('button', { class: 'case-box__more', type: 'button', 'aria-expanded': 'false', 'aria-controls': box.id }, [
+      icon('down', { size: 15 }), label,
+    ]);
+    const setOpen = (open) => {
+      rendered.root.classList.toggle('case-open', open);
+      cue.setAttribute('aria-expanded', open ? 'true' : 'false');
+      label.textContent = w(open ? 'Back to the question' : 'Read the whole case');
+      // The panel's height just changed under the pointer, so the fade and the "read this first" label are
+      // re-judged on the new box rather than on the one the tap landed in.
+      requestAnimationFrame(markCut);
+    };
+    cue.addEventListener('click', () => setOpen(!rendered.root.classList.contains('case-open')));
     rendered.root.querySelector('.activity__prompt')?.before(el('div', { class: 'case-wrap' }, [box, cue]));
     const markCut = () => {
-      const more = box.scrollHeight - box.clientHeight - Math.round(box.scrollTop) > 2;
+      // A line that only the panel's own bottom padding hides is not a cut: on a 9-line case the box was 3 px
+      // short of its content, which is padding and not a sentence, and the fade plus the button said "there is
+      // more to read" about nothing. Count only text that is really out of sight.
+      const padB = parseFloat(getComputedStyle(box).paddingBottom) || 0;
+      const more = box.scrollHeight - box.clientHeight - Math.round(box.scrollTop) > padB + 6;
       rendered.root.classList.toggle('is-cut', more);
       // A short phone leaves the passage a window of a line or two; at that size the "Read this first" label
       // costs a third of the reading room, so it goes and the passage gets the space.

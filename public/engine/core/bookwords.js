@@ -6,7 +6,7 @@ const WORDS = {
     'Did you know?': 'क्या आप जानते हैं?', 'Wow!': 'वाह!', 'Think about it…': 'सोचिए…', "Let's find out": 'चलिए, जानते हैं',
     'No need to answer yet. Read on and you will find out.': 'अभी जवाब देने की ज़रूरत नहीं। आगे पढ़िए, जवाब मिल जाएगा।',
     'Let us solve one together': 'आइए, साथ में हल करें', 'Let us think it through': 'आइए, सोचकर समझें', 'Show me how': 'मुझे दिखाइए', 'Next step': 'अगला कदम', 'Got it, my turn': 'समझ गए, अब मेरी बारी',
-    'Write your answer': 'अपना उत्तर लिखिए', 'A good answer': 'एक अच्छा उत्तर', 'Did you say these?': 'क्या आपने ये बातें लिखीं?', 'Show a good answer': 'अच्छा उत्तर दिखाइए', 'Answer in your own words': 'अपने शब्दों में उत्तर दीजिए', 'Read this first': 'पहले यह पढ़िए',
+    'Write your answer': 'अपना उत्तर लिखिए', 'A good answer': 'एक अच्छा उत्तर', 'Did you say these?': 'क्या आपने ये बातें लिखीं?', 'Show a good answer': 'अच्छा उत्तर दिखाइए', 'Answer in your own words': 'अपने शब्दों में उत्तर दीजिए',    'Read this first': 'पहले यह पढ़िए', 'Read the whole case': 'पूरा पढ़िए', 'Back to the question': 'सवाल पर वापस',
     Read: 'पढ़िए', 'I have read it': 'पढ़ लिया', 'Tap a highlighted word to see what it means.': 'शब्द का अर्थ जानने के लिए उस पर टैप कीजिए।',
     // The re-teach before a different question: a Hindi book must not stop speaking Hindi halfway through a wrong answer.
     'Read this again': 'फिर से पढ़िए', 'Try a different question': 'दूसरा सवाल आज़माइए', Later: 'बाद में',
@@ -44,6 +44,8 @@ const WORDS = {
     "Show a good answer": "ಒಳ್ಳೆಯ ಉತ್ತರ ತೋರಿಸಿ",
     "Answer in your own words": "ನಿಮ್ಮದೇ ಮಾತಿನಲ್ಲಿ ಉತ್ತರಿಸಿ",
     "Read this first": "ಮೊದಲು ಇದನ್ನು ಓದಿ",
+    "Read the whole case": "ಪೂರ್ತಿ ಓದಿ",
+    "Back to the question": "ಪ್ರಶ್ನೆಗೆ ಹಿಂತಿರುಗಿ",
     "Read": "ಓದಿ",
     "I have read it": "ಓದಿದೆ",
     "Tap a highlighted word to see what it means.": "ಗುರುತಿಸಿದ ಪದದ ಅರ್ಥ ನೋಡಲು ಅದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",

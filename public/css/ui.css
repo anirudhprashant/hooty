@@ -1352,8 +1352,16 @@ html.picture-open, html.picture-open body { overflow: hidden; }
    cut mid-sentence, so a child chose from four choices while only three and a half were visible. The strip
    goes, for the same reason a worked example has none on a phone, and the passage becomes the card's one
    scrolling panel — the question and every option stay put. Nothing is dropped: while more of the passage is
-   below the edge a small down chevron sits on the panel's foot and the last line fades under it, so the cut
-   reads as "scroll" and not as a sentence that stops mid-thought. Above 699 px nothing changes here. */
+   below the edge a down chevron sits on the panel's foot and the last line fades under it, so the cut reads
+   as "scroll" and not as a sentence that stops mid-thought. Above 699 px nothing changes here.
+
+   The window is honest but it is still a window: the longest case in the packs (english-g10-ch6, 820
+   characters) is 25 lines shown six at a time, and a child answering a question about it drags a letterbox
+   four times and loses their place. So the foot carries a worded button and it opens the case on its own
+   page — the card's whole height, the question and the options out of the way — with the same button (same
+   place, flipped arrow) coming back. The panel's cap is `152px`, not the `88px` the first version used: 88
+   counted the 80 px lesson bar and stopped, so a full-height case card still pushed the document 64 px past
+   the screen into the 24 px stage foot and the 48 px page foot below it. */
 .case-wrap { margin: 0 0 var(--s4); }
 .case-wrap .case-box { margin: 0; }
 .case-box__more { display: none; }
@@ -1361,7 +1369,7 @@ html.picture-open, html.picture-open body { overflow: hidden; }
   .lesson:has(.case-box) .mascot-strip { display: none; }
   .lesson .activity:has(.case-box) {
     display: flex; flex-direction: column;
-    max-height: calc(100dvh - 88px);
+    max-height: calc(100dvh - 152px);
   }
   .lesson .activity:has(.case-box) > :not(.case-wrap) { flex: 0 0 auto; }
   .lesson .activity:has(.case-box) .case-wrap {
@@ -1372,22 +1380,40 @@ html.picture-open, html.picture-open body { overflow: hidden; }
     flex: 1 1 auto; min-height: 0;
     overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   }
-  /* the chevron is the cue, and the passage dissolves into the panel's foot under it: text fades out over
-     the last 28 px and the 26 px behind the chevron is fully clear, so the cue never sits on a visible letter */
+  /* the passage dissolves into the panel's foot under the button: text fades out over the last 30 px and
+     the 32 px behind the button is fully clear, so it never sits on a visible letter */
   .lesson .activity:has(.case-box).is-cut .case-box {
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 54px), transparent calc(100% - 26px));
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 54px), transparent calc(100% - 26px));
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 62px), transparent calc(100% - 32px));
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 62px), transparent calc(100% - 32px));
   }
   .lesson .activity:has(.case-box).is-tight .case-box .worked__kicker { display: none; }
-  .lesson .activity:has(.case-box).is-cut .case-box__more {
-    display: grid; place-items: center;
-    position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%);
-    width: 26px; height: 26px; border-radius: 50%;
+  /* While the passage is a cut window, the button is the label that matters ("Read the whole case") and the
+     kicker above it only costs a line of the reading room; it comes back on the case's own page, where there
+     is room for a title. */
+  .lesson .activity:has(.case-box).is-cut:not(.case-open) .case-box .worked__kicker { display: none; }
+  /* the button says what it does, so a child who wants the whole case does not have to guess at a chevron;
+     its tap area is 44 px tall even though the pill is 28, so a thumb finds it */
+  .lesson .activity:has(.case-box).is-cut .case-box__more,
+  .lesson .activity:has(.case-box).case-open .case-box__more {
+    display: inline-flex; align-items: center; gap: 5px;
+    position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+    height: 28px; padding: 0 12px 0 8px; border-radius: 999px;
     background: var(--surface); color: var(--text-muted);
-    box-shadow: 0 2px 7px rgba(40, 24, 60, 0.18);
-    cursor: pointer;
+    border: 1px solid color-mix(in srgb, var(--text) 13%, transparent);
+    box-shadow: 0 3px 10px rgba(40, 24, 60, 0.18);
+    font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0.01em;
+    white-space: nowrap; cursor: pointer;
   }
-  .case-box__more .icon { width: 20px; height: 20px; }
+  .lesson .activity:has(.case-box) .case-box__more::after { content: ''; position: absolute; inset: -8px -6px; }
+  .case-box__more .icon { width: 15px; height: 15px; }
+  /* the case on its own page: the passage takes the card, the question waits behind the same button */
+  .lesson .activity:has(.case-box).case-open > :not(.case-wrap) { display: none; }
+  .lesson .activity:has(.case-box).case-open .case-wrap { flex: 1 1 auto; margin-bottom: 0; }
+  .lesson .activity:has(.case-box).case-open .case-box__text { line-height: 1.72; }
+  /* the way back needs no arrow: a chevron turned upward reads as "expand" or "scroll up", and this button
+     leaves the page rather than scrolling it, so on the case's own page it is only ever the words */
+  .lesson .activity:has(.case-box).case-open .case-box__more .icon { display: none; }
+  .lesson .activity:has(.case-box).case-open .case-box__more { padding-left: 12px; }
 }
 /* a short phone (an SE, a small Android) cannot hold three-line options and a two-line window at the
    comfortable spacing: the card was 26 px over its cap and option D spilled past the card's own bottom
