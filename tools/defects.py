@@ -20,13 +20,40 @@ import argparse
 import datetime as dt
 import json
 import os
+import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-PATH = f'{ROOT}/work/qa/defects.json'
-LOG = f'{ROOT}/work/qa/defects.log'
+
+
+def shared_root():
+    """The main worktree, not this lane's copy of it.
+
+    `work/qa` is a real directory in every lane worktree, so a defect filed from `shift/fix` landed in
+    the lane's register while the integrator read main's; a design pass lost #286 that way (filed
+    twenty minutes earlier by the text-repair lane). The register is one file for the whole team, so
+    every read and write resolves to the main worktree, wherever the command was run from.
+    """
+    try:
+        env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE')}
+        out = subprocess.run(['git', '-C', ROOT, 'worktree', 'list', '--porcelain'],
+                             capture_output=True, text=True, timeout=10, env=env).stdout
+        for line in out.splitlines():
+            if line.startswith('worktree '):
+                path = line.split(' ', 1)[1].strip()
+                if os.path.isdir(os.path.join(path, 'work', 'qa')):
+                    return path
+                break
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return ROOT
+
+
+MAIN = shared_root()
+PATH = f'{MAIN}/work/qa/defects.json'
+LOG = f'{MAIN}/work/qa/defects.log'
 IST = ZoneInfo('Asia/Kolkata')
 KINDS = ('design', 'teaching', 'text', 'data', 'service')
 STATUSES = ('open', 'fixed', 'verified')
