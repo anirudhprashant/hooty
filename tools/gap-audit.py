@@ -247,6 +247,31 @@ def check_kannada():
     return {'damaged_lines': damaged, 'files': files}
 
 
+def check_ledger():
+    """The ledger must carry the build that is live, or the 'is it better' answer is stale."""
+    path = os.path.join(QA, 'progress.jsonl')
+    try:
+        rows = [json.loads(l) for l in open(path, encoding='utf-8') if l.strip()]
+    except (OSError, ValueError):
+        add('medium', 'ledger', 'no progress ledger at all', 'run tools/progress-ledger.py --record', 'integrator')
+        return {}
+    newest = rows[-1] if rows else {}
+    try:
+        import urllib.request
+        req = urllib.request.Request('https://hooty.org/content/build.json',
+                                     headers={'User-Agent': 'Mozilla/5.0'})
+        live = json.load(urllib.request.urlopen(req, timeout=20))
+    except Exception:                                  # noqa: BLE001 - offline is not a finding
+        return {'rows': len(rows)}
+    live_short = (live.get('commit') or '')[:8]
+    if live_short and newest.get('build') != live_short:
+        add('medium', 'ledger',
+            f"the live build {live_short} has no ledger row (newest row is {newest.get('build') or 'none'})",
+            'a publish went out without recording its numbers, so progress cannot be proved for it; '
+            'run tools/progress-ledger.py --record', 'integrator')
+    return {'rows': len(rows), 'live': live_short, 'newest': newest.get('build')}
+
+
 def main():
     pk = packs()
     reg = check_register()
@@ -255,6 +280,7 @@ def main():
     books = check_books(pk)
     cards = check_card_loss(pk)
     kann = check_kannada()
+    ledger = check_ledger()
 
     order = {'high': 0, 'medium': 1, 'low': 2}
     GAPS.sort(key=lambda g: order.get(g['severity'], 3))
@@ -276,14 +302,14 @@ def main():
     lines += ['## The numbers behind it', '',
               f"- register: {reg}", f"- flow, last week: {flow}", f"- apply queue: {queue}",
               f"- books short: {len(books)}", f"- card loss: {len(cards)} chapters",
-              f"- Kannada: {kann}", '']
+              f"- Kannada: {kann}", f"- progress ledger: {ledger}", '']
     report = '\n'.join(lines)
     os.makedirs(QA, exist_ok=True)
     open(os.path.join(QA, 'GAPS.md'), 'w', encoding='utf-8').write(report)
     if '--json' in sys.argv:
         json.dump({'at': NOW.isoformat(), 'gaps': GAPS, 'numbers': {
             'register': reg, 'flow': flow, 'queue': queue, 'books': books,
-            'card_loss': cards, 'kannada': kann}},
+            'card_loss': cards, 'kannada': kann, 'ledger': ledger}},
             open(os.path.join(QA, 'gaps.json'), 'w', encoding='utf-8'), indent=1)
     print(report)
     return 0
