@@ -22,7 +22,7 @@ cards with the question and the first line of the reveal, so a count can be read
 import argparse, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from checkpoint_text import overlap, tokens, key, _split, _is_ask
+from checkpoint_text import overlap, tokens, key, _split, _is_ask, _echo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -126,6 +126,12 @@ def main():
                         ek = echo_kind(prompt, answer)
                         if ek:
                             kinds.append(ek)
+                        # The reveal restates the question and adds nothing the child had not read:
+                        # "A compass helps us find direction." for "How can a compass help you find
+                        # direction?" (#326). Counted separately from `echo`, which is a question
+                        # printed as the answer.
+                        if _echo(answer, prompt):
+                            kinds.append('restatement')
                         la = later_answers(acts[i + 1:])
                         an = norm(answer)
                         if any(x in an for x in la):
@@ -134,9 +140,10 @@ def main():
                             rows.append({'book': slug, 'lesson': lesson.get('id'), 'step': i + 1,
                                          'kinds': kinds, 'prompt': flat(prompt)[:240],
                                          'answer': flat(answer)[:240]})
-    bybook, kinds = {}, {'no-answer': 0, 'reveal-ahead': 0, 'echo': 0, 'echo-prompt': 0}
+    bybook, kinds = {}, {'no-answer': 0, 'reveal-ahead': 0, 'echo': 0, 'echo-prompt': 0, 'restatement': 0}
     for r in rows:
-        bybook.setdefault(r['book'], {'no-answer': 0, 'reveal-ahead': 0, 'echo': 0, 'echo-prompt': 0})
+        bybook.setdefault(r['book'], {'no-answer': 0, 'reveal-ahead': 0, 'echo': 0, 'echo-prompt': 0,
+                                      'restatement': 0})
         for k in r['kinds']:
             if k in kinds:
                 kinds[k] += 1
@@ -145,7 +152,7 @@ def main():
     print(f"checkpoints: {tot}  answered {seen['words']} by words + {seen['section']} by section, "
           f"no-answer {sum(1 for r in rows if 'no-answer' in r['kinds'])}, echo {kinds['echo']}, "
           f"echo-prompt {kinds['echo-prompt']} (advisory: an answer re-uses the question's words by nature), "
-          f"reveal-ahead {kinds['reveal-ahead']}")
+          f"reveal-ahead {kinds['reveal-ahead']}, restatement {kinds['restatement']}")
     for k, v in sorted(bybook.items(), key=lambda x: -(x[1]['no-answer'] * 2 + x[1]['reveal-ahead'] + 2 * (x[1]['echo'] + x[1]['echo-prompt']))):
         if any(v.values()):
             print(f"  {k}: " + ', '.join(f'{x} {y}' for x, y in v.items() if y))

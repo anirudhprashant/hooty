@@ -300,6 +300,29 @@ for (; steps < 60; steps++) {
     // sits on a disabled button and reports a false stuck-lesson.
     else if (state.kind === 'explain') await input.fill('I read the page and this is my answer.').catch(() => {});
     else problems.push(`no answer on file for text input: ${prompt.trim().slice(0, 80)}`);
+    // REVEAL="<prompt fragment>" opens the answer a non-choice card hides behind its button -- the
+    // checkpoint's reveal is the card this lane writes, and the walk used to photograph that card before
+    // a single word of the answer was on screen. Prints the reveal and whether Next still fits a phone.
+    if (process.env.REVEAL && state.kind === 'explain' && prompt.includes(process.env.REVEAL)) {
+      await page.locator('.activity__actions .btn--primary:visible').last().click().catch(() => {});
+      await page.waitForTimeout(600);
+      const seen = await page.evaluate(() => {
+        const a = document.querySelector('.activity');
+        const n = a?.querySelector('.activity__actions .btn');
+        const r = n?.getBoundingClientRect();
+        return {
+          reveal: (a?.querySelector('.explain__reveal')?.textContent || '').trim(),
+          points: [...(a?.querySelectorAll('.explain__reveal li, .explain__points li') || [])].map((x) => x.textContent.trim()),
+          nextBottom: r ? Math.round(r.bottom) : null,
+          doc: document.documentElement.scrollHeight,
+          win: window.innerHeight,
+        };
+      });
+      console.log(`  REVEAL: ${JSON.stringify(seen.reveal)}`);
+      console.log(`  REVEAL POINTS: ${JSON.stringify(seen.points)}`);
+      console.log(`  REVEAL FIT: Next bottom ${seen.nextBottom} vs window ${seen.win} (document ${seen.doc})`);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}-reveal.png` });
+    }
   }
 
   trace('  match pairs');
