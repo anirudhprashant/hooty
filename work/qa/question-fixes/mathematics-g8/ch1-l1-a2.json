@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch1-l1",
+ "id": "ch1-l1-a2",
+ "fails": [
+  "recall-only",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Who toggles every second locker?",
+  "options": [
+   "Person 1",
+   "Person 2",
+   "Person 3",
+   "Person 4"
+  ],
+  "answer": 1,
+  "explanation": "Person 2 is the person who toggles every second locker."
+ },
+ "after": {
+  "prompt": "Person 6 takes a turn. Which lockers does Person 6 toggle?",
+  "options": [
+   "Lockers 6, 12, 18, 24 and so on",
+   "Only locker 6",
+   "Lockers 6, 16, 26, 36 and so on",
+   "Lockers 5, 10, 15, 20 and so on"
+  ],
+  "answer": 0,
+  "explanation": "Person 6 toggles every sixth locker, so the lockers are 6, 12, 18, 24 and so on. These are the multiples of 6, and 6 is a factor of every one of them.",
+  "why": {
+   "Only locker 6": "Person 6 does not stop after one locker; the rule is every sixth locker, all the way to 100.",
+   "Lockers 6, 16, 26, 36 and so on": "This list jumps by 10, so it skips 12, 18 and 24. Every sixth locker is six apart.",
+   "Lockers 5, 10, 15, 20 and so on": "These are the multiples of 5, which is the set Person 5 toggles."
+  }
+ },
+ "why": "the old item asked a child to repeat the sentence 'Person 2 toggles every second locker'; the new one makes the child use the rule to build a list, and each distractor is a real slip (stopping at one, adding 10, taking the wrong person)"
+}

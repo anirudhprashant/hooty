@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch5-l2",
+ "id": "ch5-l2-d2",
+ "fails": [
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Two piles of marbles each have a multiple of 8 marbles. What must be true about their sum and difference?",
+  "options": [
+   "The sum and difference are both divisible by 8.",
+   "The sum is divisible, but the difference is not.",
+   "The difference is divisible, but the sum is not.",
+   "Neither the sum nor difference is divisible by 8."
+  ],
+  "answer": 0,
+  "explanation": "The text guarantees the sum, and The text then guarantees the difference."
+ },
+ "after": {
+  "prompt": "Two piles of marbles each have a multiple of 8 marbles. What must be true about their sum and difference?",
+  "options": [
+   "The sum and difference are both divisible by 8.",
+   "The sum is divisible, but the difference is not.",
+   "The difference is divisible, but the sum is not.",
+   "Neither the sum nor difference is divisible by 8."
+  ],
+  "answer": 0,
+  "explanation": "Take 16 and 24 marbles. Both divide by 8, and so do their sum (40) and their difference (8). Adding or taking away groups of 8 can only leave whole groups of 8.",
+  "why": {
+   "The sum and difference are both divisible by 8.": "Take 16 and 24 marbles. Both divide by 8, and so do their sum (40) and their difference (8). Adding or taking away groups of 8 can only leave whole groups of 8.",
+   "The sum is divisible, but the difference is not.": "The difference works the same way: taking 8s out of 8s leaves 8s, so 24 − 16 = 8 divides by 8.",
+   "The difference is divisible, but the sum is not.": "The sum works the same way: adding two groups of 8 gives more 8s, so 24 + 16 = 40 divides by 8.",
+   "Neither the sum nor difference is divisible by 8.": "Both are divisible. Every step here only adds or removes whole groups of 8."
+  }
+ },
+ "why": "the correct answer's feedback read 'The text guarantees the sum, and The text then guarantees the difference', a broken sentence that never says why; the new line works the example 16 and 24 and each wrong option gets its own correction"
+}

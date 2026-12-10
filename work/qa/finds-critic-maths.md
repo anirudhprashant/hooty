@@ -1,0 +1,16 @@
+# Finds: Maths critic
+
+One line per systematic fault: book, count, where to look. The integrator moves these into the shared
+defect register; this file is only the critic's own trail.
+
+## mathematics-g8 (first pass, 11 Dec 2026, 60 read, 10 rewrites)
+
+- mathematics-g8, explanations rarely give a cause — 427 no-reason-given over 1,262 cards (50 faults per 100). Counted directly in the live pack, only 473 of 1,810 prompts carry a reason word (because / so / as / which) anywhere in the explanation. Worst chapters ch11 (22 of 126), ch03 (23/130), ch02 (28/132); best ch13 (45/137), ch05 (45/133). The shape is "The text gives W as 5, O as 7, M as 2 and E as 8", 27 explanations begin with the bare words "The text".
+- mathematics-g8, no-line-on-wrong-option, 240 — near-universal on the in-lesson -a cards. A child who picks "3² times 2⁵" for 3⁷ (ch2-l3-a2) or "They must be parallel" for the rhombus starting sides (ch4-l4-a5) is told only that the other option was right.
+- mathematics-g8, 52 options-are-permutations — the cryptarithm and conversion cards are the worst: ch5-l6-a8 is the same four digits reshuffled (W/O/M/E in four arrangements), ch7-l5-a8 offers four pairs of the same two numbers, ch2-l3-a2 offers 3²×3⁵ / 4²×4⁵ / 3²×2⁵ / 4³×4³ where two options differ only in the base, and ch7-l4-x2 offers 3:4 / 4:3 / 3:1 / 1:3. Nothing can be checked from the wording, so the child guesses on shape.
+- mathematics-g8, equal-value distractors in scientific notation — ch2-l5-d1 asks for 80,00,000 and offers both 8 × 10⁶ (keyed) and 80 × 10⁵, which are the same number. A child who reasons correctly can defend the wrong option. 65 cards in this book carry a power of ten in the options; each needs its value checked before it ships.
+- mathematics-g8, joke distractors, book-wide — ch12-l4-a2 offers "36", "The 18th value" and "The 19th value" against the average 5.22; ch2-l4-a2 offers 16 units when the line is 16 units and half of it is asked; ch4-l1-a2 offers "a shape with curved sides". One option is the definition, three are not candidates. The fix is the near-miss (median for average, double for half) not a cousin of the topic.
+- mathematics-g8, one broken template sentence — ch5-l2-d2's correct-slot line reads "The text guarantees the sum, and The text then guarantees the difference." The second clause was pasted with its capital still on and no object. It is the only "and The text" in the book, so it is a paste artefact, not a rule.
+- mathematics-g8, answer slots are healthy — 173 / 158 / 163 / 167 over first to fourth position across 661 four-option cards. No answer-slot-bias; do not spend a pass on it.
+- mathematics-g8, 102 explanation-only fix files from the 2 Dec bulk template already sit in the queue and none of them change a prompt or an option. They do not count as question fixes: the ten rewrites of this pass are the first that change what the child is asked.
+- pipeline check: two fixes from the 10 Dec pass are live. mathematics-g9-ch1-l2-a5 and mathematics-g9-ch1-l4-a4 both read back from https://hooty.org/content/packs/mathematics-g9/pack.json with the new prompt, the new correct-option text and the new explanation matching the fix files word for word, so the apply → integrator → publish chain is working.
