@@ -32,7 +32,8 @@ OWNERS = [
              'work/qa/hindi-baseline.json', 'tools/english-scan.py', 'tools/cloze-repair.py',
              'tools/fix-escaped-unicode.py', 'tools/fix-lesson-wording.py']),
     ('teach', ['tools/assemble-pack.py', 'tools/lesson-audit.mjs', 'tools/distractor-why.py',
-               'tools/apply-question-fixes.py', 'work/*/ch*/**', 'work/*/deep.json',
+               'tools/apply-question-fixes.py', 'tools/checkpoint-match.py', 'tools/checkpoint_text.py',
+               'work/*/ch*/**', 'work/*/deep.json',
                'work/*/sections.json', 'work/plain/**', 'work/funfacts/**']),
     ('design', ['public/engine/**', 'public/css/**', 'public/js/**', 'tools/design-audit.mjs']),
     ('critic-english', ['work/qa/question-fixes/english-*', 'work/qa/question-review-critic-english.json',
@@ -45,7 +46,9 @@ OWNERS = [
     ('text repair', ['tools/kannada-repair.py', 'work/qa/kannada-overrides.json']),
     ('nobody', ['tools/publish.py', 'tools/pack-counts.py', 'tools/lane-preflight.py',
                 'tools/shift-watch.py', 'tools/ownership-gate.py', 'tools/merge-check.py',
-                'tools/gap-audit.py', 'tools/progress-ledger.py', '.gitattributes', 'work/TEAM.md',
+                'tools/gap-audit.py', 'tools/progress-ledger.py', 'tools/lane-run.sh',
+                'tools/play-lesson.mjs', 'tools/question-audit.py', 'tools/selfcheck.py',
+                '.gitattributes', 'work/TEAM.md',
                 'work/qa/defects.json', 'work/qa/QUESTION-BAR.md']),
 ]
 

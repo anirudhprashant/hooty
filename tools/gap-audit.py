@@ -164,15 +164,53 @@ def norm_chapter(cid):
     return m.group(1) if m else (cid or '')
 
 
+def index_chapters(book):
+    """The chapter numbers the source book actually has, or None when there is no index on disk.
+
+    A `work/<book>/chNN` directory is not proof that the chapter exists: a failed attempt leaves one
+    behind. hindi-g8 has nine chapters numbered 1,2,4..10 and hindi-g10 eleven numbered 1..8,10..12, so
+    `ch03` and `ch09` were reported as "books short a chapter" for two days when nothing was missing.
+    """
+    path = os.path.join(ROOT, 'sources', book, 'index.json')
+    if not os.path.exists(path):
+        return None
+    try:
+        data = json.load(open(path))
+    except (OSError, ValueError):
+        return None
+    return {f"ch{c['chapter']:02d}" for c in data.get('chapters', []) if c.get('chapter')}
+
+
+def chapter_gaps(chdirs, listed, live):
+    """Split chapter directories into real gaps and stray attempts, and add chapters never attempted.
+
+    chdirs: directories present for the book; listed: chapter ids the source has (or None);
+    live: chapter ids the published pack serves.
+    """
+    gaps, stray = [], []
+    for c in chdirs:
+        if norm_chapter(c) in live:
+            continue
+        if listed is not None and norm_chapter(c) not in listed:
+            stray.append(c)                                  # the book has no such chapter
+        else:
+            gaps.append(c)
+    if listed is not None:
+        have = {norm_chapter(c) for c in chdirs}
+        gaps += [c for c in sorted(listed) if c not in live and c not in have]
+    return gaps, stray
+
+
 def check_books(pk):
-    rows = []
+    rows, strays = [], []
     for wdir in sorted(glob.glob(os.path.join(ROOT, 'work', '*'))):
         book = os.path.basename(wdir)
         chdirs = sorted(os.path.basename(d) for d in glob.glob(os.path.join(wdir, 'ch*')) if os.path.isdir(d))
         if not chdirs or book not in pk:
             continue
         live = {norm_chapter(c['id']) for c in pk[book]['chapters']}
-        missing = [c for c in chdirs if norm_chapter(c) not in live]
+        missing, stray = chapter_gaps(chdirs, index_chapters(book), live)
+        strays += [f'{book}/{c}' for c in stray]
         if not missing:
             continue
         why = []
@@ -191,6 +229,11 @@ def check_books(pk):
         add('high', 'books',
             f"{len(rows)} books are served one or more chapters short",
             '; '.join(f"{b}: " + ', '.join(w) for b, _, w in rows[:6]), 'build runner / teach')
+    if strays:
+        add('low', 'stray-build-dirs',
+            f"{len(strays)} build directories are for chapters the source book does not have",
+            f"{', '.join(strays[:8])} - a failed attempt left them; they are not a content gap",
+            'build runner')
     return [{'book': b, 'missing': m, 'why': w} for b, m, w in rows]
 
 

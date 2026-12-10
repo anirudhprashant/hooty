@@ -399,6 +399,57 @@ def c_lanes_isolated():
     return not problems, '; '.join(problems) or f'{len(pairs)} worktrees isolated, ownership gate installed'
 
 
+def _shared_owner_problems(touched):
+    """touched: {path: {lanes}} -> complaints about a file two lanes may both write."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'ownership_gate', os.path.join(ROOT, 'tools', 'ownership-gate.py'))
+    if spec is None or spec.loader is None:
+        raise RuntimeError('cannot load tools/ownership-gate.py')
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    problems = []
+    for path, lanes in sorted(touched.items()):
+        if len(lanes) < 2:
+            continue
+        owner = gate.owner_of(path)
+        if owner is None:
+            problems.append(f'{path} is written by {", ".join(sorted(lanes))} and has no owner')
+        elif owner in lanes:
+            others = ', '.join(sorted(lanes - {owner}))
+            problems.append(f'{path} is owned by {owner} and also written by {others}')
+    return problems
+
+
+def c_shared_files_owned():
+    """No file may be editable by two lanes unless the ownership table names one of them as owner.
+
+    Found 10 Dec: tools/play-lesson.mjs, checkpoint-match.py and checkpoint_text.py had no owner, and
+    every lane that runs the walker is free to edit it, so two passes could rewrite the same helper with
+    nothing to stop them. Only a lane's own commits count (merging main in is not authorship).
+    """
+    env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE')}
+
+    def git(*args, timeout=30):
+        return subprocess.run(['git', '-C', ROOT, *args], capture_output=True, text=True,
+                              timeout=timeout, env=env).stdout
+
+    branches = [b for b in git('for-each-ref', '--format=%(refname:short)', 'refs/heads').split()
+                if b.startswith('shift/')]
+    touched = {}
+    for branch in branches:
+        lane = branch.split('/', 1)[1]
+        for line in git('log', '--no-merges', '--name-only', '--pretty=format:', branch,
+                        '--not', 'main').splitlines():
+            path = line.strip()
+            if path.startswith(('tools/', 'public/')):
+                touched.setdefault(path, set()).add(lane)
+    problems = _shared_owner_problems(touched)
+    if not touched:
+        return False, 'no lane commits to read: is main the only branch?'
+    return not problems, '; '.join(problems) or f'{len(touched)} lane-owned files, no file shared without an owner'
+
+
 CHECKS = [
     ('budget.json sane', c_budget_file),
     ('budget tool answers', c_budget_tool),
@@ -414,6 +465,7 @@ CHECKS = [
     ('publish refuses worse questions', c_quality_gate),
     ('opendesign lanes answer', c_opendesign),
     ('lanes isolated, ownership gate installed', c_lanes_isolated),
+    ('no file shared without an owner', c_shared_files_owned),
 ]
 
 
