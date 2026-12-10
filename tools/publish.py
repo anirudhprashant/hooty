@@ -213,7 +213,9 @@ def upload():
     # readable modules, and this rewrites only the deployed copy. A failure restores the originals and the publish
     # continues, so a slow site is the worst case, never a broken one.
     try:
-        b = subprocess.run(['node', f'{ROOT}/tools/build-assets.mjs', TARGET], capture_output=True, text=True, timeout=600)
+        # TARGET is the deploy root (learning-game/), and the site itself lives in its public/ folder.
+        deploy = TARGET if os.path.exists(os.path.join(TARGET, 'engine', 'app.js')) else os.path.join(TARGET, 'public')
+        b = subprocess.run(['node', f'{ROOT}/tools/build-assets.mjs', deploy], capture_output=True, text=True, timeout=600)
         say((b.stdout or b.stderr).strip()[:200] or 'build-assets: no output')
     except Exception as e:
         say('build-assets skipped:', str(e)[:120])
