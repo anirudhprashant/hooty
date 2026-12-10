@@ -178,9 +178,47 @@ def stamp():
     except Exception as e:
         say('build stamp skipped:', str(e)[:120])
 
+def purge_cache():
+    """Drop the edge cache after a deploy.
+
+    Two cache rules went in on 10 Dec: content, audio, fonts and icons for a year (they are versioned), and the app
+    shell for five minutes. Without a purge a deploy would sit behind the shell's five-minute edge copy, and a
+    child could load yesterday's engine beside today's book. Best effort: a publish is not worth failing over it.
+    """
+    creds = os.path.expanduser('~/agent-workspace/hooty-env/cf-publish.env')
+    try:
+        cfg = {}
+        for line in open(creds):
+            if '=' in line and not line.strip().startswith('#'):
+                k, v = line.strip().split('=', 1); cfg[k] = v
+        zone, email, key = cfg['CF_ZONE_ID'], cfg['CF_EMAIL'], cfg['CF_API_KEY']
+    except Exception as e:
+        say('cache purge skipped, no credentials:', str(e)[:90]); return
+    import urllib.request
+    req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/zones/{zone}/purge_cache',
+                                 data=b'{"purge_everything": true}', method='POST')
+    req.add_header('X-Auth-Email', email); req.add_header('X-Auth-Key', key)
+    req.add_header('Content-Type', 'application/json')
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            say('edge cache purged' if json.load(r).get('success') else 'cache purge refused')
+    except Exception as e:
+        say('cache purge skipped:', str(e)[:90])
+
+
 def upload():
     r = subprocess.run(['rsync', '-a', '--exclude', 'work', '--exclude', 'sources', '--exclude', 'node_modules', '--exclude', '.venv-audio', '--exclude', '__pycache__', f'{ROOT}/', TARGET], capture_output=True, text=True)
     if r.returncode not in (0, 24): sys.exit('upload failed: ' + r.stderr[-300:])
+    # The phone gets a bundled engine and minified CSS, built here rather than committed: the repository keeps the
+    # readable modules, and this rewrites only the deployed copy. A failure restores the originals and the publish
+    # continues, so a slow site is the worst case, never a broken one.
+    try:
+        b = subprocess.run(['node', f'{ROOT}/tools/build-assets.mjs', TARGET], capture_output=True, text=True, timeout=600)
+        say((b.stdout or b.stderr).strip()[:200] or 'build-assets: no output')
+    except Exception as e:
+        say('build-assets skipped:', str(e)[:120])
+    purge_cache()
+
     # rsync copies but never removes, and landing-pages.py rebuilds a book's pages under fresh names
     # (ch2-dada-dadi.html, not ch02-.html), so the old chapter pages would sit on the site forever beside
     # the new ones. Clear any chapter page in a live book folder that this build did not write.
