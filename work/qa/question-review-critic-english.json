@@ -23,9 +23,14 @@
    "note": "Second pass on the book (12 fixes existed at 28 Nov, 15 added now). Read all 60 of the audit sample against the eight rules. Fourteen cards got a new prompt, options and explanation built from the lesson body; ch7-l3-a9 was a good question with a restatement for feedback, so it is an explanation-only fix. Every rewrite passes the audit's own faults() with no fault left, carries a why line for each wrong option, keeps the answer at 0.78 to 1.32 times the longest distractor, and answers land 4/4/4/3 across slots 0-3."
   },
   "english-g8": {
-   "last_reviewed": "2026-11-29",
-   "questions_read": 30,
-   "fixes_written": 20
+   "last_reviewed": "2026-12-10",
+   "questions_read": 90,
+   "fixes_written": 33,
+   "faults_per_100_before": 87,
+   "faults_per_100_after": null,
+   "published": null,
+   "live_verified": "not yet for this pass's 13: they are in work/qa/question-fixes/english-g8 on shift/critic-english only. The 20 earlier fixes from 29 Nov and 2 Dec are live and were confirmed live by reading their explanations back from https://hooty.org/content/packs/english-g8/pack.json (ch1-l2-a9, ch1-l6-a6 and ch3-l4-a7 all carry the extended 'This is because' feedback).",
+   "note": "Second pass on the book: 90 questions read in total (30 on 29 Nov, 60 now). Read all 60 of the audit sample against the eight rules. Thirteen rewrites, each grounded in the lesson body, each passing the audit's own faults() with no fault left, each carrying a why line for all three wrong options, correct options 0.78 to 1.32 times the longest distractor, answers at slots 0/1/2/3 as 4/3/3/3. Eleven of the 60 sample ids no longer exist on the live build (the a2 recall cards were pruned); every fix was checked against https://hooty.org/content/packs/english-g8/pack.json first, so three rewrites aimed at deleted ids were dropped and replaced, and all thirteen before-blocks match the live card exactly."
   },
   "english-g5": {
    "last_reviewed": "2026-11-30",
@@ -70,11 +75,11 @@
  },
  "live_check_this_pass": {
   "book": "english-g1",
-  "checked_at": "2026-12-10T04:20+05:30",
-  "result": "2 of 2 sampled rewrites are live in https://hooty.org/content/packs/english-g1/pack.json: english-g1-ch1-l2-a2 now reads 'The song puts two body parts together. Which pair is in the song?' and english-g1-ch1-l3-a6 reads 'Nitin speaks about his body. Which parts does he name?', both with the new explanations. The 9 Dec pass shipped.",
-  "note": "Options were re-ordered by the build and the answer index moved with them, which is expected."
+  "checked_at": "2026-12-10T20:35+05:30",
+  "result": "2 of 2 sampled rewrites are live in https://hooty.org/content/packs/english-g1/pack.json: english-g1-ch1-l2-a2 reads 'The song puts two body parts together. Which pair is in the song?' and english-g1-ch1-l3-a6 reads 'Nitin speaks about his body. Which parts does he name?', both with the new explanations. The 9 Dec pass shipped.",
+  "note": "Options were re-ordered by the build and the answer index moved with them, which is expected. Also confirmed the 29 Nov/2 Dec english-g8 fixes are live while checking the live pack."
  },
- "next": "english-g10's 15 rewrites need applying (teach lane) and publishing (integrator); the exam assertion-reason cards in g10 are the next highest-value fix and need only why lines. After that english-g9 (83 faults per 100, 23 fixes) and english-g5 (78, 26) are the worst untouched English books, and english-g2's 12 rewrites from 9 Dec are still unshipped.",
+ "next": "english-g8's 13 rewrites need the teach lane to apply them and the integrator to publish. english-g8 is now the worst English book at 87 faults per 100 with 33 fixes, and the live build already pruned the pure-recall a2 cards, so the remaining value there is the no-line-on-wrong-option cards and the ch2 exam assertion-reason set. english-g9 (83 faults per 100, 24 fixes) is the worst untouched English book after that, and english-g2's 12 rewrites from 9 Dec are still unshipped.",
  "trail": [
   {
    "date": "2026-12-09",
@@ -96,6 +101,13 @@
    "read": 60,
    "wrote": 15,
    "note": "15 rewrites; live check of english-g1 passed, both sampled rewrites are on the site"
+  },
+  {
+   "date": "2026-12-10",
+   "book": "english-g8",
+   "read": 60,
+   "wrote": 13,
+   "note": "second pass; 11 of 60 sample ids were gone from the live build, so every fix was checked against the live pack before writing; live check of english-g1 passed and english-g8's older fixes were confirmed live"
   }
  ]
 }
