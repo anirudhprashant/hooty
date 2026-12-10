@@ -108,8 +108,7 @@ if (existsSync(INDEX)) {
   // content/index.json is what tells the app which book to ask for, so it is worth starting at parse time rather
   // than after the engine has parsed and booted. Same origin, so no crossorigin dance beyond the fetch flag.
   const out = html.replace(/<!--PRELOAD-->[\s\S]*?(?=<link rel="preload")/,
-    '<!--PRELOAD--><link rel="modulepreload" href="./engine/app.js">\n' +
-    '<link rel="preload" as="fetch" href="./content/index.json">\n');
+    '<!--PRELOAD--><link rel="modulepreload" href="./engine/app.js">\n');
   if (out !== html) { writeText(out, INDEX); console.log('build-assets: index.html preloads the bundle, not 40 modules'); }
 }
 
