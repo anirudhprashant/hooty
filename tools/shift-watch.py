@@ -29,15 +29,18 @@ SITE = 'https://hooty.org/'
 VERBOSE = '--verbose' in sys.argv
 
 # lane -> (job id, hours between passes). The check is staleness, not a clock time, so the schedule can
-# change without this file going stale.
+# change without this file going stale. These must be the REAL gap between a lane's two passes, not the
+# nominal "every twelve hours": design/teach/verify/fix sit 16h apart (00:15 -> 16:15 IST and friends),
+# and a 12 here made a healthy lane trip a 14h slack window once a day, every day.
 LANES = {
-    'design':    ('bef7b64d4018', 12),
-    'teach':     ('9c70c69f3991', 12),
-    'verify':    ('d5fbe248bac5', 12),
-    'fix':       ('49f1cfb63689', 12),
-    'integrate': ('5d42a68983a6', 12),
+    'design':    ('bef7b64d4018', 16),
+    'teach':     ('9c70c69f3991', 16),
+    'verify':    ('d5fbe248bac5', 16),
+    'fix':       ('49f1cfb63689', 16),
+    'integrate': ('5d42a68983a6', 6),
 }
-STALE_HOURS = 14           # a pass is late past its cadence plus slack (lanes run every 12h since 2 Dec)
+STALE_HOURS = 14           # floor only: each lane is judged against its own gap + 2h (see `every` above)
+
 BRANCHES = ('design', 'teach', 'fix')
 WAITING_LIMIT = 12         # commits a branch may hold before the integrator is clearly not publishing
 
