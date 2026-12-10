@@ -3,7 +3,7 @@
 Branch `shift/fix`, merged main at start (`a83a11a4` after the merge). Worked the 19:00 verify report,
 finding 1. One commit `8f1833e5` (the rebuilt mathematics-g7 pack; the source change lives in the shared
 `work/` tree, which is gitignored in the main repo). Register: #342 fixed and live, #326 verified and
-closed, #343 and #345 filed for teach, #344 filed for design. Published: build `14:45:53Z` (`eb69d497`).
+closed, #350 and #352 filed for teach, #351 filed for design. Published: build `14:45:53Z` (`eb69d497`).
 
 ## #342 (verify finding 1) — the book's first maths lesson answers its own question now
 
@@ -38,14 +38,14 @@ unchanged (exam-lesson flags only).
 concept anchor from a1 to a5, and `ch1-l1-c2` / `ch1-l4-d2` `focus` changed 0 → -1. Nothing a child reads
 changed.
 
-## #343 filed for teach — the same blind spot, one card outside
+## #350 filed for teach — the same blind spot, one card outside
 
 `science-g9-ch1-l1` (verify finding 3, "watch") asks "How can curiosity and careful exploration help us
 understand our world?" and reveals "Careful exploration has a purpose, and magnifying glasses help you
 notice patterns." Re-ran `checkpoint_text.choose` on the current source after the #326 re-pick: the pick
 does not improve, because the page's answering sentence ("Science invites you to be curious, observe
 closely, and ask questions.") shares no word with the question and the trimmer only ever reveals the
-best-overlapping sentence. Needs a source reword; suggestion is in defect #343.
+best-overlapping sentence. Needs a source reword; suggestion is in defect #350.
 
 ## #326 — LIVE and verified, closed
 
@@ -56,10 +56,10 @@ reveals the months; `class6-science science-ch7-l1` asks whether hands can be tr
 "Touch cannot always tell us how hot or cold something is." Read from hooty.org on build `14:45:53Z`
 (`eb69d497`). #326 marked verified.
 
-## #343 and #345 filed for teach — the same family, bigger than one pass
+## #350 and #352 filed for teach — the same family, bigger than one pass
 
-#343: `science-g9-ch1-l1` still reveals a purpose-and-magnifying-glasses fragment after the re-pick.
-#345: the sweep behind that check found **73 checkpoint answers site-wide** that open with narration or
+#350: `science-g9-ch1-l1` still reveals a purpose-and-magnifying-glasses fragment after the re-pick.
+#352: the sweep behind that check found **73 checkpoint answers site-wide** that open with narration or
 a closing instruction instead of an answer ("You begin your nature walk by looking closely at what lives
 nearby"), worst class6-sst 10, mathematics-g1 9, class6-science 8, mathematics-g6 8; two of them are
 plainly wrong (`class6-science science-ch7-l2` reveals a tour sentence, `science-ch7-l4` reveals
@@ -67,7 +67,7 @@ plainly wrong (`class6-science science-ch7-l2` reveals a tour sentence, `science
 `work/qa/checkpoint-narration.json`. The cause is the picker, which teaches owns, and the fix is per-book
 rewording; the smallest honest portion this pass was #342 itself.
 
-## #344 filed for design — a 360-wide maths card hides its check button
+## #351 filed for design — a 360-wide maths card hides its check button
 
 While walking #342 at 360x740, `mathematics-g7-ch1-l1` mcq `c2` runs **+102 px** past the screen and
 `d5` **+32 px** (verify measured c2 at 390 as +8 px and left it under the +15 px bar). Shot
