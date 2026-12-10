@@ -42,28 +42,26 @@ if (!existsSync(join(ENGINE, 'app.js'))) fail(`no ${join(ENGINE, 'app.js')}`);
 const MARKER = join(homedir(), '.hermes', 'state', 'hooty-asset-build.json');
 const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 mkdirSync(join(homedir(), '.hermes', 'state'), { recursive: true });
+let needsBundle = true;
 if (existsSync(MARKER)) {
   try {
     const done = JSON.parse(readFileSync(MARKER, 'utf8'));
-    if (done.bundleHash && done.bundleHash === sha(join(ENGINE, 'app.js'))) {
-      console.log('build-assets: already built for this engine, nothing to do');
-      process.exit(0);
-    }
+    if (done.bundleHash && done.bundleHash === sha(join(ENGINE, 'app.js'))) needsBundle = false;
   } catch { /* a bad marker just means build again */ }
 }
-// Belt and braces: a lost marker must not turn today's bundle into tomorrow's bundle of a bundle.
-{
+// Belt and braces: a lost marker must not turn today's bundle into tomorrow's bundle of a bundle. Only the bundling
+// is skipped: index.html, css and the service worker are still brought up to date on every run.
+if (needsBundle) {
   const head = readFileSync(join(ENGINE, 'app.js'), 'utf8').slice(0, 400);
-  if (head.startsWith('import{') && head.includes('./chunks/')) {
-    console.log('build-assets: app.js is already a bundle, nothing to do');
-    process.exit(0);
-  }
+  if (head.startsWith('import{') && head.includes('./chunks/')) needsBundle = false;
 }
+if (!needsBundle) console.log('build-assets: app.js is already a bundle; refreshing index.html, css and sw.js');
 
 const esbuild = (args) => spawnSync('npx', ['--no-install', 'esbuild', ...args], { encoding: 'utf8', timeout: 180000 });
 
 // The deployed files are replaced in place, so keep the originals for the length of this run and put them back if
 // anything goes wrong. rsync rewrites them at the next publish anyway; this is only about this deploy.
+if (needsBundle) {
 rmSync(BACKUP, { recursive: true, force: true });
 mkdirSync(BACKUP, { recursive: true });
 copyFileSync(join(ENGINE, 'app.js'), join(BACKUP, 'app.js'));
@@ -93,6 +91,7 @@ writeAtomic(join(OUT, 'app.js'), join(ENGINE, 'app.js'));
 rmSync(join(ENGINE, 'chunks'), { recursive: true, force: true });
 if (existsSync(join(OUT, 'chunks'))) copyDir(join(OUT, 'chunks'), join(ENGINE, 'chunks'));
 rmSync(OUT, { recursive: true, force: true });
+}
 
 if (existsSync(join(CSS, 'ui.css'))) {
   const css = esbuild([join(CSS, 'ui.css'), '--minify', '--outfile=' + join(CSS, 'ui.min.css'), '--log-level=warning']);
@@ -106,8 +105,11 @@ if (existsSync(join(CSS, 'ui.css'))) {
 const INDEX = join(ROOT, 'index.html');
 if (existsSync(INDEX)) {
   const html = readFileSync(INDEX, 'utf8');
+  // content/index.json is what tells the app which book to ask for, so it is worth starting at parse time rather
+  // than after the engine has parsed and booted. Same origin, so no crossorigin dance beyond the fetch flag.
   const out = html.replace(/<!--PRELOAD-->[\s\S]*?(?=<link rel="preload")/,
-    '<!--PRELOAD--><link rel="modulepreload" href="./engine/app.js">\n');
+    '<!--PRELOAD--><link rel="modulepreload" href="./engine/app.js">\n' +
+    '<link rel="preload" as="fetch" href="./content/index.json">\n');
   if (out !== html) { writeText(out, INDEX); console.log('build-assets: index.html preloads the bundle, not 40 modules'); }
 }
 
