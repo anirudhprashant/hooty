@@ -43,7 +43,7 @@
     if (typeof fetch !== 'function') return;
     var early = {};
     window.__earlyPacks = early;
-    fetch('./content/index.json')
+    fetch('./content/index.json', { credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (idx) {
         var packs = (idx && idx.packs) || [];
@@ -62,7 +62,7 @@
         }
         if (!card) card = packs[0];
         if (!card) return;
-        var url = './content/packs/' + packId + '/pack.json' + (card.v ? '?v=' + card.v : '');
+        var url = './content/packs/' + card.id + '/pack.json' + (card.v ? '?v=' + card.v : '');
         var p = fetch(url).then(function (r) {
           if (!r.ok) throw new Error(String(r.status));
           return r.json();
