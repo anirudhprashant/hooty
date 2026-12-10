@@ -1,4 +1,86 @@
-# Fix lane handoff — 2026-12-10 03:45 IST pass
+# Fix lane handoff — 2026-12-10 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`a83a11a4` after the merge). Worked the 19:00 verify report,
+finding 1. One commit `8f1833e5` (the rebuilt mathematics-g7 pack; the source change lives in the shared
+`work/` tree, which is gitignored in the main repo). Register: #342 fixed and live, #326 verified and
+closed, #343 and #345 filed for teach, #344 filed for design. Published: build `14:45:53Z` (`eb69d497`).
+
+## #342 (verify finding 1) — the book's first maths lesson answers its own question now
+
+**Before:** `mathematics-g7-ch1-l1` opens with the hook "Have you ever wondered how many things make one
+lakh?" and asks the same question again at the step-9 checkpoint. No card in the lesson ever says how
+many; the reveal was "Earlier, the country had about one lakh varieties of rice. Farmers used to preserve
+different varieties of seeds." A child wrote an answer about one lakh and was shown a rice fact. The
+title of the lesson is "What Is One Lakh?".
+
+**Changed:** `work/mathematics-g7/ch01/ship/1.json` concept `a1` now opens
+"One hundred thousand things make one lakh, written as 1,00,000." (the glossary's own wording for
+`lakh`), with the same sentence as its first key point, replacing the rice-count point that the reveal
+already shows. Mirrored into `draft/l1.json`, `lessons/1.json`, `built/1.json`.
+
+**After, rebuilt (`SPARKLE_SUBJECT=mathematics-g7 python3 tools/assemble-pack.py`):**
+`checkpoint_text.choose` now picks a1 and the card reads
+Q "Have you ever wondered how many things make one lakh?"
+A "One hundred thousand things make one lakh, written as 1,00,000. Earlier, the country had about one
+lakh varieties of rice." (122 chars, two sentences, both from the page).
+
+**Seen at 360x740 and 390x844** (`tools/probe-169.mjs` logic on the lane server 127.0.0.1:8161, typed
+an answer, pressed "Show a good answer"): reveal complete and starting under the lesson bar, action bar
+bottom **-88 px vs the fold at both sizes**, next button "Next", no page overflow on the card. Shots
+`/tmp/fix342-360.png`, `/tmp/fix342-390.png`. Full walk at 360x740: 40 steps, celebrated, no dead end.
+
+**Gates:** `checkpoint-match.py --check --book mathematics-g7` exit 0, 90 checkpoints, 0 fails, no-answer 0
+(the one `reveal-ahead` is ch3-l2, untouched and pre-existing); `validate-pack.mjs` "All good";
+`english-scan.py --strict --book mathematics-g7` 0 lessons; `lesson-audit.mjs --book mathematics-g7`
+unchanged (exam-lesson flags only).
+
+**Side effects of the rebuild (builder drift, not content):** two cards in ch1-l1 (`x1`, `x2`) moved their
+concept anchor from a1 to a5, and `ch1-l1-c2` / `ch1-l4-d2` `focus` changed 0 → -1. Nothing a child reads
+changed.
+
+## #343 filed for teach — the same blind spot, one card outside
+
+`science-g9-ch1-l1` (verify finding 3, "watch") asks "How can curiosity and careful exploration help us
+understand our world?" and reveals "Careful exploration has a purpose, and magnifying glasses help you
+notice patterns." Re-ran `checkpoint_text.choose` on the current source after the #326 re-pick: the pick
+does not improve, because the page's answering sentence ("Science invites you to be curious, observe
+closely, and ask questions.") shares no word with the question and the trimmer only ever reveals the
+best-overlapping sentence. Needs a source reword; suggestion is in defect #343.
+
+## #326 — LIVE and verified, closed
+
+`science-g8-ch2-l1` now reveals "Lenses and microscopes helped people explore a hidden world of tiny
+living creatures."; `science-g8-ch9-l4` "Density describes how much mass is packed into a unit volume.
+Objects that float are lighter than the liquid."; `hindi-g7-ch7-l6` asks when the seasons come and
+reveals the months; `class6-science science-ch7-l1` asks whether hands can be trusted and reveals
+"Touch cannot always tell us how hot or cold something is." Read from hooty.org on build `14:45:53Z`
+(`eb69d497`). #326 marked verified.
+
+## #343 and #345 filed for teach — the same family, bigger than one pass
+
+#343: `science-g9-ch1-l1` still reveals a purpose-and-magnifying-glasses fragment after the re-pick.
+#345: the sweep behind that check found **73 checkpoint answers site-wide** that open with narration or
+a closing instruction instead of an answer ("You begin your nature walk by looking closely at what lives
+nearby"), worst class6-sst 10, mathematics-g1 9, class6-science 8, mathematics-g6 8; two of them are
+plainly wrong (`class6-science science-ch7-l2` reveals a tour sentence, `science-ch7-l4` reveals
+"Finally, remember the plural degrees"). Full list with prompts and answers in
+`work/qa/checkpoint-narration.json`. The cause is the picker, which teaches owns, and the fix is per-book
+rewording; the smallest honest portion this pass was #342 itself.
+
+## #344 filed for design — a 360-wide maths card hides its check button
+
+While walking #342 at 360x740, `mathematics-g7-ch1-l1` mcq `c2` runs **+102 px** past the screen and
+`d5` **+32 px** (verify measured c2 at 390 as +8 px and left it under the +15 px bar). Shot
+`/tmp/fix342-39-mcq.png` shows the last option with no check button in the viewport.
+
+## Publish — triggered and live
+
+`hermes cron run 5d42a68983a6` (detached) merged `shift/fix` into main at 14:27:50Z and published; the
+live build is `14:45:53Z` / `eb69d497`, `build.json` confirms 43 books. Played the checkpoint on
+hooty.org at 360x740 afterwards: reveal complete and answering, Next 88 px above the fold, shot
+`/tmp/live342.png`. No `PUBLISH_NOW` written.
+
+## Handoff — 2026-12-10 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`23cb68a2`). Worked the 03:00 verify report. Three commits:
 `fd093552` (`tools/english-scan.py`, #11), `716a2605` (`public/css/ui.css`, #325 — committed with the lane
