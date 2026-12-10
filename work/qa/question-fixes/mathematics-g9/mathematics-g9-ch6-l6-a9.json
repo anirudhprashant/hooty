@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch6-l6",
+ "id": "mathematics-g9-ch6-l6-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which expression gives the area of a sector?",
+  "options": [
+   "πr² × radius ÷ 360°",
+   "πr × central angle ÷ 360°",
+   "πr² × central angle",
+   "πr² × central angle ÷ 360°"
+  ],
+  "answer": 3,
+  "explanation": "Multiply πr² by the central angle, then divide by 360°."
+ },
+ "after": {
+  "prompt": "A sector has radius r and central angle 90°. Which calculation gives its area?",
+  "options": [
+   "πr² × 90 ÷ 360",
+   "πr² × 360 ÷ 90",
+   "πr² × 90",
+   "πr × 90 ÷ 360"
+  ],
+  "answer": 0,
+  "explanation": "A sector is the fraction 90/360 of the whole circle, which is 1/4. The circle’s area is πr², so the sector’s area is πr² × 90 ÷ 360 = πr²/4. The angle is divided by 360, because 360° is the full turn; multiplying by 360 or leaving out the division gives the wrong fraction.",
+  "why": {
+   "πr² × 360 ÷ 90": "This turns the fraction upside down: 90° is a quarter of a turn, not four turns.",
+   "πr² × 90": "This multiplies by the angle but never divides by the full 360°, so the answer is 90 times too big.",
+   "πr × 90 ÷ 360": "This uses πr, a length, instead of πr², an area."
+  }
+ },
+ "why": "the old feedback repeated the procedure and the wrong options were the same formula with one operation moved; the new one uses a 90° sector so the fraction has a visible value, and each wrong step is named."
+}

@@ -72,3 +72,49 @@ export function findPages(n, phrase) {
   }
   return [];
 }
+
+// Edit distance, small inputs only.
+function editDistance(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length;
+  if (!m || !n) return m || n;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i += 1) {
+    const row = [i];
+    for (let j = 1; j <= n; j += 1) {
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = row;
+  }
+  return prev[n];
+}
+
+// OCR'd pages carry letter errors the model quietly corrects when it copies a phrase ("हित छावनी" read from a
+// scan the model writes as "हिंद छावनी"), so an exact match drops every fact on a scanned chapter: hindi-g10 ch09
+// kept 0 of 36 that way. This treats a phrase as found when at least 80% of its words match a window on the page,
+// each word allowed two letters of drift, and reports the page it sits on. It never invents a page: the window has
+// to exist in the text.
+export function findPagesFuzzy(n, phrase, minScore = 0.8) {
+  const want = normalise(phrase).split(' ').filter(Boolean);
+  if (want.length < 4) return [];
+  const pages = loadChapter(n);
+  const close = (a, b) => {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 2) return false;
+    const allow = Math.max(a.length, b.length) >= 6 ? 2 : 1;
+    return editDistance(a, b) <= allow;
+  };
+  let best = { score: 0, page: null };
+  for (let i = 0; i < pages.length - 1; i += 1) {
+    // a phrase may straddle a page break, and the page it starts on is the one reported
+    const toks = `${pages[i].norm} ${pages[i + 1].norm}`.split(' ').filter(Boolean);
+    for (let start = 0; start + want.length <= toks.length; start += 1) {
+      let hit = 0;
+      for (let j = 0; j < want.length; j += 1) if (close(toks[start + j], want[j])) hit += 1;
+      const score = hit / want.length;
+      if (score > best.score) best = { score, page: pages[i].page };
+      if (best.score === 1) return [best.page];
+    }
+  }
+  return best.score >= minScore ? [best.page] : [];
+}

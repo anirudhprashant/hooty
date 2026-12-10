@@ -105,7 +105,7 @@ def facts_chunked():
                 "no other text." + tail, want_json=False) or ''
     titles = [re.sub(r'^[\s#*\-\d.)]+', '', t).strip(' *') for t in plan.splitlines() if t.strip()]
     titles = [t for t in titles if 3 < len(t) < 90][:6]
-    if len(titles) < 4: raise RuntimeError(f'lesson plan came back with {len(titles)} usable titles')
+    if len(titles) < 3: raise RuntimeError(f'lesson plan came back with {len(titles)} usable titles')
     rows = []
     for t in titles:
         body = m27(head + f'Write the FACTS for the lesson "{t}".\nGive 9 to 12 facts that the chapter states. One '
@@ -150,24 +150,34 @@ CHAPTER TEXT:
     if FACTS_MODEL: plans.append(('facts model', lambda: facts_text(prompt)))
     if os.environ.get('HOOTY_FACTS_CHUNKED') == '1' or not FACTS_MODEL: plans.append(('chunked', facts_chunked))
     plans.append(('fallback model', lambda: m27(prompt, want_json=False) or ''))
-    got = None
-    for name, gen in plans:
-        for attempt in range(2):
-            try:
-                d = _finish_facts(gen())
-            except Exception as e:
-                log(name, 'failed:', str(e)[:90]); time.sleep(10); continue
-            if len(d['lessons']) >= 4: got = d; break
-            log(name, ': too few lessons survived, retrying')
+    # Four lessons is the shape a prose chapter gives. A chapter of poems or a two-page biography cannot
+    # reach it: the evidence check only keeps a fact whose words are printed on the page, and verse has
+    # few such sentences. Three verified lessons is a chapter a child can do; none is not, and demanding
+    # four is how hindi-g8 ch03 (दुष्यंत कुमार, a poem and a bio) and hindi-g10 ch09 (यशपाल) failed for a
+    # month with a message that read like a model fault. A short chapter is recorded as short.
+    got, short = None, False
+    for minimum in (4, 3):
+        for name, gen in plans:
+            for attempt in range(2):
+                try:
+                    d = _finish_facts(gen())
+                except Exception as e:
+                    log(name, 'failed:', str(e)[:90]); time.sleep(10); continue
+                if len(d['lessons']) >= minimum: got = d; break
+                log(name, f': {len(d["lessons"])} of {minimum} lessons survived, retrying')
+            if got: break
         if got: break
     if not got:
-        raise SystemExit('facts stage could not produce 4 verified lessons')
+        raise SystemExit('facts stage could not produce 3 verified lessons')
     d = got
+    short = len(d['lessons']) < 4
+    if short: log('SHORT CHAPTER:', len(d['lessons']), 'lessons - a poem or a short biography cannot give four')
     lessons = []
     for i, l in enumerate(d['lessons'], 1):
         facts = [{'id': f'{i}.{j}', 'p': f['p'], 'say': f['say'], 'ev': f['ev']} for j, f in enumerate(l['facts'], 1)]
         lessons.append({'id': f'l{i}', 'title': l['title'], 'facts': facts})
-    json.dump({'chapter': N, 'title': CH['title'], 'lessons': lessons, 'extra': []}, open(f'{W}/facts.json', 'w'), indent=1, ensure_ascii=False)
+    json.dump({'chapter': N, 'title': CH['title'], 'lessons': lessons, 'extra': [], 'short': short},
+              open(f'{W}/facts.json', 'w'), indent=1, ensure_ascii=False)
     g = [{'term': t['term'], **({'aka': t['aka']} if t.get('aka') else {}), 'meaning': t['meaning'], 'src': [{'ch': N, 'p': t['p'], 'ev': t['ev']}]} for t in d.get('glossary', [])]
     json.dump({'terms': g}, open(f'{W}/glossary.json', 'w'), indent=1, ensure_ascii=False)
     log('facts:', [len(l['facts']) for l in lessons], 'glossary', len(g))

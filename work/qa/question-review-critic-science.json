@@ -1,9 +1,12 @@
 {
  "science-g7": {
-  "last_reviewed": "2026-11-30",
+  "last_reviewed": "2026-12-10",
   "questions_read": 60,
   "fixes_written": 29,
-  "faults_per_100": 81
+  "fixes_total": 58,
+  "faults_per_100": 62,
+  "note": "audited against the live pack (856 cards, 404 faulted, 535 fault instances), not the older public/content snapshot in this worktree; 29 rewrites this pass in work/qa/question-fixes/science-g7/, all clean on re-run",
+  "live_checked": "2026-12-10: live pack fetched from https://hooty.org/content/packs/science-g7/pack.json; it is 99 commits ahead of this worktree, so the work/qa/questions.json counts understate faults"
  },
  "science-g8": {
   "last_reviewed": "2026-12-05",
@@ -32,7 +35,8 @@
   "questions_read": 60,
   "fixes_written": 26,
   "faults_per_100": 59,
-  "note": "60 sampled worst-first across ch1-ch12; 26 replacements in work/qa/question-fixes/class6-science/ (not yet live; needs the teach lane to apply them)"
+  "note": "60 sampled worst-first across ch1-ch12; 26 replacements in work/qa/question-fixes/class6-science/ (not yet live; needs the teach lane to apply them)",
+  "live_checked": "2026-12-10: science-ch2-l1-a9 (pond biodiversity) and science-ch7-l6-a9 (January vs July temperatures) both carry the rewritten prompt and explanation in https://hooty.org/content/packs/class6-science/pack.json, so the apply-then-publish path works for that book"
  },
  "notes": "work/qa/QUESTION-BAR.md the brief names is not in this worktree or on main; the bar read this pass is design/work/qa/QUESTION-BAR.md (same file, other checkout). Copy it into work/qa so the lane does not depend on another worktree."
 }

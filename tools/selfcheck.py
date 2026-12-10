@@ -24,6 +24,7 @@ Checks:
 import datetime
 import importlib.util
 import json
+import glob
 import os
 import re
 import subprocess
@@ -348,6 +349,140 @@ def c_opendesign():
 
 
 
+
+def c_lanes_isolated():
+    """No two passes may touch the same checkout, and the gate that enforces it must be installed.
+
+    Two agents editing one tree is how a working file is replaced by a half-finished one; the
+    ownership hook was silently off for a week because ~/.gitconfig pointed core.hooksPath at a
+    directory that does not exist (found 9 Dec). This asserts the layout rather than trusting it.
+    """
+    problems = []
+    try:
+        env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE')}
+        out = subprocess.run(['git', '-C', ROOT, 'worktree', 'list', '--porcelain'],
+                             capture_output=True, text=True, timeout=20, env=env).stdout
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, f'could not list worktrees: {e}'
+    cur, pairs = None, []
+    for line in out.splitlines():
+        if line.startswith('worktree '):
+            cur = line.split(' ', 1)[1].strip()
+        elif line.startswith('branch ') and cur:
+            pairs.append((cur, line.split(' ', 1)[1].strip().replace('refs/heads/', '')))
+    for index, (path, branch) in enumerate(pairs):
+        m = re.search(r'hooty-wt/([\w-]+)$', path)
+        if not m:
+            # git lists the main worktree first; anything else without a lane name is a stray checkout
+            if index == 0 and branch != 'main':
+                problems.append(f'the main worktree is on {branch}, not main')
+            elif index:
+                problems.append(f'{path} is not a lane worktree but sits on {branch}')
+            continue
+        want = f'shift/{m.group(1)}'
+        if branch != want:
+            problems.append(f'{m.group(1)} is on {branch}, not {want}')
+    seen = {}
+    for _path, branch in pairs:
+        seen[branch] = seen.get(branch, 0) + 1
+    for branch, n in seen.items():
+        if n > 1:
+            problems.append(f'{n} worktrees are on {branch}')
+    try:
+        hooks = subprocess.run(['git', '-C', ROOT, 'config', '--get', 'core.hooksPath'],
+                               capture_output=True, text=True, timeout=10, env=env).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        hooks = ''
+    if hooks and not hooks.endswith('.git/hooks'):
+        problems.append(f'core.hooksPath is {hooks}: the ownership gate never runs')
+    if not os.path.exists(os.path.join(ROOT, '.git', 'hooks', 'pre-commit')):
+        problems.append('no pre-commit ownership hook installed')
+    return not problems, '; '.join(problems) or f'{len(pairs)} worktrees isolated, ownership gate installed'
+
+
+DOUBLED_MATRA = re.compile(r'([\u093E-\u094C\u0962-\u0963])\1+')
+
+
+def doubled_matras_in(text):
+    """Every place a Hindi vowel sign is doubled, which is never a correct spelling.
+
+    "हरी-भरीी" shipped in the hindi-g8 Haridwar summary and no gate looked inside a word: hindi-scan wants a
+    whole broken shape and text-gate compares against the baseline, so a doubled ी in an otherwise real
+    word passed both. The summary is carried over from the previous pack, so it stayed.
+    """
+    return DOUBLED_MATRA.findall(text or '')
+
+
+def c_no_doubled_matras():
+    packs = sorted(glob.glob(os.path.join(ROOT, 'public', 'content', 'packs', '*', 'pack.json')))
+    if not packs:
+        return False, 'no packs on disk to scan'
+    bad = []
+    for path in packs:
+        try:
+            text = open(path, encoding='utf-8').read()
+        except OSError as e:
+            bad.append(f'{os.path.basename(os.path.dirname(path))}: {e}')
+            continue
+        hits = doubled_matras_in(text)
+        if hits:
+            bad.append(f'{os.path.basename(os.path.dirname(path))}: {len(hits)} doubled vowel signs')
+    return not bad, '; '.join(bad) or f'{len(packs)} packs, no doubled vowel sign anywhere'
+
+
+def _shared_owner_problems(touched):
+    """touched: {path: {lanes}} -> complaints about a file two lanes may both write."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'ownership_gate', os.path.join(ROOT, 'tools', 'ownership-gate.py'))
+    if spec is None or spec.loader is None:
+        raise RuntimeError('cannot load tools/ownership-gate.py')
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    problems = []
+    for path, lanes in sorted(touched.items()):
+        if len(lanes) < 2:
+            continue
+        owner = gate.owner_of(path)
+        if owner is None:
+            problems.append(f'{path} is written by {", ".join(sorted(lanes))} and has no owner')
+        elif owner in lanes:
+            others = ', '.join(sorted(lanes - {owner}))
+            problems.append(f'{path} is owned by {owner} and also written by {others}')
+    return problems
+
+
+def c_shared_files_owned():
+    """No file may be editable by two lanes unless the ownership table names one of them as owner.
+
+    Found 10 Dec: tools/play-lesson.mjs, checkpoint-match.py and checkpoint_text.py had no owner, and
+    every lane that runs the walker is free to edit it, so two passes could rewrite the same helper with
+    nothing to stop them. Only a lane's own commits count (merging main in is not authorship).
+    """
+    env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE')}
+
+    def git(*args, timeout=30):
+        return subprocess.run(['git', '-C', ROOT, *args], capture_output=True, text=True,
+                              timeout=timeout, env=env).stdout
+
+    branches = [b for b in git('for-each-ref', '--format=%(refname:short)', 'refs/heads').split()
+                if b.startswith('shift/')]
+    touched = {}
+    for branch in branches:
+        lane = branch.split('/', 1)[1]
+        for line in git('log', '--no-merges', '--name-only', '--pretty=format:', branch,
+                        '--not', 'main').splitlines():
+            path = line.strip()
+            if path.startswith(('tools/', 'public/')):
+                touched.setdefault(path, set()).add(lane)
+    problems = _shared_owner_problems(touched)
+    if not touched:
+        # Every lane branch is level with main: after a merge there is nothing unmerged to audit, and calling
+        # that a failure made this check red for hours while the tree was correct.
+        return True, 'every lane is level with main, nothing unmerged to audit'
+    return not problems, '; '.join(problems) or f'{len(touched)} lane-owned files, no file shared without an owner'
+
+
 CHECKS = [
     ('budget.json sane', c_budget_file),
     ('budget tool answers', c_budget_tool),
@@ -362,6 +497,9 @@ CHECKS = [
     ('lane briefs wired', c_brief_scripts),
     ('publish refuses worse questions', c_quality_gate),
     ('opendesign lanes answer', c_opendesign),
+    ('lanes isolated, ownership gate installed', c_lanes_isolated),
+    ('no file shared without an owner', c_shared_files_owned),
+    ('no doubled Hindi vowel sign in a pack', c_no_doubled_matras),
 ]
 
 

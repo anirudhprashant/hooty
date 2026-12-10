@@ -1433,21 +1433,26 @@
           "wool",
           "object corners"
          ],
-         "prompt": "What did the thick wool do?",
+         "prompt": "Shalini made a grid with pins and thick wool so Reiaan could feel object positions. Why did the wool grid help him?",
          "options": [
-          "Marked points in the room sketch",
-          "Joined points for object corners",
-          "Guided Reiaan with learning",
-          "Held the rectangular grid"
+          "It made the room look exactly like the real room.",
+          "It gave each object a fixed position that could be found by touch.",
+          "It showed how heavy each object was.",
+          "It recorded the colour of each object."
          ],
          "answer": 1,
-         "explanation": "Thick wool joined the points representing object corners.",
+         "explanation": "The pins marked fixed points and the wool joined points at object corners, so every object had a position that could be found by counting and touching along the threads. The model did not copy colour or weight, because its purpose was to show positions in a structured grid.",
          "src": [
           {
            "ch": 1,
            "p": 3
           }
          ],
+         "why": {
+          "It made the room look exactly like the real room.": "A model of pins and wool cannot show what the room looks like in detail; it is a position grid, not a copy.",
+          "It recorded the colour of each object.": "The lesson gives no colours; the pins marked positions, so colour was never recorded.",
+          "It showed how heavy each object was.": "Weight is not part of a coordinate grid, and wool cannot measure it."
+         },
          "anchor": "mathematics-g9-ch1-l2-a1",
          "focus": 2
         },
@@ -3096,6 +3101,38 @@
          "focus": 6
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch1-l4-a4",
+         "difficulty": 2,
+         "tags": [
+          "quadrants",
+          "coordinate signs"
+         ],
+         "title": "Identify the quadrant",
+         "prompt": "The point P = (–3, 5) is plotted on the axes. Which quadrant is it in, and why?",
+         "options": [
+          "Quadrant I, because the point is above the x-axis.",
+          "Quadrant II, because x is negative and y is positive.",
+          "Quadrant IV, because y is greater than x.",
+          "Quadrant III, because both coordinates are negative."
+         ],
+         "answer": 1,
+         "explanation": "In the pair (x, y), the first number is the x-coordinate and the second is y. Here x = –3 is negative and y = 5 is positive, so the point lies in Quadrant II. The quadrants follow the signs I (+,+), II (–,+), III (–,–), IV (+,–), so being above the x-axis alone is not enough.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 6
+          }
+         ],
+         "why": {
+          "Quadrant I, because the point is above the x-axis.": "Above the x-axis only fixes the sign of y; it does not say which side of the y-axis the point lies on.",
+          "Quadrant III, because both coordinates are negative.": "Only x is negative here; y = 5 is positive, so the point is not in Quadrant III.",
+          "Quadrant IV, because y is greater than x.": "The size of y compared with x does not decide a quadrant; the signs of the two coordinates do."
+         },
+         "anchor": "mathematics-g9-ch1-l4-a1",
+         "focus": 5
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch1-l4-a6",
          "difficulty": 2,
@@ -3176,33 +3213,6 @@
          ],
          "anchor": "mathematics-g9-ch1-l4-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch1-l4-a4",
-         "difficulty": 2,
-         "tags": [
-          "quadrants",
-          "coordinate signs"
-         ],
-         "title": "Identify the quadrant",
-         "prompt": "Which quadrant has a negative x-coordinate and a positive y-coordinate?",
-         "options": [
-          "Quadrant II",
-          "Quadrant I",
-          "Quadrant IV",
-          "Quadrant III"
-         ],
-         "answer": 0,
-         "explanation": "Quadrant II has a negative x-coordinate and a positive y-coordinate.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "mathematics-g9-ch1-l4-a1",
-         "focus": 5
         },
         {
          "type": "fillblank",
@@ -6716,13 +6726,13 @@
          ],
          "prompt": "Which are the variables in Raju’s total, 4x + 5y + 3?",
          "options": [
-          "The numbers 5 and 3",
+          "The numbers 4 and 5",
           "The terms 4x and 5y",
           "The letters x and y",
-          "The numbers 4 and 5"
+          "The numbers 5 and 3"
          ],
          "answer": 2,
-         "explanation": "x and y are variables. The numbers 4, 5 and 3 are not variables.",
+         "explanation": "The letters x and y are the variables, because their values can change. The numbers 4 and 5 are coefficients that multiply those letters, 3 is a constant term that never changes, and 4x and 5y are terms made of a coefficient and a variable.",
          "src": [
           {
            "ch": 2,
@@ -6737,6 +6747,11 @@
            "p": 16
           }
          ],
+         "why": {
+          "The numbers 5 and 3": "5 is a coefficient and 3 is a constant; neither one changes value.",
+          "The terms 4x and 5y": "These are terms, each built from a coefficient and a variable; the variable part is the letter.",
+          "The numbers 4 and 5": "These multiply the letters, so they are coefficients, not variables."
+         },
          "anchor": "mathematics-g9-ch2-l1-a1",
          "focus": 0
         },
@@ -8196,6 +8211,47 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch2-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "function",
+          "expression",
+          "value"
+         ],
+         "title": "Find the function value",
+         "prompt": "When x = 4, what is the value of 2x + 3?",
+         "options": [
+          "7",
+          "14",
+          "11",
+          "9"
+         ],
+         "answer": 2,
+         "explanation": "2x means 2 × x, so with x = 4 the expression is 2 × 4 + 3 = 8 + 3 = 11. The answer 9 comes from adding 2 + 4 + 3, 14 from doubling the sum 4 + 3, and 7 from adding only 4 + 3.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 20
+          },
+          {
+           "ch": 2,
+           "p": 20
+          },
+          {
+           "ch": 2,
+           "p": 20
+          }
+         ],
+         "why": {
+          "9": "This adds 2, 4 and 3 instead of multiplying 2 by 4 first.",
+          "14": "This works out 2 × (4 + 3), doubling the sum instead of doubling x.",
+          "7": "This drops the coefficient 2 and adds only 4 + 3."
+         },
+         "anchor": "mathematics-g9-ch2-l2-a7",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch2-l2-a6",
          "difficulty": 2,
@@ -8250,42 +8306,6 @@
          ],
          "anchor": "mathematics-g9-ch2-l2-a7",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch2-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "function",
-          "expression",
-          "value"
-         ],
-         "title": "Find the function value",
-         "prompt": "When x is 4, what is the value of 2x + 3?",
-         "options": [
-          "2x",
-          "4x",
-          "11",
-          "3x"
-         ],
-         "answer": 2,
-         "explanation": "For x = 4, the expression 2x + 3 gives 11.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 20
-          },
-          {
-           "ch": 2,
-           "p": 20
-          },
-          {
-           "ch": 2,
-           "p": 20
-          }
-         ],
-         "anchor": "mathematics-g9-ch2-l2-a7",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -8759,20 +8779,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "For every x, 2x + 3 has one matching output. When x = 4, which expression gives that output?",
+         "prompt": "The function 2x + 3 pairs every input x with one output. Which calculation gives the output for x = 4?",
          "options": [
-          "2(4) + 3",
-          "2 + 3 + 4",
-          "4 + 2 + 3",
-          "3(4) + 2"
+          "2 × 4 + 3",
+          "(2 + 4) × 3",
+          "2 + 4 + 3",
+          "2 × (4 + 3)"
          ],
          "answer": 0,
          "why": {
-          "4 + 2 + 3": "It adds 4 instead of multiplying it by 2.",
-          "2 + 3 + 4": "It adds the input instead of multiplying it by 2.",
-          "3(4) + 2": "It swaps the coefficient and the constant term."
+          "2 + 4 + 3": "This adds the coefficient instead of multiplying it by the input.",
+          "(2 + 4) × 3": "This groups the coefficient and the input, then multiplies the constant 3.",
+          "2 × (4 + 3)": "This adds the constant to the input before multiplying, which changes the function."
          },
-         "explanation": "It replaces x with 4, giving the stated output 11.",
+         "explanation": "In 2x + 3, the x stands for the input, so replacing x with 4 gives 2 × 4 + 3 = 11. Adding 2 + 4 + 3 treats the coefficient as another term, and the two bracket versions multiply the wrong pair, giving 18 and 14.",
          "f": [
           "2.10",
           "2.11",
@@ -10269,13 +10289,13 @@
          "title": "Choose the cost formula",
          "prompt": "Which formula represents the journey cost?",
          "options": [
-          "C(d) = 100 – 60d",
-          "C(d) = 60 + 100d",
           "C(d) = 60d – 100",
-          "C(d) = 100 + 60d"
+          "C(d) = 100 + 60d",
+          "C(d) = 60 + 100d",
+          "C(d) = 100 – 60d"
          ],
-         "answer": 3,
-         "explanation": "Each extra kilometre adds 60. This matches C(d) = 100 + 60d.",
+         "answer": 1,
+         "explanation": "The journey has a fixed 100 start and then 60 for every kilometre, so the cost is C(d) = 100 + 60d. Substituting d = 1 gives 160 and d = 2 gives 220, which is a rise of 60 per kilometre.",
          "src": [
           {
            "ch": 2,
@@ -10286,6 +10306,11 @@
            "p": 24
           }
          ],
+         "why": {
+          "C(d) = 100 – 60d": "This subtracts 60 for each kilometre, so the cost would fall as the journey grows.",
+          "C(d) = 60 + 100d": "This charges 100 per kilometre with a 60 start, so the two amounts are swapped.",
+          "C(d) = 60d – 100": "This has no 100 start and takes 100 away, so a zero-kilometre journey would cost –100."
+         },
          "anchor": "mathematics-g9-ch2-l4-a1",
          "focus": 2
         },
@@ -12469,23 +12494,28 @@
           "linear relationships"
          ],
          "title": "Writing a linear relationship",
-         "prompt": "The text writes a linear relationship as which equation?",
+         "prompt": "For the line y = 3x + 2, what happens to y when x increases by 1?",
          "options": [
-          "y = ax",
-          "y = x",
-          "y = a + x",
-          "y = ax + b"
+          "y increases by 2.",
+          "y increases by 6.",
+          "y stays the same.",
+          "y increases by 3."
          ],
          "answer": 3,
-         "explanation": "This is the form given for a linear relationship.",
+         "explanation": "The slope a = 3 is the change in y for each unit increase in x, because y = 3(x + 1) + 2 = 3x + 5, which is 3 more than before. The 2 is the y-intercept, the value at x = 0; it does not set the rate of rise.",
          "src": [
           {
            "ch": 2,
            "p": 27
           }
          ],
+         "why": {
+          "y increases by 2.": "2 is the y-intercept, the starting value, not the change for each step in x.",
+          "y increases by 6.": "This doubles the slope; a 1-step increase in x uses the slope 3 once, not twice.",
+          "y stays the same.": "A line with slope 3 changes whenever x changes, so y cannot stay the same."
+         },
          "anchor": "mathematics-g9-ch2-l6-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -13129,23 +13159,28 @@
           "straight line"
          ],
          "title": "Comparing slopes",
-         "prompt": "When a is greater than 1, the line is:",
+         "prompt": "The lines y = 2x and y = 5x both pass through the origin. Which line is steeper, and why?",
          "options": [
-          "parallel to y = x",
-          "the same as y = x",
-          "less steep than y = x",
-          "steeper than y = x"
+          "It cannot be decided without plotting both lines.",
+          "They are equally steep, because both pass through the origin.",
+          "y = 2x, because it has the smaller slope.",
+          "y = 5x, because for a 1-step run it rises 5 instead of 2."
          ],
          "answer": 3,
-         "explanation": "A greater value of a makes the line steeper than y = x.",
+         "explanation": "The slope a tells how much y rises for each unit step right. y = 5x rises 5 units for every 1 across, while y = 2x rises only 2, so y = 5x climbs faster and is steeper. Sharing the origin says nothing about steepness; it only says both lines cross there.",
          "src": [
           {
            "ch": 2,
            "p": 31
           }
          ],
+         "why": {
+          "y = 2x, because it has the smaller slope.": "A smaller slope makes a line flatter, not steeper.",
+          "They are equally steep, because both pass through the origin.": "Both lines pass through the origin, but they leave it at different slopes.",
+          "It cannot be decided without plotting both lines.": "The two slopes 2 and 5 can be compared directly; no plot is needed."
+         },
          "anchor": "mathematics-g9-ch2-l6-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -13651,20 +13686,20 @@
           "case"
          ],
          "context": "Raju has a rectangular garden. The total cost for it is 200l + 160w + 50lw. The rectangle’s length is x cm, while its width is (10 – x) cm, so its area is x(10 – x), which can also be written as 10x – x2. Raju also represents his total as 4x + 5y + 3, where x and y are variables. The garden expression uses two letters, while the area expression uses one.",
-         "prompt": "If the length is changed from x cm to (10 – x) cm while the width remains (10 – x) cm, which expression gives the new area?",
+         "prompt": "A rectangle has length x cm and width (10 – x) cm. Its length is changed to (10 – x) cm while the width stays the same. Which expression gives the new area?",
          "options": [
-          "10x – x2",
           "x(10 – x)",
-          "10x + x2",
+          "(10 – x)(x – 10)",
+          "(10 + x)(10 – x)",
           "(10 – x)(10 – x)"
          ],
          "answer": 3,
          "why": {
-          "x(10 – x)": "This uses the original length instead of the changed length.",
-          "10x – x2": "This is the area expression for the original measurements.",
-          "10x + x2": "This uses the wrong sign for the x2 term."
+          "(10 – x)(x – 10)": "Reversing the second bracket changes the sign, so this gives the negative of the area.",
+          "x(10 – x)": "This uses x, the old length, in one factor where the new length (10 – x) belongs.",
+          "(10 + x)(10 – x)": "This keeps a length of (10 + x), which is not the width the card describes."
          },
-         "explanation": "This multiplies the new length by the unchanged width.",
+         "explanation": "The new length is (10 – x) and the width is still (10 – x), so the area is (10 – x)(10 – x). The pair (10 – x)(x – 10) is the negative of that product, because the second bracket is reversed, x(10 – x) keeps the old length, and (10 + x)(10 – x) changes the width to (10 + x).",
          "anchor": "mathematics-g9-ch2-l1-a1",
          "focus": -1
         },
@@ -15614,15 +15649,15 @@
           "lothal",
           "harappa"
          ],
-         "prompt": "Which pair were important town centres in the Indus Valley Civilisation?",
+         "prompt": "Why did standardised weights and measures become necessary as trade grew?",
          "options": [
-          "Brahmagupta and the Ṛigveda",
-          "Yoga and meditation",
-          "Lothal and Harappa",
-          "Babylonians and Mayans"
+          "Measures replaced the need for numbers.",
+          "Each trader kept a private scale to avoid sharing.",
+          "Traders needed agreement on amounts when they exchanged goods.",
+          "Weights were needed to count the number of towns."
          ],
          "answer": 2,
-         "explanation": "Lothal and Harappa were important urban centres of the Indus Valley Civilisation.",
+         "explanation": "Trade meant exchanging goods in agreed amounts, so buyers and sellers needed the same standard weight or length to compare them fairly. Counting towns needs no scales, measures do not replace numbers, and private scales would make fair comparison harder, not easier.",
          "src": [
           {
            "ch": 3,
@@ -15645,8 +15680,13 @@
            "p": 44
           }
          ],
+         "why": {
+          "Weights were needed to count the number of towns.": "Counting towns is a count, not a measurement of goods.",
+          "Measures replaced the need for numbers.": "Measures use numbers; they do not replace them.",
+          "Each trader kept a private scale to avoid sharing.": "Private scales would differ from trader to trader, which is the problem standard measures solve."
+         },
          "anchor": "mathematics-g9-ch3-l2-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -16658,6 +16698,48 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch3-l3-a4",
+         "difficulty": 2,
+         "tags": [
+          "zero"
+         ],
+         "prompt": "A debt of 5 is written as –5. What does multiplying it by zero give, and why?",
+         "options": [
+          "–5, because a debt cannot be removed by multiplying.",
+          "0, because any number times zero is zero.",
+          "It is undefined, because the debt has no value.",
+          "5, because the sign of the debt flips."
+         ],
+         "answer": 1,
+         "explanation": "Multiplying by zero gives zero for every number, positive or negative, because zero copies of the debt amount to nothing: 0 × (–5) = 0. The debt is removed, not kept or flipped, and the product is defined.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 44
+          },
+          {
+           "ch": 3,
+           "p": 44
+          },
+          {
+           "ch": 3,
+           "p": 45
+          },
+          {
+           "ch": 3,
+           "p": 45
+          }
+         ],
+         "why": {
+          "–5, because a debt cannot be removed by multiplying.": "Zero copies of anything make zero, so the debt is removed rather than kept.",
+          "5, because the sign of the debt flips.": "No sign flip is involved; the product is zero, and zero has no sign.",
+          "It is undefined, because the debt has no value.": "Zero is a number like any other, so the product is defined."
+         },
+         "anchor": "mathematics-g9-ch3-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch3-l3-a6",
          "difficulty": 2,
@@ -16699,43 +16781,6 @@
           {
            "ch": 3,
            "p": 44
-          },
-          {
-           "ch": 3,
-           "p": 45
-          }
-         ],
-         "anchor": "mathematics-g9-ch3-l3-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch3-l3-a4",
-         "difficulty": 2,
-         "tags": [
-          "zero"
-         ],
-         "prompt": "What happens when any number is multiplied by zero?",
-         "options": [
-          "It leaves the number unchanged.",
-          "It gives zero.",
-          "It makes a debt.",
-          "It makes a fortune."
-         ],
-         "answer": 1,
-         "explanation": "Multiplying any number by zero gives zero.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 44
-          },
-          {
-           "ch": 3,
-           "p": 44
-          },
-          {
-           "ch": 3,
-           "p": 45
           },
           {
            "ch": 3,
@@ -17458,15 +17503,15 @@
           "fractions",
           "rational-numbers"
          ],
-         "prompt": "Which statement is true about fractions?",
+         "prompt": "A fraction is in lowest form when its numerator and denominator are co-prime. Which fraction is in lowest form?",
          "options": [
-          "Positive fractions cannot have inverses.",
-          "Fractions show parts of a whole.",
-          "Every denominator can be zero.",
-          "Only integers are rational numbers."
+          "5/10",
+          "6/9",
+          "4/8",
+          "7/9"
          ],
-         "answer": 1,
-         "explanation": "Fractions represent parts of a whole. This matches the correct statement.",
+         "answer": 3,
+         "explanation": "Co-prime means the numerator and denominator share no factor except 1. 7 and 9 share only 1, so 7/9 is in lowest form. 6/9 shares 3, 5/10 shares 5 and 4/8 shares 4, so each of those can be reduced further.",
          "src": [
           {
            "ch": 3,
@@ -17485,8 +17530,13 @@
            "p": 47
           }
          ],
+         "why": {
+          "6/9": "Both divide by 3, so this reduces to 2/3.",
+          "5/10": "Both divide by 5, so this reduces to 1/2.",
+          "4/8": "Both divide by 4, so this reduces to 1/2."
+         },
          "anchor": "mathematics-g9-ch3-l4-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -18330,23 +18380,28 @@
           "number line",
           "origin"
          ],
-         "prompt": "Which point is the origin on a number line?",
+         "prompt": "Between two rational numbers, how many other rational numbers lie?",
          "options": [
-          "Two",
-          "Three",
-          "One",
-          "Zero"
+          "Exactly one, at their midpoint.",
+          "Only fractions with denominator 10.",
+          "None, because the two numbers are next to each other.",
+          "Infinitely many, because rationals are dense."
          ],
          "answer": 3,
-         "explanation": "The origin is the point marked as zero.",
+         "explanation": "Rational numbers are dense: between any two rational numbers another rational number can always be found, because the midpoint of the two is itself rational and lies between them. Repeating that produces infinitely many. They are never next to each other on the line, one midpoint is not the only number between them, and tenths would leave gaps.",
          "src": [
           {
            "ch": 3,
            "p": 50
           }
          ],
+         "why": {
+          "None, because the two numbers are next to each other.": "Density means a third rational number can always be inserted, so no two are neighbours.",
+          "Exactly one, at their midpoint.": "The midpoint is one number between them, but another can be found between the midpoint and either end.",
+          "Only fractions with denominator 10.": "Tenths leave gaps, so they cannot fill every interval; density uses all fractions."
+         },
          "anchor": "mathematics-g9-ch3-l5-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -19518,6 +19573,70 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch3-l6-a5",
+         "difficulty": 2,
+         "tags": [
+          "142857",
+          "multiplication"
+         ],
+         "title": "A special multiplication",
+         "prompt": "Which calculation is correct for the block 142857?",
+         "options": [
+          "142857 × 2 = 285714",
+          "142857 ÷ 2 = 285714",
+          "142857 + 2 = 285714",
+          "285714 × 2 = 142857"
+         ],
+         "answer": 0,
+         "explanation": "Doubling 142857 gives 285714, because 2 × 7 = 14, write 4 and carry 1, and the same carrying runs through the digits. Halving would make the number smaller, adding 2 changes only the last digit, and 285714 × 2 is more than 570000, not 142857.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 61
+          }
+         ],
+         "why": {
+          "142857 ÷ 2 = 285714": "Halving a number makes it smaller, so it cannot grow to 285714.",
+          "142857 + 2 = 285714": "Adding 2 changes only the last digit, so the first five digits would stay 14285.",
+          "285714 × 2 = 142857": "Doubling 285714 gives 571428, not 142857."
+         },
+         "anchor": "mathematics-g9-ch3-l6-a1",
+         "focus": -1
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g9-ch3-l6-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "A rational division never reaches remainder zero. What can its decimal do?",
+         "steps": [
+          "Remainder zero would end the division, but it never appears.",
+          "A rational decimal may repeat when the remainder never reaches zero.",
+          "So this decimal can repeat, even though the division continues.",
+          "It is not irrational, because irrational decimals never repeat."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "6.8",
+          "6.10"
+         ],
+         "src": [
+          {
+           "ch": 3,
+           "p": 57
+          },
+          {
+           "ch": 3,
+           "p": 61
+          }
+         ]
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch3-l6-a4",
          "difficulty": 2,
@@ -19583,36 +19702,37 @@
          "focus": 0
         },
         {
-         "type": "worked",
-         "id": "mathematics-g9-ch3-l6-t1",
-         "difficulty": 1,
+         "type": "mcq",
+         "id": "mathematics-g9-ch3-l6-a6",
+         "difficulty": 2,
          "tags": [
-          "deep",
-          "think"
+          "madhava",
+          "pi",
+          "infinite sum"
          ],
-         "kicker": "Let us think it through",
-         "prompt": "A rational division never reaches remainder zero. What can its decimal do?",
-         "steps": [
-          "Remainder zero would end the division, but it never appears.",
-          "A rational decimal may repeat when the remainder never reaches zero.",
-          "So this decimal can repeat, even though the division continues.",
-          "It is not irrational, because irrational decimals never repeat."
+         "title": "Mādhava’s expression for pi",
+         "prompt": "Mādhava expressed pi as an infinite sum. Why can a sum with infinitely many terms still give a useful value for pi?",
+         "options": [
+          "Any infinite sum gives an exact finite answer in one step.",
+          "The terms get smaller, so stopping after enough terms gets as close as needed.",
+          "The sum avoids decimals, so it is exact by definition.",
+          "The sum eventually reaches a last term that equals pi."
          ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "6.8",
-          "6.10"
-         ],
+         "answer": 1,
+         "explanation": "An infinite series has no last term, but its terms shrink, so the running total closes in on a single value. Stopping after more terms gives a better approximation to pi, which is why the method is useful. It never reaches a final term, and a series is not a one-step exact answer.",
          "src": [
           {
            "ch": 3,
-           "p": 57
-          },
-          {
-           "ch": 3,
-           "p": 61
+           "p": 56
           }
-         ]
+         ],
+         "why": {
+          "The sum eventually reaches a last term that equals pi.": "An infinite sum has no last term; the total approaches pi without reaching a final term.",
+          "Any infinite sum gives an exact finite answer in one step.": "A series is built term by term, not in one step, and its value is a limit.",
+          "The sum avoids decimals, so it is exact by definition.": "Avoiding decimals does not make a value exact; the series only approaches pi."
+         },
+         "anchor": "mathematics-g9-ch3-l6-a1",
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -19634,61 +19754,6 @@
          ],
          "anchor": "mathematics-g9-ch3-l6-a1",
          "focus": 3
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch3-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "madhava",
-          "pi",
-          "infinite sum"
-         ],
-         "title": "Mādhava’s expression for pi",
-         "prompt": "What did Mādhava use to express pi?",
-         "options": [
-          "a repeating decimal",
-          "an infinite sum",
-          "a real number",
-          "an even remainder"
-         ],
-         "answer": 1,
-         "explanation": "Mādhava expressed pi using an infinite sum.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 56
-          }
-         ],
-         "anchor": "mathematics-g9-ch3-l6-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch3-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "142857",
-          "multiplication"
-         ],
-         "title": "A special multiplication",
-         "prompt": "Which calculation is correct?",
-         "options": [
-          "142857 divided by 2 gives 285714.",
-          "142857 plus 2 gives 285714.",
-          "142857 times 2 gives 285714.",
-          "285714 times 2 gives 142857."
-         ],
-         "answer": 2,
-         "explanation": "Multiplying 142857 by 2 gives 285714.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 61
-          }
-         ],
-         "anchor": "mathematics-g9-ch3-l6-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -19765,8 +19830,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A school display has 5 rational numbers and 5 irrational numbers on the real number line. It also shows 3 imaginary numbers. How many displayed numbers are real?",
-         "explanation": "Rational and irrational numbers together make up the real number line. Add the 5 rational numbers and the 5 irrational numbers. 10 = 10.",
+         "prompt": "A school display puts 5 rational numbers and 5 irrational numbers on the real number line, and shows 3 imaginary numbers beside it. How many of the displayed numbers are real, and why?",
+         "explanation": "The real number line is made of the rational numbers and the irrational numbers together, so 5 + 5 = 10 of the displayed numbers are real. The 3 imaginary numbers are not on the real line, so 13 is wrong, and irrational numbers such as pi are real, so 5 and 8 are wrong too.",
          "steps": [
           "Rational and irrational numbers together make up the real number line.",
           "Add the 5 rational numbers and the 5 irrational numbers.",
@@ -19854,13 +19919,17 @@
           ]
          },
          "options": [
-          "11",
-          "8",
-          "10",
-          "13"
+          "13, because every displayed number, including the imaginary ones, is real.",
+          "8, because the irrational numbers are not counted as real.",
+          "5, because only the rational numbers count as real numbers.",
+          "10, because rationals and irrationals together make the reals."
          ],
-         "answer": 2,
-         "why": {},
+         "answer": 3,
+         "why": {
+          "13, because every displayed number, including the imaginary ones, is real.": "Imaginary numbers are not on the real number line, so they cannot be added to the real count.",
+          "5, because only the rational numbers count as real numbers.": "Irrational numbers are real too; restricting the count to rationals drops half the display.",
+          "8, because the irrational numbers are not counted as real.": "The irrational numbers sit on the real line, so they must be counted."
+         },
          "id": "mathematics-g9-ch3-l6-c3",
          "src": [
           {
@@ -21270,6 +21339,41 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch4-l1-a8",
+         "difficulty": 3,
+         "tags": [
+          "negative-numbers",
+          "identity"
+         ],
+         "prompt": "The identity (a + b)² = a² + 2ab + b² is tested with a = 3 and b = –5. What happens?",
+         "options": [
+          "It fails, because b² is negative.",
+          "It fails, because a and b cannot be negative.",
+          "It holds only if a is larger than b.",
+          "It holds: (3 – 5)² = 4 and 9 – 30 + 25 = 4."
+         ],
+         "answer": 3,
+         "explanation": "Substituting gives a + b = –2, so the left side is 4. The right side is 9 + 2 × 3 × (–5) + 25 = 9 – 30 + 25 = 4. The identity holds for negative values too, because (–5)² = 25, not –25.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 70
+          },
+          {
+           "ch": 4,
+           "p": 70
+          }
+         ],
+         "why": {
+          "It fails, because a and b cannot be negative.": "The lesson states the identity works for negative numbers, and the substitution confirms it.",
+          "It fails, because b² is negative.": "Squaring a negative number gives a positive result, so b² = 25.",
+          "It holds only if a is larger than b.": "The order of a and b does not matter; the identity is symmetric in the two letters."
+         },
+         "anchor": "mathematics-g9-ch4-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch4-l1-a9",
          "difficulty": 3,
@@ -21338,36 +21442,6 @@
          ],
          "anchor": "mathematics-g9-ch4-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch4-l1-a8",
-         "difficulty": 3,
-         "tags": [
-          "negative-numbers",
-          "identity"
-         ],
-         "prompt": "Which statement about values of a and b is correct?",
-         "options": [
-          "It fails with negative values but works with line-segment lengths.",
-          "It works only with values used as line-segment lengths.",
-          "It works with negative values but fails with line-segment lengths.",
-          "It works with negative values and also with line-segment lengths."
-         ],
-         "answer": 3,
-         "explanation": "The identity works with negative values. It also holds for line-segment lengths.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 70
-          },
-          {
-           "ch": 4,
-           "p": 70
-          }
-         ],
-         "anchor": "mathematics-g9-ch4-l1-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -24731,6 +24805,38 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch4-l5-a7",
+         "difficulty": 2,
+         "tags": [
+          "factorisation",
+          "negative-numbers"
+         ],
+         "title": "Find a and b",
+         "prompt": "To factor x² – 5x + 6, a student needs two numbers that multiply to 6 and add to –5. Which pair works?",
+         "options": [
+          "–1 and –6",
+          "2 and 3",
+          "–5 and –6",
+          "–2 and –3"
+         ],
+         "answer": 3,
+         "explanation": "The pair must multiply to +6 and add to –5. (–2) × (–3) = 6 and (–2) + (–3) = –5, so x² – 5x + 6 = (x – 2)(x – 3). The pair 2 and 3 adds to +5, and the other pairs do not multiply to 6.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 81
+          }
+         ],
+         "why": {
+          "2 and 3": "This pair multiplies to 6 but adds to +5, so the middle term would be +5x.",
+          "–5 and –6": "This pair multiplies to 30 and adds to –11, so it fits neither number.",
+          "–1 and –6": "This pair multiplies to 6 but adds to –7, not –5."
+         },
+         "anchor": "mathematics-g9-ch4-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch4-l5-a5",
          "difficulty": 2,
@@ -24811,33 +24917,6 @@
           {
            "ch": 4,
            "p": 78
-          }
-         ],
-         "anchor": "mathematics-g9-ch4-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch4-l5-a7",
-         "difficulty": 2,
-         "tags": [
-          "factorisation",
-          "negative-numbers"
-         ],
-         "title": "Find a and b",
-         "prompt": "For x² – 5x + 6, which values can be a and b?",
-         "options": [
-          "–5 and –6",
-          "–5 and 6",
-          "–2 and –3",
-          "2 and 3"
-         ],
-         "answer": 2,
-         "explanation": "For x² – 5x + 6, the values are a = –2 and b = –3.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 81
           }
          ],
          "anchor": "mathematics-g9-ch4-l5-a1",
@@ -25449,13 +25528,18 @@
           "(x + 3)(x + 4)"
          ],
          "answer": 0,
-         "explanation": "x² – 7x + 12 factors as (x – 3)(x – 4), as shown in the text.",
+         "explanation": "The two numbers must multiply to 12 and add to –7. –3 × –4 = 12 and –3 + –4 = –7, so the factorisation is (x – 3)(x – 4).",
          "src": [
           {
            "ch": 4,
            "p": 79
           }
          ],
+         "why": {
+          "(x – 3)(x + 4)": "The signs differ, so this multiplies to –12 and adds to +1.",
+          "(x + 3)(x – 4)": "The signs differ, so this multiplies to –12 and adds to –1.",
+          "(x + 3)(x + 4)": "This multiplies to 12 but adds to +7, so the middle term would be +7x."
+         },
          "anchor": "mathematics-g9-ch4-l6-a1",
          "focus": 0
         },
@@ -29989,21 +30073,26 @@
           "circle"
          ],
          "title": "Identify an Arc",
-         "prompt": "What is an arc?",
+         "prompt": "A circle is cut at two points, P and Q. Which piece is the major arc?",
          "options": [
-          "An angle at the centre",
-          "A point outside a circle",
-          "A connected circle portion",
-          "A straight line between points"
+          "The angle the two radii make at the centre.",
+          "The straight segment joining P and Q.",
+          "The longer curve from P to Q along the circle.",
+          "The shorter curve from P to Q along the circle."
          ],
          "answer": 2,
-         "explanation": "An arc is a connected portion of a circle between two points.",
+         "explanation": "The two points split the circle into two arcs. The longer one is the major arc and the shorter one is the minor arc. The straight segment PQ is a chord, and the centre angle is measured by sweeping along an arc, so neither is the arc itself.",
          "src": [
           {
            "ch": 5,
            "p": 106
           }
          ],
+         "why": {
+          "The shorter curve from P to Q along the circle.": "This is the minor arc, the smaller of the two.",
+          "The straight segment joining P and Q.": "A straight segment inside the circle is a chord, not part of the circle’s edge.",
+          "The angle the two radii make at the centre.": "The angle at the centre uses the arc; it is not the arc."
+         },
          "anchor": "mathematics-g9-ch5-l5-a1",
          "focus": 0
         },
@@ -37188,6 +37277,38 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch6-l6-a9",
+         "difficulty": 3,
+         "tags": [
+          "sector",
+          "area",
+          "pi"
+         ],
+         "prompt": "A sector has radius r and central angle 90°. Which calculation gives its area?",
+         "options": [
+          "πr × 90 ÷ 360",
+          "πr² × 360 ÷ 90",
+          "πr² × 90",
+          "πr² × 90 ÷ 360"
+         ],
+         "answer": 3,
+         "explanation": "A sector is the fraction 90/360 of the whole circle, which is 1/4. The circle’s area is πr², so the sector’s area is πr² × 90 ÷ 360 = πr²/4. The angle is divided by 360, because 360° is the full turn; multiplying by 360 or leaving out the division gives the wrong fraction.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 154
+          }
+         ],
+         "why": {
+          "πr² × 360 ÷ 90": "This turns the fraction upside down: 90° is a quarter of a turn, not four turns.",
+          "πr² × 90": "This multiplies by the angle but never divides by the full 360°, so the answer is 90 times too big.",
+          "πr × 90 ÷ 360": "This uses πr, a length, instead of πr², an area."
+         },
+         "anchor": "mathematics-g9-ch6-l6-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g9-ch6-l6-a8",
          "difficulty": 3,
@@ -37220,33 +37341,6 @@
          ],
          "anchor": "mathematics-g9-ch6-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch6-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "sector",
-          "area",
-          "pi"
-         ],
-         "prompt": "Which expression gives the area of a sector?",
-         "options": [
-          "πr² × radius ÷ 360°",
-          "πr × central angle ÷ 360°",
-          "πr² × central angle",
-          "πr² × central angle ÷ 360°"
-         ],
-         "answer": 3,
-         "explanation": "Multiply πr² by the central angle, then divide by 360°.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 154
-          }
-         ],
-         "anchor": "mathematics-g9-ch6-l6-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -39817,6 +39911,46 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch7-l2-a9",
+         "difficulty": 3,
+         "tags": [
+          "probability",
+          "impossible",
+          "certain"
+         ],
+         "prompt": "A bag holds only red marbles. What is the probability of drawing a blue marble, and why?",
+         "options": [
+          "0.5, because there are two colours in the question.",
+          "1, because a marble will be drawn.",
+          "1, because blue is one of the named colours.",
+          "0, because no blue marble is in the bag."
+         ],
+         "answer": 3,
+         "explanation": "Probability 0 means impossible and 1 means certain. The bag has no blue marble, so a blue draw cannot happen: its probability is 0. The draw itself is certain only in the sense that some marble will come out, which is a different event.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 157
+          },
+          {
+           "ch": 7,
+           "p": 157
+          },
+          {
+           "ch": 7,
+           "p": 157
+          }
+         ],
+         "why": {
+          "1, because a marble will be drawn.": "This gives the probability of drawing any marble, not the chance of blue.",
+          "0.5, because there are two colours in the question.": "The colours mentioned are not equally likely; the bag contains no blue marble at all.",
+          "1, because blue is one of the named colours.": "A colour being named in the question does not make it certain to be drawn."
+         },
+         "anchor": "mathematics-g9-ch7-l2-a1",
+         "focus": -1
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g9-ch7-l2-a8",
          "difficulty": 3,
@@ -39836,41 +39970,6 @@
          ],
          "anchor": "mathematics-g9-ch7-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch7-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "probability",
-          "impossible",
-          "certain"
-         ],
-         "prompt": "Which pair of probabilities and meanings is correct?",
-         "options": [
-          "0 — impossible; 1 — certain",
-          "1 — random; 0 — certain",
-          "0 — random; 1 — impossible",
-          "0 — certain; 1 — impossible"
-         ],
-         "answer": 0,
-         "explanation": "A probability of 0 means impossible. A probability of 1 means certain.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 157
-          },
-          {
-           "ch": 7,
-           "p": 157
-          },
-          {
-           "ch": 7,
-           "p": 157
-          }
-         ],
-         "anchor": "mathematics-g9-ch7-l2-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -40726,6 +40825,38 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch7-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "experimental probability",
+          "event count",
+          "trials"
+         ],
+         "prompt": "A coin is tossed 20 times and lands heads 7 times. Which calculation gives the experimental probability of heads?",
+         "options": [
+          "7 ÷ 20",
+          "20 ÷ 7",
+          "(20 – 7) ÷ 20",
+          "7 + 20"
+         ],
+         "answer": 0,
+         "explanation": "Experimental probability uses relative frequency: the number of times the wanted result happened divided by the total number of trials. Heads came up 7 times out of 20 trials, so it is 7 ÷ 20 = 0.35. The other calculations use the wrong quantity on top or find the tails instead.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 160
+          }
+         ],
+         "why": {
+          "20 ÷ 7": "This divides trials by successes, which gives more than 1 and cannot be a probability.",
+          "7 + 20": "This adds the counts instead of dividing them.",
+          "(20 – 7) ÷ 20": "This is the experimental probability of tails, not heads."
+         },
+         "anchor": "mathematics-g9-ch7-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch7-l3-a5",
          "difficulty": 2,
@@ -40836,33 +40967,6 @@
          ],
          "anchor": "mathematics-g9-ch7-l3-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch7-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "experimental probability",
-          "event count",
-          "trials"
-         ],
-         "prompt": "Which calculation estimates experimental probability?",
-         "options": [
-          "Event count divided by total trials",
-          "Total trials divided by event count",
-          "Total trials minus event count",
-          "Event count added to total trials"
-         ],
-         "answer": 0,
-         "explanation": "Experimental probability divides the event count by the total number of trials.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 160
-          }
-         ],
-         "anchor": "mathematics-g9-ch7-l3-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -41747,25 +41851,34 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g9-ch7-l4-a4",
+         "type": "mcq",
+         "id": "mathematics-g9-ch7-l4-a3",
          "difficulty": 1,
          "tags": [
-          "probability",
-          "letters"
+          "favourable outcomes",
+          "possible outcomes",
+          "formula"
          ],
-         "prompt": "The word PROBABILITY has ______ letters.",
-         "answers": [
-          "eleven"
+         "prompt": "A bag has 3 red and 5 blue marbles, all equally likely. What is the theoretical probability of drawing red?",
+         "options": [
+          "3 ÷ 5",
+          "3 ÷ 8",
+          "8 ÷ 3",
+          "5 ÷ 8"
          ],
-         "hint": "Count the letters in the word shown.",
-         "explanation": "The word PROBABILITY contains eleven letters.",
+         "answer": 1,
+         "explanation": "Theoretical probability divides favourable outcomes by possible outcomes. Three of the eight equally likely marbles are red, so P(red) = 3 ÷ 8. Dividing by 5 uses only the blue marbles, 3 ÷ 5 compares red with blue rather than with all outcomes, and 8 ÷ 3 is greater than 1.",
          "src": [
           {
            "ch": 7,
-           "p": 162
+           "p": 161
           }
          ],
+         "why": {
+          "5 ÷ 8": "This is the probability of drawing blue, not red.",
+          "3 ÷ 5": "This compares red with blue; the denominator must be all 8 outcomes.",
+          "8 ÷ 3": "This puts the total on top, giving more than 1, which no probability can be."
+         },
          "anchor": "mathematics-g9-ch7-l4-a1",
          "focus": -1
         },
@@ -41812,31 +41925,27 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch7-l4-a3",
+         "type": "fillblank",
+         "id": "mathematics-g9-ch7-l4-a4",
          "difficulty": 1,
          "tags": [
-          "favourable outcomes",
-          "possible outcomes",
-          "formula"
+          "probability",
+          "letters"
          ],
-         "prompt": "Which expression gives theoretical probability?",
-         "options": [
-          "Favourable outcomes + possible outcomes.",
-          "Favourable outcomes ÷ possible outcomes.",
-          "Favourable outcomes − possible outcomes.",
-          "Possible outcomes ÷ favourable outcomes."
+         "prompt": "The word PROBABILITY has ______ letters.",
+         "answers": [
+          "eleven"
          ],
-         "answer": 1,
-         "explanation": "The rule divides favourable outcomes by possible outcomes.",
+         "hint": "Count the letters in the word shown.",
+         "explanation": "The word PROBABILITY contains eleven letters.",
          "src": [
           {
            "ch": 7,
-           "p": 161
+           "p": 162
           }
          ],
          "anchor": "mathematics-g9-ch7-l4-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -50171,15 +50280,15 @@
           "gp-formula",
           "common-ratio"
          ],
-         "prompt": "Which expression gives the nth term of a GP?",
+         "prompt": "A geometric progression starts at 2 and multiplies by 3 each time: 2, 6, 18, ... Which expression gives its 5th term?",
          "options": [
-          "a × rⁿ⁻¹",
-          "a + r",
-          "a − r",
-          "rⁿ − a"
+          "2 + 4 × 3",
+          "2 × 3⁴",
+          "2 × 3⁵",
+          "3 × 2⁴"
          ],
-         "answer": 0,
-         "explanation": "The nth term of a GP is written as a × rⁿ⁻¹.",
+         "answer": 1,
+         "explanation": "Each step multiplies by the common ratio 3, so the nth term is a × rⁿ⁻¹. For the 5th term, r is used 4 times, giving 2 × 3⁴ = 162. Using 3⁵ multiplies one time too many, 2 + 4 × 3 is the arithmetic-sequence rule, and 3 × 2⁴ swaps the first term and the ratio.",
          "src": [
           {
            "ch": 8,
@@ -50190,8 +50299,13 @@
            "p": 187
           }
          ],
+         "why": {
+          "2 × 3⁵": "This uses the ratio five times; the first term already counts as the first position.",
+          "2 + 4 × 3": "This adds a constant difference instead of multiplying by a ratio.",
+          "3 × 2⁴": "This swaps the first term 2 with the ratio 3."
+         },
          "anchor": "mathematics-g9-ch8-l6-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -50524,16 +50638,20 @@
           "deep",
           "common ratio"
          ],
-         "prompt": "Rows contain 3, 6, 12, and 24 cards. A child claims the common ratio is 24. Why is this wrong?",
+         "prompt": "Rows contain 3, 6, 12 and 24 cards. A child says the common ratio is 24. Which reasoning answers the child?",
          "options": [
-          "The first term times two is the common ratio.",
-          "The number of terms shown is the common ratio.",
-          "The largest term in the sequence is the common ratio.",
-          "The multiplier between every pair of terms is 2."
+          "The ratio is 6, because the second term is 6.",
+          "The ratio is 4, because there are four rows.",
+          "The ratio is 24, because that is the last term.",
+          "The ratio is 2, because each row doubles the one before it."
          ],
          "answer": 3,
-         "why": {},
-         "explanation": "Think about why, using the idea from the lesson.",
+         "why": {
+          "The ratio is 24, because that is the last term.": "This reads the final value as the multiplier; the last term is the result of multiplying four times.",
+          "The ratio is 4, because there are four rows.": "This counts the terms; a count is not a multiplier.",
+          "The ratio is 6, because the second term is 6.": "The second term is what you get after one multiplication from 3, not the multiplier itself."
+         },
+         "explanation": "A common ratio is the number each term is multiplied by to get the next. 3 × 2 = 6, 6 × 2 = 12 and 12 × 2 = 24, so the ratio is 2. The last term is an output of the rule, not the rule itself; the number of rows and the second term are also not multipliers.",
          "f": [
           "6.2",
           "6.6",
@@ -50554,7 +50672,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch8-l6-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -52042,15 +52160,15 @@
           "implication",
           "proposition"
          ],
-         "prompt": "How can “if X then Y” also be written?",
+         "prompt": "Which line writes ‘rain makes a road wet’ in the ‘if X then Y’ form?",
          "options": [
-          "A wet road means rain",
-          "Rain makes a road wet",
-          "X implies Y",
-          "Y implies X"
+          "A dry road implies rain.",
+          "Rain implies a dry road.",
+          "Rain implies a wet road.",
+          "A wet road implies rain."
          ],
          "answer": 2,
-         "explanation": "This phrase means the same as “if X then Y”.",
+         "explanation": "‘Rain makes a road wet’ means: if it rains, the road becomes wet. In the ‘X implies Y’ form, X is ‘rain’ and Y is ‘a wet road’, so the statement is ‘rain implies a wet road’. The other lines swap the two parts or reverse the meaning.",
          "src": [
           {
            "ch": 9,
@@ -52061,6 +52179,11 @@
            "p": 1
           }
          ],
+         "why": {
+          "A wet road implies rain.": "This swaps the two parts; it is the converse, not the same statement.",
+          "Rain implies a dry road.": "This reverses the result: rain makes the road wet, not dry.",
+          "A dry road implies rain.": "This both swaps the parts and reverses the result."
+         },
          "anchor": "mathematics-g9-ch9-l1-a1",
          "focus": -1
         },
@@ -53273,15 +53396,15 @@
           "multiples",
           "propositions"
          ],
-         "prompt": "Which statement is the proposition about multiples of 6?",
+         "prompt": "Every multiple of 6 is also a multiple of 3. What is the converse of this proposition, and is the converse true?",
          "options": [
-          "A number with odd factors is a perfect square.",
-          "A perfect square has an odd number of factors.",
-          "Every multiple of 3 is also a multiple of 6.",
-          "Every multiple of 6 is also a multiple of 3."
+          "No multiple of 3 is a multiple of 6; it is false, because 12 is in both.",
+          "Every multiple of 3 is also a multiple of 6; it is true, because 6 is a multiple of 3.",
+          "Every multiple of 6 is also a multiple of 3; it is true, because it is the same statement.",
+          "Every multiple of 3 is also a multiple of 6; it is false, because 9 is a multiple of 3 but not of 6."
          ],
          "answer": 3,
-         "explanation": "This proposition starts with multiples of 6 and gives the multiple of 3 property.",
+         "explanation": "The converse swaps the two parts: every multiple of 3 is also a multiple of 6. A single counterexample disproves it, because 9 is a multiple of 3 but not of 6. The original proposition stays true; the converse is a different claim.",
          "src": [
           {
            "ch": 9,
@@ -53292,8 +53415,13 @@
            "p": 2
           }
          ],
+         "why": {
+          "Every multiple of 6 is also a multiple of 3; it is true, because it is the same statement.": "This repeats the proposition; the converse must swap the two parts.",
+          "Every multiple of 3 is also a multiple of 6; it is true, because 6 is a multiple of 3.": "One example where both hold does not prove the general claim, and 9 disproves it.",
+          "No multiple of 3 is a multiple of 6; it is false, because 12 is in both.": "This is a negation, not a converse; the converse keeps both parts and swaps their order."
+         },
          "anchor": "mathematics-g9-ch9-l2-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -60538,6 +60666,43 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch10-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "simple average",
+          "amounts",
+          "mixtures"
+         ],
+         "title": "Is It Always a Simple Average?",
+         "prompt": "One cup of 10% jaggery lemonade is mixed with three cups of 30% jaggery lemonade. Which concentration is the mixture closest to?",
+         "options": [
+          "20%, the simple average of 10% and 30%.",
+          "30%, because the larger amount is 30%.",
+          "25%, because the mixture is nearer the larger amount.",
+          "40%, because the amounts add to four cups."
+         ],
+         "answer": 2,
+         "explanation": "The mixture is a weighted mean, so it lies nearer the concentration of the larger amount. The weighted result is (1 × 10 + 3 × 30) ÷ 4 = 100 ÷ 4 = 25%. The simple average, 20%, would only be right if the two amounts were equal.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 11
+          },
+          {
+           "ch": 10,
+           "p": 12
+          }
+         ],
+         "why": {
+          "20%, the simple average of 10% and 30%.": "This ignores the amounts; with three cups of the stronger drink the result must sit above the midpoint.",
+          "30%, because the larger amount is 30%.": "The mixture is pulled towards 30% but not all the way; the one cup of 10% still counts.",
+          "40%, because the amounts add to four cups.": "Adding the concentrations has no meaning; the result must lie between 10% and 30%."
+         },
+         "anchor": "mathematics-g9-ch10-l2-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch10-l2-a4",
          "difficulty": 2,
@@ -60626,37 +60791,6 @@
          ],
          "anchor": "mathematics-g9-ch10-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch10-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "simple average",
-          "amounts",
-          "mixtures"
-         ],
-         "title": "Is It Always a Simple Average?",
-         "prompt": "Is the final concentration always the simple average of the original concentrations?",
-         "options": [
-          "No, the amounts matter",
-          "Yes, for every drink",
-          "Yes, in every mixture"
-         ],
-         "answer": 0,
-         "explanation": "When quantities differ, the mixture is nearer the larger quantity.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 11
-          },
-          {
-           "ch": 10,
-           "p": 12
-          }
-         ],
-         "anchor": "mathematics-g9-ch10-l2-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -65167,23 +65301,28 @@
           "steps"
          ],
          "title": "What Is an Algorithm?",
-         "prompt": "What is an algorithm?",
+         "prompt": "Four students describe how to add 47 and 28. Which description is an algorithm?",
          "options": [
-          "A single final answer",
-          "A step-by-step procedure",
-          "A list of numbers",
-          "A counting method"
+          "Just think about the answer until it comes.",
+          "Line up the digits, add the ones, carry the ten, then add the tens.",
+          "Write the two numbers and hope the answer appears.",
+          "Add the digits in any order you like."
          ],
          "answer": 1,
-         "explanation": "An algorithm is a step-by-step procedure for reaching an answer.",
+         "explanation": "An algorithm is a step-by-step procedure with clear, ordered steps. Lining up the digits, adding the ones, carrying and adding the tens gives such an order. The other descriptions give no definite steps, so two people following them could end up with different answers.",
          "src": [
           {
            "ch": 11,
            "p": 37
           }
          ],
+         "why": {
+          "Just think about the answer until it comes.": "This gives no steps, so it cannot be followed or checked.",
+          "Write the two numbers and hope the answer appears.": "Hoping is not a procedure; there is nothing to carry out.",
+          "Add the digits in any order you like.": "A fixed order is part of an algorithm; 'any order' leaves the result open to mistakes such as forgetting a carry."
+         },
          "anchor": "mathematics-g9-ch11-l1-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -69922,21 +70061,26 @@
           "division"
          ],
          "title": "Indian procedures",
-         "prompt": "Which list gives the operations covered by Indian procedures?",
+         "prompt": "Indian treatises found the greatest common divisor by long division. How did that method work?",
          "options": [
-          "Addition, subtraction, multiplication and division",
-          "Long division, numerical method and systematic steps",
-          "Remainder, reduction, divisor and procedure",
-          "Treatise, Baghdad, computation and procedure"
+          "Add the two numbers and halve the total.",
+          "Multiply the two numbers and divide by 2.",
+          "Divide repeatedly and use the remainder as the next divisor.",
+          "Subtract the smaller number from the larger until zero."
          ],
-         "answer": 0,
-         "explanation": "Indian procedures covered all four listed numerical operations.",
+         "answer": 2,
+         "explanation": "The treatise method replaces repeated subtraction with repeated division: divide m by n, then divide n by the remainder, and keep going until the remainder is zero, because at that point the last divisor divides both numbers exactly. The last divisor is the gcd. Repeated subtraction reaches the same gcd more slowly, and the other two rules do not find a common divisor.",
          "src": [
           {
            "ch": 11,
            "p": 49
           }
          ],
+         "why": {
+          "Subtract the smaller number from the larger until zero.": "This finds the gcd too, but by repeated subtraction; the lesson's method uses division by remainders.",
+          "Multiply the two numbers and divide by 2.": "This is an average, not a common divisor.",
+          "Add the two numbers and halve the total.": "This is also an average and need not divide either number."
+         },
          "anchor": "mathematics-g9-ch11-l6-a1",
          "focus": 0
         },
@@ -71561,23 +71705,28 @@
           "quadrilaterals",
           "4-gons"
          ],
-         "prompt": "Which is another name for a quadrilateral?",
+         "prompt": "A tiling covers a flat surface with copies of one shape, with no gaps and no overlaps. Which shape can tile the plane?",
          "options": [
-          "line",
-          "4-gon",
-          "triangle",
-          "circle"
+          "Only shapes with four equal sides.",
+          "Any fixed parallelogram.",
+          "Only a square, because all its angles are right angles.",
+          "Any quadrilateral, including a shape with a dent."
          ],
          "answer": 1,
-         "explanation": "Good choice! Quadrilaterals are also called 4-gons.",
+         "explanation": "A parallelogram tiles because copies of it can be placed side by side with no gap: opposite sides are equal and parallel. A square is only one kind of parallelogram, and a shape with a dent leaves gaps, so not every four-sided shape tiles. The lesson’s grid sticks show the same idea with pins at the crossings.",
          "src": [
           {
            "ch": 12,
            "p": 51
           }
          ],
+         "why": {
+          "Only a square, because all its angles are right angles.": "Right angles are not required; any fixed parallelogram tiles.",
+          "Any quadrilateral, including a shape with a dent.": "A dent leaves gaps when copies are placed together, so a non-convex shape does not tile this way.",
+          "Only shapes with four equal sides.": "A parallelogram needs opposite sides equal, not all four; a rectangle tiles without four equal sides."
+         },
          "anchor": "mathematics-g9-ch12-l1-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -72454,23 +72603,28 @@
           "quadrilateral"
          ],
          "title": "Find the vertices",
-         "prompt": "What are the four corner points of a quadrilateral called?",
+         "prompt": "In quadrilateral ABCD, the segment AC joins two opposite corners. What is AC called, and what are A and C called?",
          "options": [
-          "sides",
-          "angles",
-          "vertices",
-          "diagonals"
+          "AC is a side; A and C are vertices.",
+          "AC is a side; A and C are opposite corners.",
+          "AC is a diagonal; A and C are vertices.",
+          "AC is a diagonal; A and C are adjacent corners."
          ],
          "answer": 2,
-         "explanation": "The corner points are called vertices.",
+         "explanation": "The four corner points are vertices. A side joins two neighbouring vertices, while a diagonal joins two opposite ones; AC skips B, so it is a diagonal. A and C are opposite vertices, not adjacent, because no single side joins them.",
          "src": [
           {
            "ch": 12,
            "p": 54
           }
          ],
+         "why": {
+          "AC is a side; A and C are vertices.": "A side joins neighbouring vertices such as A and B; AC skips B.",
+          "AC is a diagonal; A and C are adjacent corners.": "Adjacent corners are joined by a side, so A and C cannot be adjacent.",
+          "AC is a side; A and C are opposite corners.": "A segment joining opposite corners is a diagonal, not a side."
+         },
          "anchor": "mathematics-g9-ch12-l2-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -74268,6 +74422,38 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch12-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "midpoint theorem",
+          "length"
+         ],
+         "title": "Length of a Midpoint Segment",
+         "prompt": "In triangle ABC, D and E are the midpoints of AB and AC. If BC is 10 cm, how long is DE?",
+         "options": [
+          "It cannot be found without the other two sides.",
+          "10 cm, because it matches BC.",
+          "5 cm, because a midpoint segment is half the third side.",
+          "20 cm, because it is twice BC."
+         ],
+         "answer": 2,
+         "explanation": "The midpoint theorem says the segment joining two side midpoints is parallel to the third side and half its length. Here the third side is BC = 10 cm, so DE = 5 cm. The lengths of AB and AC are not needed.",
+         "src": [
+          {
+           "ch": 12,
+           "p": 62
+          }
+         ],
+         "why": {
+          "10 cm, because it matches BC.": "DE is half of BC, not equal to it.",
+          "20 cm, because it is twice BC.": "The theorem halves the third side; doubling it would make DE longer than the side it parallels.",
+          "It cannot be found without the other two sides.": "The theorem uses only the third side, so AB and AC are not needed."
+         },
+         "anchor": "mathematics-g9-ch12-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch12-l4-a6",
          "difficulty": 2,
@@ -74351,33 +74537,6 @@
          ],
          "anchor": "mathematics-g9-ch12-l4-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch12-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "midpoint theorem",
-          "length"
-         ],
-         "title": "Length of a Midpoint Segment",
-         "prompt": "What is the length of the segment joining two side midpoints?",
-         "options": [
-          "The length of the three sides together",
-          "The third side's full length",
-          "Half the third side's length",
-          "The same as either joined side"
-         ],
-         "answer": 2,
-         "explanation": "The segment joining two side midpoints has half the length of the third side.",
-         "src": [
-          {
-           "ch": 12,
-           "p": 62
-          }
-         ],
-         "anchor": "mathematics-g9-ch12-l4-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -86155,6 +86314,51 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch14-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "volume",
+          "cone",
+          "cylinder"
+         ],
+         "title": "Compare the volumes",
+         "prompt": "A cone and cylinder have the same base radius and height. What is true?",
+         "options": [
+          "The cone has more volume than the cylinder.",
+          "The cylinder has one-third of the cone’s volume.",
+          "The cone has one-third of the cylinder’s volume.",
+          "The cone and cylinder have equal volumes."
+         ],
+         "answer": 2,
+         "explanation": "With the same base radius and height, the cone’s volume is one-third of the cylinder’s. Three conefuls of salt fill the cylinder, and the same clay can make exactly three matching cones, so the cone is the smaller solid.",
+         "src": [
+          {
+           "ch": 14,
+           "p": 132
+          },
+          {
+           "ch": 14,
+           "p": 133
+          },
+          {
+           "ch": 14,
+           "p": 132
+          },
+          {
+           "ch": 14,
+           "p": 133
+          }
+         ],
+         "why": {
+          "The cone and cylinder have equal volumes.": "A cone is pointed, so at each height it holds less than the cylinder around it.",
+          "The cone has more volume than the cylinder.": "The cone fits inside the cylinder with the same base and height, so it cannot hold more.",
+          "The cylinder has one-third of the cone’s volume.": "This turns the relation around: the cylinder is the larger solid, three times the cone."
+         },
+         "anchor": "mathematics-g9-ch14-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch14-l3-a5",
          "difficulty": 2,
@@ -86184,46 +86388,6 @@
           {
            "ch": 14,
            "p": 130
-          }
-         ],
-         "anchor": "mathematics-g9-ch14-l3-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch14-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "volume",
-          "cone",
-          "cylinder"
-         ],
-         "title": "Compare the volumes",
-         "prompt": "A cone and cylinder have the same base radius and height. What is true?",
-         "options": [
-          "The cone and cylinder have equal volumes.",
-          "The cone has more volume than the cylinder.",
-          "The cylinder has one-third of the cone’s volume.",
-          "The cone has one-third of the cylinder’s volume."
-         ],
-         "answer": 3,
-         "explanation": "The cone has one-third of the cylinder’s volume. Three conefuls of salt fill the cylinder. The same clay can make exactly three matching cones.",
-         "src": [
-          {
-           "ch": 14,
-           "p": 132
-          },
-          {
-           "ch": 14,
-           "p": 133
-          },
-          {
-           "ch": 14,
-           "p": 132
-          },
-          {
-           "ch": 14,
-           "p": 133
           }
          ],
          "anchor": "mathematics-g9-ch14-l3-a1",
@@ -88027,15 +88191,15 @@
           "formula"
          ],
          "title": "Volume of a Sphere",
-         "prompt": "Which expression gives the volume of a sphere?",
+         "prompt": "Two balls have radii 1 cm and 2 cm. How many times the volume of the small ball is the large ball’s volume?",
          "options": [
-          "Four-thirds of πr³",
-          "4πr²",
-          "2πr²",
-          "πr²"
+          "8 times, because volume scales with the cube of r.",
+          "2 times, because the radius doubles.",
+          "4 times, because the radius is squared.",
+          "6 times, because both the radius and the height double."
          ],
          "answer": 0,
-         "explanation": "A sphere’s volume is four-thirds of πr³. The other expressions are surface-area formulas.",
+         "explanation": "The volume of a sphere is four-thirds of πr³, so it grows with r³. Doubling the radius multiplies the volume by 2³ = 8. Doubling the radius multiplies the surface area by four, which is the 4 times confusion, not the volume.",
          "src": [
           {
            "ch": 14,
@@ -88054,8 +88218,13 @@
            "p": 140
           }
          ],
+         "why": {
+          "2 times, because the radius doubles.": "This scales the radius once, but volume needs three length factors.",
+          "4 times, because the radius is squared.": "This uses r², which is the surface-area scaling, not the volume scaling.",
+          "6 times, because both the radius and the height double.": "A sphere has no separate height in its formula, so doubling a height is not the rule."
+         },
          "anchor": "mathematics-g9-ch14-l5-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "dragorder",

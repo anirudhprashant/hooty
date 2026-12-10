@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch11-l6",
+ "id": "mathematics-g9-ch11-l6-a4",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which list gives the operations covered by Indian procedures?",
+  "options": [
+   "Addition, subtraction, multiplication and division",
+   "Long division, numerical method and systematic steps",
+   "Remainder, reduction, divisor and procedure",
+   "Treatise, Baghdad, computation and procedure"
+  ],
+  "answer": 0,
+  "explanation": "Indian procedures covered all four listed numerical operations."
+ },
+ "after": {
+  "prompt": "Indian treatises found the greatest common divisor by long division. How did that method work?",
+  "options": [
+   "Divide repeatedly and use the remainder as the next divisor.",
+   "Subtract the smaller number from the larger until zero.",
+   "Multiply the two numbers and divide by 2.",
+   "Add the two numbers and halve the total."
+  ],
+  "answer": 0,
+  "explanation": "The treatise method replaces repeated subtraction with repeated division: divide m by n, then divide n by the remainder, and keep going until the remainder is zero, because at that point the last divisor divides both numbers exactly. The last divisor is the gcd. Repeated subtraction reaches the same gcd more slowly, and the other two rules do not find a common divisor.",
+  "why": {
+   "Subtract the smaller number from the larger until zero.": "This finds the gcd too, but by repeated subtraction; the lesson's method uses division by remainders.",
+   "Multiply the two numbers and divide by 2.": "This is an average, not a common divisor.",
+   "Add the two numbers and halve the total.": "This is also an average and need not divide either number."
+  }
+ },
+ "why": "the old card asked which list of words the lesson used, and the distractors were other word lists from the page; the new one asks how the method works, from the body's division-by-remainders rule."
+}

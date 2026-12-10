@@ -408,6 +408,9 @@ const NAV = [
   { id: 'practice', icon: 'practice', label: () => t('practiseTab') },
   { id: 'rewards', icon: 'rewards', label: () => t('rewards') },
   { id: 'parent', icon: 'grownups', label: () => t('parent') },
+  // A real link, not a screen: the page lives at /feedback/ (a Cloudflare Worker answers the form), so it works
+  // with the app closed, is shareable, and asks the engine for nothing.
+  { id: 'feedback', icon: 'chat', href: './feedback/', label: () => t('feedbackTab') },
 ];
 const NAV_FOR = { home: 'home', packs: 'path', path: 'path', practice: 'practice', rewards: 'rewards', themes: 'rewards', parent: 'parent', addbook: 'path' };
 const SUBSCREENS = new Set(['packs', 'themes', 'settings']);
@@ -440,11 +443,14 @@ function navBar() {
   const active = NAV_FOR[router.screen];
   const due = practiceSet(10).length;
   for (const item of NAV) {
-    const b = el('button', {
-      class: `nav__item${item.id === active ? ' is-active' : ''}`, type: 'button',
-      'aria-current': item.id === active ? 'page' : undefined,
-      onclick: () => go(item.id),
-    }, [icon(item.icon, { size: 26 }), el('span', { class: 'nav__label', text: item.label() })]);
+    const b = item.href
+      ? el('a', { class: 'nav__item', href: item.href })
+      : el('button', {
+          class: `nav__item${item.id === active ? ' is-active' : ''}`, type: 'button',
+          'aria-current': item.id === active ? 'page' : undefined,
+          onclick: () => go(item.id),
+        });
+    b.append(icon(item.icon, { size: 26 }), el('span', { class: 'nav__label', text: item.label() }));
     if (item.id === 'practice' && due) b.append(el('span', { class: 'nav__badge', 'aria-label': t('nToTry', { n: due }), text: String(due) }));
     nav.append(b);
   }
@@ -2806,6 +2812,9 @@ function screenSettings() {
     row(t('dyslexiaFont'), t('fontHint'), dysSwitch),
     SHOW_GUIDE_PICKER ? row(t('guideLabel'), t('guideHint'), guidePicker) : null,
     row(t('language'), null, langSel),
+    // Anonymous feedback: a page, not a modal, so it needs no script in the engine and no third party.
+    row(t('feedbackLabel'), t('feedbackHint'),
+      el('a', { class: 'btn btn--ghost btn--sm', href: '/feedback/', text: t('feedbackOpen') })),
   ]));
 
   // Picture credits: every real picture in the lessons, with its licence.

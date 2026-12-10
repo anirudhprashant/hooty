@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l1",
+ "id": "mathematics-g9-ch4-l1-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which statement about values of a and b is correct?",
+  "options": [
+   "It fails with negative values but works with line-segment lengths.",
+   "It works only with values used as line-segment lengths.",
+   "It works with negative values but fails with line-segment lengths.",
+   "It works with negative values and also with line-segment lengths."
+  ],
+  "answer": 3,
+  "explanation": "The identity works with negative values. It also holds for line-segment lengths."
+ },
+ "after": {
+  "prompt": "The identity (a + b)² = a² + 2ab + b² is tested with a = 3 and b = –5. What happens?",
+  "options": [
+   "It holds: (3 – 5)² = 4 and 9 – 30 + 25 = 4.",
+   "It fails, because a and b cannot be negative.",
+   "It fails, because b² is negative.",
+   "It holds only if a is larger than b."
+  ],
+  "answer": 0,
+  "explanation": "Substituting gives a + b = –2, so the left side is 4. The right side is 9 + 2 × 3 × (–5) + 25 = 9 – 30 + 25 = 4. The identity holds for negative values too, because (–5)² = 25, not –25.",
+  "why": {
+   "It fails, because a and b cannot be negative.": "The lesson states the identity works for negative numbers, and the substitution confirms it.",
+   "It fails, because b² is negative.": "Squaring a negative number gives a positive result, so b² = 25.",
+   "It holds only if a is larger than b.": "The order of a and b does not matter; the identity is symmetric in the two letters."
+  }
+ },
+ "why": "the prompt said 'It' without ever naming the identity, so the card could not be read on its own; the substitution now tests the misconception that negatives or b² break it."
+}

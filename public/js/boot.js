@@ -40,17 +40,29 @@
     var saved = JSON.parse(localStorage.getItem('sparkle-state-v1') || '{}');
     var learner = (saved.learners || {})[saved.activeLearnerId] || {};
     var packId = learner.packId;
-    if (!packId || typeof fetch !== 'function') return;
+    if (typeof fetch !== 'function') return;
     var early = {};
     window.__earlyPacks = early;
-    fetch('./content/index.json')
+    fetch('./content/index.json', { credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (idx) {
         var packs = (idx && idx.packs) || [];
         var card = null;
-        for (var i = 0; i < packs.length; i += 1) if (packs[i].id === packId) card = packs[i];
+        if (packId) {
+          for (var i = 0; i < packs.length; i += 1) if (packs[i].id === packId) card = packs[i];
+        }
+        // A child who has never opened a book still gets the one the home screen will show first: the app picks the
+        // first book of class 6 for a new learner, and starting that fetch here begins it while the engine is still
+        // parsing instead of after it. On a phone whose every round trip costs seconds, that is one round trip saved.
+        if (!card) {
+          var grade = String(learner.grade || '6');
+          for (var j = 0; j < packs.length; j += 1) {
+            if (String(packs[j].grade) === grade) { card = packs[j]; break; }
+          }
+        }
+        if (!card) card = packs[0];
         if (!card) return;
-        var url = './content/packs/' + packId + '/pack.json' + (card.v ? '?v=' + card.v : '');
+        var url = './content/packs/' + card.id + '/pack.json' + (card.v ? '?v=' + card.v : '');
         var p = fetch(url).then(function (r) {
           if (!r.ok) throw new Error(String(r.status));
           return r.json();

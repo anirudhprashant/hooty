@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch7-l3",
+ "id": "mathematics-g9-ch7-l3-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which calculation estimates experimental probability?",
+  "options": [
+   "Event count divided by total trials",
+   "Total trials divided by event count",
+   "Total trials minus event count",
+   "Event count added to total trials"
+  ],
+  "answer": 0,
+  "explanation": "Experimental probability divides the event count by the total number of trials."
+ },
+ "after": {
+  "prompt": "A coin is tossed 20 times and lands heads 7 times. Which calculation gives the experimental probability of heads?",
+  "options": [
+   "7 ÷ 20",
+   "20 ÷ 7",
+   "7 + 20",
+   "(20 – 7) ÷ 20"
+  ],
+  "answer": 0,
+  "explanation": "Experimental probability uses relative frequency: the number of times the wanted result happened divided by the total number of trials. Heads came up 7 times out of 20 trials, so it is 7 ÷ 20 = 0.35. The other calculations use the wrong quantity on top or find the tails instead.",
+  "why": {
+   "20 ÷ 7": "This divides trials by successes, which gives more than 1 and cannot be a probability.",
+   "7 + 20": "This adds the counts instead of dividing them.",
+   "(20 – 7) ÷ 20": "This is the experimental probability of tails, not heads."
+  }
+ },
+ "why": "the old card asked which operation defines experimental probability, with add, subtract and reverse-divide as the alternatives; the new one gives a real experiment and makes each wrong calculation a specific error."
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l4",
+ "id": "mathematics-g9-ch2-l4-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which formula represents the journey cost?",
+  "options": [
+   "C(d) = 100 – 60d",
+   "C(d) = 60 + 100d",
+   "C(d) = 60d – 100",
+   "C(d) = 100 + 60d"
+  ],
+  "answer": 3,
+  "explanation": "Each extra kilometre adds 60. This matches C(d) = 100 + 60d."
+ },
+ "after": {
+  "prompt": "Which formula represents the journey cost?",
+  "options": [
+   "C(d) = 100 – 60d",
+   "C(d) = 60 + 100d",
+   "C(d) = 60d – 100",
+   "C(d) = 100 + 60d"
+  ],
+  "answer": 3,
+  "explanation": "The journey has a fixed 100 start and then 60 for every kilometre, so the cost is C(d) = 100 + 60d. Substituting d = 1 gives 160 and d = 2 gives 220, which is a rise of 60 per kilometre.",
+  "why": {
+   "C(d) = 100 – 60d": "This subtracts 60 for each kilometre, so the cost would fall as the journey grows.",
+   "C(d) = 60 + 100d": "This charges 100 per kilometre with a 60 start, so the two amounts are swapped.",
+   "C(d) = 60d – 100": "This has no 100 start and takes 100 away, so a zero-kilometre journey would cost –100."
+  }
+ },
+ "why": "the feedback gave the rule but never met the formula a child chose; each wrong formula now carries the sign or swap error it makes."
+}

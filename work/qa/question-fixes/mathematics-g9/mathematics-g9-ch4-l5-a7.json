@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l5",
+ "id": "mathematics-g9-ch4-l5-a7",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "For x² – 5x + 6, which values can be a and b?",
+  "options": [
+   "–5 and –6",
+   "–5 and 6",
+   "–2 and –3",
+   "2 and 3"
+  ],
+  "answer": 2,
+  "explanation": "For x² – 5x + 6, the values are a = –2 and b = –3."
+ },
+ "after": {
+  "prompt": "To factor x² – 5x + 6, a student needs two numbers that multiply to 6 and add to –5. Which pair works?",
+  "options": [
+   "–2 and –3",
+   "2 and 3",
+   "–5 and –6",
+   "–1 and –6"
+  ],
+  "answer": 0,
+  "explanation": "The pair must multiply to +6 and add to –5. (–2) × (–3) = 6 and (–2) + (–3) = –5, so x² – 5x + 6 = (x – 2)(x – 3). The pair 2 and 3 adds to +5, and the other pairs do not multiply to 6.",
+  "why": {
+   "2 and 3": "This pair multiplies to 6 but adds to +5, so the middle term would be +5x.",
+   "–5 and –6": "This pair multiplies to 30 and adds to –11, so it fits neither number.",
+   "–1 and –6": "This pair multiplies to 6 but adds to –7, not –5."
+  }
+ },
+ "why": "the prompt used a and b without saying what they were; the new one states the two conditions the factor pair must meet and explains why each other pair fails."
+}

@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch14-l5",
+ "id": "mathematics-g9-ch14-l5-a7",
+ "fails": [
+  "answer-is-the-longest-option",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which expression gives the volume of a sphere?",
+  "options": [
+   "Four-thirds of πr³",
+   "4πr²",
+   "2πr²",
+   "πr²"
+  ],
+  "answer": 0,
+  "explanation": "A sphere’s volume is four-thirds of πr³. The other expressions are surface-area formulas."
+ },
+ "after": {
+  "prompt": "Two balls have radii 1 cm and 2 cm. How many times the volume of the small ball is the large ball’s volume?",
+  "options": [
+   "8 times, because volume scales with the cube of r.",
+   "2 times, because the radius doubles.",
+   "4 times, because the radius is squared.",
+   "6 times, because both the radius and the height double."
+  ],
+  "answer": 0,
+  "explanation": "The volume of a sphere is four-thirds of πr³, so it grows with r³. Doubling the radius multiplies the volume by 2³ = 8. Doubling the radius multiplies the surface area by four, which is the 4 times confusion, not the volume.",
+  "why": {
+   "2 times, because the radius doubles.": "This scales the radius once, but volume needs three length factors.",
+   "4 times, because the radius is squared.": "This uses r², which is the surface-area scaling, not the volume scaling.",
+   "6 times, because both the radius and the height double.": "A sphere has no separate height in its formula, so doubling a height is not the rule."
+  }
+ },
+ "why": "the old card asked for the formula and the keyed answer was the only long option; the new one makes a child apply the cubic scaling, with the 2x and 4x confusions as the wrong options."
+}

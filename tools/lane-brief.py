@@ -28,7 +28,7 @@ PLAYBOOK = os.path.join(ROOT, 'work', 'PLAYBOOK.md')
 LANES = {
     'design':     {'kinds': ('design',), 'cares': 'design-audit 181/181, fold-audit 181/0',
                    'tools': 'tools/design-audit.mjs, tools/fold-audit.mjs, tools/play-lesson.mjs'},
-    'teach':      {'kinds': ('teaching', 'text'), 'cares': 'lesson-audit 1,437, precheck-audit --packs 0',
+    'teach':      {'kinds': ('teaching', 'text'), 'cares': 'lesson-audit 1,103 (823 same-shape / 616 no-interaction / 161 feedback-thin / 122 long-prompt, no-checkpoint 0), precheck-audit --packs 0',
                    'tools': 'tools/lesson-audit.mjs, tools/precheck-audit.py, tools/validate-pack.mjs'},
     'fix':        {'kinds': ('design', 'teaching', 'text'), 'cares': 'the same gate the verifier used for that item',
                    'tools': 'tools/play-lesson.mjs, and the tool the defect names'},
@@ -76,6 +76,22 @@ def defects_for(lane, limit=6):
     return entries[:limit]
 
 
+def to_verify(limit=8):
+    """Fixes marked fixed that no pass has confirmed on the live site yet, oldest first.
+
+    The register had 49 of these sitting for two days or more (10 Dec): a fix enters 'fixed' and
+    nothing brings it back to a live check, so the claim decays instead of closing. The integrator
+    is the only pass allowed to mark 'verified', so the list goes in its brief every pass.
+    """
+    try:
+        items = json.load(open(os.path.join(QA, 'defects.json')))['items']
+    except (OSError, ValueError, KeyError):
+        return []
+    fixed = [i for i in items if i.get('status') == 'fixed']
+    fixed.sort(key=lambda i: i.get('found_at') or '')
+    return fixed[:limit]
+
+
 def budget_line():
     try:
         out = subprocess.run(['/usr/bin/python3', os.path.join(ROOT, 'tools/hooty-budget.py'), '--json'],
@@ -112,6 +128,24 @@ def build_brief(lane):
         for d in defects:
             parts.append(f"- #{d.get('id')} [{d.get('kind')}] {d.get('title','')[:140]}  @ {d.get('where','')[:90]}")
         parts.append('')
+    if lane == 'integrator':
+        waiting = to_verify()
+        if waiting:
+            parts.append('## Fixed, waiting on a live check (you are the only pass that can close these)')
+            for d in waiting:
+                parts.append(f"- #{d.get('id')} [{d.get('kind')}] {d.get('title','')[:120]}  @ {d.get('where','')[:80]}")
+            parts.append('Verify from the live site and mark them `verified` with what you saw; if one is '
+                         'still broken, `reopen` it with the reason. Eight a pass clears the pile.\n')
+    if lane == 'integrator':
+        parts.append('## Before you merge\n'
+                     'Run `python3 tools/merge-check.py` and read it: a branch that carries another lane\'s file '
+                     'is not merged as it stands (the pre-commit hook can be bypassed, and a lane that merged '
+                     'main can carry a file it did not write). Send the file back to its owner via '
+                     'work/PLAYBOOK.md, or take it out of the branch, and say which.\n')
+        parts.append('## Prove the work moved something\n'
+                     'After the publish, run `python3 tools/progress-ledger.py --record` and put the deltas it '
+                     'reports for question faults and lesson flags in your report. A pass that leaves both flat '
+                     'says so instead of implying progress.\n')
     parts.append(f'## Last handoff for this lane\n{handoff(lane)}\n')
     parts.append('## Rules that cost money\n'
                  '- Under ~50 tool calls and an hour: cost is calls x context, so the tail of a '

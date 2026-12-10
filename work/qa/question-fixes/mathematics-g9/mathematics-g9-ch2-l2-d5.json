@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l2",
+ "id": "mathematics-g9-ch2-l2-d5",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "For every x, 2x + 3 has one matching output. When x = 4, which expression gives that output?",
+  "options": [
+   "2(4) + 3",
+   "2 + 3 + 4",
+   "4 + 2 + 3",
+   "3(4) + 2"
+  ],
+  "answer": 0,
+  "explanation": "It replaces x with 4, giving the stated output 11."
+ },
+ "after": {
+  "prompt": "The function 2x + 3 pairs every input x with one output. Which calculation gives the output for x = 4?",
+  "options": [
+   "2 × 4 + 3",
+   "2 + 4 + 3",
+   "(2 + 4) × 3",
+   "2 × (4 + 3)"
+  ],
+  "answer": 0,
+  "explanation": "In 2x + 3, the x stands for the input, so replacing x with 4 gives 2 × 4 + 3 = 11. Adding 2 + 4 + 3 treats the coefficient as another term, and the two bracket versions multiply the wrong pair, giving 18 and 14.",
+  "why": {
+   "2 + 4 + 3": "This adds the coefficient instead of multiplying it by the input.",
+   "(2 + 4) × 3": "This groups the coefficient and the input, then multiplies the constant 3.",
+   "2 × (4 + 3)": "This adds the constant to the input before multiplying, which changes the function."
+  }
+ },
+ "why": "two distractors had the same value (2 + 3 + 4 and 4 + 2 + 3 both give 9), so one wrong answer was no different from another; each option is now a distinct error."
+}

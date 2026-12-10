@@ -1,0 +1,39 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch9-l1",
+ "id": "mathematics-g9-ch9-l1-a4",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "How can “if X then Y” also be written?",
+  "options": [
+   "A wet road means rain",
+   "Rain makes a road wet",
+   "X implies Y",
+   "Y implies X"
+  ],
+  "answer": 2,
+  "explanation": "This phrase means the same as “if X then Y”."
+ },
+ "after": {
+  "prompt": "Which line writes ‘rain makes a road wet’ in the ‘if X then Y’ form?",
+  "options": [
+   "Rain implies a wet road.",
+   "A wet road implies rain.",
+   "Rain implies a dry road.",
+   "A dry road implies rain."
+  ],
+  "answer": 0,
+  "explanation": "‘Rain makes a road wet’ means: if it rains, the road becomes wet. In the ‘X implies Y’ form, X is ‘rain’ and Y is ‘a wet road’, so the statement is ‘rain implies a wet road’. The other lines swap the two parts or reverse the meaning.",
+  "why": {
+   "A wet road implies rain.": "This swaps the two parts; it is the converse, not the same statement.",
+   "Rain implies a dry road.": "This reverses the result: rain makes the road wet, not dry.",
+   "A dry road implies rain.": "This both swaps the parts and reverses the result."
+  }
+ },
+ "why": "the old options mixed two English paraphrases with the notation and the feedback only repeated the phrase; the new card makes the direction of the implication the whole question, with the converse as the main trap."
+}

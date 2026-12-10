@@ -1,5 +1,5 @@
 {
- "next": 335,
+ "next": 361,
  "items": [
   {
    "id": 1,
@@ -31,7 +31,17 @@
    "found_at": "2026-11-28 17:54",
    "status": "open",
    "evidence": "PDFs are back as of 28 Nov, so this is now doable: run tools/ingest-book.py --resume <slug> for the missing chapter, then tools/hindi-repair.py --apply on that book and tools/hindi-scan.py to prove 0, because re-extraction brings the broken matras back",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "live 241c7a97: hindi-g8 now has 10 chapters incl. ch03; hindi-g10 still has 11 chapters with no ch09 (ch08 -> ch10), so one chapter is still missing there.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "live 241c7a97: hindi-g8 now has 10 chapters incl. ch03; hindi-g10 still has 11 chapters with no ch09 (ch08 -> ch10), so one chapter is still missing there."
   },
   {
    "id": 3,
@@ -6011,7 +6021,17 @@
    "found_at": "2026-12-09 18:35",
    "status": "open",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "live 241c7a97: english-g2-ch1-l1 hook and Class 2 checkpoint ask 'When does your bicycle feel fast or slow?'; the page says only 'Sometimes it is fast, and sometimes it is slow', never when. hindi-g8-ch3-l1's hook asks where courage to dream big comes from; no card answers it. Both are the hook-unanswerable family.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "live 241c7a97: english-g2-ch1-l1 hook and Class 2 checkpoint ask 'When does your bicycle feel fast or slow?'; the page says only 'Sometimes it is fast, and sometimes it is slow', never when. hindi-g8-ch3-l1's hook asks where courage to dream big comes from; no card answers it. Both are the hook-unanswerable family."
   },
   {
    "id": 311,
@@ -6276,8 +6296,51 @@
    "found_by": "verify",
    "found_at": "2026-12-10 03:19",
    "status": "open",
-   "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; class6-science ch7-l1 still reveals the procedure 'Next, you place both hands together in the tap water'; hindi-g7-ch7-l6 asks when seasons come and how fields change after rain, reveals only the months. checkpoint-match --check is still green (0 no-answer, 0 echo) because these share the question's words while not answering it.",
-   "history": []
+   "evidence": "live build bfc64a31, read the explain card's answer: science-g8-ch2-l1 asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'These tools helped people explore a hidden world of tiny living creatures.' (a what, no how); science-g8-ch9-l4 still reveals the float/sink observation with no reason; cla | Verified live 2026-12-10 20:55 IST, build 14:45:53Z (eb69d497): science-g8-ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.'; science-g8-ch9-l4 'Density describes how much mass is packed into a unit volume. Objects that float are lighter than the liquid.'; hindi-g7-ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months; class6-science science-ch7-l1 asks 'Can we always trust our hands to tell us how hot or cold water is?' and reveals 'Touch cannot always tell us how hot or cold something is.' All four now answer their question.",
+   "history": [
+    {
+     "at": "2026-12-10 18:03",
+     "to": "fixed",
+     "why": "",
+     "evidence": "checkpoint_text.choose/_trim now reject a reveal that is a strict restatement of the question or a step of the investigation, and look for the sentence carrying the means/cause only inside the same paragraph, only when it touches the question. All four cited cards read correctly at 390x844 with REVEAL= (Next bottom 737/711/737/740 of 844): science-g8-ch2-l1 'Tools such as magnifying glasses and microscopes help us see tiny things.', science-g8-ch9-l4 'Objects that float are lighter than the liquid.', class6-science ch7-l1 'Touch cannot always tell us how hot or cold something is.', hindi-g7-ch7-l6 the six-season timetable. Restatement reveals 23 -> 1 across 1,482 explain checkpoints; lesson-audit 1,103 unchanged (823/616/161/122), precheck-audit 0, checkpoint-match no-answer 0."
+    },
+    {
+     "at": "2026-12-10 18:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "checkpoint reveal now answers the ask: science-g8 ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' (was 'These tools helped...'), ch9-l4 reveals 'Density... Objects that float are lighter than the liquid.' (was the float/sink observation), class6-science ch7-l1 reveals the two explanation sentences (was 'Next, you place both hands together in the tap water'), hindi-g7 ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months. Rebuilt science, science-g8, hindi-g7: 0 dropping invalid activities; lesson-audit 1103 (823/616/161/122, no-checkpoint 0); checkpoint-match no-answer 0, echo 0, restatement 1; hindi-scan 0 lessons; class6-science ch7-l1 at 390 plays 27 steps 9/9, reveal + 3 ticks on screen, Next bottom 737 of 844."
+    },
+    {
+     "at": "2026-12-10 20:23",
+     "to": "open",
+     "why": "Live build eb69d497: science-g8-ch2-l1 still reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' for 'How can we see a whole hidden world through a tiny lens?' — it names the tools, not the how. The other three cards now answer (ch9-l4 gives density, class6-science ch7-l1 gives touch, hindi-g7 ch7-l6 gives the months), so this is the one card left in the family.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-12-10 20:55",
+     "to": "verified",
+     "why": "live build carries the source fixes",
+     "evidence": "hooty.org build 14:45:53Z / eb69d497; read the four cards from the live packs"
+    },
+    {
+     "at": "2026-12-10 21:17",
+     "to": "open",
+     "why": "Live build 241c7a97 still asks 'How can we see a whole hidden world through a tiny lens?' and reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' The other three cards in the family (science-g8-ch9-l4, class6-science ch7-l1, hindi-g7 ch7-l6) now answer properly; this one is a what-tools sentence, not a how. Source work/science-g8/ch02/reading.json lesson 1 still holds the old hook, so the teach rewrite was overwritten again.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "live 241c7a97: science-g8-ch2-l1 still reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures' for 'How can we see a whole hidden world through a tiny lens?' (a what, and circular). The other three now answer: science-g8-ch9-l4 defines density, hindi-g7-ch7-l6 gives the months, class6-science science-ch7-l1 says touch cannot always tell.",
+     "evidence": ""
+    }
+   ],
+   "fixed_at": "2026-12-10 18:07",
+   "fix_commit": "2082cf8d",
+   "fix_evidence": "checkpoint reveal now answers the ask: science-g8 ch2-l1 reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures.' (was 'These tools helped...'), ch9-l4 reveals 'Density... Objects that float are lighter than the liquid.' (was the float/sink observation), class6-science ch7-l1 reveals the two explanation sentences (was 'Next, you place both hands together in the tap water'), hindi-g7 ch7-l6 asks 'हमारे देश में ऋतुएँ कब आती हैं?' and reveals the months. Rebuilt science, science-g8, hindi-g7: 0 dropping invalid activities; lesson-audit 1103 (823/616/161/122, no-checkpoint 0); checkpoint-match no-answer 0, echo 0, restatement 1; hindi-scan 0 lessons; class6-science ch7-l1 at 390 plays 27 steps 9/9, reveal + 3 ticks on screen, Next bottom 737 of 844.",
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "live 241c7a97: science-g8-ch2-l1 still reveals 'Lenses and microscopes helped people explore a hidden world of tiny living creatures' for 'How can we see a whole hidden world through a tiny lens?' (a what, and circular). The other three now answer: science-g8-ch9-l4 defines density, hindi-g7-ch7-l6 gives the months, class6-science science-ch7-l1 says touch cannot always tell."
   },
   {
    "id": 327,
@@ -6383,6 +6446,402 @@
    "found_at": "2026-12-10 16:56",
    "status": "open",
    "evidence": "report 10 Dec: 90 waiting, 50 open mid-word, 44 end on a torn word, 28 both; '--join --dry' rejoins 0. p062: 51 '...ಸ್ವvಂ' + 52 'À ತ್ರ ದೇಶವಾಯಿತು. ಸ್ವvಂ' reads as ಸ್ವತಂತ್ರ only when 53 'ತ್ರ ಭಾರತದ ಪ್ರಥಮ' is stitched too, because every middle line inherits the next line's fragment. p042: 28 'ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ' + 29 'É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ' + 30 'À ವಾಗಿರಬಹುದು' is one sentence; 28+29 alone fails on the tail of 30. Raising every lever at once (all 30 Nudi single-letter keys, 4 more case endings, reph orders) repaired 0 of 90, so this is layout, not glyphs: join_pages needs a run mode that also carries each line's trailing fragment forward. Related: #309, #319, #320",
+   "history": []
+  },
+  {
+   "id": 335,
+   "title": "hindi-g10 ch09 and hindi-g8 ch03 are not served: their source text was deleted and what remains extracts broken",
+   "where": "work/hindi-g10/run-ch09.log (kept 46, dropped 7, lessons [7,17]); work/hindi-g8/run-ch03.log (kept 45, dropped 37, lessons [8,8,6])",
+   "kind": "data",
+   "found_by": "ella",
+   "found_at": "2026-12-10 17:39",
+   "status": "open",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-10 18:08",
+     "to": "fixed",
+     "why": "",
+     "evidence": "source edit: work/hindi-g7/ch07/{ship,built,draft,lessons}/6.json concept body now ends 'बारिश के बाद खेतों में नई फसल आती है।' (the two textbook instructions removed) and the checkpoint tick that quoted the interview task is replaced by that fact; facts_raw.json left verbatim; hindi-g7 rebuilt, checkpoint-match no-answer 0, hindi-scan 0 lessons. Work/ edits are backed up by backup-work.sh, not in a product commit."
+    },
+    {
+     "at": "2026-12-10 18:08",
+     "to": "open",
+     "why": "marked fixed in error by the second session: this is the unshipped hindi-g10 ch09 / hindi-g8 ch03 chapter defect, untouched by the checkpoint pass",
+     "evidence": ""
+    },
+    {
+     "at": "2026-12-10 18:39",
+     "to": "open",
+     "why": "Wrong diagnosis, reopened with the real one: the two chapters are not missing lessons, they have no usable source text. hindi-g8 ch03 and hindi-g10 ch09 are absent from sources/<book>/index.json, and the chapter texts under sources/<book>/chapters/ were deleted in a cleanup (121 source folders, none with a chapters/ dir). ch03's PDF text layer is 59% broken (matras doubled and reordered: 'एक आशीीर्वाा?द'), and ch09's PDF is a legacy Kruti Dev font that extracts as Latin ('dk tUe lu~~ 1903 esa iatkc'). The facts stage compares every evidence phrase character for character, so a broken source drops nearly all of them, which is what 'kept 45, dropped 37' and 'too few lessons survived' actually meant. tools/restore-chapter-text.py now rebuilds the text (pdftotext + tools/hindi-repair.py, or --ocr with tesseract -l hin for a legacy font) and both chapters have text again; ch09's OCR still misreads proper nouns ('ख्युशणल'), so its text needs a read-through before it feeds cards.",
+     "evidence": ""
+    },
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "live 241c7a97: hindi-g8 ch03 is now served (6 lessons, plays cleanly) but every body is a 263-308 char digest and no lesson has a passage, so l3 'कविता की पंक्तियों के भाव' quizzes lines the app never shows. hindi-g10 still has no ch09 (11 chapters, ch08 -> ch10).",
+     "evidence": ""
+    }
+   ],
+   "fixed_at": "2026-12-10 18:08",
+   "fix_commit": "2082cf8d",
+   "fix_evidence": "source edit: work/hindi-g7/ch07/{ship,built,draft,lessons}/6.json concept body now ends 'बारिश के बाद खेतों में नई फसल आती है।' (the two textbook instructions removed) and the checkpoint tick that quoted the interview task is replaced by that fact; facts_raw.json left verbatim; hindi-g7 rebuilt, checkpoint-match no-answer 0, hindi-scan 0 lessons. Work/ edits are backed up by backup-work.sh, not in a product commit.",
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "live 241c7a97: hindi-g8 ch03 is now served (6 lessons, plays cleanly) but every body is a 263-308 char digest and no lesson has a passage, so l3 'कविता की पंक्तियों के भाव' quizzes lines the app never shows. hindi-g10 still has no ch09 (11 chapters, ch08 -> ch10)."
+  },
+  {
+   "id": 336,
+   "title": "hindi-g7 ch7's concept body is two textbook instructions, and the checkpoint now ticks them as key points",
+   "where": "work/hindi-g7/ch07 concept body: 'बारिश के बाद खेतों में नई फसल आने की बात कही गई है।' and 'पाठ बारिश के दौरान स्कूल आने-जाने के अनुभव साझा करने को कहता है।'; the checkpoint ticks carry 'वर्षा आने पर खेत में गीत गाते किसान का साक्षात्कार करने को कहा गया है।'",
+   "kind": "text",
+   "found_by": "teach",
+   "found_at": "2026-12-10 18:04",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-10 18:08",
+     "to": "fixed",
+     "why": "",
+     "evidence": "source edit: work/hindi-g7/ch07/{ship,built,draft,lessons}/6.json concept body now ends 'बारिश के बाद खेतों में नई फसल आती है।' (both textbook instructions removed) and the checkpoint tick that quoted the interview task is replaced by that fact; facts_raw.json left verbatim; hindi-g7 rebuilt, checkpoint-match no-answer 0, hindi-scan 0 lessons."
+    }
+   ],
+   "fixed_at": "2026-12-10 18:08",
+   "fix_commit": "2082cf8d",
+   "fix_evidence": "source edit: work/hindi-g7/ch07/{ship,built,draft,lessons}/6.json concept body now ends 'बारिश के बाद खेतों में नई फसल आती है।' (both textbook instructions removed) and the checkpoint tick that quoted the interview task is replaced by that fact; facts_raw.json left verbatim; hindi-g7 rebuilt, checkpoint-match no-answer 0, hindi-scan 0 lessons."
+  },
+  {
+   "id": 337,
+   "title": "The reveal re-pick moved 15 reveals; four of them read weaker than the sentence they replaced",
+   "where": "checkpoint_text _trim: english-g9-ch7-l5, hindi-g1-ch6-l5, mathematics-g8-ch4-l1, social-science-g10-ch1-l3",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-10 18:07",
+   "status": "open",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "live 241c7a97: all four still weaker. english-g9-ch7-l5 'what makes words precious' -> a doubt about words; hindi-g1-ch6-l5 'क्यों रहते हैं' -> bird/fruit observation, no why; mathematics-g8-ch4-l1 rectangle vs square -> generic rectangle definition, no difference; social-science-g10-ch1-l3 asks why + how -> how only.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "live 241c7a97: all four still weaker. english-g9-ch7-l5 'what makes words precious' -> a doubt about words; hindi-g1-ch6-l5 'क्यों रहते हैं' -> bird/fruit observation, no why; mathematics-g8-ch4-l1 rectangle vs square -> generic rectangle definition, no difference; social-science-g10-ch1-l3 asks why + how -> how only."
+  },
+  {
+   "id": 338,
+   "title": "mathematics-g9's in-lesson layer asks for a remembered definition or formula and hands it back",
+   "where": "work/mathematics-g9/ch*/ship/*.json -a mcq; samples ch5-l5-a2, ch11-l1-a2, ch12-l1-a2, ch12-l2-a2, ch12-l4-a5, ch3-l3-a4, ch3-l4-a2, ch3-l5-a2, ch6-l6-a9, ch7-l2-a9, ch7-l3-a6, ch7-l4-a3, ch8-l6-a5, ch14-l5-a7",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-10 18:35",
+   "status": "open",
+   "evidence": "45-question sample 10 Dec: 14 of the 36 rewrites were definition or formula recall ('What is an arc?', 'What is an algorithm?', 'Which is another name for a quadrilateral?', 'What are the four corner points called?', 'What is the length of the segment joining two side midpoints?'); distractors came from other pages ('line', 'triangle', 'circle'), and feedback restated the fact, one after a praise tag ('Good choice! Quadrilaterals are also called 4-gons.').",
+   "history": []
+  },
+  {
+   "id": 339,
+   "title": "mathematics-g9 ch3-l5 teaches a false fact: one-third lies exactly halfway between 0 and 1",
+   "where": "work/mathematics-g9/ch03/facts.json fact 5.4; built/5 concept body a1; the checkpoint and the dragorder card in ch3-l5",
+   "kind": "teaching",
+   "found_by": "question-critic",
+   "found_at": "2026-12-10 18:35",
+   "status": "open",
+   "evidence": "Live pack body says 'One-third lies halfway between zero and one' and a dragorder step repeats 'Mark one-third halfway, because it lies halfway between zero and one.' One-third is one-third of the way from 0 to 1; one-half is halfway. The question that used this fact (ch3-l5-a2) was rewritten onto the lesson's density fact instead, and the body still teaches the error.",
+   "history": []
+  },
+  {
+   "id": 340,
+   "title": "The permutation check drops en and em dashes, so negative-number option sets are read as identical token bags",
+   "where": "tools/question-audit.py permutation tokenizer (the operator character class omits – and —)",
+   "kind": "data",
+   "found_by": "question-critic",
+   "found_at": "2026-12-10 18:35",
+   "status": "open",
+   "evidence": "Five flags site-wide clear when – and — are counted as tokens: mathematics-g9-ch4-l5-a7 ('–2 and –3' against '2 and 3'), mathematics-g10-ch4-l2-d5 (sign-flipped quadratics), mathematics-g6-ch10-l3-d2 (9 + (–6) against 9 + 6), and two more. The options differ only by sign, which the check reads as the same bag.",
+   "history": []
+  },
+  {
+   "id": 341,
+   "title": "A shipped hindi-g8 Haridwar summary prints 'हरी-भरीी' with a doubled ी",
+   "where": "public/content/packs/hindi-g8/pack.json, the 'इस अध्याय में' line of the Haridwar (ch04) unit",
+   "kind": "text",
+   "found_by": "ella",
+   "found_at": "2026-12-10 18:36",
+   "status": "open",
+   "evidence": "wrote a matra-doubling scan (([\\u093E-\\u094C\\u0962-\\u0963])\\1) over all 9,549 strings in the live pack: exactly one string hits it, 'हरिद्वार की हरी-भरीी प्रकृति'. text-gate and hindi-scan do not flag a doubled vowel sign inside a word when the word is otherwise real, so it shipped.",
+   "history": []
+  },
+  {
+   "id": 342,
+   "title": "mathematics-g7-ch1-l1's checkpoint asks how many make one lakh and no card in the lesson answers it; the reveal is a rice-variety sentence",
+   "where": "live mathematics-g7-ch1-l1 step 9 checkpoint (same question at step 0 hook); book's first lesson",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-10 19:11",
+   "status": "verified",
+   "evidence": "Live build 9809c99d, pack mathematics-g7 read directly: hook and checkpoint both ask 'Have you ever wondered how many things make one lakh?'; reveal reads 'Earlier, the country had about one lakh varieties of rice. Farmers used to preserve different varieties of seeds.' The concept body (a1, 354 chars) and a5 never state one lakh = 1,00,000; the worked card only implies the ratio. checkpoint-match --check is green (0 no-answer) because the reveal reuses 'one lakh', the same blind spot #326 names. Played cleanly at 390 apart from this; shot /tmp/1910-mathematics-g7-9-explain.png not captured (step 9 printed by play-lesson).",
+   "history": [
+    {
+     "at": "2026-12-10 20:23",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build eb69d497: the checkpoint reveal on hooty.org opens 'One hundred thousand things make one lakh, written as 1,00,000.' and the lesson plays 39 steps at 390 with Next 756 of 844"
+    }
+   ],
+   "verified_at": "2026-12-10 20:23",
+   "verify_evidence": "Live build eb69d497: the checkpoint reveal on hooty.org opens 'One hundred thousand things make one lakh, written as 1,00,000.' and the lesson plays 39 steps at 390 with Next 756 of 844"
+  },
+  {
+   "id": 343,
+   "title": "hindi-g3 explanations restate the answer instead of giving a cause (437) and 260 MCQs carry no per-option line",
+   "where": "hindi-g3, all five units; worst ch1-ch3 (see work/qa/finds-critic-hindi.md)",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-10 20:05",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 344,
+   "title": "hindi-g3 option shapes give the answer away: 13 longest-option cards and 25 MCQs with only three options",
+   "where": "hindi-g3 ch1-l1-x2, ch1-l2-a9, ch2-l4-x2, ch3-l1-d4, ch10-l3-x1, ch10-l5-a2 + k-cards",
+   "kind": "data",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-10 20:05",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 345,
+   "title": "hindi-g3 has 8 cards testing facts its lesson body never gives: the body is empty or the fact sits only in a case record",
+   "where": "hindi-g3 ch1-l1-a9, ch1-l1-x2, ch2-l5-a9, ch3-l2-a8, ch3-l6-a2, ch3-l6-a9",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-10 20:05",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 346,
+   "title": "hindi-g3 ch3-l2's concept body says a kangaroo is called a five-legged animal; the critic reads it as false, the chapter's own line says 'इसलिए उसे पंच पाद भी कहते हैं', so check the page before editing",
+   "where": "hindi-g3 ch3-l2 ship/2.json body + the क्वाड्रुपेड true/false card",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-10 20:05",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 347,
+   "title": "hindi-g3 hands two answers away in the stem: ch2-l2-a2 asks how the ंछोटी चींटी's body is with छोटा as the key, and ch3-l1-a9 repeats the description",
+   "where": "hindi-g3 ch2-l2-a2, ch3-l1-a9",
+   "kind": "data",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-10 20:05",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 348,
+   "title": "hindi-g8's new chapter 3 loses one card to the lint (answer is the longest by far) and its builder was interrupted at the image-look stage",
+   "where": "hindi-g8 ch3-l5-a9; work/hindi-g8/ch03 ship files written 13:47Z",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-10 20:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 349,
+   "title": "build-two-chapters.sh takes the publish lock before a pass and can hold it for hours: its wait sees no running row, breaks out after five minutes, then holds the lock across two 90-minute builds",
+   "where": "work/qa/build-two-chapters.sh state() + flock; held 13:33-14:43Z on 10 Dec, stalled in the image-look stage",
+   "kind": "service",
+   "found_by": "integrator",
+   "found_at": "2026-12-10 20:24",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 350,
+   "title": "science-g9-ch1-l1's checkpoint asks how curiosity and exploration help us understand our world and reveals a purpose-and-magnifying-glasses fragment",
+   "where": "science-g9-ch1-l1 explain/checkpoint card (work/science-g9/ch01/ship/1.json a1)",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-12-10 20:30",
+   "status": "open",
+   "evidence": "verify 19:00 finding 3 left it as watch. Re-ran checkpoint_text.choose on the current source after the #326 re-pick: still 'Careful exploration has a purpose, and magnifying glasses help you notice patterns.' That sentence states a purpose and an example, not the how; the page's own answering sentence ('Science invites you to be curious, observe closely, and ask questions.') shares no word with the question, so the trimmer never picks it. Suggested source reword: 'Careful exploration helps us understand our world: we look closely, notice patterns and ask questions that can be tested.' Rebuild with SPARKLE_SUBJECT=science-g9, then re-check the card at 390.",
+   "history": [
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "live 241c7a97: science-g9-ch1-l1-chk still reveals 'Careful exploration has a purpose, and magnifying glasses help you notice patterns' for 'How can curiosity and careful exploration help us understand our world?' No how.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "live 241c7a97: science-g9-ch1-l1-chk still reveals 'Careful exploration has a purpose, and magnifying glasses help you notice patterns' for 'How can curiosity and careful exploration help us understand our world?' No how."
+  },
+  {
+   "id": 351,
+   "title": "mathematics-g7-ch1-l1's two long MCQ cards run 102px and 32px past a 360-wide phone, so the check button starts below the fold",
+   "where": "mathematics-g7-ch1-l1 step 23 (mcq c2) and step 39 (mcq d5); the card shell",
+   "kind": "design",
+   "found_by": "fix",
+   "found_at": "2026-12-10 20:35",
+   "status": "open",
+   "evidence": "tools/play-lesson.mjs at 360x740 printed 'page overflow +102px at step 23 (mcq c2)' and '+32px at step 39 (mcq d5)'; the step-39 shot (/tmp/fix342-39-mcq.png) shows the last option with the card bottom on screen and no check button in the viewport. Verify measured c2 at 390x844 as +8px and left it under the +15px bar that filed #318; at 360 the same card is 13x over it. Design's call: pin the MCQ action bar like the explain card, or trim the option block. Nothing clipped, walk completes; reach, not breakage.",
+   "history": [
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "live 241c7a97 at 360x740: page overflow +102px at step 23 (mcq c2) on mathematics-g7-ch1-l1, Check starts below the fold. Clean at 390.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "live 241c7a97 at 360x740: page overflow +102px at step 23 (mcq c2) on mathematics-g7-ch1-l1, Check starts below the fold. Clean at 390."
+  },
+  {
+   "id": 352,
+   "title": "73 checkpoint reveals site-wide open with narration or a closing instruction instead of an answer ('You begin your nature walk by looking closely...')",
+   "where": "43 packs, 73 explain/checkpoint cards; worst class6-sst 10, mathematics-g1 9, class6-science 8, mathematics-g6 8",
+   "kind": "teaching",
+   "found_by": "fix",
+   "found_at": "2026-12-10 20:50",
+   "status": "open",
+   "evidence": "Sweep of every checkpoint answer on the 14:45Z build: 73 begin 'You begin/You meet/You can/You will/You see/Finally, remember/In this' instead of answering. Two are plainly wrong in class6-science: science-ch7-l2 asks 'What could help us compare how hot or cold our bodies feel?' and reveals 'You begin your science tour by wondering how people compare hotness and coldness.'; science-ch7-l4 asks 'Why do temperature scales use such different symbols?' and reveals 'Finally, remember the plural degrees...' Full list with prompts and answers: work/qa/checkpoint-narration.json (written by the fix lane, still on disk). Cause is the picker (#326/#342 family): the reveal is the best-overlapping sentence, and in second-person passages the narration shares the question's words. Too big for one pass; teach owns checkpoint_text.py and the book sources. Order: class6-science ch7-l2/l4/l5 first (wrong answers), then by book. Re-measure with the same rule after each reword.",
+   "history": [
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "live 241c7a97 sweep of all 3097 checkpoints: 66 still open with You begin/You meet/You can/You will/You see/Finally, remember/In this (was 73). class6-science science-ch7-l2 and science-ch7-l4 are still plainly wrong non-answers.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "live 241c7a97 sweep of all 3097 checkpoints: 66 still open with You begin/You meet/You can/You will/You see/Finally, remember/In this (was 73). class6-science science-ch7-l2 and science-ch7-l4 are still plainly wrong non-answers."
+  },
+  {
+   "id": 353,
+   "title": "english-g8 explanations restate the fact with no reason: 225 of 401 cards (87 faults per 100, the worst English book)",
+   "where": "english-g8 all chapters, worst ch5-exam 13, ch4-exam 12, ch2-exam 10, ch3-exam 10; explanation on the a-cards in work/english-g8/ch*/ship",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-10 21:04",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 354,
+   "title": "english-g8 puts no why line on any wrong option in 108 cards, 39 of them in the four exam lessons",
+   "where": "english-g8 ch3-exam 7, ch5-exam 7, ch1-exam 6, ch2-exam 6; the -r1/-r2 assertion-reason cards have feedback for the key only",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-10 21:04",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 355,
+   "title": "work/qa/questions.json is 99 commits behind the live pack, so critic audits read stale ids and understate faults",
+   "where": "work/qa/questions.json vs https://hooty.org/content/packs/*/pack.json; english-g8 lost 11 of 60 sampled ids, science-g7 shows 404 faulted on live vs 692 in the stored table",
+   "kind": "data",
+   "found_by": "critic",
+   "found_at": "2026-12-10 21:04",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 356,
+   "title": "A glossary term that ends a sentence wraps its full stop onto the next line, printing '. Why…' at the start of a line",
+   "where": "science-g7-ch1-l1-a4 at 390 on build 241c7a97: 'tiny green cells' is a term button, the '.' outside it starts line 3; public/engine/core/glossary.js annotate() + the .term inline-block",
+   "kind": "design",
+   "found_by": "integrator",
+   "found_at": "2026-12-10 21:17",
+   "status": "open",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-10 22:23",
+     "to": "open",
+     "why": "reproduced at 390 on live 241c7a97: science-g7-ch1-l1-a4 line 3 begins '. Why does the lesson count this as' after the 'tiny green cells' term button; the full stop sits outside the inline-block term and wraps.",
+     "evidence": ""
+    }
+   ],
+   "verified_at": "2026-12-10 22:23",
+   "verify_evidence": "",
+   "reopened_why": "reproduced at 390 on live 241c7a97: science-g7-ch1-l1-a4 line 3 begins '. Why does the lesson count this as' after the 'tiny green cells' term button; the full stop sits outside the inline-block term and wraps."
+  },
+  {
+   "id": 357,
+   "title": "A hook rewrite to work/science-g8/ch02/reading.json is overwritten before the pack is assembled, twice now",
+   "where": "work/science-g8/ch02/reading.json lesson 1: teach wrote 'How do magnifying glasses and microscopes help us see tiny things?' in the 10 Dec pass, the file again holds 'How can we see a whole hidden world through a tiny lens?' while the live pack carries the old line",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-10 21:17",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 358,
+   "title": "hindi-g8 ch3 lesson 1 quizzes facts only lessons 2 and 6 teach",
+   "where": "hindi-g8-ch3-l1 a3b, a5, a7",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-10 22:23",
+   "status": "open",
+   "evidence": "live 241c7a97: l1 body is a 268-char summary; a3b asks the ghazal collection 'साये में धूप', a5 asks the number of रचनावली volumes (four), a7 asks Dr Kalam on true dreams. All three facts are introduced in l2 and l6; a child who read only l1 cannot answer 3 of its 5 questions.",
+   "history": []
+  },
+  {
+   "id": 359,
+   "title": "The hint sheet after a wrong answer covers the last option on a 375 phone, its yellow cross is invisible on its own yellow panel, and its copy narrates chrome instead of helping",
+   "where": "showHint (public/engine/app.js) + .sheet--hint/.option--out (public/css/ui.css); seen english-g1-ch1-l1 a6 and hindi-g4-ch1-l1 a7 on 127.0.0.1:8127 at 390x844 and 375x667",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-12-11 00:45",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-11 00:45",
+     "to": "fixed",
+     "why": "",
+     "evidence": "hint panel 251px -> 167px; at 375x667 sheet top 500 vs last option 446 (was 433 vs 446, covering 13px); badge danger on primary-soft with 17px danger verdict; hint copy 'Two answers are crossed out. Try the ones left.' (en/hi/kn); .option--out now a 2px danger strike at readable ink instead of 40% opacity; design-audit 181/0, fold-audit 181/0; walks clean at 390 and 375 on english-g1-ch1-l1 and at 390 on hindi-g4-ch1-l1"
+    }
+   ],
+   "fixed_at": "2026-12-11 00:45",
+   "fix_commit": "6d2dcb45",
+   "fix_evidence": "hint panel 251px -> 167px; at 375x667 sheet top 500 vs last option 446 (was 433 vs 446, covering 13px); badge danger on primary-soft with 17px danger verdict; hint copy 'Two answers are crossed out. Try the ones left.' (en/hi/kn); .option--out now a 2px danger strike at readable ink instead of 40% opacity; design-audit 181/0, fold-audit 181/0; walks clean at 390 and 375 on english-g1-ch1-l1 and at 390 on hindi-g4-ch1-l1"
+  },
+  {
+   "id": 360,
+   "title": "kannada-sl-g3 p035 splits one printed sentence over five lines, and the stitched text is known",
+   "where": "work/kn/kannada-sl-g3/p1-01-p035.txt lines 24-29; work/kannada-sl-g3/kn/ch01.json (paragraph 'ಟೆಂಪೋದ ಒಂದು ಚಕ್ರವು')",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-11 00:55",
+   "status": "open",
+   "evidence": "Raw: l24 'ಮಾರ್ಗ ಮzs್ಯÀ ದ ಕೆ¸ರಿ' + l25 'À ನಲ್ಲಿ' + l26 'ಟೆಂಪೋದ ಒಂದು ಚಕ್ರವು' + l27 'ಹೂತು ಹೋಯಿತು. ವ್ಯಾಪಾರಿ ಟೆಂಪೋದಿಂದ ಕೆ¼ಗಿ' + l28 'À ಳಿದು' + l29 'ಯಾರಾದರೂ ಇತ್ತ ಬರುವರೇ ಎಂದು ನೋಡಿದನು.'; the printed sentence is 'ಮಾರ್ಗ ಮಧ್ಯದ ಕೆಸರಿನಲ್ಲಿ ಟೆಂಪೋದ ಒಂದು ಚಕ್ರವು ಹೂತು ಹೋಯಿತು. ವ್ಯಾಪಾರಿ ಟೆಂಪೋದಿಂದ ಕೆಳಗಿಳಿದು, ಯಾರಾದರೂ ಇತ್ತ ಬರುವರೇ ಎಂದು ನೋಡಿದನು.' Same cause as #334 (run stitch in the cut); text-repair cannot close it because a pairwise join at page level writes a case tail on with a space or collapses the run (measured 11 Dec, recorded in tools/kannada-repair.py join_pages docstring).",
    "history": []
   }
  ]

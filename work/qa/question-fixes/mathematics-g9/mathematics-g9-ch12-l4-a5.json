@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch12-l4",
+ "id": "mathematics-g9-ch12-l4-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the length of the segment joining two side midpoints?",
+  "options": [
+   "The length of the three sides together",
+   "The third side's full length",
+   "Half the third side's length",
+   "The same as either joined side"
+  ],
+  "answer": 2,
+  "explanation": "The segment joining two side midpoints has half the length of the third side."
+ },
+ "after": {
+  "prompt": "In triangle ABC, D and E are the midpoints of AB and AC. If BC is 10 cm, how long is DE?",
+  "options": [
+   "5 cm, because a midpoint segment is half the third side.",
+   "10 cm, because it matches BC.",
+   "20 cm, because it is twice BC.",
+   "It cannot be found without the other two sides."
+  ],
+  "answer": 0,
+  "explanation": "The midpoint theorem says the segment joining two side midpoints is parallel to the third side and half its length. Here the third side is BC = 10 cm, so DE = 5 cm. The lengths of AB and AC are not needed.",
+  "why": {
+   "10 cm, because it matches BC.": "DE is half of BC, not equal to it.",
+   "20 cm, because it is twice BC.": "The theorem halves the third side; doubling it would make DE longer than the side it parallels.",
+   "It cannot be found without the other two sides.": "The theorem uses only the third side, so AB and AC are not needed."
+  }
+ },
+ "why": "the old card asked the theorem as a definition; the new one applies it to a triangle with a number, and each wrong option is the equal, double or missing-information error."
+}

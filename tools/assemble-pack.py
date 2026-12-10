@@ -57,6 +57,10 @@ def unit_of(theme, title, n=None):
 
 def num(c): return int(re.match(r'ch(\d+)', c['id']).group(1))
 # A heading copied whole says "Lesson 3: ..." or "Chapter 7: ..."; on a card the number is noise.
+# A vowel sign doubled inside a word is never spelled that way in Hindi: "हरी-भरीी" shipped in the
+# hindi-g8 Haridwar summary for weeks because the summary is carried over from the previous pack and no
+# gate looked inside a word for it (found 10 Dec by scanning all 9,549 strings in the live pack).
+DOUBLED_MATRA = re.compile(r'([\u093E-\u094C\u0962-\u0963])\1+')
 LESSON_NUM = re.compile(r'^\s*(?:Lesson|पाठ)\s+\d+(?:\.\d+)?\s*[:\-–—]\s*', re.I)
 CHAPTER_NUM = re.compile(r'^\s*(?:Chapter|अध्याय)\s*\d+\s*[:\-–—]\s*', re.I)
 have = {num(c): c for u in pack['units'] for c in u['chapters']}
@@ -73,7 +77,7 @@ for d in sorted(glob.glob(f'{WORK}/ch*/ship')):
     old = have.get(n)
     chapter = {'id': old['id'] if old else f"ch{n:02d}-" + re.sub(r'[^a-z0-9]+', '-', ch['title'].lower()).strip('-')[:40],
                'title': CHAPTER_NUM.sub('', ch['title']),
-               'summary': old['summary'] if old else ('इस अध्याय में: ' if WLANG == 'hi' else 'In this chapter: ') + '; '.join(l['title'] for l in lessons[:4]) + '.',
+               'summary': DOUBLED_MATRA.sub(r'\1', old['summary'] if old else ('इस अध्याय में: ' if WLANG == 'hi' else 'In this chapter: ') + '; '.join(l['title'] for l in lessons[:4]) + '.'),
                'lessons': lessons, 'boss': L('boss')}
     unit = unit_of(ch['theme'], ch['themeTitle'], n)
     for u in pack['units']: u['chapters'] = [c for c in u['chapters'] if num(c) != n]
