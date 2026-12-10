@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the books with the fewest fixes already written, spreading across grades. A book never reviewed counts as zero fixes.",
  "books": {
   "english-g2": {
@@ -48,9 +48,14 @@
    "fixes_written": 28
   },
   "english-g9": {
-   "last_reviewed": "2026-12-06",
-   "questions_read": 30,
-   "fixes_written": 23
+   "last_reviewed": "2026-12-11",
+   "questions_read": 60,
+   "fixes_written": 57,
+   "faults_per_100_before": 76,
+   "faults_per_100_after": null,
+   "published": null,
+   "live_verified": "not yet for this pass's 34: they are in work/qa/question-fixes/english-g9 on shift/critic-english only. The 23 earlier g9 fixes (29 Nov to 6 Dec) are live on https://hooty.org/content/packs/english-g9/pack.json and were confirmed by reading their rewritten prompts back (ch1-l1-a2, ch1-l1-a6, ch8-l4-a5).",
+   "note": "Second pass on the book: 60 questions read (30 on 6 Dec, 60 now), all 60 of the audit sample read against the nine rules. 34 rewrites (21 explanation-only including 3 assertion-reason cards, 13 full prompt rewrites built from the lesson body) plus 1 needs-source (ch2-l3-a6, no Mesoba passage in the body). Every rewrite passes the audit's own faults() except the three r-cards, which keep no-line-on-wrong-option because apply-question-fixes.py writes a single why string for an assertion card. All 34 were checked against the real lesson sources in hooty-build with the apply script's own matches()/unfair_after(): 34 clean, 0 refused, 0 unfair. Correct options run 0.72 to 1.45 times the longest distractor."
   },
   "english-g4": {
    "last_reviewed": "2026-12-06",
@@ -74,12 +79,12 @@
   }
  },
  "live_check_this_pass": {
-  "book": "english-g1",
-  "checked_at": "2026-12-10T20:35+05:30",
-  "result": "2 of 2 sampled rewrites are live in https://hooty.org/content/packs/english-g1/pack.json: english-g1-ch1-l2-a2 reads 'The song puts two body parts together. Which pair is in the song?' and english-g1-ch1-l3-a6 reads 'Nitin speaks about his body. Which parts does he name?', both with the new explanations. The 9 Dec pass shipped.",
-  "note": "Options were re-ordered by the build and the answer index moved with them, which is expected. Also confirmed the 29 Nov/2 Dec english-g8 fixes are live while checking the live pack."
+  "book": "english-g8",
+  "checked_at": "2026-12-11T04:40+05:30",
+  "result": "3 of 3 sampled rewrites from the 10 Dec pass are live in https://hooty.org/content/packs/english-g8/pack.json: ch1-l1-a5 reads 'Krishnadeva Raya's reign was called the Golden Era. Which fact best supports that name?', ch3-l6-a6 reads 'A witness saw two masked men run past the shop. What should she do to give a good report?' and ch4-l1-a9 reads 'Rakesh paid fifty paise for the bunch and reached the cottage with only three cherries. What does this tell you?', all with the new explanations. The 10 Dec pass shipped.",
+  "note": "The 13 english-g8 rewrites were 'not yet' in yesterday's record; they were applied and published overnight. Also confirmed the 23 earlier english-g9 fixes are live while checking that book."
  },
- "next": "english-g8's 13 rewrites need the teach lane to apply them and the integrator to publish. english-g8 is now the worst English book at 87 faults per 100 with 33 fixes, and the live build already pruned the pure-recall a2 cards, so the remaining value there is the no-line-on-wrong-option cards and the ch2 exam assertion-reason set. english-g9 (83 faults per 100, 24 fixes) is the worst untouched English book after that, and english-g2's 12 rewrites from 9 Dec are still unshipped.",
+ "next": "english-g9's 34 rewrites need the teach lane to apply them and the integrator to publish, then this pass's live check reads them back from https://hooty.org/content/packs/english-g9/pack.json. english-g4 (67 faults per 100, 30 fixes) is the worst English book not reviewed since 6 Dec; english-g3 (66 faults per 100, 28 fixes) is next. The assertion-reason cards across g9 need a why-list in apply-question-fixes.py before their wrong options can carry a line; log it for the tools owner.",
  "trail": [
   {
    "date": "2026-12-09",
@@ -108,6 +113,13 @@
    "read": 60,
    "wrote": 13,
    "note": "second pass; 11 of 60 sample ids were gone from the live build, so every fix was checked against the live pack before writing; live check of english-g1 passed and english-g8's older fixes were confirmed live"
+  },
+  {
+   "date": "2026-12-11",
+   "book": "english-g9",
+   "read": 60,
+   "wrote": 34,
+   "note": "34 rewrites + 1 needs-source; validated against hooty-build sources with the apply script's own matcher; live check of english-g8 passed, all 13 shipped"
   }
  ]
 }
