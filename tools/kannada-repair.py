@@ -1212,6 +1212,33 @@ def mid_word(text):
     return ('\u0CBE' <= text[0] <= '\u0CD6') or text[0] in 'À\u0CCD'
 
 
+def torn_tail(text, fixups=None):
+    """True when the line's last token is a word fragment, i.e. its tail sat on the line below.
+
+    mid_word() is the same wound at the other end. Both are needed to explain the pass count, and the count
+    is the whole reason this function exists: a page that splits one printed sentence over three or four
+    physical lines leaves damage at *both* ends of every line in the middle, and `--join` merges a torn line
+    with the line above, so the merged line then carries the next line's fragment at its own end, fails the
+    gate, and the join reports 0. Measured on 10 Dec: of the 90 lines waiting, 50 open mid-word, 44 end on a
+    torn word, 28 are torn at both ends, and raising every lever at once (all thirty Nudi single-letter keys,
+    four more case endings, the reph orders) repairs none of them. A mapping cannot close a line boundary;
+    that needs the run stitched, which is the cut's job (defect #334).
+
+    The test is the residual reading, so the alphabet band and the head stroke are already gone: what is
+    left at the end is either a token still holding a font key (`ಹೆg¼`), or one made only of vowel signs
+    (`¨`, `À`), and neither can stand at the end of a printed word.
+    """
+    tokens = residual(text).split()
+    if not tokens:
+        return False
+    last = tokens[-1].strip(PUNCT)
+    if not last:
+        return False
+    if any(char in LETTERKEYS for char in last):
+        return True
+    return all('\u0CBE' <= char <= '\u0CD6' or char == 'À' for char in last)
+
+
 def is_torn(line):
     """True when this raw page line still holds a glyph of the font, a Latin key or a latin-1 residue.
 
@@ -1536,6 +1563,8 @@ def report(slug=None):
     # those lines looked like a nearby `À` problem and the letter that actually blocks them was never named.
     stray = re.compile(r'[\u0080-\u00FF]|[A-Za-z]')
     headless = 0
+    tails = 0
+    both = 0
     fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
     why = collections.Counter()
     unproven = collections.Counter()
@@ -1552,6 +1581,11 @@ def report(slug=None):
             # join, not a mapping here.
             if mid_word(item['text']):
                 headless += 1
+            tail = torn_tail(item['text'], fixups)
+            if tail:
+                tails += 1
+            if tail and mid_word(item['text']):
+                both += 1
             for found in stray.finditer(text):
                 start = max(0, found.start() - 10)
                 contexts[text[start:found.start()] + '⟦' + found.group(0) + '⟧'
@@ -1571,6 +1605,12 @@ def report(slug=None):
         print(f'  {count:4} {title}')
     print(f'{headless} of them open mid-word: the letters before the first sign sat on the line above, and '
           f'that line is torn too, so the join has no printed word to prove it')
+    # The other end of the same wound, and the reason `--join` reports 0: a line torn at its tail hands the
+    # next line's fragment back to the merged line, which then fails the same gate. Naming it stops the next
+    # pass looking for a mapping that does not exist.
+    print(f'{tails} of them end on a torn word too ({both} torn at both ends): the page split one printed '
+          f'sentence over three or four lines, so a pairwise join always inherits the next fragment and no '
+          f'mapping can close it. That needs the run stitched in the cut (defect #334)')
     print('most common damage left once the alphabet band is stripped, text either side of the stray glyph:')
     for context, count in contexts.most_common(20):
         print(f'  {count:4} {context!r}')

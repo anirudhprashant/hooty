@@ -1,5 +1,5 @@
 {
- "next": 333,
+ "next": 335,
  "items": [
   {
    "id": 1,
@@ -6334,6 +6334,38 @@
    "found_at": "2026-12-10 05:07",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 333,
+   "title": "Every case-study card's page scrolled 64 px past the phone, and the longest cases showed 25 lines through a six-line window",
+   "where": "all 4,706 cards with a context passage; english-g10-ch6-l1-x3 is the longest (820 chars)",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-12-10 16:49",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-10 16:49",
+     "to": "fixed",
+     "why": "",
+     "evidence": "commit bcdf6a7f — cap 88->152px: english-g10-ch6-l1-x3 card 80-756, document 844 (was 908); worded Read-the-whole-case button opens the 25-line case on its own page (660 px, 24 lines); cut test now counts text not padding (hindi-g4-ch1-l1-x1 9 lines, no button). design-audit 181/0, fold-audit 181/0, english-g10-ch6-exam and hindi-g4-ch1-exam walk clean at 390x844."
+    }
+   ],
+   "fixed_at": "2026-12-10 16:49",
+   "fix_commit": "bcdf6a7f",
+   "fix_evidence": "cap 88->152px: english-g10-ch6-l1-x3 card 80-756, document 844 (was 908); worded Read-the-whole-case button opens the 25-line case on its own page (660 px, 24 lines); cut test now counts text not padding (hindi-g4-ch1-l1-x1 9 lines, no button). design-audit 181/0, fold-audit 181/0, english-g10-ch6-exam and hindi-g4-ch1-exam walk clean at 390x844."
+  },
+  {
+   "id": 334,
+   "title": "44 Kannada damaged lines are torn at the line END too, so the pairwise page join can never close them",
+   "where": "work/kn/kannada-g3/p1-01-p062.txt lines 51-53 and p1-01-p042.txt lines 28-30; work/kannada-g3/kn/ch05.json (keyed lines 'ಸ್ವvಂ', 'ಪತಿP್ರ ಂ')",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-10 16:56",
+   "status": "open",
+   "evidence": "report 10 Dec: 90 waiting, 50 open mid-word, 44 end on a torn word, 28 both; '--join --dry' rejoins 0. p062: 51 '...ಸ್ವvಂ' + 52 'À ತ್ರ ದೇಶವಾಯಿತು. ಸ್ವvಂ' reads as ಸ್ವತಂತ್ರ only when 53 'ತ್ರ ಭಾರತದ ಪ್ರಥಮ' is stitched too, because every middle line inherits the next line's fragment. p042: 28 'ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ' + 29 'É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ' + 30 'À ವಾಗಿರಬಹುದು' is one sentence; 28+29 alone fails on the tail of 30. Raising every lever at once (all 30 Nudi single-letter keys, 4 more case endings, reph orders) repaired 0 of 90, so this is layout, not glyphs: join_pages needs a run mode that also carries each line's trailing fragment forward. Related: #309, #319, #320",
    "history": []
   }
  ]
