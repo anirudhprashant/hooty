@@ -1294,9 +1294,18 @@ def leading_fragment(tokens):
 
     They carry no Kannada letter: head strokes, the font's vowel signs and the keys whose letter was printed
     on the line before. A word cannot open on those, so a line that does is the tail of the previous line.
+
+    A token that opens on a virama or a vowel sign is a fragment for the same reason, even though it carries
+    letters after the mark: no Kannada word begins with `್` or with `ಾ`. The font prints the tail of a torn
+    word that way (`À ುÀ ್ನ` is the end of ಅನ್ನು, `್ರ ್ನÉ` is the end of ಪ್ರಶ್ನೆ), and leaving those out of the
+    count kept whole lines waiting on a head that only needed the line before it. Nothing is carried on this
+    test alone: carry_head() still puts the pair through the repair and the vocabulary gate.
     """
     count = 0
     for token in tokens:
+        if token[0] in MARKSIGNS or token[0] == '\u0CCD':
+            count += 1
+            continue
         if re.search('[\u0C85-\u0CB9]', token):
             break
         if not re.search('[\u00C0\u0CBE-\u0CD6]|[A-Za-z\u0080-\u00FF]', token):
@@ -1393,6 +1402,13 @@ def join_pages(fixups, slug=None, dry=False, depth=3):
     torn on every part are joined, so reaching further only ever offers more text to the same proof. Beyond
     three it starts to bridge two separate blocks: at four it welded the stray `ಂ` of the next block onto
     `ವಜ್ರದ` (kannada-sl-g3 p026), which is why the window stops here.
+
+    Joining forward — a line whose tail is torn onto the line below it — was measured on 11 Dec and is not
+    the answer either. With it open, five boundaries in the three cut books closed, and three of them were
+    wrong: two welded a case tail on with a space (`ಕವನ` + `ವನ್ನು` printed as `ಕವನ ವನ್ನು`) and one chain of
+    depth-1 joins collapsed a ten-line run to two lines (`ಡಾಕ್ಟರ್ : ಪುಟ್ಟಿ, ಹೆದರಿ`), because keeps_letters()
+    lets each pair give up a quarter of its letters and nine such steps leave almost nothing. The run has to
+    be stitched whole, which is the cut's job (defect #334).
 
     A short Kannada line inside the window is a glyph run of the same sentence (`ಲಿ`, `À ್ಲ ಸೂಕª`), not a
     line of its own, so it may stand beside the torn lines. Without that allowance the commonest shape of the
