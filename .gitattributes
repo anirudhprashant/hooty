@@ -5,3 +5,8 @@ public/content/packs/** merge=ours
 public/content/index.json merge=ours
 public/content/build.json merge=ours
 public/books/** merge=ours
+
+# The defect register is written in one place (the main worktree, by tools/defects.py). A lane that
+# commits its own copy must never overwrite main's on merge: that is how #286 was lost on 3 Dec.
+work/qa/defects.json merge=ours
+work/qa/defects.log merge=ours
