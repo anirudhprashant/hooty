@@ -6,7 +6,7 @@
   "fixes_total": 58,
   "faults_per_100": 62,
   "note": "audited against the live pack (856 cards, 404 faulted, 535 fault instances), not the older public/content snapshot in this worktree; 29 rewrites this pass in work/qa/question-fixes/science-g7/, all clean on re-run",
-  "live_checked": "2026-12-10: live pack fetched from https://hooty.org/content/packs/science-g7/pack.json; it is 99 commits ahead of this worktree, so the work/qa/questions.json counts understate faults"
+  "live_checked": "2026-12-11: science-g7-ch1-l1-a4 and science-g7-ch10-l4-a9 carry the rewritten prompt, explanation and answer text in https://hooty.org/content/packs/science-g7/pack.json (the 29 rewrites of 2026-12-10 shipped)"
  },
  "science-g8": {
   "last_reviewed": "2026-12-05",
@@ -38,5 +38,14 @@
   "note": "60 sampled worst-first across ch1-ch12; 26 replacements in work/qa/question-fixes/class6-science/ (not yet live; needs the teach lane to apply them)",
   "live_checked": "2026-12-10: science-ch2-l1-a9 (pond biodiversity) and science-ch7-l6-a9 (January vs July temperatures) both carry the rewritten prompt and explanation in https://hooty.org/content/packs/class6-science/pack.json, so the apply-then-publish path works for that book"
  },
- "notes": "work/qa/QUESTION-BAR.md the brief names is not in this worktree or on main; the bar read this pass is design/work/qa/QUESTION-BAR.md (same file, other checkout). Copy it into work/qa so the lane does not depend on another worktree."
+ "notes": "work/qa/QUESTION-BAR.md the brief names is not in this worktree or on main; the bar read this pass is design/work/qa/QUESTION-BAR.md (same file, other checkout). Copy it into work/qa so the lane does not depend on another worktree.",
+ "the-world-around-us-g5": {
+  "last_reviewed": "2026-12-11",
+  "questions_read": 60,
+  "fixes_written": 60,
+  "fixes_total": 60,
+  "faults_per_100": 55,
+  "note": "first pass for this book; 60 sampled worst-first across ch1-ch10, all 60 rewritten in work/qa/question-fixes/the-world-around-us-g5/; two live answer keys contradicted their own explanations and are fixed (ch10-l3-a2, ch4-l2-a8)",
+  "live_checked": "2026-12-11: science-g7 (the book fixed on 2026-12-10) is live; science-g7-ch1-l1-a4 and science-g7-ch10-l4-a9 carry the rewritten prompt, explanation and answer text in https://hooty.org/content/packs/science-g7/pack.json"
+ }
 }
