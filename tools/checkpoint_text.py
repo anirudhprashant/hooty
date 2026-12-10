@@ -120,6 +120,98 @@ def _nplain(s):
     return re.sub(r'[^a-z0-9 ]', ' ', (s or '').lower())
 
 
+# --- what the question asks for ---------------------------------------------------
+# Word overlap alone cannot tell an answer from a restatement: "Some objects float in water, while others
+# sink" shares more words with "What makes some objects float while others sink?" than the sentence that
+# answers it ("Objects that float are lighter than the liquid"), so the reveal handed the child back the
+# question dressed as an answer (#326). Nor is a step of the investigation an explanation: on
+# class6-science ch7-l1 the reveal began "Next, you place both hands together in the tap water."
+#
+# The marks below are deliberately few. A first version also counted "when", "if", "so" and "with" and
+# moved 559 reveals, a third of them for the worse ("We can make an eco-friendly cleaner with orange
+# peels" was chosen to answer "How do homes stay clean?"). Only a word that is nearly always a cause or a
+# means earns a point, and the point only decides between sentences in the paragraph the page's own words
+# already pointed at -- so a page whose answer carries no mark is revealed exactly as before.
+MECH = ('by', 'through', 'using', 'help', 'helps', 'allows', 'allow', 'lets', 'let')
+CAUSE = ('because', 'since', 'therefore', 'hence', 'due', 'causes', 'cause', 'makes', 'leads', 'lead')
+PHRASES = ('so that', 'as a result', 'than the', 'than it', 'than they')
+# A "when" question is answered by the sentence that names the time, so the months are its evidence.
+MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october',
+          'november', 'december', 'week', 'month', 'year', 'morning', 'evening', 'summer', 'winter',
+          'जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्तूबर', 'अक्टूबर',
+          'नवंबर', 'दिसंबर', 'सप्ताह', 'महीने', 'महीना', 'साल', 'वर्ष', 'सुबह', 'शाम', 'गर्मी', 'सर्दी')
+# Hindi कब always asks a time; English "when" often does not ("when is a rounded number more helpful?"),
+# so only the unambiguous asks count, or a "when" question about rounding would be answered by a month.
+WHEN_Q = re.compile(r'कब\b|किस समय|किस महीने|किन महीनों|which month|what time|what year', re.I)
+HIN_MARK = ('क्योंकि', 'इसलिए', 'द्वारा', 'क्यों कि')
+KAN_MARK = ('ಕಾರಣ', 'ಆದ್ದರಿಂದ')
+STEP_START = re.compile(r'^(first|second|third|next|then|now|finally|lastly|after that|before you|step\s*\d)\b',
+                        re.I)
+HOWTO = re.compile(r'\bhow (can|could|do|does|would|should|will|might) (you|we|i)\b.*'
+                     r'\b(make|do|find|measure|test|check|separate|build|grow|keep|tell|decide|count|'
+                     r'draw|use|play|write|show|learn)\b', re.I)
+STEP_VERB = re.compile(r'\b(place|put|pour|take|mix|add|hold|dip|tie|cut|keep|press|touch|measure|record|'
+                       r'fill|stir|lift|drop|wipe|wash|spread|beat|dry)\b', re.I)
+
+
+def ask_kind(question):
+    """'how' / 'why' when the question asks for a means or a cause, else 'fact'.
+
+    A fact question ("which, who, when, how many") is answered by any true statement, so it is not
+    asked for evidence; only an explanation question can be answered with a restatement or a step.
+    """
+    ql = (question or '').lower()
+    if WHEN_Q.search(question or ''):
+        return 'when'
+    if re.search(r'what makes|\bwhy\b|क्यों|क्यो|क्या कारण|किस कारण|ಏಕೆ', ql):
+        return 'why'
+    if re.search(r'\bhow\b|कैसे|ಹೇಗೆ', ql):
+        return 'how'
+    return 'fact'
+
+
+def is_step(sentence):
+    """A step of the investigation ("Next, you place both hands in the tap water") is not an explanation."""
+    s = (sentence or '').strip()
+    return bool(STEP_START.match(s) and STEP_VERB.search(s))
+
+
+ANAPH = re.compile(r'^(this|these|those|that|such|it|its|they|their|them|he|she|his|her|so|hence|'
+                   r'therefore|वे|ये|यह|उन|इन|इस|उस)\b', re.I)
+
+
+def anaphoric(sentence):
+    """A sentence that opens by pointing outside itself ("These tools helped people explore a hidden
+    world") cannot be the first thing a child reads on a reveal card: the card is read on its own, so
+    "these tools" names nothing. On science-g8 ch2-l1 the picker chose that sentence over the page's own
+    answer ("Tools such as magnifying glasses and microscopes help us see tiny things") because it shared
+    one more word with the question (#326).
+
+    English only. Hindi and Kannada sentences open with a demonstrative as ordinary grammar ("यह कविता
+    भारत की सुंदरता की तारीफ करती है"), so the same test there would move good reveals on a guess."""
+    s = (sentence or '').strip()
+    return bool(ANAPH.match(s)) and s.isascii()
+
+
+def evidence(sentence, kind):
+    """1 when the sentence names a means (how) or a cause (why), else 0. Page words only."""
+    if kind == 'when':
+        words = set(re.sub(r'[^a-z\u0900-\u097F ]', ' ', (sentence or '').lower()).split())
+        return 1 if words & set(MONTHS) else 0
+    if kind not in ('how', 'why'):
+        return 0
+    s = sentence or ''
+    words = set(re.sub(r'[^a-z\u0900-\u097F ]', ' ', s.lower()).split())
+    if words & set(MECH if kind == 'how' else CAUSE):
+        return 1
+    low = ' ' + s.lower() + ' '
+    if any(p in low for p in PHRASES):
+        return 1
+    if any(x in s for x in HIN_MARK + KAN_MARK):
+        return 1
+    return 0
+
+
 def choose(acts, hook_prompt, say_back='In your own words: ', later_answers=None):
     """Return {'prompt','answer','points','card'} for the checkpoint, or None if the page has no text.
 
@@ -140,6 +232,7 @@ def choose(acts, hook_prompt, say_back='In your own words: ', later_answers=None
     # which section it is by asking the hook there -- but only its statements may be revealed: a
     # question is not an answer (#275). A passage that is nothing but questions cannot be the reveal.
     cands = []
+    kind = ask_kind(hook)
     for a in cards:
         for para in paragraphs(a):
             sc = overlap(hook, para) if hook else 0
@@ -147,6 +240,10 @@ def choose(acts, hook_prompt, say_back='In your own words: ', later_answers=None
                 continue
             body = answers_only(para)
             if not body:
+                continue
+            if kind != 'fact' and not HOWTO.search(hook or '') and not evidence(body, kind) \
+                    and all(is_step(s) for s in _split(body)):
+                # An explanation question is not answered by the steps of its investigation.
                 continue
             clean = 0 if any(x in _nplain(body) for x in later) else 1
             cands.append((sc, clean, -len(para), a, body, para))
@@ -185,21 +282,95 @@ def _sentences(text):
     return out
 
 
+def _echo(sentence, question):
+    """The sentence adds nothing to the question: every idea in it is one the question already stated.
+
+    "A compass helps us find direction." for "How can a compass help you find direction when blindfolded?"
+    is the question handed back as the good answer. The test is the strict one -- EVERY content word of
+    the sentence appears in the question -- because a real answer must reuse the question's terms ("living
+    things change over time" is part of the answer, not a restatement of it), and a looser share test
+    called 300 correct answers restatements.
+    """
+    st = {key(w) for w in tokens(sentence)}
+    q = {key(w) for w in tokens(question)}
+    if not st or not q:
+        return False
+    return not (st - q)
+
+
+def _answer_score(s, q, kind):
+    """How well one sentence answers this question, on the page's own words.
+
+    Words shared with the question are the baseline, because a page names the thing it is answering
+    about. On top of that, what makes a sentence an *answer* rather than a restatement is the mark the
+    ask requires: a means for "how" ("by", "through", "help"), a cause for "why" ("because", "since",
+    "lighter than the"), a time for "when" (a month, a season). A step of the investigation is not an
+    explanation, and a sentence that opens by pointing at something outside itself cannot be read alone
+    on a reveal card (#326)."""
+    if kind != 'fact' and _echo(s, q):
+        words = 0
+    else:
+        words = 2 * overlap(q, s)
+    if kind != 'fact':
+        words += 6 * evidence(s, kind)
+        if is_step(s) and not HOWTO.search(q or ''):
+            words -= 8
+    if anaphoric(s):
+        words -= 5
+    return words
+
+
+def _best_idx(sents, q, kind):
+    """The sentence that answers. When the page offers a sentence carrying the ask's own mark (a month for
+    a "when", a cause for a "why"), the answer is among those -- a definition that merely names the topic
+    is not the answer to "when do the seasons come?"."""
+    if kind != 'fact':
+        marked = [i for i, s in enumerate(sents) if evidence(s, kind) and overlap(q, s) >= 1]
+        if marked:
+            return max(marked, key=lambda i: (2 * overlap(q, sents[i]) - (5 if anaphoric(sents[i]) else 0), -i))
+    return max(range(len(sents)), key=lambda i: (_answer_score(sents[i], q, kind), -i))
+
+
 def _trim(para, question, cap=130):
     """A reveal that answers the question and still fits a phone: the best-scoring sentence plus its
     neighbours, in the order the page wrote them, up to a character cap. 130 characters is roughly
-    four lines at 390 wide -- the reveal plus two ticks and the Next button fit the card."""
+    four lines at 390 wide -- the reveal plus two ticks and the Next button fit the card.
+
+    "Best" is the sentence that answers the ask, not the one that repeats it: a means for a "how"
+    question, a cause for a "why", never a step of the investigation and never the question's own
+    words back (#326). A restatement earns nothing on the words it shares, because sharing them is
+    all it does.
+    """
     if len(para) <= cap:
         return para
     sents = _sentences(para)
     if len(sents) <= 1:
         return para[:cap].rsplit(' ', 1)[0] + '…'
+    kind = ask_kind(question)
     best = max(range(len(sents)), key=lambda i: overlap(question, sents[i]))
+    s = sents[best]
+    # Re-pick the answering sentence only when the one the question's own words point at cannot be an
+    # answer: it is the question handed back, a step of the investigation, or a "when" answer with no time
+    # in it. A reveal that already answers is left alone -- a re-pick that fires everywhere trades good
+    # reveals for guesses (see the note above).
+    if kind != 'fact' and (_echo(s, question)
+                           or (is_step(s) and not HOWTO.search(question or ''))
+                           or (kind == 'when' and not evidence(s, 'when'))):
+        rival = _best_idx(sents, question, kind)
+        if rival != best and overlap(question, sents[rival]) >= 1:
+            best = rival
     lo = hi = best
     while True:
         grew = False
+        # The neighbour before the answer is often the procedure ("Next, you place both hands together in
+        # the tap water"), and a reveal that opens on a step teaches a child to answer an explanation with
+        # instructions (#326). Skip a step on the left and take the next sentence instead.
         for cand in (lo - 1, hi + 1):
-            if 0 <= cand < len(sents) and len(' '.join(sents[min(lo, cand):max(hi, cand) + 1])) <= cap:
+            if not (0 <= cand < len(sents)):
+                continue
+            if cand < lo and kind != 'fact' and is_step(sents[cand]) and not HOWTO.search(question or ''):
+                continue
+            if len(' '.join(sents[min(lo, cand):max(hi, cand) + 1])) <= cap:
                 lo, hi = min(lo, cand), max(hi, cand)
                 grew = True
         if not grew:
