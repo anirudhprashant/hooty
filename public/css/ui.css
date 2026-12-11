@@ -1003,12 +1003,21 @@ body.hl-on .key {
    same card is set for the width it is actually read on, so a comma never falls off the bottom. */
 @media (max-width: 480px) {
   .lesson .activity { padding: var(--s4); }
-  .lesson .activity__prompt { font-size: 1.1875rem; line-height: 1.32; margin-bottom: var(--s4); }
-  .lesson .options { gap: var(--s2); }
-  .lesson .option { min-height: 48px; padding: 10px var(--s3); gap: 10px; }
+  .lesson .activity__prompt { font-size: 1.1875rem; line-height: 1.32; margin-bottom: 12px; }
+  .lesson .options { gap: 6px; }
+  .lesson .option { min-height: 48px; padding: 8px var(--s3); gap: 10px; }
   .lesson .option__text { font-size: 1rem; line-height: 1.3; }
   .lesson .option__key { width: 28px; height: 28px; flex-basis: 28px; font-size: var(--fs-xs); }
   .lesson .activity__actions { margin-top: var(--s4); }
+  /* A hint is the one line a retry hangs on, so it sits tight: same words, 8 px padding instead of 12. */
+  .lesson .hint-note { margin: 6px 0 10px; padding: 8px 12px; font-size: 1rem; line-height: 1.4; }
+}
+/* On a short phone a warm-up question draws its picture (a rows-of-ten array can be 175 px tall), and the picture
+   plus a hint plus four options pushed the last option under a 360x740 fold. The picture gives first because it
+   is the thing that scales: the number stays countable at 104 px, where a six-row array still shows every dot. */
+@media (max-width: 480px) and (max-height: 800px) {
+  .lesson .model-fig { margin: 6px 0 10px; }
+  .lesson .model-fig .model { max-height: 104px; width: auto; height: auto; max-width: 100%; }
 }
 
 /* ===== the feedback sheet on a phone: it comes up from the bottom ===========
