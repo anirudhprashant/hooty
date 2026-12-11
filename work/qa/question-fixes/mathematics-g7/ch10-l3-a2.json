@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch10-l3",
+ "id": "ch10-l3-a2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What does 4 × 2 mean in the text?",
+  "options": [
+   "Add 2 positive tokens 4 times",
+   "Remove 2 positive tokens 4 times",
+   "Add 2 negative tokens 4 times",
+   "Remove 2 negative tokens 4 times"
+  ],
+  "answer": 0,
+  "explanation": "Good choice. The multiplication repeats the same token action."
+ },
+ "after": {
+  "prompt": "In the lesson's token model, which action does (−4) × 2 describe?",
+  "options": [
+   "Remove 2 positive tokens 4 times",
+   "Add 2 positive tokens 4 times",
+   "Add 2 negative tokens 4 times",
+   "Remove 4 negative tokens 2 times"
+  ],
+  "answer": 0,
+  "explanation": "The multiplier −4 says remove, and it repeats 4 times. The 2 says two positive tokens each time. So (−4) × 2 removes 2 positive tokens 4 times, leaving a product of −8.",
+  "why": {
+   "Add 2 positive tokens 4 times": "That is the action for 4 × 2, which gives +8. The minus on the 4 changes the action to removing.",
+   "Add 2 negative tokens 4 times": "The multiplier's minus sign means remove, not add. Adding negative tokens is a different action, even though it also reaches −8.",
+   "Remove 4 negative tokens 2 times": "Removing negative tokens adds positives, so this action ends at +8. It is not what (−4) × 2 describes."
+  }
+ },
+ "why": "the old feedback only said 'the multiplication repeats the same token action' and never explained the sign; the new card asks which action the minus multiplier describes and each distractor is a real confusion between removing positives and adding negatives"
+}

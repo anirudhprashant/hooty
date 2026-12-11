@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-l1",
+ "id": "ch6-l1-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Children 1, 2, and 3 call 0, 0, and 1. In the shown arrangement, who is taller than child 3?",
+  "options": [
+   "Child 1 is taller than child 3, but child 2 is not.",
+   "Child 2 is taller than child 3, but child 1 is not.",
+   "Both children 1 and 2 are taller than child 3.",
+   "Neither child 1 nor child 2 is taller than child 3."
+  ],
+  "answer": 1,
+  "explanation": "Child 2 must be the one taller than child 3."
+ },
+ "after": {
+  "prompt": "In a line of children, each child calls out how many children in front are taller. A child calls out 0. What must be true?",
+  "options": [
+   "No child in front is taller than the child.",
+   "The child is the shortest in the whole line.",
+   "Nobody is standing in front of the child.",
+   "The child is exactly the same height as everyone in front."
+  ],
+  "answer": 0,
+  "explanation": "The call counts only taller children in front. A call of 0 means none of them is taller. They could be shorter or the same height, and children behind are not counted.",
+  "why": {
+   "The child is the shortest in the whole line.": "Only the children in front are compared. Children behind could be shorter than the caller, so a 0 does not make the child the shortest.",
+   "Nobody is standing in front of the child.": "There can be children in front. A 0 means none of them is taller, not that the line is empty.",
+   "The child is exactly the same height as everyone in front.": "A 0 means nobody in front is taller. It does not say they are the same height, only that they are not taller."
+  }
+ },
+ "why": "the old card pointed at a 'shown arrangement' the card cannot show, so nobody could answer it; the new one makes the child interpret a call of 0, with 'empty line' and 'shortest in line' as the real misconceptions"
+}
