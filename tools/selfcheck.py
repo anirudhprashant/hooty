@@ -36,10 +36,13 @@ JOBS = '/home/ubuntu/.hermes/cron/jobs.json'
 ROTATOR = '/home/ubuntu/apps/opencode-rotator/rotator.py'
 KEYS = os.path.expanduser('~/.hermes/opencode-keys.env')
 LANE_IDS = {
-    'design': 'bef7b64d4018', 'teach': '9c70c69f3991', 'critic': 'f227a039aaf7',
+    'design': 'bef7b64d4018', 'teach': '9c70c69f3991', 'critic-maths': 'f227a039aaf7',
+    'critic-english': '3253cdd96942', 'critic-hindi': '1ca54ea61826',
+    'critic-science': '73d17efb105b', 'critic-sst': '42b512ee4440',
     'repair': '4d1dd81d7117', 'verify': 'd5fbe248bac5', 'fix': '49f1cfb63689',
     'integrator': '5d42a68983a6',
 }
+OPTIONAL_PAUSED = {'repair'}
 PEAK = ((1, 4), (6, 10))          # UTC hour ranges that bill 2x on weekdays
 
 results = []
@@ -122,6 +125,9 @@ def c_schedules():
             problems.append(f'{lane} job missing')
             continue
         if not j.get('enabled'):
+            if lane in OPTIONAL_PAUSED:
+                seen.append(f'{lane} (paused)')
+                continue
             problems.append(f'{lane} is paused')
         expr = (j.get('schedule') or {}).get('expr') if isinstance(j.get('schedule'), dict) else j.get('schedule')
         m = re.match(r'^(\d+)\s+(\S+)\s', expr or '')

@@ -8,17 +8,6 @@
   "recall-only"
  ],
  "before": {
-  "prompt": "Which is another name for a quadrilateral?",
-  "options": [
-   "line",
-   "4-gon",
-   "triangle",
-   "circle"
-  ],
-  "answer": 1,
-  "explanation": "Good choice! Quadrilaterals are also called 4-gons."
- },
- "after": {
   "prompt": "A tiling covers a flat surface with copies of one shape, with no gaps and no overlaps. Which shape can tile the plane?",
   "options": [
    "Any fixed parallelogram.",
@@ -27,12 +16,23 @@
    "Only shapes with four equal sides."
   ],
   "answer": 0,
-  "explanation": "A parallelogram tiles because copies of it can be placed side by side with no gap: opposite sides are equal and parallel. A square is only one kind of parallelogram, and a shape with a dent leaves gaps, so not every four-sided shape tiles. The lesson’s grid sticks show the same idea with pins at the crossings.",
+  "explanation": "A parallelogram tiles because copies of it can be placed side by side with no gap: opposite sides are equal and parallel. A square is only one kind of parallelogram, and a shape with a dent leaves gaps, so not every four-sided shape tiles. The lesson’s grid sticks show the same idea with pins at the crossings."
+ },
+ "after": {
+  "prompt": "A tiling covers a flat surface with copies of one shape, with no gaps and no overlaps. Which statement about tiling and quadrilaterals is true?",
+  "options": [
+   "Any fixed parallelogram can tile the plane, even when its angles are not 90°.",
+   "Only rectangles and squares can tile the plane, because tiling needs 90° corners.",
+   "A shape with three collinear vertices still makes a true four-cornered quadrilateral.",
+   "Only shapes with four equal sides can tile a flat surface without gaps."
+  ],
+  "answer": 0,
+  "explanation": "Any fixed parallelogram can tile the plane because copies placed side by side fit with no gaps or overlaps, even when its angles are not 90°. Squares and rectangles are special cases, not the only parallelograms that tile.",
   "why": {
-   "Only a square, because all its angles are right angles.": "Right angles are not required; any fixed parallelogram tiles.",
-   "Any quadrilateral, including a shape with a dent.": "A dent leaves gaps when copies are placed together, so a non-convex shape does not tile this way.",
-   "Only shapes with four equal sides.": "A parallelogram needs opposite sides equal, not all four; a rectangle tiles without four equal sides."
+   "Only rectangles and squares can tile the plane, because tiling needs 90° corners.": "A grid of pinned sticks can tilt away from 90° and every parallelogram in it still tiles without gaps.",
+   "A shape with three collinear vertices still makes a true four-cornered quadrilateral.": "Three collinear points lie on one straight line, so they cannot form a true four-cornered quadrilateral.",
+   "Only shapes with four equal sides can tile a flat surface without gaps.": "Opposite sides being equal and parallel is enough; a rectangle tiles without having four equal sides."
   }
  },
- "why": "the old card asked for another name for a quadrilateral and offered line, triangle and circle; the new one tests the lesson's tiling fact and separates parallelogram from square and from a dented shape."
+ "why": "rewrote mathematically false concave-quadrilateral claim; now tests fixed-parallelogram tiling and collinear vertices accurately"
 }

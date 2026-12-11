@@ -49,6 +49,12 @@ function checkActivity(a, where, seenIds) {
       if (typeof a.answer !== 'number') { err(where, 'mcq "answer" must be the index of the correct option'); break; }
       if (a.answer < 0 || a.answer >= a.options.length) err(where, `mcq answer index ${a.answer} out of range`);
       if (!a.prompt) err(where, 'missing "prompt"');
+      if (a.why && typeof a.why === 'object' && !Array.isArray(a.why)) {
+        const optSet = new Set(a.options);
+        for (const k of Object.keys(a.why)) {
+          if (!optSet.has(k)) err(where, `mcq why has orphan key not in options: ${JSON.stringify(k)}`);
+        }
+      }
       break;
     }
     case 'truefalse':

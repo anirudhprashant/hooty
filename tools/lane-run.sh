@@ -20,8 +20,10 @@ case "$LANE" in
   critic-hindi)   JOB=1ca54ea61826 ;;
   critic-english) JOB=3253cdd96942 ;;
   critic-science) JOB=73d17efb105b ;;
+  critic-maths)   JOB=f227a039aaf7 ;;
+  critic-sst)     JOB=42b512ee4440 ;;
   text-repair)    JOB=4d1dd81d7117 ;;
-  *) echo "usage: lane-run.sh <design|teach|verify|fix|integrator|critic|critic-hindi|critic-english|critic-science|text-repair> [--check]"; exit 2 ;;
+  *) echo "usage: lane-run.sh <design|teach|verify|fix|integrator|critic|critic-hindi|critic-english|critic-science|critic-maths|critic-sst|text-repair> [--check]"; exit 2 ;;
 esac
 
 # 1. the ledger: a run that is running, or one the scheduler lost track of, is a live run

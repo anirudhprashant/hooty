@@ -41,7 +41,13 @@ OWNERS = [
     ('critic-hindi', ['work/qa/question-fixes/hindi-*', 'work/qa/question-review-critic-hindi.json',
                       'work/qa/finds-critic-hindi.md']),
     ('critic-science', ['work/qa/question-fixes/science-*', 'work/qa/question-fixes/class6-science/**',
+                        'work/qa/question-fixes/the-world-around-us-*',
                         'work/qa/question-review-critic-science.json', 'work/qa/finds-critic-science.md']),
+    ('critic-maths', ['work/qa/question-fixes/mathematics-*',
+                      'work/qa/question-review-critic-maths.json', 'work/qa/finds-critic-maths.md']),
+    ('critic-sst', ['work/qa/question-fixes/social-science-*', 'work/qa/question-fixes/class6-sst/**',
+                    'work/qa/question-fixes/class6-sst*',
+                    'work/qa/question-review-critic-sst.json', 'work/qa/finds-critic-sst.md']),
     ('question critic', ['work/qa/question-fixes/**', 'work/qa/question-review.json']),
     ('text repair', ['tools/kannada-repair.py', 'work/qa/kannada-overrides.json']),
     ('nobody', ['tools/publish.py', 'tools/pack-counts.py', 'tools/lane-preflight.py',
@@ -54,7 +60,8 @@ OWNERS = [
 
 BRANCHES = {'shift/design': 'design', 'shift/teach': 'teach', 'shift/fix': 'fix',
             'shift/critic-english': 'critic-english', 'shift/critic-hindi': 'critic-hindi',
-            'shift/critic-science': 'critic-science'}
+            'shift/critic-science': 'critic-science', 'shift/critic-maths': 'critic-maths',
+            'shift/critic-sst': 'critic-sst'}
 
 
 def owner_of(path):

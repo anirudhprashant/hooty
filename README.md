@@ -56,15 +56,22 @@ The aim is simple: a child should understand the idea, not just remember the sen
 
 ## 📚 Books so far
 
-| Class | Mathematics | Science | Social Science | English | Hindi |
-|:-----:|:-----------:|:-------:|:--------------:|:-------:|:-----:|
+All **43 NCERT books** (547 chapters, **3,625 lessons**) across **Classes 1 to 10** are live on [hooty.org](https://hooty.org/) and included in this repository:
+
+| Class | Mathematics | Science / The World Around Us | Social Science | English | Hindi |
+|:-----:|:-----------:|:-----------------------------:|:--------------:|:-------:|:-----:|
+| **1** | ✅ | — | — | ✅ | ✅ |
+| **2** | ✅ | — | — | ✅ | ✅ |
+| **3** | ✅ | ✅ *(The World Around Us)* | — | ✅ | ✅ |
+| **4** | ✅ | ✅ *(The World Around Us)* | — | ✅ | ✅ |
+| **5** | ✅ | ✅ *(The World Around Us)* | — | ✅ | ✅ |
 | **6** | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **7** | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **1 to 5, 8 to 10** | 🛠️ (Class 8 first) | 🛠️ | 🛠️ | 🛠️ | 🛠️ |
+| **8** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **9** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **10** | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-✅ on the site &nbsp;·&nbsp; 🛠️ being built, or waiting its turn
-
-Classes 3 to 5 study The World Around Us in place of Science and Social Science. Classes 1 and 2 have Maths, English and Hindi.
+Classes 3 to 5 study *The World Around Us* in place of Science and Social Science. Classes 1 and 2 have Mathematics, English and Hindi.
 
 ## 📄 Bring your own textbook
 
@@ -86,13 +93,17 @@ It is not perfect yet. If you spot a mistake, please tell us.
 
 ## 🛠️ Run it yourself
 
+Every built course (all 43 books across Classes 1 to 10) lives in `public/content/` and runs with plain JavaScript modules and no build step — what you read is what runs:
+
 ```bash
-python3 tools/serve.py
+git clone https://github.com/anirudhprashant/hooty.git
+cd hooty
+python3 tools/serve.py --host 127.0.0.1 --port 8111
 ```
 
-Plain JavaScript modules and no build step, so what you read is what runs.
+Then open `http://127.0.0.1:8111/` in your browser. (`tools/serve.py` serves `public/` with the right MIME types and SPA routes; any static HTTP server works too.)
 
-The read-aloud recordings and the textbooks themselves aren't kept in this repo. `tools/make-audio.py` records the audio, and the tools download the books from [ncert.nic.in](https://ncert.nic.in/textbook.php).
+The read-aloud recordings and the raw textbook PDFs aren't kept in this repo. `tools/make-audio.py` records the audio, and the tools download the textbooks from [ncert.nic.in](https://ncert.nic.in/textbook.php).
 
 | Folder | What lives there |
 |---|---|

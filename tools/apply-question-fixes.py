@@ -245,6 +245,9 @@ def already(item, after):
             want = {option: why[option] for option in after['options']
                     if option != after['options'][after['answer']] and why.get(option)}
             return (item.get('why') or {}) == want
+        if isinstance(item.get('why'), dict):
+            valid = set(after['options']) - {after['options'][after['answer']]}
+            return all(k in valid and v for k, v in item['why'].items())
         return True
     return True
 
@@ -263,6 +266,13 @@ def write(slot, after):
         if isinstance(why, dict):
             item['why'] = {option: why[option] for option in after['options']
                            if option != after['options'][after['answer']] and why.get(option)}
+        elif isinstance(item.get('why'), dict):
+            valid = set(after['options']) - {after['options'][after['answer']]}
+            kept = {k: v for k, v in item['why'].items() if k in valid and v}
+            if kept:
+                item['why'] = kept
+            else:
+                item.pop('why', None)
     elif slot['kind'] == 'assertion':
         item['why'] = after['explanation']
     else:
@@ -330,12 +340,27 @@ def drop_plain(book, prompts):
     return len(gone)
 
 
+def unfair_after(after):
+    opts = after.get('options') or []
+    ans = after.get('answer')
+    if not isinstance(ans, int) or not 0 <= ans < len(opts):
+        return 'bad answer index'
+    right = opts[ans]
+    rest = [x for i, x in enumerate(opts) if i != ans]
+    if rest and len(right) > 25 and len(right) > 1.6 * max(map(len, rest)):
+        return 'answer is the longest by far (>1.6x, assemble-pack will drop this card)'
+    return None
+
+
 def apply_fix(book, record, dry):
     qid = record['id']
     if record.get('after') is None:
         # A card the lesson's own source cannot support: the critic writes what is missing instead of
         # inventing a question. Nothing to apply, and not a failure.
         return 'needs-source', f'{qid}: {record["lesson"]} ({record.get("needs-source", "")[:80]})'
+    bad_reason = unfair_after(record['after'])
+    if bad_reason:
+        return 'unfair', f'{qid}: {bad_reason}'
     slots = locate(book, qid, record.get('before'))
     if not slots:
         return 'missing', f'{qid}: no source question with this id in {os.path.relpath(work_dir(book), ROOT)}'
@@ -379,7 +404,7 @@ def main():
         parser.error('name one book, or --all')
 
     books = books_with_fixes() if args.all else [args.book]
-    tally = {'applied': 0, 'already': 0, 'missing': 0, 'mismatch': 0, 'needs-source': 0}
+    tally = {'applied': 0, 'already': 0, 'missing': 0, 'mismatch': 0, 'needs-source': 0, 'unfair': 0}
     for book in books:
         records = [json.load(open(path)) for path in sorted(glob.glob(f'{FIXES}/{book}/*.json'))]
         if not records:
@@ -392,8 +417,8 @@ def main():
     verb = 'would apply' if args.dry else 'applied'
     print(f'{verb} {tally["applied"]}, already in place {tally["already"]}, '
           f'needs source {tally["needs-source"]}, '
-          f'missing {tally["missing"]}, refused {tally["mismatch"]}')
-    return 1 if tally['missing'] or tally['mismatch'] else 0
+          f'missing {tally["missing"]}, refused {tally["mismatch"]}, unfair {tally["unfair"]}')
+    return 1 if tally['missing'] or tally['mismatch'] or tally['unfair'] else 0
 
 
 if __name__ == '__main__':

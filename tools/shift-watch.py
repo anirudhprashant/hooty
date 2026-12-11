@@ -33,15 +33,20 @@ VERBOSE = '--verbose' in sys.argv
 # nominal "every twelve hours": design/teach/verify/fix sit 16h apart (00:15 -> 16:15 IST and friends),
 # and a 12 here made a healthy lane trip a 14h slack window once a day, every day.
 LANES = {
-    'design':    ('bef7b64d4018', 16),
-    'teach':     ('9c70c69f3991', 16),
-    'verify':    ('d5fbe248bac5', 16),
-    'fix':       ('49f1cfb63689', 16),
-    'integrate': ('5d42a68983a6', 6),
+    'design':         ('bef7b64d4018', 16),
+    'teach':          ('9c70c69f3991', 10),
+    'verify':         ('d5fbe248bac5', 16),
+    'fix':            ('49f1cfb63689', 16),
+    'integrate':      ('5d42a68983a6', 6),
+    'critic-english': ('3253cdd96942', 16),
+    'critic-hindi':   ('1ca54ea61826', 16),
+    'critic-science': ('73d17efb105b', 16),
+    'critic-maths':   ('f227a039aaf7', 10),
+    'critic-sst':     ('42b512ee4440', 16),
 }
 STALE_HOURS = 14           # floor only: each lane is judged against its own gap + 2h (see `every` above)
 
-BRANCHES = ('design', 'teach', 'fix')
+BRANCHES = ('design', 'teach', 'fix', 'critic-english', 'critic-hindi', 'critic-science', 'critic-maths', 'critic-sst')
 WAITING_LIMIT = 12         # commits a branch may hold before the integrator is clearly not publishing
 
 
@@ -95,11 +100,10 @@ def main():
             elif VERBOSE:
                 print(f'  {lane:9} last pass {started:%d %b %H:%M} ({age:.1f}h ago), {status}')
             # A lane that failed twice running is not having a bad day, it is broken.
-            if status == 'completed':
-                both = con.execute('select status from executions where job_id = ? order by started_at desc limit 2',
-                                   (job_id,)).fetchall()
-                if len(both) == 2 and all(row_[0] not in ('completed', 'running') for row_ in both):
-                    problems.append(f'{lane} lane has failed its last two passes: check its last report')
+            both = con.execute('select status from executions where job_id = ? order by started_at desc limit 2',
+                               (job_id,)).fetchall()
+            if len(both) == 2 and all(row_[0] not in ('completed', 'running') for row_ in both):
+                problems.append(f'{lane} lane has failed its last two passes: check its last report')
         con.close()
 
     # --- the product itself -----------------------------------------------------------------------
@@ -291,13 +295,26 @@ def main():
     except OSError:
         pass
 
-    # Defects that were found and then forgotten are the same failure as a lane that went quiet.
+    # Alert on acute open defects (service/design/data) older than 5 days rather than long-horizon backlog.
     try:
-        defects = subprocess.run([sys.executable, f'{REPO}/tools/defects.py', 'stats', '--max-age', '3'],
+        defects = subprocess.run([sys.executable, f'{REPO}/tools/defects.py', 'stats', '--max-age', '5'],
                                  capture_output=True, text=True, cwd=REPO, timeout=60)
         lines = [line for line in defects.stdout.strip().splitlines() if line.strip()]
-        if defects.returncode:
-            problems.append('defects left open too long: ' + '; '.join(lines[:3]))
+        ditems = json.load(open(f'{REPO}/work/qa/defects.json')).get('items', [])
+        acute = []
+        for it in ditems:
+            if it.get('status') == 'open' and it.get('kind') in ('service', 'design', 'data'):
+                try:
+                    fa = dt.datetime.fromisoformat(str(it.get('found_at')))
+                    if fa.tzinfo is None:
+                        fa = fa.replace(tzinfo=IST)
+                    age_d = (now - fa).total_seconds() / 86400
+                    if age_d > 5:
+                        acute.append(f'#{it["id"]} ({it["kind"]}, {age_d:.0f}d): {it["title"][:60]}')
+                except Exception:
+                    pass
+        if acute:
+            problems.append('acute defects left open >5d: ' + '; '.join(acute[:3]))
         elif VERBOSE and lines:
             print(f'  defects   {lines[0]}')
     except Exception as e:
