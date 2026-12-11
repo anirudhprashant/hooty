@@ -96,12 +96,20 @@ export function annotate(root, matcher, onTap) {
         changed = true;
         frag.append(text.slice(last, m.index));
         const shown = m[0];
-        frag.append(el('button', {
+        const btn = el('button', {
           class: 'term', type: 'button', 'aria-haspopup': 'dialog',
           'aria-label': t('tapForMeaning', { word: shown }),
           onclick: (e) => { e.preventDefault(); onTap(entry, e.currentTarget); },
-        }, [shown]));
-        last = m.index + m[0].length;
+        }, [shown]);
+        const end = m.index + m[0].length;
+        const pm = text.slice(end).match(/^[.,;:!?…’”)\]]+/);
+        if (pm) {
+          frag.append(el('span', { class: 'term-wrap', style: 'white-space:nowrap' }, [btn, pm[0]]));
+          last = end + pm[0].length;
+        } else {
+          frag.append(btn);
+          last = end;
+        }
       }
       if (changed) {
         frag.append(text.slice(last));
