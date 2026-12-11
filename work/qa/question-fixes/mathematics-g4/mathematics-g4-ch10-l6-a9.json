@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch10-l6",
+ "id": "ch10-l6-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which pair has a difference of 1257?",
+  "options": [
+   "Passion fruit and orange juice bottles",
+   "Guava and pineapple juice bottles",
+   "Orange and guava juice bottles",
+   "Visitors in November and October"
+  ],
+  "answer": 2,
+  "explanation": "Orange juice has 1257 more bottles than guava juice."
+ },
+ "after": {
+  "prompt": "Orange juice bottles number 1257 more than guava bottles. Passion fruit bottles number 1417 more than orange bottles. Which juice has the most bottles?",
+  "options": [
+   "Passion fruit juice",
+   "Orange juice",
+   "Guava juice",
+   "Pineapple juice"
+  ],
+  "answer": 0,
+  "explanation": "Passion fruit is 1417 more than orange, and orange is already 1257 more than guava, so passion fruit is the largest. Comparing the differences saves finding any totals.",
+  "why": {
+   "Orange juice": "Orange is more than guava, but passion fruit is 1417 more than orange.",
+   "Guava juice": "Guava is below orange, so it cannot be the most.",
+   "Pineapple juice": "The text puts pineapple below guava, at the bottom of the order."
+  }
+ },
+ "why": "the juice pair question leaned on a table the card did not show; the rewrite compares the stated differences directly, the lesson's own shortcut"
+}
