@@ -1,3 +1,71 @@
+# Fix lane handoff — 2026-12-12 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`787b9b41`). Worked the 03:00 verify report, findings 1–3.
+One new picture file, three packs rebuilt (`mathematics-g5`, `science-g9`, `hindi-g2`) and two engine/CSS
+edits. Register: **#383, #384, #385 fixed**. Publish triggered (`5d42a68983a6`).
+
+## #383 (verify finding 1) — a hook no longer shows a picture that contradicts its own question
+
+**Before:** `mathematics-g5-ch2-l3`'s hook asked *"Ready to discover which chikki fraction is bigger
+without counting every piece?"* over a photo of **Gujarati thepla**; `science-g9-ch10-l2`'s hook asked
+*"Could you hear a bell if all the air disappeared?"* over a photo of a **bamboo flute**.
+
+**Cause, both halves.** `ch02/images.json` had pictures only for lessons 4 and 5, so `assemble-pack.py`'s
+"share the chapter's first good picture" fallback handed lessons 1–3, boss and exam lesson 4's thepla
+photo — a picture that belongs to another lesson's story. `ch10/images.json` has one picture, the
+chapter's flute, and every lesson inherits it.
+
+**What changed.**
+
+1. `work/mathematics-g5/ch02/images.json` gains a real chikki picture for lesson 3, the lesson its hook
+   is about: `media/ch2-l3-peanut-chikki-caramel-a52fbe.webp`, 1280x800, from Commons
+   `File:Peanut Chikki With Caramel.jpg` (Prakrutim, CC BY-SA 4.0). The portrait original is fitted whole
+   onto its own black background, so the full stack including its base is in frame at the card's 16:10 —
+   nothing cut, nothing added. Caption is the picture's own description: "Peanut chikki, peanuts set in
+   caramelised sugar."
+2. `public/engine/core/widgets.js` `HOOK_ART` gains `soundtravel: { air: 60 }`, so a lesson whose hook
+   asks about a bell in a jar opens on the **simulation's own drawing of that experiment** (glass jar,
+   bell, pump, ear, dots of air, "air inside the jar: 60%") instead of the chapter photo. Air is 60%, not
+   0, on purpose: the picture sets the experiment up without printing the answer the hook asks for. This
+   is the mechanism `position` already used for "where is the ball hiding".
+
+**After, measured.** Maths hook at 390x844: the scene image is
+`ch2-l3-peanut-chikki-caramel-a52fbe.webp` at its natural 1280x800 in the 210 px band, credit "Picture:
+Prakrutim, CC BY-SA 4.0, via Wikimedia Commons", scene 80–368 inside the fold, no console or request
+error; the lesson plays **24 steps, celebrated, 11/11**. Science hook at 390x844: the figure is the sim
+SVG (`glass jar`, `bell`, `ear`, `pump`, `air inside the jar: 60%`), 172 px tall, scene 80–360, **no
+flute, no photo, no credit line**; the lesson plays **25 steps, celebrated, 10/10**.
+
+**Left on this defect:** the fallback still shares "the chapter's first good picture" with any lesson
+that has none — that is what produced the thepla. Fixing it properly is a per-lesson picture rule in
+`assemble-pack.py`/`find-images.py` and belongs to design; noted in the queue, not half-changed.
+
+## #384 (verify finding 2) — the phone credit line is 14 px again
+
+`public/css/ui.css:1061` set `.lesson__scene-cap span.credit-note` to `0.8125rem` (13 px) inside the
+`max-width: 520px` block, overriding #46's `1rem` rule on every phone. Now `0.875rem` (14 px), the design
+bar's floor, weight 400 so it still reads quieter than the caption. **Measured at 390:** computed
+`font-size: 14px` on `mathematics-g5-ch2-l3`, `science-g9-ch10-l1` and `hindi-g2-ch4-l4`.
+
+## #385 (verify finding 3) — "er and author was Wikicheng"
+
+The mangled Commons creator field lived in `work/science-g9/ch10/images.json` (2 entries) and
+`work/hindi-g2/ch04/images.json` (1). Creator is now `Wikicheng`, credit text "Wikicheng, Public domain,
+via Wikimedia Commons". **Seen in the rebuilt packs at 390:** `science-g9-ch10-l1` reads "Picture:
+Wikicheng, Public domain, via Wikimedia Commons"; `hindi-g2-ch4-l4` reads
+"चित्र: Wikicheng, Public domain, via Wikimedia Commons". No other file in `work/` carries the string.
+
+**Gates:** `hindi-scan` on the local packs **0 lessons**; `text-gate --self-test` 8 broken caught / 12
+clean / 2 reorders / 2 refused; pack diff for `mathematics-g5` and `science-g9` is image and credit fields
+only (no question, option, answer or body string touched); `hindi-g2`'s diff is the one credit entry.
+
+**Left (not mine to finish):** **#386** the hook is not first on 20 lessons (a builder path keeps the
+chapter JSON's order) — needs one decision, sort the hook to the front in the assembler or touch 20
+sources; **#387** 7 checkpoints tick a keyword-only sentence (the tick comes from the page, same family as
+#350/#326/#310, teach); design's per-lesson picture rule; data #371/#12/#335.
+
+---
+
 # Fix lane handoff — 2026-12-11 22:45 IST pass
 
 Branch `shift/fix`, merged main at start (`2995e566`). Worked the 22:00 verify report, finding 1 (#358).
