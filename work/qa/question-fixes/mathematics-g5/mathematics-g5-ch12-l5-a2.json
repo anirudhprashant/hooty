@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch12-l5",
+ "id": "mathematics-g5-ch12-l5-a2",
+ "fails": [
+  "evidence-only",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many minutes are equal to 2 hours?",
+  "options": [
+   "60 minutes",
+   "120 minutes",
+   "180 minutes",
+   "320 seconds"
+  ],
+  "answer": 1,
+  "explanation": "The text shows that two hours are equal to 120 minutes."
+ },
+ "after": {
+  "prompt": "A bus ride lasts 2 hours. The bus has already travelled for 35 minutes. How many minutes of the ride are left?",
+  "options": [
+   "85 minutes",
+   "155 minutes",
+   "95 minutes",
+   "35 minutes"
+  ],
+  "answer": 0,
+  "explanation": "Two hours is 2 × 60 = 120 minutes, so subtract the 35 minutes already travelled: 120 − 35 = 85 minutes left.",
+  "why": {
+   "155 minutes": "That adds 120 and 35; the minutes already travelled must be subtracted.",
+   "95 minutes": "That is 120 − 25; the bus has used 35 minutes, not 25.",
+   "35 minutes": "That is the time already travelled, not the time left."
+  }
+ },
+ "why": "the old card was a straight recall of 2 hours = 120 minutes with '320 seconds' as a non-option; the new one converts the hours and then uses the value, which is the skill the lesson's examples practise"
+}

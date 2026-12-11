@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch1-l2",
+ "id": "mathematics-g5-ch1-l2-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which number name has twenty-three thousand?",
+  "options": [
+   "ten thousand seven hundred forty-three",
+   "fifty-six thousand four hundred ninety-one",
+   "twenty-three thousand two hundred thirty"
+  ],
+  "answer": 2,
+  "explanation": "Twenty-three thousand two hundred thirty has twenty-three thousand."
+ },
+ "after": {
+  "prompt": "Which number is read as 'fifty-six thousand four hundred ninety-one'?",
+  "options": [
+   "56,419",
+   "5,641",
+   "56,491",
+   "65,491"
+  ],
+  "answer": 2,
+  "explanation": "The words give fifty-six thousand, which is 56, then four hundred ninety-one, which is 491. This means the number is 56,491.",
+  "why": {
+   "56,419": "The last part 419 is four hundred nineteen, not four hundred ninety-one.",
+   "5,641": "That is five thousand six hundred forty-one; it has only four digits, but fifty-six thousand needs five.",
+   "65,491": "That is sixty-five thousand four hundred ninety-one, with the first two digits swapped."
+  }
+ },
+ "why": "the old prompt echoed its own key: the option that literally began 'twenty-three thousand' was the answer, so no reading was needed; the new one goes from words to digits, where comma placement and the 419/491 order actually matter"
+}

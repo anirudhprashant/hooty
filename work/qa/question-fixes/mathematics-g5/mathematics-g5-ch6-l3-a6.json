@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch6-l3",
+ "id": "mathematics-g5-ch6-l3-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "A child wants to multiply 18 by 72 and begins by splitting 18 into 8 and 10. What is this first step called?",
+  "options": [
+   "Adding 18 to 72",
+   "Splitting into parts",
+   "Doubling 36",
+   "Taking half of 18"
+  ],
+  "answer": 1,
+  "explanation": "Splitting 18 into 8 and 10 is the first step of this method."
+ },
+ "after": {
+  "prompt": "The number 18 is separated into 8 and 10. Which calculation correctly uses this to find 18 × 5?",
+  "options": [
+   "8 × 5 + 10 × 5",
+   "8 + 10 × 5",
+   "8 × 5 × 10 × 5",
+   "8 × 10 + 5"
+  ],
+  "answer": 0,
+  "explanation": "Separate 18 into 10 and 8, multiply each part by 5, then add the two products: 10 × 5 = 50 and 8 × 5 = 40, so 50 + 40 = 90.",
+  "why": {
+   "8 + 10 × 5": "This multiplies only the 10 by 5 and then adds 8 once; both parts must be multiplied by 5.",
+   "8 × 5 × 10 × 5": "This multiplies the two products together instead of adding them.",
+   "8 × 10 + 5": "This uses 8 × 10, which is not part of finding 18 × 5."
+  }
+ },
+ "why": "the old prompt asked a child to name a step and one option ('splitting into parts') repeated the prompt's own words; it also used 18 × 72, a product the lesson never discusses (the lesson is 18 × 5). The new card makes the child carry out the separation method on the lesson's own product"
+}

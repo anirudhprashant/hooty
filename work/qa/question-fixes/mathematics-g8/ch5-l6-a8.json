@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch5-l6",
+ "id": "ch5-l6-a8",
+ "fails": [
+  "options-are-permutations",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "In WOW × 5 = MEOW, which set of values is correct?",
+  "options": [
+   "W = 5, O = 7, M = 2 and E = 8",
+   "W = 7, O = 5, M = 8 and E = 2",
+   "W = 5, O = 2, M = 8 and E = 7",
+   "W = 2, O = 7, M = 5 and E = 8"
+  ],
+  "answer": 0,
+  "explanation": "The text gives W as 5, O as 7, M as 2 and E as 8."
+ },
+ "after": {
+  "prompt": "In WOW × 5 = MEOW the letters stand for W = 5, O = 7, M = 2 and E = 8. Which line checks those values?",
+  "options": [
+   "575 × 5 = 2875",
+   "575 × 5 = 2785",
+   "557 × 5 = 2875",
+   "755 × 5 = 2875"
+  ],
+  "answer": 0,
+  "explanation": "W is 5 and O is 7, so WOW is 575. Five times 575 is 2875, and 2875 spells MEOW when M is 2, E is 8, O is 7 and W is 5.",
+  "why": {
+   "575 × 5 = 2785": "The digits of the answer are swapped. 575 × 5 is 2875, and only that product lets M be 2 and E be 8.",
+   "557 × 5 = 2875": "That number puts 7 in the hundreds place. WOW begins with W, which is 5, so it must start 57.",
+   "755 × 5 = 2875": "That swaps W and O at the front. W is 5, so the hundreds digit is 5 and the tens digit is 7."
+  }
+ },
+ "why": "all four options were the same four digits reshuffled, so a child could not check anything and guessed by shape; the new item makes the child build WOW from the letter values and test the product"
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch12-l4",
+ "id": "ch12-l4-a2",
+ "fails": [
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "What is the average family size of the class?",
+  "options": [
+   "5.22",
+   "36",
+   "The 18th value",
+   "The 19th value"
+  ],
+  "answer": 0,
+  "explanation": "The text gives the class average family size as 5.22."
+ },
+ "after": {
+  "prompt": "The class has 36 family-size values. Their average is 5.22 and the middle of the ordered list is 5. Which statement is true?",
+  "options": [
+   "The average and the middle value are different numbers, 5.22 and 5.",
+   "The average family size is also 5.",
+   "The average family size must be one of the 36 values.",
+   "The middle value is found by dividing 36 by 5.22."
+  ],
+  "answer": 0,
+  "explanation": "The average uses every value and comes out at 5.22. The median is the middle of the ordered list and is 5, because positions 15 to 23 all hold 5. An average need not equal any value in the list.",
+  "why": {
+   "The average family size is also 5.": "Five is the median, the middle value. The average is 5.22 because the larger families pull it up.",
+   "The average family size must be one of the 36 values.": "5.22 is not a family size at all. An average is a total shared out, so it can sit between the values.",
+   "The middle value is found by dividing 36 by 5.22.": "The median is a position, the middle value, not a division. With 36 values it comes from the 18th and 19th."
+  }
+ },
+ "why": "the distractors were '36' and 'the 18th value', which no child would pick, and the feedback only quoted the number; the new item separates average from median, which is the lesson's real idea, and each wrong option is a real confusion"
+}

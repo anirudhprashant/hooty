@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch1-l5",
+ "id": "mathematics-g5-ch1-l5-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "In Mira’s example, which final one-digit number is reached?",
+  "options": [
+   "9",
+   "7",
+   "3",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "The subtraction continues until a 1-digit number. Mira’s final number is 9."
+ },
+ "after": {
+  "prompt": "The digits 3 and 7 make 37 and 73. A child subtracts the smaller number from the larger: 73 − 37 = 36. To repeat the trick with 36, what should the child work out next?",
+  "options": [
+   "63 − 36",
+   "36 − 63",
+   "63 + 36",
+   "73 − 36"
+  ],
+  "answer": 0,
+  "explanation": "Repeating the trick means reversing the digits of 36 to get 63, then subtracting the smaller from the larger: 63 − 36 = 27. This means the trick continues until a one-digit number is reached.",
+  "why": {
+   "36 − 63": "This subtracts the larger number from the smaller, which gives a negative answer. Reverse to 63 first and keep the larger number in front.",
+   "63 + 36": "The trick uses a difference, not a sum.",
+   "73 − 36": "73 belongs to the first step; the new step must use the digits of 36."
+  }
+ },
+ "why": "the old card depended on 'Mira's example', which never appears in the lesson, so no child could answer it from the text; the new one builds the same reverse-and-subtract trick from the lesson's own 37/73 fact and asks for the next step"
+}

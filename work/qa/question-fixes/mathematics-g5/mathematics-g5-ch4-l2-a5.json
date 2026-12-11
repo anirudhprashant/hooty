@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch4-l2",
+ "id": "mathematics-g5-ch4-l2-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which calculation checks the amount of fuel added?",
+  "options": [
+   "18 + 47 = 65",
+   "18 - 47 = 65",
+   "65 + 18 = 47",
+   "47 - 18 = 65"
+  ],
+  "answer": 0,
+  "explanation": "The equation 18 + 47 = 65 checks the amount filled."
+ },
+ "after": {
+  "prompt": "The minibus had 18 litres, then 47 litres were added to make 65 litres. Which number sentence must also be true?",
+  "options": [
+   "47 − 18 = 65",
+   "65 + 18 = 47",
+   "65 − 47 = 18",
+   "18 − 47 = 65"
+  ],
+  "answer": 2,
+  "explanation": "If 18 + 47 = 65, then subtracting the part added from the total gives the starting amount: 65 − 47 = 18. Addition and subtraction undo each other, which is why subtracting 47 from 65 returns 18.",
+  "why": {
+   "47 − 18 = 65": "47 − 18 = 29, not 65. Subtraction does not give the total here.",
+   "65 + 18 = 47": "Adding the total and the starting amount makes 83, which is larger than both parts.",
+   "18 − 47 = 65": "18 is smaller than 47, so this subtraction goes below zero; it cannot give 65."
+  }
+ },
+ "why": "in the old card three options were arithmetically false statements, so a child could pick the keyed one by checking sums without knowing anything about inverse operations; the new options are all checkable and only the inverse relationship makes one true"
+}

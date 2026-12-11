@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch5-l2",
+ "id": "ch5-l2-a6",
+ "fails": [
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "If 8 exactly divides two numbers separately, what is true about their sum?",
+  "options": [
+   "The sum is not divisible by 8.",
+   "The sum is divisible by 8.",
+   "The sum is divisible by 7.",
+   "The sum is divisible by 12."
+  ],
+  "answer": 1,
+  "explanation": "When 8 divides both numbers separately, it also divides their sum."
+ },
+ "after": {
+  "prompt": "If 8 exactly divides two numbers separately, what is true about their sum?",
+  "options": [
+   "The sum is not divisible by 8.",
+   "The sum is divisible by 8.",
+   "The sum is divisible by 7.",
+   "The sum is divisible by 12."
+  ],
+  "answer": 1,
+  "explanation": "Each number is a whole count of 8s. Putting the two groups of 8 together still leaves groups of 8 with nothing over, so the sum divides by 8. It does not follow for 7 or 12: 8 + 8 = 16, and 16 divides by neither 7 nor 12.",
+  "why": {
+   "The sum is not divisible by 8.": "Adding groups of 8 can only make more 8s, so there is nothing left over.",
+   "The sum is divisible by 7.": "8 is not divisible by 7, and the sum need not be either. 8 + 8 = 16, and 16 does not divide by 7.",
+   "The sum is divisible by 12.": "A sum of 8s is a multiple of 8, not of 12. 8 + 8 = 16, and 16 does not divide by 12."
+  }
+ },
+ "why": "the feedback only restated the rule and never said why the other sums fail; the new explanation gives the reason and a counterexample for each wrong option"
+}
