@@ -18,6 +18,17 @@
    "fixes_written_after_pass": 17,
    "live_fixes_verified": 0,
    "note": "first fix batch for the book; every after card re-run through tools/question-audit.py faults() = clean, wrong options each carry a why line"
+  },
+  {
+   "date": "2026-12-11",
+   "book": "social-science-g9",
+   "read": 60,
+   "rewritten": 19,
+   "faults_per_100": 72,
+   "fixes_written_before_pass": 30,
+   "fixes_written_after_pass": 49,
+   "live_fixes_verified": 0,
+   "note": "picked g9 as the highest faults-per-100 book with fewest fixes; every after card clean under faults(), why line on all three wrong options, answer never the longest"
   }
  ],
  "coverage": {
@@ -44,10 +55,10 @@
   },
   "social-science-g9": {
    "questions": 1094,
-   "faults": 782,
-   "per_100": 71,
-   "fixes": 30,
-   "last_sample": null
+   "faults": 789,
+   "per_100": 72,
+   "fixes": 49,
+   "last_sample": "2026-12-11"
   },
   "social-science-g10": {
    "questions": 1661,
@@ -64,7 +75,17 @@
    "social-science-g9-ch1-l4-a2",
    "social-science-g9-ch10-l3-a2"
   ],
-  "result": "all three carry the rewritten prompt in https://hooty.org/content/packs/social-science-g9/pack.json"
+  "result": "all three carry the rewritten prompt in https://hooty.org/content/packs/social-science-g9/pack.json",
+  "class6_sst": {
+   "verified": 17,
+   "total": 17,
+   "result": "all 17 previous-pass files show the rewritten prompt in https://hooty.org/content/packs/class6-sst/pack.json"
+  },
+  "social_science_g9_all": {
+   "verified": 30,
+   "total": 30,
+   "result": "all 30 earlier g9 files live"
+  }
  },
- "next_book": "class6-sst (0 live fixes yet; finish coverage before moving to g9 at 71 per 100)"
+ "next_book": "social-science-g9 again (ch13 42 and ch11 39 no-reason cards), then g7 at 69 per 100 with 45 fixes"
 }
