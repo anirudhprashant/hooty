@@ -3,22 +3,9 @@
  "lesson": "social-science-g7-ch1-l6",
  "id": "social-science-g7-ch1-l6-a9",
  "fails": [
-  "recall-only",
-  "no-reason-given",
-  "no-line-on-wrong-option"
+  "options-are-permutations"
  ],
  "before": {
-  "prompt": "Where were freedom fighters jailed under very severe conditions?",
-  "options": [
-   "The Lakshadweep coral group",
-   "The Ganga-Brahmaputra delta",
-   "The high-rainfall Northeast hills",
-   "The Andaman and Nicobar islands"
-  ],
-  "answer": 3,
-  "explanation": "The text links the Andaman and Nicobar Islands with very severe jail conditions."
- },
- "after": {
   "prompt": "Lakshadweep and the Andaman and Nicobar Islands are both island groups. How do they differ?",
   "options": [
    "Lakshadweep is coral; the Andamans are volcanic.",
@@ -34,5 +21,21 @@
    "Both groups are built of river silt.": "River silt builds deltas such as the Sundarbans, not these island groups."
   }
  },
- "why": "the old card asked where freedom fighters were jailed, a fact the concept body never gives; it now asks the difference between the two island groups, which the body states, and each option is a swapped or merged version"
+ "after": {
+  "prompt": "Lakshadweep and the Andaman and Nicobar Islands are both island groups. How do they differ?",
+  "options": [
+   "Lakshadweep is coral; the Andamans are volcanic.",
+   "Both groups are made of coral.",
+   "Lakshadweep's reefs are volcanic, while the Andamans are coral.",
+   "Both groups are built of river silt."
+  ],
+  "answer": 0,
+  "explanation": "Lakshadweep's 36 islands are made from coral, while the Andaman and Nicobar group has more than 500 volcanic islands, so the two groups formed in different ways.",
+  "why": {
+   "Both groups are made of coral.": "That is true of Lakshadweep alone; the Andaman and Nicobar islands are volcanic.",
+   "Lakshadweep's reefs are volcanic, while the Andamans are coral.": "The two are the other way round: Lakshadweep is coral and the Andamans are volcanic.",
+   "Both groups are built of river silt.": "River silt builds deltas such as the Sundarbans, not these island groups."
+  }
+ },
+ "why": "the mirrored option repeated the same words in reverse; rephrased so the swap is still tested without a permutation shape"
 }
