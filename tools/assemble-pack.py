@@ -286,7 +286,9 @@ for u in pack['units']:
                       'explanation': (q['why'][q['answer']] if q['answer'] < len(q.get('why', [])) else '') or 'Think about why, using the idea from the lesson.', 'f': q.get('f', []), 'src': src(q.get('f', []))} for j, q in enumerate(qs, 1) if not is_meta(q.get('prompt'))]
             if rec.get('think'):
                 th = rec['think']
-                at = next((i for i, a in enumerate(teach) if a['type'] == 'concept'), len(teach) - 1) + 1
+                # after the whole teaching block, not after the first concept card: a split lesson
+                # has two concept cards and an example wedged between them breaks the pair (#276).
+                at = max((i for i, a in enumerate(teach) if a['type'] == 'concept'), default=len(teach) - 1) + 1
                 teach.insert(at, {'type': 'worked', 'id': f"{lesson['id']}-t1", 'difficulty': 1, 'tags': ['deep', 'think'], 'kicker': W('think_kicker'), 'prompt': th['problem'], 'steps': th['steps'], 'explanation': W('think'), 'f': th.get('f', []), 'src': src(th.get('f', []))})
             lesson['activities'] = teach + recall + comp + cards
         # Test practice: one extra stop per chapter with the styles of question school papers use. Lessons stay about learning.
@@ -332,7 +334,9 @@ for u in pack['units']:
             lesson['activities'] = [x for x in lesson['activities'] if x['type'] != 'explore']   # a chapter can persist between builds
             rec = EXPLORE.get(num(c), {}).get(lesson['id'].split('-l')[-1])
             if not rec or not rec.get('widget'): continue
-            at = next((i for i, a in enumerate(lesson['activities']) if a['type'] == 'concept'), -1) + 1
+            # after the whole teaching block: a split lesson has two concept cards and a simulation
+            # between them breaks the pair (#276).
+            at = max((i for i, a in enumerate(lesson['activities']) if a['type'] == 'concept'), default=-1) + 1
             lesson['activities'].insert(at, {'type': 'explore', 'id': f"{lesson['id']}-play", 'difficulty': 1, 'tags': ['explore'], 'widget': rec['widget'], 'params': rec.get('params') or {}, 'title': rec.get('title', ''), 'tasks': rec.get('tasks', []), 'takeaway': rec.get('takeaway', ''), 'explanation': rec.get('takeaway') or W('explore')})
 pack['units'] = [u for u in pack['units'] if u['chapters']]
 for u in pack['units']: u['chapters'].sort(key=num)
@@ -447,7 +451,7 @@ for u in pack['units']:
                         at = next((i for i, a in enumerate(rest) if a.get('difficulty', 2) >= 3), len(rest))
                         rest.insert(at, worked(w2, 2))
                     if w1:
-                        at = next((i for i, a in enumerate(teach) if a['type'] == 'concept'), -1) + 1
+                        at = max((i for i, a in enumerate(teach) if a['type'] == 'concept'), default=-1) + 1
                         teach.insert(at, worked(w1, 1))
                     dropped['recall questions trimmed for problems'] = dropped.get('recall questions trimmed for problems', 0) + len(keep) - len([x for x in teach if x['type'] != 'worked']) - len([x for x in rest if x['type'] != 'worked'])
                     lesson['activities'] = keep = teach + rest
