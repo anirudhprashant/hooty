@@ -10,7 +10,7 @@
    "faults_per_100_after": null,
    "note": "First real pass on this book. 1,262 questions, 630 faults, zero prior rewrites (the 102 files from 2 Dec are the bulk explanation-only template and change no prompt or option). 60 read against the eight rules; 50 passed. The ten rewrites target the faults that make a card unanswerable or guessable, not the bare no-reason-given count: ch2-l5-d1 (80 x 10^5 was numerically equal to the keyed 8 x 10^6), ch7-l5-a8 (options repeated the prompt, so nothing was asked), ch3-l1-x2 (correct option was the longest line by 30 characters), ch4-l4-a5 (two options said perpendicular twice), ch4-l4-a6 (the 'less than 180 degrees' answer is true of drawing any polygon), ch5-l6-a8 (four permutations of the same digits), ch5-l2-d2 (broken sentence 'and The text then guarantees the difference'), ch12-l4-a2 (distractors 36 and 'The 18th value'), ch1-l1-a2 (asked the child to repeat a sentence), ch5-l2-a6 (restated rule, no counterexample). All ten dry-run clean against their source slots: 10 applied, 0 refused, 0 missing, 0 needs-source. Answer slots in this book are healthy (173/158/163/167).",
    "published": null,
-   "live_verified": "Not on hooty.org yet: the ten fixes are written to work/qa/question-fixes/mathematics-g8 and dry-run against work/mathematics-g8 sources; the teach lane applies them and the integrator publishes. Nothing of this pass has been applied to source, by design."
+   "live_verified": "Live on hooty.org: mathematics-g8-ch2-l5-d1 and mathematics-g8-ch7-l5-a8 read back from https://hooty.org/content/packs/mathematics-g8/pack.json on 11 Dec with the new prompts, keyed option text and explanations matching the fix files word for word (option order is reshuffled by the build, so the index differs). The 11 Dec g8 pass is now applied and published."
   },
   "mathematics-g5": {
    "last_reviewed": "2026-12-11",
@@ -21,19 +21,31 @@
    "note": "First real pass on this book. 1,232 questions, 577 faults (358 no-reason-given, 128 no-line-on-wrong-option, 44 options-are-permutations, 22 recall-only, 9 answer-is-the-longest-option, 9 evidence-only). 60 read against the eight rules; 46 passed. Two correctness faults led the list: ch9-l6-a8 claimed every multiple of 5 ends in 0 (3 × 5 = 15 ends in 5) and the lesson never teaches the ×5 pattern, and ch13-l5-a6 had two true options (a consecutive product is always even AND a common multiple). The rest target prompt-echo and story furniture (ch1-l2-a2, ch1-l2-a6, ch1-l3-a8, ch1-l5-a6, ch1-l5-a8, ch6-l1-a3, ch6-l3-a6, ch14-l3-a2), arithmetic that makes the answer checkable without the concept (ch4-l2-a5: three of four options are false equations), absurd generated distractors (ch6-l5-a8 offers 52 litres for 453 × 13), and definition-only cards (ch7-l4-a5, ch12-l5-a2). All 14 dry-run clean: 14 applied, 0 refused, 0 missing, 0 needs-source. Live answer slots are healthy (149/153/140/150 over 592 four-option cards); the source order bias 137/71/60/35 is removed by the build shuffle, so do not spend a pass on slots.",
    "published": null,
    "live_verified": "Not on hooty.org yet: the 14 fixes are written to work/qa/question-fixes/mathematics-g5 and dry-run against work/mathematics-g5 sources; the teach lane applies them and the integrator publishes."
+  },
+  "mathematics-g7": {
+   "last_reviewed": "2026-12-11",
+   "questions_read": 60,
+   "fixes_written": 16,
+   "faults_per_100_before": 43.6,
+   "faults_per_100_after": null,
+   "note": "First real pass on this book. 1,312 questions, 572 faults. The sample is the 60 worst cards, all with at least two faults: 50 no-reason-given, 46 no-line-on-wrong-option, 20 options-are-permutations, 15 recall-only. 16 rewrites target the faults that make a card unanswerable or false: ch6-l6-a5 rests on a false general claim (4+4+4=12, not a 4; only 5 and 0 work), ch6-l5-a5 keys the Fibonacci count 13 that the lesson never teaches, ch2-l3-d3 builds on a 29-rupee change premise that cannot fit a 50-rupee bill, and eight cards point at figures or stories they do not carry (shown arrangement, Ruby's expression, angle f, the room, Design A/B/C, Raja/Joy counts). The rest replace story furniture and definition-only cards with applications: ch1-l1-a2, ch1-l6-a2, ch2-l2-x1/x2, ch2-l5-a2, ch3-l2-a4, ch5-l1-a6, ch5-l6-a2, ch6-l1-d2, ch7-l2-a2, ch10-l3-a2, ch10-l6-a2, ch11-l1-a2. All 16 dry-run clean against their source slots: 16 applied, 0 refused, 0 missing, 0 needs-source. Answer slots in this book are healthy (185/191/145/133 over 654 four-option cards); the source order bias is removed by the build shuffle, so do not spend a pass on slots.",
+   "published": null,
+   "live_verified": "Not on hooty.org yet: the 16 fixes are written to work/qa/question-fixes/mathematics-g7 and dry-run against work/mathematics-g7 sources; the teach lane applies them and the integrator publishes."
   }
  },
  "overrides": [],
  "next": {
-  "book": "mathematics-g7",
-  "faults_per_100": 43.4,
-  "why": "With g8 and g5 read, the highest-rate never-reviewed book left is mathematics-g7 (1,312 questions, 569 faults, 43.4), then mathematics-g4 40.2 and mathematics-g6 37.5. g9 and g10 were read on 10 Dec; g1, g2 and g3 earlier."
+  "book": "mathematics-g4",
+  "faults_per_100": 40.2,
+  "why": "With g8, g5 and g7 read, the highest-rate never-reviewed book left is mathematics-g4 (1,188 questions, 481 faults, 40.2), then mathematics-g6 (848 questions, 321 faults, 37.5). g9 and g10 were read on 10 Dec; g1, g2 and g3 earlier."
  },
  "trail": [
   "10 Dec: mathematics-g9 (36 rewrites) and mathematics-g10 (38) written; both packs rebuilt locally and waiting on publish.",
   "11 Dec: mathematics-g8 first pass, 60 read, 10 rewrites, dry-run 10/10 clean.",
   "11 Dec: pipeline check passed. mathematics-g9-ch1-l2-a5 and mathematics-g9-ch1-l4-a4 read back live from https://hooty.org/content/packs/mathematics-g9/pack.json: prompt, correct-option text and explanation all match the 10 Dec fix files word for word, so the 10 Dec pass is now on the site.",
   "11 Dec: mathematics-g5 first pass, 60 read, 14 rewrites, dry-run 14/14 clean.",
-  "11 Dec: pipeline check re-read mathematics-g9-ch1-l2-a5 and mathematics-g9-ch1-l4-a4 from https://hooty.org/content/packs/mathematics-g9/pack.json (prompt and keyed option match the 10 Dec fix files word for word). The 11 Dec mathematics-g8 pass is not applied yet: work/mathematics-g8/ch01/ship/1.json still holds the old 'Who toggles every second locker?' card, so it is written but not live."
+  "11 Dec: pipeline check re-read mathematics-g9-ch1-l2-a5 and mathematics-g9-ch1-l4-a4 from https://hooty.org/content/packs/mathematics-g9/pack.json (prompt and keyed option match the 10 Dec fix files word for word). The 11 Dec mathematics-g8 pass is not applied yet: work/mathematics-g8/ch01/ship/1.json still holds the old 'Who toggles every second locker?' card, so it is written but not live.",
+  "11 Dec: mathematics-g7 first pass, 60 worst cards read, 16 rewrites, dry-run 16/16 clean, 0 refused/missing/needs-source.",
+  "11 Dec: pipeline check re-read mathematics-g8-ch2-l5-d1 and mathematics-g8-ch7-l5-a8 from https://hooty.org/content/packs/mathematics-g8/pack.json. Both carry the new prompt, keyed option text and explanation from the 11 Dec g8 fix files word for word, so the g8 pass is live; the earlier 'not applied' note was stale."
  ]
 }

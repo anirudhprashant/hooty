@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch2-l3",
+ "id": "ch2-l3-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "At a shop, Irfan receives twenty-nine rupees as change. The bill shows 30 + 5 × 4. Which method is correct?",
+  "options": [
+   "Multiply five and four, then add thirty.",
+   "Add thirty and five, then multiply four.",
+   "Add five and four, then multiply thirty.",
+   "Multiply thirty and four, then add five."
+  ],
+  "answer": 0,
+  "explanation": "This multiplies 5 and 4 before adding."
+ },
+ "after": {
+  "prompt": "A shop bill is written as 30 + 5 × 4. A child works out (30 + 5) × 4 = 140. Which method is correct?",
+  "options": [
+   "Multiply five and four, then add thirty; the total is 50.",
+   "Add thirty and five, then multiply four; the total is 140.",
+   "Add five and four, then multiply thirty; the total is 270.",
+   "Multiply thirty and four, then add five; the total is 125."
+  ],
+  "answer": 0,
+  "explanation": "In 30 + 5 × 4 the multiplication runs first: 5 × 4 = 20, then 30 + 20 = 50. The child's bracketed version adds 30 and 5 first, which the bill never asks for.",
+  "why": {
+   "Add thirty and five, then multiply four; the total is 140.": "This adds before multiplying. Without brackets, 5 × 4 must be found before 30 is added.",
+   "Add five and four, then multiply thirty; the total is 270.": "This changes the multiplication 5 × 4 into an addition 5 + 4, so it works a different expression.",
+   "Multiply thirty and four, then add five; the total is 125.": "This multiplies 30 by 4 and leaves the 5 outside, which swaps the numbers that are multiplied."
+  }
+ },
+ "why": "the old prompt said Irfan receives twenty-nine rupees change on a bill worth 50, a premise that does not add up; the new card keeps 30 + 5 × 4 and makes the child reject the classmate's bracketed 140"
+}

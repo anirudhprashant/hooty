@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch11-l1",
+ "id": "ch11-l1-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the breadth of the room?",
+  "options": [
+   "12 feet",
+   "16 feet",
+   "1 foot",
+   "4 feet"
+  ],
+  "answer": 0,
+  "explanation": "The room has a breadth of 12 feet."
+ },
+ "after": {
+  "prompt": "Sameeksha's room is 12 ft wide and 16 ft long. She wants square tiles that fit exactly, with no cutting. Why can she not use 3 ft tiles?",
+  "options": [
+   "3 divides 12 but not 16, so the length leaves a 1 ft gap.",
+   "3 divides 16 but not 12, so the width leaves a gap.",
+   "3 does not divide either 12 or 16.",
+   "3 ft is smaller than 4 ft, so it cannot cover the room."
+  ],
+  "answer": 0,
+  "explanation": "A tile side must divide both 12 and 16. 3 × 4 = 12, so it fits the width, but 16 ÷ 3 = 5 remainder 1, so a row of 3 ft tiles leaves a 1 ft strip along the length.",
+  "why": {
+   "3 divides 16 but not 12, so the width leaves a gap.": "This is backwards. 3 × 4 = 12, so 3 divides 12; it is 16 that leaves a remainder.",
+   "3 does not divide either 12 or 16.": "3 does divide 12 exactly, so this claim is false. The problem is only the 16 ft side.",
+   "3 ft is smaller than 4 ft, so it cannot cover the room.": "A smaller tile covers less area, but it can still tile a room if its side divides both lengths. The problem is the remainder, not the size."
+  }
+ },
+ "why": "the old card asked for the room's breadth, which is reading, not maths; the new one makes the child test a tile against both sides and see why divisibility by one side is not enough"
+}

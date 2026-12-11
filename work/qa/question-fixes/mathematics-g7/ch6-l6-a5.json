@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-l6",
+ "id": "ch6-l6-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which part matches the original digit in the sum?",
+  "options": [
+   "The units digit",
+   "The tens digit",
+   "The hundreds digit",
+   "The whole sum"
+  ],
+  "answer": 0,
+  "explanation": "The units digit of the two-digit sum matches the original digit."
+ },
+ "after": {
+  "prompt": "In the cryptarithm T + T + T = UT, which non-zero digit can T be?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "9"
+  ],
+  "answer": 0,
+  "explanation": "The units digit of the sum must equal T, so 3T must end in T. That means 2T is a multiple of 10. Of the non-zero digits, only 5 works: 5 + 5 + 5 = 15, and the units digit is 5.",
+  "why": {
+   "4": "4 + 4 + 4 = 12, which ends in 2, not 4, so 4 does not fit.",
+   "6": "6 + 6 + 6 = 18, which ends in 8, not 6, so 6 does not fit.",
+   "9": "9 + 9 + 9 = 27, which ends in 7, not 9, so 9 does not fit."
+  }
+ },
+ "why": "the lesson's general claim that the units digit always matches the original digit is false for 4, 6, 7, 8 and 9 (4+4+4=12 ends in 2); the new card asks which non-zero digit actually works and checks every wrong option in the three-times table"
+}
