@@ -18,11 +18,12 @@ chapter's flute, and every lesson inherits it.
 **What changed.**
 
 1. `work/mathematics-g5/ch02/images.json` gains a real chikki picture for lesson 3, the lesson its hook
-   is about: `media/ch2-l3-peanut-chikki-caramel-a52fbe.webp`, 1280x800, from Commons
-   `File:Peanut Chikki With Caramel.jpg` (Prakrutim, CC BY-SA 4.0). The portrait original is fitted whole
-   onto its own black background, so the full stack including its base is in frame at the card's 16:10 —
-   nothing cut, nothing added. Caption is the picture's own description: "Peanut chikki, peanuts set in
-   caramelised sugar."
+   is about: `media/ch2-l3-peanut-chikki-5b5047.webp`, 1280x800, from Commons `File:Peanut Chikki.JPG`
+   (Zeel Patel, CC BY-SA 4.0) — a close-up of stacked peanut chikki on a plain ground, cropped to the
+   card's 16:10 so the photo runs the full width. (The first pick, `Peanut Chikki With Caramel.jpg`, was
+   portrait; fitted whole on its own black ground it left the food in a narrow strip with black either
+   side, which reads as a picture that failed to load, so it was replaced in `066237a7`.) Caption is the
+   picture's own description: "Peanut chikki, peanuts set in caramelised sugar."
 2. `public/engine/core/widgets.js` `HOOK_ART` gains `soundtravel: { air: 60 }`, so a lesson whose hook
    asks about a bell in a jar opens on the **simulation's own drawing of that experiment** (glass jar,
    bell, pump, ear, dots of air, "air inside the jar: 60%") instead of the chapter photo. Air is 60%, not
@@ -30,11 +31,11 @@ chapter's flute, and every lesson inherits it.
    is the mechanism `position` already used for "where is the ball hiding".
 
 **After, measured.** Maths hook at 390x844: the scene image is
-`ch2-l3-peanut-chikki-caramel-a52fbe.webp` at its natural 1280x800 in the 210 px band, credit "Picture:
-Prakrutim, CC BY-SA 4.0, via Wikimedia Commons", scene 80–368 inside the fold, no console or request
-error; the lesson plays **24 steps, celebrated, 11/11**. Science hook at 390x844: the figure is the sim
-SVG (`glass jar`, `bell`, `ear`, `pump`, `air inside the jar: 60%`), 172 px tall, scene 80–360, **no
-flute, no photo, no credit line**; the lesson plays **25 steps, celebrated, 10/10**.
+`ch2-l3-peanut-chikki-5b5047.webp` at its natural 1280x800 in the 210 px band, full width, credit
+"Picture: Zeel Patel, CC BY-SA 4.0, via Wikimedia Commons", scene 80–368 inside the fold, no console or
+request error; the lesson plays **24 steps, celebrated, 11/11**. Science hook at 390x844: the figure is
+the sim SVG (`glass jar`, `bell`, `ear`, `pump`, `air inside the jar: 60%`), 172 px tall, scene 80–360,
+**no flute, no photo, no credit line**; the lesson plays **25 steps, celebrated, 10/10**.
 
 **Left on this defect:** the fallback still shares "the chapter's first good picture" with any lesson
 that has none — that is what produced the thepla. Fixing it properly is a per-lesson picture rule in
