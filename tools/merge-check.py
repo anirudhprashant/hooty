@@ -20,7 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GATE = os.path.join(ROOT, 'tools', 'ownership-gate.py')
 LANES = {'shift/design': 'design', 'shift/teach': 'teach', 'shift/fix': 'fix',
          'shift/critic-english': 'critic-english', 'shift/critic-hindi': 'critic-hindi',
-         'shift/critic-science': 'critic-science'}
+         'shift/critic-science': 'critic-science', 'shift/critic-maths': 'critic-maths',
+         'shift/critic-sst': 'critic-sst'}
 
 
 def git(*args):
