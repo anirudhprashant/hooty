@@ -1,5 +1,5 @@
 {
- "next": 383,
+ "next": 388,
  "items": [
   {
    "id": 1,
@@ -37,7 +37,7 @@
    "kind": "data",
    "found_by": "integrator",
    "found_at": "2026-11-28 17:54",
-   "status": "open",
+   "status": "verified",
    "evidence": "PDFs are back as of 28 Nov, so this is now doable: run tools/ingest-book.py --resume <slug> for the missing chapter, then tools/hindi-repair.py --apply on that book and tools/hindi-scan.py to prove 0, because re-extraction brings the broken matras back",
    "history": [
     {
@@ -51,10 +51,16 @@
      "to": "open",
      "why": "re-tested on live b81d10a5, 11 Dec 19:00: still reproduc.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-12 03:13",
+     "to": "verified",
+     "why": "",
+     "evidence": "re-tested live 12 Dec 03:00 IST: hindi-g8 serves 10 chapters (no gap at ch3), hindi-g10 serves 11 (1-8,10-12; there is no ch9 in the book). The premise 'one chapter short each' was disproved by the gap-audit correction on 10 Dec; the one real gap, hindi-g10 ch9 (यशपाल), is #335 and stays open there."
     }
    ],
-   "verified_at": "2026-12-11 19:24",
-   "verify_evidence": "",
+   "verified_at": "2026-12-12 03:13",
+   "verify_evidence": "re-tested live 12 Dec 03:00 IST: hindi-g8 serves 10 chapters (no gap at ch3), hindi-g10 serves 11 (1-8,10-12; there is no ch9 in the book). The premise 'one chapter short each' was disproved by the gap-audit correction on 10 Dec; the one real gap, hindi-g10 ch9 (यशपाल), is #335 and stays open there.",
    "reopened_why": "re-tested on live b81d10a5, 11 Dec 19:00: still reproduc."
   },
   {
@@ -7053,10 +7059,16 @@
      "to": "verified",
      "why": "",
      "evidence": "live build 6f41be39; hindi-g8-ch3-l1 at 390: concept card now teaches 'साये में धूप' as the famous ghazal collection and रचनावली in four volumes, so a3b/a5/a7 are answerable from the page; 23 steps played clean, 8/8, celebrated"
+    },
+    {
+     "at": "2026-12-12 03:13",
+     "to": "verified",
+     "why": "",
+     "evidence": "live 12 Dec 03:00 IST: hindi-g8 pack ch3-l1 a1 is 475 chars in 4 paragraphs and carries 'साये में धूप' and 'रचनावली चार खंडों' — exactly the facts a3b/a5/a7 ask; html at hooty.org/content/packs/hindi-g8/pack.json (fix e4c5be0d is on the site)"
     }
    ],
-   "verified_at": "2026-12-11 23:10",
-   "verify_evidence": "live build 6f41be39; hindi-g8-ch3-l1 at 390: concept card now teaches 'साये में धूप' as the famous ghazal collection and रचनावली in four volumes, so a3b/a5/a7 are answerable from the page; 23 steps played clean, 8/8, celebrated",
+   "verified_at": "2026-12-12 03:13",
+   "verify_evidence": "live 12 Dec 03:00 IST: hindi-g8 pack ch3-l1 a1 is 475 chars in 4 paragraphs and carries 'साये में धूप' and 'रचनावली चार खंडों' — exactly the facts a3b/a5/a7 ask; html at hooty.org/content/packs/hindi-g8/pack.json (fix e4c5be0d is on the site)",
    "reopened_why": "re-tested on live b81d10a5, 11 Dec 19:00: still reproduc."
   },
   {
@@ -7357,6 +7369,68 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-12 02:03",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 383,
+   "title": "A hook asks about chikki over a photo of thepla, and about a bell in a vacuum over a photo of a flute",
+   "where": "mathematics-g5-ch2-l3 hook (step 4); science-g9-ch10-l2 hook (step 0); lesson topicScene",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-12 03:13",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 384,
+   "title": "The Wikimedia credit under a picture is 13 px on a phone again (#46 regression)",
+   "where": "public/css/ui.css:1061 @media (max-width:520px) .lesson__scene-cap span.credit-note {font-size:.8125rem}; measured 13px on english-g1-ch4-l3 step 0",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-12 03:13",
+   "status": "open",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-12 03:20",
+     "to": "open",
+     "why": "verify: title typo 'Apache' corrected to 'Wikimedia'",
+     "evidence": ""
+    }
+   ]
+  },
+  {
+   "id": 385,
+   "title": "Eight picture credits read 'er and author was Wikicheng'",
+   "where": "science-g9 ch10 l1-l6 + exam, hindi-g2-ch4-l4 sceneCredit.text",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-12 03:13",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 386,
+   "title": "The hook lands after the concept, checkpoint and sim on 20 lessons, so 'Now read on to find out' comes after the reading",
+   "where": "mathematics-g5-ch2-l3 step 3, mathematics-g5-ch6-l4, mathematics-g5-ch9-l2, mathematics-g5-ch12-l2, mathematics-g6-ch3-l5, mathematics-g4-ch12-l1, mathematics-g4-ch12-l2, mathematics-g7-ch8-l3, mathematics-g7-ch8-l6, mathematics-g8-ch8-l4, mathematics-g10-ch14-l5, science-g8-ch8-l2, science-g9-ch9-l2, science-g10-ch4-l1, hindi-g6-ch9-l2, hindi-g8-ch8-l3, hindi-g9-ch8-l5, hindi-g9-ch9-l1, english-g8-ch1-l1, social-science-g8-ch5-l3",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-12 03:13",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 387,
+   "title": "Seven checkpoints tick a sentence that only names the lesson's keyword (\"The song has the word 'butterflies'.\")",
+   "where": "english-g1-ch4-l3-chk; english-g1-ch3-l1-chk; english-g1-ch3-l2-chk x3; english-g5-ch1-l4-chk; english-g5-ch3-l2-chk",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-12 03:13",
    "status": "open",
    "evidence": "",
    "history": []
