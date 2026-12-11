@@ -399,14 +399,14 @@ def _finish(hook, card, para, title, acts=None, question=None):
             if len(pts) >= 2:
                 break
     if len(pts) < 2 and acts:
-        # A one-sentence section has no spare sentences: borrow the nearest card that has key points.
+        # A one-sentence section has no spare sentences: borrow the nearest cards' key points.
+        # A split card may carry only one point of its own, so a sibling with one point still helps.
         for other in acts:
-            if other.get('keyPoints') and len(other['keyPoints']) >= 2:
-                for p in other['keyPoints']:
-                    if p not in pts:
-                        pts.append(p)
-                    if len(pts) >= 2:
-                        break
+            for p in (other.get('keyPoints') or []):
+                if p not in pts:
+                    pts.append(p)
+                if len(pts) >= 2:
+                    break
             if len(pts) >= 2:
                 break
     if len(pts) < 2:
