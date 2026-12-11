@@ -2887,13 +2887,57 @@ function syncHash() {
 }
 
 // Open whatever the address bar names. Returns true when it took over the screen.
+//
+// A link can name a chapter and a lesson in their short form ("ch3", "l1") — the shape a person writes by
+// hand, and the shape the address bar had before a lesson id carried the book and chapter in it. Those are
+// resolved against the pack itself, so the link opens the lesson it names. If nothing matches, the child is
+// told plainly that the lesson is not in the book (defect #381: the old code either fell through to Home with
+// "that link does not point at a book" — untrue, the book was there — or, when the address changed while the
+// app was already running, did nothing at all and left the last lesson on screen under a dead URL).
+function chapterOfToken(pack, token) {
+  if (!token) return null;
+  const list = [];
+  for (const u of pack.units || []) for (const c of u.chapters || []) list.push(c);
+  const exact = list.find((c) => c.id === token);
+  if (exact) return exact;
+  const num = /^ch0*(\d+)$/i.exec(token);
+  if (!num) return null;
+  const n = +num[1];
+  // Match the chapter's own number in its id, never its position: chapter numbering has gaps in some books
+  // (hindi-g8 has 1, 2, 4…), so counting places would open the wrong chapter for a link that names ch3.
+  return list.find((c) => { const m = /^ch0*(\d+)/i.exec(c.id); return m && +m[1] === n; }) || null;
+}
+
+function lessonOfToken(chapter, token) {
+  if (!token) return null;
+  const list = chapter.lessons || [];
+  const exact = list.find((x) => x.id === token);
+  if (exact) return exact;
+  const num = /^l0*(\d+)$/i.exec(token);
+  if (!num) return null;
+  const n = +num[1];
+  return list.find((x) => new RegExp(`-l0*${n}$`).test(x.id)) || null;
+}
+
+function unitOfChapter(pack, chapter) {
+  for (const u of pack.units || []) if ((u.chapters || []).includes(chapter)) return u;
+  return null;
+}
+
 async function openDeepLink(href = location.hash) {
-  const m = href.match(/^#\/(book|chapter|lesson)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/i);
+  const m = href.match(/^#\/(book|chapter|lesson)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?(?:\/([a-z0-9-]+))?$/i);
   if (!m) return false;
-  const kind = m[1].toLowerCase(), packId = m[2], itemId = m[3];
+  const kind = m[1].toLowerCase(), packId = m[2], itemId = m[3], subId = m[4];
   const known = packIndex.some((p) => p.id === packId) || !!packById(packId);
-  if (!known) return false;
-  if (!(await ensurePack(packId))) { toast(t('bookNotHere')); return false; }
+  if (!known) {
+    // Say the link is dead and show a screen that matches the address bar, instead of leaving the last screen
+    // up under an address that points nowhere.
+    history.replaceState(null, '', '#/');
+    go('home');
+    toast(t('linkGone'), 3600);
+    return true;
+  }
+  if (!(await ensurePack(packId))) { toast(t('bookNotHere')); history.replaceState(null, '', '#/'); return true; }
   const pack = packById(packId);
   if (!pack) return false;
   const l = activeLearner();
@@ -2919,12 +2963,25 @@ async function openDeepLink(href = location.hash) {
       }
     }
   }
-  if (kind === 'chapter' && chapter) {
+  if (kind === 'lesson' && !lesson && itemId) {
+    // #/lesson/<pack>/<chapter>/<lesson>, or #/lesson/<pack>/<chapter> on its own.
+    const c = chapterOfToken(pack, itemId);
+    if (c) {
+      const x = subId ? lessonOfToken(c, subId) : null;
+      if (x) { chapter = c; lesson = x; unitId = unitOfChapter(pack, c)?.id; chapterId = c.id; }
+      else if (!subId) { chapter = c; unitId = unitOfChapter(pack, c)?.id; chapterId = c.id; }
+    }
+  }
+  if (chapter && !lesson && (kind === 'chapter' || (kind === 'lesson' && !subId))) {
     const done = activeLearner()?.lessonsDone || {};
     const list = chapter.lessons || [];
     lesson = list.find((x) => !done[x.id]) || list[0] || null;
   }
-  if (!lesson) { go('path'); toast(t('linkMoved'), 3200); return true; }
+  if (!lesson) {
+    go('path');
+    toast(t(kind === 'lesson' ? 'lessonNotFound' : 'linkMoved'), 3200);
+    return true;
+  }
   // Stamp the book on the lesson the way the trail does, or its picture and audio paths resolve wrong.
   const lessonId = isBoss ? itemId : lesson.id;
   const title = isBoss ? (lesson.title || t('bossChallenge')) : lesson.title;
