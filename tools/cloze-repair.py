@@ -283,7 +283,10 @@ def main():
         ex = d.get(key) or {}
         if ex.get('widget') != 'clozeline':
             print('SKIP', book, ch, key, idx, 'widget is', ex.get('widget')); miss += 1; continue
-        clo = ex['params']['items'][idx]
+        items_list = (ex.get('params') or {}).get('items') or []
+        if idx < 0 or idx >= len(items_list):
+            print('SKIP', book, ch, key, idx, f'index out of range (len={len(items_list)})'); miss += 1; continue
+        clo = items_list[idx]
         cands, why = options_from(clo, book, ch)
         if not cands:
             print('MISS', book, ch, 'l%s' % key, 'i%d' % idx, '-', why or 'no sentence in the chapter uses it',
