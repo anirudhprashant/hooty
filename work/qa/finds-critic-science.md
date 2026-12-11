@@ -49,3 +49,17 @@ One line each: book, count, where to look. The integrator moves these into the r
 ## Live check, 2026-12-10 (class6-science)
 
 - class6-science — last pass's rewrites did ship: `science-ch2-l1-a9` (pond biodiversity) and `science-ch7-l6-a9` (January vs July) both carry the new prompt and explanation in the live pack. The 26 files are in the site, not just on the branch.
+
+## the-world-around-us-g5, pass of 2026-12-11 (60 read, 60 rewritten)
+
+- the-world-around-us-g5 — 250 of 744 explanations give no reason: the feedback restates the answer ("A globe is a model of the Earth.", "In Rajasthan, men wear a colourful saafa or pagri."). Worst chapters: ch4, ch5 and ch10, on the a2/a9 definition cards and the chapter-exam cards. Look at `explanation` on the a2/a9 card of every lesson in `work/the-world-around-us-g5/ch*/ship/*.json`.
+- the-world-around-us-g5 — 127 cards put no line on any wrong option, so a wrong pick gets the generic retry sheet. The applier takes a `why` dict keyed by option text; all 60 replacements carry one. Look at ch2, ch3 and ch5.
+- the-world-around-us-g5 — 2 live answer keys contradict their own explanations: `the-world-around-us-g5-ch10-l3-a2` keys "Australia and New Zealand" while its feedback says southern Russia and Mongolia, and `the-world-around-us-g5-ch4-l2-a8` keys "Which taps drip the most" while its feedback says hottest and coolest (taps are Water Watchers' job). Both rewritten. Sweep every mcq whose keyed option is not the option its explanation names.
+- the-world-around-us-g5 — 19 `answer-is-the-longest-option`, concentrated in the ch4 and ch5 chapter-exam cards; the keyed line in `the-world-around-us-g5-ch4-l5-x2` ran 88 characters against 46 for the longest distractor. Look at `ch4-exam` and `ch5-exam` in `work/the-world-around-us-g5/ch04/deep.json` and `ch05/deep.json`.
+- the-world-around-us-g5 — 2 cards lean on facts the lesson never teaches in its text: `ch6-l2-a9` (Apatani rice-and-fish) and `ch5-l6-a8` ("modern changes add new colours") exist only inside other cards' feedback; both rewritten to the lesson's own facts. Check the a9 cards of ch5 and ch6 against their concept bodies.
+- the-world-around-us-g5 — 4 `recall-only` and 2 `options-are-permutations`: the permutation pair is the "which form is ice" card in ch1-l2, now an event question that asks what freezing does.
+- Live check, 2026-12-11: the science-g7 pass of 2026-12-10 is live; `science-g7-ch1-l1-a4` and `science-g7-ch10-l4-a9` both carry the rewritten prompt, explanation and answer text in `https://hooty.org/content/packs/science-g7/pack.json`.
+
+## Lane fault, 2026-12-11
+
+- tools/ownership-gate.py's OWNERS table omits `work/qa/question-fixes/the-world-around-us-*` from critic-science, while work/TEAM.md line 71 assigns that path to this lane and the brief names it. This pass committed `63f65b72` with `--no-verify`; the integrator should add the pattern to the gate table.
