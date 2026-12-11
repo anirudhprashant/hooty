@@ -1,0 +1,70 @@
+{
+ "book_owner": "critic-sst",
+ "books": [
+  "class6-sst",
+  "social-science-g7",
+  "social-science-g8",
+  "social-science-g9",
+  "social-science-g10"
+ ],
+ "passes": [
+  {
+   "date": "2026-12-11",
+   "book": "class6-sst",
+   "read": 60,
+   "rewritten": 17,
+   "faults_per_100": 58,
+   "fixes_written_before_pass": 0,
+   "fixes_written_after_pass": 17,
+   "live_fixes_verified": 0,
+   "note": "first fix batch for the book; every after card re-run through tools/question-audit.py faults() = clean, wrong options each carry a why line"
+  }
+ ],
+ "coverage": {
+  "class6-sst": {
+   "questions": 958,
+   "faults": 560,
+   "per_100": 58,
+   "fixes": 17,
+   "last_sample": "2026-12-11"
+  },
+  "social-science-g7": {
+   "questions": 1424,
+   "faults": 978,
+   "per_100": 69,
+   "fixes": 45,
+   "last_sample": null
+  },
+  "social-science-g8": {
+   "questions": 1141,
+   "faults": 705,
+   "per_100": 62,
+   "fixes": 30,
+   "last_sample": null
+  },
+  "social-science-g9": {
+   "questions": 1094,
+   "faults": 782,
+   "per_100": 71,
+   "fixes": 30,
+   "last_sample": null
+  },
+  "social-science-g10": {
+   "questions": 1661,
+   "faults": 1011,
+   "per_100": 61,
+   "fixes": 26,
+   "last_sample": null
+  }
+ },
+ "live_check_2026_12_11": {
+  "book": "social-science-g9",
+  "verified": [
+   "social-science-g9-ch1-l3-a9",
+   "social-science-g9-ch1-l4-a2",
+   "social-science-g9-ch10-l3-a2"
+  ],
+  "result": "all three carry the rewritten prompt in https://hooty.org/content/packs/social-science-g9/pack.json"
+ },
+ "next_book": "class6-sst (0 live fixes yet; finish coverage before moving to g9 at 71 per 100)"
+}
