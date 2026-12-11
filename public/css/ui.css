@@ -1773,11 +1773,31 @@ html.picture-open, html.picture-open body { overflow: hidden; }
 .stage__art--night::after { background: radial-gradient(ellipse 58% 52% at 50% 64%, rgba(255, 205, 110, 0.40), rgba(255, 205, 110, 0) 72%); }
 .stage__art--night .stage__mascot { z-index: 1; }
 
-/* ===== one more go after a hint ================================================= */
+/* ===== one more go after a hint =================================================
+   The hint is a nudge, not a verdict, so its panel stays warm where the wrong sheet is pink. But the verdict still
+   has to read at a glance: a yellow cross on a yellow panel was invisible, and the heading was two lines of the same
+   22px as the paragraph it was supposed to summarise. Measured at 390x844 and 375x667 (11 Dec): the panel was 251px
+   tall on a 667 phone, so it covered the last option it had just crossed out. Now one 17px line in the danger ink
+   beside a 26px badge, and the hint itself is the largest thing in the panel, because it is the only line that says
+   what to do next. */
 .sheet--hint { background: var(--primary-soft, #fff4d6); }
-.sheet--hint .sheet__mark { background: var(--primary); color: var(--primary-text); }
-.sheet--hint .sheet__title { color: var(--text); }
-.option--out { opacity: 0.4; text-decoration: line-through; pointer-events: none; }
+.sheet--hint .sheet__head { gap: 8px; margin-bottom: 6px; }
+.sheet--hint .sheet__mark { width: 26px; height: 26px; flex: 0 0 26px; background: var(--danger); color: var(--on-danger); }
+.sheet--hint .sheet__mark .icon { width: 15px; height: 15px; }
+.sheet--hint .sheet__title { color: var(--danger); font-size: 1.0625rem; line-height: 1.2; }
+.sheet--hint .sheet__body { margin: 0 0 12px; font-size: 1.125rem; line-height: 1.35; font-weight: 500; color: var(--text); }
+.sheet--hint .activity__actions { margin-top: 0; }
+/* A ruled-out option has to stay readable: it is what the hint points at. Dimming the whole button to 40% turned the
+   child's own wrong pick grey and took the red it had just earned with it. The 2px danger strike carries "out" now,
+   the text keeps a readable muted ink, and the chosen one keeps its danger fill and border, so "what I picked" and
+   "what is ruled out" are both legible at once. */
+.option--out { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--danger); pointer-events: none; }
+.option--out:not(.option--wrong) { color: var(--text-muted); background: var(--tone-1); border-color: var(--tone-2); box-shadow: none; }
+.option--out:not(.option--wrong) .option__key { background: var(--tone-2); color: var(--text-muted); }
+@media (max-width: 699px) {
+  .sheet.sheet--hint { padding: 12px var(--s4) calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .sheet--hint .btn { min-height: 48px; }
+}
 .hint-note { margin: var(--s2) 0 var(--s3); padding: var(--s3) var(--s4); border-radius: var(--radius-md); background: var(--primary-soft, #fff4d6); line-height: 1.45; }
 
 /* ===== the bit that taught it, before a different question ==================== */
