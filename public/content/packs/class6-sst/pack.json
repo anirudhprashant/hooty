@@ -106,26 +106,6 @@
          ]
         },
         {
-         "type": "explore",
-         "id": "ch1-l1-play",
-         "difficulty": 1,
-         "tags": [
-          "explore"
-         ],
-         "widget": "mapscale",
-         "params": {},
-         "title": "Measure on the map",
-         "tasks": [
-          {
-           "say": "Show 400 km on the map.",
-           "when": "cm * km == 400",
-           "then": "Map distance x scale = real distance: 400 km."
-          }
-         ],
-         "takeaway": "Real distance = distance on the map x the scale.",
-         "explanation": "Real distance = distance on the map x the scale."
-        },
-        {
          "type": "mcq",
          "difficulty": 1,
          "tags": [
@@ -133,12 +113,12 @@
          ],
          "prompt": "You need the map of Rajasthan and the map of Kerala, both in one place. Which would you open?",
          "options": [
+          "An atlas",
           "A globe",
           "One wall map of India",
-          "A single map of your school",
-          "An atlas"
+          "A single map of your school"
          ],
-         "answer": 3,
+         "answer": 0,
          "explanation": "An atlas is a book of maps, so it can hold the map of Rajasthan and the map of Kerala one after another. A globe or a single wall map shows the country but is not a book, which is why it cannot give you both maps in one place.",
          "id": "ch1-l1-a2",
          "src": [
@@ -260,9 +240,9 @@
          ],
          "prompt": "You want a map. It shows all the States of India and their capitals. Which kind of map is it?",
          "options": [
-          "A physical map",
+          "A thematic map",
           "A political map",
-          "A thematic map"
+          "A physical map"
          ],
          "answer": 1,
          "explanation": "A map of India with its States and capitals is a political map.",
@@ -322,6 +302,26 @@
            "p": 9
           }
          ]
+        },
+        {
+         "type": "explore",
+         "id": "ch1-l1-play",
+         "difficulty": 1,
+         "tags": [
+          "explore"
+         ],
+         "widget": "mapscale",
+         "params": {},
+         "title": "Measure on the map",
+         "tasks": [
+          {
+           "say": "Show 400 km on the map.",
+           "when": "cm * km == 400",
+           "then": "Map distance x scale = real distance: 400 km."
+          }
+         ],
+         "takeaway": "Real distance = distance on the map x the scale.",
+         "explanation": "Real distance = distance on the map x the scale."
         },
         {
          "type": "explain",
@@ -442,31 +442,6 @@
          ]
         },
         {
-         "type": "explore",
-         "id": "ch1-l2-play",
-         "difficulty": 1,
-         "tags": [
-          "explore"
-         ],
-         "widget": "mapscale",
-         "params": {},
-         "title": "Use a map scale",
-         "tasks": [
-          {
-           "say": "Measure 4 cm on the map.",
-           "when": "cm == 4",
-           "then": "Multiply by the scale to get the real distance."
-          },
-          {
-           "say": "At 25 km per cm, measure 8 cm.",
-           "when": "km == 25 and cm == 8",
-           "then": "8 x 25 = 200 km on the ground."
-          }
-         ],
-         "takeaway": "A scale turns distance on a map into distance on the ground.",
-         "explanation": "A scale turns distance on a map into distance on the ground."
-        },
-        {
          "type": "mcq",
          "difficulty": 1,
          "tags": [
@@ -474,12 +449,12 @@
          ],
          "prompt": "What lets a huge place fit on a small piece of paper?",
          "options": [
-          "The map's frame",
-          "The map's title",
+          "The map's colours",
           "The map's scale",
-          "The map's colours"
+          "The map's frame",
+          "The map's title"
          ],
-         "answer": 2,
+         "answer": 1,
          "explanation": "The scale helps. Each centimetre on the map means a real distance on the ground.",
          "id": "ch1-l2-a2",
          "src": [
@@ -521,10 +496,10 @@
          ],
          "prompt": "On a map, 1 cm stands for 500 m. Two places are 2 cm apart on the map. How far apart are they in real life?",
          "options": [
-          "250 m",
+          "2,000 m",
           "500 m",
           "1,000 m",
-          "2,000 m"
+          "250 m"
          ],
          "answer": 2,
          "explanation": "1 cm is 500 m. So 2 cm is 500 m + 500 m = 1,000 m.",
@@ -666,6 +641,31 @@
          ]
         },
         {
+         "type": "explore",
+         "id": "ch1-l2-play",
+         "difficulty": 1,
+         "tags": [
+          "explore"
+         ],
+         "widget": "mapscale",
+         "params": {},
+         "title": "Use a map scale",
+         "tasks": [
+          {
+           "say": "Measure 4 cm on the map.",
+           "when": "cm == 4",
+           "then": "Multiply by the scale to get the real distance."
+          },
+          {
+           "say": "At 25 km per cm, measure 8 cm.",
+           "when": "km == 25 and cm == 8",
+           "then": "8 x 25 = 200 km on the ground."
+          }
+         ],
+         "takeaway": "A scale turns distance on a map into distance on the ground.",
+         "explanation": "A scale turns distance on a map into distance on the ground."
+        },
+        {
          "type": "explain",
          "id": "ch1-l2-chk",
          "difficulty": 1,
@@ -689,12 +689,12 @@
          ],
          "prompt": "A city map as big as the city would still not fit in your bag. What does a map maker do instead of drawing every building?",
          "options": [
+          "Draws only the biggest buildings and rivers",
           "Writes the name of every building on the map",
           "Puts a small sign, a symbol, for each real thing",
-          "Draws only the biggest buildings and rivers",
           "Leaves out all the rivers and roads"
          ],
-         "answer": 1,
+         "answer": 2,
          "explanation": "A big map has no room for every school, river or temple, so the map maker puts a small sign, a symbol, in place of each real thing. That is why the Survey of India made standard symbols for maps of India.",
          "id": "ch1-l2-a9",
          "src": [
@@ -795,31 +795,6 @@
          ]
         },
         {
-         "type": "explore",
-         "id": "ch1-l3-play",
-         "difficulty": 1,
-         "tags": [
-          "explore"
-         ],
-         "widget": "latlong",
-         "params": {},
-         "title": "Find places on the grid",
-         "tasks": [
-          {
-           "say": "Move to the Equator.",
-           "when": "lat == 0",
-           "then": "Latitude 0 is the Equator."
-          },
-          {
-           "say": "Move into the Southern Hemisphere.",
-           "when": "lat < 0",
-           "then": "South of the Equator, latitude is marked S."
-          }
-         ],
-         "takeaway": "Latitude says how far north or south a place is.",
-         "explanation": "Latitude says how far north or south a place is."
-        },
-        {
          "type": "truefalse",
          "difficulty": 1,
          "tags": [
@@ -846,12 +821,12 @@
          ],
          "prompt": "You peel an orange and press the peel flat on the table. It splits. What does this tell you about drawing the Earth on paper?",
          "options": [
-          "The Earth is exactly the shape of an orange.",
-          "A round surface cannot be flattened without tearing.",
           "Oranges are too big to draw on a sheet of paper.",
-          "Paper is not strong enough to hold a map."
+          "Paper is not strong enough to hold a map.",
+          "The Earth is exactly the shape of an orange.",
+          "A round surface cannot be flattened without tearing."
          ],
-         "answer": 1,
+         "answer": 3,
          "explanation": "The peel is curved like the Earth, and a curved surface cannot be pressed flat without tearing. That is why a flat map always has to stretch or cut something, while a globe keeps the round shape.",
          "id": "ch1-l3-a3",
          "src": [
@@ -897,12 +872,12 @@
          ],
          "prompt": "A globe and a flat wall map show the same countries. Why is the globe the truer picture of the Earth?",
          "options": [
-          "It never needs a scale or symbols.",
           "It shows more colours than a flat map.",
-          "It keeps the round shape of the Earth.",
-          "It is always bigger than a wall map."
+          "It is always bigger than a wall map.",
+          "It never needs a scale or symbols.",
+          "It keeps the round shape of the Earth."
          ],
-         "answer": 2,
+         "answer": 3,
          "explanation": "The Earth is nearly a sphere, so a sphere with a map on it keeps that shape, which is why the globe is the truer picture. A flat map has to stretch or tear the round surface, so its shapes and distances go slightly wrong.",
          "id": "ch1-l3-a5",
          "src": [
@@ -949,6 +924,31 @@
          ]
         },
         {
+         "type": "explore",
+         "id": "ch1-l3-play",
+         "difficulty": 1,
+         "tags": [
+          "explore"
+         ],
+         "widget": "latlong",
+         "params": {},
+         "title": "Find places on the grid",
+         "tasks": [
+          {
+           "say": "Move to the Equator.",
+           "when": "lat == 0",
+           "then": "Latitude 0 is the Equator."
+          },
+          {
+           "say": "Move into the Southern Hemisphere.",
+           "when": "lat < 0",
+           "then": "South of the Equator, latitude is marked S."
+          }
+         ],
+         "takeaway": "Latitude says how far north or south a place is.",
+         "explanation": "Latitude says how far north or south a place is."
+        },
+        {
          "type": "explain",
          "id": "ch1-l3-chk",
          "difficulty": 1,
@@ -972,12 +972,12 @@
          ],
          "prompt": "A friend says, “Meet me at the 7th shop in the 5th row.” What do the two numbers do?",
          "options": [
-          "Together they show one exact place",
+          "They show how big the market is",
           "They show the price of the shop",
           "They show the time",
-          "They show how big the market is"
+          "Together they show one exact place"
          ],
-         "answer": 0,
+         "answer": 3,
          "explanation": "A row number and a shop number together tell your friend the exact place.",
          "id": "ch1-l3-a7",
          "src": [
@@ -1123,31 +1123,6 @@
          ]
         },
         {
-         "type": "explore",
-         "id": "ch1-l4-play",
-         "difficulty": 1,
-         "tags": [
-          "explore"
-         ],
-         "widget": "latlong",
-         "params": {},
-         "title": "Find places on the grid",
-         "tasks": [
-          {
-           "say": "Move to the Equator.",
-           "when": "lat == 0",
-           "then": "Latitude 0 is the Equator."
-          },
-          {
-           "say": "Move into the Southern Hemisphere.",
-           "when": "lat < 0",
-           "then": "South of the Equator, latitude is marked S."
-          }
-         ],
-         "takeaway": "Latitude says how far north or south a place is.",
-         "explanation": "Latitude says how far north or south a place is."
-        },
-        {
          "type": "mcq",
          "difficulty": 1,
          "tags": [
@@ -1155,10 +1130,10 @@
          ],
          "prompt": "A satellite circles the Earth exactly halfway between the North Pole and the South Pole. Which line is it following?",
          "options": [
-          "The Prime Meridian",
-          "The Equator",
           "A parallel near the North Pole",
-          "The International Date Line"
+          "The Equator",
+          "The International Date Line",
+          "The Prime Meridian"
          ],
          "answer": 1,
          "explanation": "Halfway between the two poles is the Equator, the largest circle of latitude at 0°, because the poles are 90° north and south of it. So a satellite flying midway between the poles is following the Equator.",
@@ -1226,9 +1201,9 @@
          "prompt": "Two places lie on the same meridian of longitude, but one is at 10°N and the other at 30°N. What is different about them?",
          "options": [
           "How far each one is from the Equator",
-          "How far each one is from Greenwich",
           "The time of day in each place",
-          "The hemisphere each one lies in"
+          "The hemisphere each one lies in",
+          "How far each one is from Greenwich"
          ],
          "answer": 0,
          "explanation": "Latitude measures distance from the Equator, so 10°N is nearer the Equator than 30°N. Distance from Greenwich is longitude, and both places here share the same longitude, which is why only their latitudes differ.",
@@ -1250,12 +1225,12 @@
          ],
          "prompt": "Standing on the Equator, you draw an imaginary line from east to west at every step towards the pole. What are you drawing?",
          "options": [
+          "The borders of time zones",
           "Meridians going from pole to pole",
-          "Parallels of latitude",
           "The Prime Meridian only",
-          "The borders of time zones"
+          "Parallels of latitude"
          ],
-         "answer": 1,
+         "answer": 3,
          "explanation": "A line drawn east to west is parallel to the Equator, so it is a parallel of latitude. A meridian is the other direction: it runs from one pole to the other, which is why 'pole to pole' is the wrong pick here.",
          "id": "ch1-l4-a6",
          "src": [
@@ -1363,6 +1338,31 @@
            "p": 14
           }
          ]
+        },
+        {
+         "type": "explore",
+         "id": "ch1-l4-play",
+         "difficulty": 1,
+         "tags": [
+          "explore"
+         ],
+         "widget": "latlong",
+         "params": {},
+         "title": "Find places on the grid",
+         "tasks": [
+          {
+           "say": "Move to the Equator.",
+           "when": "lat == 0",
+           "then": "Latitude 0 is the Equator."
+          },
+          {
+           "say": "Move into the Southern Hemisphere.",
+           "when": "lat < 0",
+           "then": "South of the Equator, latitude is marked S."
+          }
+         ],
+         "takeaway": "Latitude says how far north or south a place is.",
+         "explanation": "Latitude says how far north or south a place is."
         },
         {
          "type": "explain",
@@ -1487,31 +1487,6 @@
          ]
         },
         {
-         "type": "explore",
-         "id": "ch1-l5-play",
-         "difficulty": 1,
-         "tags": [
-          "explore"
-         ],
-         "widget": "latlong",
-         "params": {},
-         "title": "Cross the Prime Meridian",
-         "tasks": [
-          {
-           "say": "Move to the Prime Meridian.",
-           "when": "lon == 0",
-           "then": "Longitude 0 runs through Greenwich."
-          },
-          {
-           "say": "Move into the west.",
-           "when": "lon < 0",
-           "then": "West of Greenwich, longitude is marked W."
-          }
-         ],
-         "takeaway": "Longitude says how far east or west a place is.",
-         "explanation": "Longitude says how far east or west a place is."
-        },
-        {
          "type": "mcq",
          "difficulty": 1,
          "tags": [
@@ -1520,9 +1495,9 @@
          "prompt": "Two towns both lie on the 30°E line. What must be true about them?",
          "options": [
           "They sit on the same meridian.",
+          "They lie on the Equator.",
           "They sit on the same parallel.",
-          "They have the same latitude.",
-          "They lie on the Equator."
+          "They have the same latitude."
          ],
          "answer": 0,
          "explanation": "A meridian runs from pole to pole, so every place on 30°E sits on that one half-circle. Their latitudes can be quite different, because one can be near the Equator and the other near a pole.",
@@ -1597,12 +1572,12 @@
          ],
          "prompt": "Which place does the Prime Meridian, the 0° line of longitude, pass through?",
          "options": [
-          "Greenwich, in London",
           "Ujjayinī, now Ujjain",
+          "Greenwich, in London",
           "Delhi, in India",
           "New York, in the USA"
          ],
-         "answer": 0,
+         "answer": 1,
          "explanation": "In 1884 countries agreed to use the meridian through Greenwich as the 0° line, which is why that is the Prime Meridian today. Ujjayinī was India's own middle line, and New York is at 74°W, so neither is the world's zero.",
          "id": "ch1-l5-a5",
          "src": [
@@ -1655,12 +1630,12 @@
          ],
          "prompt": "Delhi is at 77°E. What does E mean?",
          "options": [
-          "Delhi is 77 km from Greenwich",
+          "Delhi is east of the Prime Meridian",
           "Delhi is on the Equator",
-          "Delhi is at the North Pole",
-          "Delhi is east of the Prime Meridian"
+          "Delhi is 77 km from Greenwich",
+          "Delhi is at the North Pole"
          ],
-         "answer": 3,
+         "answer": 0,
          "explanation": "E means east. Delhi is 77° east of the Prime Meridian.",
          "id": "ch1-l5-a7",
          "src": [
@@ -1744,6 +1719,31 @@
          ]
         },
         {
+         "type": "explore",
+         "id": "ch1-l5-play",
+         "difficulty": 1,
+         "tags": [
+          "explore"
+         ],
+         "widget": "latlong",
+         "params": {},
+         "title": "Cross the Prime Meridian",
+         "tasks": [
+          {
+           "say": "Move to the Prime Meridian.",
+           "when": "lon == 0",
+           "then": "Longitude 0 runs through Greenwich."
+          },
+          {
+           "say": "Move into the west.",
+           "when": "lon < 0",
+           "then": "West of Greenwich, longitude is marked W."
+          }
+         ],
+         "takeaway": "Longitude says how far east or west a place is.",
+         "explanation": "Longitude says how far east or west a place is."
+        },
+        {
          "type": "explain",
          "id": "ch1-l5-chk",
          "difficulty": 1,
@@ -1769,12 +1769,12 @@
          ],
          "prompt": "Delhi is at 29°N and 77°E. Which number is the latitude?",
          "options": [
-          "29°N",
           "77°E",
-          "0°",
-          "180°"
+          "180°",
+          "29°N",
+          "0°"
          ],
-         "answer": 0,
+         "answer": 2,
          "explanation": "Latitude is north or south of the Equator. 29°N is the latitude. 77°E is the longitude.",
          "id": "ch1-l5-a10",
          "src": [
@@ -1910,8 +1910,8 @@
          "prompt": "Indian astronomers measured longitude from their own zero line, long before 1884. Which city did that line pass through?",
          "options": [
           "Ujjayinī, now called Ujjain",
-          "Greenwich, in London",
           "Delhi, the modern capital",
+          "Greenwich, in London",
           "Varanasi, on the Ganga"
          ],
          "answer": 0,
@@ -2000,12 +2000,12 @@
          ],
          "prompt": "About how long ago did Varahamihira live in Ujjayinī?",
          "options": [
-          "About 150 years ago",
+          "About 1,500 years ago",
           "About 500 years ago",
-          "About 100 years ago",
-          "About 1,500 years ago"
+          "About 150 years ago",
+          "About 100 years ago"
          ],
-         "answer": 3,
+         "answer": 0,
          "explanation": "The book says Varahamihira lived and worked there about 1,500 years ago.",
          "id": "ch1-l6-a6",
          "src": [
@@ -2092,12 +2092,12 @@
          ],
          "prompt": "Some old Indian cities sit a little to one side of the Ujjayinī line, even though astronomers used that line. Why?",
          "options": [
-          "Finding longitude needs good timekeeping, which they lacked.",
-          "Later astronomers moved the line on purpose.",
+          "Those cities were built after the line was forgotten.",
           "The line was drawn only for sailors at sea.",
-          "Those cities were built after the line was forgotten."
+          "Finding longitude needs good timekeeping, which they lacked.",
+          "Later astronomers moved the line on purpose."
          ],
-         "answer": 0,
+         "answer": 2,
          "explanation": "Longitude is found by comparing the time at two places, so it needs a good clock. Long ago people could not keep time well enough, which is why the meridian they used and the true line did not quite agree.",
          "id": "ch1-l6-a9",
          "src": [
@@ -2152,31 +2152,6 @@
            "p": 20
           }
          ]
-        },
-        {
-         "type": "explore",
-         "id": "ch1-l7-play",
-         "difficulty": 1,
-         "tags": [
-          "explore"
-         ],
-         "widget": "timezone",
-         "params": {},
-         "title": "Travel through the time zones",
-         "tasks": [
-          {
-           "say": "Go 15 degrees east of Greenwich.",
-           "when": "lon == 15",
-           "then": "At noon in Greenwich it is 1 pm here."
-          },
-          {
-           "say": "Go 30 degrees west.",
-           "when": "lon == -30",
-           "then": "It is 10 am here: going west, clocks are behind."
-          }
-         ],
-         "takeaway": "Each 15 degrees of longitude is one hour.",
-         "explanation": "Each 15 degrees of longitude is one hour."
         },
         {
          "type": "truefalse",
@@ -2252,12 +2227,12 @@
          ],
          "prompt": "It is 12 noon in Greenwich. What is the local time at 15°E?",
          "options": [
+          "1 pm",
           "11 am",
-          "12 midnight",
           "2 pm",
-          "1 pm"
+          "12 midnight"
          ],
-         "answer": 3,
+         "answer": 0,
          "explanation": "Going east adds one hour for every 15°. So noon becomes 1 pm.",
          "id": "ch1-l7-a5",
          "src": [
@@ -2277,12 +2252,12 @@
          ],
          "prompt": "It is 12 noon in Greenwich. What is the local time at 30°W?",
          "options": [
-          "10 am",
+          "1 pm",
           "2 pm",
           "11 am",
-          "1 pm"
+          "10 am"
          ],
-         "answer": 0,
+         "answer": 3,
          "explanation": "Going west takes away one hour for every 15°. At 30°W, that is two hours less: 10 am.",
          "id": "ch1-l7-a6",
          "src": [
@@ -2324,6 +2299,31 @@
            "p": 21
           }
          ]
+        },
+        {
+         "type": "explore",
+         "id": "ch1-l7-play",
+         "difficulty": 1,
+         "tags": [
+          "explore"
+         ],
+         "widget": "timezone",
+         "params": {},
+         "title": "Travel through the time zones",
+         "tasks": [
+          {
+           "say": "Go 15 degrees east of Greenwich.",
+           "when": "lon == 15",
+           "then": "At noon in Greenwich it is 1 pm here."
+          },
+          {
+           "say": "Go 30 degrees west.",
+           "when": "lon == -30",
+           "then": "It is 10 am here: going west, clocks are behind."
+          }
+         ],
+         "takeaway": "Each 15 degrees of longitude is one hour.",
+         "explanation": "Each 15 degrees of longitude is one hour."
         },
         {
          "type": "explain",
@@ -2375,12 +2375,12 @@
          ],
          "prompt": "It is late afternoon. In Tinsukia (Assam), the Sun has set. In Porbandar (Gujarat), the Sun has not set. Their longitudes differ by about 30°. How many hours ahead is Tinsukia?",
          "options": [
-          "2 hours",
           "1 hour",
+          "2 hours",
           "3 hours",
           "30 hours"
          ],
-         "answer": 0,
+         "answer": 1,
          "explanation": "The Earth turns 15° every hour. 30° ÷ 15° = 2 hours. Tinsukia is east of Porbandar. So its local time is 2 hours ahead. That is why it can be dark in Assam but still light in Gujarat.",
          "derived": [
           "2 hours = 30 / 15",
@@ -2477,31 +2477,6 @@
          ]
         },
         {
-         "type": "explore",
-         "id": "ch1-l8-play",
-         "difficulty": 1,
-         "tags": [
-          "explore"
-         ],
-         "widget": "timezone",
-         "params": {},
-         "title": "Travel through the time zones",
-         "tasks": [
-          {
-           "say": "Go 15 degrees east of Greenwich.",
-           "when": "lon == 15",
-           "then": "At noon in Greenwich it is 1 pm here."
-          },
-          {
-           "say": "Go 30 degrees west.",
-           "when": "lon == -30",
-           "then": "It is 10 am here: going west, clocks are behind."
-          }
-         ],
-         "takeaway": "Each 15 degrees of longitude is one hour.",
-         "explanation": "Each 15 degrees of longitude is one hour."
-        },
-        {
          "type": "mcq",
          "difficulty": 1,
          "tags": [
@@ -2534,12 +2509,12 @@
          ],
          "prompt": "Which country has 11 time zones?",
          "options": [
-          "India",
           "Russia",
           "The USA",
+          "India",
           "Greenwich"
          ],
-         "answer": 1,
+         "answer": 0,
          "explanation": "The USA has six time zones. Russia has 11.",
          "id": "ch1-l8-a3",
          "src": [
@@ -2634,6 +2609,31 @@
          ]
         },
         {
+         "type": "explore",
+         "id": "ch1-l8-play",
+         "difficulty": 1,
+         "tags": [
+          "explore"
+         ],
+         "widget": "timezone",
+         "params": {},
+         "title": "Travel through the time zones",
+         "tasks": [
+          {
+           "say": "Go 15 degrees east of Greenwich.",
+           "when": "lon == 15",
+           "then": "At noon in Greenwich it is 1 pm here."
+          },
+          {
+           "say": "Go 30 degrees west.",
+           "when": "lon == -30",
+           "then": "It is 10 am here: going west, clocks are behind."
+          }
+         ],
+         "takeaway": "Each 15 degrees of longitude is one hour.",
+         "explanation": "Each 15 degrees of longitude is one hour."
+        },
+        {
          "type": "explain",
          "id": "ch1-l8-chk",
          "difficulty": 1,
@@ -2658,12 +2658,12 @@
          ],
          "prompt": "A ship crosses a line in the Pacific and the calendar jumps from Monday back to Sunday. Which line has it just crossed?",
          "options": [
-          "The Prime Meridian, at 0° longitude",
-          "The Equator, at 0° latitude",
           "The Date Line, at about 180°",
+          "The Equator, at 0° latitude",
+          "The Prime Meridian, at 0° longitude",
           "A time-zone line along a border"
          ],
-         "answer": 2,
+         "answer": 0,
          "explanation": "Only the Date Line changes the date, and it sits at about 180°, on the far side of the world from Greenwich, which is why a crossing there moves the calendar by a whole day. The Prime Meridian changes the hour, not the day.",
          "id": "ch1-l8-a7",
          "src": [
@@ -2684,9 +2684,9 @@
          "prompt": "A ship crosses the International Date Line going west. Before this, it was Sunday. What is the new day?",
          "options": [
           "It becomes Monday",
-          "It becomes Tuesday",
           "It becomes Saturday",
-          "It stays Sunday"
+          "It stays Sunday",
+          "It becomes Tuesday"
          ],
          "answer": 0,
          "explanation": "Going west across the Date Line, you add a day. Sunday becomes Monday.",
@@ -2869,9 +2869,9 @@
         "prompt": "A map has a scale. 1 cm on the map means 500 m on the ground. Two places are 3 cm apart on the map. How far apart are they on the ground?",
         "options": [
          "1,500 m",
-         "500 m",
+         "150 m",
          "3,000 m",
-         "150 m"
+         "500 m"
         ],
         "answer": 0,
         "explanation": "Each 1 cm is 500 m. So 3 cm is 3 × 500 m = 1,500 m.",
@@ -3013,9 +3013,9 @@
         "prompt": "India’s own prime meridian passed through which city?",
         "options": [
          "Ujjayinī (Ujjain)",
-         "Tokyo",
          "Greenwich",
-         "Delhi"
+         "Delhi",
+         "Tokyo"
         ],
         "answer": 0,
         "explanation": "The madhya rekhā passed through Ujjayinī, which is Ujjain today.",
@@ -3037,12 +3037,12 @@
         ],
         "prompt": "Delhi and Bengaluru have almost the same longitude, 77°E. Longitude means how far east or west a place is. What is the time difference between them?",
         "options": [
-         "Almost none",
          "1 hour",
+         "Almost none",
          "2 hours",
          "5 hours 30 minutes"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Local time depends on longitude. Almost the same longitude means almost the same time.",
         "derived": [
          "1 hour, 2 hours are wrong options"
@@ -3069,12 +3069,12 @@
         ],
         "prompt": "It is 12 noon in London. Why is it 5:30 pm in India?",
         "options": [
+         "Clocks run faster in India",
          "India's time is 5 hours 30 minutes ahead of GMT",
          "India is closer to the Equator",
-         "India uses the Date Line",
-         "Clocks run faster in India"
+         "India uses the Date Line"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "IST is 5 hours 30 minutes ahead of Greenwich Mean Time. So noon in London is 5:30 pm in India.",
         "id": "ch1-boss-a10",
         "src": [
@@ -3227,6 +3227,60 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "ch2-l1-a4",
+         "difficulty": 2,
+         "tags": [
+          "oceans",
+          "seawater",
+          "freshwater",
+          "groundwater"
+         ],
+         "title": "Saltwater and freshwater",
+         "body": "Oceans have smaller parts, such as seas, bays and gulfs. Most of Earth's water is in the oceans. Seawater is salty and not safe for most land animals, including humans. Freshwater is only a very small part of Earth's water. It is found in glaciers, rivers, lakes, the air and underground. Water underground is called **groundwater**.",
+         "keyPoints": [
+          "Oceans contain most of Earth's water.",
+          "Seawater is salty and not safe for most land animals.",
+          "Freshwater is a very small part of Earth's water."
+         ],
+         "explanation": "Most water is salty. Only a small part is freshwater.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 29
+          },
+          {
+           "ch": 2,
+           "p": 31
+          },
+          {
+           "ch": 2,
+           "p": 31
+          },
+          {
+           "ch": 2,
+           "p": 31
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "ch2-l1-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "What secrets can you discover while touring our planet from space?",
+         "answer": "Earth looks mostly blue from space because water covers almost three-fourths of its surface.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Water covers almost three-fourths of Earth's surface.",
+          "Early astronauts called Earth the blue planet.",
+          "Oceans and continents shape Earth's climate and affect all life."
+         ]
+        },
+        {
          "type": "explore",
          "id": "ch2-l1-play",
          "difficulty": 1,
@@ -3328,60 +3382,6 @@
            "ch": 2,
            "p": 31
           }
-         ]
-        },
-        {
-         "type": "concept",
-         "id": "ch2-l1-a4",
-         "difficulty": 2,
-         "tags": [
-          "oceans",
-          "seawater",
-          "freshwater",
-          "groundwater"
-         ],
-         "title": "Saltwater and freshwater",
-         "body": "Oceans have smaller parts, such as seas, bays and gulfs. Most of Earth's water is in the oceans. Seawater is salty and not safe for most land animals, including humans. Freshwater is only a very small part of Earth's water. It is found in glaciers, rivers, lakes, the air and underground. Water underground is called **groundwater**.",
-         "keyPoints": [
-          "Oceans contain most of Earth's water.",
-          "Seawater is salty and not safe for most land animals.",
-          "Freshwater is a very small part of Earth's water."
-         ],
-         "explanation": "Most water is salty. Only a small part is freshwater.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 29
-          },
-          {
-           "ch": 2,
-           "p": 31
-          },
-          {
-           "ch": 2,
-           "p": 31
-          },
-          {
-           "ch": 2,
-           "p": 31
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "ch2-l1-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "prompt": "What secrets can you discover while touring our planet from space?",
-         "answer": "Earth looks mostly blue from space because water covers almost three-fourths of its surface.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Water covers almost three-fourths of Earth's surface.",
-          "Early astronauts called Earth the blue planet.",
-          "Oceans and continents shape Earth's climate and affect all life."
          ]
         },
         {
@@ -4241,7 +4241,7 @@
       {
        "id": "ch2-l3",
        "title": "Rain, storms and tsunamis",
-       "estimatedMinutes": 9,
+       "estimatedMinutes": 10,
        "activities": [
         {
          "type": "hook",
@@ -4281,14 +4281,61 @@
           "tsunamis",
           "disaster management"
          ],
-         "title": "Rain, storms and tsunamis",
-         "body": "From space, clouds look white. Clouds bring rain to the land. India's monsoon rains start over the ocean. Oceans make cyclones. Cyclones can damage places near the coast. Earthquakes or volcanoes cause tsunamis. Tsunamis start at the bottom of the ocean. Tsunamis are huge waves. They travel thousands of kilometres. They flood areas near the coast. We can often find tsunamis before they reach the coast. Disaster management helps when people lose life or homes.",
+         "title": "Rain and Cyclones",
+         "body": "From space, clouds look white. Clouds bring rain to the land. India's monsoon rains start over the ocean. Oceans make cyclones. Cyclones can damage places near the coast.",
          "keyPoints": [
           "Clouds bring rain to the land.",
-          "Cyclones can damage places near the coast.",
+          "Cyclones can damage places near the coast."
+         ],
+         "explanation": "Clouds bring rain, and the monsoon can also bring cyclones that damage the coast.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 33
+          },
+          {
+           "ch": 2,
+           "p": 33
+          },
+          {
+           "ch": 2,
+           "p": 33
+          },
+          {
+           "ch": 2,
+           "p": 33
+          },
+          {
+           "ch": 2,
+           "p": 33
+          },
+          {
+           "ch": 2,
+           "p": 34
+          },
+          {
+           "ch": 2,
+           "p": 34
+          }
+         ]
+        },
+        {
+         "type": "concept",
+         "id": "ch2-l3-a1b",
+         "difficulty": 1,
+         "tags": [
+          "clouds",
+          "rain",
+          "cyclones",
+          "tsunamis",
+          "disaster management"
+         ],
+         "title": "Tsunamis and Disaster Management",
+         "body": "Earthquakes or volcanoes cause tsunamis. Tsunamis start at the bottom of the ocean. Tsunamis are huge waves. They travel thousands of kilometres. They flood areas near the coast. We can often find tsunamis before they reach the coast. Disaster management helps when people lose life or homes.",
+         "keyPoints": [
           "Tsunamis are huge, powerful waves."
          ],
-         "explanation": "This card joins rain, storms, tsunamis and disaster management.",
+         "explanation": "A tsunami is a huge wave caused by an earthquake or volcano, and disaster management helps people afterwards.",
          "src": [
           {
            "ch": 2,
@@ -4328,13 +4375,12 @@
           "checkpoint"
          ],
          "prompt": "Clouds, storms and ocean waves can change where we live. How do they do that?",
-         "answer": "From space, clouds look white. Clouds bring rain to the land. India's monsoon rains start over the ocean. Oceans make cyclones.",
+         "answer": "You see white shapes on Earth from space. These shapes are large masses of clouds. Clouds bring rain to the continents.",
          "explanation": "Compare what you said with the page.",
          "hint": "Write a line or two first, then compare.",
          "points": [
-          "Clouds bring rain to the land.",
-          "Cyclones can damage places near the coast.",
-          "Tsunamis are huge, powerful waves."
+          "Oceans often give rise to storms such as cyclones.",
+          "India’s monsoon rains begin in the ocean."
          ]
         },
         {
@@ -4448,8 +4494,8 @@
            "p": 34
           }
          ],
-         "anchor": "ch2-l3-a1",
-         "focus": 2
+         "anchor": "ch2-l3-a1b",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -4607,8 +4653,8 @@
            "p": 33
           }
          ],
-         "anchor": "ch2-l3-a1",
-         "focus": 2
+         "anchor": "ch2-l3-a1b",
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -4695,7 +4741,7 @@
            "p": 34
           }
          ],
-         "anchor": "ch2-l3-a1",
+         "anchor": "ch2-l3-a1b",
          "focus": -1
         },
         {
@@ -4734,7 +4780,7 @@
            "p": 34
           }
          ],
-         "anchor": "ch2-l3-a1",
+         "anchor": "ch2-l3-a1b",
          "focus": -1
         }
        ],
@@ -5076,23 +5122,28 @@
           "hemisphere",
           "land"
          ],
-         "prompt": "Which statement about the Northern and Southern Hemispheres is true?",
+         "prompt": "A classmate counts four continents; another counts seven. What does the lesson say about this?",
          "options": [
-          "Both hemispheres have exactly the same land.",
-          "The picture shows their real shapes.",
-          "The Northern Hemisphere has more land.",
-          "The Southern Hemisphere has more land."
+          "Only four is right, since Europe and Asia are one land.",
+          "Neither is right, since continents cannot be counted.",
+          "Both can be right, since people group landmasses differently.",
+          "Only seven is right, since the atlas lists seven."
          ],
          "answer": 2,
-         "explanation": "The Northern Hemisphere has more land than the Southern Hemisphere. Good memory.",
+         "explanation": "Continents can be counted in several ways, since Europe and Asia or the two Americas can each be treated as one landmass.",
          "src": [
           {
            "ch": 2,
            "p": 38
           }
          ],
+         "why": {
+          "Only seven is right, since the atlas lists seven.": "Seven is the most widely used count, but the lesson says other groupings are also valid.",
+          "Only four is right, since Europe and Asia are one land.": "Grouping Europe and Asia is one method, so it does not make the other counts wrong.",
+          "Neither is right, since continents cannot be counted.": "Continents can be counted, just in more than one way, so ‘cannot be counted’ is too strong."
+         },
          "anchor": "ch2-l4-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -5581,20 +5632,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "A child sees two lands surrounded by water. One is small, but the other is very large. Which rule explains the difference?",
+         "prompt": "Australia is a very large land surrounded by water, and a small reef island lies near it. Why is Australia a continent and the island not?",
          "options": [
-          "The smaller land is a continent; the larger land is an island.",
-          "Both lands are islands because water surrounds each one.",
-          "The smaller land is an island; the larger land is a continent.",
-          "Both lands are continents because water surrounds each one."
+          "Water decides it, since both are surrounded by water.",
+          "Distance decides it, since the island is far away.",
+          "Size decides it, since very large land is a continent.",
+          "Weather decides it, since continents are drier."
          ],
          "answer": 2,
          "why": {
-          "The smaller land is a continent; the larger land is an island.": "This reverses the size difference between islands and continents.",
-          "Both lands are islands because water surrounds each one.": "Surrounded land can still be a continent when it is very large.",
-          "Both lands are continents because water surrounds each one.": "Water alone does not make very large land an island."
+          "Water decides it, since both are surrounded by water.": "Both lands are surrounded by water, so water cannot be what tells them apart.",
+          "Distance decides it, since the island is far away.": "Distance from other land does not change what a landmass is called.",
+          "Weather decides it, since continents are drier.": "Climate varies inside continents too, so dryness does not decide the name."
          },
-         "explanation": "The smaller land is an island, while the very large land is a continent.",
+         "explanation": "A continent is a very large landmass, so Australia is a continent and the small island is not, since size is what separates the two.",
          "f": [
           "5.1",
           "5.2"
@@ -5610,7 +5661,7 @@
           }
          ],
          "anchor": "ch2-l5-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -8308,6 +8359,40 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "ch3-l3-a7",
+         "difficulty": 3,
+         "tags": [
+          "fauna",
+          "rivers",
+          "grasslands",
+          "caves"
+         ],
+         "title": "Places with Diverse Fauna",
+         "prompt": "A trekker meets animals in a mountain forest, beside a river and inside a cave. What does this show about mountain fauna?",
+         "options": [
+          "Mountain animals stay in one spot for life.",
+          "Animals live in many kinds of mountain places.",
+          "Only forests shelter mountain animals.",
+          "Caves and rivers hold no animal life."
+         ],
+         "answer": 1,
+         "explanation": "The lesson lists mountain forests, rivers, lakes, grasslands and caves as homes of diverse fauna, so a trekker should expect animals in each of them.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 48
+          }
+         ],
+         "why": {
+          "Only forests shelter mountain animals.": "The trekker also met animals beside the river and inside the cave, so forests are not the only home.",
+          "Caves and rivers hold no animal life.": "Animals were found in both, so neither place is empty of life.",
+          "Mountain animals stay in one spot for life.": "The same trekker met animals in three different places, which shows they spread across habitats."
+         },
+         "anchor": "ch3-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "ch3-l3-a6",
          "difficulty": 3,
@@ -8374,35 +8459,6 @@
          ],
          "anchor": "ch3-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "ch3-l3-a7",
-         "difficulty": 3,
-         "tags": [
-          "fauna",
-          "rivers",
-          "grasslands",
-          "caves"
-         ],
-         "title": "Places with Diverse Fauna",
-         "prompt": "Which places can have diverse fauna?",
-         "options": [
-          "Grasslands only",
-          "Caves only",
-          "Mountain forests only, and nowhere else",
-          "Mountain forests, rivers, lakes, grasslands and caves"
-         ],
-         "answer": 3,
-         "explanation": "the text lists all these places as homes of diverse fauna.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 48
-          }
-         ],
-         "anchor": "ch3-l3-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -8878,15 +8934,15 @@
           "soil",
           "volcanoes"
          ],
-         "prompt": "Which sentence about plateaus is right?",
+         "prompt": "A student claims, ‘All plateaus have the same soil because they are all flat.’ Which reply is correct?",
          "options": [
-          "Many plateaus have rocky soil. Lava plateaus have black soil.",
-          "The Deccan Plateau is the highest. The Tibetan Plateau has rocky soil.",
-          "Many plateaus have black soil. Lava plateaus have rocky soil.",
-          "The Tibetan Plateau formed by volcanoes. The Deccan Plateau has black soil."
+          "All plateaus have rocky soil, so the student is right.",
+          "Only the Deccan Plateau has soil of its own.",
+          "Flat land can have different soils, since lava plateaus have black soil.",
+          "Plateaus never have soil, because they are made of rock."
          ],
-         "answer": 0,
-         "explanation": "This sentence matches many plateaus with rocky soil. It matches lava plateaus with black soil.",
+         "answer": 2,
+         "explanation": "Many plateaus have rocky soil, but lava plateaus often have rich black soil, so flat land alone does not decide the soil.",
          "src": [
           {
            "ch": 3,
@@ -8901,6 +8957,11 @@
            "p": 52
           }
          ],
+         "why": {
+          "All plateaus have rocky soil, so the student is right.": "Many plateaus do have rocky soil, but lava plateaus have rich black soil, so the claim is too broad.",
+          "Plateaus never have soil, because they are made of rock.": "Plateaus do have soil; it is the kind of soil that changes from one plateau to another.",
+          "Only the Deccan Plateau has soil of its own.": "The Deccan is one lava plateau, so it cannot explain the soil of every plateau."
+         },
          "anchor": "ch3-l4-a1",
          "focus": -1
         },
@@ -9205,6 +9266,59 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "ch3-l5-a8",
+         "difficulty": 2,
+         "tags": [
+          "irrigation",
+          "groundwater",
+          "river life"
+         ],
+         "title": "Good Things and Problems",
+         "body": "Irrigation means bringing water to farms. It helps farms grow more food. But irrigation also lowers groundwater. Groundwater is water under the ground. River life includes farming and fishing. Rivers on plains are easy to travel on. The land slopes down gently. Many communities hold festivals and ceremonies at holy river places. These facts show how river plains help work, travel and community life.",
+         "keyPoints": [
+          "Irrigation helps farms grow more food.",
+          "Irrigation also lowers groundwater.",
+          "Holy river places are used for community events."
+         ],
+         "explanation": "This shows the good and bad of irrigation.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 55
+          },
+          {
+           "ch": 3,
+           "p": 55
+          },
+          {
+           "ch": 3,
+           "p": 55
+          },
+          {
+           "ch": 3,
+           "p": 55
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "ch3-l5-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "What makes river plains special for people, farms and communities?",
+         "answer": "This makes the soil **fertile**, good for growing crops. The first civilisations grew up near rivers on these plains.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Plains are flat or gently rolling.",
+          "Plains are usually no more than 300 metres above sea level.",
+          "River sediments make plains fertile."
+         ]
+        },
+        {
          "type": "worked",
          "id": "ch3-l5-t1",
          "difficulty": 1,
@@ -9259,59 +9373,6 @@
            "ch": 3,
            "p": 55
           }
-         ]
-        },
-        {
-         "type": "concept",
-         "id": "ch3-l5-a8",
-         "difficulty": 2,
-         "tags": [
-          "irrigation",
-          "groundwater",
-          "river life"
-         ],
-         "title": "Good Things and Problems",
-         "body": "Irrigation means bringing water to farms. It helps farms grow more food. But irrigation also lowers groundwater. Groundwater is water under the ground. River life includes farming and fishing. Rivers on plains are easy to travel on. The land slopes down gently. Many communities hold festivals and ceremonies at holy river places. These facts show how river plains help work, travel and community life.",
-         "keyPoints": [
-          "Irrigation helps farms grow more food.",
-          "Irrigation also lowers groundwater.",
-          "Holy river places are used for community events."
-         ],
-         "explanation": "This shows the good and bad of irrigation.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 55
-          },
-          {
-           "ch": 3,
-           "p": 55
-          },
-          {
-           "ch": 3,
-           "p": 55
-          },
-          {
-           "ch": 3,
-           "p": 55
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "ch3-l5-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "prompt": "What makes river plains special for people, farms and communities?",
-         "answer": "This makes the soil **fertile**, good for growing crops. The first civilisations grew up near rivers on these plains.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Plains are flat or gently rolling.",
-          "Plains are usually no more than 300 metres above sea level.",
-          "River sediments make plains fertile."
          ]
         },
         {
@@ -12271,20 +12332,20 @@
           "deep",
           "compare periods"
          ],
-         "prompt": "Centuries have 100 years; decades have ten years. Which is longer?",
+         "prompt": "A timeline mark says ‘1857 CE’. Which label fits the same year?",
          "options": [
-          "a century, because ten is more than 100",
-          "a decade, because ten is more than 100",
-          "a century, because 100 is more than ten",
-          "a decade, because 100 is less than ten"
+          "The start of the 3rd millennium",
+          "A year in the 18th century",
+          "A year in the 19th century",
+          "A year in the 2nd century"
          ],
          "answer": 2,
          "why": {
-          "a decade, because ten is more than 100": "This mistake reverses the sizes of the two periods.",
-          "a century, because ten is more than 100": "This mistake combines the century name with the wrong sizes.",
-          "a decade, because 100 is less than ten": "This mistake reverses which number is larger."
+          "A year in the 18th century": "The 18th century runs from 1701 to 1800, so 1857 falls after it.",
+          "The start of the 3rd millennium": "The 3rd millennium began in 2001, so 1857 is far too early.",
+          "A year in the 2nd century": "The 2nd century is 101 to 200 CE, so 1857 is nowhere near it."
          },
-         "explanation": "100 years is longer than ten years.",
+         "explanation": "A century is any period of 100 years, and the 19th century runs from 1801 to 1900, so 1857 sits inside it.",
          "f": [
           "3.6",
           "3.7"
@@ -14723,6 +14784,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "ch5-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "saptasindhava",
+          "rivers",
+          "rigveda"
+         ],
+         "prompt": "A student reads ‘Sapta Sindhava’ and says it means ‘the one great river’. Why is that wrong?",
+         "options": [
+          "It means the oldest text in India.",
+          "It means the land of the seven rivers.",
+          "It means a river with no name yet.",
+          "It means the land beyond the sea."
+         ],
+         "answer": 1,
+         "explanation": "Sapta Sindhava means the land of the seven rivers, since Sindhava comes from Sindhu, a word that can mean the Indus or a river in general.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 77
+          }
+         ],
+         "why": {
+          "It means the oldest text in India.": "The Ṛig Veda is India’s oldest text, but that is the book, not the meaning of this name.",
+          "It means a river with no name yet.": "The name counts seven rivers, so it does not describe one unnamed river.",
+          "It means the land beyond the sea.": "The name is about rivers in the north-west, so nothing in it points across the sea."
+         },
+         "anchor": "ch5-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "ch5-l1-a6",
          "difficulty": 2,
@@ -14791,30 +14884,40 @@
         },
         {
          "type": "mcq",
-         "id": "ch5-l1-a5",
-         "difficulty": 2,
+         "id": "ch5-l1-a9",
+         "difficulty": 3,
          "tags": [
-          "saptasindhava",
-          "rivers",
-          "rigveda"
+          "sources",
+          "old-texts",
+          "accounts",
+          "inscriptions"
          ],
-         "prompt": "What does Sapta Sindhava mean?",
+         "prompt": "A classmate says, ‘Only modern maps can tell us the names India had long ago.’ What is the best reply?",
          "options": [
-          "The land of one river",
-          "A country in general",
-          "The land of the seven rivers",
-          "The oldest Indian text"
+          "Old names survive in texts, travellers’ accounts and inscriptions.",
+          "Census maps are the only record of old region names.",
+          "Ancient names were forgotten, so maps invented new ones.",
+          "Modern maps are too new to carry any place names."
          ],
-         "answer": 2,
-         "explanation": "The Ṛig Veda calls the north-west part of India Sapta Sindhava.",
+         "answer": 0,
+         "explanation": "Old names are recovered from old texts, travellers’ accounts, pilgrims’ accounts and inscriptions, since modern maps only show the borders and names in use today.",
          "src": [
+          {
+           "ch": 5,
+           "p": 77
+          },
           {
            "ch": 5,
            "p": 77
           }
          ],
+         "why": {
+          "Modern maps are too new to carry any place names.": "Maps do carry names, just the ones used today, not the names of thousands of years ago.",
+          "Census maps are the only record of old region names.": "Counting people tells you who lives where now, so it cannot give the old names.",
+          "Ancient names were forgotten, so maps invented new ones.": "The old names were not lost: texts, accounts and inscriptions kept them."
+         },
          "anchor": "ch5-l1-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -14871,38 +14974,6 @@
          ],
          "anchor": "ch5-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "ch5-l1-a9",
-         "difficulty": 3,
-         "tags": [
-          "sources",
-          "old-texts",
-          "accounts",
-          "inscriptions"
-         ],
-         "prompt": "Which is the complete set of sources for India’s old names?",
-         "options": [
-          "Modern borders, states, population and census maps",
-          "Travellers’ accounts and inscriptions",
-          "Old texts, travellers’ accounts, pilgrims’ accounts and inscriptions",
-          "Only old texts"
-         ],
-         "answer": 2,
-         "explanation": "Old Indian names come from all four kinds of sources.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 77
-          },
-          {
-           "ch": 5,
-           "p": 77
-          }
-         ],
-         "anchor": "ch5-l1-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -15655,53 +15726,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "ch5-l3-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "Two old books give different names to the same large region. Why can both names be right?",
-         "steps": [
-          "The Mahābhārata uses Bhāratavarṣha and Jambudvīpa for one whole region.",
-          "Bhāratavarṣha fits because it means the country of the Bharatas.",
-          "Jambudvīpa fits because it means the island of the jamun fruit.",
-          "Later, Jambudvīpa meant the Indian Subcontinent, so both names fit one region."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "3.1",
-          "3.2",
-          "3.4",
-          "3.8",
-          "3.10"
-         ],
-         "src": [
-          {
-           "ch": 5,
-           "p": 78
-          },
-          {
-           "ch": 5,
-           "p": 78
-          },
-          {
-           "ch": 5,
-           "p": 78
-          },
-          {
-           "ch": 5,
-           "p": 78
-          },
-          {
-           "ch": 5,
-           "p": 78
-          }
-         ]
-        },
-        {
          "type": "concept",
          "id": "ch5-l3-a7",
          "difficulty": 2,
@@ -15761,6 +15785,53 @@
          "points": [
           "You discover how a name can grow from a people to a whole land.",
           "Your final thought is simple: two names can describe one whole land."
+         ]
+        },
+        {
+         "type": "worked",
+         "id": "ch5-l3-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Two old books give different names to the same large region. Why can both names be right?",
+         "steps": [
+          "The Mahābhārata uses Bhāratavarṣha and Jambudvīpa for one whole region.",
+          "Bhāratavarṣha fits because it means the country of the Bharatas.",
+          "Jambudvīpa fits because it means the island of the jamun fruit.",
+          "Later, Jambudvīpa meant the Indian Subcontinent, so both names fit one region."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "3.1",
+          "3.2",
+          "3.4",
+          "3.8",
+          "3.10"
+         ],
+         "src": [
+          {
+           "ch": 5,
+           "p": 78
+          },
+          {
+           "ch": 5,
+           "p": 78
+          },
+          {
+           "ch": 5,
+           "p": 78
+          },
+          {
+           "ch": 5,
+           "p": 78
+          },
+          {
+           "ch": 5,
+           "p": 78
+          }
          ]
         },
         {
@@ -16239,6 +16310,63 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "ch5-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "bhārata",
+          "viṣhṇu-purāṇa",
+          "geography",
+          "subcontinent"
+         ],
+         "title": "How Bhārata Was Described",
+         "body": "The Viṣhṇu Purāṇa is an old text. It describes Bhārata. People called Bhārata the land north of the ocean. It was also called the land south of the snowy mountains. Some centuries after Aśhoka, Bhārata became the general name for the Indian Subcontinent. People still use this name today.",
+         "keyPoints": [
+          "The Viṣhṇu Purāṇa is an old text about Bhārata.",
+          "Bhārata was north of the ocean and south of snowy mountains.",
+          "People still use the name Bhārata today."
+         ],
+         "explanation": "Old writers described Bhārata by its place on the Subcontinent.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 80
+          },
+          {
+           "ch": 5,
+           "p": 80
+          },
+          {
+           "ch": 5,
+           "p": 80
+          },
+          {
+           "ch": 5,
+           "p": 80
+          },
+          {
+           "ch": 5,
+           "p": 80
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "ch5-l4-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "What might you discover about an ancient name?",
+         "answer": "You begin a journey through ancient India with Aśhoka. He lived around 250 BCE.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "In another corner of your journey, you hear about an ancient Tamil poem.",
+          "In southern India, the name is often written as Bharatam."
+         ]
+        },
+        {
          "type": "explore",
          "id": "ch5-l4-play",
          "difficulty": 1,
@@ -16320,63 +16448,6 @@
            "ch": 5,
            "p": 80
           }
-         ]
-        },
-        {
-         "type": "concept",
-         "id": "ch5-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "bhārata",
-          "viṣhṇu-purāṇa",
-          "geography",
-          "subcontinent"
-         ],
-         "title": "How Bhārata Was Described",
-         "body": "The Viṣhṇu Purāṇa is an old text. It describes Bhārata. People called Bhārata the land north of the ocean. It was also called the land south of the snowy mountains. Some centuries after Aśhoka, Bhārata became the general name for the Indian Subcontinent. People still use this name today.",
-         "keyPoints": [
-          "The Viṣhṇu Purāṇa is an old text about Bhārata.",
-          "Bhārata was north of the ocean and south of snowy mountains.",
-          "People still use the name Bhārata today."
-         ],
-         "explanation": "Old writers described Bhārata by its place on the Subcontinent.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 80
-          },
-          {
-           "ch": 5,
-           "p": 80
-          },
-          {
-           "ch": 5,
-           "p": 80
-          },
-          {
-           "ch": 5,
-           "p": 80
-          },
-          {
-           "ch": 5,
-           "p": 80
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "ch5-l4-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "prompt": "What might you discover about an ancient name?",
-         "answer": "You begin a journey through ancient India with Aśhoka. He lived around 250 BCE.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "In another corner of your journey, you hear about an ancient Tamil poem.",
-          "In southern India, the name is often written as Bharatam."
          ]
         },
         {
@@ -16837,15 +16908,15 @@
           "hindu",
           "indus"
          ],
-         "prompt": "Which region did the Persians control?",
+         "prompt": "The Persians called the land they controlled ‘Hindu’. What did that word mean to them?",
          "options": [
-          "The Indus River region",
-          "Iran",
-          "Sindhu",
-          "Hindu"
+          "The religion followed in India",
+          "A geographical name for the Indus region",
+          "The Persian word for a foreign king",
+          "The Greek name for the same land"
          ],
-         "answer": 0,
-         "explanation": "Well done! The Persians controlled the Indus River region.",
+         "answer": 1,
+         "explanation": "The Persians took the word from Sindhu, the old name of the Indus region, so Hindu began as a geographical name and not a religious one.",
          "src": [
           {
            "ch": 5,
@@ -16864,8 +16935,13 @@
            "p": 81
           }
          ],
+         "why": {
+          "The religion followed in India": "The lesson says the Persian word was only a place name, so it did not name a religion.",
+          "The Persian word for a foreign king": "Persian records used it for the land beside the Indus, not for a ruler.",
+          "The Greek name for the same land": "The Greeks called the region Indoi or Indike, so this is another people’s word."
+         },
          "anchor": "ch5-l5-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -17205,7 +17281,7 @@
       {
        "id": "ch5-l6",
        "title": "Chinese Names, Travellers and Hindustān",
-       "estimatedMinutes": 10,
+       "estimatedMinutes": 11,
        "activities": [
         {
          "type": "hook",
@@ -17253,14 +17329,12 @@
           "tianzhu",
           "hindustan"
          ],
-         "title": "Journeys and names",
-         "body": "Ancient Chinese people had contact with India. Xuanzang travelled there in the 7th century CE. He visited many places. He met scholars. He collected Buddhist texts. After 17 years, he went back to China. He translated Sanskrit manuscripts. Other Chinese scholars also visited India over many centuries. Tianzhu came from Sindhu. It could mean heavenly master. Hindustān first appeared in a Persian inscription about 1,800 years ago. Later, most invaders used this name for the Subcontinent.",
+         "title": "Xuanzang's Journey to India",
+         "body": "Ancient Chinese people had contact with India. Xuanzang travelled there in the 7th century CE. He visited many places. He met scholars. He collected Buddhist texts. After 17 years, he went back to China. He translated Sanskrit manuscripts. Other Chinese scholars also visited India over many centuries.",
          "keyPoints": [
-          "Xuanzang travelled to India and collected Buddhist texts.",
-          "Tianzhu came from Sindhu and could mean heavenly master.",
-          "Hindustān first appeared in a Persian inscription."
+          "Xuanzang travelled to India and collected Buddhist texts."
          ],
-         "explanation": "These facts join Xuanzang's journey with the names Tianzhu and Hindustān.",
+         "explanation": "Xuanzang travelled to India for 17 years, met scholars and carried Buddhist texts home.",
          "src": [
           {
            "ch": 5,
@@ -17305,31 +17379,38 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "ch5-l6-t1",
+         "type": "concept",
+         "id": "ch5-l6-a1b",
          "difficulty": 1,
          "tags": [
-          "deep",
-          "think"
+          "china",
+          "india",
+          "xuanzang",
+          "tianzhu",
+          "hindustan"
          ],
-         "kicker": "Let us think it through",
-         "prompt": "Two maps show different names for India. Why are both names connected?",
-         "steps": [
-          "Foreign visitors mostly took India's names from the Sindhu or Indus River.",
-          "Hindustān fits this river-based naming pattern.",
-          "Tianzhu was a Chinese name derived from Sindhu.",
-          "So both names lead back to the same river name, though from different peoples."
+         "title": "How India Got Its Names",
+         "body": "Tianzhu came from Sindhu. It could mean heavenly master. Hindustān first appeared in a Persian inscription about 1,800 years ago. Later, most invaders used this name for the Subcontinent.",
+         "keyPoints": [
+          "Tianzhu came from Sindhu and could mean heavenly master.",
+          "Hindustān first appeared in a Persian inscription."
          ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "6.7",
-          "6.9",
-          "6.10",
-          "6.11"
-         ],
+         "explanation": "Tianzhu came from Sindhu, and Hindustān first appeared in a Persian inscription.",
          "src": [
           {
            "ch": 5,
+           "p": 81
+          },
+          {
+           "ch": 5,
+           "p": 83
+          },
+          {
+           "ch": 5,
+           "p": 83
+          },
+          {
+           "ch": 5,
            "p": 83
           },
           {
@@ -17342,7 +17423,19 @@
           },
           {
            "ch": 5,
-           "p": 84
+           "p": 83
+          },
+          {
+           "ch": 5,
+           "p": 83
+          },
+          {
+           "ch": 5,
+           "p": 83
+          },
+          {
+           "ch": 5,
+           "p": 83
           }
          ]
         },
@@ -17396,13 +17489,54 @@
           "checkpoint"
          ],
          "prompt": "What might an ancient traveller’s name for India tell us?",
-         "answer": "Ancient Chinese people had contact with India. Xuanzang travelled there in the 7th century CE. He visited many places.",
+         "answer": "Imagine setting out from ancient China, curious to learn what lay beyond its borders.",
          "explanation": "Compare what you said with the page.",
          "hint": "Write a line or two first, then compare.",
          "points": [
-          "Xuanzang travelled to India and collected Buddhist texts.",
-          "Tianzhu came from Sindhu and could mean heavenly master.",
-          "Hindustān first appeared in a Persian inscription."
+          "Foreign visitors mostly took their names for India from the Sindhu or Indus River.",
+          "In the 7th century CE, you could follow Xuanzang from China to India."
+         ]
+        },
+        {
+         "type": "worked",
+         "id": "ch5-l6-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Two maps show different names for India. Why are both names connected?",
+         "steps": [
+          "Foreign visitors mostly took India's names from the Sindhu or Indus River.",
+          "Hindustān fits this river-based naming pattern.",
+          "Tianzhu was a Chinese name derived from Sindhu.",
+          "So both names lead back to the same river name, though from different peoples."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "6.7",
+          "6.9",
+          "6.10",
+          "6.11"
+         ],
+         "src": [
+          {
+           "ch": 5,
+           "p": 83
+          },
+          {
+           "ch": 5,
+           "p": 83
+          },
+          {
+           "ch": 5,
+           "p": 83
+          },
+          {
+           "ch": 5,
+           "p": 84
+          }
          ]
         },
         {
@@ -17474,8 +17608,8 @@
            "p": 84
           }
          ],
-         "anchor": "ch5-l6-a1",
-         "focus": 2
+         "anchor": "ch5-l6-a1b",
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -17522,8 +17656,8 @@
            "p": 83
           }
          ],
-         "anchor": "ch5-l6-a1",
-         "focus": 1
+         "anchor": "ch5-l6-a1b",
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -17591,8 +17725,8 @@
            "p": 83
           }
          ],
-         "anchor": "ch5-l6-a1",
-         "focus": 2
+         "anchor": "ch5-l6-a1b",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -17679,8 +17813,8 @@
            "p": 84
           }
          ],
-         "anchor": "ch5-l6-a1",
-         "focus": 2
+         "anchor": "ch5-l6-a1b",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -17927,20 +18061,20 @@
           "case"
          ],
          "context": "A student is preparing a short exhibit about ancient India. The display places Aśhoka around 250 BCE and includes examples of his inscriptions. A map shows that his territory reached beyond modern northern India into present-day Bangladesh, Pakistan, and part of Afghanistan. A timeline places Bhārata a few centuries after Aśhoka. The student must also explain how the name is written in different parts of India today.",
-         "prompt": "The student is making two labels for displays about northern and southern India. Which spellings should be used?",
+         "prompt": "A student labels a Tamil Nadu display ‘Bharat’ and a Delhi display ‘Bharatam’. What should you tell her?",
          "options": [
-          "Bharatam for both displays",
-          "Bharat for northern India and Bharatam for southern India",
-          "Bharat for both displays",
-          "Bharatam for northern India and Bharat for southern India"
+          "Use Bharatam in both, since it is the older form.",
+          "Swap them, since the south often writes Bharatam.",
+          "Remove both, since the name is no longer used.",
+          "Leave them, since both spellings work anywhere."
          ],
          "answer": 1,
          "why": {
-          "Bharatam for northern India and Bharat for southern India": "This reverses the usual regional spellings.",
-          "Bharat for both displays": "This overlooks the spelling commonly used in southern India.",
-          "Bharatam for both displays": "This overlooks the spelling generally used in northern India."
+          "Leave them, since both spellings work anywhere.": "Both spellings are used, but the lesson ties each to a region, so these labels are swapped.",
+          "Remove both, since the name is no longer used.": "Bhārata is still used today, so the name belongs on the displays.",
+          "Use Bharatam in both, since it is the older form.": "The lesson says northern India generally writes Bharat, so using Bharatam everywhere loses that."
          },
-         "explanation": "These are the spellings generally used in northern and southern India respectively.",
+         "explanation": "The lesson says northern India generally writes Bharat and southern India often writes Bharatam, so the two labels are the wrong way round.",
          "anchor": "ch5-l4-read",
          "focus": 0
         },
@@ -23260,23 +23394,28 @@
           "janas",
           "regions"
          ],
-         "prompt": "Which statement about each jana's region is correct?",
+         "prompt": "A student says, ‘The Vedas list the janas, but they never say where any of them lived.’ What does the lesson say?",
          "options": [
-          "Each was linked to a southeast region.",
-          "Each was linked to a northwest region of the Subcontinent.",
-          "No jana was linked to a region.",
-          "Each was linked to a gathering."
+          "Every jana lived in the south-east of the Subcontinent.",
+          "The janas had no regions and only met at fairs.",
+          "Each jana was tied to a region in the north-west.",
+          "The Vedas give the exact village of every jana."
          ],
-         "answer": 1,
-         "explanation": "Each clan was linked to a region in the northwest of the Subcontinent.",
+         "answer": 2,
+         "explanation": "The lesson says each clan was linked to a region in the north-west of the Subcontinent, so the student’s claim is wrong.",
          "src": [
           {
            "ch": 7,
            "p": 108
           }
          ],
+         "why": {
+          "The janas had no regions and only met at fairs.": "Regions are exactly what the lesson links to the janas, even if their borders are not clear.",
+          "Every jana lived in the south-east of the Subcontinent.": "The lesson places the clans in the north-west, so this turns the direction around.",
+          "The Vedas give the exact village of every jana.": "The Vedas name regions, not exact villages, so they do not give that detail."
+         },
          "anchor": "ch7-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -23372,7 +23511,7 @@
       {
        "id": "ch7-l3",
        "title": "Upanishads, Vedanta and Yoga",
-       "estimatedMinutes": 8,
+       "estimatedMinutes": 9,
        "activities": [
         {
          "type": "hook",
@@ -23416,13 +23555,71 @@
           "yoga"
          ],
          "title": "Ideas from the Upanishads",
-         "body": "The Upanishads built on Vedic ideas. They added new ideas. They taught about rebirth and karma. Rebirth means being born again after death. Brahman is the divine essence. Ātman means the Self. Ātman is in every living being. The Upanishads teach that everything is connected. One prayer asks for happiness for all creatures. Some schools grew from the Vedas. They became the base of Hinduism. Yoga developed ways to truly know brahman in the mind.",
+         "body": "The Upanishads built on Vedic ideas. They added new ideas. They taught about rebirth and karma. Rebirth means being born again after death. Brahman is the divine essence. Ātman means the Self. Ātman is in every living being. The Upanishads teach that everything is connected. One prayer asks for happiness for all creatures.",
          "keyPoints": [
           "The Upanishads taught about rebirth and karma.",
-          "Brahman is the divine essence. Ātman is the Self.",
+          "Brahman is the divine essence. Ātman is the Self."
+         ],
+         "explanation": "The Upanishads taught rebirth, karma, Brahman and Ātman, and that everything is connected.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 109
+          },
+          {
+           "ch": 7,
+           "p": 109
+          },
+          {
+           "ch": 7,
+           "p": 109
+          },
+          {
+           "ch": 7,
+           "p": 110
+          },
+          {
+           "ch": 7,
+           "p": 110
+          },
+          {
+           "ch": 7,
+           "p": 110
+          },
+          {
+           "ch": 7,
+           "p": 110
+          },
+          {
+           "ch": 7,
+           "p": 110
+          },
+          {
+           "ch": 7,
+           "p": 110
+          },
+          {
+           "ch": 7,
+           "p": 110
+          }
+         ]
+        },
+        {
+         "type": "concept",
+         "id": "ch7-l3-a1b",
+         "difficulty": 1,
+         "tags": [
+          "upanishads",
+          "brahman",
+          "atman",
+          "yoga"
+         ],
+         "title": "From the Vedas to Yoga",
+         "body": "Some schools grew from the Vedas. They became the base of Hinduism. Yoga developed ways to truly know brahman in the mind.",
+         "keyPoints": [
           "Yoga developed ways to truly know brahman."
          ],
-         "explanation": "These ideas show what the Upanishads thought about life and the Self.",
+         "explanation": "Schools that grew from the Vedas became the base of Hinduism, and Yoga developed ways to know brahman.",
          "src": [
           {
            "ch": 7,
@@ -23655,7 +23852,7 @@
            "p": 110
           }
          ],
-         "anchor": "ch7-l3-a1",
+         "anchor": "ch7-l3-a1b",
          "focus": -1
         },
         {
@@ -23677,8 +23874,8 @@
            "p": 110
           }
          ],
-         "anchor": "ch7-l3-a1",
-         "focus": 2
+         "anchor": "ch7-l3-a1b",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -23701,7 +23898,7 @@
            "p": 110
           }
          ],
-         "anchor": "ch7-l3-a1",
+         "anchor": "ch7-l3-a1b",
          "focus": -1
         },
         {
@@ -23776,7 +23973,7 @@
            "p": 110
           }
          ],
-         "anchor": "ch7-l3-a1",
+         "anchor": "ch7-l3-a1b",
          "focus": -1
         }
        ],
@@ -23983,6 +24180,44 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "ch7-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "gautama",
+          "suffering",
+          "old",
+          "sick"
+         ],
+         "title": "A Thoughtful Meeting",
+         "prompt": "Gautama saw an old person, a sick person and a dead body. Why did that sight change his life?",
+         "options": [
+          "It showed him that suffering is real and must be understood.",
+          "It showed him that palace life was too comfortable.",
+          "It showed him that old people cannot rule a kingdom.",
+          "It showed him that he should become a merchant."
+         ],
+         "answer": 0,
+         "explanation": "The three sights made him leave the palace to search for the cause of human suffering, since he had been shielded from it until then.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 113
+          },
+          {
+           "ch": 7,
+           "p": 113
+          }
+         ],
+         "why": {
+          "It showed him that palace life was too comfortable.": "The problem was not comfort itself but the suffering he had never seen.",
+          "It showed him that old people cannot rule a kingdom.": "The old person was not a lesson about ruling, so the sight was about suffering.",
+          "It showed him that he should become a merchant.": "Nothing in the sights points to trade; they turned him toward the cause of suffering."
+         },
+         "anchor": "ch7-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "ch7-l4-a6",
          "difficulty": 2,
@@ -24077,39 +24312,6 @@
          ],
          "anchor": "ch7-l4-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "ch7-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "gautama",
-          "suffering",
-          "old",
-          "sick"
-         ],
-         "title": "A Thoughtful Meeting",
-         "prompt": "What did Gautama see at 29?",
-         "options": [
-          "A palace festival",
-          "An old person, a sick person and a dead body",
-          "A group of merchants on the road",
-          "A Vedic ceremony"
-         ],
-         "answer": 1,
-         "explanation": "These sights led Gautama to leave palace life and search for suffering's cause.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 113
-          },
-          {
-           "ch": 7,
-           "p": 113
-          }
-         ],
-         "anchor": "ch7-l4-a1",
-         "focus": -1
         },
         {
          "type": "truefalse",
@@ -26230,6 +26432,64 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "ch8-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "survey",
+          "communities",
+          "languages",
+          "scripts",
+          "migrant"
+         ],
+         "title": "Studying India's Communities",
+         "body": "The Anthropological Survey of India is a national group. It studied 4,635 communities in all States. It counted 325 languages. They are written in 25 scripts. India has over 1.4 billion people. This text says a migrant does not live near their birthplace or first community.",
+         "keyPoints": [
+          "The survey studied communities in all States.",
+          "It counted languages and their scripts.",
+          "A migrant does not live near their birthplace or first community."
+         ],
+         "explanation": "The survey counted India's languages. This text also explains the word 'migrant'.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 126
+          },
+          {
+           "ch": 8,
+           "p": 126
+          },
+          {
+           "ch": 8,
+           "p": 126
+          },
+          {
+           "ch": 8,
+           "p": 126
+          },
+          {
+           "ch": 8,
+           "p": 126
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "ch8-l1-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "What will you discover on a journey across India?",
+         "answer": "Imagine boarding a train for a journey across India. You watch the land change. You see many kinds of dress and food.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Have you heard of the Anthropological Survey of India?",
+          "India is presented as an example of unity in diversity."
+         ]
+        },
+        {
          "type": "explore",
          "id": "ch8-l1-play",
          "difficulty": 1,
@@ -26341,64 +26601,6 @@
            "ch": 8,
            "p": 126
           }
-         ]
-        },
-        {
-         "type": "concept",
-         "id": "ch8-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "survey",
-          "communities",
-          "languages",
-          "scripts",
-          "migrant"
-         ],
-         "title": "Studying India's Communities",
-         "body": "The Anthropological Survey of India is a national group. It studied 4,635 communities in all States. It counted 325 languages. They are written in 25 scripts. India has over 1.4 billion people. This text says a migrant does not live near their birthplace or first community.",
-         "keyPoints": [
-          "The survey studied communities in all States.",
-          "It counted languages and their scripts.",
-          "A migrant does not live near their birthplace or first community."
-         ],
-         "explanation": "The survey counted India's languages. This text also explains the word 'migrant'.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 126
-          },
-          {
-           "ch": 8,
-           "p": 126
-          },
-          {
-           "ch": 8,
-           "p": 126
-          },
-          {
-           "ch": 8,
-           "p": 126
-          },
-          {
-           "ch": 8,
-           "p": 126
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "ch8-l1-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "prompt": "What will you discover on a journey across India?",
-         "answer": "Imagine boarding a train for a journey across India. You watch the land change. You see many kinds of dress and food.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Have you heard of the Anthropological Survey of India?",
-          "India is presented as an example of unity in diversity."
          ]
         },
         {
@@ -29695,21 +29897,26 @@
           "indian languages",
           "family relationships"
          ],
-         "prompt": "What is true about Indian languages and family members?",
+         "prompt": "A child from England is surprised that her Indian friend has a special word for each aunt and uncle. What does the lesson say about this?",
          "options": [
-          "They have fewer words for family members than English",
-          "They often have more words for family members than English",
-          "They have no words for family members",
-          "They use the same word for every family member"
+          "Indian languages have fewer family words than English.",
+          "Indian languages often have more family words than English.",
+          "English has a separate word for every relative.",
+          "Both languages use one word for all relatives."
          ],
          "answer": 1,
-         "explanation": "Indian languages often have more words for family members than English.",
+         "explanation": "Indian languages often carry more words for relationships than English, so naming each aunt and uncle separately is normal.",
          "src": [
           {
            "ch": 9,
            "p": 138
           }
          ],
+         "why": {
+          "Indian languages have fewer family words than English.": "The friend’s many special words show the opposite, so Indian languages carry more.",
+          "English has a separate word for every relative.": "English has fewer of these words, which is exactly why the visiting child was surprised.",
+          "Both languages use one word for all relatives.": "The friend used different words for different relatives, so one word cannot be right."
+         },
          "anchor": "ch9-l1-a1",
          "focus": -1
         },
@@ -30639,7 +30846,7 @@
           "saving money"
          ],
          "title": "A Family That Helps Together",
-         "body": "Tenzing’s family shares many jobs. His father runs a small grocery shop. He also helps with housework. His mother works at a local handicraft cooperative (a group that makes crafts). Now she is often busy. When she is busy, his father helps clean the house. His grandmother tells fun stories. They are funny and wise. His grandfather helps with homework. He also does social work (helps people) in the colony. The family talks about big costs. They save money for surprise needs.",
+         "body": "Tenzing’s family shares many jobs. His father runs a small grocery shop. He also helps with housework.\n\nHis mother works at a local handicraft cooperative (a group that makes crafts). Now she is often busy. When she is busy, his father helps clean the house.\n\nHis grandmother tells fun stories. They are funny and wise. His grandfather helps with homework. He also does social work (helps people) in the colony.\n\nThe family talks about big costs. They save money for surprise needs.",
          "keyPoints": [
           "Family members share work at home and in the colony.",
           "Grandparents help with homework, stories and social work.",
@@ -35047,16 +35254,16 @@
           "separation",
           "checking"
          ],
-         "title": "An Organ Does Another Job",
-         "prompt": "One organ does work that is not its job. What should it do?",
+         "title": "An Organ Crosses Its Role",
+         "prompt": "One organ of government starts doing another organ’s work. Why is that a problem?",
          "options": [
-          "Take away another organ's checking power.",
-          "Stop all contact between the organs.",
-          "Stop and do only its own job.",
-          "Do the job of every other organ."
+          "It shows that the organ is stronger than the rest.",
+          "It breaks the balance, since each organ must check the others.",
+          "It makes the other organ’s work easier to check.",
+          "It saves money, so the government works better."
          ],
-         "answer": 2,
-         "explanation": "An organ should not do work that is not its job.",
+         "answer": 1,
+         "explanation": "When the organs stay separate they can check one another, so one organ doing another’s work upsets that balance.",
          "src": [
           {
            "ch": 10,
@@ -35067,8 +35274,13 @@
            "p": 154
           }
          ],
+         "why": {
+          "It saves money, so the government works better.": "Sharing roles looks cheaper, but the lesson says each organ must stay within its own role.",
+          "It makes the other organ’s work easier to check.": "If one organ takes over the work, there is less for the others to check, so the balance weakens.",
+          "It shows that the organ is stronger than the rest.": "Being stronger is not the point; no organ should act beyond its own role."
+         },
          "anchor": "ch10-l3-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -35514,6 +35726,37 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "ch10-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "president",
+          "central executive"
+         ],
+         "prompt": "The President signs a law, but the Prime Minister runs the Central Government day to day. What does this show?",
+         "options": [
+          "The President is nominal head; the Prime Minister is executive head.",
+          "Both posts do exactly the same job.",
+          "The President leads the government’s daily work.",
+          "The Prime Minister is only a name and holds no power."
+         ],
+         "answer": 0,
+         "explanation": "The President is the nominal head of the Central executive, since the Prime Minister is the executive head who actually runs the government.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 157
+          }
+         ],
+         "why": {
+          "The Prime Minister is only a name and holds no power.": "The Prime Minister is the executive head, so the daily running of the government is his.",
+          "The President leads the government’s daily work.": "The President is the head in name, so day-to-day running belongs to the Prime Minister.",
+          "Both posts do exactly the same job.": "One is head in name and the other in practice, so the two posts are not the same."
+         },
+         "anchor": "ch10-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "ch10-l4-a7",
          "difficulty": 2,
@@ -35617,32 +35860,6 @@
          "prompt": "Lok Sabha and Rajya Sabha work together to make national laws.",
          "answer": true,
          "explanation": "Lok Sabha and Rajya Sabha work together to make national laws.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 157
-          }
-         ],
-         "anchor": "ch10-l4-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "ch10-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "president",
-          "central executive"
-         ],
-         "prompt": "Who is the nominal head (head in name only) of the Central executive?",
-         "options": [
-          "The Prime Minister",
-          "The Chief Minister",
-          "The President of India",
-          "The Governor"
-         ],
-         "answer": 2,
-         "explanation": "The President is the nominal head of the Central executive.",
          "src": [
           {
            "ch": 10,
@@ -36094,48 +36311,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "ch10-l5-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "A student becomes class leader and wants to serve classmates. How should the student lead?",
-         "steps": [
-          "Dr Kalam stayed connected to people, even as President, so a leader should listen.",
-          "He cared about education and innovation, so the student should support learning and new ideas.",
-          "His humility and dedication inspired others, so the student should work hard and encourage others.",
-          "This is leadership and service: the student helps people while staying humble."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "5.6",
-          "5.7",
-          "5.8",
-          "5.9"
-         ],
-         "src": [
-          {
-           "ch": 10,
-           "p": 158
-          },
-          {
-           "ch": 10,
-           "p": 158
-          },
-          {
-           "ch": 10,
-           "p": 158
-          },
-          {
-           "ch": 10,
-           "p": 158
-          }
-         ]
-        },
-        {
          "type": "concept",
          "id": "ch10-l5-a5",
          "difficulty": 2,
@@ -36189,6 +36364,48 @@
          "points": [
           "Next, you see him serve as India's 11th President from 2002 to 2007.",
           "Even as President, he remained connected to the people."
+         ]
+        },
+        {
+         "type": "worked",
+         "id": "ch10-l5-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "A student becomes class leader and wants to serve classmates. How should the student lead?",
+         "steps": [
+          "Dr Kalam stayed connected to people, even as President, so a leader should listen.",
+          "He cared about education and innovation, so the student should support learning and new ideas.",
+          "His humility and dedication inspired others, so the student should work hard and encourage others.",
+          "This is leadership and service: the student helps people while staying humble."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "5.6",
+          "5.7",
+          "5.8",
+          "5.9"
+         ],
+         "src": [
+          {
+           "ch": 10,
+           "p": 158
+          },
+          {
+           "ch": 10,
+           "p": 158
+          },
+          {
+           "ch": 10,
+           "p": 158
+          },
+          {
+           "ch": 10,
+           "p": 158
+          }
          ]
         },
         {
@@ -37933,7 +38150,7 @@
           "rural india"
          ],
          "title": "Local government in rural India",
-         "body": "India is very big. It has many kinds of people and places. About two-thirds of India's people live in rural areas. A Panchayat is a village council (a group that makes village decisions). Panchayati Raj means self-government. Local people run it. It brings government closer to villages. Local people can join decisions. They can solve local problems. They can help development (making life better) grow. The system has three levels. Its work includes agriculture (farming), housing, roads and water resources (water for people).",
+         "body": "India is very big. It has many kinds of people and places. About two-thirds of India's people live in rural areas.\n\nA Panchayat is a village council (a group that makes village decisions). Panchayati Raj means self-government. Local people run it. It brings government closer to villages.\n\nLocal people can join decisions. They can solve local problems. They can help development (making life better) grow.\n\nThe system has three levels. Its work includes agriculture (farming), housing, roads and water resources (water for people).",
          "keyPoints": [
           "A Panchayat is a village council.",
           "Panchayati Raj is self-government by local people.",
@@ -37991,7 +38208,7 @@
           "checkpoint"
          ],
          "prompt": "How can a village council make everyday life better for its people?",
-         "answer": "About two-thirds of India's people live in rural areas. A Panchayat is a village council (a group that makes village decisions).",
+         "answer": "A Panchayat is a village council (a group that makes village decisions). Panchayati Raj means self-government.",
          "explanation": "Compare what you said with the page.",
          "hint": "Write a line or two first, then compare.",
          "points": [
@@ -42957,7 +43174,7 @@
       {
        "id": "ch12-l3",
        "title": "Functions of Urban Local Bodies",
-       "estimatedMinutes": 10,
+       "estimatedMinutes": 11,
        "activities": [
         {
          "type": "hook",
@@ -43000,13 +43217,70 @@
           "citizens"
          ],
          "title": "How urban local bodies help your area",
-         "body": "Urban local bodies look after infrastructure. Infrastructure means the basic facilities in your area. They look after burial grounds. They collect and get rid of garbage. They check government schemes. They collect local taxes and fines. They help plan economic and social development. This means how an area grows and improves. Citizens must do their duties. Citizens must show care and concern. Citizens separate waste correctly and follow the rules. They report leaking water pipes quickly.",
+         "body": "Urban local bodies look after infrastructure. Infrastructure means the basic facilities in your area. They look after burial grounds. They collect and get rid of garbage. They check government schemes. They collect local taxes and fines. They help plan economic and social development. This means how an area grows and improves.",
          "keyPoints": [
           "Urban local bodies have many functions.",
-          "They look after infrastructure and help plan development.",
+          "They look after infrastructure and help plan development."
+         ],
+         "explanation": "Urban local bodies look after infrastructure, collect taxes and plan how the area grows.",
+         "src": [
+          {
+           "ch": 12,
+           "p": 176
+          },
+          {
+           "ch": 12,
+           "p": 176
+          },
+          {
+           "ch": 12,
+           "p": 176
+          },
+          {
+           "ch": 12,
+           "p": 176
+          },
+          {
+           "ch": 12,
+           "p": 176
+          },
+          {
+           "ch": 12,
+           "p": 177
+          },
+          {
+           "ch": 12,
+           "p": 177
+          },
+          {
+           "ch": 12,
+           "p": 177
+          },
+          {
+           "ch": 12,
+           "p": 177
+          },
+          {
+           "ch": 12,
+           "p": 177
+          }
+         ]
+        },
+        {
+         "type": "concept",
+         "id": "ch12-l3-a1b",
+         "difficulty": 1,
+         "tags": [
+          "urban-local-bodies",
+          "infrastructure",
+          "citizens"
+         ],
+         "title": "What Citizens Must Do",
+         "body": "Citizens must do their duties. Citizens must show care and concern. Citizens separate waste correctly and follow the rules. They report leaking water pipes quickly.",
+         "keyPoints": [
           "Citizens must do their duties and care for their area."
          ],
-         "explanation": "These jobs help local services work better for everyone.",
+         "explanation": "Citizens help by separating waste, following rules and reporting problems like leaking pipes.",
          "src": [
           {
            "ch": 12,
@@ -43152,7 +43426,7 @@
            "p": 176
           }
          ],
-         "anchor": "ch12-l3-a1",
+         "anchor": "ch12-l3-a1b",
          "focus": -1
         },
         {
@@ -43287,22 +43561,27 @@
           "water-pipes",
           "waste"
          ],
-         "prompt": "Why should you report a leaking water pipe promptly?",
+         "prompt": "A pipe outside your house has been leaking for a week. What is the citizen’s duty here?",
          "options": [
-          "To help prevent the waste of precious water.",
-          "To collect a local fine.",
-          "To check a government scheme.",
-          "To make the pipe become longer."
+          "Report it quickly, so the water is not wasted.",
+          "Pay a fine and leave the pipe alone.",
+          "Cover the leak with soil and say nothing.",
+          "Wait for the next election to raise it."
          ],
          "answer": 0,
-         "explanation": "Reporting a leak promptly can prevent precious water from being wasted.",
+         "explanation": "The lesson says citizens should report a leaking pipe promptly so that precious water is not wasted.",
          "src": [
           {
            "ch": 12,
            "p": 177
           }
          ],
-         "anchor": "ch12-l3-a1",
+         "why": {
+          "Wait for the next election to raise it.": "Waiting lets water run to waste for months, so the duty is to report it now.",
+          "Pay a fine and leave the pipe alone.": "A fine does not stop the leak, and the lesson asks citizens to report the problem.",
+          "Cover the leak with soil and say nothing.": "Hiding the leak keeps the waste going and can damage the road, so it helps nobody."
+         },
+         "anchor": "ch12-l3-a1b",
          "focus": -1
         },
         {
@@ -43326,7 +43605,7 @@
            "p": 177
           }
          ],
-         "anchor": "ch12-l3-a1",
+         "anchor": "ch12-l3-a1b",
          "focus": -1
         },
         {
@@ -43357,8 +43636,8 @@
            "p": 177
           }
          ],
-         "anchor": "ch12-l3-a1",
-         "focus": 2
+         "anchor": "ch12-l3-a1b",
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -43396,7 +43675,7 @@
            "p": 177
           }
          ],
-         "anchor": "ch12-l3-a1",
+         "anchor": "ch12-l3-a1b",
          "focus": -1
         },
         {
@@ -43440,7 +43719,7 @@
            "p": 177
           }
          ],
-         "anchor": "ch12-l3-a1",
+         "anchor": "ch12-l3-a1b",
          "focus": -1
         }
        ],
@@ -44121,6 +44400,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "ch12-l5-a7",
+         "difficulty": 2,
+         "tags": [
+          "crm",
+          "citizen relationship management"
+         ],
+         "prompt": "A city wants one office to handle residents’ complaints and requests. Which service does the lesson name for this?",
+         "options": [
+          "Citizen Relationship Management",
+          "Property tax collection",
+          "Solid waste management",
+          "Issuing trade licences"
+         ],
+         "answer": 0,
+         "explanation": "Citizen Relationship Management, shortened to CRM, is the citizen service for a resident’s dealings with the urban body, so it fits this job.",
+         "src": [
+          {
+           "ch": 12,
+           "p": 178
+          }
+         ],
+         "why": {
+          "Property tax collection": "Property tax brings in money; it does not manage the city’s dealings with residents.",
+          "Solid waste management": "Waste management keeps streets clean, so it does not answer complaints.",
+          "Issuing trade licences": "Licences are given to businesses, so they are not the general complaints service."
+         },
+         "anchor": "ch12-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "ch12-l5-a6",
          "difficulty": 2,
@@ -44207,32 +44517,6 @@
          ],
          "answer": 1,
          "explanation": "Indore Municipal Corporation handles shops, billboards and trade licences.",
-         "src": [
-          {
-           "ch": 12,
-           "p": 178
-          }
-         ],
-         "anchor": "ch12-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "ch12-l5-a7",
-         "difficulty": 2,
-         "tags": [
-          "crm",
-          "citizen relationship management"
-         ],
-         "prompt": "What do the letters CRM mean in this text?",
-         "options": [
-          "Municipal Corporation",
-          "Citizen Relationship Management",
-          "Citizen Services",
-          "Nagar Palika"
-         ],
-         "answer": 1,
-         "explanation": "CRM is short for Citizen Relationship Management.",
          "src": [
           {
            "ch": 12,
@@ -48257,6 +48541,37 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "ch13-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "seva",
+          "places"
+         ],
+         "prompt": "A classmate says sevā is ‘something only temples do’. Which example best corrects that?",
+         "options": [
+          "The free langar kitchen at a gurudwara",
+          "A temple giving prasād to devotees",
+          "A shop selling sweets at a fair",
+          "A family cooking dinner at home"
+         ],
+         "answer": 0,
+         "explanation": "Sevā is service given without expecting anything back, so it is also seen in gurudwaras, mosques and churches, where the free langar feeds every visitor.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 191
+          }
+         ],
+         "why": {
+          "A shop selling sweets at a fair": "Selling sweets is a business, so money changes hands and nothing is given freely.",
+          "A family cooking dinner at home": "Cooking at home is family care, while sevā is service offered to the wider community.",
+          "A temple giving prasād to devotees": "This is sevā, but it is the very example your classmate already accepts, so it proves nothing new."
+         },
+         "anchor": "ch13-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "ch13-l5-a5",
          "difficulty": 2,
@@ -48298,32 +48613,6 @@
          ],
          "anchor": "ch13-l5-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "ch13-l5-a6",
-         "difficulty": 2,
-         "tags": [
-          "seva",
-          "places"
-         ],
-         "prompt": "Where is sevā seen?",
-         "options": [
-          "Only in temples",
-          "Only in markets and village fairs",
-          "In temples, gurudwaras, mosques and churches",
-          "Only in homes"
-         ],
-         "answer": 2,
-         "explanation": "Sevā appears in all four places listed in the facts. Keep exploring these examples.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 191
-          }
-         ],
-         "anchor": "ch13-l5-a1",
-         "focus": 2
         },
         {
          "type": "truefalse",

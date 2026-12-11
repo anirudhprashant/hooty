@@ -1384,23 +1384,28 @@
           "place-value",
           "tth"
          ],
-         "prompt": "What does TTh stand for?",
+         "prompt": "In the number 43,215, what does the digit 4 stand for?",
          "options": [
-          "Ten thousand",
-          "Ten Thousands",
-          "Ten Ones",
-          "Ten hundred"
+          "40,000",
+          "40",
+          "4,000",
+          "400"
          ],
          "answer": 0,
-         "explanation": "TTh stands for ten thousand.",
+         "explanation": "The digit 4 is in the TTh column. TTh stands for ten thousand, so the 4 means 4 × 10,000 = 40,000.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "400": "400 would put the 4 in the Hundreds column; here it is four places to the left, in the TTh column.",
+          "4,000": "4,000 would put the 4 in the Thousands column, one place right of the TTh column.",
+          "40": "40 would put the 4 in the Tens column, three places right of the TTh column."
+         },
          "anchor": "mathematics-g5-ch1-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -1483,14 +1488,15 @@
           "number-names",
           "thousands"
          ],
-         "prompt": "Which number name has twenty-three thousand?",
+         "prompt": "Which number is read as 'fifty-six thousand four hundred ninety-one'?",
          "options": [
-          "ten thousand seven hundred forty-three",
-          "fifty-six thousand four hundred ninety-one",
-          "twenty-three thousand two hundred thirty"
+          "65,491",
+          "56,491",
+          "56,419",
+          "5,641"
          ],
-         "answer": 2,
-         "explanation": "Twenty-three thousand two hundred thirty has twenty-three thousand.",
+         "answer": 1,
+         "explanation": "The words give fifty-six thousand, which is 56, then four hundred ninety-one, which is 491. This means the number is 56,491.",
          "src": [
           {
            "ch": 1,
@@ -1505,8 +1511,13 @@
            "p": 6
           }
          ],
+         "why": {
+          "56,419": "The last part 419 is four hundred nineteen, not four hundred ninety-one.",
+          "5,641": "That is five thousand six hundred forty-one; it has only four digits, but fifty-six thousand needs five.",
+          "65,491": "That is sixty-five thousand four hundred ninety-one, with the first two digits swapped."
+         },
          "anchor": "mathematics-g5-ch1-l2-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -1719,38 +1730,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "mathematics-g5-ch1-l3-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "Two card piles have 9,990 and 49,014 cards. Which pile has more cards, and why?",
-         "steps": [
-          "Start with the thousands place, because it shows the bigger place.",
-          "9,990 has 9 thousands, while 49,014 has 49 thousands.",
-          "49,014 has more thousands, so it has more cards.",
-          "The first claim ignores where the digits sit."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "3.1",
-          "3.6"
-         ],
-         "src": [
-          {
-           "ch": 1,
-           "p": 7
-          },
-          {
-           "ch": 1,
-           "p": 7
-          }
-         ]
-        },
-        {
          "type": "concept",
          "id": "mathematics-g5-ch1-l3-a6",
          "difficulty": 2,
@@ -1802,6 +1781,38 @@
           "A place value chart can help compare numbers.",
           "Interchanging 7 and 4 in 1,478 gives 1,748.",
           "The nearest ten of 2,346 is 2,350."
+         ]
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g5-ch1-l3-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Two card piles have 9,990 and 49,014 cards. Which pile has more cards, and why?",
+         "steps": [
+          "Start with the thousands place, because it shows the bigger place.",
+          "9,990 has 9 thousands, while 49,014 has 49 thousands.",
+          "49,014 has more thousands, so it has more cards.",
+          "The first claim ignores where the digits sit."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "3.1",
+          "3.6"
+         ],
+         "src": [
+          {
+           "ch": 1,
+           "p": 7
+          },
+          {
+           "ch": 1,
+           "p": 7
+          }
          ]
         },
         {
@@ -1888,6 +1899,46 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch1-l3-a8",
+         "difficulty": 2,
+         "tags": [
+          "rabbit",
+          "nearest hundred",
+          "nearest thousand"
+         ],
+         "prompt": "A number rounds to 2,350 when rounded to the nearest ten. Which number could it be?",
+         "options": [
+          "2,305",
+          "2,356",
+          "2,346",
+          "2,341"
+         ],
+         "answer": 2,
+         "explanation": "2,346 lies between 2,340 and 2,350. Its Ones digit is 6, which is 5 or more, so the Tens digit rounds up from 4 to 5 and the number becomes 2,350.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 7
+          },
+          {
+           "ch": 1,
+           "p": 8
+          },
+          {
+           "ch": 1,
+           "p": 8
+          }
+         ],
+         "why": {
+          "2,341": "The Ones digit is 1, less than 5, so the Tens digit stays: 2,341 rounds to 2,340.",
+          "2,356": "The Ones digit is 6, so the Tens digit 5 rounds up to 6: 2,356 rounds to 2,360.",
+          "2,305": "The Ones digit is 5, so the Tens digit 0 rounds up to 1: 2,305 rounds to 2,310."
+         },
+         "anchor": "mathematics-g5-ch1-l3-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g5-ch1-l3-a7",
          "difficulty": 2,
@@ -1928,41 +1979,6 @@
          ],
          "anchor": "mathematics-g5-ch1-l3-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch1-l3-a8",
-         "difficulty": 2,
-         "tags": [
-          "rabbit",
-          "nearest hundred",
-          "nearest thousand"
-         ],
-         "prompt": "Where is the rabbit's food for the nearest-hundred activity?",
-         "options": [
-          "At 20",
-          "At 2,350",
-          "At a neighbouring thousand",
-          "At a neighbouring hundred"
-         ],
-         "answer": 3,
-         "explanation": "The nearest-hundred activity has its food at a neighbouring hundred.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 7
-          },
-          {
-           "ch": 1,
-           "p": 8
-          },
-          {
-           "ch": 1,
-           "p": 8
-          }
-         ],
-         "anchor": "mathematics-g5-ch1-l3-a6",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -3718,6 +3734,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch1-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "pebbles",
+          "game"
+         ],
+         "prompt": "A book has about 200 pages. Each page has about 50 words. About how many words are in the whole book?",
+         "options": [
+          "1,000 words",
+          "250 words",
+          "10,000 words",
+          "100,000 words"
+         ],
+         "answer": 2,
+         "explanation": "Multiply the pages by the words on each page: 200 × 50 = 10,000. This means 2 × 5 = 10, then add the three zeros to get 10,000.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 12
+          }
+         ],
+         "why": {
+          "250 words": "That is 200 + 50, adding pages to words instead of multiplying them.",
+          "1,000 words": "That is 200 × 5; the 50 has one more zero, so the answer needs one more zero.",
+          "100,000 words": "That is 2,000 × 50, one zero too many."
+         },
+         "anchor": "mathematics-g5-ch1-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g5-ch1-l5-a5",
          "difficulty": 2,
@@ -3792,29 +3839,47 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g5-ch1-l5-a6",
-         "difficulty": 2,
+         "id": "mathematics-g5-ch1-l5-a8",
+         "difficulty": 3,
          "tags": [
-          "pebbles",
-          "game"
+          "digits",
+          "subtraction",
+          "puzzles"
          ],
-         "prompt": "How many piles are there in the pebble game?",
+         "prompt": "The digits 3 and 7 make 37 and 73. A child subtracts the smaller number from the larger: 73 − 37 = 36. To repeat the trick with 36, what should the child work out next?",
          "options": [
-          "Seven",
-          "Two",
-          "Three",
-          "Five"
+          "63 + 36",
+          "73 − 36",
+          "63 − 36",
+          "36 − 63"
          ],
-         "answer": 1,
-         "explanation": "The pebble game starts with two piles.",
+         "answer": 2,
+         "explanation": "Repeating the trick means reversing the digits of 36 to get 63, then subtracting the smaller from the larger: 63 − 36 = 27. This means the trick continues until a one-digit number is reached.",
          "src": [
+          {
+           "ch": 1,
+           "p": 12
+          },
+          {
+           "ch": 1,
+           "p": 12
+          },
+          {
+           "ch": 1,
+           "p": 12
+          },
           {
            "ch": 1,
            "p": 12
           }
          ],
+         "why": {
+          "36 − 63": "This subtracts the larger number from the smaller, which gives a negative answer. Reverse to 63 first and keep the larger number in front.",
+          "63 + 36": "The trick uses a difference, not a sum.",
+          "73 − 36": "73 belongs to the first step; the new step must use the digits of 36."
+         },
          "anchor": "mathematics-g5-ch1-l5-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -3834,45 +3899,6 @@
           "73 - 37 = 36"
          ],
          "src": [
-          {
-           "ch": 1,
-           "p": 12
-          },
-          {
-           "ch": 1,
-           "p": 12
-          }
-         ],
-         "anchor": "mathematics-g5-ch1-l5-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch1-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "digits",
-          "subtraction",
-          "puzzles"
-         ],
-         "prompt": "In Mira’s example, which final one-digit number is reached?",
-         "options": [
-          "3",
-          "1",
-          "9",
-          "7"
-         ],
-         "answer": 2,
-         "explanation": "The subtraction continues until a 1-digit number. Mira’s final number is 9.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 12
-          },
-          {
-           "ch": 1,
-           "p": 12
-          },
           {
            "ch": 1,
            "p": 12
@@ -10661,6 +10687,69 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch3-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "everyday objects",
+          "straws",
+          "angles",
+          "full turn",
+          "half turn"
+         ],
+         "title": "Turns in Everyday Life",
+         "body": "Everyday objects include a door with hinge, tongs, scissors and a file cover. You can hold one straw steady while turning another straw around it. Angles arise in situations that involve a turn. A full turn makes a complete circle. A half turn can make a half-moon shape. Many everyday objects involve turns.",
+         "keyPoints": [
+          "Several everyday objects involve turns.",
+          "One straw can stay steady while another turns around it.",
+          "Angles can arise when a turn is involved."
+         ],
+         "explanation": "Look around you to notice objects that open, close or turn.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 32
+          },
+          {
+           "ch": 3,
+           "p": 32
+          },
+          {
+           "ch": 3,
+           "p": 33
+          },
+          {
+           "ch": 3,
+           "p": 33
+          },
+          {
+           "ch": 3,
+           "p": 34
+          },
+          {
+           "ch": 3,
+           "p": 33
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch3-l1-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "What wonders can we spot by watching things turn?",
+         "answer": "A full turn makes a complete circle. A half turn can make a half-moon shape.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "A full turn makes a complete circle.",
+          "A half turn can make a half-moon shape.",
+          "Turns are involved in many everyday situations."
+         ]
+        },
+        {
          "type": "worked",
          "id": "mathematics-g5-ch3-l1-w1",
          "difficulty": 1,
@@ -10767,69 +10856,6 @@
            "ch": 3,
            "p": 32
           }
-         ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g5-ch3-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "everyday objects",
-          "straws",
-          "angles",
-          "full turn",
-          "half turn"
-         ],
-         "title": "Turns in Everyday Life",
-         "body": "Everyday objects include a door with hinge, tongs, scissors and a file cover. You can hold one straw steady while turning another straw around it. Angles arise in situations that involve a turn. A full turn makes a complete circle. A half turn can make a half-moon shape. Many everyday objects involve turns.",
-         "keyPoints": [
-          "Several everyday objects involve turns.",
-          "One straw can stay steady while another turns around it.",
-          "Angles can arise when a turn is involved."
-         ],
-         "explanation": "Look around you to notice objects that open, close or turn.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 32
-          },
-          {
-           "ch": 3,
-           "p": 32
-          },
-          {
-           "ch": 3,
-           "p": 33
-          },
-          {
-           "ch": 3,
-           "p": 33
-          },
-          {
-           "ch": 3,
-           "p": 34
-          },
-          {
-           "ch": 3,
-           "p": 33
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch3-l1-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "prompt": "What wonders can we spot by watching things turn?",
-         "answer": "A full turn makes a complete circle. A half turn can make a half-moon shape.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "A full turn makes a complete circle.",
-          "A half turn can make a half-moon shape.",
-          "Turns are involved in many everyday situations."
          ]
         },
         {
@@ -17130,6 +17156,42 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch4-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "addition",
+          "fuel",
+          "checking"
+         ],
+         "prompt": "The minibus had 18 litres, then 47 litres were added to make 65 litres. Which number sentence must also be true?",
+         "options": [
+          "65 + 18 = 47",
+          "18 − 47 = 65",
+          "47 − 18 = 65",
+          "65 − 47 = 18"
+         ],
+         "answer": 3,
+         "explanation": "If 18 + 47 = 65, then subtracting the part added from the total gives the starting amount: 65 − 47 = 18. Addition and subtraction undo each other, which is why subtracting 47 from 65 returns 18.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 44
+          },
+          {
+           "ch": 4,
+           "p": 44
+          }
+         ],
+         "why": {
+          "47 − 18 = 65": "47 − 18 = 29, not 65. Subtraction does not give the total here.",
+          "65 + 18 = 47": "Adding the total and the starting amount makes 83, which is larger than both parts.",
+          "18 − 47 = 65": "18 is smaller than 47, so this subtraction goes below zero; it cannot give 65."
+         },
+         "anchor": "mathematics-g5-ch4-l2-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g5-ch4-l2-a6",
          "difficulty": 2,
@@ -17205,37 +17267,6 @@
          ],
          "anchor": "mathematics-g5-ch4-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch4-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "addition",
-          "fuel",
-          "checking"
-         ],
-         "prompt": "Which calculation checks the amount of fuel added?",
-         "options": [
-          "18 - 47 = 65",
-          "47 - 18 = 65",
-          "18 + 47 = 65",
-          "65 + 18 = 47"
-         ],
-         "answer": 2,
-         "explanation": "The equation 18 + 47 = 65 checks the amount filled.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 44
-          },
-          {
-           "ch": 4,
-           "p": 44
-          }
-         ],
-         "anchor": "mathematics-g5-ch4-l2-a1",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -23616,6 +23647,59 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch5-l2-a7",
+         "difficulty": 2,
+         "tags": [
+          "statues",
+          "countries",
+          "height"
+         ],
+         "title": "Match statues with countries",
+         "body": "When comparing heights, match each statue with its country first. The Statue of Unity is in India. The Guanyin of Nanshan and Spring Temple Buddha are in China. The Motherland Calls is in Russia. Compare the given heights carefully. A clear answer uses the correct statue, country and unit.",
+         "keyPoints": [
+          "The Statue of Unity is in India.",
+          "The Guanyin of Nanshan and Spring Temple Buddha are in China.",
+          "The Motherland Calls is in Russia."
+         ],
+         "explanation": "Use the statue name, country and height together.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 58
+          },
+          {
+           "ch": 5,
+           "p": 58
+          },
+          {
+           "ch": 5,
+           "p": 58
+          },
+          {
+           "ch": 5,
+           "p": 58
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch5-l2-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "How can we compare tall statues and lengths using the same trick?",
+         "answer": "The Motherland Calls is in Russia. Compare the given heights carefully. A clear answer uses the correct statue, country and unit.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "The Statue of Unity is in India.",
+          "The Guanyin of Nanshan and Spring Temple Buddha are in China.",
+          "The Motherland Calls is in Russia."
+         ]
+        },
+        {
          "type": "worked",
          "id": "mathematics-g5-ch5-l2-w1",
          "difficulty": 1,
@@ -23693,57 +23777,28 @@
          ]
         },
         {
-         "type": "concept",
-         "id": "mathematics-g5-ch5-l2-a7",
-         "difficulty": 2,
+         "type": "fillblank",
+         "id": "mathematics-g5-ch5-l2-a4",
+         "difficulty": 1,
          "tags": [
           "statues",
-          "countries",
+          "india",
           "height"
          ],
-         "title": "Match statues with countries",
-         "body": "When comparing heights, match each statue with its country first. The Statue of Unity is in India. The Guanyin of Nanshan and Spring Temple Buddha are in China. The Motherland Calls is in Russia. Compare the given heights carefully. A clear answer uses the correct statue, country and unit.",
-         "keyPoints": [
-          "The Statue of Unity is in India.",
-          "The Guanyin of Nanshan and Spring Temple Buddha are in China.",
-          "The Motherland Calls is in Russia."
+         "prompt": "The Statue of Unity in India is ______ m tall.",
+         "answers": [
+          "182"
          ],
-         "explanation": "Use the statue name, country and height together.",
+         "hint": "Find the height given for this statue.",
+         "explanation": "The text gives the height of the Statue of Unity as 182 m.",
          "src": [
           {
            "ch": 5,
            "p": 58
-          },
-          {
-           "ch": 5,
-           "p": 58
-          },
-          {
-           "ch": 5,
-           "p": 58
-          },
-          {
-           "ch": 5,
-           "p": 58
           }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch5-l2-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
          ],
-         "prompt": "How can we compare tall statues and lengths using the same trick?",
-         "answer": "The Motherland Calls is in Russia. Compare the given heights carefully. A clear answer uses the correct statue, country and unit.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "The Statue of Unity is in India.",
-          "The Guanyin of Nanshan and Spring Temple Buddha are in China.",
-          "The Motherland Calls is in Russia."
-         ]
+         "anchor": "mathematics-g5-ch5-l2-a7",
+         "focus": 0
         },
         {
          "type": "worked",
@@ -23775,30 +23830,6 @@
            "p": 58
           }
          ]
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g5-ch5-l2-a4",
-         "difficulty": 1,
-         "tags": [
-          "statues",
-          "india",
-          "height"
-         ],
-         "prompt": "The Statue of Unity in India is ______ m tall.",
-         "answers": [
-          "182"
-         ],
-         "hint": "Find the height given for this statue.",
-         "explanation": "The text gives the height of the Statue of Unity as 182 m.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 58
-          }
-         ],
-         "anchor": "mathematics-g5-ch5-l2-a7",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -24958,6 +24989,67 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch5-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "steps",
+          "distance",
+          "locations"
+         ],
+         "title": "Steps Help Us Compare Distances",
+         "body": "Marking points and drawing a straight line helps us measure distances on the playground. We walk on the line and count the number of steps. The number of steps is related to the distance walked. This relationship helps us find distances around us for at least three locations. We can then ask which locations are nearest to and farthest from home.",
+         "keyPoints": [
+          "We count steps after marking points and drawing a line.",
+          "The number of steps is related to the distance walked.",
+          "The activity asks for locations nearest to and farthest from home."
+         ],
+         "explanation": "Counting steps helps us compare distances around us.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 59
+          },
+          {
+           "ch": 5,
+           "p": 59
+          },
+          {
+           "ch": 5,
+           "p": 59
+          },
+          {
+           "ch": 5,
+           "p": 59
+          },
+          {
+           "ch": 5,
+           "p": 59
+          },
+          {
+           "ch": 5,
+           "p": 59
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch5-l3-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "How can tools and steps measure long distances around us?",
+         "answer": "Long distances can be measured in several ways. The listed tools are Long Tape, Rangefinder, Rodometer and Laser Distance Meter.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Several tools can measure long distances.",
+          "We can measure 100 m and 200 m on the school playground.",
+          "The kilometre measures long distances, and kilo means thousand."
+         ]
+        },
+        {
          "type": "worked",
          "id": "mathematics-g5-ch5-l3-w1",
          "difficulty": 1,
@@ -25032,22 +25124,20 @@
          ]
         },
         {
-         "type": "concept",
-         "id": "mathematics-g5-ch5-l3-a7",
-         "difficulty": 2,
+         "type": "fillblank",
+         "id": "mathematics-g5-ch5-l3-a4",
+         "difficulty": 1,
          "tags": [
-          "steps",
-          "distance",
-          "locations"
+          "kilometre",
+          "distance"
          ],
-         "title": "Steps Help Us Compare Distances",
-         "body": "Marking points and drawing a straight line helps us measure distances on the playground. We walk on the line and count the number of steps. The number of steps is related to the distance walked. This relationship helps us find distances around us for at least three locations. We can then ask which locations are nearest to and farthest from home.",
-         "keyPoints": [
-          "We count steps after marking points and drawing a line.",
-          "The number of steps is related to the distance walked.",
-          "The activity asks for locations nearest to and farthest from home."
+         "title": "Fill the Distance",
+         "prompt": "Walking ______ m means walking 1 km.",
+         "answers": [
+          "1,000"
          ],
-         "explanation": "Counting steps helps us compare distances around us.",
+         "hint": "Kilo stands for thousand.",
+         "explanation": "Walking 1,000 m means walking 1 km.",
          "src": [
           {
            "ch": 5,
@@ -25056,41 +25146,10 @@
           {
            "ch": 5,
            "p": 59
-          },
-          {
-           "ch": 5,
-           "p": 59
-          },
-          {
-           "ch": 5,
-           "p": 59
-          },
-          {
-           "ch": 5,
-           "p": 59
-          },
-          {
-           "ch": 5,
-           "p": 59
           }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch5-l3-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
          ],
-         "prompt": "How can tools and steps measure long distances around us?",
-         "answer": "Long distances can be measured in several ways. The listed tools are Long Tape, Rangefinder, Rodometer and Laser Distance Meter.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Several tools can measure long distances.",
-          "We can measure 100 m and 200 m on the school playground.",
-          "The kilometre measures long distances, and kilo means thousand."
-         ]
+         "anchor": "mathematics-g5-ch5-l3-a1",
+         "focus": 2
         },
         {
          "type": "worked",
@@ -25143,34 +25202,6 @@
            "p": 59
           }
          ]
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g5-ch5-l3-a4",
-         "difficulty": 1,
-         "tags": [
-          "kilometre",
-          "distance"
-         ],
-         "title": "Fill the Distance",
-         "prompt": "Walking ______ m means walking 1 km.",
-         "answers": [
-          "1,000"
-         ],
-         "hint": "Kilo stands for thousand.",
-         "explanation": "Walking 1,000 m means walking 1 km.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 59
-          },
-          {
-           "ch": 5,
-           "p": 59
-          }
-         ],
-         "anchor": "mathematics-g5-ch5-l3-a1",
-         "focus": 2
         },
         {
          "type": "truefalse",
@@ -26978,6 +27009,55 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch5-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "cable",
+          "units",
+          "centimetres"
+         ],
+         "title": "Calculate with the Same Unit",
+         "body": "Similar units can be added together. For the cable calculation, change metres into centimetres first. The starting cable is 63 m. The used cable is 16 m 75 cm. Write both amounts in centimetres. Subtract the used amount from the starting amount. Then convert the remaining centimetres into metres and centimetres.",
+         "keyPoints": [
+          "Change metres into centimetres.",
+          "Write both cable amounts in centimetres.",
+          "Subtract, then convert back."
+         ],
+         "explanation": "For this cable calculation, metres are converted into centimetres.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 64
+          },
+          {
+           "ch": 5,
+           "p": 65
+          },
+          {
+           "ch": 5,
+           "p": 65
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch5-l5-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "How can tiny marks help us measure lengths more precisely?",
+         "answer": "So, one centimetre equals ten millimetres. Small marks help us measure smaller lengths more precisely.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "One centimetre has ten equal parts.",
+          "Each equal part is one millimetre.",
+          "One hundred centimetres equal one metre."
+         ]
+        },
+        {
          "type": "worked",
          "id": "mathematics-g5-ch5-l5-w1",
          "difficulty": 1,
@@ -27035,53 +27115,34 @@
          ]
         },
         {
-         "type": "concept",
-         "id": "mathematics-g5-ch5-l5-a6",
-         "difficulty": 2,
+         "type": "mcq",
+         "id": "mathematics-g5-ch5-l5-a2",
+         "difficulty": 1,
          "tags": [
-          "cable",
-          "units",
+          "millimetres",
           "centimetres"
          ],
-         "title": "Calculate with the Same Unit",
-         "body": "Similar units can be added together. For the cable calculation, change metres into centimetres first. The starting cable is 63 m. The used cable is 16 m 75 cm. Write both amounts in centimetres. Subtract the used amount from the starting amount. Then convert the remaining centimetres into metres and centimetres.",
-         "keyPoints": [
-          "Change metres into centimetres.",
-          "Write both cable amounts in centimetres.",
-          "Subtract, then convert back."
+         "prompt": "What is one millimetre?",
+         "options": [
+          "One whole unit of a centimetre",
+          "One equal part of a kilometre",
+          "One small part of a kilometre",
+          "One equal part of a centimetre"
          ],
-         "explanation": "For this cable calculation, metres are converted into centimetres.",
+         "answer": 3,
+         "explanation": "One centimetre has ten equal parts, and each part is one millimetre.",
          "src": [
           {
            "ch": 5,
-           "p": 64
+           "p": 61
           },
           {
            "ch": 5,
-           "p": 65
-          },
-          {
-           "ch": 5,
-           "p": 65
+           "p": 61
           }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch5-l5-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
          ],
-         "prompt": "How can tiny marks help us measure lengths more precisely?",
-         "answer": "So, one centimetre equals ten millimetres. Small marks help us measure smaller lengths more precisely.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "One centimetre has ten equal parts.",
-          "Each equal part is one millimetre.",
-          "One hundred centimetres equal one metre."
-         ]
+         "anchor": "mathematics-g5-ch5-l5-a1",
+         "focus": 1
         },
         {
          "type": "worked",
@@ -27113,36 +27174,6 @@
            "p": 65
           }
          ]
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch5-l5-a2",
-         "difficulty": 1,
-         "tags": [
-          "millimetres",
-          "centimetres"
-         ],
-         "prompt": "What is one millimetre?",
-         "options": [
-          "One whole unit of a centimetre",
-          "One equal part of a kilometre",
-          "One small part of a kilometre",
-          "One equal part of a centimetre"
-         ],
-         "answer": 3,
-         "explanation": "One centimetre has ten equal parts, and each part is one millimetre.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 61
-          },
-          {
-           "ch": 5,
-           "p": 61
-          }
-         ],
-         "anchor": "mathematics-g5-ch5-l5-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -29254,23 +29285,28 @@
           "digits",
           "placing"
          ],
-         "prompt": "What should you do with the digits 2, 5 and 3?",
+         "prompt": "Use each of the digits 2, 5 and 3 once to make a multiplication with a product as close to 100 as possible. Which product is closest?",
          "options": [
-          "Leave them out",
-          "Change them into letters",
-          "Place them properly",
-          "Always reverse them"
+          "25 × 3 = 75",
+          "32 × 5 = 160",
+          "23 × 5 = 115",
+          "53 × 2 = 106"
          ],
-         "answer": 2,
-         "explanation": "The digits 2, 5 and 3 must be placed properly.",
+         "answer": 3,
+         "explanation": "53 × 2 = 106 is only 6 away from 100. The other products are 75, 115 and 160, which are 25, 15 and 60 away. This means 106 is the closest product to 100.",
          "src": [
           {
            "ch": 6,
            "p": 70
           }
          ],
+         "why": {
+          "23 × 5 = 115": "115 is 15 away from 100, while 106 is only 6 away.",
+          "32 × 5 = 160": "160 is 60 away from 100.",
+          "25 × 3 = 75": "75 is 25 away from 100."
+         },
          "anchor": "mathematics-g5-ch6-l1-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "worked",
@@ -31306,6 +31342,54 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch6-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "methods",
+          "separating",
+          "doubling"
+         ],
+         "prompt": "The number 18 is separated into 8 and 10. Which calculation correctly uses this to find 18 × 5?",
+         "options": [
+          "8 × 10 + 5",
+          "8 × 5 + 10 × 5",
+          "8 × 5 × 10 × 5",
+          "8 + 10 × 5"
+         ],
+         "answer": 1,
+         "explanation": "Separate 18 into 10 and 8, multiply each part by 5, then add the two products: 10 × 5 = 50 and 8 × 5 = 40, so 50 + 40 = 90.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 74
+          },
+          {
+           "ch": 6,
+           "p": 74
+          },
+          {
+           "ch": 6,
+           "p": 74
+          },
+          {
+           "ch": 6,
+           "p": 74
+          },
+          {
+           "ch": 6,
+           "p": 74
+          }
+         ],
+         "why": {
+          "8 + 10 × 5": "This multiplies only the 10 by 5 and then adds 8 once; both parts must be multiplied by 5.",
+          "8 × 5 × 10 × 5": "This multiplies the two products together instead of adding them.",
+          "8 × 10 + 5": "This uses 8 × 10, which is not part of finding 18 × 5."
+         },
+         "anchor": "mathematics-g5-ch6-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g5-ch6-l3-a5",
          "difficulty": 2,
@@ -31377,49 +31461,6 @@
          ],
          "anchor": "mathematics-g5-ch6-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch6-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "methods",
-          "separating",
-          "doubling"
-         ],
-         "prompt": "A child wants to multiply 18 by 72 and begins by splitting 18 into 8 and 10. What is this first step called?",
-         "options": [
-          "Taking half of 18",
-          "Adding 18 to 72",
-          "Doubling 36",
-          "Splitting into parts"
-         ],
-         "answer": 3,
-         "explanation": "Splitting 18 into 8 and 10 is the first step of this method.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 74
-          },
-          {
-           "ch": 6,
-           "p": 74
-          },
-          {
-           "ch": 6,
-           "p": 74
-          },
-          {
-           "ch": 6,
-           "p": 74
-          },
-          {
-           "ch": 6,
-           "p": 74
-          }
-         ],
-         "anchor": "mathematics-g5-ch6-l3-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -33168,15 +33209,15 @@
           "place values"
          ],
          "title": "Multiply with place values",
-         "prompt": "How many litres do 453 Gir cows give each day?",
+         "prompt": "Each Gir cow gives 13 litres of milk a day. How many litres do 453 Gir cows give in one day?",
          "options": [
-          "3,484",
-          "1,625",
-          "52",
-          "5,889"
+          "4,530 litres",
+          "5,889 litres",
+          "5,989 litres",
+          "466 litres"
          ],
-         "answer": 3,
-         "explanation": "Multiply 453 by 13. The answer is 5,889 litres each day.",
+         "answer": 1,
+         "explanation": "Split 453 into 400, 50 and 3, then multiply each by 13: 5,200 + 650 + 39 = 5,889 litres. This means 453 × 10 = 4,530 and 453 × 3 = 1,359, which add to 5,889.",
          "derived": [
           "453 × 13 = 5,889 litres each day",
           "268 × 13 = 3,484 litres each day",
@@ -33193,6 +33234,11 @@
            "p": 82
           }
          ],
+         "why": {
+          "4,530 litres": "That is 453 × 10, as if each cow gave 10 litres; each cow gives 13, so three more litres per cow are missing.",
+          "466 litres": "That is 453 + 13, adding the number of cows to the litres instead of multiplying.",
+          "5,989 litres": "Close, but a carry made the hundreds 100 too large; 3 × 453 = 1,359, and 4,530 + 1,359 = 5,889."
+         },
          "anchor": "mathematics-g5-ch6-l5-a1",
          "focus": 1
         },
@@ -37430,23 +37476,28 @@
           "quadrilaterals",
           "parallelograms"
          ],
-         "prompt": "What is a quadrilateral with equal opposite sides called?",
+         "prompt": "A garden plot has four sides. Its opposite sides are equal, and all four corners are right angles. Which name fits the plot best?",
          "options": [
-          "a parallelogram",
-          "a kite shape",
-          "a paper fold",
-          "a tangram"
+          "a rectangle",
+          "a tangram",
+          "a triangle",
+          "a kite"
          ],
          "answer": 0,
-         "explanation": "A parallelogram is defined by equal opposite sides.",
+         "explanation": "A shape with four sides, equal opposite sides and four right angles is a rectangle. This means it is also a special parallelogram, since a rectangle is a parallelogram with right angles.",
          "src": [
           {
            "ch": 7,
            "p": 98
           }
          ],
+         "why": {
+          "a kite": "A kite has pairs of equal neighbouring sides; this plot's opposite sides are equal and its corners are right angles.",
+          "a triangle": "A triangle has only three sides, but the plot has four.",
+          "a tangram": "A tangram is a set of puzzle pieces, not the name of a four-sided plot."
+         },
          "anchor": "mathematics-g5-ch7-l4-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -46511,6 +46562,67 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch9-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "multiplication",
+          "division",
+          "related facts"
+         ],
+         "title": "Two Related Division Facts",
+         "body": "Every multiplication fact can lead to two related division facts. From five times seven equals thirty-five, divide thirty-five by five. This gives seven. Divide thirty-five by seven. This gives five. These division facts split thirty-five in two ways. They show that five groups of seven make thirty-five. Seven groups of five also make thirty-five.",
+         "keyPoints": [
+          "One multiplication fact can give two division facts.",
+          "Thirty-five divided by five equals seven.",
+          "Thirty-five divided by seven equals five."
+         ],
+         "explanation": "One multiplication fact gives two related division facts.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 119
+          },
+          {
+           "ch": 9,
+           "p": 119
+          },
+          {
+           "ch": 9,
+           "p": 119
+          },
+          {
+           "ch": 9,
+           "p": 119
+          },
+          {
+           "ch": 9,
+           "p": 119
+          },
+          {
+           "ch": 9,
+           "p": 120
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch9-l1-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "Can you discover how 5 and 7 connect through multiplication and division?",
+         "answer": "Multiplication and division are connected. Five groups of seven make thirty-five. This is also seven groups of five.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Five times seven equals thirty-five.",
+          "Dividing thirty-five by five gives seven.",
+          "The dividend equals the divisor multiplied by the quotient."
+         ]
+        },
+        {
          "type": "worked",
          "id": "mathematics-g5-ch9-l1-w1",
          "difficulty": 1,
@@ -46643,67 +46755,6 @@
            "ch": 9,
            "p": 119
           }
-         ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g5-ch9-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "multiplication",
-          "division",
-          "related facts"
-         ],
-         "title": "Two Related Division Facts",
-         "body": "Every multiplication fact can lead to two related division facts. From five times seven equals thirty-five, divide thirty-five by five. This gives seven. Divide thirty-five by seven. This gives five. These division facts split thirty-five in two ways. They show that five groups of seven make thirty-five. Seven groups of five also make thirty-five.",
-         "keyPoints": [
-          "One multiplication fact can give two division facts.",
-          "Thirty-five divided by five equals seven.",
-          "Thirty-five divided by seven equals five."
-         ],
-         "explanation": "One multiplication fact gives two related division facts.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 119
-          },
-          {
-           "ch": 9,
-           "p": 119
-          },
-          {
-           "ch": 9,
-           "p": 119
-          },
-          {
-           "ch": 9,
-           "p": 119
-          },
-          {
-           "ch": 9,
-           "p": 119
-          },
-          {
-           "ch": 9,
-           "p": 120
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch9-l1-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "prompt": "Can you discover how 5 and 7 connect through multiplication and division?",
-         "answer": "Multiplication and division are connected. Five groups of seven make thirty-five. This is also seven groups of five.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Five times seven equals thirty-five.",
-          "Dividing thirty-five by five gives seven.",
-          "The dividend equals the divisor multiplied by the quotient."
          ]
         },
         {
@@ -51477,23 +51528,28 @@
           "multiplying by five",
           "ones place"
          ],
-         "prompt": "What is in the Ones place after multiplying by 5?",
+         "prompt": "A classmate says, '8 × 9 = 70 + 3 is true because 70 + 3 is close to 72.' What is the best correction?",
          "options": [
-          "45",
-          "0",
-          "5",
-          "10"
+          "8 × 9 = 72, but 70 + 3 = 73, so the sides differ.",
+          "8 × 9 = 73, so only the left side needs changing.",
+          "The sentence is true because 73 is close to 72.",
+          "70 + 3 = 72, so the sentence is true."
          ],
-         "answer": 1,
-         "explanation": "Multiplying a number by 5 gives a 0 in the Ones place.",
+         "answer": 0,
+         "explanation": "A true number sentence needs exactly the same value on both sides. 8 × 9 = 72, but 70 + 3 = 73. Close is not equal, so the sentence is false.",
          "src": [
           {
            "ch": 9,
            "p": 135
           }
          ],
+         "why": {
+          "The sentence is true because 73 is close to 72.": "'Close' does not make the sides equal; a true sentence needs exactly the same value.",
+          "8 × 9 = 73, so only the left side needs changing.": "8 × 9 is 72, not 73.",
+          "70 + 3 = 72, so the sentence is true.": "70 + 3 is 73, not 72."
+         },
          "anchor": "mathematics-g5-ch9-l6-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -62333,69 +62389,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "mathematics-g5-ch11-l4-w1",
-         "difficulty": 1,
-         "tags": [
-          "worked"
-         ],
-         "prompt": "A rectangle is 12 cm long and 9 cm wide. What is its perimeter in cm?",
-         "steps": [
-          "The length is 12 cm and the width is 9 cm.",
-          "Add the two sides and double the sum to find the distance all the way round.",
-          "2 x (12 + 9) = 42 cm."
-         ],
-         "modelSpec": {
-          "type": "area",
-          "rows": 9,
-          "cols": 12,
-          "unit": "cm"
-         },
-         "result": "42",
-         "gen": {
-          "template": "A rectangle is {l} cm long and {w} cm wide. What is its perimeter in cm?",
-          "params": {
-           "l": [
-            8,
-            12,
-            15
-           ],
-           "w": [
-            3,
-            5,
-            9
-           ]
-          },
-          "where": [
-           "l > w"
-          ],
-          "answer": "2*(l+w)",
-          "vals": {},
-          "steps": [
-           "The length is {l} cm and the width is {w} cm.",
-           "Add the two sides and double the sum to find the distance all the way round.",
-           "2 x ({l} + {w}) = {answer} cm."
-          ],
-          "model": {
-           "type": "area",
-           "rows": "w",
-           "cols": "l",
-           "unit": "cm"
-          },
-          "hint": "Add the length and the width, then double the sum.",
-          "wrong": [],
-          "wrongWhy": []
-         },
-         "explanation": "Watch how it is solved.",
-         "f": [],
-         "derived": [
-          "12 (generated problem)",
-          "2 (generated problem)",
-          "42 (generated problem)",
-          "9 (generated problem)"
-         ]
-        },
-        {
          "type": "concept",
          "id": "mathematics-g5-ch11-l4-a7",
          "difficulty": 2,
@@ -62481,6 +62474,96 @@
         },
         {
          "type": "worked",
+         "id": "mathematics-g5-ch11-l4-w1",
+         "difficulty": 1,
+         "tags": [
+          "worked"
+         ],
+         "prompt": "A rectangle is 12 cm long and 9 cm wide. What is its perimeter in cm?",
+         "steps": [
+          "The length is 12 cm and the width is 9 cm.",
+          "Add the two sides and double the sum to find the distance all the way round.",
+          "2 x (12 + 9) = 42 cm."
+         ],
+         "modelSpec": {
+          "type": "area",
+          "rows": 9,
+          "cols": 12,
+          "unit": "cm"
+         },
+         "result": "42",
+         "gen": {
+          "template": "A rectangle is {l} cm long and {w} cm wide. What is its perimeter in cm?",
+          "params": {
+           "l": [
+            8,
+            12,
+            15
+           ],
+           "w": [
+            3,
+            5,
+            9
+           ]
+          },
+          "where": [
+           "l > w"
+          ],
+          "answer": "2*(l+w)",
+          "vals": {},
+          "steps": [
+           "The length is {l} cm and the width is {w} cm.",
+           "Add the two sides and double the sum to find the distance all the way round.",
+           "2 x ({l} + {w}) = {answer} cm."
+          ],
+          "model": {
+           "type": "area",
+           "rows": "w",
+           "cols": "l",
+           "unit": "cm"
+          },
+          "hint": "Add the length and the width, then double the sum.",
+          "wrong": [],
+          "wrongWhy": []
+         },
+         "explanation": "Watch how it is solved.",
+         "f": [],
+         "derived": [
+          "12 (generated problem)",
+          "2 (generated problem)",
+          "42 (generated problem)",
+          "9 (generated problem)"
+         ]
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g5-ch11-l4-a3",
+         "difficulty": 1,
+         "tags": [
+          "patchwork",
+          "patches"
+         ],
+         "prompt": "The patchwork contains ______ patches.",
+         "answers": [
+          "24"
+         ],
+         "hint": "Look at the 6 rows with 4 patches in each row.",
+         "explanation": "The patchwork contains 24 patches.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 150
+          },
+          {
+           "ch": 11,
+           "p": 150
+          }
+         ],
+         "anchor": "mathematics-g5-ch11-l4-a7",
+         "focus": 2
+        },
+        {
+         "type": "worked",
          "id": "mathematics-g5-ch11-l4-t1",
          "difficulty": 1,
          "tags": [
@@ -62535,33 +62618,6 @@
            "p": 150
           }
          ]
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g5-ch11-l4-a3",
-         "difficulty": 1,
-         "tags": [
-          "patchwork",
-          "patches"
-         ],
-         "prompt": "The patchwork contains ______ patches.",
-         "answers": [
-          "24"
-         ],
-         "hint": "Look at the 6 rows with 4 patches in each row.",
-         "explanation": "The patchwork contains 24 patches.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 150
-          },
-          {
-           "ch": 11,
-           "p": 150
-          }
-         ],
-         "anchor": "mathematics-g5-ch11-l4-a7",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -63567,6 +63623,68 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch11-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "patchwork",
+          "perimeter",
+          "area",
+          "square"
+         ],
+         "title": "Using the Formulas",
+         "body": "The patchwork is 6 cm long and 4 cm broad. Its area is length multiplied by breadth. Its perimeter is twice the length plus twice the breadth. A square has four equal sides. Its perimeter is its length added four times, which equals four times its length.",
+         "keyPoints": [
+          "Multiply length and breadth for area.",
+          "Add twice the length and breadth for perimeter.",
+          "Add a square's length four times for perimeter."
+         ],
+         "explanation": "Use the shape's sides to choose the correct formula.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 151
+          },
+          {
+           "ch": 11,
+           "p": 151
+          },
+          {
+           "ch": 11,
+           "p": 150
+          },
+          {
+           "ch": 11,
+           "p": 151
+          },
+          {
+           "ch": 11,
+           "p": 151
+          },
+          {
+           "ch": 11,
+           "p": 150
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch11-l5-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "In your own words: Perimeter and Area",
+         "answer": "Perimeter is the distance around a shape. Area is the space inside it. A rectangle has two pairs of equal opposite sides.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Rectangle perimeter is twice length plus twice breadth.",
+          "Rectangle area is length multiplied by breadth.",
+          "Square perimeter is four times its length."
+         ]
+        },
+        {
          "type": "worked",
          "id": "mathematics-g5-ch11-l5-w1",
          "difficulty": 1,
@@ -63634,68 +63752,6 @@
           "28 (generated problem)",
           "6 (generated problem)",
           "8 (generated problem)"
-         ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g5-ch11-l5-a6",
-         "difficulty": 2,
-         "tags": [
-          "patchwork",
-          "perimeter",
-          "area",
-          "square"
-         ],
-         "title": "Using the Formulas",
-         "body": "The patchwork is 6 cm long and 4 cm broad. Its area is length multiplied by breadth. Its perimeter is twice the length plus twice the breadth. A square has four equal sides. Its perimeter is its length added four times, which equals four times its length.",
-         "keyPoints": [
-          "Multiply length and breadth for area.",
-          "Add twice the length and breadth for perimeter.",
-          "Add a square's length four times for perimeter."
-         ],
-         "explanation": "Use the shape's sides to choose the correct formula.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 151
-          },
-          {
-           "ch": 11,
-           "p": 151
-          },
-          {
-           "ch": 11,
-           "p": 150
-          },
-          {
-           "ch": 11,
-           "p": 151
-          },
-          {
-           "ch": 11,
-           "p": 151
-          },
-          {
-           "ch": 11,
-           "p": 150
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch11-l5-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "prompt": "In your own words: Perimeter and Area",
-         "answer": "Perimeter is the distance around a shape. Area is the space inside it. A rectangle has two pairs of equal opposite sides.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Rectangle perimeter is twice length plus twice breadth.",
-          "Rectangle area is length multiplied by breadth.",
-          "Square perimeter is four times its length."
          ]
         },
         {
@@ -69932,15 +69988,15 @@
           "conversion"
          ],
          "title": "Hours into Minutes",
-         "prompt": "How many minutes are equal to 2 hours?",
+         "prompt": "A bus ride lasts 2 hours. The bus has already travelled for 35 minutes. How many minutes of the ride are left?",
          "options": [
-          "180 minutes",
-          "60 minutes",
-          "120 minutes",
-          "320 seconds"
+          "95 minutes",
+          "85 minutes",
+          "155 minutes",
+          "35 minutes"
          ],
-         "answer": 2,
-         "explanation": "The text shows that two hours are equal to 120 minutes.",
+         "answer": 1,
+         "explanation": "Two hours is 2 × 60 = 120 minutes, so subtract the 35 minutes already travelled: 120 − 35 = 85 minutes left.",
          "src": [
           {
            "ch": 12,
@@ -69959,8 +70015,13 @@
            "p": 162
           }
          ],
+         "why": {
+          "155 minutes": "That adds 120 and 35; the minutes already travelled must be subtracted.",
+          "95 minutes": "That is 120 − 25; the bus has used 35 minutes, not 25.",
+          "35 minutes": "That is the time already travelled, not the time left."
+         },
          "anchor": "mathematics-g5-ch12-l5-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -71080,6 +71141,51 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch12-l6-a7",
+         "difficulty": 2,
+         "tags": [
+          "clock times",
+          "durations",
+          "later times"
+         ],
+         "title": "Finding a Later Time",
+         "body": "To find an end time, start with a clock time and move forward by the given duration. To check a time span, compare the starting and finishing times. Raghav’s study time was 200 minutes, or 3 hours 20 minutes. The time 8 hours and 25 minutes after 08:35 PM was 05:00 AM.",
+         "keyPoints": [
+          "Add a duration to find a later time.",
+          "Compare starting and finishing times to check a span.",
+          "08:35 PM plus 8 hours 25 minutes gives 05:00 AM."
+         ],
+         "explanation": "These examples show how durations help find later times.",
+         "src": [
+          {
+           "ch": 12,
+           "p": 162
+          },
+          {
+           "ch": 12,
+           "p": 163
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch12-l6-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "Ready to discover when each person started or finished their activity?",
+         "answer": "A start time is when an activity begins. An end time is when it finishes. A duration tells you how long it takes.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Start and end times use clock times.",
+          "A duration shows how long an activity takes.",
+          "200 minutes equals 3 hours 20 minutes."
+         ]
+        },
+        {
          "type": "worked",
          "id": "mathematics-g5-ch12-l6-w1",
          "difficulty": 1,
@@ -71148,49 +71254,25 @@
          ]
         },
         {
-         "type": "concept",
-         "id": "mathematics-g5-ch12-l6-a7",
-         "difficulty": 2,
+         "type": "truefalse",
+         "id": "mathematics-g5-ch12-l6-a3",
+         "difficulty": 1,
          "tags": [
-          "clock times",
-          "durations",
-          "later times"
+          "homework",
+          "start times"
          ],
-         "title": "Finding a Later Time",
-         "body": "To find an end time, start with a clock time and move forward by the given duration. To check a time span, compare the starting and finishing times. Raghav’s study time was 200 minutes, or 3 hours 20 minutes. The time 8 hours and 25 minutes after 08:35 PM was 05:00 AM.",
-         "keyPoints": [
-          "Add a duration to find a later time.",
-          "Compare starting and finishing times to check a span.",
-          "08:35 PM plus 8 hours 25 minutes gives 05:00 AM."
-         ],
-         "explanation": "These examples show how durations help find later times.",
+         "title": "Ragini’s Homework",
+         "prompt": "Ragini started her homework at 07:30 PM.",
+         "answer": false,
+         "explanation": "Ragini started her homework at 08:30 PM.",
          "src": [
-          {
-           "ch": 12,
-           "p": 162
-          },
           {
            "ch": 12,
            "p": 163
           }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch12-l6-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
          ],
-         "prompt": "Ready to discover when each person started or finished their activity?",
-         "answer": "A start time is when an activity begins. An end time is when it finishes. A duration tells you how long it takes.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Start and end times use clock times.",
-          "A duration shows how long an activity takes.",
-          "200 minutes equals 3 hours 20 minutes."
-         ]
+         "anchor": "mathematics-g5-ch12-l6-a7",
+         "focus": -1
         },
         {
          "type": "worked",
@@ -71223,27 +71305,6 @@
            "p": 163
           }
          ]
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g5-ch12-l6-a3",
-         "difficulty": 1,
-         "tags": [
-          "homework",
-          "start times"
-         ],
-         "title": "Ragini’s Homework",
-         "prompt": "Ragini started her homework at 07:30 PM.",
-         "answer": false,
-         "explanation": "Ragini started her homework at 08:30 PM.",
-         "src": [
-          {
-           "ch": 12,
-           "p": 163
-          }
-         ],
-         "anchor": "mathematics-g5-ch12-l6-a7",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -72547,67 +72608,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "mathematics-g5-ch13-l1-w1",
-         "difficulty": 1,
-         "tags": [
-          "worked"
-         ],
-         "prompt": "A number 4 is put into the mystery box, which multiplies it by 3. What number comes out?",
-         "steps": [
-          "The number going into the mystery box is 4.",
-          "The mystery box multiplies 4 by 3.",
-          "4 x 3 = 12.",
-          "The number that comes out is 12."
-         ],
-         "modelSpec": {
-          "type": "array",
-          "rows": 3,
-          "cols": 4
-         },
-         "result": "12",
-         "gen": {
-          "template": "A number {n} is put into the mystery box, which multiplies it by {m}. What number comes out?",
-          "params": {
-           "n": [
-            2,
-            3,
-            4,
-            5
-           ],
-           "m": [
-            2,
-            3,
-            4
-           ]
-          },
-          "where": [],
-          "answer": "n*m",
-          "vals": {},
-          "steps": [
-           "The number going into the mystery box is {n}.",
-           "The mystery box multiplies {n} by {m}.",
-           "{n} x {m} = {answer}.",
-           "The number that comes out is {answer}."
-          ],
-          "model": {
-           "type": "array",
-           "rows": "m",
-           "cols": "n"
-          },
-          "hint": "Multiply the number going into the box by the multiplier.",
-          "wrong": [],
-          "wrongWhy": []
-         },
-         "explanation": "Watch how it is solved.",
-         "f": [],
-         "derived": [
-          "12 (generated problem)",
-          "3 (generated problem)",
-          "4 (generated problem)"
-         ]
-        },
-        {
          "type": "concept",
          "id": "mathematics-g5-ch13-l1-a7",
          "difficulty": 2,
@@ -72671,6 +72671,90 @@
         },
         {
          "type": "worked",
+         "id": "mathematics-g5-ch13-l1-w1",
+         "difficulty": 1,
+         "tags": [
+          "worked"
+         ],
+         "prompt": "A number 4 is put into the mystery box, which multiplies it by 3. What number comes out?",
+         "steps": [
+          "The number going into the mystery box is 4.",
+          "The mystery box multiplies 4 by 3.",
+          "4 x 3 = 12.",
+          "The number that comes out is 12."
+         ],
+         "modelSpec": {
+          "type": "array",
+          "rows": 3,
+          "cols": 4
+         },
+         "result": "12",
+         "gen": {
+          "template": "A number {n} is put into the mystery box, which multiplies it by {m}. What number comes out?",
+          "params": {
+           "n": [
+            2,
+            3,
+            4,
+            5
+           ],
+           "m": [
+            2,
+            3,
+            4
+           ]
+          },
+          "where": [],
+          "answer": "n*m",
+          "vals": {},
+          "steps": [
+           "The number going into the mystery box is {n}.",
+           "The mystery box multiplies {n} by {m}.",
+           "{n} x {m} = {answer}.",
+           "The number that comes out is {answer}."
+          ],
+          "model": {
+           "type": "array",
+           "rows": "m",
+           "cols": "n"
+          },
+          "hint": "Multiply the number going into the box by the multiplier.",
+          "wrong": [],
+          "wrongWhy": []
+         },
+         "explanation": "Watch how it is solved.",
+         "f": [],
+         "derived": [
+          "12 (generated problem)",
+          "3 (generated problem)",
+          "4 (generated problem)"
+         ]
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g5-ch13-l1-a4",
+         "difficulty": 1,
+         "tags": [
+          "factor pairs",
+          "factors"
+         ],
+         "prompt": "One factor pair of 15 is 3 and ______.",
+         "answers": [
+          "5"
+         ],
+         "hint": "The other factor in this pair is a number from the text.",
+         "explanation": "3 and 5 are one factor pair of 15.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 164
+          }
+         ],
+         "anchor": "mathematics-g5-ch13-l1-a7",
+         "focus": 1
+        },
+        {
+         "type": "worked",
          "id": "mathematics-g5-ch13-l1-t1",
          "difficulty": 1,
          "tags": [
@@ -72705,29 +72789,6 @@
            "p": 164
           }
          ]
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g5-ch13-l1-a4",
-         "difficulty": 1,
-         "tags": [
-          "factor pairs",
-          "factors"
-         ],
-         "prompt": "One factor pair of 15 is 3 and ______.",
-         "answers": [
-          "5"
-         ],
-         "hint": "The other factor in this pair is a number from the text.",
-         "explanation": "3 and 5 are one factor pair of 15.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 164
-          }
-         ],
-         "anchor": "mathematics-g5-ch13-l1-a7",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -73824,6 +73885,65 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch13-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "multiples",
+          "common multiples",
+          "pattern"
+         ],
+         "title": "Continuing the Pattern",
+         "body": "The multiples of 4 begin with 4, 8, 12 and 16. The multiples of 6 begin with 6, 12 and 18. So 12 and 24 are common multiples of 4 and 6. Robby and Deeku both start at 0. Food is available at the end of a cobbled road.",
+         "keyPoints": [
+          "Multiples of 4 begin with 4, 8, 12 and 16.",
+          "Multiples of 6 begin with 6, 12 and 18.",
+          "12 and 24 are common multiples of 4 and 6.",
+          "Robby and Deeku both start at 0."
+         ],
+         "explanation": "Keeping the pattern going helps you find more multiples.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 166
+          },
+          {
+           "ch": 13,
+           "p": 166
+          },
+          {
+           "ch": 13,
+           "p": 166
+          },
+          {
+           "ch": 13,
+           "p": 167
+          },
+          {
+           "ch": 13,
+           "p": 167
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch13-l3-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "Where will the jumping animals land when their jumps match?",
+         "answer": "Common multiples can be found by looking at the multiples of each number. A spider jumps 3, while a grasshopper jumps 6.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "A spider jumps 3.",
+          "A grasshopper jumps 6.",
+          "6 and 12 are common multiples of 3 and 6.",
+          "Patterns can continue."
+         ]
+        },
+        {
          "type": "explore",
          "id": "mathematics-g5-ch13-l3-play",
          "difficulty": 1,
@@ -73898,65 +74018,6 @@
            "ch": 13,
            "p": 167
           }
-         ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g5-ch13-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "multiples",
-          "common multiples",
-          "pattern"
-         ],
-         "title": "Continuing the Pattern",
-         "body": "The multiples of 4 begin with 4, 8, 12 and 16. The multiples of 6 begin with 6, 12 and 18. So 12 and 24 are common multiples of 4 and 6. Robby and Deeku both start at 0. Food is available at the end of a cobbled road.",
-         "keyPoints": [
-          "Multiples of 4 begin with 4, 8, 12 and 16.",
-          "Multiples of 6 begin with 6, 12 and 18.",
-          "12 and 24 are common multiples of 4 and 6.",
-          "Robby and Deeku both start at 0."
-         ],
-         "explanation": "Keeping the pattern going helps you find more multiples.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 166
-          },
-          {
-           "ch": 13,
-           "p": 166
-          },
-          {
-           "ch": 13,
-           "p": 166
-          },
-          {
-           "ch": 13,
-           "p": 167
-          },
-          {
-           "ch": 13,
-           "p": 167
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch13-l3-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "prompt": "Where will the jumping animals land when their jumps match?",
-         "answer": "Common multiples can be found by looking at the multiples of each number. A spider jumps 3, while a grasshopper jumps 6.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "A spider jumps 3.",
-          "A grasshopper jumps 6.",
-          "6 and 12 are common multiples of 3 and 6.",
-          "Patterns can continue."
          ]
         },
         {
@@ -75832,6 +75893,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch13-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "multiples",
+          "consecutive numbers",
+          "products"
+         ],
+         "prompt": "5 and 6 are consecutive numbers. Which statement about 5 × 6 = 30 is true?",
+         "options": [
+          "30 is their only common multiple.",
+          "30 is odd because 5 is odd.",
+          "30 is a common factor of 5 and 6.",
+          "30 is a common multiple of 5 and 6."
+         ],
+         "answer": 3,
+         "explanation": "30 = 5 × 6, so it is a multiple of both 5 and 6. A common multiple must be divisible by both numbers, and 30 is. It is even, and 60, 90 and 120 are also common multiples, so the other statements are false.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 169
+          }
+         ],
+         "why": {
+          "30 is a common factor of 5 and 6.": "A common factor divides both numbers. 30 is larger than 5 and 6, so it cannot divide them.",
+          "30 is odd because 5 is odd.": "30 ends in 0, so it is even; multiplying an odd number by an even number gives an even product.",
+          "30 is their only common multiple.": "Common multiples continue: 60, 90, 120 and so on."
+         },
+         "anchor": "mathematics-g5-ch13-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g5-ch13-l5-a5",
          "difficulty": 2,
@@ -75894,33 +75987,6 @@
          ],
          "anchor": "mathematics-g5-ch13-l5-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch13-l5-a6",
-         "difficulty": 2,
-         "tags": [
-          "multiples",
-          "consecutive numbers",
-          "products"
-         ],
-         "prompt": "What is true about the product of consecutive numbers?",
-         "options": [
-          "It is always even.",
-          "It is a common factor.",
-          "It is a common multiple.",
-          "It is always odd."
-         ],
-         "answer": 2,
-         "explanation": "The text states that this product is a common multiple.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 169
-          }
-         ],
-         "anchor": "mathematics-g5-ch13-l5-a1",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -78679,6 +78745,63 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g5-ch14-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "room",
+          "directions",
+          "arrow"
+         ],
+         "title": "Drawing Your Room Map",
+         "body": "Your room map starts with you at the centre. Directions are worked out in relation to you there. The map answers also use the girl as the centre when giving directions. You must draw a map of your room and make a direction arrow for it. The activity can ask for the names of things placed in set directions.",
+         "keyPoints": [
+          "You are at the centre.",
+          "The girl is used for room-map answers.",
+          "Draw the map and make an arrow."
+         ],
+         "explanation": "A centre and a direction arrow make positions easier to describe.",
+         "src": [
+          {
+           "ch": 14,
+           "p": 173
+          },
+          {
+           "ch": 14,
+           "p": 173
+          },
+          {
+           "ch": 14,
+           "p": 173
+          },
+          {
+           "ch": 14,
+           "p": 173
+          },
+          {
+           "ch": 14,
+           "p": 172
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g5-ch14-l2-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "prompt": "What can we discover by watching birds and mapping our room?",
+         "answer": "Your room map starts with you at the centre. Directions are worked out in relation to you there.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "You are at the centre.",
+          "The girl is used for room-map answers.",
+          "Draw the map and make an arrow."
+         ]
+        },
+        {
          "type": "worked",
          "id": "mathematics-g5-ch14-l2-w1",
          "difficulty": 1,
@@ -78757,61 +78880,32 @@
          ]
         },
         {
-         "type": "concept",
-         "id": "mathematics-g5-ch14-l2-a5",
-         "difficulty": 2,
+         "type": "mcq",
+         "id": "mathematics-g5-ch14-l2-a2",
+         "difficulty": 1,
          "tags": [
-          "room",
-          "directions",
-          "arrow"
+          "tents",
+          "west",
+          "road"
          ],
-         "title": "Drawing Your Room Map",
-         "body": "Your room map starts with you at the centre. Directions are worked out in relation to you there. The map answers also use the girl as the centre when giving directions. You must draw a map of your room and make a direction arrow for it. The activity can ask for the names of things placed in set directions.",
-         "keyPoints": [
-          "You are at the centre.",
-          "The girl is used for room-map answers.",
-          "Draw the map and make an arrow."
+         "title": "The Tent by the Road",
+         "prompt": "Which colour is the tent to the west of the road?",
+         "options": [
+          "Green",
+          "Purple",
+          "Yellow",
+          "Blue"
          ],
-         "explanation": "A centre and a direction arrow make positions easier to describe.",
+         "answer": 3,
+         "explanation": "The tent to the west of the road is blue.",
          "src": [
-          {
-           "ch": 14,
-           "p": 173
-          },
-          {
-           "ch": 14,
-           "p": 173
-          },
-          {
-           "ch": 14,
-           "p": 173
-          },
-          {
-           "ch": 14,
-           "p": 173
-          },
           {
            "ch": 14,
            "p": 172
           }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g5-ch14-l2-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
          ],
-         "prompt": "What can we discover by watching birds and mapping our room?",
-         "answer": "Your room map starts with you at the centre. Directions are worked out in relation to you there.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "You are at the centre.",
-          "The girl is used for room-map answers.",
-          "Draw the map and make an arrow."
-         ]
+         "anchor": "mathematics-g5-ch14-l2-a1",
+         "focus": 1
         },
         {
          "type": "worked",
@@ -78859,34 +78953,6 @@
            "p": 172
           }
          ]
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch14-l2-a2",
-         "difficulty": 1,
-         "tags": [
-          "tents",
-          "west",
-          "road"
-         ],
-         "title": "The Tent by the Road",
-         "prompt": "Which colour is the tent to the west of the road?",
-         "options": [
-          "Green",
-          "Purple",
-          "Yellow",
-          "Blue"
-         ],
-         "answer": 3,
-         "explanation": "The tent to the west of the road is blue.",
-         "src": [
-          {
-           "ch": 14,
-           "p": 172
-          }
-         ],
-         "anchor": "mathematics-g5-ch14-l2-a1",
-         "focus": 1
         },
         {
          "type": "truefalse",
@@ -80057,23 +80123,28 @@
           "delhi"
          ],
          "title": "The Bus Destination",
-         "prompt": "Where is the school bus going?",
+         "prompt": "The school bus first travels north. It then takes a right turn. Which direction does the bus face after the turn?",
          "options": [
-          "Market Road",
-          "Qutb Minar",
-          "Park Road",
-          "The zoo"
+          "North",
+          "West",
+          "East",
+          "South"
          ],
-         "answer": 1,
-         "explanation": "The school bus is going to Qutb Minar in Delhi.",
+         "answer": 2,
+         "explanation": "Facing north, a right turn swings the bus to the east, because north, east, south and west go clockwise in the order of a right turn.",
          "src": [
           {
            "ch": 14,
            "p": 173
           }
          ],
+         "why": {
+          "West": "West is the direction of a left turn from north.",
+          "South": "South is two right turns from north, a half turn.",
+          "North": "The bus was already travelling north; the turn changes its direction."
+         },
          "anchor": "mathematics-g5-ch14-l3-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -83717,47 +83788,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "mathematics-g5-ch15-l1-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "Kabir says fewer children watch for two hours than half an hour. Can Samaira use the table to check him?",
-         "steps": [
-          "The table gives group sizes, so it can check Kabir's claim.",
-          "Compare the two-hour and half-hour groups, because Kabir claims one is smaller.",
-          "More children watch for two hours, so Kabir's claim is wrong."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "1.3",
-          "1.4",
-          "1.5",
-          "1.9"
-         ],
-         "src": [
-          {
-           "ch": 15,
-           "p": 179
-          },
-          {
-           "ch": 15,
-           "p": 180
-          },
-          {
-           "ch": 15,
-           "p": 180
-          },
-          {
-           "ch": 15,
-           "p": 180
-          }
-         ]
-        },
-        {
          "type": "concept",
          "id": "mathematics-g5-ch15-l1-a6",
          "difficulty": 2,
@@ -83805,6 +83835,47 @@
           "They collected data from 35 friends.",
           "They recorded the information in a notebook.",
           "The table shows TV hours and the number of children."
+         ]
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g5-ch15-l1-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Kabir says fewer children watch for two hours than half an hour. Can Samaira use the table to check him?",
+         "steps": [
+          "The table gives group sizes, so it can check Kabir's claim.",
+          "Compare the two-hour and half-hour groups, because Kabir claims one is smaller.",
+          "More children watch for two hours, so Kabir's claim is wrong."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.9"
+         ],
+         "src": [
+          {
+           "ch": 15,
+           "p": 179
+          },
+          {
+           "ch": 15,
+           "p": 180
+          },
+          {
+           "ch": 15,
+           "p": 180
+          },
+          {
+           "ch": 15,
+           "p": 180
+          }
          ]
         },
         {

@@ -8085,66 +8085,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "mathematics-g1-ch2-l3-w1",
-         "difficulty": 1,
-         "tags": [
-          "worked"
-         ],
-         "prompt": "A round dholak rolls 3 cm down a sloping path on each of 4 rolls. How many cm does the lamb travel inside it altogether?",
-         "steps": [
-          "Each roll covers 3 cm.",
-          "There are 4 equal rolls, so multiply to find the total distance.",
-          "The total distance is 12 cm, since 4 x 3 = 12."
-         ],
-         "modelSpec": {
-          "type": "groups",
-          "groups": 4,
-          "size": 3
-         },
-         "result": "12",
-         "gen": {
-          "template": "A round dholak rolls {k} cm down a sloping path on each of {n} rolls. How many cm does the lamb travel inside it altogether?",
-          "params": {
-           "n": [
-            2,
-            3,
-            4,
-            5
-           ],
-           "k": [
-            2,
-            3,
-            4,
-            5
-           ]
-          },
-          "where": [],
-          "answer": "n*k",
-          "vals": {},
-          "steps": [
-           "Each roll covers {k} cm.",
-           "There are {n} equal rolls, so multiply to find the total distance.",
-           "The total distance is {answer} cm, since {n} x {k} = {answer}."
-          ],
-          "model": {
-           "type": "groups",
-           "groups": "n",
-           "size": "k"
-          },
-          "hint": "Multiply the distance of one roll by the number of rolls.",
-          "wrong": [],
-          "wrongWhy": []
-         },
-         "explanation": "Watch how it is solved.",
-         "f": [],
-         "derived": [
-          "12 (generated problem)",
-          "3 (generated problem)",
-          "4 (generated problem)"
-         ]
-        },
-        {
          "type": "concept",
          "id": "mathematics-g1-ch2-l3-a6",
          "difficulty": 2,
@@ -8206,6 +8146,89 @@
         },
         {
          "type": "worked",
+         "id": "mathematics-g1-ch2-l3-w1",
+         "difficulty": 1,
+         "tags": [
+          "worked"
+         ],
+         "prompt": "A round dholak rolls 3 cm down a sloping path on each of 4 rolls. How many cm does the lamb travel inside it altogether?",
+         "steps": [
+          "Each roll covers 3 cm.",
+          "There are 4 equal rolls, so multiply to find the total distance.",
+          "The total distance is 12 cm, since 4 x 3 = 12."
+         ],
+         "modelSpec": {
+          "type": "groups",
+          "groups": 4,
+          "size": 3
+         },
+         "result": "12",
+         "gen": {
+          "template": "A round dholak rolls {k} cm down a sloping path on each of {n} rolls. How many cm does the lamb travel inside it altogether?",
+          "params": {
+           "n": [
+            2,
+            3,
+            4,
+            5
+           ],
+           "k": [
+            2,
+            3,
+            4,
+            5
+           ]
+          },
+          "where": [],
+          "answer": "n*k",
+          "vals": {},
+          "steps": [
+           "Each roll covers {k} cm.",
+           "There are {n} equal rolls, so multiply to find the total distance.",
+           "The total distance is {answer} cm, since {n} x {k} = {answer}."
+          ],
+          "model": {
+           "type": "groups",
+           "groups": "n",
+           "size": "k"
+          },
+          "hint": "Multiply the distance of one roll by the number of rolls.",
+          "wrong": [],
+          "wrongWhy": []
+         },
+         "explanation": "Watch how it is solved.",
+         "f": [],
+         "derived": [
+          "12 (generated problem)",
+          "3 (generated problem)",
+          "4 (generated problem)"
+         ]
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g1-ch2-l3-a4",
+         "difficulty": 1,
+         "tags": [
+          "wolf",
+          "lamb"
+         ],
+         "prompt": "The wolf said that the lamb could ______.",
+         "answers": [
+          "go"
+         ],
+         "hint": "The wolf allowed the lamb to continue her journey.",
+         "explanation": "The wolf said that the lamb could go to her grandmother’s place.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 14
+          }
+         ],
+         "anchor": "mathematics-g1-ch2-l3-a1",
+         "focus": 2
+        },
+        {
+         "type": "worked",
          "id": "mathematics-g1-ch2-l3-t1",
          "difficulty": 1,
          "tags": [
@@ -8255,29 +8278,6 @@
            "p": 15
           }
          ]
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g1-ch2-l3-a4",
-         "difficulty": 1,
-         "tags": [
-          "wolf",
-          "lamb"
-         ],
-         "prompt": "The wolf said that the lamb could ______.",
-         "answers": [
-          "go"
-         ],
-         "hint": "The wolf allowed the lamb to continue her journey.",
-         "explanation": "The wolf said that the lamb could go to her grandmother’s place.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 14
-          }
-         ],
-         "anchor": "mathematics-g1-ch2-l3-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -40385,42 +40385,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "mathematics-g1-ch7-l1-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "At Lina’s family get together, why might she stand on the stool?",
-         "steps": [
-          "Lina likes to be tall, so she wants to look taller.",
-          "A stool lifts her above the floor when she stands on it.",
-          "Therefore, standing on the stool helps Lina look tall."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "1.8",
-          "1.9",
-          "1.10"
-         ],
-         "src": [
-          {
-           "ch": 7,
-           "p": 73
-          },
-          {
-           "ch": 7,
-           "p": 72
-          },
-          {
-           "ch": 7,
-           "p": 72
-          }
-         ]
-        },
-        {
          "type": "concept",
          "id": "mathematics-g1-ch7-l1-a7",
          "difficulty": 2,
@@ -40494,6 +40458,42 @@
           "Lina likes to be tall and stands on a stool."
          ],
          "spoken": true
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g1-ch7-l1-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "At Lina’s family get together, why might she stand on the stool?",
+         "steps": [
+          "Lina likes to be tall, so she wants to look taller.",
+          "A stool lifts her above the floor when she stands on it.",
+          "Therefore, standing on the stool helps Lina look tall."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "1.8",
+          "1.9",
+          "1.10"
+         ],
+         "src": [
+          {
+           "ch": 7,
+           "p": 73
+          },
+          {
+           "ch": 7,
+           "p": 72
+          },
+          {
+           "ch": 7,
+           "p": 72
+          }
+         ]
         },
         {
          "type": "mcq",
@@ -46286,64 +46286,6 @@
          ]
         },
         {
-         "type": "worked",
-         "id": "mathematics-g1-ch7-l6-w1",
-         "difficulty": 1,
-         "tags": [
-          "worked"
-         ],
-         "prompt": "A cup holds 2 glasses of water. How many glasses of water are in 4 cups?",
-         "steps": [
-          "Each cup holds 2 glasses.",
-          "There are 4 equal cups, so multiply 2 by 4.",
-          "2 x 4 = 8 glasses."
-         ],
-         "modelSpec": {
-          "type": "array",
-          "rows": 4,
-          "cols": 2
-         },
-         "result": "8",
-         "gen": {
-          "template": "A cup holds {c} glasses of water. How many glasses of water are in {n} cups?",
-          "params": {
-           "c": [
-            2,
-            3,
-            4
-           ],
-           "n": [
-            2,
-            3,
-            4
-           ]
-          },
-          "where": [],
-          "answer": "c*n",
-          "vals": {},
-          "steps": [
-           "Each cup holds {c} glasses.",
-           "There are {n} equal cups, so multiply {c} by {n}.",
-           "{c} x {n} = {answer} glasses."
-          ],
-          "model": {
-           "type": "array",
-           "rows": "n",
-           "cols": "c"
-          },
-          "hint": "Find how many glasses one group of cups holds by multiplying.",
-          "wrong": [],
-          "wrongWhy": []
-         },
-         "explanation": "Watch how it is solved.",
-         "f": [],
-         "derived": [
-          "2 (generated problem)",
-          "4 (generated problem)",
-          "8 (generated problem)"
-         ]
-        },
-        {
          "type": "concept",
          "id": "mathematics-g1-ch7-l6-a5",
          "difficulty": 2,
@@ -46417,39 +46359,60 @@
         },
         {
          "type": "worked",
-         "id": "mathematics-g1-ch7-l6-t1",
+         "id": "mathematics-g1-ch7-l6-w1",
          "difficulty": 1,
          "tags": [
-          "deep",
-          "think"
+          "worked"
          ],
-         "kicker": "Let us think it through",
-         "prompt": "You fill bottles with the same cup. One needs fewer cups. Which bottle holds less water?",
+         "prompt": "A cup holds 2 glasses of water. How many glasses of water are in 4 cups?",
          "steps": [
-          "Use the same cup, because each cup gives the same amount.",
-          "Count the cups, because their number shows how much water was used.",
-          "The bottle with fewer cups has less water, because fewer cups were used.",
-          "So, that bottle holds less water."
+          "Each cup holds 2 glasses.",
+          "There are 4 equal cups, so multiply 2 by 4.",
+          "2 x 4 = 8 glasses."
          ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "6.5",
-          "6.6",
-          "6.8"
-         ],
-         "src": [
-          {
-           "ch": 7,
-           "p": 81
+         "modelSpec": {
+          "type": "array",
+          "rows": 4,
+          "cols": 2
+         },
+         "result": "8",
+         "gen": {
+          "template": "A cup holds {c} glasses of water. How many glasses of water are in {n} cups?",
+          "params": {
+           "c": [
+            2,
+            3,
+            4
+           ],
+           "n": [
+            2,
+            3,
+            4
+           ]
           },
-          {
-           "ch": 7,
-           "p": 81
+          "where": [],
+          "answer": "c*n",
+          "vals": {},
+          "steps": [
+           "Each cup holds {c} glasses.",
+           "There are {n} equal cups, so multiply {c} by {n}.",
+           "{c} x {n} = {answer} glasses."
+          ],
+          "model": {
+           "type": "array",
+           "rows": "n",
+           "cols": "c"
           },
-          {
-           "ch": 7,
-           "p": 81
-          }
+          "hint": "Find how many glasses one group of cups holds by multiplying.",
+          "wrong": [],
+          "wrongWhy": []
+         },
+         "explanation": "Watch how it is solved.",
+         "f": [],
+         "derived": [
+          "2 (generated problem)",
+          "4 (generated problem)",
+          "8 (generated problem)"
          ]
         },
         {
@@ -46511,6 +46474,43 @@
          ],
          "anchor": "mathematics-g1-ch7-l6-a1",
          "focus": 1
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g1-ch7-l6-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "You fill bottles with the same cup. One needs fewer cups. Which bottle holds less water?",
+         "steps": [
+          "Use the same cup, because each cup gives the same amount.",
+          "Count the cups, because their number shows how much water was used.",
+          "The bottle with fewer cups has less water, because fewer cups were used.",
+          "So, that bottle holds less water."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "6.5",
+          "6.6",
+          "6.8"
+         ],
+         "src": [
+          {
+           "ch": 7,
+           "p": 81
+          },
+          {
+           "ch": 7,
+           "p": 81
+          },
+          {
+           "ch": 7,
+           "p": 81
+          }
+         ]
         },
         {
          "type": "mcq",
@@ -50659,6 +50659,70 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g1-ch8-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "matchbox",
+          "farha",
+          "counting",
+          "tens frames"
+         ],
+         "title": "The matchbox project",
+         "body": "Farha said she had packed more than fifty amazing things. Her friends wondered what those things could be. They had a big surprise when she opened the box. Children can collect items to see how many a matchbox can hold. Count and write numbers, and make sure the tens frames show the number.",
+         "keyPoints": [
+          "Farha packed more than fifty things",
+          "Friends wondered what they could be",
+          "Collect items to test a matchbox"
+         ],
+         "explanation": "The project helps you count and compare how many small things a matchbox can hold.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 89
+          },
+          {
+           "ch": 8,
+           "p": 89
+          },
+          {
+           "ch": 8,
+           "p": 90
+          },
+          {
+           "ch": 8,
+           "p": 90
+          },
+          {
+           "ch": 8,
+           "p": 90
+          },
+          {
+           "ch": 8,
+           "p": 90
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g1-ch8-l3-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "kicker": "Say it out loud first.",
+         "prompt": "What might be hiding in Farha’s matchbox?",
+         "answer": "You can use it, or a number line, to count backwards at first. Finally, think about Farha’s matchbox and what it can hold.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Count and write numbers",
+          "Tens frames show the number",
+          "Use a ginladi or number line"
+         ],
+         "spoken": true
+        },
+        {
          "type": "worked",
          "id": "mathematics-g1-ch8-l3-w1",
          "difficulty": 1,
@@ -50787,70 +50851,6 @@
            "p": 90
           }
          ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g1-ch8-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "matchbox",
-          "farha",
-          "counting",
-          "tens frames"
-         ],
-         "title": "The matchbox project",
-         "body": "Farha said she had packed more than fifty amazing things. Her friends wondered what those things could be. They had a big surprise when she opened the box. Children can collect items to see how many a matchbox can hold. Count and write numbers, and make sure the tens frames show the number.",
-         "keyPoints": [
-          "Farha packed more than fifty things",
-          "Friends wondered what they could be",
-          "Collect items to test a matchbox"
-         ],
-         "explanation": "The project helps you count and compare how many small things a matchbox can hold.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 89
-          },
-          {
-           "ch": 8,
-           "p": 89
-          },
-          {
-           "ch": 8,
-           "p": 90
-          },
-          {
-           "ch": 8,
-           "p": 90
-          },
-          {
-           "ch": 8,
-           "p": 90
-          },
-          {
-           "ch": 8,
-           "p": 90
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g1-ch8-l3-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "kicker": "Say it out loud first.",
-         "prompt": "What might be hiding in Farha’s matchbox?",
-         "answer": "You can use it, or a number line, to count backwards at first. Finally, think about Farha’s matchbox and what it can hold.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Count and write numbers",
-          "Tens frames show the number",
-          "Use a ginladi or number line"
-         ],
-         "spoken": true
         },
         {
          "type": "mcq",
@@ -57990,6 +57990,70 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g1-ch9-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "finger-print",
+          "vegetables",
+          "slices",
+          "pattern"
+         ],
+         "title": "More ways to make a pattern",
+         "body": "You can use your finger print in the given space to make a similar pattern. You can also collect different vegetables. An adult can help cut the vegetables into slices. The cut slices can create a pattern. When you make a pattern, you can choose a pattern of your own choice.",
+         "keyPoints": [
+          "Your finger print can be used in the given space.",
+          "Adults can help cut vegetables into slices.",
+          "You can choose a pattern of your own choice."
+         ],
+         "explanation": "You can make a pattern with your print or vegetable slices.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 101
+          },
+          {
+           "ch": 9,
+           "p": 101
+          },
+          {
+           "ch": 9,
+           "p": 101
+          },
+          {
+           "ch": 9,
+           "p": 101
+          },
+          {
+           "ch": 9,
+           "p": 101
+          },
+          {
+           "ch": 9,
+           "p": 101
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g1-ch9-l3-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "kicker": "Say it out loud first.",
+         "prompt": "What lovely pattern will your thumb and fingers make?",
+         "answer": "Munna likes colouring very much. He created a pattern using impressions of his thumb and fingers.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Munna used impressions of his thumb and fingers.",
+          "Your finger print can be used in the given space.",
+          "Cut vegetable slices can also create a pattern."
+         ],
+         "spoken": true
+        },
+        {
          "type": "worked",
          "id": "mathematics-g1-ch9-l3-w1",
          "difficulty": 1,
@@ -58148,70 +58212,6 @@
            "p": 101
           }
          ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g1-ch9-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "finger-print",
-          "vegetables",
-          "slices",
-          "pattern"
-         ],
-         "title": "More ways to make a pattern",
-         "body": "You can use your finger print in the given space to make a similar pattern. You can also collect different vegetables. An adult can help cut the vegetables into slices. The cut slices can create a pattern. When you make a pattern, you can choose a pattern of your own choice.",
-         "keyPoints": [
-          "Your finger print can be used in the given space.",
-          "Adults can help cut vegetables into slices.",
-          "You can choose a pattern of your own choice."
-         ],
-         "explanation": "You can make a pattern with your print or vegetable slices.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 101
-          },
-          {
-           "ch": 9,
-           "p": 101
-          },
-          {
-           "ch": 9,
-           "p": 101
-          },
-          {
-           "ch": 9,
-           "p": 101
-          },
-          {
-           "ch": 9,
-           "p": 101
-          },
-          {
-           "ch": 9,
-           "p": 101
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g1-ch9-l3-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "kicker": "Say it out loud first.",
-         "prompt": "What lovely pattern will your thumb and fingers make?",
-         "answer": "Munna likes colouring very much. He created a pattern using impressions of his thumb and fingers.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Munna used impressions of his thumb and fingers.",
-          "Your finger print can be used in the given space.",
-          "Cut vegetable slices can also create a pattern."
-         ],
-         "spoken": true
         },
         {
          "type": "mcq",
@@ -66116,6 +66116,78 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g1-ch10-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "sorting",
+          "morning",
+          "school",
+          "night"
+         ],
+         "title": "Sort Pihu's day",
+         "body": "Think of Pihu's day in parts. In the morning, she drinks warm water and does yoga or exercise. She brushes her teeth, takes a bath, and eats breakfast. During the day, she studies, plays, washes her hands, and has lunch. At night, she reads a story book and goes to sleep.",
+         "keyPoints": [
+          "Morning includes exercise and breakfast.",
+          "School activities happen during the day.",
+          "Story time and sleep happen at night."
+         ],
+         "explanation": "Put each activity into morning, day, or night.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 105
+          },
+          {
+           "ch": 10,
+           "p": 105
+          },
+          {
+           "ch": 10,
+           "p": 105
+          },
+          {
+           "ch": 10,
+           "p": 105
+          },
+          {
+           "ch": 10,
+           "p": 105
+          },
+          {
+           "ch": 10,
+           "p": 106
+          },
+          {
+           "ch": 10,
+           "p": 106
+          },
+          {
+           "ch": 10,
+           "p": 106
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g1-ch10-l3-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "kicker": "Say it out loud first.",
+         "prompt": "What does Pihu do from the moment she wakes up until storytime?",
+         "answer": "Pihu begins her morning activities when the sun rises. She drinks warm water after getting out of bed.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Morning begins when the sun rises.",
+          "Yoga or exercise comes first.",
+          "At night, Pihu reads and sleeps."
+         ],
+         "spoken": true
+        },
+        {
          "type": "worked",
          "id": "mathematics-g1-ch10-l3-w1",
          "difficulty": 1,
@@ -66246,78 +66318,6 @@
            "p": 105
           }
          ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g1-ch10-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "sorting",
-          "morning",
-          "school",
-          "night"
-         ],
-         "title": "Sort Pihu's day",
-         "body": "Think of Pihu's day in parts. In the morning, she drinks warm water and does yoga or exercise. She brushes her teeth, takes a bath, and eats breakfast. During the day, she studies, plays, washes her hands, and has lunch. At night, she reads a story book and goes to sleep.",
-         "keyPoints": [
-          "Morning includes exercise and breakfast.",
-          "School activities happen during the day.",
-          "Story time and sleep happen at night."
-         ],
-         "explanation": "Put each activity into morning, day, or night.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 105
-          },
-          {
-           "ch": 10,
-           "p": 105
-          },
-          {
-           "ch": 10,
-           "p": 105
-          },
-          {
-           "ch": 10,
-           "p": 105
-          },
-          {
-           "ch": 10,
-           "p": 105
-          },
-          {
-           "ch": 10,
-           "p": 106
-          },
-          {
-           "ch": 10,
-           "p": 106
-          },
-          {
-           "ch": 10,
-           "p": 106
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g1-ch10-l3-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "kicker": "Say it out loud first.",
-         "prompt": "What does Pihu do from the moment she wakes up until storytime?",
-         "answer": "Pihu begins her morning activities when the sun rises. She drinks warm water after getting out of bed.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Morning begins when the sun rises.",
-          "Yoga or exercise comes first.",
-          "At night, Pihu reads and sleeps."
-         ],
-         "spoken": true
         },
         {
          "type": "fillblank",
@@ -70939,6 +70939,65 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g1-ch11-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "jalebis",
+          "groups",
+          "counting"
+         ],
+         "title": "Jalebi Groups",
+         "body": "Jalebis can be grouped in two ways. Six plates make six groups of three jalebi pieces. The total is eighteen jalebi pieces altogether. The jalebi total is six times three. This helps you count the plates and the pieces using equal groups.",
+         "keyPoints": [
+          "Six plates make six groups.",
+          "Each group has three jalebi pieces.",
+          "The total is eighteen jalebi pieces."
+         ],
+         "explanation": "Equal groups make counting jalebis easier.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 112
+          },
+          {
+           "ch": 11,
+           "p": 112
+          },
+          {
+           "ch": 11,
+           "p": 112
+          },
+          {
+           "ch": 11,
+           "p": 112
+          },
+          {
+           "ch": 11,
+           "p": 112
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g1-ch11-l2-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "kicker": "Say it out loud first.",
+         "prompt": "How many friends can ride the wheel, and how many jalebis will they share?",
+         "answer": "Children see a very big wheel. Four children can sit together, and the wheel has five compartments.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Five groups of four children fit on the wheel.",
+          "Twenty children can sit on the wheel altogether.",
+          "Six plates hold eighteen jalebi pieces altogether."
+         ],
+         "spoken": true
+        },
+        {
          "type": "worked",
          "id": "mathematics-g1-ch11-l2-w1",
          "difficulty": 1,
@@ -71070,65 +71129,6 @@
            "p": 112
           }
          ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g1-ch11-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "jalebis",
-          "groups",
-          "counting"
-         ],
-         "title": "Jalebi Groups",
-         "body": "Jalebis can be grouped in two ways. Six plates make six groups of three jalebi pieces. The total is eighteen jalebi pieces altogether. The jalebi total is six times three. This helps you count the plates and the pieces using equal groups.",
-         "keyPoints": [
-          "Six plates make six groups.",
-          "Each group has three jalebi pieces.",
-          "The total is eighteen jalebi pieces."
-         ],
-         "explanation": "Equal groups make counting jalebis easier.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 112
-          },
-          {
-           "ch": 11,
-           "p": 112
-          },
-          {
-           "ch": 11,
-           "p": 112
-          },
-          {
-           "ch": 11,
-           "p": 112
-          },
-          {
-           "ch": 11,
-           "p": 112
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g1-ch11-l2-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "kicker": "Say it out loud first.",
-         "prompt": "How many friends can ride the wheel, and how many jalebis will they share?",
-         "answer": "Children see a very big wheel. Four children can sit together, and the wheel has five compartments.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Five groups of four children fit on the wheel.",
-          "Twenty children can sit on the wheel altogether.",
-          "Six plates hold eighteen jalebi pieces altogether."
-         ],
-         "spoken": true
         },
         {
          "type": "mcq",
@@ -73488,6 +73488,73 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g1-ch11-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "totals",
+          "sums",
+          "multiplication"
+         ],
+         "title": "Totals as sums",
+         "body": "Cheenu’s shopping needs a total for each item. The erasers use four times two, and they are shown as a sum of twos. The pencils use five times three, shown as a sum of threes. The apples use three times three, also shown as a sum of threes.",
+         "keyPoints": [
+          "Erasers are shown as a sum of twos.",
+          "Pencils are shown as a sum of threes.",
+          "Apples are shown as a sum of threes."
+         ],
+         "explanation": "The sums show how each item total is made.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 114
+          },
+          {
+           "ch": 11,
+           "p": 114
+          },
+          {
+           "ch": 11,
+           "p": 114
+          },
+          {
+           "ch": 11,
+           "p": 114
+          },
+          {
+           "ch": 11,
+           "p": 114
+          },
+          {
+           "ch": 11,
+           "p": 114
+          },
+          {
+           "ch": 11,
+           "p": 114
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g1-ch11-l4-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "kicker": "Say it out loud first.",
+         "prompt": "How many erasers, pencils, and apples did Cheenu buy?",
+         "answer": "Cheenu bought packs of erasers, pencils and apples from the shop. A total tells us how many are altogether.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Cheenu bought erasers, pencils and apples.",
+          "A total tells us how many there are altogether.",
+          "Each item has its own total."
+         ],
+         "spoken": true
+        },
+        {
          "type": "worked",
          "id": "mathematics-g1-ch11-l4-w1",
          "difficulty": 1,
@@ -73652,73 +73719,6 @@
            "p": 114
           }
          ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g1-ch11-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "totals",
-          "sums",
-          "multiplication"
-         ],
-         "title": "Totals as sums",
-         "body": "Cheenu’s shopping needs a total for each item. The erasers use four times two, and they are shown as a sum of twos. The pencils use five times three, shown as a sum of threes. The apples use three times three, also shown as a sum of threes.",
-         "keyPoints": [
-          "Erasers are shown as a sum of twos.",
-          "Pencils are shown as a sum of threes.",
-          "Apples are shown as a sum of threes."
-         ],
-         "explanation": "The sums show how each item total is made.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 114
-          },
-          {
-           "ch": 11,
-           "p": 114
-          },
-          {
-           "ch": 11,
-           "p": 114
-          },
-          {
-           "ch": 11,
-           "p": 114
-          },
-          {
-           "ch": 11,
-           "p": 114
-          },
-          {
-           "ch": 11,
-           "p": 114
-          },
-          {
-           "ch": 11,
-           "p": 114
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g1-ch11-l4-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "kicker": "Say it out loud first.",
-         "prompt": "How many erasers, pencils, and apples did Cheenu buy?",
-         "answer": "Cheenu bought packs of erasers, pencils and apples from the shop. A total tells us how many are altogether.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Cheenu bought erasers, pencils and apples.",
-          "A total tells us how many there are altogether.",
-          "Each item has its own total."
-         ],
-         "spoken": true
         },
         {
          "type": "mcq",
@@ -85914,6 +85914,65 @@
          ]
         },
         {
+         "type": "concept",
+         "id": "mathematics-g1-ch13-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "scores",
+          "balls",
+          "rotating"
+         ],
+         "title": "Choosing a Score",
+         "body": "Think about the score you want. A maximum score is the largest score. A minimum score is the smallest score. The ball game asks you to choose three balls. You can choose balls whose sum is 15. You can also choose three balls for a maximum score or a minimum score. Rotating the balls may help you solve the game.",
+         "keyPoints": [
+          "Choose three balls in the ball game.",
+          "Three chosen balls can have a sum of 15.",
+          "Maximum and minimum describe opposite score goals."
+         ],
+         "explanation": "Maximum and minimum are opposite score goals.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 128
+          },
+          {
+           "ch": 13,
+           "p": 128
+          },
+          {
+           "ch": 13,
+           "p": 128
+          },
+          {
+           "ch": 13,
+           "p": 128
+          },
+          {
+           "ch": 13,
+           "p": 128
+          }
+         ]
+        },
+        {
+         "type": "explain",
+         "id": "mathematics-g1-ch13-l6-chk",
+         "difficulty": 1,
+         "tags": [
+          "checkpoint"
+         ],
+         "kicker": "Say it out loud first.",
+         "prompt": "Can you solve two coin-and-ball mysteries using clever thinking?",
+         "answer": "Think about the score you want. A maximum score is the largest score. A minimum score is the smallest score.",
+         "explanation": "Compare what you said with the page.",
+         "hint": "Write a line or two first, then compare.",
+         "points": [
+          "Choose three balls in the ball game.",
+          "Three chosen balls can have a sum of 15.",
+          "Maximum and minimum describe opposite score goals."
+         ],
+         "spoken": true
+        },
+        {
          "type": "explore",
          "id": "mathematics-g1-ch13-l6-play",
          "difficulty": 1,
@@ -85996,65 +86055,6 @@
            "p": 128
           }
          ]
-        },
-        {
-         "type": "concept",
-         "id": "mathematics-g1-ch13-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "scores",
-          "balls",
-          "rotating"
-         ],
-         "title": "Choosing a Score",
-         "body": "Think about the score you want. A maximum score is the largest score. A minimum score is the smallest score. The ball game asks you to choose three balls. You can choose balls whose sum is 15. You can also choose three balls for a maximum score or a minimum score. Rotating the balls may help you solve the game.",
-         "keyPoints": [
-          "Choose three balls in the ball game.",
-          "Three chosen balls can have a sum of 15.",
-          "Maximum and minimum describe opposite score goals."
-         ],
-         "explanation": "Maximum and minimum are opposite score goals.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 128
-          },
-          {
-           "ch": 13,
-           "p": 128
-          },
-          {
-           "ch": 13,
-           "p": 128
-          },
-          {
-           "ch": 13,
-           "p": 128
-          },
-          {
-           "ch": 13,
-           "p": 128
-          }
-         ]
-        },
-        {
-         "type": "explain",
-         "id": "mathematics-g1-ch13-l6-chk",
-         "difficulty": 1,
-         "tags": [
-          "checkpoint"
-         ],
-         "kicker": "Say it out loud first.",
-         "prompt": "Can you solve two coin-and-ball mysteries using clever thinking?",
-         "answer": "Think about the score you want. A maximum score is the largest score. A minimum score is the smallest score.",
-         "explanation": "Compare what you said with the page.",
-         "hint": "Write a line or two first, then compare.",
-         "points": [
-          "Choose three balls in the ball game.",
-          "Three chosen balls can have a sum of 15.",
-          "Maximum and minimum describe opposite score goals."
-         ],
-         "spoken": true
         },
         {
          "type": "mcq",

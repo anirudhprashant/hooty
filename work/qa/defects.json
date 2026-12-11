@@ -6800,7 +6800,7 @@
    "kind": "design",
    "found_by": "fix",
    "found_at": "2026-12-10 20:35",
-   "status": "open",
+   "status": "fixed",
    "evidence": "tools/play-lesson.mjs at 360x740 printed 'page overflow +102px at step 23 (mcq c2)' and '+32px at step 39 (mcq d5)'; the step-39 shot (/tmp/fix342-39-mcq.png) shows the last option with the card bottom on screen and no check button in the viewport. Verify measured c2 at 390x844 as +8px and left it under the +15px bar that filed #318; at 360 the same card is 13x over it. Design's call: pin the MCQ action bar like the explain card, or trim the option block. Nothing clipped, walk completes; reach, not breakage.",
    "history": [
     {
@@ -6808,11 +6808,20 @@
      "to": "open",
      "why": "live 241c7a97 at 360x740: page overflow +102px at step 23 (mcq c2) on mathematics-g7-ch1-l1, Check starts below the fold. Clean at 390.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-11 17:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Phone question card on a short screen: model picture caps at 104 px under 800 px height (6-row array still 10 dots/row, caption legible), hint strip 98->61-83 px (padding only), option rows 52->48 px with 8 px inside and 6 px gap. 360x740: c2 clean card 132-625, options end 609; c2 retry (hint 83 + picture 104) card ends 719, options end 703, last option 37 px clear of the fold; d5 four three-line options end 658. 375x667 retry last option ends 655 (12 px clear). 390x844 and 600x900 unchanged shape, seen. design-audit 181/0, fold-audit 181/0, walks clean on mathematics-g7-ch1-l1 at 360 and 390 and hindi-g4-ch1-l1 at 390 (WRONG retry)."
     }
    ],
    "verified_at": "2026-12-10 22:23",
    "verify_evidence": "",
-   "reopened_why": "live 241c7a97 at 360x740: page overflow +102px at step 23 (mcq c2) on mathematics-g7-ch1-l1, Check starts below the fold. Clean at 390."
+   "reopened_why": "live 241c7a97 at 360x740: page overflow +102px at step 23 (mcq c2) on mathematics-g7-ch1-l1, Check starts below the fold. Clean at 390.",
+   "fixed_at": "2026-12-11 17:04",
+   "fix_commit": "f0c90734",
+   "fix_evidence": "Phone question card on a short screen: model picture caps at 104 px under 800 px height (6-row array still 10 dots/row, caption legible), hint strip 98->61-83 px (padding only), option rows 52->48 px with 8 px inside and 6 px gap. 360x740: c2 clean card 132-625, options end 609; c2 retry (hint 83 + picture 104) card ends 719, options end 703, last option 37 px clear of the fold; d5 four three-line options end 658. 375x667 retry last option ends 655 (12 px clear). 390x844 and 600x900 unchanged shape, seen. design-audit 181/0, fold-audit 181/0, walks clean on mathematics-g7-ch1-l1 at 360 and 390 and hindi-g4-ch1-l1 at 390 (WRONG retry)."
   },
   {
    "id": 352,
