@@ -43,9 +43,14 @@
    "fixes_written": 30
   },
   "english-g3": {
-   "last_reviewed": "2026-12-05",
-   "questions_read": 30,
-   "fixes_written": 28
+   "last_reviewed": "2026-12-11",
+   "questions_read": 60,
+   "fixes_written": 62,
+   "faults_per_100_before": 67,
+   "faults_per_100_after": null,
+   "published": null,
+   "live_verified": "not yet: the 35 rewrites of this pass are in work/qa/question-fixes/english-g3 on shift/critic-english only; the teach lane applies them and the integrator publishes. Read them back from https://hooty.org/content/packs/english-g3/pack.json next pass.",
+   "note": "Second full sample on the book (30 cards read on 5 Dec, 60 now). Read all 60 of the audit sample against the eight rules. 35 rewrites, every one answerable from the lesson body, every one passing the audit's own faults() with no fault left (checked by importing tools/question-audit.py, not by eye), each wrong option carrying its own why line, correct option 0.81 to 1.33 times the longest distractor (audit bar 1.4), answers spread 9/9/9/8 over slots 0-3. Every before-block was confirmed against the live pack and located in the hooty-build work/english-g3 sources with tools/apply-question-fixes.py's own locate()+matches(), so the teach lane's apply will not refuse them. The 27 earlier fixes on the book were left untouched (no id overlap). The directory now holds 62 fix files in all: 27 from the 5 Dec pass and 35 from this one."
   },
   "english-g9": {
    "last_reviewed": "2026-12-11",
@@ -79,12 +84,12 @@
   }
  },
  "live_check_this_pass": {
-  "book": "english-g8",
-  "checked_at": "2026-12-11T04:40+05:30",
-  "result": "3 of 3 sampled rewrites from the 10 Dec pass are live in https://hooty.org/content/packs/english-g8/pack.json: ch1-l1-a5 reads 'Krishnadeva Raya's reign was called the Golden Era. Which fact best supports that name?', ch3-l6-a6 reads 'A witness saw two masked men run past the shop. What should she do to give a good report?' and ch4-l1-a9 reads 'Rakesh paid fifty paise for the bunch and reached the cottage with only three cherries. What does this tell you?', all with the new explanations. The 10 Dec pass shipped.",
-  "note": "The 13 english-g8 rewrites were 'not yet' in yesterday's record; they were applied and published overnight. Also confirmed the 23 earlier english-g9 fixes are live while checking that book."
+  "book": "english-g9",
+  "checked_at": "2026-12-11T20:40+05:30",
+  "result": "57 of 57 rewrites from the 11 Dec pass are live in https://hooty.org/content/packs/english-g9/pack.json, matched prompt-for-prompt against the fix files: ch1-l1-a2 now reads 'Everyone in Kaveri's family waited eagerly for the bus. Why did they wait for it?' with the new explanation, and ch4-l4-r1 carries the rewritten assertion-reason feedback. The 11 Dec g9 pass shipped; ch2-l3-a6 stayed needs-source as recorded.",
+  "note": "Checked with a script that loads every fix file, finds the id in the live pack and compares the prompt text; 0 old, 0 missing out of 58 files (one needs-source carries no after block)."
  },
- "next": "english-g9's 34 rewrites need the teach lane to apply them and the integrator to publish, then this pass's live check reads them back from https://hooty.org/content/packs/english-g9/pack.json. english-g4 (67 faults per 100, 30 fixes) is the worst English book not reviewed since 6 Dec; english-g3 (66 faults per 100, 28 fixes) is next. The assertion-reason cards across g9 need a why-list in apply-question-fixes.py before their wrong options can carry a line; log it for the tools owner.",
+ "next": "english-g4 (67 faults per 100, 31 fixes) and english-g5 (61 per 100, 23 fixes, last read 30 Nov) are the worst English books by faults-per-100 against fixes written; english-g3's own 35 this pass need the teach lane to apply and the integrator to publish before this pass's live check can pass. The ch11/ch12 permutation cluster (9 cards) and the 70 praise-only explanations in g3 are the systematic items left.",
  "trail": [
   {
    "date": "2026-12-09",
@@ -120,6 +125,13 @@
    "read": 60,
    "wrote": 34,
    "note": "34 rewrites + 1 needs-source; validated against hooty-build sources with the apply script's own matcher; live check of english-g8 passed, all 13 shipped"
+  },
+  {
+   "date": "2026-12-11",
+   "book": "english-g3",
+   "read": 60,
+   "wrote": 35,
+   "note": "second sample on the book; live check of english-g9 passed 57/57"
   }
  ]
 }
