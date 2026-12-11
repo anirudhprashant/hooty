@@ -15,7 +15,7 @@
   "fixes_total": 60,
   "faults_per_100": 76,
   "note": "60 sampled worst-first across ch1-ch4, ch6, ch8, ch11-ch13 (944 cards, 713 fault instances); 34 rewrites in work/qa/question-fixes/science-g8/ plus 1 needs-source (ch13-l1-a8, gas giants absent from the lesson); all rewrites clean on re-run of tools/question-audit.py faults()",
-  "live_checked": "2026-12-11: the-world-around-us-g5 (fixed 2026-12-11) is live; the-world-around-us-g5-ch1-l1-a8, -ch1-l2-a3 and -ch1-l2-a8 carry the rewritten prompt and explanation in https://hooty.org/content/packs/the-world-around-us-g5/pack.json"
+  "live_checked": "2026-12-12: all 60 science-g8 rewrite files with options (61 files, 1 needs-source) carry the rewritten prompt, explanation and keyed option text in https://hooty.org/content/packs/science-g8/pack.json; the build shuffles option order and remaps the answer index"
  },
  "science-g9": {
   "last_reviewed": "2026-12-09",
@@ -49,5 +49,14 @@
   "faults_per_100": 55,
   "note": "first pass for this book; 60 sampled worst-first across ch1-ch10, all 60 rewritten in work/qa/question-fixes/the-world-around-us-g5/; two live answer keys contradicted their own explanations and are fixed (ch10-l3-a2, ch4-l2-a8)",
   "live_checked": "2026-12-11: science-g7 (the book fixed on 2026-12-10) is live; science-g7-ch1-l1-a4 and science-g7-ch10-l4-a9 carry the rewritten prompt, explanation and answer text in https://hooty.org/content/packs/science-g7/pack.json"
+ },
+ "the-world-around-us-g4": {
+  "last_reviewed": "2026-12-12",
+  "questions_read": 60,
+  "fixes_written": 60,
+  "fixes_total": 90,
+  "faults_per_100": 46,
+  "note": "60 sampled worst-first from the local snapshot, then checked against the live pack; live audit is 685 cards with 315 faulted (46 per 100: 266 no-reason, 137 no-line-on-wrong-option, 10 permutations, 3 longest-answer, 12 recall-only). 5 of the 60 leaned on facts absent from their lesson and were rewritten to the page's own facts. 60 replacements in work/qa/question-fixes/the-world-around-us-g4/, all clean on re-run of tools/question-audit.py faults(); 30 older fix files from 2026-12-08 sit in the same folder (3 overlap cards replaced this pass).",
+  "live_checked": "2026-12-12: the 60 prompts and keyed option texts of this pass match the live pack, so the source snapshot is current for this book; science-g8's 2026-12-11 rewrites are live (60 of 61 files, the other is needs-source)"
  }
 }
