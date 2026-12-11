@@ -29,41 +29,52 @@
    "fixes_written_after_pass": 49,
    "live_fixes_verified": 0,
    "note": "picked g9 as the highest faults-per-100 book with fewest fixes; every after card clean under faults(), why line on all three wrong options, answer never the longest"
+  },
+  {
+   "date": "2026-12-12",
+   "book": "social-science-g7",
+   "read": 60,
+   "rewritten": 20,
+   "faults_per_100": 69,
+   "fixes_written_before_pass": 45,
+   "fixes_written_after_pass": 65,
+   "live_fixes_verified": 2,
+   "note": "20 new rewrites plus 4 earlier g7 fixes corrected for permutation options and re-anchored to their current source text; all 65 g7 fix files re-run clean through faults(), every wrong option carries a why line, no correct option above 1.5x the longest distractor"
   }
  ],
  "coverage": {
   "class6-sst": {
    "questions": 958,
-   "faults": 560,
-   "per_100": 58,
+   "faults": 517,
+   "per_100": 54,
    "fixes": 17,
    "last_sample": "2026-12-11"
   },
   "social-science-g7": {
    "questions": 1424,
-   "faults": 978,
+   "faults": 988,
    "per_100": 69,
-   "fixes": 45,
-   "last_sample": null
+   "fixes": 65,
+   "last_sample": "2026-12-12"
   },
   "social-science-g8": {
    "questions": 1141,
-   "faults": 705,
-   "per_100": 62,
+   "faults": 720,
+   "per_100": 63,
    "fixes": 30,
    "last_sample": null
   },
   "social-science-g9": {
    "questions": 1094,
-   "faults": 789,
-   "per_100": 72,
+   "faults": 743,
+   "per_100": 68,
    "fixes": 49,
    "last_sample": "2026-12-11"
   },
   "social-science-g10": {
    "questions": 1661,
-   "faults": 1011,
-   "per_100": 61,
+   "faults": 1031,
+   "per_100": 62,
    "fixes": 26,
    "last_sample": null
   }
@@ -87,5 +98,13 @@
    "result": "all 30 earlier g9 files live"
   }
  },
- "next_book": "social-science-g9 again (ch13 42 and ch11 39 no-reason cards), then g7 at 69 per 100 with 45 fixes"
+ "next_book": "social-science-g7 remains: 16 permutation cards, then no-reason feedback in ch9 (49 faulty), ch17 (44) and ch16 (43); g10 at 62 per 100 with 26 fixes is the next full sample",
+ "live_check_2026_12_12": {
+  "book": "social-science-g9",
+  "verified": [
+   "social-science-g9-ch11-l6-a8",
+   "social-science-g9-ch4-l1-a6"
+  ],
+  "result": "both rewritten prompts present in https://hooty.org/content/packs/social-science-g9/pack.json"
+ }
 }
