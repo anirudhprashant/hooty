@@ -1,5 +1,5 @@
 {
- "next": 366,
+ "next": 370,
  "items": [
   {
    "id": 1,
@@ -8,7 +8,7 @@
    "kind": "data",
    "found_by": "integrator",
    "found_at": "2026-11-28 17:54",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "reported by the team; needs a live re-test",
    "history": [
     {
@@ -16,11 +16,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "fetch-sources.py --local restored 768 PDFs over plain HTTP (HTTPS is what was blocked, not the IP); tar at ~/agent-workspace/hooty-env/sources-20261128.tar.gz"
+    },
+    {
+     "at": "2026-12-11 17:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "sources/ holds 807 PDFs across 78 *-download dirs (768 NCERT + 39 KTBS); every book has its index.json plus its PDFs"
     }
    ],
    "fixed_at": "2026-11-28 18:20",
    "fix_commit": "",
-   "fix_evidence": "fetch-sources.py --local restored 768 PDFs over plain HTTP (HTTPS is what was blocked, not the IP); tar at ~/agent-workspace/hooty-env/sources-20261128.tar.gz"
+   "fix_evidence": "fetch-sources.py --local restored 768 PDFs over plain HTTP (HTTPS is what was blocked, not the IP); tar at ~/agent-workspace/hooty-env/sources-20261128.tar.gz",
+   "verified_at": "2026-12-11 17:25",
+   "verify_evidence": "sources/ holds 807 PDFs across 78 *-download dirs (768 NCERT + 39 KTBS); every book has its index.json plus its PDFs"
   },
   {
    "id": 2,
@@ -402,7 +410,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-28 22:26",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "12 fixes written for english-g10 and no tool in tools/ read the folder (grep question-fixes: no hits), so a written fix had no path to a child",
    "history": [
     {
@@ -410,11 +418,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/apply-question-fixes.py: dry run located 12 of 12 english-g10 fixes across ship/ cards and deep.json questions, case and assertion records; applied, rebuilt the book pack with assemble-pack.py and read the new prompts back out of pack.json; a second run reports 12 already in place"
+    },
+    {
+     "at": "2026-12-11 17:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "157 queued rewrites applied before publish 2cbbafd0; 160 of 176 class6-sst fix files read back prompt/answer/explanation-exact from the live pack, including every ch3+ rewrite of this pass"
     }
    ],
    "fixed_at": "2026-11-28 22:27",
    "fix_commit": "cb307c4b",
-   "fix_evidence": "tools/apply-question-fixes.py: dry run located 12 of 12 english-g10 fixes across ship/ cards and deep.json questions, case and assertion records; applied, rebuilt the book pack with assemble-pack.py and read the new prompts back out of pack.json; a second run reports 12 already in place"
+   "fix_evidence": "tools/apply-question-fixes.py: dry run located 12 of 12 english-g10 fixes across ship/ cards and deep.json questions, case and assertion records; applied, rebuilt the book pack with assemble-pack.py and read the new prompts back out of pack.json; a second run reports 12 already in place",
+   "verified_at": "2026-12-11 17:25",
+   "verify_evidence": "157 queued rewrites applied before publish 2cbbafd0; 160 of 176 class6-sst fix files read back prompt/answer/explanation-exact from the live pack, including every ch3+ rewrite of this pass"
   },
   {
    "id": 19,
@@ -423,7 +439,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-28 22:26",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "hindi-g9 scores 100.5 faults per 100 questions (841 of 837) against 95.5 for the worst English book; REASON matches only because/since/this means/therefore, so a Hindi explanation saying क्योंकि can never pass; 21,721 no-reason-given site-wide",
    "history": [
     {
@@ -431,11 +447,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "REASON now matches क्योंकि, इसलिए, इस कारण, कारण, अतः, जिससे, ताकि and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605"
+    },
+    {
+     "at": "2026-12-11 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "question-audit --book hindi-g9 now scores no-reason-given 318 (was 841 before the Hindi connectives were added), so Hindi reasons are counted"
     }
    ],
    "fixed_at": "2026-11-28 22:27",
    "fix_commit": "9edd7395",
-   "fix_evidence": "REASON now matches क्योंकि, इसलिए, इस कारण, कारण, अतः, जिससे, ताकि and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605"
+   "fix_evidence": "REASON now matches क्योंकि, इसलिए, इस कारण, कारण, अतः, जिससे, ताकि and the Kannada equivalents; hindi-g9 dropped from 841 faults to 644, and its ranking fell from first (100.5 per 100) to fifth, which is where it belongs against english-g10's 605",
+   "verified_at": "2026-12-11 17:26",
+   "verify_evidence": "question-audit --book hindi-g9 now scores no-reason-given 318 (was 841 before the Hindi connectives were added), so Hindi reasons are counted"
   },
   {
    "id": 20,
@@ -465,7 +489,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-28 22:26",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "all of english-g10's 17 repeats are 'put these events in the order they happened' and 'match each thing with its description', one card per lesson, in different lessons",
    "history": [
     {
@@ -473,11 +497,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "repeats are counted per lesson now; english-g10's 17 phantom duplicates went to 0, site total 433 to 0, and the check still counts the same prompt twice in one lesson"
+    },
+    {
+     "at": "2026-12-11 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "question-audit --book english-g10 reports zero repeated-prompt faults (was 17 phantom duplicates); the per-lesson rule still catches a real duplicate"
     }
    ],
    "fixed_at": "2026-11-28 22:27",
    "fix_commit": "9edd7395",
-   "fix_evidence": "repeats are counted per lesson now; english-g10's 17 phantom duplicates went to 0, site total 433 to 0, and the check still counts the same prompt twice in one lesson"
+   "fix_evidence": "repeats are counted per lesson now; english-g10's 17 phantom duplicates went to 0, site total 433 to 0, and the check still counts the same prompt twice in one lesson",
+   "verified_at": "2026-12-11 17:26",
+   "verify_evidence": "question-audit --book english-g10 reports zero repeated-prompt faults (was 17 phantom duplicates); the per-lesson rule still catches a real duplicate"
   },
   {
    "id": 22,
@@ -7036,6 +7068,50 @@
    "kind": "teaching",
    "found_by": "audit",
    "found_at": "2026-12-11 01:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 366,
+   "title": "class6-sst chapter 1 is skipped by the assembler, so explanation fixes applied to its cards never reach the site",
+   "where": "tools/assemble-pack.py:73 (sst6 ch1 continue); work/sst6/ch01/ship/2.json vs live class6-sst ch1-l2-a2",
+   "kind": "data",
+   "found_by": "integrator",
+   "found_at": "2026-12-11 17:25",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 367,
+   "title": "mathematics-g8 scientific-notation cards offer equal-value distractors",
+   "where": "mathematics-g8 ch2-l5-d1 keys 8 x 10^6 beside 80 x 10^5 (same number); 65 cards in the book carry a power of ten in the options",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-11 17:25",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 368,
+   "title": "class6-sst deep d-cards state the answer in the stem",
+   "where": "class6-sst ch4-l3-d3, ch2-l5-d1",
+   "kind": "teaching",
+   "found_by": "critic-sst",
+   "found_at": "2026-12-11 17:25",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 369,
+   "title": "The verify lane's 03:00 pass completed but wrote no verify report",
+   "where": "work/qa/verify-2026-12-11-0300.md absent; execution a8f92cd0 completed 03:00 IST",
+   "kind": "service",
+   "found_by": "integrator",
+   "found_at": "2026-12-11 17:25",
    "status": "open",
    "evidence": "",
    "history": []
