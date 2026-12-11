@@ -282,6 +282,39 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g7-ch1-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "eshwarappa",
+          "farmer",
+          "chintamani"
+         ],
+         "title": "Meet Eshwarappa",
+         "prompt": "A seed bank has about 100 rice varieties. How many more varieties does it need to reach one lakh?",
+         "options": [
+          "9,900",
+          "99,900",
+          "99,000",
+          "1,000"
+         ],
+         "answer": 1,
+         "explanation": "One lakh is 1,00,000. The bank has about 100 varieties, so it needs 1,00,000 − 100 = 99,900 more.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 1
+          }
+         ],
+         "why": {
+          "9,900": "This is ten times too small. Subtract 100 from 1,00,000, not from 10,000.",
+          "99,000": "This takes away 1,000 instead of 100. One lakh minus one thousand is 99,000.",
+          "1,000": "One lakh is one hundred thousand, not one thousand. The gap is far bigger."
+         },
+         "anchor": "mathematics-g7-ch1-l1-a5",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g7-ch1-l1-a4",
          "difficulty": 1,
@@ -305,34 +338,6 @@
          ],
          "anchor": "mathematics-g7-ch1-l1-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g7-ch1-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "eshwarappa",
-          "farmer",
-          "chintamani"
-         ],
-         "title": "Meet Eshwarappa",
-         "prompt": "Who is Eshwarappa?",
-         "options": [
-          "A seed bank",
-          "A farmer in Chintamani, Karnataka",
-          "Kunchikal waterfall in Karnataka",
-          "The Statue of Unity"
-         ],
-         "answer": 1,
-         "explanation": "Eshwarappa is a farmer in Chintamani, Karnataka.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 1
-          }
-         ],
-         "anchor": "mathematics-g7-ch1-l1-a5",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -4910,21 +4915,26 @@
           "kīrtanas",
           "purandaradāsa"
          ],
-         "prompt": "Which multiplication connects with the number of kīrtanas composed by Purandaradāsa?",
+         "prompt": "The lesson says Purandaradāsa's kīrtanas number 1250 × 380. What is that number?",
          "options": [
-          "1250 sheets of paper",
-          "1250 × 380",
-          "13,95,000 ÷ 150",
-          "2100 × 70,000"
+          "47,50,000",
+          "4,75,000",
+          "4,750",
+          "47,500"
          ],
          "answer": 1,
-         "explanation": "Multiplying 1250 by 380 uncovers the number of kīrtanas composed by Purandaradāsa.",
+         "explanation": "1250 × 38 = 47,500. Multiplying by 380 instead of 38 adds one zero, so the number of kīrtanas is 4,75,000.",
          "src": [
           {
            "ch": 1,
            "p": 16
           }
          ],
+         "why": {
+          "47,500": "This is 1250 × 38. The expression multiplies by 380, which is ten times bigger.",
+          "4,750": "This is missing two zeros. 1250 × 380 ends in three zeros: 4,75,000.",
+          "47,50,000": "This has one zero too many. 4,75,000 is 4 lakh 75 thousand, not 47 lakh 50 thousand."
+         },
          "anchor": "mathematics-g7-ch1-l6-a1",
          "focus": 0
         },
@@ -8732,20 +8742,20 @@
           "deep",
           "choose method"
          ],
-         "prompt": "At a shop, Irfan receives twenty-nine rupees as change. The bill shows 30 + 5 × 4. Which method is correct?",
+         "prompt": "A shop bill is written as 30 + 5 × 4. A child works out (30 + 5) × 4 = 140. Which method is correct?",
          "options": [
-          "Add thirty and five, then multiply four.",
-          "Multiply five and four, then add thirty.",
-          "Add five and four, then multiply thirty.",
-          "Multiply thirty and four, then add five."
+          "Add thirty and five, then multiply four; the total is 140.",
+          "Multiply five and four, then add thirty; the total is 50.",
+          "Add five and four, then multiply thirty; the total is 270.",
+          "Multiply thirty and four, then add five; the total is 125."
          ],
          "answer": 1,
          "why": {
-          "Add thirty and five, then multiply four.": "This adds before completing the multiplication.",
-          "Add five and four, then multiply thirty.": "This changes the inner multiplication into an addition.",
-          "Multiply thirty and four, then add five.": "This multiplies the outside number before the inner product."
+          "Add thirty and five, then multiply four; the total is 140.": "This adds before multiplying. Without brackets, 5 × 4 must be found before 30 is added.",
+          "Add five and four, then multiply thirty; the total is 270.": "This changes the multiplication 5 × 4 into an addition 5 + 4, so it works a different expression.",
+          "Multiply thirty and four, then add five; the total is 125.": "This multiplies 30 by 4 and leaves the 5 outside, which swaps the numbers that are multiplied."
          },
-         "explanation": "This multiplies 5 and 4 before adding the product to 30.",
+         "explanation": "In 30 + 5 × 4 the multiplication runs first: 5 × 4 = 20, then 30 + 20 = 50. The child's bracketed version adds 30 and 5 first, which the bill never asks for.",
          "f": [
           "3.2",
           "3.6",
@@ -10336,21 +10346,26 @@
           "terms",
           "expressions"
          ],
-         "prompt": "Which are the two terms in Ruby’s expression?",
+         "prompt": "Ruby writes 6 × 5 + 3. Which statement about her expression is true?",
          "options": [
-          "100 ÷ 2 and 3",
-          "6 × 5 and 4",
-          "4 × 23 and 3",
-          "6 × 5 and 3"
+          "It has three terms: 6, 5 and 3.",
+          "It means 6 × (5 + 3), which is 48.",
+          "It has one term, because the multiplication is done first.",
+          "It has two terms, 6 × 5 and 3, and means 3 more than 6 × 5."
          ],
          "answer": 3,
-         "explanation": "Ruby’s expression is written as the two terms 6 × 5 and 3.",
+         "explanation": "Terms are the parts joined by + or −. So 6 × 5 is one term and 3 is the other. The value is 30 + 3 = 33, which is 3 more than 6 × 5.",
          "src": [
           {
            "ch": 2,
            "p": 28
           }
          ],
+         "why": {
+          "It has one term, because the multiplication is done first.": "Doing multiplication first does not merge the terms. The + sign still separates 6 × 5 from 3, so there are two terms.",
+          "It means 6 × (5 + 3), which is 48.": "Moving the 3 inside the multiplication changes the value. 6 × 5 + 3 = 33, not 48.",
+          "It has three terms: 6, 5 and 3.": "6 and 5 are multiplied, not added, so they form one term, 6 × 5. The 3 is the second term."
+         },
          "anchor": "mathematics-g7-ch2-l5-a1",
          "focus": 0
         },
@@ -12459,20 +12474,20 @@
           "case"
          ],
          "context": "Raja and Joy are comparing marble counts. Raja begins with 1023 marbles, while Joy begins with 1022 and receives 128 more. Raja now has 1023 + 125 marbles, and Joy’s count is ahead of Raja’s by two. Another comparison is 13 – 2 against 4 × 3, with the first expression smaller. In a separate marble round, Raja has 113 marbles and loses 25 of them, after which their counts match.",
-         "prompt": "After Raja loses the 25 marbles, what can be said about Raja’s and Joy’s counts?",
+         "prompt": "Raja has 113 marbles. He loses 25. Joy has 88 marbles. What can be said about their counts now?",
          "options": [
-          "Joy has two more marbles than Raja.",
-          "Raja has two more marbles than Joy.",
+          "Joy has 2 more marbles than Raja.",
           "Raja has 25 more marbles than Joy.",
-          "Neither person has more marbles than the other."
+          "Joy has 25 more marbles than Raja.",
+          "They have the same number of marbles."
          ],
          "answer": 3,
          "why": {
-          "Raja has two more marbles than Joy.": "The situation gives a two-marble advantage to Joy, not Raja.",
-          "Joy has two more marbles than Raja.": "Their counts match after Raja loses the marbles.",
-          "Raja has 25 more marbles than Joy.": "The 25 marbles are lost, so they do not create a larger count for Raja."
+          "Raja has 25 more marbles than Joy.": "Raja lost the 25 marbles, so the loss cannot leave him 25 ahead. He has 88 left.",
+          "Joy has 2 more marbles than Raja.": "Both children now have 88, so Joy is not two ahead.",
+          "Joy has 25 more marbles than Raja.": "The 25 was taken away, not given to Joy. Both counts are 88."
          },
-         "explanation": "This matches the stated equal result.",
+         "explanation": "113 − 25 = 88, which is exactly Joy's count. Losing 25 brings Raja level with Joy.",
          "anchor": "mathematics-g7-ch2-l2-t1",
          "focus": 0
         },
@@ -12485,20 +12500,20 @@
           "case"
          ],
          "context": "Raja and Joy are comparing marble counts. Raja begins with 1023 marbles, while Joy begins with 1022 and receives 128 more. Raja now has 1023 + 125 marbles, and Joy’s count is ahead of Raja’s by two. Another comparison is 13 – 2 against 4 × 3, with the first expression smaller. In a separate marble round, Raja has 113 marbles and loses 25 of them, after which their counts match.",
-         "prompt": "How should 13 – 2 and 4 × 3 be ordered from smaller to greater?",
+         "prompt": "A child says 13 – 2 must be greater than 4 × 3 because 13 is bigger than 4. Is the child right?",
          "options": [
-          "The first expression is greater than the second.",
-          "Both expressions have the same value.",
-          "The second expression is greater than the first.",
-          "The second expression is less than the first."
+          "Yes: 13 is bigger than 4, so 13 – 2 is bigger.",
+          "No: 13 – 2 = 15, which is bigger than 12.",
+          "No: 13 – 2 = 11 and 4 × 3 = 12, so 11 is smaller.",
+          "Yes: both expressions equal 12."
          ],
          "answer": 2,
          "why": {
-          "The first expression is greater than the second.": "This reverses the stated comparison.",
-          "Both expressions have the same value.": "The expressions do not have equal values.",
-          "The second expression is less than the first.": "This also reverses the smaller and greater positions."
+          "Yes: 13 is bigger than 4, so 13 – 2 is bigger.": "The starting numbers do not decide the values. Subtracting makes 13 smaller, and 4 × 3 grows to 12.",
+          "No: 13 – 2 = 15, which is bigger than 12.": "13 – 2 is 11, not 15. Adding 2 would give 15, but the expression subtracts.",
+          "Yes: both expressions equal 12.": "13 – 2 is 11 while 4 × 3 is 12, so they are not equal."
          },
-         "explanation": "This agrees with the stated smaller value of 13 – 2.",
+         "explanation": "Compare values, not the starting numbers. 13 – 2 = 11 and 4 × 3 = 12, so 13 – 2 is smaller. Subtracting 2 makes the 13 smaller, while multiplying makes the 4 bigger.",
          "anchor": "mathematics-g7-ch2-l2-t1",
          "focus": 0
         },
@@ -14401,21 +14416,26 @@
           "tenths",
           "hundredths"
          ],
-         "prompt": "What do ten one-hundredths make?",
+         "prompt": "A metre stick is marked in hundredths. Ten of those hundredth parts make what length?",
          "options": [
-          "one whole unit",
-          "one-hundredth",
-          "two tenths",
-          "one-tenth"
+          "one hundredth of a metre",
+          "one metre",
+          "ten metres",
+          "one tenth of a metre"
          ],
          "answer": 3,
-         "explanation": "Ten one-hundredths make one one-tenth.",
+         "explanation": "Ten hundredths is 10 × 1/100 = 10/100 = 1/10. So ten hundredths make one tenth.",
          "src": [
           {
            "ch": 3,
            "p": 80
           }
          ],
+         "why": {
+          "one hundredth of a metre": "Ten hundredths are ten times one hundredth, so the result is bigger than a single hundredth.",
+          "one metre": "One metre is one hundred hundredths, which is ten times more than ten hundredths.",
+          "ten metres": "This confuses the count of parts with the length. Ten hundredths of a metre is one tenth of a metre."
+         },
          "anchor": "mathematics-g7-ch3-l2-a1",
          "focus": 2
         },
@@ -26984,22 +27004,28 @@
           "angles",
           "adjacent angles"
          ],
-         "prompt": "Angle a is 120 degrees. What must angle b be?",
+         "prompt": "Angles a and b sit next to each other on a straight line. Angle a is 120°. What is angle b?",
          "options": [
-          "180 degrees",
-          "60 degrees",
-          "120 degrees"
+          "60°",
+          "180°",
+          "120°",
+          "240°"
          ],
-         "answer": 1,
-         "explanation": "The text states that angle b must be 60 degrees when angle a is 120 degrees.",
+         "answer": 0,
+         "explanation": "Adjacent angles on a straight line add to 180°. So angle b = 180° − 120° = 60°.",
          "src": [
           {
            "ch": 5,
            "p": 107
           }
          ],
+         "why": {
+          "120°": "Equal angles would be opposite each other, not next to each other on a straight line.",
+          "180°": "180° is the whole straight line, shared by both angles. Angle b is only the part left after 120°.",
+          "240°": "This adds the angles instead of subtracting. The two parts must total 180°, not 240°."
+         },
          "anchor": "mathematics-g7-ch5-l1-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -31315,23 +31341,28 @@
           "angle f",
           "angle d"
          ],
-         "prompt": "Which angle is the alternate angle of angle f?",
+         "prompt": "A transversal crosses two parallel lines. Angle f is 120°. Angle b is f's corresponding angle, and angle d is vertically opposite b. What is angle d?",
          "options": [
-          "Angle 6",
-          "Angle 2",
-          "Angle d",
-          "Angle b"
+          "180°",
+          "240°",
+          "60°",
+          "120°"
          ],
-         "answer": 2,
-         "explanation": "Angle d is the alternate angle of angle f.",
+         "answer": 3,
+         "explanation": "Corresponding angles are equal, so b = 120°. Vertically opposite angles are equal, so d = b = 120°. That is why d is f's alternate angle.",
          "src": [
           {
            "ch": 5,
            "p": 120
           }
          ],
+         "why": {
+          "60°": "This treats the angles as a linear pair. Alternate angles across parallel lines are equal, not supplementary.",
+          "240°": "This doubles 120°. The chain only copies the measure, so d stays 120°.",
+          "180°": "This is the straight line, not the angle d. d matches f at 120°."
+         },
          "anchor": "mathematics-g7-ch5-l6-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -33565,20 +33596,20 @@
           "deep",
           "combine calls"
          ],
-         "prompt": "Children 1, 2, and 3 call 0, 0, and 1. In the shown arrangement, who is taller than child 3?",
+         "prompt": "In a line of children, each child calls out how many children in front are taller. A child calls out 0. What must be true?",
          "options": [
-          "Child 2 is taller than child 3, but child 1 is not.",
-          "Child 1 is taller than child 3, but child 2 is not.",
-          "Both children 1 and 2 are taller than child 3.",
-          "Neither child 1 nor child 2 is taller than child 3."
+          "The child is the shortest in the whole line.",
+          "No child in front is taller than the child.",
+          "Nobody is standing in front of the child.",
+          "The child is exactly the same height as everyone in front."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Child 1 is taller than child 3, but child 2 is not.": "Child 2's zero call prevents child 1 from being the taller one.",
-          "Both children 1 and 2 are taller than child 3.": "Child 3 called 1, so two taller children cannot fit.",
-          "Neither child 1 nor child 2 is taller than child 3.": "Child 3 called 1, so one earlier child is taller."
+          "The child is the shortest in the whole line.": "Only the children in front are compared. Children behind could be shorter than the caller, so a 0 does not make the child the shortest.",
+          "Nobody is standing in front of the child.": "There can be children in front. A 0 means none of them is taller, not that the line is empty.",
+          "The child is exactly the same height as everyone in front.": "A 0 means nobody in front is taller. It does not say they are the same height, only that they are not taller."
          },
-         "explanation": "Child 2 must be the one taller than child 3.",
+         "explanation": "The call counts only taller children in front. A call of 0 means none of them is taller. They could be shorter or the same height, and children behind are not counted.",
          "f": [
           "1.1",
           "1.2",
@@ -33604,7 +33635,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch6-l1-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -36750,6 +36781,37 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g7-ch6-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "rhythms",
+          "beats"
+         ],
+         "prompt": "A 6-beat rhythm uses 3 long syllables. Which other group also lasts exactly 6 beats?",
+         "options": [
+          "3 short syllables",
+          "2 long and 1 short syllable",
+          "1 long and 3 short syllables",
+          "2 long and 2 short syllables"
+         ],
+         "answer": 3,
+         "explanation": "A long syllable lasts 2 beats and a short one lasts 1. Two long and two short give 2 + 2 + 1 + 1 = 6 beats. The other groups give 5, 3 and 5.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 141
+          }
+         ],
+         "why": {
+          "2 long and 1 short syllable": "Two long and one short give 4 + 1 = 5 beats, one beat short.",
+          "3 short syllables": "Three short syllables give only 3 beats, half of the 6 needed.",
+          "1 long and 3 short syllables": "One long and three short give 2 + 3 = 5 beats, one beat short."
+         },
+         "anchor": "mathematics-g7-ch6-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g7-ch6-l5-a6",
          "difficulty": 2,
@@ -36798,32 +36860,6 @@
          ],
          "anchor": "mathematics-g7-ch6-l5-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g7-ch6-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "rhythms",
-          "beats"
-         ],
-         "prompt": "How many rhythms have 6 beats?",
-         "options": [
-          "34",
-          "13",
-          "5",
-          "8"
-         ],
-         "answer": 1,
-         "explanation": "There are 13 rhythms having 6 beats.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 141
-          }
-         ],
-         "anchor": "mathematics-g7-ch6-l5-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -36978,38 +37014,20 @@
          "focus": 2
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch6-l5-a8",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch6-l5-a9",
          "difficulty": 3,
          "tags": [
-          "rhythms",
-          "syllables",
-          "beats"
+          "history",
+          "dates"
          ],
-         "prompt": "A rhythm has 5 beats. Which group fills it exactly?",
-         "options": [
-          "two short and one long",
-          "three short syllables",
-          "three long syllables",
-          "one short and two long"
-         ],
-         "answer": 3,
-         "explanation": "One short beat plus two long beats gives 1 + 2 + 2 = 5 beats.",
-         "derived": [
-          "one short and two long = 1 + 2 + 2 = 5 beats"
-         ],
+         "prompt": "Virahāṅka gave his counting method around 1202 CE.",
+         "answer": false,
+         "explanation": "Virahāṅka gave his counting method around 700 CE, not 1202 CE.",
          "src": [
           {
            "ch": 6,
-           "p": 139
-          },
-          {
-           "ch": 6,
-           "p": 139
-          },
-          {
-           "ch": 6,
-           "p": 139
+           "p": 141
           },
           {
            "ch": 6,
@@ -37017,7 +37035,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch6-l5-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -37416,15 +37434,15 @@
           "units digit",
           "sum"
          ],
-         "prompt": "Which part matches the original digit in the sum?",
+         "prompt": "In the cryptarithm T + T + T = UT, which non-zero digit can T be?",
          "options": [
-          "The whole sum",
-          "The hundreds digit",
-          "The units digit",
-          "The tens digit"
+          "9",
+          "6",
+          "5",
+          "4"
          ],
          "answer": 2,
-         "explanation": "The units digit of the two-digit sum matches the original digit.",
+         "explanation": "The units digit of the sum must equal T, so 3T must end in T. That means 2T is a multiple of 10. Of the non-zero digits, only 5 works: 5 + 5 + 5 = 15, and the units digit is 5.",
          "src": [
           {
            "ch": 6,
@@ -37435,6 +37453,11 @@
            "p": 143
           }
          ],
+         "why": {
+          "4": "4 + 4 + 4 = 12, which ends in 2, not 4, so 4 does not fit.",
+          "6": "6 + 6 + 6 = 18, which ends in 8, not 6, so 6 does not fit.",
+          "9": "9 + 9 + 9 = 27, which ends in 7, not 9, so 9 does not fit."
+         },
          "anchor": "mathematics-g7-ch6-l6-a7",
          "focus": 0
         },
@@ -39550,23 +39573,28 @@
           "marked-ruler"
          ],
          "title": "Choosing the tool",
-         "prompt": "Which statement about the construction is true?",
+         "prompt": "Meera is constructing a triangle with AC = 5 cm and BC = 6 cm. She has drawn the base AB. Where must the arc that fixes point C come from?",
          "options": [
-          "Point C comes before the arcs.",
-          "A marked ruler is enough.",
-          "The base can have any length.",
-          "The arcs must stay apart."
+          "From B, with radius 5 cm",
+          "From A, with radius 5 cm",
+          "From the midpoint of AB, with radius 5 cm",
+          "From A, with radius 6 cm"
          ],
          "answer": 1,
-         "explanation": "Correct! A marked ruler is enough for this construction.",
+         "explanation": "Point C must be 5 cm from A because AC = 5 cm, so the arc centred at A uses radius 5 cm. A second arc from B with radius 6 cm then meets it at C.",
          "src": [
           {
            "ch": 7,
            "p": 148
           }
          ],
+         "why": {
+          "From A, with radius 6 cm": "A radius of 6 cm from A would make AC 6 cm, but AC is given as 5 cm.",
+          "From B, with radius 5 cm": "A radius of 5 cm from B would make BC 5 cm, but BC is given as 6 cm.",
+          "From the midpoint of AB, with radius 5 cm": "The midpoint of AB is not a vertex of the triangle, so an arc from it does not fix the side lengths."
+         },
          "anchor": "mathematics-g7-ch7-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -62155,23 +62183,28 @@
           "tokens"
          ],
          "title": "Understand the multiplication",
-         "prompt": "What does 4 × 2 mean in the text?",
+         "prompt": "In the lesson's token model, which action does (−4) × 2 describe?",
          "options": [
           "Add 2 negative tokens 4 times",
-          "Remove 2 negative tokens 4 times",
-          "Remove 2 positive tokens 4 times",
-          "Add 2 positive tokens 4 times"
+          "Remove 4 negative tokens 2 times",
+          "Add 2 positive tokens 4 times",
+          "Remove 2 positive tokens 4 times"
          ],
          "answer": 3,
-         "explanation": "Good choice. The multiplication repeats the same token action.",
+         "explanation": "The multiplier −4 says remove, and it repeats 4 times. The 2 says two positive tokens each time. So (−4) × 2 removes 2 positive tokens 4 times, leaving a product of −8.",
          "src": [
           {
            "ch": 10,
            "p": 29
           }
          ],
+         "why": {
+          "Add 2 positive tokens 4 times": "That is the action for 4 × 2, which gives +8. The minus on the 4 changes the action to removing.",
+          "Add 2 negative tokens 4 times": "The multiplier's minus sign means remove, not add. Adding negative tokens is a different action, even though it also reaches −8.",
+          "Remove 4 negative tokens 2 times": "Removing negative tokens adds positives, so this action ends at +8. It is not what (−4) × 2 describes."
+         },
          "anchor": "mathematics-g7-ch10-l3-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -65001,22 +65034,28 @@
           "quotient"
          ],
          "title": "Choose the signs",
-         "prompt": "Which sign pair makes the quotient positive?",
+         "prompt": "Which pair of integers has a quotient of −5?",
          "options": [
-          "negative ÷ positive",
-          "negative ÷ negative",
-          "positive ÷ negative"
+          "−20 and −4",
+          "−4 and 20",
+          "−20 and 4",
+          "20 and 4"
          ],
-         "answer": 1,
-         "explanation": "Good choice! Dividing two negative integers gives the quotient of their positive values.",
+         "answer": 2,
+         "explanation": "−20 ÷ 4 = −5. The signs are different, so the quotient is negative, and 20 ÷ 4 = 5.",
          "src": [
           {
            "ch": 10,
            "p": 39
           }
          ],
+         "why": {
+          "−20 and −4": "Two negatives give a positive quotient: −20 ÷ −4 = +5, not −5.",
+          "20 and 4": "Both positive gives +5. A negative quotient needs one negative integer.",
+          "−4 and 20": "−4 ÷ 20 = −0.2, not −5. This pair is the wrong way round and far too small."
+         },
          "anchor": "mathematics-g7-ch10-l6-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -66398,21 +66437,26 @@
           "length"
          ],
          "title": "Know the room",
-         "prompt": "What is the breadth of the room?",
+         "prompt": "Sameeksha's room is 12 ft wide and 16 ft long. She wants square tiles that fit exactly, with no cutting. Why can she not use 3 ft tiles?",
          "options": [
-          "4 feet",
-          "12 feet",
-          "1 foot",
-          "16 feet"
+          "3 ft is smaller than 4 ft, so it cannot cover the room.",
+          "3 divides 12 but not 16, so the length leaves a 1 ft gap.",
+          "3 does not divide either 12 or 16.",
+          "3 divides 16 but not 12, so the width leaves a gap."
          ],
          "answer": 1,
-         "explanation": "The room has a breadth of 12 feet.",
+         "explanation": "A tile side must divide both 12 and 16. 3 × 4 = 12, so it fits the width, but 16 ÷ 3 = 5 remainder 1, so a row of 3 ft tiles leaves a 1 ft strip along the length.",
          "src": [
           {
            "ch": 11,
            "p": 47
           }
          ],
+         "why": {
+          "3 divides 16 but not 12, so the width leaves a gap.": "This is backwards. 3 × 4 = 12, so 3 divides 12; it is 16 that leaves a remainder.",
+          "3 does not divide either 12 or 16.": "3 does divide 12 exactly, so this claim is false. The problem is only the 16 ft side.",
+          "3 ft is smaller than 4 ft, so it cannot cover the room.": "A smaller tile covers less area, but it can still tile a room if its side divides both lengths. The problem is the remainder, not the size."
+         },
          "anchor": "mathematics-g7-ch11-l1-a1",
          "focus": 0
         },
