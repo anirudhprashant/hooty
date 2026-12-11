@@ -1,5 +1,5 @@
 {
- "next": 379,
+ "next": 380,
  "items": [
   {
    "id": 1,
@@ -1423,7 +1423,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-29 14:27",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "english-g8-ch3-l4-d1 before: the option 'It means Monday.' carried 'Correct: Fir is the missing fifth word, and it means Friday.' while the correct option 'It means Friday.' carried 'Wrong: Thursday is already represented by Hurts.' The generator writes why as [correct line, then the wrong lines in option order]; the build maps that list by index, so wherever the answer is not the first option the whole list shifts by one. 22 records remain after the 2 english-g8 cards fixed on 29 Nov (social-science-g7 4, english-g10 3, social-science-g10 3, mathematics-g4 2, social-science-g9 2, one each in 8 more books). Detection only catches English 'Correct:/Right:' markers, so Hindi books may carry more.",
    "history": [
     {
@@ -1431,11 +1431,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is…' and 'Correct order…'; 13 was the real number, and the Hindi books use a different marker so are not covered."
+    },
+    {
+     "at": "2026-12-11 21:22",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build c56a2749, 13 books: 21 of 22 cards from work/qa/misaligned-why.json now carry a why line for every wrong option keyed to that option and none on the correct one; mathematics-g2's card ('A number window has 28 in the centre…') is not found in the live pack by prompt, so it was dropped or reworded, not left misaligned."
     }
    ],
    "fixed_at": "2026-11-29 14:29",
    "fix_commit": "22aa6f06",
-   "fix_evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is…' and 'Correct order…'; 13 was the real number, and the Hindi books use a different marker so are not covered."
+   "fix_evidence": "13 records rotated in 10 deep.json files (english-g10 ch3 x3, english-g7 ch3, mathematics-g4 ch2, mathematics-g5 ch3, mathematics-g8 ch9, social-science-g10 ch21, social-science-g7 ch13 x2, social-science-g9 ch6 and ch7, the-world-around-us-g5 ch9's 'Right:' on a distractor): the correct line now sits on the correct option and each wrong line on the option it argues against. The strict marker test now finds 0. mathematics-g8 ch9 read back from the rebuilt pack: the '5 cm' option carries 'Right: 3 cm and 4 cm give a 5 cm hypotenuse'. The earlier count of 22 was a loose marker test that counted lines beginning 'Right is…' and 'Correct order…'; 13 was the real number, and the Hindi books use a different marker so are not covered.",
+   "verified_at": "2026-12-11 21:22",
+   "verify_evidence": "hooty.org build c56a2749, 13 books: 21 of 22 cards from work/qa/misaligned-why.json now carry a why line for every wrong option keyed to that option and none on the correct one; mathematics-g2's card ('A number window has 28 in the centre…') is not found in the live pack by prompt, so it was dropped or reworded, not left misaligned."
   },
   {
    "id": 63,
@@ -6856,7 +6864,7 @@
    "kind": "design",
    "found_by": "fix",
    "found_at": "2026-12-10 20:35",
-   "status": "open",
+   "status": "verified",
    "evidence": "tools/play-lesson.mjs at 360x740 printed 'page overflow +102px at step 23 (mcq c2)' and '+32px at step 39 (mcq d5)'; the step-39 shot (/tmp/fix342-39-mcq.png) shows the last option with the card bottom on screen and no check button in the viewport. Verify measured c2 at 390x844 as +8px and left it under the +15px bar that filed #318; at 360 the same card is 13x over it. Design's call: pin the MCQ action bar like the explain card, or trim the option block. Nothing clipped, walk completes; reach, not breakage.",
    "history": [
     {
@@ -6876,10 +6884,16 @@
      "to": "open",
      "why": "live b81d10a5 at 360x740: page overflow +81px at step 23 (mcq c2) and +32px at step 39 (mcq d5); Next below the fold, option D last line 'varieties.'",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-11 21:20",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build c56a2749 at 360x740: c2 picture (6 rows of 10) whole, four options A-D and the Next button all visible, card bottom on screen; d5 four 3-line options whole. Container still +51/+6 px over the viewport, filed as #379 — no option or button is under the fold any more."
     }
    ],
-   "verified_at": "2026-12-11 19:23",
-   "verify_evidence": "",
+   "verified_at": "2026-12-11 21:20",
+   "verify_evidence": "hooty.org build c56a2749 at 360x740: c2 picture (6 rows of 10) whole, four options A-D and the Next button all visible, card bottom on screen; d5 four 3-line options whole. Container still +51/+6 px over the viewport, filed as #379 — no option or button is under the fold any more.",
    "reopened_why": "live b81d10a5 at 360x740: page overflow +81px at step 23 (mcq c2) and +32px at step 39 (mcq d5); Next below the fold, option D last line 'varieties.'",
    "fixed_at": "2026-12-11 17:04",
    "fix_commit": "f0c90734",
@@ -7163,9 +7177,27 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-11 19:23",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-11 21:20",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Engine: with no sentence the card asks 'Which meaning fits {w}?' and a wrong pick says 'Try another meaning.' — no 'read the sentence again' at a line that is not on screen; wordlab-sentences.py fills the missing ones (hindi-g1 37->1, hindi-g2 34->0)."
+    },
+    {
+     "at": "2026-12-11 21:20",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build c56a2749 at 390x844: english-g3-ch2-l1 word lab, word 'puppy' (verify's own repro) now prints 'From the book: \"One evening, Badal came back from school and saw a little puppy shivering in the cold\". Which meaning fits \"puppy\" here?' with four meanings and the Next button; nothing clipped."
+    }
+   ],
+   "fixed_at": "2026-12-11 21:20",
+   "fix_commit": "1eca21f4",
+   "fix_evidence": "Engine: with no sentence the card asks 'Which meaning fits {w}?' and a wrong pick says 'Try another meaning.' — no 'read the sentence again' at a line that is not on screen; wordlab-sentences.py fills the missing ones (hindi-g1 37->1, hindi-g2 34->0).",
+   "verified_at": "2026-12-11 21:20",
+   "verify_evidence": "hooty.org build c56a2749 at 390x844: english-g3-ch2-l1 word lab, word 'puppy' (verify's own repro) now prints 'From the book: \"One evening, Badal came back from school and saw a little puppy shivering in the cold\". Which meaning fits \"puppy\" here?' with four meanings and the Next button; nothing clipped."
   },
   {
    "id": 371,
@@ -7251,6 +7283,17 @@
    "kind": "teaching",
    "found_by": "critic",
    "found_at": "2026-12-11 21:13",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 379,
+   "title": "mathematics-g7-ch1-l1 c2 still makes the page 51px taller than a 360x740 screen, though the card itself fits",
+   "where": "mathematics-g7-ch1-l1 step 23 (mcq c2), live c56a2749 at 360x740: page overflow +51, options and Next all visible, card bottom on screen",
+   "kind": "design",
+   "found_by": "integrator",
+   "found_at": "2026-12-11 21:20",
    "status": "open",
    "evidence": "",
    "history": []
