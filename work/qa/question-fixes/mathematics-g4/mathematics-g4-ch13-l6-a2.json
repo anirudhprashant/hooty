@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch13-l6",
+ "id": "ch13-l6-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many people can sit on each sightseeing-bus seat?",
+  "options": [
+   "Thirty-five people",
+   "Two people",
+   "Ten people",
+   "Fifteen people"
+  ],
+  "answer": 1,
+  "explanation": "Two people can sit on each seat of the sightseeing bus."
+ },
+ "after": {
+  "prompt": "The sightseeing bus has 15 lower-deck seats and 10 upper-deck seats, and every seat holds 2 people. How many people can the bus carry in all?",
+  "options": [
+   "50",
+   "25",
+   "30",
+   "45"
+  ],
+  "answer": 0,
+  "explanation": "15 + 10 = 25 seats, and because every seat holds 2 people, 25 × 2 = 50 people can ride in all.",
+  "why": {
+   "25": "25 counts the seats, but each seat holds 2 people.",
+   "30": "30 doubles only the 15 lower-deck seats and forgets the upper deck.",
+   "45": "45 leaves out some seats; 25 seats × 2 people = 50."
+  }
+ },
+ "why": "the card asked the seats fact; the rewrite multiplies lower and upper deck seats by the two people on each"
+}

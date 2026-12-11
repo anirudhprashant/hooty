@@ -30,14 +30,24 @@
    "faults_per_100_after": null,
    "note": "First real pass on this book. 1,312 questions, 572 faults. The sample is the 60 worst cards, all with at least two faults: 50 no-reason-given, 46 no-line-on-wrong-option, 20 options-are-permutations, 15 recall-only. 16 rewrites target the faults that make a card unanswerable or false: ch6-l6-a5 rests on a false general claim (4+4+4=12, not a 4; only 5 and 0 work), ch6-l5-a5 keys the Fibonacci count 13 that the lesson never teaches, ch2-l3-d3 builds on a 29-rupee change premise that cannot fit a 50-rupee bill, and eight cards point at figures or stories they do not carry (shown arrangement, Ruby's expression, angle f, the room, Design A/B/C, Raja/Joy counts). The rest replace story furniture and definition-only cards with applications: ch1-l1-a2, ch1-l6-a2, ch2-l2-x1/x2, ch2-l5-a2, ch3-l2-a4, ch5-l1-a6, ch5-l6-a2, ch6-l1-d2, ch7-l2-a2, ch10-l3-a2, ch10-l6-a2, ch11-l1-a2. All 16 dry-run clean against their source slots: 16 applied, 0 refused, 0 missing, 0 needs-source. Answer slots in this book are healthy (185/191/145/133 over 654 four-option cards); the source order bias is removed by the build shuffle, so do not spend a pass on slots.",
    "published": null,
-   "live_verified": "Not on hooty.org yet: the 16 fixes are written to work/qa/question-fixes/mathematics-g7 and dry-run against work/mathematics-g7 sources; the teach lane applies them and the integrator publishes."
+   "live_verified": "Live on hooty.org: mathematics-g7-ch1-l1-a2 and mathematics-g7-ch10-l3-a2 read back from https://hooty.org/content/packs/mathematics-g7/pack.json on 12 Dec with the new prompt and keyed option text matching the 11 Dec fix files word for word (option order is reshuffled by the build, so the index differs). The 11 Dec g7 pass is now applied and published."
+  },
+  "mathematics-g4": {
+   "last_reviewed": "2026-12-12",
+   "questions_read": 60,
+   "fixes_written": 19,
+   "faults_per_100_before": 40.2,
+   "faults_per_100_after": null,
+   "note": "First real pass on this book. 1,188 questions, 481 faults (303 no-reason-given, 101 no-line-on-wrong-option, 31 options-are-permutations, 26 recall-only, 11 answer-is-the-longest-option, 5 feedback-is-not-a-reason, 3 evidence-only). 60 worst cards read; 41 passed. 19 rewrites target the cards that make maths feel like a reading test: ch1-l1-a4 (Qutub Minar definition), ch2-l5-a8 (project instruction), ch4-l3-a2 (discovery date), ch14-l3-a6 (table headings) and the exam copies of 'Where is Mawlynnong?' and the population count. Also fixed cards leaning on tables or pictures not shown (ch1-l3-a2, ch10-l6-a9, ch6-l4-a5), duplicate-value options (ch4-l6-a2) and rote recall across ch3, ch4, ch8, ch9, ch10, ch12 and ch13. Every rewrite carries a why line for each wrong option. All 19 dry-run clean against their source slots: 19 applied, 0 refused, 0 missing, 0 needs-source. Answer slots are healthy (133/127/114/135 over 509 four-option cards) so do not spend a pass on slots.",
+   "published": null,
+   "live_verified": "Not on hooty.org yet: the 19 fixes are written to work/qa/question-fixes/mathematics-g4 and dry-run against work/mathematics-g4 sources; the teach lane applies them and the integrator publishes."
   }
  },
  "overrides": [],
  "next": {
-  "book": "mathematics-g4",
-  "faults_per_100": 40.2,
-  "why": "With g8, g5 and g7 read, the highest-rate never-reviewed book left is mathematics-g4 (1,188 questions, 481 faults, 40.2), then mathematics-g6 (848 questions, 321 faults, 37.5). g9 and g10 were read on 10 Dec; g1, g2 and g3 earlier."
+  "book": "mathematics-g6",
+  "faults_per_100": 37.9,
+  "why": "With g8, g5, g7 and now g4 read, the last never-reviewed Maths book is mathematics-g6 (848 questions, 321 faults, 37.9 per 100). After that the never-reviewed set is empty and the next pass should return to the highest-rate books that still have no real rewrites."
  },
  "trail": [
   "10 Dec: mathematics-g9 (36 rewrites) and mathematics-g10 (38) written; both packs rebuilt locally and waiting on publish.",
@@ -46,6 +56,8 @@
   "11 Dec: mathematics-g5 first pass, 60 read, 14 rewrites, dry-run 14/14 clean.",
   "11 Dec: pipeline check re-read mathematics-g9-ch1-l2-a5 and mathematics-g9-ch1-l4-a4 from https://hooty.org/content/packs/mathematics-g9/pack.json (prompt and keyed option match the 10 Dec fix files word for word). The 11 Dec mathematics-g8 pass is not applied yet: work/mathematics-g8/ch01/ship/1.json still holds the old 'Who toggles every second locker?' card, so it is written but not live.",
   "11 Dec: mathematics-g7 first pass, 60 worst cards read, 16 rewrites, dry-run 16/16 clean, 0 refused/missing/needs-source.",
-  "11 Dec: pipeline check re-read mathematics-g8-ch2-l5-d1 and mathematics-g8-ch7-l5-a8 from https://hooty.org/content/packs/mathematics-g8/pack.json. Both carry the new prompt, keyed option text and explanation from the 11 Dec g8 fix files word for word, so the g8 pass is live; the earlier 'not applied' note was stale."
+  "11 Dec: pipeline check re-read mathematics-g8-ch2-l5-d1 and mathematics-g8-ch7-l5-a8 from https://hooty.org/content/packs/mathematics-g8/pack.json. Both carry the new prompt, keyed option text and explanation from the 11 Dec g8 fix files word for word, so the g8 pass is live; the earlier 'not applied' note was stale.",
+  "12 Dec: mathematics-g4 first pass, 60 worst cards read, 19 rewrites, dry-run 19/19 clean, 0 refused/missing/needs-source. Key findings: six cards were non-mathematics story furniture (monument definition, project instruction, discovery date, village geography, population recall, table headings); three needed a table or picture the card did not carry; ch7-l1-q2/q4 and ch8-l1-q3/q4 are build-time exam copies whose lesson originals were trimmed, so they cannot be edited through apply-question-fixes and need a build refresh.",
+  "12 Dec: pipeline check passed. mathematics-g7-ch1-l1-a2 and mathematics-g7-ch10-l3-a2 read back live from https://hooty.org/content/packs/mathematics-g7/pack.json: prompt and keyed option text match the 11 Dec g7 fix files word for word, so the g7 pass is on the site (the earlier 'not applied' note was stale)."
  ]
 }

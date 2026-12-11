@@ -1,0 +1,39 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch1-l3",
+ "id": "ch1-l3-a2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Which counts does the table record for each shape?",
+  "options": [
+   "faces",
+   "corners",
+   "edges",
+   "all counts"
+  ],
+  "answer": 3,
+  "explanation": "The table records faces, corners and edges for each shape."
+ },
+ "after": {
+  "prompt": "A cube has 6 faces and 8 corners, and the table records 12 edges. What is F + V − E for the cube?",
+  "options": [
+   "2",
+   "14",
+   "26",
+   "0"
+  ],
+  "answer": 0,
+  "explanation": "Put the counts into the formula: 6 + 8 = 14, and 14 − 12 = 2. The result is 2 because the edge count is subtracted last.",
+  "why": {
+   "14": "You added faces and corners but forgot to subtract the 12 edges.",
+   "26": "You added all three counts; the formula subtracts the edges.",
+   "0": "Subtracting both corners and edges goes too far; only E is taken away."
+  }
+ },
+ "why": "the table is not on the card and the keyed option was the odd long one; the rewrite gives the counts and asks for the F+V−E result the lesson names"
+}
