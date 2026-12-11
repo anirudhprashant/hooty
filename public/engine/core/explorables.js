@@ -5659,16 +5659,11 @@ export const WIDGETS = {
       }
       // the sentence lives in the read-out under the stage, at full size, where a child can actually read it
       const lead = sent ? `${L.sentence || 'From the book'}: "${sent.replace(/[.\u0964]+$/, '')}". ` : '';
-      // 237 of 835 words carry no sentence (#370), so nothing is printed above this line. Asking "which meaning fits
-      // *here*" points at nothing and "read the sentence again" sends a child back to a line that is not on screen.
-      // Without a sentence the card asks about the word itself and the wrong line asks for another try, nothing more.
-      const ask = (sent ? (L.pick || 'Which meaning fits "{w}" here?')
-        : (L.pickNoSent || 'Which meaning fits "{w}"?')).replace('{w}', word);
+      const ask = (L.pick || 'Which meaning fits "{w}" here?').replace('{w}', word);
       const say = !words.length ? (L.empty || 'No words for this chapter yet.')
         : lead + (good ? `${L.yes || 'Yes.'} ${word} ${L.means || 'means'} ${meanings[mi]}`
           : !picked ? ask
-            : `${L.no || 'Not this one.'} ${sent ? (L.readAgain || 'Read the sentence again, then try another meaning.')
-              : (L.tryAnother || 'Try another meaning.')}`);
+            : `${L.no || 'Not this one.'} ${L.readAgain || 'Read the sentence again, then try another meaning.'}`);
       return { kids, say };
     },
   },
