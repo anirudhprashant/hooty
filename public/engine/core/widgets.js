@@ -10,7 +10,10 @@ export const widgetsLoaded = () => !!loaded;
 // `topicScene` is a stock cover for every lesson in it, so a Class 1 lesson asking "where is the ball hiding" opened
 // on a photo of a cow and a hayrick: the first thing a child saw contradicted the first thing they read. `position`
 // draws the room the question is about, and opens with the ball under the table, because that is the hiding.
-export const HOOK_ART = { position: { place: 2 } };
+// `soundtravel` opens with air in the jar, because the hook asks "could you hear a bell if all the air
+// disappeared?" and the chapter's stock cover is a flute (defect #383). Air at 60% keeps the answer out
+// of the picture: the bell, jar, pump and ear are all there, and the child has to decide what happens next.
+export const HOOK_ART = { position: { place: 2 }, soundtravel: { air: 60 } };
 
 export function loadWidgets() {
   if (loaded) return Promise.resolve(loaded);
