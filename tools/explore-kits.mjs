@@ -2152,8 +2152,8 @@ export const KITS = {
     },
     params: (text, facts, chapter, grade, lang, glossaryWords) => {
       const L = lang === 'hi'
-        ? { heading: 'एक शब्द, एक वाक्य', pickWord: 'शब्द चुनिए', pickMeaning: 'इसका अर्थ क्या है?', yes: 'हाँ!', no: 'यह नहीं।', means: 'का अर्थ है', readAgain: 'ऊपर का वाक्य फिर पढ़िए, फिर दूसरा अर्थ चुनिए।', pick: 'इस वाक्य में "{w}" का कौन-सा अर्थ फिट बैठता है?', sentence: 'किताब से', empty: 'इस अध्याय के शब्द अभी तैयार नहीं हैं।' }
-        : { heading: 'One word, one sentence', pickWord: 'Pick a word', pickMeaning: 'Which meaning fits?', yes: 'Yes.', no: 'Not this one.', means: 'means', readAgain: 'Read the sentence again, then try another meaning.', pick: 'Which meaning fits "{w}" here?', sentence: 'From the book', empty: 'No words for this chapter yet.' };
+        ? { heading: 'एक शब्द, एक वाक्य', pickWord: 'शब्द चुनिए', pickMeaning: 'इसका अर्थ क्या है?', yes: 'हाँ!', no: 'यह नहीं।', means: 'का अर्थ है', readAgain: 'ऊपर का वाक्य फिर पढ़िए, फिर दूसरा अर्थ चुनिए।', pick: 'इस वाक्य में "{w}" का कौन-सा अर्थ फिट बैठता है?', pickNoSent: '"{w}" का कौन-सा अर्थ फिट बैठता है?', tryAnother: 'फिर दूसरा अर्थ चुनिए।', sentence: 'किताब से', empty: 'इस अध्याय के शब्द अभी तैयार नहीं हैं।' }
+        : { heading: 'One word, one sentence', pickWord: 'Pick a word', pickMeaning: 'Which meaning fits?', yes: 'Yes.', no: 'Not this one.', means: 'means', readAgain: 'Read the sentence again, then try another meaning.', pick: 'Which meaning fits "{w}" here?', pickNoSent: 'Which meaning fits "{w}"?', tryAnother: 'Try another meaning.', sentence: 'From the book', empty: 'No words for this chapter yet.' };
       const say = String(text || '').toLowerCase();
       // A sample sentence must be one a child can read to the end. The glossary's ev is the book's line *up to*
       // the headword, so a window cut there ends mid-clause ("A large body of land is called a"): 225 of 619

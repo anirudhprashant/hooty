@@ -1,3 +1,86 @@
+# Fix lane handoff — 2026-12-11 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`7fbf26e6`). Worked the 19:00 verify report, finding 1 (#370).
+One commit: the engine wording, two new labels, the sentence-filling tool and a probe, plus 23 rebuilt
+packs. Publish triggered (`5d42a68983a6`, detached). Register: **#370 fixed for 193 of 237 words, honest
+for the other 44**; #351 (design) reopened by verify with a fresh measurement; #371 (data) sized, not started.
+
+## #370 (verify finding 1) — a word-lab card no longer asks about a sentence it is not showing
+
+**Before:** 237 of 835 word-lab words carried an empty `sents` entry, so the card drew no "From the book"
+line and still asked `Which meaning fits "puppy" here?` — "here" pointing at nothing — and a wrong tap
+answered `Read the sentence again, then try another meaning.`, sending a child back to a line that was not
+on screen. Counted on the built packs: 237 of 835 (28%), 23 books; worst hindi-g1 37, hindi-g2 34,
+english-g9 and g10 14 each. Verified live at 390 on `english-g3-ch2-l1` "puppy" and `hindi-g4-ch1-l1` पंख.
+
+**What changed, three parts.**
+
+1. **The sentence is put back where the book already says it.** New `tools/wordlab-sentences.py` reads the
+   card's own lesson first, then the rest of the chapter's prose (concept body and key points, explain, a
+   case's context, the reading passage) and fills an empty sentence with the book's own statement that
+   contains the word. It refuses anything that is not a whole statement of 15–170 characters, prefers a
+   sentence that uses the word over one that talks about the chapter ("इस कविता में…"), and refuses
+   scrambled Devanagari (two vowel signs on one consonant) with the same guard `explore-kits.mjs` uses.
+   Re-runnable: `python3 tools/wordlab-sentences.py --check` / `--apply`; it writes
+   `work/<book>/chNN/explore.json`. Nothing is invented — a word the chapter never uses in a statement
+   stays empty.
+2. **When there is still no sentence, the card stops lying about it.** `public/engine/core/explorables.js`
+   wordlab now asks `Which meaning fits "promise"?` and a wrong tap answers `Not this one. Try another
+   meaning.` Two new labels (`pickNoSent`, `tryAnother`) carry the Hindi wording in `tools/explore-kits.mjs`
+   and in every rebuilt card, so a Hindi child does not meet an English fallback.
+3. **The 23 affected books were rebuilt** (`SPARKLE_SUBJECT=<book> python3 tools/assemble-pack.py`).
+
+**After, measured on the built packs:** empty sentences **237 → 44 (835 words, 5.3%)**, in 12 books
+(hindi-g8 9, english-g9 8, english-g10 6, hindi-g7 5, english-g8 4, hindi-g9 4, social-science-g8 3, one
+each in english-g3/g4/g7, hindi-g10, social-science-g7/g9, sst6). The 44 are idioms and names the prose
+never states ("crossed my mind", "plunked down", "वालोर"), and those cards now ask the honest question.
+Full list: `work/qa/wordlab-sentences.json` (193 fills, 44 misses).
+
+**Seen at 390x844** (new `tools/probe-wordlab.mjs`: seeds a learner, opens the lesson, turns the word pager,
+reads the read-out, taps a wrong meaning):
+
+| card | read-out |
+|---|---|
+| `english-g3-ch2-l1` puppy | `From the book: "One evening, Badal came back from school and saw a little puppy shivering in the cold". Which meaning fits "puppy" here?` |
+| same, wrong tap | `… Not this one. Read the sentence again, then try another meaning.` (the sentence is on screen, so the line is true) |
+| `english-g3-ch2-l1` promise (still empty) | `Which meaning fits "promise"?` |
+| same, wrong tap | `Not this one. Try another meaning.` |
+| `hindi-g4-ch1-l1` पंख | `किताब से: "उड़ते समय चिड़िया ने अपने पंख फैलाए". इस वाक्य में "पंख" का कौन-सा अर्थ फिट बैठता है?` |
+
+Shots `/tmp/wordlab/english-g3-...-word0*.png` and `-word2*.png`, `/tmp/hiwl-10-explore.png`. Looked at: the
+long sentence wraps to four lines under the card, nothing clipped, pager and Next whole.
+
+**Gates:** `hindi-scan` 0 lessons; `english-scan --strict` 7 lessons, every one a pre-existing single-use
+transliteration (`kshatriya`, `dvaita` are in HEAD's pack too, 3 occurrences either side); `design-audit`
+against the rebuilt site **181 drawn, 0 flagged**; `play-lesson` on `english-g3-ch2-l1` **24 steps,
+celebrated, 11/11** and on `hindi-g4-ch1-l1` **24 steps, celebrated**. Every pack was diffed against HEAD as
+a text multiset: **no string lost or gained in any of the 23** — the only changes are the new `sents`, the
+two labels, and the assembler's usual option shuffles.
+
+**Side effects.** `assemble-pack.py` rewrites `public/content/index.json` without the `v` cache hashes;
+that file was restored to HEAD and `tools/publish.py` recomputes every `v` at publish. All 43 books'
+`explore.json` gained the two labels (harmless for the 20 not rebuilt: the fallback only fires on an empty
+sentence, and only rebuilt books carry empty ones). `node_modules` is a gitignored symlink to the main
+repo's, added so `playwright` resolves for the probe.
+
+## Left
+
+- **#351 (design) is smaller and still open.** Verify measures `mathematics-g7-ch1-l1` at 360x740 as +81 px
+  at step 23 (mcq c2) and +32 px at step 39 (d5); design's 16:15 fix took c2 from 102 to 81, so the retry
+  hint plus a tall option still does not fit. Design's file, left with the measurement.
+- **#371 (data, low).** 131 of 547 chapter ids end in a bare dash (`ch01-`), all Hindi books. Boss ids are
+  stored separately so nothing is mis-keyed today, but renaming ids touches every saved progress record and
+  every pack path — not a one-pass change, and not one to start without a plan.
+- **#350, #310, #326, #358, #2** unchanged and still teach's.
+- The 44 words with no sentence: getting them needs a different source (the glossary has no use-line and the
+  chapter prose never states them). A later pass could write one from the chapter's own plot where the book
+  does use the word in a question option — not done here rather than invent a sentence.
+
+## Publish
+
+`hermes cron run 5d42a68983a6` triggered detached after the commit (`cronjob_manage` is not in this
+session's toolset). No `PUBLISH_NOW` written.
+
 # Fix lane handoff — 2026-12-10 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`a83a11a4` after the merge). Worked the 19:00 verify report,
