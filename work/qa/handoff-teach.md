@@ -78,8 +78,9 @@ The brief's 1,103 is one behind the served copy: the local rebuild and `~/agent-
 - **Merge this branch before the next publish.** The source edits are already visible to a rebuild, and without
   the assembler changes in this branch a worked example or a simulation can sit between a split pair.
 - The source edits live in the shared `work/<book>/chNN/ship/*.json`, so the next publish rebuilds them; the
-  rebuilt packs are **not** committed. `python3 tools/split-concepts.py --check` asserts every recipe is applied,
-  every pair is adjacent in the current pack tree, and every split lesson still has its checkpoint.
+  rebuilt packs are **not** committed. After a rebuild (`SPARKLE_SUBJECT=<book> python3 tools/assemble-pack.py`),
+  `python3 tools/split-concepts.py --check` asserts every recipe is applied, every pair is adjacent in the pack
+  tree, and every split lesson still has its checkpoint.
 - The assembler change also moves the think/worked/explore cards in any *other* lesson that already had more than
   one concept card; no text or question changes for single-concept lessons. It is the same "after the teaching"
   rule, now applied to the whole teaching block.
