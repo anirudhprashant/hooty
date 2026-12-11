@@ -36,6 +36,12 @@ no broken matras.
 **Gates:** `hindi-scan` on the local packs **0 lessons**; `play-lesson` clean; pack text diff is the two
 cards only (no other string touched).
 
+**Live:** published in this pass — `hooty.org/content/build.json` reads commit `6f41be39`, built
+`2026-12-11T17:33:07Z`, 43 books, and the live `hindi-g8` pack carries the 475-char body. Re-run against
+`https://hooty.org` at 390x844 (same probe): lines 196/256/103/282/103 px, all inside their panels,
+Next inside the fold, overflow 0, no console error; the third line reads the title note, the second the
+quoted poem line.
+
 ## Left
 
 - **#350 (teach), on the header.** `science-g9-ch1-l1`'s checkpoint still reveals `Careful exploration

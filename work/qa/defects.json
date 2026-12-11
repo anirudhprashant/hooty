@@ -2122,7 +2122,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-29 22:38",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "locate('class6-science', 'science-ch4-l6-a7') returned no slots: source_files globbed work/class6-science (no such directory) and short_id stripped the pack name, but the ids are prefixed with the source slug 'science-'. Every one of the 798 questions in this book, and class6-sst, was therefore unfixable.",
    "history": [
     {
@@ -2130,11 +2130,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "WORK_DIR map (class6-science -> science, class6-sst -> sst6) used by source_files and deep_slots, and short_id now strips the work-dir name or any leading slug before ch<N>. python3 tools/apply-question-fixes.py class6-science --dry: 28 of 28 fixes located, 0 missing, 0 refused."
+    },
+    {
+     "at": "2026-12-11 23:10",
+     "to": "verified",
+     "why": "",
+     "evidence": "apply-question-fixes --all: missing 0, refused 0; 226 class6-science fix files; live pack class6-science science-ch1-l1-a2 carries the rewritten prompt and explanation, answer remapped to the correct option text"
     }
    ],
    "fixed_at": "2026-11-29 22:38",
    "fix_commit": "3a5ed88d",
-   "fix_evidence": "WORK_DIR map (class6-science -> science, class6-sst -> sst6) used by source_files and deep_slots, and short_id now strips the work-dir name or any leading slug before ch<N>. python3 tools/apply-question-fixes.py class6-science --dry: 28 of 28 fixes located, 0 missing, 0 refused."
+   "fix_evidence": "WORK_DIR map (class6-science -> science, class6-sst -> sst6) used by source_files and deep_slots, and short_id now strips the work-dir name or any leading slug before ch<N>. python3 tools/apply-question-fixes.py class6-science --dry: 28 of 28 fixes located, 0 missing, 0 refused.",
+   "verified_at": "2026-12-11 23:10",
+   "verify_evidence": "apply-question-fixes --all: missing 0, refused 0; 226 class6-science fix files; live pack class6-science science-ch1-l1-a2 carries the rewritten prompt and explanation, answer remapped to the correct option text"
   },
   {
    "id": 91,
@@ -7025,7 +7033,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-10 22:23",
-   "status": "open",
+   "status": "verified",
    "evidence": "live 241c7a97: l1 body is a 268-char summary; a3b asks the ghazal collection 'साये में धूप', a5 asks the number of रचनावली volumes (four), a7 asks Dr Kalam on true dreams. All three facts are introduced in l2 and l6; a child who read only l1 cannot answer 3 of its 5 questions.",
    "history": [
     {
@@ -7033,10 +7041,22 @@
      "to": "open",
      "why": "re-tested on live b81d10a5, 11 Dec 19:00: still reproduc.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-11 23:10",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 6f41be39 (17:33Z): hindi-g8-ch3-l1 concept a1 body 475 chars / 3 paragraphs carries साये में धूप, चार खंडों, the चाँद-तारों line and the title note; a3b/a5/a6/a7 answerable from the page; 23 steps, celebrated 8/8 at 390x844"
+    },
+    {
+     "at": "2026-12-11 23:10",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 6f41be39; hindi-g8-ch3-l1 at 390: concept card now teaches 'साये में धूप' as the famous ghazal collection and रचनावली in four volumes, so a3b/a5/a7 are answerable from the page; 23 steps played clean, 8/8, celebrated"
     }
    ],
-   "verified_at": "2026-12-11 19:24",
-   "verify_evidence": "",
+   "verified_at": "2026-12-11 23:10",
+   "verify_evidence": "live build 6f41be39; hindi-g8-ch3-l1 at 390: concept card now teaches 'साये में धूप' as the famous ghazal collection and रचनावली in four volumes, so a3b/a5/a7 are answerable from the page; 23 steps played clean, 8/8, celebrated",
    "reopened_why": "re-tested on live b81d10a5, 11 Dec 19:00: still reproduc."
   },
   {
