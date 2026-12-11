@@ -1,3 +1,54 @@
+# Fix lane handoff — 2026-12-11 22:45 IST pass
+
+Branch `shift/fix`, merged main at start (`2995e566`). Worked the 22:00 verify report, finding 1 (#358).
+One commit `e4c5be0d` (rebuilt `hindi-g8` pack; verified `#370` was already live as `c56a2749`, so this
+pass did not need to publish it). Publish triggered (`5d42a68983a6`, detached). Register: **#358 fixed**.
+
+## #358 (verify finding 1) — the page now teaches the facts its own questions ask
+
+**Before:** `hindi-g8-ch3-l1` opened on a page of four sentences about the poem's blessings (body 213
+chars), then asked, on the same anchor: a3b `दुष्यंत कुमार का सबसे चर्चित गज़ल संग्रह कौन-सा है?`,
+a5 `उनकी रचनावली ______ खंडों में प्रकाशित हुई है।`, a7 the meaning of the line
+`चाँद-तारों-सी अप्राप्य सच्चाइयों के लिए रूठना-मचलना सीखें`, and a6 whether the title appears inside the
+poem. None of those four facts was on the page: a child could not answer from what was in front of her.
+
+**What changed.** `work/hindi-g8/ch03/ship/1.json` (mirrored to `built/` and `lessons/`) — concept a1 is
+now three short paragraphs drawn from the chapter's own facts, nothing invented:
+
+1. `दुष्यंत कुमार … उनका सबसे चर्चित गज़ल संग्रह 'साये में धूप' है और उनकी रचनावली चार खंडों में
+   प्रकाशित हुई है।` (facts 1.1-1.3, book p2)
+2. the poem's blessings as before, plus the quoted line `… चाँद-तारों-सी अप्राप्य सच्चाइयों के लिए
+   रूठना-मचलना सीखें।` (fact 1.7, p1), **not** glossed, so a7 is still a comprehension question
+3. `यह शीर्षक 'एक आशीर्वाद' कविता के भीतर कहीं नहीं आता।` (fact 1.10, p5)
+
+keyPoints stay the three blessing lines (adding the bibliography there pushed the points bubble 46 px
+past its panel; the body carries them). Rebuilt with `SPARKLE_SUBJECT=hindi-g8 python3 tools/assemble-pack.py`;
+the pack diff is exactly two cards (`a1` body, `chk` answer, which the assembler re-derives from the body).
+
+**After, measured on the built pack:** body 213 → 475 chars, three paragraphs; every fact the four cards
+ask is present (checked as strings). **Seen at 390x844** (new scratch probe `/tmp/hi8fix/concept-*.png`,
+`play-lesson` run `SHOTS=/tmp/hi8final`): concept lines measure **196 / 256 / 103 / 282 / 103 px**
+against panels of the same height (no cut), Next 176-355 px inside the fold, page overflow 0; the lesson
+plays **23 steps, celebrated, 8/8**, no console or request error. Screens looked at: paragraph 1 reads
+`दुष्यंत कुमार … साये में धूप … रचनावली चार खंडों`, paragraph 2 ends on the quoted line, no clipping,
+no broken matras.
+
+**Gates:** `hindi-scan` on the local packs **0 lessons**; `play-lesson` clean; pack text diff is the two
+cards only (no other string touched).
+
+## Left
+
+- **#350 (teach), on the header.** `science-g9-ch1-l1`'s checkpoint still reveals `Careful exploration
+  has a purpose, and magnifying glasses help you notice patterns.` for *How can curiosity and careful
+  exploration help us understand our world?* The reveal is chosen by `tools/checkpoint_text.py`
+  (mechanically, from the page) and the page has no sentence that answers "how": the honest fix is either
+  a page sentence that answers it or a chooser rule, and both are teach's files. Same family: **#326**
+  (circular reveal), **#310** (asks "when" with no when), the new english-g3 hook checkpoint.
+- **#351 (design)**: residual +6 px on one maths-g7 card at 360x740; not a blocker.
+- **#371 (data)**: 131 bare-dash chapter ids, needs a migration plan. **#2** (hindi-g10 ch09), **#12**
+  (Kannada unshipped) untouched. **Stale lesson URL silently plays another lesson** (naming, low) is a
+  router change in design's `public/engine/`, filed not touched.
+
 # Fix lane handoff — 2026-12-11 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`7fbf26e6`). Worked the 19:00 verify report, finding 1 (#370).
