@@ -679,3 +679,24 @@
 2026-12-11 00:45 add #359 [design] The hint sheet after a wrong answer covers the last option on a 375 phone, its yellow cross is invisible on its own yellow panel, and its copy narrates chrome instead of helping @ showHint (public/engine/app.js) + .sheet--hint/.option--out (public/css/ui.css); seen english-g1-ch1-l1 a6 and hindi-g4-ch1-l1 a7 on 127.0.0.1:8127 at 390x844 and 375x667
 2026-12-11 00:45 fixed #359 The hint sheet after a wrong answer covers the last option on a 375 phone, its yellow cross is invisible on its own yellow panel, and its copy narrates chrome instead of helping
 2026-12-11 00:55 add #360 [text] kannada-sl-g3 p035 splits one printed sentence over five lines, and the stitched text is known @ work/kn/kannada-sl-g3/p1-01-p035.txt lines 24-29; work/kannada-sl-g3/kn/ch01.json (paragraph 'ಟೆಂಪೋದ ಒಂದು ಚಕ್ರವು')
+2026-12-11 01:44 add #361 [teaching] The chapter builder writes MCQs with no why lines, so every newly built chapter starts 100% feedback-thin @ tools/new-chapter.py + deepen.py MCQ path; work/hindi-g8/ch03 (12 MCQs, 0 why lines on all six lessons)
+2026-12-11 01:44 add #362 [data] The pretest gate reads 0 in every brief while the published pack carries 1 masthead question @ work/qa audit baseline vs tools/precheck-audit.py --packs; hindi-g8 ch03 pretest (pre[0] 'सबसे चर्चित ग़ज़ल संग्रह', pre[1] 'रचनावली चार खंडों', pre[2] शीर्षक कहाँ आता है)
+2026-12-11 01:51 add #363 [data] 95 MCQs across deep.json have swapped/shifted per-option why feedback @ class6-science/social-science-g10/class6-sst/mathematics-g7
+2026-12-11 01:51 add #364 [teaching] 98 truefalse cards copy prompt verbatim as explanation @ the-world-around-us-g4 and other packs
+2026-12-11 01:51 add #365 [teaching] 320 Class 1-3 maths prompts exceed 140 chars (cognitive load for 6-8yo) @ mathematics-g1..g3
+2026-12-11 15:54 fixed #23 Question-critic cron committed to main and published while the integrator held the lock
+2026-12-11 15:54 verified #23 Question-critic cron committed to main and published while the integrator held the lock
+2026-12-11 15:54 fixed #35 shift-watch cleared the integrator's live repo lock mid-pass with a narrower process list than the lock uses
+2026-12-11 15:54 verified #35 shift-watch cleared the integrator's live repo lock mid-pass with a narrower process list than the lock uses
+2026-12-11 15:54 fixed #92 git-backup commits a locally rebuilt pack, so the public repo shows text the live site does not serve
+2026-12-11 15:54 verified #92 git-backup commits a locally rebuilt pack, so the public repo shows text the live site does not serve
+2026-12-11 15:54 fixed #158 The recall check misses the name-and-category cards that open 'Which group/body/pair/name', so definition recall is undercounted by about half
+2026-12-11 15:54 verified #158 The recall check misses the name-and-category cards that open 'Which group/body/pair/name', so definition recall is undercounted by about half
+2026-12-11 15:54 fixed #340 The permutation check drops en and em dashes, so negative-number option sets are read as identical token bags
+2026-12-11 15:54 verified #340 The permutation check drops en and em dashes, so negative-number option sets are read as identical token bags
+2026-12-11 15:54 fixed #355 work/qa/questions.json is 99 commits behind the live pack, so critic audits read stale ids and understate faults
+2026-12-11 15:54 verified #355 work/qa/questions.json is 99 commits behind the live pack, so critic audits read stale ids and understate faults
+2026-12-11 15:54 fixed #356 A glossary term that ends a sentence wraps its full stop onto the next line, printing '. Why…' at the start of a line
+2026-12-11 15:54 verified #356 A glossary term that ends a sentence wraps its full stop onto the next line, printing '. Why…' at the start of a line
+2026-12-11 15:54 fixed #27 Five Hindi glossary provenance quotes are still broken Devanagari (U+FFFD and reordered matras) on the live site
+2026-12-11 15:54 verified #27 Five Hindi glossary provenance quotes are still broken Devanagari (U+FFFD and reordered matras) on the live site

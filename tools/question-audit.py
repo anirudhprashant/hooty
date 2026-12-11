@@ -29,7 +29,7 @@ QUESTION_TYPES = {'mcq', 'fillblank', 'truefalse', 'matchpairs', 'dragorder'}
 
 PLATITUDE = re.compile(r'^(try again|not quite|incorrect|wrong|no\b|read (it )?again|think again|'
                        r'better luck|oops|nope)[.!]?$', re.I)
-RECALL = re.compile(r'^(what is|what are|which is|who is|who was|when (did|was|is)|where is|'
+RECALL = re.compile(r'^(what is|what are|which is|which (group|body|pair|name|organ|term|part|type|kind|state|country|city|river|planet|layer|unit|force|gas|metal|vitamin|mineral)\b|who is|who was|when (did|was|is)|where is|'
                     r'how many|how much|define|name the)\b', re.I)
 # "What is half of 18?" and "How many do 5 children make?" open like a recall question but ask for a
 # sum, and 87 of the 401 recall-only flags were of that kind. A digit plus an operation is arithmetic.
@@ -228,7 +228,7 @@ def faults(activity, grade):
                 # Operators are tokens too: "19 + 54 = 73" and "54 − 19 = 73" have the same numbers but
                 # are different calculations, and dropping +/− made the check call them a permutation
                 # (mathematics-g3 ch4-l3-x1, 72 such option sets site-wide).
-                toks = re.findall(r'[a-z0-9\u0900-\u097F]+|[+\-−×÷*/=<>]', str(o).lower())
+                toks = re.findall(r'[a-z0-9\u0900-\u097F]+|[+\-−–—×÷*/=<>]', str(o).lower())
                 if len(toks) >= 2:
                     bags.setdefault(tuple(sorted(toks)), []).append(o)
             if any(len(v) > 1 for v in bags.values()):

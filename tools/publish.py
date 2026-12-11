@@ -430,6 +430,7 @@ try:
     subprocess.run([sys.executable, f'{HERE}/text-gate.py', '--update-baseline'], capture_output=True, text=True)
     subprocess.run([sys.executable, f'{HERE}/pack-counts.py', '--update'], capture_output=True, text=True)
     subprocess.run([sys.executable, f'{HERE}/quality-gate.py', '--update-baseline'], capture_output=True, text=True)
+    subprocess.run([sys.executable, f'{HERE}/question-audit.py', '--json', f'{ROOT}/work/qa/questions.json'], capture_output=True, text=True)
 except Exception as e:
     say(f'baselines not updated: {e}')
 
