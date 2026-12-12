@@ -178,6 +178,46 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "social-science-g8-ch1-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "extraction cost",
+          "resource"
+         ],
+         "title": "A costly problem",
+         "prompt": "A company finds iron ore deep under a mountain. Digging it out would cost more than the ore could be sold for. Is that ore a resource for the company now?",
+         "options": [
+          "No, because reaching and using it would cost more than it returns",
+          "Yes, because iron ore is always a natural resource",
+          "Yes, because the ore already exists inside the mountain",
+          "No, because nature cannot form iron ore at all"
+         ],
+         "answer": 0,
+         "explanation": "An entity becomes a resource only when people can reach it and use it, so an ore that costs more to extract than it earns is not treated as a resource yet.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 2
+          },
+          {
+           "ch": 1,
+           "p": 2
+          },
+          {
+           "ch": 1,
+           "p": 2
+          }
+         ],
+         "why": {
+          "Yes, because iron ore is always a natural resource": "The page makes being a resource depend on reach and use, so no material is automatically one.",
+          "Yes, because the ore already exists inside the mountain": "Existing in nature is not enough, because people must also be able to reach and use it.",
+          "No, because nature cannot form iron ore at all": "Nature does form iron ore, so the reason for refusing the label is cost, not the ore's origin."
+         },
+         "anchor": "social-science-g8-ch1-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "social-science-g8-ch1-l1-a5",
          "difficulty": 2,
@@ -253,41 +293,6 @@
           "Used tree elements become resources."
          ],
          "explanation": "First, the tree exists. People then reach and use its elements, making them resources.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 2
-          },
-          {
-           "ch": 1,
-           "p": 2
-          },
-          {
-           "ch": 1,
-           "p": 2
-          }
-         ],
-         "anchor": "social-science-g8-ch1-l1-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g8-ch1-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "extraction cost",
-          "resource"
-         ],
-         "title": "A costly problem",
-         "prompt": "Which condition can stop an entity from becoming a resource?",
-         "options": [
-          "Low extraction cost",
-          "High extraction cost",
-          "Easy public reach",
-          "Regular use by people"
-         ],
-         "answer": 1,
-         "explanation": "A high extraction cost can also stop an entity from being a resource.",
          "src": [
           {
            "ch": 1,
@@ -722,15 +727,15 @@
           "life"
          ],
          "title": "Essential Resources",
-         "prompt": "Which group contains only resources that are essential for life?",
+         "prompt": "A factory can turn wood into chairs. A student asks why the same factory cannot make the air its workers breathe. What is the best answer?",
          "options": [
-          "Sunlight, soil and gas",
-          "Rivers, ponds and objects",
-          "Coal, petroleum and wind",
-          "Air, water and food"
+          "Chairs need no material from Nature, while air does",
+          "Machines inside factories are able to produce fresh air",
+          "People can make objects from Nature's gifts, but cannot make air or water",
+          "Air is not a natural thing, so no factory deals in it"
          ],
-         "answer": 3,
-         "explanation": "Air, water and food are essential resources for life.",
+         "answer": 2,
+         "explanation": "People make physical objects from Nature's gifts, but the air they breathe and the water they drink cannot be made, because those come to us already provided by Nature.",
          "src": [
           {
            "ch": 1,
@@ -738,12 +743,12 @@
           }
          ],
          "why": {
-          "Coal, petroleum and wind": "This treats fuels and wind as life essentials, but the page names air, water and food as the resources essential for life.",
-          "Sunlight, soil and gas": "This assumes sunlight, soil and gas belong with life’s essentials, while the page names air, water and food for that group.",
-          "Rivers, ponds and objects": "This treats sources and made objects as life’s essentials, but the page says air, water and food are the essential resources for life."
+          "Air is not a natural thing, so no factory deals in it": "Air is a natural resource, so this gets the source of the resource backwards.",
+          "Chairs need no material from Nature, while air does": "Chairs are made from wood, which is a gift of Nature, so this reverses the two.",
+          "Machines inside factories are able to produce fresh air": "The page says people cannot make the air they breathe, so no machine does this."
          },
          "anchor": "social-science-g8-ch1-l2-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -1062,20 +1067,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "People return a damaged river to its original healthy state. Nature creates new life in soil. How do these actions differ?",
+         "prompt": "A student says, 'Repairing a damaged river and letting soil regain its fertility are the same process.' How would you correct the student?",
          "options": [
-          "Repairing restores the river; creating new life regenerates soil.",
-          "Both actions return their resource to its original healthy state.",
-          "Repairing regenerates the river; creating new life restores soil.",
-          "Both actions provide energy for modern life and production."
+          "Both are done only by people, since nature cannot renew anything",
+          "Repairing restores a damaged thing to health; regeneration is nature building new life",
+          "Repairing means nature building new life; regeneration means restoring a damaged thing",
+          "Both mean using a resource until nothing of it is left"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Repairing regenerates the river; creating new life restores soil.": "This reverses restoration and regeneration.",
-          "Both actions return their resource to its original healthy state.": "Regeneration creates new life, not an original healthy state.",
-          "Both actions provide energy for modern life and production.": "Neither action here is described as a source of energy."
+          "Both are done only by people, since nature cannot renew anything": "Nature creates new life in soil without people, so this denies regeneration outright.",
+          "Repairing means nature building new life; regeneration means restoring a damaged thing": "This swaps the two names, which is exactly the confusion the question is testing.",
+          "Both mean using a resource until nothing of it is left": "Both processes rebuild a resource instead of exhausting it, so this describes the opposite."
          },
-         "explanation": "Repairing restores health, while new life is regeneration.",
+         "explanation": "Repairing a damaged river restores it to its original healthy state, while new life appearing in soil is regeneration, so the two processes are different even when both end in health.",
          "f": [
           "2.10",
           "2.11"
@@ -4181,6 +4186,43 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "social-science-g8-ch2-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "maps",
+          "travellers",
+          "armies"
+         ],
+         "title": "Why Are Maps Useful?",
+         "prompt": "The chapter says invasions from beyond the Hindu Kush changed India's political map. What does a map of those routes add to that sentence?",
+         "options": [
+          "It marks the exact year the medieval period came to an end",
+          "It lists every group that ever invaded India in order",
+          "It shows the places armies and travellers crossed, so the change can be pictured",
+          "It fixes the exact year the medieval period began in India"
+         ],
+         "answer": 2,
+         "explanation": "The maps help a reader picture the places crossed by armies, traders and other travellers, because seeing the routes makes a changed political map easier to imagine.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 22
+          },
+          {
+           "ch": 2,
+           "p": 22
+          }
+         ],
+         "why": {
+          "It marks the exact year the medieval period came to an end": "Maps carry no years, so no map can settle when the period ended.",
+          "It fixes the exact year the medieval period began in India": "A map of routes shows places, not dates, so it cannot fix a year.",
+          "It lists every group that ever invaded India in order": "A map of routes shows where people moved, and does not name every group."
+         },
+         "anchor": "social-science-g8-ch2-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "social-science-g8-ch2-l1-a5",
          "difficulty": 2,
@@ -4203,38 +4245,6 @@
          ],
          "anchor": "social-science-g8-ch2-l1-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g8-ch2-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "maps",
-          "travellers",
-          "armies"
-         ],
-         "title": "Why Are Maps Useful?",
-         "prompt": "Why do the maps help you in the text?",
-         "options": [
-          "See places crossed by armies and travellers.",
-          "See the exact end of medieval India.",
-          "See every group that invaded India.",
-          "See the exact year the medieval period started."
-         ],
-         "answer": 0,
-         "explanation": "The maps help you picture places crossed by armies, traders and other travellers.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 22
-          },
-          {
-           "ch": 2,
-           "p": 22
-          }
-         ],
-         "anchor": "social-science-g8-ch2-l1-a1",
-         "focus": -1
         },
         {
          "type": "dragorder",
@@ -6778,6 +6788,39 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "social-science-g8-ch2-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "trade",
+          "taxes",
+          "peasantry"
+         ],
+         "title": "The Burden of Trade Taxes",
+         "prompt": "A peasant sells his grain at the market and pays a trade tax on the sale. He also hands one-fifth of his harvest to the ruler. Why does he stay poor?",
+         "options": [
+          "The trade tax and the ruler's share of the harvest both cut into what he earns",
+          "The council of ministers collects his harvest for the villages",
+          "Village councils take all his grain and all his trade money",
+          "He pays the ruler nothing, so only the market affects his income"
+         ],
+         "answer": 0,
+         "explanation": "Agriculture was the base of the economy and rulers often took one-fifth of the harvest, so with a trade tax on the sale as well, two shares left the peasant before he kept anything.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 53
+          }
+         ],
+         "why": {
+          "He pays the ruler nothing, so only the market affects his income": "The page says rulers took about one-fifth of the harvest, so he does pay the ruler.",
+          "Village councils take all his grain and all his trade money": "Village self-government continued, but the page never says councils took everything.",
+          "The council of ministers collects his harvest for the villages": "Ministers ran departments for the sultan, not harvest collection for villagers."
+         },
+         "anchor": "social-science-g8-ch2-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "social-science-g8-ch2-l6-a5",
          "difficulty": 2,
@@ -6839,29 +6882,34 @@
         },
         {
          "type": "mcq",
-         "id": "social-science-g8-ch2-l6-a6",
-         "difficulty": 2,
+         "id": "social-science-g8-ch2-l6-a8",
+         "difficulty": 3,
          "tags": [
-          "trade",
-          "taxes",
-          "peasantry"
+          "mansabdars",
+          "payment",
+          "jagirs"
          ],
-         "title": "The Burden of Trade Taxes",
-         "prompt": "Who bore the heaviest burden of trade taxes?",
+         "title": "Payment for Mansabdars",
+         "prompt": "A mansabdar's rank fixed how many troops and animals he had to keep ready. Where did his income for this usually come from?",
          "options": [
-          "Peasants were freed from trade taxes.",
-          "Trade taxes no longer affected farmers.",
-          "Trade taxes were paid by nobles.",
-          "Peasants bore the heaviest burden."
+          "Land assignments called jagirs, which paid him",
+          "A cash salary paid to him by village councils",
+          "Trade grants collected for him by foreign merchants",
+          "Village offices that he was allowed to sell"
          ],
-         "answer": 3,
-         "explanation": "You are right. Trade taxes burdened the peasantry most heavily.",
+         "answer": 0,
+         "explanation": "Officers maintained troops and animals by rank under the mansabdari system, so they were usually paid with land assignments called jagirs, because those assignments gave them the income that duty required.",
          "src": [
           {
            "ch": 2,
-           "p": 53
+           "p": 54
           }
          ],
+         "why": {
+          "Trade grants collected for him by foreign merchants": "Foreign merchants do not pay Mughal officers, so this invents a source of income.",
+          "A cash salary paid to him by village councils": "Village councils ran local matters, and the page ties mansabdar payment to land, not council salaries.",
+          "Village offices that he was allowed to sell": "His rank set military duties, and the page gives jagirs as payment, not sellable offices."
+         },
          "anchor": "social-science-g8-ch2-l6-a1",
          "focus": -1
         },
@@ -6887,34 +6935,6 @@
          ],
          "anchor": "social-science-g8-ch2-l6-a1",
          "focus": 3
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g8-ch2-l6-a8",
-         "difficulty": 3,
-         "tags": [
-          "mansabdars",
-          "payment",
-          "jagirs"
-         ],
-         "title": "Payment for Mansabdars",
-         "prompt": "How were mansabdars usually paid?",
-         "options": [
-          "Often as village offices.",
-          "Often as military ranks.",
-          "Often as land assignments.",
-          "Often as trade grants."
-         ],
-         "answer": 2,
-         "explanation": "Correct. Mansabdars were usually paid with land assignments called jagirs.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 54
-          }
-         ],
-         "anchor": "social-science-g8-ch2-l6-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -11493,16 +11513,16 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): Shivaji was able to raid Shaista Khan’s camp at night with only a few soldiers.\nReason (R): Shivaji raided Shaista Khan’s camp at night with only a few soldiers.",
+         "prompt": "Shivaji raided Shaista Khan's camp at night with only a few soldiers. What does this tell you about how the Marathas fought?",
          "options": [
-          "Both A and R are true, and R is the correct explanation of A.",
-          "Both A and R are true, but R is not the correct explanation of A.",
-          "A is false but R is true.",
-          "A is true but R is false."
+          "They attacked only in daylight with large armies",
+          "They avoided fighting and waited for a treaty to be signed",
+          "They used surprise and speed instead of trying to match Mughal numbers",
+          "They relied on the navy to carry them into the camp"
          ],
-         "answer": 0,
-         "explanation": "The stated details of the night raid with few soldiers directly support the assertion.",
-         "anchor": "social-science-g8-ch3-l5-t1",
+         "answer": 2,
+         "explanation": "A small force raiding at night could strike before the camp was ready, so the Marathas relied on surprise and speed rather than on matching the Mughals in numbers.",
+         "anchor": "social-science-g8-ch3-l6-a1",
          "focus": -1
         },
         {
@@ -11603,15 +11623,17 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): Aurangzeb’s death ended his unsuccessful attempt to subdue the Marathas.\nReason (R): Before his death, the Marathas often had the upper hand in battles and skirmishes with the Mughals.",
+         "prompt": "Aurangzeb spent years fighting the Marathas and died without defeating them. What does that tell you about the Mughal campaign?",
          "options": [
-          "A is true but R is false.",
-          "Both A and R are true, and R is the correct explanation of A.",
-          "Both A and R are true, but R is not the correct explanation of A.",
-          "A is false but R is true."
+          "The Mughals won every battle and only stopped for a treaty",
+          "The Marathas often had the upper hand, so the campaign never succeeded",
+          "The Marathas surrendered shortly before Aurangzeb died",
+          "The campaign ended because the Marathas joined the Mughals"
          ],
          "answer": 1,
-         "explanation": "The Marathas’ repeated success helps explain why Mughal attempts to subdue them failed."
+         "explanation": "The Marathas often had the upper hand in battles and skirmishes, which is why Aurangzeb died without ever subduing them, so the campaign failed.",
+         "anchor": "social-science-g8-ch3-l6-a5",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -15345,15 +15367,15 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): The Portuguese established the Inquisition in Goa because Goa had become their capital in 1510.\nReason (R): Goa became the capital of the Portuguese colony in India in 1510.",
+         "prompt": "A student writes, 'The Portuguese made Goa their capital and set up the Inquisition there in the same year.' What is wrong with that sentence?",
          "options": [
-          "Both A and R are true, but R is not the correct explanation of A.",
-          "A is false but R is true.",
-          "A is true but R is false.",
-          "Both A and R are true, and R is the correct explanation of A."
+          "The Inquisition was set up at Kappad and never at Goa",
+          "Goa was never the capital of the Portuguese colony",
+          "Goa became the capital in 1510, but the Inquisition began in 1560",
+          "The Portuguese set up the Inquisition before reaching India"
          ],
-         "answer": 1,
-         "explanation": "Both dates and locations are correct, but the facts do not establish that becoming the capital caused the Inquisition to be established.",
+         "answer": 2,
+         "explanation": "Goa became the colony's capital in 1510, while the Inquisition was set up in Goa in 1560, so the two events were about fifty years apart, not in the same year.",
          "anchor": "social-science-g8-ch4-l2-a1",
          "focus": 0
         },
@@ -17180,15 +17202,15 @@
           "scheduled tribes"
          ],
          "title": "Groups With Reserved Seats",
-         "prompt": "Which pair correctly names the groups with reserved Lok Sabha constituencies?",
+         "prompt": "A student says Lok Sabha seats are reserved for elderly people and voters with disabilities. How would you correct the student?",
          "options": [
-          "Elderly people and disabled voters",
-          "Scheduled castes and scheduled tribes",
-          "State Election Commissions and local bodies",
-          "Teachers and other election workers"
+          "Seats are reserved for polling officers and teachers",
+          "Seats are reserved for scheduled castes and scheduled tribes",
+          "Seats are reserved for state election commissions",
+          "No Lok Sabha seat is reserved for any group at all"
          ],
          "answer": 1,
-         "explanation": "Some Lok Sabha constituencies are reserved for scheduled castes and scheduled tribes.",
+         "explanation": "Some Lok Sabha constituencies are reserved for scheduled castes and scheduled tribes, so those are the two groups a reservation names, and not the groups the student guessed.",
          "src": [
           {
            "ch": 5,
@@ -17199,6 +17221,11 @@
            "p": 129
           }
          ],
+         "why": {
+          "No Lok Sabha seat is reserved for any group at all": "Eighty-four seats are reserved for scheduled castes alone, so reservations do exist.",
+          "Seats are reserved for state election commissions": "Commissions run elections and do not hold seats, so they cannot be a reserved group.",
+          "Seats are reserved for polling officers and teachers": "These people run polling, and no seat is reserved for them."
+         },
          "anchor": "social-science-g8-ch5-l3-a0",
          "focus": -1
         },
@@ -17564,6 +17591,46 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "social-science-g8-ch5-l4-a9",
+         "difficulty": 3,
+         "tags": [
+          "model code of conduct",
+          "candidate conduct"
+         ],
+         "title": "Rules for Candidates",
+         "prompt": "A candidate wants to hand out school bags at a rally and hold meetings in a government guest house. What does the Model Code of Conduct require?",
+         "options": [
+          "Keep both, because a rally is a public and peaceful event",
+          "Give the bags but stay away from the guest house",
+          "Use the guest house but leave the bags at home",
+          "Drop both, because gifts to voters and government resources are barred"
+         ],
+         "answer": 3,
+         "explanation": "The Model Code helps keep elections free and fair, so a candidate must show restraint, because gifts that influence voters are punishable and government resources cannot be used for election work.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 130
+          },
+          {
+           "ch": 5,
+           "p": 130
+          },
+          {
+           "ch": 5,
+           "p": 130
+          }
+         ],
+         "why": {
+          "Keep both, because a rally is a public and peaceful event": "A peaceful rally still breaks the Code if gifts or government property are used.",
+          "Give the bags but stay away from the guest house": "Gifts to influence voters are punishable on their own, so dropping only the venue is not enough.",
+          "Use the guest house but leave the bags at home": "Government resources cannot be used for elections at all, so this half-measure still breaks the Code."
+         },
+         "anchor": "social-science-g8-ch5-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "social-science-g8-ch5-l4-a8",
          "difficulty": 3,
@@ -17595,40 +17662,6 @@
          ],
          "anchor": "social-science-g8-ch5-l4-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g8-ch5-l4-a9",
-         "difficulty": 3,
-         "tags": [
-          "model code of conduct",
-          "candidate conduct"
-         ],
-         "title": "Rules for Candidates",
-         "prompt": "What should a candidate do during elections?",
-         "options": [
-          "Show discretion and restraint",
-          "Use government resources for election purposes",
-          "Give gifts to influence voters"
-         ],
-         "answer": 0,
-         "explanation": "Candidates must show discretion and restraint. Giving gifts to influence voters is punishable.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 130
-          },
-          {
-           "ch": 5,
-           "p": 130
-          },
-          {
-           "ch": 5,
-           "p": 130
-          }
-         ],
-         "anchor": "social-science-g8-ch5-l4-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -19251,15 +19284,15 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): The Election Commission of India was established in 1951.\nReason (R): India's first general elections were held in 1951–1952.",
+         "prompt": "A student says the Election Commission of India was created in 1951 to run the country's first general elections. Which correction is right?",
          "options": [
-          "A is false but R is true.",
-          "Both A and R are true, and R is the correct explanation of A.",
-          "A is true but R is false.",
-          "Both A and R are true, but R is not the correct explanation of A."
+          "The Commission was set up in 1950, before the elections of 1951-1952",
+          "The Commission and the first elections both happened in 1951",
+          "The Commission was set up in 1952, when the counting finished",
+          "The Commission was set up in 1951, after the elections had ended"
          ],
          "answer": 0,
-         "explanation": "The establishment year was 1950, while the first general elections were held in 1951–1952.",
+         "explanation": "The Election Commission of India was established in 1950, and the first general elections were then held in 1951-1952, so the body existed before it ran them.",
          "anchor": "social-science-g8-ch5-l3-a0",
          "focus": 1
         },
@@ -22777,17 +22810,17 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): A Parliament with two Houses follows a bicameral system.\nReason (R): The Indian Parliament has the President and two Houses.",
+         "prompt": "Rajya Sabha members are chosen indirectly by an electoral college. A student concludes that the Rajya Sabha is therefore not part of Parliament. What is the best reply?",
          "options": [
-          "Both A and R are true, and R is the correct explanation of A.",
-          "A is true but R is false.",
-          "Both A and R are true, but R is not the correct explanation of A.",
-          "A is false but R is true."
+          "It is only a committee that the Lok Sabha sets up",
+          "It is elected directly, so Parliament really has a third house",
+          "It belongs to the Council of Ministers instead of to Parliament",
+          "It is one of the two houses, and Parliament is the President with both houses"
          ],
-         "answer": 0,
-         "explanation": "Having two Houses is what makes the system bicameral.",
+         "answer": 3,
+         "explanation": "Parliament has the President and two houses, the Lok Sabha and the Rajya Sabha, so the Rajya Sabha is part of Parliament even though its members are chosen indirectly by an electoral college.",
          "anchor": "social-science-g8-ch6-l1-a1",
-         "focus": 2
+         "focus": 3
         },
         {
          "type": "mcq",
@@ -22907,17 +22940,17 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): The Council of Ministers is chosen from among Parliament’s members.\nReason (R): The ministers are individually responsible to the Lok Sabha.",
+         "prompt": "Ministers are chosen from Parliament's members and are collectively responsible to the Lok Sabha. What does that let the Lok Sabha do?",
          "options": [
-          "A is false but R is true.",
-          "Both A and R are true, and R is the correct explanation of A.",
-          "A is true but R is false.",
-          "Both A and R are true, but R is not the correct explanation of A."
+          "Replace its own members with ministers when it wishes",
+          "Hold the whole Council of Ministers to account together",
+          "Choose the ministers itself, without the Prime Minister",
+          "Remove one minister but never touch the government"
          ],
-         "answer": 2,
-         "explanation": "The Council is chosen from Parliament’s members, but the ministers are collectively rather than individually responsible to the Lok Sabha.",
-         "anchor": "social-science-g8-ch6-l1-a1",
-         "focus": 3
+         "answer": 1,
+         "explanation": "Because the ministers answer to the Lok Sabha as a group, the House can hold the whole Council of Ministers to account together, and that is what makes its questioning carry weight.",
+         "anchor": "social-science-g8-ch6-l1-t1",
+         "focus": -1
         },
         {
          "type": "explain",
@@ -24219,6 +24252,38 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "social-science-g8-ch7-l2-a7",
+         "difficulty": 2,
+         "tags": [
+          "scientist",
+          "police officer",
+          "production"
+         ],
+         "prompt": "A tailor learns to cut patterns on a computer, and a farmer attends a workshop on testing soil. What are they both building?",
+         "options": [
+          "A debt, because every workshop has to be repaid in cash",
+          "A machine, because a computer does the thinking for them",
+          "Labour alone, which is physical effort and needs no learning",
+          "Human capital, because training adds skills and knowledge to their work"
+         ],
+         "answer": 3,
+         "explanation": "Human capital means the skills, knowledge and abilities people bring to work, and training gives skills for a particular job, so both the tailor and the farmer are building human capital.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 166
+          }
+         ],
+         "why": {
+          "Labour alone, which is physical effort and needs no learning": "Labour is the effort itself, while the new skills are what raise the quality of that effort.",
+          "A machine, because a computer does the thinking for them": "The tailor learns to cut patterns herself, so the gain sits in her skill, not in a machine.",
+          "A debt, because every workshop has to be repaid in cash": "The workshop produces knowledge, and the page never turns training into a cash debt."
+         },
+         "anchor": "social-science-g8-ch7-l2-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "social-science-g8-ch7-l2-a5",
          "difficulty": 2,
@@ -24268,33 +24333,6 @@
          ],
          "anchor": "social-science-g8-ch7-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g8-ch7-l2-a7",
-         "difficulty": 2,
-         "tags": [
-          "scientist",
-          "police officer",
-          "production"
-         ],
-         "prompt": "Which work matches inventing new technologies?",
-         "options": [
-          "Literacy learner",
-          "Scientist",
-          "Police officer",
-          "Production worker"
-         ],
-         "answer": 1,
-         "explanation": "A scientist invents new technologies. A police officer maintains order.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 166
-          }
-         ],
-         "anchor": "social-science-g8-ch7-l2-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -26021,6 +26059,38 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "social-science-g8-ch7-l5-a8",
+         "difficulty": 3,
+         "tags": [
+          "email",
+          "communication",
+          "cost"
+         ],
+         "prompt": "A shop switches from posting letters to email. A student says the switch cannot save money because both carry the same words. What did the student miss?",
+         "options": [
+          "Both cost exactly the same, so only the speed changes",
+          "Email costs more but arrives faster, so the price balances",
+          "Posted letters always arrive faster but charge more for it",
+          "Email skips paper, postage and travel, so it arrives faster and costs less"
+         ],
+         "answer": 3,
+         "explanation": "Email helps communication and costs less than posting letters, because no paper, postage or physical delivery is needed, so the same words reach the customer sooner and more cheaply.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 176
+          }
+         ],
+         "why": {
+          "Email costs more but arrives faster, so the price balances": "Email is the cheaper choice as well as the faster one, so nothing balances away.",
+          "Posted letters always arrive faster but charge more for it": "Posted letters are the slower choice, so the comparison is the wrong way round.",
+          "Both cost exactly the same, so only the speed changes": "The page says email costs less than posting, so the costs are not equal."
+         },
+         "anchor": "social-science-g8-ch7-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "social-science-g8-ch7-l5-a9",
          "difficulty": 3,
@@ -26037,33 +26107,6 @@
           "A digital image"
          ],
          "explanation": "A camera converts light into electrical signals for a digital image.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 176
-          }
-         ],
-         "anchor": "social-science-g8-ch7-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g8-ch7-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "email",
-          "communication",
-          "cost"
-         ],
-         "prompt": "How does email help people communicate?",
-         "options": [
-          "Slowly and at higher cost",
-          "Quickly and at higher cost",
-          "Slowly and at lower cost",
-          "Quickly and at lower cost"
-         ],
-         "answer": 3,
-         "explanation": "Email helps people communicate quickly and at a lower cost than posting letters.",
          "src": [
           {
            "ch": 7,
@@ -28303,15 +28346,15 @@
           "currents",
           "ocean-floor"
          ],
-         "prompt": "Which pair contains two true facts?",
+         "prompt": "Earth looks blue from space. A student concludes that the ocean floor must be a flat blue surface. What is wrong with that conclusion?",
          "options": [
-          "Earth looks blue from space; oceans hold 97 per cent of Earth's water.",
-          "Earth looks blue from space; oceans contain all of Earth's water.",
-          "Earth looks blue from space; warm currents carry warm water towards the equator.",
-          "Earth looks blue from space; the ocean floor has no valleys or plains."
+          "The blue comes from the sky, while the ocean water is colourless",
+          "The blue is the water, while the floor below has mountains, valleys and plains",
+          "Earth looks blue because land covers most of its surface",
+          "The ocean floor is flat, but it is not blue at all"
          ],
-         "answer": 0,
-         "explanation": "Earth looks blue from space, and oceans hold 97 per cent of Earth's water.",
+         "answer": 1,
+         "explanation": "The ocean covers about 71 per cent of Earth's surface and holds 97 per cent of its water, so the blue seen from space is water, because the ocean floor beneath it has mountains, valleys and plains.",
          "src": [
           {
            "ch": 8,
@@ -28335,12 +28378,12 @@
           }
          ],
          "why": {
-          "Earth looks blue from space; oceans contain all of Earth's water.": "The first half matches the page, but the oceans hold 97 per cent of Earth's water, leaving some outside them.",
-          "Earth looks blue from space; the ocean floor has no valleys or plains.": "Blue Earth is right, yet the page says the ocean floor has mountains, valleys and plains rather than none.",
-          "Earth looks blue from space; warm currents carry warm water towards the equator.": "This keeps the blue Earth fact but sends warm water towards the equator, while the page sends warm currents from the equator towards the poles."
+          "The blue comes from the sky, while the ocean water is colourless": "The blue is the ocean covering most of the surface, so the sky is not the source.",
+          "The ocean floor is flat, but it is not blue at all": "The floor has mountains, valleys and plains, so it is not flat.",
+          "Earth looks blue because land covers most of its surface": "Land covers far less than the ocean, so this reverses the proportions."
          },
          "anchor": "social-science-g8-ch8-l2-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -34056,6 +34099,58 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "social-science-g8-ch9-l5-a9",
+         "difficulty": 3,
+         "tags": [
+          "protest",
+          "revolutionaries"
+         ],
+         "title": "Different Forms of Struggle",
+         "prompt": "A student lists these as examples of peaceful protest: the HRA's train robbery, processions, and Gandhi's Salt March. Which item does not belong, and why?",
+         "options": [
+          "Processions, because only leaders marched and no one else joined",
+          "The train robbery, because the HRA took up arms while the other two were peaceful",
+          "None of them, because the HRA also protested peacefully",
+          "The Salt March, because it turned violent against the police"
+         ],
+         "answer": 1,
+         "explanation": "Some people marched peacefully while revolutionaries took up arms, so the HRA robbing a government train was an armed act of fundraising, because it does not belong beside processions and the Salt March.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 65
+          },
+          {
+           "ch": 9,
+           "p": 65
+          },
+          {
+           "ch": 9,
+           "p": 66
+          },
+          {
+           "ch": 9,
+           "p": 67
+          },
+          {
+           "ch": 9,
+           "p": 70
+          },
+          {
+           "ch": 9,
+           "p": 70
+          }
+         ],
+         "why": {
+          "None of them, because the HRA also protested peacefully": "The HRA took up arms and robbed a train, so its method was not peaceful.",
+          "The Salt March, because it turned violent against the police": "Gandhi's march was peaceful, and the violence it met came from the police, not the marchers.",
+          "Processions, because only leaders marched and no one else joined": "Women joined processions and broke the salt law, so ordinary people took part."
+         },
+         "anchor": "social-science-g8-ch9-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "social-science-g8-ch9-l5-a8",
          "difficulty": 3,
@@ -34104,53 +34199,6 @@
          ],
          "anchor": "social-science-g8-ch9-l5-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g8-ch9-l5-a9",
-         "difficulty": 3,
-         "tags": [
-          "protest",
-          "revolutionaries"
-         ],
-         "title": "Different Forms of Struggle",
-         "prompt": "Which pair shows a public protest and a revolutionary activity?",
-         "options": [
-          "Processions and picketing",
-          "A march and a massacre",
-          "Marching and train robbery",
-          "Rallies and a report"
-         ],
-         "answer": 2,
-         "explanation": "A peaceful march was a public protest, while the HRA train robbery funded revolutionary activities.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 65
-          },
-          {
-           "ch": 9,
-           "p": 65
-          },
-          {
-           "ch": 9,
-           "p": 66
-          },
-          {
-           "ch": 9,
-           "p": 67
-          },
-          {
-           "ch": 9,
-           "p": 70
-          },
-          {
-           "ch": 9,
-           "p": 70
-          }
-         ],
-         "anchor": "social-science-g8-ch9-l5-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
