@@ -1,5 +1,5 @@
 {
- "next": 399,
+ "next": 401,
  "items": [
   {
    "id": 1,
@@ -7788,9 +7788,19 @@
    "kind": "teaching",
    "found_by": "critic",
    "found_at": "2026-12-12 20:51",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-12 23:18",
+     "to": "fixed",
+     "why": "",
+     "evidence": "science-g9 ch02 and ch12 explore.json: when now zoom>=60 and at>=67 and at<=93 (was at>=75); driven ch2/l1 at 95 task 3 not ticked, at 67/72/93 ticks; takeaway one sentence, Next 738-794 of 844"
+    }
+   ],
+   "fixed_at": "2026-12-12 23:18",
+   "fix_commit": "3285f78e",
+   "fix_evidence": "science-g9 ch02 and ch12 explore.json: when now zoom>=60 and at>=67 and at<=93 (was at>=75); driven ch2/l1 at 95 task 3 not ticked, at 67/72/93 ticks; takeaway one sentence, Next 738-794 of 844"
   },
   {
    "id": 396,
@@ -7821,6 +7831,38 @@
    "kind": "teaching",
    "found_by": "critic-english",
    "found_at": "2026-12-12 21:18",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 399,
+   "title": "1,514 live answer explanations end with the circular stub 'That is why it is the answer.'",
+   "where": "1,486 explanation fields + 28 why lines, 29 books; worst social-science-g7/g10/s9",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-12 23:18",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-12 23:18",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/strip-answer-tail.py removed 1,559 strings (1,553 in 29 books, 6 in work/plain/class6-science.json); question-audit CIRCULAR guard; fix-right-why no longer appends; answer-stub-scan --packs 0 in 42/43, class6-science rebuilt from plain"
+    }
+   ],
+   "fixed_at": "2026-12-12 23:18",
+   "fix_commit": "3285f78e",
+   "fix_evidence": "tools/strip-answer-tail.py removed 1,559 strings (1,553 in 29 books, 6 in work/plain/class6-science.json); question-audit CIRCULAR guard; fix-right-why no longer appends; answer-stub-scan --packs 0 in 42/43, class6-science rebuilt from plain"
+  },
+  {
+   "id": 400,
+   "title": "science-g7-ch1-l3's hook photo belongs to another lesson and its concept card is six topics in one",
+   "where": "work/science-g7/ch01/images.json ch1-l3; ship/3.json concept body",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-12 23:18",
    "status": "open",
    "evidence": "",
    "history": []
