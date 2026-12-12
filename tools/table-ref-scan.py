@@ -22,8 +22,11 @@ import re
 import sys
 
 WORK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public/content/packs')
-PAT = re.compile(r'\bthe table\b|\btable\s+(records|shows|lists|has|gives)\b|\bthe listed\b|'
-                 r'recorded\s+(for|in)\s+(its|the)|\btable row\b|\bthe list\b', re.I)
+# "the table of four" is a multiplication table, not a data table: it is taught by the card and
+# needs nothing drawn, so it is excluded by name.
+_NUM = r'(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)'
+PAT = re.compile(r'\bthe table\b(?!\s+of\s+(?:' + _NUM + r'|_{2,}|\.{2,}))|\btable\s+(records|shows|lists|has|gives)\b|'
+                 r'\bthe listed\b|recorded\s+(for|in)\s+(its|the)|\btable row\b|\bthe list\b', re.I)
 TEXT_KEYS = ('prompt', 'body')
 
 
@@ -47,7 +50,15 @@ def classify(a):
     low = text.lower()
     nums = set(re.findall(r'\d+', text))
     carried = any(x in low for x in answers(a))
-    if len(nums) >= 2 or carried:
+    if carried:
+        return 'carrying'
+    # A card that gives two addends and asks for their sum is arithmetic, not table reading: its
+    # data is on the card. The harmful family is a card that points at a table's contents
+    # ("the listed groups include...", "what does the table show", "the table records") and
+    # prints none of them.
+    pointing = re.search(r'\bthe listed\b|groups include|what does the table (show|record)|'
+                         r'recorded for|table\s+(records|lists)\b|table row', text, re.I)
+    if not pointing and len(nums) >= 2:
         return 'carrying'
     return 'harmful'
 

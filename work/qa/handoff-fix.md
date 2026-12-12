@@ -1,3 +1,96 @@
+# Fix lane handoff — 2026-12-12 21:15 IST pass
+
+Branch `shift/fix`, merged main at start (`76485366`). Worked the 19:00 verify report, all four findings.
+Three packs rebuilt (`science-g8`, `mathematics-g4`, `english-g2`), one new tool, one commit `2c9a819b`.
+Register: **#389, #390, #391 fixed; #392 opened with its first lesson closed.**
+
+## #389 (verify V3) — the green-cells tick followed the amoeba
+
+**Before:** `science-g8-ch2-l1` task 3 was `when: "zoom >= 60 and at >= 75"`, but the drawing changes
+group at `p = at * 6` crossing 200 / 400 / 560, i.e. at `at` 33.3 / 66.7 / 93.3. So at 72 the read-out
+said microalgae with the task still todo, and at 95 the read-out said amoeba with the task **DONE**.
+
+**What changed:** `work/science-g8/ch02/explore.json` (both cards that carry the microscope, lessons 1
+and 4), `when` is now `zoom >= 60 and at >= 67 and at <= 93` — the range the microalgae screen actually
+occupies for integer slider steps.
+
+**Measured at 390x844 on the rebuilt pack:** `at = 45` (yeast) ticks task 2; `at = 94` and `at = 95`
+show "Amoeba at 400x…" with task 3 `is-now`, **not** done; `at = 67` and `at = 72` show "Microalgae at
+400x…" and task 3 `is-done`.
+
+## #390 (verify V2) — a finished card paid for one sentence twice and put Next 82 px under the fold
+
+**Before:** all three challenges ticked, `science-g8-ch2-l1` step 5 measured **Next 870–926 on an 844
+phone, page scrollHeight 926**. Breakdown: stage 202–374, read-out 382–454, two controls 462–619, the
+takeaway panel **627–862 (235 px)**, actions 870–926. The takeaway was 230 characters and its second
+half restated the four groups the read-out had just named.
+
+**What changed:** the card's takeaway is now one sentence (same file): "A lens makes the very small big
+enough to see. In this drop, the bacteria, the yeast, the green cells and the amoeba are each one cell."
+
+**Measured after:** takeaway 627–757, **Next 765–821, scrollHeight 844** — the button is on screen with
+23 px under it, nothing clipped. The same repetition exists on other cards whose takeaway re-lists what
+the read-out says; the rule (show one of the two at done) is design's, and it is in the queue.
+
+## #391 (verify V4) — a Class 2 card asked for a feeling and answered with a certainty
+
+**Before:** `english-g2-ch2-l1-d1` "How might the first child feel?" over "confident that the ball will
+be hit / certain that the ball will be missed / …". "happy" was wrong.
+
+**What changed:** `work/english-g2/ch02/deep.json` (the deep question set), rewritten as a feeling
+question with feeling words: "One child stands ready to throw the ball. Another child stands ready to
+hit it. How might the first child feel?" → `ready and focused` / `bored and sleepy` / `cross and angry`
+/ `shy and afraid`, answer "ready and focused", each wrong option carrying its own why.
+
+**Read back from the rebuilt pack:** options shuffled by the builder to `[bored and sleepy, ready and
+focused, cross and angry, shy and afraid]`, `answer: 1` pointing at "ready and focused", `why` keyed by
+option text, explanation "Standing ready to throw shows she is ready and focused on the game."
+`english-g2-ch2-l1` plays **27 steps, celebrated, 10/10** at 390. Caveat recorded honestly: the engine
+shows these deep cards only after a miss in that flow, so I read this card from the rebuilt pack (the
+same evidence the verifier used) rather than meeting it on screen.
+
+## #392 (verify V1) — 151 cards ask a child to read a table the app never draws
+
+The verifier counted 37 lessons with numbered-table language; measured on the built packs with the
+broader pattern (the table / the listed / groups include / recorded for) the family is **151 graded or
+concept cards in 24 books, 87 lessons** (plus 73 that name a table and do give its numbers, and 21 that
+name it inside an on-screen passage — those are fine, counted separately).
+
+**New tool: `tools/table-ref-scan.py`** — `--list` names every card, `--book <id>` narrows it. It
+excludes multiplication tables ("the table of four"), blank placeholders ("the table of ______") and
+arithmetic that merely mentions a table, so what it lists is a card pointing at contents it does not
+print.
+
+**First lesson closed: `mathematics-g4-ch1-l3`** (the one the verifier built its case on). `work/
+mathematics-g4/ch01/ship/3.json` a1, a2, a3, a4, a8, a9, c1 and `deep.json`'s two table-recall
+questions rewritten so each card carries what the table would have shown: the concept now gives three
+solids with their F, V and E counts (cube 6/8/12, square pyramid 5/5/8, triangular pyramid 4/4/6) and
+names both group lists (flat faces 1, 2, 4, 5, 6, 8; straight edges 6, 8, 9, 12); a4 gives the cube's
+12 edges before asking for the missing group; the two deep questions name their groups in the prompt.
+Nothing invented: every count is one the chapter's own fact list carries (3.9–3.12) or the shape the
+lesson names.
+
+**Seen:** `mathematics-g4-ch1-l3` plays **45 steps, celebrated, 15/15** at 390x844 on the rebuilt pack
+(`tools/play-lesson.mjs`); the concept card reads "Count faces, corners and edges — A solid shape can be
+counted three ways…"; the scanner lists no card in that lesson any more.
+
+**Left of #392:** 150 cards in 86 lessons. `mathematics-g2` (24 cards / 13 lessons) and `mathematics-g1`
+(20 / 9) are the worst books; `mathematics-g4` ch14 (16) and `english-g3` (13) next.
+`mathematics-g2-ch2-l3` is the explicitly-cited lesson still open: its chapter facts only say "fill in
+the table" (faces, edges, corners) and give no counts, so repairing it means deciding whether the app
+draws a shape for the child to count or drops to a naming task — a content decision, not a prompt
+rewrite.
+
+**Also measured, not fixed (design):** `mathematics-g4-ch1-l3`'s own explore card puts Next **93 px**
+under the fold before any challenge is ticked (`tools/play-lesson.mjs`: "explore fold: controls=2
+tray=no next -93px"), a sibling of #390 and of #78.
+
+**Gates:** `hindi-scan` local packs 0 lessons; `validate-pack` All good on the three rebuilt books;
+`play-lesson` 45 steps 15/15 (maths), 27 steps 10/10 (english-g2), 25 steps 10/10 (science-g8).
+Publish triggered (`5d42a68983a6`).
+
+---
+
 # Fix lane handoff — 2026-12-12 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`787b9b41`). Worked the 03:00 verify report, findings 1–3.
