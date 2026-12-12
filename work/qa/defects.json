@@ -6851,7 +6851,7 @@
    "kind": "teaching",
    "found_by": "fix",
    "found_at": "2026-12-10 20:30",
-   "status": "open",
+   "status": "fixed",
    "evidence": "verify 19:00 finding 3 left it as watch. Re-ran checkpoint_text.choose on the current source after the #326 re-pick: still 'Careful exploration has a purpose, and magnifying glasses help you notice patterns.' That sentence states a purpose and an example, not the how; the page's own answering sentence ('Science invites you to be curious, observe closely, and ask questions.') shares no word with the question, so the trimmer never picks it. Suggested source reword: 'Careful exploration helps us understand our world: we look closely, notice patterns and ask questions that can be tested.' Rebuild with SPARKLE_SUBJECT=science-g9, then re-check the card at 390.",
    "history": [
     {
@@ -6865,11 +6865,20 @@
      "to": "open",
      "why": "re-tested on live b81d10a5, 11 Dec 19:00: still reproduc.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-12 10:08",
+     "to": "fixed",
+     "why": "",
+     "evidence": "work/science-g9/ch01/ship/1.json (and lessons/1.json): the first concept sentence is now the page's own answer: 'Curiosity and careful exploration help us understand the world: we observe closely, ask questions, and find out how things work.' Built from the NCERT page's words ('science invited you to be curious and observe the world closely, to ask questions, and to find out how things work'; 'organise our understanding of the world'). Rebuilt science-g9: the checkpoint now reveals that sentence verbatim for the hook (was 'Careful exploration has a purpose, and magnifying glasses help you notice patterns'). Played at 390x844: 26 steps clean, Next 756/844; fold-concept 96 cards, 0 over."
     }
    ],
    "verified_at": "2026-12-11 19:24",
    "verify_evidence": "",
-   "reopened_why": "re-tested on live b81d10a5, 11 Dec 19:00: still reproduc."
+   "reopened_why": "re-tested on live b81d10a5, 11 Dec 19:00: still reproduc.",
+   "fixed_at": "2026-12-12 10:08",
+   "fix_commit": "bdf63eac8",
+   "fix_evidence": "work/science-g9/ch01/ship/1.json (and lessons/1.json): the first concept sentence is now the page's own answer: 'Curiosity and careful exploration help us understand the world: we observe closely, ask questions, and find out how things work.' Built from the NCERT page's words ('science invited you to be curious and observe the world closely, to ask questions, and to find out how things work'; 'organise our understanding of the world'). Rebuilt science-g9: the checkpoint now reveals that sentence verbatim for the hook (was 'Careful exploration has a purpose, and magnifying glasses help you notice patterns'). Played at 390x844: 26 steps clean, Next 756/844; fold-concept 96 cards, 0 over."
   },
   {
    "id": 351,
@@ -7377,9 +7386,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-12 02:03",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-12 10:08",
+     "to": "fixed",
+     "why": "",
+     "evidence": "checkpoint_text.py: (1) a why reveal breaks an equal-overlap tie toward a sentence that states a cause (because/since/therefore/hence/due to/leads to, or cause(s) X but never cause of), so class6-sst ch7-l4 now reveals 'He taught that ignorance and attachment cause suffering'; (2) a hook with two questions takes the section form 'In your own words: <title>', the concept card whose title answers most of it, revealing its own paragraph (4 such hooks catalogue-wide, all previously narrative openers). Re-ran choose() over all 3,097 built lessons: 8 checkpoints changed (4 why re-centres, 4 two-question hooks). checkpoint-match --check no-answer 0, echo 0, words 2,970 + section 127. Played at 390x844: class6-sst ch7-l4 26 steps clean, reveal the cause sentence, Next 756/844; ch11-l6 23 steps clean, Next 732/844."
+    }
+   ],
+   "fixed_at": "2026-12-12 10:08",
+   "fix_commit": "bb2c61f9",
+   "fix_evidence": "checkpoint_text.py: (1) a why reveal breaks an equal-overlap tie toward a sentence that states a cause (because/since/therefore/hence/due to/leads to, or cause(s) X but never cause of), so class6-sst ch7-l4 now reveals 'He taught that ignorance and attachment cause suffering'; (2) a hook with two questions takes the section form 'In your own words: <title>', the concept card whose title answers most of it, revealing its own paragraph (4 such hooks catalogue-wide, all previously narrative openers). Re-ran choose() over all 3,097 built lessons: 8 checkpoints changed (4 why re-centres, 4 two-question hooks). checkpoint-match --check no-answer 0, echo 0, words 2,970 + section 127. Played at 390x844: class6-sst ch7-l4 26 steps clean, reveal the cause sentence, Next 756/844; ch11-l6 23 steps clean, Next 732/844."
   },
   {
    "id": 383,
