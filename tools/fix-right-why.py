@@ -7,10 +7,14 @@ because ...", telling a child the pick they just got wrong is right.
 Defect #193 counted 1,448 such cards in 29 live books.
 
 The sentence is about the answer, not about the child's pick: drop the
-self-referential frame, let the reason stand as a sentence, and close with
-"That is why it is the answer." That is true under either title and keeps a
-reason phrase (the question audit's `no-reason-given` check reads explanations
-for one; a bare fact with no reason word was flagged 108 times in one book).
+self-referential frame and let the reason stand as its own sentence.
+
+The first version of this tool closed each one with "That is why it is the
+answer." to keep a reason word for the question audit. That was a false green:
+22:00 on 12 Dec found 1,514 live cards where the sentence explained nothing and
+the audit had passed them on the word "why". The close is gone, and the audit
+now cuts that sentence out before it looks for a reason (tools/strip-answer-tail.py
+removed every copy from the sources).
 
     python3 tools/fix-right-why.py            # dry run, per-file counts
     python3 tools/fix-right-why.py --apply    # rewrite in place
@@ -29,6 +33,9 @@ TAIL = 'That is why it is the answer.'
 
 
 def fix(s):
+    if TAIL in s:                 # the old close, if any copy ever comes back: strip it
+        body = s.replace(TAIL, '').strip()
+        return body or None
     m = PAT.match(s.strip())
     if not m:
         return None
@@ -41,7 +48,7 @@ def fix(s):
         rest = rest[0].upper() + rest[1:]
     if rest[-1] not in '.!?':
         rest += '.'
-    return f'{rest} {TAIL}'
+    return rest
 
 
 def questions_in(les):

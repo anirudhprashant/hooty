@@ -42,6 +42,11 @@ REASON = re.compile(r'\b(because|since|so that|this means|that means|which means
                     r'for example|reason)\b|,\s*so\b|\.\s*so\b|'
                     r'क्योंकि|इसलिए|इसीलिए|इस कारण|कारण|अतः|जिससे|ताकि|'
                     r'ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ|ಕಾರಣ', re.I)
+# A sentence that says the answer is the answer is not a reason. tools/fix-right-why.py appended
+# "That is why it is the answer." to 1,553 answers, and the word "why" inside it made REASON accept a
+# card that explained nothing (V1 of the 22:00 verify pass). The stamp is cut out before the test, so
+# no card can pass this check on it again.
+CIRCULAR = re.compile(r'that is why it is the answer\.?', re.I)
 # An assertion-reason item offers the same four lines to every child; two of them are the long "Both A and R
 # are true" pair, so the longest-option test cannot tell the answer from the shape.
 ASSERTION = re.compile(r'^(both a and r|a is (true|false)|a और r|a सही|a गलत)', re.I)
@@ -184,9 +189,9 @@ def faults(activity, grade):
             templated_options = sum(1 for o in options if ASSERTION.match(str(o).strip())) >= 3
             if (key_words and not templated_options and not whys
                     and not any(w in explanation.lower() for w in key_words)
-                    and not REASON.search(explanation)):
+                    and not REASON.search(CIRCULAR.sub('', explanation))):
                 out.append('feedback-ignores-the-answer')
-        if seen and 'feedback-is-not-a-reason' not in out and not REASON.search(seen):
+        if seen and 'feedback-is-not-a-reason' not in out and not REASON.search(CIRCULAR.sub('', seen)):
             out.append('evidence-only' if EVIDENCE.search(seen) else 'no-reason-given')
         # A card can explain the right answer and still leave a wrong pick with nothing: the app
         # shows `why[option]`, so that child only meets the generic hint. Counted on its own line
