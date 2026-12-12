@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "ch1-l4",
+ "id": "mathematics-g1-ch1-l4-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which question are children asked?",
+  "options": [
+   "How many boats come after the engine?",
+   "How many bogies come after the engine?",
+   "How many bogies come before the engine?",
+   "How many red bogies come after the engine?"
+  ],
+  "answer": 1,
+  "explanation": "Children are asked how many bogies come after the engine."
+ },
+ "after": {
+  "prompt": "Seven bogies follow the engine. The red bogie is the third bogie. How many come after it?",
+  "options": [
+   "3",
+   "5",
+   "6",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "The red bogie is third, so three bogies are counted up to it. 7 - 3 = 4 come after.",
+  "why": {
+   "3": "3 counts the red bogie and the two before it, not the ones after.",
+   "5": "5 would leave only two before the red bogie, but it is third.",
+   "6": "6 leaves out only the red bogie, but the two before it also come earlier."
+  }
+ },
+ "why": "the old card echoed the instruction wording; the new one asks an ordinal subtraction"
+}

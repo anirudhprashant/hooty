@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "ch8-l1",
+ "id": "mathematics-g1-ch8-l1-a6",
+ "fails": [
+  "recall-only",
+  "evidence-only"
+ ],
+ "before": {
+  "prompt": "Which written form shows the number 25?",
+  "options": [
+   "Twenty Four",
+   "Twenty Five",
+   "Twenty Six",
+   "Thirty"
+  ],
+  "answer": 1,
+  "explanation": "Twenty Five is shown in the list. It matches the number 25."
+ },
+ "after": {
+  "prompt": "Twenty Five is 2 tens and 5 ones. Which number is 2 tens and 6 ones?",
+  "options": [
+   "25",
+   "16",
+   "62",
+   "26"
+  ],
+  "answer": 3,
+  "explanation": "2 tens make 20, and 6 more make 26.",
+  "why": {
+   "25": "25 is 2 tens and 5 ones, one less.",
+   "16": "16 is 1 ten and 6 ones, so the tens are wrong.",
+   "62": "62 is 6 tens and 2 ones, with the digits swapped."
+  }
+ },
+ "why": "replaced word-matching with place value"
+}
