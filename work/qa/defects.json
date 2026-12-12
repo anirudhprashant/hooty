@@ -1,5 +1,5 @@
 {
- "next": 405,
+ "next": 406,
  "items": [
   {
    "id": 1,
@@ -7936,7 +7936,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-13 03:00",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "body rewritten to one idea (father says a sharp mind is worth more than gold and silver; the brothers accept it and set out to earn a living), 256 chars; pack rebuilt; hindi-g7-ch2-l1 plays 29 steps, celebrated, at 390x844 with LOCALE=hi; the concept card shows three short sentences, Next on screen, nothing clipped",
    "history": [
     {
@@ -7944,8 +7944,45 @@
      "to": "fixed",
      "why": "",
      "evidence": "work/hindi-g7/ch02/ship/1.json rewritten; SPARKLE_SUBJECT=hindi-g7 assemble-pack; play-lesson 29 steps celebrated at 390x844"
+    },
+    {
+     "at": "2026-12-13 04:29",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org pack hindi-g7 fetched 13 Dec 22:5xZ: hindi-g7-ch2-l1 concept body reads the one idea (father: a sharp mind is worth more than gold and silver; the brothers accept and set out), 300 chars, no six-event run"
     }
-   ]
+   ],
+   "verified_at": "2026-12-13 04:29",
+   "verify_evidence": "hooty.org pack hindi-g7 fetched 13 Dec 22:5xZ: hindi-g7-ch2-l1 concept body reads the one idea (father: a sharp mind is worth more than gold and silver; the brothers accept and set out), 300 chars, no six-event run"
+  },
+  {
+   "id": 405,
+   "title": "play-lesson.mjs called an unresolvable lesson link a clean pass, walking the first book instead (18 steps of class6-sst)",
+   "where": "tools/play-lesson.mjs: always pressed the home CTA after load, so a 404 deep link landed on Home and walked the first book",
+   "kind": "service",
+   "found_by": "verify",
+   "found_at": "2026-12-13 04:29",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-13 04:29",
+     "to": "fixed",
+     "why": "",
+     "evidence": "walker fails loudly on a #/lesson link it cannot resolve; proved 13 Dec: mathematics-g2-ch9-l9 (not in any pack) now prints FAIL: did not enter a lesson, while mathematics-g2-ch1-l2 still plays 46 steps and mathematics-g9-ch14-l2 20 steps celebrated"
+    },
+    {
+     "at": "2026-12-13 04:29",
+     "to": "verified",
+     "why": "",
+     "evidence": "ran the fixed walker 13 Dec against https://hooty.org: #/lesson/mathematics-g2/mathematics-g2-ch9-l9 stops with FAIL and no lesson walk; a real lesson still plays through cleanly"
+    }
+   ],
+   "fixed_at": "2026-12-13 04:29",
+   "fix_commit": "c4c2fe24",
+   "fix_evidence": "walker fails loudly on a #/lesson link it cannot resolve; proved 13 Dec: mathematics-g2-ch9-l9 (not in any pack) now prints FAIL: did not enter a lesson, while mathematics-g2-ch1-l2 still plays 46 steps and mathematics-g9-ch14-l2 20 steps celebrated",
+   "verified_at": "2026-12-13 04:29",
+   "verify_evidence": "ran the fixed walker 13 Dec against https://hooty.org: #/lesson/mathematics-g2/mathematics-g2-ch9-l9 stops with FAIL and no lesson walk; a real lesson still plays through cleanly"
   }
  ]
 }
