@@ -212,6 +212,34 @@ def evidence(sentence, kind):
     return 0
 
 
+def _states_cause(sentence):
+    """A sentence that STATES a cause ("ignorance and attachment cause suffering"), as opposed to
+    naming a cause as an object ("he searched for the cause of human suffering"). The second is not
+    evidence for a why question even though it contains the word (#382)."""
+    low = (sentence or '').lower()
+    if re.search(r'\b(?:because|since|therefore|hence|due to|leads? to)\b', low):
+        return True
+    return bool(re.search(r'\bcauses?\s+(?!of\b)[A-Za-z\u0900-\u097F]', low))
+
+
+def _section_ask(cards, hook, say_back, acts):
+    """For a hook that asks two things: ask the child to explain the section whose title answers
+    most of it, and reveal that section's own text. Nothing is added; the card's question changes
+    to one the page can answer (#382)."""
+    q = {key(w) for w in tokens(hook)}
+    best = max(cards, key=lambda c: (1 if c.get('type') == 'concept' else 0,
+                                     len(q & {key(w) for w in tokens(c.get('title') or '')}),
+                                     len(c.get('keyPoints') or []), len(c.get('body') or '')))
+    name = (best.get('title') or '').strip()
+    if not name:
+        return None
+    paras = [p for p in (answers_only(x) for x in paragraphs(best)) if p]
+    para = max(paras, key=lambda p: (overlap(hook, p), len(p))) if paras else answers_only(best.get('body', ''))
+    if not (para or '').strip():
+        return None
+    return _finish(say_back + name, best, para, name, acts, hook)
+
+
 def choose(acts, hook_prompt, say_back='In your own words: ', later_answers=None):
     """Return {'prompt','answer','points','card'} for the checkpoint, or None if the page has no text.
 
@@ -228,6 +256,14 @@ def choose(acts, hook_prompt, say_back='In your own words: ', later_answers=None
         return None
     hook = (hook_prompt or '').strip()
     orig = hook  # the question the child has to answer, whatever the card ends up asking
+    # A hook with two questions asks two things at once, and no single paragraph of the page
+    # answers both. Scoring picks whichever paragraph shares more words with one half and the
+    # child reads an opener ("You find that Indian culture is thousands of years old.") for a
+    # question about the Vedas (#382). Ask the section the page actually teaches instead.
+    if hook.count('?') >= 2:
+        section = _section_ask(cards, hook, say_back, acts)
+        if section:
+            return section
     # A paragraph is scored exactly as before -- on its WHOLE text, because the page often signals
     # which section it is by asking the hook there -- but only its statements may be revealed: a
     # question is not an answer (#275). A passage that is nothing but questions cannot be the reveal.
@@ -348,6 +384,13 @@ def _trim(para, question, cap=130):
         return para[:cap].rsplit(' ', 1)[0] + '…'
     kind = ask_kind(question)
     best = max(range(len(sents)), key=lambda i: overlap(question, sents[i]))
+    if kind == 'why':
+        # "... the cause of human suffering" names what someone searched for; "ignorance and
+        # attachment cause suffering" states the cause. Among equally on-topic sentences the
+        # statement is the answer, and a reveal that centres on the search drops the teaching
+        # when the paragraph is trimmed to phone width (#382).
+        best = max(range(len(sents)), key=lambda i: (overlap(question, sents[i]),
+                                                     1 if _states_cause(sents[i]) else 0))
     s = sents[best]
     # Re-pick the answering sentence only when the one the question's own words point at cannot be an
     # answer: it is the question handed back, a step of the investigation, or a "when" answer with no time
