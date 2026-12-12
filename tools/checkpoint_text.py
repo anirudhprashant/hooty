@@ -179,6 +179,23 @@ def is_step(sentence):
 ANAPH = re.compile(r'^(this|these|those|that|such|it|its|they|their|them|he|she|his|her|so|hence|'
                    r'therefore|वे|ये|यह|उन|इन|इस|उस)\b', re.I)
 
+# A sentence that invites the child to imagine or picture the scene announces the topic; it states
+# nothing the page can be asked to prove. "Imagine meeting fractions during this tour. You may wonder
+# how each compares with one whole unit." shares the hook's words word for word and answers none of
+# it (#382). Hindi and Kannada book passages open sections the same way.
+SCENE = re.compile(r'^(?:now\s+)?(?:imagine|suppose|picture|let us|let\'s|'
+                   r'कल्पना|सोचिए|मान लीजिए|ಮನಸ್ಸಿನಲ್ಲಿ)\b', re.I)
+# The same invitation in second person: "You may wonder how each compares with one whole unit.",
+# "You open your atlas and wonder how many continents you will visit." A statement ABOUT the text
+# ("The speaker imagines joining the hawker") is not an invitation and stays.
+SCENE_2P = re.compile(r'^you\b[^.!?]{0,90}\b(?:wonder|wonders|imagines?)\b', re.I)
+
+
+def is_scene(sentence):
+    """A scene-setting invitation, not a statement of fact. It cannot answer a question."""
+    s = (sentence or '').strip()
+    return bool(SCENE.match(s) or SCENE_2P.match(s))
+
 
 def anaphoric(sentence):
     """A sentence that opens by pointing outside itself ("These tools helped people explore a hidden
@@ -277,6 +294,10 @@ def choose(acts, hook_prompt, say_back='In your own words: ', later_answers=None
             body = answers_only(para)
             if not body:
                 continue
+            # A paragraph whose statements are all scene-setters cannot answer anything: the child
+            # would write an answer and be shown an invitation to imagine the topic (#382).
+            if not any(not is_scene(x) for x in _split(body)):
+                continue
             if kind != 'fact' and not HOWTO.search(hook or '') and not evidence(body, kind) \
                     and all(is_step(s) for s in _split(body)):
                 # An explanation question is not answered by the steps of its investigation.
@@ -343,6 +364,10 @@ def _answer_score(s, q, kind):
     "lighter than the"), a time for "when" (a month, a season). A step of the investigation is not an
     explanation, and a sentence that opens by pointing at something outside itself cannot be read alone
     on a reveal card (#326)."""
+    if is_scene(s):
+        # An invitation to imagine is never the answer; it must lose to any statement, even one
+        # that shares no word with the question (#382).
+        return -9
     if kind != 'fact' and _echo(s, q):
         words = 0
     else:
@@ -392,10 +417,20 @@ def _trim(para, question, cap=130):
         best = max(range(len(sents)), key=lambda i: (overlap(question, sents[i]),
                                                      1 if _states_cause(sents[i]) else 0))
     s = sents[best]
-    # Re-pick the answering sentence only when the one the question's own words point at cannot be an
-    # answer: it is the question handed back, a step of the investigation, or a "when" answer with no time
-    # in it. A reveal that already answers is left alone -- a re-pick that fires everywhere trades good
-    # reveals for guesses (see the note above).
+    # A scene-setter answers nothing, whatever the ask: "Imagine meeting fractions during this tour.
+    # You may wonder how each compares with one whole unit." shares the hook's words and would be
+    # revealed as the answer to "How do you compare a fraction with one whole?" while the two
+    # sentences that answer sit later in the same paragraph (#382). Move to the best sentence that
+    # actually states something, keeping the question's words as the anchor.
+    if is_scene(s):
+        rival = _best_idx(sents, question, kind)
+        if rival != best and overlap(question, sents[rival]) >= 1 and not is_scene(sents[rival]):
+            best = rival
+            s = sents[best]
+    # Re-pick the answering sentence when the one the question's own words point at cannot be an
+    # answer: it is the question handed back, a step of the investigation, or a "when" answer with no
+    # time in it. A reveal that already answers is left alone -- a re-pick that fires everywhere trades
+    # good reveals for guesses (see the note above).
     if kind != 'fact' and (_echo(s, question)
                            or (is_step(s) and not HOWTO.search(question or ''))
                            or (kind == 'when' and not evidence(s, 'when'))):
@@ -434,8 +469,10 @@ def _finish(hook, card, para, title, acts=None, question=None):
     if len(pts) < 2:
         # Top up with the section's OWN other sentences, never the ones already revealed: a tick list that
         # repeats the answer word for word is a second copy of the card, and it is what pushed Next off a
-        # phone screen. Distinct sentences keep the list worth ticking.
-        extra = [s for s in _sentences(card.get('body') or '') if s not in _sentences(para)]
+        # phone screen. Distinct sentences keep the list worth ticking. A scene-setter is not something the
+        # child should have said: ticking it teaches that announcing the topic is part of the answer (#382).
+        extra = [s for s in _sentences(card.get('body') or '')
+                 if s not in _sentences(para) and not is_scene(s)]
         for s in sorted(extra, key=lambda s: (-(2 * overlap(q, s) + overlap(para, s)), len(s))):
             if s not in pts:
                 pts.append(s)
