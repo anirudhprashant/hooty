@@ -7470,7 +7470,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-12 02:03",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
    "history": [
     {
@@ -7484,11 +7484,17 @@
      "to": "open",
      "why": "Still on mathematics-g6 ch7-l4 at 390x844 (rebuilt pack, REVEAL=): hook 'How do you compare a fraction with one whole?' reveals the passage's narrative opener 'Imagine meeting fractions during this tour. You may wonder how each compares with one whole unit.' and ticks 'It equals one whole unit plus one half.' / 'This fraction is also greater than one unit.' from the passage's second paragraph. The answering sentences are in concept a1 ('A fraction smaller than one unit has a numerator smaller than its denominator...') and the passage's next two sentences; choose() ties passage p1/p2 and concept a6 at overlap 2 and picks the shortest passage (274 chars), then _trim picks the sentence sharing the most hook words. checkpoint-match --check --book mathematics-g6 still reports no-answer 0 because 'compares ... one whole unit' shares the question's words. 36 checkpoints catalogue-wide reveal a sentence starting 'Imagine...'; the tie-break/#382 fix does not cover a one-question hook whose passage opener echoes the hook.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-13 02:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/checkpoint_text.py gained is_scene(): an invitation to imagine/wonder/picture announces the topic and cannot answer. 16 of 3,097 checkpoint reveals changed (28 point lists), 'Imagine' reveals 33 -> 18. mathematics-g6-ch7-l4 now reveals 'If the numerator is smaller than the denominator, the fraction is smaller than one unit.' (was 'Imagine meeting fractions during this tour...'); class6-sst-ch11-l2 reveals the Gram Panchayat/Sabha. checkpoint-match no-answer 0, echo 0, reveal-ahead 0 (mathematics-g6 58, class6-sst 84 checkpoints); lesson-audit mathematics-g6 14 flags unchanged; played at 390x844, Next 679/844 and 732/844. Left for the next checkpoint pass: short pure-setter paragraphs that _trim cannot split (science-g6 ch3-l6, ch11-l5, sst ch12-l1, english-g2 ch2-l6), named in the handoff."
     }
    ],
-   "fixed_at": "2026-12-12 10:08",
-   "fix_commit": "bb2c61f9",
-   "fix_evidence": "checkpoint_text.py: (1) a why reveal breaks an equal-overlap tie toward a sentence that states a cause (because/since/therefore/hence/due to/leads to, or cause(s) X but never cause of), so class6-sst ch7-l4 now reveals 'He taught that ignorance and attachment cause suffering'; (2) a hook with two questions takes the section form 'In your own words: <title>', the concept card whose title answers most of it, revealing its own paragraph (4 such hooks catalogue-wide, all previously narrative openers). Re-ran choose() over all 3,097 built lessons: 8 checkpoints changed (4 why re-centres, 4 two-question hooks). checkpoint-match --check no-answer 0, echo 0, words 2,970 + section 127. Played at 390x844: class6-sst ch7-l4 26 steps clean, reveal the cause sentence, Next 756/844; ch11-l6 23 steps clean, Next 732/844.",
+   "fixed_at": "2026-12-13 02:02",
+   "fix_commit": "88f9f063",
+   "fix_evidence": "tools/checkpoint_text.py gained is_scene(): an invitation to imagine/wonder/picture announces the topic and cannot answer. 16 of 3,097 checkpoint reveals changed (28 point lists), 'Imagine' reveals 33 -> 18. mathematics-g6-ch7-l4 now reveals 'If the numerator is smaller than the denominator, the fraction is smaller than one unit.' (was 'Imagine meeting fractions during this tour...'); class6-sst-ch11-l2 reveals the Gram Panchayat/Sabha. checkpoint-match no-answer 0, echo 0, reveal-ahead 0 (mathematics-g6 58, class6-sst 84 checkpoints); lesson-audit mathematics-g6 14 flags unchanged; played at 390x844, Next 679/844 and 732/844. Left for the next checkpoint pass: short pure-setter paragraphs that _trim cannot split (science-g6 ch3-l6, ch11-l5, sst ch12-l1, english-g2 ch2-l6), named in the handoff.",
    "verified_at": "2026-12-12 16:04",
    "verify_evidence": "",
    "reopened_why": "Still on mathematics-g6 ch7-l4 at 390x844 (rebuilt pack, REVEAL=): hook 'How do you compare a fraction with one whole?' reveals the passage's narrative opener 'Imagine meeting fractions during this tour. You may wonder how each compares with one whole unit.' and ticks 'It equals one whole unit plus one half.' / 'This fraction is also greater than one unit.' from the passage's second paragraph. The answering sentences are in concept a1 ('A fraction smaller than one unit has a numerator smaller than its denominator...') and the passage's next two sentences; choose() ties passage p1/p2 and concept a6 at overlap 2 and picks the shortest passage (274 chars), then _trim picks the sentence sharing the most hook words. checkpoint-match --check --book mathematics-g6 still reports no-answer 0 because 'compares ... one whole unit' shares the question's words. 36 checkpoints catalogue-wide reveal a sentence starting 'Imagine...'; the tie-break/#382 fix does not cover a one-question hook whose passage opener echoes the hook."
