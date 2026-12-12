@@ -58,5 +58,14 @@
   "faults_per_100": 46,
   "note": "60 sampled worst-first from the local snapshot, then checked against the live pack; live audit is 685 cards with 315 faulted (46 per 100: 266 no-reason, 137 no-line-on-wrong-option, 10 permutations, 3 longest-answer, 12 recall-only). 5 of the 60 leaned on facts absent from their lesson and were rewritten to the page's own facts. 60 replacements in work/qa/question-fixes/the-world-around-us-g4/, all clean on re-run of tools/question-audit.py faults(); 30 older fix files from 2026-12-08 sit in the same folder (3 overlap cards replaced this pass).",
   "live_checked": "2026-12-12: the 60 prompts and keyed option texts of this pass match the live pack, so the source snapshot is current for this book; science-g8's 2026-12-11 rewrites are live (60 of 61 files, the other is needs-source)"
+ },
+ "the-world-around-us-g3": {
+  "last_reviewed": "2026-12-12",
+  "questions_read": 60,
+  "fixes_written": 59,
+  "fixes_total": 75,
+  "faults_per_100": 50,
+  "note": "first full pass for this book; 60 sampled worst-first across ch1-ch12 of the live pack (784 cards, 394 faults: 335 no-reason, 21 recall-only, 11 evidence-only, 11 permutations, 5 no-line-on-wrong-option, 4 page-order, 3 longest-answer, 3 feedback-is-not-a-reason, 1 too-long). 59 rewrites in work/qa/question-fixes/the-world-around-us-g3/, all clean on re-run of tools/question-audit.py faults(grade 3). The fourth sampled card (ch1-l5-a9) is a dragorder with an offscreen page-order key; apply-question-fixes.py cannot write dragorder, so the replacement prompt is in finds for the teach lane.",
+  "live_checked": "2026-12-12: the previous pass's book, the-world-around-us-g4, is live; its 10 most recent fix files match https://hooty.org/content/packs/the-world-around-us-g4/pack.json on prompt, option set and explanation"
  }
 }
