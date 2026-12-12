@@ -1,0 +1,37 @@
+{
+ "book": "the-world-around-us-g3",
+ "lesson": "the-world-around-us-g3-ch2-l5",
+ "id": "the-world-around-us-g3-ch2-l5-a8",
+ "fails": [
+  "no-reason-given",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which pair names only rivers where Kumbh Mela is held?",
+  "options": [
+   "Ujjain and Godavari",
+   "Prayagraj and Shipra",
+   "Haridwar and Nashik",
+   "Ganga and Yamuna"
+  ],
+  "answer": 3,
+  "explanation": "Ganga and Yamuna are rivers. The other pairs include places."
+ },
+ "after": {
+  "prompt": "Kumbh Mela is held on river banks. Which pair names only rivers?",
+  "options": [
+   "Ganga and Yamuna",
+   "Haridwar and Nashik",
+   "Ujjain and Godavari",
+   "Prayagraj and Shipra"
+  ],
+  "answer": 0,
+  "explanation": "Ganga and Yamuna are both rivers, and the lesson says the mela is held on river banks. Haridwar, Prayagraj, Nashik and Ujjain are places on those banks, so every other pair mixes a place with a river.",
+  "why": {
+   "Haridwar and Nashik": "Both are places where the mela is held, not rivers.",
+   "Ujjain and Godavari": "Ujjain is a place; only Godavari is a river.",
+   "Prayagraj and Shipra": "Prayagraj is a place; only Shipra is a river."
+  }
+ },
+ "why": "old feedback only said the others include places; new one names the river-versus-place split and why each pair fails"
+}
