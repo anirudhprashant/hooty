@@ -1,5 +1,5 @@
 {
- "next": 389,
+ "next": 397,
  "items": [
   {
    "id": 1,
@@ -292,7 +292,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "paragraph reads 'ಸಾಮಥ್ಯ್ರ: ಸರಿಯಾದ ಉಚ್ಚಾರದೊಂದಿಗೆ ಮಾತನಾಡುವುದು' where the book prints ಸಾಮರ್ಥ್ಯ; also 'ಕನ್ರಾಟಕ' (ಕರ್ನಾಟಕ), 'ಪದಾಥ್ರ' (ಪದಾರ್ಥ), 'ಅಥ್ರ' (ಅರ್ಥ). The Nudi reph key maps to virama+ರ in visual order; Unicode Kannada wants ರ+virama BEFORE the cluster it sits on. The converter in tools/vendor/ascii2unicode has no reph swap at all, so this is in the clean text, not only the damaged list.",
    "history": [
     {
@@ -300,11 +300,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Fixed in the page text, not just the cut. tools/kannada-repair.py now carries --fixups, which writes the overrides file into pages already extracted (a re-extract would wipe the lines --apply wrote back), and work/qa/kannada-overrides.json holds the reph mappings: ಸಕ್ರಾರ->ಸರ್ಕಾರ, ಕನ್ರಾಟಕ->ಕರ್ನಾಟಕ, ಪೂವ್ರ->ಪೂರ್ವ, ಸಾಮಥ್ಯ್ರ->ಸಾಮರ್ಥ್ಯ, ಮಾಗ್ರ->ಮಾರ್ಗ, ಚಚ್ರ->ಚರ್ಚ, ದಶ್ರ->ದರ್ಶ, ನಿಮ್ರ->ನಿರ್ಮ, ನಿದ್ರೇಶ->ನಿರ್ದೇಶ, ಕಾಯ್ರ->ಕಾರ್ಯ, ನಿವ್ರ->ನಿರ್ವ, ಸಂವಧ್ರ->ಸಂವರ್ಧ, ಅಧ್ರ->ಅರ್ಧ, and the whole-cluster ones ಥ್ರ->ರ್ಥ, ಣ್ರ->ರ್ಣ, ಷ್ರ->ರ್ಷ. Measured after the cut: 7,376 replacements on 5,792 page lines across all 20 books, line count unchanged (118,241 before and after), corrected forms now present (ಸರ್ಕಾರ 478, ಕರ್ನಾಟಕ 849, ಅರ್ಥ 940, ವರ್ಷ 244, ವಿದ್ಯಾರ್ಥಿ 323, ಸಾಮರ್ಥ್ಯ 347), every wrong form 0 left, and untouched correct conjuncts identical (ರಾಷ್ಟ್ರ 359, ಸ್ವಾತಂತ್ರ್ಯ 203, ಪ್ರಥಮ 144, ಆಂಧ್ರ 22, ಕ್ರಮ 549, ಧ್ರುವ 11)."
+    },
+    {
+     "at": "2026-12-12 20:51",
+     "to": "verified",
+     "why": "",
+     "evidence": "0 occurrences of the corrupt reph forms ಸಾಮಥ್ಯ್ರ/ಕನ್ರಾಟಕ in work/kannada-*/kn/, and the clean forms ಸಾಮರ್ಥ್ಯ (19) and ಕರ್ನಾಟಕ (5) present (grep, 12 Dec 15:22Z)"
     }
    ],
    "fixed_at": "2026-12-05 17:07",
    "fix_commit": "3b37c2f0",
-   "fix_evidence": "Fixed in the page text, not just the cut. tools/kannada-repair.py now carries --fixups, which writes the overrides file into pages already extracted (a re-extract would wipe the lines --apply wrote back), and work/qa/kannada-overrides.json holds the reph mappings: ಸಕ್ರಾರ->ಸರ್ಕಾರ, ಕನ್ರಾಟಕ->ಕರ್ನಾಟಕ, ಪೂವ್ರ->ಪೂರ್ವ, ಸಾಮಥ್ಯ್ರ->ಸಾಮರ್ಥ್ಯ, ಮಾಗ್ರ->ಮಾರ್ಗ, ಚಚ್ರ->ಚರ್ಚ, ದಶ್ರ->ದರ್ಶ, ನಿಮ್ರ->ನಿರ್ಮ, ನಿದ್ರೇಶ->ನಿರ್ದೇಶ, ಕಾಯ್ರ->ಕಾರ್ಯ, ನಿವ್ರ->ನಿರ್ವ, ಸಂವಧ್ರ->ಸಂವರ್ಧ, ಅಧ್ರ->ಅರ್ಧ, and the whole-cluster ones ಥ್ರ->ರ್ಥ, ಣ್ರ->ರ್ಣ, ಷ್ರ->ರ್ಷ. Measured after the cut: 7,376 replacements on 5,792 page lines across all 20 books, line count unchanged (118,241 before and after), corrected forms now present (ಸರ್ಕಾರ 478, ಕರ್ನಾಟಕ 849, ಅರ್ಥ 940, ವರ್ಷ 244, ವಿದ್ಯಾರ್ಥಿ 323, ಸಾಮರ್ಥ್ಯ 347), every wrong form 0 left, and untouched correct conjuncts identical (ರಾಷ್ಟ್ರ 359, ಸ್ವಾತಂತ್ರ್ಯ 203, ಪ್ರಥಮ 144, ಆಂಧ್ರ 22, ಕ್ರಮ 549, ಧ್ರುವ 11)."
+   "fix_evidence": "Fixed in the page text, not just the cut. tools/kannada-repair.py now carries --fixups, which writes the overrides file into pages already extracted (a re-extract would wipe the lines --apply wrote back), and work/qa/kannada-overrides.json holds the reph mappings: ಸಕ್ರಾರ->ಸರ್ಕಾರ, ಕನ್ರಾಟಕ->ಕರ್ನಾಟಕ, ಪೂವ್ರ->ಪೂರ್ವ, ಸಾಮಥ್ಯ್ರ->ಸಾಮರ್ಥ್ಯ, ಮಾಗ್ರ->ಮಾರ್ಗ, ಚಚ್ರ->ಚರ್ಚ, ದಶ್ರ->ದರ್ಶ, ನಿಮ್ರ->ನಿರ್ಮ, ನಿದ್ರೇಶ->ನಿರ್ದೇಶ, ಕಾಯ್ರ->ಕಾರ್ಯ, ನಿವ್ರ->ನಿರ್ವ, ಸಂವಧ್ರ->ಸಂವರ್ಧ, ಅಧ್ರ->ಅರ್ಧ, and the whole-cluster ones ಥ್ರ->ರ್ಥ, ಣ್ರ->ರ್ಣ, ಷ್ರ->ರ್ಷ. Measured after the cut: 7,376 replacements on 5,792 page lines across all 20 books, line count unchanged (118,241 before and after), corrected forms now present (ಸರ್ಕಾರ 478, ಕರ್ನಾಟಕ 849, ಅರ್ಥ 940, ವರ್ಷ 244, ವಿದ್ಯಾರ್ಥಿ 323, ಸಾಮರ್ಥ್ಯ 347), every wrong form 0 left, and untouched correct conjuncts identical (ರಾಷ್ಟ್ರ 359, ಸ್ವಾತಂತ್ರ್ಯ 203, ಪ್ರಥಮ 144, ಆಂಧ್ರ 22, ಕ್ರಮ 549, ಧ್ರುವ 11).",
+   "verified_at": "2026-12-12 20:51",
+   "verify_evidence": "0 occurrences of the corrupt reph forms ಸಾಮಥ್ಯ್ರ/ಕನ್ರಾಟಕ in work/kannada-*/kn/, and the clean forms ಸಾಮರ್ಥ್ಯ (19) and ಕರ್ನಾಟಕ (5) present (grep, 12 Dec 15:22Z)"
   },
   {
    "id": 14,
@@ -480,7 +488,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-28 22:26",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "666 of 1,057 assertion-reason questions are flagged, because 'Both A and R are true, and R is the correct explanation of A' is the longest of four fixed lines while two of the four are the same length, so the shape cannot reveal the answer",
    "history": [
     {
@@ -488,11 +496,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "a question whose three or more options open with 'Both A and R' or 'A is true/false' is skipped by the longest-option test; english-g10's longest-option count fell 86 to 51, and the 51 left are real long correct answers"
+    },
+    {
+     "at": "2026-12-12 20:52",
+     "to": "verified",
+     "why": "",
+     "evidence": "tools/question-audit.py:45-47 defines ASSERTION; line 202 gates answer-is-the-longest on 'not templated', so assertion-reason items are excluded; science-g10 run 15:24Z prints 24 answer-is-the-longest, none from templated items"
     }
    ],
    "fixed_at": "2026-11-28 22:27",
    "fix_commit": "9edd7395",
-   "fix_evidence": "a question whose three or more options open with 'Both A and R' or 'A is true/false' is skipped by the longest-option test; english-g10's longest-option count fell 86 to 51, and the 51 left are real long correct answers"
+   "fix_evidence": "a question whose three or more options open with 'Both A and R' or 'A is true/false' is skipped by the longest-option test; english-g10's longest-option count fell 86 to 51, and the 51 left are real long correct answers",
+   "verified_at": "2026-12-12 20:52",
+   "verify_evidence": "tools/question-audit.py:45-47 defines ASSERTION; line 202 gates answer-is-the-longest on 'not templated', so assertion-reason items are excluded; science-g10 run 15:24Z prints 24 answer-is-the-longest, none from templated items"
   },
   {
    "id": 21,
@@ -1000,7 +1016,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-29 06:26",
-   "status": "fixed",
+   "status": "open",
    "evidence": "7 of the 30 science-g10 questions read this pass were -d or -x cards flagged feedback-ignores-the-answer / no-reason-given while carrying a complete why list: science-g10-ch1-l4-x1 'The sulphur smell is specific to ferrous sulphate breaking down, not to calcium carbonate' answers exactly the child who picked that option. Fixing the tool (per_option_why) took science-g10 from 761 to 743 faults with no question text changed, and site-wide feedback-ignores-the-answer fell 1956 -> 1720",
    "history": [
     {
@@ -1008,11 +1024,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "per_option_why() in tools/question-audit.py now takes the option the child picked; site-wide feedback-ignores-the-answer 1956 -> 1720 and science-g10 761 -> 743 faults with no question text changed"
+    },
+    {
+     "at": "2026-12-12 20:52",
+     "to": "open",
+     "why": "still true by measurement: the pack drops the correct option's own why (119/120 sampled cards, 15:25Z), so the audit has no per-option line for deep/case cards to judge; it stays tied to #63",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-11-29 06:27",
    "fix_commit": "0fae75aa",
-   "fix_evidence": "per_option_why() in tools/question-audit.py now takes the option the child picked; site-wide feedback-ignores-the-answer 1956 -> 1720 and science-g10 761 -> 743 faults with no question text changed"
+   "fix_evidence": "per_option_why() in tools/question-audit.py now takes the option the child picked; site-wide feedback-ignores-the-answer 1956 -> 1720 and science-g10 761 -> 743 faults with no question text changed",
+   "verified_at": "2026-12-12 20:52",
+   "verify_evidence": "",
+   "reopened_why": "still true by measurement: the pack drops the correct option's own why (119/120 sampled cards, 15:25Z), so the audit has no per-option line for deep/case cards to judge; it stays tied to #63"
   },
   {
    "id": 39,
@@ -1021,7 +1046,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-29 06:26",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "science-g10-ch1-l2-r1's explanation 'Magnesium oxide is the new substance formed, so it is the product and appears on the right of the arrow' is a reason for the answer, but the answer text is the shared template 'Both A and R are true, and R is the correct explanation of A', whose words (true, correct, explanation) cannot appear in any sensible feedback. The word-overlap test is skipped for templated option sets now",
    "history": [
     {
@@ -1029,11 +1054,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "the word-overlap test is skipped when 3 or more options match the assertion-reason template; science-g10's assertion item no longer appears in the sample"
+    },
+    {
+     "at": "2026-12-12 20:52",
+     "to": "verified",
+     "why": "",
+     "evidence": "tools/question-audit.py:184-185 gates the feedback-ignores-the-answer check on 'not templated_options'; the fault line no longer appears in a full science-g10 run (15:24Z)"
     }
    ],
    "fixed_at": "2026-11-29 06:27",
    "fix_commit": "0fae75aa",
-   "fix_evidence": "the word-overlap test is skipped when 3 or more options match the assertion-reason template; science-g10's assertion item no longer appears in the sample"
+   "fix_evidence": "the word-overlap test is skipped when 3 or more options match the assertion-reason template; science-g10's assertion item no longer appears in the sample",
+   "verified_at": "2026-12-12 20:52",
+   "verify_evidence": "tools/question-audit.py:184-185 gates the feedback-ignores-the-answer check on 'not templated_options'; the fault line no longer appears in a full science-g10 run (15:24Z)"
   },
   {
    "id": 40,
@@ -1458,7 +1491,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-29 14:27",
-   "status": "fixed",
+   "status": "open",
    "evidence": "16,632 of 16,763 pack mcqs that carry a why dict have no line for the answer option: the build keeps that line in `explanation` and leaves it out of `why`. per_option_why() required all four lines, returned [] every time, and the feedback-ignores-the-answer test then ran against the explanation only, which on a deep card is a one-line summary. Fixed 29 Nov: the answer slot falls back to the explanation, and the site count of feedback-ignores-the-answer fell from 1,700 to 197 with no question text changed. Defect 38's fix was in the audit but defeated by this shape.",
    "history": [
     {
@@ -1466,11 +1499,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "per_option_why now fills the answer slot from the explanation when the build has dropped that line, and the answer slot alone missing no longer counts as no per-option feedback. Site count of feedback-ignores-the-answer fell from 1,700 to 197 with no question text changed; english-g8 read 75.8 before and 69.8 after, same text."
+    },
+    {
+     "at": "2026-12-12 20:52",
+     "to": "open",
+     "why": "measured 12 Dec 15:25Z: of a 120-card random sample of mcq cards that carry a why dict, only 1 has the correct option's own line in it (119/120 still missing), so the pack still drops the correct why and the audit still judges them on the explanation alone",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-11-29 14:29",
    "fix_commit": "22aa6f06",
-   "fix_evidence": "per_option_why now fills the answer slot from the explanation when the build has dropped that line, and the answer slot alone missing no longer counts as no per-option feedback. Site count of feedback-ignores-the-answer fell from 1,700 to 197 with no question text changed; english-g8 read 75.8 before and 69.8 after, same text."
+   "fix_evidence": "per_option_why now fills the answer slot from the explanation when the build has dropped that line, and the answer slot alone missing no longer counts as no per-option feedback. Site count of feedback-ignores-the-answer fell from 1,700 to 197 with no question text changed; english-g8 read 75.8 before and 69.8 after, same text.",
+   "verified_at": "2026-12-12 20:52",
+   "verify_evidence": "",
+   "reopened_why": "measured 12 Dec 15:25Z: of a 120-card random sample of mcq cards that carry a why dict, only 1 has the correct option's own line in it (119/120 still missing), so the pack still drops the correct why and the audit still judges them on the explanation alone"
   },
   {
    "id": 64,
@@ -2034,7 +2076,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 22:01",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "raw pdftotext of kannada-g3 p1-01 p3: eÁÕ£À -> ವಿಜಾಜ್ಞನ with Õ=ಜ್ಞ; ಜಾಜ್ಞ counted 615 times in work/kn before the fix. The page-level stay is wrong because the sign ಾ belongs after the vattakshara: the letter is ್ಞ and the sequence needs ಜಾ್ಞ -> ಜ್ಞಾ.",
    "history": [
     {
@@ -2042,11 +2084,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "mapping is now Õ -> ್ಞ plus ಜಾ್ಞ -> ಜ್ಞಾ; re-extracted all 20 books (2808 pages); ಜಾಜ್ಞ 0, ಜ್ಞಾನ 542, ವಿಜ್ಞಾನ 232, ತಜ್ಞ 283 in work/kn"
+    },
+    {
+     "at": "2026-12-12 20:51",
+     "to": "verified",
+     "why": "",
+     "evidence": "0 occurrences of ಜಾಜ್ಞನ in work/kannada-*/kn/; the correct ಜ್ಞಾನ present in 3 places, and work/qa/kannada-overrides.json maps the glyph (grep, 12 Dec 15:22Z)"
     }
    ],
    "fixed_at": "2026-11-29 22:01",
    "fix_commit": "291314c8",
-   "fix_evidence": "mapping is now Õ -> ್ಞ plus ಜಾ್ಞ -> ಜ್ಞಾ; re-extracted all 20 books (2808 pages); ಜಾಜ್ಞ 0, ಜ್ಞಾನ 542, ವಿಜ್ಞಾನ 232, ತಜ್ಞ 283 in work/kn"
+   "fix_evidence": "mapping is now Õ -> ್ಞ plus ಜಾ್ಞ -> ಜ್ಞಾ; re-extracted all 20 books (2808 pages); ಜಾಜ್ಞ 0, ಜ್ಞಾನ 542, ವಿಜ್ಞಾನ 232, ತಜ್ಞ 283 in work/kn",
+   "verified_at": "2026-12-12 20:51",
+   "verify_evidence": "0 occurrences of ಜಾಜ್ಞನ in work/kannada-*/kn/; the correct ಜ್ಞಾನ present in 3 places, and work/qa/kannada-overrides.json maps the glyph (grep, 12 Dec 15:22Z)"
   },
   {
    "id": 85,
@@ -7594,6 +7644,148 @@
    "fix_evidence": "work/mathematics-g6/ch07/ship/4.json concept ch7-l4-a6 now says 'A mixed number must have a fractional part. Eight fourths equals 2, which has no fractional part, so it is written as the whole number 2, not as a mixed number.' and the lesson-4 passage says the same; rebuilt mathematics-g6, validate-pack All good, lesson played 37 steps 10/10 at 390x844. The extractor had dropped the book's own example (NCERT p191: 'No. For example: 8/4 = 2 cannot be written as a mixed number'); the rule now names its only case and gives the reason. No other card in the book carries the old sentence.",
    "verified_at": "2026-12-12 17:18",
    "verify_evidence": "Live build ddf53062 (2026-12-12T11:38:12Z). hooty.org/content/packs/mathematics-g6/pack.json, lesson mathematics-g6-ch7-l4, concept a6 body reads: '...A mixed number must have a fractional part. Eight fourths equals 2, which has no fractional part, so it is written as the whole number 2, not as a mixed number.' and key point 3: 'Eight fourths equals 2, a whole number, so it is not written as a mixed number.' Lesson plays clean at 390x844 (40 steps)."
+  },
+  {
+   "id": 389,
+   "title": "150 cards in 86 lessons ask a child to read values off a table the app never draws (table-ref-scan measures 151 cards / 24 books / 87 lessons; verify's narrower regex 37 lessons / 12 books; mathematics-g4-ch1-l3 repaired, leave the rest)",
+   "where": "37 lessons in 12 books on the verify regex; full family 151 cards / 24 books / 87 lessons, mathematics-g2 (24) and mathematics-g1 (20) worst; reproduce with tools/table-ref-scan.py",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-12 20:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 390,
+   "title": "A two-slider explore card's finished takeaway pushed Next 82 px under the fold (bottom 926 on an 844 phone)",
+   "where": "science-g8-ch2-l1 step 5 'Look down the microscope', all 3 challenges ticked",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-12 20:51",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-12 20:51",
+     "to": "fixed",
+     "why": "",
+     "evidence": "the takeaway is one sentence; fix lane measured Next bottom 821, scrollH 844 at 390x844 on the same card with all 3 challenges ticked"
+    },
+    {
+     "at": "2026-12-12 20:51",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 8df25faa (2026-12-12T15:08:39Z): science-g8-ch2-l1 played 22 steps at 390x844 through tools/play-lesson.mjs with its fold probe clean (no 'Next sits below the fold' line) and the finish-check celebration reached"
+    }
+   ],
+   "fixed_at": "2026-12-12 20:51",
+   "fix_commit": "2c9a819b",
+   "fix_evidence": "the takeaway is one sentence; fix lane measured Next bottom 821, scrollH 844 at 390x844 on the same card with all 3 challenges ticked",
+   "verified_at": "2026-12-12 20:51",
+   "verify_evidence": "live build 8df25faa (2026-12-12T15:08:39Z): science-g8-ch2-l1 played 22 steps at 390x844 through tools/play-lesson.mjs with its fold probe clean (no 'Next sits below the fold' line) and the finish-check celebration reached"
+  },
+  {
+   "id": 391,
+   "title": "The microscope 'find the green cells' task ticked while the amoeba was on screen, so a child is told they found green cells they did not",
+   "where": "science-g8-ch2-l1 explore task 3; condition was zoom >= 60 and at >= 75 while the drawing changes at 66.7",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-12 20:51",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-12 20:51",
+     "to": "fixed",
+     "why": "",
+     "evidence": "condition now zoom >= 60 and at >= 67 and at <= 93, so it ticks on the microalgae screen and not the amoeba"
+    },
+    {
+     "at": "2026-12-12 20:51",
+     "to": "verified",
+     "why": "",
+     "evidence": "live pack https://hooty.org/content/packs/science-g8/pack.json task 'Find the green cells' carries when='zoom >= 60 and at >= 67 and at <= 93' (fetched 12 Dec 15:20Z)"
+    }
+   ],
+   "fixed_at": "2026-12-12 20:51",
+   "fix_commit": "2c9a819b",
+   "fix_evidence": "condition now zoom >= 60 and at >= 67 and at <= 93, so it ticks on the microalgae screen and not the amoeba",
+   "verified_at": "2026-12-12 20:51",
+   "verify_evidence": "live pack https://hooty.org/content/packs/science-g8/pack.json task 'Find the green cells' carries when='zoom >= 60 and at >= 67 and at <= 93' (fetched 12 Dec 15:20Z)"
+  },
+  {
+   "id": 392,
+   "title": "A Class 2 inference card asks how a child might feel and answers with a certainty in abstract probability words",
+   "where": "english-g2-ch2-l1-d1: options 'certain that the ball will be missed' etc.",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-12 20:51",
+   "status": "verified",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-12 20:51",
+     "to": "fixed",
+     "why": "",
+     "evidence": "prompt now asks the feeling with feeling words; options bored-and-sleepy / ready-and-focused / cross-and-angry / shy-and-afraid, answer ready and focused"
+    },
+    {
+     "at": "2026-12-12 20:51",
+     "to": "verified",
+     "why": "",
+     "evidence": "live english-g2 pack d1 reads 'One child stands ready to throw... How might the first child feel?' with feeling options and 'ready and focused' keyed (fetched 12 Dec 15:20Z)"
+    }
+   ],
+   "fixed_at": "2026-12-12 20:51",
+   "fix_commit": "2c9a819b",
+   "fix_evidence": "prompt now asks the feeling with feeling words; options bored-and-sleepy / ready-and-focused / cross-and-angry / shy-and-afraid, answer ready and focused",
+   "verified_at": "2026-12-12 20:51",
+   "verify_evidence": "live english-g2 pack d1 reads 'One child stands ready to throw... How might the first child feel?' with feeling options and 'ready and focused' keyed (fetched 12 Dec 15:20Z)"
+  },
+  {
+   "id": 393,
+   "title": "mathematics-g8 ch5-l2-d2's correct-slot line reads 'The text guarantees the sum, and The text then guarantees the difference' (paste artefact, capital and no object)",
+   "where": "work/mathematics-g8/ch05 ship copy for ch5-l2-d2; only 'and The text' in the book",
+   "kind": "text",
+   "found_by": "critic",
+   "found_at": "2026-12-12 20:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 394,
+   "title": "mathematics-g8 scientific-notation cards offer two equal-value options (8 x 10^6 keyed beside 80 x 10^5), so a child who reasons correctly can be marked wrong",
+   "where": "mathematics-g8-ch2-l5-d1 first; 65 cards in the book carry a power of ten in the options",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-12 20:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 395,
+   "title": "The microscope 'find the green cells' tick still ships broken in science-g9 (2 live cards) and the generator tools/explore-kits.mjs still writes 'at >= 75'",
+   "where": "public/content/packs/science-g9/pack.json lines 4110 and 43085; tools/explore-kits.mjs:91",
+   "kind": "teaching",
+   "found_by": "critic",
+   "found_at": "2026-12-12 20:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 396,
+   "title": "work/qa/QUESTION-BAR.md is missing from main, so every critic brief points at a file only design's worktree carries",
+   "where": "work/qa/QUESTION-BAR.md; design/work/qa/QUESTION-BAR.md is the only copy",
+   "kind": "data",
+   "found_by": "critic",
+   "found_at": "2026-12-12 20:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }
