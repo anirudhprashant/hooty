@@ -3975,15 +3975,15 @@
           "examples"
          ],
          "title": "A Basic Pattern",
-         "prompt": "Which one is a basic pattern in mathematics?",
+         "prompt": "Which of these is a shape sequence?",
          "options": [
-          "Patterns of shapes",
-          "Stacked squares",
-          "The Koch snowflake",
-          "Complete graphs from K2 to K6"
+          "Triangle, square, pentagon",
+          "2, 4, 6, 8, 10",
+          "Loud, soft, loud, soft",
+          "Red, blue, red, blue"
          ],
          "answer": 0,
-         "explanation": "Patterns of shapes are basic patterns in mathematics. The others are examples.",
+         "explanation": "A shape sequence lists shapes in a pattern, so the run from triangle to square to pentagon is one, because each term is a polygon with one more side.",
          "src": [
           {
            "ch": 1,
@@ -3998,8 +3998,13 @@
            "p": 10
           }
          ],
+         "why": {
+          "2, 4, 6, 8, 10": "That is a number sequence, not a sequence of shapes.",
+          "Red, blue, red, blue": "That repeats colours, not shapes.",
+          "Loud, soft, loud, soft": "That is a sound pattern, not a shape pattern."
+         },
          "anchor": "mathematics-g6-ch1-l5-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "dragorder",
@@ -15451,20 +15456,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "Five children wait in a queue. A middle child has two taller neighbours. An end child has one taller neighbour. Which child can say 2?",
+         "prompt": "Five children of different heights stand in a line. Two of them can say 2. Which positions can those two take?",
          "options": [
-          "The middle child can say 2; the end child says 1.",
-          "Both children can say 1 because each has one taller neighbour.",
-          "Both children can say 2 because each has a taller neighbour.",
-          "The end child can say 2; the middle child says 1."
+          "The 2nd and 4th",
+          "The 1st and 2nd",
+          "The 3rd and the 4th",
+          "The 1st and 5th"
          ],
          "answer": 0,
          "why": {
-          "The end child can say 2; the middle child says 1.": "It ignores that only the middle child has two taller neighbours.",
-          "Both children can say 2 because each has a taller neighbour.": "It counts one taller neighbour as enough for every child.",
-          "Both children can say 1 because each has one taller neighbour.": "It treats one taller neighbour as the same number as two."
+          "The 1st and 5th": "Both are ends with a single neighbour, so neither can have two taller neighbours.",
+          "The 3rd and the 4th": "Neighbours cannot both be shorter than each other, so two children in a row cannot both say 2.",
+          "The 1st and 2nd": "The 1st is an end, so it cannot say 2."
          },
-         "explanation": "The middle child has two taller neighbours; the end child has one.",
+         "explanation": "A child says 2 only when both neighbours are taller, so an end can never do it; the 2nd and 4th positions each sit between two taller children, which a line of five allows at most twice.",
          "f": [
           "1.3",
           "1.4",
@@ -15852,23 +15857,28 @@
           "swapping digits"
          ],
          "title": "After Swapping Digits",
-         "prompt": "How many supercells are created after swapping 1 and 6 in 62,871?",
+         "prompt": "A table of numbers has 45 as its largest entry. What must be true?",
          "options": [
-          "4",
-          "6",
-          "1",
-          "0"
+          "45 is a supercell",
+          "Supercells depend on the shape of the table",
+          "45 is a supercell only in a corner",
+          "45 can never be a supercell"
          ],
          "answer": 0,
-         "explanation": "Swapping 1 and 6 in 62,871 creates four supercells.",
+         "explanation": "Every neighbour of 45 is smaller than 45, so 45 is bigger than all of them, which is exactly what a supercell is.",
          "src": [
           {
            "ch": 3,
            "p": 85
           }
          ],
+         "why": {
+          "45 can never be a supercell": "Nothing in the table is bigger than 45, so no neighbour can beat it.",
+          "45 is a supercell only in a corner": "A corner has fewer neighbours, which makes it easier, but the largest number works anywhere.",
+          "Supercells depend on the shape of the table": "The rule only compares a cell with its own neighbours, so the table's shape does not change it."
+         },
          "anchor": "mathematics-g6-ch3-l2-a6",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -17571,21 +17581,26 @@
           "middle-numbers"
          ],
          "title": "Making 38,800",
-         "prompt": "Which set can be used to make 38,800?",
+         "prompt": "A number is 38,800. Which set of parts builds it exactly?",
          "options": [
-          "14,000, 15,000 and 16,000",
-          "25,000, 400 and 13,000",
-          "25,000 and 13,000 only",
-          "400 only"
+          "25,000 + 13,000",
+          "14,000 + 15,000 + 16,000",
+          "25,000 + 13,000 + 800",
+          "25,000 + 13,000 + 400"
          ],
-         "answer": 1,
-         "explanation": "Use 25,000, 400 and 13,000 to make 38,800.",
+         "answer": 2,
+         "explanation": "25,000 + 13,000 = 38,000, and 800 more makes 38,800, so the 800 part cannot be dropped or turned into 400.",
          "src": [
           {
            "ch": 3,
            "p": 65
           }
          ],
+         "why": {
+          "25,000 + 13,000 + 400": "This makes 38,400, because 400 is too small. The last part must be 800.",
+          "14,000 + 15,000 + 16,000": "These add to 45,000, which is over 38,800.",
+          "25,000 + 13,000": "This stops at 38,000, so the 800 in the ones part is still missing."
+         },
          "anchor": "mathematics-g6-ch3-l5-a0",
          "focus": -1
         },
@@ -26270,15 +26285,15 @@
           "prime",
           "numbers"
          ],
-         "prompt": "Which group contains only prime numbers?",
+         "prompt": "A child says 1, 2 and 7 are all prime. What is wrong with that?",
          "options": [
-          "2, 3, 5",
-          "1, 2, 3",
-          "1, 5, 7",
-          "1, 2, 7"
+          "1 has only one factor, so it is not prime",
+          "Nothing is wrong: all three are prime",
+          "7 is not prime because it is odd",
+          "2 is not prime because it is even"
          ],
          "answer": 0,
-         "explanation": "The group 2, 3 and 5 contains only prime numbers. This is because each of these numbers has exactly two factors, 1 and itself, which means they are prime.",
+         "explanation": "A prime has exactly two factors, and 1 has only itself, so 1 is neither prime nor composite, while 2 and 7 each have exactly two factors.",
          "src": [
           {
            "ch": 5,
@@ -26289,8 +26304,13 @@
            "p": 113
           }
          ],
+         "why": {
+          "2 is not prime because it is even": "2 has just 1 and 2 as factors, and being even does not stop it being prime.",
+          "7 is not prime because it is odd": "7 has only 1 and 7, so it is prime; being odd says nothing either way.",
+          "Nothing is wrong: all three are prime": "1 breaks the rule, because it has one factor, not two."
+         },
          "anchor": "mathematics-g6-ch5-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -26996,6 +27016,45 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch5-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "common multiples",
+          "product"
+         ],
+         "prompt": "For one of these pairs the first common multiple is smaller than the product. Which one?",
+         "options": [
+          "5 and 7",
+          "4 and 6",
+          "4 and 9",
+          "3 and 5"
+         ],
+         "answer": 1,
+         "explanation": "4 and 6 share the factor 2, so their first common multiple is 12, which is less than 4 × 6 = 24, because shared factors let the multiples meet early.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 115
+          },
+          {
+           "ch": 5,
+           "p": 116
+          },
+          {
+           "ch": 5,
+           "p": 116
+          }
+         ],
+         "why": {
+          "3 and 5": "Both are prime, so their first common multiple is 3 × 5 = 15, equal to the product.",
+          "4 and 9": "They share no factor, so the first common multiple is 4 × 9 = 36, equal to the product.",
+          "5 and 7": "They share no factor, so the first common multiple is 5 × 7 = 35, the product itself."
+         },
+         "anchor": "mathematics-g6-ch5-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g6-ch5-l3-a9",
          "difficulty": 3,
@@ -27023,40 +27082,6 @@
          ],
          "anchor": "mathematics-g6-ch5-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch5-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "common multiples",
-          "product"
-         ],
-         "prompt": "What does the text say about the first common multiple?",
-         "options": [
-          "It is always a jump size of 1.",
-          "It can equal the product or be less than it.",
-          "It equals the product every time.",
-          "It is always larger than the product."
-         ],
-         "answer": 1,
-         "explanation": "Sometimes it equals the product. At other times, it is less than the product.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 115
-          },
-          {
-           "ch": 5,
-           "p": 116
-          },
-          {
-           "ch": 5,
-           "p": 116
-          }
-         ],
-         "anchor": "mathematics-g6-ch5-l3-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -29243,12 +29268,12 @@
           "checkpoint"
          ],
          "prompt": "Can you discover why some numbers are special in their boxes?",
-         "answer": "You meet 9, 25 and 43 during your number tour. You begin with 9. It is special because it has only one digit.",
+         "answer": "You begin with 9. It is special because it has only one digit. In the first box, 9 is the only multiple of 3.",
          "explanation": "Compare what you said with the page.",
          "hint": "Write a line or two first, then compare.",
          "points": [
-          "A composite number has more than two factors.",
-          "It is special because it is the only multiple of 5."
+          "It is special because it is the only multiple of 5.",
+          "It is the only prime number in its box."
          ]
         },
         {
@@ -29594,6 +29619,41 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch5-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "prime puzzle",
+          "products"
+         ],
+         "prompt": "Which set of primes multiplies to exactly 18?",
+         "options": [
+          "2 × 3 × 3",
+          "3 × 6, since 6 is prime",
+          "2 × 9, since 9 is prime",
+          "2 × 2 × 3"
+         ],
+         "answer": 0,
+         "explanation": "18 = 2 × 9 and 9 = 3 × 3, so its prime factorisation is 2 × 3 × 3, because every factor in a prime factorisation must be prime.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 127
+          },
+          {
+           "ch": 5,
+           "p": 127
+          }
+         ],
+         "why": {
+          "2 × 9, since 9 is prime": "9 is not prime: it is 3 × 3, so it has three factors, 1, 3 and 9.",
+          "3 × 6, since 6 is prime": "6 is not prime either, because 2 × 3 = 6; split it into 2 and 3.",
+          "2 × 2 × 3": "This multiplies to 12, not 18."
+         },
+         "anchor": "mathematics-g6-ch5-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g6-ch5-l6-a5",
          "difficulty": 2,
@@ -29667,36 +29727,6 @@
           "Check the number below each column"
          ],
          "explanation": "Fill the puzzle with primes, multiply each column, then check the number below.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 127
-          },
-          {
-           "ch": 5,
-           "p": 127
-          }
-         ],
-         "anchor": "mathematics-g6-ch5-l6-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch5-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "prime puzzle",
-          "products"
-         ],
-         "prompt": "In the prime puzzle, what must each column's product equal?",
-         "options": [
-          "The number below that column",
-          "The product of another column",
-          "Another prime number",
-          "The number in the first box"
-         ],
-         "answer": 0,
-         "explanation": "Each column's product must equal the number below that column.",
          "src": [
           {
            "ch": 5,
@@ -30089,20 +30119,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "The number card says that 3 divides 9. Which number is a factor of 9?",
+         "prompt": "The card says that 3 divides 9. Which sentence uses factor and multiple correctly?",
          "options": [
-          "3 is a factor of 9.",
-          "Both 3 and 9 are factors.",
-          "9 is a factor of 3.",
-          "Neither 3 nor 9 is a factor."
+          "3 is a factor of 9, and 9 is a multiple of 3",
+          "3 is the multiple and 9 the factor here",
+          "9 goes into 3, so 3 is a multiple of 9",
+          "3 and 9 are factors of each other"
          ],
          "answer": 0,
          "why": {
-          "9 is a factor of 3.": "This reverses the divisor and the number being divided.",
-          "Both 3 and 9 are factors.": "The rule does not make both numbers factors of each other.",
-          "Neither 3 nor 9 is a factor.": "The rule says the dividing number is a factor."
+          "9 goes into 3, so 3 is a multiple of 9": "Backwards: a bigger number cannot go into a smaller one, so 3 is the factor and 9 the multiple.",
+          "3 is the multiple and 9 the factor here": "Backwards too: the factor is the number that does the dividing, which is 3.",
+          "3 and 9 are factors of each other": "Factors are not mutual here, because 9 does not divide 3."
          },
-         "explanation": "The dividing number, 3, is a factor of 9.",
+         "explanation": "3 divides 9 exactly, so 3 is a factor of 9 and 9 is a multiple of 3, because a multiple is what you get by multiplying the factor.",
          "f": [
           "6.2",
           "6.8"
@@ -30118,7 +30148,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch5-l6-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -30361,20 +30391,20 @@
           "case"
          ],
          "context": "A treasure keeper tests pairs before storing treasure. A jump size of 1 is not allowed. The pair 4 and 9 is safe because no allowed jump size reaches both. Safe pairs have no common factor other than 1, so the pair 4 and 9 is co-prime. The pair 15 and 39 is not co-prime because 3 divides both. One thread diagram has 13 pegs and a thread-gap of 3. In some diagrams, the thread is tied to every peg.",
-         "prompt": "If the keeper makes a thread diagram with 13 pegs and ties the thread to every peg, how many pegs have the thread?",
+         "prompt": "Two numbers are co-prime when they share no factor except 1. Which pair is NOT co-prime?",
          "options": [
-          "3",
-          "13",
-          "9",
-          "1"
+          "4 and 9",
+          "14 and 21",
+          "5 and 12",
+          "8 and 15"
          ],
          "answer": 1,
          "why": {
-          "3": "3 is the thread-gap, not the number of pegs.",
-          "9": "9 is part of the safe pair, not this diagram's peg count.",
-          "1": "1 is part of the co-prime rule, not the number of pegs."
+          "4 and 9": "4 = 2 × 2 and 9 = 3 × 3 share no factor, so they are co-prime.",
+          "5 and 12": "5 is prime and does not divide 12, so the pair is co-prime.",
+          "8 and 15": "8 = 2 × 2 × 2 and 15 = 3 × 5 share no factor, so they are co-prime."
          },
-         "explanation": "There are 13 pegs, and the thread is tied to every one.",
+         "explanation": "14 = 2 × 7 and 21 = 3 × 7, so 7 divides both, which means the pair shares a factor other than 1.",
          "anchor": "mathematics-g6-ch5-l3-read",
          "focus": 4
         },
@@ -34110,20 +34140,20 @@
           "deep",
           "reason"
          ],
-         "prompt": "Two closed play mats have the same perimeter. What can be true of their areas?",
+         "prompt": "Two rectangles each have a perimeter of 20 cm. One has an area of 21 cm². Which side lengths belong to it?",
          "options": [
-          "Equal perimeters must have equal areas.",
-          "Equal areas must have different perimeters.",
-          "Equal areas must have equal perimeters.",
-          "Equal perimeters can have different areas."
+          "8 cm and 2 cm",
+          "5 cm and 5 cm",
+          "9 cm and 1 cm",
+          "7 cm and 3 cm"
          ],
          "answer": 3,
          "why": {
-          "Equal perimeters must have equal areas.": "This mistakes equal perimeters for equal areas.",
-          "Equal areas must have equal perimeters.": "This wrongly says equal areas must have equal perimeters.",
-          "Equal areas must have different perimeters.": "This turns a possibility into a rule about different areas."
+          "8 cm and 2 cm": "The perimeter is 20 cm, but the area is 16 cm², not 21 cm².",
+          "9 cm and 1 cm": "The perimeter is right at 20 cm, but the area is only 9 cm².",
+          "5 cm and 5 cm": "That square has perimeter 20 cm and area 25 cm², so its area is too big."
          },
-         "explanation": "The same perimeter does not force the two areas to match.",
+         "explanation": "7 + 3 = 10 gives a perimeter of 2 × 10 = 20 cm, and 7 × 3 = 21 cm², because area is length times breadth while perimeter is twice the sum.",
          "f": [
           "3.10",
           "3.11"
@@ -34139,7 +34169,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch6-l3-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -34149,20 +34179,20 @@
           "deep",
           "reason"
          ],
-         "prompt": "Two closed badges cover the same area. What can be true of their perimeters?",
+         "prompt": "A 4 cm by 4 cm square and a 7 cm by 1 cm rectangle have the same perimeter. What about their areas?",
          "options": [
-          "Different areas must have equal perimeters.",
-          "Equal perimeters must have different areas.",
-          "Equal areas must have equal perimeters.",
-          "Equal areas can have different perimeters."
+          "The rectangle's area is larger at 16 cm²",
+          "The areas cannot be compared",
+          "Their areas are equal at 16 cm²",
+          "The square is 16 cm² and the rectangle is 7 cm²"
          ],
          "answer": 3,
          "why": {
-          "Equal areas must have equal perimeters.": "This mistakes equal areas for equal perimeters.",
-          "Different areas must have equal perimeters.": "This confuses different areas with equal perimeters.",
-          "Equal perimeters must have different areas.": "This confuses equal perimeters with different areas."
+          "Their areas are equal at 16 cm²": "Only the square is 16 cm²; the 7 by 1 rectangle covers 7 cm².",
+          "The rectangle's area is larger at 16 cm²": "Its area is 7 cm², which is smaller than the square's 16 cm².",
+          "The areas cannot be compared": "Both are measured in square centimetres, so they compare directly."
          },
-         "explanation": "The same area does not force the outside lengths to match.",
+         "explanation": "4 × 4 = 16 cm² and 7 × 1 = 7 cm², so the shapes share a perimeter of 16 cm but not an area, because area and perimeter measure different things.",
          "f": [
           "3.10",
           "3.11"
@@ -34356,21 +34386,26 @@
           "estimation",
           "paper"
          ],
-         "prompt": "What can you use to estimate the area of a simple closed shape?",
+         "prompt": "A leaf traced on squared paper covers 12 whole squares and 5 squares with more than half inside. What is its estimated area?",
          "options": [
-          "Triangles and rectangles",
-          "Circles as units",
-          "None of these",
-          "Squared paper or graph paper"
+          "12 square units",
+          "17 square units",
+          "15 square units",
+          "20 square units"
          ],
-         "answer": 3,
-         "explanation": "Both squared paper and graph paper are given for area estimation.",
+         "answer": 1,
+         "explanation": "Count the 12 whole squares and the 5 with more than half inside, because the rule counts any square more than half covered, which gives 12 + 5 = 17 square units.",
          "src": [
           {
            "ch": 6,
            "p": 140
           }
          ],
+         "why": {
+          "20 square units": "20 would need 8 more-than-half squares, but only 5 are more than half inside.",
+          "12 square units": "This counts only the whole squares and drops the 5 partly covered ones.",
+          "15 square units": "This adds 3 instead of 5, so it undercounts the partly covered squares."
+         },
          "anchor": "mathematics-g6-ch6-l4-a1",
          "focus": 0
         },
@@ -34711,8 +34746,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A bus-shaped region on squared paper has 4 squares with more than half inside and 4 squares with less than half inside. What is the estimated area in square units?",
-         "explanation": "The bus shape covers 4 squares by more than half and 4 squares by less than half. We need the estimated area in square units. Ignore the less-than-half squares and count the 4 eligible squares. 4 = 4 square units.",
+         "prompt": "A bus shape on squared paper has 4 squares more than half inside and 4 squares less than half inside. Ravi counts 8 square units. What is his mistake?",
+         "explanation": "Only squares with more than half inside are counted, so the estimate is 4 square units, because the 4 squares with less than half inside are ignored.",
          "steps": [
           "The bus shape covers 4 squares by more than half and 4 squares by less than half.",
           "We need the estimated area in square units.",
@@ -34766,15 +34801,16 @@
           ]
          },
          "options": [
-          "5",
-          "4",
-          "8",
-          "3"
+          "He should have doubled the 4 full squares",
+          "He forgot the squares that are more than half inside",
+          "He should count every square once, so 8 is right",
+          "He counted the squares that are less than half inside"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "3": "You omitted one square that should be counted.",
-          "8": "You counted squares that should be ignored."
+          "He forgot the squares that are more than half inside": "He counted those, and the 4 ignored ones as well, which is how he reached 8.",
+          "He should count every square once, so 8 is right": "Squares less than half inside are left out, so 8 counts squares the rule ignores.",
+          "He should have doubled the 4 full squares": "Doubling has no rule behind it; the estimate is just the number of squares worth counting."
          },
          "id": "mathematics-g6-ch6-l4-c4",
          "src": [
@@ -34788,7 +34824,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch6-l4-a1",
-         "focus": 0
+         "focus": 3
         },
         {
          "type": "worked",
@@ -37716,20 +37752,20 @@
           "case"
          ],
          "context": "Akshi’s outer track has a length of 70 m and a breadth of 40 m, and one complete round on it covers 220 m. Akshi covers 1100 m in five rounds. Toshi’s inner track has a perimeter of 180 m; in seven rounds, he covers 1260 m, which is farther than Akshi. For a paper activity, the class examines regular polygons and equilateral triangles. The first arrangement of two paper pieces has a perimeter of 28 cm.",
-         "prompt": "Toshi and Akshi compare their runs. Why is Toshi’s total distance greater?",
+         "prompt": "Ravi walks 3 rounds of a 180 m track. Meera walks 2 rounds of a 220 m track. Who walks further?",
          "options": [
-          "Toshi’s 180 m round is longer than Akshi’s 220 m round.",
-          "Akshi’s 220 m round is longer than Toshi’s 180 m round.",
-          "Different track measurements make equal totals possible.",
-          "Toshi runs more rounds, and 1260 m is greater than 1100 m."
+          "They walk the same distance",
+          "Meera, by 40 m",
+          "Ravi, by 60 m",
+          "Ravi, by 100 m"
          ],
          "answer": 3,
          "why": {
-          "Akshi’s 220 m round is longer than Toshi’s 180 m round.": "Akshi completes five rounds.",
-          "Toshi’s 180 m round is longer than Akshi’s 220 m round.": "The totals are 1260 m and 1100 m.",
-          "Different track measurements make equal totals possible.": "Akshi’s round is actually longer."
+          "Meera, by 40 m": "Meera's round is longer, but she walks fewer of them: 440 m against 540 m.",
+          "They walk the same distance": "540 m and 440 m are not equal.",
+          "Ravi, by 60 m": "The gap is 540 − 440 = 100 m, not 60 m."
          },
-         "explanation": "Toshi completes seven rounds.",
+         "explanation": "Ravi covers 3 × 180 = 540 m and Meera covers 2 × 220 = 440 m, so Ravi walks 100 m further, because more rounds of the shorter track still wins.",
          "anchor": "mathematics-g6-ch6-l2-read",
          "focus": 1
         },
@@ -38609,8 +38645,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "4 rotis are shared equally among 4 children. How many rotis does each child get?",
-         "explanation": "There are 4 rotis and 4 children. Each child must receive the same amount. Equal sharing divides the total by the number of children. 4 ÷ 4 = 1 roti per child.",
+         "prompt": "3 rotis are shared equally among 4 children. How much roti does each child get?",
+         "explanation": "Each roti is cut into 4 equal parts, so 3 rotis give 12 quarters, and 12 quarters shared by 4 children is 3 quarters each, because 3 ÷ 4 = 3/4.",
          "steps": [
           "There are 4 rotis and 4 children.",
           "Each child must receive the same amount.",
@@ -38675,15 +38711,16 @@
           "size": 1
          },
          "options": [
-          "4/3",
-          "1",
-          "2",
-          "0"
+          "Three quarters",
+          "Four thirds",
+          "One third",
+          "Three rotis"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "0": "You subtracted the number of children instead of dividing the rotis equally.",
-          "4/3": "You divided among one fewer child than stated."
+          "Four thirds": "That is more than one roti each, but 3 rotis among 4 children must give less than one each.",
+          "One third": "One third of a roti each would leave roti over, because 4 children would take only 4 thirds.",
+          "Three rotis": "That is the whole amount, not one child's share."
          },
          "id": "mathematics-g6-ch7-l1-c2",
          "src": [
@@ -38788,8 +38825,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "2 marbles are shared equally among 2 children. How many marbles does each child get?",
-         "explanation": "There are 2 marbles and 2 children. Every child receives the same number of marbles. Divide the total number of marbles by the number of children. 2 ÷ 2 = 1 marble per child.",
+         "prompt": "One roti is shared among 8 children. A child says each share is bigger than a quarter. What is wrong?",
+         "explanation": "Cutting the same roti into 8 parts instead of 4 makes each part smaller, because the one roti is divided among more children.",
          "steps": [
           "There are 2 marbles and 2 children.",
           "Every child receives the same number of marbles.",
@@ -38853,15 +38890,16 @@
           "size": 1
          },
          "options": [
-          "1",
-          "2",
-          "11",
-          "0"
+          "The shares are equal because both are one roti",
+          "Eighths are bigger because 8 is more than 4",
+          "The child is right: eighths are bigger",
+          "Eighths are smaller than quarters: more shares, smaller shares"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "0": "You subtracted the children from the marbles instead of sharing equally.",
-          "2": "You used one fewer child than stated."
+          "The child is right: eighths are bigger": "One eighth is half of one quarter, so it is smaller, not bigger.",
+          "The shares are equal because both are one roti": "The whole is the same, but the number of equal parts decides the size of each part.",
+          "Eighths are bigger because 8 is more than 4": "More shares of the same whole means each share is smaller."
          },
          "id": "mathematics-g6-ch7-l1-c4",
          "src": [
@@ -38878,6 +38916,43 @@
            "p": 152
           }
          ],
+         "anchor": "mathematics-g6-ch7-l1-a1",
+         "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g6-ch7-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "fractional unit",
+          "unit fractions",
+          "equal parts"
+         ],
+         "title": "Equal Parts of One Unit",
+         "prompt": "One roti is shared among 3 children, and another among 6. A child says both shares are the same size. What is wrong?",
+         "options": [
+          "Six shares are bigger, because 6 is more than 3",
+          "The shares cannot be compared",
+          "The shares match because both come from one roti",
+          "Six shares are smaller: more shares of one roti"
+         ],
+         "answer": 3,
+         "explanation": "Six children cut the same roti into more parts, so each part is smaller, because more children get smaller shares of the one whole.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 152
+          },
+          {
+           "ch": 7,
+           "p": 152
+          }
+         ],
+         "why": {
+          "The shares match because both come from one roti": "The whole is the same, but the number of equal parts decides the size of each part.",
+          "Six shares are bigger, because 6 is more than 3": "More shares of the same whole means a smaller share, not a bigger one.",
+          "The shares cannot be compared": "They can: one third is twice one sixth."
+         },
          "anchor": "mathematics-g6-ch7-l1-a1",
          "focus": 1
         },
@@ -38931,38 +39006,6 @@
          ],
          "anchor": "mathematics-g6-ch7-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch7-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "fractional unit",
-          "unit fractions",
-          "equal parts"
-         ],
-         "title": "Equal Parts of One Unit",
-         "prompt": "What is each equal part called when one unit is divided into equal parts?",
-         "options": [
-          "An unequal part",
-          "A mixed share",
-          "A fractional unit",
-          "A whole roti"
-         ],
-         "answer": 2,
-         "explanation": "Each equal part is a fractional unit. This is also called a unit fraction.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 152
-          },
-          {
-           "ch": 7,
-           "p": 152
-          }
-         ],
-         "anchor": "mathematics-g6-ch7-l1-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -39652,18 +39695,18 @@
          ],
          "prompt": "Nine friends share one roti equally. One friend says, “Each of us gets one fifth.” What mistake was made?",
          "options": [
-          "They thought equal shares need not be equal.",
-          "They treated one roti as five rotis.",
-          "They counted five shares instead of nine.",
-          "They counted nine shares instead of five."
+          "They thought 1/5 is bigger than 1/9, so they chose it",
+          "They thought equal shares need not be the same size",
+          "They counted 5 shares instead of 9",
+          "They thought nine friends would share five rotis"
          ],
          "answer": 2,
          "why": {
-          "They counted nine shares instead of five.": "They swap five and nine, so they name the wrong number of shares.",
-          "They treated one roti as five rotis.": "They think the number of shares changes the size of the whole.",
-          "They thought equal shares need not be equal.": "They think equal sharing can produce unequal shares."
+          "They thought nine friends would share five rotis": "There is only one roti, so the shares are ninths, not fifths of a pile.",
+          "They thought equal shares need not be the same size": "Equal sharing is the point: every share must match the others.",
+          "They thought 1/5 is bigger than 1/9, so they chose it": "One fifth is bigger, but the share must match the number of children, which is nine."
          },
-         "explanation": "Nine equal shares make each share one ninth, not one fifth.",
+         "explanation": "Nine equal shares of one roti make each share one ninth, because the number of equal parts is the denominator, so one fifth would need only five friends.",
          "f": [
           "1.10"
          ],
@@ -42618,23 +42661,28 @@
           "mixed numbers",
           "fractions"
          ],
-         "prompt": "Which fraction equals one whole unit plus one half?",
+         "prompt": "Which fraction equals two and two thirds?",
          "options": [
+          "Eleven thirds",
           "Eight thirds",
-          "Three halves",
-          "One half",
-          "Four thirds"
+          "Three eighths",
+          "Two thirds"
          ],
          "answer": 1,
-         "explanation": "Three halves equal one whole unit plus one half.",
+         "explanation": "Two wholes are six thirds, and two more thirds make eight thirds, because 2 × 3 + 2 = 8.",
          "src": [
           {
            "ch": 7,
            "p": 161
           }
          ],
+         "why": {
+          "Three eighths": "This is a fraction smaller than one, with the numbers upside down.",
+          "Two thirds": "This is only the fractional part; the two whole units are missing.",
+          "Eleven thirds": "Eleven thirds is three and two thirds, one whole too many."
+         },
          "anchor": "mathematics-g6-ch7-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -43132,22 +43180,27 @@
           "mixed numbers",
           "greater than one unit"
          ],
-         "prompt": "What is true about some fractions greater than one unit?",
+         "prompt": "Eight thirds is two and two thirds. What is nine quarters as a mixed number?",
          "options": [
-          "All can be written as mixed numbers.",
-          "All contain only a fractional part.",
-          "Some cannot be written as mixed numbers.",
-          "They all equal one whole unit."
+          "Two and one quarter",
+          "One and one quarter",
+          "Two and one third",
+          "Two and one half"
          ],
-         "answer": 2,
-         "explanation": "Some fractions greater than one cannot be written as mixed numbers.",
+         "answer": 0,
+         "explanation": "9 ÷ 4 = 2 remainder 1, so nine quarters is two wholes and one quarter, because the remainder goes over the same denominator 4.",
          "src": [
           {
            "ch": 7,
            "p": 191
           }
          ],
-         "anchor": "mathematics-g6-ch7-l4-a6",
+         "why": {
+          "Two and one third": "Two and one third is seven thirds (7 ÷ 3), which is 2.33, not 2.25.",
+          "One and one quarter": "This is five quarters, only 1.25, so one whole is missing.",
+          "Two and one half": "This is five halves, which is 2.5, larger than 2.25."
+         },
+         "anchor": "mathematics-g6-ch7-l4-a1",
          "focus": 2
         },
         {
@@ -47092,6 +47145,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch8-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "rectangles",
+          "sides"
+         ],
+         "prompt": "In rectangle ABCD, AB = 7 cm and BC = 4 cm. How long is CD?",
+         "options": [
+          "7 cm",
+          "4 cm",
+          "28 cm",
+          "11 cm"
+         ],
+         "answer": 0,
+         "explanation": "CD is opposite AB, and opposite sides of a rectangle are equal, so CD = 7 cm, because AB and CD form one equal pair.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 192
+          },
+          {
+           "ch": 8,
+           "p": 192
+          }
+         ],
+         "why": {
+          "4 cm": "4 cm is BC, which is next to AB, not opposite it.",
+          "11 cm": "This adds the two sides; opposite sides are equal, not added.",
+          "28 cm": "This multiplies the sides, which gives the area, not a side length."
+         },
+         "anchor": "mathematics-g6-ch8-l2-a6",
+         "focus": 0
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g6-ch8-l2-a3",
          "difficulty": 1,
@@ -47114,36 +47202,6 @@
          ],
          "anchor": "mathematics-g6-ch8-l2-a6",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch8-l2-a2",
-         "difficulty": 1,
-         "tags": [
-          "rectangles",
-          "sides"
-         ],
-         "prompt": "Which group lists all four sides of the rectangle?",
-         "options": [
-          "AB, BC, CD and DA",
-          "AB, BC, AC and DA",
-          "AB, BC, CD and DB",
-          "AB, CD, AD and AC"
-         ],
-         "answer": 0,
-         "explanation": "The rectangle's sides are AB, BC, CD and DA.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 192
-          },
-          {
-           "ch": 8,
-           "p": 192
-          }
-         ],
-         "anchor": "mathematics-g6-ch8-l2-a6",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -47680,20 +47738,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A square card is turned so it looks tilted. What must still be true?",
+         "prompt": "A square card is turned 30° on the table. What happens to its sides and angles?",
          "options": [
-          "Its side lengths and all its angles stay the same.",
-          "Its angles change, but all its side lengths stay the same.",
-          "Its side lengths change, but all its angles stay the same.",
-          "Both its side lengths and all its angles change."
+          "The sides keep their lengths and the angles stay 90°",
+          "The sides get longer, but the angles stay 90°",
+          "The angles grow, but the sides keep their lengths",
+          "Both the sides and the angles change"
          ],
          "answer": 0,
          "why": {
-          "Its side lengths change, but all its angles stay the same.": "This mistake thinks rotation changes the side lengths.",
-          "Its angles change, but all its side lengths stay the same.": "This mistake thinks rotation changes the angles.",
-          "Both its side lengths and all its angles change.": "This mistake thinks rotation changes both the side lengths and angles."
+          "The angles grow, but the sides keep their lengths": "The corners still measure 90°, because a turn does not open them.",
+          "The sides get longer, but the angles stay 90°": "Nothing was stretched, so the side lengths are unchanged.",
+          "Both the sides and the angles change": "A rotation moves the shape without changing its size or its angles."
          },
-         "explanation": "Rotating a square changes neither its side lengths nor its angles.",
+         "explanation": "Turning the card only changes the direction it faces, so its side lengths and its right angles stay the same, because a rotation does not stretch or bend a shape.",
          "f": [
           "2.8",
           "2.9",
@@ -48956,21 +49014,26 @@
           "points",
           "sides"
          ],
-         "prompt": "Where can point X move?",
+         "prompt": "X moves along AD and Y along BC in rectangle ABCD. When does XY equal AB?",
          "options": [
-          "Only at C",
-          "Outside the rectangle",
-          "Anywhere along AD",
-          "Only at B"
+          "Only when X is at D and Y at C",
+          "XY can never equal AB",
+          "When X and Y are the same distance from AB",
+          "Only when X is at A and Y at B"
          ],
          "answer": 2,
-         "explanation": "X is free to move anywhere along side AD.",
+         "explanation": "AD and BC are opposite sides, so when X and Y sit at the same height the line XY runs parallel to AB and is just as long, because opposite sides of a rectangle are equal.",
          "src": [
           {
            "ch": 8,
            "p": 197
           }
          ],
+         "why": {
+          "Only when X is at A and Y at B": "That is one such place, but any matching pair of heights gives XY = AB, so 'only' is wrong.",
+          "Only when X is at D and Y at C": "That is the other end, and every matching pair of heights works too.",
+          "XY can never equal AB": "It equals AB whenever X and Y are level, which is what the lesson calls equally placed."
+         },
          "anchor": "mathematics-g6-ch8-l4-a1",
          "focus": 0
         },
@@ -49285,23 +49348,28 @@
           "distance",
           "diagonals"
          ],
-         "prompt": "Which distance is the farthest between X and Y?",
+         "prompt": "In rectangle ABCD, X slides along AD while Y stays at B. Where is XY shortest?",
          "options": [
-          "AD",
-          "AB",
-          "BC",
-          "AC or BD"
+          "When X is halfway along AD",
+          "When X is at A",
+          "XY is the same length everywhere",
+          "When X is at D"
          ],
-         "answer": 3,
-         "explanation": "The greatest possible distance between X and Y equals AC or BD.",
+         "answer": 1,
+         "explanation": "AB meets AD at a right angle, so AB is the shortest path from B to the line AD; every other X is farther, because a slanted line is the longest side of a right triangle.",
          "src": [
           {
            "ch": 8,
            "p": 220
           }
          ],
+         "why": {
+          "When X is at D": "At D the distance is DB, the diagonal, which is the longest XY can get.",
+          "When X is halfway along AD": "A slanted path is longer than the perpendicular AB, because the slant is the hypotenuse of a right triangle.",
+          "XY is the same length everywhere": "XY starts at AB and grows as X moves from A to D."
+         },
          "anchor": "mathematics-g6-ch8-l4-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -53664,15 +53732,15 @@
           "folds",
           "symmetry"
          ],
-         "prompt": "A vertical fold gives a line of symmetry in a square. What does a horizontal fold do?",
+         "prompt": "A child says a square has only two lines of symmetry, the up-down and across folds. What did the child miss?",
          "options": [
-          "It gives no line of symmetry.",
-          "It removes the vertical line of symmetry.",
-          "It makes the puzzle-piece halves mirror halves.",
-          "It gives another line of symmetry."
+          "Nothing: a square has exactly two",
+          "Only the up-down fold is a real line of symmetry",
+          "The square has no lines of symmetry at all",
+          "The two diagonal folds also split it into matching halves"
          ],
          "answer": 3,
-         "explanation": "A horizontal fold also gives a line of symmetry in a square. Great thinking!",
+         "explanation": "A square has four lines of symmetry, because the two diagonals also fold it into matching halves, just as the up-down and across lines do.",
          "src": [
           {
            "ch": 9,
@@ -53683,6 +53751,11 @@
            "p": 220
           }
          ],
+         "why": {
+          "Nothing: a square has exactly two": "The diagonals work too, because each one folds the square onto itself.",
+          "The square has no lines of symmetry at all": "Four folds do work, so this is far too strong.",
+          "Only the up-down fold is a real line of symmetry": "The across fold works as well: it maps the top half onto the bottom half."
+         },
          "anchor": "mathematics-g6-ch9-l2-a1",
          "focus": -1
         },
@@ -54951,6 +55024,41 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch9-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "square",
+          "reflection"
+         ],
+         "prompt": "A square is folded along its line of symmetry and a hole is punched 2 cm from the fold. Where is the hole when you open it?",
+         "options": [
+          "2 cm from the same edge as the punch",
+          "4 cm from the fold on the other side",
+          "On the fold line itself",
+          "2 cm from the fold on the other side"
+         ],
+         "answer": 3,
+         "explanation": "The fold is the line of symmetry, so the hole is reflected to the other side at the same distance, because the two halves match exactly.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 222
+          },
+          {
+           "ch": 9,
+           "p": 222
+          }
+         ],
+         "why": {
+          "4 cm from the fold on the other side": "This doubles the distance; a reflection keeps the same distance from the fold.",
+          "On the fold line itself": "A hole punched 2 cm away cannot land on the fold, because folding never moves a point onto the mirror line.",
+          "2 cm from the same edge as the punch": "It lands on the other side of the fold, making two matching holes."
+         },
+         "anchor": "mathematics-g6-ch9-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g6-ch9-l3-a5",
          "difficulty": 2,
@@ -55036,36 +55144,6 @@
          ],
          "anchor": "mathematics-g6-ch9-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch9-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "square",
-          "reflection"
-         ],
-         "prompt": "Which points move left after reflection across the vertical line?",
-         "options": [
-          "C and D",
-          "B and C",
-          "A and B",
-          "A and D"
-         ],
-         "answer": 1,
-         "explanation": "B and C are sent to the left side by vertical reflection.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 222
-          },
-          {
-           "ch": 9,
-           "p": 222
-          }
-         ],
-         "anchor": "mathematics-g6-ch9-l3-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -55663,20 +55741,20 @@
           "deep",
           "reason"
          ],
-         "prompt": "A square’s corners are labelled A, B, C and D. Reflecting across the vertical line sends B and C left. Reflecting vertically sends A to B’s position and D to C’s position. A child says B and C stay still. What correction is right?",
+         "prompt": "A square has A top left, B top right, C bottom right, D bottom left. It is folded along its vertical line. Which corner lands on A?",
          "options": [
-          "To the earlier positions of A and D",
-          "To the earlier positions of C and B",
-          "To the earlier positions of D and A",
-          "To the earlier positions of A and B"
+          "B",
+          "C",
+          "D",
+          "No corner lands on A"
          ],
          "answer": 0,
          "why": {
-          "To the earlier positions of C and B": "This swaps the moved points and keeps them in place.",
-          "To the earlier positions of D and A": "This swaps the order of A and D.",
-          "To the earlier positions of A and B": "This matches C to B rather than to D."
+          "C": "C is the bottom right corner, so it folds onto D at the bottom left.",
+          "D": "D already sits on the left of the fold, so it stays put and nothing new lands on A.",
+          "No corner lands on A": "A is the mirror image of B, so B does land on it."
          },
-         "explanation": "B and C occupy the earlier positions of A and D.",
+         "explanation": "The vertical line is the left-right mirror line, so the top right corner B folds over onto the top left corner A, because the two halves match exactly.",
          "f": [
           "3.4",
           "3.5",
@@ -55702,7 +55780,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch9-l3-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -56280,15 +56358,15 @@
           "windmill",
           "rotation"
          ],
-         "prompt": "What does the windmill do after a turn of less than 90°?",
+         "prompt": "A windmill looks the same at 90°, 180°, 270° and 360°. What is its smallest angle of symmetry?",
          "options": [
-          "Its two halves overlap when folded.",
-          "It looks exactly the same.",
-          "It becomes a square.",
-          "It does not look the same."
+          "45°",
+          "180°",
+          "360°",
+          "90°"
          ],
          "answer": 3,
-         "explanation": "The windmill does not look the same after a turn of less than 90°.",
+         "explanation": "The smallest turn that makes the windmill look the same is 90°, because 180° and 360° also match but are larger turns, and 45° does not match at all.",
          "src": [
           {
            "ch": 9,
@@ -56299,6 +56377,11 @@
            "p": 230
           }
          ],
+         "why": {
+          "180°": "It does match, but half a turn is not the smallest, since 90° already matches.",
+          "45°": "At 45° the blades sit between their old positions, so the windmill looks different.",
+          "360°": "A full turn always matches, so it can never be the smallest angle of symmetry."
+         },
          "anchor": "mathematics-g6-ch9-l4-a1",
          "focus": 2
         },
