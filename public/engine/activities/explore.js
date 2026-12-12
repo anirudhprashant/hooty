@@ -72,6 +72,7 @@ export default {
       const out = widget.draw(v, params, still ? 0 : t, sl, touched);
       svg.replaceChildren(...out.kids.filter(Boolean));
       if (readout.textContent !== out.say) readout.textContent = out.say;
+      applyHidden();
     };
     // Challenges that belong to different positions of the first slider ("choose what each of four words means") are
     // independent, so the row shown has to be the one the child is on, not always the first in the list: a banner that
@@ -268,19 +269,38 @@ export default {
         flip.addEventListener('click', () => choose(key, v[key] === lo2 ? hi2 : lo2));
         sync[key] = { input, out: valEl, fill() {}, paintName() { if (!toggle) return; const back = Number(input.value) === hi2; flip.classList.toggle('is-back', back); flipIcon.textContent = back ? '←' : '→'; }, paintOut() { paintOut(valEl, key, v[key]); }, min: lo2, max: hi2 };
         input.addEventListener('input', () => choose(key, Number(input.value)));
-        return el('div', { class: 'explore__chip' }, [
+        const chip = el('div', { class: 'explore__chip' }, [
           el('span', { class: 'explore__chip-label', text: label }),
           toggle ? flip : el('div', { class: 'explore__chip-row' }, [nudge(-1), valEl, nudge(1)]),
           input,
         ]);
+        chip.dataset.controlKey = key;
+        return chip;
       }
-      return el('label', { class: 'explore__control' }, [el('span', { class: 'explore__label' }, [label, out]), input, name]);
+      const lab = el('label', { class: 'explore__control' }, [el('span', { class: 'explore__label' }, [label, out]), input, name]);
+      lab.dataset.controlKey = key;
+      return lab;
     }).filter(Boolean);
     // The chips sit in one tray so they read as a panel of dials rather than four separate fields.
     const controlBlock = steppers && controls.length ? el('div', { class: 'explore__tray' }, controls) : null;
     // A till of six kinds of money is a row of compartments wide enough to read, not two tall columns: a widget
     // asks for three across with `chipCols` and the chips lose their padding, not their 40-unit buttons.
     if (controlBlock && widget.chipCols === 3) controlBlock.classList.add('is-3col');
+    // A control that does nothing for the values on screen is a dead control, so a widget can name
+    // the ones to keep off the tray while another control selects a mode (a height on a sphere).
+    // The range stays in the page inside its hidden chip, so a challenge can still set the value.
+    const applyHidden = () => {
+      if (!widget.hiddenControls) return;
+      const hide = new Set(widget.hiddenControls(v) || []);
+      let shown = 0;
+      for (const node of controls) {
+        const key = node.dataset?.controlKey;
+        if (!key) continue;
+        node.hidden = hide.has(key);
+        if (!node.hidden) shown += 1;
+      }
+      controlBlock?.classList.toggle('is-solo', shown === 1);
+    };
     const pagedBlock = paged.length ? el('div', { class: 'explore__turned' }, paged) : null;
     // A widget can draw its own choices as tappable things (a meaning card, a word tile): the drawn object is the
     // control, and the slider that shares its key follows along, so both ways of choosing stay in step.

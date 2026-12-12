@@ -1804,38 +1804,117 @@ export const WIDGETS = {
   solidvol: {
     steppers: true,
     subject: 'maths', about: 'A cylinder, a cone or a sphere whose radius and height change, with the volume and surface area worked out from the formula. For surface areas and volumes of solids, right circular cylinders, cones, spheres and hemispheres, and combined solids.',
-    sliders: [['pick', 'The solid', 0, 2, 1, 0], ['rr', 'Radius r (cm)', 1, 8, 1, 3], ['ht', 'Height h (cm)', 2, 16, 2, 6]],
-    sliderText: (v, key) => (key === 'pick' ? ['cylinder', 'cone', 'sphere'][v.pick] : ''),
+    // Radius opens at 5 cm, not 3: at r = 3 a sphere's volume and its surface area are the same
+    // number (36 pi either way), and a card that shows 113.1 twice reads as a bug. At 5 they differ.
+    sliders: [['pick', 'The solid', 0, 2, 1, 0], ['rr', 'Radius r (cm)', 1, 8, 1, 5], ['ht', 'Height h (cm)', 2, 16, 2, 8]],
+    // The three solids are tabs on the card itself, so a child picks the shape by tapping it and
+    // the `pick` range is only the card's state.
+    drawnControls: ['pick'],
+    // A sphere has no height: a height control that changes nothing is a dead control, so the chip
+    // goes while a sphere is showing. Its range stays in the page as the state for the other two.
+    hiddenControls: (v) => (v.pick === 2 ? ['ht'] : []),
+    // Both numbers are printed on the clipboard, so the sentence under the card would only repeat them.
+    cardReadout: true,
     draw(v) {
-      const cx = 300, base = 244, k = 10, rr = v.rr * k, hh = v.ht * k, top = base - hh, kids = [];
-      const names = ['cylinder', 'cone', 'sphere'];
-      kids.push(L(40, base + 8, 560, base + 8, '#ddd6ee', 2));
-      if (v.pick === 0) {
-        kids.push(s('ellipse', { cx, cy: base, rx: rr, ry: rr * 0.3, fill: '#cfeeff', stroke: INK, 'stroke-width': 3 }));
-        kids.push(R(cx - rr, top, 2 * rr, hh, '#bfe3ff', { w: 0 }));
-        kids.push(L(cx - rr, top, cx - rr, base, INK, 3), L(cx + rr, top, cx + rr, base, INK, 3));
-        kids.push(s('ellipse', { cx, cy: top, rx: rr, ry: rr * 0.3, fill: '#e6f6ff', stroke: INK, 'stroke-width': 3 }));
-        kids.push(L(cx, top, cx + rr, top, C.o, 3), T(cx + rr / 2, top - 10, `r = ${v.rr}`, { z: 16, f: '#c2510e' }));
-        kids.push(L(cx + rr + 16, top, cx + rr + 16, base, C.g, 3), T(cx + rr + 30, (top + base) / 2 + 5, `h = ${v.ht}`, { z: 16, f: '#058a68', a: 'start' }));
-      } else if (v.pick === 1) {
-        kids.push(s('polygon', { points: `${cx},${top} ${cx - rr},${base} ${cx + rr},${base}`, fill: '#ffe3a3', stroke: INK, 'stroke-width': 3 }));
-        kids.push(s('ellipse', { cx, cy: base, rx: rr, ry: rr * 0.3, fill: '#ffd27a', stroke: INK, 'stroke-width': 3 }));
-        kids.push(L(cx, top, cx, base, INK, 2, { 'stroke-dasharray': '6 6' }));
-        kids.push(L(cx, base, cx + rr, base, C.o, 3), T(cx + rr / 2, base + 23, `r = ${v.rr}`, { z: 16, f: '#c2510e' }));
-        kids.push(T(cx + 10, (top + base) / 2 + 5, `h = ${v.ht}`, { z: 16, f: '#058a68', a: 'start' }));
+      const solid = Math.max(0, Math.min(2, v.pick | 0));
+      const rrCm = Math.max(1, Math.min(8, v.rr | 0)), htCm = Math.max(2, Math.min(16, v.ht | 0));
+      const cx = 206, SURF = 244, k = 10, rr = rrCm * k, hh = htCm * k, ry = rr * 0.32;
+      const bcy = SURF - ry, top = bcy - hh, kids = [];
+      // A shop bench at the back of a classroom: warm wall, lamp, a wooden top with grain, and the
+      // solid standing on it where its lowest edge meets the wood instead of sinking through it.
+      kids.push(s('defs', {}, [
+        s('linearGradient', { id: 'sv-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF8E8' }), s('stop', { offset: '100%', 'stop-color': '#FFE9C4' })]),
+        s('radialGradient', { id: 'sv-glow', gradientUnits: 'userSpaceOnUse', cx: '96', cy: '28', r: '170' }, [s('stop', { offset: '0%', 'stop-color': '#FFE7A8', 'stop-opacity': '0.65' }), s('stop', { offset: '100%', 'stop-color': '#FFE7A8', 'stop-opacity': '0' })]),
+        s('linearGradient', { id: 'sv-bench', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F5DCAF' }), s('stop', { offset: '100%', 'stop-color': '#E7C28A' })]),
+        s('linearGradient', { id: 'sv-side', x1: '0', y1: '0', x2: '1', y2: '0' }, [s('stop', { offset: '0%', 'stop-color': '#EFF9FF' }), s('stop', { offset: '24%', 'stop-color': '#D2EEFF' }), s('stop', { offset: '72%', 'stop-color': '#A6D5F0' }), s('stop', { offset: '100%', 'stop-color': '#82BBDE' })]),
+        s('radialGradient', { id: 'sv-ball', cx: '34%', cy: '28%', r: '80%' }, [s('stop', { offset: '0%', 'stop-color': '#F6FDFF' }), s('stop', { offset: '46%', 'stop-color': '#CBEAFB' }), s('stop', { offset: '100%', 'stop-color': '#89C2E2' })]),
+        s('linearGradient', { id: 'sv-paper', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFFDF7' }), s('stop', { offset: '100%', 'stop-color': '#FFF7E6' })]),
+      ]));
+      kids.push(R(0, 0, W, 220, 'url(#sv-wall)', { w: 0 }));
+      kids.push(s('circle', { cx: 96, cy: 28, r: 170, fill: 'url(#sv-glow)' }));
+      kids.push(R(0, 220, W, 80, 'url(#sv-bench)', { w: 0 }));
+      kids.push(R(0, 220, W, 5, 'rgba(255,255,255,0.4)', { w: 0 }));
+      kids.push(L(0, 220, W, 220, '#C99C5E', 2.2));
+      for (const [gy, ga] of [[234, 0.13], [252, 0.1], [274, 0.075]]) kids.push(s('path', { d: `M 8 ${gy} q 110 -3 206 0 t 386 0`, fill: 'none', stroke: '#C99C5E', 'stroke-width': 1.4, opacity: ga }));
+      kids.push(s('ellipse', { cx: 552, cy: 282, rx: 12, ry: 4.5, fill: 'none', stroke: '#C99C5E', 'stroke-width': 1.4, opacity: 0.5 }));
+      kids.push(s('ellipse', { cx: 552, cy: 282, rx: 5, ry: 2, fill: '#C99C5E', opacity: 0.3 }));
+      // The formula is what the picture is proving; it sits on the wall like a note above the bench.
+      const formula = solid === 0 ? 'V = π r² h   ;   S = 2 π r (r + h)'
+        : solid === 1 ? 'V = π r² h / 3   ;   S = π r (r + slant)'
+          : 'V = 4/3 π r³   ;   S = 4 π r²';
+      kids.push(T(24, 26, formula, { z: 18.5, w: 800, a: 'start' }));
+      // The clipboard is the one read-out: how much the solid fills, and how much paint would cover it.
+      kids.push(R(408, 44, 182, 180, 'rgba(90,60,20,0.13)', { w: 0, r: 12 }));
+      kids.push(R(404, 40, 182, 180, 'url(#sv-paper)', { w: 2.4, s: '#D8C49C', r: 10 }));
+      kids.push(R(480, 33, 30, 15, '#B9C3C9', { w: 1.8, s: '#5E6B72', r: 4 }));
+      kids.push(s('circle', { cx: 495, cy: 40.5, r: 2.2, fill: '#5E6B72' }));
+      // A shadow on the wood under the solid, then the solid itself. The cylinder's and cone's
+      // lowest front edge is placed on SURF, so the object rests on the bench rather than sinking in.
+      kids.push(s('ellipse', { cx, cy: SURF + 4, rx: rr * 1.06 + 8, ry: 8, fill: 'rgba(80,55,20,0.18)' }));
+      const arrowL = (x, y, col) => s('path', { d: `M ${x} ${y} l 9 -4.5 l 0 9 Z`, fill: col });
+      const arrowUp = (x, y, col) => s('path', { d: `M ${x} ${y} l -4 9 l 8 0 Z`, fill: col });
+      const arrowDown = (x, y, col) => s('path', { d: `M ${x} ${y} l -4 -9 l 8 0 Z`, fill: col });
+      const tag = (x, y, str, anchor = 'middle') => s('text', { x, y, 'text-anchor': anchor, 'font-size': 16, 'font-weight': 800, fill: '#C2510E', 'font-family': 'sans-serif', stroke: '#FFF8E6', 'stroke-width': 4.5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, str);
+      // The two measures the card is about, from the shape's own rule.
+      const volFor = (pick, r, h) => (pick === 0 ? Math.PI * r * r * h : pick === 1 ? (Math.PI * r * r * h) / 3 : (4 * Math.PI * r ** 3) / 3);
+      const areaFor = (pick, r, h) => (pick === 0 ? 2 * Math.PI * r * (r + h) : pick === 1 ? Math.PI * r * (r + Math.hypot(r, h)) : 4 * Math.PI * r * r);
+      if (solid === 0) {
+        kids.push(s('ellipse', { cx, cy: bcy, rx: rr, ry, fill: '#A9D8F2', stroke: INK, 'stroke-width': 3 }));
+        kids.push(R(cx - rr, top, 2 * rr, hh, 'url(#sv-side)', { w: 0 }));
+        kids.push(L(cx - rr, top, cx - rr, bcy, INK, 3), L(cx + rr, top, cx + rr, bcy, INK, 3));
+        kids.push(s('path', { d: `M ${cx - rr} ${bcy} A ${rr} ${ry} 0 0 0 ${cx + rr} ${bcy}`, fill: 'none', stroke: INK, 'stroke-width': 3 }));
+        kids.push(s('ellipse', { cx, cy: top, rx: rr, ry, fill: '#EAF8FF', stroke: INK, 'stroke-width': 3 }));
+        kids.push(s('ellipse', { cx, cy: top, rx: Math.max(2, rr - 7), ry: Math.max(2, ry - 3), fill: 'none', stroke: '#9ED2EF', 'stroke-width': 2 }));
+        kids.push(s('path', { d: `M ${cx - rr + 6} ${top + 8} L ${cx - rr + 6} ${bcy - 5}`, stroke: 'rgba(255,255,255,0.75)', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+        kids.push(L(cx, top, cx - rr, top, C.o, 2.6), CIRC(cx, top, 3, INK, { w: 0 }), arrowL(cx - rr, top, C.o));
+        kids.push(tag(cx - rr - 8, top + 5, `r = ${rrCm} cm`, 'end'));
+        const hx = cx + rr + 28;
+        kids.push(L(cx + rr, top, hx, top, 'rgba(6,167,125,0.45)', 1.4, { 'stroke-dasharray': '4 4' }));
+        kids.push(L(cx + rr, bcy, hx, bcy, 'rgba(6,167,125,0.45)', 1.4, { 'stroke-dasharray': '4 4' }));
+        kids.push(L(hx, top, hx, bcy, C.g, 2.4), arrowUp(hx, top, C.g), arrowDown(hx, bcy, C.g));
+        kids.push(T(hx + 9, (top + bcy) / 2 + 6, `h = ${htCm} cm`, { z: 16, w: 800, a: 'start', f: '#05795C' }));
+      } else if (solid === 1) {
+        const apex = bcy - hh, hx = cx + rr + 24;
+        kids.push(s('ellipse', { cx, cy: bcy, rx: rr, ry, fill: '#A9D8F2', stroke: INK, 'stroke-width': 3 }));
+        kids.push(s('polygon', { points: `${cx},${apex} ${cx - rr},${bcy} ${cx + rr},${bcy}`, fill: 'url(#sv-side)' }));
+        kids.push(L(cx, apex, cx - rr, bcy, INK, 3), L(cx, apex, cx + rr, bcy, INK, 3));
+        kids.push(s('path', { d: `M ${cx - 3} ${apex + 12} L ${cx - rr + 10} ${bcy - 5}`, stroke: 'rgba(255,255,255,0.7)', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+        kids.push(L(cx, apex, cx, bcy, 'rgba(5,121,92,0.7)', 1.8, { 'stroke-dasharray': '5 5' }));
+        kids.push(L(cx, apex, hx, apex, 'rgba(6,167,125,0.45)', 1.4, { 'stroke-dasharray': '4 4' }));
+        kids.push(L(cx + rr, bcy, hx, bcy, 'rgba(6,167,125,0.45)', 1.4, { 'stroke-dasharray': '4 4' }));
+        kids.push(L(hx, apex, hx, bcy, C.g, 2.4), arrowUp(hx, apex, C.g), arrowDown(hx, bcy, C.g));
+        kids.push(T(hx + 9, (apex + bcy) / 2 + 6, `h = ${htCm} cm`, { z: 16, w: 800, a: 'start', f: '#05795C' }));
+        kids.push(L(cx, bcy, cx - rr, bcy, C.o, 2.6), CIRC(cx, bcy, 3, INK, { w: 0 }), arrowL(cx - rr, bcy, C.o));
+        kids.push(tag(cx - rr - 8, bcy + 5, `r = ${rrCm} cm`, 'end'));
       } else {
-        kids.push(CIRC(cx, 150, rr, '#cfeeff', { w: 3 }));
-        kids.push(s('ellipse', { cx, cy: 150, rx: rr, ry: rr * 0.35, fill: 'none', stroke: '#8ecae6', 'stroke-width': 2 }));
-        kids.push(L(cx, 150, cx + rr, 150, C.o, 3), T(cx + rr / 2, 140, `r = ${v.rr}`, { z: 16, f: '#c2510e' }));
+        const cy = SURF - rr;
+        kids.push(CIRC(cx, cy, rr, 'url(#sv-ball)', { w: 3 }));
+        kids.push(s('ellipse', { cx, cy, rx: rr, ry: rr * 0.32, fill: 'none', stroke: 'rgba(42,26,74,0.3)', 'stroke-width': 2 }));
+        kids.push(s('ellipse', { cx: cx - rr * 0.34, cy: cy - rr * 0.4, rx: rr * 0.27, ry: rr * 0.17, fill: 'rgba(255,255,255,0.72)', transform: `rotate(-24 ${cx - rr * 0.34} ${cy - rr * 0.4})` }));
+        kids.push(L(cx, cy, cx - rr, cy, C.o, 2.6), CIRC(cx, cy, 3, INK, { w: 0 }), arrowL(cx - rr, cy, C.o));
+        kids.push(tag(cx - rr - 8, cy + 5, `r = ${rrCm} cm`, 'end'));
       }
-      const vol = v.pick === 0 ? Math.PI * v.rr ** 2 * v.ht : v.pick === 1 ? (Math.PI * v.rr ** 2 * v.ht) / 3 : (4 * Math.PI * v.rr ** 3) / 3;
-      const area = v.pick === 0 ? 2 * Math.PI * v.rr * (v.rr + v.ht) : v.pick === 1 ? Math.PI * v.rr * (v.rr + Math.hypot(v.rr, v.ht)) : 4 * Math.PI * v.rr ** 2;
-      const rule = v.pick === 0 ? 'V = pi x r x r x h' : v.pick === 1 ? 'V = one third of pi x r x r x h' : 'V = four thirds of pi x r x r x r';
-      kids.push(T(300, 26, rule, { z: 17, f: '#4b3a6b' }));
-      kids.push(T(300, 272, `volume = ${num(vol, 1)} cm3`, { z: 16, f: '#4b3a6b' }), T(300, 292, `surface area = ${num(area, 1)} cm2`, { z: 16, f: '#4b3a6b' }));
-      const say = v.pick === 2
-        ? `The sphere has radius ${v.rr} cm. Volume = 4/3 x pi x ${v.rr} x ${v.rr} x ${v.rr} = ${num(vol, 1)} cm3. Surface area = 4 x pi x ${v.rr} x ${v.rr} = ${num(area, 1)} cm2. The height slider does not change a sphere.`
-        : `The ${names[v.pick]} has radius ${v.rr} cm and height ${v.ht} cm. Volume = ${num(vol, 1)} cm3 and surface area = ${num(area, 1)} cm2.`;
+      // The three shapes are tabs on the bench: the card is the control, and a tap sets the range.
+      ['cylinder', 'cone', 'sphere'].forEach((name, i) => {
+        const tx = 24 + i * 100, ty = 260, tw = 92, th = 32, on = solid === i;
+        kids.push(s('g', { 'data-choice': `pick:${i}`, role: 'button', tabindex: '0', 'aria-label': `Show a ${name}`, style: 'cursor:pointer' }, [
+          R(tx + 2, ty + 3, tw, th, 'rgba(80,55,20,0.14)', { w: 0, r: 9 }),
+          R(tx, ty, tw, th, on ? '#FFF3D6' : '#F7E7C8', { w: on ? 2.6 : 1.6, s: on ? C.o : '#D9BE8F', r: 9 }),
+          T(tx + tw / 2, ty + 21, name, { z: 15, w: on ? 800 : 600, f: on ? INK : '#6B5A3E' }),
+        ]));
+      });
+      // One read-out, printed on the clipboard.
+      kids.push(T(418, 66, 'FILLS · VOLUME', { z: 14.5, w: 800, a: 'start', f: '#8A6A3A' }));
+      kids.push(T(495, 102, num(volFor(solid, rrCm, htCm), 1), { z: 42, w: 800, f: '#2F2440' }));
+      kids.push(T(495, 118, 'cm³', { z: 15, w: 700, f: '#7A6742' }));
+      kids.push(L(418, 130, 572, 130, '#E6D8BC', 1.6));
+      kids.push(T(418, 156, 'COVERS · SURFACE', { z: 14.5, w: 800, a: 'start', f: '#8A6A3A' }));
+      kids.push(T(495, 192, num(areaFor(solid, rrCm, htCm), 1), { z: 42, w: 800, f: '#2F2440' }));
+      kids.push(T(495, 208, 'cm²', { z: 15, w: 700, f: '#7A6742' }));
+      const vol = volFor(solid, rrCm, htCm), area = areaFor(solid, rrCm, htCm);
+      const say = solid === 2
+        ? `A sphere with a radius of ${rrCm} cm holds ${num(vol, 1)} cubic centimetres; its whole surface is ${num(area, 1)} square centimetres.`
+        : `A ${['cylinder', 'cone'][solid]} with a radius of ${rrCm} cm and a height of ${htCm} cm holds ${num(vol, 1)} cubic centimetres; its whole surface is ${num(area, 1)} square centimetres.`;
       return { kids, say };
     },
   },
