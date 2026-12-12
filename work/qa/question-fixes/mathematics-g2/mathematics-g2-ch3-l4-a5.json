@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch3-l4",
+ "id": "mathematics-g2-ch3-l4-a5",
+ "fails": [
+  "no-reason-given",
+  "answer-guessable"
+ ],
+ "before": {
+  "prompt": "Which number is common to skips in twos, threes, and fives?",
+  "options": [
+   "10",
+   "15",
+   "20",
+   "30"
+  ],
+  "answer": 3,
+  "explanation": "30 is reached by skips of 2, 3, and 5."
+ },
+ "after": {
+  "prompt": "Which number is reached by skips of 3 and skips of 5, but NOT by skips of 2?",
+  "options": [
+   "15",
+   "30",
+   "20",
+   "10"
+  ],
+  "answer": 0,
+  "explanation": "15 is in the threes (3, 6, 9, 12, 15) and in the fives (5, 10, 15). It is odd, so skips of 2 never land on it. 30 is in the threes and fives too, but it is even.",
+  "why": {
+   "30": "30 is also reached by skips of 2, so it does not fit.",
+   "20": "20 is not reached by skips of 3.",
+   "10": "10 is not reached by skips of 3."
+  }
+ },
+ "why": "the old card asked for a common multiple, which every option but the key failed for a single reason; the new one needs all three skip rules held at once"
+}

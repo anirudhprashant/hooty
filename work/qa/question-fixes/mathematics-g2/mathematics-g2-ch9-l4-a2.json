@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch9-l4",
+ "id": "mathematics-g2-ch9-l4-a2",
+ "fails": [
+  "needs-the-trip-table",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Which time is given in the trip entry for 24 November?",
+  "options": [
+   "8:25 in the morning",
+   "1:15 in the afternoon",
+   "10:00 at night",
+   "5:00 in the evening"
+  ],
+  "answer": 0,
+  "explanation": "This time comes from the trip entry for 24 November."
+ },
+ "after": {
+  "prompt": "The trip starts at 8:25 in the morning and the journey entry is at 1:15 in the afternoon. Which time comes between them?",
+  "options": [
+   "11:00 in the morning",
+   "7:00 in the morning",
+   "3:00 in the afternoon",
+   "8:25 in the morning"
+  ],
+  "answer": 0,
+  "explanation": "11:00 in the morning is after 8:25 in the morning and before 1:15 in the afternoon, so it comes between the two entries.",
+  "why": {
+   "7:00 in the morning": "7:00 is before the trip starts at 8:25.",
+   "3:00 in the afternoon": "3:00 is after the journey entry at 1:15.",
+   "8:25 in the morning": "8:25 is the start time itself, not between the two."
+  }
+ },
+ "why": "the old card asked which time the trip entry gives, which needs the trip table; the new one gives both times and asks for a time between them"
+}

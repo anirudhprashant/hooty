@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch3-l1",
+ "id": "mathematics-g2-ch3-l1-a6",
+ "fails": [
+  "no-reason-given",
+  "needs-a-figure-the-card-does-not-carry"
+ ],
+ "before": {
+  "prompt": "Which flower does the butterfly reach?",
+  "options": [
+   "Pink flower",
+   "Red flower",
+   "Yellow flower",
+   "Blue flower"
+  ],
+  "answer": 0,
+  "explanation": "The butterfly moves forward and reaches the pink flower."
+ },
+ "after": {
+  "prompt": "The butterfly sits on flower 12. It moves forward 3 flowers. Which flower does it reach?",
+  "options": [
+   "15",
+   "9",
+   "12",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "Moving forward means counting on. From 12, three steps forward are 13, 14, 15, so the butterfly reaches flower 15.",
+  "why": {
+   "9": "You moved backwards instead of forwards.",
+   "12": "You kept the starting flower.",
+   "3": "You counted the steps, not the flower reached."
+  }
+ },
+ "why": "the old card asked which flower a butterfly reached, but the picture it depends on is not on the card; the new one gives the position and step"
+}

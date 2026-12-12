@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch8-l6",
+ "id": "mathematics-g2-ch8-l6-c7",
+ "fails": [
+  "absurd-distractor",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A market stall has 29 mangoes and fills each tray with 9 mangoes. How many mangoes are left after making as many full trays as possible?",
+  "options": [
+   "20",
+   "2",
+   "-20",
+   "29/9"
+  ],
+  "answer": 1,
+  "explanation": "There are 29 mangoes in all. Each full tray holds 9 mangoes. The mangoes that do not fill a complete tray are the remainder. 29 leaves 2 mangoes after the full trays are made."
+ },
+ "after": {
+  "prompt": "A stall packs 29 mangoes into trays of 9, making as many full trays as possible. How many mangoes are left over?",
+  "options": [
+   "2",
+   "3",
+   "7",
+   "20"
+  ],
+  "answer": 0,
+  "explanation": "Three trays hold 27 mangoes, and 29 − 27 = 2, so 2 mangoes are left over. A fourth tray would need 7 more mangoes, which is why 7 is not the leftover.",
+  "why": {
+   "3": "You counted the full trays instead of the leftover mangoes.",
+   "7": "You counted how many more mangoes a fourth tray needs.",
+   "20": "You took away one tray of 9 instead of three."
+  }
+ },
+ "why": "the old card offered −20 and 29/9, neither possible in Class 2; the new distractors are the count of trays, the gap to a full tray, and a single-tray subtraction"
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch5-l4",
+ "id": "mathematics-g2-ch5-l4-d4",
+ "fails": [
+  "options-are-permutations",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "You plan three pictures for home. The first has different types. The second has any three types. The last uses all types. Which task order fits?",
+  "options": [
+   "Task A, Task B, then Task C.",
+   "Task B, Task A, then Task C.",
+   "Task C, Task B, then Task A.",
+   "Task B, Task C, then Task A."
+  ],
+  "answer": 0,
+  "explanation": null
+ },
+ "after": {
+  "prompt": "A rangoli uses 2 vertical lines, 2 horizontal lines and 1 slanting line. How many TYPES of lines does it use?",
+  "options": [
+   "3",
+   "5",
+   "2",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "The types are vertical, horizontal and slanting. That is 3 types, even though there are 5 lines in all.",
+  "why": {
+   "5": "You counted every line instead of the types.",
+   "2": "You missed the slanting type.",
+   "1": "You treated all straight lines as one type."
+  }
+ },
+ "why": "the old card offered four orders of Task A/B/C, so nothing could be worked out; the new one separates types from single lines, the lesson’s real distinction"
+}
