@@ -1,97 +1,101 @@
-# teach handoff — 12 Dec, pass 4 (checkpoint reveals answer the ask: #382, #350)
+# teach handoff — 12 Dec, pass 5 (#388: the mixed-number rule names its only case)
 
-*Earlier passes (#276 pass 3, #276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261) are in the private repo's history.*
+*Earlier passes (#382/#350 pass 4, #276 pass 3, #276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261) are in the private repo's history.*
 
 ## What this pass was
 
-Queue **#350 → #326 → #382**: checkpoint reveals that do not answer the question they ask. Two
-deterministic rules in `tools/checkpoint_text.py` and one source sentence. No pack was hand-patched.
+Queue **#388**: `mathematics-g6 ch7-l4` taught a rule without its example — "Some fractions greater
+than one cannot be written as mixed numbers" — which reads as if an arbitrary improper fraction can
+fail. The textbook's own answer (p191) is "No. For example: 8/4 = 2 cannot be written as a mixed
+number"; the extractor had dropped the example, leaving the rule undefined. The critic called it a
+false rule; the card's actual fault is that it named no case and gave no reason. Fixed in the chapter
+source, not in the pack.
 
 ## What changed
 
-- **`tools/checkpoint_text.py`, commit `bb2c61f9` on `shift/teach`:**
-  - **A "why" reveal centres on the stated cause, not the search for one.** `_trim`'s first pick already
-    preferred the sentence sharing most words with the question; it now breaks that tie toward a sentence that
-    states a cause ("ignorance and attachment cause suffering") over one that names the cause as an object
-    ("he searched for the cause of human suffering"). `_states_cause` accepts because/since/therefore/hence/
-    due to/leads to, or "cause(s) X" but not "cause of". This fixes class6-sst ch7-l4.
-  - **A hook with two questions asks the section the page teaches.** A two-`?` hook never has one paragraph
-    that answers both halves; scoring picked whichever half shared a word and revealed a narrative opener
-    ("You find that Indian culture is thousands of years old." for a question about the Vedas). Such a hook now
-    takes the section form — "In your own words: <title>" — choosing the concept card whose title answers most
-    of the hook, and revealing that section's own paragraph. Four such hooks exist catalogue-wide.
-- **`work/science-g9/ch01/ship/1.json` + `lessons/1.json`** (#350): the first concept sentence is now the
-  page's own answer, in the page's own words: *"Curiosity and careful exploration help us understand the
-  world: we observe closely, ask questions, and find out how things work."* The NCERT page says "science
-  invited you to be curious and observe the world closely, to ask questions, and to find out how things work"
-  and "we can organise our understanding of the world". Previously the hook's answer shared no word with the
-  hook, so the chooser revealed "Careful exploration has a purpose, and magnifying glasses help you notice
-  patterns" (a purpose and an example, no how) for three verify passes.
-- Rebuilt the five books whose checkpoints changed to verify them locally (`sst6`, `science-g9`, `mathematics-g9`,
-  `mathematics-g6`, `the-world-around-us-g3`); the generated packs are discarded, not committed, and
-  `publish.py` rebuilds every book from the sources anyway.
+- **`work/mathematics-g6/ch07/ship/4.json`, concept `ch7-l4-a6`:** the last sentence is now
+  *"A mixed number must have a fractional part. Eight fourths equals 2, which has no fractional part,
+  so it is written as the whole number 2, not as a mixed number."* Key point 3 is
+  *"Eight fourths equals 2, a whole number, so it is not written as a mixed number."*
+- **`work/mathematics-g6/ch07/reading.json` (lesson 4 passage):** the same claim is now
+  *"Eight fourths is different: it equals 2, a whole number with no fractional part, so it is written
+  as 2, not as a mixed number."* The passage is the card a child reads before the lesson.
+- Rebuilt `mathematics-g6` (`SPARKLE_SUBJECT=mathematics-g6 python3 tools/assemble-pack.py`), checked
+  the pack, played the lesson. The generated pack is discarded, not committed.
+- No other card in the book mentions this rule (`grep "cannot be written as mixed"` now hits only
+  `facts.json`/`facts_raw.json`, which the assembler does not read). If the chapter is ever
+  re-deepened, the condense step needs the example too; the book is finished, so nothing regenerates it.
 
 ## Numbers
 
 | Measure | before | after |
 |---|---|---|
-| checkpoints in the catalogue | 3,097 | **3,097** |
-| checkpoints changed by the rule (measured by re-running `choose` on every built lesson) | — | **8** (4 why re-centres, 4 two-question hooks) |
-| `checkpoint-match --check` | 3,097, no-answer 0, echo 0 | **no-answer 0, echo 0**, words 2,970 + section 127, echo-prompt 9, reveal-ahead 16, restatement 1 (advisory unchanged) |
-| `lesson-audit` whole catalogue (local packs) | 1,089 (825 / 616 / 145 / 122) | **1,084 (826 / 617 / 138 / 122)**, no-checkpoint 0 |
-| `validate-pack` on the five rebuilt books | — | **All good** |
-| `figure-refs --check` | 0 / 0 | **0 packs, 0 sources** |
-| `fold-concept` science-g9 at 390×844 | — | **96 cards measured, 0 over the fold** |
+| the card's sentence | "Some fractions greater than one cannot be written as mixed numbers." | **8/4 = 2 named, with the fractional-part reason** |
+| `lesson-audit` whole catalogue (local packs) | 1,082 (826 / 617 / 137 / 121) | **1,082 (826 / 617 / 137 / 121)**, no-checkpoint 0 |
+| `lesson-audit --book mathematics-g6` | 14 flags | **14 flags** (12 no-interaction / 9 same-shape / 2 long-prompt); `ch7-l4` not flagged |
+| `checkpoint-match --check --book mathematics-g6` | 58, no-answer 0, echo 0 | **58, no-answer 0, echo 0**, echo-prompt 1 |
+| `validate-pack` mathematics-g6 | — | **All good** (only the pre-existing ch5-l4-a6 drop and difficulty warnings) |
+| `check-media` | 4,172 pictures, 0 problems | **4,172 pictures, 0 problems** |
 
-The 5-lesson drop is `feedback-thin` (−7) with same-shape and no-interaction +1 each; it comes from rebuilding
-those five books from their current sources (plain-English rewrites and applied question fixes now in the packs),
-not from the checkpoint rule. No check got worse at book level.
+The brief's 1,103 (823/616/161/122) is the pre-publish local number; the current local packs (the
+integrator's `30ca81b3` state) measure **1,082**, the same number the 11:05 integrator reported. This
+edit changes one concept body and one passage sentence; none of the four checks can move.
 
 ## What I looked at (390×844, local server 8153)
 
-- `class6-sst-ch7-l4` played **26 steps clean**. The reveal now reads *"He gained enlightenment. Enlightenment
-  means deep understanding. He taught that ignorance and attachment cause suffering."* (was "He searched for the
-  cause of human suffering…"). Three ticks, Next bottom **756/844**.
-- `science-g9-ch1-l1` played **26 steps clean**. The reveal is the new answering sentence verbatim, Next
-  **756/844**; `fold-concept` measured the lengthened concept card as fitting.
-- `class6-sst-ch11-l6` played **23 steps clean**; the section ask reveals *"Panchayati Raj lets villagers take
-  part. It includes developing villages and local areas."*, Next **732/844**.
-- Wrong pick on purpose, class6-sst ch7-l4 Jataka MCQ: feedback reads *"The Jataka tales tell stories about the
-  Buddha's earlier births."* — a restatement, not a reason. That is the pre-existing in-lesson-card family
-  (#28 / #75), not a checkpoint defect; left for the critic/apply queue rather than hand-patched here.
-- The third tick can sit below the visible reveal panel; the panel scrolls with a fade (`.reveal.is-cut`), so
-  nothing is lost and Next stays whole.
+- `mathematics-g6-ch7-l4` played **37 steps clean, 10/10, celebrated**. The a6 concept card reads
+  *"A mixed number must have a fractional part. Eight fourths equals 2, which has no fractional part,
+  so it is written as the whole number 2, not as a mixed number."* The card is paginated by the
+  engine's own dots; the last sentence is on its second page, Next whole, nothing lost. The passage
+  card carries the new sentence (the passage scrolls, +862 px at 390 as before).
+- A wrong pick on `ch7-l4-a3` ("Which fraction equals two and two thirds?" → "Two thirds") reads
+  *"This is only the fractional part; the two whole units are missing."* Another wrong pick
+  ("Three eighths") reads *"This is a fraction smaller than one, with the numbers upside down."* Both
+  name the misconception, and the feedback body gives the 2×3+2 working.
+- **The checkpoint on this lesson is still wrong, and I reopened #382 rather than hand-patching it.**
+  Hook "How do you compare a fraction with one whole?" reveals *"Imagine meeting fractions during this
+  tour. You may wonder how each compares with one whole unit."* (the passage's narrative opener) and
+  ticks *"It equals one whole unit plus one half."* / *"This fraction is also greater than one unit."*
+  from the passage's second paragraph. The answering sentences are in concept a1 and the passage's
+  next two sentences. `choose()` ties passage p1/p2 and concept a6 at overlap 2 and picks the
+  shortest passage (274 chars); `_trim` then picks the sentence sharing the most hook words. This is
+  the same family the last pass's rules fixed for "why" and two-question hooks, but a one-question
+  hook whose passage opener echoes the hook is not covered.
 
 ## What is left, honestly
 
-- **#326's four cards are untouched** (science-g8 ch2-l1 and ch9-l4, class6-science ch7-l1, hindi-g7 ch7-l6).
-  The new rule may not move them; verify should re-test them live after the next publish.
-- `class6-sst-ch2-l6`'s section ask now reveals "Why oceans matter" (rain/water cycle), not the "under the
-  waves" half. It is coherent as a section ask, but it is not both halves of the old hook.
-- **#366** (`assemble-pack.py` skips sst6 ch1), then **#276's remaining 98 single-paragraph 10+ walls**
-  (class6-science 14 next), then **#326**.
-- **Queue order note:** the 05:55 integrator filed **#386** (hook lands after the reading on 20 lessons) and
-  **#387** (seven checkpoints tick a keyword-only sentence), which now sit ahead of #366; this pass had already
-  started on #350 when they appeared.
-- `mathematics-g6-ch5-l4-a6` is still dropped by the validator (`dropping invalid activities`); that is the
-  pre-existing #176 (three identical "2" tiles), unchanged by this pass.
-- Audio: the science-g9 ch1-l1 concept chunk changed, so its clip is new; the audio sync timer records it after
-  the integrator's publish. No new words were introduced.
+- **#382 reopened** with the case above. It is not one card: **36 checkpoints catalogue-wide have an
+  "Imagine…" sentence in their reveal text**, and several are the same setup-not-answer shape (class6-sst ch2-l4,
+  ch5-l3, mathematics-g6 ch7-l3, …). The next checkpoint pass should start from that list, not from
+  this card. The lever is `checkpoint_text._trim`: its first pick is raw `overlap`, while
+  `_answer_score` already scores the answering sentence higher (8 vs 2 on this card). Change one,
+  measure the changed set by re-running `choose` over every built lesson, and do not lower the
+  no-answer/echo gates to make the number move.
+- **#386** (hook lands after the concept/checkpoint/sim on 20 lessons), **#387** (7 checkpoints tick a
+  keyword-only sentence), **#366** (`assemble-pack.py` skips sst6 ch1), **#326**'s four cards, then
+  **#276**'s 98 single-paragraph 10+ walls (class6-science 14 first).
+- **#388 is fixed in the source** for the integrator to verify live after the next publish. The live
+  card must read the 8/4 sentence; the passage must read "Eight fourths is different…".
+- Audio: the a6 concept body changed, so its clip is stale until `hooty-audio-sync.timer` records the
+  new chunk after the publish. No new words beyond the book's own "eight fourths", "fractional part",
+  "whole number"; do not go looking for missing clips before the timer runs.
 
 ## For the integrator
 
-- **Merge `shift/teach` (`bb2c61f9`) before the next publish.** The checkpoint rule is global: publish rebuilds
-  every book, so all 43 get the new chooser even though only five were rebuilt locally. The rebuilt packs are
-  **not** committed.
-- After publish, the verifiable checks are `checkpoint-match --check` (no-answer 0, echo 0), `lesson-audit`
-  (no-checkpoint 0), and the two cards: `class6-sst ch7-l4` must reveal the ignorance/attachment sentence, and
-  `science-g9 ch1-l1` must reveal the new first sentence.
+- **Merge `shift/teach` (this handoff commit).** The source edit is in the shared work tree
+  (`work/mathematics-g6/ch07/ship/4.json`, `reading.json`) and `work/*` is gitignored, so it is not in
+  the branch; `backup-work.sh` carries it in the private repo. The publish rebuilds
+  `mathematics-g6` from those sources.
+- After publish, the verifiable check is one card: open `mathematics-g6-ch7-l4` at 390, step 3
+  (concept a6), and read the 8/4 sentence; the passage must carry "Eight fourths is different…".
+  `lesson-audit` must stay no-checkpoint 0; the ch7-l4 checkpoint reveal is #382, not this fix.
 
 ## Queue next
 
-1. **#386** — the hook card lands after the concept, checkpoint and sim on 20 lessons; assembler ordering.
-2. **#387** — seven checkpoints tick a sentence that only names the lesson's keyword.
-3. **#366** — sst6 chapter 1 is hand-assembled and skipped by the assembler; fixes to its ship files never reach
-   a child. Needs its own rebuild-and-diff pass.
-4. **#276** — remaining 98 walls, class6-science 14 first (`python3 tools/split-concepts.py --list 10`).
-5. **#326** re-test live once `bb2c61f9` is published.
+1. **#382 (reopened)** — 36 checkpoints reveal an "Imagine…" setup; start from the list, fix
+   `checkpoint_text._trim`/`choose`, measure the changed set.
+2. **#386** — the hook card lands after the concept, checkpoint and sim on 20 lessons; assembler ordering.
+3. **#387** — seven checkpoints tick a sentence that only names the lesson's keyword.
+4. **#366** — sst6 chapter 1 is hand-assembled and skipped by the assembler; needs its own rebuild-and-diff pass.
+5. **#276** — remaining 98 walls, class6-science 14 first (`python3 tools/split-concepts.py --list 10`).
+6. **#326** re-test live once `bb2c61f9` is published.
