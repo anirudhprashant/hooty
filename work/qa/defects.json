@@ -7386,7 +7386,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-12 02:03",
-   "status": "fixed",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -7394,11 +7394,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "checkpoint_text.py: (1) a why reveal breaks an equal-overlap tie toward a sentence that states a cause (because/since/therefore/hence/due to/leads to, or cause(s) X but never cause of), so class6-sst ch7-l4 now reveals 'He taught that ignorance and attachment cause suffering'; (2) a hook with two questions takes the section form 'In your own words: <title>', the concept card whose title answers most of it, revealing its own paragraph (4 such hooks catalogue-wide, all previously narrative openers). Re-ran choose() over all 3,097 built lessons: 8 checkpoints changed (4 why re-centres, 4 two-question hooks). checkpoint-match --check no-answer 0, echo 0, words 2,970 + section 127. Played at 390x844: class6-sst ch7-l4 26 steps clean, reveal the cause sentence, Next 756/844; ch11-l6 23 steps clean, Next 732/844."
+    },
+    {
+     "at": "2026-12-12 16:04",
+     "to": "open",
+     "why": "Still on mathematics-g6 ch7-l4 at 390x844 (rebuilt pack, REVEAL=): hook 'How do you compare a fraction with one whole?' reveals the passage's narrative opener 'Imagine meeting fractions during this tour. You may wonder how each compares with one whole unit.' and ticks 'It equals one whole unit plus one half.' / 'This fraction is also greater than one unit.' from the passage's second paragraph. The answering sentences are in concept a1 ('A fraction smaller than one unit has a numerator smaller than its denominator...') and the passage's next two sentences; choose() ties passage p1/p2 and concept a6 at overlap 2 and picks the shortest passage (274 chars), then _trim picks the sentence sharing the most hook words. checkpoint-match --check --book mathematics-g6 still reports no-answer 0 because 'compares ... one whole unit' shares the question's words. 36 checkpoints catalogue-wide reveal a sentence starting 'Imagine...'; the tie-break/#382 fix does not cover a one-question hook whose passage opener echoes the hook.",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-12 10:08",
    "fix_commit": "bb2c61f9",
-   "fix_evidence": "checkpoint_text.py: (1) a why reveal breaks an equal-overlap tie toward a sentence that states a cause (because/since/therefore/hence/due to/leads to, or cause(s) X but never cause of), so class6-sst ch7-l4 now reveals 'He taught that ignorance and attachment cause suffering'; (2) a hook with two questions takes the section form 'In your own words: <title>', the concept card whose title answers most of it, revealing its own paragraph (4 such hooks catalogue-wide, all previously narrative openers). Re-ran choose() over all 3,097 built lessons: 8 checkpoints changed (4 why re-centres, 4 two-question hooks). checkpoint-match --check no-answer 0, echo 0, words 2,970 + section 127. Played at 390x844: class6-sst ch7-l4 26 steps clean, reveal the cause sentence, Next 756/844; ch11-l6 23 steps clean, Next 732/844."
+   "fix_evidence": "checkpoint_text.py: (1) a why reveal breaks an equal-overlap tie toward a sentence that states a cause (because/since/therefore/hence/due to/leads to, or cause(s) X but never cause of), so class6-sst ch7-l4 now reveals 'He taught that ignorance and attachment cause suffering'; (2) a hook with two questions takes the section form 'In your own words: <title>', the concept card whose title answers most of it, revealing its own paragraph (4 such hooks catalogue-wide, all previously narrative openers). Re-ran choose() over all 3,097 built lessons: 8 checkpoints changed (4 why re-centres, 4 two-question hooks). checkpoint-match --check no-answer 0, echo 0, words 2,970 + section 127. Played at 390x844: class6-sst ch7-l4 26 steps clean, reveal the cause sentence, Next 756/844; ch11-l6 23 steps clean, Next 732/844.",
+   "verified_at": "2026-12-12 16:04",
+   "verify_evidence": "",
+   "reopened_why": "Still on mathematics-g6 ch7-l4 at 390x844 (rebuilt pack, REVEAL=): hook 'How do you compare a fraction with one whole?' reveals the passage's narrative opener 'Imagine meeting fractions during this tour. You may wonder how each compares with one whole unit.' and ticks 'It equals one whole unit plus one half.' / 'This fraction is also greater than one unit.' from the passage's second paragraph. The answering sentences are in concept a1 ('A fraction smaller than one unit has a numerator smaller than its denominator...') and the passage's next two sentences; choose() ties passage p1/p2 and concept a6 at overlap 2 and picks the shortest passage (274 chars), then _trim picks the sentence sharing the most hook words. checkpoint-match --check --book mathematics-g6 still reports no-answer 0 because 'compares ... one whole unit' shares the question's words. 36 checkpoints catalogue-wide reveal a sentence starting 'Imagine...'; the tie-break/#382 fix does not cover a one-question hook whose passage opener echoes the hook."
   },
   {
    "id": 383,
@@ -7540,9 +7549,25 @@
    "kind": "teaching",
    "found_by": "critic-maths",
    "found_at": "2026-12-12 11:05",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-12 16:06",
+     "to": "fixed",
+     "why": "",
+     "evidence": "work/mathematics-g6/ch07/ship/4.json concept ch7-l4-a6 now says 'A mixed number must have a fractional part. Eight fourths equals 2, which has no fractional part, so it is written as the whole number 2, not as a mixed number.' and the lesson-4 passage says the same; rebuilt mathematics-g6, validate-pack All good, lesson played 37 steps 10/10 at 390x844. The extractor had dropped the book's own example (NCERT p191: 'No. For example: 8/4 = 2 cannot be written as a mixed number'); the rule now names its only case and gives the reason. No other card in the book carries the old sentence."
+    },
+    {
+     "at": "2026-12-12 16:08",
+     "to": "fixed",
+     "why": "",
+     "evidence": "work/mathematics-g6/ch07/ship/4.json concept ch7-l4-a6 now says 'A mixed number must have a fractional part. Eight fourths equals 2, which has no fractional part, so it is written as the whole number 2, not as a mixed number.' and the lesson-4 passage says the same; rebuilt mathematics-g6, validate-pack All good, lesson played 37 steps 10/10 at 390x844. The extractor had dropped the book's own example (NCERT p191: 'No. For example: 8/4 = 2 cannot be written as a mixed number'); the rule now names its only case and gives the reason. No other card in the book carries the old sentence."
+    }
+   ],
+   "fixed_at": "2026-12-12 16:08",
+   "fix_commit": "f230253e",
+   "fix_evidence": "work/mathematics-g6/ch07/ship/4.json concept ch7-l4-a6 now says 'A mixed number must have a fractional part. Eight fourths equals 2, which has no fractional part, so it is written as the whole number 2, not as a mixed number.' and the lesson-4 passage says the same; rebuilt mathematics-g6, validate-pack All good, lesson played 37 steps 10/10 at 390x844. The extractor had dropped the book's own example (NCERT p191: 'No. For example: 8/4 = 2 cannot be written as a mixed number'); the rule now names its only case and gives the reason. No other card in the book carries the old sentence."
   }
  ]
 }
