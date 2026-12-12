@@ -1019,6 +1019,17 @@ body.hl-on .key {
   .lesson .model-fig { margin: 6px 0 10px; }
   .lesson .model-fig .model { max-height: 104px; width: auto; height: auto; max-width: 100%; }
 }
+/* #379: on a 360x740 portrait screen a retry card carries the prompt, a three-line hint, the array and
+   four options, and every one of them is on screen — the card ends 37 px above the edge. What made the
+   page scroll 51 px was only the empty bottom breathing (48 under a focused lesson, 24 under the card,
+   16 in the card), so the child could drag the card up for a screenful of nothing. A short portrait
+   screen gets a shorter breath, and a hint card gives back the rest: the page now ends with the card. */
+@media (max-width: 480px) and (max-height: 800px) and (orientation: portrait) {
+  .main--focus:not(:has(.activity--hook)) { padding-bottom: 24px; }
+  .lesson:has(.hint-note) { padding-bottom: 8px; }
+  .lesson .activity:has(.hint-note) { padding-bottom: 8px; }
+  .lesson .hint-note { margin-bottom: 6px; }
+}
 
 /* ===== the feedback sheet on a phone: it comes up from the bottom ===========
    After an answer the sheet sat in the page under the card, sticky to the bottom edge. Card and sheet together
