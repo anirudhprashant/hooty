@@ -33,9 +33,14 @@
    "note": "Second pass on the book: 90 questions read in total (30 on 29 Nov, 60 now). Read all 60 of the audit sample against the eight rules. Thirteen rewrites, each grounded in the lesson body, each passing the audit's own faults() with no fault left, each carrying a why line for all three wrong options, correct options 0.78 to 1.32 times the longest distractor, answers at slots 0/1/2/3 as 4/3/3/3. Eleven of the 60 sample ids no longer exist on the live build (the a2 recall cards were pruned); every fix was checked against https://hooty.org/content/packs/english-g8/pack.json first, so three rewrites aimed at deleted ids were dropped and replaced, and all thirteen before-blocks match the live card exactly."
   },
   "english-g5": {
-   "last_reviewed": "2026-11-30",
-   "questions_read": 30,
-   "fixes_written": 26
+   "last_reviewed": "2026-12-12",
+   "questions_read": 90,
+   "fixes_written": 58,
+   "faults_per_100_before": 61,
+   "faults_per_100_after": null,
+   "published": null,
+   "live_verified": "the 23 fixes from 30 Nov: 18 read back word for word from https://hooty.org/content/packs/english-g5/pack.json (ch1-l2-a2, ch4-l3-a8, ch7-l3-a9 and 15 more, several with their per-option why lines), and 5 target a2 cards the build has pruned, so they are dead ids. This pass's 35 rewrites sit in work/qa/question-fixes/english-g5 only; the teach lane applies and the integrator publishes, so the next pass reads them back from the live pack. english-g4, fixed at 14:20 today, is already live: ch1-l2-a6 and ch4-l4-a8 match the live pack word for word.",
+   "note": "Second pass on the book (30 Nov read 30, this pass read 60). Faults were 61 per 100, the joint worst English book, and only 23 fixes existed. Read all 60 of the audit sample against the eight rules. 35 rewrites, each grounded in the lesson's own body, each passing the audit's own faults() with only the structural no-line-on-wrong-option left (ship cards carry no `why` array, so apply-question-fixes.py cannot write per-option lines for them). Correct options sit at 0.25 to 1.26 times the longest distractor. Source answer indices are mostly 0 because the build reshuffles options per id, so the pack order is what a child sees."
   },
   "english-g6": {
    "last_reviewed": "2026-12-02",
