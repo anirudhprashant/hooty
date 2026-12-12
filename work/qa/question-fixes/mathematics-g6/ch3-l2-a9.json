@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l2",
+ "id": "mathematics-g6-ch3-l2-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many supercells are created after swapping 1 and 6 in 62,871?",
+  "options": [
+   "4",
+   "0",
+   "1",
+   "6"
+  ],
+  "answer": 0,
+  "explanation": "Swapping 1 and 6 in 62,871 creates four supercells."
+ },
+ "after": {
+  "prompt": "A table of numbers has 45 as its largest entry. What must be true?",
+  "options": [
+   "45 is a supercell",
+   "45 can never be a supercell",
+   "45 is a supercell only in a corner",
+   "Supercells depend on the shape of the table"
+  ],
+  "answer": 0,
+  "explanation": "Every neighbour of 45 is smaller than 45, so 45 is bigger than all of them, which is exactly what a supercell is.",
+  "why": {
+   "45 can never be a supercell": "Nothing in the table is bigger than 45, so no neighbour can beat it.",
+   "45 is a supercell only in a corner": "A corner has fewer neighbours, which makes it easier, but the largest number works anywhere.",
+   "Supercells depend on the shape of the table": "The rule only compares a cell with its own neighbours, so the table's shape does not change it."
+  }
+ },
+ "why": "the premise is nonsense: swapping 1 and 6 in 62,871 makes 68,271 and there is no table of cells on the card, so 'how many supercells' cannot be computed. The replacement tests the lesson rule that the largest entry is always a supercell"
+}

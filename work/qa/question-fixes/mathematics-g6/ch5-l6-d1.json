@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l6",
+ "id": "mathematics-g6-ch5-l6-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The number card says that 3 divides 9. Which number is a factor of 9?",
+  "options": [
+   "3 is a factor of 9.",
+   "9 is a factor of 3.",
+   "Both 3 and 9 are factors.",
+   "Neither 3 nor 9 is a factor."
+  ],
+  "answer": 0,
+  "explanation": "The dividing number, 3, is a factor of 9."
+ },
+ "after": {
+  "prompt": "The card says that 3 divides 9. Which sentence uses factor and multiple correctly?",
+  "options": [
+   "3 is a factor of 9, and 9 is a multiple of 3",
+   "9 goes into 3, so 3 is a multiple of 9",
+   "3 is the multiple and 9 the factor here",
+   "3 and 9 are factors of each other"
+  ],
+  "answer": 0,
+  "explanation": "3 divides 9 exactly, so 3 is a factor of 9 and 9 is a multiple of 3, because a multiple is what you get by multiplying the factor.",
+  "why": {
+   "9 goes into 3, so 3 is a multiple of 9": "Backwards: a bigger number cannot go into a smaller one, so 3 is the factor and 9 the multiple.",
+   "3 is the multiple and 9 the factor here": "Backwards too: the factor is the number that does the dividing, which is 3.",
+   "3 and 9 are factors of each other": "Factors are not mutual here, because 9 does not divide 3."
+  }
+ },
+ "why": "two options were true at once, because 3 and 9 are both factors of 9, so 'both 3 and 9 are factors' was also correct, and the prompt echoed its own premise. The replacement tests the factor and multiple direction once, with each distractor a real reversal"
+}

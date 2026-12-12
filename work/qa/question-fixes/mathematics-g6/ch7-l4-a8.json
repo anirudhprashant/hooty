@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch7-l4",
+ "id": "mathematics-g6-ch7-l4-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is true about some fractions greater than one unit?",
+  "options": [
+   "All can be written as mixed numbers.",
+   "Some cannot be written as mixed numbers.",
+   "All contain only a fractional part.",
+   "They all equal one whole unit."
+  ],
+  "answer": 1,
+  "explanation": "Some fractions greater than one cannot be written as mixed numbers."
+ },
+ "after": {
+  "prompt": "Eight thirds is two and two thirds. What is nine quarters as a mixed number?",
+  "options": [
+   "Two and one quarter",
+   "Two and one third",
+   "One and one quarter",
+   "Two and one half"
+  ],
+  "answer": 0,
+  "explanation": "9 ÷ 4 = 2 remainder 1, so nine quarters is two wholes and one quarter, because the remainder goes over the same denominator 4.",
+  "why": {
+   "Two and one third": "Two and one third is seven thirds (7 ÷ 3), which is 2.33, not 2.25.",
+   "One and one quarter": "This is five quarters, only 1.25, so one whole is missing.",
+   "Two and one half": "This is five halves, which is 2.5, larger than 2.25."
+  }
+ },
+ "why": "the keyed claim is false: every fraction greater than one can be written as a mixed number, since a/b = q + r/b. The lesson body carries the same false sentence, logged in finds for the teach lane. The replacement tests the conversion with nine quarters, checked by counterexample"
+}

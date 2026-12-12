@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l4",
+ "id": "mathematics-g6-ch6-l4-c4",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "A bus-shaped region on squared paper has 4 squares with more than half inside and 4 squares with less than half inside. What is the estimated area in square units?",
+  "options": [
+   "3",
+   "4",
+   "8",
+   "5"
+  ],
+  "answer": 1,
+  "explanation": "The bus shape covers 4 squares by more than half and 4 squares by less than half. We need the estimated area in square units. Ignore the less-than-half squares and count the 4 eligible squares. 4 = 4 square units."
+ },
+ "after": {
+  "prompt": "A bus shape on squared paper has 4 squares more than half inside and 4 squares less than half inside. Ravi counts 8 square units. What is his mistake?",
+  "options": [
+   "He counted the squares that are less than half inside",
+   "He forgot the squares that are more than half inside",
+   "He should count every square once, so 8 is right",
+   "He should have doubled the 4 full squares"
+  ],
+  "answer": 0,
+  "explanation": "Only squares with more than half inside are counted, so the estimate is 4 square units, because the 4 squares with less than half inside are ignored.",
+  "why": {
+   "He forgot the squares that are more than half inside": "He counted those, and the 4 ignored ones as well, which is how he reached 8.",
+   "He should count every square once, so 8 is right": "Squares less than half inside are left out, so 8 counts squares the rule ignores.",
+   "He should have doubled the 4 full squares": "Doubling has no rule behind it; the estimate is just the number of squares worth counting."
+  }
+ },
+ "why": "the explanation restated the prompt and then asserted '4 = 4 square units'. The replacement asks why counting 8 is wrong, so the rule itself is what the child has to use"
+}

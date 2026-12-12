@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l2",
+ "id": "mathematics-g6-ch5-l2-a2",
+ "fails": [
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which group contains only prime numbers?",
+  "options": [
+   "2, 3, 5",
+   "1, 2, 7",
+   "1, 5, 7",
+   "1, 2, 3"
+  ],
+  "answer": 0,
+  "explanation": "The group 2, 3 and 5 contains only prime numbers. This is because each of these numbers has exactly two factors, 1 and itself, which means they are prime."
+ },
+ "after": {
+  "prompt": "A child says 1, 2 and 7 are all prime. What is wrong with that?",
+  "options": [
+   "1 has only one factor, so it is not prime",
+   "2 is not prime because it is even",
+   "7 is not prime because it is odd",
+   "Nothing is wrong: all three are prime"
+  ],
+  "answer": 0,
+  "explanation": "A prime has exactly two factors, and 1 has only itself, so 1 is neither prime nor composite, while 2 and 7 each have exactly two factors.",
+  "why": {
+   "2 is not prime because it is even": "2 has just 1 and 2 as factors, and being even does not stop it being prime.",
+   "7 is not prime because it is odd": "7 has only 1 and 7, so it is prime; being odd says nothing either way.",
+   "Nothing is wrong: all three are prime": "1 breaks the rule, because it has one factor, not two."
+  }
+ },
+ "why": "three of the four options contained 1, so the card tested whether the child remembered that 1 is not prime, and repeated it three times. Replaced with a spot-the-mistake that names the reason"
+}
