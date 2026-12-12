@@ -1,5 +1,5 @@
 {
- "next": 404,
+ "next": 405,
  "items": [
   {
    "id": 1,
@@ -7669,14 +7669,21 @@
   },
   {
    "id": 389,
-   "title": "150 cards in 86 lessons ask a child to read values off a table the app never draws (table-ref-scan measures 151 cards / 24 books / 87 lessons; verify's narrower regex 37 lessons / 12 books; mathematics-g4-ch1-l3 repaired, leave the rest)",
-   "where": "37 lessons in 12 books on the verify regex; full family 151 cards / 24 books / 87 lessons, mathematics-g2 (24) and mathematics-g1 (20) worst; reproduce with tools/table-ref-scan.py",
+   "title": "150 cards in 86 lessons ask a child to read values off a table the app never draws (mathematics-g4-ch1-l3 and mathematics-g2 ch1 cleared 13 Dec; 22 cards left in mathematics-g2, worst ch2-l3 with 5)",
+   "where": "full family measured by tools/table-ref-scan.py: 22 harmful cards / 12 lessons left in mathematics-g2 after 13 Dec (ch1-l2 and ch1-exam cleared); ch2-l3 (5) needs the shape table drawn or six cards rewritten, ch11-l1/l2/l4 are data-handling tables, ch4-l4's five hits are a physical table in a game (false positives)",
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-12 20:51",
    "status": "open",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 03:30",
+     "to": "open",
+     "why": "mathematics-g2 ch1 cleared; 22 cards left",
+     "evidence": "work/mathematics-g2/ch01/ship/2.json + deep.json rewritten (concept a1 now teaches groups of ten; d5 is 2 trays + 3 loose = 23; extras.explain compares a block stick and a ten strip; case question x2 is 3 trays + 4 loose = 34; match card no longer pairs children with 'complete a table'); pack rebuilt; table-ref-scan --book mathematics-g2 lists no ch1 card; ch1-l2 plays 46 steps 16/17 and ch1-exam 22 steps 11/11 at 390x844"
+    }
+   ]
   },
   {
    "id": 390,
@@ -7921,6 +7928,24 @@
    "status": "open",
    "evidence": "",
    "history": []
+  },
+  {
+   "id": 404,
+   "title": "hindi-g7-ch2-l1's single concept card ran six story events in one paragraph, so the story's one idea (sense beats gold) was not what it left in the hand",
+   "where": "hindi-g7-ch2-l1 (work/hindi-g7/ch02/ship/1.json), found by the 03:00 verify as the pass's minor teaching item",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-13 03:00",
+   "status": "fixed",
+   "evidence": "body rewritten to one idea (father says a sharp mind is worth more than gold and silver; the brothers accept it and set out to earn a living), 256 chars; pack rebuilt; hindi-g7-ch2-l1 plays 29 steps, celebrated, at 390x844 with LOCALE=hi; the concept card shows three short sentences, Next on screen, nothing clipped",
+   "history": [
+    {
+     "at": "2026-12-13 03:44",
+     "to": "fixed",
+     "why": "",
+     "evidence": "work/hindi-g7/ch02/ship/1.json rewritten; SPARKLE_SUBJECT=hindi-g7 assemble-pack; play-lesson 29 steps celebrated at 390x844"
+    }
+   ]
   }
  ]
 }
