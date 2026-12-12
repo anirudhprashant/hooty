@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the Maths books with fewest real fixes written, never-reviewed mathematics-g4 to mathematics-g8 first. Explanation-only bulk files do not count as fixes: they change no prompt and no option.",
  "books": {
   "mathematics-g8": {
@@ -40,14 +40,24 @@
    "faults_per_100_after": null,
    "note": "First real pass on this book. 1,188 questions, 481 faults (303 no-reason-given, 101 no-line-on-wrong-option, 31 options-are-permutations, 26 recall-only, 11 answer-is-the-longest-option, 5 feedback-is-not-a-reason, 3 evidence-only). 60 worst cards read; 41 passed. 19 rewrites target the cards that make maths feel like a reading test: ch1-l1-a4 (Qutub Minar definition), ch2-l5-a8 (project instruction), ch4-l3-a2 (discovery date), ch14-l3-a6 (table headings) and the exam copies of 'Where is Mawlynnong?' and the population count. Also fixed cards leaning on tables or pictures not shown (ch1-l3-a2, ch10-l6-a9, ch6-l4-a5), duplicate-value options (ch4-l6-a2) and rote recall across ch3, ch4, ch8, ch9, ch10, ch12 and ch13. Every rewrite carries a why line for each wrong option. All 19 dry-run clean against their source slots: 19 applied, 0 refused, 0 missing, 0 needs-source. Answer slots are healthy (133/127/114/135 over 509 four-option cards) so do not spend a pass on slots.",
    "published": null,
-   "live_verified": "Not on hooty.org yet: the 19 fixes are written to work/qa/question-fixes/mathematics-g4 and dry-run against work/mathematics-g4 sources; the teach lane applies them and the integrator publishes."
+   "live_verified": "Live on hooty.org: mathematics-g4-ch1-l1-a4, mathematics-g4-ch4-l3-a2 and mathematics-g4-ch12-l5-a3 read back from https://hooty.org/content/packs/mathematics-g4/pack.json on 12 Dec with the new prompt, keyed option text and explanation matching the fix files word for word. The 12 Dec g4 pass is applied and published."
+  },
+  "mathematics-g6": {
+   "last_reviewed": "2026-12-12",
+   "questions_read": 60,
+   "fixes_written": 28,
+   "faults_per_100_before": 37.9,
+   "faults_per_100_after": null,
+   "note": "First real pass on this book. 848 questions, 321 faults (215 no-reason-given, 66 no-line-on-wrong-option, 23 options-are-permutations, 9 recall-only, 5 answer-is-the-longest-option, 3 feedback-is-not-a-reason). 60 worst cards read; all 60 carried at least two faults. Three correctness faults led the list: ch3-l5-a6 keyed 25,000 + 400 + 13,000 = 38,400 as the way to make 38,800, so no option was right; ch5-l6-d1 had two true options (3 is a factor of 9 and 9 is a factor of 9); ch7-l4-a8 keyed the false claim that some fractions above one cannot be written as mixed numbers, a falsehood the ch7-l4 concept text also states and the teach lane now has to fix. Eight cards pointed at a figure, table or puzzle the card did not carry (ch8-l4-a6, ch8-l4-a2, ch8-l3-a5, ch9-l3-a7, ch9-l3-d2 with two reflections in one garbled stem, ch3-l2-a9, ch5-l6-a6, ch6-l4-c4). The rest replace prompt echo and tautology (ch5-l3-x2), trivial division (ch7-l1-c2/c4), permutations (ch6-l3-d2/d3, ch8-l2-d4, ch9-l3-d2, ch7-l1-d3) and curio distractors. All 28 dry-run clean against their source slots: 28 applied, 0 refused, 0 missing, 0 needs-source. Ten of the 60 differ between source and live pack because work/plain/mathematics-g6.json rewrites them by prompt key; the apply tool drops those entries, so fixes are not reverted, but the before block must come from the source, not the pack.",
+   "published": null,
+   "live_verified": "Not on hooty.org yet: the 28 fixes are written to work/qa/question-fixes/mathematics-g6 and dry-run clean against work/mathematics-g6 sources; the teach lane applies them and the integrator publishes."
   }
  },
  "overrides": [],
  "next": {
-  "book": "mathematics-g6",
-  "faults_per_100": 37.9,
-  "why": "With g8, g5, g7 and now g4 read, the last never-reviewed Maths book is mathematics-g6 (848 questions, 321 faults, 37.9 per 100). After that the never-reviewed set is empty and the next pass should return to the highest-rate books that still have no real rewrites."
+  "book": "mathematics-g1",
+  "faults_per_100": 58,
+  "why": "With g8, g5, g7, g4 and now g6 read, every Maths book has had a first pass. mathematics-g1 is the worst rate left at 58 faults per 100 (1,092 questions, 628 faults) and has no entry in this tracker, so its 29 fix files must be audited first: if they are the 2 Dec explanation-only template they are not rewrites. mathematics-g8 (49 per 100, only 10 rewrites) is the second pass after that."
  },
  "trail": [
   "10 Dec: mathematics-g9 (36 rewrites) and mathematics-g10 (38) written; both packs rebuilt locally and waiting on publish.",
@@ -58,6 +68,8 @@
   "11 Dec: mathematics-g7 first pass, 60 worst cards read, 16 rewrites, dry-run 16/16 clean, 0 refused/missing/needs-source.",
   "11 Dec: pipeline check re-read mathematics-g8-ch2-l5-d1 and mathematics-g8-ch7-l5-a8 from https://hooty.org/content/packs/mathematics-g8/pack.json. Both carry the new prompt, keyed option text and explanation from the 11 Dec g8 fix files word for word, so the g8 pass is live; the earlier 'not applied' note was stale.",
   "12 Dec: mathematics-g4 first pass, 60 worst cards read, 19 rewrites, dry-run 19/19 clean, 0 refused/missing/needs-source. Key findings: six cards were non-mathematics story furniture (monument definition, project instruction, discovery date, village geography, population recall, table headings); three needed a table or picture the card did not carry; ch7-l1-q2/q4 and ch8-l1-q3/q4 are build-time exam copies whose lesson originals were trimmed, so they cannot be edited through apply-question-fixes and need a build refresh.",
-  "12 Dec: pipeline check passed. mathematics-g7-ch1-l1-a2 and mathematics-g7-ch10-l3-a2 read back live from https://hooty.org/content/packs/mathematics-g7/pack.json: prompt and keyed option text match the 11 Dec g7 fix files word for word, so the g7 pass is on the site (the earlier 'not applied' note was stale)."
+  "12 Dec: pipeline check passed. mathematics-g7-ch1-l1-a2 and mathematics-g7-ch10-l3-a2 read back live from https://hooty.org/content/packs/mathematics-g7/pack.json: prompt and keyed option text match the 11 Dec g7 fix files word for word, so the g7 pass is on the site (the earlier 'not applied' note was stale).",
+  "12 Dec: mathematics-g6 first pass, 60 worst cards read, 28 rewrites, dry-run 28/28 clean, 0 refused/missing/needs-source. Key findings: ch3-l5-a6 had no right answer (38,400 offered for 38,800), ch5-l6-d1 had two true options, ch7-l4-a8 keyed a false claim that the lesson prose also makes, and eight cards needed a figure or table they did not carry.",
+  "12 Dec: pipeline check passed. mathematics-g4-ch1-l1-a4, mathematics-g4-ch4-l3-a2 and mathematics-g4-ch12-l5-a3 read back live from https://hooty.org/content/packs/mathematics-g4/pack.json with prompt, keyed option and explanation matching the 12 Dec g4 fix files word for word, so the g4 pass is on the site."
  ]
 }

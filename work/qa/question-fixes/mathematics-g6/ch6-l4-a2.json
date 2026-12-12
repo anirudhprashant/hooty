@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l4",
+ "id": "mathematics-g6-ch6-l4-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What can you use to estimate the area of a simple closed shape?",
+  "options": [
+   "Circles as units",
+   "Squared paper or graph paper",
+   "Triangles and rectangles",
+   "None of these"
+  ],
+  "answer": 1,
+  "explanation": "Both squared paper and graph paper are given for area estimation."
+ },
+ "after": {
+  "prompt": "A leaf traced on squared paper covers 12 whole squares and 5 squares with more than half inside. What is its estimated area?",
+  "options": [
+   "17 square units",
+   "20 square units",
+   "12 square units",
+   "15 square units"
+  ],
+  "answer": 0,
+  "explanation": "Count the 12 whole squares and the 5 with more than half inside, because the rule counts any square more than half covered, which gives 12 + 5 = 17 square units.",
+  "why": {
+   "20 square units": "20 would need 8 more-than-half squares, but only 5 are more than half inside.",
+   "12 square units": "This counts only the whole squares and drops the 5 partly covered ones.",
+   "15 square units": "This adds 3 instead of 5, so it undercounts the partly covered squares."
+  }
+ },
+ "why": "options included 'None of these' and two that cannot estimate area at all. The replacement is a worked estimate that needs the more-than-half rule"
+}

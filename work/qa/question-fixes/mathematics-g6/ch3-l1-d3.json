@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l1",
+ "id": "mathematics-g6-ch3-l1-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Five children wait in a queue. A middle child has two taller neighbours. An end child has one taller neighbour. Which child can say 2?",
+  "options": [
+   "The middle child can say 2; the end child says 1.",
+   "The end child can say 2; the middle child says 1.",
+   "Both children can say 2 because each has a taller neighbour.",
+   "Both children can say 1 because each has one taller neighbour."
+  ],
+  "answer": 0,
+  "explanation": "The middle child has two taller neighbours; the end child has one."
+ },
+ "after": {
+  "prompt": "Five children of different heights stand in a line. Two of them can say 2. Which positions can those two take?",
+  "options": [
+   "The 2nd and 4th",
+   "The 1st and 5th",
+   "The 3rd and the 4th",
+   "The 1st and 2nd"
+  ],
+  "answer": 0,
+  "explanation": "A child says 2 only when both neighbours are taller, so an end can never do it; the 2nd and 4th positions each sit between two taller children, which a line of five allows at most twice.",
+  "why": {
+   "The 1st and 5th": "Both are ends with a single neighbour, so neither can have two taller neighbours.",
+   "The 3rd and the 4th": "Neighbours cannot both be shorter than each other, so two children in a row cannot both say 2.",
+   "The 1st and 2nd": "The 1st is an end, so it cannot say 2."
+  }
+ },
+ "why": "the prompt stated the answer ('a middle child has two taller neighbours, an end child has one') and then asked which can say 2. Replaced by a positions question that needs the end-child rule"
+}
