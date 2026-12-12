@@ -1,5 +1,5 @@
 {
- "next": 397,
+ "next": 399,
  "items": [
   {
    "id": 1,
@@ -2311,7 +2311,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-30 02:29",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "the poem's whole subject is his spectacles; 'His lost item' (option 0) was both true and vague, so a child who reasoned correctly was marked wrong. Rewritten this pass (work/qa/question-fixes/english-g5/english-g5-ch1-l3-a2.json) to ask why none of the three searched places help.",
    "history": [
     {
@@ -2319,11 +2319,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "fix file work/qa/question-fixes/english-g5/english-g5-ch1-l3-a2.json applied to work/english-g5/ch01/ship/3.json; the rebuilt pack carries 'Papa looks in his pockets, under his chair and near the window. Why do none of these places help?' with the spectacles-on-his-head explanation"
+    },
+    {
+     "at": "2026-12-12 21:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "live pack english-g5 (build 2026-12-12T15:41:34Z) has no id english-g5-ch1-l3-a2; the a2 recall cards were pruned, so the wrong-answer card no longer exists for a child to meet"
     }
    ],
    "fixed_at": "2026-11-30 02:29",
    "fix_commit": "6c037caf",
-   "fix_evidence": "fix file work/qa/question-fixes/english-g5/english-g5-ch1-l3-a2.json applied to work/english-g5/ch01/ship/3.json; the rebuilt pack carries 'Papa looks in his pockets, under his chair and near the window. Why do none of these places help?' with the spectacles-on-his-head explanation"
+   "fix_evidence": "fix file work/qa/question-fixes/english-g5/english-g5-ch1-l3-a2.json applied to work/english-g5/ch01/ship/3.json; the rebuilt pack carries 'Papa looks in his pockets, under his chair and near the window. Why do none of these places help?' with the spectacles-on-his-head explanation",
+   "verified_at": "2026-12-12 21:19",
+   "verify_evidence": "live pack english-g5 (build 2026-12-12T15:41:34Z) has no id english-g5-ch1-l3-a2; the a2 recall cards were pruned, so the wrong-answer card no longer exists for a child to meet"
   },
   {
    "id": 98,
@@ -2354,7 +2362,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-11-30 02:29",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "the options were 'Stop wasting water' and 'Harvest rainwater'; the lesson teaches both, so a child who chose harvesting was marked wrong for a defensible reading of the same page. Rewritten this pass to compare the two methods and say why stopping waste is simplest.",
    "history": [
     {
@@ -2362,11 +2370,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "fix file english-g5-ch6-l5-a2.json applied to work/english-g5/ch06/ship/5.json; the card now compares stopping waste with harvesting rainwater and says why stopping waste is simplest"
+    },
+    {
+     "at": "2026-12-12 21:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "live pack english-g5 (build 2026-12-12T15:41:34Z) has no id english-g5-ch6-l5-a2; pruned a2 card, no two-answer card live"
     }
    ],
    "fixed_at": "2026-11-30 02:29",
    "fix_commit": "6c037caf",
-   "fix_evidence": "fix file english-g5-ch6-l5-a2.json applied to work/english-g5/ch06/ship/5.json; the card now compares stopping waste with harvesting rainwater and says why stopping waste is simplest"
+   "fix_evidence": "fix file english-g5-ch6-l5-a2.json applied to work/english-g5/ch06/ship/5.json; the card now compares stopping waste with harvesting rainwater and says why stopping waste is simplest",
+   "verified_at": "2026-12-12 21:19",
+   "verify_evidence": "live pack english-g5 (build 2026-12-12T15:41:34Z) has no id english-g5-ch6-l5-a2; pruned a2 card, no two-answer card live"
   },
   {
    "id": 101,
@@ -7783,6 +7799,28 @@
    "kind": "data",
    "found_by": "critic",
    "found_at": "2026-12-12 20:51",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 397,
+   "title": "social-science-g10's 141 assertion-reason cards carry the same four canned options and no why line on any wrong option",
+   "where": "social-science-g10, every -r1/-r2 card in the exam lessons (141 cards, 12% of the book)",
+   "kind": "teaching",
+   "found_by": "critic-sst",
+   "found_at": "2026-12-12 21:18",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 398,
+   "title": "english-g5 gives 280 no-reason explanations over 434 mcq cards and 117 cards with no line on any wrong option",
+   "where": "english-g5, all 13 chapters; aN cards have no why array and the applier writes why only for deep/case cards",
+   "kind": "teaching",
+   "found_by": "critic-english",
+   "found_at": "2026-12-12 21:18",
    "status": "open",
    "evidence": "",
    "history": []
