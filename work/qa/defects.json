@@ -7335,9 +7335,19 @@
    "kind": "design",
    "found_by": "integrator",
    "found_at": "2026-12-11 21:20",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-12 16:59",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Measured at 360x740 on the lane preview: mathematics-g7-ch1-l1-c2 in its three-line-hint state is doc.scrollHeight 740 = innerHeight (was 791, +51), all four options whole, card bottom 707..715 on screen; untouched c2 and d5 are 740 too (was 746, +6). 390x844 media does not apply and doc is 844. Gates design-audit 181/0, fold-audit 181/0. Fix: short-portrait screens give back the page's bottom breathing and a hint card gives back the rest; the hook keeps its 48px."
+    }
+   ],
+   "fixed_at": "2026-12-12 16:59",
+   "fix_commit": "ea1173a0",
+   "fix_evidence": "Measured at 360x740 on the lane preview: mathematics-g7-ch1-l1-c2 in its three-line-hint state is doc.scrollHeight 740 = innerHeight (was 791, +51), all four options whole, card bottom 707..715 on screen; untouched c2 and d5 are 740 too (was 746, +6). 390x844 media does not apply and doc is 844. Gates design-audit 181/0, fold-audit 181/0. Fix: short-portrait screens give back the page's bottom breathing and a hint card gives back the rest; the hook keeps its 48px."
   },
   {
    "id": 380,
