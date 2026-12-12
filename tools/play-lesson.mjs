@@ -74,12 +74,25 @@ page.on('pageerror', (e) => {
 await page.goto(URL, { waitUntil: 'networkidle' });
 await page.waitForTimeout(500);
 
-// Enter the first lesson.
-await page.evaluate(() => {
-  const cta = document.querySelector('.big-cta');
-  if (cta) cta.click();
-});
-await page.waitForTimeout(900);
+// A deep link into a lesson must stay on that lesson. The app sends a link it cannot resolve to Home, and the old
+// walker then pressed the home CTA and played the first book, so a bad URL read "played through cleanly" with the
+// wrong lesson's step count (seen 13 Dec, verify pass: a 404 link reported 18 steps of class6-sst). Only a URL with
+// no lesson in it may start the first lesson.
+const deepLink = URL.match(/#\/(lesson|chapter)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?/i);
+if (deepLink) {
+  const landed = await page.evaluate(() => location.hash);
+  if (!landed.includes(deepLink[2])) {
+    console.log(`FAIL: link did not open a lesson (landed on ${landed || '#/'}); the app could not resolve ${URL}`);
+    await browser.close();
+    process.exit(1);
+  }
+} else {
+  await page.evaluate(() => {
+    const cta = document.querySelector('.big-cta');
+    if (cta) cta.click();
+  });
+  await page.waitForTimeout(900);
+}
 
 if (!(await page.locator('.lesson').count())) {
   console.log('FAIL: did not enter a lesson');
