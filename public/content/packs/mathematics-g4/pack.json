@@ -1871,14 +1871,14 @@
           "edges",
           "table"
          ],
-         "title": "Look at the shape table",
-         "body": "Your book has a table for shapes. It records each shape's faces. It also records corners and edges. Here F means faces, V means corners and E means edges. You can look for a relationship between these counts. The formula F+V–E is calculated for each shape. Shapes can be sorted by their flat faces or straight edges. The flat-face groups include 1, 2, 4, 5, 6 and 8.",
+         "title": "Count faces, corners and edges",
+         "body": "A solid shape can be counted three ways: F for faces, V for corners and E for edges. Here are three from the chapter. A cube: 6 faces, 8 corners, 12 edges. A square pyramid: 5 faces, 5 corners, 8 edges. A triangular pyramid: 4 faces, 4 corners, 6 edges. Try F+V–E on each one and compare. Shapes can also be sorted by their flat faces, in groups of 1, 2, 4, 5, 6 and 8, or by their straight edges, in groups of 6, 8, 9 and 12.",
          "keyPoints": [
-          "The table records faces, corners and edges.",
-          "F+V–E is calculated for each shape.",
-          "Shapes can be sorted by flat faces or straight edges."
+          "A shape is counted by its faces, corners and edges.",
+          "F+V–E can be worked out for each shape.",
+          "Shapes can be sorted by flat faces or by straight edges."
          ],
-         "explanation": "The table helps you compare the counts for each shape.",
+         "explanation": "The counts let you compare shapes and try the rule F+V–E.",
          "src": [
           {
            "ch": 1,
@@ -1922,13 +1922,13 @@
           "checkpoint"
          ],
          "prompt": "Have you ever wondered how many faces, corners and edges a shape has?",
-         "answer": "It records each shape's faces. It also records corners and edges. Here F means faces, V means corners and E means edges.",
+         "answer": "A solid shape can be counted three ways: F for faces, V for corners and E for edges. Here are three from the chapter.",
          "explanation": "Compare what you said with the page.",
          "hint": "Write a line or two first, then compare.",
          "points": [
-          "The table records faces, corners and edges.",
-          "F+V–E is calculated for each shape.",
-          "Shapes can be sorted by flat faces or straight edges."
+          "A shape is counted by its faces, corners and edges.",
+          "F+V–E can be worked out for each shape.",
+          "Shapes can be sorted by flat faces or by straight edges."
          ]
         },
         {
@@ -1938,7 +1938,7 @@
          "tags": [
           "worked"
          ],
-         "prompt": "The table shows a shape with 6 flat faces. What number is recorded for its faces?",
+         "prompt": "One shape is counted as having 6 flat faces. What number is recorded for its faces?",
          "steps": [
           "The table records 6 flat faces for the shape.",
           "The question asks for the number of flat faces.",
@@ -2064,7 +2064,7 @@
           "corners",
           "edges"
          ],
-         "prompt": "A cube has 6 faces and 8 corners, and the table records 12 edges. What is F + V − E for the cube?",
+         "prompt": "A cube has 6 faces, 8 corners and 12 edges. What is F + V − E for the cube?",
          "options": [
           "2",
           "14",
@@ -2099,12 +2099,12 @@
           "straight edges",
           "groups"
          ],
-         "prompt": "The listed straight-edge groups include 6, 8, 9 and ______.",
+         "prompt": "A cube has 12 straight edges. The straight-edge groups are 6, 8, 9 and ______.",
          "answers": [
           "12"
          ],
-         "hint": "Check the listed edge groups.",
-         "explanation": "The listed straight-edge groups include 6, 8, 9 and 12.",
+         "hint": "One of the numbers you already know is a straight-edge count.",
+         "explanation": "The straight-edge groups are 6, 8, 9 and 12; a cube has 12 edges.",
          "src": [
           {
            "ch": 1,
@@ -2240,31 +2240,6 @@
          ],
          "anchor": "mathematics-g4-ch1-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g4-ch1-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "sorting",
-          "flat faces",
-          "straight edges"
-         ],
-         "prompt": "The shapes can be sorted only by their number of straight edges.",
-         "answer": false,
-         "explanation": "The shapes can also be sorted by their number of flat faces.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 4
-          },
-          {
-           "ch": 1,
-           "p": 4
-          }
-         ],
-         "anchor": "mathematics-g4-ch1-l3-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -2606,7 +2581,7 @@
           "groups",
           "order"
          ],
-         "prompt": "Put the flat-face groups in order from fewest to most.",
+         "prompt": "The shapes are sorted by flat faces. Put the group sizes in order from fewest to most.",
          "items": [
           "1",
           "2",
@@ -2617,6 +2592,41 @@
          ],
          "explanation": "The listed flat-face groups in increasing order are 1, 2, 4, 5, 6 and 8.",
          "src": [
+          {
+           "ch": 1,
+           "p": 4
+          },
+          {
+           "ch": 1,
+           "p": 4
+          }
+         ],
+         "anchor": "mathematics-g4-ch1-l3-a1",
+         "focus": 2
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g4-ch1-l3-a9",
+         "difficulty": 3,
+         "tags": [
+          "flat faces",
+          "straight edges",
+          "groups"
+         ],
+         "prompt": "The flat-face groups are 1, 2, 4, 5, 6 and 8. Which set contains only flat-face groups?",
+         "options": [
+          "1, 2, 4 and 5",
+          "1, 5, 6 and 12",
+          "2, 4, 6 and 9",
+          "1, 2, 4 and 9"
+         ],
+         "answer": 0,
+         "explanation": "The flat-face groups include 1, 2, 4, 5, 6 and 8. The groups 9 and 12 belong to straight-edge groups.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 4
+          },
           {
            "ch": 1,
            "p": 4
@@ -2797,7 +2807,7 @@
           "deep",
           "classify"
          ],
-         "prompt": "A group is labelled 9. Which sorting rule uses it?",
+         "prompt": "Straight-edge groups are 6, 8, 9 and 12. A shape lands in the group labelled 9. Which sorting rule put it there?",
          "options": [
           "Both sorting rules together",
           "The straight-edge sorting rule",
@@ -2890,7 +2900,7 @@
           "deep",
           "correct claim"
          ],
-         "prompt": "A group label says 9 flat faces. Why is that wrong?",
+         "prompt": "The flat-face groups are 1, 2, 4, 5, 6 and 8. A group label says 9 flat faces. Why is that wrong?",
          "options": [
           "The flat-face groups include 9, while the edge groups do not.",
           "The edge groups include 9, while the flat-face groups do not.",
@@ -3564,7 +3574,7 @@
            "p": 5
           }
          ],
-         "anchor": "mathematics-g4-ch1-l4-a1",
+         "anchor": "mathematics-g4-ch1-l4-a7",
          "focus": -1
         },
         {
