@@ -256,23 +256,28 @@
           "hat"
          ],
          "title": "Where Was the Cat?",
-         "prompt": "Where was the cat scratching?",
+         "prompt": "The mat is below the hat. Which one is on top?",
          "options": [
-          "above the hat",
-          "at the bottom of the jar",
-          "below the mat",
-          "at the top of the car"
+          "The hat",
+          "The mat",
+          "The jar",
+          "The cat"
          ],
-         "answer": 1,
-         "explanation": "The poem says the cat was scratching the bottom of the jar.",
+         "answer": 0,
+         "explanation": "Below means under, so if the mat is below the hat, the hat is on top.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "The cat": "The cat is not one of the two things being compared here.",
+          "The mat": "The mat is below, which means it is underneath.",
+          "The jar": "The jar is not one of the two things being compared here."
+         },
          "anchor": "mathematics-g1-ch1-l1-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -351,23 +356,28 @@
           "ending"
          ],
          "title": "The Cat Appears",
-         "prompt": "What does the poem finally say?",
+         "prompt": "Which word from the poem means high up?",
          "options": [
-          "The cat is still hiding",
-          "The furry cat has come",
-          "The cat is going to sleep",
-          "The cat is looking for you"
+          "Top",
+          "Bottom",
+          "Under",
+          "Below"
          ],
-         "answer": 1,
-         "explanation": "The poem says that the furry cat has come.",
+         "answer": 0,
+         "explanation": "The lesson says top means high and bottom means low.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "Bottom": "Bottom means low, the opposite of high up.",
+          "Below": "Below means underneath, not high.",
+          "Under": "Under means underneath, not high."
+         },
          "anchor": "mathematics-g1-ch1-l1-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -822,23 +832,28 @@
           "looking",
           "pictures"
          ],
-         "prompt": "What can you do when you look at the pictures?",
+         "prompt": "A cat sits on a wall. A cow stands behind a tree. Which animal can you not see?",
          "options": [
-          "Count what you see.",
-          "Guess what you see.",
-          "Tell what you see.",
-          "Hide what you see."
+          "Neither animal",
+          "The cow",
+          "Both animals",
+          "The cat"
          ],
-         "answer": 2,
-         "explanation": "Look carefully at each picture. Then tell another child what you can see.",
+         "answer": 1,
+         "explanation": "Behind means the tree is in front, so the cow is hidden from view.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "The cat": "The cat is on the wall, in full view.",
+          "Both animals": "The cat is visible on the wall, so not both are hidden.",
+          "Neither animal": "The cow is behind the tree, so one animal is hidden."
+         },
          "anchor": "mathematics-g1-ch1-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -1340,23 +1355,28 @@
           "discussion",
           "national flag"
          ],
-         "prompt": "What should children discuss about the National Flag?",
+         "prompt": "The tiranga has saffron, white and green. Which colour is in the middle?",
          "options": [
-          "what songs children know today",
-          "how children can fold it safely",
-          "what colours it has and where",
-          "when, where and why it is hoisted"
+          "Saffron",
+          "White",
+          "Green",
+          "Blue"
          ],
-         "answer": 3,
-         "explanation": "Yes! Children discuss when, where and why the flag is hoisted.",
+         "answer": 1,
+         "explanation": "Saffron is at the top, white in the middle and green at the bottom.",
          "src": [
           {
            "ch": 1,
            "p": 6
           }
          ],
+         "why": {
+          "Green": "Green is the bottom band.",
+          "Blue": "Blue is not one of the three bands. The chakra sits on the white, but it is not a band.",
+          "Saffron": "Saffron is the top band, above the white."
+         },
          "anchor": "mathematics-g1-ch1-l3-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -1429,15 +1449,15 @@
           "singing",
           "tiranga"
          ],
-         "prompt": "What should children do when they sing the National Anthem?",
+         "prompt": "The ashoka chakra sits in the middle band. How many colour bands are above it?",
          "options": [
-          "Sing while standing and facing the tiranga.",
-          "Sing while standing and facing away.",
-          "Sing while standing and facing a book.",
-          "Sit and sing while facing the tiranga."
+          "Two",
+          "None",
+          "Three",
+          "One"
          ],
-         "answer": 0,
-         "explanation": "You got it! Children stand and face the tiranga while singing.",
+         "answer": 3,
+         "explanation": "The chakra is in the white middle band, so only the saffron band is above it.",
          "src": [
           {
            "ch": 1,
@@ -1448,8 +1468,13 @@
            "p": 6
           }
          ],
+         "why": {
+          "None": "The chakra is in the middle, so the top band is above it.",
+          "Two": "Two bands above would put the chakra in the bottom band, but it is in the middle.",
+          "Three": "There are only three bands in all, so three cannot be above the middle."
+         },
          "anchor": "mathematics-g1-ch1-l3-a1",
-         "focus": 3
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -1738,6 +1763,40 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch1-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "bogie",
+          "orange",
+          "red",
+          "colour"
+         ],
+         "title": "Colour the Bogies",
+         "prompt": "A train has 6 bogies. The red bogie is the first bogie. How many bogies come after it?",
+         "options": [
+          "5",
+          "4",
+          "1",
+          "6"
+         ],
+         "answer": 0,
+         "explanation": "The red bogie is one of the six, so 6 - 1 = 5 bogies come after it.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 7
+          }
+         ],
+         "why": {
+          "6": "6 counts the red bogie too, but the question asks only about the ones after it.",
+          "4": "4 leaves out two bogies. Six bogies minus the red one leaves five.",
+          "1": "1 is only the red bogie itself, not the bogies after it."
+         },
+         "anchor": "mathematics-g1-ch1-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g1-ch1-l4-a7",
          "difficulty": 2,
@@ -1762,35 +1821,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g1-ch1-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "bogie",
-          "orange",
-          "red",
-          "colour"
-         ],
-         "title": "Colour the Bogies",
-         "prompt": "Which bogies must you colour after the red bogie?",
-         "options": [
-          "orange",
-          "green",
-          "yellow",
-          "blue"
-         ],
-         "answer": 0,
-         "explanation": "Children must colour the orange bogies after the red bogie.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 7
-          }
-         ],
-         "anchor": "mathematics-g1-ch1-l4-a1",
-         "focus": 2
-        },
-        {
          "type": "truefalse",
          "id": "mathematics-g1-ch1-l4-a6",
          "difficulty": 2,
@@ -1809,6 +1839,39 @@
            "p": 7
           }
          ],
+         "anchor": "mathematics-g1-ch1-l4-a1",
+         "focus": 2
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g1-ch1-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "bogie",
+          "engine",
+          "children"
+         ],
+         "title": "What Children Count",
+         "prompt": "Seven bogies follow the engine. The red bogie is the third bogie. How many come after it?",
+         "options": [
+          "5",
+          "6",
+          "4",
+          "3"
+         ],
+         "answer": 2,
+         "explanation": "The red bogie is third, so three bogies are counted up to it. 7 - 3 = 4 come after.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 7
+          }
+         ],
+         "why": {
+          "3": "3 counts the red bogie and the two before it, not the ones after.",
+          "5": "5 would leave only two before the red bogie, but it is third.",
+          "6": "6 leaves out only the red bogie, but the two before it also come earlier."
+         },
          "anchor": "mathematics-g1-ch1-l4-a1",
          "focus": 2
         },
@@ -1848,34 +1911,6 @@
           "red": "Red is the bogie the others are compared with, not a colour before it.",
           "green": "The page gives blue before red and orange after; green is not in that rule."
          },
-         "anchor": "mathematics-g1-ch1-l4-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch1-l4-a8",
-         "difficulty": 3,
-         "tags": [
-          "bogie",
-          "engine",
-          "children"
-         ],
-         "title": "What Children Count",
-         "prompt": "Which question are children asked?",
-         "options": [
-          "How many bogies come after the engine?",
-          "How many bogies come before the engine?",
-          "How many red bogies come after the engine?",
-          "How many boats come after the engine?"
-         ],
-         "answer": 0,
-         "explanation": "Children are asked how many bogies come after the engine.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 7
-          }
-         ],
          "anchor": "mathematics-g1-ch1-l4-a1",
          "focus": 2
         },
@@ -2639,15 +2674,15 @@
           "after",
           "game"
          ],
-         "prompt": "What does each child tell during the train game?",
+         "prompt": "Meera is right after the singer in the train. Who is before Meera?",
          "options": [
-          "Tell who is before and after them",
-          "Hold hands with a book",
-          "Stand outside the train",
-          "Sing and leave the game"
+          "Meera's friend",
+          "A grown-up",
+          "The singer",
+          "No one at all"
          ],
-         "answer": 0,
-         "explanation": "Each child tells who is before them and who is after them.",
+         "answer": 2,
+         "explanation": "Meera is right after the singer, so the singer is the child just before her.",
          "src": [
           {
            "ch": 1,
@@ -2658,6 +2693,11 @@
            "p": 8
           }
          ],
+         "why": {
+          "No one at all": "Only the first child in the train has no one before them. Meera is not first.",
+          "A grown-up": "The train is made of children, and the child before Meera is the singer.",
+          "Meera's friend": "The lesson tells us who stands before Meera: the singer."
+         },
          "anchor": "mathematics-g1-ch1-l5-a1",
          "focus": 2
         },
@@ -2669,23 +2709,28 @@
           "singer",
           "before"
          ],
-         "prompt": "The singer says that no one is before them. Who is before the singer?",
+         "prompt": "The singer is first in the train and Meera is right after. Who is second?",
          "options": [
-          "No one",
-          "Another child",
+          "The singer",
           "A grown-up",
-          "Meera"
+          "Meera",
+          "No one"
          ],
-         "answer": 0,
-         "explanation": "The singer says that no one is before them.",
+         "answer": 2,
+         "explanation": "First is the singer, so the child right after, Meera, is second.",
          "src": [
           {
            "ch": 1,
            "p": 8
           }
          ],
+         "why": {
+          "No one": "Someone stands right after the singer: Meera.",
+          "A grown-up": "The train is made of children, and Meera is named next.",
+          "The singer": "The singer is first, not second."
+         },
          "anchor": "mathematics-g1-ch1-l5-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -3650,15 +3695,15 @@
           "chalk",
           "pebbles"
          ],
-         "prompt": "Which group has all the leaves?",
+         "prompt": "Suwali puts leaves, chalk pieces and pebbles in separate groups. Why is this useful?",
          "options": [
-          "pebbles group",
-          "buttons group",
-          "chalk pieces group",
-          "leaves group"
+          "Each group is one kind",
+          "It hides the objects",
+          "It mixes the kinds",
+          "It makes them heavier"
          ],
-         "answer": 3,
-         "explanation": "Yes! Suwali puts all the leaves in one group.",
+         "answer": 0,
+         "explanation": "Sorting gives each group one kind of thing, so it is easy to count and to find what you need.",
          "src": [
           {
            "ch": 1,
@@ -3673,6 +3718,11 @@
            "p": 8
           }
          ],
+         "why": {
+          "It mixes the kinds": "Separate groups keep the kinds apart, so nothing is mixed.",
+          "It makes them heavier": "Sorting does not change weight at all.",
+          "It hides the objects": "Sorting makes things easy to see, not hidden."
+         },
          "anchor": "mathematics-g1-ch1-l6-a1",
          "focus": 0
         },
@@ -3911,15 +3961,15 @@
           "buttons",
           "drawing"
          ],
-         "prompt": "How can children sort buttons in other ways?",
+         "prompt": "A child sorts buttons into big and small groups. What rule did she use?",
          "options": [
-          "by tying them",
-          "by covering them",
-          "by rolling them",
-          "by drawing them"
+          "Colour",
+          "Size",
+          "Shape",
+          "Weight"
          ],
-         "answer": 3,
-         "explanation": "Yes! Children can sort the buttons by drawing them.",
+         "answer": 1,
+         "explanation": "Big and small describe size, so size is the sorting rule.",
          "src": [
           {
            "ch": 1,
@@ -3930,6 +3980,11 @@
            "p": 9
           }
          ],
+         "why": {
+          "Weight": "Big and small tell size, not how heavy a button is.",
+          "Colour": "The groups are big and small, not by colour.",
+          "Shape": "Both groups can hold round buttons; the rule is size."
+         },
          "anchor": "mathematics-g1-ch1-l6-a1",
          "focus": 1
         },
@@ -5733,6 +5788,42 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch2-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "tumbler",
+          "views",
+          "thinking"
+         ],
+         "prompt": "One child says a tumbler is long. Another says it is round. Why can both be right?",
+         "options": [
+          "It has two shapes",
+          "They see different parts",
+          "One child must be wrong",
+          "They are both joking"
+         ],
+         "answer": 1,
+         "explanation": "A tumbler looks long from the side and round from the top, so each child notices a different part.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 10
+          },
+          {
+           "ch": 2,
+           "p": 10
+          }
+         ],
+         "why": {
+          "One child must be wrong": "Neither is wrong. Each describes the part they looked at.",
+          "It has two shapes": "It is one object; the view changes, not the object.",
+          "They are both joking": "Both are describing what they see, so neither is a joke."
+         },
+         "anchor": "mathematics-g1-ch2-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g1-ch2-l1-a5",
          "difficulty": 2,
@@ -5756,37 +5847,6 @@
          ],
          "anchor": "mathematics-g1-ch2-l1-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch2-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "tumbler",
-          "views",
-          "thinking"
-         ],
-         "prompt": "What should you do when children describe a tumbler differently?",
-         "options": [
-          "Consider both views.",
-          "Choose one view.",
-          "Ask who is taller.",
-          "Name one view."
-         ],
-         "answer": 0,
-         "explanation": "The text says that both views about an object should be considered.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 10
-          },
-          {
-           "ch": 2,
-           "p": 10
-          }
-         ],
-         "anchor": "mathematics-g1-ch2-l1-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -8205,27 +8265,35 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g1-ch2-l3-a4",
+         "type": "mcq",
+         "id": "mathematics-g1-ch2-l3-a2",
          "difficulty": 1,
          "tags": [
           "wolf",
           "lamb"
          ],
-         "prompt": "The wolf said that the lamb could ______.",
-         "answers": [
-          "go"
+         "prompt": "The dholak rolled fast down the slope. Why did it roll?",
+         "options": [
+          "It is heavy",
+          "It has legs",
+          "It is square",
+          "It is round"
          ],
-         "hint": "The wolf allowed the lamb to continue her journey.",
-         "explanation": "The wolf said that the lamb could go to her grandmother’s place.",
+         "answer": 3,
+         "explanation": "A round shape can roll, and the slope makes it move. That is why the dholak rolled.",
          "src": [
           {
            "ch": 2,
            "p": 14
           }
          ],
-         "anchor": "mathematics-g1-ch2-l3-a1",
-         "focus": 2
+         "why": {
+          "It is heavy": "Weight pulls it down, but a square heavy box would slide, not roll.",
+          "It is square": "A square shape has flat sides, so it would not roll.",
+          "It has legs": "The dholak has no legs. Its round shape lets it roll."
+         },
+         "anchor": "mathematics-g1-ch2-l3-a6",
+         "focus": 0
         },
         {
          "type": "worked",
@@ -8280,22 +8348,19 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g1-ch2-l3-a2",
+         "type": "fillblank",
+         "id": "mathematics-g1-ch2-l3-a4",
          "difficulty": 1,
          "tags": [
           "wolf",
           "lamb"
          ],
-         "prompt": "Who wanted to catch the lamb?",
-         "options": [
-          "The grandmother",
-          "The lamb",
-          "The wolf",
-          "The dholak"
+         "prompt": "The wolf said that the lamb could ______.",
+         "answers": [
+          "go"
          ],
-         "answer": 2,
-         "explanation": "The wolf saw the lamb and wanted to catch her.",
+         "hint": "The wolf allowed the lamb to continue her journey.",
+         "explanation": "The wolf said that the lamb could go to her grandmother’s place.",
          "src": [
           {
            "ch": 2,
@@ -15373,6 +15438,37 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch3-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "flowers",
+          "colouring"
+         ],
+         "prompt": "Colour eight stars, five flowers and six balls. Which task colours the most?",
+         "options": [
+          "All are the same",
+          "The balls",
+          "The stars",
+          "The flowers"
+         ],
+         "answer": 2,
+         "explanation": "Eight is more than six and five, so the stars task colours the most.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 28
+          }
+         ],
+         "why": {
+          "All are the same": "8, 5 and 6 are not equal, so one task has the most.",
+          "The flowers": "Five is fewer than eight stars.",
+          "The balls": "Six is fewer than eight stars."
+         },
+         "anchor": "mathematics-g1-ch3-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g1-ch3-l4-a4",
          "difficulty": 2,
@@ -15386,32 +15482,6 @@
          ],
          "hint": "Count the stars in the picture.",
          "explanation": "There are eight stars to colour.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 28
-          }
-         ],
-         "anchor": "mathematics-g1-ch3-l4-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch3-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "flowers",
-          "colouring"
-         ],
-         "prompt": "How many flowers do we colour?",
-         "options": [
-          "four",
-          "seven",
-          "five",
-          "six"
-         ],
-         "answer": 2,
-         "explanation": "The colouring task says that we colour five flowers.",
          "src": [
           {
            "ch": 3,
@@ -19971,6 +20041,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch4-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "birthday",
+          "age"
+         ],
+         "prompt": "Aastha is 9 now. One more year passes. How old is she then?",
+         "options": [
+          "Ten",
+          "Eleven",
+          "Eight",
+          "Nine"
+         ],
+         "answer": 0,
+         "explanation": "Nine and one more make ten, so after one more year Aastha is ten.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 37
+          },
+          {
+           "ch": 4,
+           "p": 37
+          }
+         ],
+         "why": {
+          "Nine": "Nine and one more is not nine. It is one more than nine.",
+          "Eight": "Eight is one less than nine, not one more.",
+          "Eleven": "Eleven is two more than nine, so it skips ten."
+         },
+         "anchor": "mathematics-g1-ch4-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g1-ch4-l3-a4",
          "difficulty": 1,
@@ -19992,35 +20097,6 @@
          ],
          "anchor": "mathematics-g1-ch4-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch4-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "birthday",
-          "age"
-         ],
-         "prompt": "What is Aastha celebrating?",
-         "options": [
-          "Aastha's tenth school day",
-          "Aastha's tenth birthday",
-          "Aastha's ninth birthday"
-         ],
-         "answer": 1,
-         "explanation": "Aastha is celebrating her tenth birthday with friends.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 37
-          },
-          {
-           "ch": 4,
-           "p": 37
-          }
-         ],
-         "anchor": "mathematics-g1-ch4-l3-a1",
-         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -20749,24 +20825,40 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g1-ch4-l4-a2",
+         "type": "mcq",
+         "id": "mathematics-g1-ch4-l4-a3",
          "difficulty": 1,
          "tags": [
-          "hands",
-          "finger-game"
+          "fingers",
+          "five",
+          "three"
          ],
-         "prompt": "The finger game uses both hands.",
-         "answer": true,
-         "explanation": "Yes. The finger game uses both hands.",
+         "prompt": "A child shows 3 fingers. How many must the friend show to make 5?",
+         "options": [
+          "3",
+          "2",
+          "1",
+          "5"
+         ],
+         "answer": 1,
+         "explanation": "3 and 2 make 5, so the friend shows 2 fingers.",
          "src": [
           {
            "ch": 4,
-           "p": 40
+           "p": 39
+          },
+          {
+           "ch": 4,
+           "p": 39
           }
          ],
+         "why": {
+          "5": "5 alone already makes 5, so the friend would not need any more.",
+          "1": "3 and 1 make 4, one short of 5.",
+          "3": "3 and 3 make 6, which is more than 5."
+         },
          "anchor": "mathematics-g1-ch4-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -20821,35 +20913,24 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g1-ch4-l4-a3",
+         "type": "truefalse",
+         "id": "mathematics-g1-ch4-l4-a2",
          "difficulty": 1,
          "tags": [
-          "fingers",
-          "five",
-          "three"
+          "hands",
+          "finger-game"
          ],
-         "prompt": "In the game to make five, how many fingers does one child show first?",
-         "options": [
-          "The folded fingers",
-          "Some fingers",
-          "Five fingers",
-          "Three fingers"
-         ],
-         "answer": 3,
-         "explanation": "One child shows three fingers. The friend shows some fingers to make five.",
+         "prompt": "The finger game uses both hands.",
+         "answer": true,
+         "explanation": "Yes. The finger game uses both hands.",
          "src": [
           {
            "ch": 4,
-           "p": 39
-          },
-          {
-           "ch": 4,
-           "p": 39
+           "p": 40
           }
          ],
          "anchor": "mathematics-g1-ch4-l4-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -24881,15 +24962,15 @@
           "groups",
           "addition"
          ],
-         "prompt": "Four children and two children play together. How many children are altogether?",
+         "prompt": "Four children play. Two more join them. Which number sentence shows this?",
          "options": [
-          "3",
-          "4",
-          "2",
-          "6"
+          "4 + 2",
+          "4 + 4",
+          "2 + 2",
+          "4 - 2"
          ],
-         "answer": 3,
-         "explanation": "Four and two make six. The two groups together make six children.",
+         "answer": 0,
+         "explanation": "Two children join the group of four, so the group grows: 4 + 2.",
          "derived": [
           "4 + 2 = 6"
          ],
@@ -24899,6 +24980,11 @@
            "p": 49
           }
          ],
+         "why": {
+          "2 + 2": "This counts the joiners twice and leaves out the first four.",
+          "4 - 2": "Taking away is for children leaving, but here two join.",
+          "4 + 4": "Only two join, so adding four again doubles the group wrongly."
+         },
          "anchor": "mathematics-g1-ch5-l1-a1",
          "focus": -1
         },
@@ -31853,15 +31939,15 @@
           "groups",
           "addition"
          ],
-         "prompt": "Four children and two children play together. How many children are altogether?",
+         "prompt": "Four children play. Two more join them. Which number sentence shows this?",
          "options": [
-          "4",
-          "2",
-          "6",
-          "3"
+          "4 + 4",
+          "2 + 2",
+          "4 - 2",
+          "4 + 2"
          ],
-         "answer": 2,
-         "explanation": "Four and two make six. The two groups together make six children.",
+         "answer": 3,
+         "explanation": "Two children join the group of four, so the group grows: 4 + 2.",
          "derived": [
           "4 + 2 = 6"
          ],
@@ -31871,8 +31957,13 @@
            "p": 49
           }
          ],
-         "anchor": "mathematics-g1-ch5-l5-w1",
-         "focus": 2
+         "why": {
+          "2 + 2": "This counts the joiners twice and leaves out the first four.",
+          "4 - 2": "Taking away is for children leaving, but here two join.",
+          "4 + 4": "Only two join, so adding four again doubles the group wrongly."
+         },
+         "anchor": "mathematics-g1-ch5-l3-w2",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -32944,8 +33035,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At the school vegetable garden, Rumi and Shami picked 11 carrots altogether. Shami's basket has 6 carrots. How many carrots are in Rumi's basket?",
-         "explanation": "Rumi and Shami have 11 carrots altogether, and Shami has 6 carrots. Find Rumi's count by subtracting Shami's count: 11 - 6 = 5. Rumi's basket has 5 carrots.",
+         "prompt": "Rumi and Shami picked 11 carrots. Shami's basket has 6. How many are in Rumi's basket?",
+         "explanation": "11 altogether with 6 in Shami's basket means 11 - 6 = 5 in Rumi's.",
          "steps": [
           "Rumi and Shami have 11 carrots altogether, and Shami has 6 carrots.",
           "Find Rumi's count by subtracting Shami's count: 11 - 6 = 5.",
@@ -33026,13 +33117,17 @@
           ]
          },
          "options": [
-          "5",
           "17",
-          "-5",
-          "66"
+          "11",
+          "6",
+          "5"
          ],
-         "answer": 0,
-         "why": {},
+         "answer": 3,
+         "why": {
+          "17": "17 is 11 + 6, which counts Shami's carrots twice.",
+          "6": "6 is Shami's count. Rumi has the rest.",
+          "11": "11 is the total. Rumi's share is smaller than the total."
+         },
          "id": "mathematics-g1-ch6-l1-c5",
          "src": [
           {
@@ -35030,6 +35125,46 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch6-l3-a9",
+         "difficulty": 3,
+         "tags": [
+          "splitting",
+          "addition",
+          "totals"
+         ],
+         "title": "Finding the Missing Part",
+         "prompt": "Sapna splits 12 into 10 and 2 to add 6. Which sum does she do first?",
+         "options": [
+          "2 + 6",
+          "10 + 2",
+          "10 + 6",
+          "6 + 12"
+         ],
+         "answer": 0,
+         "explanation": "Gauri's method adds the 6 to the 2 first: 2 + 6 = 8, then 10 + 8 = 18.",
+         "derived": [
+          "2 + 6 = 8"
+         ],
+         "src": [
+          {
+           "ch": 6,
+           "p": 68
+          },
+          {
+           "ch": 6,
+           "p": 68
+          }
+         ],
+         "why": {
+          "10 + 2": "10 + 2 just rebuilds the 12. It does not use the 6 yet.",
+          "10 + 6": "10 + 6 makes 16, but the 2 still has to be added. That is why the 8 comes first.",
+          "6 + 12": "6 + 12 already makes 18, so it does not show the split-at-10 step."
+         },
+         "anchor": "mathematics-g1-ch6-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g1-ch6-l3-a8",
          "difficulty": 3,
@@ -35047,41 +35182,6 @@
           "Write 10 + 8 = 18"
          ],
          "explanation": "Gauri split 12, added 6 to 2, and wrote 10 + 8 = 18.",
-         "derived": [
-          "2 + 6 = 8"
-         ],
-         "src": [
-          {
-           "ch": 6,
-           "p": 68
-          },
-          {
-           "ch": 6,
-           "p": 68
-          }
-         ],
-         "anchor": "mathematics-g1-ch6-l3-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch6-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "splitting",
-          "addition",
-          "totals"
-         ],
-         "title": "Finding the Missing Part",
-         "prompt": "Gauri split 12 into 10 and 2. How did she get 8 for 10 + 8 = 18?",
-         "options": [
-          "She joined 10 and 12.",
-          "She joined 2 and 10.",
-          "She joined 6 and 12.",
-          "She joined 2 and 6."
-         ],
-         "answer": 3,
-         "explanation": "Joining 2 and 6 makes 8. She could then write 10 + 8 = 18.",
          "derived": [
           "2 + 6 = 8"
          ],
@@ -39361,15 +39461,15 @@
           "bananas",
           "addition"
          ],
-         "prompt": "Kuljeet had 14 toffees and had 6 left. Raman had 12 bananas and had 5 left. Altogether, how many did they give away or eat?",
+         "prompt": "Kuljeet had 14 toffees and has 6 left. How many did he give away?",
          "options": [
-          "12",
+          "20",
           "7",
-          "15",
-          "14"
+          "6",
+          "8"
          ],
-         "answer": 2,
-         "explanation": "Kuljeet gave away 8 toffees. Raman ate 7 bananas. Together, that is 15.",
+         "answer": 3,
+         "explanation": "14 take away 6 leaves 8, so Kuljeet gave away 8 toffees.",
          "derived": [
           "8 toffees = 14 - 6",
           "7 bananas = 12 - 5",
@@ -39393,6 +39493,11 @@
            "p": 71
           }
          ],
+         "why": {
+          "7": "7 is one less than 8, but 14 - 6 = 8.",
+          "20": "20 is 14 + 6, which counts the left-over toffees twice.",
+          "6": "6 is how many he has left, not how many left his bag."
+         },
          "anchor": "mathematics-g1-ch6-l6-a1",
          "focus": -1
         },
@@ -40503,23 +40608,28 @@
           "brother",
           "family"
          ],
-         "prompt": "Who is Shanbor?",
+         "prompt": "Lina's grandparents are her parents' parents. How many grandparents does she have?",
          "options": [
-          "Lina's grandparent",
-          "Lina's brother",
-          "Lina's cousin",
-          "Lina's aunt"
+          "Three",
+          "Two",
+          "One",
+          "Four"
          ],
          "answer": 1,
-         "explanation": "Shanbor is Lina's brother. Well done!",
+         "explanation": "Each parent has two parents, but Lina's grandparents are the two parents of her own parents, so she has two.",
          "src": [
           {
            "ch": 7,
            "p": 72
           }
          ],
+         "why": {
+          "Four": "Four counts both sets twice; the lesson names her two grandparents.",
+          "One": "One grandparent would leave out the other parent of her mother or father.",
+          "Three": "Three does not make a pair for both parents."
+         },
          "anchor": "mathematics-g1-ch7-l1-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -40606,21 +40716,26 @@
           "village",
           "family"
          ],
-         "prompt": "Where does Lina stay with her family?",
+         "prompt": "Lina stays with her parents, her grandparents and her brother Shanbor. How many people is that, not counting Lina?",
          "options": [
-          "In a shop",
-          "At a market",
-          "In a village",
-          "Near a lake"
+          "Four",
+          "Five",
+          "Six",
+          "Three"
          ],
-         "answer": 2,
-         "explanation": "Lina stays with her family in a village. Great choice!",
+         "answer": 1,
+         "explanation": "Two parents, two grandparents and one brother make five people.",
          "src": [
           {
            "ch": 7,
            "p": 72
           }
          ],
+         "why": {
+          "Four": "Four leaves out one person. 2 + 2 + 1 = 5.",
+          "Six": "Six adds an extra person who is not named.",
+          "Three": "Three counts only the parents and the brother, missing the grandparents."
+         },
          "anchor": "mathematics-g1-ch7-l1-a7",
          "focus": 0
         },
@@ -43000,6 +43115,42 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch7-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "handspan",
+          "stick",
+          "table"
+         ],
+         "prompt": "Chitra's handspan measures the table in 8 spans. Her friend's hand is bigger. Will the friend count more or fewer spans?",
+         "options": [
+          "The same",
+          "None",
+          "More",
+          "Fewer"
+         ],
+         "answer": 3,
+         "explanation": "A bigger hand covers more table each time, so it takes fewer spans.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 76
+          },
+          {
+           "ch": 7,
+           "p": 76
+          }
+         ],
+         "why": {
+          "More": "More spans would need a smaller hand, not a bigger one.",
+          "The same": "The table stays the same, but the span changes size.",
+          "None": "The friend can still measure; only the count changes."
+         },
+         "anchor": "mathematics-g1-ch7-l3-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g1-ch7-l3-a5",
          "difficulty": 2,
@@ -43021,37 +43172,6 @@
          ],
          "anchor": "mathematics-g1-ch7-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch7-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "handspan",
-          "stick",
-          "table"
-         ],
-         "prompt": "What should Chitra use to measure a stick and a table?",
-         "options": [
-          "your fingers",
-          "a bamboo stick",
-          "a handspan",
-          "a rope"
-         ],
-         "answer": 2,
-         "explanation": "Chitra should use a handspan. Fingers are for measuring smaller objects.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 76
-          },
-          {
-           "ch": 7,
-           "p": 76
-          }
-         ],
-         "anchor": "mathematics-g1-ch7-l3-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -43983,15 +44103,15 @@
           "handspan",
           "measuring"
          ],
-         "prompt": "What do we use to measure the table’s length?",
+         "prompt": "A child guesses the blackboard is 5 handspans. She measures 7. Was her guess too small or too big?",
          "options": [
-          "Fingers",
-          "A handspan",
-          "A guess",
-          "Things shorter than a handspan"
+          "Not a guess",
+          "Exactly right",
+          "Too small",
+          "Too big"
          ],
-         "answer": 1,
-         "explanation": "The table’s length is asked in handspans. The text also asks us to choose a measuring tool.",
+         "answer": 2,
+         "explanation": "Her guess of 5 is less than the real 7, so she guessed too small.",
          "src": [
           {
            "ch": 7,
@@ -44002,8 +44122,13 @@
            "p": 78
           }
          ],
+         "why": {
+          "Exactly right": "The guess and the measure differ by two spans.",
+          "Not a guess": "Any estimate before measuring is a guess, even a wrong one.",
+          "Too big": "A guess of 5 for 7 is smaller, not bigger."
+         },
          "anchor": "mathematics-g1-ch7-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -45195,21 +45320,26 @@
           "distance",
           "classroom"
          ],
-         "prompt": "What can a footspan measure in your classroom?",
+         "prompt": "Which of these can you measure with a footspan?",
          "options": [
-          "the friend's weight check",
-          "the seat-door distance",
-          "the heavier-object tick",
-          "the class weight check"
+          "Your body weight",
+          "How heavy a book is",
+          "A bag of rice grains",
+          "The door to the seat"
          ],
-         "answer": 1,
-         "explanation": "A footspan can measure the distance from a seat to a classroom door.",
+         "answer": 3,
+         "explanation": "A footspan measures distance, and the door-to-seat path is a distance.",
          "src": [
           {
            "ch": 7,
            "p": 79
           }
          ],
+         "why": {
+          "How heavy a book is": "How heavy means weight, which a footspan cannot show.",
+          "Your body weight": "Weight is measured on a scale, not with a footspan.",
+          "A bag of rice grains": "A bag of rice is weighed, not measured for distance."
+         },
          "anchor": "mathematics-g1-ch7-l5-a1",
          "focus": 0
         },
@@ -45591,8 +45721,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At a market, tray A has 12 kg of laddoos and tray B has 10 kg. Tray A is heavier. Tick the correct answer for how many kg heavier tray A is than tray B.",
-         "explanation": "Tray A weighs 12 kg and tray B weighs 10 kg. To find how much heavier, subtract the smaller weight 10 from the larger weight 12. The answer is 2 kg.",
+         "prompt": "Tray A has 12 kg of laddoos. Tray B has 10 kg. How much heavier is tray A?",
+         "explanation": "12 - 10 = 2, so tray A is 2 kg heavier.",
          "steps": [
           "Tray A weighs 12 kg and tray B weighs 10 kg.",
           "To find how much heavier, subtract the smaller weight 10 from the larger weight 12.",
@@ -45673,16 +45803,16 @@
           ]
          },
          "options": [
-          "2",
-          "-2",
-          "120",
-          "22"
+          "120 kg",
+          "10 kg",
+          "2 kg",
+          "22 kg"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "22": "You added the weights instead of finding their difference.",
-          "120": "You multiplied the weights instead of finding their difference.",
-          "-2": "You subtracted in the wrong order, so the answer is negative."
+          "22 kg": "22 is 12 + 10, which adds the weights instead of comparing them.",
+          "120 kg": "120 is 12 x 10, not a difference.",
+          "10 kg": "10 kg is tray B's own weight, not how much more A has."
          },
          "id": "mathematics-g1-ch7-l5-c6",
          "src": [
@@ -45705,8 +45835,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A box of marbles weighs 5 kg and another box of marbles weighs 10 kg. The first box is lighter. Tick the correct answer for how many kg lighter it is than the other box.",
-         "explanation": "The first box weighs 5 kg and the second box weighs 10 kg. To find how much lighter, subtract the lighter weight 5 from the heavier weight 10. The answer is 5 kg.",
+         "prompt": "One box of marbles weighs 5 kg. Another weighs 10 kg. How much lighter is the first box?",
+         "explanation": "10 - 5 = 5, so the first box is 5 kg lighter.",
          "steps": [
           "The first box weighs 5 kg and the second box weighs 10 kg.",
           "To find how much lighter, subtract the lighter weight 5 from the heavier weight 10.",
@@ -45784,16 +45914,16 @@
           ]
          },
          "options": [
-          "-5",
-          "15",
-          "5",
-          "50"
+          "5 kg",
+          "15 kg",
+          "50 kg",
+          "10 kg"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "15": "You added the weights instead of finding their difference.",
-          "50": "You multiplied the weights instead of finding their difference.",
-          "-5": "You subtracted in the wrong order, so the answer is negative."
+          "15 kg": "15 is 5 + 10, which adds instead of comparing.",
+          "50 kg": "50 is 5 x 10, not a difference.",
+          "10 kg": "10 kg is the other box's weight, not the gap."
          },
          "id": "mathematics-g1-ch7-l5-c7",
          "src": [
@@ -45807,7 +45937,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch7-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -45876,8 +46006,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At cricket practice, you and your friend use the same weighing scale. Your reading is 26 kg and your friend's reading is 19 kg. You are heavier. Tick the correct answer for how many kg heavier you are.",
-         "explanation": "Your scale reading is 26 kg and your friend's reading is 19 kg. To find how much heavier you are, subtract 19 from 26. The answer is 7 kg.",
+         "prompt": "You weigh 26 kg. Your friend weighs 19 kg. How much heavier are you?",
+         "explanation": "26 - 19 = 7, so you are 7 kg heavier.",
          "steps": [
           "Your scale reading is 26 kg and your friend's reading is 19 kg.",
           "To find how much heavier you are, subtract 19 from 26.",
@@ -45956,16 +46086,16 @@
           ]
          },
          "options": [
-          "7",
-          "494",
-          "45",
-          "-7"
+          "494 kg",
+          "7 kg",
+          "45 kg",
+          "19 kg"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "45": "You added the readings instead of finding their difference.",
-          "494": "You multiplied the readings instead of finding their difference.",
-          "-7": "You subtracted in the wrong order, so the answer is negative."
+          "494 kg": "494 is 26 x 19, not a difference.",
+          "19 kg": "19 kg is your friend's weight, not the gap.",
+          "45 kg": "45 is 26 + 19, which adds the weights."
          },
          "id": "mathematics-g1-ch7-l5-c9",
          "src": [
@@ -45983,7 +46113,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch7-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "worked",
@@ -46416,6 +46546,88 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch7-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "bucket",
+          "water",
+          "activity"
+         ],
+         "title": "The First Step",
+         "prompt": "A jug fills a bucket in 4 pours. A mug fills it in 8 pours. Which holds more?",
+         "options": [
+          "Both the same",
+          "The mug",
+          "The bucket",
+          "The jug"
+         ],
+         "answer": 3,
+         "explanation": "Four pours of the jug fill the bucket; the mug needs eight. So one jug holds more than one mug.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 81
+          },
+          {
+           "ch": 7,
+           "p": 81
+          },
+          {
+           "ch": 7,
+           "p": 82
+          },
+          {
+           "ch": 7,
+           "p": 82
+          }
+         ],
+         "why": {
+          "Both the same": "4 pours against 8 pours means the sizes differ.",
+          "The mug": "The mug needs more pours for the same bucket, so it holds less.",
+          "The bucket": "The bucket holds both of them; the question compares the jug and the mug."
+         },
+         "anchor": "mathematics-g1-ch7-l6-a5",
+         "focus": 0
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g1-ch7-l6-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "You fill bottles with the same cup. One needs fewer cups. Which bottle holds less water?",
+         "steps": [
+          "Use the same cup, because each cup gives the same amount.",
+          "Count the cups, because their number shows how much water was used.",
+          "The bottle with fewer cups has less water, because fewer cups were used.",
+          "So, that bottle holds less water."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "6.5",
+          "6.6",
+          "6.8"
+         ],
+         "src": [
+          {
+           "ch": 7,
+           "p": 81
+          },
+          {
+           "ch": 7,
+           "p": 81
+          },
+          {
+           "ch": 7,
+           "p": 81
+          }
+         ]
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g1-ch7-l6-a4",
          "difficulty": 1,
@@ -46466,83 +46678,6 @@
           {
            "ch": 7,
            "p": 81
-          },
-          {
-           "ch": 7,
-           "p": 82
-          }
-         ],
-         "anchor": "mathematics-g1-ch7-l6-a1",
-         "focus": 1
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g1-ch7-l6-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "You fill bottles with the same cup. One needs fewer cups. Which bottle holds less water?",
-         "steps": [
-          "Use the same cup, because each cup gives the same amount.",
-          "Count the cups, because their number shows how much water was used.",
-          "The bottle with fewer cups has less water, because fewer cups were used.",
-          "So, that bottle holds less water."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "6.5",
-          "6.6",
-          "6.8"
-         ],
-         "src": [
-          {
-           "ch": 7,
-           "p": 81
-          },
-          {
-           "ch": 7,
-           "p": 81
-          },
-          {
-           "ch": 7,
-           "p": 81
-          }
-         ]
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch7-l6-a2",
-         "difficulty": 1,
-         "tags": [
-          "bucket",
-          "water",
-          "activity"
-         ],
-         "title": "The First Step",
-         "prompt": "What happens at the start of the activity?",
-         "options": [
-          "Compare two water bottles",
-          "Water a plant",
-          "Fill a bucket with water",
-          "Make lemon water"
-         ],
-         "answer": 2,
-         "explanation": "The activity begins by filling a bucket with water.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 81
-          },
-          {
-           "ch": 7,
-           "p": 81
-          },
-          {
-           "ch": 7,
-           "p": 82
           },
           {
            "ch": 7,
@@ -46787,15 +46922,15 @@
           "cup"
          ],
          "title": "Filling a Friend’s Bottle",
-         "prompt": "How is your friend’s bottle filled?",
+         "prompt": "Your bottle takes 4 cups. Your friend's bottle takes 6 cups. Which bottle holds more?",
          "options": [
-          "With a bowl",
-          "With a glass",
-          "With different jugs",
-          "With the same cup"
+          "Both hold the same",
+          "The measuring cup",
+          "My own bottle",
+          "My friend's bottle"
          ],
          "answer": 3,
-         "explanation": "Your friend’s bottle is filled using the same cup.",
+         "explanation": "With the same cup, 6 cups is more water than 4 cups, so your friend's bottle holds more.",
          "src": [
           {
            "ch": 7,
@@ -46818,6 +46953,11 @@
            "p": 81
           }
          ],
+         "why": {
+          "My own bottle": "Your bottle takes only 4 cups, which is less than 6.",
+          "Both hold the same": "4 and 6 cups are not equal.",
+          "The measuring cup": "The cup is the measuring unit, not a bottle being compared."
+         },
          "anchor": "mathematics-g1-ch7-l6-a5",
          "focus": 1
         },
@@ -48556,6 +48696,50 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch8-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "number-words",
+          "counting"
+         ],
+         "title": "Find Twenty Five",
+         "prompt": "Twenty Five is 2 tens and 5 ones. Which number is 2 tens and 6 ones?",
+         "options": [
+          "26",
+          "16",
+          "62",
+          "25"
+         ],
+         "answer": 0,
+         "explanation": "2 tens make 20, and 6 more make 26.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 85
+          },
+          {
+           "ch": 8,
+           "p": 85
+          },
+          {
+           "ch": 8,
+           "p": 85
+          },
+          {
+           "ch": 8,
+           "p": 86
+          }
+         ],
+         "why": {
+          "25": "25 is 2 tens and 5 ones, one less.",
+          "16": "16 is 1 ten and 6 ones, so the tens are wrong.",
+          "62": "62 is 6 tens and 2 ones, with the digits swapped."
+         },
+         "anchor": "mathematics-g1-ch8-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g1-ch8-l1-a4",
          "difficulty": 2,
@@ -48574,45 +48758,6 @@
           {
            "ch": 8,
            "p": 85
-          }
-         ],
-         "anchor": "mathematics-g1-ch8-l1-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch8-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "number-words",
-          "counting"
-         ],
-         "title": "Find Twenty Five",
-         "prompt": "Which written form shows the number 25?",
-         "options": [
-          "Thirty",
-          "Twenty Five",
-          "Twenty Six",
-          "Twenty Four"
-         ],
-         "answer": 1,
-         "explanation": "Twenty Five is shown in the list. It matches the number 25.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 85
-          },
-          {
-           "ch": 8,
-           "p": 85
-          },
-          {
-           "ch": 8,
-           "p": 85
-          },
-          {
-           "ch": 8,
-           "p": 86
           }
          ],
          "anchor": "mathematics-g1-ch8-l1-a1",
@@ -49737,15 +49882,15 @@
           "number words",
           "thirty"
          ],
-         "prompt": "Which number word matches 36?",
+         "prompt": "In Thirty Six, the first word tells the tens. Which word tells the tens in Forty Two?",
          "options": [
-          "Thirty Five",
-          "Thirty Nine",
-          "Thirty Three",
-          "Thirty Six"
+          "\"Forty\"",
+          "\"Two\"",
+          "\"Forty Two\"",
+          "\"Four\""
          ],
-         "answer": 3,
-         "explanation": "36 is written as Thirty Six. It is shown in the text.",
+         "answer": 0,
+         "explanation": "The first word Forty tells the tens, and Two tells the extra ones.",
          "src": [
           {
            "ch": 8,
@@ -49764,8 +49909,13 @@
            "p": 87
           }
          ],
+         "why": {
+          "\"Four\"": "Four is the digit, but the word for the tens is Forty.",
+          "\"Forty Two\"": "That is the whole number word, not just the tens word.",
+          "\"Two\"": "Two tells the ones, not the tens."
+         },
          "anchor": "mathematics-g1-ch8-l2-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -50861,15 +51011,15 @@
           "number examples"
          ],
          "title": "Find the smallest number",
-         "prompt": "Which number is the smallest among the number examples?",
+         "prompt": "A child counts backwards: 31, 30, 29, ___. What comes next?",
          "options": [
-          "34",
-          "29",
-          "30",
-          "41"
+          "27",
+          "19",
+          "32",
+          "28"
          ],
-         "answer": 1,
-         "explanation": "The number examples include 29, 41 and 30. Of these, 29 is the smallest.",
+         "answer": 3,
+         "explanation": "Counting backwards takes away one each time, so after 29 comes 28.",
          "derived": [
           "29 is smaller than 30 and 41"
          ],
@@ -50883,7 +51033,12 @@
            "p": 90
           }
          ],
-         "anchor": "mathematics-g1-ch8-l3-a8",
+         "why": {
+          "19": "19 jumps far below 29.",
+          "32": "32 is bigger than 31; backwards counting goes down.",
+          "27": "27 skips 28."
+         },
+         "anchor": "mathematics-g1-ch8-l3-a1",
          "focus": -1
         },
         {
@@ -51078,21 +51233,26 @@
           "number"
          ],
          "title": "What should you see?",
-         "prompt": "What should the tens frames show?",
+         "prompt": "A tens frame is full of counters. How many counters does it show?",
          "options": [
-          "A sound",
-          "A name",
-          "The number",
-          "A colour"
+          "Twenty",
+          "Nine",
+          "Ten",
+          "Five"
          ],
          "answer": 2,
-         "explanation": "The tens frames should show the number you are counting.",
+         "explanation": "A tens frame has ten spaces, so a full one shows ten.",
          "src": [
           {
            "ch": 8,
            "p": 89
           }
          ],
+         "why": {
+          "Five": "Five would fill only half the frame.",
+          "Nine": "Nine leaves one space empty, so it is not full.",
+          "Twenty": "Twenty would need two full frames."
+         },
          "anchor": "mathematics-g1-ch8-l3-a1",
          "focus": 1
         },
@@ -52060,15 +52220,15 @@
           "number-words",
           "fifty-one"
          ],
-         "prompt": "How is 51 written?",
+         "prompt": "Fifty One is 5 tens and 1 one. Which number is 5 tens and 3 ones?",
          "options": [
-          "Fifty Four",
-          "Fifty Three",
-          "Fifty Two",
-          "Fifty One"
+          "53",
+          "15",
+          "35",
+          "51"
          ],
-         "answer": 3,
-         "explanation": "Fifty One is how 51 is written. You matched the number to its word.",
+         "answer": 0,
+         "explanation": "5 tens make 50, and 3 more make 53.",
          "src": [
           {
            "ch": 8,
@@ -52087,6 +52247,11 @@
            "p": 91
           }
          ],
+         "why": {
+          "51": "51 is 5 tens and 1 one, two less.",
+          "35": "35 is 3 tens and 5 ones, with the digits swapped.",
+          "15": "15 is 1 ten and 5 ones, so the tens are wrong."
+         },
          "anchor": "mathematics-g1-ch8-l4-a1",
          "focus": 0
         },
@@ -52312,15 +52477,15 @@
           "fifty-nine",
           "sixty"
          ],
-         "prompt": "Which is the number word for 59?",
+         "prompt": "Which number comes just before Sixty?",
          "options": [
+          "The number Sixty",
           "Fifty Eight",
-          "Fifty Six",
-          "Sixty",
+          "Sixty One",
           "Fifty Nine"
          ],
          "answer": 3,
-         "explanation": "59 is written as Fifty Nine. So choose Fifty Nine.",
+         "explanation": "Fifty Nine is the last number before Sixty; the count goes 58, 59, 60.",
          "src": [
           {
            "ch": 8,
@@ -52339,8 +52504,13 @@
            "p": 91
           }
          ],
+         "why": {
+          "Fifty Eight": "Fifty Eight comes before Fifty Nine, two steps early.",
+          "The number Sixty": "Sixty is the number itself, not the one before it.",
+          "Sixty One": "Sixty One comes after Sixty, not before."
+         },
          "anchor": "mathematics-g1-ch8-l4-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -54803,15 +54973,15 @@
           "ninety"
          ],
          "title": "Find the shown pair",
-         "prompt": "Which pair appears together in the list?",
+         "prompt": "A child counts: 88, 89, ___. What number comes next?",
          "options": [
-          "Eighty Six and Ninety Six",
-          "Eighty Six and Ninety Seven",
-          "Eighty Eight and Ninety Six",
-          "Eighty Seven and Ninety Six"
+          "Ninety One",
+          "Ninety",
+          "Eighty Ten",
+          "Eighty Seven"
          ],
-         "answer": 0,
-         "explanation": "Exactly! The list shows Eighty Six with Ninety Six.",
+         "answer": 1,
+         "explanation": "89 is the last of the eighty numbers. After it comes ninety, a new tens word.",
          "src": [
           {
            "ch": 8,
@@ -54826,6 +54996,11 @@
            "p": 93
           }
          ],
+         "why": {
+          "Eighty Ten": "Eighty Ten is not a counting word. The next tens word after eighty is ninety.",
+          "Ninety One": "Ninety One comes after ninety, so it skips ninety. The count is 89, 90, 91.",
+          "Eighty Seven": "Eighty Seven comes before 89, so counting it next goes backwards."
+         },
          "anchor": "mathematics-g1-ch8-l6-a1",
          "focus": 1
         },
@@ -55183,26 +55358,46 @@
        },
        "activities": [
         {
-         "type": "fillblank",
+         "type": "mcq",
          "id": "mathematics-g1-ch8-l1-q1",
          "difficulty": 2,
          "tags": [
           "number-words",
-          "writing"
+          "counting"
          ],
-         "title": "Complete Twenty Four",
-         "prompt": "The number 24 is written as Twenty ______.",
-         "answers": [
-          "Four"
+         "title": "Find Twenty Five",
+         "prompt": "Twenty Five is 2 tens and 5 ones. Which number is 2 tens and 6 ones?",
+         "options": [
+          "16",
+          "25",
+          "62",
+          "26"
          ],
-         "hint": "Look at the written form of 24.",
-         "explanation": "Twenty Four is how 24 is written. Well done!",
+         "answer": 3,
+         "explanation": "2 tens make 20, and 6 more make 26.",
          "src": [
           {
            "ch": 8,
            "p": 85
+          },
+          {
+           "ch": 8,
+           "p": 85
+          },
+          {
+           "ch": 8,
+           "p": 85
+          },
+          {
+           "ch": 8,
+           "p": 86
           }
          ],
+         "why": {
+          "25": "25 is 2 tens and 5 ones, one less.",
+          "16": "16 is 1 ten and 6 ones, so the tens are wrong.",
+          "62": "62 is 6 tens and 2 ones, with the digits swapped."
+         },
          "anchor": "mathematics-g1-ch8-l1-t1",
          "focus": 2
         },
@@ -55917,23 +56112,28 @@
           "summers"
          ],
          "title": "The season change",
-         "prompt": "What does Uttarayan mark?",
+         "prompt": "Uttarayan brings sunny days and the harvest. Which season is ending?",
          "options": [
-          "The change from winters to summers",
-          "The end of sunny days",
-          "The change from summers to winters",
-          "The end of the harvest season"
+          "Spring",
+          "Summer",
+          "Winter",
+          "The rains"
          ],
-         "answer": 0,
-         "explanation": "Uttarayan marks the change from winters to summers.",
+         "answer": 2,
+         "explanation": "Uttarayan marks the change from winter to summer, so winter is the season ending.",
          "src": [
           {
            "ch": 9,
            "p": 98
           }
          ],
+         "why": {
+          "Summer": "Sunny days mean summer is coming, not ending.",
+          "The rains": "Uttarayan is about winter turning to summer. The rains are not named.",
+          "Spring": "The lesson names winter and summer, and winter is the one ending."
+         },
          "anchor": "mathematics-g1-ch9-l1-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "worked",
@@ -56276,6 +56476,40 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch9-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "uttarayan",
+          "children",
+          "families",
+          "festivals"
+         ],
+         "title": "Celebrating together",
+         "prompt": "Makar Sankranti, Pongal, Bihu and Lohri are named. How many festivals is that?",
+         "options": [
+          "4",
+          "3",
+          "6",
+          "5"
+         ],
+         "answer": 0,
+         "explanation": "Count each name once: Makar Sankranti, Pongal, Bihu, Lohri. That is four festivals.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 98
+          }
+         ],
+         "why": {
+          "6": "Six counts two extra festivals.",
+          "3": "Three leaves out one name. There are four.",
+          "5": "Five adds a festival that is not named."
+         },
+         "anchor": "mathematics-g1-ch9-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g1-ch9-l1-a6",
          "difficulty": 2,
@@ -56299,35 +56533,6 @@
          ],
          "anchor": "mathematics-g1-ch9-l1-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch9-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "uttarayan",
-          "children",
-          "families",
-          "festivals"
-         ],
-         "title": "Celebrating together",
-         "prompt": "Who celebrates local festivals with the children?",
-         "options": [
-          "The Indian calendar",
-          "Changing seasons",
-          "The harvest season",
-          "Their families"
-         ],
-         "answer": 3,
-         "explanation": "Children celebrate local festivals with their families.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 98
-          }
-         ],
-         "anchor": "mathematics-g1-ch9-l1-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -57226,23 +57431,28 @@
           "festivals",
           "families"
          ],
-         "prompt": "What do children discuss with their families?",
+         "prompt": "A rangoli row goes: curve, lamp, curve, lamp, ___. What comes next?",
          "options": [
-          "Concrete objects",
-          "Ways to draw",
-          "Local festivals",
-          "Festival elements"
+          "A circle",
+          "A curve",
+          "A lamp",
+          "Nothing"
          ],
-         "answer": 2,
-         "explanation": "Children are asked to discuss local festivals celebrated with their families.",
+         "answer": 1,
+         "explanation": "Curve and lamp take turns, so after the lamp the curve comes again.",
          "src": [
           {
            "ch": 9,
            "p": 98
           }
          ],
+         "why": {
+          "A lamp": "Two lamps in a row would break the turn-taking.",
+          "A circle": "A circle is not part of this row.",
+          "Nothing": "The row repeats, so it does not stop."
+         },
          "anchor": "mathematics-g1-ch9-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -58224,15 +58434,15 @@
           "pattern"
          ],
          "title": "What did Munna use?",
-         "prompt": "What did Munna use to make his pattern?",
+         "prompt": "Munna presses thumb, finger, thumb, finger. What does he press next?",
          "options": [
-          "His ear and nose",
-          "His hair and toes",
-          "His thumb and fingers",
-          "His elbows and knees"
+          "Elbow",
+          "Thumb",
+          "Nothing",
+          "Finger"
          ],
-         "answer": 2,
-         "explanation": "Munna used impressions of his thumb and fingers.",
+         "answer": 1,
+         "explanation": "Thumb and finger take turns, so after the finger the thumb comes again.",
          "src": [
           {
            "ch": 9,
@@ -58243,6 +58453,11 @@
            "p": 101
           }
          ],
+         "why": {
+          "Finger": "Two fingers in a row would break the pattern.",
+          "Elbow": "Only the thumb and finger are used.",
+          "Nothing": "The pattern repeats, so one more press follows."
+         },
          "anchor": "mathematics-g1-ch9-l3-a1",
          "focus": 0
         },
@@ -59568,6 +59783,41 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch9-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "patterns",
+          "numbers"
+         ],
+         "prompt": "The pattern is 2, 4, 6, ___, 10. Which number is missing?",
+         "options": [
+          "8",
+          "7",
+          "12",
+          "9"
+         ],
+         "answer": 0,
+         "explanation": "The numbers go up by two each time, so between 6 and 10 sits 8.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 103
+          },
+          {
+           "ch": 9,
+           "p": 103
+          }
+         ],
+         "why": {
+          "9": "9 is odd, so it breaks the even steps.",
+          "12": "12 comes after 10, not before it.",
+          "7": "6, 7, 10 does not step by two."
+         },
+         "anchor": "mathematics-g1-ch9-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g1-ch9-l4-a6",
          "difficulty": 2,
@@ -59601,36 +59851,6 @@
            "ch": 9,
            "p": 102
           },
-          {
-           "ch": 9,
-           "p": 103
-          },
-          {
-           "ch": 9,
-           "p": 103
-          }
-         ],
-         "anchor": "mathematics-g1-ch9-l4-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch9-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "patterns",
-          "numbers"
-         ],
-         "prompt": "What helps you find missing numbers in a pattern?",
-         "options": [
-          "Guess at random",
-          "Change the pattern",
-          "Skip the pattern",
-          "Study the pattern"
-         ],
-         "answer": 3,
-         "explanation": "Studying a pattern helps you find its missing numbers.",
-         "src": [
           {
            "ch": 9,
            "p": 103
@@ -62316,6 +62536,50 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g1-ch9-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "patterns",
+          "places"
+         ],
+         "title": "Which Place Is Not Named?",
+         "prompt": "A wall shows: star, moon, star, moon, ___. What comes next?",
+         "options": [
+          "Nothing",
+          "A moon",
+          "A sun",
+          "A star"
+         ],
+         "answer": 3,
+         "explanation": "The star and moon repeat in turn, so after the second moon the star comes again.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 104
+          },
+          {
+           "ch": 9,
+           "p": 104
+          },
+          {
+           "ch": 9,
+           "p": 104
+          },
+          {
+           "ch": 9,
+           "p": 104
+          }
+         ],
+         "why": {
+          "A sun": "The sun is not part of this pattern.",
+          "Nothing": "The pattern repeats, so it does not stop.",
+          "A moon": "Two moons in a row would break the repeating pair."
+         },
+         "anchor": "mathematics-g1-ch9-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g1-ch9-l6-a4",
          "difficulty": 2,
@@ -62331,45 +62595,6 @@
          "hint": "This is the last place in the list.",
          "explanation": "Children can explore beautiful patterns in monuments too.",
          "src": [
-          {
-           "ch": 9,
-           "p": 104
-          },
-          {
-           "ch": 9,
-           "p": 104
-          }
-         ],
-         "anchor": "mathematics-g1-ch9-l6-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g1-ch9-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "patterns",
-          "places"
-         ],
-         "title": "Which Place Is Not Named?",
-         "prompt": "Which place is not named as a place with beautiful patterns?",
-         "options": [
-          "A church",
-          "A temple",
-          "A mosque",
-          "A playground"
-         ],
-         "answer": 3,
-         "explanation": "Temples, mosques and churches are named. A playground is not.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 104
-          },
-          {
-           "ch": 9,
-           "p": 104
-          },
           {
            "ch": 9,
            "p": 104
@@ -65167,23 +65392,28 @@
           "friends",
           "studies"
          ],
-         "prompt": "What does Pihu do in the evening?",
+         "prompt": "Pihu eats lunch in the afternoon, plays in the evening and eats dinner at night. Which comes first?",
          "options": [
-          "Reads a book",
-          "Has lunch",
-          "Takes rest",
-          "Plays and studies"
+          "Playing",
+          "Lunch",
+          "Dinner",
+          "Sleeping"
          ],
-         "answer": 3,
-         "explanation": "Pihu plays with her friends and then studies in the evening.",
+         "answer": 1,
+         "explanation": "Lunch is in the afternoon, before the evening play and the night dinner.",
          "src": [
           {
            "ch": 10,
            "p": 106
           }
          ],
+         "why": {
+          "Sleeping": "Sleep comes at night, last of all.",
+          "Dinner": "Dinner is at night, after lunch and after evening play.",
+          "Playing": "Pihu plays in the evening, which is after the afternoon lunch."
+         },
          "anchor": "mathematics-g1-ch10-l2-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -71139,21 +71369,26 @@
           "compartments"
          ],
          "title": "Wheel Compartments",
-         "prompt": "How many compartments does the big wheel have?",
+         "prompt": "The wheel has five compartments. Four children ride in each. How many children ride at once?",
          "options": [
-          "five",
-          "three",
-          "four",
-          "six"
+          "12 children",
+          "20 children",
+          "9 children",
+          "25 children"
          ],
-         "answer": 0,
-         "explanation": "The big wheel has five compartments. You can check the text picture.",
+         "answer": 1,
+         "explanation": "Five groups of four make 20, so twenty children can ride at once.",
          "src": [
           {
            "ch": 11,
            "p": 112
           }
          ],
+         "why": {
+          "9 children": "9 is 5 + 4. Adding the groups is not the same as four in each of five.",
+          "12 children": "12 is 4 + 4 + 4, which uses only three compartments.",
+          "25 children": "25 is 5 x 5, but each compartment holds four children, not five."
+         },
          "anchor": "mathematics-g1-ch11-l2-a1",
          "focus": 0
         },
@@ -83878,15 +84113,15 @@
           "arrangements"
          ],
          "title": "Continue the Glass Arrangement",
-         "prompt": "What are children asked to do with Zarina's glasses?",
+         "prompt": "A bowl hides one card: 6, 7, ___, 9. What is hidden?",
          "options": [
-          "Hide them with bowls",
-          "Put numbers inside them",
-          "Extend her arrangement",
-          "Count her glasses"
+          "11",
+          "8",
+          "10",
+          "5"
          ],
-         "answer": 2,
-         "explanation": "Children are asked to extend Zarina's arrangement of glasses.",
+         "answer": 1,
+         "explanation": "The cards count up by one each time, so 8 sits between 7 and 9.",
          "src": [
           {
            "ch": 13,
@@ -83897,8 +84132,13 @@
            "p": 122
           }
          ],
+         "why": {
+          "5": "5 comes before 6, so it cannot sit between 7 and 9.",
+          "10": "10 comes after 9, which would break the order.",
+          "11": "11 skips 9 and 10, so it cannot be the missing card."
+         },
          "anchor": "mathematics-g1-ch13-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -86065,22 +86305,27 @@
           "sarita"
          ],
          "title": "Sarita's Coins",
-         "prompt": "How many coins does Sarita have?",
+         "prompt": "Sarita wants to spend 49 with the fewest coins. Which coins should she pick first?",
          "options": [
-          "fifteen",
-          "four",
-          "three",
-          "eight"
+          "The smallest coins",
+          "Any coins at all",
+          "No coins at all",
+          "The biggest coins"
          ],
-         "answer": 1,
-         "explanation": "Sarita has four coins. Each coin has a different value.",
+         "answer": 3,
+         "explanation": "A big coin covers more of the 49, so using big coins first needs fewer coins in all.",
          "src": [
           {
            "ch": 13,
            "p": 128
           }
          ],
-         "anchor": "mathematics-g1-ch13-l6-a1",
+         "why": {
+          "Any coins at all": "The count depends on the values, so any coins will not keep the number small.",
+          "No coins at all": "With no coins she cannot make 49 at all.",
+          "The smallest coins": "Small coins cover little, so she would need many more of them."
+         },
+         "anchor": "mathematics-g1-ch13-l6-a6",
          "focus": -1
         },
         {
