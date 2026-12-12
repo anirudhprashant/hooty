@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "ch7-l5",
+ "id": "mathematics-g1-ch7-l5-c6",
+ "fails": [
+  "too-long-for-the-grade",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "At a market, tray A has 12 kg of laddoos and tray B has 10 kg. Tray A is heavier. Tick the correct answer for how many kg heavier tray A is than tray B.",
+  "options": [
+   "120",
+   "22",
+   "2",
+   "-2"
+  ],
+  "answer": 2,
+  "explanation": "Tray A weighs 12 kg and tray B weighs 10 kg. To find how much heavier, subtract the smaller weight 10 from the larger weight 12. The answer is 2 kg."
+ },
+ "after": {
+  "prompt": "Tray A has 12 kg of laddoos. Tray B has 10 kg. How much heavier is tray A?",
+  "options": [
+   "2 kg",
+   "22 kg",
+   "120 kg",
+   "10 kg"
+  ],
+  "answer": 0,
+  "explanation": "12 - 10 = 2, so tray A is 2 kg heavier.",
+  "why": {
+   "22 kg": "22 is 12 + 10, which adds the weights instead of comparing them.",
+   "120 kg": "120 is 12 x 10, not a difference.",
+   "10 kg": "10 kg is tray B's own weight, not how much more A has."
+  }
+ },
+ "why": "cut the 33-word instruction stem to 13 words and replaced the multiplication slip with real misconceptions"
+}

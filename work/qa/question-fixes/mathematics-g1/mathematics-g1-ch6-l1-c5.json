@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "ch6-l1",
+ "id": "mathematics-g1-ch6-l1-c5",
+ "fails": [
+  "no-line-on-wrong-option",
+  "absurd option"
+ ],
+ "before": {
+  "prompt": "At the school vegetable garden, Rumi and Shami picked 11 carrots altogether. Shami's basket has 6 carrots. How many carrots are in Rumi's basket?",
+  "options": [
+   "66",
+   "5",
+   "-5",
+   "17"
+  ],
+  "answer": 1,
+  "explanation": "Rumi and Shami have 11 carrots altogether, and Shami has 6 carrots. Find Rumi's count by subtracting Shami's count: 11 - 6 = 5. Rumi's basket has 5 carrots."
+ },
+ "after": {
+  "prompt": "Rumi and Shami picked 11 carrots. Shami's basket has 6. How many are in Rumi's basket?",
+  "options": [
+   "5",
+   "17",
+   "6",
+   "11"
+  ],
+  "answer": 0,
+  "explanation": "11 altogether with 6 in Shami's basket means 11 - 6 = 5 in Rumi's.",
+  "why": {
+   "17": "17 is 11 + 6, which counts Shami's carrots twice.",
+   "6": "6 is Shami's count. Rumi has the rest.",
+   "11": "11 is the total. Rumi's share is smaller than the total."
+  }
+ },
+ "why": "killed the -5 and 66 distractors with real slips (adding instead of taking away, giving the other basket)"
+}
