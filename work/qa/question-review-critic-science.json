@@ -18,12 +18,13 @@
   "live_checked": "2026-12-12: all 60 science-g8 rewrite files with options (61 files, 1 needs-source) carry the rewritten prompt, explanation and keyed option text in https://hooty.org/content/packs/science-g8/pack.json; the build shuffles option order and remaps the answer index"
  },
  "science-g9": {
-  "last_reviewed": "2026-12-09",
+  "last_reviewed": "2026-12-13",
   "questions_read": 60,
-  "fixes_written": 22,
-  "fixes_total": 46,
-  "faults_per_100": 81,
-  "live_checked": "2026-12-10: science-g9-ch2-l6-a6 (contact inhibition), science-g9-ch4-l4-a6 (steeper position-time line) and science-g9-ch4-l2-a9 (80 m out and back) all carry the rewritten prompt and explanation in https://hooty.org/content/packs/science-g9/pack.json"
+  "fixes_written": 60,
+  "fixes_total": 106,
+  "faults_per_100": 69,
+  "note": "live audit 968 cards, 671 fault instances (402 no-reason, 233 no-line-on-wrong-option, 18 permutations, 7 feedback-not-reason, 4 longest-answer, 4 recall-only, 2 evidence-only, 1 page-order). 60 sampled worst-first across 40 lessons, all 60 rewritten in work/qa/question-fixes/science-g9/. 9 of the 60 asked facts the lesson body never gives (Pasteur, haemoglobin, ORS, eclipse claim, mature plant cell, ground-tissue main body, mask, protist decomposers, stopping time) and were rewritten to the concept body/keyPoints facts. 6 assertion-reason cards keep the audit's no-line-on-wrong-option flag: an assertion source carries one why string, not per-option lines, so a critic rewrite cannot clear it.",
+  "live_checked": "2026-12-13: the previous pass's book, the-world-around-us-g3, is live; all 75 of its fix files match https://hooty.org/content/packs/the-world-around-us-g3/pack.json on prompt and explanation, e.g. ch1-l2-a5 (rain song) and ch8-l4-a2 (summer water)."
  },
  "science-g10": {
   "last_reviewed": "2026-12-09",
@@ -40,7 +41,7 @@
   "note": "60 sampled worst-first across ch1-ch12; 26 replacements in work/qa/question-fixes/class6-science/ (not yet live; needs the teach lane to apply them)",
   "live_checked": "2026-12-10: science-ch2-l1-a9 (pond biodiversity) and science-ch7-l6-a9 (January vs July temperatures) both carry the rewritten prompt and explanation in https://hooty.org/content/packs/class6-science/pack.json, so the apply-then-publish path works for that book"
  },
- "notes": "work/qa/QUESTION-BAR.md the brief names is not in this worktree or on main; the bar read this pass is design/work/qa/QUESTION-BAR.md (same file, other checkout). Copy it into work/qa so the lane does not depend on another worktree.",
+ "notes": "work/qa/QUESTION-BAR.md exists in this worktree as of 2026-12-13 and was read at the start of the science-g9 pass; the earlier note about it missing from the worktree is resolved.",
  "the-world-around-us-g5": {
   "last_reviewed": "2026-12-11",
   "questions_read": 60,
@@ -66,6 +67,6 @@
   "fixes_total": 75,
   "faults_per_100": 50,
   "note": "first full pass for this book; 60 sampled worst-first across ch1-ch12 of the live pack (784 cards, 394 faults: 335 no-reason, 21 recall-only, 11 evidence-only, 11 permutations, 5 no-line-on-wrong-option, 4 page-order, 3 longest-answer, 3 feedback-is-not-a-reason, 1 too-long). 59 rewrites in work/qa/question-fixes/the-world-around-us-g3/, all clean on re-run of tools/question-audit.py faults(grade 3). The fourth sampled card (ch1-l5-a9) is a dragorder with an offscreen page-order key; apply-question-fixes.py cannot write dragorder, so the replacement prompt is in finds for the teach lane.",
-  "live_checked": "2026-12-12: the previous pass's book, the-world-around-us-g4, is live; its 10 most recent fix files match https://hooty.org/content/packs/the-world-around-us-g4/pack.json on prompt, option set and explanation"
+  "live_checked": "2026-12-12: the previous pass's book, the-world-around-us-g4, is live; its 10 most recent fix files match https://hooty.org/content/packs/the-world-around-us-g4/pack.json on prompt, option set and explanation; 2026-12-13: all 75 fix files from the 2026-12-12 pass match the live pack on prompt and explanation."
  }
 }
