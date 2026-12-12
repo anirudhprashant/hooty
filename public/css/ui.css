@@ -1554,6 +1554,10 @@ html.picture-open, html.picture-open body { overflow: hidden; }
    panel and four of them pushed Next off a phone screen; a number between a minus and a plus is the
    control a child already knows from a game, and it is a 44px target instead of a 14px track. */
 .explore__tray { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 4px; }
+/* A chip whose control does nothing in this mode is hidden, and a lone chip takes the full row:
+   two half-empty columns read as a control that failed to load. */
+.explore__chip[hidden] { display: none; }
+.explore__tray.is-solo { grid-template-columns: 1fr; }
 .explore__chip .explore__range[hidden], .explore__range[hidden] { display: none; }
 .explore__chip { background: #FFFDF7; border: 2px solid #F0E4CC; border-radius: 16px; padding: 7px 7px 6px; box-shadow: 0 2px 0 rgba(40, 30, 10, .07); }
 .explore__chip-label { display: block; text-align: center; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #9A8560; }
