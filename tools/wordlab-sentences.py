@@ -38,6 +38,19 @@ META = re.compile(r'^(?:this (?:chapter|lesson|poem|story|part|song|text)\b|in t
                   r'|\u092f\u0939 (?:\u0915\u0935\u093f\u0924\u093e|\u092a\u093e\u0920|\u0915\u0939\u093e\u0928\u0940))', re.I)
 
 
+# A line from the chapter's exercise or "language work" box names the word without using it in a
+# situation ("भाषा के काम में ... 'सुकुमार' बनाना ... आता है।"). It is not a sentence the word lives in,
+# so it is not a book sentence for a fit-the-meaning card either.
+EXERCISE = re.compile(r'(?:भाषा के काम|अभ्यास|लिखिए|बताइए|कीजिए|पढ़िए|करना आता है|याद रखिए|व्याख्या'
+                      r'|\bexercise\b|answer the following|fill in the blanks|in your notebook|worksheet'
+                      r'|\blet us (?:write|read|do|talk|look|find)\b)', re.I)
+
+
+# A fill-in-the-blank line is a form, not a sentence: it prints a row of dots where the answer goes and
+# tells a child nothing about how the word is used.
+BLANK = re.compile(r'\.{4,}|…{2,}|_{3,}')
+
+
 def scrambled(text):
     """Two vowel signs on one consonant is the extractor's scrambling, not Hindi."""
     for w in str(text).split():
@@ -140,11 +153,14 @@ def chapter_sentences(chdir, lesson_key):
     return own + rest
 
 
-def report(apply):
+def report(apply, only_book=None):
     total_empty = total_words = filled = 0
+    wrong = wrong_fixed = wrong_cleared = 0
     per_book, missed = {}, []
     changed = []
     for book in sorted(os.listdir(WORK)):
+        if only_book and book != only_book:
+            continue
         bdir = os.path.join(WORK, book)
         if not os.path.isdir(bdir) or not os.path.isdir(os.path.join(bdir, 'ch01')):
             continue
@@ -179,14 +195,41 @@ def report(apply):
                 cand = None
                 for i, word in enumerate(words):
                     total_words += 1
-                    if (sents[i] or '').strip():
+                    have = (sents[i] or '').strip()
+                    if have and (not contains(have, word, lang_hi) or EXERCISE.search(have) or BLANK.search(have)):
+                        # A line the word never appears in is not "from the book": it is usually the
+                        # word's own gloss pasted into the sentence slot, which hands the child the
+                        # answer and teaches nothing (#2 in the 13 Dec verify report). Replace it with
+                        # a real book line that uses the word, or take it away so the card asks
+                        # plainly, which the engine already knows how to do.
+                        wrong += 1
+                        taken.discard(have)
+                        if cand is None:
+                            cand = chapter_sentences(chdir, key)
+                        pool = [s for s in cand if s not in taken and contains(s, word, lang_hi)]
+                        plain = [s for s in pool if not META.search(s) and not EXERCISE.search(s)]
+                        plain = plain or [s for s in pool if not EXERCISE.search(s)]
+                        hit = (plain or [''])[0]
+                        if hit:
+                            sents[i] = hit
+                            taken.add(hit)
+                            wrong_fixed += 1
+                        else:
+                            sents[i] = ''
+                            wrong_cleared += 1
+                            missed.append((book, ch, key, word))
+                        changed.append((book, ch, key, word, hit or '(sentence removed)'))
+                        dirty = True
+                        continue
+                    if have:
                         continue
                     total_empty += 1
                     if cand is None:
                         cand = chapter_sentences(chdir, key)
                     pool = [s for s in cand if s not in taken and contains(s, word, lang_hi)]
-                    plain = [s for s in pool if not META.search(s)]
-                    hit = (plain or pool or [''])[0]
+                    plain = [s for s in pool if not META.search(s) and not EXERCISE.search(s)]
+                    plain = plain or [s for s in pool if not EXERCISE.search(s)]
+                    hit = (plain or [''])[0]
                     if hit:
                         sents[i] = hit
                         taken.add(hit)
@@ -203,6 +246,7 @@ def report(apply):
         if touched:
             print(f'  wrote {book}')
     print(f'words {total_words}, empty {total_empty}, fillable {filled}, still empty {total_empty - filled}')
+    print(f'not from the book {wrong}: repaired {wrong_fixed}, sentences removed {wrong_cleared}')
     for b, n in sorted(per_book.items(), key=lambda x: -x[1]):
         print(f'  {b}: {n}')
     if not apply:
@@ -218,7 +262,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--book', default=None, help='one book only, e.g. hindi-g4')
     a = ap.parse_args()
     if not (a.check or a.apply):
         ap.error('pass --check or --apply')
-    report(a.apply)
+    report(a.apply, a.book)
