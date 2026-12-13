@@ -1,5 +1,5 @@
 {
- "next": 413,
+ "next": 414,
  "items": [
   {
    "id": 1,
@@ -8247,6 +8247,27 @@
    "status": "open",
    "evidence": "",
    "history": []
+  },
+  {
+   "id": 413,
+   "title": "Word-lab 'sentence from the book' is a gloss or a line the word is not in",
+   "where": "hindi-g4/ch1-l1 word lab page 4 (सुकुमार), 63 of 835 word-lab words",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-13 23:07",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-13 23:08",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/wordlab-sentences.py now validates every word-lab sentence: headword must be in it (English inflections, Devanagari stems), exercise-box/language-work lines refused; bad line replaced from the same chapter's prose or removed. 63 bad lines -> 39 replaced, 24 removed, 'not from the book 0' after apply. Seen on the rebuilt pack at 390x844: hindi-g4-ch1-l1 word lab page 4 shows सुकुमार over the four meanings with no fake 'किताब से' line; text-gate self-test 8/12/2/2 unchanged, hindi-scan --book hindi-g4 0."
+    }
+   ],
+   "fixed_at": "2026-12-13 23:08",
+   "fix_commit": "49e0d8e2",
+   "fix_evidence": "tools/wordlab-sentences.py now validates every word-lab sentence: headword must be in it (English inflections, Devanagari stems), exercise-box/language-work lines refused; bad line replaced from the same chapter's prose or removed. 63 bad lines -> 39 replaced, 24 removed, 'not from the book 0' after apply. Seen on the rebuilt pack at 390x844: hindi-g4-ch1-l1 word lab page 4 shows सुकुमार over the four meanings with no fake 'किताब से' line; text-gate self-test 8/12/2/2 unchanged, hindi-scan --book hindi-g4 0."
   }
  ]
 }
