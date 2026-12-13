@@ -62,6 +62,17 @@
    "fixes_written_after_pass": 48,
    "live_fixes_verified": 2,
    "note": "first g8 pass; 18 new rewrites aimed at the two structural holes (the 101-card assertion-reason family and the answer-read-back a-slot), plus 7 three-option and permutation cards; every after card clean under faults(), why line on all wrong options, slots 5/4/4/5, worst correct/distractor ratio 1.38"
+  },
+  {
+   "date": "2026-12-13",
+   "book": "social-science-g9",
+   "read": 60,
+   "rewritten": 19,
+   "faults_per_100": 78,
+   "fixes_written_before_pass": 49,
+   "fixes_written_after_pass": 67,
+   "live_fixes_verified": 2,
+   "note": "g9 chosen as highest faults per 100 (78) with thinnest coverage (49 fixes on 858 faults); 18 new rewrites plus a second fix on ch10-l4-a2 so a live permutation stops shipping; every one of the 67 g9 files re-runs clean through faults(), why line on every wrong option, worst correct/distractor ratio 1.13"
   }
  ],
  "coverage": {
@@ -88,10 +99,10 @@
   },
   "social-science-g9": {
    "questions": 1094,
-   "faults": 743,
+   "faults": 858,
    "per_100": 78,
-   "fixes": 49,
-   "last_sample": "2026-12-11"
+   "fixes": 67,
+   "last_sample": "2026-12-13"
   },
   "social-science-g10": {
    "questions": 1661,
@@ -120,7 +131,7 @@
    "result": "all 30 earlier g9 files live"
   }
  },
- "next_book": "social-science-g8 first: the 101-card assertion-reason family (one shape, one fix) and ch3/ch8/ch13 at 50+ faults each; then g7's remaining permutation cards and g9's ch13/ch11/ch9 no-reason blocks",
+ "next_book": "g9 ch7/ch8/ch9/ch11 prompt-echo stems (15 left) and the assertion-reason family, which needs a build-level decision: -r cards can only carry one why string",
  "live_check_2026_12_12": {
   "book": "social-science-g9",
   "verified": [
@@ -136,5 +147,13 @@
    "social-science-g10-ch1-l5-a6"
   ],
   "result": "both rewritten prompts present in https://hooty.org/content/packs/social-science-g10/pack.json"
+ },
+ "live_check_2026_12_13_b": {
+  "book": "social-science-g8",
+  "verified": [
+   "social-science-g8-ch9-l5-a9",
+   "social-science-g8-ch8-l2-a9"
+  ],
+  "result": "both rewritten prompts present in https://hooty.org/content/packs/social-science-g8/pack.json"
  }
 }
