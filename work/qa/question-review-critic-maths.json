@@ -3,14 +3,14 @@
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the Maths books with fewest real fixes written, never-reviewed mathematics-g4 to mathematics-g8 first. Explanation-only bulk files do not count as fixes: they change no prompt and no option.",
  "books": {
   "mathematics-g8": {
-   "last_reviewed": "2026-12-11",
+   "last_reviewed": "2026-12-13",
    "questions_read": 60,
-   "fixes_written": 10,
-   "faults_per_100_before": 49.9,
+   "fixes_written": 42,
+   "faults_per_100_before": 51.7,
    "faults_per_100_after": null,
-   "note": "First real pass on this book. 1,262 questions, 630 faults, zero prior rewrites (the 102 files from 2 Dec are the bulk explanation-only template and change no prompt or option). 60 read against the eight rules; 50 passed. The ten rewrites target the faults that make a card unanswerable or guessable, not the bare no-reason-given count: ch2-l5-d1 (80 x 10^5 was numerically equal to the keyed 8 x 10^6), ch7-l5-a8 (options repeated the prompt, so nothing was asked), ch3-l1-x2 (correct option was the longest line by 30 characters), ch4-l4-a5 (two options said perpendicular twice), ch4-l4-a6 (the 'less than 180 degrees' answer is true of drawing any polygon), ch5-l6-a8 (four permutations of the same digits), ch5-l2-d2 (broken sentence 'and The text then guarantees the difference'), ch12-l4-a2 (distractors 36 and 'The 18th value'), ch1-l1-a2 (asked the child to repeat a sentence), ch5-l2-a6 (restated rule, no counterexample). All ten dry-run clean against their source slots: 10 applied, 0 refused, 0 missing, 0 needs-source. Answer slots in this book are healthy (173/158/163/167).",
+   "note": "Second pass. The 10 files from 11 Dec are real rewrites and already live, so this pass read the 60 worst cards again: 32 rewrites, all dry-run clean (32 applied, 0 refused, 0 missing, 0 unfair; the 10 older fixes report already in place). Book-wide 1,262 questions, 653 faults (51.7 per 100): 342 no-reason-given, 216 no-line-on-wrong-option, 49 options-are-permutations, 17 recall-only, 12 feedback-is-not-a-reason, 9 evidence-only, 7 answer-is-the-longest-option, 1 feedback-ignores-the-answer. One correctness fault led the list: ch1-l3-r2 keyed 'R is not the correct explanation' for the claim that the 36th odd number is 71, but the square-total difference does determine it (36 squared minus 35 squared = 71), so the key is corrected to 'R is the correct explanation'. Three cards were unanswerable without the missing case: ch7-l4-x2 asked a profit ratio with none of the amounts, ch12-l3-a8 asked for a wrestler equation with no weights, ch9-l6-a7 asked for the setup expression x + 1 rather than the solved stem; ch11-l3-a6 asked which profile pair 'the text lists' while the lesson body never prints the sentence. The rest replace definition and story recall (ch1-l4-a4, ch1-l5-a9, ch1-l6-a8, ch3-l6-a2, ch3-l2-a2, ch4-l1-a2, ch11-l4-a2), trivial arithmetic (ch2-l4-a2, ch2-l6-c2, ch2-l6-c4, ch5-l3-a6), permutation option sets (ch2-l2-a6, ch2-l3-a2, ch3-l4-d1, ch4-l5-a2, ch6-l2-a2), filler distractors (ch2-l6-a5 offered 'Missing information' and 'Reasonable assumptions') and weak applications (ch1-l3-a5, ch3-l3-a9, ch3-l4-a2, ch4-l2-a6, ch5-l1-a6, ch5-l4-a2, ch6-l4-a8, ch14-l1-a9). Every rewrite carries a why line for each wrong option; all 32 keyed options are at or under 1.43x the longest wrong option. Live answer slots are healthy (155/148/148/164 over 615 four-option cards), so do not spend a pass on slots.",
    "published": null,
-   "live_verified": "Live on hooty.org: mathematics-g8-ch2-l5-d1 and mathematics-g8-ch7-l5-a8 read back from https://hooty.org/content/packs/mathematics-g8/pack.json on 11 Dec with the new prompts, keyed option text and explanations matching the fix files word for word (option order is reshuffled by the build, so the index differs). The 11 Dec g8 pass is now applied and published."
+   "live_verified": "Not on hooty.org yet: the 32 fixes are written to work/qa/question-fixes/mathematics-g8 and dry-run against work/mathematics-g8 sources; the teach lane applies them and the integrator publishes. The 11 Dec g8 fixes are still live: ch2-l5-d1 and ch7-l5-a8 read back from https://hooty.org/content/packs/mathematics-g8/pack.json with prompt, keyed option text and explanation matching the fix files."
   },
   "mathematics-g5": {
    "last_reviewed": "2026-12-11",
@@ -85,9 +85,9 @@
  },
  "overrides": [],
  "next": {
-  "book": "mathematics-g10",
-  "faults_per_100": 49.4,
-  "why": "mathematics-g10 is now the worst never-reviewed Maths rate: 599 faults over 1,213 questions (49.4 per 100), with 39 existing fix files that must be audited first because the 10 Dec batch may be explanation-only templates. mathematics-g9 (635 faults over 1,289, 49.3) is a close second."
+  "book": "mathematics-g5",
+  "faults_per_100": 45.5,
+  "why": "mathematics-g5 is the most under-fixed Maths book left: 561 faults over 1,232 questions (45.5 per 100) with only 14 real rewrites from 11 Dec, and those 14 are still not reported live. mathematics-g9 (49.3, 36 fixes) and mathematics-g10 (49.4, 38) have larger batches already written; g1, g2 and g3 have had two passes and 60+ fixes each."
  },
  "trail": [
   "10 Dec: mathematics-g9 (36 rewrites) and mathematics-g10 (38) written; both packs rebuilt locally and waiting on publish.",
@@ -106,6 +106,8 @@
   "13 Dec: mathematics-g2 first real pass, 60 worst cards read, 36 rewrites, dry-run 36/36 clean, 0 refused/missing/unfair, 1 needs-source. Key findings: three cards offered impossible options (-16, -20, 29/9, -10); six depended on figures or tables they did not carry; the rest were story recall in a maths book. The 27 earlier g2 fix files are already applied (26 in place, ch2-l3-d3 honestly needs source).",
   "13 Dec: pipeline check passed. mathematics-g1-ch5-l1-a3 and mathematics-g1-ch8-l6-a7 read back live from https://hooty.org/content/packs/mathematics-g1/pack.json with prompt, keyed option and explanation matching the 12 Dec g1 fix files word for word, so the g1 pass is on the site. The 36 g2 fixes are committed on shift/critic-maths and dry-run clean; they wait on the teach lane and integrator.",
   "13 Dec: mathematics-g3 first real pass, 60 worst cards read, 28 rewrites, dry-run 28/28 clean, 0 refused/missing/needs-source/unfair. The 90 earlier files split into 62 explanation-only templates and 28 real fixes. Correctness faults: two stems missing their starting number (ch4-l2-a3, ch4-l2-a7), two pointing at figures not carried (ch3-l3-a5, ch9-l2-a4); the rest absurd or guessable options, story furniture and permutations.",
-  "13 Dec: pipeline check passed. mathematics-g2-ch7-l2-a2 and mathematics-g2-ch2-l2-a9 read back live from https://hooty.org/content/packs/mathematics-g2/pack.json with the new prompt and keyed option matching the 13 Dec g2 fix files word for word, so the g2 pass is on the site. The 28 g3 fixes are committed on shift/critic-maths and dry-run clean; they wait on the teach lane and integrator."
+  "13 Dec: pipeline check passed. mathematics-g2-ch7-l2-a2 and mathematics-g2-ch2-l2-a9 read back live from https://hooty.org/content/packs/mathematics-g2/pack.json with the new prompt and keyed option matching the 13 Dec g2 fix files word for word, so the g2 pass is on the site. The 28 g3 fixes are committed on shift/critic-maths and dry-run clean; they wait on the teach lane and integrator.",
+  "13 Dec: mathematics-g8 second pass, 60 worst cards read, 32 rewrites, dry-run 32/32 clean, 0 refused/missing/unfair; the 10 older g8 fixes already in place. Correctness find: ch1-l3-r2 keyed R as not explaining A when 36 squared minus 35 squared = 71 does determine the 36th odd number; three cards unanswerable without their case (ch7-l4-x2, ch12-l3-a8, ch9-l6-a7) and one evidence-only profile card fixed.",
+  "13 Dec: pipeline check passed. mathematics-g3-ch7-l1-d1 and mathematics-g3-ch10-l2-c4 read back live from https://hooty.org/content/packs/mathematics-g3/pack.json with prompt, keyed option text and explanation matching the 13 Dec g3 fix files word for word, so the g3 pass is applied and published. The 32 g8 fixes wait on the teach lane and integrator."
  ]
 }

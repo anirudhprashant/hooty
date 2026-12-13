@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch3-l4",
+ "id": "ch3-l4-a2",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which base was used for the Egyptian number system?",
+  "options": [
+   "Base-n",
+   "Base-10",
+   "Base-5"
+  ],
+  "answer": 1,
+  "explanation": "The Egyptian number system was a base-10 system. Good spotting!"
+ },
+ "after": {
+  "prompt": "An Egyptian landmark list is 1, 10, 100, 1000. Why is this system base-10?",
+  "options": [
+   "Each landmark is 10 times the one before it",
+   "Each landmark is 5 times the one before it",
+   "The list has four landmarks",
+   "The first landmark is 1"
+  ],
+  "answer": 0,
+  "explanation": "A base is the fixed multiplier between landmarks. Here 1 × 10 = 10, 10 × 10 = 100 and 100 × 10 = 1000, so the base is 10.",
+  "why": {
+   "Each landmark is 5 times the one before it": "5 times 1 gives 5, not 10. The multipliers here are all 10.",
+   "The list has four landmarks": "The number of landmarks does not set the base; the multiplier between them does.",
+   "The first landmark is 1": "Every landmark system starts at 1. What makes this one base-10 is the multiplier of 10."
+  }
+ },
+ "why": "the old card was the three-option name of the Egyptian base; the new one gives the landmark list and asks why it is base-10, testing the fixed multiplier against the list-length and first-landmark confusions"
+}

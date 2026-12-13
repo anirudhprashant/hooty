@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch2-l6",
+ "id": "ch2-l6-c4",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "trivial"
+ ],
+ "before": {
+  "prompt": "At a market stall, each box of sweets is worth 30 rupees on the first day. Each later box is worth 3 rupees more than the previous box. What is the value in rupees of the box on day 3?",
+  "options": [
+   "99",
+   "6",
+   "39",
+   "36"
+  ],
+  "answer": 3,
+  "explanation": "The first box is worth 30 rupees. Before day 3, there are 3 minus one equal increases of 3 rupees. 30 + 6 = 36 rupees."
+ },
+ "after": {
+  "prompt": "At a stall, the first box is worth 30 rupees, and each later box is worth 3 rupees more than the one before. On which day is a box worth 45 rupees?",
+  "options": [
+   "Day 6",
+   "Day 5",
+   "Day 7",
+   "Day 15"
+  ],
+  "answer": 0,
+  "explanation": "Day 1 is 30 rupees, so day n is 30 + 3(n − 1). For 45 rupees: 45 − 30 = 15, and 15 ÷ 3 = 5 increases, so the day is 1 + 5 = 6.",
+  "why": {
+   "Day 5": "Day 5 is worth 30 + 3 × 4 = 42 rupees, three short of 45.",
+   "Day 7": "Day 7 is worth 30 + 3 × 6 = 48 rupees, three over 45.",
+   "Day 15": "This uses the difference 15 as the day number. The box gains 3 rupees a day, so 15 rupees takes 5 increases after day 1."
+  }
+ },
+ "why": "the old card gave day 3 (30 + 6); the new one asks which day reaches 45, so the child must build the term rule and check 42 and 48 as near misses"
+}

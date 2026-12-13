@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch4-l5",
+ "id": "ch4-l5-a2",
+ "fails": [
+  "options-are-permutations",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which label gives a kite correctly?",
+  "options": [
+   "AB = BC and CD = DA",
+   "AB = AC and CD = BD",
+   "AB = BC and CD = AC",
+   "AB = CD and BC = DA"
+  ],
+  "answer": 0,
+  "explanation": "AB and BC are one pair of equal neighbouring sides, and CD and DA are the other pair. This is because a kite has two pairs of neighbouring sides with equal lengths."
+ },
+ "after": {
+  "prompt": "A kite has one pair of adjacent equal sides of 4 cm and another pair of 6 cm. What is its perimeter?",
+  "options": [
+   "20 cm",
+   "10 cm",
+   "24 cm",
+   "12 cm"
+  ],
+  "answer": 0,
+  "explanation": "The two pairs are 4 cm + 4 cm and 6 cm + 6 cm, so the perimeter is 4 + 4 + 6 + 6 = 20 cm.",
+  "why": {
+   "10 cm": "10 cm is just 4 + 6, one side from each pair. Both sides of each pair must be counted.",
+   "24 cm": "24 cm is 4 × 6, the product, not the distance around the kite.",
+   "12 cm": "12 cm uses 6 twice but leaves the 4 cm pair out. Add all four sides."
+  }
+ },
+ "why": "the old card offered four letter-label permutations with no figure; the new one gives the two adjacent equal pairs and asks for the perimeter, counting all four sides rather than 4 + 6 or 4 x 6"
+}
