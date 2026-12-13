@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
 """Cut a Kannada KTBS book into its lessons, from the book's own page headers, and write the reading text.
 
-A lesson starts on the page whose header carries `ಪಾಠ <number>`; the words before it are the lesson's title.
-Everything between one start and the next belongs to that lesson. Damaged lines (a Nudi glyph the converter
-could not place) are dropped rather than shipped, and each lesson records how much of it survived, so a thin
-lesson is visible instead of quietly bad.
+A lesson starts on the page whose header carries `ಪಾಠ <number>`, `<number> <title> ಪಾಠ`, `ಘಟಕ <number>`,
+`<number>. <title> ... ಪ್ರವೇಶ`, or `ಪದ್ಯ/ಗದ್ಯ <number>`. Everything between one start and the next belongs
+to that lesson. Damaged lines (a Nudi glyph the converter could not place) are counted rather than shipped.
 
   python3 tools/ktbs-book.py --book kannada-g1        # cut it, write work/kannada-g1/kn/chNN.json
-  python3 tools/ktbs-book.py --book kannada-g1 --show 3
-
-Output is deliberately plain: one json per lesson with a title, the part and page range it came from, the clean
-paragraph list, and clean/dropped line counts. Turning that into cards is the generator's job, not this one's.
+  python3 tools/ktbs-book.py --all --show 2           # cut all 20 books and print a sample
 """
 import argparse
 import glob
 import json
 import os
 import re
-import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -26,27 +21,19 @@ KANNADA_DIGITS = '೦೧೨೩೪೫೬೭೮೯'
 RESIDUE = re.compile(r'[\u0080-\u00FF]')
 WORD = re.compile(r'[\u0C80-\u0CFF]{2,}')
 
-# The four page shapes a lesson start takes across the 26 KTBS books. Only the first was recognised until
-# 13 Dec, which is why fifteen books cut to zero lessons:
-#   A  ಪಾಠ - 1 ಬಣ್ಣದ ಹಕ್ಕಿ (ಪದ್ಯ)          the word ಪಾಠ, a dash (or soft hyphen) and the number
-#   B  1. ದೊಡ್ಡವರ ದಾರಿ - ಬೆ.ಗೋ. ರಮೇಶ್       a numbered title line followed by ಪ್ರವೇಶ, no ಪಾಠ anywhere
-#   C  ಪದ್ಯ-1 ಕನ್ನಡ ನಾಡು                    a genre tag and the number, used by the class 1-5 readers
-# The dash between ಪಾಠ and the number is often a soft hyphen, which no amount of looking at the rendered page
-# reveals; it is invisible in the extracted text too, hence the explicit character class.
 DASH = r'\s*(?:[-–—‐‑\u00ad\u200b\u2060]\s*)*'
-HEADER = re.compile(r'ಪಾಠ' + DASH + r'([0-9' + KANNADA_DIGITS + r']+)(?![\u0C80-\u0CFF])')
+HEADER = re.compile(r'(?:ಪಾಠ|ಘಟಕ)' + DASH + r'([0-9' + KANNADA_DIGITS + r']+)(?![\u0C80-\u0CFF])')
+NUM_BEFORE_PATHA = re.compile(r'(?:^|\s)([0-9' + KANNADA_DIGITS + r']{1,2})\s+([^\n]{2,120}?)\s+ಪಾಠ(?![\u0C80-\u0CFF])')
 GENRE = re.compile(r'(ಪದ್ಯ|ಗದ್ಯ)\s*' + DASH + r'([0-9' + KANNADA_DIGITS + r']+)\s*[.):]?\s')
 NUMBERED = re.compile(r'(?<![\d])([0-9]{1,2})\s*[.)]\s')
-# ಪ್ರವೇಶ ('introduction') is the line every lesson-start page carries under the author. The converter tears it
-# in three different ways, so all three count as the marker.
 INTRO = re.compile(r'ಪ್ರವೇಶ|ಪ\s*ª\s*್ರ|ಪ್ರ\s*ೀÉ\s*ಶ')
 GENRE_TAG = re.compile(r'\((?:ಪದ್ಯ|ಗದ್ಯ|ನಾಟಕ|ಕಿರು\s*ನಾಟಕ|ಕಥೆ)[^)]*\)?')
 SECTION = re.compile(r'^(?:ಭಾಗ|ಪೂರಕ|ಪಠ್ಯಪೂರಕ|ಸೇತು|ಪಾಠಗಳು|ಗದ್ಯ\s*ಭಾಗ|ಪದ್ಯ\s*ಭಾಗ)[\s\-–:0-9]*$')
+BAND_TOK = re.compile(r'^[\u0C80-\u0CFFA-Za-z@|!]{1,2}$')
 
 
 def title_of(text):
-    """The lesson title from the words that follow the number (or precede ಪಾಠ): cut at the genre tag, at the
-    author credit that follows the title on these pages, or at the intro marker."""
+    """The lesson title from the words that follow the number (or precede ಪಾಠ)."""
     text = text.split('ಪ್ರವೇಶ')[0]
     text = re.split(r'\s[-–—]\s', text)[0]
     text = GENRE_TAG.split(text)[0]
@@ -54,7 +41,6 @@ def title_of(text):
     text = re.sub(r'^\s*[0-9]+\s*[.)]\s*', '', text)
     words, previous = [], ''
     for word in text.split():
-        # The alphabet band sits in the middle of these headings; a lone letter or two is band, not title.
         if not WORD.search(word):
             break
         if len(word) <= 2 and len(previous) <= 2:
@@ -72,8 +58,6 @@ def kn_number(text):
 
 
 def is_band(line):
-    # Every page carries a decorative band of single letters from the alphabet chart. A line made almost
-    # entirely of one- and two-letter tokens is that band, not a sentence.
     tokens = line.split()
     if not tokens or len(tokens) > 24:
         return False
@@ -82,15 +66,15 @@ def is_band(line):
 
 
 def drop_inline_band(line):
-    """Remove the alphabet band when it sits inside a line: a run of four or more one/two-letter tokens that
-    contains at least one ascii or @ token. Real prose never produces that; the band always does."""
+    """Remove the decorative alphabet band when it sits inside a line (ASCII/@ or 4+ 1-2 char Kannada tokens)."""
     tokens = line.split()
     out, index = [], 0
     while index < len(tokens):
         run = index
-        while run < len(tokens) and len(tokens[run]) <= 2:
+        while run < len(tokens) and BAND_TOK.match(tokens[run]):
             run += 1
-        if run - index >= 2 and any(re.search(r'[A-Za-z@|!]', token) for token in tokens[index:run]):
+        span = tokens[index:run]
+        if (run - index >= 2 and any(re.search(r'[A-Za-z@|!]', t) for t in span)) or (run - index >= 4):
             index = run
             continue
         out.append(tokens[index])
@@ -104,16 +88,14 @@ def clean_line(line):
         return None
     header = HEADER.search(line)
     if header and header.start() < 60:
-        # A page header is the lesson title, the number, the poet and an instruction to the teacher. It is
-        # not part of the reading, so it is cut off the front of the first line it appears on.
         line = line[header.end():]
         line = re.sub(r'^\s*[-–:]?\s*', '', line)
         if len(WORD.findall(line)) < 2:
             return None
     if len(WORD.findall(line)) < 3:
-        return None                     # a heading fragment or a page number, not reading text
+        return None
     if RESIDUE.search(line):
-        return None                     # a glyph the converter could not place: dropped, and counted
+        return None
     return line
 
 
@@ -128,20 +110,32 @@ def lessons_of(slug):
     starts = []
     for path, part, number in pages:
         head = ' '.join(open(path).read().split())
-        found, lesson_number, title = None, None, ''
+        found, lesson_number, title, is_unit = None, None, '', False
+
+        # Shape D (PyMuPDF y-order): "<number> <title> ಪಾಠ" at the very top of the page.
+        before_patha = NUM_BEFORE_PATHA.match(head[:220])
         header = HEADER.search(head[:200])
-        if header:
+        # Skip pre-lesson warmup pages "(ಪಾಠ - N : ಪಾಠಪೂರ್ವ ಚಟುವಟಿಕೆ)" when choosing a lesson start.
+        if header and re.match(r'\s*[:\-–]*\s*ಪಾಠಪೂರ್ವ', head[header.end():header.end() + 30]):
+            header = None
+
+        if before_patha and (not header or before_patha.start() <= header.start()):
+            cand_num = kn_number(before_patha.group(1))
+            if cand_num and 1 <= cand_num <= 40:
+                lesson_number = cand_num
+                title = title_of(before_patha.group(2))
+                found = True
+        elif header:
             lesson_number = kn_number(header.group(1))
+            is_unit = header.group(0).startswith('ಘಟಕ')
             before = head[:header.start()].strip(' -–:()')
             after = head[header.end():header.end() + 120]
-            # Class 1-4 books put the title before ಪಾಠ ("ವಂದನೆ (ಪದ್ಯ) ಪಾಠ 1 ಕವಿ : …"); the rest put it after.
             pre = title_of(before)
             if SECTION.match(' '.join(pre.split())) or pre in ('ಭಾಗ', 'ಪೂರಕ'):
                 pre = ''
             title = pre or title_of(after)
             found = True
         else:
-            # No ಪಾಠ on the page at all: a numbered title line with ಪ್ರವೇಶ under it, or a genre tag and number.
             numbered = NUMBERED.search(head[:200])
             if numbered and INTRO.search(head[:200]) and numbered.start() < 170:
                 lesson_number = int(numbered.group(1))
@@ -153,12 +147,14 @@ def lessons_of(slug):
                     lesson_number = kn_number(genre.group(2))
                     title = title_of(head[genre.end():genre.end() + 120])
                     found = True
+
         if not found or lesson_number is None:
             continue
         expected = (starts[-1][0] + 1) if starts else 1
-        if lesson_number != expected:
-            # Front matter talks about lessons ("from lesson 11 onwards") and running heads repeat one, so
-            # only a number that continues the sequence actually starts a lesson.
+        if is_unit and starts:
+            if not (expected <= lesson_number <= expected + 3):
+                continue
+        elif lesson_number != expected:
             continue
         starts.append((lesson_number, title, part, number, path))
 
@@ -167,8 +163,6 @@ def lessons_of(slug):
         end_part, end_page = part, 10 ** 6
         if index + 1 < len(starts):
             end_part, end_page = starts[index + 1][2], starts[index + 1][3]
-        # Keep the exact place each damaged line came from, so a repair puts it back in the paragraph it
-        # belongs to instead of appending it at the end.
         paragraphs, damaged, dropped, kept = [], [], 0, 0
         for path, page_part, page_number in pages:
             if page_part != part and page_part != end_part:
@@ -183,10 +177,9 @@ def lessons_of(slug):
             for line in open(path).read().splitlines():
                 squashed = ' '.join(line.split())
                 if head_page and squashed and not paragraphs:
-                    # The page opens with the lesson's own heading: section label, title, number, author.
-                    # None of it is reading, and leaving it in taught the title line as the first paragraph.
                     marker = (HEADER.search(squashed[:90]) or GENRE.search(squashed[:90])
-                              or NUMBERED.search(squashed[:90]) or squashed[0] in '-–')
+                              or NUMBERED.search(squashed[:90]) or squashed[0] in '-–'
+                              or squashed == 'ಪಾಠ')
                     if first_line or marker:
                         first_line = False
                         continue
@@ -201,8 +194,6 @@ def lessons_of(slug):
                     paragraphs.append(cleaned)
                     kept += 1
                 elif len(WORD.findall(line)) >= 3:
-                    # Nothing is thrown away: a line the converter could not finish is kept here so the repair
-                    # pass can work on it, and so a lesson can never quietly lose a paragraph.
                     damaged.append({'at': len(paragraphs), 'text': ' '.join(line.split())})
                     dropped += 1
         out.append({'lesson': number, 'title': title or f'ಪಾಠ {number}', 'part': part,
@@ -230,6 +221,9 @@ def main():
         lessons = lessons_of(slug)
         target = f'{ROOT}/work/{slug}/kn'
         os.makedirs(target, exist_ok=True)
+        # Remove stale chNN.json files from an earlier cut before writing the fresh ones.
+        for old in glob.glob(f'{target}/ch*.json'):
+            os.remove(old)
         for lesson in lessons:
             json.dump(lesson, open(f"{target}/ch{lesson['lesson']:02d}.json", 'w'), ensure_ascii=False, indent=1)
         json.dump({'slug': slug, 'lessons': [{k: v for k, v in l.items() if k not in ('paragraphs', 'damaged')}

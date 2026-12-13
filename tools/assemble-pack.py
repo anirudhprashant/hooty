@@ -11,16 +11,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = f"{ROOT}/public/content/packs/{SUBJ['pack']}/"
 # The words the scaffolding adds around the model's own text. A Hindi book must not say them in English.
 FILLER = {
-    'hook': {'en': 'Now read on to find out.', 'hi': 'आगे पढ़िए, उत्तर मिल जाएगा।'},
-    'passage': {'en': 'Reading first helps the ideas stick.', 'hi': 'पहले पढ़ने से विचार पक्के होते हैं।'},
-    'think_kicker': {'en': 'Let us think it through', 'hi': 'आइए, सोचकर समझें'},
-    'think': {'en': 'Think it through with Hooty.', 'hi': 'हूटी के साथ मिलकर सोचिए।'},
-    'exam': {'en': 'Compare your answer with the points a teacher looks for.', 'hi': 'अपने उत्तर को उन बिंदुओं से मिलाइए जो जाँचने वाला देखता है।'},
-    'explore': {'en': 'Play with it and see what changes.', 'hi': 'इसे चलाकर देखिए क्या बदलता है।'},
-    'say_back': {'en': 'In your own words: ', 'hi': 'अपने शब्दों में: '},
-    'say_aloud': {'en': 'Say it out loud first.', 'hi': 'पहले ज़ोर से बोलिए।'},
-    'check_note': {'en': 'Compare what you said with the page.', 'hi': 'आपने जो कहा, उसकी तुलना पृष्ठ से कीजिए।'},
-    'write_first': {'en': 'Write a line or two first, then compare.', 'hi': 'पहले एक-दो पंक्तियाँ लिखिए, फिर मिलाइए।'},
+    'hook': {'en': 'Now read on to find out.', 'hi': 'आगे पढ़िए, उत्तर मिल जाएगा।', 'kn': 'ಮುಂದೆ ಓದಿ, ಉತ್ತರ ತಿಳಿಯುತ್ತದೆ.'},
+    'passage': {'en': 'Reading first helps the ideas stick.', 'hi': 'पहले पढ़ने से विचार पक्के होते हैं।', 'kn': 'ಮೊದಲು ಓದುವುದರಿಂದ ವಿಷಯ ಮನಸ್ಸಿನಲ್ಲಿ ಗಟ್ಟಿಯಾಗುತ್ತದೆ.'},
+    'think_kicker': {'en': 'Let us think it through', 'hi': 'आइए, सोचकर समझें', 'kn': 'ಬನ್ನಿ, ಯೋಚಿಸಿ ತಿಳಿಯೋಣ'},
+    'think': {'en': 'Think it through with Hooty.', 'hi': 'हूटी के साथ मिलकर सोचिए।', 'kn': 'ಹೂಟಿಯ ಜೊತೆಗೆ ಯೋಚಿಸಿ.'},
+    'exam': {'en': 'Compare your answer with the points a teacher looks for.', 'hi': 'अपने उत्तर को उन बिंदुओं से मिलाइए जो जाँचने वाला देखता है।', 'kn': 'ಶಿಕ್ಷಕರು ನೋಡುವ ಮುಖ್ಯಾಂಶಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಹೋಲಿಸಿ ನೋಡಿ.'},
+    'explore': {'en': 'Play with it and see what changes.', 'hi': 'इसे चलाकर देखिए क्या बदलता है।', 'kn': 'ಇದನ್ನು ಆಡಿ ನೋಡಿ, ಏನು ಬದಲಾಗುತ್ತದೆ ಗಮನಿಸಿ.'},
+    'say_back': {'en': 'In your own words: ', 'hi': 'अपने शब्दों में: ', 'kn': 'ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ: '},
+    'say_aloud': {'en': 'Say it out loud first.', 'hi': 'पहले ज़ोर से बोलिए।', 'kn': 'ಮೊದಲು ಗಟ್ಟಿಯಾಗಿ ಹೇಳಿ.'},
+    'check_note': {'en': 'Compare what you said with the page.', 'hi': 'आपने जो कहा, उसकी तुलना पृष्ठ से कीजिए।', 'kn': 'ನೀವು ಹೇಳಿದ್ದನ್ನು ಪಾಠದ ಪುಟದೊಂದಿಗೆ ಹೋಲಿಸಿ.'},
+    'write_first': {'en': 'Write a line or two first, then compare.', 'hi': 'पहले एक-दो पंक्तियाँ लिखिए, फिर मिलाइए।', 'kn': 'ಮೊದಲು ಒಂದು-ಎರಡು ಸಾಲು ಬರೆಯಿರಿ, ನಂತರ ಹೋಲಿಸಿ.'},
 }
 WLANG = SUBJ.get('language', 'en')
 W = lambda k: FILLER[k].get(WLANG) or FILLER[k]['en']
@@ -28,8 +28,10 @@ os.makedirs(P, exist_ok=True)
 WORK = f"{ROOT}/{SUBJ['work']}"
 if not os.path.exists(P + 'pack.json'):  # a new subject starts from the Social Science pack's shape
     base = json.load(open(f'{ROOT}/public/content/packs/class6-sst/pack.json'))
+    src_board = 'KTBS Karnataka' if WLANG == 'kn' else 'NCERT'
+    src_url = 'https://ktbs.karnataka.gov.in/' if WLANG == 'kn' else 'https://ncert.nic.in/textbook.php'
     json.dump({**base, 'id': SUBJ['pack'], 'title': f"{SUBJ['name']}, Class {SUBJ.get('grade', '6')}", 'grade': str(SUBJ.get('grade', '6')), 'subject': SUBJ['name'], 'language': SUBJ.get('language', 'en'), 'units': [],
-               'description': f"NCERT Grade {SUBJ.get('grade', '6')} {SUBJ['name']}, chapter by chapter.", 'sources': [{'title': f"NCERT Grade {SUBJ.get('grade', '6')} {SUBJ['name']} textbook.", 'url': 'https://ncert.nic.in/textbook.php'}]}, open(P + 'pack.json', 'w'), indent=1)
+               'description': f"{src_board} Grade {SUBJ.get('grade', '6')} {SUBJ['name']}, chapter by chapter.", 'sources': [{'title': f"{src_board} Grade {SUBJ.get('grade', '6')} {SUBJ['name']} textbook.", 'url': src_url}]}, open(P + 'pack.json', 'w'), indent=1)
     json.dump({'terms': []}, open(P + 'glossary.json', 'w'))
 pack = json.load(open(P + 'pack.json')); gloss = json.load(open(P + 'glossary.json'))
 # The glossary is a build artefact like the pack: rebuilt from the chapter sources every run. Merging into
@@ -61,8 +63,8 @@ def num(c): return int(re.match(r'ch(\d+)', c['id']).group(1))
 # hindi-g8 Haridwar summary for weeks because the summary is carried over from the previous pack and no
 # gate looked inside a word for it (found 10 Dec by scanning all 9,549 strings in the live pack).
 DOUBLED_MATRA = re.compile(r'([\u093E-\u094C\u0962-\u0963])\1+')
-LESSON_NUM = re.compile(r'^\s*(?:Lesson|पाठ)\s+\d+(?:\.\d+)?\s*[:\-–—]\s*', re.I)
-CHAPTER_NUM = re.compile(r'^\s*(?:Chapter|अध्याय)\s*\d+\s*[:\-–—]\s*', re.I)
+LESSON_NUM = re.compile(r'^\s*(?:Lesson|पाठ|ಪಾಠ|ಘಟಕ)\s+\d+(?:\.\d+)?\s*[:\-–—]\s*', re.I)
+CHAPTER_NUM = re.compile(r'^\s*(?:Chapter|अध्याय|ಪಾಠ|ಘಟಕ)\s*\d+\s*[:\-–—]\s*', re.I)
 have = {num(c): c for u in pack['units'] for c in u['chapters']}
 # Rebuilt from the chapter sources every run. Keeping the shipped list and only appending is how a
 # meaning corrected in work/<book>/chNN/glossary.json stayed wrong on the celebration screen.
@@ -75,9 +77,11 @@ for d in sorted(glob.glob(f'{WORK}/ch*/ship')):
     lessons = [json.load(open(f)) for f in sorted(glob.glob(d + '/[0-9]*.json'), key=lambda f: int(os.path.basename(f)[:-5]))]
     for l in lessons: l['title'] = LESSON_NUM.sub('', l['title'])
     old = have.get(n)
-    chapter = {'id': old['id'] if old else f"ch{n:02d}-" + re.sub(r'[^a-z0-9]+', '-', ch['title'].lower()).strip('-')[:40],
+    slug_tail = re.sub(r'[^a-z0-9]+', '-', ch['title'].lower()).strip('-')[:40]
+    sum_lead = {'hi': 'इस अध्याय में: ', 'kn': 'ಈ ಪಾಠದಲ್ಲಿ: '}.get(WLANG, 'In this chapter: ')
+    chapter = {'id': old['id'] if old else (f"ch{n:02d}-{slug_tail}" if slug_tail else f"ch{n:02d}"),
                'title': CHAPTER_NUM.sub('', ch['title']),
-               'summary': DOUBLED_MATRA.sub(r'\1', old['summary'] if old else ('इस अध्याय में: ' if WLANG == 'hi' else 'In this chapter: ') + '; '.join(l['title'] for l in lessons[:4]) + '.'),
+               'summary': DOUBLED_MATRA.sub(r'\1', old['summary'] if old else sum_lead + '; '.join(l['title'] for l in lessons[:4]) + '.'),
                'lessons': lessons, 'boss': L('boss')}
     unit = unit_of(ch['theme'], ch['themeTitle'], n)
     for u in pack['units']: u['chapters'] = [c for c in u['chapters'] if num(c) != n]

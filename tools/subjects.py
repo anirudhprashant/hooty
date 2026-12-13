@@ -16,6 +16,13 @@ S = SUBJECTS[KEY]
 LANG = S.get('language', 'en')
 GRADE = str(S.get('grade', '6'))
 AGE = int(GRADE) + 5 if GRADE.isdigit() else 11  # a child is about five years older than their class number
-LANG_NOTE = '' if LANG == 'en' else ("IMPORTANT: this book is in Hindi. Write ALL child-facing text (questions, options, explanations, "
-                                     "concept cards, glossary meanings, facts) in simple, warm Hindi in Devanagari script, for a young child. "
-                                     "Keep JSON keys, activity type names and ids in English. Copy evidence phrases exactly as they appear in the text.")
+if LANG == 'hi':
+    LANG_NOTE = ("IMPORTANT: this book is in Hindi. Write ALL child-facing text (questions, options, explanations, "
+                 "concept cards, glossary meanings, facts) in simple, warm Hindi in Devanagari script, for a young child. "
+                 "Keep JSON keys, activity type names and ids in English. Copy evidence phrases exactly as they appear in the text.")
+elif LANG == 'kn':
+    LANG_NOTE = ("IMPORTANT: this book is in Kannada. Write ALL child-facing text (questions, options, explanations, "
+                 "concept cards, glossary meanings, facts) in simple, warm, natural Kannada in Kannada script, for a young child. "
+                 "Keep JSON keys, activity type names and ids in English. Copy evidence phrases exactly as they appear in the text.")
+else:
+    LANG_NOTE = ''
