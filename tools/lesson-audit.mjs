@@ -44,6 +44,12 @@ for (const book of books) {
     // (learning-design rule 3). A graded card has to stand between them.
     const run = types.findIndex((t, i) => t === 'worked' && types[i + 1] === 'worked');
     if (run >= 0) { flags.push('worked-run'); detail.push(`two worked examples back to back at steps ${run + 1} and ${run + 2}`); }
+    // A hook is the lesson's own opening question and it ends "read on to find out", so it has to stand
+    // before the reading. A rebuilt opening concept pushed it behind the concept, the checkpoint and the
+    // sim on 20 lessons and nothing measured it (#386). Zero across the catalogue after the assembler fix;
+    // kept per-lesson so a future generator that buries one names the lesson it buried.
+    const hookAt = types.indexOf('hook');
+    if (hookAt > 0) { flags.push('hook-not-first'); detail.push(`the hook comes at step ${hookAt + 1}, after the teaching it introduces`); }
     const qs = acts.filter((a) => QUESTION.has(a.type) && a.type !== 'explore');
     // The app can only answer a wrong option with a line of its own: `showFeedback` looks one up in `why`,
     // keyed by the text of the option the child touched (`activity.why[activity.options[choice]]`). A
