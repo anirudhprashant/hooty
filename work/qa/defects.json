@@ -1,5 +1,5 @@
 {
- "next": 409,
+ "next": 410,
  "items": [
   {
    "id": 1,
@@ -8020,9 +8020,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-13 10:17",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 16:09",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Gate tightened: writer prompt names the circular shapes and skips pages with no mechanism; CHECK_PROMPT rule 1 asks whether sentence 2 adds a fact not already in the right answer, the question or sentence 1 (the two 13 Dec offenders given as named failures); acceptable() refuses the exact \"X. This is because X.\" copy and any four-word phrase repeated verbatim; the old any-word-three-times rule replaced because it killed good reasons; -rN assertion-reason cards (506) no longer offered. tools/bulk-gate-selftest.py PASS: 3/3 mechanism lines accepted, exact copy refused, honest line accepted, A/R skipped, ordinary card offered. One judge call with the new prompt refused both 13 Dec offenders (\"repeats question and answer\"; \"word-for-word circular reason\"). Fresh social-science-g10 sample: 14 questions, 5 written, 6 refused by the judge, 4 of 5 name a page mechanism; apply dry-run in main says would apply 5, needs source 0."
+    }
+   ],
+   "fixed_at": "2026-12-13 16:09",
+   "fix_commit": "cf1a586d",
+   "fix_evidence": "Gate tightened: writer prompt names the circular shapes and skips pages with no mechanism; CHECK_PROMPT rule 1 asks whether sentence 2 adds a fact not already in the right answer, the question or sentence 1 (the two 13 Dec offenders given as named failures); acceptable() refuses the exact \"X. This is because X.\" copy and any four-word phrase repeated verbatim; the old any-word-three-times rule replaced because it killed good reasons; -rN assertion-reason cards (506) no longer offered. tools/bulk-gate-selftest.py PASS: 3/3 mechanism lines accepted, exact copy refused, honest line accepted, A/R skipped, ordinary card offered. One judge call with the new prompt refused both 13 Dec offenders (\"repeats question and answer\"; \"word-for-word circular reason\"). Fresh social-science-g10 sample: 14 questions, 5 written, 6 refused by the judge, 4 of 5 name a page mechanism; apply dry-run in main says would apply 5, needs source 0."
   },
   {
    "id": 408,
@@ -8031,6 +8041,17 @@
    "kind": "teaching",
    "found_by": "critic-maths",
    "found_at": "2026-12-13 11:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 409,
+   "title": "14 live explanations carry a circular 'This is because' tail from the pre-#407 bulk run, adding no content word",
+   "where": "live packs 13 Dec: social-science-g10-ch22-l4-a6, hindi-g2-ch13-l4-a2, hindi-g2-ch11-l2-d2, english-g2-ch5-l4-a7, the-world-around-us-g3-ch7-l1-d1, the-world-around-us-g3-ch7-l1-d1 and 8 more; list in work/qa/circular-tails.json",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-13 16:09",
    "status": "open",
    "evidence": "",
    "history": []
