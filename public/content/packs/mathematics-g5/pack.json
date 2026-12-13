@@ -186,15 +186,15 @@
           "cars",
           "trains"
          ],
-         "prompt": "Which travel methods did people use in earlier years?",
+         "prompt": "A child says, 'People long ago did not travel at all.' Which fact from the lesson corrects the child?",
          "options": [
-          "Animal-drawn carts, cars, and aeroplanes",
-          "Handcarts, cars, and ships",
-          "Animal-drawn carts, bicycles, and trains",
-          "Animal-drawn carts, cars, and trains"
+          "People travelled only after cars were invented.",
+          "People long ago never left their homes.",
+          "People travelled only by spacecraft long ago.",
+          "People travelled on foot or used animals long ago."
          ],
          "answer": 3,
-         "explanation": "In earlier years, people used animal-drawn carts, cars, and trains.",
+         "explanation": "Long before there were many vehicles, people travelled on foot or used animals, so the child's claim is wrong.",
          "src": [
           {
            "ch": 1,
@@ -205,8 +205,13 @@
            "p": 1
           }
          ],
+         "why": {
+          "People travelled only after cars were invented.": "Cars are modern vehicles; the lesson says people travelled long before them.",
+          "People travelled only by spacecraft long ago.": "Spacecraft are modern; long ago people walked or used animals.",
+          "People long ago never left their homes.": "That repeats the child's mistake; people have always been interested in travelling."
+         },
          "anchor": "mathematics-g5-ch1-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "worked",
@@ -1584,14 +1589,15 @@
           "number-names",
           "hundreds"
          ],
-         "prompt": "Which number name has the greatest hundreds part?",
+         "prompt": "In which number does the digit 7 stand for 700?",
          "options": [
-          "ten thousand seven hundred forty-three",
-          "fifty-six thousand four hundred ninety-one",
-          "twenty-three thousand two hundred thirty"
+          "72,534",
+          "27,534",
+          "52,734",
+          "52,374"
          ],
-         "answer": 0,
-         "explanation": "Seven hundred is greater than four hundred and two hundred.",
+         "answer": 2,
+         "explanation": "In 52,734 the 7 is in the hundreds column, so it stands for 7 × 100 = 700.",
          "derived": [
           "7 hundred > 4 hundred > 2 hundred"
          ],
@@ -1609,8 +1615,13 @@
            "p": 6
           }
          ],
+         "why": {
+          "72,534": "The 7 is in the ten-thousands place, worth 70,000.",
+          "27,534": "The 7 is in the thousands place, worth 7,000.",
+          "52,374": "The 7 is in the tens place, worth 70."
+         },
          "anchor": "mathematics-g5-ch1-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -2609,6 +2620,38 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch1-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "travel",
+          "aircraft",
+          "speed"
+         ],
+         "prompt": "A train travels 40–160 km in an hour and a cycle travels 12–20 km in an hour. Which statement is certainly true?",
+         "options": [
+          "The train is faster than the cycle in that hour.",
+          "The train travels 750 km in that hour.",
+          "They travel the same distance in that hour.",
+          "The cycle is faster than the train in that hour."
+         ],
+         "answer": 0,
+         "explanation": "The train's smallest distance, 40 km, is larger than the cycle's largest, 20 km, so the train is certainly faster.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 10
+          }
+         ],
+         "why": {
+          "The cycle is faster than the train in that hour.": "The cycle's fastest hour is 20 km, still less than the train's slowest 40 km.",
+          "They travel the same distance in that hour.": "The two ranges do not overlap, so the distances cannot be equal.",
+          "The train travels 750 km in that hour.": "750–920 km is the aircraft's range, not the train's."
+         },
+         "anchor": "mathematics-g5-ch1-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g5-ch1-l4-a5",
          "difficulty": 2,
@@ -2650,33 +2693,6 @@
            "ch": 1,
            "p": 10
           },
-          {
-           "ch": 1,
-           "p": 10
-          }
-         ],
-         "anchor": "mathematics-g5-ch1-l4-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch1-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "travel",
-          "aircraft",
-          "speed"
-         ],
-         "prompt": "Which transport can travel 750–920 km in an hour?",
-         "options": [
-          "Train",
-          "Horse",
-          "Cycle",
-          "Aircraft"
-         ],
-         "answer": 3,
-         "explanation": "An aircraft can travel 750–920 km in an hour.",
-         "src": [
           {
            "ch": 1,
            "p": 10
@@ -17274,6 +17290,50 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch4-l2-a8",
+         "difficulty": 3,
+         "tags": [
+          "fuel",
+          "subtraction",
+          "relationship"
+         ],
+         "prompt": "A child says 7, 8 and 10 are consecutive because each number is bigger than the one before. What is wrong?",
+         "options": [
+          "Nothing is wrong; 7, 8 and 10 are consecutive.",
+          "10 skips 9, so the numbers are not consecutive.",
+          "Consecutive numbers must always start at 1.",
+          "They are consecutive only if they are all even."
+         ],
+         "answer": 1,
+         "explanation": "Consecutive numbers follow one another without skipping. After 8 comes 9, so 7, 8, 10 is not consecutive.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 44
+          },
+          {
+           "ch": 4,
+           "p": 44
+          },
+          {
+           "ch": 4,
+           "p": 44
+          },
+          {
+           "ch": 4,
+           "p": 44
+          }
+         ],
+         "why": {
+          "They are consecutive only if they are all even.": "Parity is not the rule; 4, 5 and 6 are consecutive and not all even.",
+          "Nothing is wrong; 7, 8 and 10 are consecutive.": "9 is missing between 8 and 10, so the run skips a number.",
+          "Consecutive numbers must always start at 1.": "The lesson's 1–5 example starts at 1, but any run without a skip is consecutive."
+         },
+         "anchor": "mathematics-g5-ch4-l2-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g5-ch4-l2-a9",
          "difficulty": 3,
@@ -17309,45 +17369,6 @@
          ],
          "anchor": "mathematics-g5-ch4-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch4-l2-a8",
-         "difficulty": 3,
-         "tags": [
-          "fuel",
-          "subtraction",
-          "relationship"
-         ],
-         "prompt": "Which pair describes the fuel story correctly?",
-         "options": [
-          "18 before, 65 added, 47 after",
-          "47 before, 18 added, 65 after",
-          "65 before, 47 added, 18 after",
-          "18 before, 47 added, 65 after"
-         ],
-         "answer": 3,
-         "explanation": "The minibus had 18 litres, added 47 litres, and then had 65 litres.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 44
-          },
-          {
-           "ch": 4,
-           "p": 44
-          },
-          {
-           "ch": 4,
-           "p": 44
-          },
-          {
-           "ch": 4,
-           "p": 44
-          }
-         ],
-         "anchor": "mathematics-g5-ch4-l2-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -17784,20 +17805,20 @@
           "deep",
           "consecutive numbers"
          ],
-         "prompt": "A child puts number cards in order without skipping. Which numbers come after 1, 2 and 3?",
+         "prompt": "A child puts number cards in order without skipping. Which set is consecutive?",
          "options": [
-          "2 and then 3",
-          "5 and then 4",
-          "3 and then 4",
-          "4 and then 5"
+          "1, 2, 4",
+          "3, 5, 7",
+          "4, 5, 6",
+          "2, 4, 6"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "3 and then 4": "This repeats 3 instead of moving forward.",
-          "5 and then 4": "This skips 4 and then goes backward.",
-          "2 and then 3": "This repeats 2 instead of moving forward."
+          "2, 4, 6": "It skips the odd numbers between.",
+          "3, 5, 7": "It skips 4 and 6.",
+          "1, 2, 4": "4 skips 3."
          },
-         "explanation": "4 and 5 continue the order without skipping or repeating.",
+         "explanation": "4, 5 and 6 follow one another without skipping a number.",
          "f": [
           "2.6",
           "2.7"
@@ -17813,7 +17834,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch4-l2-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -18221,21 +18242,26 @@
           "road trip",
           "order"
          ],
-         "prompt": "Which place did the road trip visit first?",
+         "prompt": "A corridor is 1,855 km from Srinagar and 1,862 km from Kanniyakumari. A child adds only the thousands: 1,000 + 1,000 = 2,000 km. What did the child forget?",
          "options": [
-          "Puri",
-          "Goa",
-          "Hyderabad",
-          "Mumbai"
+          "Nothing; 2,000 km is exactly right.",
+          "To subtract the two distances.",
+          "To add the hundreds, tens and ones too.",
+          "To multiply the two distances."
          ],
-         "answer": 3,
-         "explanation": "The road trip went first to Mumbai, then Goa, Hyderabad and Puri.",
+         "answer": 2,
+         "explanation": "1,855 + 1,862 = 3,717 km. Adding only the thousands column leaves out 855 + 862 = 1,717 km.",
          "src": [
           {
            "ch": 4,
            "p": 48
           }
          ],
+         "why": {
+          "To subtract the two distances.": "The corridor is the two parts joined, so they must be added.",
+          "To multiply the two distances.": "Multiplying distances does not give the length of the corridor.",
+          "Nothing; 2,000 km is exactly right.": "The exact total is 3,717 km, so 2,000 km leaves out most of both distances."
+         },
          "anchor": "mathematics-g5-ch4-l3-a1",
          "focus": -1
         },
@@ -19973,21 +19999,26 @@
          "tags": [
           "quick sums"
          ],
-         "prompt": "What does 32 + 68 give?",
+         "prompt": "Why is 32 + 68 easy to add in your head?",
          "options": [
-          "1,000",
-          "10,000",
-          "100",
-          "68"
+          "Their difference is 36.",
+          "2 and 8 make 10, giving 100.",
+          "68 is bigger than 32.",
+          "Both numbers are even."
          ],
-         "answer": 2,
-         "explanation": "The sum of 32 and 68 is 100.",
+         "answer": 1,
+         "explanation": "The ones digits add to 10, which carries: 30 + 60 + 10 = 100.",
          "src": [
           {
            "ch": 4,
            "p": 52
           }
          ],
+         "why": {
+          "Both numbers are even.": "Even numbers alone do not make a round total; 32 + 66 is even but not 100.",
+          "68 is bigger than 32.": "Size order does not explain why the sum is a round 100.",
+          "Their difference is 36.": "36 is 68 − 32; the question asks about the sum."
+         },
          "anchor": "mathematics-g5-ch4-l5-a1",
          "focus": 0
         },
@@ -20041,15 +20072,15 @@
          "tags": [
           "palindromes"
          ],
-         "prompt": "Which number is a palindrome?",
+         "prompt": "A child says 8,558 is a palindrome because it starts and ends with 8. Is the child right?",
          "options": [
-          "12",
-          "32",
-          "404",
-          "13"
+          "Yes, 8,558 reads the same forwards and backwards.",
+          "No, a palindrome must have a zero in the middle.",
+          "No, 8,558 reads differently backwards.",
+          "No, only two-digit numbers can be palindromes."
          ],
-         "answer": 2,
-         "explanation": "404 is a palindrome. This is because 404 reads the same from left to right and from right to left.",
+         "answer": 0,
+         "explanation": "A palindrome reads the same both ways. Reversing 8,558 gives 8,558, so it is a palindrome.",
          "src": [
           {
            "ch": 4,
@@ -20064,6 +20095,11 @@
            "p": 53
           }
          ],
+         "why": {
+          "No, only two-digit numbers can be palindromes.": "363 and 404 are three-digit palindromes in the lesson.",
+          "No, a palindrome must have a zero in the middle.": "The lesson's 363 has no zero and is a palindrome.",
+          "No, 8,558 reads differently backwards.": "Reverse 8,558 digit by digit: 8, 5, 5, 8 is unchanged."
+         },
          "anchor": "mathematics-g5-ch4-l5-a1",
          "focus": 1
         },
@@ -26520,23 +26556,28 @@
           "water-stations"
          ],
          "title": "Water Station Spacing",
-         "prompt": "Which distance guides the water stations?",
+         "prompt": "Children stand 300 m apart along the 3 km race route. How many 300 m gaps fit along the whole route?",
          "options": [
-          "300 m",
-          "500 m",
-          "3 km",
-          "306 km"
+          "10",
+          "3",
+          "30",
+          "300"
          ],
-         "answer": 1,
-         "explanation": "Water stations are arranged after every 500 m.",
+         "answer": 0,
+         "explanation": "3 km = 3,000 m, and 3,000 ÷ 300 = 10 gaps.",
          "src": [
           {
            "ch": 5,
            "p": 60
           }
          ],
+         "why": {
+          "3": "3 counts the kilometres, not the 300 m gaps.",
+          "30": "30 × 300 = 9,000 m, three times the route.",
+          "300": "300 is the length of one gap in metres, not how many gaps."
+         },
          "anchor": "mathematics-g5-ch5-l4-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -26624,21 +26665,26 @@
           "visakhapatnam"
          ],
          "title": "Find the Place",
-         "prompt": "Which place is 2,450 km from Dibrugarh?",
+         "prompt": "Visakhapatnam is 2,450 km from Dibrugarh and Bhubaneswar is 2,007 km from Dibrugarh. How much farther is Visakhapatnam?",
          "options": [
-          "Bhubaneswar",
-          "Coimbatore JN",
-          "Visakhapatnam",
-          "Guwahati"
+          "443 km",
+          "453 km",
+          "4,457 km",
+          "2,007 km"
          ],
-         "answer": 2,
-         "explanation": "Visakhapatnam is 2,450 km from Dibrugarh.",
+         "answer": 0,
+         "explanation": "Subtract the smaller distance: 2,450 − 2,007 = 443 km.",
          "src": [
           {
            "ch": 5,
            "p": 60
           }
          ],
+         "why": {
+          "453 km": "Check the subtraction: 2,450 − 2,007 = 443, not 453.",
+          "4,457 km": "That adds the two distances instead of subtracting.",
+          "2,007 km": "That is Bhubaneswar's distance, not the gap between the places."
+         },
          "anchor": "mathematics-g5-ch5-l4-a1",
          "focus": -1
         },
@@ -26747,15 +26793,15 @@
           "places"
          ],
          "title": "Compare the Distances",
-         "prompt": "Which comparison is correct?",
+         "prompt": "The Vivek Express runs 4,187 km from Dibrugarh to Kanniyakumari. After 2,450 km it reaches Visakhapatnam. How much farther is Kanniyakumari?",
          "options": [
-          "Kanniyakumari is farther than Bhubaneswar.",
-          "Coimbatore JN is nearer than Visakhapatnam.",
-          "Bhubaneswar is farther than Visakhapatnam.",
-          "Dimapur is farther than Guwahati."
+          "1,637 km",
+          "1,737 km",
+          "1,837 km",
+          "2,737 km"
          ],
-         "answer": 0,
-         "explanation": "Kanniyakumari is 4,187 km away. Bhubaneswar is 2,007 km away.",
+         "answer": 1,
+         "explanation": "4,187 − 2,450 = 1,737 km left to Kanniyakumari.",
          "src": [
           {
            "ch": 5,
@@ -26766,6 +26812,11 @@
            "p": 60
           }
          ],
+         "why": {
+          "1,637 km": "Subtracting 2,450 from 4,187 gives 1,737; 1,637 is 100 short.",
+          "2,737 km": "That adds 287 to the right answer; the remaining distance is smaller than 2,450.",
+          "1,837 km": "The hundreds column needs borrowing: 11 − 4 = 7, so the answer is 1,737."
+         },
          "anchor": "mathematics-g5-ch5-l4-a1",
          "focus": -1
         },
@@ -26905,20 +26956,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "The Vivek Express runs from Dibrugarh to Kanniyakumari. Bhubaneswar is 2,007 km from Dibrugarh. Visakhapatnam is 2,450 km from Dibrugarh. Which place comes first on the journey?",
+         "prompt": "The Vivek Express runs from Dibrugarh to Kanniyakumari. Bhubaneswar is 2,007 km from Dibrugarh and Visakhapatnam is 2,450 km. A child says the train reaches Visakhapatnam first. What is wrong?",
          "options": [
-          "Bhubaneswar comes before Visakhapatnam.",
-          "Visakhapatnam comes before Bhubaneswar.",
-          "Dibrugarh comes before Kanniyakumari.",
-          "Kanniyakumari comes before Bhubaneswar."
+          "Bhubaneswar is nearer, so it comes first.",
+          "Nothing is wrong; Visakhapatnam is first.",
+          "The train starts at Kanniyakumari, not Dibrugarh.",
+          "Both places are reached at the same time."
          ],
          "answer": 0,
          "why": {
-          "Visakhapatnam comes before Bhubaneswar.": "Visakhapatnam is later at 2,450 km.",
-          "Kanniyakumari comes before Bhubaneswar.": "Kanniyakumari is the end, not an earlier place.",
-          "Dibrugarh comes before Kanniyakumari.": "Dibrugarh is the start, not a later place."
+          "Nothing is wrong; Visakhapatnam is first.": "2,450 km is farther than 2,007 km, so Visakhapatnam is reached later.",
+          "Both places are reached at the same time.": "The distances differ by 443 km, so the two places are not reached together.",
+          "The train starts at Kanniyakumari, not Dibrugarh.": "The lesson says the train runs from Dibrugarh in Assam to Kanniyakumari."
          },
-         "explanation": "Bhubaneswar is nearer the start at 2,007 km.",
+         "explanation": "2,007 km is less than 2,450 km, so the train passes Bhubaneswar before Visakhapatnam.",
          "f": [
           "4.5",
           "4.9",
@@ -27127,14 +27178,14 @@
           "millimetres",
           "centimetres"
          ],
-         "prompt": "What is one millimetre?",
+         "prompt": "A pencil line 1 cm long is divided into 10 equal parts. How long is each part?",
          "options": [
-          "One whole unit of a centimetre",
-          "One equal part of a kilometre",
-          "One small part of a kilometre",
-          "One equal part of a centimetre"
+          "1 km",
+          "1 mm",
+          "10 mm",
+          "1 m"
          ],
-         "answer": 3,
+         "answer": 1,
          "explanation": "One centimetre has ten equal parts, and each part is one millimetre.",
          "src": [
           {
@@ -27146,8 +27197,13 @@
            "p": 61
           }
          ],
+         "why": {
+          "1 m": "A metre is 100 cm, far longer than the whole line.",
+          "10 mm": "10 mm is the whole centimetre, not one of its ten parts.",
+          "1 km": "A kilometre is 1,000 m, so it cannot be part of a 1 cm line."
+         },
          "anchor": "mathematics-g5-ch5-l5-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "worked",
@@ -32361,6 +32417,43 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch6-l4-a2",
+         "difficulty": 1,
+         "tags": [
+          "auditorium",
+          "rows",
+          "seats",
+          "multiplying"
+         ],
+         "title": "Seats in the auditorium",
+         "prompt": "A school receives 1,728 books packed equally in 36 boxes. Which calculation finds the number of books in each box?",
+         "options": [
+          "1,728 × 36",
+          "1,728 − 36",
+          "1,728 ÷ 36",
+          "1,728 + 36"
+         ],
+         "answer": 2,
+         "explanation": "Sharing 1,728 books equally among 36 boxes is division: 1,728 ÷ 36 = 48 books in each box.",
+         "derived": [
+          "1,470 seats = 35 × 42"
+         ],
+         "src": [
+          {
+           "ch": 6,
+           "p": 77
+          }
+         ],
+         "why": {
+          "1,728 × 36": "Multiplying gives 36 times as many books, not the number in one box.",
+          "1,728 − 36": "Subtracting the number of boxes does not share the books equally.",
+          "1,728 + 36": "Adding the number of boxes does not share the books."
+         },
+         "anchor": "mathematics-g5-ch6-l4-a0",
+         "focus": -1
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g5-ch6-l4-a3",
          "difficulty": 1,
@@ -32375,38 +32468,6 @@
          "explanation": "Correct—multiply 36 boxes by 48 books, giving 1,728 books.",
          "derived": [
           "1,728 books = 36 × 48"
-         ],
-         "src": [
-          {
-           "ch": 6,
-           "p": 77
-          }
-         ],
-         "anchor": "mathematics-g5-ch6-l4-a0",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch6-l4-a2",
-         "difficulty": 1,
-         "tags": [
-          "auditorium",
-          "rows",
-          "seats",
-          "multiplying"
-         ],
-         "title": "Seats in the auditorium",
-         "prompt": "Which calculation finds the number of seats in the school auditorium?",
-         "options": [
-          "35 + 42",
-          "42 ÷ 35",
-          "42 − 35",
-          "35 × 42"
-         ],
-         "answer": 3,
-         "explanation": "You have it—multiply 35 rows by 42 seats, giving 1,470 seats.",
-         "derived": [
-          "1,470 seats = 35 × 42"
          ],
          "src": [
           {
@@ -32635,15 +32696,15 @@
           "multiplying"
          ],
          "title": "Fodder needed each day",
-         "prompt": "How much fodder is needed for all 297 cows each day?",
+         "prompt": "Each of 297 cows eats 18 kg of fodder a day. How much fodder do all the cows need each day?",
          "options": [
-          "315 kg",
           "5,346 kg",
-          "5,346 litres",
-          "53,460 kg"
+          "315 kg",
+          "53,460 kg",
+          "5,346 litres"
          ],
-         "answer": 1,
-         "explanation": "Multiply 297 cows by 18 kg each, giving 5,346 kg of fodder each day.",
+         "answer": 0,
+         "explanation": "297 cows × 18 kg = 5,346 kg. Multiplying 297 by 18 gives 5,346, and the unit stays kilograms.",
          "derived": [
           "5,346 = 297 × 18",
           "315 = 297 + 18",
@@ -32655,6 +32716,11 @@
            "p": 77
           }
          ],
+         "why": {
+          "315 kg": "315 is 297 + 18, adding the number of cows to the amount each eats.",
+          "53,460 kg": "This is ten times too big; 297 × 18 is 5,346.",
+          "5,346 litres": "Litres measure liquid; fodder is weighed in kilograms."
+         },
          "anchor": "mathematics-g5-ch6-l4-a0",
          "focus": 1
         },
@@ -34830,6 +34896,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch7-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "first row",
+          "alternating pattern"
+         ],
+         "prompt": "Eight paper strips are cut, and each strip is 3 cm wide. The strips are placed side by side. What is their total width?",
+         "options": [
+          "30 cm",
+          "18 cm",
+          "11 cm",
+          "24 cm"
+         ],
+         "answer": 3,
+         "explanation": "Eight strips, each 3 cm wide, make 8 × 3 = 24 cm in total.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 92
+          }
+         ],
+         "why": {
+          "11 cm": "11 cm is 8 + 3, adding the count to the width instead of multiplying.",
+          "18 cm": "18 cm is six strips of 3 cm, not eight.",
+          "30 cm": "30 cm is the length of the coloured paper, not the width of eight strips."
+         },
+         "anchor": "mathematics-g5-ch7-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g5-ch7-l1-a5",
          "difficulty": 2,
@@ -34916,32 +35013,6 @@
          ],
          "anchor": "mathematics-g5-ch7-l1-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch7-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "first row",
-          "alternating pattern"
-         ],
-         "prompt": "Which pattern is used in the first row?",
-         "options": [
-          "Under, then under",
-          "Over, then over",
-          "Over, then under",
-          "Under, then over"
-         ],
-         "answer": 3,
-         "explanation": "The first row alternates one strip under and one strip over.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 92
-          }
-         ],
-         "anchor": "mathematics-g5-ch7-l1-a1",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -35138,7 +35209,7 @@
           "deep",
           "predict"
          ],
-         "prompt": "Row one starts under and alternates. Row two starts over and alternates. What should the next row do?",
+         "prompt": "Row one starts under and alternates. Row two starts over and alternates. What should the third row do?",
          "options": [
           "Start over, then over, and keep alternating.",
           "Start under, then under, and keep alternating.",
@@ -35147,11 +35218,11 @@
          ],
          "answer": 2,
          "why": {
-          "Start over, then under, and keep alternating.": "It must oppose the previous row to keep the alternating weave.",
-          "Start over, then over, and keep alternating.": "This puts two over strips together instead of alternating.",
-          "Start under, then under, and keep alternating.": "This puts two under strips together instead of alternating."
+          "Start over, then under, and keep alternating.": "That repeats row two; the third row must go back to row one's under-over order.",
+          "Start over, then over, and keep alternating.": "Two overs in a row break the one-under, one-over weave.",
+          "Start under, then under, and keep alternating.": "Two unders in a row break the one-under, one-over weave."
          },
-         "explanation": "This repeats row two instead of changing the order.",
+         "explanation": "Row three copies row one: it starts under, then over, so the weave keeps alternating row by row.",
          "f": [
           "1.9",
           "1.10",
@@ -35480,21 +35551,26 @@
           "sides"
          ],
          "title": "Find the five-sided shape",
-         "prompt": "Which shape has five sides?",
+         "prompt": "Which statement separates a regular pentagon from a regular octagon?",
          "options": [
-          "Regular triangle",
-          "Equilateral triangle",
-          "Regular octagon",
-          "Pentagon"
+          "Both shapes have 8 sides.",
+          "Both shapes have 5 sides.",
+          "A pentagon has 5 sides; an octagon has 8.",
+          "A pentagon has 8 sides; an octagon has 5."
          ],
-         "answer": 3,
-         "explanation": "A pentagon is a figure with five sides.",
+         "answer": 2,
+         "explanation": "The names give the count: a regular pentagon has five equal sides and a regular octagon has eight.",
          "src": [
           {
            "ch": 7,
            "p": 94
           }
          ],
+         "why": {
+          "A pentagon has 8 sides; an octagon has 5.": "The names tell the count: penta- means five, octa- means eight.",
+          "Both shapes have 5 sides.": "An octagon has eight sides, so the two shapes cannot match.",
+          "Both shapes have 8 sides.": "A pentagon has five sides, so the two shapes cannot match."
+         },
          "anchor": "mathematics-g5-ch7-l2-a1",
          "focus": 0
         },
@@ -35552,22 +35628,28 @@
           "gaps"
          ],
          "title": "What happens with regular pentagons?",
-         "prompt": "What happens when regular pentagons fill a region?",
+         "prompt": "Which of these shapes tessellates, fitting together without gaps?",
          "options": [
-          "They leave gaps",
-          "They tessellate",
-          "They fit without gaps"
+          "Regular octagon",
+          "Regular pentagon",
+          "Equilateral triangle",
+          "Circle"
          ],
-         "answer": 0,
-         "explanation": "Regular pentagons cannot fill a region without leaving gaps.",
+         "answer": 2,
+         "explanation": "Equilateral triangles fit around a point without gaps or overlaps, so they tessellate.",
          "src": [
           {
            "ch": 7,
            "p": 94
           }
          ],
+         "why": {
+          "Regular pentagon": "Regular pentagons leave gaps, as the lesson shows.",
+          "Circle": "Circles leave curved gaps between them.",
+          "Regular octagon": "Regular octagons also leave gaps unless other shapes fill them."
+         },
          "anchor": "mathematics-g5-ch7-l2-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -36288,6 +36370,39 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch7-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "isosceles triangle",
+          "angles",
+          "folding"
+         ],
+         "title": "Why Fold the Triangles?",
+         "prompt": "An isosceles triangle has two equal sides. What do you know about its angles?",
+         "options": [
+          "All three angles are equal.",
+          "It has one right angle.",
+          "Two of its angles are equal.",
+          "All three angles are different."
+         ],
+         "answer": 2,
+         "explanation": "An isosceles triangle has two equal sides, and the angles opposite those sides are also equal.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 97
+          }
+         ],
+         "why": {
+          "All three angles are equal.": "That describes an equilateral triangle, which has three equal sides.",
+          "All three angles are different.": "That describes a scalene triangle.",
+          "It has one right angle.": "The lesson does not promise a right angle; only the two equal angles are certain."
+         },
+         "anchor": "mathematics-g5-ch7-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g5-ch7-l3-a4",
          "difficulty": 2,
@@ -36307,34 +36422,6 @@
            "ch": 7,
            "p": 97
           },
-          {
-           "ch": 7,
-           "p": 97
-          }
-         ],
-         "anchor": "mathematics-g5-ch7-l3-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch7-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "isosceles triangle",
-          "angles",
-          "folding"
-         ],
-         "title": "Why Fold the Triangles?",
-         "prompt": "Why are the isosceles triangles folded in half?",
-         "options": [
-          "To compare their angles",
-          "To cut out more pieces",
-          "To count their sides",
-          "To make them scalene"
-         ],
-         "answer": 0,
-         "explanation": "Folding them in half helps you compare their angles.",
-         "src": [
           {
            "ch": 7,
            "p": 97
@@ -38456,6 +38543,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch7-l5-a2",
+         "difficulty": 1,
+         "tags": [
+          "circle",
+          "compass"
+         ],
+         "prompt": "While a compass draws a circle, why must its point stay fixed at the centre?",
+         "options": [
+          "The diameter keeps changing.",
+          "The pencil does not slip off the paper.",
+          "The circle turns into a square.",
+          "Every point stays equally far from the centre."
+         ],
+         "answer": 3,
+         "explanation": "A circle is all the points the same distance from the centre; fixing the compass point keeps that distance constant.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 101
+          }
+         ],
+         "why": {
+          "The pencil does not slip off the paper.": "A steady hand stops slipping, but the fixed point is what makes every radius equal.",
+          "The circle turns into a square.": "A compass cannot draw a square by fixing its point.",
+          "The diameter keeps changing.": "A fixed centre keeps the distance the same, so the diameter does not change."
+         },
+         "anchor": "mathematics-g5-ch7-l5-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g5-ch7-l5-a4",
          "difficulty": 1,
@@ -38469,32 +38587,6 @@
          ],
          "hint": "Use the word for the round shape.",
          "explanation": "The circle is drawn with a compass.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 101
-          }
-         ],
-         "anchor": "mathematics-g5-ch7-l5-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch7-l5-a2",
-         "difficulty": 1,
-         "tags": [
-          "circle",
-          "compass"
-         ],
-         "prompt": "Which item is used to draw the circle?",
-         "options": [
-          "Thread",
-          "Diameter",
-          "Compass",
-          "Centre"
-         ],
-         "answer": 2,
-         "explanation": "The text uses a compass to draw the circle. It also marks the centre.",
          "src": [
           {
            "ch": 7,
@@ -41410,23 +41502,28 @@
           "grams",
           "weights"
          ],
-         "prompt": "The bag marked 2 kg has the same weight as which bag?",
+         "prompt": "A 2 kg bag of rice is shared equally into 4 packets. How many grams does each packet hold?",
          "options": [
-          "2 g",
-          "200 g",
-          "20 g",
-          "2000 g"
+          "2,000 g",
+          "500 g",
+          "800 g",
+          "200 g"
          ],
-         "answer": 3,
-         "explanation": "The text says that 2 kg and 2000 g have the same weight.",
+         "answer": 1,
+         "explanation": "2 kg = 2,000 g, and 2,000 ÷ 4 = 500 g in each packet.",
          "src": [
           {
            "ch": 8,
            "p": 105
           }
          ],
+         "why": {
+          "200 g": "200 g × 4 = 800 g, not the 2,000 g in the bag.",
+          "800 g": "800 g × 4 = 3,200 g, more than the bag holds.",
+          "2,000 g": "That is the whole bag, not one of the four packets."
+         },
          "anchor": "mathematics-g5-ch8-l1-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -43231,6 +43328,50 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch8-l2-a8",
+         "difficulty": 3,
+         "tags": [
+          "milligrams",
+          "grams",
+          "conversion"
+         ],
+         "prompt": "A tablet weighs 500 mg. What is the weight of 6 such tablets in grams?",
+         "options": [
+          "300 g",
+          "30 g",
+          "3,000 g",
+          "3 g"
+         ],
+         "answer": 3,
+         "explanation": "6 × 500 mg = 3,000 mg, and 1,000 mg = 1 g, so the tablets weigh 3 g.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 108
+          },
+          {
+           "ch": 8,
+           "p": 108
+          },
+          {
+           "ch": 8,
+           "p": 108
+          },
+          {
+           "ch": 8,
+           "p": 107
+          }
+         ],
+         "why": {
+          "30 g": "30 g is 30,000 mg, ten times too heavy.",
+          "300 g": "300 g would need 600 tablets of 500 mg.",
+          "3,000 g": "3,000 is the milligram weight; in grams it is 3,000 ÷ 1,000 = 3."
+         },
+         "anchor": "mathematics-g5-ch8-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g5-ch8-l2-a9",
          "difficulty": 3,
@@ -43253,45 +43394,6 @@
           {
            "ch": 8,
            "p": 108
-          }
-         ],
-         "anchor": "mathematics-g5-ch8-l2-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch8-l2-a8",
-         "difficulty": 3,
-         "tags": [
-          "milligrams",
-          "grams",
-          "conversion"
-         ],
-         "prompt": "What is 12,000 milligrams equal to?",
-         "options": [
-          "4,100 mg",
-          "4 g",
-          "1 kg 600 g",
-          "12 g"
-         ],
-         "answer": 3,
-         "explanation": "Twelve thousand milligrams are equal to 12 grams.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 108
-          },
-          {
-           "ch": 8,
-           "p": 108
-          },
-          {
-           "ch": 8,
-           "p": 108
-          },
-          {
-           "ch": 8,
-           "p": 107
           }
          ],
          "anchor": "mathematics-g5-ch8-l2-a1",
@@ -44817,15 +44919,15 @@
           "fuel",
           "calculation"
          ],
-         "prompt": "How much petrol did Sam add to his bike?",
+         "prompt": "Sam's bike had 3 l 700 ml of petrol. He filled it until it held 9 l. How much petrol did he add?",
          "options": [
-          "2 l 800 ml",
+          "5 l 300 ml",
           "2 l 500 ml",
-          "9 l",
-          "5 l 300 ml"
+          "12 l 700 ml",
+          "5 l 700 ml"
          ],
-         "answer": 3,
-         "explanation": "Sam added 9 l − 3 l 700 ml = 5 l 300 ml.",
+         "answer": 0,
+         "explanation": "9 l − 3 l 700 ml: take 3 l from 9 l to get 6 l, then take 700 ml to get 5 l 300 ml.",
          "derived": [
           "Sam added 9 l − 3 l 700 ml = 5 l 300 ml"
          ],
@@ -44847,6 +44949,11 @@
            "p": 117
           }
          ],
+         "why": {
+          "2 l 500 ml": "That subtracts 6 l 500 ml; the tank already held 3 l 700 ml.",
+          "5 l 700 ml": "That treats 3 l 700 ml as 2 l 700 ml.",
+          "12 l 700 ml": "That adds the two amounts instead of subtracting."
+         },
          "anchor": "mathematics-g5-ch8-l5-a1",
          "focus": 1
         },
@@ -45317,15 +45424,15 @@
           "addition",
           "millilitres"
          ],
-         "prompt": "How much do Riya's filled bottles hold altogether?",
+         "prompt": "Riya has 4 litres of milk. She fills bottles that hold 500 ml each. How many bottles can she fill?",
          "options": [
-          "5 l",
-          "2 l",
-          "1 l 75 ml",
-          "4 l"
+          "8",
+          "2",
+          "10",
+          "4"
          ],
-         "answer": 3,
-         "explanation": "Four 500 ml bottles hold 2000 ml. The 2 l bottle holds another 2000 ml.",
+         "answer": 0,
+         "explanation": "4 litres = 4,000 ml, and 4,000 ÷ 500 = 8 bottles.",
          "derived": [
           "2 l = 2000 ml",
           "four 500 ml = 2000 ml",
@@ -45337,8 +45444,13 @@
            "p": 118
           }
          ],
+         "why": {
+          "2": "2 bottles hold only 1 litre, not 4.",
+          "4": "4 bottles hold 2 litres; each litre needs two 500 ml bottles.",
+          "10": "10 bottles hold 5 litres, one litre too many."
+         },
          "anchor": "mathematics-g5-ch8-l6-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -46051,23 +46163,28 @@
           "grams",
           "weights"
          ],
-         "prompt": "The bag marked 2 kg has the same weight as which bag?",
+         "prompt": "A 2 kg bag of rice is shared equally into 4 packets. How many grams does each packet hold?",
          "options": [
-          "2000 g",
-          "20 g",
           "200 g",
-          "2 g"
+          "800 g",
+          "500 g",
+          "2,000 g"
          ],
-         "answer": 0,
-         "explanation": "The text says that 2 kg and 2000 g have the same weight.",
+         "answer": 2,
+         "explanation": "2 kg = 2,000 g, and 2,000 ÷ 4 = 500 g in each packet.",
          "src": [
           {
            "ch": 8,
            "p": 105
           }
          ],
-         "anchor": "mathematics-g5-ch8-l1-a1",
-         "focus": 2
+         "why": {
+          "200 g": "200 g × 4 = 800 g, not the 2,000 g in the bag.",
+          "800 g": "800 g × 4 = 3,200 g, more than the bag holds.",
+          "2,000 g": "That is the whole bag, not one of the four packets."
+         },
+         "anchor": "mathematics-g5-ch8-l1-t1",
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -47430,8 +47547,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "There are 3 ribbons, and each ribbon is 5 cm long. What is the total length of all the ribbons in cm?",
-         "explanation": "There are 3 ribbons and each ribbon is 5 cm long. The total length is 15 = 3 x 5. The total length is 15 cm.",
+         "prompt": "A 15 cm ribbon is cut into 5 equal pieces. Which number sentence gives the length of each piece?",
+         "explanation": "Sharing 15 cm equally into 5 pieces is 15 ÷ 5 = 3 cm for each piece.",
          "steps": [
           "There are 3 ribbons and each ribbon is 5 cm long.",
           "The total length is 15 = 3 x 5.",
@@ -47504,13 +47621,17 @@
           }
          },
          "options": [
-          "-2",
-          "15",
-          "2",
-          "8"
+          "15 − 5 = 10 cm",
+          "15 ÷ 5 = 3 cm",
+          "5 ÷ 15 = 3 cm",
+          "15 × 5 = 75 cm"
          ],
          "answer": 1,
-         "why": {},
+         "why": {
+          "15 × 5 = 75 cm": "Multiplying gives the length of five ribbons of 15 cm, not one piece.",
+          "15 − 5 = 10 cm": "Subtracting the number of pieces does not share the ribbon.",
+          "5 ÷ 15 = 3 cm": "The ribbon length must be divided by the number of pieces, not the other way round."
+         },
          "id": "mathematics-g5-ch9-l1-c9",
          "src": [
           {
@@ -47518,7 +47639,7 @@
            "p": 119
           }
          ],
-         "anchor": "mathematics-g5-ch9-l1-a6",
+         "anchor": "mathematics-g5-ch9-l1-a1",
          "focus": -1
         },
         {
@@ -49704,21 +49825,26 @@
           "oil",
           "coconuts"
          ],
-         "prompt": "How many coconuts can give 1 litre of oil?",
+         "prompt": "Eight coconuts give 1 litre of oil. Why do 4 coconuts give only half a litre?",
          "options": [
-          "10 coconuts",
-          "8 coconuts",
-          "12 coconuts",
-          "6 coconuts"
+          "Because 1 litre of oil needs only 4 coconuts.",
+          "Because 4 is half of 8, so they give half of 1 litre.",
+          "Because oil is measured in kilograms.",
+          "Because 4 coconuts are too small to press."
          ],
          "answer": 1,
-         "explanation": "The text says that 8 coconuts can give 1 litre of oil.",
+         "explanation": "The rate is 8 coconuts for 1 litre, so 4 coconuts, half of 8, give half a litre.",
          "src": [
           {
            "ch": 9,
            "p": 126
           }
          ],
+         "why": {
+          "Because 4 coconuts are too small to press.": "The lesson gives a fixed rate: 8 coconuts per litre, whatever their size.",
+          "Because 1 litre of oil needs only 4 coconuts.": "The lesson says 8 coconuts give 1 litre, so 4 give less.",
+          "Because oil is measured in kilograms.": "Oil is measured in litres here; the unit does not explain the halving."
+         },
          "anchor": "mathematics-g5-ch9-l4-a1",
          "focus": 0
         },
@@ -73522,6 +73648,42 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch13-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "common multiples",
+          "rabbit",
+          "frog"
+         ],
+         "prompt": "A rabbit jumps 4 spaces and a frog jumps 3 spaces, both starting from 0. Which number do both land on first?",
+         "options": [
+          "16",
+          "7",
+          "12",
+          "9"
+         ],
+         "answer": 2,
+         "explanation": "The rabbit lands on 4, 8, 12... and the frog on 3, 6, 9, 12..., so 12 is the first number both reach.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 165
+          },
+          {
+           "ch": 13,
+           "p": 165
+          }
+         ],
+         "why": {
+          "7": "7 is 3 + 4, but neither animal lands on it: the frog lands on 6 and 9, the rabbit on 8.",
+          "9": "9 is a frog jump; the rabbit lands on 8 and 12, not 9.",
+          "16": "16 is a rabbit jump; the frog lands on 15, not 16."
+         },
+         "anchor": "mathematics-g5-ch13-l2-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g5-ch13-l2-a5",
          "difficulty": 2,
@@ -73610,37 +73772,6 @@
          ],
          "anchor": "mathematics-g5-ch13-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch13-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "common multiples",
-          "rabbit",
-          "frog"
-         ],
-         "prompt": "Which number is the first common multiple reached by both animals?",
-         "options": [
-          "4",
-          "6",
-          "12",
-          "3"
-         ],
-         "answer": 2,
-         "explanation": "The first common multiple of 3 and 4 is 12. Both animals touch this number.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 165
-          },
-          {
-           "ch": 13,
-           "p": 165
-          }
-         ],
-         "anchor": "mathematics-g5-ch13-l2-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -82515,6 +82646,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch14-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "map",
+          "rows",
+          "columns"
+         ],
+         "prompt": "The panda is at (1,1) and the tortoise is at (4,1). What do the two positions share?",
+         "options": [
+          "Both are in column 1.",
+          "Both are in row 1.",
+          "Both are in row 4.",
+          "Both are in column 4."
+         ],
+         "answer": 1,
+         "explanation": "The second number is the row. Both (1,1) and (4,1) end in 1, so both are in row 1.",
+         "src": [
+          {
+           "ch": 14,
+           "p": 178
+          }
+         ],
+         "why": {
+          "Both are in column 4.": "Only the tortoise is in column 4; the panda is in column 1.",
+          "Both are in column 1.": "Only the panda is in column 1; the tortoise is in column 4.",
+          "Both are in row 4.": "Neither animal is in row 4; the tortoise's row is 1."
+         },
+         "anchor": "mathematics-g5-ch14-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g5-ch14-l6-a3",
          "difficulty": 1,
@@ -82534,33 +82697,6 @@
          ],
          "anchor": "mathematics-g5-ch14-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch14-l6-a2",
-         "difficulty": 1,
-         "tags": [
-          "map",
-          "rows",
-          "columns"
-         ],
-         "prompt": "Which sentence describes the zoo map?",
-         "options": [
-          "Columns and rows both run north and south.",
-          "Rows are vertical lines, and columns are horizontal lines.",
-          "Rows and columns both run east and west.",
-          "Columns are vertical lines, and rows are horizontal lines."
-         ],
-         "answer": 3,
-         "explanation": "You spotted it! Columns are vertical lines, and rows are horizontal lines.",
-         "src": [
-          {
-           "ch": 14,
-           "p": 178
-          }
-         ],
-         "anchor": "mathematics-g5-ch14-l6-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -84043,15 +84179,15 @@
           "hours",
           "comparing"
          ],
-         "prompt": "Which comparison about the table is true?",
+         "prompt": "Samaira and Kabir asked 35 friends about TV watching. Which question can their table answer?",
          "options": [
-          "Two hours had fewer children than half an hour.",
-          "The table showed hours but no child numbers.",
-          "Two hours had more children than half an hour.",
-          "Half an hour had more children than two hours."
+          "Why do children watch TV?",
+          "Which child watches the most TV?",
+          "How many children watch TV for two hours?",
+          "What programmes do children watch?"
          ],
          "answer": 2,
-         "explanation": "More children watch TV for two hours than for half an hour.",
+         "explanation": "The table gives hours watched and the number of children in each group, so it can answer how many watch for two hours.",
          "src": [
           {
            "ch": 15,
@@ -84062,6 +84198,11 @@
            "p": 180
           }
          ],
+         "why": {
+          "Why do children watch TV?": "The table records hours and counts, not reasons.",
+          "What programmes do children watch?": "No programme names are in the table.",
+          "Which child watches the most TV?": "The table counts groups of children, not names."
+         },
          "anchor": "mathematics-g5-ch15-l1-a1",
          "focus": 2
         },
@@ -89205,22 +89346,28 @@
           "girls",
           "books"
          ],
-         "prompt": "Which statement about children holding books is true?",
+         "prompt": "A statement says, 'More boys than girls hold books.' The picture shows 4 boys and 6 girls holding books. Is the statement true?",
          "options": [
-          "No boys hold books.",
-          "More boys hold books than girls.",
-          "More girls hold books than boys."
+          "It cannot be checked from these counts.",
+          "No, because 6 girls is more than 4 boys.",
+          "Yes, because boys are mentioned first.",
+          "Yes, because 4 + 6 = 10."
          ],
          "answer": 1,
-         "explanation": "The text says that more boys are holding books than girls.",
+         "explanation": "Compare the counts: 6 girls is greater than 4 boys, so more girls hold books and the statement is false.",
          "src": [
           {
            "ch": 15,
            "p": 187
           }
          ],
+         "why": {
+          "Yes, because boys are mentioned first.": "The order of words does not change the counts.",
+          "Yes, because 4 + 6 = 10.": "Adding the groups gives the total children, not which group is larger.",
+          "It cannot be checked from these counts.": "Both counts are given, so the comparison can be made."
+         },
          "anchor": "mathematics-g5-ch15-l6-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
