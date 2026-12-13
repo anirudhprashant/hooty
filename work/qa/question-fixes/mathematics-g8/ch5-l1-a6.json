@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch5-l1",
+ "id": "ch5-l1-a6",
+ "fails": [
+  "evidence-only",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "How many possible sign patterns are there for four consecutive numbers?",
+  "options": [
+   "6",
+   "8",
+   "10",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "The text states that eight sign patterns are possible."
+ },
+ "after": {
+  "prompt": "Four consecutive numbers have three gaps between them, and each gap can be + or −. Why are there eight sign patterns?",
+  "options": [
+   "Each of the 3 gaps has 2 choices, and 2 × 2 × 2 = 8",
+   "Because there are 4 numbers and 4 × 2 = 8",
+   "Because 8 is the next even number after 4",
+   "Because each number can be used twice"
+  ],
+  "answer": 0,
+  "explanation": "Every sign pattern is a choice for each of the three gaps: 2 choices for the first, 2 for the second and 2 for the third, giving 2 × 2 × 2 = 8 patterns.",
+  "why": {
+   "Because there are 4 numbers and 4 × 2 = 8": "The 4 counts numbers, not gaps. Four consecutive numbers have only 3 gaps, and each gap has 2 choices.",
+   "Because 8 is the next even number after 4": "8 happens to be even, but that does not explain the count. The patterns come from three independent + or − choices.",
+   "Because each number can be used twice": "No number is used twice. The doubling comes from the two sign choices at each gap."
+  }
+ },
+ "why": "the old card said the text states eight patterns; the new one asks why, so the child counts three gaps with two signs each and rejects 4 x 2, next-even and used-twice fillers"
+}

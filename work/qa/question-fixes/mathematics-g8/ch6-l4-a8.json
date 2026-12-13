@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch6-l4",
+ "id": "ch6-l4-a8",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which expression calculates 197² using Sridharacharya's method?",
+  "options": [
+   "200 times 194, then take 9",
+   "200 plus 194, then add 9",
+   "200 plus 194, then take 9",
+   "200 times 194, then add 9"
+  ],
+  "answer": 3,
+  "explanation": "The modified identity gives 200 × 194 + 9 for 197²."
+ },
+ "after": {
+  "prompt": "To find 197², a classmate writes 200² − 2 × 200 × 3. What must she add to finish the identity?",
+  "options": [
+   "Add 3², which is 9",
+   "Add 3, which is 3",
+   "Take away 9",
+   "Add 200 × 3, which is 600"
+  ],
+  "answer": 0,
+  "explanation": "(a − b)² = a² − 2ab + b². With a = 200 and b = 3 she has the first two terms, so she must add b² = 9: 40000 − 1200 + 9 = 38809.",
+  "why": {
+   "Add 3, which is 3": "The last term is b² = 3² = 9, not b = 3.",
+   "Take away 9": "The square identity adds b². Subtracting 9 would give 38791, which is not 197².",
+   "Add 200 × 3, which is 600": "2 × 200 × 3 = 1200 is already subtracted. The missing term is b² = 9."
+  }
+ },
+ "why": "the old card mixed times/plus and take/add; the new one starts from a classmate who wrote 200 squared minus 2 x 200 x 3 and asks for the missing b squared term, naming the forgot-square, subtract and 600 slips"
+}

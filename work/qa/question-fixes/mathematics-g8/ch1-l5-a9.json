@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch1-l5",
+ "id": "ch1-l5-a9",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What makes a number a taxicab number?",
+  "options": [
+   "Two equal sums of two cubes.",
+   "Only one sum of two cubes.",
+   "Two different sums of two cubes.",
+   "One sum of one perfect cube."
+  ],
+  "answer": 2,
+  "explanation": "A taxicab number can be expressed as the sum of two cubes in two different ways."
+ },
+ "after": {
+  "prompt": "Which sum of two cubes equals 1729?",
+  "options": [
+   "9 cubed plus 10 cubed",
+   "8 cubed plus 11 cubed",
+   "7 cubed plus 11 cubed",
+   "9 cubed plus 11 cubed"
+  ],
+  "answer": 0,
+  "explanation": "9³ = 729 and 10³ = 1000, so 729 + 1000 = 1729. 1729 is a taxicab number because it also has a second, different cube sum.",
+  "why": {
+   "8 cubed plus 11 cubed": "8³ = 512 and 11³ = 1331, giving 1843, not 1729.",
+   "7 cubed plus 11 cubed": "7³ = 343 and 11³ = 1331, giving 1674, not 1729.",
+   "9 cubed plus 11 cubed": "9³ = 729 and 11³ = 1331, giving 2060, not 1729."
+  }
+ },
+ "why": "the old card was the definition of a taxicab number; the new one makes the child compute cube sums to find the 1729 representation and see that a second representation is what makes it taxicab"
+}

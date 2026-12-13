@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch2-l4",
+ "id": "ch2-l4-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "trivial"
+ ],
+ "before": {
+  "prompt": "You erase half of a 16-unit line. How many units remain?",
+  "options": [
+   "4 units",
+   "2 units",
+   "16 units",
+   "8 units"
+  ],
+  "answer": 3,
+  "explanation": "Half of 16 units is 8 units. Good choice!"
+ },
+ "after": {
+  "prompt": "A 16-unit line is halved three times. How many units remain?",
+  "options": [
+   "2 units",
+   "4 units",
+   "8 units",
+   "13 units"
+  ],
+  "answer": 0,
+  "explanation": "One halving leaves 8 units, two leave 4, and three leave 2: 16 ÷ 2 ÷ 2 ÷ 2 = 2 units.",
+  "why": {
+   "4 units": "4 units is the length after two halvings, not three.",
+   "8 units": "8 units is the length after one halving, not three.",
+   "13 units": "This subtracts 3 from 16. Halving divides by 2 each time, so the length shrinks much faster."
+  }
+ },
+ "why": "the old card was half of 16; the new one follows three halvings and uses one-halving, two-halving and subtract-3 slips as distractors"
+}

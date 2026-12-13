@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch5-l3",
+ "id": "ch5-l3-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "trivial"
+ ],
+ "before": {
+  "prompt": "Two numbers are multiples of 2. Their sum is...",
+  "options": [
+   "Never a multiple of 2",
+   "A multiple of 2",
+   "Always odd",
+   "A remainder of 3"
+  ],
+  "answer": 1,
+  "explanation": "The sum of any two multiples of 2 is also a multiple of 2."
+ },
+ "after": {
+  "prompt": "The sum of two numbers is even. Which must be true about the two numbers?",
+  "options": [
+   "Both are even, or both are odd",
+   "Both are even",
+   "Both are odd",
+   "One is even and one is odd"
+  ],
+  "answer": 0,
+  "explanation": "Even + even = even and odd + odd = even, while even + odd = odd. So an even sum needs the two numbers to have the same parity.",
+  "why": {
+   "Both are even": "Both even does give an even sum, but odd + odd does too: 3 + 5 = 8. The pair need not both be even.",
+   "Both are odd": "Both odd does give an even sum, but even + even does too: 2 + 4 = 6. The pair need not both be odd.",
+   "One is even and one is odd": "An even plus an odd is always odd, so this pair cannot give an even sum."
+  }
+ },
+ "why": "the old card was two multiples of 2 add to a multiple of 2; the new one gives an even sum and asks which pair parity must hold, so even-even and odd-odd are both valid and even-odd is rejected"
+}

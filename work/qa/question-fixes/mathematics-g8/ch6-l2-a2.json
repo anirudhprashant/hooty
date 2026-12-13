@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch6-l2",
+ "id": "ch6-l2-a2",
+ "fails": [
+  "options-are-permutations",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which pair shows the new numbers?",
+  "options": [
+   "a + n and b + m",
+   "a + m and b + n",
+   "a + m and b − n",
+   "a − m and b − n"
+  ],
+  "answer": 1,
+  "explanation": "The new numbers are a + m and b + n. This is because the changes m and n are added to a and b separately, which means each starting number gets its own change."
+ },
+ "after": {
+  "prompt": "A rectangle is a units by b units. Its length grows by m and its width grows by n. Which expression gives the new area?",
+  "options": [
+   "ab + an + bm + mn",
+   "ab + mn",
+   "ab + an + bm",
+   "(a + b)(m + n)"
+  ],
+  "answer": 0,
+  "explanation": "The new sides are a + m and b + n, so the area is (a + m)(b + n) = ab + an + bm + mn. All four products must be counted.",
+  "why": {
+   "ab + mn": "This keeps the old area and adds only the new corner. The two strips an and bm are left out.",
+   "ab + an + bm": "This counts the old area and the two strips but misses the mn corner.",
+   "(a + b)(m + n)": "This multiplies the wrong pair of sums. The new sides are a + m and b + n, not a + b and m + n."
+  }
+ },
+ "why": "the old options were rearrangements of a + m and b + n; the new one applies the expansion to a growing rectangle and uses the missing-strip and missing-corner products as distractors"
+}
