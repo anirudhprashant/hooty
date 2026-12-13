@@ -331,11 +331,23 @@ def repetitive(text):
     return False
 
 
+def refused_cache_path(book_slug):
+    return f'{ROOT}/work/qa/bulk-refused-{book_slug}.json'
+
+
 def collect(book_slug, limit=None, force=False):
     path = f'{ROOT}/public/content/packs/{book_slug}/pack.json'
     pack = json.load(open(path))
     fixes = f'{ROOT}/work/qa/question-fixes/{book_slug}'
+    # A question the second read refused is not re-asked on every pass: without this, the richest pages
+    # (exam lessons) sit at the front of the sort forever and each pass pays for the same refusals while
+    # fresh questions wait behind them. --force re-asks everything for a deliberate retry.
+    try:
+        cached = json.load(open(refused_cache_path(book_slug))).get('ids') or {}
+    except Exception:
+        cached = {}
     todo = []
+    skipped_cached = 0
     for unit in pack.get('units', []):
         for chapter in unit.get('chapters', []):
             chapter_lessons = chapter.get('lessons', [])
@@ -347,10 +359,15 @@ def collect(book_slug, limit=None, force=False):
                         continue
                     if not force and os.path.exists(f'{fixes}/{activity["id"]}.json'):
                         continue
+                    if not force and activity['id'] in cached:
+                        skipped_cached += 1
+                        continue
                     batch.append(activity)
                 for i in range(0, len(batch), 10):
                     todo.append({'lesson': lesson['id'], 'title': lesson['title'], 'page': page,
                                  'questions': batch[i:i + 10]})
+    if skipped_cached:
+        print(f'{book_slug}: {skipped_cached} known refusals skipped (--force re-asks them)', flush=True)
     # Richest pages first: a batch grounded in a full page comes back with real reasons, and the thin ones are
     # left for last instead of poisoning the run's first impressions.
     todo.sort(key=lambda t: (len(t['page']), len(t['questions'])), reverse=True)
@@ -412,15 +429,34 @@ def run_book(book_slug, workers, limit, dry, force):
 
     fixes_dir = f'{ROOT}/work/qa/question-fixes/{book_slug}'
     os.makedirs(fixes_dir, exist_ok=True)
+    written_ids = set()
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futs = [pool.submit(work, b) for b in todo]
         for fut in concurrent.futures.as_completed(futs):
             batch, written, refused = fut.result()
             for fix in written:
                 json.dump(fix, open(f'{fixes_dir}/{fix["id"]}.json', 'w'), ensure_ascii=False, indent=1)
+                written_ids.add(fix['id'])
             written_total += len(written)
             refused_total.extend(refused)
             print(f'  {batch["lesson"]}: {len(written)} written, {len(refused)} refused', flush=True)
+    # Remember refusals so the next pass pays for fresh questions instead of re-asking these; an id that
+    # now has a written line is removed, so a forced retry that succeeds leaves the cache clean.
+    cache_path = refused_cache_path(book_slug)
+    try:
+        cache = json.load(open(cache_path))
+    except Exception:
+        cache = {'ids': {}}
+    ids = cache.get('ids') or {}
+    now = time.strftime('%Y-%m-%dT%H:%M:%S')
+    for r in refused_total:
+        if isinstance(r, dict) and r.get('id'):
+            ids[r['id']] = {'why': r.get('why'), 'at': now}
+    for fix_id in written_ids:
+        ids.pop(fix_id, None)
+    cache['ids'] = ids
+    cache['at'] = now
+    json.dump(cache, open(cache_path, 'w'), ensure_ascii=False, indent=1)
     log = {'book': book_slug, 'written': written_total, 'refused': refused_total,
            'at': time.strftime('%Y-%m-%dT%H:%M:%S')}
     json.dump(log, open(f'{ROOT}/work/qa/bulk-explanations-{book_slug}.json', 'w'), ensure_ascii=False, indent=1)
