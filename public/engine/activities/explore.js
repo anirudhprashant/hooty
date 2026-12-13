@@ -71,6 +71,10 @@ export default {
     const draw = (t = 0) => {
       const out = widget.draw(v, params, still ? 0 : t, sl, touched);
       svg.replaceChildren(...out.kids.filter(Boolean));
+      // A drawn thing a child can tap is a control, even when the widget also keeps a slider (the stone
+      // key on the numeral tablet). role="img" would hide those buttons from a screen reader, so the
+      // stage becomes a group as soon as the drawing carries a choice.
+      if (svg.querySelector('[data-choice]')) svg.setAttribute('role', 'group');
       if (readout.textContent !== out.say) readout.textContent = out.say;
       applyHidden();
     };
