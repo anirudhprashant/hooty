@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch4-l2",
+ "id": "mathematics-g3-ch4-l2-a3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What was the total after seven more stamps were added?",
+  "options": [
+   "15",
+   "22",
+   "30",
+   "52"
+  ],
+  "answer": 1,
+  "explanation": "The total became 22 stamps."
+ },
+ "after": {
+  "prompt": "The children had 15 stamps. Seven more stamps were added. How many stamps did they have then?",
+  "options": [
+   "22",
+   "8",
+   "15",
+   "30"
+  ],
+  "answer": 0,
+  "explanation": "Start with the 15 stamps, then add the 7 new stamps: 15 + 7 = 22 stamps.",
+  "why": {
+   "8": "You subtracted 7 from 15; the stamps were added, so 15 + 7 = 22.",
+   "15": "That is the number they started with; the 7 new stamps must be added too.",
+   "30": "30 is the gift of stamps that came later, not 15 + 7."
+  }
+ },
+ "why": "the old prompt never said how many stamps the children started with, so the card could not be answered; the new one carries both numbers"
+}
