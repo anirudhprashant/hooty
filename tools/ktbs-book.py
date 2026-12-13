@@ -26,6 +26,45 @@ KANNADA_DIGITS = '೦೧೨೩೪೫೬೭೮೯'
 RESIDUE = re.compile(r'[\u0080-\u00FF]')
 WORD = re.compile(r'[\u0C80-\u0CFF]{2,}')
 
+# The four page shapes a lesson start takes across the 26 KTBS books. Only the first was recognised until
+# 13 Dec, which is why fifteen books cut to zero lessons:
+#   A  ಪಾಠ - 1 ಬಣ್ಣದ ಹಕ್ಕಿ (ಪದ್ಯ)          the word ಪಾಠ, a dash (or soft hyphen) and the number
+#   B  1. ದೊಡ್ಡವರ ದಾರಿ - ಬೆ.ಗೋ. ರಮೇಶ್       a numbered title line followed by ಪ್ರವೇಶ, no ಪಾಠ anywhere
+#   C  ಪದ್ಯ-1 ಕನ್ನಡ ನಾಡು                    a genre tag and the number, used by the class 1-5 readers
+# The dash between ಪಾಠ and the number is often a soft hyphen, which no amount of looking at the rendered page
+# reveals; it is invisible in the extracted text too, hence the explicit character class.
+DASH = r'\s*(?:[-–—‐‑\u00ad\u200b\u2060]\s*)*'
+HEADER = re.compile(r'ಪಾಠ' + DASH + r'([0-9' + KANNADA_DIGITS + r']+)(?![\u0C80-\u0CFF])')
+GENRE = re.compile(r'(ಪದ್ಯ|ಗದ್ಯ)\s*' + DASH + r'([0-9' + KANNADA_DIGITS + r']+)\s*[.):]?\s')
+NUMBERED = re.compile(r'(?<![\d])([0-9]{1,2})\s*[.)]\s')
+# ಪ್ರವೇಶ ('introduction') is the line every lesson-start page carries under the author. The converter tears it
+# in three different ways, so all three count as the marker.
+INTRO = re.compile(r'ಪ್ರವೇಶ|ಪ\s*ª\s*್ರ|ಪ್ರ\s*ೀÉ\s*ಶ')
+GENRE_TAG = re.compile(r'\((?:ಪದ್ಯ|ಗದ್ಯ|ನಾಟಕ|ಕಿರು\s*ನಾಟಕ|ಕಥೆ)[^)]*\)?')
+SECTION = re.compile(r'^(?:ಭಾಗ|ಪೂರಕ|ಪಠ್ಯಪೂರಕ|ಸೇತು|ಪಾಠಗಳು|ಗದ್ಯ\s*ಭಾಗ|ಪದ್ಯ\s*ಭಾಗ)[\s\-–:0-9]*$')
+
+
+def title_of(text):
+    """The lesson title from the words that follow the number (or precede ಪಾಠ): cut at the genre tag, at the
+    author credit that follows the title on these pages, or at the intro marker."""
+    text = text.split('ಪ್ರವೇಶ')[0]
+    text = re.split(r'\s[-–—]\s', text)[0]
+    text = GENRE_TAG.split(text)[0]
+    text = re.sub(r'[^\u0C80-\u0CFF\s0-9.,!?]', '', text)
+    text = re.sub(r'^\s*[0-9]+\s*[.)]\s*', '', text)
+    words, previous = [], ''
+    for word in text.split():
+        # The alphabet band sits in the middle of these headings; a lone letter or two is band, not title.
+        if not WORD.search(word):
+            break
+        if len(word) <= 2 and len(previous) <= 2:
+            break
+        words.append(word)
+        previous = word
+        if len(words) == 5 or word.endswith((':', '|')):
+            break
+    return ' '.join(words).strip(' -–:.,')
+
 
 def kn_number(text):
     digits = ''.join(str(KANNADA_DIGITS.index(char)) if char in KANNADA_DIGITS else char for char in text)
@@ -63,7 +102,7 @@ def clean_line(line):
     line = drop_inline_band(' '.join(line.split()))
     if is_band(line):
         return None
-    header = re.search(r'ಪಾಠ[ ]*[0-9' + KANNADA_DIGITS + r']+', line)
+    header = HEADER.search(line)
     if header and header.start() < 60:
         # A page header is the lesson title, the number, the poet and an instruction to the teacher. It is
         # not part of the reading, so it is cut off the front of the first line it appears on.
@@ -88,22 +127,39 @@ def lessons_of(slug):
 
     starts = []
     for path, part, number in pages:
-        head = ' '.join(open(path).read().split())[:200]
-        found = re.search(r'ಪಾಠ[ ]*([0-9' + KANNADA_DIGITS + r']+)', head)
-        if not found:
-            continue
-        lesson_number = kn_number(found.group(1))
-        if lesson_number is None:
+        head = ' '.join(open(path).read().split())
+        found, lesson_number, title = None, None, ''
+        header = HEADER.search(head[:200])
+        if header:
+            lesson_number = kn_number(header.group(1))
+            before = head[:header.start()].strip(' -–:()')
+            after = head[header.end():header.end() + 120]
+            # Class 1-4 books put the title before ಪಾಠ ("ವಂದನೆ (ಪದ್ಯ) ಪಾಠ 1 ಕವಿ : …"); the rest put it after.
+            pre = title_of(before)
+            if SECTION.match(' '.join(pre.split())) or pre in ('ಭಾಗ', 'ಪೂರಕ'):
+                pre = ''
+            title = pre or title_of(after)
+            found = True
+        else:
+            # No ಪಾಠ on the page at all: a numbered title line with ಪ್ರವೇಶ under it, or a genre tag and number.
+            numbered = NUMBERED.search(head[:200])
+            if numbered and INTRO.search(head[:200]) and numbered.start() < 170:
+                lesson_number = int(numbered.group(1))
+                title = title_of(head[numbered.end():numbered.end() + 120])
+                found = True
+            else:
+                genre = GENRE.search(head[:200])
+                if genre and genre.start() < 110:
+                    lesson_number = kn_number(genre.group(2))
+                    title = title_of(head[genre.end():genre.end() + 120])
+                    found = True
+        if not found or lesson_number is None:
             continue
         expected = (starts[-1][0] + 1) if starts else 1
         if lesson_number != expected:
             # Front matter talks about lessons ("from lesson 11 onwards") and running heads repeat one, so
             # only a number that continues the sequence actually starts a lesson.
             continue
-        title = head[:found.start()].strip(' -–:()')
-        title = re.sub(r'\((ಪದ್ಯ|ಗದ್ಯ|ಗÀದ್ಯ)[^)]*\)?', '', title)
-        title = re.sub(r'[^\u0C80-\u0CFF\s0-9.,!?-]', '', title)
-        title = ' '.join(title.split()).strip(' -–:')
         starts.append((lesson_number, title, part, number, path))
 
     out = []
@@ -122,9 +178,26 @@ def lessons_of(slug):
                 continue
             if (page_part, page_number) >= (end_part, end_page) and end_page != 10 ** 6:
                 continue
+            head_page = (path == _path)
+            first_line = True
             for line in open(path).read().splitlines():
+                squashed = ' '.join(line.split())
+                if head_page and squashed and not paragraphs:
+                    # The page opens with the lesson's own heading: section label, title, number, author.
+                    # None of it is reading, and leaving it in taught the title line as the first paragraph.
+                    marker = (HEADER.search(squashed[:90]) or GENRE.search(squashed[:90])
+                              or NUMBERED.search(squashed[:90]) or squashed[0] in '-–')
+                    if first_line or marker:
+                        first_line = False
+                        continue
+                if squashed:
+                    first_line = False
                 cleaned = clean_line(line)
                 if cleaned:
+                    if not paragraphs:
+                        cleaned = re.sub(r'^(?:ಪ\s*ª?\s*್ರ\s*ೀ?\s*É?\s*ಶ|ಪ್ರವೇಶ)\s*[:：]?\s*', '', cleaned)
+                        if len(WORD.findall(cleaned)) < 3:
+                            continue
                     paragraphs.append(cleaned)
                     kept += 1
                 elif len(WORD.findall(line)) >= 3:
