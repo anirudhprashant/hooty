@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch6-l5",
+ "id": "mathematics-g3-ch6-l5-a3",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which number is one floor above 105?",
+  "options": [
+   "105",
+   "115",
+   "113",
+   "201"
+  ],
+  "answer": 1,
+  "explanation": "One floor above 105 is 115."
+ },
+ "after": {
+  "prompt": "One floor above 105 is 115. Which number is one floor above 201?",
+  "options": [
+   "211",
+   "202",
+   "221",
+   "301"
+  ],
+  "answer": 0,
+  "explanation": "Each floor adds 10 to the house number. 201 + 10 = 211, so 211 is one floor above 201.",
+  "why": {
+   "202": "That adds 1, not a whole floor. One floor adds 10.",
+   "221": "That adds 20, which is two floors up.",
+   "301": "That adds 100, which is ten floors up."
+  }
+ },
+ "why": "the old card asked the child to recite 105 to 115; the new one applies the floor rule to a second number the lesson states"
+}

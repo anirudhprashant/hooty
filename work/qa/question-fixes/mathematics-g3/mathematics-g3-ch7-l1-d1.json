@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch7-l1",
+ "id": "mathematics-g3-ch7-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "There are 30 flowers, 30 threads, and 30 beads. Each Rakhi uses one flower, two threads, and four beads. Why can’t the family make ten Rakhis?",
+  "options": [
+   "Ten need forty beads, so thirty beads are not enough.",
+   "Ten need ten flowers, so thirty flowers are not enough.",
+   "Ten need twenty threads, so thirty threads are not enough.",
+   "Ten need thirty beads, so the supplies are just enough."
+  ],
+  "answer": 0,
+  "explanation": "Ten Rakhis need forty beads."
+ },
+ "after": {
+  "prompt": "Each Rakhi needs 1 flower, 2 threads and 4 beads. There are 30 of each. Why can the family not make 10 Rakhis?",
+  "options": [
+   "Ten Rakhis need 40 beads, so 30 beads are not enough.",
+   "Ten Rakhis need 20 threads, so 30 threads are not enough.",
+   "Ten Rakhis need 10 flowers, so 30 flowers are not enough.",
+   "Ten Rakhis need 30 beads, so the beads are just enough."
+  ],
+  "answer": 0,
+  "explanation": "For 10 Rakhis the family needs 10 flowers, 20 threads and 40 beads. They have only 30 beads, so the beads run out before ten Rakhis.",
+  "why": {
+   "Ten Rakhis need 20 threads, so 30 threads are not enough.": "Ten Rakhis need 20 threads, and 30 threads are enough. The threads are not the problem.",
+   "Ten Rakhis need 10 flowers, so 30 flowers are not enough.": "Ten Rakhis need 10 flowers, and 30 flowers are more than enough.",
+   "Ten Rakhis need 30 beads, so the beads are just enough.": "Ten Rakhis need 10 x 4 = 40 beads, not 30, so 30 beads fall short."
+  }
+ },
+ "why": "the concept was sound but the stem ran 26 words and the feedback only restated 40 beads; the new stem is 23 words and each option carries its own reason"
+}

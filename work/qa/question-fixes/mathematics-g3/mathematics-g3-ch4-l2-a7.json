@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch4-l2",
+ "id": "mathematics-g3-ch4-l2-a7",
+ "fails": [
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many more stamps are needed to reach 75 stamps?",
+  "options": [
+   "13",
+   "23",
+   "30",
+   "37"
+  ],
+  "answer": 1,
+  "explanation": "They have 52 stamps and plan to have 75. So they need 23 more."
+ },
+ "after": {
+  "prompt": "The children have 52 stamps. They want 75 stamps. How many more stamps do they need?",
+  "options": [
+   "23",
+   "13",
+   "27",
+   "123"
+  ],
+  "answer": 0,
+  "explanation": "Find the difference between 75 and 52: 75 - 52 = 23 stamps.",
+  "why": {
+   "13": "75 - 52 is not 13; 52 + 13 = 65, which is still short of 75.",
+   "27": "27 is 75 - 48, not 75 - 52.",
+   "123": "You added 75 and 52; 'how many more' asks for a difference, so subtract."
+  }
+ },
+ "why": "the old prompt leaned on a 52 that sat only in the lesson text; the new one makes the card self-contained"
+}
