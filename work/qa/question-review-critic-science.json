@@ -27,11 +27,13 @@
   "live_checked": "2026-12-13: the previous pass's book, the-world-around-us-g3, is live; all 75 of its fix files match https://hooty.org/content/packs/the-world-around-us-g3/pack.json on prompt and explanation, e.g. ch1-l2-a5 (rain song) and ch8-l4-a2 (summer water)."
  },
  "science-g10": {
-  "last_reviewed": "2026-12-09",
+  "last_reviewed": "2026-12-14",
   "questions_read": 60,
-  "fixes_written": 27,
-  "faults_per_100": 77,
-  "note": "60 sampled across ch1-ch4 plus single cards from ch5, ch6, ch7, ch11, ch12, ch13; 27 rewrites in work/qa/question-fixes/science-g10/"
+  "fixes_written": 51,
+  "fixes_total": 76,
+  "faults_per_100": 56,
+  "note": "live audit 992 cards, 561 fault instances (304 no-reason, 221 no-line-on-wrong-option, 24 longest-answer, 8 permutations, 3 recall-only, 1 feedback-not-reason); 60 sampled worst-first across ch1-ch8, ch10 and ch13, all 60 prompts checked identical to the live pack before judging. 51 rewrites in work/qa/question-fixes/science-g10/ (46 normal plus 5 assertion-format), all clean on re-run of tools/question-audit.py faults(grade 10) except the five assertion records' no-line flag, which the audit cannot clear on a one-why format. 15 of the 60 asked facts their lesson body never states and were rewritten to the concept body/keyPoints facts.",
+  "live_checked": "2026-12-14: the previous pass's book, science-g8, is live; science-g8-ch6-l4-a7 (storm roof pressure) and science-g8-ch6-l5-a4 (warm moist air forming cloud) match https://hooty.org/content/packs/science-g8/pack.json on prompt and explanation."
  },
  "class6-science": {
   "last_reviewed": "2026-12-10",
