@@ -5812,34 +5812,137 @@ export const WIDGETS = {
     subject: 'maths',
     about: 'Roman numerals from 1 to 100: the symbols I, V, X, L and C, the four subtractive pairs (IV, IX, XL, XC), and how a bigger symbol after a smaller one adds while a smaller before a bigger one subtracts. For Roman numerals, number systems, the history of counting, and reading an old inscription.',
     params: {},
-    sliders: [['n', 'Pick a number', 1, 100, 1, 1]],
+    // 24 opens the card: it has both ways of reading (XX adds, IV takes away), so the first frame
+    // already teaches instead of showing a single letter.
+    sliders: [['n', 'Pick a number', 1, 100, 1, 24]],
+    // The numeral, its translation and the key are all carved on the card, so the sentence is spoken
+    // and announced but not printed a second time under it.
+    cardReadout: true,
     draw(v) {
       const n = Math.max(1, Math.min(100, v.n | 0));
       const table = [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
       let rest = n, roman = '';
       const parts = [];
       for (const [val, sym] of table) while (rest >= val) { roman += sym; parts.push(sym); rest -= val; }
-      const pair = { IV: 'Four is one before five', IX: 'Nine is one before ten', XL: 'Forty is ten before fifty', XC: 'Ninety is ten before a hundred' };
-      const subs = parts.filter((p) => p.length === 2);
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 30, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 21, 'Roman numerals', { z: 16, w: 700, a: 'start', f: '#7a6b99' }));
-      // the five symbols and what each is worth, always in sight
-      const ref = [['I', 1], ['V', 5], ['X', 10], ['L', 50], ['C', 100]];
-      ref.forEach(([sym, val], i) => {
-        const x = 300 + i * 57;
-        kids.push(R(x, 5, 50, 22, '#ffffff', { w: 1.5, s: '#e3dccb', r: 6 }));
-        kids.push(T(x + 25, 21, `${sym} ${val}`, { z: 14, w: 700, f: INK }));
+      const worth = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+      // Read it the way an inscription is read. A run of the same sign is one number (XXX is 30), and a
+      // small sign before a bigger one is a step of its own (IV is 5 take away 1). The pair stays open,
+      // because it is the part the lesson is about.
+      const runs = [];
+      for (const part of parts) {
+        if (part.length === 2) runs.push({ pair: [worth[part[0]], worth[part[1]]], val: worth[part[1]] - worth[part[0]] });
+        else {
+          const last = runs[runs.length - 1];
+          if (last && last.sign === part) last.count += 1;
+          else runs.push({ sign: part, count: 1 });
+        }
+      }
+      const pairOnly = runs.length === 1 && runs[0].pair;
+      const terms = runs.map((r) => (r.pair ? `(${r.pair[1]} − ${r.pair[0]})` : String(worth[r.sign] * r.count)));
+      // A number written with one sign (I, V, X, L, C) has no sum to show; a lone pair (IV, IX, XL, XC)
+      // is the whole story; anything else is the signs adding up. A lone letter under "= 1" read as a
+      // stray mark (#403), which is what this line removes.
+      const gloss = pairOnly ? `${runs[0].pair[1]} − ${runs[0].pair[0]} = ${n}`
+        : runs.length > 1 ? `${terms.join(' + ')} = ${n}`
+          : `= ${n}`;
+      const hasPair = runs.some((r) => r.pair);
+      // Fit the longest numeral a pack can produce (LXXXVIII) inside the inscription panel: the browser
+      // may render a wider face than this box has, so the estimate errs wide (DejaVu Serif Bold metrics).
+      const CHAR = { I: 0.468, V: 0.776, X: 0.776, L: 0.703, C: 0.796 };
+      const wide = (str, z) => [...str].reduce((a, ch) => a + (CHAR[ch] ?? 0.6), 0) * z;
+      let nz = 72;
+      while (nz > 44 && wide(roman, nz) > 258) nz -= 2;
+      let gz = 24;
+      while (gz > 16 && gloss.length * gz * 0.56 > 258) gz -= 0.5;
+      // A slab with a rounded top, the way a Roman stele is cut. The stone edge, the face, the recessed
+      // panel and the letters are separate layers, so the tablet has thickness instead of being a box.
+      const slab = (x0, y0, x1, y1, r) => `M ${x0} ${y1} L ${x0} ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0} L ${x1 - r} ${y0} Q ${x1} ${y0} ${x1} ${y0 + r} L ${x1} ${y1} Z`;
+      // A carved letter is a dark groove with a lit lower edge; two offset copies do that at phone size.
+      const cut = (x, y, str, z, wt, fill, family = 'sans-serif') => [
+        s('text', { x, y: y + Math.max(1.3, z * 0.03), 'text-anchor': 'middle', 'font-size': z, 'font-weight': wt, fill: 'rgba(255,243,211,0.62)', 'font-family': family, 'aria-hidden': 'true' }, str),
+        s('text', { x, y, 'text-anchor': 'middle', 'font-size': z, 'font-weight': wt, fill, 'font-family': family }, str),
+      ];
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'rn-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F7E6C4' }), s('stop', { offset: '100%', 'stop-color': '#E3C795' })]),
+        s('radialGradient', { id: 'rn-glow', gradientUnits: 'userSpaceOnUse', cx: '120', cy: '12', r: '240' }, [s('stop', { offset: '0%', 'stop-color': '#FFE7A8', 'stop-opacity': '0.55' }), s('stop', { offset: '100%', 'stop-color': '#FFE7A8', 'stop-opacity': '0' })]),
+        s('linearGradient', { id: 'rn-face', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FDF4DD' }), s('stop', { offset: '100%', 'stop-color': '#F3E2BE' })]),
+        s('linearGradient', { id: 'rn-panel', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#E6CDA0' }), s('stop', { offset: '100%', 'stop-color': '#F3E3C0' })]),
+        s('linearGradient', { id: 'rn-beam', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F2DDB2' }), s('stop', { offset: '100%', 'stop-color': '#DFC392' })]),
+        s('linearGradient', { id: 'rn-top', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#EDD6A8' }), s('stop', { offset: '100%', 'stop-color': '#DCBC86' })]),
+        s('linearGradient', { id: 'rn-front', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#C39A61' }), s('stop', { offset: '100%', 'stop-color': '#A9804A' })]),
+        s('linearGradient', { id: 'rn-in', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': 'rgba(90,60,25,0.42)' }), s('stop', { offset: '100%', 'stop-color': 'rgba(90,60,25,0)' })]),
+        s('linearGradient', { id: 'rn-out', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': 'rgba(255,249,230,0)' }), s('stop', { offset: '100%', 'stop-color': 'rgba(255,249,230,0.65)' })]),
+        s('radialGradient', { id: 'rn-vig', cx: '50%', cy: '44%', r: '72%' }, [s('stop', { offset: '62%', 'stop-color': 'rgba(80,55,20,0)' }), s('stop', { offset: '100%', 'stop-color': 'rgba(80,55,20,0.14)' })]),
+        s('radialGradient', { id: 'rn-gild' }, [s('stop', { offset: '0%', 'stop-color': 'rgba(255,200,74,0.55)' }), s('stop', { offset: '100%', 'stop-color': 'rgba(255,200,74,0)' })]),
+        s('radialGradient', { id: 'rn-lamp' }, [s('stop', { offset: '0%', 'stop-color': 'rgba(255,201,77,0.28)' }), s('stop', { offset: '100%', 'stop-color': 'rgba(255,201,77,0)' })]),
+      ]), R(0, 0, W, H, 'url(#rn-wall)', { w: 0 })];
+      kids.push(s('circle', { cx: 120, cy: 12, r: 240, fill: 'url(#rn-glow)' }));
+      // The shelf: a lit top and a shadowed edge, so the tablet stands on something.
+      kids.push(R(0, 252, W, 32, 'url(#rn-top)', { w: 0 }));
+      kids.push(R(0, 284, W, 16, 'url(#rn-front)', { w: 0 }));
+      kids.push(L(0, 252, W, 252, 'rgba(120,85,40,0.4)', 2.2));
+      kids.push(L(0, 284, W, 284, '#F2DDB2', 1.8));
+      kids.push(L(0, 284.6, W, 284.6, 'rgba(110,78,36,0.45)', 1.6));
+      kids.push(s('ellipse', { cx: 300, cy: 277, rx: 166, ry: 7.5, fill: 'rgba(80,55,20,0.16)' }));
+      // The frieze is a course of the wall, not a floating signboard: it runs the full width, with the
+      // five signs cut into bays a child can tap. A used sign is lit like gilt and an unused one stays
+      // pale stone, so the card shows which signs this number uses.
+      kids.push(R(0, 44, W, 5, 'rgba(110,78,36,0.16)', { w: 0 }));
+      kids.push(R(0, 6, W, 38, 'url(#rn-beam)', { w: 0 }));
+      kids.push(R(6, 9, W - 12, 3, 'rgba(255,255,255,0.5)', { w: 0 }));
+      kids.push(L(0, 6, W, 6, 'rgba(255,249,230,0.55)', 1.4));
+      kids.push(L(0, 43.4, W, 43.4, 'rgba(120,85,40,0.32)', 1.6));
+      // One continuous frieze with five bays cut into the stone, not five chips: a shallow groove between
+      // each sign, and the signs this number uses catch the lamp like gilding.
+      [1, 2, 3, 4].forEach((i) => {
+        const gx = 64 + i * 96 - 4;
+        kids.push(L(gx, 10, gx, 40, 'rgba(110,78,36,0.4)', 1.6));
+        kids.push(L(gx + 1.7, 10, gx + 1.7, 40, 'rgba(255,249,230,0.55)', 1.2));
       });
-      // the numeral itself, big enough to read on a phone
-      kids.push(R(10, 48, 580, 118, '#fff3d6', { w: 2.5, s: '#e8b44a', r: 16 }));
-      kids.push(T(300, 132, roman, { z: roman.length > 6 ? 54 : 72, w: 800, f: '#3a2a00' }));
-      kids.push(T(300, 196, `= ${n}`, { z: 26, w: 800, f: '#7a5b00' }));
-      // the sum that makes it, in the order the symbols are written
-      kids.push(T(300, 232, parts.join(' + '), { z: 16, w: 600, f: '#6b5a8a' }));
-      kids.push(T(300, 266, subs.length ? 'A small symbol before a big one takes away.' : 'Add the symbols from the largest to the smallest.', { z: 14, w: 600, f: '#8a7aa8' }));
-      const say = `${n} is written ${roman} in Roman numerals. ` + (subs.length
-        ? `${subs.map((s) => pair[s]).join('. ')}. In ${roman}, a smaller symbol before a larger one subtracts, so the value is ${n}.`
-        : `Every symbol adds: ${parts.join(' + ')} = ${n}.`);
+      const used = new Set(roman.split(''));
+      [['I', 1], ['V', 5], ['X', 10], ['L', 50], ['C', 100]].forEach(([sym, val], i) => {
+        const x = 64 + i * 96, on = used.has(sym);
+        kids.push(s('g', { 'data-choice': `n:${val}`, role: 'button', tabindex: '0', 'aria-label': `Set the number to ${val}, written ${sym}`, style: 'cursor:pointer' }, [
+          // The whole bay, including the stone above and below the sign, is the touch target.
+          R(x, 0, 88, 52, 'transparent', { w: 0, x: { 'pointer-events': 'all' } }),
+          on ? s('ellipse', { cx: x + 44, cy: 25, rx: 38, ry: 17, fill: 'url(#rn-gild)' }) : null,
+          ...cut(x + 44, 31, `${sym} ${val}`, 18, 700, on ? '#4E3306' : '#6A5334'),
+        ]));
+      });
+      // The tablet: a cast shadow on the wall and shelf, then the stone edge, the face and its panel. It
+      // leans less than two degrees, the way a slab set down by hand sits, so it is an object and not a modal.
+      kids.push(s('path', { d: slab(148, 62, 480, 284, 50), fill: 'rgba(90,60,25,0.06)' }));
+      kids.push(s('path', { d: slab(145, 58, 472, 280, 49), fill: 'rgba(90,60,25,0.11)' }));
+      kids.push(s('path', { d: slab(149, 64, 466, 277, 48), fill: 'rgba(90,60,25,0.17)' }));
+      kids.push(s('g', { transform: 'rotate(-1.8 300 274)' }, [
+        R(142, 274, 316, 4, 'rgba(60,40,15,0.32)', { w: 0, r: 2 }),
+        R(150, 276, 300, 5, 'rgba(60,40,15,0.14)', { w: 0, r: 2.5 }),
+        s('path', { d: slab(140, 54, 460, 274, 48), fill: '#D8BC8C', stroke: '#A98550', 'stroke-width': 2.6 }),
+        s('path', { d: slab(148, 62, 452, 266, 42), fill: 'url(#rn-face)', stroke: '#FFF0CE', 'stroke-width': 1.8 }),
+        R(158, 88, 284, 152, 'url(#rn-panel)', { w: 1.6, s: '#C9A874', r: 4 }),
+        R(159, 89, 282, 18, 'url(#rn-in)', { w: 0 }),
+        R(159, 228, 282, 11, 'url(#rn-out)', { w: 0 }),
+        ...cut(300, 172, roman, nz, 800, '#3A2814', 'serif'),
+        ...cut(300, 218, gloss, gz, 700, '#6B4F2C'),
+      ]));
+      // A small oil lamp on the shelf, the one warm thing in the foreground.
+      kids.push(s('circle', { cx: 112, cy: 250, r: 52, fill: 'url(#rn-lamp)' }));
+      kids.push(s('ellipse', { cx: 86, cy: 278, rx: 27, ry: 5.5, fill: 'rgba(80,55,20,0.22)' }));
+      kids.push(s('path', { d: 'M 62 266 Q 64 279 82 279 Q 100 279 104 265 L 96 262 L 90 267 Q 86 269 80 267 L 74 262 Z', fill: '#D3813A', stroke: '#8A4A12', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      kids.push(s('polygon', { points: '101,266 114,262 113,268 102,271', fill: '#D3813A', stroke: '#8A4A12', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      kids.push(s('path', { d: 'M 112 261 Q 118 252 112 244 Q 106 252 112 261 Z', fill: '#FFC94D', stroke: '#E8853A', 'stroke-width': 1.4 }));
+      kids.push(s('path', { d: 'M 112 258 Q 115 254 112 248 Q 109 254 112 258 Z', fill: '#FFF0C6' }));
+      kids.push(R(0, 0, W, H, 'url(#rn-vig)', { w: 0, x: { 'pointer-events': 'none' } }));
+      const single = parts.length === 1 && parts[0].length === 1;
+      const oneRun = runs.length === 1 && !runs[0].pair;
+      // Speak the same reading the card prints: grouped values and open pairs ("20 plus 5 take away 1"),
+      // not a different decomposition under the same picture.
+      const spoken = !single && oneRun
+        ? `${parts.map((p) => worth[p]).join(' plus ')} equals ${n}`
+        : gloss.replace(/[()]/g, '').replace(/ − /g, ' take away ').replace(/ \+ /g, ' plus ').replace(/ = /g, ' equals ');
+      const say = single
+        ? `${n} is written ${roman}. ${roman} is one sign, and it is worth ${n}.`
+        : `${n} is written ${roman}. ${spoken}.` + (hasPair ? ' A smaller sign before a bigger one takes away.' : '');
       return { kids, say };
     },
   },
