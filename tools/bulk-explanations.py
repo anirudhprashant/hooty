@@ -133,6 +133,11 @@ def needs_reason(activity):
     """True when the audit counts this card as `no-reason-given`, and only then."""
     if activity.get('type') != 'mcq':
         return False
+    # Assertion-reason cards (id ends -rN) ask which of two statements is true; their "right answer" is a
+    # verdict on A and R, not a fact about the world, so this writer's two-sentence shape comes out quoting A
+    # or R back, the circular shape #407 was filed for. They get their own pass (#171/#397); skip them here.
+    if re.search(r'-r\d+$', str(activity.get('id') or '')):
+        return False
     explanation = str(activity.get('explanation') or '')
     answer = activity.get('answer')
     whys = activity.get('why') or []
@@ -182,6 +187,12 @@ Rules, all of them binding:
 - Explain the right answer only. The child sees this line whatever they picked, so never mention the wrong
   options, never describe what someone who chose badly did, and never write a list of choices.
 - Do not simply repeat the answer's wording back.
+- A reason is not the answer said again. If sentence 2 only repeats the right answer, the question's own
+  opening fact, or sentence 1 in different words, the page gives no reason here: skip the question. "Her
+  difficulty meeting basic needs may increase. This is because lower incomes can decline." adds nothing the
+  question did not already say; a real reason names the mechanism the page gives.
+- If the right answer is an assertion-reason choice ("A is false but R is true" and similar), sentence 2 must
+  say what the page says actually happens. Never quote A or R back.
 - Same language as the question ({lang}).
 
 Questions:
@@ -199,18 +210,29 @@ The page the child read:
 ---
 
 For each item judge the NEW line only. It passes only if ALL of these are true:
-1. It gives the reason the right answer is right, from the page's own facts. Not a restatement, not a definition
-   of the same word in different words ("a hotter body is hotter" is circular and fails).
+1. Sentence 2 gives a REAL reason: a cause, mechanism or consequence the page states that is NOT already in
+   the right answer, in the question, or in sentence 1. Cover sentence 2 and ask whether the line still
+   teaches the child something new; if it does not, the item FAILS. These circular lines were really written
+   by earlier runs, and every one of them fails:
+   - "Her difficulty meeting basic needs may increase. This is because lower incomes can decline." (the
+     question already says her income is declining: nothing new.)
+   - "Pipelines cost much to lay but little to run. This is because pipelines cost much to lay but little to
+     run." (word for word; no reason at all.)
+   - "A hotter body has a higher temperature. This is because a hotter body is hotter." (circular by
+     definition.)
 2. It never mentions, names or describes any of the other options, and never addresses the child's choice.
 3. It invents nothing the page does not support, and it never cites the page ("the page says" fails: teach the
    fact, do not point at where it came from).
 4. It is 18 to 55 words and reads at Class {grade} level.
+5. If the right answer is about an assertion (A) and a reason (R), sentence 2 must state what the page says
+   actually happens; quoting A or R back fails rule 1.
 
 Items:
 {items}
 
 Reply with ONE JSON object: {{"results": [{{"id": "…", "pass": true|false, "why": "3-8 words"}}]}}
-Be strict. A line that is true but teaches nothing fails."""
+Be strict. A line that is true but teaches nothing fails. When you are unsure, fail it: refusing one good line
+costs one question, shipping one circular line teaches a child nothing."""
 
 
 def verified(batch, candidates, grade, title):
@@ -231,6 +253,24 @@ def verified(batch, candidates, grade, title):
     return [c for c in candidates if c['question_id'] in keep]
 
 
+def split_reason(text):
+    """The line before the last connective, and what follows it. The bulk shape is "S1. This is because S2.";
+    a connective inside S1 must not be mistaken for the start of the reason clause."""
+    last = None
+    for m in REASON.finditer(text):
+        last = m
+    if not last:
+        return text, ''
+    return text[:last.start()], text[last.end():].strip(' .,;:')
+
+
+def reason_tokens(text):
+    """Word tokens of one clause, with the connective's scaffolding ("This is") removed from the end."""
+    text = re.sub(r'\b(?:this|that|it)\s+is\s*$', '', text.strip(), flags=re.I)
+    text = re.sub(r'[.।]$', '', text.strip())
+    return re.findall(r'[\w\u0900-\u097F\u0C80-\u0CFF]+', text.lower())
+
+
 def acceptable(question, new_explanation, page):
     """Refuse a rewrite that would pass a checker without teaching anything."""
     text = ' '.join(str(new_explanation).split())
@@ -242,6 +282,12 @@ def acceptable(question, new_explanation, page):
         return 'unchanged', text
     if not REASON.search(text):
         return 'still-no-reason', text
+    # The same sentence twice is not a reason, however true it is: "Pipelines cost much to lay but little to
+    # run. This is because pipelines cost much to lay but little to run." was written by an earlier run and
+    # passed its second read. This exact shape is refused here; the subtler restatements are the judge's job.
+    before, reason = split_reason(text)
+    if len(reason_tokens(reason)) >= 4 and reason_tokens(reason) == reason_tokens(before):
+        return 'circular', text
     page_words = {w.lower() for w in DISTINCT.findall(page)}
     new_words = {w.lower() for w in DISTINCT.findall(text)} - STOP
     if not (new_words & page_words):
@@ -257,12 +303,32 @@ def acceptable(question, new_explanation, page):
     # so only the explicit second-person shapes are refused.
     if CHOICE.search(text):
         return 'talks-about-the-pick', text
-    # Saying the same thing twice is a line a child skips: "watch without touching them and watch living things
-    # without bothering them" was one of the first lines this wrote.
-    repeats = [w for w, n in ((w, text.lower().count(w)) for w in new_words) if n >= 3]
-    if repeats:
+    # Saying the same thing twice is a line a child skips: "watch without touching them and watch living
+    # things without bothering them" was one of the first lines this wrote. The first rule counted any word
+    # three times, which killed good reasons that must name the answer's key noun in both sentences; what
+    # actually reads as repetition is a four-word phrase repeated verbatim, or one word used five times.
+    if repetitive(text):
         return 'repeats-itself', text
     return None, text
+
+
+def repetitive(text):
+    tokens = [re.sub(r"'s$", '', t) for t in
+              re.findall(r"[a-z0-9\u0900-\u097F\u0C80-\u0CFF]+(?:'s)?", text.lower())]
+    seen = set()
+    for i in range(len(tokens) - 3):
+        gram = tuple(tokens[i:i + 4])
+        if gram in seen:
+            return True
+        seen.add(gram)
+    counts = {}
+    for token in tokens:
+        if len(token) < 4:
+            continue
+        counts[token] = counts.get(token, 0) + 1
+        if counts[token] >= 5:
+            return True
+    return False
 
 
 def collect(book_slug, limit=None, force=False):
