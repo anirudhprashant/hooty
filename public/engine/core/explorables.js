@@ -927,19 +927,115 @@ export const WIDGETS = {
     },
   },
   particles: {
-    subject: 'science', about: 'Particles of water that are held in place, slide past each other, or fly apart as temperature changes (ice below 0 °C, steam above 100 °C). For states of matter, melting, boiling, evaporation, particle nature of matter.',
+    subject: 'science', about: 'Water in a glass beaker on a bench, its particles drawn: packed in place as ice below 0 °C, sliding past each other as liquid water between 0 °C and 100 °C, and flying apart as steam above 100 °C. At exactly 0 °C and exactly 100 °C the two states sit together and the reading holds at the change point. For states of matter, melting, boiling, evaporation, particle nature of matter.',
     sliders: [['temp', 'Temperature (°C)', -20, 140, 5, 20]], animated: true,
+    // One control, one number, and a beaker that shows what the number does to water. At exactly 0 °C and exactly
+    // 100 °C two states sit together and the reading holds at the change point, so the card never calls 0 °C plain
+    // ice (its own "freeze it" task asks for below zero) and never calls 100 °C plain steam.
     draw(v, p, t = 0) {
-      const state = v.temp <= 0 ? 'solid' : v.temp < 100 ? 'liquid' : 'gas', kids = [R(90, 20, 420, 250, C.cream, { w: 4, r: 12 })], n = 42;
-      for (let i = 0; i < n; i++) {
-        const col = i % 7, row = Math.floor(i / 7), hx = 150 + col * 50, hy = state === 'liquid' ? 135 + row * 24 : 75 + row * 34, ph = i * 1.7;
-        let x = hx, y = hy;
-        if (state === 'solid') { x += Math.sin(t * 6 + ph) * 1.5; y += Math.cos(t * 6 + ph) * 1.5; }
-        else if (state === 'liquid') { x = 112 + ((hx + t * 22 * (1 + (i % 3)) + Math.sin(t + ph) * 18) % 376); y = Math.min(254, hy + Math.sin(t * 2 + ph) * 8); }
-        else { x = 300 + 195 * Math.sin(t * 1.3 * (1 + (i % 5) / 4) + ph); y = 145 + 110 * Math.cos(t * 1.7 * (1 + (i % 4) / 5) + ph * 2); }
-        kids.push(CIRC(x, y, 10, state === 'solid' ? C.b : state === 'liquid' ? '#4cc9f0' : C.o, { w: 1.5 }));
+      const melting = v.temp === 0, boiling = v.temp === 100;
+      const state = melting || boiling ? 'change' : v.temp < 0 ? 'solid' : v.temp > 100 ? 'gas' : 'liquid';
+      const SURF = 224, lid = 92, ix = 216, iw = 168, kids = [], bowl = [];
+      // The room every science card stands in: a warm wall, one lamp glow, and the bench the apparatus stands on.
+      kids.push(s('defs', {}, [
+        s('linearGradient', { id: 'pt-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF6E3' }), s('stop', { offset: '100%', 'stop-color': '#FFE9C4' })]),
+        s('radialGradient', { id: 'pt-glow', gradientUnits: 'userSpaceOnUse', cx: '118', cy: '10', r: '210' }, [s('stop', { offset: '0%', 'stop-color': '#FFE7A8', 'stop-opacity': '0.6' }), s('stop', { offset: '100%', 'stop-color': '#FFE7A8', 'stop-opacity': '0' })]),
+        s('linearGradient', { id: 'pt-wood', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F2D9AC' }), s('stop', { offset: '100%', 'stop-color': '#E2B87C' })]),
+        s('linearGradient', { id: 'pt-water', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#D6F0FB' }), s('stop', { offset: '100%', 'stop-color': '#A6D8EF' })]),
+        s('linearGradient', { id: 'pt-ice', x1: '0', y1: '0', x2: '1', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFFFFF' }), s('stop', { offset: '55%', 'stop-color': '#E9F8FE' }), s('stop', { offset: '100%', 'stop-color': '#C6E6F5' })]),
+      ]));
+      kids.push(R(0, 0, W, SURF, 'url(#pt-wall)', { w: 0 }));
+      kids.push(s('circle', { cx: 118, cy: 10, r: 210, fill: 'url(#pt-glow)' }));
+      kids.push(R(0, SURF, W, H - SURF, 'url(#pt-wood)', { w: 0 }));
+      kids.push(R(0, SURF, W, 5, 'rgba(255,255,255,0.42)', { w: 0 }));
+      kids.push(L(0, SURF, W, SURF, '#C99C5E', 2.2));
+      for (const [gy, ga] of [[242, 0.13], [262, 0.1], [282, 0.075]]) kids.push(s('path', { d: `M 8 ${gy} q 110 -3 206 0 t 386 0`, fill: 'none', stroke: '#C99C5E', 'stroke-width': 1.4, opacity: ga }));
+      kids.push(R(0, 292, W, 8, '#C2915A', { w: 0 }));
+      // The thermometer stands at the left, its two numbers marked: the freezing point and the boiling point.
+      // Its scale starts just above the bulb, so even the coldest reading leaves red visible in the glass.
+      const tx = 118, yFor = (deg) => 186 - ((deg + 20) / 160) * 116;
+      kids.push(s('ellipse', { cx: tx, cy: SURF + 2, rx: 24, ry: 4.5, fill: 'rgba(80,55,20,0.16)' }));
+      kids.push(R(tx - 12, 62, 24, 142, '#FFFFFF', { w: 2.6, s: '#8A98A4', r: 12, x: { opacity: 0.92 } }));
+      kids.push(R(tx - 6, yFor(v.temp), 12, 210 - yFor(v.temp), '#E0472E', { w: 0, r: 6 }));
+      kids.push(CIRC(tx, 210, 13, '#E0472E', { w: 2.6, s: '#8A98A4' }));
+      kids.push(s('path', { d: `M ${tx - 5} 74 L ${tx - 5} 120`, stroke: 'rgba(255,255,255,0.85)', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' }));
+      for (const [deg, word] of [[0, '0°'], [100, '100°']]) {
+        const ty = yFor(deg);
+        kids.push(L(tx + 12, ty, tx + 21, ty, '#8A98A4', 2.2));
+        kids.push(T(tx + 27, ty + 5.5, word, { z: 16, w: 800, a: 'start', f: '#5b4a7a' }));
       }
-      return { kids, say: `${v.temp} °C: water is a ${state}. ${{ solid: 'Particles are held in place and only jiggle.', liquid: 'Particles slide past each other.', gas: 'Particles fly far apart, fast.' }[state]}` };
+      // The beaker on the bench: a straight glass vessel, filled, iced or boiled dry by the slider.
+      kids.push(s('ellipse', { cx: 300, cy: SURF + 3, rx: 102, ry: 8, fill: 'rgba(80,55,20,0.16)' }));
+      kids.push(R(210, lid, 180, SURF - lid, 'rgba(236,248,255,0.55)', { w: 3, s: '#93AEBE', r: 9 }));
+      const wl = boiling ? 132 : 118;   // the waterline; boiling has already sent some water off as steam
+      // Ice drawn as ice: a bright lit top face and a crack, so a slab reads as a solid block, not a cluster of dots.
+      const iceFace = (x, y, w, h) => [
+        R(x, y, w, h, 'url(#pt-ice)', { w: 2.4, s: '#86B8D2', r: 7 }),
+        s('path', { d: `M ${x + 7} ${y + 4.5} L ${x + w - 7} ${y + 4.5}`, stroke: 'rgba(255,255,255,0.95)', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' }),
+        s('path', { d: `M ${x + w * 0.28} ${y + h * 0.3} l 9 11 M ${x + w * 0.62} ${y + h * 0.55} l 7 -9`, stroke: 'rgba(255,255,255,0.75)', 'stroke-width': 2, 'stroke-linecap': 'round', fill: 'none' }),
+      ];
+      if (state === 'solid') {
+        bowl.push(...iceFace(ix + 2, 98, iw - 4, SURF - 10 - 98));
+      } else {
+        if (state !== 'gas') {
+          bowl.push(R(ix, wl, iw, SURF - 6 - wl, 'url(#pt-water)', { w: 0 }));
+          bowl.push(s('ellipse', { cx: 300, cy: wl, rx: iw / 2, ry: 5, fill: '#E4F5FC', stroke: '#9FCFE4', 'stroke-width': 1.6 }));
+        }
+        if (melting) {   // ice floats: a slab straddling the waterline, water and loose particles underneath
+          bowl.push(...iceFace(ix + 10, wl - 8, iw - 20, 62));
+        }
+        if (state === 'gas') bowl.push(s('ellipse', { cx: 300, cy: SURF - 8, rx: 58, ry: 4.5, fill: '#CFEAF6', opacity: 0.75 }));
+        if (boiling) {
+          const span = SURF - 16 - wl;
+          for (let k = 0; k < 6; k++) bowl.push(s('circle', { cx: 240 + k * 22 + Math.sin(t * 3 + k) * 5, cy: SURF - 10 - ((t * 26 + k * 21) % span), r: 3 + (k % 2) * 1.4, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 1.5, opacity: 0.9 }));
+        }
+      }
+      // The particles: packed in a lattice as ice, flowing as water, flying off as steam; at a change point half of
+      // them are already in the new state, which is what the two states sitting together looks like.
+      const PR = 8.5, air = [];
+      let kSolid = 0, kLiquid = 0;
+      for (let i = 0; i < 42; i++) {
+        const ph = state === 'change' ? (i % 2 ? (boiling ? 'gas' : 'liquid') : (boiling ? 'liquid' : 'solid')) : state;
+        const seed = i * 1.7;
+        let x, y, rr = PR;
+        if (ph === 'solid') {
+          const col = kSolid % 7, row = Math.floor(kSolid / 7); kSolid++;
+          x = 240 + col * 20 + Math.sin(t * 6 + seed) * 1.3;
+          y = (state === 'solid' ? 205 - row * 17.5 : 126 + row * 19) + Math.cos(t * 6 + seed) * 1.3;
+        } else if (ph === 'liquid') {
+          const col = kLiquid % 7, row = Math.floor(kLiquid / 7); kLiquid++;
+          x = 238 + ((col * 24 + t * 16 * (1 + (i % 3) * 0.5) + Math.sin(t * 1.6 + seed) * 5) % 136);
+          y = (state === 'change' ? (boiling ? 152 + row * 22 : 184 + row * 11) : 140 + row * 13) + Math.sin(t * 2 + seed) * 4;
+        } else {
+          rr = 6 + (i % 3);   // smaller up high reads as further away
+          x = 310 + 170 * Math.sin(seed * 0.9 + t * 0.5);
+          y = 54 + 32 * Math.cos(seed * 1.1 + t * 0.7 + i * 0.6);
+        }
+        const dot = CIRC(x, y, rr, ph === 'solid' ? '#2F6FD8' : ph === 'liquid' ? '#1E9CCB' : '#E07A2F', { w: 1.4, s: ph === 'gas' ? 'rgba(150,80,20,0.5)' : 'rgba(24,44,86,0.5)' });
+        if (ph === 'gas') air.push(dot); else bowl.push(dot);
+      }
+      kids.push(...clipTo('pt-bowl', ix, 96, iw, SURF - 96 - 4, bowl));
+      if (boiling || state === 'gas') {
+        for (let k = 0; k < 4; k++) kids.push(s('circle', { cx: 210 + k * 62 + Math.sin(t * 0.5 + k) * 8, cy: 48 + Math.cos(t * 0.6 + k * 1.7) * 12, r: 15 + (k % 2) * 7, fill: 'rgba(224,122,47,0.10)' }));
+      }
+      kids.push(...air);
+      // The glass in front: the open mouth, the highlights and the base.
+      kids.push(s('ellipse', { cx: 300, cy: lid, rx: 90, ry: 8, fill: '#F4FBFF', stroke: '#8FA9B9', 'stroke-width': 3 }));
+      kids.push(s('path', { d: `M ${ix + 8} 106 L ${ix + 8} ${SURF - 18}`, stroke: 'rgba(255,255,255,0.85)', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' }));
+      kids.push(s('path', { d: `M ${ix + iw - 8} 112 L ${ix + iw - 8} ${SURF - 22}`, stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' }));
+      // One read-out on the wall, in words a child can say.
+      const word = state === 'change' ? (boiling ? 'WATER + STEAM' : 'ICE + WATER') : { solid: 'SOLID · ICE', liquid: 'LIQUID · WATER', gas: 'GAS · STEAM' }[state];
+      kids.push(R(402, 18, 184, 44, 'rgba(90,60,20,0.12)', { w: 0, r: 12 }));
+      kids.push(R(400, 15, 184, 44, '#FFFDF7', { w: 2.2, s: '#D8C49C', r: 12 }));
+      kids.push(T(492, 43, word, { z: 20, w: 800, f: '#2F2440' }));
+      const say = melting
+        ? '0 °C is the freezing point: ice and water sit together, and the reading holds at 0 °C while the ice melts or the water freezes.'
+        : boiling
+          ? '100 °C is the boiling point: water and steam sit together, and the reading holds at 100 °C until all the water has turned to steam.'
+          : state === 'solid' ? `${v.temp} °C: water is a solid, ice. Its particles are held in place and only jiggle.`
+            : state === 'liquid' ? `${v.temp} °C: water is a liquid. Its particles slide past each other.`
+              : `${v.temp} °C: water is a gas, steam. Its particles fly far apart, fast.`;
+      return { kids, say };
     },
   },
   reflection: {
