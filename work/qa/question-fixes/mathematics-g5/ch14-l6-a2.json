@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch14-l6",
+ "id": "ch14-l6-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which sentence describes the zoo map?",
+  "options": [
+   "Columns are vertical lines, and rows are horizontal lines.",
+   "Rows are vertical lines, and columns are horizontal lines.",
+   "Columns and rows both run north and south.",
+   "Rows and columns both run east and west."
+  ],
+  "answer": 0,
+  "explanation": "You spotted it! Columns are vertical lines, and rows are horizontal lines."
+ },
+ "after": {
+  "prompt": "The panda is at (1,1) and the tortoise is at (4,1). What do the two positions share?",
+  "options": [
+   "Both are in column 4.",
+   "Both are in row 1.",
+   "Both are in column 1.",
+   "Both are in row 4."
+  ],
+  "answer": 1,
+  "explanation": "The second number is the row. Both (1,1) and (4,1) end in 1, so both are in row 1.",
+  "why": {
+   "Both are in column 4.": "Only the tortoise is in column 4; the panda is in column 1.",
+   "Both are in column 1.": "Only the panda is in column 1; the tortoise is in column 4.",
+   "Both are in row 4.": "Neither animal is in row 4; the tortoise's row is 1."
+  }
+ },
+ "why": "the old card asked columns-versus-rows definitions in four sentences; the new one reads two coordinates and asks what they share"
+}

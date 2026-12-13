@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch1-l4",
+ "id": "ch1-l4-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Which transport can travel 750–920 km in an hour?",
+  "options": [
+   "Aircraft",
+   "Train",
+   "Cycle",
+   "Horse"
+  ],
+  "answer": 0,
+  "explanation": "An aircraft can travel 750–920 km in an hour."
+ },
+ "after": {
+  "prompt": "A train travels 40–160 km in an hour and a cycle travels 12–20 km in an hour. Which statement is certainly true?",
+  "options": [
+   "The cycle is faster than the train in that hour.",
+   "The train is faster than the cycle in that hour.",
+   "They travel the same distance in that hour.",
+   "The train travels 750 km in that hour."
+  ],
+  "answer": 1,
+  "explanation": "The train's smallest distance, 40 km, is larger than the cycle's largest, 20 km, so the train is certainly faster.",
+  "why": {
+   "The cycle is faster than the train in that hour.": "The cycle's fastest hour is 20 km, still less than the train's slowest 40 km.",
+   "They travel the same distance in that hour.": "The two ranges do not overlap, so the distances cannot be equal.",
+   "The train travels 750 km in that hour.": "750–920 km is the aircraft's range, not the train's."
+  }
+ },
+ "why": "the old card was one-line recall of the aircraft speed range with horse and cycle as filler; the new one compares two ranges that do not overlap and asks what is certainly true"
+}

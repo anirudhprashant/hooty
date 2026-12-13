@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch8-l5",
+ "id": "ch8-l5-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "unanswerable-missing-amounts"
+ ],
+ "before": {
+  "prompt": "How much petrol did Sam add to his bike?",
+  "options": [
+   "2 l 500 ml",
+   "2 l 800 ml",
+   "5 l 300 ml",
+   "9 l"
+  ],
+  "answer": 2,
+  "explanation": "Sam added 9 l − 3 l 700 ml = 5 l 300 ml."
+ },
+ "after": {
+  "prompt": "Sam's bike had 3 l 700 ml of petrol. He filled it until it held 9 l. How much petrol did he add?",
+  "options": [
+   "2 l 500 ml",
+   "5 l 300 ml",
+   "5 l 700 ml",
+   "12 l 700 ml"
+  ],
+  "answer": 1,
+  "explanation": "9 l − 3 l 700 ml: take 3 l from 9 l to get 6 l, then take 700 ml to get 5 l 300 ml.",
+  "why": {
+   "2 l 500 ml": "That subtracts 6 l 500 ml; the tank already held 3 l 700 ml.",
+   "5 l 700 ml": "That treats 3 l 700 ml as 2 l 700 ml.",
+   "12 l 700 ml": "That adds the two amounts instead of subtracting."
+  }
+ },
+ "why": "the old card asked Sam's petrol without the before and after amounts; the new one states 3 l 700 ml and 9 l and asks for the difference"
+}

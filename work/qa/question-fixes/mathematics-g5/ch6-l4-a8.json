@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch6-l4",
+ "id": "ch6-l4-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "unanswerable-missing-rate"
+ ],
+ "before": {
+  "prompt": "How much fodder is needed for all 297 cows each day?",
+  "options": [
+   "5,346 kg",
+   "315 kg",
+   "5,346 litres",
+   "53,460 kg"
+  ],
+  "answer": 0,
+  "explanation": "Multiply 297 cows by 18 kg each, giving 5,346 kg of fodder each day."
+ },
+ "after": {
+  "prompt": "Each of 297 cows eats 18 kg of fodder a day. How much fodder do all the cows need each day?",
+  "options": [
+   "315 kg",
+   "5,346 kg",
+   "53,460 kg",
+   "5,346 litres"
+  ],
+  "answer": 1,
+  "explanation": "297 cows × 18 kg = 5,346 kg. Multiplying 297 by 18 gives 5,346, and the unit stays kilograms.",
+  "why": {
+   "315 kg": "315 is 297 + 18, adding the number of cows to the amount each eats.",
+   "53,460 kg": "This is ten times too big; 297 × 18 is 5,346.",
+   "5,346 litres": "Litres measure liquid; fodder is weighed in kilograms."
+  }
+ },
+ "why": "the old card never stated the 18 kg per cow, so the multiplication could not be set up; the new one carries the rate in the stem"
+}
