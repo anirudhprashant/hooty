@@ -2257,7 +2257,7 @@
    "kind": "design",
    "found_by": "design",
    "found_at": "2026-11-30 00:59",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -2265,11 +2265,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "On phones (<=699px) Hooty is a 48px face on his card's top-left corner and the paragraph runs the full 280px width; the sideways tail is removed. Sampled 25 concept pages at 390x844: 19 had Next below the fold (median -33, worst -189) -> 1 (worst -23), median +105 clear. mathematics-g4-ch14-l6 Next 780-836 (was 977-1033), english-g3-ch12-l5 716-772 (was 882-938). Seen at 390 in English, Hindi and science on the paragraph, Remember: and last pages, plus 600/744/1280; design-audit 181/181, fold-audit 0, hook-audit 43/43; two lessons played through cleanly. Needs live verify."
+    },
+    {
+     "at": "2026-12-13 21:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hooty.org 43f60358: mathematics-g4-ch14-l6 (one of the named lessons) plays through cleanly at 390x844 with no fold warning; concept card whole"
     }
    ],
    "fixed_at": "2026-11-30 00:59",
    "fix_commit": "7c3be3c8",
-   "fix_evidence": "On phones (<=699px) Hooty is a 48px face on his card's top-left corner and the paragraph runs the full 280px width; the sideways tail is removed. Sampled 25 concept pages at 390x844: 19 had Next below the fold (median -33, worst -189) -> 1 (worst -23), median +105 clear. mathematics-g4-ch14-l6 Next 780-836 (was 977-1033), english-g3-ch12-l5 716-772 (was 882-938). Seen at 390 in English, Hindi and science on the paragraph, Remember: and last pages, plus 600/744/1280; design-audit 181/181, fold-audit 0, hook-audit 43/43; two lessons played through cleanly. Needs live verify."
+   "fix_evidence": "On phones (<=699px) Hooty is a 48px face on his card's top-left corner and the paragraph runs the full 280px width; the sideways tail is removed. Sampled 25 concept pages at 390x844: 19 had Next below the fold (median -33, worst -189) -> 1 (worst -23), median +105 clear. mathematics-g4-ch14-l6 Next 780-836 (was 977-1033), english-g3-ch12-l5 716-772 (was 882-938). Seen at 390 in English, Hindi and science on the paragraph, Remember: and last pages, plus 600/744/1280; design-audit 181/181, fold-audit 0, hook-audit 43/43; two lessons played through cleanly. Needs live verify.",
+   "verified_at": "2026-12-13 21:18",
+   "verify_evidence": "live hooty.org 43f60358: mathematics-g4-ch14-l6 (one of the named lessons) plays through cleanly at 390x844 with no fold warning; concept card whole"
   },
   {
    "id": 94,
@@ -2599,7 +2607,7 @@
    "kind": "data",
    "found_by": "teach",
    "found_at": "2026-11-30 08:03",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -2607,11 +2615,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "resolves the main worktree via git worktree list, unsets a leaked GIT_DIR, refuses a top-level of links; re-archived at a841171a: 27,504 files, 0 symlinks, handoff + PLAYBOOK + deep.json present in HEAD"
+    },
+    {
+     "at": "2026-12-13 21:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "private repo HEAD (hooty-work.git) ls-tree -r: 0 symlink entries, 33,380 real files; backup-work.sh now records files, not links"
     }
    ],
    "fixed_at": "2026-11-30 08:03",
    "fix_commit": "da616c03",
-   "fix_evidence": "resolves the main worktree via git worktree list, unsets a leaked GIT_DIR, refuses a top-level of links; re-archived at a841171a: 27,504 files, 0 symlinks, handoff + PLAYBOOK + deep.json present in HEAD"
+   "fix_evidence": "resolves the main worktree via git worktree list, unsets a leaked GIT_DIR, refuses a top-level of links; re-archived at a841171a: 27,504 files, 0 symlinks, handoff + PLAYBOOK + deep.json present in HEAD",
+   "verified_at": "2026-12-13 21:18",
+   "verify_evidence": "private repo HEAD (hooty-work.git) ls-tree -r: 0 symlink entries, 33,380 real files; backup-work.sh now records files, not links"
   },
   {
    "id": 111,
@@ -2895,7 +2911,7 @@
    "kind": "teaching",
    "found_by": "fix",
    "found_at": "2026-11-30 16:04",
-   "status": "fixed",
+   "status": "open",
    "evidence": "Same defect as #125/#126 in shape: the generator cut a window around the target word without its subject. e.g. english-g4 'wearing glasses in the countryside', sst6 'composed by rishis (male seers or sages)', english-g3 'you promise to take care of the puppy'. Found while fixing english-g1, where all 6 are now full sentences and the scan reports 0. The fix is per-item: give each item its opening words (before) and, where the gap is last, its closing words (after).",
    "history": [
     {
@@ -2909,11 +2925,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/cloze-repair.py rewrote before/after from the chapter's own sentence and synced 166 scripted lines in 91 files; built-pack scan same rule 378 -> 286 of 695, 0 new; 92 of 120 named cards whole, 27 left in work/qa/cloze-left.json for teach; live build ee132a37 at 390: english-g10-ch1-l2 reads 'The house sat on the ____ of a low hill, high enough to look over the land.'"
+    },
+    {
+     "at": "2026-12-13 21:18",
+     "to": "open",
+     "why": "still 132 broken cloze items in 80 lessons measured on live build 43f60358 (cloze-check.py); the two sampled lessons are clean but the class is not fixed",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-11-30 22:27",
    "fix_commit": "a404a26c",
-   "fix_evidence": "tools/cloze-repair.py rewrote before/after from the chapter's own sentence and synced 166 scripted lines in 91 files; built-pack scan same rule 378 -> 286 of 695, 0 new; 92 of 120 named cards whole, 27 left in work/qa/cloze-left.json for teach; live build ee132a37 at 390: english-g10-ch1-l2 reads 'The house sat on the ____ of a low hill, high enough to look over the land.'"
+   "fix_evidence": "tools/cloze-repair.py rewrote before/after from the chapter's own sentence and synced 166 scripted lines in 91 files; built-pack scan same rule 378 -> 286 of 695, 0 new; 92 of 120 named cards whole, 27 left in work/qa/cloze-left.json for teach; live build ee132a37 at 390: english-g10-ch1-l2 reads 'The house sat on the ____ of a low hill, high enough to look over the land.'",
+   "verified_at": "2026-12-13 21:18",
+   "verify_evidence": "",
+   "reopened_why": "still 132 broken cloze items in 80 lessons measured on live build 43f60358 (cloze-check.py); the two sampled lessons are clean but the class is not fixed"
   },
   {
    "id": 128,
@@ -7943,7 +7968,7 @@
    "kind": "design",
    "found_by": "design",
    "found_at": "2026-12-13 00:46",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -7951,11 +7976,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Rebuilt romannum as a carved stele on a shelf (commit a41c0998): the lone-letter parts line is gone. n=1 reads I / = 1; n=4 reads IV / 5 − 1 = 4; n=88 reads LXXXVIII / 50 + 30 + 5 + 3 = 88; a one-sign number has no sum line. Proved at 390x844 and 600x900 (doc 844, Next 586 / 691), design-audit 181/0, fold-audit 181/0, play-lesson clean, taps set n."
+    },
+    {
+     "at": "2026-12-13 21:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hooty.org build 95137019/43f60358: mathematics-g8-ch3-l3 explore step 8 shows XXIV over '20 + (5 - 1) = 24' on the carved frieze/stele scene, no lone 'I' sum, nothing clipped at 390x844"
     }
    ],
    "fixed_at": "2026-12-13 17:03",
    "fix_commit": "a41c0998",
-   "fix_evidence": "Rebuilt romannum as a carved stele on a shelf (commit a41c0998): the lone-letter parts line is gone. n=1 reads I / = 1; n=4 reads IV / 5 − 1 = 4; n=88 reads LXXXVIII / 50 + 30 + 5 + 3 = 88; a one-sign number has no sum line. Proved at 390x844 and 600x900 (doc 844, Next 586 / 691), design-audit 181/0, fold-audit 181/0, play-lesson clean, taps set n."
+   "fix_evidence": "Rebuilt romannum as a carved stele on a shelf (commit a41c0998): the lone-letter parts line is gone. n=1 reads I / = 1; n=4 reads IV / 5 − 1 = 4; n=88 reads LXXXVIII / 50 + 30 + 5 + 3 = 88; a one-sign number has no sum line. Proved at 390x844 and 600x900 (doc 844, Next 586 / 691), design-audit 181/0, fold-audit 181/0, play-lesson clean, taps set n.",
+   "verified_at": "2026-12-13 21:18",
+   "verify_evidence": "live hooty.org build 95137019/43f60358: mathematics-g8-ch3-l3 explore step 8 shows XXIV over '20 + (5 - 1) = 24' on the carved frieze/stele scene, no lone 'I' sum, nothing clipped at 390x844"
   },
   {
    "id": 404,
