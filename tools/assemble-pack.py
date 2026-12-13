@@ -473,7 +473,14 @@ for u in pack['units']:
                 fl = next((l['facts'] for l in facts['lessons'] if l['id'] == 'l' + key), None)
                 if fl:
                     hi = pack.get('language') == 'hi'
-                    lesson['activities'].insert(0, {'type': 'concept', 'id': lesson['id'] + '-a0', 'difficulty': 1, 'tags': ['intro'], 'title': lesson['title'],
+                    # The hook and the passage open the lesson; an opening concept rebuilt from facts belongs
+                    # after them, not in front. Inserting it at 0 pushed the hook behind the concept, and then
+                    # behind the checkpoint and the sim this same build inserts after the last concept, so 20
+                    # lessons told a child "Now read on to find out" after the reading (#386).
+                    at = 0
+                    while at < len(lesson['activities']) and lesson['activities'][at].get('type') in ('hook', 'passage'):
+                        at += 1
+                    lesson['activities'].insert(at, {'type': 'concept', 'id': lesson['id'] + '-a0', 'difficulty': 1, 'tags': ['intro'], 'title': lesson['title'],
                         'body': '\n\n'.join(f['say'] for f in fl[:3]), 'keyPoints': [f['say'] for f in fl[3:5]],
                         'explanation': 'अब कुछ सवाल करते हैं।' if hi else 'Now try some questions.',
                         'src': [{'ch': n, 'p': f['p']} for f in fl[:5]]})
@@ -599,6 +606,21 @@ for u in pack['units']:
 # Checkpoints last, so the revealed paragraph is copied AFTER the plain-English rewrite: a checkpoint built
 # earlier kept the pre-rewrite wording and stopped matching the page it quotes.
 print('checkpoints:', refresh_checkpoints(pack))
+
+# The hook asks the question the teaching answers, so it is the first thing a child meets. The opening concept
+# above is now placed after it, but any card a later pass inserts in front of the teaching would bury it again.
+# Normalise once, before the shuffle: no lesson ships its hook after the reading it introduces (#386).
+for u in pack['units']:
+    for c in u['chapters']:
+        for lesson in c['lessons'] + [c['boss']]:
+            acts = lesson.get('activities') or []
+            hi = next((i for i, a in enumerate(acts) if a.get('type') == 'hook'), -1)
+            if hi > 0:
+                lesson['activities'] = [acts[hi]] + acts[:hi] + acts[hi + 1:]
+                # In three lessons the hook had been the only thing between two worked examples; moving it
+                # to the front made them touch, so the no-two-demonstrations rule runs again now that the
+                # real order is known (mathematics-g5 ch9-l2, g7 ch8-l3, g8 ch8-l4).
+                lesson['activities'] = separate_worked(lesson['activities'])
 
 # The right answer was the first option in nearly three quarters of multiple-choice cards, so a child could score
 # without reading. Shuffle the options per activity id (stable across rebuilds) and move the answer index with them.
