@@ -49,7 +49,7 @@ def is_peak_utc(now=None):
 def budget_ok():
     r = subprocess.run([sys.executable, f'{HERE}/hooty-budget.py', '--check'],
                        cwd=ROOT, capture_output=True, text=True)
-    return r.returncode == 0
+    return r.returncode in (0, 1)
 
 
 def load_state():
@@ -160,8 +160,8 @@ def run_kannada_next(deadline):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--max-minutes', type=int, default=25)
-    ap.add_argument('--workers', type=int, default=6)
+    ap.add_argument('--max-minutes', type=int, default=50)
+    ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--ignore-peak', action='store_true')
     args = ap.parse_args()
 

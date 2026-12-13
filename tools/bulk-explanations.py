@@ -53,7 +53,7 @@ def ask(prompt, tries=4):
         return llm.go(prompt)
     body = {'model': 'deepseek-v4.1-flash',
             'messages': [{'role': 'user', 'content': prompt}],
-            'max_tokens': 6000, 'temperature': 0.3}
+            'max_tokens': 16000, 'temperature': 0.3}
     for t in range(tries):
         try:
             d = llm_route.post(body, timeout=420)
@@ -413,7 +413,9 @@ def run_book(book_slug, workers, limit, dry, force):
     fixes_dir = f'{ROOT}/work/qa/question-fixes/{book_slug}'
     os.makedirs(fixes_dir, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        for batch, written, refused in pool.map(work, todo):
+        futs = [pool.submit(work, b) for b in todo]
+        for fut in concurrent.futures.as_completed(futs):
+            batch, written, refused = fut.result()
             for fix in written:
                 json.dump(fix, open(f'{fixes_dir}/{fix["id"]}.json', 'w'), ensure_ascii=False, indent=1)
             written_total += len(written)
