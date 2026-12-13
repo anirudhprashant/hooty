@@ -1,3 +1,82 @@
+# Fix lane handoff — 2026-12-13 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`198e23ca`). Worked the 19:00 verify report, worst item first:
+**#12, the fifteen Kannada books that cut to zero lessons.** Nothing else was touched.
+
+## #12 — the Kannada lesson cut knew one page shape; the books use three
+
+**What the verifier saw.** `https://hooty.org/content/packs/kannada-g2/pack.json` → 404, 15 Kannada books
+missing, defect open 15 days. Its named cause was the lesson-header parse in `tools/ktbs-book.py`.
+
+**Reproduced.** `python3 tools/ktbs-book.py --all` before the change:
+
+```
+kannada-g2 0 lessons … g4 0 … g6 0 … g7 0 … g8 0 … g9 0 … g10 0
+sl-g1 0 … sl-g2 0 … sl-g4 0 … sl-g5 0 … sl-g8 0 … sl-g9 0 … sl-g10 0
+24 lessons across 20 books   (15 books at zero, every title the placeholder "ಪಾಠ N")
+```
+
+**Cause, measured not guessed.** The scan required `ಪಾಠ`, then spaces, then the number. The page heads
+actually carry three shapes:
+
+- **A** `ಪಾಠ - 1 ಬಣ್ಣದ ಹಕ್ಕಿ` — a dash, or an invisible soft hyphen (`\u00ad`): g2, g3, g4, sl-g2, sl-g3, sl-g6, sl-g7
+- **B** `1. ದೊಡ್ಡವರ ದಾರಿ - ಬೆ.ಗೋ. ರಮೇಶ್` with `ಪ್ರವೇಶ` under it, no `ಪಾಠ` anywhere: g5, g6, g7, g8, g9, g10, sl-g8, sl-g9, sl-g10
+- **C** `ಪದ್ಯ-1 ಕನ್ನಡ ನಾಡು` / `ಗದ್ಯ - 3`: sl-g4, sl-g5
+
+Two smaller faults sat under it: the title was always read from the words *before* the number, so class 2-10
+books got `ಪಾಠ 7` as a title (`ವಂದನೆ (ಪದ್ಯ) ಪಾಠ 1` is the exception), and a lesson's own heading line was
+shipped as its first paragraph, so a story opened with its title and the author's name.
+
+**What changed** (`tools/ktbs-book.py`, one file, commit `38d02f5b`):
+- `HEADER` accepts `-`, `–`, `—`, hyphen, soft hyphen, zero-width space and word joiner between `ಪಾಠ` and the
+  number, and refuses `ಪಾಠಗಳ`/`ಪಾಠದ` (a following Kannada letter).
+- `NUMBERED` + `INTRO` is shape B; `INTRO` matches `ಪ್ರವೇಶ` in the three ways the converter tears it
+  (`ಪ್ರವೇಶ`, `ಪª ್ರ ೀÉ ಶ`). `GENRE` is shape C. All three keep the old rule that a number must continue the
+  sequence, so exercise pages, front matter and running heads still cannot start a lesson.
+- `title_of()` reads the title from whichever side of the number carries it and stops at the genre tag, the
+  author credit, the intro marker or the alphabet band.
+- On a lesson's first page the heading lines (first line, any line with a start marker, any `- author` line)
+  are skipped, and a leading `ಪ್ರವೇಶ :` is stripped from the first kept paragraph.
+
+**After, measured.** Same command: **208 lessons across 20 books, 19 of 20 books cut, 0 empty** (sl-g2 has 2
+empty, its pages carry no prose). `kannada-g6` 0 → 8 lessons / 1,979 clean lines; `kannada-g2` 0 → 17 / 485;
+`kannada-sl-g4` 0 → 16 / 977.
+
+Read page by page: `kannada-g6` lesson 1 `ದೊಡ್ಡವರ ದಾರಿ` opens on "ಅವುಗಳ ಫಲ ಒಮ್ಮೆ ಸಿಹಿ, ಮತ್ತೊಮ್ಮೆ ಕಹಿ…",
+lesson 4 `ಡಾ. ರಾಜಕುಮಾರ್` on "ಯಾವುದೇ ಬಗೆಯ ಮೂಲಭೂತ ಸೌಕಯ್ರಗಳೂ ಇಲ್ಲದೆ…", `kannada-g5` lesson 4 `ಜೀವದ ಮೌಲ್ಯ`
+on "ಭೂಮಿಯ ಮೇಲಿರುವ ಪ್ರತಿಯೊಂದು ಜೀವಿಗೂ ಬದುಕುವ ಹಕ್ಕಿದೆ", `kannada-g4` lesson 17 `ಕಾಡಿನಲ್ಲೊಂದು ಸ್ಪಧ್ರೆ` on
+"ಎಲ್ಲ ಪ್ರಾಣಿಗಳು ಒಕ್ಕೊರಲಿನಿಂದ ಹೌದು ಹೌದು ಎಂದವು". No lesson opens with its title line any more.
+
+**How to see it.** `python3 tools/ktbs-book.py --all` for the counts;
+`python3 tools/ktbs-book.py --book kannada-g6 --show 8` for titles and first paragraphs;
+`work/kannada-g6/kn/ch01.json` for the lesson text. There is no screen to look at: no Kannada chapter has card
+sources yet, so nothing a child can open changed this pass.
+
+**Gates.** `python3 tools/text-gate.py --self-test` → 8 caught / 12 left alone / 2 repaired / 2 refused,
+unchanged. No pack rebuilt, no checker loosened.
+
+## What is left of #12, said plainly
+
+1. **The cut is not the publish.** 208 lessons are readable text under `work/kannada-*/kn/chNN.json`; not one
+   Kannada book has cards, so the catalogue stays 43. Turning these lessons into cards is the bulk generator's
+   job (facts → draft → review → images), a whole-book job for teach, not a fix pass. Until then the verifier's
+   404 stands and must not be reported as fixed.
+2. **`kannada-sl-g1` still cuts to 0.** Its pages carry neither `ಪಾಠ` nor a genre tag; it needs the contents
+   page (`ಪಾಠಾನುಕ್ರಮಣಿಕೆ`), the job the PLAYBOOK already names for the rest.
+3. **Poetry and `ಪೂರಕ ಪಾಠ` sections are not cut** in g5-g10 and sl-g8-g10: their numbering restarts at 1 and
+   the sequence gate refuses a restart on purpose (that gate is what keeps exercise pages out). Those books
+   stop at 8 lessons, with the poems and the supplementary lessons still inside the last one's file.
+4. **A few titles in sl-g4/sl-g5 run long** (`ಕನ್ನಡ ನಾಡು ನೋಡಿದು ನಮ್ಮಯ`): the heading shares a text line with
+   the poem's first line. The body text is right; the title needs the contents page to be exact.
+
+## Publish
+
+**Not triggered, deliberately.** The only file changed is a cutting tool; no pack, no source text, no engine
+file. Publishing rebuilds the same 43 books and stamps a build for nothing, so no publish and no
+`PUBLISH_NOW`. The change sits on `shift/fix` at `38d02f5b` for the integrator to merge.
+
+---
+
 # Fix lane handoff — 2026-12-13 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`bbffe324`). Worked the 03:00 verify report: V1 (#389's Class 2
