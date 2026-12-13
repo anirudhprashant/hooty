@@ -1,3 +1,108 @@
+# Fix lane handoff — 2026-12-13 23:10 IST pass
+
+Branch `shift/fix`, merged main at start. Worked the 22:00 verify report, worst fixable items first:
+the science-g7 water sim (#411) and its worked-example English, then the word-lab "sentence from the
+book" that gives away the answer. #12 (Kannada) was read first and left where it was: it is not a fix
+job, it needs cards.
+
+## 1. #411 — the sim called 0 °C a solid and 100 °C a gas
+
+**What the verifier saw.** `science-g7-ch5-l1`, explore card, slider at 0: `0 °C: water is a solid.
+Particles are held in place and only jiggle.` The card's only freeze task is "Set the temperature to
+-10°C" and `temp < 0` never ticks at 0, so the card contradicted itself and taught a wrong fact.
+
+**Cause, in the engine.** `public/engine/core/explorables.js`, widget `particles`:
+`const state = v.temp <= 0 ? 'solid' : v.temp < 100 ? 'liquid' : 'gas'`. Both boundary readings were
+flattened into one phase. They are the two readings where two states sit together and the thermometer
+stays put, so they need their own answer.
+
+**Fixed (patch saved, not committed — see Ownership).** 0 °C is now melting, 100 °C boiling; each
+reads its own sentence, and the drawing puts half the particles in each state (21 ice-blue + 21
+water-cyan at 0, 21 water + 21 steam at 100) so the picture agrees with the words. −10 / 5 / 110 are
+unchanged.
+
+**Seen at 390x844, driving the real card** (walk hook → pre-quiz → concept → explain → explore, then
+set the sim's own range input):
+
+```
+ -10 °C -> water is a solid. Particles are held in place and only jiggle.     42 ice-blue      Next -112px
+   0 °C -> the ice is melting. Ice and water are both here, and the reading  21 blue + 21 cyan Next  -91px
+           stays at 0 °C until every bit of ice has melted.
+   5 °C -> water is a liquid. Particles slide past each other.                42 cyan           Next -112px
+ 100 °C -> the water is boiling. Water and steam are both here, and the      21 cyan + 21 orange Next -88px
+           reading stays at 100 °C until the last of the water has turned to steam.
+ 110 °C -> water is a gas. Particles fly far apart, fast.                     42 orange         Next -112px
+```
+
+No console or page error. `sim-0C.png` read back: caption whole, three lines, nothing clipped, slider
+and task list below it intact.
+
+## 2. `science-g7-ch5-l1` worked example, step 3
+
+`work/science-g7/ch05/deep.json` step 3 was "The strong smell is another sign because smell can observe
+changes." A sense observes; smell does not. Now: **"The strong smell is another sign: our nose notices
+that the air around the banana has changed."** Read on the card after two Next-step presses:
+
+```
+ 3. The strong smell is another sign: our nose notices that the air around the banana has changed.
+```
+
+Nothing clipped at 390x844; `lesson-audit --book science-g7` does not flag ch5-l1 (the book's other
+flags are older and untouched).
+
+## 3. Word labs — a "sentence from the book" the word is not in
+
+**What the verifier saw.** `hindi-g4-ch1-l1` word lab, page 4: `किताब से: "कोमल या कोमल अंगों वाला"`
+for सुकुमार, and that is also one of the four meanings, so the question answered itself. Same family:
+44 words with no sentence at all, 75 with a line the word never appears in.
+
+**Cause.** The sentence slot in `work/*/ch*/explore.json` was holding the word's own glossary gloss, and
+`tools/wordlab-sentences.py` only ever filled *empty* slots — nothing checked a slot that was already
+full.
+
+**Fixed.** The tool now validates every sentence it finds: the headword must actually be in it (English
+inflections and Devanagari stems allowed, as before), and an exercise-box or "भाषा के काम" line does not
+count either — those name the word without using it. A bad line is replaced with a real line from the
+same chapter's prose; if the book has no such line, the slot is emptied and the card asks the meaning
+plainly (the engine already renders that state). Also added `--book`.
+
+**Measured:** `python3 tools/wordlab-sentences.py --check` → **63 lines the word is not in: 39 replaced
+from the book, 24 removed; `not from the book 0` after apply**. सुकुमार was one of the 24: the chapter
+introduces it as `सु + कुमार` in the language-work box and never uses it in a sentence, so the honest
+card has no book line. Seen on the rebuilt pack, page 4: the word सुकुमार over the four meanings, no
+`किताब से` line; `hindi-scan --book hindi-g4` 0. `text-gate --self-test` unchanged **8 broken / 12
+clean / 2 reorders / 2 refused**.
+
+## Ownership, said plainly
+
+* `public/engine/**` belongs to **design** (`tools/ownership-gate.py` refused the commit), so **#411 is
+  not committed**: the whole change is `work/qa/design-fix-411-particles.patch` and design applies it
+  with `git apply`. It is proven, not pending guesswork.
+* `work/<book>/**` sources belong to **teach**, and they are shared files, so the two content fixes
+  (deep.json step 3 and the 63 word-lab slots) are on disk and ship with the next build — this is
+  declared at the top of `work/PLAYBOOK.md` for teach to read before editing those files.
+* Committed on `shift/fix`: `tools/wordlab-sentences.py` (unowned) and this handoff.
+
+## Publish
+
+A publish started at 23:02 IST (`tools/publish.py`, main repo) while this pass was still working, so it
+carries the two content fixes; the sim fix needs a build that has design's patch. The integrator is
+triggered after that publish releases the lock; if it does not run, `work/qa/PUBLISH_NOW` is not left
+behind because nothing else is waiting on a build.
+
+## What is left
+
+1. **#411 — design's next job.** `git apply work/qa/design-fix-411-particles.patch`, then the readings
+   above are what the card says.
+2. **#12 — Kannada still 404s.** 208 lessons are cut and readable under `work/kannada-*/kn/chNN.json`;
+   no Kannada book has cards, and only `kannada-g3` is in `tools/subjects.json`, so registering more
+   books would publish empty shells. This is the bulk generator's whole-book job.
+3. **44 word-lab words still have no sentence at all** (`--check` says `empty 68` including the 24 just
+   removed): the book never says them in a sentence, so they need a written line or a different card.
+4. **#14** — 96 damaged Kannada lines, unchanged.
+
+---
+
 # Fix lane handoff — 2026-12-13 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`198e23ca`). Worked the 19:00 verify report, worst item first:
