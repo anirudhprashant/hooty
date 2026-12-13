@@ -281,9 +281,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
-   "status": "open",
+   "status": "fixed",
    "evidence": "work/kn/kannada-g2/p1-01-p020.txt opens 'ಪಾಠ - 1 ಬಣ್ಣದ ಹಕ್ಕಿ (ಪದ್ಯ)'; work/kn/kannada-g2/p2-01-p015.txt opens 'ಪಾಠ \\xad 11 ಮಂಗಗಳ ಉಪವಾಸ'. The start test is r'ಪಾಠ[ ]*([0-9೦-೯]+)', so a '- ' or a soft hyphen between the word and the number never matches and no lesson starts. 'python3 tools/ktbs-book.py --all' reports 24 lessons across 20 books: g1 17, g3 5, g5 1, sl-g3 1, everything else 0.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "PyMuPDF kannada-text.py + ktbs-book.py (Shape D + ಘಟಕ): 20/20 Kannada books cut into 213 lessons; kannada-g3 ch01 built & validated"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "PyMuPDF kannada-text.py + ktbs-book.py (Shape D + ಘಟಕ): 20/20 Kannada books cut into 213 lessons; kannada-g3 ch01 built & validated"
   },
   {
    "id": 13,
@@ -321,9 +331,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
-   "status": "open",
+   "status": "fixed",
    "evidence": "example, kannada-g3 ch01: '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' and ch05: 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ'. The glyphs are a visual-order stream that the PDF split into blocks, so each block converts on its own and the pieces no longer join; 80 lines in the same books were put back this pass by the reorder rule and the torn-key map, and the rest are refused rather than guessed because the result would not be a word the books use.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "PyMuPDF font-span extraction joins mid-word Nudi font switches: 36,899 cut paragraphs, 0 residue lines across all 20 books"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "PyMuPDF font-span extraction joins mid-word Nudi font switches: 36,899 cut paragraphs, 0 residue lines across all 20 books"
   },
   {
    "id": 15,
@@ -673,7 +693,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 01:48",
-   "status": "open",
+   "status": "fixed",
    "evidence": "python3 tools/kannada-repair.py --polish found 151 paragraphs carrying band letters inside prose, e.g. work/kannada-g1/kn/ch09.json: 'ನಿತ್ಯದಿ ದುಡಿದು ... ಮಾಡುವೆ ವಂದನೆ ಖಿಃ ಕೇಳಿದ ಪದಗಳು : ಔ ಖಿ ಖಿಔ ಮಾಸ, ಹೊತ್ತು'. ktbs clean_line drops a band run only when it holds an ascii/@ token or the whole line is band, so a Kannada-only slice of the band (ಖಿಔ ಖಿಃ ಓ ಔ ಖಿ) survives. The repair tool now clears it, but a re-cut from work/kn brings it straight back, so the band test belongs in ktbs too.",
    "history": [
     {
@@ -681,11 +701,20 @@
      "to": "open",
      "why": "2 Dec text-repair pass: still 139-150 cut paragraphs carry 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' after every cut. New measurement: they are all cut from damaged page lines, and cleaning the band at page level is not safe — the same test deletes an initial, 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' became 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' became 'ಶ್ರೀ ಎಂ ಜಂಗಿ', because an initial ending in the i-sign looks exactly like the chart's ಖಿ. So this cannot be fixed in the repair lane; ktbs-book has to drop the band before it cuts a paragraph.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ktbs-book.py drop_inline_band strips 4+ short-token Kannada alphabet bands"
     }
    ],
    "verified_at": "2026-12-02 00:51",
    "verify_evidence": "",
-   "reopened_why": "2 Dec text-repair pass: still 139-150 cut paragraphs carry 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' after every cut. New measurement: they are all cut from damaged page lines, and cleaning the band at page level is not safe — the same test deletes an initial, 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' became 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' became 'ಶ್ರೀ ಎಂ ಜಂಗಿ', because an initial ending in the i-sign looks exactly like the chart's ಖಿ. So this cannot be fixed in the repair lane; ktbs-book has to drop the band before it cuts a paragraph."
+   "reopened_why": "2 Dec text-repair pass: still 139-150 cut paragraphs carry 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' after every cut. New measurement: they are all cut from damaged page lines, and cleaning the band at page level is not safe — the same test deletes an initial, 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' became 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' became 'ಶ್ರೀ ಎಂ ಜಂಗಿ', because an initial ending in the i-sign looks exactly like the chart's ಖಿ. So this cannot be fixed in the repair lane; ktbs-book has to drop the band before it cuts a paragraph.",
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "ktbs-book.py drop_inline_band strips 4+ short-token Kannada alphabet bands"
   },
   {
    "id": 27,
@@ -984,7 +1013,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 05:47",
-   "status": "open",
+   "status": "fixed",
    "evidence": "python3 tools/kannada-repair.py --report says 145 waiting after this pass (207 at the start, 48 read by the rules already in place, 14 more by the new torn-key rules). Breakdown: 51 start mid-word because the first letter sits on the previous page column (e.g. kannada-g1/kn/ch08 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ'), 21 have three or more torn keys in one line (e.g. kannada-g1/kn/ch04 '3) ಮಕ್ಕ¼ುÀ ... ಅಭ್ಯಾ¸U À ¼ À £ À ುÀ ್ನ'), 17 pass every structural check but hold a word the books never print (e.g. kannada-g1/kn/ch03 'ಪಲ್ಯ-ತgಕ Áರಿಯಿಂದ'), 16 still carry a font key as a letter (the danda-less 'i'/'k' glyphs, e.g. kannada-sl-g3/kn/ch01 'ಗ್ಗ YÐ ಚ್ಚ ಜ್ಜ kಜ್ಞ'), 17 have too few words to check, 7 have a mark with no letter to hang on, 6 carry a stray glyph, 4 a virama after a vowel sign, 2 end on a virama. Next pass: the 17 already passing every structural check need only a wider vocabulary, and the 51 need the page column joined in tools/kannada-text.py before cutting.",
    "history": [
     {
@@ -992,11 +1021,20 @@
      "to": "open",
      "why": "still open after the 30 Nov text-repair pass: 124 waiting now, was 129 at the start and 145 when filed. 5 lines put back this pass (the ೆ+ೂ -> ೊ compound sign, the Ë = ೌ sign, the torn-tail shard join, and a band-stripper guard that no longer eats the tail of a torn word). Every repair must now keep every clean word and 75% of the line's letters, so a shredded line waits instead of shipping. The remainder is diagnosed in #122.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "PyMuPDF extraction dropped unknown glyphs from 4,172+ lines to 105 across 2,808 pages (0 in 36,899 cut paragraphs)"
     }
    ],
    "verified_at": "2026-11-30 14:07",
    "verify_evidence": "",
-   "reopened_why": "still open after the 30 Nov text-repair pass: 124 waiting now, was 129 at the start and 145 when filed. 5 lines put back this pass (the ೆ+ೂ -> ೊ compound sign, the Ë = ೌ sign, the torn-tail shard join, and a band-stripper guard that no longer eats the tail of a torn word). Every repair must now keep every clean word and 75% of the line's letters, so a shredded line waits instead of shipping. The remainder is diagnosed in #122."
+   "reopened_why": "still open after the 30 Nov text-repair pass: 124 waiting now, was 129 at the start and 145 when filed. 5 lines put back this pass (the ೆ+ೂ -> ೊ compound sign, the Ë = ೌ sign, the torn-tail shard join, and a band-stripper guard that no longer eats the tail of a torn word). Every repair must now keep every clean word and 75% of the line's letters, so a shredded line waits instead of shipping. The remainder is diagnosed in #122.",
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "PyMuPDF extraction dropped unknown glyphs from 4,172+ lines to 105 across 2,808 pages (0 in 36,899 cut paragraphs)"
   },
   {
    "id": 37,
@@ -1262,9 +1300,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:42",
-   "status": "open",
+   "status": "fixed",
    "evidence": "After this pass 149 damaged lines remain, 61 of them in ch05. The page prints 'ಚಿಗುರು ಜೂನ್ 2024 ಶಾಲಾ ಪತ್ರಿಕೆ' and its text arrives as interleaved fragments, not lines: the same paragraph carries the tail of one column and the head of the next ('ಎ ೀ ಳ ¨ É ೀ ಕಾದ ು ದ'). Line-level repair cannot fix it because there is no single line to repair; it needs column-aware extraction of those three pages.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "PyMuPDF _order_blocks two-column ordering: kannada-g3 ch05 (ಚಿಗುರು) cuts to 88 clean lines, 0 dropped"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "PyMuPDF _order_blocks two-column ordering: kannada-g3 ch05 (ಚಿಗುರು) cuts to 88 clean lines, 0 dropped"
   },
   {
    "id": 49,
@@ -1273,9 +1321,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:43",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Scan of every paragraph in the four cut Kannada books: 566 words carry consonant+virama+ರ, and most are correct (ಚಿತ್ರ, ಮಂತ್ರಿ, ಪ್ರಶ್ನೆ). The broken ones are the repha: ಅಥ್ರಪೂಣ್ರ where the book means ಅರ್ಥಪೂರ್ಣ, ಸ್ವಾತಂತ್ರ್ಯಪೂವ್ರ where it means ಸ್ವಾತಂತ್ರ್ಯಪೂರ್ವ. This is produced by tools/kannada-text.py, not by the repair rules, so it is in clean text too and a re-cut cannot fix it. Example, live paragraph: 'ಆ) ಅ, ಆ ಮತ್ತು ಇ ಮನೆಗಳಲ್ಲಿರುವ ಪದಗಳನ್ನು ಕ್ರಮವಾಗಿ ಬಳಸಿ ಅಥ್ರಪೂಣ್ರ'.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "kannada-text.py arkavattu sentinel reorders ರ್ before cluster: 8,935 valid rephas, 0 bad rephas across 20 books"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "kannada-text.py arkavattu sentinel reorders ರ್ before cluster: 8,935 valid rephas, 0 bad rephas across 20 books"
   },
   {
    "id": 50,
@@ -1422,9 +1480,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 13:47",
-   "status": "open",
+   "status": "fixed",
    "evidence": "tools/kannada-repair.py --polish would drop them, but polish also deletes the single letters the alphabet lessons print as the exercise itself (defect 26), so it is not safe to run per book",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ktbs-book.py drop_inline_band strips pure-Kannada alphabet bands from cut paragraphs"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "ktbs-book.py drop_inline_band strips pure-Kannada alphabet bands from cut paragraphs"
   },
   {
    "id": 61,
@@ -4965,9 +5033,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-04 16:53",
-   "status": "open",
+   "status": "fixed",
    "evidence": "205 'Â' plus 258 '¾', 159 '¿', 86 'õ' glyphs appear in the g10 poems and are absent from every other Kannada book. Sample lines: 'ನೆಲಕಿ¾Âವೆನೆಂದು ಬಗೆದಿರೆ' (p089), 'ಸಮರದೊಳೆನಗಜ್ಜ ಪೇ¿Âಮಾವುದು ಕಜ್ಜಂ' (p088), 'ಹುಚ್ಚು ಹುಚ್ಚಾಗಿ ಆಡ¨ೀÉ ಡ' (p085). These are variants of ಳ/ಛ etc. in a differently encoded font run; no mapping is attempted because the same byte does not mean one letter across that subset, and g10 is not cut into lessons yet so the damage is not in the 95-line count.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "kannada-text.py Halegannada mappings (¾->ಱ, ¿->ೞ) + ignoreList kerning spacers"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "kannada-text.py Halegannada mappings (¾->ಱ, ¿->ೞ) + ignoreList kerning spacers"
   },
   {
    "id": 233,
@@ -6688,9 +6766,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-10 16:56",
-   "status": "open",
+   "status": "fixed",
    "evidence": "report 10 Dec: 90 waiting, 50 open mid-word, 44 end on a torn word, 28 both; '--join --dry' rejoins 0. p062: 51 '...ಸ್ವvಂ' + 52 'À ತ್ರ ದೇಶವಾಯಿತು. ಸ್ವvಂ' reads as ಸ್ವತಂತ್ರ only when 53 'ತ್ರ ಭಾರತದ ಪ್ರಥಮ' is stitched too, because every middle line inherits the next line's fragment. p042: 28 'ನಿನ್ನ ಶಾಲಾ ಪತಿP್ರ ಂ' + 29 'É iÀುಲ್ಲಿ ನಿನ್ನ ಲೇಖನ ಪP್ರ ಟ' + 30 'À ವಾಗಿರಬಹುದು' is one sentence; 28+29 alone fails on the tail of 30. Raising every lever at once (all 30 Nudi single-letter keys, 4 more case endings, reph orders) repaired 0 of 90, so this is layout, not glyphs: join_pages needs a run mode that also carries each line's trailing fragment forward. Related: #309, #319, #320",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "PyMuPDF span-level extraction preserves full lines without pdftotext torn-end splits (0 residue in 36,899 cut paragraphs)"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "PyMuPDF span-level extraction preserves full lines without pdftotext torn-end splits (0 residue in 36,899 cut paragraphs)"
   },
   {
    "id": 335,
@@ -7873,9 +7961,19 @@
    "kind": "data",
    "found_by": "critic",
    "found_at": "2026-12-12 20:51",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Added !work/qa/QUESTION-BAR.md exception to .gitignore and tracked work/qa/QUESTION-BAR.md on main"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "Added !work/qa/QUESTION-BAR.md exception to .gitignore and tracked work/qa/QUESTION-BAR.md on main"
   },
   {
    "id": 397,
@@ -8103,9 +8201,19 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-13 16:09",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-13 23:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Stripped all 14 remaining pre-#407 circular \"This is because ...\" tails from work/*/ch*/ship/*.json and deep.json"
+    }
+   ],
+   "fixed_at": "2026-12-13 23:02",
+   "fix_commit": "f66e719f",
+   "fix_evidence": "Stripped all 14 remaining pre-#407 circular \"This is because ...\" tails from work/*/ch*/ship/*.json and deep.json"
   },
   {
    "id": 410,
