@@ -66,12 +66,21 @@ count either — those name the word without using it. A bad line is replaced wi
 same chapter's prose; if the book has no such line, the slot is emptied and the card asks the meaning
 plainly (the engine already renders that state). Also added `--book`.
 
-**Measured:** `python3 tools/wordlab-sentences.py --check` → **63 lines the word is not in: 39 replaced
-from the book, 24 removed; `not from the book 0` after apply**. सुकुमार was one of the 24: the chapter
+**Measured:** `python3 tools/wordlab-sentences.py --check` → **63 lines the word is not in: 38 replaced
+from the book, 25 removed (empty slots 44 → 69); `not from the book 0` after apply**. सुकुमार was one of the 24: the chapter
 introduces it as `सु + कुमार` in the language-work box and never uses it in a sentence, so the honest
 card has no book line. Seen on the rebuilt pack, page 4: the word सुकुमार over the four meanings, no
 `किताब से` line; `hindi-scan --book hindi-g4` 0. `text-gate --self-test` unchanged **8 broken / 12
 clean / 2 reorders / 2 refused**.
+
+A second, smaller shape came out of reading the replaced lines: a fill-in-the-blank form counts as a
+sentence to the old test because it contains the word and ends in a dot. `english-g4-ch4-l1` had
+`I begin my day at ........................... a.m.` as its book line. The tool now refuses a run of
+four dots, two ellipses or three underscores, and that slot took the book's own line instead ("Your day
+begins at an a.m. time." — clumsy phrasing that is the chapter's own, a teach-lane text point, not this
+lane's). `--check` now reads `not from the book 0`. This one ships with the next build; it was not worth
+a 43-book publish of its own.
+
 
 ## Ownership, said plainly
 
@@ -85,10 +94,14 @@ clean / 2 reorders / 2 refused**.
 
 ## Publish
 
-A publish started at 23:02 IST (`tools/publish.py`, main repo) while this pass was still working, so it
-carries the two content fixes; the sim fix needs a build that has design's patch. The integrator is
-triggered after that publish releases the lock; if it does not run, `work/qa/PUBLISH_NOW` is not left
-behind because nothing else is waiting on a build.
+A publish started at 23:02 IST (`tools/publish.py`, main repo) while this pass was still working, and it
+carried both content fixes: the live `science-g7` pack reads the new worked step 3, and the live
+`hindi-g4` pack has सुकुमार's slot empty. Checked from `hooty.org` itself, not from the local build.
+**No publish was triggered by this pass**, deliberately: what is left on the branch is a tool, a handoff
+and a patch file — nothing a child can see — and the one live gap (#411) needs design's commit, not a
+build. The `english-g4` fill-in-the-blank slot fixed at the end of the pass ships with the next build.
+No `PUBLISH_NOW` written.
+
 
 ## What is left
 

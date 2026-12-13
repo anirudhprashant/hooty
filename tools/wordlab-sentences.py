@@ -46,6 +46,11 @@ EXERCISE = re.compile(r'(?:भाषा के काम|अभ्यास|ल�
                       r'|\blet us (?:write|read|do|talk|look|find)\b)', re.I)
 
 
+# A fill-in-the-blank line is a form, not a sentence: it prints a row of dots where the answer goes and
+# tells a child nothing about how the word is used.
+BLANK = re.compile(r'\.{4,}|…{2,}|_{3,}')
+
+
 def scrambled(text):
     """Two vowel signs on one consonant is the extractor's scrambling, not Hindi."""
     for w in str(text).split():
@@ -191,7 +196,7 @@ def report(apply, only_book=None):
                 for i, word in enumerate(words):
                     total_words += 1
                     have = (sents[i] or '').strip()
-                    if have and (not contains(have, word, lang_hi) or EXERCISE.search(have)):
+                    if have and (not contains(have, word, lang_hi) or EXERCISE.search(have) or BLANK.search(have)):
                         # A line the word never appears in is not "from the book": it is usually the
                         # word's own gloss pasted into the sentence slot, which hands the child the
                         # answer and teaches nothing (#2 in the 13 Dec verify report). Replace it with
