@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch15-l6",
+ "id": "ch15-l6-a3",
+ "fails": [
+  "evidence-only",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which statement about children holding books is true?",
+  "options": [
+   "No boys hold books.",
+   "More girls hold books than boys.",
+   "More boys hold books than girls."
+  ],
+  "answer": 2,
+  "explanation": "The text says that more boys are holding books than girls."
+ },
+ "after": {
+  "prompt": "A statement says, 'More boys than girls hold books.' The picture shows 4 boys and 6 girls holding books. Is the statement true?",
+  "options": [
+   "No, because 6 girls is more than 4 boys.",
+   "Yes, because boys are mentioned first.",
+   "Yes, because 4 + 6 = 10.",
+   "It cannot be checked from these counts."
+  ],
+  "answer": 0,
+  "explanation": "Compare the counts: 6 girls is greater than 4 boys, so more girls hold books and the statement is false.",
+  "why": {
+   "Yes, because boys are mentioned first.": "The order of words does not change the counts.",
+   "Yes, because 4 + 6 = 10.": "Adding the groups gives the total children, not which group is larger.",
+   "It cannot be checked from these counts.": "Both counts are given, so the comparison can be made."
+  }
+ },
+ "why": "the old card depended on a picture the card did not carry; the new one states the counts and asks the child to check a 'more' claim"
+}

@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch4-l5",
+ "id": "ch4-l5-a7",
+ "fails": [
+  "no-line-on-wrong-option",
+  "answer-is-the-longest-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which number is a palindrome?",
+  "options": [
+   "12",
+   "13",
+   "32",
+   "404"
+  ],
+  "answer": 3,
+  "explanation": "404 is a palindrome. This is because 404 reads the same from left to right and from right to left."
+ },
+ "after": {
+  "prompt": "A child says 8,558 is a palindrome because it starts and ends with 8. Is the child right?",
+  "options": [
+   "Yes, 8,558 reads the same forwards and backwards.",
+   "No, only two-digit numbers can be palindromes.",
+   "No, a palindrome must have a zero in the middle.",
+   "No, 8,558 reads differently backwards."
+  ],
+  "answer": 0,
+  "explanation": "A palindrome reads the same both ways. Reversing 8,558 gives 8,558, so it is a palindrome.",
+  "why": {
+   "No, only two-digit numbers can be palindromes.": "363 and 404 are three-digit palindromes in the lesson.",
+   "No, a palindrome must have a zero in the middle.": "The lesson's 363 has no zero and is a palindrome.",
+   "No, 8,558 reads differently backwards.": "Reverse 8,558 digit by digit: 8, 5, 5, 8 is unchanged."
+  }
+ },
+ "why": "the old card offered 404 as the only three-digit option, so shape gave the answer away; the new one tests the palindrome test on 8,558, where the start-and-end-8 shortcut is the misconception"
+}

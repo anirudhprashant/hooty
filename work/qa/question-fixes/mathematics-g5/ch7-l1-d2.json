@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch7-l1",
+ "id": "ch7-l1-d2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Row one starts under and alternates. Row two starts over and alternates. What should the next row do?",
+  "options": [
+   "Start over, then under, and keep alternating.",
+   "Start under, then over, and keep alternating.",
+   "Start over, then over, and keep alternating.",
+   "Start under, then under, and keep alternating."
+  ],
+  "answer": 1,
+  "explanation": "This repeats row two instead of changing the order."
+ },
+ "after": {
+  "prompt": "Row one starts under and alternates. Row two starts over and alternates. What should the third row do?",
+  "options": [
+   "Start over, then under, and keep alternating.",
+   "Start under, then over, and keep alternating.",
+   "Start over, then over, and keep alternating.",
+   "Start under, then under, and keep alternating."
+  ],
+  "answer": 1,
+  "explanation": "Row three copies row one: it starts under, then over, so the weave keeps alternating row by row.",
+  "why": {
+   "Start over, then under, and keep alternating.": "That repeats row two; the third row must go back to row one's under-over order.",
+   "Start over, then over, and keep alternating.": "Two overs in a row break the one-under, one-over weave.",
+   "Start under, then under, and keep alternating.": "Two unders in a row break the one-under, one-over weave."
+  }
+ },
+ "why": "the option-level why lines were shifted one slot: the keyed under-over answer carried the reason against over-under; the lines are swapped and rewritten"
+}
