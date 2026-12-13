@@ -2139,23 +2139,28 @@
           "36 squared"
          ],
          "title": "Add and Match",
-         "prompt": "What do you get after adding 71 to 1225?",
+         "prompt": "35 squared is 1225. Which calculation gives 36 squared?",
          "options": [
-          "71",
-          "38",
-          "1296",
-          "1225"
+          "1225 + 35",
+          "1225 + 142",
+          "1225 + 71",
+          "1225 + 36"
          ],
          "answer": 2,
-         "explanation": "Adding 71 to 1225 gives 1296, which is 36 squared.",
+         "explanation": "Consecutive squares differ by the next odd number: 36² − 35² = 1296 − 1225 = 71, so 36² = 1225 + 71 = 1296.",
          "src": [
           {
            "ch": 1,
            "p": 6
           }
          ],
+         "why": {
+          "1225 + 36": "Adding only 36 gives 1261. The gap is the 36th odd number, 71, not 36.",
+          "1225 + 35": "Adding only 35 gives 1260. The gap between consecutive squares is odd and here equals 71.",
+          "1225 + 142": "Adding 142 doubles the gap. The gap between 35² and 36² is a single 71."
+         },
          "anchor": "mathematics-g8-ch1-l3-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -2831,15 +2836,15 @@
           "64",
           "square roots"
          ],
-         "prompt": "Which is the positive square root of 64 in this chapter?",
+         "prompt": "A square mat has an area of 64 square metres. Both 8 and −8 square to 64. Why is the mat's side length only 8 metres?",
          "options": [
-          "positive 7",
-          "positive 8",
-          "negative 8",
-          "negative 7"
+          "64 has only one square root",
+          "A real side length must be positive",
+          "Minus 8 does not square to 64",
+          "8 plus minus 8 equals zero"
          ],
          "answer": 1,
-         "explanation": "The square roots of 64 are positive 8 and negative 8. This chapter uses only the positive square root.",
+         "explanation": "Both 8 and −8 give 64 when squared, but a side length cannot be negative. The mat's side is 8 metres, the positive square root.",
          "src": [
           {
            "ch": 1,
@@ -2850,8 +2855,13 @@
            "p": 8
           }
          ],
+         "why": {
+          "Minus 8 does not square to 64": "Minus 8 does square to 64: (−8) × (−8) = 64. The reason for choosing 8 is that a length must be positive, not that −8 fails.",
+          "64 has only one square root": "64 has two integer square roots, 8 and −8. The chapter keeps the positive one for lengths.",
+          "8 plus minus 8 equals zero": "8 + (−8) = 0 is true, but that fact does not decide the side length. The positive root is used because lengths are positive."
+         },
          "anchor": "mathematics-g8-ch1-l4-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -3713,21 +3723,26 @@
          "tags": [
           "taxicab numbers"
          ],
-         "prompt": "What makes a number a taxicab number?",
+         "prompt": "Which sum of two cubes equals 1729?",
          "options": [
-          "Two equal sums of two cubes.",
-          "Only one sum of two cubes.",
-          "Two different sums of two cubes.",
-          "One sum of one perfect cube."
+          "7 cubed plus 11 cubed",
+          "9 cubed plus 10 cubed",
+          "8 cubed plus 11 cubed",
+          "9 cubed plus 11 cubed"
          ],
-         "answer": 2,
-         "explanation": "A taxicab number can be expressed as the sum of two cubes in two different ways.",
+         "answer": 1,
+         "explanation": "9³ = 729 and 10³ = 1000, so 729 + 1000 = 1729. 1729 is a taxicab number because it also has a second, different cube sum.",
          "src": [
           {
            "ch": 1,
            "p": 13
           }
          ],
+         "why": {
+          "8 cubed plus 11 cubed": "8³ = 512 and 11³ = 1331, giving 1843, not 1729.",
+          "7 cubed plus 11 cubed": "7³ = 343 and 11³ = 1331, giving 1674, not 1729.",
+          "9 cubed plus 11 cubed": "9³ = 729 and 11³ = 1331, giving 2060, not 1729."
+         },
          "anchor": "mathematics-g8-ch1-l5-a1",
          "focus": 2
         },
@@ -4617,6 +4632,37 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch1-l6-a8",
+         "difficulty": 2,
+         "tags": [
+          "prime-factors",
+          "factorisation"
+         ],
+         "prompt": "A number factorises as 2 × 2 × 2 × 5 × 5 × 5. What is its cube root?",
+         "options": [
+          "40",
+          "25",
+          "1000",
+          "10"
+         ],
+         "answer": 3,
+         "explanation": "Each prime appears three times in a cube, so the cube root takes one copy of each: 2 × 5 = 10. And 10³ = 1000, the original number.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 15
+          }
+         ],
+         "why": {
+          "25": "25 = 5 × 5, which uses the 5s twice and leaves the 2s out. The root needs one 2 and one 5.",
+          "40": "40 = 2 × 2 × 2 × 5, which stacks all three 2s but only one 5. The root uses one copy of each prime.",
+          "1000": "1000 is the cube itself, not its cube root. The root is the number that gives 1000 when cubed, which is 10."
+         },
+         "anchor": "mathematics-g8-ch1-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch1-l6-a5",
          "difficulty": 2,
@@ -4665,32 +4711,6 @@
          ],
          "anchor": "mathematics-g8-ch1-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch1-l6-a8",
-         "difficulty": 2,
-         "tags": [
-          "prime-factors",
-          "factorisation"
-         ],
-         "prompt": "What happens to each prime factor in a cube's prime factorisation?",
-         "options": [
-          "It changes position.",
-          "It appears three times.",
-          "It is joined together.",
-          "It is left out."
-         ],
-         "answer": 1,
-         "explanation": "The prime factorisation of a cube repeats each prime factor three times.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 15
-          }
-         ],
-         "anchor": "mathematics-g8-ch1-l6-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -5417,8 +5437,8 @@
           "Both A and R are true, and R is the correct explanation of A.",
           "A is false but R is true."
          ],
-         "answer": 1,
-         "explanation": "Both statements are true, but the square-number pattern does not determine the value 71.",
+         "answer": 2,
+         "explanation": "The 36th odd number is 36² − 35² = 1296 − 1225 = 71. Adding consecutive odd numbers gives consecutive squares, so the difference between consecutive square totals does determine the 36th odd number.",
          "anchor": "mathematics-g8-ch1-l3-a1",
          "focus": 0
         },
@@ -7367,21 +7387,26 @@
           "powers"
          ],
          "title": "Write the Factor Form",
-         "prompt": "How do you write three a-factors and two b-factors?",
+         "prompt": "A rectangle's area is a × a × a × b × b. Which power form is correct?",
          "options": [
-          "a squared b cubed",
-          "a to the power 3",
-          "a to the power 4",
-          "a cubed b squared"
+          "a cubed b squared",
+          "a times b to the power 5",
+          "a to the power 5, times b",
+          "a squared b cubed"
          ],
-         "answer": 3,
-         "explanation": "Three a-factors show a cubed, and two b-factors show b squared.",
+         "answer": 0,
+         "explanation": "There are three a-factors, so a is cubed, and two b-factors, so b is squared. Each exponent counts the factors of its own base.",
          "src": [
           {
            "ch": 2,
            "p": 22
           }
          ],
+         "why": {
+          "a squared b cubed": "This swaps the exponents: there are three a-factors, not two, and two b-factors, not three.",
+          "a to the power 5, times b": "This adds the a and b factors into one exponent. Powers of different bases cannot be combined that way.",
+          "a times b to the power 5": "This puts the exponent 5 on b. Only the two b-factors are squared, and the three a-factors are cubed."
+         },
          "anchor": "mathematics-g8-ch2-l2-a1",
          "focus": -1
         },
@@ -7844,23 +7869,28 @@
           "exponent"
          ],
          "title": "Find the Matching Expression",
-         "prompt": "Which expression is the power 3 to the 7?",
+         "prompt": "A classmate writes 3² × 3⁵ = 9⁷. What is the correct value of 3² × 3⁵?",
          "options": [
-          "3² times 3⁵",
-          "4² times 4⁵",
-          "3² times 2⁵",
-          "4³ times 4³"
+          "3 to the power 7",
+          "9 to the power 7",
+          "3 to the power 10",
+          "6 to the power 7"
          ],
          "answer": 0,
-         "explanation": "The power 3⁷ can be written as 3² times 3⁵.",
+         "explanation": "Powers with the same base are multiplied by adding the exponents: 2 + 5 = 7, so 3² × 3⁵ = 3⁷. The base stays 3; it is not multiplied.",
          "src": [
           {
            "ch": 2,
            "p": 24
           }
          ],
+         "why": {
+          "9 to the power 7": "This is the classmate's answer. She added the bases (3 × 3 = 9) as well as the exponents; only the exponents are added.",
+          "3 to the power 10": "This multiplies the exponents (2 × 5 = 10) instead of adding them.",
+          "6 to the power 7": "This adds the bases (3 + 3 = 6). The base does not change when multiplying powers of the same base."
+         },
          "anchor": "mathematics-g8-ch2-l3-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -8686,23 +8716,28 @@
           "halving",
           "units"
          ],
-         "prompt": "You erase half of a 16-unit line. How many units remain?",
+         "prompt": "A 16-unit line is halved three times. How many units remain?",
          "options": [
+          "8 units",
+          "13 units",
           "4 units",
-          "2 units",
-          "16 units",
-          "8 units"
+          "2 units"
          ],
          "answer": 3,
-         "explanation": "Half of 16 units is 8 units. Good choice!",
+         "explanation": "One halving leaves 8 units, two leave 4, and three leave 2: 16 ÷ 2 ÷ 2 ÷ 2 = 2 units.",
          "src": [
           {
            "ch": 2,
            "p": 27
           }
          ],
+         "why": {
+          "4 units": "4 units is the length after two halvings, not three.",
+          "8 units": "8 units is the length after one halving, not three.",
+          "13 units": "This subtracts 3 from 16. Halving divides by 2 each time, so the length shrinks much faster."
+         },
          "anchor": "mathematics-g8-ch2-l4-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "worked",
@@ -8814,6 +8849,37 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch2-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "negative powers",
+          "halving"
+         ],
+         "prompt": "A classmate says ten halvings of 16 give 2 to the minus 10, because each halving subtracts 1. What is the correct power?",
+         "options": [
+          "2 to the plus 6",
+          "2 to the minus 6",
+          "2 to the minus 10",
+          "2 to the minus 4"
+         ],
+         "answer": 1,
+         "explanation": "16 = 2⁴. Ten halvings subtract 10 from the exponent: 4 − 10 = −6, so the length is 2⁻⁶. The classmate forgot the starting length 2⁴.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 28
+          }
+         ],
+         "why": {
+          "2 to the minus 10": "This treats the starting length as 1 (2⁰). Starting from 16 = 2⁴ gives 2⁴⁻¹⁰ = 2⁻⁶.",
+          "2 to the plus 6": "The sign is wrong: halvings make the exponent smaller, so the result is a negative power.",
+          "2 to the minus 4": "This subtracts only 4. Ten halvings subtract 10 from the exponent."
+         },
+         "anchor": "mathematics-g8-ch2-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g8-ch2-l4-a4",
          "difficulty": 2,
@@ -8835,32 +8901,6 @@
          ],
          "anchor": "mathematics-g8-ch2-l4-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch2-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "negative powers",
-          "halving"
-         ],
-         "prompt": "Ten halvings of 16 units give which power?",
-         "options": [
-          "2 to the minus 6",
-          "2 to the plus 6",
-          "2 to the minus 4",
-          "2 to the minus 10"
-         ],
-         "answer": 0,
-         "explanation": "Ten halvings of 16 units give 2 to the minus 6. You found the negative exponent!",
-         "src": [
-          {
-           "ch": 2,
-           "p": 28
-          }
-         ],
-         "anchor": "mathematics-g8-ch2-l4-a1",
-         "focus": 2
         },
         {
          "type": "truefalse",
@@ -10403,8 +10443,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A game starts with 7 points and adds 2 points in each of 3 rounds. How many points are there after all the rounds?",
-         "explanation": "The game begins with 7 points. The total points added are 3 rounds multiplied by 2 points per round. 7 + 6 = 13 points.",
+         "prompt": "A game starts with 7 points and doubles its points in each of 3 rounds. How many points after all the rounds?",
+         "explanation": "Doubling three times multiplies by 2 × 2 × 2 = 8, so 7 × 8 = 56. Adding 2 points a round would give only 13.",
          "steps": [
           "The game begins with 7 points.",
           "The total points added are 3 rounds multiplied by 2 points per round.",
@@ -10484,12 +10524,16 @@
          },
          "options": [
           "13",
-          "21",
-          "10",
-          "27"
+          "42",
+          "56",
+          "21"
          ],
-         "answer": 0,
-         "why": {},
+         "answer": 2,
+         "why": {
+          "13": "This adds 2 points a round. The game doubles, so each round multiplies the total by 2.",
+          "42": "This multiplies 7 by 6. Three doublings multiply by 8, not 6.",
+          "21": "This multiplies 7 by 3, one factor for each round. Doubling multiplies by 2 each round, not by 1."
+         },
          "id": "mathematics-g8-ch2-l6-c2",
          "src": [
           {
@@ -10497,6 +10541,46 @@
            "p": 36
           }
          ],
+         "anchor": "mathematics-g8-ch2-l6-a1",
+         "focus": -1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g8-ch2-l6-a5",
+         "difficulty": 2,
+         "tags": [
+          "exponential growth",
+          "moon"
+         ],
+         "title": "Growth across the Moon distance",
+         "prompt": "Why does doubling a paper's thickness reach the Moon in only about 46 folds, while adding one sheet each time would need billions?",
+         "options": [
+          "The Moon is much closer than it looks",
+          "Each fold doubles the thickness, so growth multiplies, not adds",
+          "Folding makes the paper lighter, so it rises higher",
+          "Each fold adds 46 layers to the paper"
+         ],
+         "answer": 1,
+         "explanation": "Doubling gives 2, 4, 8, 16 and so on layers: the thickness is multiplied by 2 at every fold. Repeated multiplication grows far faster than adding one sheet at a time, so about 46 doublings span the distance.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 36
+          },
+          {
+           "ch": 2,
+           "p": 36
+          },
+          {
+           "ch": 2,
+           "p": 36
+          }
+         ],
+         "why": {
+          "Folding makes the paper lighter, so it rises higher": "Folding does not change the paper's weight or make it rise. The point is how fast the thickness grows.",
+          "Each fold adds 46 layers to the paper": "Each fold doubles the layers; it does not add a fixed 46 of them.",
+          "The Moon is much closer than it looks": "The Moon's distance is not the reason. Even a huge distance is crossed quickly when the thickness keeps doubling."
+         },
          "anchor": "mathematics-g8-ch2-l6-a1",
          "focus": -1
         },
@@ -10567,41 +10651,6 @@
          ],
          "anchor": "mathematics-g8-ch2-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch2-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "exponential growth",
-          "moon"
-         ],
-         "title": "Growth across the Moon distance",
-         "prompt": "The Moon distance takes only 46 folds with which growth?",
-         "options": [
-          "Missing information",
-          "Linear growth",
-          "Exponential growth",
-          "Reasonable assumptions"
-         ],
-         "answer": 2,
-         "explanation": "The same distance needs 46 folds with exponential growth.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 36
-          },
-          {
-           "ch": 2,
-           "p": 36
-          },
-          {
-           "ch": 2,
-           "p": 36
-          }
-         ],
-         "anchor": "mathematics-g8-ch2-l6-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -10699,8 +10748,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At a market stall, each box of sweets is worth 30 rupees on the first day. Each later box is worth 3 rupees more than the previous box. What is the value in rupees of the box on day 3?",
-         "explanation": "The first box is worth 30 rupees. Before day 3, there are 3 minus one equal increases of 3 rupees. 30 + 6 = 36 rupees.",
+         "prompt": "At a stall, the first box is worth 30 rupees, and each later box is worth 3 rupees more than the one before. On which day is a box worth 45 rupees?",
+         "explanation": "Day 1 is 30 rupees, so day n is 30 + 3(n − 1). For 45 rupees: 45 − 30 = 15, and 15 ÷ 3 = 5 increases, so the day is 1 + 5 = 6.",
          "steps": [
           "The first box is worth 30 rupees.",
           "Before day 3, there are 3 minus one equal increases of 3 rupees.",
@@ -10783,13 +10832,17 @@
           }
          },
          "options": [
-          "99",
-          "6",
-          "39",
-          "36"
+          "Day 15",
+          "Day 5",
+          "Day 7",
+          "Day 6"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "Day 5": "Day 5 is worth 30 + 3 × 4 = 42 rupees, three short of 45.",
+          "Day 7": "Day 7 is worth 30 + 3 × 6 = 48 rupees, three over 45.",
+          "Day 15": "This uses the difference 15 as the day number. The box gains 3 rupees a day, so 15 rupees takes 5 increases after day 1."
+         },
          "id": "mathematics-g8-ch2-l6-c4",
          "src": [
           {
@@ -13147,23 +13200,28 @@
           "food"
          ],
          "title": "Why Count Food?",
-         "prompt": "Why did early people count their food?",
+         "prompt": "A shepherd matches each cow with one stick. Every cow gets a stick and no stick is left. What can he conclude?",
          "options": [
-          "To track the days",
-          "To find the food amount",
-          "To write Roman symbols",
-          "To match cows and sticks"
+          "He has more cows than sticks",
+          "He has as many cows as sticks",
+          "He needs more sticks to count the cows",
+          "He has fewer cows than sticks"
          ],
          "answer": 1,
-         "explanation": "Counting helped early people know how much food they had.",
+         "explanation": "One-to-one matching pairs each cow with exactly one stick. If every cow is matched and no stick remains, the two groups have the same number.",
          "src": [
           {
            "ch": 3,
            "p": 49
           }
          ],
+         "why": {
+          "He has more cows than sticks": "If there were more cows, at least one cow would be left without a stick.",
+          "He has fewer cows than sticks": "If there were fewer cows, at least one stick would be left over.",
+          "He needs more sticks to count the cows": "The matching is already complete: every cow has a stick and no stick is left, so the two counts are equal."
+         },
          "anchor": "mathematics-g8-ch3-l2-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "worked",
@@ -14524,6 +14582,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch3-l3-a9",
+         "difficulty": 3,
+         "tags": [
+          "counting in twos",
+          "tally marks"
+         ],
+         "prompt": "A trader has 20 sacks. His helper makes one tally mark for every 2 sacks. How many marks does he make?",
+         "options": [
+          "10",
+          "20",
+          "2",
+          "40"
+         ],
+         "answer": 0,
+         "explanation": "Grouping 20 sacks in 2s gives 20 ÷ 2 = 10 marks, instead of one mark for each of the 20 sacks.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 55
+          },
+          {
+           "ch": 3,
+           "p": 57
+          }
+         ],
+         "why": {
+          "20": "20 marks would be one mark per sack, not one mark per 2 sacks.",
+          "2": "2 is the number of sacks per mark, not the total number of marks.",
+          "40": "40 would be two marks per sack. The helper makes one mark for every 2 sacks."
+         },
+         "anchor": "mathematics-g8-ch3-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g8-ch3-l3-a8",
          "difficulty": 3,
@@ -14546,36 +14639,6 @@
          ],
          "anchor": "mathematics-g8-ch3-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch3-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "counting in twos",
-          "tally marks"
-         ],
-         "prompt": "A trader counts in 2s. Why is this more efficient than making a mark for each object?",
-         "options": [
-          "More symbols are needed.",
-          "Fewer marks are needed.",
-          "More bones are needed.",
-          "Roman numerals are easier."
-         ],
-         "answer": 1,
-         "explanation": "Counting in 2s needs fewer marks than making one mark for each object.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 55
-          },
-          {
-           "ch": 3,
-           "p": 57
-          }
-         ],
-         "anchor": "mathematics-g8-ch3-l3-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -14994,26 +15057,33 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch3-l4-a3",
+         "type": "mcq",
+         "id": "mathematics-g8-ch3-l4-a2",
          "difficulty": 1,
          "tags": [
-          "base-5",
-          "landmark numbers"
+          "egyptian system",
+          "base"
          ],
-         "prompt": "In the new base-5 system, every landmark number is 5 times the previous one.",
-         "answer": true,
-         "explanation": "Each step in the new system multiplies by 5. You have spotted the base!",
+         "prompt": "An Egyptian landmark list is 1, 10, 100, 1000. Why is this system base-10?",
+         "options": [
+          "Each landmark is 10 times the one before it",
+          "Each landmark is 5 times the one before it",
+          "The first landmark is 1",
+          "The list has four landmarks"
+         ],
+         "answer": 0,
+         "explanation": "A base is the fixed multiplier between landmarks. Here 1 × 10 = 10, 10 × 10 = 100 and 100 × 10 = 1000, so the base is 10.",
          "src": [
-          {
-           "ch": 3,
-           "p": 63
-          },
           {
            "ch": 3,
            "p": 63
           }
          ],
+         "why": {
+          "Each landmark is 5 times the one before it": "5 times 1 gives 5, not 10. The multipliers here are all 10.",
+          "The list has four landmarks": "The number of landmarks does not set the base; the multiplier between them does.",
+          "The first landmark is 1": "Every landmark system starts at 1. What makes this one base-10 is the multiplier of 10."
+         },
          "anchor": "mathematics-g8-ch3-l4-a1",
          "focus": 0
         },
@@ -15055,29 +15125,28 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g8-ch3-l4-a2",
+         "type": "truefalse",
+         "id": "mathematics-g8-ch3-l4-a3",
          "difficulty": 1,
          "tags": [
-          "egyptian system",
-          "base"
+          "base-5",
+          "landmark numbers"
          ],
-         "prompt": "Which base was used for the Egyptian number system?",
-         "options": [
-          "Base-n",
-          "Base-10",
-          "Base-5"
-         ],
-         "answer": 1,
-         "explanation": "The Egyptian number system was a base-10 system. Good spotting!",
+         "prompt": "In the new base-5 system, every landmark number is 5 times the previous one.",
+         "answer": true,
+         "explanation": "Each step in the new system multiplies by 5. You have spotted the base!",
          "src": [
+          {
+           "ch": 3,
+           "p": 63
+          },
           {
            "ch": 3,
            "p": 63
           }
          ],
          "anchor": "mathematics-g8-ch3-l4-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -15450,20 +15519,20 @@
           "deep",
           "infer base"
          ],
-         "prompt": "One chart multiplies landmarks by 10. Another multiplies them by 5. Which match is correct?",
+         "prompt": "A number system has landmarks 1, 5, 25 and 125. What is its base?",
          "options": [
-          "The first system is base-10, and the second system is base-5.",
-          "Neither system has a base, because different multipliers cannot show bases.",
-          "The first system is base-5, and the second system is base-10.",
-          "Both systems are base-5, because every landmark system has one base."
+          "Base-5, because each landmark is 5 times the previous one",
+          "Base-125, because that is the largest landmark",
+          "Base-10, because the largest landmark is 125",
+          "Base-3, because there are four landmarks"
          ],
          "answer": 0,
          "why": {
-          "The first system is base-5, and the second system is base-10.": "You swap the base-10 and base-5 labels.",
-          "Both systems are base-5, because every landmark system has one base.": "You wrongly assume different multipliers can still mean the same base.",
-          "Neither system has a base, because different multipliers cannot show bases.": "You wrongly believe a base cannot have one fixed multiplier."
+          "Base-10, because the largest landmark is 125": "The largest landmark does not decide the base. The multiplier between neighbours does, and it is 5.",
+          "Base-3, because there are four landmarks": "Four landmarks give three steps, not a base of 3. The base is the multiplier, which is 5.",
+          "Base-125, because that is the largest landmark": "125 is a landmark, not the multiplier. Each step multiplies by 5."
          },
-         "explanation": "Multiplying landmarks by 10 identifies base-10, while multiplying by 5 identifies base-5.",
+         "explanation": "1 × 5 = 5, 5 × 5 = 25 and 25 × 5 = 125. The same multiplier, 5, takes each landmark to the next, so the base is 5.",
          "f": [
           "4.3",
           "4.5",
@@ -16825,23 +16894,28 @@
           "symbols",
           "digits"
          ],
-         "prompt": "Which group lists every symbol in the Hindu number system?",
+         "prompt": "The Hindu system is a place-value system. Why does 205 need the 0?",
          "options": [
-          "0 and 1",
-          "0 to 9",
-          "0 to 8",
-          "1 to 9"
+          "Because 2 + 0 + 5 must equal 7",
+          "Because 0 adds 200 to the number",
+          "Because every number must contain a zero",
+          "It holds the empty tens place, so 205 does not read as 25"
          ],
-         "answer": 1,
-         "explanation": "The Hindu number system uses all ten symbols from 0 to 9.",
+         "answer": 3,
+         "explanation": "In 205 the 2 is in the hundreds place and the 5 in the ones place. The 0 marks the empty tens place; without it the digits would slide along and the number would read as 25.",
          "src": [
           {
            "ch": 3,
            "p": 78
           }
          ],
+         "why": {
+          "Because 0 adds 200 to the number": "The 2 in the hundreds place, not the 0, gives the 200. The 0 only marks the empty tens place.",
+          "Because 2 + 0 + 5 must equal 7": "The digit sum is not the reason for the 0. The 0 keeps the 2 and the 5 in their correct places.",
+          "Because every number must contain a zero": "Most numbers contain no zero at all. 205 needs one only because its tens place is empty."
+         },
          "anchor": "mathematics-g8-ch3-l6-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -18603,23 +18677,28 @@
           "quadrilateral",
           "sides"
          ],
-         "prompt": "Which one is a quadrilateral?",
+         "prompt": "A square is also a rectangle. Which property does a square have that a rectangle need not have?",
          "options": [
-          "A shape with three sides",
-          "A four-sided figure",
-          "A shape with curved sides",
-          "A shape with five sides"
+          "Four right angles",
+          "All four sides equal",
+          "Opposite sides parallel",
+          "Two equal diagonals"
          ],
          "answer": 1,
-         "explanation": "A quadrilateral is the name used for four-sided figures.",
+         "explanation": "Every rectangle has four right angles, parallel opposite sides and equal diagonals. A square adds four equal sides, which a long rectangle does not have.",
          "src": [
           {
            "ch": 4,
            "p": 82
           }
          ],
+         "why": {
+          "Four right angles": "Every rectangle has four right angles, so this does not separate a square from a rectangle.",
+          "Opposite sides parallel": "Every rectangle has parallel opposite sides. A square's extra property is equal sides.",
+          "Two equal diagonals": "Every rectangle's diagonals are equal. That property does not single out a square."
+         },
          "anchor": "mathematics-g8-ch4-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -19878,15 +19957,15 @@
           "right-angles",
           "quadrilateral"
          ],
-         "prompt": "What happens when three angles of a quadrilateral are right angles?",
+         "prompt": "Three angles of a quadrilateral are 90°, 90° and 90°. What is the fourth angle, and why?",
          "options": [
-          "Three right angles are enough",
-          "The fourth angle is right",
-          "The diagonal disappears",
-          "The fourth angle is missing"
+          "180°, because a triangle has 180°",
+          "90°, because the four angles must total 360°",
+          "It cannot be found without a diagram",
+          "270°, because 360° − 90° = 270°"
          ],
          "answer": 1,
-         "explanation": "Three right angles make the fourth angle right too.",
+         "explanation": "The four angles of a quadrilateral total 360°. The three known angles total 270°, so the fourth is 360° − 270° = 90°.",
          "src": [
           {
            "ch": 4,
@@ -19897,6 +19976,11 @@
            "p": 95
           }
          ],
+         "why": {
+          "270°, because 360° − 90° = 270°": "This subtracts only one right angle. All three known angles, 270° in total, must be subtracted from 360°.",
+          "180°, because a triangle has 180°": "The 180° rule belongs to a triangle. This shape is a quadrilateral, whose angles total 360°.",
+          "It cannot be found without a diagram": "The angle sum fixes the fourth angle: 360° − 270° = 90°, so no diagram is needed."
+         },
          "anchor": "mathematics-g8-ch4-l2-a1",
          "focus": 2
         },
@@ -22520,15 +22604,15 @@
           "labelling",
           "sides"
          ],
-         "prompt": "Which label gives a kite correctly?",
+         "prompt": "A kite has one pair of adjacent equal sides of 4 cm and another pair of 6 cm. What is its perimeter?",
          "options": [
-          "AB = BC and CD = DA",
-          "AB = AC and CD = BD",
-          "AB = BC and CD = AC",
-          "AB = CD and BC = DA"
+          "20 cm",
+          "12 cm",
+          "10 cm",
+          "24 cm"
          ],
          "answer": 0,
-         "explanation": "AB and BC are one pair of equal neighbouring sides, and CD and DA are the other pair. This is because a kite has two pairs of neighbouring sides with equal lengths.",
+         "explanation": "The two pairs are 4 cm + 4 cm and 6 cm + 6 cm, so the perimeter is 4 + 4 + 6 + 6 = 20 cm.",
          "src": [
           {
            "ch": 4,
@@ -22539,6 +22623,11 @@
            "p": 105
           }
          ],
+         "why": {
+          "10 cm": "10 cm is just 4 + 6, one side from each pair. Both sides of each pair must be counted.",
+          "24 cm": "24 cm is 4 × 6, the product, not the distance around the kite.",
+          "12 cm": "12 cm uses 6 twice but leaves the 4 cm pair out. Add all four sides."
+         },
          "anchor": "mathematics-g8-ch4-l5-a1",
          "focus": 0
         },
@@ -24389,21 +24478,26 @@
           "consecutive numbers"
          ],
          "title": "Count the Sign Patterns",
-         "prompt": "How many possible sign patterns are there for four consecutive numbers?",
+         "prompt": "Four consecutive numbers have three gaps between them, and each gap can be + or −. Why are there eight sign patterns?",
          "options": [
-          "6",
-          "8",
-          "10",
-          "4"
+          "Because there are 4 numbers and 4 × 2 = 8",
+          "Because 8 is the next even number after 4",
+          "Because each number can be used twice",
+          "Each of the 3 gaps has 2 choices, and 2 × 2 × 2 = 8"
          ],
-         "answer": 1,
-         "explanation": "The text states that eight sign patterns are possible.",
+         "answer": 3,
+         "explanation": "Every sign pattern is a choice for each of the three gaps: 2 choices for the first, 2 for the second and 2 for the third, giving 2 × 2 × 2 = 8 patterns.",
          "src": [
           {
            "ch": 5,
            "p": 113
           }
          ],
+         "why": {
+          "Because there are 4 numbers and 4 × 2 = 8": "The 4 counts numbers, not gaps. Four consecutive numbers have only 3 gaps, and each gap has 2 choices.",
+          "Because 8 is the next even number after 4": "8 happens to be even, but that does not explain the count. The patterns come from three independent + or − choices.",
+          "Because each number can be used twice": "No number is used twice. The doubling comes from the two sign choices at each gap."
+         },
          "anchor": "mathematics-g8-ch5-l1-a1",
          "focus": 1
         },
@@ -25837,31 +25931,6 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g8-ch5-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "multiples"
-         ],
-         "prompt": "Two numbers are multiples of 2. Their sum is...",
-         "options": [
-          "Never a multiple of 2",
-          "A multiple of 2",
-          "Always odd",
-          "A remainder of 3"
-         ],
-         "answer": 1,
-         "explanation": "The sum of any two multiples of 2 is also a multiple of 2.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 118
-          }
-         ],
-         "anchor": "mathematics-g8-ch5-l3-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g8-ch5-l3-a7",
          "difficulty": 2,
          "tags": [
@@ -26079,6 +26148,26 @@
          ],
          "anchor": "mathematics-g8-ch5-l3-a1",
          "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g8-ch5-l3-a9",
+         "difficulty": 3,
+         "tags": [
+          "multiples",
+          "consecutive numbers"
+         ],
+         "prompt": "The product of five consecutive integers is always a multiple of 120.",
+         "answer": true,
+         "explanation": "The product of five consecutive integers is always a multiple of 120.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 148
+          }
+         ],
+         "anchor": "mathematics-g8-ch5-l3-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -26493,23 +26582,28 @@
           "digit-sum",
           "three"
          ],
-         "prompt": "Which rule checks divisibility by 3?",
+         "prompt": "Which of these numbers is divisible by 3?",
          "options": [
-          "Check divisibility by 2 and 8.",
-          "Check divisibility by 4 and 6.",
-          "Add all digits and check the sum.",
-          "Check only the units digit."
+          "544",
+          "543",
+          "541",
+          "542"
          ],
-         "answer": 2,
-         "explanation": "Add all the digits. The number is divisible by 3 if this sum is divisible by 3.",
+         "answer": 1,
+         "explanation": "Add the digits: 5 + 4 + 3 = 12, and 12 is divisible by 3, so 543 is too. The digit sums of 541, 542 and 544 are 10, 11 and 13.",
          "src": [
           {
            "ch": 5,
            "p": 126
           }
          ],
+         "why": {
+          "541": "5 + 4 + 1 = 10, which is not divisible by 3.",
+          "542": "5 + 4 + 2 = 11, which is not divisible by 3.",
+          "544": "5 + 4 + 4 = 13, which is not divisible by 3."
+         },
          "anchor": "mathematics-g8-ch5-l4-a6",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "worked",
@@ -31901,23 +31995,28 @@
           "changes"
          ],
          "title": "The New Numbers",
-         "prompt": "Which pair shows the new numbers?",
+         "prompt": "A rectangle is a units by b units. Its length grows by m and its width grows by n. Which expression gives the new area?",
          "options": [
-          "a + n and b + m",
-          "a + m and b + n",
-          "a + m and b − n",
-          "a − m and b − n"
+          "ab + an + bm",
+          "(a + b)(m + n)",
+          "ab + mn",
+          "ab + an + bm + mn"
          ],
-         "answer": 1,
-         "explanation": "The new numbers are a + m and b + n. This is because the changes m and n are added to a and b separately, which means each starting number gets its own change.",
+         "answer": 3,
+         "explanation": "The new sides are a + m and b + n, so the area is (a + m)(b + n) = ab + an + bm + mn. All four products must be counted.",
          "src": [
           {
            "ch": 6,
            "p": 139
           }
          ],
-         "anchor": "mathematics-g8-ch6-l2-a1",
-         "focus": 0
+         "why": {
+          "ab + mn": "This keeps the old area and adds only the new corner. The two strips an and bm are left out.",
+          "ab + an + bm": "This counts the old area and the two strips but misses the mn corner.",
+          "(a + b)(m + n)": "This multiplies the wrong pair of sums. The new sides are a + m and b + n, not a + b and m + n."
+         },
+         "anchor": "mathematics-g8-ch6-l2-a4",
+         "focus": -1
         },
         {
          "type": "worked",
@@ -34110,15 +34209,15 @@
           "quick calculation"
          ],
          "title": "Use the Quick Method",
-         "prompt": "Which expression calculates 197² using Sridharacharya's method?",
+         "prompt": "To find 197², a classmate writes 200² − 2 × 200 × 3. What must she add to finish the identity?",
          "options": [
-          "200 times 194, then take 9",
-          "200 plus 194, then add 9",
-          "200 plus 194, then take 9",
-          "200 times 194, then add 9"
+          "Take away 9",
+          "Add 3, which is 3",
+          "Add 200 × 3, which is 600",
+          "Add 3², which is 9"
          ],
          "answer": 3,
-         "explanation": "The modified identity gives 200 × 194 + 9 for 197².",
+         "explanation": "(a − b)² = a² − 2ab + b². With a = 200 and b = 3 she has the first two terms, so she must add b² = 9: 40000 − 1200 + 9 = 38809.",
          "src": [
           {
            "ch": 6,
@@ -34133,6 +34232,11 @@
            "p": 149
           }
          ],
+         "why": {
+          "Add 3, which is 3": "The last term is b² = 3² = 9, not b = 3.",
+          "Take away 9": "The square identity adds b². Subtracting 9 would give 38791, which is not 197².",
+          "Add 200 × 3, which is 600": "2 × 200 × 3 = 1200 is already subtracted. The missing term is b² = 9."
+         },
          "anchor": "mathematics-g8-ch6-l4-a1",
          "focus": -1
         },
@@ -42437,20 +42541,20 @@
           "case"
          ],
          "context": "A shopkeeper shares 12 counters equally, so each person gets 6 counters. He then changes the plan to the ratio 3 : 1, giving 9 counters and 3 counters. Later, 42 counters are shared in the ratio 4 : 3. Seven groups are needed, with 6 counters in each group, so the shares are 24 counters and 18 counters. The shopkeeper invests ₹75,000, while his partner invests ₹25,000; this investment ratio reduces to 3 : 1. Prashanti receives ₹3,000 and Bhuvan receives ₹1,000.",
-         "prompt": "What is the ratio of Prashanti’s profit to Bhuvan’s profit?",
+         "prompt": "Prashanti and Bhuvan share a profit in the ratio 3 : 1. Bhuvan receives ₹1,000. How much does Prashanti receive?",
          "options": [
-          "3 : 4",
-          "4 : 3",
-          "3 : 1",
-          "1 : 3"
+          "₹333",
+          "₹1,000",
+          "₹4,000",
+          "₹3,000"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "1 : 3": "Prashanti receives ₹3,000, which is three times Bhuvan’s ₹1,000.",
-          "4 : 3": "The ratio 4 : 3 was used for the counters, not the profit.",
-          "3 : 4": "The ratio 3 : 4 reverses the order of the parts."
+          "₹1,000": "₹1,000 is Bhuvan's single part. Prashanti has three parts, so she gets three times as much.",
+          "₹4,000": "₹4,000 is the whole profit (3 + 1 parts). Prashanti's share is only the 3 parts.",
+          "₹333": "₹333 comes from dividing ₹1,000 by 3. The ratio multiplies Bhuvan's part by 3, it does not divide."
          },
-         "explanation": "The profit amounts are in the ratio 3 : 1.",
+         "explanation": "The ratio 3 : 1 means Prashanti gets 3 parts for every 1 part Bhuvan gets. Bhuvan's part is ₹1,000, so Prashanti's three parts are ₹3,000.",
          "anchor": "mathematics-g8-ch7-l4-a1",
          "focus": -1
         },
@@ -54451,6 +54555,37 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch9-l6-a7",
+         "difficulty": 2,
+         "tags": [
+          "lotus",
+          "stem"
+         ],
+         "prompt": "In the lotus problem, subtracting x² gives 9 = 2x + 1. What is the total length of the stem, x + 1?",
+         "options": [
+          "9 units",
+          "4 units",
+          "3 units",
+          "5 units"
+         ],
+         "answer": 3,
+         "explanation": "9 = 2x + 1 gives 2x = 8, so x = 4. The stem is x + 1 = 4 + 1 = 5 units.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 52
+          }
+         ],
+         "why": {
+          "4 units": "4 is x, the water depth. The stem is x + 1, so its length is 5.",
+          "9 units": "9 is the constant on the left of the equation, not the stem's length.",
+          "3 units": "3 is the other side of the right triangle. The stem is the hypotenuse, x + 1 = 5."
+         },
+         "anchor": "mathematics-g8-ch9-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g8-ch9-l6-a5",
          "difficulty": 2,
@@ -54497,32 +54632,6 @@
          ],
          "anchor": "mathematics-g8-ch9-l6-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch9-l6-a7",
-         "difficulty": 2,
-         "tags": [
-          "lotus",
-          "stem"
-         ],
-         "prompt": "What is the total length of the lotus stem?",
-         "options": [
-          "2x + 1 unit",
-          "x units",
-          "3 units",
-          "x + 1 unit"
-         ],
-         "answer": 3,
-         "explanation": "The lotus stem has a total length of x + 1 unit.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 52
-          }
-         ],
-         "anchor": "mathematics-g8-ch9-l6-a1",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -64060,6 +64169,51 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch11-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "profile",
+          "solid",
+          "viewpoint"
+         ],
+         "title": "Find the matching profiles",
+         "prompt": "A child draws one profile of a solid and says it is the solid's only shape. What is wrong with this reasoning?",
+         "options": [
+          "Solids always look the same from every side",
+          "A solid can show different profiles from different viewpoints",
+          "Only the view from above counts",
+          "A profile has no outline"
+         ],
+         "answer": 1,
+         "explanation": "A profile is the outline seen from one viewpoint. Move the viewpoint, even directly above, and the outline can change, so one drawing does not fix the solid's shape.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 77
+          },
+          {
+           "ch": 11,
+           "p": 77
+          },
+          {
+           "ch": 11,
+           "p": 77
+          },
+          {
+           "ch": 11,
+           "p": 77
+          }
+         ],
+         "why": {
+          "A profile has no outline": "A profile is exactly an outline, the outline you see from a viewpoint.",
+          "Solids always look the same from every side": "The lesson says the opposite: one solid may look quite different from different sides.",
+          "Only the view from above counts": "The view from above is one valid viewpoint, but side views count too, and they can differ."
+         },
+         "anchor": "mathematics-g8-ch11-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g8-ch11-l3-a7",
          "difficulty": 2,
@@ -64079,46 +64233,6 @@
          ],
          "anchor": "mathematics-g8-ch11-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch11-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "profile",
-          "solid",
-          "viewpoint"
-         ],
-         "title": "Find the matching profiles",
-         "prompt": "Which pair of profiles does the text list for one case?",
-         "options": [
-          "rectangular and triangular",
-          "rectangular and circular",
-          "pentagonal and rectangular",
-          "circular and triangular"
-         ],
-         "answer": 3,
-         "explanation": "The text lists a solid with circular and triangular profiles.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 77
-          },
-          {
-           "ch": 11,
-           "p": 77
-          },
-          {
-           "ch": 11,
-           "p": 77
-          },
-          {
-           "ch": 11,
-           "p": 77
-          }
-         ],
-         "anchor": "mathematics-g8-ch11-l3-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -64919,21 +65033,26 @@
           "solid"
          ],
          "title": "Find the Face",
-         "prompt": "Which part is a face of a solid?",
+         "prompt": "A classmate calls the corner of a box a face. Which correction is right?",
          "options": [
-          "A foldable material",
-          "A side line segment",
-          "A meeting point",
-          "A flat boundary surface"
+          "It is a base, because a face is always the top",
+          "It is an edge, because a face is a line",
+          "It is a prism, because a face is a polygon",
+          "It is a vertex, because a face is a flat boundary surface"
          ],
          "answer": 3,
-         "explanation": "A face is the flat surface forming part of a solid’s boundary.",
+         "explanation": "A vertex is a point where edges meet, which is what the corner is. A face is a flat boundary surface; an edge is a line where two faces meet.",
          "src": [
           {
            "ch": 11,
            "p": 78
           }
          ],
+         "why": {
+          "It is an edge, because a face is a line": "An edge is a line where two faces meet, but a corner is a point, not a line.",
+          "It is a prism, because a face is a polygon": "A prism is a whole solid, not a part of one. The corner is a vertex.",
+          "It is a base, because a face is always the top": "A base is a face, but a corner is not a face at all. It is a vertex."
+         },
          "anchor": "mathematics-g8-ch11-l4-a1",
          "focus": 0
         },
@@ -68914,6 +69033,45 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch12-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "mean",
+          "data"
+         ],
+         "title": "The Class Mean",
+         "prompt": "Five numbers have a mean of 12. Four of them are 10, 10, 11 and 17. What is the fifth number?",
+         "options": [
+          "60",
+          "12",
+          "10",
+          "17"
+         ],
+         "answer": 1,
+         "explanation": "A mean of 12 over 5 numbers means the total is 5 × 12 = 60. The four known numbers add to 48, so the fifth is 60 − 48 = 12.",
+         "derived": [
+          "(10 + 10 + 11 + 17) / 4 = 48 / 4 = 12"
+         ],
+         "src": [
+          {
+           "ch": 12,
+           "p": 103
+          },
+          {
+           "ch": 12,
+           "p": 104
+          }
+         ],
+         "why": {
+          "10": "10 is one of the known numbers. The fifth number must make the total 60.",
+          "17": "17 is another known number, already counted in the sum 48.",
+          "60": "60 is the total of all five numbers, not the fifth number by itself."
+         },
+         "anchor": "mathematics-g8-ch12-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch12-l1-a7",
          "difficulty": 2,
@@ -68959,40 +69117,6 @@
          ],
          "anchor": "mathematics-g8-ch12-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch12-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "mean",
-          "data"
-         ],
-         "title": "The Class Mean",
-         "prompt": "What is the mean of 10, 10, 11 and 17?",
-         "options": [
-          "17",
-          "11",
-          "12",
-          "10"
-         ],
-         "answer": 2,
-         "explanation": "Adding gives 48, then dividing by 4 gives 12.",
-         "derived": [
-          "(10 + 10 + 11 + 17) / 4 = 48 / 4 = 12"
-         ],
-         "src": [
-          {
-           "ch": 12,
-           "p": 103
-          },
-          {
-           "ch": 12,
-           "p": 104
-          }
-         ],
-         "anchor": "mathematics-g8-ch12-l1-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -71171,15 +71295,15 @@
           "equation"
          ],
          "title": "Choose the Equation",
-         "prompt": "Which equation represents the wrestler's weights?",
+         "prompt": "Five wrestlers weigh 349, 381, 392, 400 and 410 kg. What is the median weight?",
          "options": [
-          "392 + w = 349",
-          "349 + w = 381",
-          "349 + w = 392",
-          "381 + w = 349"
+          "400 kg",
+          "381 kg",
+          "392 kg",
+          "386 kg"
          ],
          "answer": 2,
-         "explanation": "The wrestler's weights give the equation 349 + w = 392.",
+         "explanation": "The weights are already in order. The median is the middle value of five, which is the third one, 392 kg.",
          "src": [
           {
            "ch": 12,
@@ -71190,6 +71314,11 @@
            "p": 109
           }
          ],
+         "why": {
+          "381 kg": "381 kg is the second value. The median of five values is the third, with two on each side.",
+          "400 kg": "400 kg is the fourth value. Only 392 kg has two weights below and two above.",
+          "386 kg": "386 kg is the average of 381 and 392. That rule is for an even number of values; five values have a single middle one."
+         },
          "anchor": "mathematics-g8-ch12-l3-a5",
          "focus": -1
         },
@@ -82164,15 +82293,15 @@
           "perimeter",
           "regions"
          ],
-         "prompt": "Which statement about regions is true?",
+         "prompt": "A 6 cm by 4 cm rectangle and a 5 cm by 5 cm square both have a perimeter of 20 cm. What does this show?",
          "options": [
-          "Equal areas always mean equal perimeters.",
-          "Different perimeters cannot have different areas.",
-          "Equal perimeters can mean different areas.",
-          "Equal perimeters always mean equal areas."
+          "Equal perimeters always mean equal areas",
+          "Area cannot be found from length and width",
+          "The square has the larger perimeter",
+          "Equal perimeters can come with different areas"
          ],
-         "answer": 2,
-         "explanation": "Good thinking! The same perimeter can come with different areas.",
+         "answer": 3,
+         "explanation": "The rectangle's area is 6 × 4 = 24 cm² and the square's is 5 × 5 = 25 cm². Same perimeter, different areas.",
          "src": [
           {
            "ch": 14,
@@ -82183,6 +82312,11 @@
            "p": 150
           }
          ],
+         "why": {
+          "Equal perimeters always mean equal areas": "6 × 4 = 24 and 5 × 5 = 25, so equal perimeters give different areas here.",
+          "The square has the larger perimeter": "Both perimeters are 20 cm: 2 × (6 + 4) = 20 and 4 × 5 = 20.",
+          "Area cannot be found from length and width": "Area is length × width; the two areas here are 24 cm² and 25 cm²."
+         },
          "anchor": "mathematics-g8-ch14-l1-a1",
          "focus": 2
         },
