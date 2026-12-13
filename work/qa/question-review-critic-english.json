@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the books with the fewest fixes already written, spreading across grades. A book never reviewed counts as zero fixes.",
  "books": {
   "english-g2": {
@@ -43,9 +43,14 @@
    "note": "Second pass on the book (30 Nov read 30, this pass read 60). Faults were 61 per 100, the joint worst English book, and only 23 fixes existed. Read all 60 of the audit sample against the eight rules. 35 rewrites, each grounded in the lesson's own body, each passing the audit's own faults() with only the structural no-line-on-wrong-option left (ship cards carry no `why` array, so apply-question-fixes.py cannot write per-option lines for them). Correct options sit at 0.25 to 1.26 times the longest distractor. Source answer indices are mostly 0 because the build reshuffles options per id, so the pack order is what a child sees."
   },
   "english-g6": {
-   "last_reviewed": "2026-12-02",
-   "questions_read": 30,
-   "fixes_written": 30
+   "last_reviewed": "2026-12-14",
+   "questions_read": 90,
+   "fixes_written": 65,
+   "faults_per_100_before": 55,
+   "faults_per_100_after": null,
+   "published": null,
+   "live_verified": "the 30 fixes from 2 Dec read as 'already in place' against work/english-g6 with apply-question-fixes.py; this pass's 35 are in work/qa/question-fixes/english-g6 only. The teach lane applies them and the integrator publishes, so the next pass reads them back from https://hooty.org/content/packs/english-g6/pack.json.",
+   "note": "First full sample on the book: 30 cards read on 2 Dec, 60 now, 90 in all. Fault count is 55 per 100 over 360 questions (141 no-reason-given, 47 no-line-on-wrong-option). Read all 60 of the audit sample against the nine rules and rewrote 35: 31 of them the 2-3 fault cards, 4 explanation-or-shape repairs. Every after-block passes the audit's own faults() with no fault left (imported tools/question-audit.py in the same run that wrote the files, not eyeballed), every wrong option carries its own why line in a dict, correct option 0.96 to 1.37 times the longest distractor against the audit's 1.4 bar, and the build's seeded shuffle (random.Random of the pack id, reproduced from assemble-pack.py) puts the right answer at slots 0/1/2/3 as 9/9/9/8. Every before-block was located in the hooty-build work/english-g6 sources with apply-question-fixes.py's own locate()+matches() and a dry apply_fix run: 35 would apply, 0 refused, 0 missing, 0 unfair, and the 30 older files all report already in place. The sample was ch1-heavy (30 of 60), so ch2-ch5 got 23 of the 35 rewrites to spread the work."
   },
   "english-g3": {
    "last_reviewed": "2026-12-11",
@@ -99,12 +104,12 @@
   }
  },
  "live_check_this_pass": {
-  "book": "english-g7",
-  "checked_at": "2026-12-13T20:30+05:30",
-  "result": "All 60 g7 fix files are live in https://hooty.org/content/packs/english-g7/pack.json: 60 of 60 prompts match the rewritten text, 0 still carry the before text, 0 ids missing. ch1-l1-a2 now reads 'Which words tell you that Jahnavi lives near the sea?' and ch1-l1-a5 'Which detail best shows that Jahnavi is curious about the world?'. The 13 Dec pass (35 rewrites) shipped on top of the 25 from 7 Dec.",
-  "note": "Script loads every g7 fix file, finds the id in the live pack and compares prompt plus the correct option's text."
+  "book": "english-g2",
+  "checked_at": "2026-12-14T04:40+05:30",
+  "result": "All 35 fixes from the 13 Dec pass are live in https://hooty.org/content/packs/english-g2/pack.json: 35 of 35 prompts match the rewritten text, 0 still carry the before text, 0 ids missing. ch1-l1-a8 now reads 'Your friend says this bicycle can leave its track. What is wrong with it?' and ch1-l2-a7 'Which sentence uses the word 'pedal' in the right way?'.",
+  "note": "Script loaded the 35 fix files written on 13 Dec (by mtime), found each id in the live pack and compared prompt plus the correct option's text: 35 match, 0 stale, 0 missing. The 12 earlier g2 fixes were not re-checked this pass."
  },
- "next": "english-g6 (55 per 100, 30 fixes, last read 2 Dec on only 30 cards) is the English book with the fewest fixes now; then english-g1 (55 per 100, 13 fixes). g2 still has 312 no-reason-given and 109 no-line cards open after this pass, and 14 of the 60 sampled cards were left unfixed (mostly ch1-l4 duplicate lookups and the exam cards whose lesson has no concept body).",
+ "next": "english-g8 is now the English book with the fewest fixes (13) at 68 faults per 100, ahead of english-g1 (13 fixes, 55 per 100) and english-g10 (15 fixes, 58 per 100). g6 still has 106 no-reason-given and 12 no-line-on-wrong-option open after this pass; the 3 feedback-is-not-a-reason cards (ch3-l5-d4, ch4-l2-a4, ch4-l5-d1) are outside the sample and untouched.",
  "trail": [
   {
    "date": "2026-12-09",
@@ -168,6 +173,13 @@
    "read": 60,
    "wrote": 35,
    "note": "second pass on the book; 35 rewrites validated against hooty-build sources with the apply script's own matcher (35 applied, 0 refused); live check of english-g7 passed 60/60"
+  },
+  {
+   "date": "2026-12-14",
+   "book": "english-g6",
+   "read": 60,
+   "wrote": 35,
+   "note": "first full 60-card sample on g6; 35 rewrites validated against hooty-build sources with the apply script's own matcher (35 applied, 0 refused); live check of english-g2 passed 35/35"
   }
  ]
 }
