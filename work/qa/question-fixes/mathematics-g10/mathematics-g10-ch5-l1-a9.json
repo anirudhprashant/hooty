@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch5-l1",
+ "id": "mathematics-g10-ch5-l1-a9",
+ "fails": [
+  "recall-of-story-detail",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Shakila puts ₹200 into the box when her daughter is how old?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "The ₹200 deposit is third. It follows ₹100 and ₹150."
+ },
+ "after": {
+  "prompt": "Shakila puts ₹100 in the box on her daughter's first birthday, then ₹50 more each birthday (₹150 at 2, ₹200 at 3). How much does she put in on the fifth birthday?",
+  "options": [
+   "₹300",
+   "₹250",
+   "₹350",
+   "₹400"
+  ],
+  "answer": 0,
+  "explanation": "The deposits are 100, 150, 200, ..., an AP with first term 100 and common difference 50. The 5th birthday gets 100 + 4 × 50 = ₹300.",
+  "why": {
+   "₹250": "₹250 is only one more ₹50 step after ₹200; the 5th birthday is two steps after the 3rd.",
+   "₹350": "₹350 is the sixth deposit (100 + 5 × 50), one birthday too late.",
+   "₹400": "₹400 doubles the ₹200; the pattern adds ₹50 each time, not doubles."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

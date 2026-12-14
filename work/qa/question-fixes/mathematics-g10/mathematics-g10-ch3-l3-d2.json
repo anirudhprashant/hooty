@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch3-l3",
+ "id": "mathematics-g10-ch3-l3-d2",
+ "fails": [
+  "options-are-permutations",
+  "no-reason-given",
+  "needs-a-figure-the-card-does-not-carry"
+ ],
+ "before": {
+  "prompt": "Two walking routes are shown as graph lines. They meet at (6, 0). What pair solves both route rules?",
+  "options": [
+   "x = 6 and y = 0",
+   "x = 0 and y = 6",
+   "x = 6 and y = 6",
+   "x = 0 and y = 0"
+  ],
+  "answer": 0,
+  "explanation": "Right: the meeting point gives x = 6 and y = 0."
+ },
+ "after": {
+  "prompt": "Two routes are graphed from x + y = 6 and x − y = 6. They meet at one point. Which pair of values solves both equations?",
+  "options": [
+   "x = 6 and y = 0",
+   "x = 0 and y = 6",
+   "x = 3 and y = 3",
+   "x = 6 and y = 6"
+  ],
+  "answer": 0,
+  "explanation": "Adding the equations gives 2x = 12, so x = 6; then 6 + y = 6 gives y = 0. The point (6, 0) satisfies both equations.",
+  "why": {
+   "x = 0 and y = 6": "This satisfies x + y = 6 but gives x − y = −6, not 6.",
+   "x = 3 and y = 3": "This satisfies x + y = 6 but gives x − y = 0, not 6.",
+   "x = 6 and y = 6": "This gives x + y = 12, so it is on neither line."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

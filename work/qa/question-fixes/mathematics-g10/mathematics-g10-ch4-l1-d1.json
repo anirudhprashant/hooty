@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l1",
+ "id": "mathematics-g10-ch4-l1-d1",
+ "fails": [
+  "options-are-permutations",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Let x be a school garden's breadth in metres. Its length is one metre more than twice its breadth. Its area is 300 square metres. Which equation finds the breadth?",
+  "options": [
+   "2x² + x – 300 = 0",
+   "2x² + x + 300 = 0",
+   "2x² – x – 300 = 0",
+   "2x² – x + 300 = 0"
+  ],
+  "answer": 0,
+  "explanation": "This correctly expands the area x(2x+1) and subtracts 300."
+ },
+ "after": {
+  "prompt": "A school garden's breadth is x metres. Its length is one metre more than twice its breadth, and its area is 300 square metres. Which equation finds x?",
+  "options": [
+   "x(2x + 1) = 300",
+   "x(x + 1) = 300",
+   "2x(2x + 1) = 300",
+   "x + (2x + 1) = 300"
+  ],
+  "answer": 0,
+  "explanation": "The length is 2x + 1 metres, and area is breadth × length, so x(2x + 1) = 300. Expanding gives 2x² + x − 300 = 0.",
+  "why": {
+   "x(x + 1) = 300": "This uses length x + 1, which forgets to double the breadth.",
+   "2x(2x + 1) = 300": "This doubles the breadth twice: length is 2x + 1, not 2x times (2x + 1).",
+   "x + (2x + 1) = 300": "Adding breadth and length gives a perimeter-style sum, not an area."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

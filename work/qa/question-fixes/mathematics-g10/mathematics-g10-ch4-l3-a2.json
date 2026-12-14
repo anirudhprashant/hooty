@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l3",
+ "id": "mathematics-g10-ch4-l3-a2",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What should you do before deciding whether an equation is quadratic?",
+  "options": [
+   "Simplify it before deciding.",
+   "Decide from its first appearance.",
+   "Treat every equation as quadratic.",
+   "Ignore the simplified form."
+  ],
+  "answer": 0,
+  "explanation": "Simplifying reveals the actual form before you decide."
+ },
+ "after": {
+  "prompt": "(x + 4)² = x² + 7x + 4 looks quadratic. What happens when you simplify it?",
+  "options": [
+   "It becomes x + 12 = 0, which is linear.",
+   "It stays quadratic because the square cannot be removed.",
+   "It becomes 8x + 16 = x² + 7x + 4, which is quadratic.",
+   "It becomes 12 = 0, a false statement."
+  ],
+  "answer": 0,
+  "explanation": "Expanding the left side gives x² + 8x + 16. Subtracting x² + 7x + 4 from both sides leaves x + 12 = 0, a linear equation, so the original is not quadratic.",
+  "why": {
+   "It stays quadratic because the square cannot be removed.": "Expanding removes the bracket and the x² terms cancel, leaving degree 1.",
+   "It becomes 8x + 16 = x² + 7x + 4, which is quadratic.": "This stops before collecting all terms; moving everything to one side cancels x².",
+   "It becomes 12 = 0, a false statement.": "Subtracting gives x + 12 = 0, not 12 = 0; x = −12 solves it."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

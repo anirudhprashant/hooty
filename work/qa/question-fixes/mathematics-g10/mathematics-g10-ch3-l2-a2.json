@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch3-l2",
+ "id": "mathematics-g10-ch3-l2-a2",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which definition describes an inconsistent pair?",
+  "options": [
+   "A pair of linear equations with no solution.",
+   "A pair of linear equations with a solution.",
+   "A pair with infinitely many common solutions.",
+   "A pair whose lines meet at one point."
+  ],
+  "answer": 0,
+  "explanation": "An inconsistent pair has equations with no common solution."
+ },
+ "after": {
+  "prompt": "Which pair of linear equations is inconsistent?",
+  "options": [
+   "x + 2y = 4 and 3x + 6y = 15",
+   "x + 2y = 4 and 3x + 6y = 12",
+   "x + 2y = 4 and x − 2y = 4",
+   "x + 2y = 4 and 2x + y = 4"
+  ],
+  "answer": 0,
+  "explanation": "In the first pair the x and y coefficients are in the ratio 1 : 3 (1/3 = 2/6), but the constants are not (4/15 ≠ 1/3). Equal coefficient ratios with a different constant ratio means parallel lines, so there is no solution.",
+  "why": {
+   "x + 2y = 4 and 3x + 6y = 12": "Here the constants share the ratio too (4/12 = 1/3), so the lines coincide and the pair has infinitely many solutions.",
+   "x + 2y = 4 and x − 2y = 4": "The coefficients are not proportional, so the lines meet at one point.",
+   "x + 2y = 4 and 2x + y = 4": "The coefficients are not proportional, so the lines meet at one point."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}
