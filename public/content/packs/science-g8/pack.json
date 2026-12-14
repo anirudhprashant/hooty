@@ -519,7 +519,7 @@
           "A longer story that explains why the guess feels right.": "A story cannot replace observations that check the idea.",
           "A prettier name that makes the idea sound more scientific.": "A name cannot show whether observations support the idea."
          },
-         "explanation": "Facts need to be found through investigation, not feeling alone.",
+         "explanation": "Before accepting the guess, an observation or experiment is needed to check it. This is because you can design experiments to answer questions, and observations are things you notice that improve your understanding.",
          "f": [
           "1.4",
           "1.6",
@@ -591,18 +591,18 @@
          ],
          "prompt": "One question is answered, but curiosity remains. What is best next?",
          "options": [
-          "Repeat the answered question without learning anything new.",
-          "Change the old question so the new answer seems certain.",
+          "Stop searching because one question now has an answer.",
           "Ask a new focused question and explore it carefully.",
-          "Stop searching because one question now has an answer."
+          "Repeat the answered question without learning anything new.",
+          "Change the old question so the new answer seems certain."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Stop searching because one question now has an answer.": "One answer does not remove every question from deeper exploration.",
-          "Change the old question so the new answer seems certain.": "Changing the question to fit an answer does not find new facts.",
-          "Repeat the answered question without learning anything new.": "Repeating an answered question does not explore what remains unknown."
+          "Repeat the answered question without learning anything new.": "Curiosity moves the child toward the unknown through new questions.",
+          "Change the old question so the new answer seems certain.": "One answer does not remove every question from deeper exploration.",
+          "Stop searching because one question now has an answer.": "Repeating an answered question does not explore what remains unknown."
          },
-         "explanation": "Curiosity moves the child toward the unknown through new questions.",
+         "explanation": "Ask a new focused question and explore it carefully. This is because curiosity helps you move towards the unknown, and exploration opens new questions.",
          "f": [
           "1.2",
           "1.5",
@@ -1176,16 +1176,16 @@
          "options": [
           "The bicycle slows down.",
           "The bicycle speeds up.",
-          "The bicycle changes direction.",
-          "The bicycle keeps its speed."
+          "The bicycle keeps its speed.",
+          "The bicycle changes direction."
          ],
          "answer": 0,
          "why": {
           "The bicycle speeds up.": "This confuses braking with a force that speeds up movement.",
-          "The bicycle keeps its speed.": "This overlooks the braking force acting on the bicycle.",
-          "The bicycle changes direction.": "This confuses slowing down with changing direction."
+          "The bicycle changes direction.": "This overlooks the braking force acting on the bicycle.",
+          "The bicycle keeps its speed.": "This confuses slowing down with changing direction."
          },
-         "explanation": "Braking uses a force that slows down the moving bicycle.",
+         "explanation": "A moving bicycle slows down when its brake is pressed. This is because a force can slow down a moving object.",
          "f": [
           "2.8",
           "2.9"
@@ -2675,18 +2675,18 @@
          ],
          "prompt": "A child changes the dough thickness and keeps the oil temperature the same. What should be measured?",
          "options": [
-          "Thickness of the dough after it puffs.",
-          "Seconds until each puri puffs up.",
           "Temperature of the dough before frying.",
-          "Seconds before the oil becomes hot."
+          "Thickness of the dough after it puffs.",
+          "Seconds before the oil becomes hot.",
+          "Seconds until each puri puffs up."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Seconds before the oil becomes hot.": "This times the oil's heating, not the puri's puffing.",
-          "Thickness of the dough after it puffs.": "This records dough after puffing, not the puffing time.",
-          "Temperature of the dough before frying.": "This measures the dough's start, not its puffing time."
+          "Thickness of the dough after it puffs.": "This measures the change in puffing time.",
+          "Temperature of the dough before frying.": "This records dough after puffing, not the puffing time.",
+          "Seconds before the oil becomes hot.": "This measures the dough's start, not its puffing time."
          },
-         "explanation": "This measures the change in puffing time.",
+         "explanation": "The child should measure the seconds until each puri puffs up. This is because changing one thing at a time and measuring the puffing time lets you measure the difference the dough thickness makes.",
          "f": [
           "5.6",
           "5.7",
@@ -2778,18 +2778,18 @@
          ],
          "prompt": "During a test, both dough thickness and oil temperature change. What problem does this cause?",
          "options": [
-          "The puri will certainly fail to puff up.",
           "These changes will always make the puri puff faster.",
+          "The two changes cannot be tested fairly on their own.",
           "Both puris will certainly puff up at once.",
-          "The two changes cannot be tested fairly on their own."
+          "The puri will certainly fail to puff up."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The puri will certainly fail to puff up.": "This wrongly assumes two changes will stop puffing.",
-          "Both puris will certainly puff up at once.": "This wrongly assumes two puris will puff at once.",
-          "These changes will always make the puri puff faster.": "This wrongly assumes two changes always speed up puffing."
+          "The puri will certainly fail to puff up.": "This follows the rule that only one thing changes.",
+          "These changes will always make the puri puff faster.": "This wrongly assumes two changes will stop puffing.",
+          "Both puris will certainly puff up at once.": "This wrongly assumes two puris will puff at once."
          },
-         "explanation": "This follows the rule that only one thing changes.",
+         "explanation": "Changing both dough thickness and oil temperature means the two changes cannot be tested fairly on their own. This is because one thing at a time must change so the difference can be measured for that change.",
          "f": [
           "5.5",
           "5.10"
@@ -2817,18 +2817,18 @@
          ],
          "prompt": "Which set of notes best supports a puri experiment?",
          "options": [
+          "The final puffing time, with no other observations.",
           "No measurements or observations, only a final guess.",
-          "Puffing times, oil temperature, dough thickness, and all observations.",
           "How many puris looked tasty in the hot oil.",
-          "The final puffing time, with no other observations."
+          "Puffing times, oil temperature, dough thickness, and all observations."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The final puffing time, with no other observations.": "This leaves out other observations and the changed factors.",
+          "No measurements or observations, only a final guess.": "This records measurements and everything seen or sensed.",
           "How many puris looked tasty in the hot oil.": "This counts looks instead of measuring the puffing time.",
-          "No measurements or observations, only a final guess.": "This uses a guess instead of keeping evidence."
+          "The final puffing time, with no other observations.": "This uses a guess instead of keeping evidence."
          },
-         "explanation": "This records measurements and everything seen or sensed.",
+         "explanation": "The best notes include puffing times, oil temperature, dough thickness, and all observations. This is because a careful investigation keeps notes of everything you see or sense and measures the difference after one change.",
          "f": [
           "5.6",
           "5.8",
@@ -2960,18 +2960,18 @@
          "context": "A pupil watching a simple activity wondered why it behaved differently each time. Instead of accepting the first guess, the pupil asked a focused “Why?” and “How?” question, then designed an experiment to test it. Careful observation led to a new result and another question. The pupil also tried a creative idea, showing that investigation can grow as deeper exploration opens new questions.",
          "prompt": "If the new result raises another question, what should the pupil do next?",
          "options": [
-          "Stop investigating because the first experiment already produced a result.",
           "Turn the new question into a focused inquiry and test it with a designed experiment.",
-          "Use only the creative idea and leave careful observation out of the investigation.",
-          "Choose an easier question without making any further observations."
+          "Stop investigating because the first experiment already produced a result.",
+          "Choose an easier question without making any further observations.",
+          "Use only the creative idea and leave careful observation out of the investigation."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Stop investigating because the first experiment already produced a result.": "A result does not mean that every question has been answered.",
-          "Choose an easier question without making any further observations.": "Changing the question merely to make it easier avoids deeper exploration.",
-          "Use only the creative idea and leave careful observation out of the investigation.": "Good investigation needs both careful observation and creative thinking."
+          "Stop investigating because the first experiment already produced a result.": "The new question should guide another careful investigation.",
+          "Use only the creative idea and leave careful observation out of the investigation.": "Changing the question merely to make it easier avoids deeper exploration.",
+          "Choose an easier question without making any further observations.": "Good investigation needs both careful observation and creative thinking."
          },
-         "explanation": "The new question should guide another careful investigation.",
+         "explanation": "Turn the new question into a focused inquiry and test it with a designed experiment. This is because focused questions help you investigate carefully, so you can design experiments to answer your questions and make observations.",
          "anchor": "science-g8-ch1-l1-t1",
          "focus": -1
         },
@@ -2986,18 +2986,18 @@
          "context": "A pupil watching a simple activity wondered why it behaved differently each time. Instead of accepting the first guess, the pupil asked a focused “Why?” and “How?” question, then designed an experiment to test it. Careful observation led to a new result and another question. The pupil also tried a creative idea, showing that investigation can grow as deeper exploration opens new questions.",
          "prompt": "If careful observation and a creative idea suggest different explanations, what would be the best way to continue?",
          "options": [
-          "Accept whichever explanation was thought of first and ignore the other.",
           "Balance careful observation with creative thinking while investigating the question.",
+          "Accept whichever explanation was thought of first and ignore the other.",
           "Follow only the observation and reject every creative possibility.",
           "Follow only the creative idea and make no further observations."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Accept whichever explanation was thought of first and ignore the other.": "The first idea should still be tested rather than accepted automatically.",
+          "Accept whichever explanation was thought of first and ignore the other.": "Good investigation combines observation with imagination.",
           "Follow only the observation and reject every creative possibility.": "Observation provides important information that should not be ignored.",
           "Follow only the creative idea and make no further observations.": "Creative ideas also need careful investigation."
          },
-         "explanation": "Good investigation combines observation with imagination.",
+         "explanation": "Balance careful observation with creative thinking while investigating the question. This is because observations help improve your understanding, and curiosity helps you move towards the unknown.",
          "anchor": "science-g8-ch1-l1-t1",
          "focus": -1
         },
@@ -3154,18 +3154,18 @@
          "context": "A coastal town is preparing for a possible storm. A small difference in pressure has made a gentle breeze, but the difference is becoming stronger. Farmers worry because storms and cyclones influence farming and safety. In a home there, sugar dissolves in tea, illustrating the text's solution example. The particles in the gas around the town are able to roam freely.",
          "prompt": "Which particle fact best supports the movement of air in this case?",
          "options": [
-          "Particles in the gaseous state are nearly fixed, like particles in solids.",
           "Particles in the gaseous state can move freely.",
+          "Particles in the gaseous state are nearly fixed, like particles in solids.",
           "Particles can move only in pure substances, not in gases.",
           "A pressure difference can create wind without involving particle movement."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Particles in the gaseous state are nearly fixed, like particles in solids.": "Particles in solids cannot move much, unlike particles in gases.",
+          "Particles in the gaseous state are nearly fixed, like particles in solids.": "The fact about free movement in gases supports moving air.",
           "Particles can move only in pure substances, not in gases.": "The stated fact allows particles to move in gases, even though a gas is not a pure substance.",
           "A pressure difference can create wind without involving particle movement.": "The case connects pressure differences with particle movement rather than separating them."
          },
-         "explanation": "The fact about free movement in gases supports moving air.",
+         "explanation": "The fact that particles in the gaseous state can move freely best supports the movement of air. This is because everything is made of tiny particles, and in gases these particles can move freely, so pressure differences can make winds.",
          "anchor": "science-g8-ch1-l3-a1",
          "focus": -1
         },
@@ -3244,18 +3244,18 @@
          "context": "A student is planning a classroom display about light. The display includes a flat mirror, a curved mirror, a lens, and a rough wall. Light rays reflect from both kinds of mirror, and light bends when it passes through the lens. The rough wall also reflects light. The student draws the Moon’s illuminated part at different positions of Earth, Moon, and Sun. These changes produce the Moon’s visible phases, which humans used to create the first calendars.",
          "prompt": "The student wants to make an early calendar based on the display. What should the student use?",
          "options": [
-          "The light reflected from the classroom’s rough wall.",
-          "The bending of light through corrective glasses.",
           "The oxygen in Earth’s atmosphere.",
-          "The Moon’s pattern of changing illumination."
+          "The Moon’s pattern of changing illumination.",
+          "The bending of light through corrective glasses.",
+          "The light reflected from the classroom’s rough wall."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The oxygen in Earth’s atmosphere.": "Atmospheric oxygen is not the changing pattern used for those calendars.",
-          "The light reflected from the classroom’s rough wall.": "Reflection from the rough wall does not produce the Moon’s phases.",
-          "The bending of light through corrective glasses.": "Corrective glasses help vision but do not provide the lunar pattern used in calendars."
+          "The light reflected from the classroom’s rough wall.": "Humans used the Moon’s phases to create the first calendars.",
+          "The bending of light through corrective glasses.": "Atmospheric oxygen is not the changing pattern used for those calendars.",
+          "The oxygen in Earth’s atmosphere.": "Reflection from the rough wall does not produce the Moon’s phases."
          },
-         "explanation": "Humans used the Moon’s phases to create the first calendars.",
+         "explanation": "Use the Moon's pattern of changing illumination. This is because the Moon's illuminated part changes with the positions of Earth, Moon, and Sun, which produces visible phases.",
          "anchor": "science-g8-ch1-l4-t1",
          "focus": 0
         },
@@ -4026,18 +4026,18 @@
          ],
          "prompt": "The first lens looked like a lentil seed. A tiny object still cannot be seen. What should scientists try next?",
          "options": [
-          "Make the lenses more powerful, because tiny viewing needs better tools.",
-          "Stop using lenses, because human eyes can already see tiny things.",
           "Keep the lenses unchanged, because every tiny object is already visible.",
-          "Use a water flask, because it always works better than any lens."
+          "Stop using lenses, because human eyes can already see tiny things.",
+          "Use a water flask, because it always works better than any lens.",
+          "Make the lenses more powerful, because tiny viewing needs better tools."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Use a water flask, because it always works better than any lens.": "This wrongly treats a helpful water lens as better than every lens.",
           "Stop using lenses, because human eyes can already see tiny things.": "This wrongly ignores that eyes cannot see objects below a certain size.",
-          "Keep the lenses unchanged, because every tiny object is already visible.": "This wrongly assumes human eyes can see objects below the usual size limit."
+          "Keep the lenses unchanged, because every tiny object is already visible.": "Scientists later made lenses more powerful to improve tiny viewing.",
+          "Use a water flask, because it always works better than any lens.": "This wrongly assumes human eyes can see objects below the usual size limit."
          },
-         "explanation": "Scientists later made lenses more powerful to improve tiny viewing.",
+         "explanation": "Scientists should make the lenses more powerful to see tiny objects. This is because human eyes miss objects below a certain size, and more powerful lenses help us see tiny things.",
          "f": [
           "1.1",
           "1.2",
@@ -4076,17 +4076,17 @@
          "prompt": "Tiny creatures hide in clear water. What tool can show them?",
          "options": [
           "Use a microscope, because it revealed a hidden world of tiny creatures.",
-          "Use a book, because printed pages show living creatures better.",
+          "Use the first lens, because it reveals every hidden living creature.",
           "Use ordinary eyes, because hidden creatures are always easy to see.",
-          "Use the first lens, because it reveals every hidden living creature."
+          "Use a book, because printed pages show living creatures better."
          ],
          "answer": 0,
          "why": {
-          "Use the first lens, because it reveals every hidden living creature.": "This wrongly assumes the earliest lens was as useful as later microscopes.",
+          "Use a book, because printed pages show living creatures better.": "This wrongly assumes the earliest lens was as useful as later microscopes.",
           "Use ordinary eyes, because hidden creatures are always easy to see.": "This wrongly ignores the size limit of human eyes.",
-          "Use a book, because printed pages show living creatures better.": "This wrongly treats printed words as a tool for seeing actual creatures."
+          "Use the first lens, because it reveals every hidden living creature.": "This wrongly treats printed words as a tool for seeing actual creatures."
          },
-         "explanation": "The microscope revealed the hidden world of tiny living creatures.",
+         "explanation": "Use a microscope to show the tiny creatures hiding in clear water. This is because human eyes miss objects below a certain size, so a microscope helps us see tiny living creatures.",
          "f": [
           "1.1",
           "1.4",
@@ -4462,18 +4462,18 @@
          ],
          "prompt": "A cell's nucleus is damaged. What is most likely to happen?",
          "options": [
-          "Its cell wall may become weaker.",
-          "It may lose all of its chlorophyll.",
           "Its growth and activities may be affected.",
-          "Its stored substances may all disappear."
+          "Its stored substances may all disappear.",
+          "Its cell wall may become weaker.",
+          "It may lose all of its chlorophyll."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Its stored substances may all disappear.": "This mistake mixes up nucleus control with vacuole storage.",
-          "Its cell wall may become weaker.": "This mistake mixes up nucleus control with cell wall strength.",
-          "It may lose all of its chlorophyll.": "This mistake mixes up nucleus control with chlorophyll colour."
+          "Its cell wall may become weaker.": "The nucleus controls the activities and growth of a cell.",
+          "It may lose all of its chlorophyll.": "This mistake mixes up nucleus control with vacuole storage.",
+          "Its stored substances may all disappear.": "This mistake mixes up nucleus control with chlorophyll colour."
          },
-         "explanation": "The nucleus controls the activities and growth of a cell.",
+         "explanation": "If a cell’s nucleus is damaged, its growth and activities may be affected. This is because the nucleus controls cell activities and growth, so harm to it can disturb these processes.",
          "f": [
           "2.7",
           "2.8",
@@ -6034,17 +6034,17 @@
          "prompt": "A baker leaves dough in a warm place. What will happen next?",
          "options": [
           "The dough will rise and become soft and fluffy.",
-          "The dough will release nitrogen for nearby plants.",
+          "The dough will stay flat and become hard.",
           "The dough will lose its bubbles and become dry.",
-          "The dough will stay flat and become hard."
+          "The dough will release nitrogen for nearby plants."
          ],
          "answer": 0,
          "why": {
-          "The dough will stay flat and become hard.": "This ignores that yeast grows well and makes dough fluffy.",
+          "The dough will release nitrogen for nearby plants.": "This ignores that yeast grows well and makes dough fluffy.",
           "The dough will lose its bubbles and become dry.": "Yeast makes bubbles rather than removing them from dough.",
-          "The dough will release nitrogen for nearby plants.": "Rhizobium, not yeast, traps nitrogen for plants."
+          "The dough will stay flat and become hard.": "Rhizobium, not yeast, traps nitrogen for plants."
          },
-         "explanation": "Warm conditions help yeast grow, and carbon dioxide makes bubbles.",
+         "explanation": "In warm conditions, yeast grows, and carbon dioxide bubbles make the dough rise and become soft and fluffy. This is because yeast respires and breaks down food to release energy, which makes carbon dioxide bubbles.",
          "f": [
           "5.3",
           "5.5"
@@ -6494,17 +6494,17 @@
          "prompt": "A pond loses many microalgae. What may happen to aquatic animals?",
          "options": [
           "Some aquatic animals may have less food.",
+          "All aquatic animals may stop needing food.",
           "Some aquatic animals may find cleaner water.",
-          "Some aquatic animals may have more food.",
-          "All aquatic animals may stop needing food."
+          "Some aquatic animals may have more food."
          ],
          "answer": 0,
          "why": {
-          "Some aquatic animals may have more food.": "This reverses what happens when their food source falls.",
-          "All aquatic animals may stop needing food.": "This wrongly treats less food as no need for food.",
-          "Some aquatic animals may find cleaner water.": "This confuses cleaner water with a supply of animal food."
+          "Some aquatic animals may find cleaner water.": "This reverses what happens when their food source falls.",
+          "Some aquatic animals may have more food.": "This wrongly treats less food as no need for food.",
+          "All aquatic animals may stop needing food.": "This confuses cleaner water with a supply of animal food."
          },
-         "explanation": "Correct: many aquatic animals use microalgae as food.",
+         "explanation": "Some aquatic animals may have less food. This is because many animals that live in water eat microalgae, so fewer microalgae means less food.",
          "f": [
           "6.4"
          ],
@@ -6527,18 +6527,18 @@
          ],
          "prompt": "A farm makes biofuel from microalgae. What other benefit may happen?",
          "options": [
-          "Earth may gain more oxygen from this process.",
+          "People may gain health benefits from this process.",
           "Aquatic animals may get more food after the harvest.",
-          "The water may become cleaner during this process.",
-          "People may gain health benefits from this process."
+          "Earth may gain more oxygen from this process.",
+          "The water may become cleaner during this process."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "Earth may gain more oxygen from this process.": "Correct: microalgae help clean water and can make biofuel.",
           "Aquatic animals may get more food after the harvest.": "This wrongly assumes removal leaves more algae for animals.",
-          "People may gain health benefits from this process.": "This confuses biofuel making with using algae as supplements.",
-          "Earth may gain more oxygen from this process.": "This wrongly assumes harvesting will increase oxygen production."
+          "People may gain health benefits from this process.": "This wrongly assumes harvesting will increase oxygen production."
          },
-         "explanation": "Correct: microalgae help clean water and can make biofuel.",
+         "explanation": "The water may become cleaner during this process. This is because microalgae help clean water, so using them to make biofuel can also clean the water.",
          "f": [
           "6.3",
           "6.4",
@@ -6576,18 +6576,18 @@
          ],
          "prompt": "People remove many microalgae from a pond. Why is this a problem?",
          "options": [
-          "It can stop oxygen production in the pond.",
-          "It can make animals need less food.",
           "It can harm animals and the environment.",
+          "It can make animals need less food.",
+          "It can stop oxygen production in the pond.",
           "It can turn the pond completely clean."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "It can stop oxygen production in the pond.": "Correct: microalgae must be conserved to protect the environment.",
           "It can make animals need less food.": "This reverses the effect of losing an animal food source.",
-          "It can stop oxygen production in the pond.": "Fewer microalgae may reduce oxygen, not stop all production.",
           "It can turn the pond completely clean.": "Removing algae may reduce water cleaning, not complete it."
          },
-         "explanation": "Correct: microalgae must be conserved to protect the environment.",
+         "explanation": "Removing many microalgae can harm animals and the environment. This is because many animals that live in water eat them and they produce more than half of Earth's oxygen supply.",
          "f": [
           "6.3",
           "6.4",
@@ -6681,17 +6681,17 @@
          "prompt": "If scientists had not made lenses more powerful, what would likely have happened to the study of tiny living things?",
          "options": [
           "Building and using useful microscopes for tiny living things would have been harder.",
+          "Scientists would have needed no later improvements in lens power.",
           "Scientists would have used water-filled flasks for every observation of living creatures.",
-          "Scientists would have found it easier to see tiny living creatures without lenses.",
-          "Scientists would have needed no later improvements in lens power."
+          "Scientists would have found it easier to see tiny living creatures without lenses."
          ],
          "answer": 0,
          "why": {
-          "Scientists would have found it easier to see tiny living creatures without lenses.": "Unaided eyes cannot see objects below a certain size.",
-          "Scientists would have needed no later improvements in lens power.": "If power had not improved, later improvements would have been needed.",
-          "Scientists would have used water-filled flasks for every observation of living creatures.": "Water-filled flasks could enlarge views but were not described as full microscopes."
+          "Scientists would have used water-filled flasks for every observation of living creatures.": "Unaided eyes cannot see objects below a certain size.",
+          "Scientists would have found it easier to see tiny living creatures without lenses.": "If power had not improved, later improvements would have been needed.",
+          "Scientists would have needed no later improvements in lens power.": "Water-filled flasks could enlarge views but were not described as full microscopes."
          },
-         "explanation": "More powerful lenses helped make useful microscopes.",
+         "explanation": "Building and using useful microscopes for tiny living things would have been harder. This is because more powerful lenses help make microscopes more useful for exploring the hidden world of tiny living creatures.",
          "anchor": "science-g8-ch2-l1-a7",
          "focus": 1
         },
@@ -6970,18 +6970,18 @@
          "context": "A baker mixes dough and keeps it in a warm place so that yeast can grow well. The dough later becomes soft and fluffy, and its smell changes. In another kitchen, Lactobacillus helps ferment batter for idli and dosa. At the same time, Rhizobium bacteria live in swollen nodules on legume roots, where they trap nitrogen from the air and make it useful for plants.",
          "prompt": "If the baker moves the dough from the warm place to a cool place, what should the baker expect?",
          "options": [
-          "Yeast would probably grow at the same rate.",
-          "Yeast would probably grow much more quickly.",
           "Yeast would probably grow better than before.",
-          "Yeast would probably grow less well."
+          "Yeast would probably grow less well.",
+          "Yeast would probably grow much more quickly.",
+          "Yeast would probably grow at the same rate."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Yeast would probably grow better than before.": "Cooler conditions do not match the stated warm conditions for good growth.",
-          "Yeast would probably grow at the same rate.": "A change in temperature can affect how well yeast grows.",
-          "Yeast would probably grow much more quickly.": "Faster growth would not be expected from the change described."
+          "Yeast would probably grow at the same rate.": "Yeast is stated to grow well in warm conditions.",
+          "Yeast would probably grow much more quickly.": "Cooler conditions do not match the stated warm conditions for good growth.",
+          "Yeast would probably grow better than before.": "A change in temperature can affect how well yeast grows."
          },
-         "explanation": "Yeast is stated to grow well in warm conditions.",
+         "explanation": "Yeast would probably grow less well in the cool place. This is because yeast grows well in warm conditions, and a cool place is not warm.",
          "anchor": "science-g8-ch2-l5-t1",
          "focus": -1
         },
@@ -6997,17 +6997,17 @@
          "prompt": "Why did the dough’s smell change?",
          "options": [
           "Yeast produced a little alcohol.",
-          "Lactobacillus fed on milk sugar.",
           "Rhizobium trapped nitrogen from the air.",
-          "Yeast produced carbon dioxide."
+          "Yeast produced carbon dioxide.",
+          "Lactobacillus fed on milk sugar."
          ],
          "answer": 0,
          "why": {
-          "Yeast produced carbon dioxide.": "Carbon dioxide is responsible for bubbles in the dough.",
-          "Lactobacillus fed on milk sugar.": "Lactobacillus feeding on milk sugar does not explain this dough’s smell change.",
-          "Rhizobium trapped nitrogen from the air.": "Rhizobium traps nitrogen for plants rather than changing dough."
+          "Lactobacillus fed on milk sugar.": "Carbon dioxide is responsible for bubbles in the dough.",
+          "Rhizobium trapped nitrogen from the air.": "Lactobacillus feeding on milk sugar does not explain this dough’s smell change.",
+          "Yeast produced carbon dioxide.": "Rhizobium traps nitrogen for plants rather than changing dough."
          },
-         "explanation": "Yeast produces a little alcohol that changes the dough’s smell.",
+         "explanation": "Yeast produced a little alcohol. This is because a little alcohol in the dough changes the dough’s smell.",
          "anchor": "science-g8-ch2-l5-t1",
          "focus": 0
         },
@@ -7631,13 +7631,13 @@
          ],
          "prompt": "Which person shows health in the broadest sense?",
          "options": [
-          "A person who feels positive but cannot adjust well to peers",
           "A person with strong relationships who adjusts well to peers",
           "A person who adjusts well to peers but cannot handle difficulty",
-          "A person with no disease but weak relationships and negative thoughts"
+          "A person with no disease but weak relationships and negative thoughts",
+          "A person who feels positive but cannot adjust well to peers"
          ],
-         "answer": 1,
-         "explanation": "Strong relationships and adjusting well to peers both support health. Healthy people can also handle difficult situations well.",
+         "answer": 0,
+         "explanation": "A person with strong relationships who adjusts well to peers shows health in the broadest sense. This is because health includes physical, mental and social wellbeing, and Ayurveda describes true health as balance between body, mind and surroundings, so strong relationships support that balance.",
          "src": [
           {
            "ch": 3,
@@ -8249,17 +8249,17 @@
          "prompt": "You say sugary drinks are healthy because they taste nice. What is wrong with the reason?",
          "options": [
           "Taste does not show whether a sugary drink is healthy.",
-          "Taste proves that a sugary drink is a balanced meal.",
           "Taste proves that a sugary drink should be drunk daily.",
-          "Taste proves that a sugary drink contains whole grains."
+          "Taste proves that a sugary drink contains whole grains.",
+          "Taste proves that a sugary drink is a balanced meal."
          ],
          "answer": 0,
          "why": {
-          "Taste proves that a sugary drink contains whole grains.": "This wrongly treats a balanced diet as containing whole grains in drinks.",
-          "Taste proves that a sugary drink is a balanced meal.": "This wrongly treats a balanced drink as a balanced meal.",
-          "Taste proves that a sugary drink should be drunk daily.": "This wrongly assumes tasty drinks should be drunk daily."
+          "Taste proves that a sugary drink is a balanced meal.": "This wrongly treats a balanced diet as containing whole grains in drinks.",
+          "Taste proves that a sugary drink should be drunk daily.": "This wrongly treats a balanced drink as a balanced meal.",
+          "Taste proves that a sugary drink contains whole grains.": "This wrongly assumes tasty drinks should be drunk daily."
          },
-         "explanation": "Taste alone cannot show healthiness, and sugary drinks should be avoided.",
+         "explanation": "Taste does not show whether a sugary drink is healthy. This is because sugary drinks should be avoided, so a drink can be sugary and still not be a healthy choice.",
          "f": [
           "2.3"
          ],
@@ -9269,18 +9269,18 @@
          ],
          "prompt": "One child has a communicable disease. The children meet. What may happen?",
          "options": [
-          "The other child must feel pain and dizziness.",
           "The first child caught the disease from the second.",
-          "The other child may catch the disease.",
-          "The other child cannot catch this disease at all."
+          "The other child cannot catch this disease at all.",
+          "The other child must feel pain and dizziness.",
+          "The other child may catch the disease."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "The other child must feel pain and dizziness.": "This wrongly assumes that everyone must feel these two symptoms.",
-          "The other child cannot catch this disease at all.": "This directly contradicts the meaning of a communicable disease.",
-          "The first child caught the disease from the second.": "This reverses the direction in which the disease passed."
+          "The other child must feel pain and dizziness.": "Communicable diseases can pass between people.",
+          "The first child caught the disease from the second.": "This wrongly assumes that everyone must feel these two symptoms.",
+          "The other child cannot catch this disease at all.": "This reverses the direction in which the disease passed."
          },
-         "explanation": "Communicable diseases can pass between people.",
+         "explanation": "The child who meets the one with a communicable disease may catch it. This is because communicable diseases can pass from one person to another.",
          "f": [
           "4.10",
           "4.11"
@@ -10519,18 +10519,18 @@
          "context": "A student feels low after difficult lessons and also has trouble sleeping. The student eats fresh wholesome food suited to their body constitution, exercises regularly, keeps clean, and follows a calm bedtime routine. When problems arise, the student talks with friends and peers. The student also practices yoga, meditation and mindfulness. After making these habits part of daily life, the student feels better and handles school challenges more easily.",
          "prompt": "If the student stops exercising and replaces restful sleep with late-night screen use while keeping the food and calm-mind habits, what is most likely to happen?",
          "options": [
-          "Their overall wellbeing may weaken because exercise and restful sleep also support overall wellbeing.",
           "Their overall wellbeing will weaken only if a disease develops, because health means only the absence of disease.",
-          "Their overall wellbeing will improve because healthy food and a calm mind can replace exercise and restful sleep.",
-          "Their overall wellbeing will remain exactly the same because exercise and sleep are not part of health."
+          "Their overall wellbeing will remain exactly the same because exercise and sleep are not part of health.",
+          "Their overall wellbeing may weaken because exercise and restful sleep also support overall wellbeing.",
+          "Their overall wellbeing will improve because healthy food and a calm mind can replace exercise and restful sleep."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Their overall wellbeing will improve because healthy food and a calm mind can replace exercise and restful sleep.": "Healthy food and a calm mind support health, but they cannot replace exercise and restful sleep.",
-          "Their overall wellbeing will remain exactly the same because exercise and sleep are not part of health.": "Exercise and restful sleep are also important parts of a healthy daily life.",
-          "Their overall wellbeing will weaken only if a disease develops, because health means only the absence of disease.": "Health includes physical, mental and social wellbeing, not only the absence of disease."
+          "Their overall wellbeing will weaken only if a disease develops, because health means only the absence of disease.": "Exercise and restful sleep support overall wellbeing.",
+          "Their overall wellbeing will improve because healthy food and a calm mind can replace exercise and restful sleep.": "Exercise and restful sleep are also important parts of a healthy daily life.",
+          "Their overall wellbeing will remain exactly the same because exercise and sleep are not part of health.": "Health includes physical, mental and social wellbeing, not only the absence of disease."
          },
-         "explanation": "Exercise and restful sleep support overall wellbeing."
+         "explanation": "Their overall wellbeing may weaken if exercise and restful sleep are removed. This is because exercise and enough sleep are healthy habits that help maintain balance, so losing them can harm physical and mental wellbeing."
         },
         {
          "type": "mcq",
@@ -10625,18 +10625,18 @@
          "context": "A student often skips breakfast, eats fast food every day, drinks sugary drinks and spends much of the evening on a mobile phone. The student also sleeps very late and rarely plays outdoors. The student decides to improve the routine by eating balanced meals, limiting screen time, going outside for activity, sleeping enough and practising simple breathing exercises.",
          "prompt": "The student keeps eating fast food every day and skipping breakfast but starts walking outdoors each day. Which conclusion best matches the text?",
          "options": [
-          "Because outdoor activity has been added, the student no longer needs enough sleep.",
-          "Since walking outdoors is healthy, the eating and meal-skipping habits are no longer a concern.",
           "Since the student is active, daily fast food and skipped meals have become healthy habits.",
-          "The student has improved one healthy habit but still has unhealthy eating habits that should be changed."
+          "Since walking outdoors is healthy, the eating and meal-skipping habits are no longer a concern.",
+          "The student has improved one healthy habit but still has unhealthy eating habits that should be changed.",
+          "Because outdoor activity has been added, the student no longer needs enough sleep."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "Because outdoor activity has been added, the student no longer needs enough sleep.": "Healthy activity does not cancel unhealthy eating habits.",
           "Since walking outdoors is healthy, the eating and meal-skipping habits are no longer a concern.": "Eating fast food every day and skipping meals remain unhealthy.",
-          "Because outdoor activity has been added, the student no longer needs enough sleep.": "The body and mind still need enough sleep to rest and recover.",
-          "Since the student is active, daily fast food and skipped meals have become healthy habits.": "Outdoor activity does not make junk food or skipped meals healthy."
+          "Since the student is active, daily fast food and skipped meals have become healthy habits.": "The body and mind still need enough sleep to rest and recover."
          },
-         "explanation": "Healthy activity does not cancel unhealthy eating habits.",
+         "explanation": "The student has improved one healthy habit but still has unhealthy eating habits that should be changed. This is because staying healthy needs nutritious food, and a balanced diet includes fruits, vegetables and whole grains, while processed, fatty and sugary foods should be avoided.",
          "anchor": "science-g8-ch3-l2-t1",
          "focus": -1
         },
@@ -10845,18 +10845,18 @@
          "context": "A boy feels pain, tiredness and dizziness, so his body does not seem to be working normally. During a health check, a worker sees and records a sign because signs can be seen or measured. The worker checks whether an organ or organ system has stopped working properly and asks about nutrition and lifestyle. The boy’s illness may have been caused by bacteria, viruses, fungi, worms or protozoa, or by poor nutrition or an unhealthy lifestyle.",
          "prompt": "The boy later meets another person. What should the worker consider if his disease is communicable?",
          "options": [
-          "The disease must pass to the other person even if it is not communicable.",
           "The disease can pass only if the other person has poor nutrition.",
           "The disease cannot pass because symptoms are felt rather than seen.",
-          "The disease could pass from the boy to the other person."
+          "The disease could pass from the boy to the other person.",
+          "The disease must pass to the other person even if it is not communicable."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The disease must pass to the other person even if it is not communicable.": "A disease that is not communicable does not pass in this way.",
-          "The disease can pass only if the other person has poor nutrition.": "Poor nutrition is not a condition for a disease to pass between people.",
-          "The disease cannot pass because symptoms are felt rather than seen.": "The difference between signs and symptoms does not decide whether a disease can spread."
+          "The disease must pass to the other person even if it is not communicable.": "A communicable disease can pass from one person to another.",
+          "The disease can pass only if the other person has poor nutrition.": "A disease that is not communicable does not pass in this way.",
+          "The disease cannot pass because symptoms are felt rather than seen.": "Poor nutrition is not a condition for a disease to pass between people."
          },
-         "explanation": "A communicable disease can pass from one person to another.",
+         "explanation": "The disease could pass from the boy to the other person. This is because communicable diseases are caused by pathogens, which can spread from an infected person through coughing, sneezing or direct contact.",
          "anchor": "science-g8-ch3-l4-a1",
          "focus": -1
         },
@@ -11623,18 +11623,18 @@
          ],
          "prompt": "An iron nail is in a closed circuit with no separate magnet. What best explains what the nail does near iron paper clips?",
          "options": [
-          "It attracts clips because a separate magnet is present.",
-          "It attracts clips even after the current has stopped.",
+          "It attracts the clips because current has a magnetic effect.",
           "It pushes clips away because the iron nail is magnetic.",
-          "It attracts the clips because current has a magnetic effect."
+          "It attracts clips even after the current has stopped.",
+          "It attracts clips because a separate magnet is present."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "It pushes clips away because the iron nail is magnetic.": "A magnet-like nail attracts clips instead of pushing them away.",
-          "It attracts clips even after the current has stopped.": "The nail picked up clips while current flowed, not after it stopped.",
-          "It attracts clips because a separate magnet is present.": "The model had no separate magnet; current caused the effect."
+          "It attracts clips because a separate magnet is present.": "Current produced the magnetic effect that let the nail attract clips.",
+          "It attracts clips even after the current has stopped.": "A magnet-like nail attracts clips instead of pushing them away.",
+          "It pushes clips away because the iron nail is magnetic.": "The nail picked up clips while current flowed, not after it stopped."
          },
-         "explanation": "Current produced the magnetic effect that let the nail attract clips.",
+         "explanation": "The iron nail attracts the iron paper clips, which means current has a magnetic effect. This is because closing the circuit lets current flow, so the nail becomes magnetic even without a separate magnet.",
          "f": [
           "1.1",
           "1.2",
@@ -12152,7 +12152,7 @@
           "The current stays same, and the field strengthens.": "This wrongly assumes more cells do not increase current.",
           "The current stops, and the field disappears.": "This wrongly assumes more cells stop the current."
          },
-         "explanation": "More cells give a larger current and a stronger magnetic field.",
+         "explanation": "A battery with more cells makes the current larger, and the magnetic field becomes stronger. This is because more cells give a larger current, and more current makes a stronger magnetic field.",
          "f": [
           "2.8",
           "2.9"
@@ -13037,16 +13037,16 @@
          "options": [
           "Wire material, thickness, length, and current strength.",
           "Wire colour, thickness, length, and current strength.",
-          "Cell count and wire thickness.",
-          "Wire length and current strength."
+          "Wire length and current strength.",
+          "Cell count and wire thickness."
          ],
          "answer": 0,
          "why": {
           "Wire colour, thickness, length, and current strength.": "This mistake treats colour as a factor in heating.",
-          "Wire length and current strength.": "This mistake thinks length alone controls heating.",
-          "Cell count and wire thickness.": "This mistake ignores material, length, and current strength."
+          "Cell count and wire thickness.": "This mistake thinks length alone controls heating.",
+          "Wire length and current strength.": "This mistake ignores material, length, and current strength."
          },
-         "explanation": "This keeps every other heat factor the same.",
+         "explanation": "Wire material, thickness, length, and current strength must stay the same. This is because heat in a wire depends on material, thickness, length, current magnitude, and duration, so only flow time should change in this test.",
          "f": [
           "4.9"
          ],
@@ -13069,18 +13069,18 @@
          ],
          "prompt": "One wire is nichrome; one is copper. Which setup fairly tests material?",
          "options": [
-          "Same material, thickness, length, and flow time.",
-          "Same material, thickness, length, and current.",
           "Different thickness, length, current, and flow time.",
-          "Same thickness, length, current, and flow time."
+          "Same thickness, length, current, and flow time.",
+          "Same material, thickness, length, and current.",
+          "Same material, thickness, length, and flow time."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Different thickness, length, current, and flow time.": "Changing many factors makes the cause unclear.",
-          "Same material, thickness, length, and flow time.": "Keeping material the same prevents a comparison of materials.",
-          "Same material, thickness, length, and current.": "This ignores flow time, which also affects heat."
+          "Same material, thickness, length, and flow time.": "Material changes between wires, while the other factors stay the same.",
+          "Same material, thickness, length, and current.": "Changing many factors makes the cause unclear.",
+          "Different thickness, length, current, and flow time.": "Keeping material the same prevents a comparison of materials."
          },
-         "explanation": "Material changes between wires, while the other factors stay the same.",
+         "explanation": "The fair test keeps thickness, length, current magnitude, and flow time the same. This is because the wire material changes between the two wires, so the other heat factors must stay the same to test only material.",
          "f": [
           "4.3",
           "4.4",
@@ -14078,18 +14078,18 @@
          ],
          "prompt": "A child has a dry cell and a rechargeable battery. You want to use a battery again many times. Which one should they choose?",
          "options": [
-          "The thick moist paste.",
+          "The rechargeable battery.",
           "The dry cell.",
           "The zinc container.",
-          "The rechargeable battery."
+          "The thick moist paste."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "The thick moist paste.": "A rechargeable battery can be recharged and reused many times.",
           "The dry cell.": "A dry cell is single-use and must be disposed of after use.",
-          "The zinc container.": "The zinc container is only the negative part, not a complete battery.",
-          "The thick moist paste.": "The thick moist paste is the electrolyte, not a complete battery."
+          "The zinc container.": "The zinc container is only the negative part, not a complete battery."
          },
-         "explanation": "A rechargeable battery can be recharged and reused many times.",
+         "explanation": "Choose the rechargeable battery. This is because it can be recharged and reused many times, which saves money and reduces wastage.",
          "f": [
           "6.4",
           "6.5"
@@ -15775,18 +15775,18 @@
          ],
          "prompt": "A pull is a force. A child pulls a suitcase. What should your hand feel?",
          "options": [
-          "The suitcase feels no force from the pulling hand.",
-          "Your hand feels force only after the pull ends.",
           "Your hand feels no force while pulling it.",
-          "Your hand feels a force from the suitcase."
+          "Your hand feels a force from the suitcase.",
+          "Your hand feels force only after the pull ends.",
+          "The suitcase feels no force from the pulling hand."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Your hand feels no force while pulling it.": "This wrongly denies force on the hand during the interaction.",
-          "The suitcase feels no force from the pulling hand.": "This wrongly denies force on the suitcase during the interaction.",
-          "Your hand feels force only after the pull ends.": "This wrongly places the force after the interaction has ended."
+          "The suitcase feels no force from the pulling hand.": "The hand and suitcase each feel force from the other.",
+          "Your hand feels force only after the pull ends.": "This wrongly denies force on the hand during the interaction.",
+          "Your hand feels no force while pulling it.": "This wrongly denies force on the suitcase during the interaction."
          },
-         "explanation": "The hand and suitcase each feel force from the other.",
+         "explanation": "Your hand feels a force from the suitcase when a child pulls it. This is because a pull is an interaction, so the hand and suitcase each act on the other and each feel a force.",
          "f": [
           "2.2",
           "2.3",
@@ -15819,18 +15819,18 @@
          ],
          "prompt": "Each pull involves at least two objects. Two children pull opposite ends of a rope. What happens to both hands?",
          "options": [
-          "Neither child's hand feels a force from the rope.",
-          "Each child's hand feels a force from the rope.",
+          "Each child's hand feels force only from their own pull.",
           "One child's hand feels a force from the rope.",
-          "Each child's hand feels force only from their own pull."
+          "Neither child's hand feels a force from the rope.",
+          "Each child's hand feels a force from the rope."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "One child's hand feels a force from the rope.": "This wrongly thinks only one object can feel force.",
-          "Each child's hand feels force only from their own pull.": "This ignores that the other object also acts on each hand.",
-          "Neither child's hand feels a force from the rope.": "This wrongly denies force on both interacting objects."
+          "Neither child's hand feels a force from the rope.": "This wrongly thinks only one object can feel force.",
+          "One child's hand feels a force from the rope.": "Each child feels the rope's force during the interaction.",
+          "Each child's hand feels force only from their own pull.": "This wrongly denies force on both interacting objects."
          },
-         "explanation": "Each child feels the rope's force during the interaction.",
+         "explanation": "Each child's hand feels a force from the rope when two children pull opposite ends. This is because a pull is an interaction, which means the rope and each hand act on the other and each feels a force.",
          "f": [
           "2.2",
           "2.3",
@@ -15863,18 +15863,18 @@
          ],
          "prompt": "A push is a force. A child pushes a football with a foot. What should the foot feel during the push?",
          "options": [
-          "The foot feels a force from the football.",
           "The foot feels force only after the push ends.",
           "The football feels force, but the foot feels none.",
-          "The foot feels no force because the football moves."
+          "The foot feels no force because the football moves.",
+          "The foot feels a force from the football."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "The foot feels no force because the football moves.": "This wrongly thinks only the moving object feels force.",
-          "The foot feels force only after the push ends.": "This wrongly places the force after the interaction ends.",
-          "The football feels force, but the foot feels none.": "This wrongly denies force on the foot during the interaction."
+          "The foot feels force only after the push ends.": "The foot and football each feel force from the other.",
+          "The football feels force, but the foot feels none.": "This wrongly places the force after the interaction ends.",
+          "The foot feels no force because the football moves.": "This wrongly denies force on the foot during the interaction."
          },
-         "explanation": "The foot and football each feel force from the other.",
+         "explanation": "During the push, the foot feels a force from the football. This is because a push is an interaction, so the foot and football each act on the other and each feel a force.",
          "f": [
           "2.3",
           "2.6"
@@ -16421,18 +16421,18 @@
          ],
          "prompt": "Muscles contract and elongate to produce force. A child’s hands are away from a bag. Can the hands lift the bag this way?",
          "options": [
-          "No; only friction can provide lifting force.",
-          "Yes; the bag can move without contact.",
           "Yes; muscle force works without touch.",
-          "No; the hands must touch the bag."
+          "No; the hands must touch the bag.",
+          "Yes; the bag can move without contact.",
+          "No; only friction can provide lifting force."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Yes; muscle force works without touch.": "This mistake thinks muscle force can act on the bag without contact.",
-          "No; only friction can provide lifting force.": "This mistake treats friction as the force that lifts the bag.",
-          "Yes; the bag can move without contact.": "This mistake allows an object to move without contact."
+          "No; only friction can provide lifting force.": "Physical contact is needed for direct force.",
+          "Yes; the bag can move without contact.": "This mistake thinks muscle force can act on the bag without contact.",
+          "Yes; muscle force works without touch.": "This mistake treats friction as the force that lifts the bag."
          },
-         "explanation": "Physical contact is needed for direct force.",
+         "explanation": "The hands must touch the bag to lift it with muscular force. This is because muscular force is a contact force, which means it needs physical contact.",
          "f": [
           "3.1",
           "3.2",
@@ -16470,18 +16470,18 @@
          ],
          "prompt": "A rope can pass a pull from a hand to a cart. Which action shows this indirect contact?",
          "options": [
+          "The hand pulls the cart directly without using rope.",
           "The cart pulls the hand without touching the rope.",
-          "The hand pulls the rope, and the rope pulls the cart.",
           "The rope stays still while the cart moves by itself.",
-          "The hand pulls the cart directly without using rope."
+          "The hand pulls the rope, and the rope pulls the cart."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The hand pulls the cart directly without using rope.": "This mistake ignores the rope and shows direct contact.",
+          "The cart pulls the hand without touching the rope.": "A rope can provide indirect contact.",
           "The rope stays still while the cart moves by itself.": "This mistake thinks the cart can move through an untouched rope.",
-          "The cart pulls the hand without touching the rope.": "This mistake removes the rope and reverses who pulls whom."
+          "The hand pulls the cart directly without using rope.": "This mistake removes the rope and reverses who pulls whom."
          },
-         "explanation": "A rope can provide indirect contact.",
+         "explanation": "The hand pulls the rope, and the rope pulls the cart. This is because indirect contact uses a rope, so the hand's pull can pass to the cart through the rope.",
          "f": [
           "3.1",
           "3.2",
@@ -16558,18 +16558,18 @@
          ],
          "prompt": "The same toy moves over a rough floor and a smooth floor. Which observation fits the friction fact?",
          "options": [
+          "It slows more on the smooth floor.",
           "It moves the same on both floors.",
           "It slows more on the rough floor.",
-          "It slows more on the smooth floor.",
           "It slides more easily on the rough floor."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "It slows more on the smooth floor.": "This mistake reverses the comparison between rough and smooth surfaces.",
-          "It moves the same on both floors.": "This mistake ignores that friction depends on the surfaces.",
+          "It moves the same on both floors.": "Friction is greater on rough surfaces.",
+          "It slows more on the smooth floor.": "This mistake ignores that friction depends on the surfaces.",
           "It slides more easily on the rough floor.": "This mistake thinks greater friction makes sliding easier."
          },
-         "explanation": "Friction is greater on rough surfaces.",
+         "explanation": "It slows more on the rough floor. This is because friction is greater on rough surfaces, so it acts more against the toy's movement there.",
          "f": [
           "3.9",
           "3.12",
@@ -17051,17 +17051,17 @@
          "prompt": "A steel paper clip is held near a magnet without touching it. The clip moves toward the magnet. Why?",
          "options": [
           "The magnet pulls the steel clip with magnetic force.",
-          "The magnet and clip stick because they are touching.",
           "The paper clip moves because its static charge attracts.",
-          "The clip pulls the magnet because the air pushes it."
+          "The clip pulls the magnet because the air pushes it.",
+          "The magnet and clip stick because they are touching."
          ],
          "answer": 0,
          "why": {
-          "The clip pulls the magnet because the air pushes it.": "This mistake assumes moving air pushes the clip toward the magnet.",
-          "The magnet and clip stick because they are touching.": "This mistake assumes the clip and magnet actually touch.",
-          "The paper clip moves because its static charge attracts.": "This mistake mixes up static charge with magnetic attraction."
+          "The magnet and clip stick because they are touching.": "This mistake assumes moving air pushes the clip toward the magnet.",
+          "The paper clip moves because its static charge attracts.": "This mistake assumes the clip and magnet actually touch.",
+          "The clip pulls the magnet because the air pushes it.": "This mistake mixes up static charge with magnetic attraction."
          },
-         "explanation": "The magnet attracts magnetic material with magnetic force.",
+         "explanation": "The magnet pulls the steel clip with magnetic force. This is because a magnet attracts magnetic objects, so it can pull them without touching.",
          "f": [
           "4.1",
           "4.2",
@@ -17466,17 +17466,17 @@
          "prompt": "A spring balance's stretching shows an object's weight. Two different objects are tested. What does more stretching show?",
          "options": [
           "It shows a greater weight.",
+          "It shows a smaller weight.",
           "It shows no change in weight.",
-          "It shows a greater mass.",
-          "It shows a smaller weight."
+          "It shows a greater mass."
          ],
          "answer": 0,
          "why": {
-          "It shows a greater mass.": "This mistake confuses weight with mass.",
-          "It shows a smaller weight.": "This mistake reverses what more stretching shows.",
-          "It shows no change in weight.": "This mistake ignores that the stretching changed."
+          "It shows no change in weight.": "This mistake confuses weight with mass.",
+          "It shows a greater mass.": "This mistake reverses what more stretching shows.",
+          "It shows a smaller weight.": "This mistake ignores that the stretching changed."
          },
-         "explanation": "More stretching shows a greater weight.",
+         "explanation": "More stretching shows a greater weight. This is because the spring stretches when the Earth pulls a hanging object, so a stronger pull stretches it more.",
          "f": [
           "5.6",
           "5.7"
@@ -17505,17 +17505,17 @@
          "prompt": "A spring stretches because Earth pulls the hanging object. Two objects hang from one spring. What does more stretching show?",
          "options": [
           "The more-stretched object has more weight.",
+          "Both objects have equal weights.",
           "Their weights cannot be compared here.",
-          "The less-stretched object has more weight.",
-          "Both objects have equal weights."
+          "The less-stretched object has more weight."
          ],
          "answer": 0,
          "why": {
-          "The less-stretched object has more weight.": "This mistake reverses the link between weight and stretching.",
-          "Both objects have equal weights.": "This mistake assumes different objects stretch one spring equally.",
-          "Their weights cannot be compared here.": "This mistake ignores a clear difference in stretching."
+          "Their weights cannot be compared here.": "This mistake reverses the link between weight and stretching.",
+          "The less-stretched object has more weight.": "This mistake assumes different objects stretch one spring equally.",
+          "Both objects have equal weights.": "This mistake ignores a clear difference in stretching."
          },
-         "explanation": "More weight means a stronger pull, which stretches the spring more.",
+         "explanation": "The more-stretched object has more weight. This is because a stronger pull from the Earth stretches the spring more, and weight is the force of that pull.",
          "f": [
           "5.1",
           "5.2",
@@ -18164,18 +18164,18 @@
          ],
          "prompt": "Gravity pulls every object downwards. Why can an object still float?",
          "options": [
-          "Upthrust always pulls objects towards the bottom of liquids.",
-          "Gravity and upthrust can balance, so the object can float.",
           "Water removes gravity from every object that can float.",
-          "Gravity does not act on objects that are placed in liquids."
+          "Upthrust always pulls objects towards the bottom of liquids.",
+          "Gravity does not act on objects that are placed in liquids.",
+          "Gravity and upthrust can balance, so the object can float."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Gravity does not act on objects that are placed in liquids.": "This wrongly says Earth's gravity stops acting in liquids.",
-          "Upthrust always pulls objects towards the bottom of liquids.": "This reverses the upward direction of the buoyant force.",
-          "Water removes gravity from every object that can float.": "This wrongly says water cancels Earth's gravitational force."
+          "Upthrust always pulls objects towards the bottom of liquids.": "Equal gravity and upthrust allow an object to float.",
+          "Water removes gravity from every object that can float.": "This reverses the upward direction of the buoyant force.",
+          "Gravity does not act on objects that are placed in liquids.": "This wrongly says water cancels Earth's gravitational force."
          },
-         "explanation": "Equal gravity and upthrust allow an object to float.",
+         "explanation": "Gravity and upthrust can balance, so the object can float. This is because water pushes upwards on an object pushed into it while gravity pulls it downwards, and the object floats when these forces are equal.",
          "f": [
           "6.5",
           "6.6",
@@ -18407,17 +18407,17 @@
          "prompt": "What would most likely happen if the child replaced the rough floor with a smooth one?",
          "options": [
           "The cart would tend to slide more easily because friction would be lower.",
-          "The cart would move less easily because smooth surfaces produce greater friction.",
+          "The cart would tend to move less easily because friction would be lower.",
           "The cart would keep moving at exactly the same ease because friction does not depend on the surfaces.",
-          "The cart would tend to move less easily because friction would be lower."
+          "The cart would move less easily because smooth surfaces produce greater friction."
          ],
          "answer": 0,
          "why": {
-          "The cart would tend to move less easily because friction would be lower.": "Lower friction makes movement easier.",
+          "The cart would move less easily because smooth surfaces produce greater friction.": "Lower friction makes movement easier.",
           "The cart would keep moving at exactly the same ease because friction does not depend on the surfaces.": "The second option reverses the effect of lower friction.",
-          "The cart would move less easily because smooth surfaces produce greater friction.": "The third option denies the effect of the nature of surfaces."
+          "The cart would tend to move less easily because friction would be lower.": "The third option denies the effect of the nature of surfaces."
          },
-         "explanation": "Smooth surfaces produce less friction than rough surfaces.",
+         "explanation": "The cart would tend to slide more easily on a smooth floor. This is because friction opposes movement and is greater on rough surfaces, so a smooth floor allows easier sliding.",
          "anchor": "science-g8-ch5-l3-t1",
          "focus": 3
         },
@@ -18443,7 +18443,7 @@
           "The muscular force would disappear because the hands touch the cart.": "The second option wrongly says that contact forces stop acting on moving objects.",
           "The method would remain indirect because the cart is moving.": "The third option wrongly claims that direct contact removes muscular force."
          },
-         "explanation": "Hands touching the cart make the contact direct.",
+         "explanation": "Pushing the cart directly with hands would change the method of contact from indirect to direct. This is because contact is direct when body parts touch the object, while using a rope makes contact indirect.",
          "anchor": "science-g8-ch5-l3-t1",
          "focus": 3
         },
@@ -18517,17 +18517,17 @@
          "prompt": "What would happen if the charged ruler were brought close to an uncharged object made of a suitable material?",
          "options": [
           "It would pull the object toward the ruler.",
-          "It would have no effect on the object.",
           "It would push the object away from the ruler.",
+          "It would have no effect on the object.",
           "It would affect the object only after touching it."
          ],
          "answer": 0,
          "why": {
-          "It would push the object away from the ruler.": "Electrostatic force can act without touching.",
-          "It would have no effect on the object.": "The force is attraction rather than repulsion.",
+          "It would have no effect on the object.": "Electrostatic force can act without touching.",
+          "It would push the object away from the ruler.": "The force is attraction rather than repulsion.",
           "It would affect the object only after touching it.": "The objects do not need to touch for the force to act."
          },
-         "explanation": "A charged object attracts certain suitable uncharged objects."
+         "explanation": "The charged ruler would pull the suitable uncharged object toward it. This is because a charged object attracts suitable uncharged objects, which means the pull can act without touching."
         },
         {
          "type": "mcq",
@@ -19339,18 +19339,18 @@
          ],
          "prompt": "The same push is used on a nail's pointed end and its flat end. Which end enters the wood more easily?",
          "options": [
-          "The flat end, because the push covers more area.",
-          "The pointed end, because the push covers more area.",
+          "The flat end, because the push covers less area.",
           "The pointed end, because the push covers less area.",
-          "The flat end, because the push covers less area."
+          "The flat end, because the push covers more area.",
+          "The pointed end, because the push covers more area."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The flat end, because the push covers less area.": "This mistake reverses the link between area and pressure.",
-          "The pointed end, because the push covers more area.": "This mistake thinks a larger application area gives higher pressure.",
-          "The flat end, because the push covers more area.": "This mistake gets both the area and pressure effect wrong."
+          "The flat end, because the push covers more area.": "The pointed end has a smaller application area, giving higher pressure.",
+          "The pointed end, because the push covers more area.": "This mistake reverses the link between area and pressure.",
+          "The flat end, because the push covers less area.": "This mistake gets both the area and pressure effect wrong."
          },
-         "explanation": "The pointed end has a smaller application area, giving higher pressure.",
+         "explanation": "The pointed end enters the wood more easily when the push covers less area. This is because a smaller area gives higher pressure under the same push.",
          "f": [
           "1.7",
           "1.8"
@@ -19855,13 +19855,13 @@
          ],
          "prompt": "Why does a sucker stick to a surface?",
          "options": [
-          "Inside air pressure is higher.",
           "Surrounding air pressure is higher.",
+          "Inside air pressure is higher.",
           "The surface pulls it upwards.",
           "The sucker has become heavier."
          ],
-         "answer": 1,
-         "explanation": "The surrounding air pressure is higher than the pressure inside the sucker.",
+         "answer": 0,
+         "explanation": "Surrounding air pressure is higher. This is because air pushes on every object in all directions, so the outside air pushes the sucker onto the surface.",
          "src": [
           {
            "ch": 6,
@@ -20349,18 +20349,18 @@
          ],
          "prompt": "During the day, land heats faster than water. The sea has higher pressure. Which way will the air move?",
          "options": [
-          "It will move from both areas straight upwards.",
-          "It will move from the land towards the sea.",
           "It will move from the sea towards the land.",
+          "It will move from the land towards the sea.",
+          "It will move from both areas straight upwards.",
           "It will move in circles around the water."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "It will move from both areas straight upwards.": "During the day, air flows from the high-pressure sea towards the land.",
           "It will move from the land towards the sea.": "This reverses the daytime direction of the airflow.",
-          "It will move from both areas straight upwards.": "This mistakes vertical movement for pressure-driven airflow.",
           "It will move in circles around the water.": "This invents a circular airflow instead of a pressure-driven flow."
          },
-         "explanation": "During the day, air flows from the high-pressure sea towards the land.",
+         "explanation": "During the day, air will move from the sea towards the land. This is because air moves from the inflated balloon to the uninflated one until both have equal pressure, so the higher-pressure sea moves air towards the land.",
          "f": [
           "3.3",
           "3.4",
@@ -20862,18 +20862,18 @@
          ],
          "prompt": "High-speed wind passes over a house. What may happen to its weak roof?",
          "options": [
-          "It may stay safe when the air pressure difference becomes large.",
           "It may blow away when the air pressure difference becomes large.",
+          "It may stay safe when the air pressure difference becomes large.",
           "It may fall inward when the air pressure below becomes lower.",
           "It may stay safe when the air pressure above becomes higher."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "It may stay safe when the air pressure difference becomes large.": "This mistake ignores that large pressure differences can blow weak roofs away.",
+          "It may stay safe when the air pressure difference becomes large.": "Large pressure differences can blow weak roofs away, making this outcome right.",
           "It may fall inward when the air pressure below becomes lower.": "This mistake reverses the pressure order above and below the roof.",
           "It may stay safe when the air pressure above becomes higher.": "This mistake assumes higher pressure above makes a weak roof safer."
          },
-         "explanation": "Large pressure differences can blow weak roofs away, making this outcome right.",
+         "explanation": "A weak roof may be blown away when the air pressure difference becomes large. This is because high-speed wind can lower the pressure above the roof, so the pressure below is higher and a large difference can blow a weak roof away.",
          "f": [
           "4.5",
           "4.6",
@@ -21204,13 +21204,13 @@
          ],
          "prompt": "Why does lightning produce thunder?",
          "options": [
-          "Cools nearby air, making it contract",
           "Turns nearby moisture into rain",
           "Rubbing particles together in clouds",
-          "Heats nearby air, making it expand"
+          "Heats nearby air, making it expand",
+          "Cools nearby air, making it contract"
          ],
-         "answer": 3,
-         "explanation": "Lightning heats nearby air. The hot air expands, and this produces thunder.",
+         "answer": 2,
+         "explanation": "Lightning heats nearby air, and the nearby air expands. This is because the expanding nearby air produces the thunder.",
          "src": [
           {
            "ch": 6,
@@ -21250,18 +21250,18 @@
          ],
          "prompt": "Warm air rises over a beach. Nearby cooler air is in a high-pressure area. What will happen next?",
          "options": [
-          "The cooler air will move away from the beach.",
-          "The cooler air will rise above the warm air.",
+          "The cooler air will flow toward the beach.",
           "The cooler air will stay far from the beach.",
-          "The cooler air will flow toward the beach."
+          "The cooler air will rise above the warm air.",
+          "The cooler air will move away from the beach."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The cooler air will stay far from the beach.": "This wrongly thinks cool air does not move inward.",
-          "The cooler air will rise above the warm air.": "This wrongly treats cooler air as lighter rising air.",
-          "The cooler air will move away from the beach.": "This wrongly thinks cool air moves away from rising air."
+          "The cooler air will move away from the beach.": "Cooler air moves in to replace the rising warm air.",
+          "The cooler air will rise above the warm air.": "This wrongly thinks cool air does not move inward.",
+          "The cooler air will stay far from the beach.": "This wrongly treats cooler air as lighter rising air."
          },
-         "explanation": "Cooler air moves in to replace the rising warm air.",
+         "explanation": "The cooler air will flow toward the beach. This is because cooler air flows in to replace the warm air that rises.",
          "f": [
           "5.1",
           "5.2"
@@ -21289,18 +21289,18 @@
          ],
          "prompt": "Warm air keeps rising over one field. What can form as surrounding cooler air keeps moving in?",
          "options": [
-          "Clouds form even though the rising air never cools.",
-          "A continuous wind circulation forms around the rising area.",
+          "Still air forms because the rising warm air has left.",
           "Heavy rain forms before any cooler air moves inward.",
-          "Still air forms because the rising warm air has left."
+          "A continuous wind circulation forms around the rising area.",
+          "Clouds form even though the rising air never cools."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Still air forms because the rising warm air has left.": "Rising and cooler air keep moving in a continuous loop.",
-          "Heavy rain forms before any cooler air moves inward.": "This wrongly thinks rising warm air ends the circulation.",
-          "Clouds form even though the rising air never cools.": "This wrongly thinks clouds need no cooling or condensation."
+          "Clouds form even though the rising air never cools.": "Rising and cooler air keep moving in a continuous loop.",
+          "Heavy rain forms before any cooler air moves inward.": "This wrongly thinks heavy rain needs cooler air to arrive first.",
+          "Still air forms because the rising warm air has left.": "This wrongly thinks clouds need no cooling or condensation."
          },
-         "explanation": "This wrongly thinks heavy rain needs cooler air to arrive first.",
+         "explanation": "A continuous wind circulation forms around the rising area. This is because cooler air flows in to replace the warm air that keeps rising.",
          "f": [
           "5.3"
          ],
@@ -21762,13 +21762,13 @@
          ],
          "prompt": "What should you do during a cyclone?",
          "options": [
-          "Stay outside to check the winds",
           "Wait beside the sea for calm",
+          "Go to the coast and watch it",
           "Move quickly to a designated shelter",
-          "Go to the coast and watch it"
+          "Stay outside to check the winds"
          ],
          "answer": 2,
-         "explanation": "During a cyclone, move quickly to a designated cyclone shelter.",
+         "explanation": "During a cyclone, move quickly to a designated shelter. This is because cyclones can flood coastal areas and places farther inland, so moving to a shelter is part of cyclone safety.",
          "src": [
           {
            "ch": 6,
@@ -21986,18 +21986,18 @@
          "context": "A student carries a bag with narrow straps and notices that the straps press strongly into the shoulders. The student changes to broad straps, making the bag feel more comfortable. At home, the student also checks a pipe connected to an overhead tank and wonders why water pressure at the taps changes when the tank is raised.",
          "prompt": "What should the student expect when using narrow straps instead of broad straps?",
          "options": [
+          "The pressure on the shoulders will be lower because the weight is spread over a larger area.",
           "The pressure on the shoulders will remain the same because the weight is unchanged.",
           "The pressure on the shoulders will be higher because the weight acts on a smaller area.",
-          "The pressure on the shoulders will be lower because the weight is spread over a larger area.",
           "The pressure on the shoulders will be lower because liquids exert pressure in all directions."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The pressure on the shoulders will be lower because the weight is spread over a larger area.": "Broad straps spread the weight over a larger area.",
-          "The pressure on the shoulders will remain the same because the weight is unchanged.": "Keeping the weight unchanged does not keep the pressure unchanged when the area changes.",
+          "The pressure on the shoulders will remain the same because the weight is unchanged.": "Narrow straps make the bag’s weight act on a smaller shoulder area.",
+          "The pressure on the shoulders will be lower because the weight is spread over a larger area.": "Keeping the weight unchanged does not keep the pressure unchanged when the area changes.",
           "The pressure on the shoulders will be lower because liquids exert pressure in all directions.": "Liquids exert pressure in all directions, but this does not explain the straps."
          },
-         "explanation": "Narrow straps make the bag’s weight act on a smaller shoulder area.",
+         "explanation": "Narrow straps make the bag's weight act on a smaller shoulder area, so the pressure on the shoulders is higher. This is because pressure is the force acting on each unit of surface area, and a smaller area gives higher pressure.",
          "anchor": "science-g8-ch6-l1-t1",
          "focus": 0
         },
@@ -22012,18 +22012,18 @@
          "context": "A student carries a bag with narrow straps and notices that the straps press strongly into the shoulders. The student changes to broad straps, making the bag feel more comfortable. At home, the student also checks a pipe connected to an overhead tank and wonders why water pressure at the taps changes when the tank is raised.",
          "prompt": "Why does the bag feel more comfortable after the student changes to broad straps?",
          "options": [
-          "Broad straps make the bag’s weight act on a smaller area, so the pressure is higher.",
           "Broad straps make liquids exert pressure in only one direction.",
+          "Broad straps spread the bag’s weight over a larger area, so the pressure is lower.",
           "Broad straps increase the height of the water column in the tank.",
-          "Broad straps spread the bag’s weight over a larger area, so the pressure is lower."
+          "Broad straps make the bag’s weight act on a smaller area, so the pressure is higher."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Broad straps make the bag’s weight act on a smaller area, so the pressure is higher.": "A larger application area produces lower pressure.",
-          "Broad straps increase the height of the water column in the tank.": "Straps do not affect the height of a water column.",
-          "Broad straps make liquids exert pressure in only one direction.": "Liquids exert pressure in all directions, regardless of the straps."
+          "Broad straps make the bag’s weight act on a smaller area, so the pressure is higher.": "Broad straps spread the bag’s weight.",
+          "Broad straps make liquids exert pressure in only one direction.": "A larger application area produces lower pressure.",
+          "Broad straps increase the height of the water column in the tank.": "Straps do not affect the height of a water column."
          },
-         "explanation": "Broad straps spread the bag’s weight.",
+         "explanation": "Broad straps spread the bag's weight over a larger area, so the pressure is lower and the bag feels comfortable. This is because pressure is the force acting on each unit of surface area, which means a larger area lowers the pressure.",
          "anchor": "science-g8-ch6-l1-t1",
          "focus": 3
         },
@@ -22214,16 +22214,16 @@
          "options": [
           "The airflow will end after both balloons reach the same pressure.",
           "The airflow will continue until the uninflated balloon is empty.",
-          "The airflow will become faster before it stops.",
-          "The airflow will reverse and return to the inflated balloon."
+          "The airflow will reverse and return to the inflated balloon.",
+          "The airflow will become faster before it stops."
          ],
          "answer": 0,
          "why": {
           "The airflow will continue until the uninflated balloon is empty.": "This option ignores the equal-pressure stopping condition.",
-          "The airflow will reverse and return to the inflated balloon.": "The given movement is from the inflated balloon to the uninflated balloon.",
-          "The airflow will become faster before it stops.": "Equal pressure stops the airflow rather than making it faster."
+          "The airflow will become faster before it stops.": "The given movement is from the inflated balloon to the uninflated balloon.",
+          "The airflow will reverse and return to the inflated balloon.": "Equal pressure stops the airflow rather than making it faster."
          },
-         "explanation": "Equal pressure is the condition for the airflow to stop.",
+         "explanation": "The airflow ends after both balloons reach the same pressure. This is because air moves because pressure is different in two places, and equal pressure means there is no difference to keep it moving.",
          "anchor": "science-g8-ch6-l3-a1",
          "focus": 1
         },
@@ -23130,18 +23130,18 @@
          ],
          "prompt": "A child grinds a piece of chalk into very fine powder. What will the powder contain?",
          "options": [
-          "The powder will contain new particles, because breaking changes the chalk.",
           "The powder will contain larger particles, because grinding joins the specks.",
           "The powder will contain smaller particles, and every grain will be chalk.",
+          "The powder will contain new particles, because breaking changes the chalk.",
           "The powder will contain no particles, because chalk disappears after crushing."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The powder will contain new particles, because breaking changes the chalk.": "This wrongly assumes that breaking chalk creates a new material.",
-          "The powder will contain larger particles, because grinding joins the specks.": "This wrongly assumes that grinding joins small specks together.",
+          "The powder will contain new particles, because breaking changes the chalk.": "Grinding changes only the size, not the chalk.",
+          "The powder will contain larger particles, because grinding joins the specks.": "This wrongly assumes that breaking chalk creates a new material.",
           "The powder will contain no particles, because chalk disappears after crushing.": "This wrongly assumes that crushing makes matter disappear."
          },
-         "explanation": "Grinding changes only the size, not the chalk.",
+         "explanation": "Grinding makes chalk specks smaller, and every tiny grain is still made of chalk. This is because breaking the chalk changes only the size of its specks, so the smallest pieces are still chalk.",
          "f": [
           "1.3",
           "1.4",
@@ -23620,18 +23620,18 @@
          ],
          "prompt": "Attraction strength depends on substance and particle distance. How can we test the distance effect fairly?",
          "options": [
-          "Use one solid and change everything together.",
-          "Use one solid and keep particle distance unchanged.",
           "Use one solid and change only particle distance.",
-          "Use two solids and change only particle distance."
+          "Use two solids and change only particle distance.",
+          "Use one solid and change everything together.",
+          "Use one solid and keep particle distance unchanged."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Use two solids and change only particle distance.": "This mistake changes the substance as well as the distance.",
-          "Use one solid and change everything together.": "This mistake gives two factors different values at once.",
-          "Use one solid and keep particle distance unchanged.": "This mistake keeps the factor we want to test unchanged."
+          "Use one solid and change everything together.": "Changing only distance tests its effect without changing the substance.",
+          "Use one solid and keep particle distance unchanged.": "This mistake changes the substance as well as the distance.",
+          "Use two solids and change only particle distance.": "This mistake keeps the factor we want to test unchanged."
          },
-         "explanation": "Changing only distance tests its effect without changing the substance.",
+         "explanation": "Using one solid and changing only the particle distance tests the distance effect. This is because interparticle attraction strength depends on both the substance and particle distance, so keeping the substance the same lets distance alone show its effect.",
          "f": [
           "2.3",
           "2.4"
@@ -24023,18 +24023,18 @@
          ],
          "prompt": "A child pours 200 mL of water into a tall cup. What shape will it take?",
          "options": [
-          "It will stay in a round shape.",
           "It will keep its old shape.",
           "It will have no shape at all.",
-          "It will take the tall cup's shape."
+          "It will take the tall cup's shape.",
+          "It will stay in a round shape."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "It will stay in a round shape.": "This mistake thinks a liquid keeps its first shape.",
-          "It will keep its old shape.": "This mistake thinks a liquid keeps the shape it had before.",
-          "It will have no shape at all.": "This mistake confuses having no fixed shape with having no shape."
+          "It will stay in a round shape.": "Liquids take the shape of their container.",
+          "It will keep its old shape.": "This mistake thinks a liquid keeps its first shape.",
+          "It will have no shape at all.": "This mistake thinks a liquid keeps the shape it had before."
          },
-         "explanation": "Liquids take the shape of their container.",
+         "explanation": "The water will take the tall cup's shape. This is because a liquid has no fixed shape, so it takes the shape of its container.",
          "f": [
           "3.1"
          ],
@@ -24327,7 +24327,7 @@
           "Their particles attract each other strongly."
          ],
          "answer": 1,
-         "explanation": "A gas takes the shape of the vessel containing it.",
+         "explanation": "A gas takes the shape of the vessel containing it. This is because gas particles move freely in all directions, and their attractions to one another are negligible, so gases occupy all the space available.",
          "src": [
           {
            "ch": 7,
@@ -24553,18 +24553,18 @@
          ],
          "prompt": "Smoke enters an empty gas jar. What will happen next?",
          "options": [
-          "It will stay only where it first entered.",
           "It will spread throughout the whole jar.",
+          "It will stay only where it first entered.",
           "It will settle quickly at the jar's bottom.",
           "It will form one round layer in the middle."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "It will stay only where it first entered.": "This assumes gas particles cannot move away from the start.",
+          "It will stay only where it first entered.": "Smoke spreads to fill the entire space in a gas jar.",
           "It will settle quickly at the jar's bottom.": "This assumes smoke particles stop and gather below.",
           "It will form one round layer in the middle.": "This assumes a gas keeps one shape inside a vessel."
          },
-         "explanation": "Smoke spreads to fill the entire space in a gas jar.",
+         "explanation": "Smoke will spread throughout the whole jar. This is because it contains tiny particles suspended in the air, and gas particles move freely in all directions, so they occupy all the space available.",
          "f": [
           "4.1",
           "4.4",
@@ -24602,18 +24602,18 @@
          ],
          "prompt": "Two open jars touch at their open ends. What will happen to their gases?",
          "options": [
-          "The gases will mix through the open ends.",
           "The gases will join into one solid.",
           "The gases will move farther from each other.",
-          "The gases will stay in separate parts."
+          "The gases will stay in separate parts.",
+          "The gases will mix through the open ends."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "The gases will stay in separate parts.": "This assumes gas particles cannot enter the other jar.",
-          "The gases will join into one solid.": "This wrongly imagines that mixing must create a solid.",
-          "The gases will move farther from each other.": "This mistakes mixing for gas particles pushing each other away."
+          "The gases will join into one solid.": "Free movement and negligible attractions let the two gases mix.",
+          "The gases will move farther from each other.": "This wrongly imagines that mixing must create a solid.",
+          "The gases will stay in separate parts.": "This mistakes mixing for gas particles pushing each other away."
          },
-         "explanation": "Free movement and negligible attractions let the two gases mix.",
+         "explanation": "The gases will mix through the open ends. This is because gas particles move freely in all directions, and their attractions to one another are negligible, so they occupy all the space available.",
          "f": [
           "4.2",
           "4.4",
@@ -24779,13 +24779,13 @@
          ],
          "prompt": "What happens to the air volume when you push the syringe plunger?",
          "options": [
-          "The volume stays unchanged.",
-          "The volume disappears.",
           "The volume decreases.",
-          "The volume increases."
+          "The volume increases.",
+          "The volume stays unchanged.",
+          "The volume disappears."
          ],
-         "answer": 2,
-         "explanation": "Pushing the plunger reduces the air volume inside the syringe.",
+         "answer": 0,
+         "explanation": "The air volume decreases when the syringe plunger is pushed. This is because external pressure reduces the space between gas particles, so the air volume is reduced.",
          "src": [
           {
            "ch": 7,
@@ -25009,12 +25009,12 @@
          "prompt": "Which statement correctly compares water with gas particles?",
          "options": [
           "Water is practically incompressible; gas particles have much space.",
-          "Water has very little space; gas particles are closely packed.",
           "Water stays completely fixed; gas particles are always squeezed.",
-          "Water is easily compressed; gas particles have very little space."
+          "Water is easily compressed; gas particles have very little space.",
+          "Water has very little space; gas particles are closely packed."
          ],
          "answer": 0,
-         "explanation": "Water is practically incompressible, while gas particles have a lot of space naturally.",
+         "explanation": "Water is practically incompressible, while gas particles have a lot of space between them. This is because external pressure can reduce the space between gas particles, while squeezing water hardly changes its volume.",
          "src": [
           {
            "ch": 7,
@@ -25079,16 +25079,16 @@
          "options": [
           "Measure different amounts of water under pressure.",
           "Measure sugar solution before and after pressure.",
-          "Measure the same water before and after pressure.",
-          "Measure water and sand before and after pressure."
+          "Measure water and sand before and after pressure.",
+          "Measure the same water before and after pressure."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
           "Measure different amounts of water under pressure.": "Different amounts do not give a fair test of the same water.",
           "Measure sugar solution before and after pressure.": "Sugar solution is not the same as the water being tested.",
-          "Measure water and sand before and after pressure.": "Sand is a solid, not the water being tested."
+          "Measure water and sand before and after pressure.": "Comparing the same water shows whether its volume changes under pressure."
          },
-         "explanation": "Comparing the same water shows whether its volume changes under pressure.",
+         "explanation": "Measure the same water before and after pressure to check whether water can be squeezed. This is because water is practically incompressible, which means its volume hardly changes when it is squeezed.",
          "f": [
           "5.6"
          ],
@@ -25483,13 +25483,13 @@
          "title": "Why Does the Water Become Pink?",
          "prompt": "Why does the whole bulk of water eventually become a uniform pink colour?",
          "options": [
-          "The air particles move constantly",
+          "Pink streaks spread from each grain",
           "The sand settles at the bottom",
           "The soap lifts oil away",
-          "Pink streaks spread from each grain"
+          "The air particles move constantly"
          ],
-         "answer": 3,
-         "explanation": "Pink streaks spread out from each grain of potassium permanganate.",
+         "answer": 0,
+         "explanation": "Pink streaks spread from each grain and the whole water becomes uniform pink. This is because water particles are always moving, so the streaks spread through the water until it is the same colour throughout.",
          "src": [
           {
            "ch": 7,
@@ -25760,18 +25760,18 @@
          "context": "A student has a piece of chalk that has broken into several small pieces. The student grinds the pieces more finely to make chalk powder. Later, sugar is stirred into a drink until it dissolves. The dissolved sugar cannot be seen, although its presence can be tasted. The student wonders whether grinding and dissolving make the original materials disappear or create something different.",
          "prompt": "If the student grinds the chalk more finely, what would happen next?",
          "options": [
+          "The chalk would change into a different material.",
           "Each speck would contain no particles at all.",
           "Each speck would be smaller, while still being made of chalk.",
-          "The chalk would change into a different material.",
           "The chalk particles would become visible under an ordinary microscope."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The chalk would change into a different material.": "Grinding does not change chalk into another material.",
-          "Each speck would contain no particles at all.": "Every tiny grain still consists of chalk.",
+          "Each speck would contain no particles at all.": "Finer grinding only reduces speck size.",
+          "The chalk would change into a different material.": "Every tiny grain still consists of chalk.",
           "The chalk particles would become visible under an ordinary microscope.": "Ordinary microscopes cannot reveal these particles."
          },
-         "explanation": "Finer grinding only reduces speck size.",
+         "explanation": "Finer grinding would make each chalk speck smaller, while it is still made of chalk. This is because breaking chalk changes only the size of its specks, so each tiny grain remains chalk.",
          "anchor": "science-g8-ch7-l1-a7",
          "focus": -1
         },
@@ -25870,18 +25870,18 @@
          "context": "A student is examining a solid object. Its particles are tightly packed and strongly attracted, so the object has a definite shape and volume. The student wonders what would happen if the particles were moved farther apart. The task is to decide whether the solid would keep its fixed positions or whether it could become a liquid.",
          "prompt": "If the distance between the particles increases, what is likely to happen to the solid?",
          "options": [
-          "The interparticle attractions would become stronger, making the particles stay fixed.",
           "The particles would remain tightly packed because the distance change would have no effect.",
           "The interparticle attractions would weaken greatly, allowing the material to change into a liquid.",
+          "The interparticle attractions would become stronger, making the particles stay fixed.",
           "The solid would keep its definite shape and volume regardless of the distance change."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The interparticle attractions would become stronger, making the particles stay fixed.": "Incorrect: attractions do not become stronger when distance increases.",
-          "The particles would remain tightly packed because the distance change would have no effect.": "Incorrect: even a small distance increase can weaken the attractions.",
+          "The interparticle attractions would become stronger, making the particles stay fixed.": "Correct: increased distance can weaken interparticle attractions greatly.",
+          "The particles would remain tightly packed because the distance change would have no effect.": "Incorrect: attractions do not become stronger when distance increases.",
           "The solid would keep its definite shape and volume regardless of the distance change.": "Incorrect: weakening attractions can allow the solid to become a liquid."
          },
-         "explanation": "Correct: increased distance can weaken interparticle attractions greatly.",
+         "explanation": "The interparticle attractions would weaken greatly when the distance between particles increases, allowing the solid to change into a liquid. This is because the strength of these attractions depends on particle distance, so greater distance weakens the forces that keep particles fixed in a solid.",
          "anchor": "science-g8-ch7-l2-t1",
          "focus": 0
         },
@@ -25896,18 +25896,18 @@
          "context": "A student is examining a solid object. Its particles are tightly packed and strongly attracted, so the object has a definite shape and volume. The student wonders what would happen if the particles were moved farther apart. The task is to decide whether the solid would keep its fixed positions or whether it could become a liquid.",
          "prompt": "Why could the solid change into a liquid if the particles are moved farther apart?",
          "options": [
-          "The definite shape and volume prevent a solid from changing state.",
+          "A greater distance can weaken the attractions that hold the particles in fixed positions.",
           "A greater distance makes the attractions stronger and causes the particles to separate.",
           "The particles remain fixed only when they are loosely packed together.",
-          "A greater distance can weaken the attractions that hold the particles in fixed positions."
+          "The definite shape and volume prevent a solid from changing state."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "The definite shape and volume prevent a solid from changing state.": "Correct: interparticle attractions depend on distance between particles.",
           "A greater distance makes the attractions stronger and causes the particles to separate.": "Incorrect: increasing distance weakens rather than strengthens attractions.",
-          "The particles remain fixed only when they are loosely packed together.": "Incorrect: solid particles are tightly packed, not loosely packed.",
-          "The definite shape and volume prevent a solid from changing state.": "Incorrect: the solid can change when its attractions are weakened."
+          "The particles remain fixed only when they are loosely packed together.": "Incorrect: solid particles are tightly packed, not loosely packed."
          },
-         "explanation": "Correct: interparticle attractions depend on distance between particles.",
+         "explanation": "A greater distance can weaken the attractions that hold the particles in fixed positions. This is because interparticle attractions depend on particle distance, and weakening these attractions can turn a solid into a liquid.",
          "anchor": "science-g8-ch7-l2-t1",
          "focus": 0
         },
@@ -26006,18 +26006,18 @@
          "context": "At home, a learner pours 200 mL of water into a different container. The water level is still 200 mL, although the shape of the water changes to match the container. The learner then pushes a finger into the water and takes it out. The water is only displaced for a short time and then returns to its position.",
          "prompt": "What should the learner expect after taking the finger out of the water?",
          "options": [
+          "The water will remain divided into two parts.",
           "The water will keep the shape of the finger.",
-          "The water will move back to where it was before the finger entered.",
           "The water will stay in the position caused by the finger.",
-          "The water will remain divided into two parts."
+          "The water will move back to where it was before the finger entered."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The water will remain divided into two parts.": "A temporary displacement does not leave a permanent separation.",
+          "The water will keep the shape of the finger.": "The water returns to its position after the finger is removed.",
           "The water will stay in the position caused by the finger.": "The water is displaced only while the finger is present.",
-          "The water will keep the shape of the finger.": "A liquid takes the shape of its container, not a permanent shape like the finger."
+          "The water will remain divided into two parts.": "A liquid takes the shape of its container, not a permanent shape like the finger."
          },
-         "explanation": "The water returns to its position after the finger is removed.",
+         "explanation": "After the finger is taken out, the water will move back to where it was before the finger entered. This is because the finger only temporarily displaces the water without permanently breaking it, so the water returns to its position when the finger is removed.",
          "anchor": "science-g8-ch7-l3-a6",
          "focus": -1
         },
@@ -26121,7 +26121,7 @@
           "It would collect at the bottom of the larger jar.": "This mistake treats smoke as something that settles instead of spreading.",
           "It would keep the shape of the smaller jar.": "A gas takes the shape of its current vessel."
          },
-         "explanation": "Gases tend to occupy all the space available to them.",
+         "explanation": "The smoke would spread into the extra space as well. This is because gas particles move freely in all directions and their attractions are negligible, so gases occupy all the space available.",
          "anchor": "science-g8-ch7-l4-t1",
          "focus": -1
         },
@@ -26136,18 +26136,18 @@
          "context": "During a classroom demonstration, a little smoke is released into a gas jar. The smoke quickly reaches every part of the jar. A student notices that the smoke moves in many directions rather than staying in one place. The smoke does not keep a separate shape inside the jar. As more space becomes available, the smoke continues spreading through it.",
          "prompt": "If the gas were transferred into a vessel with a different shape, what shape would it have?",
          "options": [
-          "It would have no shape and remain in the centre.",
+          "It would match the new vessel.",
           "It would remain in the shape of the first jar.",
           "It would form a layer at the bottom.",
-          "It would match the new vessel."
+          "It would have no shape and remain in the centre."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "It would have no shape and remain in the centre.": "A gas takes the shape of the vessel containing it.",
           "It would remain in the shape of the first jar.": "A gas does not keep the shape of an earlier vessel.",
-          "It would form a layer at the bottom.": "This mistake treats the gas like a liquid that settles at the bottom.",
-          "It would have no shape and remain in the centre.": "A gas spreads through the available space rather than remaining in the centre."
+          "It would form a layer at the bottom.": "This mistake treats the gas like a liquid that settles at the bottom."
          },
-         "explanation": "A gas takes the shape of the vessel containing it.",
+         "explanation": "The gas would match the shape of the new vessel. This is because gas particles move freely in all directions and have negligible attractions, so the gas spreads through the vessel and takes its shape.",
          "anchor": "science-g8-ch7-l4-t1",
          "focus": -1
         }
@@ -26857,12 +26857,12 @@
          "prompt": "Which statement is always true about the substances in a mixture?",
          "options": [
           "Each keeps its properties.",
+          "They can all be seen separately.",
           "They are mixed very uniformly.",
-          "They react chemically.",
-          "They can all be seen separately."
+          "They react chemically."
          ],
          "answer": 0,
-         "explanation": "Each substance keeps its properties when the mixture forms.",
+         "explanation": "Each substance in a mixture keeps its properties. This is because the components do not react chemically, so each component keeps its properties when the substances are mixed.",
          "src": [
           {
            "ch": 8,
@@ -26986,18 +26986,18 @@
          ],
          "prompt": "Water and food are mixed, and each substance keeps its properties. Has a mixture formed?",
          "options": [
-          "A new substance, because mixing always changes the substances.",
           "A mixture, because the substances react chemically together.",
-          "A mixture, because the mixed substances keep their properties.",
-          "No matter, because the substances still keep their properties."
+          "No matter, because the substances still keep their properties.",
+          "A new substance, because mixing always changes the substances.",
+          "A mixture, because the mixed substances keep their properties."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "A new substance, because mixing always changes the substances.": "This wrongly assumes that mixing always changes the substances.",
-          "No matter, because the substances still keep their properties.": "This wrongly thinks water and food stop being matter when mixed.",
-          "A mixture, because the substances react chemically together.": "This wrongly assumes that mixed substances react chemically."
+          "A new substance, because mixing always changes the substances.": "This fits the rule: a mixture forms when substances keep their properties.",
+          "A mixture, because the substances react chemically together.": "This wrongly assumes that mixing always changes the substances.",
+          "No matter, because the substances still keep their properties.": "This wrongly assumes that mixed substances react chemically."
          },
-         "explanation": "This fits the rule: a mixture forms when substances keep their properties.",
+         "explanation": "A mixture has formed because the mixed substances keep their properties. This is because the components do not react chemically, so each substance keeps its properties when they are mixed.",
          "f": [
           "1.1",
           "1.2",
@@ -27886,13 +27886,13 @@
          ],
          "prompt": "Which statement describes a pure substance correctly?",
          "options": [
-          "It has different particles.",
           "It can be separated physically.",
           "It has no other substance.",
+          "It has different particles.",
           "It contains added materials."
          ],
-         "answer": 2,
-         "explanation": "A pure substance has no other substance present in it. It consists of the same type of particles.",
+         "answer": 1,
+         "explanation": "A pure substance has no other substance present in it. This is because it consists of the same type of particles, so no other substance is mixed in.",
          "src": [
           {
            "ch": 8,
@@ -27968,18 +27968,18 @@
          ],
          "prompt": "A seller adds a cheaper substance to a product. What has happened?",
          "options": [
-          "The product has become purer.",
           "The product has been adulterated.",
+          "The product has become purer.",
           "The product has been separated.",
           "The product is still pure."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The product has become purer.": "Adding another substance does not make a product purer.",
+          "The product has become purer.": "Adding a cheaper substance illegally is adulteration.",
           "The product has been separated.": "Adulteration means adding substances, not separating them.",
           "The product is still pure.": "A pure substance has no other substance present in it."
          },
-         "explanation": "Adding a cheaper substance illegally is adulteration.",
+         "explanation": "The product has been adulterated. This is because adulteration is illegally adding a cheaper or poor-quality substance, so the product now has another substance present.",
          "f": [
           "3.12",
           "3.9"
@@ -28046,18 +28046,18 @@
          ],
          "prompt": "Acetic acid and water form a clear solution. Is this mixture pure?",
          "options": [
+          "No, because clear solutions always have one substance.",
           "No, because pure substances always look clear.",
           "No, because water is also present in the mixture.",
-          "No, because clear solutions always have one substance.",
           "No, because water and acetic acid form one substance."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "No, because clear solutions always have one substance.": "This wrongly treats appearance as proof of purity.",
-          "No, because pure substances always look clear.": "This wrongly assumes that clear means pure.",
+          "No, because pure substances always look clear.": "A pure substance has no other substance present in it.",
+          "No, because clear solutions always have one substance.": "This wrongly assumes that clear means pure.",
           "No, because water and acetic acid form one substance.": "This wrongly assumes two substances become one substance."
          },
-         "explanation": "A pure substance has no other substance present in it.",
+         "explanation": "The acetic acid and water mixture is not pure. This is because a pure substance has no other substance present in it, so a mixture with water and acetic acid has more than one substance.",
          "f": [
           "3.6",
           "3.9"
@@ -28948,18 +28948,18 @@
          ],
          "prompt": "Sample A is heated until iron sulphide forms. What will the magnet do?",
          "options": [
-          "It will not attract the iron sulphide.",
           "It will pull sulphur from the iron sulphide.",
           "It will turn iron sulphide into iron.",
-          "It will pull iron from the iron sulphide."
+          "It will pull iron from the iron sulphide.",
+          "It will not attract the iron sulphide."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "It will pull iron from the iron sulphide.": "This mistake assumes iron sulphide behaves like separate iron.",
-          "It will pull sulphur from the iron sulphide.": "This mistake assumes sulphur stays separate inside iron sulphide.",
-          "It will turn iron sulphide into iron.": "This mistake assumes a magnet changes iron sulphide."
+          "It will pull sulphur from the iron sulphide.": "Iron sulphide is not attracted by a magnet.",
+          "It will turn iron sulphide into iron.": "This mistake assumes sulphur stays separate inside iron sulphide.",
+          "It will pull iron from the iron sulphide.": "This mistake assumes a magnet changes iron sulphide."
          },
-         "explanation": "Iron sulphide is not attracted by a magnet.",
+         "explanation": "The magnet will not attract the iron sulphide. This is because heating iron and sulphur produces iron sulphide, a compound with different properties from the mixture.",
          "f": [
           "5.9",
           "5.10",
@@ -29377,17 +29377,17 @@
          "prompt": "Most rocks are mixtures of minerals. A learner says rocks are pure elements. Why is the claim flawed?",
          "options": [
           "Most rocks contain one mineral and no mixture.",
-          "Most rocks contain no minerals of any kind.",
           "Most rocks are mixtures of minerals, not pure elements.",
-          "Most rocks contain compounds made from one element."
+          "Most rocks contain compounds made from one element.",
+          "Most rocks contain no minerals of any kind."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
           "Most rocks contain one mineral and no mixture.": "This confuses a mixture of minerals with a single pure mineral.",
-          "Most rocks contain compounds made from one element.": "This mistakes a compound for something containing only one element.",
-          "Most rocks contain no minerals of any kind.": "This wrongly says that rocks contain no minerals."
+          "Most rocks contain no minerals of any kind.": "This mistakes a compound for something containing only one element.",
+          "Most rocks contain compounds made from one element.": "This correctly separates mixtures of minerals from pure elements."
          },
-         "explanation": "This correctly separates mixtures of minerals from pure elements.",
+         "explanation": "Most rocks are mixtures of minerals, not pure elements. This is because most minerals are compounds containing more than one element, which means rocks that are mixtures of these minerals are not pure elements.",
          "f": [
           "6.5",
           "6.6",
@@ -29713,18 +29713,18 @@
          "context": "A student visits a shop and notices that the keeper has added a cheaper, poor-quality substance to a product. The student explains that this is adulteration. The keeper says that separation is unnecessary because every mixture contains only pure substances. Looking at sand mixed with water, the student says that its components have different physical states. The student also identifies acetic acid in water as a liquid-and-liquid mixture.",
          "prompt": "The keeper says separation is unnecessary. What should the student do?",
          "options": [
-          "Agree that adding a substance is the same as scientifically separating a mixture.",
           "Explain that scientific separation is used to obtain pure substances.",
+          "Agree that adding a substance is the same as scientifically separating a mixture.",
           "Explain that a pure substance can be split into other kinds of matter by physical processes.",
           "Agree that a mixture cannot contain pure substances as its components."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Agree that adding a substance is the same as scientifically separating a mixture.": "Adding a substance is not the same as separating a mixture.",
+          "Agree that adding a substance is the same as scientifically separating a mixture.": "Scientific separation is done to obtain pure substances.",
           "Explain that a pure substance can be split into other kinds of matter by physical processes.": "A pure substance cannot be separated into other kinds of matter by physical processes.",
           "Agree that a mixture cannot contain pure substances as its components.": "The components of a mixture must be pure substances."
          },
-         "explanation": "Scientific separation is done to obtain pure substances.",
+         "explanation": "The student should explain that scientific separation is used to obtain pure substances. This is because a pure substance has no other substance present, so obtaining it from a mixture needs scientific separation.",
          "anchor": "science-g8-ch8-l3-a6",
          "focus": -1
         },
@@ -31066,12 +31066,12 @@
          "prompt": "Which water dissolves more baking soda?",
          "options": [
           "Water at 70 °C",
+          "Both waters dissolve the same amount",
           "Neither water dissolves baking soda",
-          "Water at 50 °C",
-          "Both waters dissolve the same amount"
+          "Water at 50 °C"
          ],
          "answer": 0,
-         "explanation": "Water at 70 °C dissolves more baking soda than water at 50 °C.",
+         "explanation": "Water at 70 °C dissolves more baking soda than water at 50 °C. This is because most substances become more soluble as temperature rises.",
          "src": [
           {
            "ch": 9,
@@ -31251,18 +31251,18 @@
          ],
          "prompt": "Two glasses contain the same amount of solution. One has less solute than the other. How should the glasses be compared?",
          "options": [
-          "The less-solute glass is concentrated beside the more-solute glass.",
           "Both glasses are dilute because each contains some solute.",
           "Both glasses are concentrated because each contains some solute.",
-          "The less-solute glass is dilute beside the more-solute glass."
+          "The less-solute glass is dilute beside the more-solute glass.",
+          "The less-solute glass is concentrated beside the more-solute glass."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The less-solute glass is concentrated beside the more-solute glass.": "This reverses the meanings of dilute and concentrated.",
-          "Both glasses are dilute because each contains some solute.": "Some solute in each glass does not make both solutions dilute.",
-          "Both glasses are concentrated because each contains some solute.": "Some solute in each glass does not make both solutions concentrated."
+          "The less-solute glass is concentrated beside the more-solute glass.": "Dilute has less solute than the other.",
+          "Both glasses are dilute because each contains some solute.": "This reverses the meanings of dilute and concentrated.",
+          "Both glasses are concentrated because each contains some solute.": "Some solute in each glass does not make both solutions dilute."
          },
-         "explanation": "Dilute has less solute than the other.",
+         "explanation": "The glass with less solute is dilute beside the glass with more solute. This is because a dilute solution has less solute, and dilute and concentrated need each other for comparison.",
          "f": [
           "2.6",
           "2.7",
@@ -31300,18 +31300,18 @@
          ],
          "prompt": "A child says, “The solubility of salt is the amount already dissolved in this glass.” What is the flaw?",
          "options": [
-          "It uses the solution amount instead of the maximum solute amount.",
-          "It uses the water amount instead of the maximum solute amount.",
+          "It uses the settled amount instead of the maximum amount.",
           "It uses the current amount instead of the maximum amount.",
-          "It uses the settled amount instead of the maximum amount."
+          "It uses the solution amount instead of the maximum solute amount.",
+          "It uses the water amount instead of the maximum solute amount."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "It uses the settled amount instead of the maximum amount.": "This confuses undissolved solute with the maximum that can dissolve.",
-          "It uses the water amount instead of the maximum solute amount.": "This confuses the water with the solute whose amount matters.",
-          "It uses the solution amount instead of the maximum solute amount.": "This confuses the whole solution with the solute whose amount matters."
+          "It uses the solution amount instead of the maximum solute amount.": "Solubility means the maximum amount that dissolves.",
+          "It uses the water amount instead of the maximum solute amount.": "This confuses undissolved solute with the maximum that can dissolve.",
+          "It uses the settled amount instead of the maximum amount.": "This confuses the whole solution with the solute whose amount matters."
          },
-         "explanation": "Solubility means the maximum amount that dissolves.",
+         "explanation": "The flaw is that it uses the current amount instead of the maximum amount. This is because an unsaturated solution can still dissolve more solute, so the amount already dissolved is not the maximum.",
          "f": [
           "2.10"
          ],
@@ -31871,18 +31871,18 @@
          ],
          "prompt": "Gas dissolves in one bowl of water. Sawdust is placed in another. What can a child see in each bowl?",
          "options": [
-          "The first bowl stays separate; the second bowl cannot be seen.",
           "The first bowl looks even; sawdust stays visibly separate in the second.",
-          "Both bowls show visible parts, including the dissolved gas.",
-          "Both bowls look even, with no visible parts in either bowl."
+          "The first bowl stays separate; the second bowl cannot be seen.",
+          "Both bowls look even, with no visible parts in either bowl.",
+          "Both bowls show visible parts, including the dissolved gas."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The first bowl stays separate; the second bowl cannot be seen.": "This wrongly treats dissolved gas as separate and sawdust as invisible.",
-          "Both bowls look even, with no visible parts in either bowl.": "This wrongly treats the sawdust and water mixture as even.",
-          "Both bowls show visible parts, including the dissolved gas.": "This wrongly assumes dissolved gas components can be seen separately."
+          "The first bowl stays separate; the second bowl cannot be seen.": "Dissolved gas parts cannot be seen, but sawdust remains visibly separate.",
+          "Both bowls show visible parts, including the dissolved gas.": "This wrongly treats the sawdust and water mixture as even.",
+          "Both bowls look even, with no visible parts in either bowl.": "This wrongly assumes dissolved gas components can be seen separately."
          },
-         "explanation": "Dissolved gas parts cannot be seen, but sawdust remains visibly separate.",
+         "explanation": "In the first bowl the gas makes an even mixture, while in the second the sawdust stays visibly separate. This is because gases dissolve evenly and make a uniform mixture, while a non-uniform mixture has visible parts.",
          "f": [
           "3.4",
           "3.7",
@@ -32135,13 +32135,13 @@
          "title": "Washing Rice",
          "prompt": "What happens to rice during washing?",
          "options": [
-          "Rice stays above the water.",
           "Rice dissolves in the water.",
+          "Rice sinks to the bottom.",
           "Rice changes into husk.",
-          "Rice sinks to the bottom."
+          "Rice stays above the water."
          ],
-         "answer": 3,
-         "explanation": "Rice sinks to the bottom, while husk particles float on the surface.",
+         "answer": 1,
+         "explanation": "Rice sinks to the bottom when rice is washed. This is because objects that sink are heavier than the liquid.",
          "src": [
           {
            "ch": 9,
@@ -32245,12 +32245,12 @@
          "prompt": "Which statement is correct?",
          "options": [
           "A crowded bus has high density.",
+          "A dense forest has trees far apart.",
           "A crowded bus has low density.",
-          "A bus with few people has high density.",
-          "A dense forest has trees far apart."
+          "A bus with few people has high density."
          ],
          "answer": 0,
-         "explanation": "Many people packed together give a crowded bus high density.",
+         "explanation": "A crowded bus has high density. This is because many people are packed together, which means more mass is packed into a unit volume.",
          "src": [
           {
            "ch": 9,
@@ -32753,13 +32753,13 @@
          ],
          "prompt": "Which method gives the volume of an irregular object?",
          "options": [
+          "Subtract initial water volume from final volume",
           "Divide object mass by unit volume",
           "Multiply length, width and height together",
-          "Subtract initial water volume from final volume",
           "Add object mass to initial water volume"
          ],
-         "answer": 2,
-         "explanation": "The irregular object's volume is the final volume minus the initial volume.",
+         "answer": 0,
+         "explanation": "For an irregular object, the volume is the final water volume minus the initial water volume. This is because the object takes up space in the water, so the change in water volume is the space occupied by the object.",
          "src": [
           {
            "ch": 9,
@@ -32884,17 +32884,17 @@
          "prompt": "A pebble is fully placed in water in a measuring cylinder. The water level rises. How is the pebble's volume found?",
          "options": [
           "Subtract initial water volume from final water volume.",
-          "Use final water volume without subtracting anything.",
           "Add initial water volume to final water volume.",
+          "Use final water volume without subtracting anything.",
           "Use initial water volume without subtracting anything."
          ],
          "answer": 0,
          "why": {
-          "Add initial water volume to final water volume.": "Adding the initial volume does not isolate the pebble's volume.",
-          "Use final water volume without subtracting anything.": "The final volume includes the water and the pebble together.",
+          "Use final water volume without subtracting anything.": "Adding the initial volume does not isolate the pebble's volume.",
+          "Add initial water volume to final water volume.": "The final volume includes the water and the pebble together.",
           "Use initial water volume without subtracting anything.": "The initial volume does not include the space taken by the pebble."
          },
-         "explanation": "Subtracting the initial volume leaves the space taken by the pebble.",
+         "explanation": "The pebble's volume is found by subtracting the initial water volume from the final water volume. This is because the pebble takes up space in the water, so the change in water volume is the space occupied by the pebble.",
          "f": [
           "5.4",
           "5.6",
@@ -32971,18 +32971,18 @@
          ],
          "prompt": "Two samples have equal volumes, but one sample has more mass. What is the correct conclusion?",
          "options": [
-          "Density cannot be compared because their volumes match.",
-          "Both have equal density because their volumes match.",
+          "It has greater density because its mass is greater.",
           "It has lower density because its mass is greater.",
-          "It has greater density because its mass is greater."
+          "Both have equal density because their volumes match.",
+          "Density cannot be compared because their volumes match."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "It has lower density because its mass is greater.": "Greater mass gives greater density, not lower density.",
-          "Both have equal density because their volumes match.": "Equal volumes do not make density equal when masses differ.",
-          "Density cannot be compared because their volumes match.": "Equal volumes do not prevent their densities from being compared."
+          "Density cannot be compared because their volumes match.": "With equal volumes, the greater mass gives greater density.",
+          "Both have equal density because their volumes match.": "Greater mass gives greater density, not lower density.",
+          "It has lower density because its mass is greater.": "Equal volumes do not make density equal when masses differ."
          },
-         "explanation": "With equal volumes, the greater mass gives greater density.",
+         "explanation": "The sample with more mass has greater density when the volumes are equal. This is because density is the mass in each unit of volume, so more mass in the same volume means more mass per unit volume.",
          "f": [
           "5.2",
           "5.4",
@@ -33416,18 +33416,18 @@
          ],
          "prompt": "Gas is pressed into a small space. What happens to its density?",
          "options": [
-          "Its density stays same as particles spread out.",
           "Its density falls as its volume falls.",
-          "Its density rises as its volume grows.",
-          "Its density rises as its volume falls."
+          "Its density stays same as particles spread out.",
+          "Its density rises as its volume falls.",
+          "Its density rises as its volume grows."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Its density falls as its volume falls.": "You think lower volume must mean lower density.",
-          "Its density stays same as particles spread out.": "You wrongly say pressing makes particles spread out.",
-          "Its density rises as its volume grows.": "You reverse the volume change caused by pressure."
+          "Its density stays same as particles spread out.": "You think lower volume must mean lower density.",
+          "Its density falls as its volume falls.": "You wrongly say pressing makes particles spread out.",
+          "Its density rises as its volume grows.": "Pressure moves particles closer, lowering volume and raising density."
          },
-         "explanation": "Pressure moves particles closer, lowering volume and raising density.",
+         "explanation": "When gas is pressed into a small space, its density rises as its volume falls. This is because pressure pushes gas particles closer, so the same mass takes up less volume.",
          "f": [
           "6.6",
           "6.7"
@@ -33455,18 +33455,18 @@
          ],
          "prompt": "Which test best compares how pressure affects liquids and solids?",
          "options": [
-          "Press only the liquid and compare its density change.",
           "Press both kinds equally and compare their density changes.",
-          "Heat both kinds equally and compare their density changes.",
-          "Press both kinds unequally and compare their density changes."
+          "Press only the liquid and compare its density change.",
+          "Press both kinds unequally and compare their density changes.",
+          "Heat both kinds equally and compare their density changes."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Press only the liquid and compare its density change.": "This test cannot compare liquids with solids.",
-          "Press both kinds unequally and compare their density changes.": "Different pressures make the comparison unfair.",
-          "Heat both kinds equally and compare their density changes.": "Heating tests temperature, not the effect of pressure."
+          "Press only the liquid and compare its density change.": "Equal pressure is fair, and solids change less than liquids.",
+          "Heat both kinds equally and compare their density changes.": "Different pressures make the comparison unfair.",
+          "Press both kinds unequally and compare their density changes.": "Heating tests temperature, not the effect of pressure."
          },
-         "explanation": "Equal pressure is fair, and solids change less than liquids.",
+         "explanation": "To compare how pressure affects liquids and solids, press both kinds equally and compare their density changes. This is because pressure changes liquid density only a little, and changes solid density even less.",
          "f": [
           "6.8",
           "6.9"
@@ -35473,13 +35473,13 @@
          "title": "Sunlight on Paper",
          "prompt": "Why can reflected sunlight ignite paper?",
          "options": [
-          "It dims and produces less heat.",
           "It stays parallel and produces no heat.",
-          "It concentrates and produces enough heat.",
-          "It changes colour and stays cool."
+          "It changes colour and stays cool.",
+          "It dims and produces less heat.",
+          "It concentrates and produces enough heat."
          ],
-         "answer": 2,
-         "explanation": "Reflected sunlight becomes concentrated. The concentrated light produces enough heat.",
+         "answer": 3,
+         "explanation": "Reflected sunlight, when concentrated, can produce enough heat to ignite paper. This is because mirrors and lenses can concentrate sunlight at one point, and concentrated sunlight can produce heat.",
          "src": [
           {
            "ch": 10,
@@ -35587,13 +35587,13 @@
          "title": "Uses of Concentrated Sunlight",
          "prompt": "Which statement about concentrated sunlight is correct?",
          "options": [
-          "A convex mirror concentrates reflected rays.",
           "Concentrated sunlight heats liquid to make steam.",
-          "Solar furnaces are used to cool steel.",
-          "A plane mirror spreads reflected rays apart."
+          "A convex mirror concentrates reflected rays.",
+          "A plane mirror spreads reflected rays apart.",
+          "Solar furnaces are used to cool steel."
          ],
-         "answer": 1,
-         "explanation": "Concentrated sunlight heats liquid to make steam for electricity. Solar furnaces can melt steel.",
+         "answer": 0,
+         "explanation": "Concentrated sunlight can heat liquid to make steam. This is because mirrors and lenses can concentrate sunlight at one point, and concentrated sunlight can produce heat.",
          "src": [
           {
            "ch": 10,
@@ -35656,18 +35656,18 @@
          ],
          "prompt": "Parallel sunlight hits a concave mirror. What happens to the reflected rays?",
          "options": [
-          "They come closer and meet at one point.",
           "They stay parallel and do not meet.",
-          "They turn into one single reflected ray.",
-          "They spread farther apart after reflection."
+          "They come closer and meet at one point.",
+          "They spread farther apart after reflection.",
+          "They turn into one single reflected ray."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "They stay parallel and do not meet.": "This is the plane-mirror result, not the concave-mirror result.",
-          "They spread farther apart after reflection.": "You confuse a convex mirror with a concave mirror.",
-          "They turn into one single reflected ray.": "You think converging rays turn into one ray."
+          "They stay parallel and do not meet.": "A concave mirror makes reflected rays come closer and converge.",
+          "They turn into one single reflected ray.": "You confuse a convex mirror with a concave mirror.",
+          "They spread farther apart after reflection.": "You think converging rays turn into one ray."
          },
-         "explanation": "A concave mirror makes reflected rays come closer and converge.",
+         "explanation": "Parallel sunlight reflecting from a concave mirror comes closer and converges at one point. This is because a spherical mirror's curved surface makes parallel rays converge, which means they meet at one point.",
          "f": [
           "3.2",
           "3.5"
@@ -36588,12 +36588,12 @@
          "prompt": "What does a concave lens always do to an image?",
          "options": [
           "It makes an erect, diminished image.",
-          "It makes an inverted, enlarged image.",
           "It makes an enlarged, erect image.",
+          "It makes an inverted, enlarged image.",
           "It makes a same-sized, erect image."
          ],
          "answer": 0,
-         "explanation": "A concave lens always forms an erect and diminished image.",
+         "explanation": "A concave lens always makes an image that stands upright and is smaller. This is because a concave lens pushes light beams apart.",
          "src": [
           {
            "ch": 10,
@@ -36668,18 +36668,18 @@
          ],
          "prompt": "A convex mirror shows a small, erect image. Which lens does too?",
          "options": [
-          "a concave mirror",
+          "a convex lens",
           "a concave lens",
-          "a convex mirror",
-          "a convex lens"
+          "a concave mirror",
+          "a convex mirror"
          ],
          "answer": 1,
          "why": {
-          "a convex mirror": "This is a mirror, but the question asks for a lens.",
-          "a convex lens": "Convex lenses can form enlarged or same-sized images.",
-          "a concave mirror": "This is a mirror, but the question asks for a lens."
+          "a concave mirror": "This is a mirror, but the question asks for a lens.",
+          "a convex mirror": "Convex lenses can form enlarged or same-sized images.",
+          "a convex lens": "This is a mirror, but the question asks for a lens."
          },
-         "explanation": "Concave lenses always form erect, diminished images.",
+         "explanation": "A concave lens is the lens that makes an upright, smaller image. This is because a concave lens pushes light beams apart.",
          "f": [
           "5.7",
           "5.10"
@@ -36741,18 +36741,18 @@
          ],
          "prompt": "A concave lens shows a printed page. Which observation fits this lens?",
          "options": [
-          "The words turn upside down but look smaller.",
-          "The words stay upright but look larger.",
           "The words stay upright but look smaller.",
+          "The words stay upright but look larger.",
+          "The words turn upside down but look smaller.",
           "The words turn upside down but look larger."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "The words turn upside down but look smaller.": "Concave lenses always form images that are upright and smaller.",
           "The words stay upright but look larger.": "This wrongly gives the concave lens an enlarged image.",
-          "The words turn upside down but look smaller.": "Concave lens images always stay upright.",
           "The words turn upside down but look larger.": "This wrongly gives the image both larger size and wrong direction."
          },
-         "explanation": "Concave lenses always form images that are upright and smaller.",
+         "explanation": "A concave lens makes the words stay upright but look smaller. This is because a concave lens pushes light beams apart.",
          "f": [
           "5.10"
          ],
@@ -36935,16 +36935,16 @@
          "options": [
           "The rays would fan outward and move farther apart.",
           "The rays would remain parallel to one another.",
-          "The rays would travel straight through the mirror.",
-          "The rays would come together at one point."
+          "The rays would come together at one point.",
+          "The rays would travel straight through the mirror."
          ],
          "answer": 0,
          "why": {
           "The rays would remain parallel to one another.": "A plane mirror keeps reflected rays parallel.",
-          "The rays would come together at one point.": "Convergence is the effect of a concave mirror.",
-          "The rays would travel straight through the mirror.": "Light reflects from a mirror instead of passing through it."
+          "The rays would travel straight through the mirror.": "Convergence is the effect of a concave mirror.",
+          "The rays would come together at one point.": "Light reflects from a mirror instead of passing through it."
          },
-         "explanation": "This is the effect of a convex mirror.",
+         "explanation": "The reflected rays would fan outward and move farther apart. This is because a convex mirror curves outwards and makes reflected rays spread apart, so they diverge.",
          "anchor": "science-g8-ch10-l3-t1",
          "focus": 2
         },
@@ -36970,7 +36970,7 @@
           "Use a plane mirror that keeps the light rays parallel.": "A plane mirror does not concentrate sunlight.",
           "Use a convex mirror that makes the reflected rays diverge.": "A convex mirror makes reflected rays diverge."
          },
-         "explanation": "Such a device is a solar concentrator.",
+         "explanation": "She should use a mirror-and-lens device designed for gathering sunlight. This is because mirrors and lenses can concentrate sunlight at one point, and solar concentrators can heat a liquid to make steam.",
          "anchor": "science-g8-ch10-l3-t1",
          "focus": 3
         },
@@ -38282,13 +38282,13 @@
          ],
          "prompt": "Which statement about the Moon's light is true?",
          "options": [
-          "Sunlight makes the Sun-facing half bright.",
           "The whole Moon glows by itself.",
           "The Moon makes light of its own.",
+          "Sunlight makes the Sun-facing half bright.",
           "The dark half makes more light."
          ],
-         "answer": 0,
-         "explanation": "The Moon does not produce light of its own. Sunlight makes the half facing the Sun bright.",
+         "answer": 2,
+         "explanation": "Sunlight makes the half of the Moon facing the Sun bright. This is because the Moon does not produce light of its own, so only the half that receives sunlight becomes bright.",
          "src": [
           {
            "ch": 11,
@@ -38396,12 +38396,12 @@
          "prompt": "Why does the Moon show different bright shapes while its own shape stays the same?",
          "options": [
           "Sunlight brightens the half facing the Sun.",
-          "The Earth blocks all sunlight from the Moon.",
           "The Moon produces different kinds of light.",
-          "The Moon changes its own shape each night."
+          "The Moon changes its own shape each night.",
+          "The Earth blocks all sunlight from the Moon."
          ],
          "answer": 0,
-         "explanation": "The shape itself does not change. Sunlight brightens the half facing the Sun.",
+         "explanation": "The Moon's own shape does not change, and sunlight brightens the half facing the Sun. This is because the Moon does not produce light of its own, so only the half receiving sunlight is bright and the bright shape can look different without the Moon changing shape.",
          "src": [
           {
            "ch": 11,
@@ -38524,18 +38524,18 @@
          ],
          "prompt": "A child sees one bright half of the Moon. Why is this half bright?",
          "options": [
+          "The Moon makes its own bright light.",
           "The Moon changes shape into a half.",
           "Sunlight lights the half facing the Earth.",
-          "The Moon makes its own bright light.",
           "Sunlight lights the half facing the Sun."
          ],
          "answer": 3,
          "why": {
-          "Sunlight lights the half facing the Earth.": "This confuses the half facing Earth with the sunlit half.",
-          "The Moon makes its own bright light.": "This wrongly says that the Moon produces its own light.",
-          "The Moon changes shape into a half.": "This mistakes the visible shape for a change in the Moon itself."
+          "The Moon changes shape into a half.": "This confuses the half facing Earth with the sunlit half.",
+          "Sunlight lights the half facing the Earth.": "This wrongly says that the Moon produces its own light.",
+          "The Moon makes its own bright light.": "This mistakes the visible shape for a change in the Moon itself."
          },
-         "explanation": "Sunlight makes the half facing the Sun bright.",
+         "explanation": "The half of the Moon facing the Sun is bright. This is because the Moon does not produce light of its own, so only the half that receives sunlight becomes bright.",
          "f": [
           "2.9",
           "2.10",
@@ -39503,7 +39503,7 @@
           "It should move only once yearly.": "This mistakes the seasonal cycle for daily motion.",
           "It should move faster each day.": "This assumes rotation makes the Sun move faster."
          },
-         "explanation": "Without rotation, the main cause of daily motion is gone.",
+         "explanation": "If Earth stops rotating, the Sun’s daily apparent motion should mostly stop each day. This is because Earth’s rotation and the Sun’s cycle form the basis of a day, so a model without rotation removes that basis.",
          "f": [
           "4.1"
          ],
@@ -39526,18 +39526,18 @@
          ],
          "prompt": "After twelve lunar months, compare the calendar with a solar year. Will both reach the same seasonal point?",
          "options": [
-          "Yes, because twelve lunar months fill 365 days.",
           "Yes, because lunar and solar years always match.",
-          "No, because its year is eleven days shorter.",
-          "No, because each lunar month is longer."
+          "No, because each lunar month is longer.",
+          "Yes, because twelve lunar months fill 365 days.",
+          "No, because its year is eleven days shorter."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Yes, because twelve lunar months fill 365 days.": "Twelve lunar months make 354 days, not 365 days.",
-          "No, because each lunar month is longer.": "Longer lunar months do not explain the eleven-day difference.",
-          "Yes, because lunar and solar years always match.": "Lunar and solar years do not have the same length."
+          "Yes, because twelve lunar months fill 365 days.": "A 354-day year is eleven days shorter than 365 days.",
+          "Yes, because lunar and solar years always match.": "Twelve lunar months make 354 days, not 365 days.",
+          "No, because each lunar month is longer.": "Lunar and solar years do not have the same length."
          },
-         "explanation": "A 354-day year is eleven days shorter than 365 days.",
+         "explanation": "A lunar calendar after twelve lunar months will not reach the same seasonal point as a solar year. This is because a lunar year lasts 354 days while solar months are adjusted to add up to 365 days, so the lunar year is eleven days shorter.",
          "f": [
           "4.6",
           "4.7",
@@ -39720,13 +39720,13 @@
          ],
          "prompt": "Which calendars mainly use Moon phases and adjust to match the seasons?",
          "options": [
-          "Only lunar calendars",
-          "Only solar calendars",
           "Daily calendars",
-          "Luni-solar calendars"
+          "Only solar calendars",
+          "Luni-solar calendars",
+          "Only lunar calendars"
          ],
-         "answer": 3,
-         "explanation": "Luni-solar calendars mainly use Moon phases. They also adjust to match the seasons.",
+         "answer": 2,
+         "explanation": "Luni-solar calendars mainly use Moon phases and also adjust to match the seasons. This is because some add an extra month called Adhika Maasa, which helps the calendar match the seasons.",
          "src": [
           {
            "ch": 11,
@@ -40432,18 +40432,18 @@
          ],
          "prompt": "No one has seen the crescent Moon. Eid-ul-Fitr is due. What should the family do?",
          "options": [
+          "The family should wait for the full Moon of Phalguna.",
           "The family should wait for one satellite orbit.",
-          "The family should wait for a crescent Moon sighting.",
           "The family should wait for a solar sidereal date.",
-          "The family should wait for the full Moon of Phalguna."
+          "The family should wait for a crescent Moon sighting."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The family should wait for the full Moon of Phalguna.": "This confuses Eid-ul-Fitr's crescent sighting with Holi's full Moon.",
+          "The family should wait for one satellite orbit.": "Eid-ul-Fitr is celebrated after the crescent Moon is sighted.",
           "The family should wait for a solar sidereal date.": "This confuses Moon sighting with a solar sidereal calendar.",
-          "The family should wait for one satellite orbit.": "This confuses a lunar festival with a satellite's orbit."
+          "The family should wait for the full Moon of Phalguna.": "This confuses a lunar festival with a satellite's orbit."
          },
-         "explanation": "Eid-ul-Fitr is celebrated after the crescent Moon is sighted.",
+         "explanation": "The family should wait for a crescent Moon sighting. This is because Eid-ul-Fitr is celebrated after the crescent Moon is sighted.",
          "f": [
           "6.3"
          ],
@@ -40522,18 +40522,18 @@
          "context": "During the daytime, Meera saw the Moon shining. She knew the Moon is spherical and shines by reflecting sunlight. She also noticed that its bright part changes shape. At one point, it looked like a full circle. Over the next two-week period, Meera watched the bright part become smaller and eventually reach a half circle. She wondered what these changing shapes were called.",
          "prompt": "If Meera observed the Moon on new Moon day, what change should she expect after about a week?",
          "options": [
-          "The Moon will remain invisible.",
-          "The bright part will become a full circle immediately.",
           "The bright side will grow until it reaches a half circle.",
-          "The bright part will shrink until it reaches a half circle."
+          "The bright part will shrink until it reaches a half circle.",
+          "The Moon will remain invisible.",
+          "The bright part will become a full circle immediately."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The bright part will shrink until it reaches a half circle.": "A shrinking bright part belongs to the waning period.",
-          "The Moon will remain invisible.": "On new Moon day the Moon is not visible, but its bright side later grows.",
-          "The bright part will become a full circle immediately.": "The bright part grows to a half circle before becoming a full circle."
+          "The Moon will remain invisible.": "After the new Moon, the bright side grows to a half circle in about a week.",
+          "The bright part will become a full circle immediately.": "A shrinking bright part belongs to the waning period.",
+          "The bright part will shrink until it reaches a half circle.": "The bright part grows to a half circle before becoming a full circle."
          },
-         "explanation": "After the new Moon, the bright side grows to a half circle in about a week.",
+         "explanation": "After the new Moon, the bright side grows until the Moon looks like a half circle. This is because sunlight brightens the half facing the Sun, so from Earth the bright part changes shape as the Moon moves through its almost-month cycle.",
          "anchor": "science-g8-ch11-l1-t1",
          "focus": -1
         },
@@ -42470,13 +42470,13 @@
          "title": "The Big Idea",
          "prompt": "What does the pond study show about ecosystem parts?",
          "options": [
-          "Biotic and abiotic parts affect each other.",
-          "Living and non-living parts act alone.",
           "Only non-living parts can change a habitat.",
-          "Only living parts can change a habitat."
+          "Only living parts can change a habitat.",
+          "Living and non-living parts act alone.",
+          "Biotic and abiotic parts affect each other."
          ],
-         "answer": 0,
-         "explanation": "Biotic and abiotic components affect each other and together form an ecosystem.",
+         "answer": 3,
+         "explanation": "Biotic and abiotic parts affect each other, and together they form an ecosystem. This is because fish eat dragonfly larvae, so ponds with fish have fewer dragonflies, and these insects help pollinate flowers near the ponds.",
          "src": [
           {
            "ch": 12,
@@ -43595,7 +43595,7 @@
           "Mushrooms may grow inside a pond.": "This wrongly assumes mushrooms grow inside ponds.",
           "Mushrooms may grow in deep water.": "This wrongly assumes mushrooms grow in deep water."
          },
-         "explanation": "Mushrooms are fungi that grow on dead matter.",
+         "explanation": "Mushrooms may grow on the dead branch. This is because mushrooms are fungi that grow on dead matter.",
          "f": [
           "5.2"
          ],
@@ -44606,18 +44606,18 @@
          "context": "A pond beside flowering plants is stocked with fish, while a nearby pond has no fish. Researchers find fewer dragonflies around the pond with fish because the fish eat dragonfly larvae. Dragonflies help pollinate the flowers near the ponds, and this pollination helps the plants produce seeds. The study shows that living and non-living parts of the pond affect one another.",
          "prompt": "If the aim is to help nearby plants produce more seeds, what change is most supported by the case?",
          "options": [
+          "Increase the number of fish in the pond so more dragonflies remain to pollinate the flowers.",
           "Move the flowering plants farther from the pond so that fewer dragonflies affect them.",
-          "Reduce the number of fish in the pond so more dragonflies remain to pollinate the flowers.",
           "Remove the dragonflies so that the fish have fewer larvae to eat.",
-          "Increase the number of fish in the pond so more dragonflies remain to pollinate the flowers."
+          "Reduce the number of fish in the pond so more dragonflies remain to pollinate the flowers."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Increase the number of fish in the pond so more dragonflies remain to pollinate the flowers.": "More fish would eat more larvae and reduce pollination.",
+          "Move the flowering plants farther from the pond so that fewer dragonflies affect them.": "Reducing fish would allow more larvae to survive and become more pollinating dragonflies.",
           "Remove the dragonflies so that the fish have fewer larvae to eat.": "Removing dragonflies would directly reduce the insects that pollinate the flowers.",
-          "Move the flowering plants farther from the pond so that fewer dragonflies affect them.": "Moving the plants farther away would not support more dragonfly pollination."
+          "Increase the number of fish in the pond so more dragonflies remain to pollinate the flowers.": "Moving the plants farther away would not support more dragonfly pollination."
          },
-         "explanation": "Reducing fish would allow more larvae to survive and become more pollinating dragonflies.",
+         "explanation": "Reducing the number of fish in the pond lets more dragonflies remain to pollinate the flowers. This is because fish eat dragonfly larvae, so fewer fish mean more dragonflies, which means more pollination and more seeds.",
          "anchor": "science-g8-ch12-l3-t1",
          "focus": 0
         },
@@ -45491,18 +45491,18 @@
          ],
          "prompt": "A child needs air to breathe, water to drink, and life as we know it today. Which planet can provide this?",
          "options": [
-          "Mars, because it is small and rocky.",
-          "Jupiter, because it is made mostly of gases.",
           "Venus, because it is the hottest planet.",
-          "Earth, because it gives us air, water, and life."
+          "Earth, because it gives us air, water, and life.",
+          "Jupiter, because it is made mostly of gases.",
+          "Mars, because it is small and rocky."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Venus, because it is the hottest planet.": "The mistake is thinking the hottest planet must support life.",
-          "Mars, because it is small and rocky.": "The mistake is thinking a rocky planet must support life.",
-          "Jupiter, because it is made mostly of gases.": "The mistake is thinking a gas planet must support life."
+          "Mars, because it is small and rocky.": "Earth is the only planet where life, as we know it, thrives.",
+          "Jupiter, because it is made mostly of gases.": "The mistake is thinking the hottest planet must support life.",
+          "Venus, because it is the hottest planet.": "The mistake is thinking a rocky planet must support life."
          },
-         "explanation": "Earth is the only planet where life, as we know it, thrives.",
+         "explanation": "Earth gives us air to breathe and water to drink, so life as we know it today exists and thrives there. This is because Earth’s distance from the Sun lets water remain liquid, and its atmosphere contains oxygen that living beings can breathe.",
          "f": [
           "1.1",
           "1.3"
@@ -46099,18 +46099,18 @@
          ],
          "prompt": "Mars has life because it sits at the habitable zone’s edge. What is the best reply?",
          "options": [
-          "No world at the edge can ever support life.",
-          "Mars cannot have water because it lies at the edge.",
+          "Liquid water there means life must already exist.",
           "Being at the edge does not prove that life exists.",
-          "Liquid water there means life must already exist."
+          "No world at the edge can ever support life.",
+          "Mars cannot have water because it lies at the edge."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Liquid water there means life must already exist.": "This wrongly treats the habitable zone as proof of life on Mars.",
-          "Mars cannot have water because it lies at the edge.": "This wrongly assumes edge-of-zone worlds cannot have liquid water.",
-          "No world at the edge can ever support life.": "This turns Mars’s special edge into a rule for every world."
+          "No world at the edge can ever support life.": "Right: lying at the edge does not prove that life exists.",
+          "Mars cannot have water because it lies at the edge.": "This wrongly treats the habitable zone as proof of life on Mars.",
+          "Liquid water there means life must already exist.": "This turns Mars’s special edge into a rule for every world."
          },
-         "explanation": "Right: lying at the edge does not prove that life exists.",
+         "explanation": "Being at the habitable zone's edge does not prove that life exists. This is because Mars lies at that edge, yet no proof of life has yet been found on Mars.",
          "f": [
           "2.7",
           "2.10",
@@ -46553,18 +46553,18 @@
          ],
          "prompt": "Molten iron stops moving inside Earth's core. How could Earth's magnetic shield change?",
          "options": [
-          "It might weaken, letting fewer harmful space particles reach Earth.",
           "It might weaken, causing harmful ultraviolet rays to reach Earth.",
-          "It might weaken, letting more harmful space particles reach Earth.",
-          "It might strengthen, letting more harmful space particles reach Earth."
+          "It might strengthen, letting more harmful space particles reach Earth.",
+          "It might weaken, letting fewer harmful space particles reach Earth.",
+          "It might weaken, letting more harmful space particles reach Earth."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "It might weaken, letting fewer harmful space particles reach Earth.": "This reverses how a weaker magnetic field affects arriving particles.",
-          "It might strengthen, letting more harmful space particles reach Earth.": "This reverses what stopped core iron movement may do to the field.",
-          "It might weaken, causing harmful ultraviolet rays to reach Earth.": "This confuses the magnetic shield with the ozone layer."
+          "It might weaken, letting fewer harmful space particles reach Earth.": "This is right: core iron may create the field pushing particles away.",
+          "It might weaken, causing harmful ultraviolet rays to reach Earth.": "This reverses how a weaker magnetic field affects arriving particles.",
+          "It might strengthen, letting more harmful space particles reach Earth.": "This confuses the magnetic shield with the ozone layer."
          },
-         "explanation": "This is right: core iron may create the field pushing particles away.",
+         "explanation": "If molten iron stops moving, Earth’s magnetic field might weaken and more harmful space particles could reach Earth. This is because movement of molten iron in Earth’s core may create the field that pushes many harmful space particles away.",
          "f": [
           "3.8",
           "3.9",
@@ -47043,18 +47043,18 @@
          ],
          "prompt": "Rain falls on rocks and soil. Water vapour forms clouds above them. Which Earth parts are connected?",
          "options": [
-          "The biosphere, atmosphere, and geosphere connect through clouds and minerals.",
-          "The atmosphere, biosphere, and hydrosphere connect through clouds and rocks.",
           "The hydrosphere, geosphere, and atmosphere connect through water and land.",
-          "The biosphere, geosphere, and hydrosphere connect through animals and minerals."
+          "The biosphere, geosphere, and hydrosphere connect through animals and minerals.",
+          "The biosphere, atmosphere, and geosphere connect through clouds and minerals.",
+          "The atmosphere, biosphere, and hydrosphere connect through clouds and rocks."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The biosphere, geosphere, and hydrosphere connect through animals and minerals.": "This leaves out the atmosphere, where greenhouse gases trap heat.",
-          "The biosphere, atmosphere, and geosphere connect through clouds and minerals.": "This leaves out the hydrosphere, which contains all of Earth's water.",
-          "The atmosphere, biosphere, and hydrosphere connect through clouds and rocks.": "This leaves out the geosphere, which contains rocks and soils."
+          "The biosphere, atmosphere, and geosphere connect through clouds and minerals.": "Water, land, and atmospheric clouds match these three Earth parts.",
+          "The atmosphere, biosphere, and hydrosphere connect through clouds and rocks.": "This leaves out the atmosphere, where greenhouse gases trap heat.",
+          "The biosphere, geosphere, and hydrosphere connect through animals and minerals.": "This leaves out the geosphere, which contains rocks and soils."
          },
-         "explanation": "Water, land, and atmospheric clouds match these three Earth parts.",
+         "explanation": "Water, land and clouds show that the hydrosphere, geosphere and atmosphere are connected. This is because all Earth's water forms the hydrosphere, rocks and soils form the geosphere, and water vapour forms clouds and brings rain or snow.",
          "f": [
           "4.3",
           "4.5",
@@ -47495,13 +47495,13 @@
          "title": "Sexual Reproduction and Gametes",
          "prompt": "Which statement correctly describes sexual reproduction and its gametes?",
          "options": [
-          "One parent copies itself, and each gamete carries half its material.",
           "Two parents combine, and each gamete carries half one parent's material.",
           "One parent copies itself, and each gamete carries no parental material.",
-          "Two parents combine, but each gamete carries all parental material."
+          "Two parents combine, but each gamete carries all parental material.",
+          "One parent copies itself, and each gamete carries half its material."
          ],
-         "answer": 1,
-         "explanation": "Instructions from two parents combine. Each gamete carries only half of one parent's material.",
+         "answer": 0,
+         "explanation": "Sexual reproduction combines instructions from two parents, and each gamete carries half of one parent's genetic material. This is because the half from each parent combines, which means the combined instructions help life adapt to changes and continue in new forms.",
          "src": [
           {
            "ch": 13,
@@ -48079,18 +48079,18 @@
          ],
          "prompt": "Farm waste and excess fertilisers reach a field and nearby river. What can happen?",
          "options": [
+          "The soil can stay clean, and river water can stay safe.",
           "The soil can be polluted, and river water can become unsafe.",
           "The soil can lose water, and river water can become colder.",
-          "The soil can improve, and river water can become safer.",
-          "The soil can stay clean, and river water can stay safe."
+          "The soil can improve, and river water can become safer."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "The soil can lose water, and river water can become colder.": "This wrongly links soil and water pollution with heat changes.",
-          "The soil can improve, and river water can become safer.": "This wrongly assumes fertilisers improve soil and waste cleans water.",
-          "The soil can stay clean, and river water can stay safe.": "This wrongly assumes both excess fertilisers and farm waste are harmless."
+          "The soil can lose water, and river water can become colder.": "This wrongly assumes fertilisers improve soil and waste cleans water.",
+          "The soil can improve, and river water can become safer.": "This wrongly assumes both excess fertilisers and farm waste are harmless.",
+          "The soil can stay clean, and river water can stay safe.": "Excess fertilisers can pollute soil, and farm waste can make water unsafe."
          },
-         "explanation": "Excess fertilisers can pollute soil, and farm waste can make water unsafe.",
+         "explanation": "The soil can be polluted, and river water can become unsafe. This is because excess fertilisers can pollute soil, and farm waste can make water unsafe.",
          "f": [
           "6.9",
           "6.10"
@@ -48530,18 +48530,18 @@
          "context": "A family grows crops using freshwater from a nearby pond. The water helps grow the crops, supports the family, and keeps nearby animals hydrated. Water vapour from the pond forms clouds, which later bring rain or snow. The family also sees plants making food through photosynthesis and releasing oxygen. They want to understand how the pond, atmosphere, soil and living beings are connected when a change occurs in one part of nature.",
          "prompt": "After noticing a change near the pond, which response best follows the text’s idea of connections?",
          "options": [
-          "Check only the clouds because the water cycle is separate from land and life.",
-          "Check only the rocks because geodiversity cannot be affected by changes.",
+          "Check only the animals because living beings are separate from other parts.",
           "Observe whether rainfall, soil, air quality and animals have also changed.",
-          "Check only the animals because living beings are separate from other parts."
+          "Check only the clouds because the water cycle is separate from land and life.",
+          "Check only the rocks because geodiversity cannot be affected by changes."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Check only the animals because living beings are separate from other parts.": "The biosphere is connected to the atmosphere, water and land.",
-          "Check only the rocks because geodiversity cannot be affected by changes.": "Changes in nature can affect rocks and soils as well as other parts of Earth.",
-          "Check only the clouds because the water cycle is separate from land and life.": "The case connects the pond’s water vapour with clouds and the surrounding land and life."
+          "Check only the clouds because the water cycle is separate from land and life.": "A change in one part of nature can affect rainfall, soil, air quality and animals.",
+          "Check only the rocks because geodiversity cannot be affected by changes.": "The biosphere is connected to the atmosphere, water and land.",
+          "Check only the animals because living beings are separate from other parts.": "The case connects the pond’s water vapour with clouds and the surrounding land and life."
          },
-         "explanation": "A change in one part of nature can affect rainfall, soil, air quality and animals.",
+         "explanation": "The class should observe whether rainfall, soil, air quality and animals have also changed. This is because nature works as a connected system, so a change in one part can affect several other parts.",
          "anchor": "science-g8-ch13-l4-a7",
          "focus": -1
         }
