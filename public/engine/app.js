@@ -1047,7 +1047,7 @@ function screenLesson() {
     const pool = (inChapter.boss.activities || []).filter((a) => ['mcq', 'truefalse'].includes(a.type)).slice(0, 3);
     if (pool.length === 3) {
       learner.pre ||= {};
-      activities = [{ type: 'hook', id: `${lesson.id}-prehook`, prompt: t('preHook'), explanation: '', pre: true },
+      activities = [{ type: 'hook', id: `${lesson.id}-prehook`, prompt: t('preHook'), explanation: '' },
         ...pool.map((a) => ({ ...a, id: `${a.id}-pre`, pre: true })), ...activities];
     }
   }
@@ -1171,6 +1171,19 @@ function screenLesson() {
     scene.addEventListener('load', () => {
       const ar = scene.naturalWidth / Math.max(1, scene.naturalHeight);
       if (ar >= 2.2) scene.classList.add('lesson__scene-img--wide');
+      // A picture no wider than it is square cannot be cropped to a 16:10 band without losing its
+      // top and bottom: a three-panel book plate kept only the middle panel, a portrait statue lost
+      // its head and feet. Show it whole, over a soft blurred wash of itself so the band keeps its
+      // neighbours' width and the sides are not empty paper.
+      else if (scene.naturalWidth > 0 && scene.naturalHeight > 0 && ar <= 1.05) {
+        const frame = el('div', { class: 'lesson__scene-frame' });
+        // absolute: a url() inside a custom property used by ui.css resolves against the stylesheet,
+        // not the page, so a relative path would ask for /css/content/... and 404
+        frame.style.setProperty('--scene-art', `url("${new URL(sceneSrc, document.baseURI).href}")`);
+        scene.replaceWith(frame);
+        frame.append(scene);
+        scene.classList.add('lesson__scene-img--tall');
+      }
     });
     // A child on a question card needs the chapter picture, not 300 px of cover above the options: the
     // strip is a thumbnail and a tap, and the photograph opens whole instead of cropped to a 210 px band
