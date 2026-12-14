@@ -3,31 +3,35 @@
  "lesson": "science-g7-ch3-l6",
  "id": "science-g7-ch3-l6-a7",
  "fails": [
-  "recall-only",
-  "no-reason-given",
-  "answer-is-the-longest-option"
+  "no-line-on-wrong-option",
+  "options-are-permutations"
  ],
  "before": {
-  "prompt": "Electricity from power plants is called what?",
-  "options": [
-   "Direct Current",
-   "Alternating Current",
-   "Conductor",
-   "Insulator"
-  ],
-  "answer": 1,
-  "explanation": "Power plants provide Alternating Current."
- },
- "after": {
   "prompt": "A torch runs from a battery and a room lamp runs from the mains. Which pairing of source and current is right?",
   "options": [
-   "Battery — alternating current; mains — direct current.",
    "Battery — alternating current; mains — alternating current.",
+   "Battery — direct current; mains — direct current.",
    "Battery — direct current; mains — alternating current.",
-   "Battery — direct current; mains — direct current."
+   "Battery — alternating current; mains — direct current."
   ],
   "answer": 2,
   "explanation": "Batteries give direct current and power plants give alternating current, so only one pairing has both right. The two names mark two different sources, which is why a torch cell and a mains supply are never described with the same one."
  },
- "why": "the card asked what power-plant current is called, with two options that were not even kinds of current; the replacement makes the child hold both sources at once"
+ "after": {
+  "prompt": "A torch runs from a cell, and a table lamp runs from the mains. Which statement about their current is correct?",
+  "options": [
+   "The battery sends direct current; the mains sends alternating current.",
+   "Both send direct current, because both push electrons in one direction.",
+   "The battery sends alternating current, because it is small.",
+   "The mains sends direct current, because it comes through wires."
+  ],
+  "answer": 0,
+  "explanation": "Electricity from batteries is direct current and electricity from power plants is alternating current, so the torch's cell gives DC while the mains gives AC.",
+  "why": {
+   "Both send direct current, because both push electrons in one direction.": "The mains reverses direction, so it does not send direct current.",
+   "The battery sends alternating current, because it is small.": "A battery's current does not alternate; its size has nothing to do with it.",
+   "The mains sends direct current, because it comes through wires.": "Wires carry whatever the source supplies, and the mains supplies alternating current."
+  }
+ },
+ "why": "the old pairing card was four arrangements of battery/mains and AC/DC; the rewrite keeps the fact but asks the child to reject the two wrong beliefs"
 }

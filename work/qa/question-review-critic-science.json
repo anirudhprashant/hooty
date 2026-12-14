@@ -1,12 +1,12 @@
 {
  "science-g7": {
-  "last_reviewed": "2026-12-10",
+  "last_reviewed": "2026-12-14",
   "questions_read": 60,
-  "fixes_written": 29,
-  "fixes_total": 58,
-  "faults_per_100": 62,
-  "note": "audited against the live pack (856 cards, 404 faulted, 535 fault instances), not the older public/content snapshot in this worktree; 29 rewrites this pass in work/qa/question-fixes/science-g7/, all clean on re-run",
-  "live_checked": "2026-12-11: science-g7-ch1-l1-a4 and science-g7-ch10-l4-a9 carry the rewritten prompt, explanation and answer text in https://hooty.org/content/packs/science-g7/pack.json (the 29 rewrites of 2026-12-10 shipped)"
+  "fixes_written": 60,
+  "fixes_total": 114,
+  "faults_per_100": 61,
+  "note": "live audit 856 cards, 525 fault instances (339 no-reason, 147 no-line-on-wrong-option, 18 permutations, 9 recall-only, 8 feedback-is-not-a-reason, 3 evidence-only, 1 page-order); 60 sampled worst-first across ch1-ch8 plus ch12, all 60 prompts verified identical to the live pack before judging. 60 rewrites in work/qa/question-fixes/science-g7/, all clean on re-run of tools/question-audit.py faults(grade 7). 6 of the 60 asked facts their lesson never gives in the concept, keyPoints or worked steps: mercury (ch4-l1-a9), carbon's roles (ch4-l6-a9), vehicle CO2 (ch5-l6-a6), voice box (ch6-l1-a8), cycle lengths (ch6-l2-a8), pad schemes (ch6-l4-a9); all six rewritten to facts the page does state. All 60 fix files match the current work/science-g7 source on prompt, answer and options, so apply-question-fixes.py will take them.",
+  "live_checked": "2026-12-14: the previous pass's book, science-g10, is live; science-g10-ch1-l1-a2 (sour milk) and science-g10-ch1-l1-a5 (magnesium powder) carry the rewritten prompt, explanation and keyed option in https://hooty.org/content/packs/science-g10/pack.json."
  },
  "science-g8": {
   "last_reviewed": "2026-12-13",
