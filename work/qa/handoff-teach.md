@@ -1,79 +1,79 @@
-# teach handoff — 14 Dec, pass 11 (g7 continued, six lines applied, the sweep stops paying twice)
+# teach handoff — 15 Dec, pass 12 (g8 sweep continued: three lines applied; the brief's queue pointer fixed)
 
 *Earlier passes (#407 pass 8, #386 pass 7, #382 pass 6, #388 pass 5, #382/#350 pass 4, #276 pass 3,
-#276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261) are in the
-private repo's history.*
+#276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261; pass 11 at
+g7) are in the private repo's history.*
 
 ## What this pass was
 
-Queue head: the bulk sweep that pass 10 left at g7 536 / g8 384. `hindi-scan --live` rechecked first:
-**0 lessons**. Then two 12-batch chunks on social-science-g7, with the tool fixed before the chunks ran so
-the sweep cannot pay twice for the same question.
-
-## Two tool fixes (commit `417362f5`, `tools/bulk-explanations.py` only)
-
-1. **Every question now carries a verdict.** A reply whose ids matched no question, or a batch the model
-   declined, used to leave its questions neither written nor cached: pass 10 saw three such g8 batches and
-   the next pass re-paid for them. `parse()` now returns the questions it spoke to; a reply whose ids all
-   mismatch gets **one retry**, and anything still unanswered is cached as `not-in-reply` or
-   `model-declined`.
-2. **The cache is written after each batch, not only at the end.** The 24-batch run that overran 600 s had
-   already paid for 48 refusals and lost the file with the process.
-3. **`HOOTY_ROOT`** lets a lane run the tool against the shared fix queue and caches. The lane's `work/qa`
-   holds 73 g7 fix files against main's 262, so a lane-local run re-asks ~190 questions that already have a
-   fix; that is where the "536 uncovered" in pass 10's handoff came from (main read 487 the same day).
-4. **`CHECK_PROMPT` names the two shapes that passed the second read and failed a reader:** a citation
-   ("Faxian recorded that people received care...") says where the fact is written, not why; a definition
-   ("farmers rotate crops so the field does not carry the same crop") restates what the word means.
-
-The guard is proved without a model call by `tools/bulk-refusal-selftest.py` (four scenarios: all-ids-unmatched
--> one retry, both cached; empty reply -> no retry, cached `model-declined`; partial -> one written, one
-cached; good reply -> two written, cache empty). PASS.
+The brief's queue head (the sweep). `hindi-scan --live` rechecked first: **0 lessons**. Then two
+12-batch chunks on `social-science-g8` with `HOOTY_ROOT=~/agent-workspace/hooty-build`, so the shared
+fix queue and refusal cache are the ones main reads.
 
 ## The sweep
 
-- **g7 chunk 1** (12 batches, 27 questions): **2 written, 25 refused**; the 48 known refusals skipped.
-  Both written lines read as citation/definition and were **deleted**: `ch7-l3-x2` (Faxian, a source not a
-  cause) and `ch13-l4-x2` (rotation restated). `ch7-l3-x2` turned out to be pass 10's **applied thin
-  record**, not a new line; its text remains in `work/social-science-g7/ch07/deep.json` and the cache
-  stands as `applied-thin-retired`. `ch13-l4-x2`'s record was pass 10's, overwritten by chunk 1's circular
-  line; the source keeps pass 10's applied text, cached `no-mechanism-on-page`. Record loss, not text loss.
-- **g7 chunk 2** (12 batches, 51 questions): **4 written, 47 refused.**
-- **Six applied, 0 refused by `apply-question-fixes.py`:** `ch5-l5-x2`, `ch19-l5-x2`, `ch9-l2-d5`,
-  `ch5-l2-a7`, `ch13-l6-d6`, `ch8-l3-d5`. Each read against the chapter page. `ch13-l6-d6` uses the
-  page's own mechanism ("hard times can leave farmers trapped in debt after taking loans"); `ch5-l2-a7`
-  is a synthesis of a10's overlord line and the rivers/tax line, named as such.
-- **Pool:** g7 **487 → 409** uncovered (6 applied, 72 newly cached); all books **9,969** across 43 books;
-  g8 **369** untouched. g7's refusal cache 48 → 122 (`failed-the-second-read` 68, `not-in-reply` 23,
-  `repeats-itself` 15, `model-declined` 12, `ignores-the-answer` 2, 2 hand entries).
-- **Yield, stated:** 6 lines from 78 questions in 24 batches. Pass 10's ~20% was the low-hanging fruit;
-  the remaining g7 pool is case/matching questions where the page states no mechanism. That is what the
-  cache is for, or every pass re-pays for the same 68 judge refusals.
+- **g8 chunk 1** (12 batches, 21 questions): **1 written, 20 refused**.
+- **g8 chunk 2** (12 batches, 49 questions): **2 written, 38 refused**.
+- **Three written lines, each read against its page and two tightened by hand before applying:**
+  - `ch13-l3-x2`: "Population growth would become likely. This is because 2.1 is the replacement level
+    fertility rate, so a rate above 2.1 means each woman has more than two children on average and the
+    population is likely to grow." (the writer's first line said "fertility shows birth levels… births
+    can change population characteristics", filler; replaced with the page's own facts 3.7-3.9)
+  - `ch7-l6-d1`: "A factory with materials but a missing machine part may stop production. This is
+    because a missing input can make production fall, and a disruption in the supply chain can stop
+    the whole production process." (page facts 6.3, 6.8)
+  - `ch3-l6-d1`: "Shivaji's seal carried a Sanskrit inscription instead of the usual Persian one, so
+    he used an Indian language for official identity. This is because he promoted Marathi by
+    commissioning the Rājya-Vyavahāra-Koṣha, a work that reduced foreign loanwords in Marathi
+    diplomatic language." (page facts 6.1-6.3; dropped the writer's circular "which means Indian
+    languages had an official place" tail)
+- **Applied:** `apply-question-fixes.py social-science-g8`: **applied 3, already in place 231,
+  needs source 0, missing 0, refused 0, unfair 0**.
+- **Pool:** g8 **369 → 308 uncovered** (98 → 74 batches); 73 g8 refusals cached (27 failed-the-second-read,
+  22 not-in-reply, 20 model-declined, 4 repeats-itself); all books otherwise unchanged.
+- **Yield, stated:** 3 lines from 70 questions in 24 batches.
+
+## Tool fix (commit `9b9dc0b5`, `tools/lane-brief.py` only)
+
+The brief's queue head was a **13 Dec 21:00** paragraph even though PLAYBOOK has a new queue every
+pass. Root cause: `queue_head()` matched the exact label `**Queue:**`; the integrator's labels now
+read `**Queue, worst first: #423**` / `**Queue next:**` / `**Queue: design's ...**`, so the regex
+matched none of them and the function fell through to the last old-format paragraph that happened to
+name the lane. Every lane's brief was pinned the same way. Now it reads any bold label starting with
+Queue, judges the lane on the clause that names it (and ignores "remain teach's" in another lane's
+line), and `build_brief()` prints the queue sentence above the 900-char excerpt because the sentence
+sits at the end of the entry where the excerpt cut it off. Checked: teach now gets
+`#423 (assembler picture rule, teach) then #424, #426, #431`; design gets its own 00:57 entry; fix
+gets the 23:15 line (`fix #389`). The wrapper script runs main's copy, so this takes effect after the
+integrator merges `shift/teach`.
 
 ## Verification
 
-- `SPARKLE_SUBJECT=social-science-g7 python3 tools/assemble-pack.py` rebuilt; all six explanations
-  string-checked in `pack.json`.
-- `node tools/lesson-audit.mjs --book social-science-g7`: **60 flagged** (56 same-shape / 22
-  no-interaction / 3 long-prompt), **feedback-thin 0**, unchanged.
-- Played `social-science-g7-ch9-l2` at 390×844 with `WRONG` on the d5 prompt: 24 steps, celebrated 10/11;
-  the wrong pick reads **"Not quite" / "People are the source of government power." / "People are the
-  source of government power. This is because in a democracy people choose and elect the representatives
-  who govern them, so people decide who holds authority."**
-- `hindi-scan --live` **0**; generated pack churn discarded before the commit.
+- `SPARKLE_SUBJECT=social-science-g8 python3 tools/assemble-pack.py` rebuilt; all three explanations
+  string-checked in the lane's `pack.json`.
+- `node tools/lesson-audit.mjs --book social-science-g8`: **47 flagged** (same-shape 47, no-interaction
+  15, long-prompt 4), **feedback-thin 0**. Catalogue full scan: **1,081 flagged** (848 same-shape /
+  618 no-interaction / 120 long-prompt / 111 feedback-thin), no-checkpoint 0.
+- Played `social-science-g8-ch3-l6` at 390x844 with `WRONG="official seal"`: 27 steps, celebrated
+  11/12; the wrong pick reads "Not quite" / "Sanskrit appeared on Shivaji's own seal." / the new
+  explanation verbatim.
+- `python3 tools/hindi-scan.py --live`: **0 lessons**; generated pack churn discarded before the commit.
 
 ## For the integrator
 
-- **Merge `shift/teach`** — one commit, `tools/bulk-explanations.py` only.
-- The six applied explanations are in the shared `work/` sources; the publish rebuilds and carries them.
+- **Merge `shift/teach`**: `9b9dc0b5` (`tools/lane-brief.py`) plus the handoff commit.
+- The three applied explanations are in the shared `work/` sources (`work/social-science-g8/ch13/deep.json`,
+  `ch07/deep.json`, `ch03/deep.json`) and the fix files are in `work/qa/question-fixes/social-science-g8/`;
+  the publish rebuilds and carries them.
 
 ## What is left
 
-- **g8: 369 uncovered in 98 batches.** Next pass: two 12-batch runs with
-  `HOOTY_ROOT=~/agent-workspace/hooty-build`, never a 24-batch foreground run.
-- Then the rest of the pool, richest books `social-science-g10` 493, `social-science-g7` 409, g8 369,
-  `hindi-g1` 367, `english-g3` 365.
-- After the sweep: #409 (14 live circular tails), #382, #387, #366, #326, #276.
+- **The brief's next item is #423, not the sweep:** the assembler picture rule (`images.json` explicit
+  `none` for a lesson with no honest picture, `share: true` only for a genuinely chapter-wide image;
+  stop the borrow-the-first-picture default). Then #424, #426.
+- **g8 has 308 uncovered in 74 batches left** (two more 12-batch chunks); then the rest of the pool
+  (richest: `social-science-g10` 493, `social-science-g7` 409, `hindi-g1` 367, `english-g3` 365).
+- After that: #409 (14 live circular tails), #382, #387, #366, #326, #276.
 
 ## Rules that cost money
 - Under ~50 tool calls and an hour: cost is calls x context, so the tail of a long pass is the expensive part.
