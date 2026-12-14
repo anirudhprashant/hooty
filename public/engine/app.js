@@ -2919,6 +2919,22 @@ function lessonOfToken(chapter, token) {
   return list.find((x) => new RegExp(`-l0*${n}$`).test(x.id)) || null;
 }
 
+// #/lesson/<pack>/<chapter token>-l<n>: the one-segment short form the lane docs quote. A full lesson id
+// (science-g8-ch1-l3) is found on its own chapter first, so both "ch1-l3" and the whole id resolve.
+function shortLessonOfToken(pack, token) {
+  const m = /^(.*?)-l0*(\d+)$/i.exec(String(token || ''));
+  if (!m) return null;
+  const chapters = [];
+  for (const u of pack.units || []) for (const c of u.chapters || []) chapters.push(c);
+  const own = chapters.find((c) => (c.lessons || []).some((x) => x.id === token));
+  if (own) return { chapter: own, lesson: (own.lessons || []).find((x) => x.id === token) };
+  const c = chapterOfToken(pack, m[1]);
+  if (!c) return null;
+  const n = +m[2];
+  const lesson = (c.lessons || []).find((x) => new RegExp(`-l0*${n}$`).test(x.id));
+  return lesson ? { chapter: c, lesson } : null;
+}
+
 function unitOfChapter(pack, chapter) {
   for (const u of pack.units || []) if ((u.chapters || []).includes(chapter)) return u;
   return null;
@@ -2971,6 +2987,13 @@ async function openDeepLink(href = location.hash) {
       if (x) { chapter = c; lesson = x; unitId = unitOfChapter(pack, c)?.id; chapterId = c.id; }
       else if (!subId) { chapter = c; unitId = unitOfChapter(pack, c)?.id; chapterId = c.id; }
     }
+  }
+  // The documented short form carries chapter and lesson in one segment (#/lesson/science-g8/ch1-l3). It used
+  // to fall through to the "no such lesson" branch, which rewrites the address to the book screen, so every
+  // stale share and every walker using the short form landed on the trail instead of the lesson.
+  if (kind === 'lesson' && !lesson && !subId && itemId) {
+    const hit = shortLessonOfToken(pack, itemId);
+    if (hit) { chapter = hit.chapter; lesson = hit.lesson; unitId = unitOfChapter(pack, hit.chapter)?.id; chapterId = hit.chapter.id; }
   }
   if (chapter && !lesson && (kind === 'chapter' || (kind === 'lesson' && !subId))) {
     const done = activeLearner()?.lessonsDone || {};
