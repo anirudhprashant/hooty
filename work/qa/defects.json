@@ -8598,7 +8598,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-14 23:04",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "22:00 verify: w1 is a generated subtraction (Grid A 3 red vs Grid B 2 blue, 3-2=1) in a lesson on equivalent fractions; t1 opens 'Grid A is red and Grid B is blue because the activity gives those colors.'",
    "history": [
     {
@@ -8606,11 +8606,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "c1 (the card assemble-pack turns into w1) rewritten from a count-difference to a same-fraction question: Grid A cut into b equal parts, a shaded; Grid B same size, every part cut in half; how many equal parts has B -> 2b; gen.params a:[2,3], b:[4,6,8]. deep.json ch2 think step 1 now 'Grid A shades its fraction red and Grid B shades its fraction blue.' Rebuilt packs/mathematics-g5 (validate-pack All good); lane server 390x844 play-lesson.mjs mathematics-g5-ch2-l1: 48 steps, celebrated; w1 drew 6/3 -> 12 equal parts, 5 distinct draws sound; t1 steps read cleanly."
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live mathematics-g5 pack (build 7dab20b6): w1 reads 'Grid A is cut into {b} equal parts and {a} of them are shaded. Grid B is the same size, and each part of Grid A is cut in half...'; the count-difference worked example is gone."
     }
    ],
    "fixed_at": "2026-12-14 23:04",
    "fix_commit": "115b5a42",
-   "fix_evidence": "c1 (the card assemble-pack turns into w1) rewritten from a count-difference to a same-fraction question: Grid A cut into b equal parts, a shaded; Grid B same size, every part cut in half; how many equal parts has B -> 2b; gen.params a:[2,3], b:[4,6,8]. deep.json ch2 think step 1 now 'Grid A shades its fraction red and Grid B shades its fraction blue.' Rebuilt packs/mathematics-g5 (validate-pack All good); lane server 390x844 play-lesson.mjs mathematics-g5-ch2-l1: 48 steps, celebrated; w1 drew 6/3 -> 12 equal parts, 5 distinct draws sound; t1 steps read cleanly."
+   "fix_evidence": "c1 (the card assemble-pack turns into w1) rewritten from a count-difference to a same-fraction question: Grid A cut into b equal parts, a shaded; Grid B same size, every part cut in half; how many equal parts has B -> 2b; gen.params a:[2,3], b:[4,6,8]. deep.json ch2 think step 1 now 'Grid A shades its fraction red and Grid B shades its fraction blue.' Rebuilt packs/mathematics-g5 (validate-pack All good); lane server 390x844 play-lesson.mjs mathematics-g5-ch2-l1: 48 steps, celebrated; w1 drew 6/3 -> 12 equal parts, 5 distinct draws sound; t1 steps read cleanly.",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live mathematics-g5 pack (build 7dab20b6): w1 reads 'Grid A is cut into {b} equal parts and {a} of them are shaded. Grid B is the same size, and each part of Grid A is cut in half...'; the count-difference worked example is gone."
   },
   {
    "id": 430,
@@ -8619,7 +8627,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-14 23:04",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "22:00 verify: 'In the activity, what must you do in the grids?' with options about colours and sorting; only such meta-question in the 44 books.",
    "history": [
     {
@@ -8627,11 +8635,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "a5 rewritten: 'Grid A shows 1/2 of its whole shaded. Grid B is the same size and is cut into 4 equal parts. How many parts of Grid B must be shaded to show the same amount?' answer 2 parts, why line per wrong option; a6 colour-matching also rewritten to match equivalent fractions (1/2-2/4, 2/3-4/6, 3/4-6/8). Screenshot at 390x844 read: option order A 1 part, B 3 parts, C 4 parts, D 2 parts, fits with no clipping."
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live mathematics-g5 pack: a5 asks 'How many parts of Grid B must be shaded to show the same amount?' and a6 is equivalent-fraction matching; no meta-question about the activity."
     }
    ],
    "fixed_at": "2026-12-14 23:04",
    "fix_commit": "115b5a42",
-   "fix_evidence": "a5 rewritten: 'Grid A shows 1/2 of its whole shaded. Grid B is the same size and is cut into 4 equal parts. How many parts of Grid B must be shaded to show the same amount?' answer 2 parts, why line per wrong option; a6 colour-matching also rewritten to match equivalent fractions (1/2-2/4, 2/3-4/6, 3/4-6/8). Screenshot at 390x844 read: option order A 1 part, B 3 parts, C 4 parts, D 2 parts, fits with no clipping."
+   "fix_evidence": "a5 rewritten: 'Grid A shows 1/2 of its whole shaded. Grid B is the same size and is cut into 4 equal parts. How many parts of Grid B must be shaded to show the same amount?' answer 2 parts, why line per wrong option; a6 colour-matching also rewritten to match equivalent fractions (1/2-2/4, 2/3-4/6, 3/4-6/8). Screenshot at 390x844 read: option order A 1 part, B 3 parts, C 4 parts, D 2 parts, fits with no clipping.",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live mathematics-g5 pack: a5 asks 'How many parts of Grid B must be shaded to show the same amount?' and a6 is equivalent-fraction matching; no meta-question about the activity."
   },
   {
    "id": 431,
@@ -8640,7 +8656,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-14 23:23",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8648,11 +8664,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Commit 5191a6ba (shift/design): a scene picture with ar <= 1.05 is wrapped by the engine in .lesson__scene-frame (3:4, contain over a blurred wash of itself, max 300px/36vh). science-g10-ch1-l3 hook at 390 and 600: the whole book plate is visible with all three photo panels, caption whole, question readable, Let's find out on screen; play-lesson clean at 390 and 600; doc 844 in every portrait hook sampled"
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 7dab20b6 (2026-12-14T22:47:12Z): science-g10-ch1-l3 hook at 390x844 shows the whole three-panel book plate uncropped in a 3:4 frame over a blurred wash, caption and CTA on screen (/tmp/liveA-0-hook.png)."
     }
    ],
    "fixed_at": "2026-12-15 00:57",
    "fix_commit": "5191a6ba",
-   "fix_evidence": "Commit 5191a6ba (shift/design): a scene picture with ar <= 1.05 is wrapped by the engine in .lesson__scene-frame (3:4, contain over a blurred wash of itself, max 300px/36vh). science-g10-ch1-l3 hook at 390 and 600: the whole book plate is visible with all three photo panels, caption whole, question readable, Let's find out on screen; play-lesson clean at 390 and 600; doc 844 in every portrait hook sampled"
+   "fix_evidence": "Commit 5191a6ba (shift/design): a scene picture with ar <= 1.05 is wrapped by the engine in .lesson__scene-frame (3:4, contain over a blurred wash of itself, max 300px/36vh). science-g10-ch1-l3 hook at 390 and 600: the whole book plate is visible with all three photo panels, caption whole, question readable, Let's find out on screen; play-lesson clean at 390 and 600; doc 844 in every portrait hook sampled",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live build 7dab20b6 (2026-12-14T22:47:12Z): science-g10-ch1-l3 hook at 390x844 shows the whole three-panel book plate uncropped in a 3:4 frame over a blurred wash, caption and CTA on screen (/tmp/liveA-0-hook.png)."
   },
   {
    "id": 432,
@@ -8661,7 +8685,7 @@
    "kind": "design",
    "found_by": "design",
    "found_at": "2026-12-15 00:57",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8669,11 +8693,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Commit 5191a6ba: same wrapper fixes the class. hook-audit 44 books, 0 below the fold at 390x844; 72 sampled portrait hook lessons, 0 overflow; design-audit 181 drawn 0 flagged; fold-audit 181 widgets 0 failing; seen at 390 and 600 on the book plate, a statue, a map and a Hindi miniature"
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 7dab20b6: the scene-frame/tall rule is in the live app.js + ui.css; science-g10-ch1-l3's portrait plate shows whole at 390x844, design-audit live 181/181 clean. Design lane had proved 72 portrait hooks with 0 overflow; hook-audit 0 openers below the fold."
     }
    ],
    "fixed_at": "2026-12-15 00:57",
    "fix_commit": "5191a6ba",
-   "fix_evidence": "Commit 5191a6ba: same wrapper fixes the class. hook-audit 44 books, 0 below the fold at 390x844; 72 sampled portrait hook lessons, 0 overflow; design-audit 181 drawn 0 flagged; fold-audit 181 widgets 0 failing; seen at 390 and 600 on the book plate, a statue, a map and a Hindi miniature"
+   "fix_evidence": "Commit 5191a6ba: same wrapper fixes the class. hook-audit 44 books, 0 below the fold at 390x844; 72 sampled portrait hook lessons, 0 overflow; design-audit 181 drawn 0 flagged; fold-audit 181 widgets 0 failing; seen at 390 and 600 on the book plate, a statue, a map and a Hindi miniature",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live build 7dab20b6: the scene-frame/tall rule is in the live app.js + ui.css; science-g10-ch1-l3's portrait plate shows whole at 390x844, design-audit live 181/181 clean. Design lane had proved 72 portrait hooks with 0 overflow; hook-audit 0 openers below the fold."
   },
   {
    "id": 433,
@@ -8682,7 +8714,7 @@
    "kind": "service",
    "found_by": "teach",
    "found_at": "2026-12-15 02:04",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8690,11 +8722,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/lane-brief.py reads any bold Queue label, judges the lane on the clause that names it (ignores \"remain teach's\" in another lane's line), and prints the queue sentence above the excerpt. Teach brief now shows 'Queue line: Queue, worst first: #423 (assembler picture rule, teach) then #424, #426, #431'; design gets its own 00:57 entry, fix the 23:15 line (#389)."
+    },
+    {
+     "at": "2026-12-15 04:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "Merged teach 9b9dc0b5 into main; tools/lane-brief.py teach prints the current queue sentence '#423 (assembler picture rule, teach) then #424, #426, #431' from the 14 Dec 23:15 integrator entry, not the 13 Dec paragraph."
     }
    ],
    "fixed_at": "2026-12-15 02:04",
    "fix_commit": "9b9dc0b5",
-   "fix_evidence": "tools/lane-brief.py reads any bold Queue label, judges the lane on the clause that names it (ignores \"remain teach's\" in another lane's line), and prints the queue sentence above the excerpt. Teach brief now shows 'Queue line: Queue, worst first: #423 (assembler picture rule, teach) then #424, #426, #431'; design gets its own 00:57 entry, fix the 23:15 line (#389)."
+   "fix_evidence": "tools/lane-brief.py reads any bold Queue label, judges the lane on the clause that names it (ignores \"remain teach's\" in another lane's line), and prints the queue sentence above the excerpt. Teach brief now shows 'Queue line: Queue, worst first: #423 (assembler picture rule, teach) then #424, #426, #431'; design gets its own 00:57 entry, fix the 23:15 line (#389).",
+   "verified_at": "2026-12-15 04:26",
+   "verify_evidence": "Merged teach 9b9dc0b5 into main; tools/lane-brief.py teach prints the current queue sentence '#423 (assembler picture rule, teach) then #424, #426, #431' from the 14 Dec 23:15 integrator entry, not the 13 Dec paragraph."
   },
   {
    "id": 434,
@@ -8703,7 +8743,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live 71394acf pack + glossary: 'यह वह जगह है जहाँ किरन बच्चों को सलाह देकर जाती है।' for दूसरी दुनिया. गलत grammar (सलाह देने जाती है) and not the meaning of another world; book line is 'एक दूसरी दुनिया में मैं जाती हूँ।'. Fix in work/hindi-g5/ch01 source then reassemble.",
    "history": [
     {
@@ -8711,11 +8751,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "wordlab meanings[2] and glossary now 'हमारी दुनिया से अलग, एक और नई दुनिया को दूसरी दुनिया कहते हैं।'; 390x844 lane server wordlab step reads it whole, no overflow; hindi-scan 0"
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live hindi-g5 pack (build 7dab20b6) carries 'हमारी दुनिया से अलग, एक और नई दुनिया को दूसरी दुनिया कहते हैं।'; old 'सलाह देकर जाती' absent; hindi-g5-ch1-l1 played clean live at 390x844."
     }
    ],
    "fixed_at": "2026-12-15 04:02",
    "fix_commit": "3bf12f4c",
-   "fix_evidence": "wordlab meanings[2] and glossary now 'हमारी दुनिया से अलग, एक और नई दुनिया को दूसरी दुनिया कहते हैं।'; 390x844 lane server wordlab step reads it whole, no overflow; hindi-scan 0"
+   "fix_evidence": "wordlab meanings[2] and glossary now 'हमारी दुनिया से अलग, एक और नई दुनिया को दूसरी दुनिया कहते हैं।'; 390x844 lane server wordlab step reads it whole, no overflow; hindi-scan 0",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live hindi-g5 pack (build 7dab20b6) carries 'हमारी दुनिया से अलग, एक और नई दुनिया को दूसरी दुनिया कहते हैं।'; old 'सलाह देकर जाती' absent; hindi-g5-ch1-l1 played clean live at 390x844."
   },
   {
    "id": 435,
@@ -8724,7 +8772,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live pack: two items offer 'सनु' as an option; item 2 reads 'एक नाप में कभी नहीं तझु को देखा करती हूँ।' (तझु not a word); item 3 answer reads 'सी दें एक झिंगोला जो हर रोज बदन में आए?'. Source work/hindi-g5/ch03/explore.json from OCR'd book text; ch6 glossary also has 'सनु' and 'सनु सान जगह' (सुनसान जगह).",
    "history": [
     {
@@ -8732,11 +8780,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "ch3 explore clozeline items 2/3 fixed (तुझे, सी दे एक झिंगोला ... बदन में आए?, सनु option replaced) and ch3/ch6 glossary OCR repaired; played step 6 items 1-3 read clean; pack has no सनु/तझु"
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live hindi-g5 pack contains no 'सनु' or 'तझु'; ch3 clozeline options/items read the corrected तुझे/s्वेटर lines; hindi-scan --live 0 lessons."
     }
    ],
    "fixed_at": "2026-12-15 04:02",
    "fix_commit": "3bf12f4c",
-   "fix_evidence": "ch3 explore clozeline items 2/3 fixed (तुझे, सी दे एक झिंगोला ... बदन में आए?, सनु option replaced) and ch3/ch6 glossary OCR repaired; played step 6 items 1-3 read clean; pack has no सनु/तझु"
+   "fix_evidence": "ch3 explore clozeline items 2/3 fixed (तुझे, सी दे एक झिंगोला ... बदन में आए?, सनु option replaced) and ch3/ch6 glossary OCR repaired; played step 6 items 1-3 read clean; pack has no सनु/तझु",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live hindi-g5 pack contains no 'सनु' or 'तझु'; ch3 clozeline options/items read the corrected तुझे/s्वेटर lines; hindi-scan --live 0 lessons."
   },
   {
    "id": 436,
@@ -8745,7 +8801,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live content/packs/hindi-g2/glossary.json: धूप = 'यह वह जगह है जहाँ से चींटी आने वाली है।' (धूप is sunshine); बाज़ार = 'यह वह जगह है जहाँ से चींटे को चीज़ें लानी हैं।'. Source work/hindi-g2/ch06/glossary.json.",
    "history": [
     {
@@ -8753,11 +8809,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "hindi-g2 ch6 glossary: धूप = sunshine, बाज़ार = place where things are bought, गणु -> गुण; strings confirmed in rebuilt pack glossary.json; hindi-scan 0"
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live hindi-g2 glossary.json: धूप = 'धूप का अर्थ है सूरज की तेज़ रोशनी और गरमी।', बाज़ार = 'बाज़ार वह जगह है जहाँ दुकानों पर चीज़ें मिलती हैं।'"
     }
    ],
    "fixed_at": "2026-12-15 04:02",
    "fix_commit": "3bf12f4c",
-   "fix_evidence": "hindi-g2 ch6 glossary: धूप = sunshine, बाज़ार = place where things are bought, गणु -> गुण; strings confirmed in rebuilt pack glossary.json; hindi-scan 0"
+   "fix_evidence": "hindi-g2 ch6 glossary: धूप = sunshine, बाज़ार = place where things are bought, गणु -> गुण; strings confirmed in rebuilt pack glossary.json; hindi-scan 0",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live hindi-g2 glossary.json: धूप = 'धूप का अर्थ है सूरज की तेज़ रोशनी और गरमी।', बाज़ार = 'बाज़ार वह जगह है जहाँ दुकानों पर चीज़ें मिलती हैं।'"
   },
   {
    "id": 437,
@@ -8766,7 +8830,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "gen template 'There are {n} equal pens, and each pen has {k} {species}.' with singular species list; live walk showed 'each pen has 8 rat.' and 'each pen has 4 snake.'; pluralise species or reword. One lesson/book.",
    "history": [
     {
@@ -8774,11 +8838,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "mathematics-g3-ch1-l2 gen species now plural; played lesson 41 steps: c2 '12 monkeys', c4 '5 oxen'; quantity-gen-check 0 '1 <plural>' in 684,259 sentences"
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live mathematics-g3 pack carries the plural species list (oxen/elephants/tigers...); no 'has 1 rat' string; quantity-gen-check 0 singular-after-number over 684,259 sentences."
     }
    ],
    "fixed_at": "2026-12-15 04:02",
    "fix_commit": "3bf12f4c",
-   "fix_evidence": "mathematics-g3-ch1-l2 gen species now plural; played lesson 41 steps: c2 '12 monkeys', c4 '5 oxen'; quantity-gen-check 0 '1 <plural>' in 684,259 sentences"
+   "fix_evidence": "mathematics-g3-ch1-l2 gen species now plural; played lesson 41 steps: c2 '12 monkeys', c4 '5 oxen'; quantity-gen-check 0 '1 <plural>' in 684,259 sentences",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live mathematics-g3 pack carries the plural species list (oxen/elephants/tigers...); no 'has 1 rat' string; quantity-gen-check 0 singular-after-number over 684,259 sentences."
   },
   {
    "id": 438,
@@ -8787,7 +8859,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "app.js:1050 injects -prehook as type 'hook' with explanation '', so the generic hook footer renders under 'पहले तीन छोटे सवाल...': 'अभी जवाब देने की जरूरत नहीं। आगे पढ़िए, जवाब मिल जाएगा।' (EN: 'No need to answer yet. Read on and you will find out.'). Next screen requires an answer.",
    "history": [
     {
@@ -8795,11 +8867,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "prehook carries pre:true; hook.js omits the hint when pre; 390x844 prehook steps 0 on hindi-g5-ch1-l1 and mathematics-g3-ch1-l1 read only the three-question line + CTA, normal hook keeps the footer; patch at work/qa/patches/438-prehook-footer.patch"
+    },
+    {
+     "at": "2026-12-15 04:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 7dab20b6: hindi-g5-ch1-l1 step 0 at 390x844 shows the pre-test prompt and 'चलिए, जानते हैं' button with NO 'अभी जवाब देने की जरूरत नहीं' footer (/tmp/liveB-0-hook.png); the normal hook on science-g10-ch1-l3 still shows its footer (/tmp/liveA-0-hook.png)."
     }
    ],
    "fixed_at": "2026-12-15 04:02",
    "fix_commit": "98567c5e",
-   "fix_evidence": "prehook carries pre:true; hook.js omits the hint when pre; 390x844 prehook steps 0 on hindi-g5-ch1-l1 and mathematics-g3-ch1-l1 read only the three-question line + CTA, normal hook keeps the footer; patch at work/qa/patches/438-prehook-footer.patch"
+   "fix_evidence": "prehook carries pre:true; hook.js omits the hint when pre; 390x844 prehook steps 0 on hindi-g5-ch1-l1 and mathematics-g3-ch1-l1 read only the three-question line + CTA, normal hook keeps the footer; patch at work/qa/patches/438-prehook-footer.patch",
+   "verified_at": "2026-12-15 04:25",
+   "verify_evidence": "Live build 7dab20b6: hindi-g5-ch1-l1 step 0 at 390x844 shows the pre-test prompt and 'चलिए, जानते हैं' button with NO 'अभी जवाब देने की जरूरत नहीं' footer (/tmp/liveB-0-hook.png); the normal hook on science-g10-ch1-l3 still shows its footer (/tmp/liveA-0-hook.png)."
   },
   {
    "id": 439,
