@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch7-l3",
+ "id": "mathematics-g9-ch7-l3-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A child tosses a coin many times. Which calculation finds the experimental probability of heads?",
+  "options": [
+   "Divide the tails count by the total tosses.",
+   "Divide the heads count by the total tosses.",
+   "Divide the heads count by the tails count.",
+   "Divide the total tosses by the heads count."
+  ],
+  "answer": 1,
+  "explanation": "To find the experimental probability of heads, divide the heads count by the total tosses. This is because experimental probability uses relative frequency, which means how often the wanted result happened in actual trials."
+ },
+ "after": {
+  "prompt": "A coin is tossed 50 times and lands heads 30 times. What is the experimental probability of heads?",
+  "options": [
+   "0.6",
+   "0.5",
+   "0.3",
+   "0.06"
+  ],
+  "answer": 0,
+  "explanation": "Experimental probability is the event count divided by the total trials: 30 ÷ 50 = 0.6. The theoretical probability is 0.5, but this experiment gave heads more often.",
+  "why": {
+   "0.5": "That is the theoretical probability for a fair coin, not this experiment's result.",
+   "0.3": "This divides the heads count by 100, not by the 50 trials.",
+   "0.06": "This divides 3 by 50; the heads count is 30, not 3."
+  }
+ },
+ "why": "the old card asked which of four operation recipes was right; real counts make the child compute the relative frequency"
+}

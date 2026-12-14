@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch8-l4",
+ "id": "mathematics-g9-ch8-l4-a4",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "At each stage, what is added to the corners of the square pattern?",
+  "options": [
+   "2 squares",
+   "3 squares",
+   "4 squares",
+   "7 squares"
+  ],
+  "answer": 2,
+  "explanation": "At each stage, 4 tiny squares are added to the corners. This creates the square-pattern sequence."
+ },
+ "after": {
+  "prompt": "A square pattern starts with 1 square and adds 4 squares at every stage. Which rule gives the number of squares at stage n?",
+  "options": [
+   "4n − 3",
+   "4n + 1",
+   "4n",
+   "n + 4"
+  ],
+  "answer": 0,
+  "explanation": "Stage 1 has 1 square, and each new stage adds 4, so stage n has 1 + 4(n − 1) = 4n − 3 squares. Checking: n = 1 gives 1 and n = 2 gives 5.",
+  "why": {
+   "4n + 1": "At n = 1 this gives 5, but the pattern starts with 1 square.",
+   "4n": "At n = 1 this gives 4, not 1; it forgets the starting square.",
+   "n + 4": "At n = 1 this gives 5, and it adds only 1 per stage instead of 4."
+  }
+ },
+ "why": "the old card asked what is added at the corners with no stages shown; this gives the growth rule and asks for the nth-term formula"
+}

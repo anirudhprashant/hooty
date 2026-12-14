@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch1-l3",
+ "id": "mathematics-g9-ch1-l3-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A dot is to the right and below O. Which sign pair fits its coordinates?",
+  "options": [
+   "(negative, positive), because down is positive and right is negative.",
+   "(positive, positive), because both directions are positive from O.",
+   "(negative, negative), because both directions are negative from O.",
+   "(positive, negative), because right is positive and down is negative."
+  ],
+  "answer": 3,
+  "explanation": "Right: right gives positive x, while down gives negative y."
+ },
+ "after": {
+  "prompt": "A child starts at O, moves 4 units right, then 3 units down. Which coordinates give the final point?",
+  "options": [
+   "(4, −3)",
+   "(4, 3)",
+   "(−4, −3)",
+   "(−3, 4)"
+  ],
+  "answer": 0,
+  "explanation": "Right is the positive x direction, so the x-coordinate is 4. Down is the negative y direction, so the y-coordinate is −3. The final point is (4, −3).",
+  "why": {
+   "(4, 3)": "This makes the downward move positive; down is the negative y direction.",
+   "(−4, −3)": "This makes the rightward move negative; right is the positive x direction.",
+   "(−3, 4)": "This swaps the two moves and gives both the wrong signs."
+  }
+ },
+ "why": "the old options each carried their own explanation, so the correct one gave itself away; the new options are plain coordinate pairs"
+}

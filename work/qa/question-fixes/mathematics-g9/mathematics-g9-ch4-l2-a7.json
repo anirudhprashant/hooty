@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l2",
+ "id": "mathematics-g9-ch4-l2-a7",
+ "fails": [
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "For a = 10 and b = 2, which expression is greater?",
+  "options": [
+   "(a + b)²",
+   "a²",
+   "a² + b²",
+   "b²"
+  ],
+  "answer": 0,
+  "explanation": "For a = 10 and b = 2, (a + b)² gives the square of the whole sum. This is because the middle term 2ab is included, and with positive values it makes the result greater."
+ },
+ "after": {
+  "prompt": "For a = 10 and b = 2, how much greater is (a + b)² than a² + b²?",
+  "options": [
+   "40",
+   "20",
+   "4",
+   "144"
+  ],
+  "answer": 0,
+  "explanation": "(a + b)² = 12² = 144 and a² + b² = 100 + 4 = 104, so the difference is 40. The identity shows why: (a + b)² = a² + 2ab + b², and the extra middle term is 2ab = 2 × 10 × 2 = 40.",
+  "why": {
+   "20": "That is ab, but the middle term is 2ab.",
+   "4": "That is b², which is already inside a² + b².",
+   "144": "That is the value of (a + b)² itself, not how much greater it is."
+  }
+ },
+ "why": "the old card asked which expression is greater, with four permutation options; asking for the gap makes the child use the middle term 2ab"
+}

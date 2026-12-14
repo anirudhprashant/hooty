@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch6-l5",
+ "id": "mathematics-g9-ch6-l5-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What makes a cyclic 4-gon suitable for Brahmagupta’s formula?",
+  "options": [
+   "It has the property needed for Brahmagupta’s formula.",
+   "It has one side of zero length.",
+   "It passes through all three triangle vertices.",
+   "It touches all three sides of a triangle."
+  ],
+  "answer": 0,
+  "explanation": "A cyclic 4-gon has the special property needed for Brahmagupta’s formula."
+ },
+ "after": {
+  "prompt": "Brahmagupta's formula applies only to which kind of quadrilateral?",
+  "options": [
+   "A cyclic quadrilateral",
+   "Any quadrilateral with four known sides",
+   "Any rectangle",
+   "Any parallelogram"
+  ],
+  "answer": 0,
+  "explanation": "Brahmagupta's formula generalises Heron's formula, but it requires the quadrilateral to be cyclic: all four vertices must lie on one circle. Without that condition, the four side lengths do not fix the area.",
+  "why": {
+   "Any quadrilateral with four known sides": "Four sides alone do not fix a quadrilateral's area; the cyclic condition is what makes the formula valid.",
+   "Any rectangle": "Rectangles are cyclic, but the formula applies to all cyclic quadrilaterals, not only rectangles.",
+   "Any parallelogram": "A parallelogram is cyclic only when it is a rectangle, so this is too broad."
+  }
+ },
+ "why": "the old card was a tautology (\"suitable ... has the property needed\"); this names the condition and says why it matters"
+}

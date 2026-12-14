@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch6-l5",
+ "id": "mathematics-g9-ch6-l5-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Why can a triangle be linked with Brahmagupta’s 4-gon formula?",
+  "options": [
+   "Its incircle fits tightly inside a cyclic 4-gon and touches four sides.",
+   "Its three side lengths alone can determine every 4-gon’s area.",
+   "Its circumcircle touches all three triangle sides from inside.",
+   "It can be viewed as a cyclic 4-gon with one zero-length side."
+  ],
+  "answer": 3,
+  "explanation": "A triangle can be a cyclic 4-gon with one zero-length side, so Brahmagupta’s formula can be used with it. This is because Brahmagupta’s formula generalises Heron’s formula, which gives a triangle’s area from its three side lengths."
+ },
+ "after": {
+  "prompt": "If one side of a cyclic quadrilateral is allowed to shrink to zero, Brahmagupta's formula turns into which formula?",
+  "options": [
+   "Heron's formula for a triangle",
+   "The circle area formula πr²",
+   "Pythagoras' theorem",
+   "The perimeter formula 2(l + b)"
+  ],
+  "answer": 0,
+  "explanation": "A triangle can be viewed as a cyclic quadrilateral with one side of length zero. Substituting that zero side into Brahmagupta's formula leaves Heron's formula, which is exactly why Brahmagupta generalises Heron.",
+  "why": {
+   "The circle area formula πr²": "That formula uses a radius and has no side lengths; a degenerate quadrilateral gives a triangle, not a circle.",
+   "Pythagoras' theorem": "Pythagoras relates the sides of a right-angled triangle; it is not an area formula for any triangle.",
+   "The perimeter formula 2(l + b)": "That is the perimeter of a rectangle, not an area of a triangle."
+  }
+ },
+ "why": "the old card asked why a triangle can be linked, and keyed a sentence that restated the premise; this makes the child see the degenerate side"
+}

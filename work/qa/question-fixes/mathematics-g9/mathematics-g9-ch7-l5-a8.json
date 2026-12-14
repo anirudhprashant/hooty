@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch7-l5",
+ "id": "mathematics-g9-ch7-l5-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which set is the event of at least one head?",
+  "options": [
+   "{HH, HT, TH}",
+   "{HT, TH, TT}",
+   "{HH, HT, TT}",
+   "{HH, TH, TH}"
+  ],
+  "answer": 0,
+  "explanation": "The event of at least one head is {HH, HT, TH}."
+ },
+ "after": {
+  "prompt": "A coin is tossed twice. Which set is the event 'at least one head'?",
+  "options": [
+   "{HH, HT, TH}",
+   "{HT, TH, TT}",
+   "{HH}",
+   "{TT}"
+  ],
+  "answer": 0,
+  "explanation": "The sample space is {HH, HT, TH, TT}. 'At least one head' includes every outcome with one or two heads: HH, HT and TH, so the event is {HH, HT, TH}.",
+  "why": {
+   "{HT, TH, TT}": "This is at most one head; it includes TT with no heads and still misses HH with two heads.",
+   "{HH}": "This is two heads only; it leaves out the outcomes with exactly one head.",
+   "{TT}": "This has no heads at all, so it is the opposite event."
+  }
+ },
+ "why": "the old options listed {HH, TH, TH}, repeating an outcome; the event is now exactly the right set with real subset distractors"
+}
