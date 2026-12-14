@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l3",
+ "id": "mathematics-g9-ch4-l3-a4",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which number is a common factor of 50p², 60pq and 18q²?",
+  "options": [
+   "18",
+   "3",
+   "2",
+   "9"
+  ],
+  "answer": 2,
+  "explanation": "2 is a common factor of 50p², 60pq and 18q², so taking out 2 before using the identity is correct. This is because taking out 2 gives 25p² + 30pq + 9q², which matches a² + 2ab + b² with a = 5p and b = 3q."
+ },
+ "after": {
+  "prompt": "Which factorisation is correct for 50p² + 60pq + 18q²?",
+  "options": [
+   "2(5p + 3q)²",
+   "(5p + 6q)²",
+   "2(5p + 9q)²",
+   "(10p + 3q)(5p + 6q)"
+  ],
+  "answer": 0,
+  "explanation": "Take out the common factor 2: 50p² + 60pq + 18q² = 2(25p² + 30pq + 9q²). The bracket is a perfect square because 25p² = (5p)², 9q² = (3q)² and 30pq = 2 × 5p × 3q, so the expression equals 2(5p + 3q)².",
+  "why": {
+   "(5p + 6q)²": "Expanding gives 25p² + 60pq + 36q²: the last term is 36q² and the factor 2 is missing.",
+   "2(5p + 9q)²": "Expanding gives 50p² + 180pq + 162q²; the middle and last terms are far too large.",
+   "(10p + 3q)(5p + 6q)": "Expanding gives 50p² + 75pq + 18q²; the middle term is 75pq, not 60pq."
+  }
+ },
+ "why": "the old card asked for a common factor and stopped at 2; this asks for the full factorisation the lesson practises"
+}

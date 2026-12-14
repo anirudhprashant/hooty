@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch1-l4",
+ "id": "mathematics-g9-ch1-l4-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The axes make four quadrants. Point P has positive x and negative y, while Q has negative x and positive y. Which statement is correct?",
+  "options": [
+   "P is in Quadrant III, and Q is in Quadrant I.",
+   "P is in Quadrant IV, and Q is in Quadrant II.",
+   "P is in Quadrant II, and Q is in Quadrant IV.",
+   "P is in Quadrant I, and Q is in Quadrant III."
+  ],
+  "answer": 1,
+  "explanation": "P is in Quadrant IV, and Q is in Quadrant II. This is because Quadrant IV has positive x and negative y, and Quadrant II has negative x and positive y."
+ },
+ "after": {
+  "prompt": "A point P has a negative x-coordinate and a positive y-coordinate. A student writes that P is in Quadrant II. Which statement is correct?",
+  "options": [
+   "The student is right: negative x and positive y is Quadrant II.",
+   "The student is wrong: the point is in Quadrant IV.",
+   "The student is wrong: the point is in Quadrant III.",
+   "The student is wrong: the point lies on the y-axis."
+  ],
+  "answer": 0,
+  "explanation": "Quadrant II is the region with negative x and positive y, so the student's placement is correct. The sign pair, not the distance from either axis, decides the quadrant.",
+  "why": {
+   "The student is wrong: the point is in Quadrant IV.": "Quadrant IV has positive x and negative y, which is the reverse of this point's signs.",
+   "The student is wrong: the point is in Quadrant III.": "Quadrant III has both coordinates negative; P's y-coordinate is positive.",
+   "The student is wrong: the point lies on the y-axis.": "A point on the y-axis has x = 0, but P has a negative x-coordinate."
+  }
+ },
+ "why": "the old why lines were one-line sign restatements and the options were four permutations; this is a single-point error check with the misconception named"
+}
