@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l5",
+ "id": "mathematics-g9-ch4-l5-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The rectangle needs sides x + 3 and x + 4. How should its 7x be split?",
+  "options": [
+   "3x + 4x",
+   "3x - 4x",
+   "4x - 3x",
+   "3x + 3x"
+  ],
+  "answer": 0,
+  "explanation": "The split 3x + 4x keeps all seven x-tiles in two groups."
+ },
+ "after": {
+  "prompt": "Which pair of factors gives x² + 7x + 12?",
+  "options": [
+   "(x + 3)(x + 4)",
+   "(x + 2)(x + 6)",
+   "(x + 1)(x + 12)",
+   "(x − 3)(x − 4)"
+  ],
+  "answer": 0,
+  "explanation": "The pair must multiply to 12 and add to 7. 3 × 4 = 12 and 3 + 4 = 7, so x² + 7x + 12 = (x + 3)(x + 4).",
+  "why": {
+   "(x + 2)(x + 6)": "This gives x² + 8x + 12; the x-term is 8x, not 7x.",
+   "(x + 1)(x + 12)": "This gives x² + 13x + 12; 1 + 12 = 13, not 7.",
+   "(x − 3)(x − 4)": "This gives x² − 7x + 12; both signs are negative, so the middle term is −7x."
+  }
+ },
+ "why": "the old card asked how to split 7x into 3x + 4x, which restates the answer; this asks for the factor pair and checks the product-sum rule"
+}

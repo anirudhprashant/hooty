@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l1",
+ "id": "mathematics-g9-ch4-l1-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which statement must describe an algebraic identity?",
+  "options": [
+   "An identity need not be true for all values of its variables.",
+   "An identity is true for every value of its variables.",
+   "An identity changes when its variables change.",
+   "An identity can fail for some values of its variables."
+  ],
+  "answer": 1,
+  "explanation": "An algebraic identity is true for every value of its variables."
+ },
+ "after": {
+  "prompt": "Which equation is an identity, true for every value of x?",
+  "options": [
+   "(x + 3)(x − 3) = x² − 9",
+   "x² = 9",
+   "2x + 1 = 7",
+   "(x + 1)² = x² + 1"
+  ],
+  "answer": 0,
+  "explanation": "Expanding (x + 3)(x − 3) gives x² − 9 for every x, so the equation is true whatever value x takes. The others hold only for particular values: x² = 9 only at x = ±3, 2x + 1 = 7 only at x = 3, and (x + 1)² = x² + 2x + 1, not x² + 1.",
+  "why": {
+   "x² = 9": "This is true only when x is 3 or −3, not for every value.",
+   "2x + 1 = 7": "Solving gives x = 3 alone, so it is an equation, not an identity.",
+   "(x + 1)² = x² + 1": "Expanding gives x² + 2x + 1; it fails at x = 1, where 4 ≠ 2."
+  }
+ },
+ "why": "the old card asked which sentence defines an identity, with four paraphrases; this tests the definition by checking which equation survives every x"
+}
