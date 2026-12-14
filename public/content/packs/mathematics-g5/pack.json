@@ -5582,82 +5582,60 @@
          "tags": [
           "worked"
          ],
-         "prompt": "Grid A and Grid B each use the same 6 equal squares. Grid A shades 3 squares red, and Grid B shades 2 squares blue. How many more red squares are there than blue squares?",
+         "prompt": "Grid A is cut into 6 equal parts and 2 of them are shaded. Grid B is the same size, and each part of Grid A is cut in half to make Grid B. Grid B shades the same fraction. How many equal parts does Grid B have?",
          "steps": [
-          "Both grids have 6 equal squares, so their wholes are the same size.",
-          "Grid A has 3 red squares, while Grid B has 2 blue squares.",
-          "Subtract the smaller count from the larger count: 3 - 2 = 1 square."
+          "Grid A has 6 equal parts, and 2 of them are shaded.",
+          "Cutting every part of Grid A in half makes 2 smaller parts from each part, so Grid B has twice as many equal parts.",
+          "6 x 2 = 12 equal parts, and 2 x 2 = 4 shaded parts, so Grid B shows the same fraction as Grid A.",
+          "The answer is 12 equal parts."
          ],
          "modelSpec": {
-          "type": "compare",
-          "bars": [
-           {
-            "label": "Grid A red",
-            "v": 3
-           },
-           {
-            "label": "Grid B blue",
-            "v": 2
-           }
-          ]
+          "type": "fraction",
+          "parts": 6,
+          "shaded": 2
          },
-         "result": "1",
+         "result": "12",
          "gen": {
-          "template": "Grid A and Grid B each use the same {d} equal squares. Grid A shades {a} squares red, and Grid B shades {b} squares blue. How many more red squares are there than blue squares?",
+          "template": "Grid A is cut into {b} equal parts and {a} of them are shaded. Grid B is the same size, and each part of Grid A is cut in half to make Grid B. Grid B shades the same fraction. How many equal parts does Grid B have?",
           "params": {
-           "d": [
-            6,
-            8,
-            10
-           ],
            "a": [
             2,
-            3,
-            4,
-            5
+            3
            ],
            "b": [
-            2,
-            3,
-            4
+            4,
+            6,
+            8
            ]
           },
           "where": [
-           "a > b",
-           "b < d"
+           "a < b"
           ],
-          "answer": "a-b",
+          "answer": "2*b",
           "vals": {
-           "difference": "a-b"
+           "scaled_red": "2*a"
           },
           "steps": [
-           "Both grids have {d} equal squares, so their wholes are the same size.",
-           "Grid A has {a} red squares, while Grid B has {b} blue squares.",
-           "Subtract the smaller count from the larger count: {a} - {b} = {answer} squares."
+           "Grid A has {b} equal parts, and {a} of them are shaded.",
+           "Cutting every part of Grid A in half makes 2 smaller parts from each part, so Grid B has twice as many equal parts.",
+           "{b} x 2 = {answer} equal parts, and {a} x 2 = {scaled_red} shaded parts, so Grid B shows the same fraction as Grid A.",
+           "The answer is {answer} equal parts."
           ],
           "model": {
-           "type": "compare",
-           "bars": [
-            {
-             "label": "Grid A red",
-             "v": "a"
-            },
-            {
-             "label": "Grid B blue",
-             "v": "b"
-            }
-           ]
+           "type": "fraction",
+           "parts": "b",
+           "shaded": "a"
           },
-          "hint": "Compare the shaded counts because the grids have the same-size wholes.",
+          "hint": "Every part of Grid A is cut into 2 smaller parts, so Grid B counts 2 parts for each part of Grid A.",
           "wrong": [],
           "wrongWhy": []
          },
          "explanation": "Watch how it is solved.",
          "f": [],
          "derived": [
-          "1 (generated problem)",
           "2 (generated problem)",
-          "3 (generated problem)",
+          "4 (generated problem)",
+          "12 (generated problem)",
           "6 (generated problem)"
          ]
         },
@@ -5702,7 +5680,7 @@
          "kicker": "Let us think it through",
          "prompt": "Tamanna, a Grade 5 student, compares red and blue fractions. Both wholes are the same size, and both shaded amounts are equal. What can she conclude?",
          "steps": [
-          "Grid A is red and Grid B is blue because the activity gives those colors.",
+          "Grid A shades its fraction red and Grid B shades its fraction blue.",
           "The wholes are the same size, so Tamanna can compare the shaded fractions.",
           "The shaded amounts are equal, so the fractions name the same amount.",
           "They are equivalent because equivalent fractions are different names for the same fraction."
@@ -6028,68 +6006,26 @@
           }
          ],
          "anchor": "mathematics-g5-ch2-l1-a1",
-         "focus": 0
-        },
-        {
-         "type": "matchpairs",
-         "id": "mathematics-g5-ch2-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "grids",
-          "colours"
-         ],
-         "title": "Grid colours",
-         "prompt": "Match each grid with the colour used to shade it.",
-         "pairs": [
-          [
-           "Grid A",
-           "red"
-          ],
-          [
-           "Grid B",
-           "blue"
-          ],
-          [
-           "Grid C",
-           "yellow"
-          ]
-         ],
-         "explanation": "Grid A is red, Grid B is blue, and Grid C is yellow.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 17
-          },
-          {
-           "ch": 2,
-           "p": 17
-          },
-          {
-           "ch": 2,
-           "p": 17
-          }
-         ],
-         "anchor": "mathematics-g5-ch2-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
          "id": "mathematics-g5-ch2-l1-a5",
          "difficulty": 2,
          "tags": [
-          "grids",
-          "fractions"
+          "fractions",
+          "equivalent-fractions"
          ],
-         "title": "Mark the fraction",
-         "prompt": "In the activity, what must you do in the grids?",
+         "title": "Same amount, new name",
+         "prompt": "Grid A shows 1/2 of its whole shaded. Grid B is the same size and is cut into 4 equal parts. How many parts of Grid B must be shaded to show the same amount?",
          "options": [
-          "mark a fraction in the grids",
-          "make each grid a whole",
-          "sort fraction kit pieces",
-          "choose a colour for Grid B"
+          "4 parts",
+          "1 part",
+          "3 parts",
+          "2 parts"
          ],
-         "answer": 0,
-         "explanation": "The activity asks you to find and mark a fraction in the grids.",
+         "answer": 3,
+         "explanation": "1/2 and 2/4 are equivalent fractions: cutting each half into 2 equal parts gives 2 parts out of 4, which is the same amount.",
          "src": [
           {
            "ch": 2,
@@ -6109,12 +6045,54 @@
           }
          ],
          "why": {
-          "choose a colour for Grid B": "Colour is yours to choose; the task is about a fraction.",
-          "make each grid a whole": "Filling a whole grid is a different step.",
-          "sort fraction kit pieces": "Sorting pieces happens before the grids."
+          "1 part": "1 part out of 4 is a quarter, half the amount of 1/2.",
+          "4 parts": "4 parts out of 4 is the whole grid, twice the amount of 1/2.",
+          "3 parts": "3 parts out of 4 is more than half of the grid."
          },
          "anchor": "mathematics-g5-ch2-l1-a1",
-         "focus": -1
+         "focus": 1
+        },
+        {
+         "type": "matchpairs",
+         "id": "mathematics-g5-ch2-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "fractions",
+          "equivalent-fractions"
+         ],
+         "title": "Equivalent names",
+         "prompt": "Match each fraction with the equivalent fraction that names the same amount.",
+         "pairs": [
+          [
+           "1/2",
+           "2/4"
+          ],
+          [
+           "2/3",
+           "4/6"
+          ],
+          [
+           "3/4",
+           "6/8"
+          ]
+         ],
+         "explanation": "Each pair shows the same amount: 1/2 = 2/4, 2/3 = 4/6 and 3/4 = 6/8.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 17
+          },
+          {
+           "ch": 2,
+           "p": 17
+          },
+          {
+           "ch": 2,
+           "p": 17
+          }
+         ],
+         "anchor": "mathematics-g5-ch2-l1-a1",
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -10051,7 +10029,7 @@
          },
          "explanation": "Fractions can be compared only when the wholes are the same size.",
          "anchor": "mathematics-g5-ch2-l1-t1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -10077,7 +10055,7 @@
          },
          "explanation": "Grid C and Grid A would then have equal-sized wholes.",
          "anchor": "mathematics-g5-ch2-l1-t1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "explain",
@@ -10454,8 +10432,8 @@
           "p": 17
          }
         ],
-        "anchor": "mathematics-g5-ch2-l1-w1",
-        "focus": 1
+        "anchor": "mathematics-g5-ch2-l1-t1",
+        "focus": 0
        },
        {
         "type": "mcq",
@@ -10572,8 +10550,8 @@
           "p": 25
          }
         ],
-        "anchor": "mathematics-g5-ch2-l2-w1",
-        "focus": 0
+        "anchor": "mathematics-g5-ch2-l1-w1",
+        "focus": 1
        },
        {
         "type": "truefalse",
