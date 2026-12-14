@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch15-l3",
+ "id": "ch15-l3-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the solution of 2n + 1 = 99?",
+  "options": [
+   "40",
+   "49",
+   "5",
+   "99"
+  ],
+  "answer": 1,
+  "explanation": "The solution of 2n + 1 = 99 is n = 49. This is because replacing n with 49 and checking the result gives 99, so the equality holds."
+ },
+ "after": {
+  "prompt": "Which first step uses inverse operations to solve 2n + 1 = 99?",
+  "options": [
+   "Subtract 1 from both sides, then divide both sides by 2.",
+   "Divide both sides by 2, then subtract 1 from both sides.",
+   "Add 1 to both sides, then multiply both sides by 2.",
+   "Subtract 2 from both sides, then add 1 to both sides."
+  ],
+  "answer": 0,
+  "explanation": "Undo the +1 by subtracting 1 from both sides: 2n = 98. Then undo the ×2 by dividing both sides by 2: n = 49. Doing the same operation on both sides keeps equality.",
+  "why": {
+   "Divide both sides by 2, then subtract 1 from both sides.": "Dividing first gives n + 1/2 = 49.5, and the +1 is still in the way. Undo the addition before the multiplication.",
+   "Add 1 to both sides, then multiply both sides by 2.": "Addition is the inverse of subtraction, not of the +1 here. Adding 1 gives 2n + 2 = 100.",
+   "Subtract 2 from both sides, then add 1 to both sides.": "The 2 multiplies n, so it is undone by dividing by 2 at the end; subtracting 2 first undoes the wrong thing."
+  }
+ },
+ "why": "the old card stated the solution 49 from the concept; the replacement asks which inverse-operation first step solves 2n + 1 = 99, testing the balance rule"
+}

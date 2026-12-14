@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch2-l6",
+ "id": "ch2-l6-a4",
+ "fails": [
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which expression has the same value as 100 – (15 + 56)?",
+  "options": [
+   "100 + 15 – 56",
+   "100 – 15 + 56",
+   "100 + 15 + 56",
+   "100 – 15 – 56"
+  ],
+  "answer": 3,
+  "explanation": "The expression 100 – 15 – 56 has the same value as 100 – (15 + 56). This is because a minus sign changes every inner sign, so the plus sign inside the brackets changes to minus."
+ },
+ "after": {
+  "prompt": "Which pair gives the value of 100 – (15 + 56) and an expression with that same value?",
+  "options": [
+   "29 and 100 – 15 – 56",
+   "29 and 100 – 15 + 56",
+   "141 and 100 – 15 + 56",
+   "141 and 100 + 15 + 56"
+  ],
+  "answer": 0,
+  "explanation": "15 + 56 = 71, so 100 − 71 = 29. After a minus sign, every sign inside the brackets changes: 100 − (15 + 56) = 100 − 15 − 56 = 29.",
+  "why": {
+   "29 and 100 – 15 + 56": "The value 29 is right, but 100 − 15 + 56 = 141; the +56 must become −56.",
+   "141 and 100 – 15 + 56": "141 is the mistake from not changing the +56. The correct value is 29.",
+   "141 and 100 + 15 + 56": "This changes the minus before the brackets too, giving 171, not 29."
+  }
+ },
+ "why": "the old card asked for an equivalent expression with no per-option feedback; the replacement pairs the value 29 with the sign-flipped expression and makes each wrong pair name a different slip"
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-l6",
+ "id": "ch1-l6-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which comparison between one lakh buses and Mumbai is correct?",
+  "options": [
+   "One lakh buses hold more people than Mumbai had.",
+   "One lakh buses hold fewer people than Mumbai had.",
+   "One lakh buses and Mumbai had the same number of people.",
+   "One lakh buses hold exactly Mumbai’s number of people."
+  ],
+  "answer": 1,
+  "explanation": "One lakh buses hold 50 lakh people. Mumbai had more than one crore 24 lakhs people."
+ },
+ "after": {
+  "prompt": "One lakh buses hold 50 lakh people. Mumbai had more than 1 crore 24 lakh people. By at least how many people does Mumbai's population exceed the bus capacity?",
+  "options": [
+   "74 lakh",
+   "64 lakh",
+   "50 lakh",
+   "1 crore 74 lakh"
+  ],
+  "answer": 0,
+  "explanation": "1 crore 24 lakh is 124 lakh. Subtracting the 50 lakh seats gives 124 − 50 = 74 lakh, so Mumbai had at least 74 lakh more people than the buses can hold.",
+  "why": {
+   "64 lakh": "This subtracts 60 lakh instead of 50 lakh from 124 lakh.",
+   "50 lakh": "This is the number the buses can hold, not how far Mumbai's population exceeds it.",
+   "1 crore 74 lakh": "This adds 50 lakh to 124 lakh instead of subtracting."
+  }
+ },
+ "why": "the old card offered 'same number' twice and a story comparison; the replacement computes the 74 lakh shortfall between 124 lakh and 50 lakh"
+}
