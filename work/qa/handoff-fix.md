@@ -1,3 +1,147 @@
+# Fix lane handoff — 2026-12-14 17:45 IST pass
+
+Branch `shift/fix`, merged main at start (`aeb4d8f4`). One commit (`d2895aea`), three files, all
+under `public/content/packs/kannada-g3`. Worked the integrator's worst-first list: **#415 (a live
+Kannada lesson showing a lake beside a poem about a tin trumpet) and #416 (its checkpoint asking a
+section prompt instead of the hook question)**, both in the same lesson, both proven on one rebuild.
+
+## 1. #415 — the trumpet poem opened with lesson 2's lake
+
+**What the verifier saw.** `kannada-g3-ch1-l1` loads `media/ch1-l2-mavaturu-kere-lake-27de96.webp`.
+`work/kannada-g3/ch01/images.json` held exactly **one** picture, keyed `2`, and the assembler's
+fallback ("nothing passed the look test for this lesson: share the chapter's first good picture",
+`tools/assemble-pack.py` line ~97) lent it to **all seven** lessons of the chapter — a lake photo on
+the poem about Kasturi's painted tin trumpet.
+
+**Why not a photo.** I checked Wikimedia Commons and Openverse for a free painted tin trumpet: 14
+phrases (`toy trumpet`, `tin trumpet`, `Blechtröte`, `Tröte`, `Kinder trompet`, `tin horn`,
+`speelgoed trompet`, `natural trumpet`…). Nothing usable: the only candidate that is a metal horn is
+a ship's foghorn with chains (`File:Tröte.JPG`, CC BY 3.0 — "Nebelhorn für kleinere Schiffe", so
+calling it a tin trumpet would be a lie), the toy-trumpet hits are plastic funnels, and the museum
+natural trumpets are tarnished baroque instruments that do not read as a cheap painted tin toy.
+Generating one costs money this lane does not have his yes for.
+
+**What I did instead.** Drew the trumpet in the app's flat style
+(`ch1-l1-painted-tin-trumpet-637291.webp`, 1200x800, 10 KB): a tin tube, three painted hoops,
+a flared bell, a grey mouthpiece, credited **CC BY-NC-SA 4.0, own work**. It is `images.json` key
+`1`, so `l1` carries it and every lesson without its own picture now lends **this** one instead of the
+lake (`sorted()` puts `1` first). `l2` keeps the lake — its page is about the pond. Caption and alt
+are Kannada.
+
+**Seen, 390x844, the real lesson** (`http://127.0.0.1:8127/#/lesson/kannada-g3/kannada-g3-ch1-l1`,
+lane server): the hook card's picture area shows the trumpet with the caption
+`ಬಣ್ಣದ ತಗಡಿನ ತುತ್ತೂರಿ. ಕಸ್ತೂರಿ ಕೊಂಡದ್ದು ಇಂಥದ್ದೇ: ತಗಡಿನ ಕೊಳವೆ, ಬಣ್ಣದ ಪಟ್ಟಿಗಳು, ಅಗಲವಾದ ಬಾಯಿ.` and the
+credit line under it; the lesson plays **28 steps, 10/10, celebrated**; no console error.
+`validate-pack` All good; `lesson-audit --book kannada-g3` **1 flag** (the exam lesson's
+`same-shape-practice`/`no-interaction`, which was there before and is not mine).
+
+## 2. #416 — the checkpoint did not ask the hook's question
+
+**What it asked.** `ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ: ತುತ್ತೂರಿ ಪದ್ಯ` ("In your own words: the Tutturi poem"),
+while the answer it revealed was the trumpet story. Cause is the hook's wording, not the tool: the
+hook was an invitation, `ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿಗೆ ಏನಾಯಿತು ಎಂದು ನೋಡೋಣವೇ?`, and its inflected Kannada words
+(`ಕಸ್ತೂರಿಯ`, `ತುತ್ತೂರಿಗೆ`) share no exact token with the page's sentences (`ಕಸ್ತೂರಿ`, `ತುತ್ತೂರಿ`), so
+`checkpoint_text.choose()` could not tie the hook to a paragraph and fell back to the section ask.
+
+**Fixed in the source, not the checker.** `work/kannada-g3/ch01/reading.json` hook is now
+`ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು?` ("What happened to Kasturi's trumpet?") — the verifier's own question.
+Tested with `choose()` on the built activities before rebuilding: the reworded hook keeps itself
+(`prompt == hook`, 4 points), the old one does not. Rebuilt pack: `l1`'s checkpoint prompt is
+`ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು?`, answer the page's first three sentences, four points to tick.
+
+## Left, named
+
+- **The assembler still lends a picture it was never given.** `tools/assemble-pack.py` is teach's
+  file, so this pass fixed the data and not the rule. `kannada-g3 ch1 l4` (Ramanna and the forest
+  goddess) now shows a trumpet because nothing else exists for that lesson; it needs its own forest
+  picture, and the "share the chapter's first picture" fallback wants an integrator decision (an
+  explicit `"none"` value, so a lesson can honestly show no picture). Both are written into
+  `work/PLAYBOOK.md`.
+- `kannada-g3-ch1-l5` (Kannada vowels) also gets the trumpet by the same fallback — topically the
+  chapter's, but not that lesson's.
+- #417 (`mathematics-g4-ch1-l2`'s eight multiplication fillblanks) is untouched: seven replacement
+  questions is authoring, not a repair, and a wrong authored answer is worse than the arithmetic.
+- #418 (hindi-g4's phrase cut four ways) untouched.
+
+## Publish
+
+Picture and checkpoint both change what a child sees, so I triggered the publisher
+(`tools/lane-run.sh integrator`). Evidence to check after it runs: `public/content/build.json`
+`commit` should carry `d2895aea`, and `https://hooty.org/#/lesson/kannada-g3/kannada-g3-ch1-l1`
+should open on the trumpet, not the lake.
+
+# Fix lane handoff — 2026-12-14 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`44a17de2`). Worked the 03:00 verify report, worst item
+first: **#411, still live for a second pass because its fix sat in a patch file instead of in the
+engine.** Nothing else was touched.
+
+## #411 — the water card said "solid" at 0 °C and then refused to tick there
+
+**What the verifier saw.** `science-g8-ch1-l3` explore card, Temperature at 0:
+`0 °C: water is a solid. Particles are held in place and only jiggle.` while its own task
+`Freeze the water` is keyed `temp < 0` and stays unticked. Same card on `science-g8-ch7-l6`,
+`science-g7-ch1-l3`, `science-g7-ch5-l2`, `class6-science-ch9-l3`, `the-world-around-us-g3-ch10-l4`
+and `the-world-around-us-g5-ch1-l2`: 7 cards in 5 books. A child at 0 is told it is ice and then
+told it has not frozen the water.
+
+**Why it was still broken.** The engine fix was written last pass but left at
+`work/qa/design-fix-411-particles.patch` because `public/engine/**` is design's file, and design's
+own rewrite of the same widget (`5eb9b17f` on `shift/design`) has never been merged. The patch is
+deleted this pass so nobody applies a stale one; the engine work that should land is design's
+commit, and the pack tasks were never touched by anyone.
+
+**Changed — engine: not mine to land.** I applied the saved patch to measure it, then dropped it:
+`shift/design` already has a better version (`5eb9b17f`, below). `public/engine/core/explorables.js`
+is design's file and the ownership gate correctly refused it from `shift/fix`.
+
+**Changed — the tasks, so the rule is one rule.** Every freeze key that was `temp < 0` is now
+`temp <= 0`, every boil key that was `temp > 100` is now `temp >= 100`, and the two wordings that
+said "below 0°C" / "above 100°C" now say "to 0°C or below" / "to 100°C or above". 9 task keys in
+7 source files: `science-g7/ch01`, `science-g7/ch05`, `science-g8/ch01`, `science-g8/ch07`,
+`science/ch09`, `the-world-around-us-g3/ch10`, `the-world-around-us-g5/ch01`. The `then` line on
+the five "Freeze the water" cards now reads "At 0 degrees freezing starts, so ice and water sit
+together; below 0 it is all ice, and its particles can only jiggle in place."
+
+**Rebuilt, not published:** `SPARKLE_SUBJECT=` assemble-pack for science-g7, science-g8, science
+(class6-science), the-world-around-us-g3, the-world-around-us-g5 — packs now carry 7 `temp <= 0`
+and 7 `temp >= 100` keys and nothing else moved. Commit `ba154a7d`.
+
+**The engine half is design's, and it is already written.** `shift/design` has `5eb9b17f`
+("particles: one beaker on a bench, and both states at the change points (#411)") — a full beaker
+scene, a thermometer with 0 and 100 marked, "ICE + WATER" / "WATER + STEAM" read-outs, and the same
+0 = melting / 100 = boiling rule. It has not been merged, which is why the live card still says
+"solid" at 0. The ownership gate refused `public/engine/core/explorables.js` from `shift/fix`
+(design's file) and that refusal is right: my simpler patch would collide with design's rewrite, so
+it was dropped, not forced. **The integrator needs to merge `shift/design` for the engine half and
+`shift/fix` for the task half; neither alone closes #411.**
+
+**Seen at 390x844 with both halves in the tree** (design's engine checked out uncommitted, my packs
+built): walking to the explore card of `science-g8-ch1-l3` from its default 20 °C — Freeze unticked;
+drag to 0 — `0 °C is the freezing point: ice and water sit together, and the reading holds at 0 °C
+while the ice melts or the water freezes.`, beaker with an ice lattice over water, **Freeze ticked**;
+100 — `100 °C is the boiling point: water and steam sit together…`, **Boil ticked**; 110 — `water is
+a gas, steam`. Next at 688 px on an 844 px screen, no console error, no failed request. The other
+six cards read the same at 0 and 100. `design-audit` against the tree: widgets 181, drawn 181,
+flagged 0.
+
+**Publish:** triggered, and it shipped both halves — the integrator merged `shift/design`
+(`fdd29f73`) and `shift/fix` (`115a4d53`) and published build **`2026-12-13T22:34:20Z`, commit
+`9147030a`, 44 books**. **Seen on the live site at 390x844**, `science-g8-ch1-l3`,
+`the-world-around-us-g3-ch10-l4` and `class6-science-ch9-l3`: 20 °C liquid with Freeze unticked → 0
+reads `0 °C is the freezing point: ice and water sit together…` with Freeze ticked → 100 reads
+`100 °C is the boiling point: water and steam sit together…` with Boil ticked; Next 688-690 px on an
+844 px screen; no console error. `curl https://hooty.org/engine/core/explorables.js` carries
+`melting = v.temp === 0`, and the live `science-g8` pack carries two `temp <= 0` and two
+`temp >= 100` keys. No `PUBLISH_NOW`.
+
+**Left:** #12 Kannada is cards, not a fix (unchanged). #3 practice shape on
+`mathematics-g4-ch1-l2`, #4/#5 Kannada hook picture and checkpoint are teach/design jobs still open
+in the verify report. #411 itself needs the two merges above; the verify pass should not be told it
+is closed until both are in a build.
+
+---
+
 # Fix lane handoff — 2026-12-13 23:10 IST pass
 
 Branch `shift/fix`, merged main at start. Worked the 22:00 verify report, worst fixable items first:
