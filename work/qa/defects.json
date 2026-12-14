@@ -1,5 +1,5 @@
 {
- "next": 423,
+ "next": 424,
  "items": [
   {
    "id": 1,
@@ -8354,7 +8354,7 @@
    "kind": "data",
    "found_by": "verify",
    "found_at": "2026-12-14 04:10",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8362,11 +8362,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "kannada-g3/ch01 images.json key 1 is a drawn painted tin trumpet (CC BY-NC-SA 4.0, own work) instead of borrowing lesson 2's lake; pack rebuilt, l1 hook card at 390x844 shows the trumpet with its caption and credit, lesson plays 28 steps 10/10"
+    },
+    {
+     "at": "2026-12-14 18:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build fb5694d3 (2026-12-14T12:42:13Z): live kannada-g3 pack l1 topicScene is media/ch1-l1-painted-tin-trumpet-637291.webp, credit 'Painted tin trumpet (drawing)'; live lesson at 390x844 plays 28 steps 10/10, hook card shows the drawn trumpet with its Kannada caption and credit line, the lake is on l2 only"
     }
    ],
    "fixed_at": "2026-12-14 18:02",
    "fix_commit": "d2895aea",
-   "fix_evidence": "kannada-g3/ch01 images.json key 1 is a drawn painted tin trumpet (CC BY-NC-SA 4.0, own work) instead of borrowing lesson 2's lake; pack rebuilt, l1 hook card at 390x844 shows the trumpet with its caption and credit, lesson plays 28 steps 10/10"
+   "fix_evidence": "kannada-g3/ch01 images.json key 1 is a drawn painted tin trumpet (CC BY-NC-SA 4.0, own work) instead of borrowing lesson 2's lake; pack rebuilt, l1 hook card at 390x844 shows the trumpet with its caption and credit, lesson plays 28 steps 10/10",
+   "verified_at": "2026-12-14 18:16",
+   "verify_evidence": "hooty.org build fb5694d3 (2026-12-14T12:42:13Z): live kannada-g3 pack l1 topicScene is media/ch1-l1-painted-tin-trumpet-637291.webp, credit 'Painted tin trumpet (drawing)'; live lesson at 390x844 plays 28 steps 10/10, hook card shows the drawn trumpet with its Kannada caption and credit line, the lake is on l2 only"
   },
   {
    "id": 416,
@@ -8375,7 +8383,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-14 04:10",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8383,11 +8391,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "hook reworded to ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು? so checkpoint_text keeps the hook question: card prompt now that question (was 'ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ: ತುತ್ತೂರಿ ಪದ್ಯ'), reveals the four story points; seen at 390x844"
+    },
+    {
+     "at": "2026-12-14 18:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build fb5694d3: live kannada-g3 pack l1 checkpoint prompt is 'ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು?' (was 'ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ: ತುತ್ತೂರಿ ಪದ್ಯ') and reveals the four trumpet-story points; played live at 390x844, 28 steps 10/10"
     }
    ],
    "fixed_at": "2026-12-14 18:02",
    "fix_commit": "d2895aea",
-   "fix_evidence": "hook reworded to ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು? so checkpoint_text keeps the hook question: card prompt now that question (was 'ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ: ತುತ್ತೂರಿ ಪದ್ಯ'), reveals the four story points; seen at 390x844"
+   "fix_evidence": "hook reworded to ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು? so checkpoint_text keeps the hook question: card prompt now that question (was 'ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ: ತುತ್ತೂರಿ ಪದ್ಯ'), reveals the four story points; seen at 390x844",
+   "verified_at": "2026-12-14 18:16",
+   "verify_evidence": "hooty.org build fb5694d3: live kannada-g3 pack l1 checkpoint prompt is 'ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು?' (was 'ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ: ತುತ್ತೂರಿ ಪದ್ಯ') and reveals the four trumpet-story points; played live at 390x844, 28 steps 10/10"
   },
   {
    "id": 417,
@@ -8489,6 +8505,17 @@
    "found_at": "2026-12-14 11:11",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 423,
+   "title": "The assembler lends a chapter's first picture to lessons it does not belong to, so kannada-g3 ch1 l4 and l5 show a tin trumpet",
+   "where": "tools/assemble-pack.py picture fallback; work/kannada-g3/ch01/images.json; kannada-g3-ch1-l4 (Ramanna and the forest goddess), -l5 (vowels)",
+   "kind": "design",
+   "found_by": "integrator",
+   "found_at": "2026-12-14 18:17",
+   "status": "open",
+   "evidence": "Live build fb5694d3: l4 and l5 carry media/ch1-l1-painted-tin-trumpet because the fallback shares the chapter's first picture; #415's fix moved the wrong-picture problem from all seven lessons to the two with no picture of their own",
    "history": []
   }
  ]
