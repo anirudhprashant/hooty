@@ -1,5 +1,5 @@
 {
- "next": 424,
+ "next": 427,
  "items": [
   {
    "id": 1,
@@ -8516,6 +8516,39 @@
    "found_at": "2026-12-14 18:17",
    "status": "open",
    "evidence": "Live build fb5694d3: l4 and l5 carry media/ch1-l1-painted-tin-trumpet because the fallback shares the chapter's first picture; #415's fix moved the wrong-picture problem from all seven lessons to the two with no picture of their own",
+   "history": []
+  },
+  {
+   "id": 424,
+   "title": "679 lessons show a chapter-mate's picture: the assembler's picture fallback gives every non-exam lesson the chapter's first image and caption",
+   "where": "science-g9-ch8-l3 'Rutherford and the Gold Foil Experiment' carries media/ch8-l1-illustration-of-the-atomic-t-7cb933.webp with the caption about Acharya Kanada; 679 non-exam lessons in 299 groups across all 44 books, worst social-science-g10 ch18 (6 lessons), science-g9 ch4-ch13 (6 each)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-14 19:21",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 425,
+   "title": "A lesson link written with the short lesson id silently opens the book screen instead of the lesson, with no 'link gone' message",
+   "where": "public/engine/app.js lesson route (build fb5694d3): https://hooty.org/#/lesson/science-g8/ch1-l3 lands on #/book/science-g8 with 0 .lesson nodes; the full id #/lesson/science-g8/science-g8-ch1-l3 opens it. Breaks every stale share and every walker that uses the documented short form",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-14 19:21",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 426,
+   "title": "english-g2 ch1 l1 asks rote contradiction questions with nonsense distractors, so a 7-year-old cannot answer from the page",
+   "where": "english-g2-ch1-l1: mcq 'Your friend says this bicycle can leave its track. What is wrong with that idea?' (options 'The bell pushes it off the track.', 'It only leaves the track at night.'); mcq 'Why should you ring it?' has 'The friends can hear it and stop it.'",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-14 19:22",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
