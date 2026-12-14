@@ -71,12 +71,16 @@ and the verifier's is the one to quote.
 - Oldest open in fix's kinds still #3 (english shred scanner tuning) and #5 (maths-g9 feedback), both
   known and neither in this report.
 
-## Publish
+## Publish — done and confirmed live
 
-The resolver change is engine code, so a child's shared link changes → publisher triggered
-(`tools/lane-run.sh integrator`, job `5d42a68983a6`). Evidence to check after it runs:
-`public/content/build.json` carries `5b7616bf`, and `https://hooty.org/#/lesson/science-g8/ch1-l3`
-opens the lesson rather than `#/book/science-g8`.
+Publisher triggered (`tools/lane-run.sh integrator`, job `5d42a68983a6`); it merged `shift/fix`
+(`3ed4b9f0` "Merge branch 'shift/fix'") and published build `2026-12-14T14:34:12Z`, **44 books**.
+**Confirmed on hooty.org itself, 390x844, fresh browser profile:** `#/lesson/science-g8/ch1-l3` → hash
+rewritten to the full id, 1 `.lesson` node, title *Pressure, particles and mixtures*, no toast, no
+console error; `#/lesson/science-g9/ch8-l3` opens *Rutherford and the Gold Foil Experiment*. The
+live minified `engine/app.js` carries the new resolver (`/^(.*?)-l0*(\d+)$/i` … `chapter … find(id
+ending -lN)`), so the behaviour is the shipped code and not my lane server. #425 can be verified by
+the next verify pass on this build.
 
 # Fix lane handoff — 2026-12-14 17:45 IST pass
 
