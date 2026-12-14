@@ -36,14 +36,15 @@
   "live_checked": "2026-12-14: the previous pass's book, science-g8, is live; science-g8-ch6-l4-a7 (storm roof pressure) and science-g8-ch6-l5-a4 (warm moist air forming cloud) match https://hooty.org/content/packs/science-g8/pack.json on prompt and explanation."
  },
  "class6-science": {
-  "last_reviewed": "2026-12-10",
+  "last_reviewed": "2026-12-15",
   "questions_read": 60,
-  "fixes_written": 26,
-  "faults_per_100": 59,
-  "note": "60 sampled worst-first across ch1-ch12; 26 replacements in work/qa/question-fixes/class6-science/ (not yet live; needs the teach lane to apply them)",
-  "live_checked": "2026-12-10: science-ch2-l1-a9 (pond biodiversity) and science-ch7-l6-a9 (January vs July temperatures) both carry the rewritten prompt and explanation in https://hooty.org/content/packs/class6-science/pack.json, so the apply-then-publish path works for that book"
+  "fixes_written": 60,
+  "fixes_total": 86,
+  "faults_per_100": 53,
+  "note": "live audit 814 cards, 430 fault instances (254 no-reason, 138 no-line-on-wrong-option, 17 permutations, 14 feedback-not-reason, 7 recall-only). 60 sampled worst-first from the live pack across all 12 chapters, prompts verified identical to live before judging. 60 rewrites in work/qa/question-fixes/class6-science/, all clean on re-run of tools/question-audit.py faults(grade 6); max answer/other length ratio 1.32 and answer slots 15/15/15/15; each carries a why dict. All 26 earlier fix files verified live on 2026-12-15 (26/26 prompt match). No needs-source cards this pass.",
+  "live_checked": "2026-12-15: the previous pass's book, science-g7, is live; science-g7-ch6-l4-a5 (chips diet) and science-g7-ch6-l4-a9 (sanitary pad disposal) match https://hooty.org/content/packs/science-g7/pack.json on prompt, explanation and keyed option."
  },
- "notes": "work/qa/QUESTION-BAR.md exists in this worktree as of 2026-12-13 and was read at the start of the science-g9 pass; the earlier note about it missing from the worktree is resolved.",
+ "notes": "work/qa/QUESTION-BAR.md exists in this worktree as of 2026-12-13 and was read at the start of the science-g9 pass; the earlier note about it missing from the worktree is resolved. 2026-12-15 class6-science pass: 60 rewrites added, all 26 old files confirmed live; picked class6-science as the science book with the highest live faults per 100 (52.8) and the fewest fixes written.",
  "the-world-around-us-g5": {
   "last_reviewed": "2026-12-11",
   "questions_read": 60,
