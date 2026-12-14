@@ -1047,7 +1047,7 @@ function screenLesson() {
     const pool = (inChapter.boss.activities || []).filter((a) => ['mcq', 'truefalse'].includes(a.type)).slice(0, 3);
     if (pool.length === 3) {
       learner.pre ||= {};
-      activities = [{ type: 'hook', id: `${lesson.id}-prehook`, prompt: t('preHook'), explanation: '' },
+      activities = [{ type: 'hook', id: `${lesson.id}-prehook`, prompt: t('preHook'), explanation: '', pre: true },
         ...pool.map((a) => ({ ...a, id: `${a.id}-pre`, pre: true })), ...activities];
     }
   }
