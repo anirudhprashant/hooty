@@ -1,3 +1,72 @@
+# Fix lane handoff — 2026-12-14 22:45 IST pass
+
+Branch `shift/fix`, merged main at start (`d53d6fe2`). **One commit (`115b5a42`), one file,
+`public/content/packs/mathematics-g5/pack.json`** (rebuilt from the sources below). Worked the
+22:00 verify report's #429 and #430, both in `mathematics-g5-ch2-l1` (equivalent fractions). No
+engine or tool change; one lesson's cards changed.
+
+## #429 — the worked examples did not teach equivalent fractions
+
+**What the verifier saw.** `mathematics-g5-ch2-l1-w1` (step 8) was a generated subtraction: "Grid A
+and Grid B each use the same 6 equal squares. Grid A shades 3 squares red, and Grid B shades 2
+squares blue. How many more red squares are there than blue squares?" with 3 - 2 = 1 and compare bars
+"Grid A red" / "Grid B blue". `-t1` (step 13) opened "Grid A is red and Grid B is blue because the
+activity gives those colors."
+
+**Cause.** w1 is not a written card: `assemble-pack.py` turns the first difficulty-1 stepped card
+(`ch2-l1-c1`) into the worked example, and c1's `gen` recipe asked `a - b`. t1 is
+`deep.json["1"]["think"]`, whose first step narrated the activity's colours.
+
+**The change (source, then rebuilt).**
+- `work/mathematics-g5/ch02/ship/1.json` c1: now "Grid A is cut into {b} equal parts and {a} of
+  them are shaded. Grid B is the same size, and each part of Grid A is cut in half to make Grid B.
+  Grid B shades the same fraction. How many equal parts does Grid B have?" answer `2*b`,
+  params `a:[2,3]`, `b:[4,6,8]`, `a < b`; steps name the doubling and check `{a} x 2 = {scaled_red}`
+  shaded parts show the same fraction; model is a fraction picture of Grid A. Colours are no longer
+  named: the fraction picture draws its shaded cells in the app's own accent (teal), so "shaded
+  red" beside teal cells read as a mismatch (the vision check flagged it).
+- `work/mathematics-g5/ch02/deep.json` `["1"]["think"]["steps"][0]`: "Grid A shades its fraction red
+  and Grid B shades its fraction blue." Steps 2-4 were already the reasoning and are untouched.
+
+## #430 — a5 was a meta-question about the activity
+
+**Seen.** "In the activity, what must you do in the grids?" options colour/meta, explanation "The
+activity asks you to find and mark a fraction in the grids." — the only such question in the 44 books.
+
+**The change.** `ship/1.json` a5 is now "Grid A shows 1/2 of its whole shaded. Grid B is the same
+size and is cut into 4 equal parts. How many parts of Grid B must be shaded to show the same
+amount?" options 2 / 1 / 4 / 3 parts, answer 2 parts, a why line per wrong option.
+**Same family, also fixed:** a6 was "Match each grid with the colour used to shade it." (Grid A red,
+B blue, C yellow) and now matches equivalent fractions (1/2-2/4, 2/3-4/6, 3/4-6/8).
+
+## Seen, 390x844, lane server (`127.0.0.1:8127`)
+
+- `play-lesson.mjs` on `#/lesson/mathematics-g5/mathematics-g5-ch2-l1`: **48 steps, celebrated, no
+  console error, no failed request.**
+- w1 drew "Grid A is cut into 6 equal parts and 3 of them are shaded ... how many equal parts does
+  Grid B have?" with steps 6 x 2 = 12 and 3 x 2 = 6 shaded parts; 40 realisations gave 5 distinct
+  variants (4/2, 4/3, 6/2, 6/3, 8/2, 8/3 -> 8, 8, 12, 12, 16, 16), all sound. TARGET screenshot read.
+- t1 steps transcribed from the screenshot: "Grid A shades its fraction red and Grid B shades its
+  fraction blue. | The wholes are the same size, so Tamanna can compare the shaded fractions. | The
+  shaded amounts are equal, so the fractions name the same amount. | They are equivalent because
+  equivalent fractions are different names for the same fraction." No filler.
+- a5 screenshot: prompt reads as above, options A 1 part, B 3 parts, C 4 parts, D 2 parts (seeded
+  shuffle), fits with no clipping. a6 prompt reads "Match each fraction with the equivalent fraction
+  that names the same amount."
+- Build checks: `validate-pack.mjs mathematics-g5` All good; `lesson-audit.mjs --book mathematics-g5`
+  does not list ch2-l1 (it is in none of the 26 flagged lessons); `quantity-gen-check.mjs
+  mathematics-g5` 526 recipes, 0 "1 <plural>".
+
+## Left
+
+- Register: #429 and #430 added with the 22:00 evidence and marked fixed under `115b5a42`.
+- #431 (science-g10-ch1-l3 hook picture is a tall portrait book plate cropped in the landscape
+  frame) not touched: the honest fix is a new landscape picture, not a CSS crop, and that is
+  design/teach's judgement; #426 (english-g2-ch1-l1) still teach's question-rewrite kind.
+- #424/#423 unchanged (teach's picture rule, design's empty state).
+- Publish: triggered the integrator (`tools/lane-run.sh integrator`, job `5d42a68983a6`); live
+  check is in the session log / next verify pass.
+
 # Fix lane handoff — 2026-12-14 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`722ef47b`). **One commit (`5b7616bf`), one file,

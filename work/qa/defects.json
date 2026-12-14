@@ -1,5 +1,5 @@
 {
- "next": 429,
+ "next": 431,
  "items": [
   {
    "id": 1,
@@ -8590,6 +8590,48 @@
    "status": "open",
    "evidence": "apply --all: refused 11 total, these 4 named in finds-critic-sst; re-anchor to current source before writing further g10 fixes",
    "history": []
+  },
+  {
+   "id": 429,
+   "title": "mathematics-g5-ch2-l1 worked examples do not teach the lesson: a generated count-difference and a filler step about the picture colours",
+   "where": "mathematics-g5-ch2-l1 w1 (step 8) and t1 (step 13)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-14 23:04",
+   "status": "fixed",
+   "evidence": "22:00 verify: w1 is a generated subtraction (Grid A 3 red vs Grid B 2 blue, 3-2=1) in a lesson on equivalent fractions; t1 opens 'Grid A is red and Grid B is blue because the activity gives those colors.'",
+   "history": [
+    {
+     "at": "2026-12-14 23:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "c1 (the card assemble-pack turns into w1) rewritten from a count-difference to a same-fraction question: Grid A cut into b equal parts, a shaded; Grid B same size, every part cut in half; how many equal parts has B -> 2b; gen.params a:[2,3], b:[4,6,8]. deep.json ch2 think step 1 now 'Grid A shades its fraction red and Grid B shades its fraction blue.' Rebuilt packs/mathematics-g5 (validate-pack All good); lane server 390x844 play-lesson.mjs mathematics-g5-ch2-l1: 48 steps, celebrated; w1 drew 6/3 -> 12 equal parts, 5 distinct draws sound; t1 steps read cleanly."
+    }
+   ],
+   "fixed_at": "2026-12-14 23:04",
+   "fix_commit": "115b5a42",
+   "fix_evidence": "c1 (the card assemble-pack turns into w1) rewritten from a count-difference to a same-fraction question: Grid A cut into b equal parts, a shaded; Grid B same size, every part cut in half; how many equal parts has B -> 2b; gen.params a:[2,3], b:[4,6,8]. deep.json ch2 think step 1 now 'Grid A shades its fraction red and Grid B shades its fraction blue.' Rebuilt packs/mathematics-g5 (validate-pack All good); lane server 390x844 play-lesson.mjs mathematics-g5-ch2-l1: 48 steps, celebrated; w1 drew 6/3 -> 12 equal parts, 5 distinct draws sound; t1 steps read cleanly."
+  },
+  {
+   "id": 430,
+   "title": "mathematics-g5-ch2-l1-a5 is a meta-question about the activity, not a fraction question",
+   "where": "mathematics-g5-ch2-l1 step 27 (a5)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-14 23:04",
+   "status": "fixed",
+   "evidence": "22:00 verify: 'In the activity, what must you do in the grids?' with options about colours and sorting; only such meta-question in the 44 books.",
+   "history": [
+    {
+     "at": "2026-12-14 23:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "a5 rewritten: 'Grid A shows 1/2 of its whole shaded. Grid B is the same size and is cut into 4 equal parts. How many parts of Grid B must be shaded to show the same amount?' answer 2 parts, why line per wrong option; a6 colour-matching also rewritten to match equivalent fractions (1/2-2/4, 2/3-4/6, 3/4-6/8). Screenshot at 390x844 read: option order A 1 part, B 3 parts, C 4 parts, D 2 parts, fits with no clipping."
+    }
+   ],
+   "fixed_at": "2026-12-14 23:04",
+   "fix_commit": "115b5a42",
+   "fix_evidence": "a5 rewritten: 'Grid A shows 1/2 of its whole shaded. Grid B is the same size and is cut into 4 equal parts. How many parts of Grid B must be shaded to show the same amount?' answer 2 parts, why line per wrong option; a6 colour-matching also rewritten to match equivalent fractions (1/2-2/4, 2/3-4/6, 3/4-6/8). Screenshot at 390x844 read: option order A 1 part, B 3 parts, C 4 parts, D 2 parts, fits with no clipping."
   }
  ]
 }
