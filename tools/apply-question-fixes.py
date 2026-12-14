@@ -252,6 +252,24 @@ def already(item, after):
     return True
 
 
+def explanation_in_place(item, after):
+    """Is this slot already carrying the fix's feedback, even if the card's words have drifted since?
+
+    A plain-English pass and a later option edit can leave the source with the right explanation but a
+    prompt or options the fix file never saw; `already()` then says no and the file is refused on every
+    run forever (7 g7 files did exactly this). Same question, same feedback line: nothing left to write.
+    """
+    why = item.get('why')
+    if isinstance(why, list):
+        answer = item.get('answer')
+        if not isinstance(answer, int) or not 0 <= answer < len(why):
+            return False
+        return why[answer] == after['explanation']
+    if isinstance(why, str):
+        return normalise(why) == normalise(after['explanation'])
+    return normalise(item.get('explanation') or '') == normalise(after['explanation'])
+
+
 def write(slot, after):
     item = slot['item']
     item['prompt'] = after['prompt']
@@ -366,6 +384,9 @@ def apply_fix(book, record, dry):
         return 'missing', f'{qid}: no source question with this id in {os.path.relpath(work_dir(book), ROOT)}'
     if all(already(slot['item'], record['after']) for slot in slots):
         return 'already', f'{qid}: {record["lesson"]}'
+    if all(normalise(slot['item'].get('prompt')) == normalise(record['after']['prompt'])
+           and explanation_in_place(slot['item'], record['after']) for slot in slots):
+        return 'already', f'{qid}: {record["lesson"]} (feedback already in place; card wording drifted since)'
     # Either the critic's text is still there, or an earlier run already wrote the question and left only
     # the per-option feedback to fill in. A source holding neither is somebody else's edit: refuse it.
     #
