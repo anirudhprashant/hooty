@@ -1,5 +1,5 @@
 {
- "next": 427,
+ "next": 429,
  "items": [
   {
    "id": 1,
@@ -8567,6 +8567,28 @@
    "found_at": "2026-12-14 19:22",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 427,
+   "title": "Critic commits still leave new fix files untracked: critic-english's 35 english-g9 rewrites were on disk but not in its commit, the same fault as #419",
+   "where": "shift/critic-english commit 08e399f3 carried only finds + review json; work/qa/question-fixes/english-g9 had 94 files against 59 in main",
+   "kind": "data",
+   "found_by": "integrator",
+   "found_at": "2026-12-14 21:04",
+   "status": "open",
+   "evidence": "Integrator copied the 35 untracked files into main and committed 6232e8bb; apply-question-fixes then applied 35. The ownership-gate hook does not cover shift/critic-english's work/ paths or the lane never staged them.",
+   "history": []
+  },
+  {
+   "id": 428,
+   "title": "Four social-science-g10 fix files are orphaned: refused by apply-question-fixes because the source no longer holds the before-block",
+   "where": "work/qa/question-fixes/social-science-g10: ch2-l1-a9, ch3-l2-a4, ch5-l4-a2, ch6-l3-a6 (critic pass of 14 Dec)",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-14 21:04",
+   "status": "open",
+   "evidence": "apply --all: refused 11 total, these 4 named in finds-critic-sst; re-anchor to current source before writing further g10 fixes",
    "history": []
   }
  ]
