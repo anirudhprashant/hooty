@@ -1,5 +1,5 @@
 {
- "next": 422,
+ "next": 423,
  "items": [
   {
    "id": 1,
@@ -8370,7 +8370,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-14 10:22",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8378,11 +8378,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "collect() skips -qN exam copies and prints the count; g7 test: 1 generated copy skipped, 0 left in 503-question todo; orphan fix file quarantined; 46 such cards across 9 books"
+    },
+    {
+     "at": "2026-12-14 11:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "bulk-explanations --book social-science-g7 --dry: '1 generated exam copies skipped (they are rebuilt from the source question, which is where the fix goes)' — collect() no longer pays for -qN copies in this build, commit 48aa3d80 live"
     }
    ],
    "fixed_at": "2026-12-14 10:25",
    "fix_commit": "48aa3d80",
-   "fix_evidence": "collect() skips -qN exam copies and prints the count; g7 test: 1 generated copy skipped, 0 left in 503-question todo; orphan fix file quarantined; 46 such cards across 9 books"
+   "fix_evidence": "collect() skips -qN exam copies and prints the count; g7 test: 1 generated copy skipped, 0 left in 503-question todo; orphan fix file quarantined; 46 such cards across 9 books",
+   "verified_at": "2026-12-14 11:19",
+   "verify_evidence": "bulk-explanations --book social-science-g7 --dry: '1 generated exam copies skipped (they are rebuilt from the source question, which is where the fix goes)' — collect() no longer pays for -qN copies in this build, commit 48aa3d80 live"
   },
   {
    "id": 421,
@@ -8391,7 +8399,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-14 10:25",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8399,11 +8407,30 @@
      "to": "fixed",
      "why": "",
      "evidence": "apply_fix now returns already when prompt and feedback match but card wording drifted; g7 dry run went from refused 7 to refused 0 (would apply 19, already 242)"
+    },
+    {
+     "at": "2026-12-14 11:19",
+     "to": "verified",
+     "why": "",
+     "evidence": "apply-question-fixes --all on build 93dcf5d4: the 7 drifted g7 files now report 'feedback already in place; card wording drifted since' (exactly 7), applied 0 / already 5756 / refused 11 — no permanent mismatch noise"
     }
    ],
    "fixed_at": "2026-12-14 10:25",
    "fix_commit": "48aa3d80",
-   "fix_evidence": "apply_fix now returns already when prompt and feedback match but card wording drifted; g7 dry run went from refused 7 to refused 0 (would apply 19, already 242)"
+   "fix_evidence": "apply_fix now returns already when prompt and feedback match but card wording drifted; g7 dry run went from refused 7 to refused 0 (would apply 19, already 242)",
+   "verified_at": "2026-12-14 11:19",
+   "verify_evidence": "apply-question-fixes --all on build 93dcf5d4: the 7 drifted g7 files now report 'feedback already in place; card wording drifted since' (exactly 7), applied 0 / already 5756 / refused 11 — no permanent mismatch noise"
+  },
+  {
+   "id": 422,
+   "title": "ownership-gate has no shift/critic-maths entry, so every maths-critic commit needs --no-verify and bypasses the hook",
+   "where": "tools/ownership-gate.py BRANCHES/--lane table; every shift/critic-maths commit",
+   "kind": "service",
+   "found_by": "integrator",
+   "found_at": "2026-12-14 11:11",
+   "status": "open",
+   "evidence": "",
+   "history": []
   }
  ]
 }
