@@ -28,7 +28,10 @@ import subprocess
 import sys
 import time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get('HOOTY_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# A lane runs this against the shared tree (HOOTY_ROOT=~/agent-workspace/hooty-build) so the fix queue, the
+# refusal caches and the applied sources stay in one place: a lane's own work/qa answers the same question
+# from an older copy, which makes it re-ask questions that already have a fix and pay twice for one pool.
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import llm  # noqa: E402
 import llm_route  # noqa: E402
@@ -226,6 +229,11 @@ For each item judge the NEW line only. It passes only if ALL of these are true:
      run." (word for word; no reason at all.)
    - "A hotter body has a higher temperature. This is because a hotter body is hotter." (circular by
      definition.)
+   A citation is not a reason, and neither is a definition. "Treating illness and giving food matches the case.
+   This is because Faxian recorded that people received care and medicine." FAILS: it says where the fact is
+   written, not why it happened. "The farmer should rotate crops. This is because farmers rotate crops so the
+   field does not carry the same crop." FAILS: it restates what rotation is. Sentence 2 must say why it happens
+   or what it causes.
 2. It never mentions, names or describes any of the other options, and never addresses the child's choice.
 3. It invents nothing the page does not support, and it never cites the page ("the page says" fails: teach the
    fact, do not point at where it came from).
@@ -394,18 +402,18 @@ def run_book(book_slug, workers, limit, dry, force):
         return {'book': book_slug, 'written': 0, 'refused': 0, 'calls': 0}
     print(f'{book_slug}: {sum(len(t["questions"]) for t in todo)} questions in {len(todo)} batches', flush=True)
 
-    def work(batch):
-        prompt = prompt_for(pack['title'], pack['grade'], pack.get('language', 'en'),
-                            batch['title'], batch['page'], batch['questions'])
-        reply = ask(prompt)
+    def parse(reply, batch):
+        """One model reply -> (written fixes, refusals, questions matched, items answered)."""
         if not reply or not isinstance(reply.get('items'), list):
-            return batch, [], ['no-reply']
+            return [], [], 0, 0
         by_id = {q['id']: q for q in batch['questions']}
         written, refused, candidates = [], [], []
+        matched = 0
         for item in reply['items']:
             question = by_id.get(str(item.get('id')))
             if not question:
                 continue
+            matched += 1
             why, text = acceptable(question, item.get('explanation'), batch['page'])
             if why:
                 refused.append({'id': question['id'], 'why': why, 'text': text})
@@ -421,14 +429,38 @@ def run_book(book_slug, workers, limit, dry, force):
                    'why': 'the old feedback restated the fact; this gives the reason the page gives'}
             written.append(fix)
         if not VERIFY:
-            return batch, written, refused
+            return written, refused, matched, len(reply['items'])
         passed = {c['question_id'] for c in verified(batch, candidates, pack['grade'], batch['title'])}
         kept = [fix for fix in written if fix['id'] in passed]
         for fix in written:
             if fix['id'] not in passed:
                 refused.append({'id': fix['id'], 'why': 'failed-the-second-read',
                                 'text': fix['after']['explanation']})
-        return batch, kept, refused
+        return kept, refused, matched, len(reply['items'])
+
+    def work(batch):
+        prompt = prompt_for(pack['title'], pack['grade'], pack.get('language', 'en'),
+                            batch['title'], batch['page'], batch['questions'])
+        reply = ask(prompt)
+        if not reply or not isinstance(reply.get('items'), list):
+            reply = ask(prompt)  # a dropped call is not a verdict on ten questions
+        written, refused, matched, answered = parse(reply, batch)
+        if answered and not matched:
+            # Every id the model returned was unknown: a formatting slip, not a refusal. Retry once so the
+            # batch gets a real attempt; whatever is still unmatched is cached below instead of being re-paid.
+            reply = ask(prompt)
+            written, refused, matched, answered = parse(reply, batch)
+        # Every question in the batch carries a verdict into the refusal cache. Before this, a reply whose ids
+        # matched no question (seen 3 times on 14 Dec) was neither written nor cached, so the next pass paid
+        # for the same questions again; so was a batch that produced no reply at all.
+        seen = {r['id'] for r in refused} | {f['id'] for f in written}
+        missing = [q['id'] for q in batch['questions'] if q['id'] not in seen]
+        declined = bool(reply and isinstance(reply.get('items'), list) and not reply['items'])
+        for qid in missing:
+            refused.append({'id': qid, 'why': 'model-declined' if declined else 'not-in-reply', 'text': None})
+        if missing:
+            print(f'  {batch["lesson"]}: {len(missing)} question(s) not returned, cached as refusals', flush=True)
+        return batch, written, refused
 
     written_total, refused_total = 0, []
     if dry:
@@ -443,6 +475,28 @@ def run_book(book_slug, workers, limit, dry, force):
     fixes_dir = f'{ROOT}/work/qa/question-fixes/{book_slug}'
     os.makedirs(fixes_dir, exist_ok=True)
     written_ids = set()
+    cache_path = refused_cache_path(book_slug)
+
+    def remember(new_refused, new_written):
+        """Write the cache after every batch, not only at the end.
+
+        A batch that overran its window has already paid for those verdicts; losing the file made the next pass
+        pay for them again (14 Dec: a 24-batch run died at 600 s and lost 48 refusals with it)."""
+        try:
+            cache = json.load(open(cache_path))
+        except Exception:
+            cache = {'ids': {}}
+        ids = cache.get('ids') or {}
+        now = time.strftime('%Y-%m-%dT%H:%M:%S')
+        for r in new_refused:
+            if isinstance(r, dict) and r.get('id'):
+                ids[r['id']] = {'why': r.get('why'), 'at': now}
+        for fix_id in new_written:
+            ids.pop(fix_id, None)
+        cache['ids'] = ids
+        cache['at'] = now
+        json.dump(cache, open(cache_path, 'w'), ensure_ascii=False, indent=1)
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futs = [pool.submit(work, b) for b in todo]
         for fut in concurrent.futures.as_completed(futs):
@@ -450,26 +504,11 @@ def run_book(book_slug, workers, limit, dry, force):
             for fix in written:
                 json.dump(fix, open(f'{fixes_dir}/{fix["id"]}.json', 'w'), ensure_ascii=False, indent=1)
                 written_ids.add(fix['id'])
+            remember(refused, [fix['id'] for fix in written])
             written_total += len(written)
             refused_total.extend(refused)
             print(f'  {batch["lesson"]}: {len(written)} written, {len(refused)} refused', flush=True)
-    # Remember refusals so the next pass pays for fresh questions instead of re-asking these; an id that
-    # now has a written line is removed, so a forced retry that succeeds leaves the cache clean.
-    cache_path = refused_cache_path(book_slug)
-    try:
-        cache = json.load(open(cache_path))
-    except Exception:
-        cache = {'ids': {}}
-    ids = cache.get('ids') or {}
-    now = time.strftime('%Y-%m-%dT%H:%M:%S')
-    for r in refused_total:
-        if isinstance(r, dict) and r.get('id'):
-            ids[r['id']] = {'why': r.get('why'), 'at': now}
-    for fix_id in written_ids:
-        ids.pop(fix_id, None)
-    cache['ids'] = ids
-    cache['at'] = now
-    json.dump(cache, open(cache_path, 'w'), ensure_ascii=False, indent=1)
+    remember(refused_total, written_ids)
     log = {'book': book_slug, 'written': written_total, 'refused': refused_total,
            'at': time.strftime('%Y-%m-%dT%H:%M:%S')}
     json.dump(log, open(f'{ROOT}/work/qa/bulk-explanations-{book_slug}.json', 'w'), ensure_ascii=False, indent=1)
