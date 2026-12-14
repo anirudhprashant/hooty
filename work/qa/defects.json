@@ -281,7 +281,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "work/kn/kannada-g2/p1-01-p020.txt opens 'ಪಾಠ - 1 ಬಣ್ಣದ ಹಕ್ಕಿ (ಪದ್ಯ)'; work/kn/kannada-g2/p2-01-p015.txt opens 'ಪಾಠ \\xad 11 ಮಂಗಗಳ ಉಪವಾಸ'. The start test is r'ಪಾಠ[ ]*([0-9೦-೯]+)', so a '- ' or a soft hyphen between the word and the number never matches and no lesson starts. 'python3 tools/ktbs-book.py --all' reports 24 lessons across 20 books: g1 17, g3 5, g5 1, sl-g3 1, everything else 0.",
    "history": [
     {
@@ -289,11 +289,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "PyMuPDF kannada-text.py + ktbs-book.py (Shape D + ಘಟಕ): 20/20 Kannada books cut into 213 lessons; kannada-g3 ch01 built & validated"
+    },
+    {
+     "at": "2026-12-14 17:20",
+     "to": "verified",
+     "why": "",
+     "evidence": "20 Kannada books now cut to 213 lesson files (kannada-g1 7, g2 17, g3 16, g4 17, sl-g6 17, sl-g7 17; none 0), so the header dash no longer yields empty books. Source-level check, live carries kannada-g3 ch1 only."
     }
    ],
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
-   "fix_evidence": "PyMuPDF kannada-text.py + ktbs-book.py (Shape D + ಘಟಕ): 20/20 Kannada books cut into 213 lessons; kannada-g3 ch01 built & validated"
+   "fix_evidence": "PyMuPDF kannada-text.py + ktbs-book.py (Shape D + ಘಟಕ): 20/20 Kannada books cut into 213 lessons; kannada-g3 ch01 built & validated",
+   "verified_at": "2026-12-14 17:20",
+   "verify_evidence": "20 Kannada books now cut to 213 lesson files (kannada-g1 7, g2 17, g3 16, g4 17, sl-g6 17, sl-g7 17; none 0), so the header dash no longer yields empty books. Source-level check, live carries kannada-g3 ch1 only."
   },
   {
    "id": 13,
@@ -331,7 +339,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-28 21:56",
-   "status": "fixed",
+   "status": "open",
    "evidence": "example, kannada-g3 ch01: '್ರ ೀÉ ಶ : ಸಂತೋಷ, ದುಃಖ, ನೋವು ಈ ಅನು¨sª' and ch05: 'ವಿಷ ಂ iÀ ು ಗ ¼ À £ À ು ್ನ ಓದಿ ತಿಳಿಂiÀ ು ುತೆ ್ತ ೀ ವೆ'. The glyphs are a visual-order stream that the PDF split into blocks, so each block converts on its own and the pieces no longer join; 80 lines in the same books were put back this pass by the reorder rule and the torn-key map, and the rest are refused rather than guessed because the result would not be a word the books use.",
    "history": [
     {
@@ -339,11 +347,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "PyMuPDF font-span extraction joins mid-word Nudi font switches: 36,899 cut paragraphs, 0 residue lines across all 20 books"
+    },
+    {
+     "at": "2026-12-14 17:20",
+     "to": "open",
+     "why": "kannada-repair.py --report on main still lists 96 damaged lines waiting and 167 lines filed as clean that print a font key inside a Kannada word (e.g. 'ಪ್ರಾರಂಬಿsಸಿದಳು', 'ವಾY್ಮಯ'); the '0 residue lines' fix evidence is not what the tool measures now.",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
-   "fix_evidence": "PyMuPDF font-span extraction joins mid-word Nudi font switches: 36,899 cut paragraphs, 0 residue lines across all 20 books"
+   "fix_evidence": "PyMuPDF font-span extraction joins mid-word Nudi font switches: 36,899 cut paragraphs, 0 residue lines across all 20 books",
+   "verified_at": "2026-12-14 17:20",
+   "verify_evidence": "",
+   "reopened_why": "kannada-repair.py --report on main still lists 96 damaged lines waiting and 167 lines filed as clean that print a font key inside a Kannada word (e.g. 'ಪ್ರಾರಂಬಿsಸಿದಳು', 'ವಾY್ಮಯ'); the '0 residue lines' fix evidence is not what the tool measures now."
   },
   {
    "id": 15,
@@ -1013,7 +1030,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 05:47",
-   "status": "fixed",
+   "status": "open",
    "evidence": "python3 tools/kannada-repair.py --report says 145 waiting after this pass (207 at the start, 48 read by the rules already in place, 14 more by the new torn-key rules). Breakdown: 51 start mid-word because the first letter sits on the previous page column (e.g. kannada-g1/kn/ch08 '್ತ Áದುದ£ುÀ ್ನ ಗುರುತಿಸಿ'), 21 have three or more torn keys in one line (e.g. kannada-g1/kn/ch04 '3) ಮಕ್ಕ¼ುÀ ... ಅಭ್ಯಾ¸U À ¼ À £ À ುÀ ್ನ'), 17 pass every structural check but hold a word the books never print (e.g. kannada-g1/kn/ch03 'ಪಲ್ಯ-ತgಕ Áರಿಯಿಂದ'), 16 still carry a font key as a letter (the danda-less 'i'/'k' glyphs, e.g. kannada-sl-g3/kn/ch01 'ಗ್ಗ YÐ ಚ್ಚ ಜ್ಜ kಜ್ಞ'), 17 have too few words to check, 7 have a mark with no letter to hang on, 6 carry a stray glyph, 4 a virama after a vowel sign, 2 end on a virama. Next pass: the 17 already passing every structural check need only a wider vocabulary, and the 51 need the page column joined in tools/kannada-text.py before cutting.",
    "history": [
     {
@@ -1027,11 +1044,17 @@
      "to": "fixed",
      "why": "",
      "evidence": "PyMuPDF extraction dropped unknown glyphs from 4,172+ lines to 105 across 2,808 pages (0 in 36,899 cut paragraphs)"
+    },
+    {
+     "at": "2026-12-14 17:20",
+     "to": "open",
+     "why": "same report: 96 damaged lines still cannot be read, 5 of them torn at a line end (needs #334); not zero.",
+     "evidence": ""
     }
    ],
-   "verified_at": "2026-11-30 14:07",
+   "verified_at": "2026-12-14 17:20",
    "verify_evidence": "",
-   "reopened_why": "still open after the 30 Nov text-repair pass: 124 waiting now, was 129 at the start and 145 when filed. 5 lines put back this pass (the ೆ+ೂ -> ೊ compound sign, the Ë = ೌ sign, the torn-tail shard join, and a band-stripper guard that no longer eats the tail of a torn word). Every repair must now keep every clean word and 75% of the line's letters, so a shredded line waits instead of shipping. The remainder is diagnosed in #122.",
+   "reopened_why": "same report: 96 damaged lines still cannot be read, 5 of them torn at a line end (needs #334); not zero.",
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
    "fix_evidence": "PyMuPDF extraction dropped unknown glyphs from 4,172+ lines to 105 across 2,808 pages (0 in 36,899 cut paragraphs)"
@@ -1300,7 +1323,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:42",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "After this pass 149 damaged lines remain, 61 of them in ch05. The page prints 'ಚಿಗುರು ಜೂನ್ 2024 ಶಾಲಾ ಪತ್ರಿಕೆ' and its text arrives as interleaved fragments, not lines: the same paragraph carries the tail of one column and the head of the next ('ಎ ೀ ಳ ¨ É ೀ ಕಾದ ು ದ'). Line-level repair cannot fix it because there is no single line to repair; it needs column-aware extraction of those three pages.",
    "history": [
     {
@@ -1308,11 +1331,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "PyMuPDF _order_blocks two-column ordering: kannada-g3 ch05 (ಚಿಗುರು) cuts to 88 clean lines, 0 dropped"
+    },
+    {
+     "at": "2026-12-14 17:20",
+     "to": "verified",
+     "why": "",
+     "evidence": "work/kannada-g3/kn/ch05.json now reads damaged=0, clean_lines=88 (was 61 damaged); the two-column pages convert whole."
     }
    ],
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
-   "fix_evidence": "PyMuPDF _order_blocks two-column ordering: kannada-g3 ch05 (ಚಿಗುರು) cuts to 88 clean lines, 0 dropped"
+   "fix_evidence": "PyMuPDF _order_blocks two-column ordering: kannada-g3 ch05 (ಚಿಗುರು) cuts to 88 clean lines, 0 dropped",
+   "verified_at": "2026-12-14 17:20",
+   "verify_evidence": "work/kannada-g3/kn/ch05.json now reads damaged=0, clean_lines=88 (was 61 damaged); the two-column pages convert whole."
   },
   {
    "id": 49,
@@ -1480,7 +1511,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 13:47",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "tools/kannada-repair.py --polish would drop them, but polish also deletes the single letters the alphabet lessons print as the exercise itself (defect 26), so it is not safe to run per book",
    "history": [
     {
@@ -1488,11 +1519,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "ktbs-book.py drop_inline_band strips pure-Kannada alphabet bands from cut paragraphs"
+    },
+    {
+     "at": "2026-12-14 17:20",
+     "to": "verified",
+     "why": "",
+     "evidence": "kannada-g1/kn/ch04.json paragraph 0 now reads '(ಈ ಪಾಠದಲ್ಲಿರುವ ಸಂಭಾಷಣೆಯನ್ನು ಓದಿ ಹೇಳಿ, ಮಕ್ಕಳಿಂದ ಹೇಳಿಸಿ)' with no alphabet band in front; a catalogue-wide scan finds 1 paragraph opening with 3+ single letters."
     }
    ],
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
-   "fix_evidence": "ktbs-book.py drop_inline_band strips pure-Kannada alphabet bands from cut paragraphs"
+   "fix_evidence": "ktbs-book.py drop_inline_band strips pure-Kannada alphabet bands from cut paragraphs",
+   "verified_at": "2026-12-14 17:20",
+   "verify_evidence": "kannada-g1/kn/ch04.json paragraph 0 now reads '(ಈ ಪಾಠದಲ್ಲಿರುವ ಸಂಭಾಷಣೆಯನ್ನು ಓದಿ ಹೇಳಿ, ಮಕ್ಕಳಿಂದ ಹೇಳಿಸಿ)' with no alphabet band in front; a catalogue-wide scan finds 1 paragraph opening with 3+ single letters."
   },
   {
    "id": 61,
