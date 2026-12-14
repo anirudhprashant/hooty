@@ -1,5 +1,5 @@
 {
- "next": 434,
+ "next": 439,
  "items": [
   {
    "id": 1,
@@ -8695,6 +8695,61 @@
    "fixed_at": "2026-12-15 02:04",
    "fix_commit": "9b9dc0b5",
    "fix_evidence": "tools/lane-brief.py reads any bold Queue label, judges the lane on the clause that names it (ignores \"remain teach's\" in another lane's line), and prints the queue sentence above the excerpt. Teach brief now shows 'Queue line: Queue, worst first: #423 (assembler picture rule, teach) then #424, #426, #431'; design gets its own 00:57 entry, fix the 23:15 line (#389)."
+  },
+  {
+   "id": 434,
+   "title": "hindi-g5-ch1-l1 wordlab meaning for दूसरी दुनिया is ungrammatical and wrong",
+   "where": "hindi-g5-ch1-l1 step 10 wordlab, meanings[2]",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 03:15",
+   "status": "open",
+   "evidence": "Live 71394acf pack + glossary: 'यह वह जगह है जहाँ किरन बच्चों को सलाह देकर जाती है।' for दूसरी दुनिया. गलत grammar (सलाह देने जाती है) and not the meaning of another world; book line is 'एक दूसरी दुनिया में मैं जाती हूँ।'. Fix in work/hindi-g5/ch01 source then reassemble.",
+   "history": []
+  },
+  {
+   "id": 435,
+   "title": "hindi-g5-ch3-l2 clozeline carries OCR-garbled Hindi: सनु option and तझु sentence",
+   "where": "hindi-g5-ch3-l2 step 6 explore (clozeline)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 03:15",
+   "status": "open",
+   "evidence": "Live pack: two items offer 'सनु' as an option; item 2 reads 'एक नाप में कभी नहीं तझु को देखा करती हूँ।' (तझु not a word); item 3 answer reads 'सी दें एक झिंगोला जो हर रोज बदन में आए?'. Source work/hindi-g5/ch03/explore.json from OCR'd book text; ch6 glossary also has 'सनु' and 'सनु सान जगह' (सुनसान जगह).",
+   "history": []
+  },
+  {
+   "id": 436,
+   "title": "hindi-g2 glossary defines धूप as a place and बाज़ार only by the ant's errand",
+   "where": "hindi-g2 ch6 glossary, shown on word tap and book glossary page",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 03:15",
+   "status": "open",
+   "evidence": "Live content/packs/hindi-g2/glossary.json: धूप = 'यह वह जगह है जहाँ से चींटी आने वाली है।' (धूप is sunshine); बाज़ार = 'यह वह जगह है जहाँ से चींटे को चीज़ें लानी हैं।'. Source work/hindi-g2/ch06/glossary.json.",
+   "history": []
+  },
+  {
+   "id": 437,
+   "title": "mathematics-g3-ch1-l2 generated fillblanks use singular animal after a number (8 rat, 4 snake)",
+   "where": "mathematics-g3-ch1-l2 steps 15 and 21",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-15 03:15",
+   "status": "open",
+   "evidence": "gen template 'There are {n} equal pens, and each pen has {k} {species}.' with singular species list; live walk showed 'each pen has 8 rat.' and 'each pen has 4 snake.'; pluralise species or reword. One lesson/book.",
+   "history": []
+  },
+  {
+   "id": 438,
+   "title": "chapter pre-test hook footer says 'no need to answer yet' before three graded questions",
+   "where": "any chapter's first lesson, -prehook step 0 -> step 1 (e.g. hindi-g5-ch1-l1)",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-15 03:15",
+   "status": "open",
+   "evidence": "app.js:1050 injects -prehook as type 'hook' with explanation '', so the generic hook footer renders under 'पहले तीन छोटे सवाल...': 'अभी जवाब देने की जरूरत नहीं। आगे पढ़िए, जवाब मिल जाएगा।' (EN: 'No need to answer yet. Read on and you will find out.'). Next screen requires an answer.",
+   "history": []
   }
  ]
 }
