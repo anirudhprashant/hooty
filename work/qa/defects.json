@@ -1,5 +1,5 @@
 {
- "next": 432,
+ "next": 433,
  "items": [
   {
    "id": 1,
@@ -8640,9 +8640,40 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-14 23:23",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-15 00:57",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Commit 5191a6ba (shift/design): a scene picture with ar <= 1.05 is wrapped by the engine in .lesson__scene-frame (3:4, contain over a blurred wash of itself, max 300px/36vh). science-g10-ch1-l3 hook at 390 and 600: the whole book plate is visible with all three photo panels, caption whole, question readable, Let's find out on screen; play-lesson clean at 390 and 600; doc 844 in every portrait hook sampled"
+    }
+   ],
+   "fixed_at": "2026-12-15 00:57",
+   "fix_commit": "5191a6ba",
+   "fix_evidence": "Commit 5191a6ba (shift/design): a scene picture with ar <= 1.05 is wrapped by the engine in .lesson__scene-frame (3:4, contain over a blurred wash of itself, max 300px/36vh). science-g10-ch1-l3 hook at 390 and 600: the whole book plate is visible with all three photo panels, caption whole, question readable, Let's find out on screen; play-lesson clean at 390 and 600; doc 844 in every portrait hook sampled"
+  },
+  {
+   "id": 432,
+   "title": "1,129 lesson scene pictures no wider than square are cropped to the 16:10 band, cutting a third off their height",
+   "where": "public/engine/app.js scene load; public/css/ui.css .lesson__scene-frame; 1,129 webp topicScenes with ar <= 1.05 across 44 books (928 strictly portrait)",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-12-15 00:57",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-15 00:57",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Commit 5191a6ba: same wrapper fixes the class. hook-audit 44 books, 0 below the fold at 390x844; 72 sampled portrait hook lessons, 0 overflow; design-audit 181 drawn 0 flagged; fold-audit 181 widgets 0 failing; seen at 390 and 600 on the book plate, a statue, a map and a Hindi miniature"
+    }
+   ],
+   "fixed_at": "2026-12-15 00:57",
+   "fix_commit": "5191a6ba",
+   "fix_evidence": "Commit 5191a6ba: same wrapper fixes the class. hook-audit 44 books, 0 below the fold at 390x844; 72 sampled portrait hook lessons, 0 overflow; design-audit 181 drawn 0 flagged; fold-audit 181 widgets 0 failing; seen at 390 and 600 on the book plate, a statue, a map and a Hindi miniature"
   }
  ]
 }
