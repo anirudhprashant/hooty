@@ -2038,18 +2038,18 @@
          ],
          "prompt": "One grid answer is done. What should you do next?",
          "options": [
+          "Write the same word again.",
           "Leave the grid empty.",
-          "Find another action word.",
           "Look for a different name.",
-          "Write the same word again."
+          "Find another action word."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Write the same word again.": "Writing it again does not find a new answer.",
+          "Leave the grid empty.": "Finding another action word follows the grid task.",
           "Look for a different name.": "Looking for a name misses the action-word task.",
-          "Leave the grid empty.": "Leaving it empty stops the search too soon."
+          "Write the same word again.": "Leaving it empty stops the search too soon."
          },
-         "explanation": "Finding another action word follows the grid task.",
+         "explanation": "One grid answer is done, so you should find another action word. This is because the grid includes hidden action words such as cough, give, see, open and help, which means there are more action words to find.",
          "f": [
           "4.1",
           "4.2"
@@ -3172,17 +3172,17 @@
          "prompt": "If the hen could swim, what change would help her at the stream?",
          "options": [
           "She would be able to cross the stream herself.",
-          "The ducklings could automatically follow her across.",
           "The duck would no longer wonder how to cross.",
-          "The whole group could cross together without any other help."
+          "The whole group could cross together without any other help.",
+          "The ducklings could automatically follow her across."
          ],
          "answer": 0,
          "why": {
-          "The whole group could cross together without any other help.": "One person's ability would not prove that everyone could cross.",
-          "The ducklings could automatically follow her across.": "The ducklings' ability was not established.",
-          "The duck would no longer wonder how to cross.": "The original problem would disappear for the hen."
+          "The ducklings could automatically follow her across.": "One person's ability would not prove that everyone could cross.",
+          "The duck would no longer wonder how to cross.": "The ducklings' ability was not established.",
+          "The whole group could cross together without any other help.": "The original problem would disappear for the hen."
          },
-         "explanation": "Swimming would directly solve the hen's problem.",
+         "explanation": "If the hen could swim, she would be able to cross the stream herself. This is because she cannot swim, so she wonders how they will cross.",
          "anchor": "english-g3-ch1-l1-a1",
          "focus": 2
         },
@@ -3198,17 +3198,17 @@
          "prompt": "If the duck had not mentioned a plan, what problem would remain for the group?",
          "options": [
           "They would still need to find a way to cross the stream.",
-          "They would need to invite another duck to join them.",
+          "They would need to decide whether the hen should bring her chicks.",
           "They would need to explain what a duckling is.",
-          "They would need to decide whether the hen should bring her chicks."
+          "They would need to invite another duck to join them."
          ],
          "answer": 0,
          "why": {
-          "They would need to decide whether the hen should bring her chicks.": "The hen had already said that she would bring her chicks.",
+          "They would need to invite another duck to join them.": "The hen had already said that she would bring her chicks.",
           "They would need to explain what a duckling is.": "Explaining the meaning of a duckling would not solve the crossing problem.",
-          "They would need to invite another duck to join them.": "Inviting another duck would not provide a way across."
+          "They would need to decide whether the hen should bring her chicks.": "Inviting another duck would not provide a way across."
          },
-         "explanation": "The group had reached the stream and still needed to cross.",
+         "explanation": "If the duck had not mentioned a plan, the group would still need to find a way to cross the stream. This is because they have reached the stream, and the hen cannot swim, so she wonders how they will cross.",
          "anchor": "english-g3-ch1-l1-t1",
          "focus": 2
         },
@@ -3267,18 +3267,18 @@
          "context": "Two children talk about crayons. One says that they have a few crayons. One child has red, yellow and blue crayons, while the other has green, purple and black crayons. One child needs the red crayon, and the other needs the black one. The children decide to share their crayons. They say that they have a full pack, and after sharing, they say that they have a full pack. Their poem is spoken by two children and names six crayon colours.",
          "prompt": "After the children decide to share, what should they do next?",
          "options": [
-          "Stop speaking the poem and keep the crayons.",
+          "Pass on the crayons that the other child needs.",
           "Keep the crayons apart and continue talking.",
           "Share only the crayons that neither child needs.",
-          "Pass on the crayons that the other child needs."
+          "Stop speaking the poem and keep the crayons."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Stop speaking the poem and keep the crayons.": "This allows each child to receive the colour they need.",
           "Keep the crayons apart and continue talking.": "Keeping them apart would prevent both needs from being met.",
-          "Share only the crayons that neither child needs.": "The crayons each child needs cannot meet both needs.",
-          "Stop speaking the poem and keep the crayons.": "Speaking the poem does not replace sharing the crayons."
+          "Share only the crayons that neither child needs.": "The crayons each child needs cannot meet both needs."
          },
-         "explanation": "This allows each child to receive the colour they need.",
+         "explanation": "After deciding to share, the children should pass on the crayons that the other child needs. This is because one child needs red and the other needs black, so sharing helps both children have a full pack.",
          "anchor": "english-g3-ch1-l2-t1",
          "focus": 0
         },
@@ -3374,7 +3374,7 @@
           "Stop because the task is finished.": "One completed answer does not finish the search.",
           "Use only the alphabet list.": "The alphabet helps with the search, but it is not the answer list."
          },
-         "explanation": "The other action words still need to be found.",
+         "explanation": "After the one completed answer, the children should look for the remaining action words. This is because the grid includes cough, give, see, open and help, so there are more action words to find.",
          "anchor": "english-g3-ch1-l4-a1",
          "focus": -1
         },
@@ -3473,18 +3473,18 @@
          "context": "Radha rolls a red ribbon. Six sparrows sit on a sack. The teacher tells a tale. Words are said to have friends just as people do. Usha uses an umbrella, and Vishnu visits a village in a van. The children see a watchman near a white wall. X is the last letter in ox, fox and box. Yasmeen and Yana are friends. Zebras graze in the zoo. Colour words are in alphabetical order. One friend-word example is done.",
          "prompt": "If the colour words were mixed up, what should Usha do to restore the correct order?",
          "options": [
-          "Keep them in whatever order they were first written.",
           "Put the colour words back into their A-to-Z sequence.",
+          "Keep them in whatever order they were first written.",
           "Sort them by their final letters.",
           "Copy the colours in the order of the friend-word example."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Keep them in whatever order they were first written.": "This leaves them unordered rather than following the alphabet.",
+          "Keep them in whatever order they were first written.": "Alphabetic order puts colour words in the correct sequence.",
           "Sort them by their final letters.": "Final letters may group words, but they do not give the required colour order.",
           "Copy the colours in the order of the friend-word example.": "The example does not tell Usha to copy the colour order."
          },
-         "explanation": "Alphabetic order puts colour words in the correct sequence."
+         "explanation": "To restore the correct order, Usha should put the colour words back into their A-to-Z sequence. This is because sorting starts by looking at first letters, so the order of the English alphabet can show which word comes first."
         },
         {
          "type": "mcq",
@@ -4330,18 +4330,18 @@
          ],
          "prompt": "A puppy shakes in the cold. How does Badal likely feel?",
          "options": [
-          "He feels bored because the puppy is still.",
           "He feels worried because the puppy is cold.",
-          "He feels excited because the puppy is moving.",
-          "He feels angry because the puppy is noisy."
+          "He feels bored because the puppy is still.",
+          "He feels angry because the puppy is noisy.",
+          "He feels excited because the puppy is moving."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "He feels bored because the puppy is still.": "This mistake ignores the puppy's need for warmth.",
-          "He feels angry because the puppy is noisy.": "This mistake treats cold shivering as annoying noise.",
-          "He feels excited because the puppy is moving.": "This mistake focuses on movement instead of the puppy's cold."
+          "He feels bored because the puppy is still.": "Shivering shows that the puppy was cold.",
+          "He feels excited because the puppy is moving.": "This mistake treats cold shivering as annoying noise.",
+          "He feels angry because the puppy is noisy.": "This mistake focuses on movement instead of the puppy's cold."
          },
-         "explanation": "Shivering shows that the puppy was cold.",
+         "explanation": "Badal feels worried because the puppy is cold. This is because shivering happens when a puppy is cold, so Badal brings it home to care for it.",
          "f": [
           "1.5",
           "1.6"
@@ -4369,18 +4369,18 @@
          ],
          "prompt": "Badal asks about keeping the puppy. What does his question show?",
          "options": [
-          "He wants to keep the puppy outside.",
-          "He wants his mother to ignore the puppy.",
+          "He wants to give the puppy a home.",
           "He wants the puppy to leave soon.",
-          "He wants to give the puppy a home."
+          "He wants his mother to ignore the puppy.",
+          "He wants to keep the puppy outside."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "He wants the puppy to leave soon.": "This mistake reverses his wish to keep the puppy.",
-          "He wants his mother to ignore the puppy.": "This mistake mistakes his request for permission for indifference.",
-          "He wants to keep the puppy outside.": "This mistake confuses taking responsibility with leaving the puppy outside."
+          "He wants to keep the puppy outside.": "Asking shows that Badal wanted the puppy to stay.",
+          "He wants his mother to ignore the puppy.": "This mistake reverses his wish to keep the puppy.",
+          "He wants the puppy to leave soon.": "This mistake mistakes his request for permission for indifference."
          },
-         "explanation": "Asking shows that Badal wanted the puppy to stay.",
+         "explanation": "Badal wants to give the puppy a home. This is because he brought the shivering puppy home from the cold and asked his mother, who agreed if he would care for it, so the puppy could live with them.",
          "f": [
           "1.7",
           "1.8"
@@ -4408,18 +4408,18 @@
          ],
          "prompt": "Badal's mother says yes with a condition. What does her answer show?",
          "options": [
-          "She wants Badal to ignore the puppy.",
           "She trusts Badal to care for the puppy.",
-          "She thinks Badal cannot care for it.",
-          "She plans to send the puppy away."
+          "She wants Badal to ignore the puppy.",
+          "She plans to send the puppy away.",
+          "She thinks Badal cannot care for it."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "She wants Badal to ignore the puppy.": "This mistake mistakes a condition of care for neglect.",
-          "She plans to send the puppy away.": "This mistake reverses her agreement into a plan to send Moti away.",
-          "She thinks Badal cannot care for it.": "This mistake confuses trust in Badal with doubt about his care."
+          "She wants Badal to ignore the puppy.": "She accepts his promise of responsible care.",
+          "She thinks Badal cannot care for it.": "This mistake reverses her agreement into a plan to send Moti away.",
+          "She plans to send the puppy away.": "This mistake confuses trust in Badal with doubt about his care."
          },
-         "explanation": "She accepts his promise of responsible care.",
+         "explanation": "Badal's mother trusts Badal to care for the puppy. This is because she agreed only if Badal would care for it, and Badal had promised to take care, which means she trusted him to do it.",
          "f": [
           "1.9"
          ],
@@ -4985,16 +4985,16 @@
          "options": [
           "Moti wants to stay close to Badal.",
           "Moti wants Badal to leave him.",
-          "Moti has no wish to follow Badal.",
-          "Moti is afraid to be near Badal."
+          "Moti is afraid to be near Badal.",
+          "Moti has no wish to follow Badal."
          ],
          "answer": 0,
          "why": {
           "Moti wants Badal to leave him.": "This mistake thinks following means wanting to leave.",
-          "Moti is afraid to be near Badal.": "This mistake thinks following comes from fear.",
-          "Moti has no wish to follow Badal.": "This mistake thinks following shows no interest."
+          "Moti has no wish to follow Badal.": "This mistake thinks following comes from fear.",
+          "Moti is afraid to be near Badal.": "This mistake thinks following shows no interest."
          },
-         "explanation": "Following everywhere shows Moti wants to stay close.",
+         "explanation": "Moti followed Badal everywhere, which shows that Moti wants to stay close to Badal. This is because Moti loved Badal.",
          "f": [
           "2.2",
           "2.5"
@@ -5612,18 +5612,18 @@
          ],
          "prompt": "Moti followed Badal’s scent to the pit. Why did Moti start barking?",
          "options": [
-          "To frighten the neighbours far away.",
-          "To show the neighbours where Badal was.",
           "To show that Moti was angry.",
-          "To ask Badal to leave the pit alone."
+          "To frighten the neighbours far away.",
+          "To ask Badal to leave the pit alone.",
+          "To show the neighbours where Badal was."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "To ask Badal to leave the pit alone.": "He may think barking asks Badal to stop trying.",
-          "To frighten the neighbours far away.": "He may think Moti wants to scare people away.",
-          "To show that Moti was angry.": "He may think barking only shows anger, not a rescue clue."
+          "To frighten the neighbours far away.": "Barking tells the neighbours where Moti found Badal.",
+          "To show that Moti was angry.": "He may think Moti wants to scare people away.",
+          "To ask Badal to leave the pit alone.": "He may think barking only shows anger, not a rescue clue."
          },
-         "explanation": "Barking tells the neighbours where Moti found Badal.",
+         "explanation": "Moti barked to show the neighbours where Badal was in the pit. This is because the neighbours were with Moti and his barking led them to the pit, so they pulled Badal out with a rope.",
          "f": [
           "3.9",
           "3.10",
@@ -5745,7 +5745,7 @@
           "Because Moti found and brought the rope.": "He may think Moti brought the rope, but neighbours used it.",
           "Because Moti tied and held the rope.": "He may think Moti tied the rope, but the neighbours used it."
          },
-         "explanation": "Moti’s scent and barking showed where Badal was trapped.",
+         "explanation": "Badal thanked Moti after the neighbours reached him at the pit. This is because Moti followed Badal’s scent and barked, so the neighbours pulled Badal out with a rope.",
          "f": [
           "3.8",
           "3.9",
@@ -7260,17 +7260,17 @@
          "prompt": "After seeing the puppy shiver, what should Badal do so that it can remain with his mother?",
          "options": [
           "Accept responsibility for Moti himself.",
-          "Send Moti away without asking his mother.",
           "Wait until Moti no longer needs help.",
-          "Leave the caring of Moti entirely to his mother."
+          "Leave the caring of Moti entirely to his mother.",
+          "Send Moti away without asking his mother."
          ],
          "answer": 0,
          "why": {
-          "Leave the caring of Moti entirely to his mother.": "His mother agreed on this condition.",
-          "Send Moti away without asking his mother.": "Badal must not leave the responsibility with her.",
-          "Wait until Moti no longer needs help.": "Waiting would not meet his mother's condition."
+          "Send Moti away without asking his mother.": "His mother agreed on this condition.",
+          "Wait until Moti no longer needs help.": "Badal must not leave the responsibility with her.",
+          "Leave the caring of Moti entirely to his mother.": "Waiting would not meet his mother's condition."
          },
-         "explanation": "Badal must make the promise required by his mother.",
+         "explanation": "Badal should accept responsibility for Moti himself. This is because his mother agreed if Badal would care for it.",
          "anchor": "english-g3-ch2-l1-a1",
          "focus": -1
         },
@@ -7425,18 +7425,18 @@
          "context": "On a rainy day, Badal was walking home from school when he slipped on a muddy lane and dropped into a deep pit. He tried hard to climb out, but he could not. His mother became worried because he had not returned home. Moti waited at the gate, then joined the neighbours who were searching. After catching Badal’s scent, Moti followed it to the pit and started barking. The neighbours used a rope to pull Badal out. Everyone felt relieved, and Badal hugged and thanked Moti.",
          "prompt": "If Moti had not caught Badal’s scent, what would most likely happen next?",
          "options": [
-          "The search would stop, and Badal’s mother would go home.",
-          "Moti would take the neighbours to the school instead of the pit.",
           "The neighbours would keep searching without Moti taking them to the pit.",
+          "Moti would take the neighbours to the school instead of the pit.",
+          "The search would stop, and Badal’s mother would go home.",
           "Badal would get out of the pit without anyone’s help."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "The search would stop, and Badal’s mother would go home.": "Correct: Moti needed the scent to follow it to the pit.",
           "Moti would take the neighbours to the school instead of the pit.": "Wrong: Badal was found at the pit, not at the school.",
-          "The search would stop, and Badal’s mother would go home.": "Wrong: Badal’s mother gathered the neighbours to continue searching.",
           "Badal would get out of the pit without anyone’s help.": "Wrong: Badal tried hard but could not get out by himself."
          },
-         "explanation": "Correct: Moti needed the scent to follow it to the pit.",
+         "explanation": "The neighbours would keep searching without Moti taking them to the pit. This is because Moti followed Badal's scent to the pit and barked, so the neighbours pulled Badal out with a rope.",
          "anchor": "english-g3-ch2-l3-a1",
          "focus": -1
         },
@@ -7495,18 +7495,18 @@
          "context": "Badal came across a puppy by the side of the road and named him Moti. Later, Badal fell into a deep pit. Moti found him by following his scent. Badal hugged his puppy and thanked him. Badal lived with his mother, who worried when he came home late. Moti grew up and loved Badal.",
          "prompt": "If Moti had not followed Badal's scent, what is the most likely change in the case?",
          "options": [
-          "Badal might have found his way out by himself.",
-          "Moti might have needed no help from his scent.",
+          "Moti might have reached Badal more quickly.",
           "Badal might not have been found in the deep pit.",
-          "Moti might have reached Badal more quickly."
+          "Badal might have found his way out by himself.",
+          "Moti might have needed no help from his scent."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Moti might have reached Badal more quickly.": "Nothing suggests that the search would have become faster.",
-          "Moti might have needed no help from his scent.": "Moti's scent-tracking was important for finding Badal.",
-          "Badal might have found his way out by himself.": "Nothing shows that Badal could escape from the pit alone."
+          "Badal might have found his way out by himself.": "Following the scent helped Moti locate Badal.",
+          "Moti might have needed no help from his scent.": "Nothing suggests that the search would have become faster.",
+          "Moti might have reached Badal more quickly.": "Nothing shows that Badal could escape from the pit alone."
          },
-         "explanation": "Following the scent helped Moti locate Badal.",
+         "explanation": "Badal might not have been found in the deep pit. This is because Moti found Badal by following Badal's scent to the pit and barked, so the neighbours pulled Badal out with a rope.",
          "anchor": "english-g3-ch2-l2-a1",
          "focus": -1
         },
@@ -9128,18 +9128,18 @@
          ],
          "prompt": "The star stopped friends from fighting. What does this show about the star?",
          "options": [
-          "The star wants to win every argument.",
-          "The star hopes to change its shape.",
           "The star knows how to make peace.",
-          "The star likes to hear friends fight."
+          "The star likes to hear friends fight.",
+          "The star wants to win every argument.",
+          "The star hopes to change its shape."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The star likes to hear friends fight.": "This mistake sees stopping a fight as enjoying the fight.",
-          "The star wants to win every argument.": "This mistake thinks helping friends means winning against them.",
-          "The star hopes to change its shape.": "This mistake mixes the star's wise help with changing shapes."
+          "The star wants to win every argument.": "The wise star stops the fight and keeps the friends together.",
+          "The star hopes to change its shape.": "This mistake sees stopping a fight as enjoying the fight.",
+          "The star likes to hear friends fight.": "This mistake mixes the star's wise help with changing shapes."
          },
-         "explanation": "The wise star stops the fight and keeps the friends together.",
+         "explanation": "The star knows how to make peace. This is because it asked the friends why they were fighting and told them to stop, so they remained best friends.",
          "f": [
           "2.7",
           "2.10",
@@ -9172,18 +9172,18 @@
          ],
          "prompt": "The star looked at every friend before speaking. Why?",
          "options": [
-          "To find a friend for the rectangle.",
           "To understand the friends' fight.",
-          "To ask everyone to leave.",
-          "To choose who should be best."
+          "To find a friend for the rectangle.",
+          "To choose who should be best.",
+          "To ask everyone to leave."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "To find a friend for the rectangle.": "This mistake thinks the star was looking for the rectangle.",
-          "To choose who should be best.": "This mistake confuses the star's help with the friends' earlier problem.",
-          "To ask everyone to leave.": "This mistake thinks looking means the star wanted everyone to leave."
+          "To find a friend for the rectangle.": "Looking at all the friends helps the star understand their fight.",
+          "To ask everyone to leave.": "This mistake confuses the star's help with the friends' earlier problem.",
+          "To choose who should be best.": "This mistake thinks looking means the star wanted everyone to leave."
          },
-         "explanation": "Looking at all the friends helps the star understand their fight.",
+         "explanation": "The star looked at every friend to understand the friends' fight. This is because the star asked why the friends were fighting before it told them to stop.",
          "f": [
           "2.4",
           "2.8",
@@ -9216,18 +9216,18 @@
          ],
          "prompt": "The friends said sorry after the star spoke. What did they understand?",
          "options": [
-          "The star was stronger than them.",
           "One friend should leave now.",
           "They needed more new shapes.",
-          "Their fighting was a mistake."
+          "Their fighting was a mistake.",
+          "The star was stronger than them."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The star was stronger than them.": "This mistake reads their apology as fear of the star.",
-          "One friend should leave now.": "This mistake thinks saying sorry means one friend must leave.",
-          "They needed more new shapes.": "This mistake connects the text with shapes instead of the fight."
+          "The star was stronger than them.": "They realised their mistake and stopped fighting.",
+          "One friend should leave now.": "This mistake reads their apology as fear of the star.",
+          "They needed more new shapes.": "This mistake thinks saying sorry means one friend must leave."
          },
-         "explanation": "They realised their mistake and stopped fighting.",
+         "explanation": "The friends understood that their fighting was a mistake. This is because the star told them to stop fighting, and together they could create wonders, so they remained best friends.",
          "f": [
           "2.10",
           "2.12"
@@ -9256,17 +9256,17 @@
          "prompt": "The friends stopped fighting and worked together. What happens next?",
          "options": [
           "Their friendship lasts forever.",
-          "Their friendship turns back into fighting.",
           "Their friendship ends very soon.",
+          "Their friendship turns back into fighting.",
           "Their friendship needs a new best friend."
          ],
          "answer": 0,
          "why": {
-          "Their friendship ends very soon.": "This mistake ignores that they remained best friends forever.",
-          "Their friendship turns back into fighting.": "This mistake ignores that the star stopped their fighting.",
+          "Their friendship turns back into fighting.": "This mistake ignores that they remained best friends forever.",
+          "Their friendship ends very soon.": "This mistake ignores that the star stopped their fighting.",
           "Their friendship needs a new best friend.": "This mistake thinks they need someone else after learning to work together."
          },
-         "explanation": "They remain best friends forever after learning their mistake.",
+         "explanation": "Their friendship lasts forever. This is because they realised their mistake, and together they could create wonders, so they remained best friends.",
          "f": [
           "2.10",
           "2.12",
@@ -11536,16 +11536,16 @@
          "options": [
           "Because one child had to be better than all the others.",
           "Because Rectangle’s two long sides made the argument impossible to settle.",
-          "Because they were friends and could achieve wonders by joining together.",
-          "Because the star did not want the children to use Rectangle’s shape."
+          "Because the star did not want the children to use Rectangle’s shape.",
+          "Because they were friends and could achieve wonders by joining together."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
           "Because one child had to be better than all the others.": "The star tells the friends that they are friends instead of saying one must be better.",
           "Because Rectangle’s two long sides made the argument impossible to settle.": "The number of sides in Rectangle’s shape does not decide the argument.",
-          "Because the star did not want the children to use Rectangle’s shape.": "The story does not say that the star opposed using Rectangle’s shape."
+          "Because the star did not want the children to use Rectangle’s shape.": "The star explains that the friends could create wonders together."
          },
-         "explanation": "The star explains that the friends could create wonders together.",
+         "explanation": "The wise star told the friends to stop fighting because they were friends and could achieve wonders by joining together. This is because the friends could not choose the best among themselves, but together they could create wonders, so fighting would not help.",
          "anchor": "english-g3-ch3-l2-t1",
          "focus": 0
         },
@@ -11605,17 +11605,17 @@
          "prompt": "If the star had told the friends to keep arguing, what would probably happen?",
          "options": [
           "The disagreement would probably continue.",
-          "They would start comparing whose shape had more sides.",
           "They would ask Rectangle to choose a winner.",
-          "They would quickly agree that Square was the best."
+          "They would quickly agree that Square was the best.",
+          "They would start comparing whose shape had more sides."
          ],
          "answer": 0,
          "why": {
-          "They would quickly agree that Square was the best.": "The case does not say that they would quickly agree.",
-          "They would start comparing whose shape had more sides.": "Comparing sides could continue the competition.",
-          "They would ask Rectangle to choose a winner.": "Rectangle was not asked to act as the judge."
+          "They would start comparing whose shape had more sides.": "The case does not say that they would quickly agree.",
+          "They would ask Rectangle to choose a winner.": "Comparing sides could continue the competition.",
+          "They would quickly agree that Square was the best.": "Rectangle was not asked to act as the judge."
          },
-         "explanation": "Encouraging more argument would not settle the disagreement.",
+         "explanation": "If the wise star told the friends to keep arguing, the disagreement would probably continue. This is because the friends could not choose the best among themselves, so more arguing would not settle the argument.",
          "anchor": "english-g3-ch3-l2-a1",
          "focus": 0
         },
@@ -13574,18 +13574,18 @@
          ],
          "prompt": "The poem says you catch and throw the ball. You recite it. Why might you do both?",
          "options": [
+          "To make the kite fly higher.",
           "To stay still in the garden.",
           "To keep playing with the ball.",
-          "To stop the ball from moving.",
-          "To make the kite fly higher."
+          "To stop the ball from moving."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "To stop the ball from moving.": "Stopping the ball would not explain throwing it again.",
-          "To make the kite fly higher.": "Making the kite fly needs the kite, not the ball.",
-          "To stay still in the garden.": "Staying still does not fit catching and throwing the ball."
+          "To stay still in the garden.": "Playing with the ball fits your wish to play.",
+          "To stop the ball from moving.": "Making the kite fly needs the kite, not the ball.",
+          "To make the kite fly higher.": "Staying still does not fit catching and throwing the ball."
          },
-         "explanation": "Playing with the ball fits your wish to play.",
+         "explanation": "You catch and throw the ball to keep playing with the ball. This is because you like to play, and bouncing, throwing and catching the ball are the play actions in the garden.",
          "f": [
           "2.2",
           "2.4",
@@ -13999,16 +13999,16 @@
          "options": [
           "What are the children doing with the ball?",
           "How are the children playing with the kite?",
-          "What games do the children play outside?",
-          "Where are the children playing now?"
+          "Where are the children playing now?",
+          "What games do the children play outside?"
          ],
          "answer": 0,
          "why": {
           "How are the children playing with the kite?": "This asks about a kite, but the child has a ball.",
-          "Where are the children playing now?": "This asks for a place, but the child has a ball.",
-          "What games do the children play outside?": "This asks for game names, but the child has a ball."
+          "What games do the children play outside?": "This asks for a place, but the child has a ball.",
+          "Where are the children playing now?": "This asks for game names, but the child has a ball."
          },
-         "explanation": "This asks about the ball action shown in the situation.",
+         "explanation": "The question to ask to find out more is what are the children doing with the ball. This is because with the ball, you bounce it, throw it and catch it, so the question about the ball shows the play actions.",
          "f": [
           "3.1"
          ],
@@ -14031,18 +14031,18 @@
          ],
          "prompt": "A child holds a kite and looks up. Which question helps the text learn more?",
          "options": [
-          "What games do the children play outside?",
+          "Where are the children playing now?",
           "How are the children playing with the kite?",
-          "What are the children doing with the ball?",
-          "Where are the children playing now?"
+          "What games do the children play outside?",
+          "What are the children doing with the ball?"
          ],
          "answer": 1,
          "why": {
-          "What are the children doing with the ball?": "This focuses on the ball, but the child has a kite.",
-          "Where are the children playing now?": "This asks for a place, but the child has a kite.",
-          "What games do the children play outside?": "This asks for game names, but the child has a kite."
+          "What games do the children play outside?": "This focuses on the ball, but the child has a kite.",
+          "What are the children doing with the ball?": "This asks for a place, but the child has a kite.",
+          "Where are the children playing now?": "This asks for game names, but the child has a kite."
          },
-         "explanation": "This asks how the kite is used in play.",
+         "explanation": "The question to ask to find out more is how are the children playing with the kite. This is because with a kite, you tug it, pull it and fly it, so the question finds out how the kite is used in play.",
          "f": [
           "3.2"
          ],
@@ -14076,7 +14076,7 @@
           "How are the children playing with the kite?": "This asks about kite play, but the prompt shows different spots.",
           "What games do the children play outside?": "This asks for game names, not the places they use."
          },
-         "explanation": "This asks for the place where the children play.",
+         "explanation": "The question to ask to find out more is where are the children playing now. This is because the children are playing in an open space, so the question about where shows that open space.",
          "f": [
           "3.3"
          ],
@@ -14099,18 +14099,18 @@
          ],
          "prompt": "You say, 'We play outside.' Which question helps you say more?",
          "options": [
-          "What games do you play outside?",
           "How do you play with a kite?",
           "Where do you play, inside or outside?",
+          "What games do you play outside?",
           "What do you do with a ball?"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Where do you play, inside or outside?": "This asks for a place, but the child already says outside.",
-          "How do you play with a kite?": "This asks about kite play, but no kite appears.",
+          "How do you play with a kite?": "This asks for the games the child plays outside.",
+          "Where do you play, inside or outside?": "This asks about kite play, but no kite appears.",
           "What do you do with a ball?": "This asks about a ball, but no ball appears."
          },
-         "explanation": "This asks for the games the child plays outside.",
+         "explanation": "The question to ask to find out more is what games do you play outside. This is because children are playing different games, like marbles and hopscotch, so the question about games shows what children play outside.",
          "f": [
           "3.4",
           "3.5"
@@ -14618,17 +14618,17 @@
          "prompt": "One answer is done. The page uses “and”. How should you act?",
          "options": [
           "Copy one pair and stop writing",
-          "Leave blanks and draw two pictures",
           "Fill blanks and write two pairs",
+          "Leave blanks and draw two pictures",
           "Read one pair and leave space"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
           "Copy one pair and stop writing": "You think copying once completes the task.",
-          "Leave blanks and draw two pictures": "You think drawing replaces written answers.",
+          "Leave blanks and draw two pictures": "Right: The task needs joined answers and two more pairs.",
           "Read one pair and leave space": "You think reading aloud replaces writing."
          },
-         "explanation": "Right: The task needs joined answers and two more pairs.",
+         "explanation": "Fill the blanks and write two more word pairs that go together. This is because “and” links two words to make a longer pair, and some pairs belong together, like bread and butter.",
          "f": [
           "4.2",
           "4.3",
@@ -17761,13 +17761,13 @@
          ],
          "prompt": "Which word is the plural form of bus?",
          "options": [
-          "buyses",
-          "busies",
           "busses",
-          "buses"
+          "buses",
+          "busies",
+          "buyses"
          ],
-         "answer": 3,
-         "explanation": "Add es to bus. The plural word buses shows more than one thing.",
+         "answer": 1,
+         "explanation": "Buses is the plural form of bus. This is because we sometimes add es to a word to make it show more than one thing.",
          "src": [
           {
            "ch": 5,
@@ -19282,18 +19282,18 @@
          "context": "A pupil is making a puppet. She chooses a cardboard sheet and traces a human face on it. She cuts out the outline of the face, then draws the eyes, nose, mouth and other parts. She colours the different parts of the face. Next, she uses woollen thread to attach the puppet's hair and attaches a handle at the back. When she finishes these steps, the puppet is ready.",
          "prompt": "After cutting out the face outline, what should the pupil do next?",
          "options": [
+          "Attach the woollen thread for the puppet's hair.",
           "Attach a handle at the back of the puppet.",
           "Add the eyes, nose, mouth and other parts to the face.",
-          "Colour the different parts before drawing the facial features.",
-          "Attach the woollen thread for the puppet's hair."
+          "Colour the different parts before drawing the facial features."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Colour the different parts before drawing the facial features.": "The face should be coloured after its features have been drawn.",
-          "Attach the woollen thread for the puppet's hair.": "The hair is attached after the face has been drawn and coloured.",
-          "Attach a handle at the back of the puppet.": "The handle is attached near the end of the making process."
+          "Attach a handle at the back of the puppet.": "This is the correct next step after cutting out the outline.",
+          "Colour the different parts before drawing the facial features.": "The hair is attached after the face has been drawn and coloured.",
+          "Attach the woollen thread for the puppet's hair.": "The handle is attached near the end of the making process."
          },
-         "explanation": "This is the correct next step after cutting out the outline.",
+         "explanation": "After cutting out the face outline, add the eyes, a nose, a mouth and other parts to the face. This is because the face is coloured with watercolours only after the eyes, nose and mouth are added, and the woollen hair and back handle come later.",
          "anchor": "english-g3-ch5-l6-t1",
          "focus": 3
         },
@@ -20137,18 +20137,18 @@
          ],
          "prompt": "Meena puts one paper boat into a stream. It sails down swiftly. Then she puts in several more. What does this suggest?",
          "options": [
-          "She wants to give away all the boats.",
           "She is bored by the boats in the stream.",
+          "She enjoys watching the boats sail.",
           "She is worried the boats will stop moving.",
-          "She enjoys watching the boats sail."
+          "She wants to give away all the boats."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "She wants to give away all the boats.": "This mistakes her enjoyment for a wish to give boats away.",
-          "She is worried the boats will stop moving.": "Nothing shows that she worries about the boats stopping.",
-          "She is bored by the boats in the stream.": "This mistakes her interest in the boats for boredom."
+          "She wants to give away all the boats.": "Putting in more boats shows that she enjoys watching them sail.",
+          "She is bored by the boats in the stream.": "This mistakes her enjoyment for a wish to give boats away.",
+          "She is worried the boats will stop moving.": "Nothing shows that she worries about the boats stopping."
          },
-         "explanation": "Putting in more boats shows that she enjoys watching them sail.",
+         "explanation": "Meena enjoys watching the boats sail. This is because she felt very happy when the first boat sailed swiftly, so she put several more paper boats into the stream.",
          "f": [
           "1.2",
           "1.3",
@@ -20786,18 +20786,18 @@
          ],
          "prompt": "Meena shows the boy how to fold the paper. Why does he watch her carefully?",
          "options": [
-          "He is waiting for Meena to stop showing him.",
-          "He thinks he already knows every fold.",
+          "He wants to learn how to make a boat.",
           "He wants Meena to make every boat.",
-          "He wants to learn how to make a boat."
+          "He thinks he already knows every fold.",
+          "He is waiting for Meena to stop showing him."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "He wants Meena to make every boat.": "This mistakes interest in boats for wanting Meena to do them.",
-          "He thinks he already knows every fold.": "This mistakes watching for thinking he already knows.",
-          "He is waiting for Meena to stop showing him.": "This mistakes careful attention for waiting."
+          "He is waiting for Meena to stop showing him.": "He watches carefully so he can learn the folding steps.",
+          "He thinks he already knows every fold.": "This mistakes interest in boats for wanting Meena to do them.",
+          "He wants Meena to make every boat.": "This mistakes watching for thinking he already knows."
          },
-         "explanation": "He watches carefully so he can learn the folding steps.",
+         "explanation": "The boy wants to learn how to make a boat. This is because he did not know how to fold paper boats, so he watched Meena carefully as she showed him how to fold the paper and fold it again.",
          "f": [
           "2.2",
           "2.5",
@@ -21975,17 +21975,17 @@
          "prompt": "Children are near the see-saw at the park. Which word fits?",
          "options": [
           "playing",
+          "plays",
           "played",
-          "play",
-          "plays"
+          "play"
          ],
          "answer": 0,
          "why": {
-          "play": "This uses the base verb where the line needs -ing.",
-          "plays": "This treats children as one child.",
-          "played": "This changes the action to a past action."
+          "played": "This uses the base verb where the line needs -ing.",
+          "play": "This treats children as one child.",
+          "plays": "This changes the action to a past action."
          },
-         "explanation": "Playing fits children and the line.",
+         "explanation": "Playing is the word that fits the children at the park. This is because after 'are', playing names what children are doing, as in 'The children are playing on the swings.'",
          "f": [
           "4.4",
           "4.5",
@@ -22844,18 +22844,18 @@
          "context": "In the Drawing and Writing lesson, you follow six steps to draw a rangoli. The writing task asks for a few lines about a picture. The picture shows children in a park, playing on a see-saw and swings, and enjoying a slide. The writing clues are park, children, playing, see-saw, swings, slide, enjoying, and happy.",
          "prompt": "What should you do after drawing the rangoli?",
          "options": [
-          "Begin another rangoli instead of writing.",
-          "Wait until a new picture is provided.",
+          "Use the rangoli steps to begin the writing task.",
           "Use the picture clues to begin the writing task.",
-          "Use the rangoli steps to begin the writing task."
+          "Begin another rangoli instead of writing.",
+          "Wait until a new picture is provided."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Use the rangoli steps to begin the writing task.": "The rangoli steps are for drawing, not writing.",
-          "Wait until a new picture is provided.": "You can use the given picture.",
-          "Begin another rangoli instead of writing.": "You have already followed the rangoli steps."
+          "Begin another rangoli instead of writing.": "This follows the writing task and uses its clues.",
+          "Wait until a new picture is provided.": "The rangoli steps are for drawing, not writing.",
+          "Use the rangoli steps to begin the writing task.": "You have already followed the rangoli steps."
          },
-         "explanation": "This follows the writing task and uses its clues.",
+         "explanation": "After drawing the rangoli, use the clue words to start writing. This is because writing is easier when you have clue words, and each clue word names something you can put in a sentence.",
          "anchor": "english-g3-ch6-l4-a1",
          "focus": 1
         },
@@ -24154,12 +24154,12 @@
          "prompt": "How did Meena know that the sweet was a laddoo?",
          "options": [
           "Meena knew it by touching the sweets.",
-          "Meena knew it by smelling the sweets.",
           "Meena knew it by looking at the box.",
+          "Meena knew it by smelling the sweets.",
           "Meena knew it by tasting every sweet."
          ],
          "answer": 0,
-         "explanation": "Brilliant thinking! Meena felt the sweets and picked up the big laddoo.",
+         "explanation": "Meena knew it by touching the sweets. This is because Meena could not see properly, so she felt the sweets and picked up the big laddoo.",
          "src": [
           {
            "ch": 7,
@@ -25982,18 +25982,18 @@
          "context": "During the text, a child imagines that all the laddoos have joined together to become one huge laddoo. You also imagine that all the children have become one big child and that all the seas have joined together to form one big sea. The big child picks up the huge laddoo and throw it into the big sea. The class must then think about what happens next.",
          "prompt": "If the huge laddoo keeps its round shape, what should you do during the activity about round things that can be eaten?",
          "options": [
-          "Leave it out because it was thrown into the sea.",
+          "Choose it as a round thing to eat.",
           "Leave it out because it has become huge.",
           "Choose the big sea instead of the laddoo.",
-          "Choose it as a round thing to eat."
+          "Leave it out because it was thrown into the sea."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Leave it out because it was thrown into the sea.": "A laddoo is a round thing that can be eaten.",
           "Leave it out because it has become huge.": "The activity asks about round shape, not size.",
-          "Choose the big sea instead of the laddoo.": "The sea is not something you can eat.",
-          "Leave it out because it was thrown into the sea.": "Being thrown into the sea does not remove the laddoo's round shape."
+          "Choose the big sea instead of the laddoo.": "The sea is not something you can eat."
          },
-         "explanation": "A laddoo is a round thing that can be eaten.",
+         "explanation": "The huge laddoo should be chosen as a round thing to eat. This is because all the laddoos become one huge laddoo, and a laddoo is a sweet commonly eaten in every house, so the huge laddoo can still be eaten.",
          "anchor": "english-g3-ch7-l1-t1",
          "focus": 1
         },
@@ -26026,18 +26026,18 @@
          "context": "On Meena’s birthday, her friend Jithu gave her a box of mixed sweets. Meena could not see properly, so she felt the sweets and chose the big laddoo. She told Jithu that she loved laddoos. He was surprised and asked how she knew that the sweet was a laddoo.",
          "prompt": "After hearing Meena’s answer, what should Jithu do next?",
          "options": [
-          "Ask Meena to taste every sweet in the box.",
           "Tell Meena that the sweet cannot be a laddoo.",
           "Ask Meena how she was able to identify the sweet.",
+          "Ask Meena to taste every sweet in the box.",
           "Ask Meena to choose the sweet again without touching it."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Ask Meena to taste every sweet in the box.": "Tasting every sweet would not explain her choice.",
-          "Tell Meena that the sweet cannot be a laddoo.": "Jithu’s surprise does not mean she was wrong.",
+          "Ask Meena to taste every sweet in the box.": "This question helps Jithu understand her answer.",
+          "Tell Meena that the sweet cannot be a laddoo.": "Tasting every sweet would not explain her choice.",
           "Ask Meena to choose the sweet again without touching it.": "Choosing without touch would remove her useful method."
          },
-         "explanation": "This question helps Jithu understand her answer.",
+         "explanation": "Jithu should ask Meena how she was able to identify the sweet. This is because Meena cannot see properly, yet she chose the big laddoo by feeling the mixed sweets, so Jithu is surprised.",
          "anchor": "english-g3-ch7-l2-a1",
          "focus": -1
         },
@@ -26053,17 +26053,17 @@
          "prompt": "If Meena had not been able to feel the sweets, what would she most likely have difficulty doing?",
          "options": [
           "Choosing which sweet was the big laddoo.",
-          "Knowing that it was her birthday.",
           "Recognizing that the box held mixed sweets.",
-          "Saying that she loved laddoos."
+          "Saying that she loved laddoos.",
+          "Knowing that it was her birthday."
          ],
          "answer": 0,
          "why": {
-          "Saying that she loved laddoos.": "Her love of laddoos was not found by touch.",
-          "Knowing that it was her birthday.": "Knowing about the birthday did not depend on touch.",
-          "Recognizing that the box held mixed sweets.": "She learned about the mixed sweets through Jithu’s gift."
+          "Knowing that it was her birthday.": "Her love of laddoos was not found by touch.",
+          "Recognizing that the box held mixed sweets.": "Knowing about the birthday did not depend on touch.",
+          "Saying that she loved laddoos.": "She learned about the mixed sweets through Jithu’s gift."
          },
-         "explanation": "She used touch to find the big laddoo.",
+         "explanation": "Without being able to feel the sweets, Meena would have difficulty choosing which sweet was the big laddoo. This is because Meena cannot see properly, so she feels the sweets and picks up the big laddoo.",
          "anchor": "english-g3-ch7-l2-a1",
          "focus": -1
         },
@@ -28445,12 +28445,12 @@
          "prompt": "Which sentence is correct?",
          "options": [
           "The table is made of wood.",
-          "The table is made of woods.",
           "The table are made of wood.",
+          "The table is made of woods.",
           "The table are made of woods."
          ],
          "answer": 0,
-         "explanation": "The table is one thing. Its sentence needs “is”.",
+         "explanation": "The table is made of wood. This is because the table names one thing, and the sentence uses “is” for one thing.",
          "src": [
           {
            "ch": 8,
@@ -28767,18 +28767,18 @@
          ],
          "prompt": "The book is on the table. The toys are on the shelf. Which words fit both blanks?",
          "options": [
-          "are; is",
           "be; are",
-          "is; are",
-          "am; are"
+          "am; are",
+          "are; is",
+          "is; are"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "are; is": "This reverses the correct word forms for the two subjects.",
-          "am; are": "This uses the form for “I” for the book.",
-          "be; are": "This leaves the book without “is” or “are.”"
+          "are; is": "The book is singular and the toys are plural.",
+          "be; are": "This reverses the correct word forms for the two subjects.",
+          "am; are": "This leaves the book without “is” or “are.”"
          },
-         "explanation": "The book is singular and the toys are plural.",
+         "explanation": "The words “is; are” fit both blanks. This is because the book names one thing and the toys name more than one thing, so use “is” and “are”.",
          "f": [
           "4.1",
           "4.6",
@@ -29180,13 +29180,13 @@
          ],
          "prompt": "What did the elephant ask for first?",
          "options": [
-          "a sheet instead",
           "a hanky for an elephant",
-          "a handkerchief of that size",
-          "a very bad cold"
+          "a sheet instead",
+          "a very bad cold",
+          "a handkerchief of that size"
          ],
-         "answer": 1,
-         "explanation": "The elephant asked for an elephant hanky before asking for a sheet instead.",
+         "answer": 0,
+         "explanation": "The elephant asked for a hanky for an elephant. This is because it had a very bad cold and went to the shop to buy a handkerchief, but the shop had none of that size.",
          "src": [
           {
            "ch": 8,
@@ -29210,18 +29210,18 @@
          ],
          "prompt": "An elephant asks for a hanky for an elephant. How does the sales girl most likely feel?",
          "options": [
-          "She feels angry and cross",
-          "She feels happy and excited",
           "She feels surprised and unsure",
+          "She feels happy and excited",
+          "She feels angry and cross",
           "She feels sleepy and calm"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "She feels angry and cross": "The unusual request surprises her, as the story says.",
           "She feels happy and excited": "A happy feeling is not shown by the story.",
-          "She feels angry and cross": "Angry is not shown; the story says she is surprised.",
           "She feels sleepy and calm": "Sleepy is not shown; the story says she is surprised."
          },
-         "explanation": "The unusual request surprises her, as the story says.",
+         "explanation": "The sales girl feels surprised and unsure. This is because the elephant asks for a hanky for an elephant, but the shop does not have one of that size.",
          "f": [
           "5.5",
           "5.6"
@@ -30000,18 +30000,18 @@
          ],
          "prompt": "The apple slices are added, but the salad is not mixed yet. Which step comes next?",
          "options": [
-          "Take banana slices first.",
           "Add grapes from the bunch.",
+          "Take banana slices first.",
           "Put in papaya cubes.",
           "Let Mother cut the fruits."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Take banana slices first.": "They choose an early fruit step, not the next one.",
+          "Take banana slices first.": "Grapes come after apple and before the fruit is mixed.",
           "Put in papaya cubes.": "They move an earlier step forward instead of choosing the next.",
           "Let Mother cut the fruits.": "They confuse the opening cutting step with the next step."
          },
-         "explanation": "Grapes come after apple and before the fruit is mixed.",
+         "explanation": "After the apple slices are added, you add grapes from the bunch. This is because Mother cuts the fruit before you add the banana, papaya, apple and grapes, and you mix everything after the grapes are added.",
          "f": [
           "6.8",
           "6.9",
@@ -30074,18 +30074,18 @@
          "context": "A farmer decided to grow fruits on his land and worked hard to grow fruit trees. His care helped grapes and watermelons grow well. His wife said these were the best fruits for the king. Watermelons were too heavy, so he carried bunches of grapes in a basket to the palace. A guard took him to the royal garden. The King ate one grape and playfully threw another at the farmer, who thanked God when it hit his forehead.",
          "prompt": "If the farmer had put less care into his fruit trees, what would be the most likely result?",
          "options": [
+          "The farmer would carry watermelons instead of grapes.",
           "The King would eat the same grapes in the royal garden.",
           "The trees might not have grown as well.",
-          "There would be no best fruit for the king.",
-          "The farmer would carry watermelons instead of grapes."
+          "There would be no best fruit for the king."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "There would be no best fruit for the king.": "Less care might reduce their growth, but it would not necessarily stop all growth.",
-          "The farmer would carry watermelons instead of grapes.": "The watermelons would not automatically replace the grapes.",
-          "The King would eat the same grapes in the royal garden.": "The King's actions would depend on whether the farmer brought him any grapes."
+          "The King would eat the same grapes in the royal garden.": "His care helped the fruit trees grow well.",
+          "There would be no best fruit for the king.": "The watermelons would not automatically replace the grapes.",
+          "The farmer would carry watermelons instead of grapes.": "The King's actions would depend on whether the farmer brought him any grapes."
          },
-         "explanation": "His care helped the fruit trees grow well.",
+         "explanation": "The trees might not have grown as well. This is because the farmer's hard work and care helped the trees grow well, so less care would not help them grow as well.",
          "anchor": "english-g3-ch8-l1-a1",
          "focus": -1
         },
@@ -30170,18 +30170,18 @@
          "context": "A farmer gave the King grapes from his farm. He had grown the best grapes and watermelons there. His wife had said that the best fruits were watermelons and grapes. He chose grapes because watermelons were too heavy. The King threw a grape playfully at him. The farmer thanked God because he had chosen the fruit to give the King, and he said that God is great. The wise farmer replied with a smile.",
          "prompt": "If the farmer had chosen watermelons, what would he most likely have needed to do differently?",
          "options": [
+          "He would have needed to ask the King to choose for him.",
           "He would have needed to stop growing grapes on his farm.",
           "He would have needed a way to move the more difficult load.",
-          "He would have needed to grow a different kind of fruit.",
-          "He would have needed to ask the King to choose for him."
+          "He would have needed to grow a different kind of fruit."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "He would have needed to grow a different kind of fruit.": "Choosing grapes helped him avoid that difficulty.",
-          "He would have needed to ask the King to choose for him.": "The farmer had already grown both kinds of fruit.",
-          "He would have needed to stop growing grapes on his farm.": "There was no need to give up growing grapes."
+          "He would have needed to stop growing grapes on his farm.": "Watermelons were too heavy for the farmer.",
+          "He would have needed to grow a different kind of fruit.": "The farmer had already grown both kinds of fruit.",
+          "He would have needed to ask the King to choose for him.": "There was no need to give up growing grapes."
          },
-         "explanation": "Watermelons were too heavy for the farmer.",
+         "explanation": "The farmer would have needed a way to move the more difficult load. This is because watermelons were too heavy, so the farmer would need a way to carry a heavy load to the King.",
          "anchor": "english-g3-ch8-l2-a1",
          "focus": 2
         },
@@ -30380,18 +30380,18 @@
          "context": "At a shop, a mighty elephant goes to buy a handkerchief because it has a very bad cold. The elephant asks the sales girl for a hanky for an elephant. She is surprised. The shop does not have a handkerchief of that size. The elephant sneezes loudly with an “Achoo!” and shakes its mighty head. It then asks for a sheet instead.",
          "prompt": "If the shop had a handkerchief of the needed size, which action from the case would probably not be needed?",
          "options": [
-          "Making the request for a hanky.",
-          "Buying a handkerchief.",
           "Choosing the sheet option.",
+          "Buying a handkerchief.",
+          "Making the request for a hanky.",
           "Going to the shop to make the purchase."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "Making the request for a hanky.": "With a suitable handkerchief available, the elephant would not need to switch to a sheet.",
           "Buying a handkerchief.": "The elephant would still need to buy a handkerchief.",
-          "Making the request for a hanky.": "The elephant would still need to request a hanky.",
           "Going to the shop to make the purchase.": "The elephant would still need to visit the shop."
          },
-         "explanation": "With a suitable handkerchief available, the elephant would not need to switch to a sheet.",
+         "explanation": "Choosing the sheet option would probably not be needed. This is because the shop had no handkerchief of the needed size, so the elephant asked for a sheet instead; with the right size, the hanky would meet its need.",
          "anchor": "english-g3-ch8-l5-a1",
          "focus": 1
         },
@@ -30425,17 +30425,17 @@
          "prompt": "Chandu's mixed-up list must be corrected. What is the best way for the children to begin?",
          "options": [
           "Check the steps and arrange them in the proper order.",
-          "Use only the last step and begin by squeezing the lemon.",
           "Copy the steps down without deciding their sequence.",
-          "Guess the order and mix the fruit immediately."
+          "Guess the order and mix the fruit immediately.",
+          "Use only the last step and begin by squeezing the lemon."
          ],
          "answer": 0,
          "why": {
-          "Guess the order and mix the fruit immediately.": "Guessing could leave the salad steps mixed up.",
-          "Use only the last step and begin by squeezing the lemon.": "Starting with the last step would skip earlier actions.",
-          "Copy the steps down without deciding their sequence.": "Copying without ordering would not correct the list."
+          "Use only the last step and begin by squeezing the lemon.": "Guessing could leave the salad steps mixed up.",
+          "Copy the steps down without deciding their sequence.": "Starting with the last step would skip earlier actions.",
+          "Guess the order and mix the fruit immediately.": "Copying without ordering would not correct the list."
          },
-         "explanation": "Correct: checking and ordering the steps solves the problem.",
+         "explanation": "The children should check the steps and arrange them in the proper order. This is because Mother cuts the fruit before the banana, papaya, apple, and grapes are added, and the fruit is mixed before lemon and salt finish the salad.",
          "anchor": "english-g3-ch8-l6-a1",
          "focus": -1
         },
@@ -30452,16 +30452,16 @@
          "options": [
           "Add some grapes from the bunch.",
           "Put in the papaya cubes.",
-          "Mix all the fruit together.",
-          "Squeeze the lemon and add a pinch of salt."
+          "Squeeze the lemon and add a pinch of salt.",
+          "Mix all the fruit together."
          ],
          "answer": 0,
          "why": {
           "Put in the papaya cubes.": "Papaya cubes belong before the apple slices.",
-          "Squeeze the lemon and add a pinch of salt.": "The lemon and salt are added after mixing.",
-          "Mix all the fruit together.": "The fruit must be mixed only after the grapes are added."
+          "Mix all the fruit together.": "The lemon and salt are added after mixing.",
+          "Squeeze the lemon and add a pinch of salt.": "The fruit must be mixed only after the grapes are added."
          },
-         "explanation": "Correct: grapes come after the apple slices.",
+         "explanation": "They should add some grapes from the bunch next. This is because the fruit is added in the order banana, papaya, apple, and grapes, so grapes come after the apple slices.",
          "anchor": "english-g3-ch8-l6-a1",
          "focus": -1
         },
@@ -31210,13 +31210,13 @@
          "title": "Madhu’s Special Wish",
          "prompt": "What did Madhu wish for?",
          "options": [
-          "A new lunch box",
-          "A different banyan tree",
           "Only one snack",
+          "A different banyan tree",
+          "A new lunch box",
           "Different types of food"
          ],
          "answer": 3,
-         "explanation": "Madhu wished for different types of food and nothing else.",
+         "explanation": "Madhu wished for different types of food and nothing else. This is because he loved food and always wanted to eat different kinds of food and snacks.",
          "src": [
           {
            "ch": 9,
@@ -31288,18 +31288,18 @@
          ],
          "prompt": "Madhu saw an old man while he was eating. What did his next action show?",
          "options": [
+          "That he wanted to eat alone.",
           "That he disliked sharing food.",
           "That he was kind to the old man.",
-          "That he was afraid of the old man.",
-          "That he wanted to eat alone."
+          "That he was afraid of the old man."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "That he was afraid of the old man.": "This mistake confuses fear with pity for the old man.",
-          "That he wanted to eat alone.": "This mistake ignores that Madhu shared his food.",
-          "That he disliked sharing food.": "This mistake reverses the meaning of dislike."
+          "That he disliked sharing food.": "Sharing his food showed Madhu's kindness.",
+          "That he was afraid of the old man.": "This mistake ignores that Madhu shared his food.",
+          "That he wanted to eat alone.": "This mistake reverses the meaning of dislike."
          },
-         "explanation": "Sharing his food showed Madhu's kindness.",
+         "explanation": "Madhu's next action showed that he was kind to the old man. This is because he shared his food and felt sorry, and the old man became happy.",
          "f": [
           "1.6",
           "1.7",
@@ -31376,18 +31376,18 @@
          ],
          "prompt": "Madhu loved trying different foods. He could wish for anything from the tree. What would he most likely wish for?",
          "options": [
-          "More lunch only at noon.",
-          "Food from only one kind of tree.",
           "A different old man each day.",
-          "Different types of food for ever."
+          "Food from only one kind of tree.",
+          "Different types of food for ever.",
+          "More lunch only at noon."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "More lunch only at noon.": "Madhu thought about asking for different food for ever.",
           "Food from only one kind of tree.": "This mistake limits his love for food to only one kind.",
-          "More lunch only at noon.": "This mistake focuses only on the time of lunch.",
-          "A different old man each day.": "This mistake guesses people instead of his love for food."
+          "A different old man each day.": "This mistake focuses only on the time of lunch."
          },
-         "explanation": "Madhu thought about asking for different food for ever.",
+         "explanation": "Madhu would most likely wish for different types of food for ever. This is because he never became tired of eating and always wanted to eat different kinds of food and snacks, so his wish would be to eat them for ever.",
          "f": [
           "1.1",
           "1.2",
@@ -31851,17 +31851,17 @@
          "prompt": "Madhu said he wanted nothing else. Later, he thought about colourful fruits. What did this show?",
          "options": [
           "His first answer was not final",
-          "He wanted the tree to leave him",
           "He wanted no food after laddoos",
+          "He wanted the tree to leave him",
           "He wanted only one basket forever"
          ],
          "answer": 0,
          "why": {
-          "He wanted no food after laddoos": "This mistake thinks his first answer must last forever.",
-          "He wanted the tree to leave him": "This mistake confuses his answer with wanting the tree gone.",
+          "He wanted the tree to leave him": "This mistake thinks his first answer must last forever.",
+          "He wanted no food after laddoos": "This mistake confuses his answer with wanting the tree gone.",
           "He wanted only one basket forever": "This mistake thinks he wanted only one basket forever."
          },
-         "explanation": "His later thoughts changed his first answer.",
+         "explanation": "Madhu's first answer was not final. This is because he answered that he wanted nothing else without thinking, and later he thought about colourful fruits.",
          "f": [
           "2.2",
           "2.6"
@@ -31889,18 +31889,18 @@
          ],
          "prompt": "A basket of laddoos appeared at once. Baskets of fruit appeared immediately. What kind of tree was this?",
          "options": [
-          "A tree that gives food very slowly",
-          "A tree that gives only one basket",
           "A tree that gives no food at all",
-          "A tree that gives magical food"
+          "A tree that gives only one basket",
+          "A tree that gives magical food",
+          "A tree that gives food very slowly"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "A tree that gives food very slowly": "Food appeared immediately when Madhu wished.",
           "A tree that gives only one basket": "This mistake ignores the many baskets that appeared.",
-          "A tree that gives food very slowly": "This mistake ignores that the food appeared at once.",
-          "A tree that gives no food at all": "This mistake ignores the food that appeared for Madhu."
+          "A tree that gives no food at all": "This mistake ignores that the food appeared at once."
          },
-         "explanation": "Food appeared immediately when Madhu wished.",
+         "explanation": "The tree was a tree that gives magical food. This is because laddoos appeared at once when Madhu asked, and baskets of fruit appeared immediately when he thought about colourful fruits.",
          "f": [
           "2.4",
           "2.7"
@@ -32213,13 +32213,13 @@
          ],
          "prompt": "Why did Madhu pray?",
          "options": [
-          "The drinks to stay in their jugs",
           "His hiccups to continue",
           "More food to appear",
-          "The food to disappear and water to appear"
+          "The food to disappear and water to appear",
+          "The drinks to stay in their jugs"
          ],
-         "answer": 3,
-         "explanation": "He was desperate for water and prayed for it to appear.",
+         "answer": 2,
+         "explanation": "He prayed for the food to disappear and water to appear. This is because he wanted water very badly, and there was food everywhere and no water.",
          "src": [
           {
            "ch": 9,
@@ -32323,13 +32323,13 @@
          ],
          "prompt": "What did Madhu say he now knew?",
          "options": [
-          "Where the jugs were",
-          "How important water was",
+          "Why the drinks appeared",
           "Why food was everywhere",
-          "Why the drinks appeared"
+          "Where the jugs were",
+          "How important water was"
          ],
-         "answer": 1,
-         "explanation": "Madhu said he now knew how important water was.",
+         "answer": 3,
+         "explanation": "Madhu said he now knew how important water was. This is because other drinks appeared but his hiccups continued, and only after water appeared did his hiccups stop and his thirst end.",
          "src": [
           {
            "ch": 9,
@@ -32977,17 +32977,17 @@
          "prompt": "Pramod has toys, but he never shares them. What should he learn?",
          "options": [
           "He should share with others.",
-          "He should share only when forced.",
           "He should keep all his toys.",
+          "He should share only when forced.",
           "He should hide his toys."
          ],
          "answer": 0,
          "why": {
-          "He should keep all his toys.": "This mistake thinks keeping toys helps other children.",
-          "He should share only when forced.": "This mistake thinks sharing must happen only after pressure.",
+          "He should share only when forced.": "This mistake thinks keeping toys helps other children.",
+          "He should keep all his toys.": "This mistake thinks sharing must happen only after pressure.",
           "He should hide his toys.": "This mistake thinks keeping toys means hiding them."
          },
-         "explanation": "Madhu's sharing shows that sharing is a good choice.",
+         "explanation": "Pramod should share with others. This is because Madhu shares his food with an old man and receives a special gift, so sharing is a choice that helps others.",
          "f": [
           "4.2",
           "4.5"
@@ -33525,18 +33525,18 @@
          ],
          "prompt": "Madhu gets hiccups while eating, and no water is around. How can he help himself?",
          "options": [
-          "He can wait alone.",
-          "He can hide the baskets.",
+          "He can drink some water.",
           "He can eat more food.",
-          "He can drink some water."
+          "He can hide the baskets.",
+          "He can wait alone."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "He can eat more food.": "Eating more food does not stop his hiccups.",
-          "He can hide the baskets.": "Hiding baskets does not give him water.",
-          "He can wait alone.": "Waiting alone does not bring the water he needs."
+          "He can wait alone.": "Drinking water is what stops his hiccups.",
+          "He can hide the baskets.": "Eating more food does not stop his hiccups.",
+          "He can eat more food.": "Hiding baskets does not give him water."
          },
-         "explanation": "Drinking water is what stops his hiccups.",
+         "explanation": "He can drink some water to help himself when he gets hiccups while eating. This is because a jug of water appears after his prayer, and his hiccups stop after he drinks.",
          "f": [
           "5.5",
           "5.6",
@@ -34030,18 +34030,18 @@
          ],
          "prompt": "You use your name to make an Apples word group. Your name begins with A. What rule fits the group?",
          "options": [
-          "Every word ends with the letter A.",
           "Every word begins with the letter A.",
+          "Every word ends with the letter A.",
           "Every word has two As inside.",
           "Every word begins with the name."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Every word ends with the letter A.": "The rule is about first letters, not last letters.",
+          "Every word ends with the letter A.": "An Apples word group uses words beginning with A.",
           "Every word has two As inside.": "Two As inside is not the rule for the group.",
           "Every word begins with the name.": "The words begin with A, not with your whole name."
          },
-         "explanation": "An Apples word group uses words beginning with A.",
+         "explanation": "Every word in your name group begins with the letter A. This is because words with the same beginning can make a group, and a name beginning with A makes a similar Apples group.",
          "f": [
           "6.2",
           "6.3"
@@ -34161,18 +34161,18 @@
          "context": "Imagine Madhu has become bored with eating only fruits. Earlier, he had eaten laddoos for some time and had answered without thinking that he wanted nothing else. Baskets of colourful fruit appeared when he thought about them. The tree then gave him samosas, kachori, potato chips and vada, and Madhu happily started eating the savoury snacks. If he now says he wants nothing else, the tree asks him to think about his wish again.",
          "prompt": "Madhu is bored with eating only fruits. What should he choose to think about next?",
          "options": [
+          "More of the fruit that has made him bored",
           "The same laddoos he ate earlier",
-          "The savoury foods that the tree gave him",
           "Nothing at all, without thinking",
-          "More of the fruit that has made him bored"
+          "The savoury foods that the tree gave him"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "More of the fruit that has made him bored": "He had already become bored with eating only fruits.",
+          "The same laddoos he ate earlier": "The savoury foods made Madhu happy.",
           "Nothing at all, without thinking": "He had said this before without thinking, and the tree asked him to reconsider.",
-          "The same laddoos he ate earlier": "He had become bored after eating the laddoos for some time."
+          "More of the fruit that has made him bored": "He had become bored after eating the laddoos for some time."
          },
-         "explanation": "The savoury foods made Madhu happy.",
+         "explanation": "Madhu should choose to think about savoury snacks. This is because after he became bored with eating only fruits, the tree gave him savoury snacks and he happily started eating them.",
          "anchor": "english-g3-ch9-l2-a1",
          "focus": -1
         },
@@ -34301,18 +34301,18 @@
          "context": "Madhu had enjoyed a list of foods and wanted to eat everything. Even so, he shared his food with an old man. The old man then gave Madhu a special gift. Pramod was also mentioned in the text, but he did not share his toys with anyone. Madhu’s sharing and Pramod’s refusal made their behaviour clearly different.",
          "prompt": "If Madhu had refused to share his food, what would probably have happened?",
          "options": [
-          "The old man would give Madhu the gift even if Madhu shared nothing.",
           "The old man would probably not give Madhu the special gift.",
+          "The old man would give Madhu the gift even if Madhu shared nothing.",
           "Madhu would probably keep all the food for himself.",
           "The old man would probably ask Pramod to share his toys."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The old man would give Madhu the gift even if Madhu shared nothing.": "Nothing shows that the old man would give it without sharing.",
+          "The old man would give Madhu the gift even if Madhu shared nothing.": "The gift was given after Madhu shared his food.",
           "Madhu would probably keep all the food for himself.": "Madhu might keep the food, but this does not follow what happened next.",
           "The old man would probably ask Pramod to share his toys.": "Pramod’s toys were not connected with the old man’s gift."
          },
-         "explanation": "The gift was given after Madhu shared his food.",
+         "explanation": "The old man would probably not give Madhu the special gift. This is because after Madhu shared his food, the old man was happy and offered Madhu a wish.",
          "anchor": "english-g3-ch9-l4-t1",
          "focus": 2
         },
@@ -34371,18 +34371,18 @@
          "context": "Madhu wanted different types of food and nothing else. A basket of laddoos appeared at once. Thinking about fruit brought baskets of fruit, and savoury snacks appeared. Madhu got hiccups while eating. Food was everywhere, but there was no water. He thought about drinks, then prayed for the food to disappear and water to appear. A jug of water appeared, and his hiccups stopped. Vijaya, a young girl, lived with her father, mother, grandmother and grandfather.",
          "prompt": "If Madhu thinks about fruit again after the savoury snacks have appeared, what is most likely to happen?",
          "options": [
-          "All the food will disappear.",
-          "A jug of water will appear.",
           "He will get more fruit.",
+          "A jug of water will appear.",
+          "All the food will disappear.",
           "His hiccups will start again."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "All the food will disappear.": "Thinking about fruit has already made fruit baskets appear.",
           "A jug of water will appear.": "Thinking about fruit leads to fruit, not water.",
-          "All the food will disappear.": "The food disappeared after Madhu prayed for water.",
           "His hiccups will start again.": "His hiccups stopped after he drank water."
          },
-         "explanation": "Thinking about fruit has already made fruit baskets appear.",
+         "explanation": "He would get more fruit. This is because Madhu thought about colourful fruits, and baskets of fruit appeared immediately.",
          "anchor": "english-g3-ch9-l1-t1",
          "focus": -1
         },
@@ -35789,13 +35789,13 @@
          ],
          "prompt": "What happens after the sun sinks behind the distant hill?",
          "options": [
-          "The speaker starts reading.",
-          "The world becomes dark and still.",
           "The world becomes bright.",
+          "The world becomes dark and still.",
+          "The speaker starts reading.",
           "The hills begin to sing."
          ],
          "answer": 1,
-         "explanation": "The world becomes dark and still when night comes.",
+         "explanation": "After the sun sinks behind the distant hill, the world becomes dark and still. This is because the sun is behind the hill and is not shining down, so the speaker goes to bed and sleeps.",
          "src": [
           {
            "ch": 10,
@@ -35917,18 +35917,18 @@
          ],
          "prompt": "The bright day ends. The world becomes dark and still. What does this suggest?",
          "options": [
-          "This is a noisy time for play.",
           "This is when the sun returns.",
           "This is a quiet time for sleep.",
+          "This is a noisy time for play.",
           "This is when the speaker wakes."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "This is a noisy time for play.": "Noisy play does not fit the still world.",
-          "This is when the sun returns.": "The sun returns in the morning, not at night.",
+          "This is a noisy time for play.": "Darkness and stillness lead the speaker to bed.",
+          "This is when the sun returns.": "Noisy play does not fit the still world.",
           "This is when the speaker wakes.": "The speaker wakes after sleeping, not when night begins."
          },
-         "explanation": "Darkness and stillness lead the speaker to bed.",
+         "explanation": "After the bright day ends and the world becomes dark and still, it is a quiet time for sleep. This is because at night the speaker goes to bed and sleeps after the sun sinks behind the distant hill.",
          "f": [
           "2.1",
           "2.4",
@@ -36010,18 +36010,18 @@
          ],
          "prompt": "The sleep continues until the day begins to peep. What does “peep” mean here?",
          "options": [
+          "A person starts speaking.",
           "The wind starts blowing.",
           "A little light appears.",
-          "A little bird appears.",
-          "A person starts speaking."
+          "A little bird appears."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "A little bird appears.": "Here, peep points to daylight, not an animal.",
-          "A person starts speaking.": "You treat the day as a person.",
-          "The wind starts blowing.": "You link peep to wind, not to daylight."
+          "The wind starts blowing.": "“Peep” means a small sign of daylight appears.",
+          "A little bird appears.": "You treat the day as a person.",
+          "A person starts speaking.": "You link peep to wind, not to daylight."
          },
-         "explanation": "“Peep” means a small sign of daylight appears.",
+         "explanation": "When the day begins to peep, a little light appears. This is because in the morning the speaker wakes and sees the sun shining down again.",
          "f": [
           "2.6",
           "2.9"
@@ -36314,13 +36314,13 @@
          ],
          "prompt": "What does the speaker do when the world grows dark and still?",
          "options": [
+          "Goes out to play",
           "Washes the dishes",
-          "Goes to bed and sleeps",
           "Reads a book",
-          "Goes out to play"
+          "Goes to bed and sleeps"
          ],
-         "answer": 1,
-         "explanation": "The poem says 'then I go to bed and sleep'.",
+         "answer": 3,
+         "explanation": "When the world grows dark and still, the speaker goes to bed and sleeps. This is because the sun has sunk behind a distant hill and night has come.",
          "src": [
           {
            "ch": 10,
@@ -36534,17 +36534,17 @@
          "prompt": "You have already noticed the sun in the sky. What should you explore next?",
          "options": [
           "Look for other things in the sky.",
-          "Study the colours seen at sunrise.",
           "Ask where the sun goes after day.",
+          "Study the colours seen at sunrise.",
           "Think about how morning feels."
          ],
          "answer": 0,
          "why": {
-          "Ask where the sun goes after day.": "This choice follows the sun-after-day question instead.",
-          "Study the colours seen at sunrise.": "This choice focuses on sunrise colours instead of other sky sights.",
+          "Study the colours seen at sunrise.": "This choice follows the sun-after-day question instead.",
+          "Ask where the sun goes after day.": "This choice focuses on sunrise colours instead of other sky sights.",
           "Think about how morning feels.": "This choice focuses on morning feelings instead of other sky sights."
          },
-         "explanation": "Looking for other things follows the question about what else is in the sky.",
+         "explanation": "After you see the sun in the sky, look for other things in the sky. This is because stars, moon, rain and clouds are also found in the sky.",
          "f": [
           "3.3",
           "3.4"
@@ -36572,18 +36572,18 @@
          ],
          "prompt": "You picture a day without the sun. What should you do next?",
          "options": [
-          "Ask where the sun goes after day.",
           "Discuss what that day would be like.",
+          "Ask where the sun goes after day.",
           "Explore what the night sky shows.",
           "Think about how morning feels."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Ask where the sun goes after day.": "This jumps to a different sun question before the day is discussed.",
+          "Ask where the sun goes after day.": "After imagining the day, the next step is talking about how it would be.",
           "Explore what the night sky shows.": "This focuses on night sights instead of the imagined day.",
           "Think about how morning feels.": "This focuses on morning feelings instead of the imagined day."
          },
-         "explanation": "After imagining the day, the next step is talking about how it would be.",
+         "explanation": "After you picture a day without the sun, you should discuss what that day would be like. This is because the sun shines brightly all day, and when it sinks behind a distant hill the world grows dark and still.",
          "f": [
           "3.8",
           "3.9"
@@ -37061,18 +37061,18 @@
          ],
          "prompt": "After a correct guess, another child gives clues. What does this show?",
          "options": [
+          "The children are looking for different things.",
           "The children are giving clues outside the room.",
           "The children are taking turns as Spies.",
-          "The children are sharing the same Spy role.",
-          "The children are looking for different things."
+          "The children are sharing the same Spy role."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The children are sharing the same Spy role.": "This mistake confuses taking turns with sharing one Spy role.",
-          "The children are looking for different things.": "This mistake confuses changing players with searching for different things.",
-          "The children are giving clues outside the room.": "This mistake confuses giving clues with leaving the room."
+          "The children are giving clues outside the room.": "The players take turns to be Spies.",
+          "The children are sharing the same Spy role.": "This mistake confuses changing players with searching for different things.",
+          "The children are looking for different things.": "This mistake confuses giving clues with leaving the room."
          },
-         "explanation": "The players take turns to be Spies.",
+         "explanation": "When a child gives clues after a correct guess, the players are taking turns to be Spies. This is because the child with the correct guess becomes the new Spy, and each Spy gives everyone a clue.",
          "f": [
           "4.2",
           "4.10"
@@ -38320,18 +38320,18 @@
          "context": "The sun shines brightly all day. The speaker wonders where it goes at night. It sinks behind a distant hill, and the world becomes dark and still. The speaker goes to bed and sleeps. The sleep continues until the day begins to peep. In the morning, the speaker opens their eyes and sees the sun shining down on them.",
          "prompt": "If the speaker woke before the day began to peep, what would they most likely see?",
          "options": [
-          "A bright morning with sunlight.",
-          "The distant hill in bright light.",
           "A dark world without sunlight.",
-          "The sun shining down on them."
+          "The sun shining down on them.",
+          "A bright morning with sunlight.",
+          "The distant hill in bright light."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The sun shining down on them.": "Incorrect: the sun shines down after morning begins.",
-          "A bright morning with sunlight.": "Incorrect: bright sunlight belongs to the daytime.",
-          "The distant hill in bright light.": "Incorrect: bright light would not be present before morning."
+          "A bright morning with sunlight.": "Correct: the world is still dark before day begins to peep.",
+          "The distant hill in bright light.": "Incorrect: the sun shines down after morning begins.",
+          "The sun shining down on them.": "Incorrect: bright light would not be present before morning."
          },
-         "explanation": "Correct: the world is still dark before day begins to peep.",
+         "explanation": "They would most likely see a dark world without sunlight. This is because the sun sinks behind a distant hill at night, so the world is dark and still until the day begins to peep.",
          "anchor": "english-g3-ch10-l3-a1",
          "focus": 2
         },
@@ -38408,18 +38408,18 @@
          "context": "At the fun game called “I Spy”, the players take turns to be Spies. A Spy secretly chooses something in the room. The Spy begins with a special clue and tells everyone that something is blue. Everyone looks around for the thing, which might be a pen, a chair or a shirt. A tricky guess may need more clues. You with the correct guess becomes the new Spy, and the game continues until everyone has had a turn.",
          "prompt": "What should a player do if a guess is tricky and more help is needed?",
          "options": [
-          "Secretly choose a different thing in the room.",
           "Give everyone a blue clue without being the Spy.",
           "Stop the game until the next turn.",
-          "Ask the Spy for more clues."
+          "Ask the Spy for more clues.",
+          "Secretly choose a different thing in the room."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Secretly choose a different thing in the room.": "The player is not the one choosing secretly.",
-          "Give everyone a blue clue without being the Spy.": "The Spy gives the clues.",
-          "Stop the game until the next turn.": "A tricky guess does not stop the game."
+          "Secretly choose a different thing in the room.": "More clues can help with a tricky guess.",
+          "Give everyone a blue clue without being the Spy.": "The player is not the one choosing secretly.",
+          "Stop the game until the next turn.": "The Spy gives the clues."
          },
-         "explanation": "More clues can help with a tricky guess.",
+         "explanation": "Ask the Spy for more clues. This is because each clue gives everyone something to look for, so more clues can help when a guess is tricky.",
          "anchor": "english-g3-ch10-l4-t1",
          "focus": -1
         },
@@ -39922,13 +39922,13 @@
          ],
          "prompt": "What does the Sun say it can tell Chanda Mama?",
          "options": [
-          "how many lights shine at home",
-          "how many clouds fill the sky",
           "how many children need his help",
-          "how many stars fill the sky"
+          "how many clouds fill the sky",
+          "how many stars fill the sky",
+          "how many lights shine at home"
          ],
-         "answer": 3,
-         "explanation": "The Sun says it can tell him how many stars are in the sky.",
+         "answer": 2,
+         "explanation": "The Sun says it can tell Chanda Mama how many stars there are in the sky. This is because Chanda Mama counts the stars on many nights, often forgets how many he has counted, and thinks he will never finish.",
          "src": [
           {
            "ch": 11,
@@ -39948,18 +39948,18 @@
          ],
          "prompt": "Chanda Mama counts stars on many nights. He often forgets his number. How does he feel?",
          "options": [
-          "He believes that stars stop appearing.",
-          "He feels sure that he has finished.",
           "He knows that every count is perfect.",
-          "He thinks he may never finish counting."
+          "He thinks he may never finish counting.",
+          "He feels sure that he has finished.",
+          "He believes that stars stop appearing."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "He knows that every count is perfect.": "This wrongly thinks forgetting means every count was perfect.",
-          "He believes that stars stop appearing.": "This wrongly thinks forgetting makes the stars disappear.",
-          "He feels sure that he has finished.": "This wrongly thinks forgetting means the counting is already done."
+          "He believes that stars stop appearing.": "Forgetting his number makes him fear that the count will never end.",
+          "He feels sure that he has finished.": "This wrongly thinks forgetting means every count was perfect.",
+          "He knows that every count is perfect.": "This wrongly thinks forgetting makes the stars disappear."
          },
-         "explanation": "Forgetting his number makes him fear that the count will never end.",
+         "explanation": "Chanda Mama thinks he may never finish counting. This is because he cannot remember where he stopped, so he often forgets how many stars he has counted and begins counting again.",
          "f": [
           "2.2",
           "2.3",
@@ -39992,18 +39992,18 @@
          ],
          "prompt": "The Sun sees Chanda Mama crying and smiles. What does this show?",
          "options": [
-          "The Sun thinks his tears are funny.",
           "The Sun wants to help him.",
-          "The Sun wants the counting to stop.",
-          "The Sun is angry about his tears."
+          "The Sun thinks his tears are funny.",
+          "The Sun is angry about his tears.",
+          "The Sun wants the counting to stop."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The Sun thinks his tears are funny.": "It mistakes kindness for laughing at his tears.",
-          "The Sun is angry about his tears.": "It mistakes a happy smile for anger.",
-          "The Sun wants the counting to stop.": "It mistakes help for a wish to stop counting."
+          "The Sun thinks his tears are funny.": "The Sun wants to help by offering the star number.",
+          "The Sun wants the counting to stop.": "It mistakes a happy smile for anger.",
+          "The Sun is angry about his tears.": "It mistakes help for a wish to stop counting."
          },
-         "explanation": "The Sun wants to help by offering the star number.",
+         "explanation": "The Sun wants to help Chanda Mama. This is because the Sun smiles and says it can tell him how many stars there are, so Chanda Mama becomes surprised and then happy.",
          "f": [
           "2.7",
           "2.8"
@@ -42325,13 +42325,13 @@
          "title": "Choose what we make",
          "prompt": "What do we make by attaching the moon and star shapes?",
          "options": [
-          "A pair of scissors",
-          "A cardboard sheet",
           "A sheet of paper",
-          "Wind chimes"
+          "A cardboard sheet",
+          "Wind chimes",
+          "A pair of scissors"
          ],
-         "answer": 3,
-         "explanation": "Attaching the moon and star shapes helps us make wind chimes.",
+         "answer": 2,
+         "explanation": "We make wind chimes with moon and star shapes. This is because glue attaches the shapes, so the beautiful wind chimes are ready at the end.",
          "src": [
           {
            "ch": 11,
@@ -42856,18 +42856,18 @@
          "context": "You are making wind chimes. First, you take a cardboard sheet and get a pair of scissors ready. You cut a crescent-shaped moon from the cardboard, then draw stars on cardboard and cut them out. Thread is one of the materials used for the shapes, and glue attaches the pieces. You use paper to decorate the sun and attach all the shapes as shown in the picture. At the end, the beautiful wind chimes are ready.",
          "prompt": "You have cut out the moon and stars but has not attached them. What should you do next?",
          "options": [
-          "Draw another moon on the cardboard.",
-          "Cut the cardboard sheet into smaller pieces.",
           "Thread the cut-out pieces together.",
-          "Glue the cut-out pieces together."
+          "Glue the cut-out pieces together.",
+          "Cut the cardboard sheet into smaller pieces.",
+          "Draw another moon on the cardboard."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Thread the cut-out pieces together.": "The text identifies glue, not thread, for attaching the pieces.",
-          "Draw another moon on the cardboard.": "Drawing another moon would not attach the pieces.",
-          "Cut the cardboard sheet into smaller pieces.": "Cutting the cardboard smaller would not attach the pieces."
+          "Draw another moon on the cardboard.": "Glue is used to attach the shapes.",
+          "Cut the cardboard sheet into smaller pieces.": "The text identifies glue, not thread, for attaching the pieces.",
+          "Thread the cut-out pieces together.": "Drawing another moon would not attach the pieces."
          },
-         "explanation": "Glue is used to attach the shapes.",
+         "explanation": "The next step is to glue the cut-out pieces together. This is because glue attaches the shapes, and wind chimes are made with moon and star shapes.",
          "anchor": "english-g3-ch11-l6-t1",
          "focus": 3
         },
@@ -43514,17 +43514,17 @@
          "prompt": "Rani’s mother says the Moon is very far away. What does Rani most likely want next?",
          "options": [
           "to learn more about the Moon",
-          "to stop asking questions",
+          "to sing another song",
           "to turn off the television",
-          "to sing another song"
+          "to stop asking questions"
          ],
          "answer": 0,
          "why": {
-          "to sing another song": "She may think the song will explain the Moon.",
+          "to stop asking questions": "She may think the song will explain the Moon.",
           "to turn off the television": "She may think the television is causing her question.",
-          "to stop asking questions": "She may think the answer has ended her curiosity."
+          "to sing another song": "She may think the answer has ended her curiosity."
          },
-         "explanation": "Her love of questions makes her want to know more.",
+         "explanation": "Rani most likely wants to learn more about the Moon. This is because she wanted to learn many things and kept thinking about the Moon before she fell asleep.",
          "f": [
           "1.2",
           "1.6",
@@ -44179,18 +44179,18 @@
          ],
          "prompt": "Pratik said Nandini Aunty was a scientist. She showed rocket models and answered questions. What clue made him think so?",
          "options": [
-          "She answered the children’s questions.",
-          "She showed the children rocket models.",
           "She knew about rockets and the Moon.",
+          "She showed the children rocket models.",
+          "She answered the children’s questions.",
           "She offered the children some sharbat."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "She answered the children’s questions.": "Her knowledge about rockets and the Moon best supports his idea.",
           "She showed the children rocket models.": "Showing models helped, but knowing the topic supports his idea more.",
-          "She answered the children’s questions.": "Answering questions helped, but the topic of her knowledge matters more.",
           "She offered the children some sharbat.": "Offering a drink does not show that she was a scientist."
          },
-         "explanation": "Her knowledge about rockets and the Moon best supports his idea.",
+         "explanation": "Aunty Nandini knew about rockets and the Moon. This is because she told the children that a rocket was used to reach the Moon and the name Chandrayaan has two parts: Chandra means Moon and Yaan means vehicle.",
          "f": [
           "2.1",
           "2.2",
@@ -45022,12 +45022,12 @@
          "prompt": "Which day is the third day of the week?",
          "options": [
           "Sunday",
-          "Tuesday",
           "Monday",
+          "Tuesday",
           "Wednesday"
          ],
-         "answer": 1,
-         "explanation": "Tuesday is the third day of the week. Well done!",
+         "answer": 2,
+         "explanation": "Tuesday is the third day of the week. This is because Sunday is first and Monday is second, so Tuesday follows Monday as the third day.",
          "src": [
           {
            "ch": 12,
@@ -45811,18 +45811,18 @@
          "context": "Rani lived in a village. She wanted to learn many things and asked questions. While her mother sang “Chanda mama door ke...”, Rani asked how far away the Moon was. Her mother said it was very far away. Rani kept thinking about the Moon before falling asleep. Then her brother Pratik pointed at the TV and shouted that India was on the Moon. After seeing photographs of machines there, Rani became confused about how Chandrayaan had reached the Moon.",
          "prompt": "If Rani’s mother had said that the Moon was not far away, what would probably be different?",
          "options": [
-          "Rani would think that the Moon was in her village.",
           "Rani would lose all interest in the Moon.",
+          "Rani would have less reason to keep wondering about its distance.",
           "Pratik would suddenly understand how Chandrayaan reached the Moon.",
-          "Rani would have less reason to keep wondering about its distance."
+          "Rani would think that the Moon was in her village."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Rani would think that the Moon was in her village.": "Nothing in the facts shows that the Moon is in Rani’s village.",
-          "Pratik would suddenly understand how Chandrayaan reached the Moon.": "Pratik’s excitement would not give him an explanation of Chandrayaan.",
-          "Rani would lose all interest in the Moon.": "Rani’s wish to learn many things would remain unchanged."
+          "Rani would think that the Moon was in her village.": "A Moon that was not far away would cause less distance-related puzzlement.",
+          "Rani would lose all interest in the Moon.": "Nothing in the facts shows that the Moon is in Rani’s village.",
+          "Pratik would suddenly understand how Chandrayaan reached the Moon.": "Pratik’s excitement would not give him an explanation of Chandrayaan."
          },
-         "explanation": "A Moon that was not far away would cause less distance-related puzzlement.",
+         "explanation": "Rani would have less reason to keep wondering about how far away the Moon was. This is because she asked how far the Moon was, and after her mother said it was very far away, she kept thinking about the Moon before she fell asleep.",
          "anchor": "english-g3-ch12-l1-t1",
          "focus": -1
         },
@@ -45881,18 +45881,18 @@
          "context": "At Nandini Aunty’s house, Rani and Pratik saw rocket models. Aunty Nandini offered them some sharbat. Rani asked to hear more. When asked which vehicle reached the Moon, Pratik said it was a rocket and had seen it on TV. Rani asked what Chandrayaan meant. Aunty Nandini explained that Chandra means Moon and Yaan means vehicle. India launched Chandrayaan on 14 July 2023, and it landed on the Moon on 23 August 2023. Rani asked if she could go too.",
          "prompt": "If Rani asks whether Chandrayaan landed on the Moon on the same day it was launched, which answer should Nandini Aunty give?",
          "options": [
-          "The launch came first, on 23 August 2023; the landing followed on 14 July 2023.",
           "Both events happened on 14 July 2023.",
           "Both events happened on 23 August 2023.",
-          "The launch came first, on 14 July 2023; the landing followed on 23 August 2023."
+          "The launch came first, on 14 July 2023; the landing followed on 23 August 2023.",
+          "The launch came first, on 23 August 2023; the landing followed on 14 July 2023."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The launch came first, on 23 August 2023; the landing followed on 14 July 2023.": "It reverses the dates, making the landing occur before the launch.",
-          "Both events happened on 14 July 2023.": "It places the landing on the launch date instead of the correct later date.",
-          "Both events happened on 23 August 2023.": "It places the launch on the landing date instead of the correct earlier date."
+          "The launch came first, on 23 August 2023; the landing followed on 14 July 2023.": "It gives the correct launch date before the correct landing date.",
+          "Both events happened on 14 July 2023.": "It reverses the dates, making the landing occur before the launch.",
+          "Both events happened on 23 August 2023.": "It places the landing on the launch date instead of the correct later date."
          },
-         "explanation": "It gives the correct launch date before the correct landing date.",
+         "explanation": "The launch came first, on 14 July 2023, and the landing followed on 23 August 2023. This is because the Moon is very far away and a rocket was used to reach it, so Chandrayaan was not on the Moon on the day it was launched.",
          "anchor": "english-g3-ch12-l2-a1",
          "focus": -1
         },

@@ -759,18 +759,18 @@
          ],
          "prompt": "Person 1 opens every locker. Later people also toggle lockers. A child says all lockers stay open. Which correction is best?",
          "options": [
+          "All lockers ignore later people.",
           "Prime lockers change state.",
-          "Person 1 opens every locker twice.",
           "Later toggles can close lockers again.",
-          "All lockers ignore later people."
+          "Person 1 opens every locker twice."
          ],
          "answer": 2,
          "why": {
-          "Person 1 opens every locker twice.": "Each person has a turn, not two turns.",
-          "All lockers ignore later people.": "The process continues through all 100 people.",
-          "Prime lockers change state.": "It ignores the other people's toggles."
+          "Prime lockers change state.": "Each person has a turn, not two turns.",
+          "Person 1 opens every locker twice.": "The process continues through all 100 people.",
+          "All lockers ignore later people.": "It ignores the other people's toggles."
          },
-         "explanation": "An even number of toggles leaves a locker closed.",
+         "explanation": "Later toggles can close lockers again. This is because a locker is open after an odd number of toggles and closed after an even number, so later toggles can make the number even and leave it closed.",
          "f": [
           "1.2",
           "1.5",
@@ -808,18 +808,18 @@
          ],
          "prompt": "Person 1 opens locker 2 and locker 100. Locker 2 is prime-numbered, and locker 100 is square-numbered. Which final comparison is correct?",
          "options": [
-          "Locker 2 is closed; locker 100 is open.",
+          "Both lockers are closed at the end.",
           "Both lockers are open at the end.",
           "Locker 2 is open; locker 100 is closed.",
-          "Both lockers are closed at the end."
+          "Locker 2 is closed; locker 100 is open."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Both lockers are closed at the end.": "Both lockers are closed, but locker 100 stays open.",
           "Both lockers are open at the end.": "Both lockers are open, but locker 2 ends closed.",
-          "Locker 2 is open; locker 100 is closed.": "It uses the wrong final states for both lockers."
+          "Locker 2 is open; locker 100 is closed.": "It uses the wrong final states for both lockers.",
+          "Both lockers are closed at the end.": "Prime locker 2 ends closed, while square locker 100 stays open."
          },
-         "explanation": "Prime locker 2 ends closed, while square locker 100 stays open.",
+         "explanation": "Locker 2 is closed and locker 100 is open at the end. This is because prime-numbered lockers are toggled twice, so they stay closed, while every square-numbered locker stays open after its toggles.",
          "f": [
           "1.2",
           "1.7",
@@ -8352,7 +8352,7 @@
           "3⁵ ÷ 3²": "This divides the two powers, subtracting their exponents instead of adding them.",
           "3² + 3⁵": "This adds the powers themselves instead of adding their exponents."
          },
-         "explanation": "Multiplying same-base powers adds their exponents.",
+         "explanation": "The expression 3² × 3⁵ counts all the paths, and both powers have the same base 3. This is because a power is repeated multiplication, so 3² levels with 3⁵ paths on each are multiplied and the exponents add.",
          "f": [
           "3.1",
           "3.2"
@@ -8458,18 +8458,18 @@
          ],
          "prompt": "Two number cards show 4 cubed and 3 cubed. Their product is written as one power. Which power is it?",
          "options": [
-          "The fourth power of three",
-          "The third power of four",
           "The cube of seven",
-          "The cube of twelve"
+          "The cube of twelve",
+          "The third power of four",
+          "The fourth power of three"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The cube of seven": "This wrongly adds the bases instead of multiplying them.",
-          "The fourth power of three": "This wrongly turns the base 3 into the exponent.",
-          "The third power of four": "This wrongly turns the base 4 into the exponent."
+          "The fourth power of three": "Matching exponents let us multiply 4 and 3.",
+          "The third power of four": "This wrongly adds the bases instead of multiplying them.",
+          "The cube of seven": "This wrongly turns the base 3 into the exponent."
          },
-         "explanation": "Matching exponents let us multiply 4 and 3.",
+         "explanation": "The product of 4 cubed and 3 cubed is the cube of twelve. This is because the powers have the same exponent, so their bases are multiplied, and 4 times 3 is 12.",
          "f": [
           "3.5"
          ],
@@ -11182,18 +11182,18 @@
          "context": "A student is making a paper model and keeps folding the same sheet. After 10 folds, its thickness is just above 1 cm. The student plans to keep folding and wonders when the model will be taller than the Burj Khalifa, which is 830 m tall. The model reaches about 10.7 km after 30 folds, a height near the typical height at which planes fly, and the student wonders what happens with still more folds.",
          "prompt": "If the model is folded 26 times, which description correctly compares its thickness with the Burj Khalifa?",
          "options": [
-          "The model's thickness would be 830 m, matching the building.",
           "The model's thickness would be 10.7 km, exceeding the building.",
           "The model's thickness would be about 670 m, below 830 m.",
+          "The model's thickness would be 830 m, matching the building.",
           "The model's thickness would be about 131 cm, below the building."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The model's thickness would be 830 m, matching the building.": "After 30 folds, the thickness is about 10.7 km.",
-          "The model's thickness would be 10.7 km, exceeding the building.": "After 17 folds, the thickness is about 131 cm.",
+          "The model's thickness would be 830 m, matching the building.": "After 26 folds, the thickness is approximately 670 m.",
+          "The model's thickness would be 10.7 km, exceeding the building.": "After 30 folds, the thickness is about 10.7 km.",
           "The model's thickness would be about 131 cm, below the building.": "The Burj Khalifa is 830 m tall."
          },
-         "explanation": "After 26 folds, the thickness is approximately 670 m.",
+         "explanation": "At 26 folds, the thickness is roughly 670 m, which is below 830 m. This is because each fold doubles the thickness, so the nine extra folds from the 131 cm at fold 17 produce roughly 670 m at fold 26.",
          "anchor": "mathematics-g8-ch2-l1-t1",
          "focus": 2
         },
@@ -11374,18 +11374,18 @@
          "context": "Estu is preparing a school display. There are 12 different dress-and-cap combinations for the opening. A two-digit lock secures the small box, and a three-digit lock secures the large cabinet. Estu also plans a poster showing how to combine powers with the same base and how to rewrite two equal cubed factors. The display must help visitors understand both the exponent rules and the number of possible lock combinations.",
          "prompt": "If Estu writes “3 to the 2 times 3 to the 5” on the poster, what single power should represent the product?",
          "options": [
-          "3 to the 2 times 3 to the 5",
+          "3 to the 7",
           "3 to the 2",
           "3 to the 5",
-          "3 to the 7"
+          "3 to the 2 times 3 to the 5"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "3 to the 2 times 3 to the 5": "Adding the exponents 2 and 5 gives 7.",
           "3 to the 2": "Keeping exponent 2 does not represent the full product.",
-          "3 to the 5": "Keeping exponent 5 does not represent the full product.",
-          "3 to the 2 times 3 to the 5": "Leaving the product unchanged does not give one combined power."
+          "3 to the 5": "Keeping exponent 5 does not represent the full product."
          },
-         "explanation": "Adding the exponents 2 and 5 gives 7."
+         "explanation": "The product is 3 to the 7. This is because powers with the same base add their exponents when multiplied, so adding 2 and 5 gives 7."
         },
         {
          "type": "mcq",
@@ -11480,18 +11480,18 @@
          "context": "A workshop tests a 16-unit line by erasing half, which leaves 8 units. Halving the 16 units twice can be written using powers of 2, while halving three times gives 2 units. After ten halvings, the display gives 2⁻⁶ units. The same display also shows the text's negative-power examples 10⁻³ and 7⁻².",
          "prompt": "A display mistakenly shows 2⁶ for the result of ten halvings. What calculation should the student use instead?",
          "options": [
-          "16 ÷ 2⁶",
-          "2¹⁰ ÷ 16",
+          "16 ÷ 2¹⁰",
           "16 × 2¹⁰",
-          "16 ÷ 2¹⁰"
+          "2¹⁰ ÷ 16",
+          "16 ÷ 2⁶"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "16 × 2¹⁰": "Repeated halving divides instead of multiplying.",
-          "2¹⁰ ÷ 16": "The original 16 must be the first quantity divided.",
-          "16 ÷ 2⁶": "The divisor power should show 10 halvings, not 6."
+          "16 ÷ 2⁶": "Ten halvings divide 16 by 2¹⁰.",
+          "2¹⁰ ÷ 16": "Repeated halving divides instead of multiplying.",
+          "16 × 2¹⁰": "The original 16 must be the first quantity divided."
          },
-         "explanation": "Ten halvings divide 16 by 2¹⁰.",
+         "explanation": "The student should use 16 ÷ 2¹⁰. This is because ten halvings repeatedly take half, so dividing by 2 ten times is the same as dividing by 2 to the power 10.",
          "anchor": "mathematics-g8-ch2-l4-a1",
          "focus": -1
         },
@@ -19841,13 +19841,13 @@
          ],
          "prompt": "What happens when you draw one diagonal in a quadrilateral?",
          "options": [
-          "It makes three right angles",
-          "It removes two of its angles",
           "It divides it into two triangles",
+          "It removes two of its angles",
+          "It makes three right angles",
           "It changes the total to 180°"
          ],
-         "answer": 2,
-         "explanation": "A diagonal divides a quadrilateral into two triangles.",
+         "answer": 0,
+         "explanation": "Drawing one diagonal in a quadrilateral divides it into two triangles. This is because the diagonal joins opposite corners, so the four-sided figure is split into two triangles.",
          "src": [
           {
            "ch": 4,
@@ -20207,18 +20207,18 @@
          ],
          "prompt": "The first three angles of a quadrilateral are right angles. What must be true about its fourth angle?",
          "options": [
-          "It must not be a right angle.",
           "It can be a slanted angle.",
           "It must also be a right angle.",
+          "It must not be a right angle.",
           "It can be any kind of angle."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "It must not be a right angle.": "This wrongly believes the fourth angle can differ.",
-          "It can be a slanted angle.": "This treats a mistaken drawing as a possible fourth angle.",
+          "It must not be a right angle.": "The text says the fourth angle must also be right.",
+          "It can be a slanted angle.": "This wrongly believes the fourth angle can differ.",
           "It can be any kind of angle.": "This believes the fourth angle is free to change."
          },
-         "explanation": "The text says the fourth angle must also be right.",
+         "explanation": "If the first three angles of a quadrilateral are right angles, the fourth angle must also be a right angle. This is because the four angles total 360°, so three right angles use 270° and leave 90°, which is a right angle.",
          "f": [
           "2.8",
           "2.9"
@@ -21416,18 +21416,18 @@
          ],
          "prompt": "A parallelogram has a 30° angle. What is the angle opposite it?",
          "options": [
-          "180 degrees",
-          "A right angle",
           "30 degrees",
-          "150 degrees"
+          "150 degrees",
+          "180 degrees",
+          "A right angle"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "150 degrees": "This confuses an opposite angle with an adjacent angle.",
-          "180 degrees": "This wrongly treats opposite angles as adjacent.",
-          "A right angle": "This assumes parallel opposite sides make a right angle."
+          "180 degrees": "Opposite angles of a parallelogram are equal.",
+          "A right angle": "This confuses an opposite angle with an adjacent angle.",
+          "150 degrees": "This assumes parallel opposite sides make a right angle."
          },
-         "explanation": "Opposite angles of a parallelogram are equal.",
+         "explanation": "The angle opposite the 30° angle is 30 degrees. This is because opposite angles of a parallelogram are equal.",
          "f": [
           "3.4",
           "3.7"
@@ -23544,18 +23544,18 @@
          "context": "A school craft club is making a quadrilateral sign. They draw one diagonal, creating triangle SEM and triangle SOM. The six angles can be rearranged into the groups ∠1 + ∠4, ∠3 + ∠6, ∠2, and ∠5, which are the sign’s four angles. The club checks that three corners are right angles and notes that all four angles of a quadrilateral total 360°. It then decides what the remaining corner must be.",
          "prompt": "What should the club conclude about the remaining corner of the sign?",
          "options": [
-          "It may or may not be a right angle.",
+          "It will have to total 360°.",
           "It will have to total 180°.",
-          "The last corner will also be a right angle.",
-          "It will have to total 360°."
+          "It may or may not be a right angle.",
+          "The last corner will also be a right angle."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "It may or may not be a right angle.": "Three right angles force the fourth angle to be right.",
           "It will have to total 180°.": "180° is the angle total for a triangle, not one corner.",
-          "It will have to total 360°.": "360° is the total of all four quadrilateral angles.",
-          "It may or may not be a right angle.": "A quadrilateral cannot have exactly three right angles."
+          "It will have to total 360°.": "A quadrilateral cannot have exactly three right angles."
          },
-         "explanation": "Three right angles force the fourth angle to be right.",
+         "explanation": "The last corner will also be a right angle. This is because a quadrilateral's four angles add up to 360°, so after three right angles the fourth must be 90°.",
          "anchor": "mathematics-g8-ch4-l2-t1",
          "focus": 3
         },
@@ -23571,17 +23571,17 @@
          "prompt": "Why do the two triangle angle totals give the angle total for the whole sign?",
          "options": [
           "Each triangle contributes 180°, so together they account for 360°.",
-          "Each triangle contributes 360°, not 180°.",
+          "Triangle SEM should be counted, giving a total of 180°.",
           "Both triangle totals together give only 180°.",
-          "Triangle SEM should be counted, giving a total of 180°."
+          "Each triangle contributes 360°, not 180°."
          ],
          "answer": 0,
          "why": {
-          "Triangle SEM should be counted, giving a total of 180°.": "Both triangles form the quadrilateral when the diagonal is drawn.",
+          "Each triangle contributes 360°, not 180°.": "Both triangles form the quadrilateral when the diagonal is drawn.",
           "Both triangle totals together give only 180°.": "The two triangle totals are added, not combined into 180°.",
-          "Each triangle contributes 360°, not 180°.": "Each triangle’s angles add to 180°, not 360°."
+          "Triangle SEM should be counted, giving a total of 180°.": "Each triangle’s angles add to 180°, not 360°."
          },
-         "explanation": "The two 180° triangle totals add to 360°.",
+         "explanation": "The two triangle angle totals give the whole quadrilateral's angle total. This is because one diagonal splits the quadrilateral into two triangles, and each triangle's angles add to 180°, so the two totals add to 360°.",
          "anchor": "mathematics-g8-ch4-l2-t1",
          "focus": 3
         },
@@ -26180,17 +26180,17 @@
          "prompt": "Two trays each hold an even number of beads. What is their combined number of beads?",
          "options": [
           "A multiple of 2",
+          "A multiple of 5",
           "Either odd or even",
-          "An odd number",
-          "A multiple of 5"
+          "An odd number"
          ],
          "answer": 0,
          "why": {
-          "An odd number": "This confuses an even total with an odd number.",
-          "A multiple of 5": "This uses the wrong divisor; only divisibility by 2 is guaranteed.",
-          "Either odd or even": "This ignores the rule for adding two multiples of 2."
+          "Either odd or even": "This confuses an even total with an odd number.",
+          "An odd number": "This uses the wrong divisor; only divisibility by 2 is guaranteed.",
+          "A multiple of 5": "This ignores the rule for adding two multiples of 2."
          },
-         "explanation": "The sum of two multiples of 2 is also a multiple of 2.",
+         "explanation": "Two trays each holding an even number of beads have a combined number of beads that is a multiple of 2. This is because 2 divides each tray's number, and if a number divides two numbers, it divides their sum.",
          "f": [
           "3.1"
          ],
@@ -26213,18 +26213,18 @@
          ],
          "prompt": "Two teams collect M and N marbles. Both totals are divisible by 2. Which two expressions must also be divisible by 2?",
          "options": [
-          "M + 5 and N + 2",
-          "M + 3 and N + 5",
+          "M + N and M - N",
           "M + 3 and M - N",
-          "M + N and M - N"
+          "M + 3 and N + 5",
+          "M + 5 and N + 2"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "M + 3 and M - N": "Adding 3 breaks divisibility, although M - N remains divisible.",
-          "M + 3 and N + 5": "Adding 3 or 5 breaks divisibility in both expressions.",
-          "M + 5 and N + 2": "Adding 5 breaks divisibility, although N + 2 remains divisible."
+          "M + 5 and N + 2": "The text guarantees divisibility for both the sum and difference.",
+          "M + 3 and N + 5": "Adding 3 breaks divisibility, although M - N remains divisible.",
+          "M + 3 and M - N": "Adding 3 or 5 breaks divisibility in both expressions."
          },
-         "explanation": "The text guarantees divisibility for both the sum and difference.",
+         "explanation": "The expressions M + N and M - N must also be divisible by 2. This is because 2 divides both M and N, so divisibility rules apply to their sum and their difference.",
          "f": [
           "3.1",
           "3.2"
@@ -27552,18 +27552,18 @@
          ],
          "prompt": "The remainder of 427 on division by 9 is 4. A learner uses the digit-sum shortcut. Which method finds the remainder?",
          "options": [
-          "Add the digits once and then stop.",
           "Use the digit sum without further addition.",
-          "Keep adding the digits until one digit remains.",
-          "Choose the units digit as the remainder."
+          "Choose the units digit as the remainder.",
+          "Add the digits once and then stop.",
+          "Keep adding the digits until one digit remains."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Add the digits once and then stop.": "It stops before repeated addition has produced the remainder.",
-          "Choose the units digit as the remainder.": "This confuses the units digit with the remainder on division by 9.",
-          "Use the digit sum without further addition.": "This confuses the digit sum with the final remainder."
+          "Add the digits once and then stop.": "Repeated digit addition gives the remainder.",
+          "Use the digit sum without further addition.": "It stops before repeated addition has produced the remainder.",
+          "Choose the units digit as the remainder.": "This confuses the digit sum with the final remainder."
          },
-         "explanation": "Repeated digit addition gives the remainder.",
+         "explanation": "You keep adding the digits until one digit remains to find the remainder of 427 on division by 9. This is because 4+2+7=13, so adding 1 and 3 gives 4, which is the remainder.",
          "f": [
           "4.4",
           "4.6"
@@ -29965,17 +29965,17 @@
          "prompt": "The leader adds the multiple of 4 to the even number that is not a multiple of 4. What happens to the total?",
          "options": [
           "The total leaves remainder 2 when divided by 4.",
-          "The rule does not predict the result.",
+          "The total has no remainder when divided by 4.",
           "The total leaves a remainder other than 2.",
-          "The total has no remainder when divided by 4."
+          "The rule does not predict the result."
          ],
          "answer": 0,
          "why": {
-          "The total has no remainder when divided by 4.": "The total cannot have no remainder under the stated rule.",
+          "The rule does not predict the result.": "The total cannot have no remainder under the stated rule.",
           "The total leaves a remainder other than 2.": "The stated rule specifically gives remainder 2.",
-          "The rule does not predict the result.": "The rule directly predicts the result of this combination."
+          "The total has no remainder when divided by 4.": "The rule directly predicts the result of this combination."
          },
-         "explanation": "A multiple of 4 added to an even number that is not a multiple of 4 leaves remainder 2.",
+         "explanation": "The total leaves remainder 2 when divided by 4. This is because the multiple of 4 can be divided by 4 exactly, so adding it does not change the remainder 2 of the other even number.",
          "anchor": "mathematics-g8-ch5-l2-w2",
          "focus": -1
         },
@@ -31679,18 +31679,18 @@
          ],
          "prompt": "Two piles contain a and b counters. One counter is added to each pile. What is the increase in their product?",
          "options": [
-          "ab + 1",
-          "a + b + 1",
           "a + b - 1",
-          "a + b"
+          "ab + 1",
+          "a + b",
+          "a + b + 1"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "a + b": "This forgets the extra 1 from multiplying both added counters.",
-          "ab + 1": "This uses the old product instead of the actual increase.",
-          "a + b - 1": "This gives the wrong sign to the extra 1."
+          "ab + 1": "Subtracting ab from the new product gives a + b + 1.",
+          "a + b - 1": "This uses the old product instead of the actual increase.",
+          "a + b": "This gives the wrong sign to the extra 1."
          },
-         "explanation": "Subtracting ab from the new product gives a + b + 1.",
+         "explanation": "When both numbers in a product increase by 1, the new product increases by a + b + 1. This is because the new product is (a + 1)(b + 1), and a number before brackets multiplies every term inside them, so the product expands to ab + a + b + 1.",
          "f": [
           "1.7",
           "1.8"
@@ -32988,18 +32988,18 @@
          ],
          "prompt": "Apples have count a and oranges have count b. The stall pairs every apple with every orange. Later, m apples and n oranges arrive. Which expression gives the increase in all pairs?",
          "options": [
-          "The increase is an + bn + mn.",
-          "The increase is ab + mb + an + mn.",
           "The increase is an + bm + mn.",
+          "The increase is ab + mb + an + mn.",
+          "The increase is an + bn + mn.",
           "The increase is ma + nb + mn."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "The increase is an + bn + mn.": "This is exactly the stated increase in the product.",
           "The increase is ab + mb + an + mn.": "This is the new product, not only the increase.",
-          "The increase is an + bn + mn.": "It uses bn where the increase needs bm.",
           "The increase is ma + nb + mn.": "It keeps each change with its old number and misses cross terms."
          },
-         "explanation": "This is exactly the stated increase in the product.",
+         "explanation": "The increase in all pairs is an + bm + mn. This is because the new numbers are a + m and b + n, and expanding multiplies every term by every other term, so the three mixed change terms give the increase.",
          "f": [
           "2.1",
           "2.3",
@@ -33034,16 +33034,16 @@
          "options": [
           "The new count is ab + ub – av – uv.",
           "The new count is ab + ub + av – uv.",
-          "The new count is ab – ub + av + uv.",
-          "The new count is ab + ub – av + uv."
+          "The new count is ab + ub – av + uv.",
+          "The new count is ab – ub + av + uv."
          ],
          "answer": 0,
          "why": {
           "The new count is ab + ub + av – uv.": "It keeps av positive even though v cards leave.",
-          "The new count is ab + ub – av + uv.": "It keeps uv positive although the reduced factor changes its sign.",
-          "The new count is ab – ub + av + uv.": "It makes both added and removed terms positive."
+          "The new count is ab – ub + av + uv.": "It keeps uv positive although the reduced factor changes its sign.",
+          "The new count is ab + ub – av + uv.": "It makes both added and removed terms positive."
          },
-         "explanation": "The subtraction makes both av and uv terms negative.",
+         "explanation": "The new count is ab + ub – av – uv. This is because the new numbers are a + u and b – v, so multiplying every term by every other term makes both terms with v negative.",
          "f": [
           "2.1",
           "2.7"
@@ -33313,13 +33313,13 @@
          ],
          "prompt": "Which idea can make some multiplications quicker?",
          "options": [
-          "Adding all digits together",
           "Drawing a number line",
-          "Splitting a number into parts",
-          "Skipping the number"
+          "Skipping the number",
+          "Adding all digits together",
+          "Splitting a number into parts"
          ],
-         "answer": 2,
-         "explanation": "The distributive property works by splitting numbers into parts.",
+         "answer": 3,
+         "explanation": "Splitting a number into parts can make multiplications quicker. This is because for 3874 × 11, the distributive property splits 11 into 10 + 1, so the digits get added in a useful way.",
          "src": [
           {
            "ch": 6,
@@ -36045,18 +36045,18 @@
          "context": "A student is checking a change in a product. The current product is 23 × 27. One factor is increased by 1 while the other stays the same. The student writes 23(27 + 1) and then expands it. A classmate asks whether increasing both factors by 1 would give (a + 1)(b + 1), and how the product would change. The student also wonders how to expand (a + 1)(b – 1) when one factor increases and the other decreases.",
          "prompt": "What happens to the product 23 × 27 when 27 is increased by 1?",
          "options": [
-          "It decreases by 23 because expansion adds a negative term.",
-          "It increases by 1 because only one factor has changed.",
           "It increases by 23 because 23 multiplies each part of 27 + 1.",
-          "It increases by 27 because the changed factor is 27."
+          "It increases by 27 because the changed factor is 27.",
+          "It decreases by 23 because expansion adds a negative term.",
+          "It increases by 1 because only one factor has changed."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "It increases by 27 because the changed factor is 27.": "This confuses the changed factor with the amount of increase.",
-          "It decreases by 23 because expansion adds a negative term.": "This mistakes expansion for subtraction.",
-          "It increases by 1 because only one factor has changed.": "This ignores the factor multiplying the added part."
+          "It decreases by 23 because expansion adds a negative term.": "Correct: 23(27 + 1) expands to 23 × 27 + 23.",
+          "It increases by 1 because only one factor has changed.": "This confuses the changed factor with the amount of increase.",
+          "It increases by 27 because the changed factor is 27.": "This ignores the factor multiplying the added part."
          },
-         "explanation": "Correct: 23(27 + 1) expands to 23 × 27 + 23.",
+         "explanation": "The product 23 × 27 increases by 23 when 27 is increased by 1. This is because 23(27 + 1) expands to 23 × 27 + 23, so the increase is 23.",
          "anchor": "mathematics-g8-ch6-l4-t1",
          "focus": -1
         },
@@ -36155,18 +36155,18 @@
          "context": "A shopkeeper has quantities a and b. After one is increased by m and the other by n, the new quantities are a + m and b + n. The new product is found by multiplying each term of a + m by each term of b + n, giving the original product ab plus extra terms. In another situation, one quantity is raised by u and the other is lowered by v.",
          "prompt": "After the quantities become a + m and b + n, which expression is the full expanded product?",
          "options": [
-          "ab + mb + an",
           "mb + an + mn",
+          "ab + mb + an + mn",
           "ab + mb + mn",
-          "ab + mb + an + mn"
+          "ab + mb + an"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "ab + mb + an": "This omits the product mn.",
-          "ab + mb + mn": "This omits the product an.",
-          "mb + an + mn": "This omits the original product ab."
+          "ab + mb + an": "This includes every product formed from the two brackets.",
+          "mb + an + mn": "This omits the product mn.",
+          "ab + mb + mn": "This omits the product an."
          },
-         "explanation": "This includes every product formed from the two brackets.",
+         "explanation": "The full product of a + m and b + n is ab + mb + an + mn. This is because every term in a + m multiplies every term in b + n, giving four terms.",
          "anchor": "mathematics-g8-ch6-l6-a1",
          "focus": -1
         },
@@ -36181,18 +36181,18 @@
          "context": "A shopkeeper has quantities a and b. After one is increased by m and the other by n, the new quantities are a + m and b + n. The new product is found by multiplying each term of a + m by each term of b + n, giving the original product ab plus extra terms. In another situation, one quantity is raised by u and the other is lowered by v.",
          "prompt": "In the situation where one quantity is raised by u and the other is lowered by v, which expansion is correct?",
          "options": [
-          "ab + ub – av + uv",
-          "ab + ub + av – uv",
           "ab + ub – av – uv",
-          "ab + ub + av + uv"
+          "ab + ub + av + uv",
+          "ab + ub – av + uv",
+          "ab + ub + av – uv"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "ab + ub + av + uv": "This gives every product a plus sign.",
-          "ab + ub – av + uv": "This changes the sign of the uv term.",
-          "ab + ub + av – uv": "This changes the sign of the av term."
+          "ab + ub – av + uv": "The products involving v both carry the minus sign.",
+          "ab + ub + av – uv": "This gives every product a plus sign.",
+          "ab + ub + av + uv": "This changes the sign of the av term."
          },
-         "explanation": "The products involving v both carry the minus sign.",
+         "explanation": "With one quantity raised by u and the other lowered by v, the expansion is ab + ub – av – uv. This is because every term in a + u multiplies every term in b – v, so the terms with v have the minus sign.",
          "anchor": "mathematics-g8-ch6-l6-a1",
          "focus": -1
         },
@@ -36265,18 +36265,18 @@
          "context": "At a mathematics lesson, a Class 8 student is practising fast multiplication. The teacher shows that 3874 × 11 becomes easier when 11 is split into 10 + 1. For a four-digit number, the student must multiply it by 10 and then add the original number, so the digits combine in a useful way. The student wonders whether the same idea could help with 1001 and 10001.",
          "prompt": "After writing 3874 × 11 as 3874 × (10 + 1), what should the student do next?",
          "options": [
-          "Calculate 3874 × 1, then add 10.",
-          "Calculate 3874 × 10, then add 10.",
           "Calculate 3874 × 10, then subtract 3874.",
-          "Calculate 3874 × 10, then add 3874."
+          "Calculate 3874 × 10, then add 10.",
+          "Calculate 3874 × 10, then add 3874.",
+          "Calculate 3874 × 1, then add 10."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "Calculate 3874 × 1, then add 10.": "This follows the split into 10 + 1.",
           "Calculate 3874 × 10, then add 10.": "The original number, not 10, must be added.",
-          "Calculate 3874 × 1, then add 10.": "Multiplying by 1 only does part of the method.",
-          "Calculate 3874 × 10, then subtract 3874.": "Subtraction would not perform the required addition."
+          "Calculate 3874 × 10, then subtract 3874.": "Multiplying by 1 only does part of the method."
          },
-         "explanation": "This follows the split into 10 + 1."
+         "explanation": "After writing 3874 × 11 as 3874 × (10 + 1), calculate 3874 × 10 and then add 3874. This is because the distributive rule a(b + c) = ab + ac multiplies the number by 10 and by 1, then adds the two products."
         },
         {
          "type": "mcq",
@@ -36371,18 +36371,18 @@
          "context": "Sridharacharya is preparing a classroom display about two square plots. The first has side length 65 units and area 4225 square units; the second has side length 55 units and area 3025 square units. He wants students to connect the two areas with the square identities. He asks them to identify the pattern formed by adding the two expansions and to explain how the difference of squares can make a square calculation quicker.",
          "prompt": "Which identity should Sridharacharya display to show the pattern formed by adding the two square expansions?",
          "options": [
-          "(a + b)² – (a – b)² = 2(a² + b²)",
-          "(a + b)² + (a – b)² = a² + b²",
           "(a + b)² + (a – b)² = 2(a² – b²)",
-          "(a + b)² + (a – b)² = 2(a² + b²)"
+          "(a + b)² + (a – b)² = 2(a² + b²)",
+          "(a + b)² + (a – b)² = a² + b²",
+          "(a + b)² – (a – b)² = 2(a² + b²)"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "(a + b)² + (a – b)² = 2(a² – b²)": "This incorrectly changes the sign before b².",
-          "(a + b)² – (a – b)² = 2(a² + b²)": "This subtracts the second expansion instead of adding it.",
-          "(a + b)² + (a – b)² = a² + b²": "This omits the second copy of a² + b²."
+          "(a + b)² – (a – b)² = 2(a² + b²)": "Adding the two expansions gives the stated pattern.",
+          "(a + b)² + (a – b)² = a² + b²": "This incorrectly changes the sign before b².",
+          "(a + b)² + (a – b)² = 2(a² – b²)": "This subtracts the second expansion instead of adding it."
          },
-         "explanation": "Adding the two expansions gives the stated pattern.",
+         "explanation": "The identity (a + b)² + (a – b)² = 2(a² + b²) is found by adding the two square expansions. This is because adding a² + 2ab + b² and a² – 2ab + b² combines like terms and gives 2a² + 2b², which is 2(a² + b²).",
          "anchor": "mathematics-g8-ch6-l4-w1",
          "focus": -1
         },
@@ -37918,17 +37918,17 @@
          "prompt": "Images A and C look similar, although their sizes differ. What must be true about their changes?",
          "options": [
           "Both width and height changed by the same factor.",
-          "The width changed by one fixed factor.",
           "Both width and height changed by different factors.",
+          "The width changed by one fixed factor.",
           "The height changed by one fixed factor."
          ],
          "answer": 0,
          "why": {
-          "Both width and height changed by different factors.": "This mistake thinks similar images need different size factors.",
-          "The width changed by one fixed factor.": "This mistake ignores that both dimensions changed together.",
+          "The width changed by one fixed factor.": "This mistake thinks similar images need different size factors.",
+          "Both width and height changed by different factors.": "This mistake ignores that both dimensions changed together.",
           "The height changed by one fixed factor.": "This mistake ignores that both dimensions changed together."
          },
-         "explanation": "Proportional changes use the same factor.",
+         "explanation": "For images A and C to look similar although their sizes differ, both width and height must have changed by the same factor. This is because proportional quantities keep the same ratio, so matching change factors make the images look similar.",
          "f": [
           "1.1",
           "1.2",
@@ -38011,17 +38011,17 @@
          "prompt": "Two tiger pictures gain the same extra amount in width and height. How will the second picture look?",
          "options": [
           "It will not look similar because equal additions use different factors.",
+          "It will look elongated because the height must grow faster.",
           "It will look compressed because the width must grow faster.",
-          "It will look similar because equal additions use equal factors.",
-          "It will look elongated because the height must grow faster."
+          "It will look similar because equal additions use equal factors."
          ],
          "answer": 0,
          "why": {
-          "It will look similar because equal additions use equal factors.": "This mistake thinks equal additions always keep the same look.",
-          "It will look elongated because the height must grow faster.": "This mistake assumes height must change by a larger factor.",
-          "It will look compressed because the width must grow faster.": "This mistake assumes width must change by a larger factor."
+          "It will look compressed because the width must grow faster.": "This mistake thinks equal additions always keep the same look.",
+          "It will look similar because equal additions use equal factors.": "This mistake assumes height must change by a larger factor.",
+          "It will look elongated because the height must grow faster.": "This mistake assumes width must change by a larger factor."
          },
-         "explanation": "Equal additions do not use equal factors.",
+         "explanation": "Two tiger pictures that gain the same extra amount in width and height will not look similar. This is because adding the same number to ratio numbers changes the ratio, so equal additions use different factors.",
          "f": [
           "1.8",
           "1.12"
@@ -38049,18 +38049,18 @@
          ],
          "prompt": "Image E is square, while image B is a rectangle. A student says their shapes alone explain the difference. Is that reasoning sound?",
          "options": [
+          "Yes, every rectangle looks different from every square.",
           "No, all images with different sizes must look different.",
-          "No, their different width and height factors also matter.",
           "Yes, the square must have the same proportions as the rectangle.",
-          "Yes, every rectangle looks different from every square."
+          "No, their different width and height factors also matter."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Yes, every rectangle looks different from every square.": "This mistake thinks every rectangle must look unlike every square.",
+          "No, all images with different sizes must look different.": "Shape alone does not explain their different look.",
           "Yes, the square must have the same proportions as the rectangle.": "This mistake thinks a square always keeps the original proportions.",
-          "No, all images with different sizes must look different.": "This mistake thinks all differently sized images must look different."
+          "Yes, every rectangle looks different from every square.": "This mistake thinks all differently sized images must look different."
          },
-         "explanation": "Shape alone does not explain their different look.",
+         "explanation": "No, the different width and height factors of images E and B also matter, not only their shapes. This is because matching change factors can make images look similar, while B appears elongated and E appears compressed and fatter.",
          "f": [
           "1.5",
           "1.6",
@@ -40234,18 +40234,18 @@
          ],
          "prompt": "Manjunath mixes 20 mL of decoction with 30 mL of milk. He makes stronger filter coffee with this mix. Which ratio gives decoction to milk in simplest form?",
          "options": [
-          "3 : 2",
-          "2 : 3",
+          "30 : 20",
           "20 : 30",
-          "30 : 20"
+          "3 : 2",
+          "2 : 3"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "20 : 30": "This has the right order but is not in simplest form.",
-          "30 : 20": "This reverses the order and is not in simplest form.",
-          "3 : 2": "This reverses the order of decoction and milk."
+          "3 : 2": "This has the right order but is not in simplest form.",
+          "20 : 30": "20: 30 simplifies to 2: 3.",
+          "30 : 20": "This reverses the order of decoction and milk."
          },
-         "explanation": "20: 30 simplifies to 2: 3.",
+         "explanation": "The ratio in simplest form is 2 : 3. This is because 20 and 30 change to 2 and 3 by the same factor of change, so proportional quantities keep the same ratio.",
          "f": [
           "3.1",
           "3.7"
@@ -42237,18 +42237,18 @@
          "context": "A graphic designer is comparing versions of a tiger picture. Images A, C and D look similar although their sizes differ. In image B, the tiger looks elongated, while in image E it looks compressed and fatter. Image E is square, and image B is rectangular. Compared with image A, image B has half the height, but its width does not halve. The designer is checking whether each change in width and height is proportional.",
          "prompt": "The designer hears: “A same difference in width and height is enough to make images look similar.” What should the designer say?",
          "options": [
-          "The claim is right because image E is square.",
-          "The claim is right because all the images have different sizes.",
           "The claim is wrong because image B is taller than image A.",
-          "The claim is wrong because proportional changes use a common factor."
+          "The claim is right because all the images have different sizes.",
+          "The claim is wrong because proportional changes use a common factor.",
+          "The claim is right because image E is square."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "The claim is right because image E is square.": "A common factor is the basis of proportional change.",
           "The claim is right because all the images have different sizes.": "Different sizes alone do not establish similarity.",
-          "The claim is right because image E is square.": "The square shape of E does not support the student's claim.",
-          "The claim is wrong because image B is taller than image A.": "The height comparison does not explain the effect of equal differences."
+          "The claim is wrong because image B is taller than image A.": "The square shape of E does not support the student's claim."
          },
-         "explanation": "A common factor is the basis of proportional change.",
+         "explanation": "Images look similar when widths and heights change by a common factor, not by a same difference. This is because adding or subtracting the same number from ratio numbers changes the ratio, so the change must use a common factor.",
          "anchor": "mathematics-g8-ch7-l1-a1",
          "focus": -1
         },
@@ -42347,18 +42347,18 @@
          "context": "A designer compares the width-to-height ratios of several images. Image D has a ratio of 90 : 60, and its simplest form is 3 : 2. Images A and C have ratios proportional to D, so their terms change by the same factor. Images B and E are not proportional to A, C, and D. A second ratio shown is 60 : 40, and the numbers 60 and 40 are its terms.",
          "prompt": "Which pair of ratios can be written with :: to show proportionality?",
          "options": [
-          "A :: B",
           "E :: D",
+          "C :: D",
           "B :: C",
-          "C :: D"
+          "A :: B"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "A :: B": "Image A is proportional to D, but image B is not.",
-          "B :: C": "Image C is proportional to D, but image B is not.",
-          "E :: D": "Image E is not proportional to image D."
+          "A :: B": "Images C and D are in the proportional group.",
+          "E :: D": "Image A is proportional to D, but image B is not.",
+          "B :: C": "Image C is proportional to D, but image B is not."
          },
-         "explanation": "Images C and D are in the proportional group.",
+         "explanation": "Images C and D are proportional, so their ratios can be written with the :: symbol. This is because images A, C and D have terms changed by the same factor.",
          "anchor": "mathematics-g8-ch7-l2-t1",
          "focus": 2
         },
@@ -45804,16 +45804,16 @@
          "options": [
           "Madhav's 33.25 g sugar is greater than 30 g.",
           "Madhu's 30 g sugar is greater than 33.25 g.",
-          "Bigger biscuit weights prove more sugar amounts.",
-          "Equal biscuit weights prove equal sugar amounts."
+          "Equal biscuit weights prove equal sugar amounts.",
+          "Bigger biscuit weights prove more sugar amounts."
          ],
          "answer": 0,
          "why": {
           "Madhu's 30 g sugar is greater than 33.25 g.": "It reverses the comparison between the two sugar amounts.",
-          "Equal biscuit weights prove equal sugar amounts.": "It confuses total biscuit weight with sugar amount.",
-          "Bigger biscuit weights prove more sugar amounts.": "It assumes more biscuits always mean more sugar."
+          "Bigger biscuit weights prove more sugar amounts.": "It confuses total biscuit weight with sugar amount.",
+          "Equal biscuit weights prove equal sugar amounts.": "It assumes more biscuits always mean more sugar."
          },
-         "explanation": "It correctly compares 33.25 g with Madhu's 30 g.",
+         "explanation": "Madhav’s 33.25 g of sugar is greater than Madhu’s 30 g, so Madhu did not eat more sugar. This is because their biscuits have different weights, so the actual sugar quantities must be compared before comparing percentages.",
          "f": [
           "3.3",
           "3.4",
@@ -45851,18 +45851,18 @@
          ],
          "prompt": "One 120 g snack has 25% sugar and 30 g sugar. Another has 10% sugar and more sugar. What must be compared to find which has more sugar?",
          "options": [
-          "The two sugar percentages alone.",
           "The total snack weights alone.",
           "The first snack's 30 g sugar.",
-          "The actual sugar amount in each snack."
+          "The actual sugar amount in each snack.",
+          "The two sugar percentages alone."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The two sugar percentages alone.": "It treats percentage labels as actual sugar amounts.",
-          "The total snack weights alone.": "It thinks total weights alone show the sugar amounts.",
-          "The first snack's 30 g sugar.": "It uses one known amount without comparing the unknown amount."
+          "The two sugar percentages alone.": "Percentages alone cannot compare sugar in different wholes.",
+          "The total snack weights alone.": "It treats percentage labels as actual sugar amounts.",
+          "The first snack's 30 g sugar.": "It thinks total weights alone show the sugar amounts."
          },
-         "explanation": "Percentages alone cannot compare sugar in different wholes.",
+         "explanation": "The actual sugar amount in each snack must be compared. This is because the snacks are different quantities or wholes, so compare the quantities before comparing percentages to know which has more sugar.",
          "f": [
           "3.1",
           "3.3",
@@ -49307,18 +49307,18 @@
          "context": "At a school review, Eesha’s English score was 84% and her Science score was 87.5%. The teacher reminds everyone that comparisons are easier when the maximum marks are the same and that both scores should be converted into percentages. At the theatre, footfall decreased by 60, a decrease of 37.5%, while the price of tomatoes increased by ₹12. A product label is checked to ensure that the percentages of all ingredients add up to 100%.",
          "prompt": "Before deciding which subject has the higher score, what should the teacher do if the maximum marks are not the same?",
          "options": [
-          "Compare the raw scores directly because they belong to different subjects.",
-          "Change the maximum marks so that the raw scores become equal.",
           "Add the two raw scores and compare the total with the maximum marks.",
-          "Convert both scores to percentages and then compare them."
+          "Convert both scores to percentages and then compare them.",
+          "Change the maximum marks so that the raw scores become equal.",
+          "Compare the raw scores directly because they belong to different subjects."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Add the two raw scores and compare the total with the maximum marks.": "Adding scores does not produce a fair subject comparison.",
-          "Compare the raw scores directly because they belong to different subjects.": "Raw scores may be misleading when maximum marks differ.",
-          "Change the maximum marks so that the raw scores become equal.": "Changing maximum marks does not make the original scores comparable."
+          "Compare the raw scores directly because they belong to different subjects.": "Percentages provide a common basis for comparison.",
+          "Change the maximum marks so that the raw scores become equal.": "Adding scores does not produce a fair subject comparison.",
+          "Add the two raw scores and compare the total with the maximum marks.": "Raw scores may be misleading when maximum marks differ."
          },
-         "explanation": "Percentages provide a common basis for comparison.",
+         "explanation": "When maximum marks are not the same, convert both scores to percentages and then compare them. This is because percentages use 100 as a common denominator, so scores with different maximum marks can be compared on one scale.",
          "anchor": "mathematics-g8-ch8-l4-a0",
          "focus": -1
         },
@@ -50863,17 +50863,17 @@
          "prompt": "A square tile has a diagonal drawn across it. A new square is built on that diagonal. How does its area compare?",
          "options": [
           "The new square has twice the old area.",
-          "The new square has half the old area.",
           "The new square has four times the old area.",
+          "The new square has half the old area.",
           "The new square keeps the old area."
          ],
          "answer": 0,
          "why": {
-          "The new square has four times the old area.": "This mistake comes from doubling every side.",
-          "The new square has half the old area.": "This mistake reverses the doubling construction.",
+          "The new square has half the old area.": "This mistake comes from doubling every side.",
+          "The new square has four times the old area.": "This mistake reverses the doubling construction.",
           "The new square keeps the old area.": "This mistake assumes the diagonal changes the area."
          },
-         "explanation": "Right: a square built on the original diagonal has double the area.",
+         "explanation": "A square built on the original diagonal has twice the old square's area. This is because the original square contains two small triangles, while the square on its diagonal contains four matching triangles, so the new area is double.",
          "f": [
           "1.3"
          ],
@@ -52930,18 +52930,18 @@
          ],
          "prompt": "Square SQVU has twice the area of square PQRS. Which equation fits?",
          "options": [
-          "c² = a²",
           "a² = 2c²",
-          "c² = 2a²",
-          "a² = 2c"
+          "c² = a²",
+          "a² = 2c",
+          "c² = 2a²"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "a² = 2c²": "This swaps the sides and reverses the area relation.",
-          "c² = a²": "This ignores that one square has twice the area.",
-          "a² = 2c": "This multiplies c, not c², by 2."
+          "c² = a²": "This swaps the sides and reverses the area relation.",
+          "a² = 2c²": "This ignores that one square has twice the area.",
+          "a² = 2c": "The square areas show that c² is twice a²."
          },
-         "explanation": "The square areas show that c² is twice a².",
+         "explanation": "For the isosceles right triangle, c² = 2a², so the square on the hypotenuse has twice the area of the square on an equal side. This is because the original square contains two small triangles, while the square built on its diagonal contains four congruent triangles.",
          "f": [
           "3.1",
           "3.2",
@@ -52980,17 +52980,17 @@
          "prompt": "Each equal side is 12 units. The notes give 16² = 256 and 17² = 289. Which reasoning places the hypotenuse?",
          "options": [
           "Use both square values to place c between 16 and 17.",
-          "Use both square values to place c below 12.",
+          "Use both square values to make c exactly 16.",
           "Use both square values to make c exactly 17.",
-          "Use both square values to make c exactly 16."
+          "Use both square values to place c below 12."
          ],
          "answer": 0,
          "why": {
-          "Use both square values to make c exactly 16.": "This turns a range into an exact value.",
+          "Use both square values to place c below 12.": "This turns a range into an exact value.",
           "Use both square values to make c exactly 17.": "This ignores the upper end of the stated range.",
-          "Use both square values to place c below 12.": "This puts c below the equal sides, which the formula does not support."
+          "Use both square values to make c exactly 16.": "This puts c below the equal sides, which the formula does not support."
          },
-         "explanation": "The notes place c between 16 and 17 units.",
+         "explanation": "Both square values place c between 16 and 17 units. This is because c² = 2a², so a = 12 gives c² = 288, and 16² = 256 and 17² = 289 place 288 between them.",
          "f": [
           "3.6",
           "3.7",
@@ -53318,7 +53318,7 @@
           "Only the larger area"
          ],
          "answer": 0,
-         "explanation": "The square on the hypotenuse adds the areas of both original squares.",
+         "explanation": "The new square on the hypotenuse has the sum of both original areas. This is because Baudhāyana's method uses the square sidelengths as the perpendicular sides of a right-angled triangle, so the hypotenuse becomes the new square's side.",
          "src": [
           {
            "ch": 9,
@@ -55142,18 +55142,18 @@
          "context": "At a school craft activity, a learner must combine square pieces of different sizes to make one square with the combined area. The learner follows Baudhāyana’s approach: first a right-angled triangle is made, with the sidelengths of the original squares as its perpendicular sides. A rectangle is part of the construction, and its diagonal becomes the side of the final square. The learner checks that this final square has the total area of the two starting squares.",
          "prompt": "If the learner had two identical square copies instead, what would determine the sidelength of the larger square?",
          "options": [
-          "The side of a triangle formed between them",
+          "The sidelength of just one smaller square",
           "The sum of the two sidelengths",
-          "The diagonal of either smaller square",
-          "The sidelength of just one smaller square"
+          "The side of a triangle formed between them",
+          "The diagonal of either smaller square"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "The side of a triangle formed between them": "Correct: the larger square’s sidelength is the diagonal of either smaller square.",
           "The sum of the two sidelengths": "Adding the sidelengths does not produce the required diagonal.",
-          "The sidelength of just one smaller square": "Using only one sidelength ignores the diagonal construction.",
-          "The side of a triangle formed between them": "A triangle is not part of the same-square construction described."
+          "The sidelength of just one smaller square": "A triangle is not part of the same-square construction described."
          },
-         "explanation": "Correct: the larger square’s sidelength is the diagonal of either smaller square.",
+         "explanation": "The diagonal of either smaller square determines the larger square's sidelength. This is because two identical squares have double the area of one, and a square built on the original square's diagonal also has double the area, so its side is that diagonal.",
          "anchor": "mathematics-g8-ch9-l4-a1",
          "focus": -1
         },
@@ -55168,18 +55168,18 @@
          "context": "At a school craft activity, a learner must combine square pieces of different sizes to make one square with the combined area. The learner follows Baudhāyana’s approach: first a right-angled triangle is made, with the sidelengths of the original squares as its perpendicular sides. A rectangle is part of the construction, and its diagonal becomes the side of the final square. The learner checks that this final square has the total area of the two starting squares.",
          "prompt": "What area should the final square have after the construction is completed?",
          "options": [
-          "The difference between the two original areas",
-          "Twice the area of the larger original square",
           "The sum of the areas of the two original squares",
+          "Twice the area of the larger original square",
+          "The difference between the two original areas",
           "Twice the area of the smaller original square"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "The difference between the two original areas": "Correct: the square on the hypotenuse has the sum of the original areas.",
           "Twice the area of the larger original square": "Twice the larger area would not generally give the combined area.",
-          "The difference between the two original areas": "A difference removes an area instead of combining both areas.",
           "Twice the area of the smaller original square": "Twice the smaller area does not give the sum of both areas."
          },
-         "explanation": "Correct: the square on the hypotenuse has the sum of the original areas.",
+         "explanation": "The final square's area is the sum of the areas of the two original squares. This is because the two square sidelengths are used as perpendicular triangle sides, so the hypotenuse becomes the new square's side and its square has both original areas.",
          "anchor": "mathematics-g8-ch9-l4-a1",
          "focus": -1
         },
@@ -57612,11 +57612,11 @@
          "prompt": "A classroom sketch needs an accurate scale of 1 : 50. Which action is correct?",
          "options": [
           "Mark objects according to that scale.",
-          "Mark objects without using a scale.",
-          "Mark objects using road distance."
+          "Mark objects using road distance.",
+          "Mark objects without using a scale."
          ],
          "answer": 0,
-         "explanation": "The accurate scale for a classroom sketch is 1 : 50. Objects should be marked according to it.",
+         "explanation": "The classroom sketch must keep its marked objects at the accurate 1 : 50 ratio. This is because a scale compares distance on the map with actual ground distance, so the marked distances must follow that ratio.",
          "src": [
           {
            "ch": 10,
@@ -59215,18 +59215,18 @@
          ],
          "prompt": "Viswanath's ratio has 4 terms: 8 : 4 : 2 : 1. A child says each term can change separately. What is the better rule?",
          "options": [
-          "Change the last two terms separately.",
-          "Change only the first term by a factor.",
           "Remove terms until one remains.",
-          "Change all four terms by the same factor."
+          "Change only the first term by a factor.",
+          "Change all four terms by the same factor.",
+          "Change the last two terms separately."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "Change the last two terms separately.": "A many-term ratio keeps its proportions when all terms share one factor.",
           "Change only the first term by a factor.": "Changing only one term breaks the relationship between the terms.",
-          "Change the last two terms separately.": "Changing terms separately does not keep one common factor.",
-          "Remove terms until one remains.": "Removing terms changes the ratio instead of scaling it."
+          "Remove terms until one remains.": "Changing terms separately does not keep one common factor."
          },
-         "explanation": "A many-term ratio keeps its proportions when all terms share one factor.",
+         "explanation": "All four terms in the ratio 8 : 4 : 2 : 1 must change by the same factor. This is because when Puneet has half the number of chillies, he must reduce all the other ingredients to half as well, so every quantity changes by that one factor.",
          "f": [
           "3.4",
           "3.5"
@@ -60314,17 +60314,17 @@
          "prompt": "A circle has 360°. Class counts follow 12 : 10 : 8 : 6 : 4. What angle should Grade C receive?",
          "options": [
           "54 degrees",
-          "90 degrees",
           "72 degrees",
+          "90 degrees",
           "108 degrees"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
           "54 degrees": "Grade D gets 54°, but Grade C has a larger share.",
-          "90 degrees": "Grade B gets 90°, but Grade C has a smaller share.",
+          "90 degrees": "Grade C has one fifth of the class, and one fifth of 360° is 72°.",
           "108 degrees": "Grade A gets 108°, but Grade C has a smaller share."
          },
-         "explanation": "Grade C has one fifth of the class, and one fifth of 360° is 72°.",
+         "explanation": "The pie chart gives Grade C an angle of 72 degrees. This is because in the simplest ratio Grade C is 4 parts out of 20, so its angle is one fifth of 360°, which is 72°.",
          "f": [
           "5.1",
           "5.4",
@@ -61495,13 +61495,13 @@
          ],
          "prompt": "Two pumps fill a tank in 18 hours. How long do 4 pumps take?",
          "options": [
-          "4 hours",
+          "12 hours",
           "9 hours",
-          "18 hours",
-          "12 hours"
+          "4 hours",
+          "18 hours"
          ],
          "answer": 1,
-         "explanation": "Correct! Four pumps take 9 hours in the given example.",
+         "explanation": "Four pumps take 9 hours. This is because when the pumps rise from 2 to 4, the time falls by the same factor, so 18 hours becomes 9 hours.",
          "src": [
           {
            "ch": 10,
@@ -61691,17 +61691,17 @@
          "prompt": "For the same distance, faster travel means less time. A claim says doubling speed doubles time. Why is the claim wrong?",
          "options": [
           "Speed and time change in opposite directions.",
-          "Faster travel always means the same time.",
           "Distance can change travel time.",
-          "Speed and time change in the same direction."
+          "Speed and time change in the same direction.",
+          "Faster travel always means the same time."
          ],
          "answer": 0,
          "why": {
-          "Speed and time change in the same direction.": "This wrongly treats speed and time as direct quantities.",
-          "Faster travel always means the same time.": "This denies the decrease in time as speed rises.",
-          "Distance can change travel time.": "This wrongly says distance alone controls travel time."
+          "Faster travel always means the same time.": "This wrongly treats speed and time as direct quantities.",
+          "Distance can change travel time.": "This denies the decrease in time as speed rises.",
+          "Speed and time change in the same direction.": "This wrongly says distance alone controls travel time."
          },
-         "explanation": "Speed and travel time change in opposite directions.",
+         "explanation": "Speed and travel time change in opposite directions. This is because for the same distance, a rise in speed makes travel time fall by the same factor, so speed multiplied by time stays 90 km.",
          "f": [
           "6.4",
           "6.5",
@@ -62041,18 +62041,18 @@
          "context": "Viswanath is preparing a spice mix powder. He grinds 8 spoons of coriander seeds, and he also uses 2 spoons of toor dal and 1 spoon of fenugreek seeds. The spice mix has the ratio 8 : 4 : 2 : 1, which has four terms. Puneet has half the number of chillies that Viswanath used. To make his version, Puneet must reduce all the other ingredients to half as well.",
          "prompt": "What should Puneet add to make the reduced spice mix?",
          "options": [
-          "4 spoons of coriander seeds, 1 red chilli, 1 spoon of toor dal, and half a spoon of fenugreek seeds",
           "4 spoons of coriander seeds, 2 red chillies, 1 spoon of toor dal, and half a spoon of fenugreek seeds",
+          "4 spoons of coriander seeds, 1 red chilli, 1 spoon of toor dal, and half a spoon of fenugreek seeds",
           "8 spoons of coriander seeds, 2 red chillies, 1 spoon of toor dal, and half a spoon of fenugreek seeds",
           "2 spoons of coriander seeds, 2 red chillies, 1 spoon of toor dal, and half a spoon of fenugreek seeds"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "4 spoons of coriander seeds, 1 red chilli, 1 spoon of toor dal, and half a spoon of fenugreek seeds": "One red chilli would not use half the number of chillies.",
+          "4 spoons of coriander seeds, 1 red chilli, 1 spoon of toor dal, and half a spoon of fenugreek seeds": "The coriander, chillies, toor dal, and fenugreek are all reduced correctly.",
           "8 spoons of coriander seeds, 2 red chillies, 1 spoon of toor dal, and half a spoon of fenugreek seeds": "Keeping 8 spoons of coriander would not reduce every ingredient.",
           "2 spoons of coriander seeds, 2 red chillies, 1 spoon of toor dal, and half a spoon of fenugreek seeds": "Using 2 spoons of coriander would not halve the original quantity."
          },
-         "explanation": "The coriander, chillies, toor dal, and fenugreek are all reduced correctly.",
+         "explanation": "Puneet should use 4 spoons of coriander seeds, 2 red chillies, 1 spoon of toor dal, and half a spoon of fenugreek seeds, the reduced ratio 4 : 2 : 1 : 0.5. This is because he has half the chillies Viswanath used, so he must reduce all the other ingredients to half as well.",
          "anchor": "mathematics-g8-ch10-l3-t1",
          "focus": 2
         },
@@ -63066,18 +63066,18 @@
          ],
          "prompt": "The remaining-square count is eight to the power n. Why does this rule fit the carpet?",
          "options": [
-          "Each step changes the rule to nine squares.",
+          "Each step repeats the eight-square rule again.",
           "Each step keeps the original nine-square total.",
           "Each step removes all eight remaining squares.",
-          "Each step repeats the eight-square rule again."
+          "Each step changes the rule to nine squares."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Each step changes the rule to nine squares.": "Repeating on eight squares explains the power rule.",
           "Each step keeps the original nine-square total.": "This mistake uses the starting nine instead of the eight remaining.",
-          "Each step removes all eight remaining squares.": "This mistake confuses repeating the rule with removing every square.",
-          "Each step changes the rule to nine squares.": "This mistake uses the starting nine instead of the repeated eight-square rule."
+          "Each step removes all eight remaining squares.": "This mistake confuses repeating the rule with removing every square."
          },
-         "explanation": "Repeating on eight squares explains the power rule.",
+         "explanation": "The remaining-square count is eight to the power n when each step repeats the eight-square rule again. This is because the central square is removed to leave eight squares, and the same procedure repeats on each of those eight squares.",
          "f": [
           "1.8",
           "1.10"
@@ -66049,13 +66049,13 @@
          "title": "Spot the Net",
          "prompt": "Which one is a net?",
          "options": [
-          "Boundary drawn on a circle",
+          "Flat shape for making a solid",
           "Solid shape without folding",
           "Path drawn on a plane",
-          "Flat shape for making a solid"
+          "Boundary drawn on a circle"
          ],
-         "answer": 3,
-         "explanation": "A net is a flat shape that can be folded into a solid.",
+         "answer": 0,
+         "explanation": "A net is a flat shape for making a solid. This is because you get it by unfolding a solid onto a plane, so it can fold into a solid.",
          "src": [
           {
            "ch": 11,
@@ -67773,17 +67773,17 @@
          "prompt": "Two parallel fence rails are projected onto a screen. A child says their images meet. What must happen instead?",
          "options": [
           "Their images must remain parallel.",
-          "Their images must join into one line.",
           "Their images must change their spacing.",
-          "Their images must become perpendicular."
+          "Their images must become perpendicular.",
+          "Their images must join into one line."
          ],
          "answer": 0,
          "why": {
-          "Their images must become perpendicular.": "This mistake thinks projection can turn lines perpendicular.",
-          "Their images must join into one line.": "This mistake thinks projection can merge separate lines.",
-          "Their images must change their spacing.": "This mistake thinks projection changes the parallel relationship."
+          "Their images must join into one line.": "This mistake thinks projection can turn lines perpendicular.",
+          "Their images must change their spacing.": "This mistake thinks projection can merge separate lines.",
+          "Their images must become perpendicular.": "This mistake thinks projection changes the parallel relationship."
          },
-         "explanation": "Parallel lines stay parallel after projection.",
+         "explanation": "Their images must remain parallel. This is because parallel lines stay parallel after projection, so the projected fence rails cannot meet on the screen.",
          "f": [
           "6.8"
          ],
@@ -68192,18 +68192,18 @@
          "context": "A school project asks a student to show how a solid becomes a flat net and how a shortest surface path is found. The student unfolds a cube, compares its possible arrangements, and then studies a cone. One cube arrangement is rotated and another is flipped. The student wonders whether these are different nets and how to trace the shortest route across the unfolded surfaces.",
          "prompt": "If a cuboid is unfolded in two different ways, what should the student do when finding a shortest path?",
          "options": [
+          "Use the first unfolding without testing, because every unfolding gives the same shortest path.",
           "Draw a curved path on one net, because curves shorten every surface route.",
           "Test the paths on both unfoldings, because the way of unfolding can affect the shortest surface path.",
-          "Use the first unfolding without testing, because every unfolding gives the same shortest path.",
           "Measure only one chosen unfolding and assume another cannot improve the route."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Use the first unfolding without testing, because every unfolding gives the same shortest path.": "This wrongly assumes all unfoldings give the same result.",
-          "Draw a curved path on one net, because curves shorten every surface route.": "This wrongly ignores that a straight line on the net is shortest.",
+          "Draw a curved path on one net, because curves shorten every surface route.": "This correctly recognizes that the unfolding affects the path.",
+          "Use the first unfolding without testing, because every unfolding gives the same shortest path.": "This wrongly ignores that a straight line on the net is shortest.",
           "Measure only one chosen unfolding and assume another cannot improve the route.": "This wrongly assumes that testing another unfolding is unnecessary."
          },
-         "explanation": "This correctly recognizes that the unfolding affects the path.",
+         "explanation": "When a cuboid is unfolded in two different ways, the student should test the paths on both unfoldings. This is because for shortest paths they must choose an unfolding where the surface path becomes a straight line, so the way of unfolding matters.",
          "anchor": "mathematics-g8-ch11-l5-t1",
          "focus": 0
         },
@@ -69845,18 +69845,18 @@
          ],
          "prompt": "A seesaw holds cards marked 3 and 7. Its balance point is 5. Why does it balance?",
          "options": [
-          "The larger distance should be doubled to make balance.",
-          "The total distances on both sides of 5 are equal.",
           "Both cards should be placed together at one end.",
-          "The smaller distance should be ignored to make balance."
+          "The larger distance should be doubled to make balance.",
+          "The smaller distance should be ignored to make balance.",
+          "The total distances on both sides of 5 are equal."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The smaller distance should be ignored to make balance.": "It wrongly treats equal balancing as ignoring one side.",
-          "The larger distance should be doubled to make balance.": "It wrongly tries to balance by changing one distance.",
-          "Both cards should be placed together at one end.": "It moves the values instead of finding their balance point."
+          "The larger distance should be doubled to make balance.": "Equal total distance on both sides makes the seesaw balance.",
+          "Both cards should be placed together at one end.": "It wrongly tries to balance by changing one distance.",
+          "The smaller distance should be ignored to make balance.": "It moves the values instead of finding their balance point."
          },
-         "explanation": "Equal total distance on both sides makes the seesaw balance.",
+         "explanation": "The seesaw balances the cards marked 3 and 7 at its balance point of 5. This is because 5 is exactly halfway between 3 and 7, so the distances on both sides of 5 are equal in total.",
          "f": [
           "1.4",
           "1.8"
@@ -71654,18 +71654,18 @@
          ],
          "prompt": "Adding 11 to ordered data makes more values above 8. What happens to the median?",
          "options": [
-          "It increases to 11.",
           "It decreases below 8.",
-          "It increases to 9.5.",
-          "It stays at 8."
+          "It stays at 8.",
+          "It increases to 11.",
+          "It increases to 9.5."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "It increases to 11.": "Choosing 11 forgets that there are two middle values.",
-          "It stays at 8.": "Leaving it at 8 ignores the added value.",
-          "It decreases below 8.": "A median cannot decrease when more values rise above 8."
+          "It increases to 11.": "It averages the two middle values, 8 and 11.",
+          "It decreases below 8.": "Choosing 11 forgets that there are two middle values.",
+          "It stays at 8.": "A median cannot decrease when more values rise above 8."
          },
-         "explanation": "It averages the two middle values, 8 and 11.",
+         "explanation": "The median increases to 9.5 when 11 is added and more values are now above 8. This is because the two middle values are 8 and 11, so their average is 9.5.",
          "f": [
           "3.3",
           "3.4",
@@ -72608,17 +72608,17 @@
          "prompt": "The class average family size is 5.22. A student counts each repeated value once. What should happen before averaging?",
          "options": [
           "Multiply each value by its frequency before averaging.",
+          "Use only the middle value for every calculation.",
           "Divide each value by its frequency before averaging.",
-          "Add each frequency without using the values.",
-          "Use only the middle value for every calculation."
+          "Add each frequency without using the values."
          ],
          "answer": 0,
          "why": {
-          "Add each frequency without using the values.": "This forgets the values and uses only their frequencies.",
-          "Use only the middle value for every calculation.": "This uses one value instead of the whole frequency data.",
-          "Divide each value by its frequency before averaging.": "This divides by frequency instead of multiplying by it."
+          "Divide each value by its frequency before averaging.": "This forgets the values and uses only their frequencies.",
+          "Add each frequency without using the values.": "This uses one value instead of the whole frequency data.",
+          "Use only the middle value for every calculation.": "This divides by frequency instead of multiplying by it."
          },
-         "explanation": "Each value must be multiplied by its frequency.",
+         "explanation": "To find the class average family size, each value is multiplied by its frequency first. This is because an average with frequencies gives extra weight to values that occur often, which means repeated family-size values matter more.",
          "f": [
           "4.1",
           "4.2"
@@ -73449,18 +73449,18 @@
          ],
          "prompt": "Punjab's January point is below Kerala's, but its June point is above. What does this show?",
          "options": [
-          "Punjab is warmer in January and colder in June.",
           "Punjab is colder in both months.",
           "Punjab is warmer in both months.",
-          "Punjab is colder in January and warmer in June."
+          "Punjab is colder in January and warmer in June.",
+          "Punjab is warmer in January and colder in June."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Punjab is warmer in January and colder in June.": "This reverses the positions of the two points.",
-          "Punjab is colder in both months.": "This ignores the point placed above Kerala's.",
-          "Punjab is warmer in both months.": "This ignores the point placed below Kerala's."
+          "Punjab is warmer in January and colder in June.": "This shows Punjab has both colder and warmer months than Kerala.",
+          "Punjab is colder in both months.": "This reverses the positions of the two points.",
+          "Punjab is warmer in both months.": "This ignores the point placed above Kerala's."
          },
-         "explanation": "This shows Punjab has both colder and warmer months than Kerala.",
+         "explanation": "On the temperature graph, Punjab is colder in January and warmer in June than Kerala. This is because Punjab’s maximum temperature rises from January to June, while Kerala’s stays mostly flat.",
          "f": [
           "5.7"
          ],
@@ -74296,18 +74296,18 @@
          "context": "At a school mathematics activity, one pair of values is 3 and 7, and another pair is 8 and 9. The teacher asks the class to find each pair’s arithmetic mean. A larger data set is 10, 10, 11 and 17. The class also sorts that set to find its median and notices that a mean can act like a balance point without always being the midpoint of the smallest and largest values.",
          "prompt": "If the class used the median instead of the mean for 10, 10, 11 and 17, how would its central value change?",
          "options": [
-          "It would have two different central values.",
-          "It would remain at the same value.",
+          "It would move to a lower value.",
           "It would move to a higher value.",
-          "It would move to a lower value."
+          "It would remain at the same value.",
+          "It would have two different central values."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "It would move to a higher value.": "The median is below, rather than above, the mean.",
-          "It would remain at the same value.": "The median and mean are different for this data set.",
-          "It would have two different central values.": "Using the median gives one middle value for the sorted data."
+          "It would have two different central values.": "The sorted list has 10 as its middle value, which is below the mean of 12.",
+          "It would remain at the same value.": "The median is below, rather than above, the mean.",
+          "It would move to a higher value.": "The median and mean are different for this data set."
          },
-         "explanation": "The sorted list has 10 as its middle value, which is below the mean of 12.",
+         "explanation": "Using the median instead of the mean would move the central value to a lower value. This is because the two middle values, 10 and 11, have an average of 10.5, and adding all values and dividing by four gives 12.",
          "anchor": "mathematics-g8-ch12-l1-a1",
          "focus": -1
         },
@@ -74458,18 +74458,18 @@
          "context": "A group of wrestlers had a collection of weights whose median was 8 kilograms. Including a weight of 11 kilograms increased the median because more values were then above 8. The new median was the average of the two middle values, 8 and 11, so it was 9.5 kilograms. A wrestler’s weight is represented by w kilograms, and the weights give 349 + w = 392. The missing weight is 43 kilograms. A coconut harvest was 381 coconuts.",
          "prompt": "Which explanation best shows why the median changed after 11 kilograms was included?",
          "options": [
-          "Because more values were below 8, the middle pair stayed as it was.",
-          "Because 11 is larger than 8, the middle value must be 11.",
           "The middle pair became 8 and 11, so their average gave the larger median.",
-          "Because 8 was already the middle, the added value had no effect."
+          "Because 8 was already the middle, the added value had no effect.",
+          "Because more values were below 8, the middle pair stayed as it was.",
+          "Because 11 is larger than 8, the middle value must be 11."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Because 8 was already the middle, the added value had no effect.": "This wrongly assumes that adding a value cannot change the median.",
-          "Because more values were below 8, the middle pair stayed as it was.": "In fact, more values were above 8 after 11 was included.",
-          "Because 11 is larger than 8, the middle value must be 11.": "This chooses one middle value instead of averaging the two middle values."
+          "Because more values were below 8, the middle pair stayed as it was.": "The two middle values were 8 and 11, and their average was the new median.",
+          "Because 11 is larger than 8, the middle value must be 11.": "This wrongly assumes that adding a value cannot change the median.",
+          "Because 8 was already the middle, the added value had no effect.": "This chooses one middle value instead of averaging the two middle values."
          },
-         "explanation": "The two middle values were 8 and 11, and their average was the new median.",
+         "explanation": "The middle pair became 8 and 11, and their average gave the larger median of 9.5. This is because including 11 changed how the values were arranged around the middle, so more values were now above 8.",
          "anchor": "mathematics-g8-ch12-l3-a1",
          "focus": -1
         },
@@ -74566,18 +74566,18 @@
          "context": "Farooq records the class family-size data in a spreadsheet and keeps his Mathematics score in cell E5. The data contains 36 values, and the class average family size is 5.22. After ordering the values, he checks the middle positions by adding frequencies. He notices that positions 15 to 23 are all 5, so he reports a median of 5. To check his work, he enters a formula that can calculate the sum or average of a row.",
          "prompt": "Farooq wants to check the average of the 36 family-size values. Which method should he use?",
          "options": [
-          "Add only the frequencies and treat the result as the average.",
           "Divide each value by its frequency before finding the average.",
-          "Multiply each value by its frequency before finding the average.",
-          "Multiply only the value 5 by its frequency and then find the average."
+          "Multiply only the value 5 by its frequency and then find the average.",
+          "Add only the frequencies and treat the result as the average.",
+          "Multiply each value by its frequency before finding the average."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Add only the frequencies and treat the result as the average.": "Adding frequencies alone omits the required multiplication.",
-          "Multiply only the value 5 by its frequency and then find the average.": "This ignores family-size values other than 5.",
-          "Divide each value by its frequency before finding the average.": "This reverses the required operation and changes the calculation."
+          "Add only the frequencies and treat the result as the average.": "This follows the required value-by-frequency multiplication.",
+          "Divide each value by its frequency before finding the average.": "Adding frequencies alone omits the required multiplication.",
+          "Multiply only the value 5 by its frequency and then find the average.": "This reverses the required operation and changes the calculation."
          },
-         "explanation": "This follows the required value-by-frequency multiplication.",
+         "explanation": "Farooq should multiply each value by its frequency before finding the average of the 36 family-size values. This is because an average with frequencies gives extra weight to values that occur often.",
          "anchor": "mathematics-g8-ch12-l4-a7",
          "focus": 2
         },
@@ -75606,13 +75606,13 @@
          ],
          "prompt": "What comes after dividing 2x + 4 by two?",
          "options": [
+          "2x + 2",
           "2x + 4",
-          "x + 2",
           "x + 4",
-          "2x + 2"
+          "x + 2"
          ],
-         "answer": 1,
-         "explanation": "Dividing 2x + 4 by two gives x + 2.",
+         "answer": 3,
+         "explanation": "Dividing 2x + 4 by two gives x + 2. This is because dividing both terms, 2x and 4, by two leaves x and 2.",
          "src": [
           {
            "ch": 13,
@@ -76308,18 +76308,18 @@
          ],
          "prompt": "A number game starts with x. You add four, double the result, divide by two, then subtract x. What do you get?",
          "options": [
+          "You get 2 after the last subtraction.",
           "You get 4 after the last subtraction.",
           "You get x + 4 after the last subtraction.",
-          "You get 2 after the last subtraction.",
           "You get 2x + 4 after the last subtraction."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "You get x + 4 after the last subtraction.": "This forgets to remove the original x.",
-          "You get 2 after the last subtraction.": "This uses the first trick's final answer without following these steps.",
+          "You get x + 4 after the last subtraction.": "This uses the first trick's final answer without following these steps.",
+          "You get 2 after the last subtraction.": "Doubling then dividing leaves x + 4; subtracting x leaves 4.",
           "You get 2x + 4 after the last subtraction.": "This forgets that doubling and dividing undo each other."
          },
-         "explanation": "Doubling then dividing leaves x + 4; subtracting x leaves 4.",
+         "explanation": "You get 4 after the last subtraction. This is because doubling the result after adding four and then dividing by two leaves x + 4, so subtracting x cancels the x terms and leaves 4.",
          "f": [
           "1.2",
           "1.3",
@@ -76411,18 +76411,18 @@
          ],
          "prompt": "A learner doubles x and adds four. The learner then divides by two and writes 2x + 2. What should the result be?",
          "options": [
+          "The result should be x + 2, not 2x + 2.",
           "The result should be 2x – 2, not 2x + 2.",
-          "The result should be 2x + 4, not 2x + 2.",
           "The result should be x + 4, not 2x + 2.",
-          "The result should be x + 2, not 2x + 2."
+          "The result should be 2x + 4, not 2x + 2."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The result should be 2x + 4, not 2x + 2.": "This stops before doing the division.",
-          "The result should be x + 4, not 2x + 2.": "This divides 2x but leaves the added four unchanged.",
-          "The result should be 2x – 2, not 2x + 2.": "This divides 2x but wrongly changes the added four."
+          "The result should be 2x – 2, not 2x + 2.": "This stops before doing the division.",
+          "The result should be 2x + 4, not 2x + 2.": "Dividing 2x + 4 by two gives x + 2.",
+          "The result should be x + 4, not 2x + 2.": "This divides 2x but leaves the added four unchanged."
          },
-         "explanation": "Dividing 2x + 4 by two gives x + 2.",
+         "explanation": "The result after dividing by two should be x + 2. This is because dividing both the 2x term and the 4 term by two leaves x and 2.",
          "f": [
           "1.7",
           "1.8",
@@ -77358,17 +77358,17 @@
          "prompt": "The month part changes from M to 100M. Which calculation explains this change?",
          "options": [
           "Multiply by 5, then 4, then 5",
+          "Multiply by 4, then add 9, then 5",
           "Subtract 165, then split the digits",
-          "Add 6, then 9, then D",
-          "Multiply by 4, then add 9, then 5"
+          "Add 6, then 9, then D"
          ],
          "answer": 0,
          "why": {
-          "Add 6, then 9, then D": "Adding numbers does not turn M into 100M.",
-          "Multiply by 4, then add 9, then 5": "This changes the operations and does not follow their order.",
-          "Subtract 165, then split the digits": "Reading the digits happens after the code is made."
+          "Subtract 165, then split the digits": "Adding numbers does not turn M into 100M.",
+          "Add 6, then 9, then D": "This changes the operations and does not follow their order.",
+          "Multiply by 4, then add 9, then 5": "Reading the digits happens after the code is made."
          },
-         "explanation": "The three multiplications make 5 × 4 × 5 equal 100.",
+         "explanation": "The month part changes from M to 100M when you multiply by 5, then 4, then 5. This is because those three multiplications combine to 5 × 4 × 5, which is 100, and the final total is 100M + 165 + D.",
          "f": [
           "2.2",
           "2.4",
@@ -79647,12 +79647,12 @@
          ],
          "prompt": "After one first-box choice, how many orders remain for the other digits?",
          "options": [
-          "Six",
+          "Two",
           "Three",
-          "Two"
+          "Six"
          ],
-         "answer": 2,
-         "explanation": "After the first choice, two orders remain.",
+         "answer": 0,
+         "explanation": "After one first-box choice, two orders remain for the other digits. This is because three digits can be placed in six ways, and products with the same multiplier form pairs, so one choice leaves two orders.",
          "src": [
           {
            "ch": 13,
@@ -81078,17 +81078,17 @@
          "prompt": "The cards 47 and 74 are reversals. Which steps check their difference for divisibility by 9?",
          "options": [
           "Subtract 47 from 74, then divide by 9.",
+          "Subtract 31 from 74, then divide by 9.",
           "Add 47 to 74, then divide by 9.",
-          "Add 47 to 74, then divide by 11.",
-          "Subtract 31 from 74, then divide by 9."
+          "Add 47 to 74, then divide by 11."
          ],
          "answer": 0,
          "why": {
-          "Add 47 to 74, then divide by 11.": "It uses addition and the sum rule instead of the difference.",
-          "Subtract 31 from 74, then divide by 9.": "It subtracts the wrong given reversal, which is 31.",
-          "Add 47 to 74, then divide by 9.": "It adds the numbers and then uses the difference rule."
+          "Add 47 to 74, then divide by 9.": "It uses addition and the sum rule instead of the difference.",
+          "Add 47 to 74, then divide by 11.": "It subtracts the wrong given reversal, which is 31.",
+          "Subtract 31 from 74, then divide by 9.": "It adds the numbers and then uses the difference rule."
          },
-         "explanation": "This subtracts the reversal and then applies the divisibility-by-9 rule.",
+         "explanation": "Subtract 47 from 74, then divide by 9 to check their difference for divisibility by 9. This is because the difference trick uses the difference between a two-digit number and its reversal, and that difference is divisible by 9.",
          "f": [
           "6.1",
           "6.2",
@@ -81170,18 +81170,18 @@
          ],
          "prompt": "A two-digit card has matching digits. What should the child change before using the reversal trick?",
          "options": [
-          "Change one digit so both digits match again.",
-          "Keep the card because every reversal works.",
           "Use three digits and cycle them instead.",
-          "Change one digit so the digits differ."
+          "Keep the card because every reversal works.",
+          "Change one digit so the digits differ.",
+          "Change one digit so both digits match again."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "Change one digit so both digits match again.": "The reversal trick requires the two digits to be different.",
           "Keep the card because every reversal works.": "You forget that different digits are required.",
-          "Change one digit so both digits match again.": "Matching digits again still break the required condition.",
-          "Use three digits and cycle them instead.": "Cycling three digits uses another trick, not this one."
+          "Use three digits and cycle them instead.": "Matching digits again still break the required condition."
          },
-         "explanation": "The reversal trick requires the two digits to be different.",
+         "explanation": "Change one digit so the digits differ before using the reversal trick. This is because a two-digit number needs different digits for the difference trick, so matching digits do not meet this rule.",
          "f": [
           "6.1"
          ],
@@ -83456,7 +83456,7 @@
           "computed"
          ],
          "prompt": "A triangular pattern on a laddoo box is drawn in a grid with 8 rows and 7 columns of square spaces. If the pattern fills exactly half the grid, how many square spaces does it fill?",
-         "explanation": "The full grid contains 56 square spaces. The triangular pattern fills exactly half of the grid. (8 x 7) divided by 2 = 28 square spaces.",
+         "explanation": "The triangular pattern fills 28 square spaces. This is because the rectangle has side lengths 8 and 7, so multiplying them gives 56 square spaces, and a triangle has half its rectangle's area.",
          "steps": [
           "The full grid contains 56 square spaces.",
           "The triangular pattern fills exactly half of the grid.",
@@ -83522,12 +83522,12 @@
           "unit": "square"
          },
          "options": [
-          "15",
           "56",
-          "14",
-          "28"
+          "28",
+          "15",
+          "14"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
           "14": "You used one quarter of the grid instead of one half.",
           "15": "You added the rows and columns instead of multiplying them.",
@@ -83625,18 +83625,18 @@
          ],
          "prompt": "A triangle sits inside a rectangle with matching base and height. How should its area be found?",
          "options": [
+          "Multiply base by height, then take all.",
           "Add base and height, then take half.",
           "Multiply base by height, then take half.",
-          "Multiply base by height, then take all.",
           "Multiply base by height, then subtract it."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Multiply base by height, then take all.": "Taking all would use the rectangle's area, not the triangle's.",
-          "Add base and height, then take half.": "Adding sides does not measure the filled area.",
+          "Add base and height, then take half.": "This matches the triangle's half-rectangle area rule.",
+          "Multiply base by height, then take all.": "Adding sides does not measure the filled area.",
           "Multiply base by height, then subtract it.": "Subtracting gives no matching area rule."
          },
-         "explanation": "This matches the triangle's half-rectangle area rule.",
+         "explanation": "The triangle's area is found by multiplying the base by the height, then taking half. This is because the outer rectangle's side lengths become the base and height, and a triangle has half its rectangle's area.",
          "f": [
           "2.3",
           "2.4",
@@ -83669,18 +83669,18 @@
          ],
          "prompt": "A slanted triangle has a base and a matching height. Which area method is safe?",
          "options": [
-          "Use base plus height, then count the empty space.",
+          "Use half of base times height, just like any triangle.",
           "Use all of base times height, like its outer rectangle.",
           "Use half of base plus height, like two separate halves.",
-          "Use half of base times height, just like any triangle."
+          "Use base plus height, then count the empty space."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Use base plus height, then count the empty space.": "This rule works for every type of triangle.",
           "Use all of base times height, like its outer rectangle.": "Using all would find the rectangle's area instead.",
-          "Use half of base plus height, like two separate halves.": "Adding height does not follow the half-area rule.",
-          "Use base plus height, then count the empty space.": "Counting empty space does not give the triangle's area."
+          "Use half of base plus height, like two separate halves.": "Adding height does not follow the half-area rule."
          },
-         "explanation": "This rule works for every type of triangle.",
+         "explanation": "The safe method is to use half of base multiplied by height, just like any triangle. This is because the rectangle's side lengths become the base and height, and a triangle has half its rectangle's area, which works for every type of triangle.",
          "f": [
           "2.6",
           "2.7"
@@ -84213,12 +84213,12 @@
          "prompt": "What can OD and OB be used for?",
          "options": [
           "Comparing two triangles",
-          "Finding the area of ABC",
+          "Finding a shared side",
           "Calculating BY",
-          "Finding a shared side"
+          "Finding the area of ABC"
          ],
          "answer": 0,
-         "explanation": "OD and OB can be bases for comparing two of the triangles.",
+         "explanation": "OD and OB can be used as bases for comparing two triangles. This is because those two triangles have the same altitude, so using OD and OB as bases lets us compare them.",
          "src": [
           {
            "ch": 14,
@@ -86694,16 +86694,16 @@
          "options": [
           "The length is AC, and the width is half of BD.",
           "The length is half of AC, and the width is BD.",
-          "The length is half of BD, and the width is AC.",
-          "The length is BD, and the width is half of AC."
+          "The length is BD, and the width is half of AC.",
+          "The length is half of BD, and the width is AC."
          ],
          "answer": 0,
          "why": {
           "The length is half of AC, and the width is BD.": "It swaps the roles of the two diagonals.",
-          "The length is BD, and the width is half of AC.": "It swaps the roles of the two diagonals.",
-          "The length is half of BD, and the width is AC.": "It uses half of the wrong diagonal for each measurement."
+          "The length is half of BD, and the width is AC.": "It swaps the roles of the two diagonals.",
+          "The length is BD, and the width is half of AC.": "It uses half of the wrong diagonal for each measurement."
          },
-         "explanation": "AC gives the length, while half of BD gives the width.",
+         "explanation": "The joined rectangle has length AC and width half of BD. This is because the diagonals of a rhombus are perpendicular bisectors, so they cross at right angles through each other’s middles and half of BD is the width.",
          "f": [
           "5.5",
           "5.6",
@@ -87344,7 +87344,7 @@
           "computed"
          ],
          "prompt": "A cricket field is 14 metres long and 5 metres wide. What is its area in square metres?",
-         "explanation": "The field is 14 metres long and 5 metres wide. The area is 14 x 5 = 70 square metres. The area is 70 square metres.",
+         "explanation": "The cricket field has an area of 70 square metres. This is because a rectangle's area is length multiplied by width, so 14 metres multiplied by 5 metres gives 70 square metres.",
          "steps": [
           "The field is 14 metres long and 5 metres wide.",
           "The area is 14 x 5 = 70 square metres.",
@@ -87412,12 +87412,12 @@
           "unit": "m"
          },
          "options": [
-          "19",
-          "140",
           "70",
-          "38"
+          "19",
+          "38",
+          "140"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
           "19": "You added the dimensions instead of multiplying them.",
           "38": "You calculated the perimeter instead of the area.",
@@ -87914,18 +87914,18 @@
          "context": "A student is finding the area of a triangular sign. They draw the helping rectangle so that one side matches the triangle’s base and the other matches its height. Dropping the altitudes from X and Y helps them see that each triangle has half the area of the rectangle. They also notice that the shown triangle’s area can be found by subtracting the areas of two other triangles. Next, they must choose the correct calculation.",
          "prompt": "What should the student do next after drawing the helping rectangle?",
          "options": [
-          "Add the areas of the two other triangles to find the shown triangle’s area.",
           "Choose only one rectangle side and use it as both the base and the height.",
-          "Use both rectangle side lengths as the triangle’s base and height in the half-base-times-height calculation.",
-          "Use the whole area of the rectangle because it covers the triangle’s area."
+          "Use the whole area of the rectangle because it covers the triangle’s area.",
+          "Add the areas of the two other triangles to find the shown triangle’s area.",
+          "Use both rectangle side lengths as the triangle’s base and height in the half-base-times-height calculation."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Add the areas of the two other triangles to find the shown triangle’s area.": "The two areas must be subtracted.",
-          "Use the whole area of the rectangle because it covers the triangle’s area.": "This forgets the half-area rule.",
-          "Choose only one rectangle side and use it as both the base and the height.": "Both base and height are needed."
+          "Add the areas of the two other triangles to find the shown triangle’s area.": "This uses the required base and height.",
+          "Choose only one rectangle side and use it as both the base and the height.": "The two areas must be subtracted.",
+          "Use the whole area of the rectangle because it covers the triangle’s area.": "Both base and height are needed."
          },
-         "explanation": "This uses the required base and height.",
+         "explanation": "To find the triangle’s area after drawing the helping rectangle, use the two rectangle side lengths as the base and height, multiply them, and take half. This is because dropping the altitudes shows the triangle has half the rectangle’s area, so those outer side lengths give the needed base and height.",
          "anchor": "mathematics-g8-ch14-l2-a1",
          "focus": -1
         },
@@ -88102,18 +88102,18 @@
          "context": "A community workshop team is preparing a geometric display. They join BD on a quadrilateral, producing two triangular parts, and combine the triangle measurements to obtain the whole area. For a parallelogram, they cut it into a triangle and a trapezium, then rearrange the pieces into rectangle ABYX. AX is the height, and DC and XY are equal because DX and CY are equal.",
          "prompt": "What would happen to the total area if the triangle and trapezium were rearranged into rectangle ABYX?",
          "options": [
-          "The rearranged pieces would cover only part of the parallelogram.",
-          "The rectangle would gain area during the rearrangement.",
           "Both arrangements would retain the same total area.",
+          "The rectangle would gain area during the rearrangement.",
+          "The rearranged pieces would cover only part of the parallelogram.",
           "The total would change because the pieces would have a new shape."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "The rearranged pieces would cover only part of the parallelogram.": "Rearranging the pieces does not change their total area.",
           "The rectangle would gain area during the rearrangement.": "A dissection rearranges pieces without changing their total area.",
-          "The rearranged pieces would cover only part of the parallelogram.": "The triangle and trapezium together form the whole parallelogram.",
           "The total would change because the pieces would have a new shape.": "Changing the arrangement of the pieces does not change their total area."
          },
-         "explanation": "Rearranging the pieces does not change their total area.",
+         "explanation": "Both arrangements keep the same total area after the pieces are rearranged into rectangle ABYX. This is because cutting and rearranging pieces can change a parallelogram into a rectangle with the same area.",
          "anchor": "mathematics-g8-ch14-l4-t1",
          "focus": -1
         },

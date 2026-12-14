@@ -1488,18 +1488,18 @@
          ],
          "prompt": "123456789 can be written as a product of three primes. Another student finds another product of three primes. What must be true?",
          "options": [
-          "It uses three different primes, because many products can match.",
           "It cannot exist, because a prime product has one fixed order.",
+          "It uses three different primes, because many products can match.",
           "It uses one shared prime and two different primes.",
           "It uses the same three primes, possibly in another order."
          ],
          "answer": 3,
          "why": {
-          "It cannot exist, because a prime product has one fixed order.": "This mistake confuses uniqueness with having one fixed order.",
-          "It uses three different primes, because many products can match.": "This mistake believes different prime sets can make the same number.",
+          "It uses three different primes, because many products can match.": "This mistake confuses uniqueness with having one fixed order.",
+          "It cannot exist, because a prime product has one fixed order.": "This mistake believes different prime sets can make the same number.",
           "It uses one shared prime and two different primes.": "This mistake assumes only one prime must stay the same."
          },
-         "explanation": "Prime factorisation is unique apart from order.",
+         "explanation": "Another product of three primes for 123456789 must use the same three primes, possibly in another order. This is because each prime factorisation is unique apart from order, so another product cannot have different primes.",
          "f": [
           "2.7",
           "2.10"
@@ -3451,16 +3451,16 @@
          "options": [
           "p must be one of the factors p1 through pn.",
           "p must be different from every listed factor.",
-          "p must appear exactly once in the list.",
-          "p must be the only factor of a squared."
+          "p must be the only factor of a squared.",
+          "p must appear exactly once in the list."
          ],
          "answer": 0,
          "why": {
           "p must be different from every listed factor.": "The learner thinks divisibility means a factor must be different.",
-          "p must be the only factor of a squared.": "The learner confuses one factor with the only factor.",
-          "p must appear exactly once in the list.": "The learner assumes repeated factors are impossible."
+          "p must appear exactly once in the list.": "The learner confuses one factor with the only factor.",
+          "p must be the only factor of a squared.": "The learner assumes repeated factors are impossible."
          },
-         "explanation": "The text gives this exact conclusion.",
+         "explanation": "After prime factorising a, p must be one of the factors p1 through pn. This is because p is prime, so when p divides a squared, p divides a, and a is a product of primes, which means p is among those prime factors.",
          "f": [
           "4.8",
           "4.9",
@@ -4778,18 +4778,18 @@
          ],
          "prompt": "A ribbon has 5 equal pieces, each √3 cm long. Is the total length rational?",
          "options": [
+          "No; only multiplying √3 by 3 gives irrational results.",
           "Yes; any whole-number multiplier makes √3 rational.",
           "No; 5 is non-zero rational and √3 is irrational.",
-          "Yes; rational 5 must remove the irrational part.",
-          "No; only multiplying √3 by 3 gives irrational results."
+          "Yes; rational 5 must remove the irrational part."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Yes; rational 5 must remove the irrational part.": "A rational multiplier does not remove irrationality.",
-          "No; only multiplying √3 by 3 gives irrational results.": "This mistakes one example for the general product rule.",
-          "Yes; any whole-number multiplier makes √3 rational.": "This confuses rational factors with rational products."
+          "Yes; any whole-number multiplier makes √3 rational.": "The product of non-zero rational 5 and irrational √3 is irrational.",
+          "Yes; rational 5 must remove the irrational part.": "This mistakes one example for the general product rule.",
+          "No; only multiplying √3 by 3 gives irrational results.": "This confuses rational factors with rational products."
          },
-         "explanation": "The product of non-zero rational 5 and irrational √3 is irrational.",
+         "explanation": "The total length is irrational. This is because an irrational number stays irrational when multiplied by a non-zero rational number.",
          "f": [
           "6.1",
           "6.6",
@@ -4823,17 +4823,17 @@
          "prompt": "A machine cuts √3 metres of cloth each minute. It must cut 3 metres. Is the time rational?",
          "options": [
           "No; 3 is non-zero rational and √3 is irrational.",
-          "Yes; any quotient with a rational number must be rational.",
+          "Yes; dividing by irrational √3 always gives a rational time.",
           "No; only division by rational 3 can give an irrational time.",
-          "Yes; dividing by irrational √3 always gives a rational time."
+          "Yes; any quotient with a rational number must be rational."
          ],
          "answer": 0,
          "why": {
-          "Yes; dividing by irrational √3 always gives a rational time.": "Dividing by an irrational number does not guarantee a rational result.",
+          "Yes; any quotient with a rational number must be rational.": "Dividing by an irrational number does not guarantee a rational result.",
           "No; only division by rational 3 can give an irrational time.": "Division by rational 3 can also produce an irrational result.",
-          "Yes; any quotient with a rational number must be rational.": "One rational number does not make every quotient rational."
+          "Yes; dividing by irrational √3 always gives a rational time.": "One rational number does not make every quotient rational."
          },
-         "explanation": "A non-zero rational divided by an irrational number stays irrational.",
+         "explanation": "The time needed is irrational. This is because a non-zero rational number and an irrational number give an irrational result.",
          "f": [
           "6.1",
           "6.6"
@@ -5032,18 +5032,18 @@
          "context": "A packaging worker has two counts of identical items and wants to arrange them into equal groups. Checking one count against the other with Euclid’s division algorithm shows whether the division is exact; any remainder must be smaller than the divisor. The worker also needs the highest common factor of the counts. In another task, a familiar irrational number is written as a fraction, and the worker examines the denominator’s prime factors before deciding how to justify its irrationality.",
          "prompt": "What should the worker do with the denominator to help justify the familiar irrational number?",
          "options": [
-          "Use Euclid’s division algorithm to find the number’s decimal expansion.",
-          "Assume that every denominator must be prime.",
+          "Use its prime factors and the theorem to support the irrationality proof.",
           "Declare the denominator itself irrational without further proof.",
-          "Use its prime factors and the theorem to support the irrationality proof."
+          "Assume that every denominator must be prime.",
+          "Use Euclid’s division algorithm to find the number’s decimal expansion."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Declare the denominator itself irrational without further proof.": "The irrationality of the denominator does not automatically prove that the number is irrational.",
-          "Assume that every denominator must be prime.": "The theorem states that composite numbers have unique prime-factor products; it does not require every denominator to be prime.",
-          "Use Euclid’s division algorithm to find the number’s decimal expansion.": "The algorithm concerns divisibility, while finding the decimal expansion is associated with the denominator’s prime factorisation."
+          "Use Euclid’s division algorithm to find the number’s decimal expansion.": "The theorem helps prove that many familiar numbers are irrational.",
+          "Assume that every denominator must be prime.": "The irrationality of the denominator does not automatically prove that the number is irrational.",
+          "Declare the denominator itself irrational without further proof.": "The theorem states that composite numbers have unique prime-factor products; it does not require every denominator to be prime."
          },
-         "explanation": "The theorem helps prove that many familiar numbers are irrational."
+         "explanation": "To help justify the familiar irrational number, use the denominator’s prime factors and the theorem to support the irrationality proof. This is because unique prime-factor products help prove irrationality, and the theorem says that if a prime p divides a squared, then p divides a."
         },
         {
          "type": "mcq",
@@ -7299,7 +7299,7 @@
           "p(2) with value –4, because input 2 uses the value at 0.": "This uses the value at input 0 instead of input 2.",
           "p(0) with value –6, because the input is written before p.": "This writes input 0 instead of the actual input."
          },
-         "explanation": "It writes p(2) and gives its correct value, –6.",
+         "explanation": "The record is p(2) with value −6: to find p(k), replace x with k. This is because substituting x = 2 into x² − 3x − 4 gives a value of −6.",
          "f": [
           "2.2",
           "2.3",
@@ -11173,18 +11173,18 @@
          "context": "Begin with the quadratic polynomial p(x) = 2x2 – 8x + 6. A learner is preparing a maths explanation about the values that make it zero. Splitting –8x into two terms with product 12x2 gives (2x – 2)(x – 3) = 2(x – 1)(x – 3). The values are 1 and 3, and multiplying them gives 3. The learner must explain the role of k and decide what to do if the expression becomes 3x2 + 5x – 2.",
          "prompt": "What should the learner record as the product of the two zeroes found in the case?",
          "options": [
-          "Take the constant multiplier, 2, as the product of the zeroes.",
           "Use the constant term, 6, as the product of the zeroes.",
-          "Multiply 1 and 3 to obtain 3.",
-          "Use the product 12x2 of the two new terms as the product of the zeroes."
+          "Use the product 12x2 of the two new terms as the product of the zeroes.",
+          "Take the constant multiplier, 2, as the product of the zeroes.",
+          "Multiply 1 and 3 to obtain 3."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Take the constant multiplier, 2, as the product of the zeroes.": "The multiplier is 2, while the product of the zeroes is 1 × 3 = 3.",
-          "Use the product 12x2 of the two new terms as the product of the zeroes.": "12x2 is required for splitting the middle term, not for multiplying the zeroes.",
-          "Use the constant term, 6, as the product of the zeroes.": "The constant term is 6, while the product of the zeroes is 1 × 3 = 3."
+          "Take the constant multiplier, 2, as the product of the zeroes.": "The zeroes are 1 and 3, and 1 × 3 = 3.",
+          "Use the constant term, 6, as the product of the zeroes.": "The multiplier is 2, while the product of the zeroes is 1 × 3 = 3.",
+          "Use the product 12x2 of the two new terms as the product of the zeroes.": "The constant term is 6, while the product of the zeroes is 1 × 3 = 3."
          },
-         "explanation": "The zeroes are 1 and 3, and 1 × 3 = 3."
+         "explanation": "The learner should multiply the two zeroes, 1 and 3, to obtain a product of 3. This is because factorising p(x) = 2x² - 8x + 6 gives 2(x - 1)(x - 3), so the zeroes are 1 and 3 and their product is 1 × 3 = 3."
         }
        ]
       }
@@ -12822,18 +12822,18 @@
          ],
          "prompt": "These train lines lie on one line. They are coincident. How many solutions does their equation pair have?",
          "options": [
-          "It has two common solutions.",
+          "It has one common solution.",
           "It has no common solution.",
-          "It has infinitely many solutions.",
-          "It has one common solution."
+          "It has two common solutions.",
+          "It has infinitely many solutions."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "It has two common solutions.": "Coincident lines have infinitely many common solutions, not one.",
           "It has no common solution.": "Thinks coincident lines behave like parallel lines.",
-          "It has one common solution.": "Thinks one shared line has only one shared point.",
-          "It has two common solutions.": "Thinks two points are enough to make a coincident pair."
+          "It has one common solution.": "Thinks two points are enough to make a coincident pair."
          },
-         "explanation": "Coincident lines have infinitely many common solutions, not one.",
+         "explanation": "The pair has infinitely many common solutions. This is because coincident lines lie on the same line, so they meet at every point on that line.",
          "f": [
           "2.10",
           "2.11",
@@ -14691,18 +14691,18 @@
          ],
          "prompt": "You found the first variable in a pair of delivery rules. What should you do next?",
          "options": [
-          "Solve the pair again in the same direction.",
-          "Change both equations into new equations.",
           "Check the result by adding the equations.",
-          "Put that variable back to find the other."
+          "Change both equations into new equations.",
+          "Put that variable back to find the other.",
+          "Solve the pair again in the same direction."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "Solve the pair again in the same direction.": "The first variable is substituted back to find the other.",
           "Change both equations into new equations.": "This changes the equations instead of finding the other variable.",
-          "Solve the pair again in the same direction.": "This repeats the same step without using the first result.",
-          "Check the result by adding the equations.": "This does not follow the substitution method."
+          "Check the result by adding the equations.": "This repeats the same step without using the first result."
          },
-         "explanation": "The first variable is substituted back to find the other.",
+         "explanation": "After finding the first variable, substitute it back to find the other. This is because you wrote one variable in terms of the other, so putting the first variable into that expression finds the other.",
          "f": [
           "4.4"
          ],
@@ -18497,18 +18497,18 @@
          ],
          "prompt": "The equation 4x – 3x² + 2 = 0 is quadratic. A student says its terms must already be in standard form. What should the student do?",
          "options": [
-          "Rewrite it as 3x² – 4x – 2 = 0.",
           "Rewrite it as –3x² + 4x – 2 = 0.",
           "Rewrite it as –3x² + 4x + 2 = 0.",
+          "Rewrite it as 3x² – 4x – 2 = 0.",
           "Rewrite it as 4x + 2 – 3x² = 0."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Rewrite it as 3x² – 4x – 2 = 0.": "Rearranging does not change the signs of the terms.",
-          "Rewrite it as –3x² + 4x – 2 = 0.": "The constant term stays positive when the terms are reordered.",
+          "Rewrite it as 3x² – 4x – 2 = 0.": "Putting the x² term first makes it standard form.",
+          "Rewrite it as –3x² + 4x – 2 = 0.": "Rearranging does not change the signs of the terms.",
           "Rewrite it as 4x + 2 – 3x² = 0.": "The squared term must come before the x term."
          },
-         "explanation": "Putting the x² term first makes it standard form.",
+         "explanation": "The student should rewrite the equation as –3x² + 4x + 2 = 0, with the x² term first. This is because polynomial terms are written in descending order of degrees, so the term with degree 2 comes before the terms with degrees 1 and 0.",
          "f": [
           "2.1",
           "2.3",
@@ -19938,18 +19938,18 @@
          ],
          "prompt": "A repair shop has the polynomial 6x² − x − 2. One factor is 2x + 1. Which factor completes it?",
          "options": [
-          "2x − 2",
           "6x + 1",
-          "3x − 2",
-          "3x + 2"
+          "3x + 2",
+          "2x − 2",
+          "3x − 2"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "2x − 2": "It changes the needed final constant.",
-          "3x + 2": "It changes the sign of the needed final constant.",
-          "6x + 1": "It creates terms that do not match the polynomial."
+          "2x − 2": "Multiplying (2x + 1)(3x − 2) gives 6x² − x − 2.",
+          "6x + 1": "It changes the needed final constant.",
+          "3x + 2": "It creates terms that do not match the polynomial."
          },
-         "explanation": "Multiplying (2x + 1)(3x − 2) gives 6x² − x − 2.",
+         "explanation": "The factor that completes 6x² − x − 2 is 3x − 2. This is because we can split the middle term −x as 3x − 4x, so we can factorise 6x² − x − 2 as (2x + 1)(3x − 2).",
          "f": [
           "4.10"
          ],
@@ -20040,18 +20040,18 @@
          ],
          "prompt": "A puzzle has one repeated linear factor. How should its root appear on the answer card?",
          "options": [
-          "Once, no matter how many copies appear.",
           "Once for each copy of that repeated factor.",
+          "Once, no matter how many copies appear.",
           "After the middle term has been split.",
           "As two different roots after the factor is repeated."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Once, no matter how many copies appear.": "It ignores the extra copy of the repeated factor.",
+          "Once, no matter how many copies appear.": "The root is repeated for each repeated factor.",
           "After the middle term has been split.": "It confuses repeated factors with the middle-term splitting step.",
           "As two different roots after the factor is repeated.": "It confuses repeated copies with different roots."
          },
-         "explanation": "The root is repeated for each repeated factor.",
+         "explanation": "The root should appear once for each copy of the repeated factor. This is because each linear factor is set equal to zero to find the roots, so every repeated copy gives the same root again.",
          "f": [
           "4.11"
          ],
@@ -21253,18 +21253,18 @@
          ],
          "prompt": "A playground equation is x² + 7x − 60 = 0, with discriminant 289. Which result gives usable playground sides?",
          "options": [
-          "Use neither root; the quadratic formula gives no usable values.",
+          "Use 5; the sides are 5 metres and 12 metres.",
           "Use −12; the sides are −12 metres and −5 metres.",
           "Use both roots; one playground side may be negative.",
-          "Use 5; the sides are 5 metres and 12 metres."
+          "Use neither root; the quadratic formula gives no usable values."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Use neither root; the quadratic formula gives no usable values.": "The formula gives 5 and −12, but only 5 is positive.",
           "Use −12; the sides are −12 metres and −5 metres.": "This wrongly chooses a negative root for a side length.",
-          "Use both roots; one playground side may be negative.": "This confuses equation roots with possible playground sides.",
-          "Use neither root; the quadratic formula gives no usable values.": "This misses the positive root 5."
+          "Use both roots; one playground side may be negative.": "This confuses equation roots with possible playground sides."
          },
-         "explanation": "The formula gives 5 and −12, but only 5 is positive.",
+         "explanation": "Use 5; the sides are 5 metres and 12 metres. This is because the quadratic formula gives 5 and −12, but a distance must be positive, so −12 is ignored and 5 is kept.",
          "f": [
           "6.4",
           "6.5",
@@ -21385,18 +21385,18 @@
          ],
          "prompt": "A polynomial is written as (x + 12)(x − 5). A student says its zeroes must be positive. How should this be corrected?",
          "options": [
-          "5 is a zero because zeroes cannot be negative.",
           "Neither is a zero because the factors must be equal.",
+          "Both 5 and −12 are zeroes; only 5 can be a distance.",
           "Both are zeroes, but neither can be a distance.",
-          "Both 5 and −12 are zeroes; only 5 can be a distance."
+          "5 is a zero because zeroes cannot be negative."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "5 is a zero because zeroes cannot be negative.": "A zero can be negative; positivity matters for the distance.",
-          "Both are zeroes, but neither can be a distance.": "This wrongly treats the negative root as impossible for a distance.",
-          "Neither is a zero because the factors must be equal.": "A product is zero when either factor is zero, not when factors match."
+          "5 is a zero because zeroes cannot be negative.": "Factoring gives both roots, and positivity only matters for a distance.",
+          "Neither is a zero because the factors must be equal.": "A zero can be negative; positivity matters for the distance.",
+          "Both are zeroes, but neither can be a distance.": "This wrongly treats the negative root as impossible for a distance."
          },
-         "explanation": "Factoring gives both roots, and positivity only matters for a distance.",
+         "explanation": "Both 5 and −12 are zeroes; only 5 can be a distance. This is because the zeroes of a quadratic polynomial are the same as its equation's roots, and a distance must be positive, so only 5 is kept as a distance.",
          "f": [
           "6.7",
           "6.9",
@@ -24647,18 +24647,18 @@
          ],
          "prompt": "A child says any list with different terms is an arithmetic progression. The list 1, 2, 3, 4 has different terms. Why is your test flawed?",
          "options": [
-          "Equal steps need every term to be different.",
+          "Equal steps matter, not different terms.",
           "Different terms always mean different steps.",
           "Repeated terms always cause changing steps.",
-          "Equal steps matter, not different terms."
+          "Equal steps need every term to be different."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Equal steps need every term to be different.": "Equal consecutive differences make an arithmetic progression.",
           "Different terms always mean different steps.": "It wrongly connects different terms with equal differences.",
-          "Repeated terms always cause changing steps.": "It wrongly thinks repeated terms make differences change.",
-          "Equal steps need every term to be different.": "It confuses equal differences with different term values."
+          "Repeated terms always cause changing steps.": "It wrongly thinks repeated terms make differences change."
          },
-         "explanation": "Equal consecutive differences make an arithmetic progression.",
+         "explanation": "Consecutive terms having equal differences makes an arithmetic progression; different terms do not. This is because each term comes from adding one fixed number to the term before it, so the common difference is fixed.",
          "f": [
           "2.6",
           "2.8"
@@ -27404,18 +27404,18 @@
          ],
          "prompt": "The forward row from 1 to 100 totals 5050. What totals both rows together?",
          "options": [
-          "5050, because one row is ignored",
           "100, because the first pair is used",
-          "Twice 5050, because both rows are added",
-          "101, because one pair is used"
+          "101, because one pair is used",
+          "5050, because one row is ignored",
+          "Twice 5050, because both rows are added"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "5050, because one row is ignored": "This ignores the reversed row that was also added.",
-          "101, because one pair is used": "This uses one pair instead of the two full rows.",
-          "100, because the first pair is used": "This uses the first pair instead of the two full rows."
+          "5050, because one row is ignored": "Adding two rows gives twice the original sum.",
+          "100, because the first pair is used": "This ignores the reversed row that was also added.",
+          "101, because one pair is used": "This uses the first pair instead of the two full rows."
          },
-         "explanation": "Adding two rows gives twice the original sum.",
+         "explanation": "Both rows together total twice 5050, because both rows are added. This is because each pair in the forward and reverse arrangements has the same sum of 101, which means adding the arrangements gives twice the original sum.",
          "f": [
           "5.2",
           "5.5"
@@ -34888,18 +34888,18 @@
          ],
          "prompt": "Two triangular road signs have two pairs of equal corresponding angles. What must you conclude?",
          "options": [
-          "Their matching sides must be equal rather than proportional.",
-          "They cannot be similar until all three angle pairs match.",
+          "They are similar by AA, because two angle pairs match.",
           "They need three matching side ratios before becoming similar.",
-          "They are similar by AA, because two angle pairs match."
+          "They cannot be similar until all three angle pairs match.",
+          "Their matching sides must be equal rather than proportional."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "They need three matching side ratios before becoming similar.": "This wrongly treats proportional sides as an extra requirement.",
-          "They cannot be similar until all three angle pairs match.": "This wrongly assumes that AAA, not AA, is required.",
-          "Their matching sides must be equal rather than proportional.": "This wrongly confuses similarity with having equal side lengths."
+          "Their matching sides must be equal rather than proportional.": "AA needs only two equal pairs of corresponding angles.",
+          "They cannot be similar until all three angle pairs match.": "This wrongly treats proportional sides as an extra requirement.",
+          "They need three matching side ratios before becoming similar.": "This wrongly assumes that AAA, not AA, is required."
          },
-         "explanation": "AA needs only two equal pairs of corresponding angles.",
+         "explanation": "The road signs are similar by AA. This is because AA uses two pairs of equal corresponding angles, and equal corresponding angles make corresponding sides share the same ratio.",
          "f": [
           "5.6",
           "5.7"
@@ -34927,18 +34927,18 @@
          ],
          "prompt": "Two triangular floor tiles have proportional corresponding sides. What follows from the Side–Side–Side rule?",
          "options": [
-          "They are similar by AA, and all three sides are equal.",
-          "They are similar by AAA, and their corresponding sides are equal.",
           "They are similar by SSS, and their corresponding angles are equal.",
+          "They are similar by AAA, and their corresponding sides are equal.",
+          "They are similar by AA, and all three sides are equal.",
           "They are not similar, because their corresponding angles may differ."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "They are similar by AA, and all three sides are equal.": "SSS gives similarity, and proportional corresponding sides give equal corresponding angles.",
           "They are similar by AAA, and their corresponding sides are equal.": "This wrongly uses AAA and also confuses proportional sides with equal sides.",
-          "They are similar by AA, and all three sides are equal.": "This wrongly uses AA and confuses proportional sides with equal sides.",
           "They are not similar, because their corresponding angles may differ.": "This wrongly denies the equal angles that proportional corresponding sides give."
          },
-         "explanation": "SSS gives similarity, and proportional corresponding sides give equal corresponding angles.",
+         "explanation": "The floor tiles are similar by SSS, and their corresponding angles are equal. This is because SSS checks proportional corresponding sides, and proportional corresponding sides give equal corresponding angles.",
          "f": [
           "5.8",
           "5.9",
@@ -36472,18 +36472,18 @@
          "context": "A builder checks a triangular frame ABC. A brace meets AB at D and AC at E and is parallel to BC. Another bar EF is parallel to DC, so EG is parallel to DC. A bar through the midpoint of one side of the frame, parallel to another side, would bisect the third side. The builder also checks a separate quadrilateral ABCD, whose diagonals meet at O and have the given ratio, making it a trapezium.",
          "prompt": "The builder must justify drawing EG parallel to DC. Which reasoning is correct?",
          "options": [
-          "EG is parallel to DC because D and E lie on AB and AC.",
-          "EF and EG are parallel because the line through a midpoint bisects another side.",
           "EF and EG are parallel because both are parallel to DC.",
-          "EF and EG are parallel because DE is parallel to BC."
+          "EF and EG are parallel because DE is parallel to BC.",
+          "EG is parallel to DC because D and E lie on AB and AC.",
+          "EF and EG are parallel because the line through a midpoint bisects another side."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "EF and EG are parallel because DE is parallel to BC.": "DE being parallel to BC does not connect EF and EG.",
-          "EG is parallel to DC because D and E lie on AB and AC.": "The positions of D and E do not establish the required parallelism.",
-          "EF and EG are parallel because the line through a midpoint bisects another side.": "The midpoint result concerns bisecting a third side."
+          "EG is parallel to DC because D and E lie on AB and AC.": "This applies the theorem about lines parallel to the same line.",
+          "EF and EG are parallel because the line through a midpoint bisects another side.": "DE being parallel to BC does not connect EF and EG.",
+          "EF and EG are parallel because DE is parallel to BC.": "The midpoint result concerns bisecting a third side."
          },
-         "explanation": "This applies the theorem about lines parallel to the same line.",
+         "explanation": "EF and EG are parallel because both are parallel to DC. This is because lines parallel to the same line are parallel to each other.",
          "anchor": "mathematics-g10-ch6-l4-w2",
          "focus": 0
         },
@@ -43438,18 +43438,18 @@
          ],
          "prompt": "A balloon’s altitude is wanted. Which plan uses the text’s trigonometry method?",
          "options": [
-          "A triangle without a right angle using height and angle.",
-          "A circle using the balloon’s height and angle.",
           "A right triangle using the balloon’s height and angle.",
-          "An equal-sided triangle using the balloon’s height and angle."
+          "An equal-sided triangle using the balloon’s height and angle.",
+          "A triangle without a right angle using height and angle.",
+          "A circle using the balloon’s height and angle."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "An equal-sided triangle using the balloon’s height and angle.": "You treat three sides as enough, ignoring the right angle.",
-          "A triangle without a right angle using height and angle.": "You ignore the right angle needed by the text’s method.",
-          "A circle using the balloon’s height and angle.": "You wrongly replace the needed triangle with a circle."
+          "A triangle without a right angle using height and angle.": "This uses the right-triangle method for finding a balloon’s altitude.",
+          "A circle using the balloon’s height and angle.": "You treat three sides as enough, ignoring the right angle.",
+          "An equal-sided triangle using the balloon’s height and angle.": "You wrongly replace the needed triangle with a circle."
          },
-         "explanation": "This uses the right-triangle method for finding a balloon’s altitude.",
+         "explanation": "A right triangle using the balloon’s height and angle is the plan that uses trigonometry’s method. This is because trigonometry helps solve problems with right-angled triangles, and these triangles appear in real-life situations such as finding a balloon’s altitude.",
          "f": [
           "1.1",
           "1.4",
@@ -43537,7 +43537,7 @@
           "Counting the people inside a tall structure.": "Counting people does not use triangle sides and angles.",
           "Choosing a name for a tall structure.": "Choosing a name does not use triangle sides and angles."
          },
-         "explanation": "Finding height is a mathematical method covered by trigonometry.",
+         "explanation": "Finding the height of a tall structure is the task that fits an engineering method using trigonometrical ideas. This is because trigonometry helps solve problems with right-angled triangles, and these triangles appear in real-life situations such as the top of Qutub Minar.",
          "f": [
           "1.5",
           "1.8",
@@ -44494,7 +44494,7 @@
           "computed"
          ],
          "prompt": "In right triangle ABC, sin A is 3 out of 4, and hypotenuse AC has length 24 cm. What is the length of the opposite side BC in cm?",
-         "explanation": "Sine compares the opposite side BC with the hypotenuse AC. The sine ratio is 3 out of 4, and the hypotenuse is 24 cm. Multiply 24 by 3, then divide by 4; BC = 18 cm.",
+         "explanation": "The opposite side BC has length 18 cm. This is because the sine ratio 3 out of 4 means BC is three of four equal parts of the 24 cm hypotenuse AC, so 24 divided by 4 multiplied by 3 gives 18 cm.",
          "steps": [
           "Sine compares the opposite side BC with the hypotenuse AC.",
           "The sine ratio is 3 out of 4, and the hypotenuse is 24 cm.",
@@ -44553,12 +44553,12 @@
           ]
          },
          "options": [
-          "6",
+          "18",
           "32",
           "19",
-          "18"
+          "6"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
           "6": "You found only the ratio denominator instead of the side length.",
           "32": "You inverted the sine ratio."
@@ -45577,16 +45577,16 @@
          "options": [
           "Sin came with Gunter, but cos came with Moore in 1674.",
           "Cos came with Gunter, but sin came with Moore in 1674.",
-          "Sin and cos both came with Gunter in 1674.",
-          "Sin and cos both came with Moore in 1674."
+          "Sin and cos both came with Moore in 1674.",
+          "Sin and cos both came with Gunter in 1674."
          ],
          "answer": 0,
          "why": {
           "Cos came with Gunter, but sin came with Moore in 1674.": "This swaps the two signs and the two mathematicians.",
-          "Sin and cos both came with Moore in 1674.": "This overlooks Gunter's earlier use of sin.",
-          "Sin and cos both came with Gunter in 1674.": "This confuses cosinus's origin with the shortened cos sign."
+          "Sin and cos both came with Gunter in 1674.": "This overlooks Gunter's earlier use of sin.",
+          "Sin and cos both came with Moore in 1674.": "This confuses cosinus's origin with the shortened cos sign."
          },
-         "explanation": "Gunter first used sin, while Moore first used cos in 1674.",
+         "explanation": "The short sign 'sin' came first with Gunter, while the short sign 'cos' came with Moore in 1674. This is because Gunter first used 'sin', and cosine arose later to calculate the sine of a complementary angle, so Moore first used 'cos' in 1674.",
          "f": [
           "3.7",
           "3.9",
@@ -45869,11 +45869,11 @@
          "prompt": "Which sides are equal in the 45° right triangle?",
          "options": [
           "AB and BC",
-          "BC and AC",
-          "AB and AC"
+          "AB and AC",
+          "BC and AC"
          ],
          "answer": 0,
-         "explanation": "The two perpendicular sides are equal.",
+         "explanation": "AB and BC are the equal perpendicular sides of the 45° right triangle. This is because a right triangle with a 45° angle has another 45° angle, so its two perpendicular sides are equal.",
          "src": [
           {
            "ch": 8,
@@ -48073,18 +48073,18 @@
          "context": "A workshop class uses a right triangular brace ABC to explain how angles relate to side lengths. Angle A is acute. In the brace, BC is the side opposite angle A, AC is the hypotenuse, and AB is the side adjacent to angle A. The students write sine, cosine, and tangent in short forms. They also note that when angle C is studied, the positions of the sides change, so each ratio must be checked again.",
          "prompt": "The students want to calculate tan A. Which ratio should they use?",
          "options": [
+          "BC divided by AC",
           "AB divided by AC",
           "BC divided by AB",
-          "AB divided by BC",
-          "BC divided by AC"
+          "AB divided by BC"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "AB divided by BC": "This reverses the opposite and adjacent sides.",
-          "BC divided by AC": "This uses the hypotenuse instead of the adjacent side.",
-          "AB divided by AC": "This is the cosine ratio for angle A."
+          "AB divided by AC": "BC is opposite A and AB is adjacent.",
+          "AB divided by BC": "This uses the hypotenuse instead of the adjacent side.",
+          "BC divided by AC": "This is the cosine ratio for angle A."
          },
-         "explanation": "BC is opposite A and AB is adjacent.",
+         "explanation": "To calculate tan A, use BC divided by AB. This is because BC is opposite angle A and AB is adjacent to it, so tangent uses those two sides.",
          "anchor": "mathematics-g10-ch8-l2-a1",
          "focus": -1
         },
@@ -51131,18 +51131,18 @@
          ],
          "prompt": "A student wants a minar’s full height. What information is needed?",
          "options": [
-          "Find only the top angle and the student height.",
-          "Find only the foot distance and the top angle.",
           "Find the foot distance, top angle, and student height.",
-          "Find only the foot distance and the student height."
+          "Find only the foot distance and the student height.",
+          "Find only the top angle and the student height.",
+          "Find only the foot distance and the top angle."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Find only the foot distance and the student height.": "This leaves out the needed angle of elevation.",
-          "Find only the top angle and the student height.": "This leaves out the needed foot distance.",
-          "Find only the foot distance and the top angle.": "This leaves out the needed student height."
+          "Find only the top angle and the student height.": "The distance, angle, and student height are all needed.",
+          "Find only the foot distance and the top angle.": "This leaves out the needed angle of elevation.",
+          "Find only the foot distance and the student height.": "This leaves out the needed student height."
          },
-         "explanation": "The distance, angle, and student height are all needed.",
+         "explanation": "A student needs the foot distance, angle of elevation, and student height to find the minar’s full height. This is because the distance and angle work with tan A or cot A to find BC, while BD equals AE, so the student’s height is added to BC.",
          "f": [
           "2.1",
           "2.2",
@@ -53607,18 +53607,18 @@
          ],
          "prompt": "A school pole copies the tower's shadow setup on level ground. What is its shorter shadow's length?",
          "options": [
-          "3x metres",
-          "20 metres",
           "40 metres",
-          "x metres"
+          "x metres",
+          "20 metres",
+          "3x metres"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "x metres": "It repeats the unknown without solving for it.",
-          "40 metres": "It uses the extra shadow length, not the shorter shadow.",
-          "3x metres": "It keeps part of the equation instead of solving it."
+          "3x metres": "It repeats the unknown without solving for it.",
+          "40 metres": "It keeps part of the equation instead of solving it.",
+          "x metres": "The equation 3x = x + 40 gives x = 20 metres."
          },
-         "explanation": "The equation 3x = x + 40 gives x = 20 metres.",
+         "explanation": "The shorter shadow has length 20 metres. This is because the longer shadow is 40 metres more than x, so putting one equation into the other gives 3x = x + 40, which means x = 20 metres.",
          "f": [
           "5.5",
           "5.8",
@@ -54145,18 +54145,18 @@
          ],
          "prompt": "The river calculation gives AD = 3√3 metres and BD = 3 metres. A child says the width is 3√3 metres. Why is this wrong?",
          "options": [
-          "The bridge must be added twice.",
-          "√3 cannot appear in a river width.",
+          "AD and BD have different colours.",
           "The width must also include BD.",
-          "AD and BD have different colours."
+          "The bridge must be added twice.",
+          "√3 cannot appear in a river width."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "AD and BD have different colours.": "This mistake compares names instead of using the calculation.",
-          "√3 cannot appear in a river width.": "This mistake believes √3 is not allowed.",
-          "The bridge must be added twice.": "This mistake repeats a length instead of adding different parts."
+          "The bridge must be added twice.": "The full width includes both AD and BD.",
+          "√3 cannot appear in a river width.": "This mistake compares names instead of using the calculation.",
+          "AD and BD have different colours.": "This mistake repeats a length instead of adding different parts."
          },
-         "explanation": "The full width includes both AD and BD.",
+         "explanation": "The river width must include BD as well as AD. This is because the river width is 3(√3 + 1) metres, which equals 3√3 + 3 metres and so includes both AD and BD.",
          "f": [
           "6.11",
           "6.12",
@@ -57434,12 +57434,12 @@
          ],
          "prompt": "Which distance is shortest from the centre to tangent XY?",
          "options": [
-          "XY",
+          "OQ",
           "OP",
-          "OQ"
+          "XY"
          ],
          "answer": 1,
-         "explanation": "OP is the shortest distance from the centre to the tangent.",
+         "explanation": "OP is the shortest distance from the centre to tangent XY. This is because OP is the radius at the point of contact, and the radius at that point is perpendicular to the tangent, so it meets XY at a right angle.",
          "src": [
           {
            "ch": 10,
@@ -59983,18 +59983,18 @@
          "context": "A circular garden is being used for a geometry activity. One student stands outside the garden and draws two tangent segments to it. The centre is connected to that student's position, and the two resulting right triangles are compared. A second student stands inside the garden, while a visitor stands on its boundary and attempts a tangent construction.",
          "prompt": "If the centre-to-student line is drawn for another student outside the garden, what property should it have?",
          "options": [
-          "It should be one of the two tangent segments.",
           "It should bisect the angle between the two tangents.",
-          "It should meet the garden at one point.",
-          "It should pass through both points of contact."
+          "It should be one of the two tangent segments.",
+          "It should pass through both points of contact.",
+          "It should meet the garden at one point."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "It should be one of the two tangent segments.": "That line joins the centre to the external point.",
-          "It should pass through both points of contact.": "The points of contact are where the tangents touch.",
-          "It should meet the garden at one point.": "Meeting at one point describes a tangent through the external point."
+          "It should be one of the two tangent segments.": "This is the stated property of the centre-to-external-point line.",
+          "It should meet the garden at one point.": "The points of contact are where the tangents touch.",
+          "It should pass through both points of contact.": "Meeting at one point describes a tangent through the external point."
          },
-         "explanation": "This is the stated property of the centre-to-external-point line.",
+         "explanation": "The centre-to-student line should bisect the angle between the two tangents. This is because the right triangles OQP and ORP are congruent by the RHS rule, so the two angles at the outside point P are equal.",
          "anchor": "mathematics-g10-ch10-l4-w2",
          "focus": -1
         }
@@ -63089,18 +63089,18 @@
          ],
          "prompt": "A circular path has radius r. A child walks through q degrees of it. What arc length is walked?",
          "options": [
-          "Divide the whole circle: 360 × 2πr ÷ q.",
-          "Use the whole circle: 2πr × q.",
+          "Use one degree: 2πr ÷ 360.",
           "Use q degrees: q × 2πr ÷ 360.",
-          "Use one degree: 2πr ÷ 360."
+          "Use the whole circle: 2πr × q.",
+          "Divide the whole circle: 360 × 2πr ÷ q."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Use one degree: 2πr ÷ 360.": "This gives only the length for one degree.",
-          "Use the whole circle: 2πr × q.": "This multiplies the whole circle by q.",
-          "Divide the whole circle: 360 × 2πr ÷ q.": "This divides by q instead of finding one degree first."
+          "Divide the whole circle: 360 × 2πr ÷ q.": "This gives only the length for one degree.",
+          "Use the whole circle: 2πr × q.": "The one-degree arc length is multiplied by q.",
+          "Use one degree: 2πr ÷ 360.": "This divides by q instead of finding one degree first."
          },
-         "explanation": "The one-degree arc length is multiplied by q.",
+         "explanation": "The arc walked through q degrees is q × 2πr ÷ 360. This is because a one-degree arc has length 2πr divided by 360, so q degrees multiplies that one-degree arc length by q.",
          "f": [
           "3.5",
           "3.6"
@@ -63128,18 +63128,18 @@
          ],
          "prompt": "A circular wheel turns through q degrees. It then turns through 2q degrees. How do the arc lengths compare?",
          "options": [
+          "The second arc is twice the first arc.",
           "The second arc is half the first arc.",
           "They are equal because the radius stays the same.",
-          "The second arc is twice the first arc.",
           "The second arc is 360 times the first arc."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "They are equal because the radius stays the same.": "The same radius does not make different angles give equal lengths.",
-          "The second arc is half the first arc.": "Doubling the angle makes the arc longer, not shorter.",
+          "The second arc is half the first arc.": "The same radius does not make different angles give equal lengths.",
+          "They are equal because the radius stays the same.": "Doubling the central angle doubles the arc length.",
           "The second arc is 360 times the first arc.": "The factor comes from the angle ratio, not 360."
          },
-         "explanation": "Doubling the central angle doubles the arc length.",
+         "explanation": "When the wheel turns through 2q degrees, the second arc is twice the first arc. This is because arc length is found in proportion to the central angle q, so doubling the angle doubles the length while the radius and 360 stay the same.",
          "f": [
           "3.6",
           "3.7",
@@ -63216,18 +63216,18 @@
          ],
          "prompt": "A circular wheel has radius r. Its central angle changes from q to twice q. What happens to the arc length?",
          "options": [
-          "It doubles because arc length follows the central angle.",
           "It stays the same because the radius stays the same.",
+          "It doubles because arc length follows the central angle.",
           "It halves because the central angle doubles.",
           "It becomes the whole circle length for any doubled angle."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "It stays the same because the radius stays the same.": "Arc length changes with the angle even when the radius stays the same.",
+          "It stays the same because the radius stays the same.": "Twice the central angle gives twice the arc length.",
           "It halves because the central angle doubles.": "A doubled angle gives a longer arc, not a shorter one.",
           "It becomes the whole circle length for any doubled angle.": "A doubled angle does not always make a whole circle."
          },
-         "explanation": "Twice the central angle gives twice the arc length.",
+         "explanation": "When the central angle changes from q to twice q, the arc length doubles. This is because the length is calculated by multiplying q by 2πr and dividing by 360, which means doubling q doubles the length while the radius and 360 stay the same.",
          "f": [
           "3.6",
           "3.7",
@@ -64350,18 +64350,18 @@
          ],
          "prompt": "A round table is split into one minor sector and one major sector. Which check shows they cover the whole table?",
          "options": [
-          "Add both sector areas and compare the total with one segment area",
-          "Add both segment areas and compare the total with the circle area",
           "Add both segment areas and compare the total with one sector area",
-          "Add both sector areas and compare the total with the circle area"
+          "Add both segment areas and compare the total with the circle area",
+          "Add both sector areas and compare the total with the circle area",
+          "Add both sector areas and compare the total with one segment area"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "Add both sector areas and compare the total with one segment area": "The major and minor sectors together have the whole circle’s area.",
           "Add both segment areas and compare the total with the circle area": "This uses segments, but the prompt compares the two sectors.",
-          "Add both sector areas and compare the total with one segment area": "One sector cannot supply the full circle’s area by itself.",
-          "Add both segment areas and compare the total with one sector area": "This mixes segments with a sector instead of comparing both sectors."
+          "Add both segment areas and compare the total with one sector area": "One sector cannot supply the full circle’s area by itself."
          },
-         "explanation": "The major and minor sectors together have the whole circle’s area.",
+         "explanation": "Check by adding both sector areas and comparing their total with the circle area. This is because the major and minor sectors together fill the whole circle, so their combined area equals the circle area.",
          "f": [
           "4.6",
           "4.7"
@@ -65330,18 +65330,18 @@
          "context": "A circular playground has radius r. Part of it is marked as a sector whose central angle is q, measured in degrees. The caretaker must calculate the marked area. The full playground can be treated as a sector with angle 360°, so the caretaker will use that full area and the Unitary Method. The result will be recorded as a formula for the sector area.",
          "prompt": "If q is increased while the radius r stays the same, what would happen to the marked sector area?",
          "options": [
-          "The sector area would stay the same.",
           "The sector area would become larger.",
+          "The sector area would stay the same.",
           "The sector area would become smaller.",
           "The sector area would always equal the full-circle area."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The sector area would stay the same.": "An unchanged radius does not remove the effect of the angle.",
+          "The sector area would stay the same.": "A larger angle with the same radius gives a larger sector.",
           "The sector area would become smaller.": "Increasing the angle does not reduce the area.",
           "The sector area would always equal the full-circle area.": "Only the 360-degree sector covers the whole circle."
          },
-         "explanation": "A larger angle with the same radius gives a larger sector.",
+         "explanation": "The sector area would become larger. This is because the sector area is q multiplied by πr² and divided by 360, so a larger q gives a larger result while r stays the same.",
          "anchor": "mathematics-g10-ch11-l2-t1",
          "focus": -1
         },
@@ -65550,18 +65550,18 @@
          "context": "A circular sign is being planned with two marked regions. The smaller region APB lies inside sector OAPB and is called a minor segment. Its area is found by subtracting triangle OAB from sector OAPB. The larger region AQB is called a major segment. Its area is found by subtracting the minor-segment area from the circle’s area. Together, the two segments fill the whole circle.",
          "prompt": "If the area of sector OAPB is reduced while the area of triangle OAB remains unchanged, what happens to the area of segment APB?",
          "options": [
-          "it becomes larger",
           "it becomes the area of the circle",
+          "it becomes smaller",
           "it remains unchanged",
-          "it becomes smaller"
+          "it becomes larger"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "it becomes larger": "This mistake treats subtraction as if it would increase the result.",
-          "it remains unchanged": "This mistake ignores the change in the sector’s area.",
-          "it becomes the area of the circle": "This mistake confuses the segment with the whole circle."
+          "it becomes larger": "Correct: the sector’s area is being reduced in a subtraction calculation.",
+          "it becomes the area of the circle": "This mistake treats subtraction as if it would increase the result.",
+          "it remains unchanged": "This mistake ignores the change in the sector’s area."
          },
-         "explanation": "Correct: the sector’s area is being reduced in a subtraction calculation.",
+         "explanation": "The area of segment APB becomes smaller. This is because the segment area equals the sector area minus the triangle area, so reducing sector OAPB while triangle OAB remains unchanged makes the subtraction result smaller.",
          "anchor": "mathematics-g10-ch11-l4-t1",
          "focus": -1
         },
@@ -68596,18 +68596,18 @@
          ],
          "prompt": "A cone has a wider base than a hemisphere. What must change for a smooth join?",
          "options": [
-          "Change one part so the two curved areas match.",
           "Change one part so the two base radii match.",
+          "Change one part so the two curved areas match.",
           "Change one part so the two total areas match.",
           "Change one part so the two curved surfaces look equal."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Change one part so the two curved areas match.": "This mistake matches curved areas, but the base radii must match.",
+          "Change one part so the two curved areas match.": "Matching base radii make the join smooth.",
           "Change one part so the two total areas match.": "This mistake matches total areas, but the base radii must match.",
           "Change one part so the two curved surfaces look equal.": "This mistake focuses on curved surfaces, but the base radii must match."
          },
-         "explanation": "Matching base radii make the join smooth.",
+         "explanation": "For a cone and hemisphere to join smoothly, change one part so the two base radii match. This is because their flat faces touch, and matching base radii make a smooth surface.",
          "f": [
           "2.6",
           "2.7"
@@ -68636,17 +68636,17 @@
          "prompt": "A maker joins a cone and hemisphere, then changes one base radius. What may happen to the smooth join?",
          "options": [
           "The join may become uneven because the base radii no longer match.",
-          "The hidden circle may open because the total areas changed.",
           "The join may stay smooth because the two parts still touch.",
-          "The join may stay smooth because only the curved areas matter."
+          "The join may stay smooth because only the curved areas matter.",
+          "The hidden circle may open because the total areas changed."
          ],
          "answer": 0,
          "why": {
-          "The join may stay smooth because only the curved areas matter.": "This mistake thinks curved areas control smooth joining.",
-          "The hidden circle may open because the total areas changed.": "This mistake confuses changed areas with whether the hidden circle opens.",
-          "The join may stay smooth because the two parts still touch.": "This mistake thinks touching is enough, rather than matching base radii."
+          "The hidden circle may open because the total areas changed.": "This mistake thinks curved areas control smooth joining.",
+          "The join may stay smooth because the two parts still touch.": "This mistake confuses changed areas with whether the hidden circle opens.",
+          "The join may stay smooth because only the curved areas matter.": "This mistake thinks touching is enough, rather than matching base radii."
          },
-         "explanation": "A smooth surface needs matching base radii.",
+         "explanation": "After one base radius changes, the smooth join may become uneven. This is because the cone and hemisphere touch at their flat faces, so a smooth surface needs matching base radii.",
          "f": [
           "2.6",
           "2.7"
@@ -68674,18 +68674,18 @@
          ],
          "prompt": "A child includes the joining circle in a toy top’s area. What should the child do?",
          "options": [
-          "Keep the joining circle because it joins the two curved parts.",
           "Keep it twice because both flat faces meet there.",
           "Keep it because the top’s total area needs every face.",
-          "Remove the joining circle because it is hidden inside the shape."
+          "Remove the joining circle because it is hidden inside the shape.",
+          "Keep the joining circle because it joins the two curved parts."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Keep the joining circle because it joins the two curved parts.": "This mistake thinks joining parts makes the circle part of the outside.",
-          "Keep it twice because both flat faces meet there.": "This mistake counts the hidden face twice.",
-          "Keep it because the top’s total area needs every face.": "This mistake thinks total area includes every original face."
+          "Keep the joining circle because it joins the two curved parts.": "Hidden circular faces must not be included.",
+          "Keep it twice because both flat faces meet there.": "This mistake thinks joining parts makes the circle part of the outside.",
+          "Keep it because the top’s total area needs every face.": "This mistake counts the hidden face twice."
          },
-         "explanation": "Hidden circular faces must not be included.",
+         "explanation": "The child should remove the joining circle from the toy top's area. This is because only visible outer surfaces count, and hidden circular faces stay hidden inside the shape.",
          "f": [
           "2.8",
           "2.9"
@@ -69502,13 +69502,13 @@
          "title": "Find the Given Surface Area",
          "prompt": "Which object has a total surface area of 3.3 square metres?",
          "options": [
+          "the tent",
           "the bird-bath",
           "the toy",
-          "the vessel",
-          "the tent"
+          "the vessel"
          ],
-         "answer": 0,
-         "explanation": "The bird-bath is the object with a total surface area of 3.3 square metres.",
+         "answer": 1,
+         "explanation": "The bird-bath is the object with a total surface area of 3.3 square metres. This is because its 1.45 m high cylinder and hemisphere have a common 30 cm radius, so the curved areas of both parts give that total.",
          "src": [
           {
            "ch": 12,
@@ -70922,18 +70922,18 @@
          ],
          "prompt": "The shed's total volume is known. Machinery occupies 300 cubic metres. Workers occupy 1.6 cubic metres altogether. What volume remains for other uses?",
          "options": [
-          "Add 300 cubic metres and subtract 1.6 cubic metres from total volume.",
-          "Subtract 300 cubic metres and 1.6 cubic metres from total volume.",
           "Add 300 cubic metres and 1.6 cubic metres to total volume.",
-          "Subtract 300 cubic metres and add 1.6 cubic metres to total volume."
+          "Add 300 cubic metres and subtract 1.6 cubic metres from total volume.",
+          "Subtract 300 cubic metres and add 1.6 cubic metres to total volume.",
+          "Subtract 300 cubic metres and 1.6 cubic metres from total volume."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Subtract 300 cubic metres and add 1.6 cubic metres to total volume.": "Workers' occupied space must be subtracted, not added.",
-          "Add 300 cubic metres and subtract 1.6 cubic metres from total volume.": "Machinery's occupied space must be subtracted, not added.",
-          "Add 300 cubic metres and 1.6 cubic metres to total volume.": "Occupied space would increase the room available for other uses."
+          "Add 300 cubic metres and subtract 1.6 cubic metres from total volume.": "Both machinery and workers use space that cannot remain available.",
+          "Add 300 cubic metres and 1.6 cubic metres to total volume.": "Machinery's occupied space must be subtracted, not added.",
+          "Subtract 300 cubic metres and add 1.6 cubic metres to total volume.": "Occupied space would increase the room available for other uses."
          },
-         "explanation": "Both machinery and workers use space that cannot remain available.",
+         "explanation": "The volume remaining for other uses is found by taking both 300 cubic metres and 1.6 cubic metres away from the shed’s total volume. This is because the total volume equals the sum of the separate parts, so the space used by machinery and workers must be taken out.",
          "f": [
           "5.8",
           "5.9"
@@ -76486,18 +76486,18 @@
          ],
          "prompt": "A test has one extreme score affecting the mean. Why is the mean a poor representative?",
          "options": [
-          "The mean uses only middle values.",
           "The mean always equals the median.",
-          "Extreme values can move the mean.",
-          "The mode always equals the mean."
+          "The mode always equals the mean.",
+          "The mean uses only middle values.",
+          "Extreme values can move the mean."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "The mean uses only middle values.": "This wrongly assumes that the mean ignores extreme values.",
-          "The mode always equals the mean.": "This confuses the mode with the mean.",
-          "The mean always equals the median.": "This wrongly assumes that mean and median always match."
+          "The mean uses only middle values.": "Extreme values can move the mean.",
+          "The mean always equals the median.": "This wrongly assumes that the mean ignores extreme values.",
+          "The mode always equals the mean.": "This wrongly assumes that mean and median always match."
          },
-         "explanation": "Extreme values can move the mean.",
+         "explanation": "The mean may not represent the group well when extreme values are present. This is because the mean uses all observations, so an extreme value is included and can change it.",
          "f": [
           "6.6",
           "6.7",
@@ -76688,17 +76688,17 @@
          "prompt": "If the frequency of one reading-session value increases while all values and other frequencies stay the same, what should the leader do next?",
          "options": [
           "Recalculate the mean using the changed products and the changed total frequency.",
+          "Add only the new frequency to the previous total and use that as the mean.",
           "Replace the mean with the value having the greatest frequency.",
-          "Recalculate the mean but leave the total frequency unchanged.",
-          "Add only the new frequency to the previous total and use that as the mean."
+          "Recalculate the mean but leave the total frequency unchanged."
          ],
          "answer": 0,
          "why": {
-          "Recalculate the mean but leave the total frequency unchanged.": "The denominator must match the changed frequencies.",
-          "Add only the new frequency to the previous total and use that as the mean.": "A running total of frequencies is not the mean.",
-          "Replace the mean with the value having the greatest frequency.": "The most frequent value does not automatically give the mean."
+          "Replace the mean with the value having the greatest frequency.": "The denominator must match the changed frequencies.",
+          "Recalculate the mean but leave the total frequency unchanged.": "A running total of frequencies is not the mean.",
+          "Add only the new frequency to the previous total and use that as the mean.": "The most frequent value does not automatically give the mean."
          },
-         "explanation": "Both the products and total frequency change.",
+         "explanation": "The leader should recalculate the mean using the changed products and the changed total frequency. This is because the mean is the sum of value-times-frequency products divided by total frequency, so changing one frequency changes both the sum and the divisor.",
          "anchor": "mathematics-g10-ch13-l1-a1",
          "focus": -1
         },
@@ -76855,18 +76855,18 @@
          "context": "A teacher is finding the mean of class marks when direct multiplication by their frequencies is slow and tiring. The teacher chooses one class mark as the assumed mean a, preferably a central class mark because it is convenient. Each deviation is found by subtracting a from its class mark, then multiplied by that class's frequency. After finding the mean deviation, the teacher adds it to a. If all deviations share a common factor, the step-deviation method can be used.",
          "prompt": "After choosing the assumed mean a, what should the teacher do next?",
          "options": [
-          "Subtract each frequency from its class mark, then weight the result by a.",
+          "Multiply every original class mark by its frequency without finding a difference.",
           "Add a to every class mark, then weight each result by its frequency.",
-          "Find the difference between each class mark and a, then weight it by that class's frequency.",
-          "Multiply every original class mark by its frequency without finding a difference."
+          "Subtract each frequency from its class mark, then weight the result by a.",
+          "Find the difference between each class mark and a, then weight it by that class's frequency."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "Subtract each frequency from its class mark, then weight the result by a.": "This correctly finds and weights each deviation.",
           "Add a to every class mark, then weight each result by its frequency.": "Adding a reverses the required subtraction.",
-          "Multiply every original class mark by its frequency without finding a difference.": "Ignoring a continues the longer direct method.",
-          "Subtract each frequency from its class mark, then weight the result by a.": "This reverses the roles of the class mark and frequency."
+          "Multiply every original class mark by its frequency without finding a difference.": "This reverses the roles of the class mark and frequency."
          },
-         "explanation": "This correctly finds and weights each deviation.",
+         "explanation": "The teacher should find the difference between each class mark and a, then weight it by that class's frequency. This is because subtracting that fixed number makes the products smaller, so the work is less slow and tiring than using large class marks and large frequencies.",
          "anchor": "mathematics-g10-ch13-l3-t1",
          "focus": -1
         },
@@ -77003,18 +77003,18 @@
          "context": "A community centre reviews recorded observations to find the middle of its data and organise the results in cumulative-frequency tables. In the current record, the 50th observation is 28 and the 51st observation is 29. The coordinator also wants to identify the class containing the middle position. Staff are preparing a less-than table and a more-than table for the results.",
          "prompt": "What should the coordinator do before finding the median?",
          "options": [
-          "Keep the observations in the order they were first recorded.",
-          "Place the observations from smallest to largest.",
           "Use only the cumulative frequencies and ignore the observation values.",
-          "Place the observations from largest to smallest."
+          "Keep the observations in the order they were first recorded.",
+          "Place the observations from largest to smallest.",
+          "Place the observations from smallest to largest."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Place the observations from largest to smallest.": "The required order is ascending.",
-          "Keep the observations in the order they were first recorded.": "The original order may not place the middle observation correctly.",
-          "Use only the cumulative frequencies and ignore the observation values.": "The actual observation values are still needed."
+          "Keep the observations in the order they were first recorded.": "The median is found from ordered observation values.",
+          "Use only the cumulative frequencies and ignore the observation values.": "The original order may not place the middle observation correctly.",
+          "Place the observations from largest to smallest.": "The actual observation values are still needed."
          },
-         "explanation": "The median is found from ordered observation values.",
+         "explanation": "The coordinator should place the observations from smallest to largest. This is because the median is the value of the middle-most observation, so the values must be in order before the middle position can be found.",
          "anchor": "mathematics-g10-ch13-l5-a1",
          "focus": -1
         },
@@ -81329,16 +81329,16 @@
          "options": [
           "One same outcome remains from 365 equally likely outcomes.",
           "All 364 different outcomes also give the same birthday.",
-          "One same outcome remains from 364 equally likely outcomes.",
-          "One different outcome remains from 365 equally likely outcomes."
+          "One different outcome remains from 365 equally likely outcomes.",
+          "One same outcome remains from 364 equally likely outcomes."
          ],
          "answer": 0,
          "why": {
           "All 364 different outcomes also give the same birthday.": "Different and same birthdays are separate, complementary events.",
-          "One different outcome remains from 365 equally likely outcomes.": "The remaining outcome has the same birthday, not a different one.",
-          "One same outcome remains from 364 equally likely outcomes.": "The total number of equally likely outcomes is 365, not 364."
+          "One same outcome remains from 364 equally likely outcomes.": "The remaining outcome has the same birthday, not a different one.",
+          "One different outcome remains from 365 equally likely outcomes.": "The total number of equally likely outcomes is 365, not 364."
          },
-         "explanation": "Different birthdays leave one same-birthday outcome among 365.",
+         "explanation": "One same-birthday outcome remains from 365 equally likely outcomes. This is because there are 364 favourable outcomes when Hamida has a different birthday from Savita, and the same-birthday event is the complement of the different-birthday event.",
          "f": [
           "5.1",
           "5.2",
@@ -82147,18 +82147,18 @@
          ],
          "prompt": "Two dice together have 36 outcomes. A circle has infinitely many points. How should the outcomes be handled?",
          "options": [
-          "Count the dice and circle outcomes in the same way.",
           "Count the dice outcomes, but use area for the circle.",
-          "Count one circle point and all the dice outcomes.",
-          "Use area ratios for both the dice and the circle."
+          "Count the dice and circle outcomes in the same way.",
+          "Use area ratios for both the dice and the circle.",
+          "Count one circle point and all the dice outcomes."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Count the dice and circle outcomes in the same way.": "This wrongly treats infinite circle points like countable dice outcomes.",
-          "Use area ratios for both the dice and the circle.": "This wrongly applies an area method to the countable dice outcomes.",
-          "Count one circle point and all the dice outcomes.": "One point ignores the circle's infinitely many possible positions."
+          "Count the dice and circle outcomes in the same way.": "Dice outcomes are countable, while infinite points need an area method.",
+          "Count one circle point and all the dice outcomes.": "This wrongly applies an area method to the countable dice outcomes.",
+          "Use area ratios for both the dice and the circle.": "One point ignores the circle's infinitely many possible positions."
          },
-         "explanation": "Dice outcomes are countable, while infinite points need an area method.",
+         "explanation": "Dice outcomes can be counted, but the circle's infinite points need an area method. This is because infinite outcomes cannot all be counted separately, so probability can use favourable area and total area.",
          "f": [
           "6.1",
           "6.2",
