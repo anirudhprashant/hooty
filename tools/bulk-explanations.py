@@ -78,6 +78,12 @@ BAD = re.compile(r'correct answer|the right option|option [abcd]\b|as an ai|note
                  r'the page (says|tells|shows)|the book (says|tells)|according to the (page|text|book)|'
                  r'the (passage|text) (says|tells)', re.I)
 DISTINCT = re.compile(r'[A-Za-z\u0900-\u097F]{5,}')
+# The assembler copies a lesson's top questions into its -exam lesson under a fresh "-qN" id
+# (assemble-pack.py: copy['id'] = f"{lesson['id']}-q{n}"). A fix keyed to that copy can never be
+# applied (apply-question-fixes matches ids in the chapter sources, where the question keeps its
+# -a2 id), and the copy is regenerated from the source on every publish, so the only real fix is on
+# the source question. Skip the copies instead of paying for a line that is thrown away.
+GENERATED_EXAM_COPY = re.compile(r'-q\d+$')
 STOP = {'about', 'after', 'again', 'their', 'there', 'these', 'those', 'which', 'while', 'where', 'would',
         'could', 'should', 'other', 'because', 'before', 'between', 'through', 'first', 'second', 'called',
         'example', 'answer', 'question', 'child', 'children', 'picture', 'shown', 'below', 'above'}
@@ -348,6 +354,7 @@ def collect(book_slug, limit=None, force=False):
         cached = {}
     todo = []
     skipped_cached = 0
+    skipped_generated = 0
     for unit in pack.get('units', []):
         for chapter in unit.get('chapters', []):
             chapter_lessons = chapter.get('lessons', [])
@@ -356,6 +363,9 @@ def collect(book_slug, limit=None, force=False):
                 batch = []
                 for activity in lesson.get('activities', []):
                     if not needs_reason(activity):
+                        continue
+                    if GENERATED_EXAM_COPY.search(activity['id']) and lesson['id'].endswith('-exam'):
+                        skipped_generated += 1
                         continue
                     if not force and os.path.exists(f'{fixes}/{activity["id"]}.json'):
                         continue
@@ -368,6 +378,9 @@ def collect(book_slug, limit=None, force=False):
                                  'questions': batch[i:i + 10]})
     if skipped_cached:
         print(f'{book_slug}: {skipped_cached} known refusals skipped (--force re-asks them)', flush=True)
+    if skipped_generated:
+        print(f'{book_slug}: {skipped_generated} generated exam copies skipped '
+              f'(they are rebuilt from the source question, which is where the fix goes)', flush=True)
     # Richest pages first: a batch grounded in a full page comes back with real reasons, and the thin ones are
     # left for last instead of poisoning the run's first impressions.
     todo.sort(key=lambda t: (len(t['page']), len(t['questions'])), reverse=True)
