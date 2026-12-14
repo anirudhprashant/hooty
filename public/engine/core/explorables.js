@@ -6291,6 +6291,20 @@ export const WIDGETS = {
         kids.push(L(bx - 82, by + 26, bx - 50, by + 26, '#FFFFFF', 2.2, { opacity: '0.45', 'stroke-linecap': 'round' }));
       }
 
+      // ---- a porter on the near bank, hands shading his eyes, watching the load go: the one figure in the scene, and
+      // the thing that gives the lorry and the crate their true size. Feet on the road, so he never floats.
+      const porter = (px, py, sc) => {
+        kids.push(s('ellipse', { cx: px, cy: py + 1, rx: 9 * sc, ry: 2.4 * sc, fill: 'rgba(70,54,20,0.24)' }));
+        kids.push(L(px - 2.6 * sc, py, px - 1.4 * sc, py - 11 * sc, '#3F3459', 2.4 * sc, { 'stroke-linecap': 'round' }));
+        kids.push(L(px + 2.6 * sc, py, px + 1.4 * sc, py - 11 * sc, '#3F3459', 2.4 * sc, { 'stroke-linecap': 'round' }));
+        kids.push(s('path', { d: `M ${px - 6 * sc} ${py - 10 * sc} L ${px - 4.8 * sc} ${py - 23 * sc} L ${px + 4.8 * sc} ${py - 23 * sc} L ${px + 6 * sc} ${py - 10 * sc} Z`, fill: '#E8853A', stroke: '#9A4A0C', 'stroke-width': 1.2 * sc, 'stroke-linejoin': 'round' }));
+        kids.push(L(px - 4.8 * sc, py - 21 * sc, px - 8.4 * sc, py - 15 * sc, '#E8853A', 2.3 * sc, { 'stroke-linecap': 'round' }));
+        kids.push(L(px + 4.8 * sc, py - 21 * sc, px + 7.6 * sc, py - 26 * sc, '#E8853A', 2.3 * sc, { 'stroke-linecap': 'round' }));
+        kids.push(CIRC(px, py - 27.4 * sc, 4.4 * sc, '#C98A5B', { w: 0 }));
+        kids.push(s('path', { d: `M ${px - 5 * sc} ${py - 28.8 * sc} q ${5 * sc} ${-4.6 * sc} ${10 * sc} 0 Z`, fill: '#2F2440' }));
+      };
+      porter(104, 295, 0.78);
+
       // A few birds over the water and a bush at the near corner: the frame has something of its own, which is what
       // stops a landscape of bands reading as a chart.
       for (const [bx0, by0, bw] of [[150, 50, 7], [170, 43, 5.6], [188, 52, 6.4]]) {
@@ -6298,14 +6312,18 @@ export const WIDGETS = {
       }
       kids.push(s('path', { d: 'M -6 300 Q 6 268 26 262 Q 44 258 52 276 Q 60 292 56 300 Z', fill: '#7FA95E', stroke: '#4F7238', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
       kids.push(s('path', { d: 'M 18 300 Q 22 282 34 280 Q 44 279 46 292 Q 47 298 45 300 Z', fill: '#93BC72', stroke: '#4F7238', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
-      // ---- the tag, hanging on the load: paper with a punched eyelet, cost and time in large type
-      kids.push(R(16, 14, 208, 90, 'rgba(60,44,18,0.16)', { w: 0, r: 13, x: { transform: 'translate(1.5 3)' } }));
-      kids.push(R(16, 14, 208, 90, 'url(#fr-tag)', { w: 2, s: '#D8B96A', r: 13 }));
-      kids.push(CIRC(34, 30, 5, '#FFFDF6', { w: 2, s: '#C9A24A' }));
-      kids.push(T(50, 37, `ONE TONNE · ${km} KM`, { z: 14, w: 700, a: 'start', f: '#8A7AA8' }));
-      kids.push(T(50, 75, rupees(now.cost), { z: 31, w: 800, a: 'start', f: '#2F2440' }));
-      kids.push(T(50, 96, spell(now.hours), { z: 18, w: 700, a: 'start', f: '#4A3B6B' }));
-      return { kids, say: `By ${now.n.toLowerCase()}: about ${rupees(now.cost)} and ${spell(now.hours)} for one tonne over ${km} km. ${cheap.n.toLowerCase()} is the cheapest way and ${fast.n.toLowerCase()} the fastest, so the choice depends on what the goods are and how soon they are needed.` };
+      // ---- the consignment note, taped to the corner of the scene: paper, two strips of tape and a tilt, so it hangs
+      // on the picture instead of floating over it. Cost and time in large type, the one read-out.
+      kids.push(s('g', { transform: 'rotate(-1.6 120 59)' }, [
+        R(17.5, 16.5, 208, 90, 'rgba(60,44,18,0.16)', { w: 0, r: 12 }),
+        R(16, 14, 208, 90, 'url(#fr-tag)', { w: 2, s: '#D8B96A', r: 12 }),
+        R(24, 7, 46, 15, 'rgba(250,241,214,0.82)', { w: 1, s: 'rgba(214,196,156,0.9)', r: 1.5 }),
+        R(180, 9, 40, 14, 'rgba(250,241,214,0.8)', { w: 1, s: 'rgba(214,196,156,0.9)', r: 1.5 }),
+        T(50, 37, `ONE TONNE · ${km} KM`, { z: 15, w: 700, a: 'start', f: '#8A7AA8' }),
+        T(50, 75, rupees(now.cost), { z: 31, w: 800, a: 'start', f: '#2F2440' }),
+        T(50, 96, spell(now.hours), { z: 18, w: 700, a: 'start', f: '#4A3B6B' }),
+      ]));
+      return { kids, say: `By ${now.n.toLowerCase()}: about ${rupees(now.cost)} and ${spell(now.hours)} for one tonne over ${km} km. The cheapest way is ${cheap.n.toLowerCase()} and the fastest is ${fast.n.toLowerCase()}, so the choice depends on what the goods are and how soon they are needed.` };
     },
   },
   cropyear: {
