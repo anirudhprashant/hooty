@@ -4629,18 +4629,18 @@
          ],
          "prompt": "Five chairs stand along each side of a square table. One chair sits at each corner. How many chairs are there?",
          "options": [
-          "Twenty chairs",
           "Ten chairs",
-          "Sixteen chairs",
-          "Eighteen chairs"
+          "Eighteen chairs",
+          "Twenty chairs",
+          "Sixteen chairs"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Twenty chairs": "This counts all four corner chairs twice.",
-          "Eighteen chairs": "This subtracts only two repeated corner counts.",
-          "Ten chairs": "This counts only two of the four sides."
+          "Twenty chairs": "Each of the four corner chairs is shared by two sides.",
+          "Ten chairs": "This counts all four corner chairs twice.",
+          "Eighteen chairs": "This counts only two of the four sides."
          },
-         "explanation": "Each of the four corner chairs is shared by two sides.",
+         "explanation": "There are sixteen chairs in all when five chairs stand along each side of the square table. This is because a chair at each corner belongs to both sides that meet there, so the twenty side counts contain four extra counts, one from each corner chair.",
          "f": [
           "6.6",
           "6.7"
@@ -4668,18 +4668,18 @@
          ],
          "prompt": "Nineteen horses stand with five along each side. How can the side count show twenty?",
          "options": [
-          "One extra horse is counted inside the square.",
+          "One empty place is counted as a horse.",
           "The four middle horses are counted twice.",
-          "The four corner horses are counted twice.",
-          "One empty place is counted as a horse."
+          "One extra horse is counted inside the square.",
+          "The four corner horses are counted twice."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "One extra horse is counted inside the square.": "A corner horse belongs to both sides that meet there.",
           "The four middle horses are counted twice.": "Only horses between corners should be counted twice.",
-          "One empty place is counted as a horse.": "Empty places do not stand on either side.",
-          "One extra horse is counted inside the square.": "An inside horse does not add to a side count."
+          "One empty place is counted as a horse.": "An inside horse does not add to a side count."
          },
-         "explanation": "A corner horse belongs to both sides that meet there.",
+         "explanation": "Nineteen horses can show twenty when five stand along each side, with the four corner horses counted twice. This is because a horse at a corner belongs to both sides that meet there, so one horse can be included in two side counts.",
          "f": [
           "6.2",
           "6.4",
@@ -4717,18 +4717,18 @@
          ],
          "prompt": "The caretaker shows eighteen horses with five on each side. How many more can the thief steal before the king notices?",
          "options": [
-          "Three more horses",
-          "No more horses",
           "Two more horses",
-          "One more horse"
+          "One more horse",
+          "Three more horses",
+          "No more horses"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "One more horse": "This stops before both spare horses can be taken.",
-          "Three more horses": "Three more leave fifteen, too few for five on each side.",
-          "No more horses": "Sixteen horses can still make five on each side."
+          "Three more horses": "Two more leave sixteen, enough for five on each side.",
+          "No more horses": "This stops before both spare horses can be taken.",
+          "One more horse": "Sixteen horses can still make five on each side."
          },
-         "explanation": "Two more leave sixteen, enough for five on each side.",
+         "explanation": "Two more horses can be stolen, leaving sixteen horses while five still stand along each side. This is because each of the four corner places belongs to two sides at once, so the twenty side counts need only sixteen different horses.",
          "f": [
           "6.2",
           "6.4",
@@ -4771,18 +4771,18 @@
          ],
          "prompt": "The caretaker must rearrange five horses on each side of a square. How many different horses are needed?",
          "options": [
-          "Eighteen horses",
-          "Sixteen horses",
           "Fifteen horses",
-          "Twenty horses"
+          "Eighteen horses",
+          "Twenty horses",
+          "Sixteen horses"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Twenty horses": "This counts every corner horse twice.",
-          "Eighteen horses": "This subtracts only two of the four shared corners.",
-          "Fifteen horses": "This is too few for five horses on every side."
+          "Eighteen horses": "The four shared corners make the side total four too high.",
+          "Fifteen horses": "This subtracts only two of the four shared corners.",
+          "Twenty horses": "This is too few for five horses on every side."
          },
-         "explanation": "The four shared corners make the side total four too high.",
+         "explanation": "Sixteen different horses are needed when five horses must stand along each side of the square. This is because each of the four corner places belongs to two sides at once, so the four sides add up to twenty counts even though four corner horses are each used twice.",
          "f": [
           "6.6",
           "6.7"
@@ -5019,18 +5019,18 @@
          "context": "At a school activity, a student uses a place value chart while checking numbers. The student thinks 9,990 is greater than 49,014, then works with digit-swap activities using 1,478, 10,593, and 48,247. A rabbit must reach 2,350 after 4 jumps, while 2,346 is rounded to the nearest ten. Food for its nearest-hundred activity is at a neighbouring hundred, and food for its nearest-thousand activity is at a neighbouring thousand. Vijay and Suma check whether 19 and 21 round to 20.",
          "prompt": "The student claims that 9,990 is greater than 49,014 because 9 is greater than 4. What should the student do to check the comparison correctly?",
          "options": [
-          "Choose 9,990 because its tens digit is greater than the tens digit in 49,014.",
+          "Choose 9,990 because its hundreds digit is greater than the hundreds digit in 49,014.",
           "Compare only the first digits; 9,990 is greater because 9 is greater than 4.",
-          "Align the digits by place value; 49,014 is greater than 9,990.",
-          "Choose 9,990 because its hundreds digit is greater than the hundreds digit in 49,014."
+          "Choose 9,990 because its tens digit is greater than the tens digit in 49,014.",
+          "Align the digits by place value; 49,014 is greater than 9,990."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "Choose 9,990 because its tens digit is greater than the tens digit in 49,014.": "This compares matching place values and reaches the correct result.",
           "Compare only the first digits; 9,990 is greater because 9 is greater than 4.": "This ignores that the first digits belong to different place values.",
-          "Choose 9,990 because its hundreds digit is greater than the hundreds digit in 49,014.": "The hundreds digits cannot decide the comparison when a higher place differs.",
-          "Choose 9,990 because its tens digit is greater than the tens digit in 49,014.": "The tens digits cannot decide the comparison when a higher place differs."
+          "Choose 9,990 because its hundreds digit is greater than the hundreds digit in 49,014.": "The tens digits cannot decide the comparison when a higher place differs."
          },
-         "explanation": "This compares matching place values and reaches the correct result.",
+         "explanation": "The student should align the digits by place value, which shows that 49,014 is greater than 9,990. This is because 49,014 has 4 in the TTh column, and 9,990 has no TTh digit, so 49,014 is the larger number.",
          "anchor": "mathematics-g5-ch1-l3-a1",
          "focus": -1
         },
@@ -5149,18 +5149,18 @@
          "context": "The king was fond of his 20 horses in the royal stable, where a caretaker cared for them. During the night, a thief stole one horse. Fearing punishment, the caretaker rearranged the horses. The king counted 5 horses along each side, and the caretaker’s count gave a total of 20 horses. The king returned to his palace after hearing the explanation. After another theft, 18 horses remained, and the caretaker arranged them with 5 horses on each side.",
          "prompt": "What is the strongest conclusion about how many more horses the thief can steal before the king notices?",
          "options": [
-          "The thief can keep taking horses without any limit.",
-          "The caretaker will confess before another theft occurs.",
           "The case does not provide enough information for an exact number.",
-          "The king will notice immediately after another theft."
+          "The king will notice immediately after another theft.",
+          "The thief can keep taking horses without any limit.",
+          "The caretaker will confess before another theft occurs."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The king will notice immediately after another theft.": "Nothing says that another theft would cause immediate notice.",
-          "The thief can keep taking horses without any limit.": "Nothing says that stealing can continue without limit.",
-          "The caretaker will confess before another theft occurs.": "Nothing says that the caretaker intends to confess."
+          "The thief can keep taking horses without any limit.": "No stated rule explains exactly when the king will notice.",
+          "The caretaker will confess before another theft occurs.": "Nothing says that another theft would cause immediate notice.",
+          "The king will notice immediately after another theft.": "Nothing says that the caretaker intends to confess."
          },
-         "explanation": "No stated rule explains exactly when the king will notice.",
+         "explanation": "The case does not provide enough information for an exact number of further horses the thief can steal before the king notices. This is because the king counted the horses after the caretaker rearranged them, and no rule fixes when he will count again, so an exact number cannot be worked out.",
          "anchor": "mathematics-g5-ch1-l6-a1",
          "focus": -1
         },
@@ -6019,13 +6019,13 @@
          "title": "Same amount, new name",
          "prompt": "Grid A shows 1/2 of its whole shaded. Grid B is the same size and is cut into 4 equal parts. How many parts of Grid B must be shaded to show the same amount?",
          "options": [
-          "4 parts",
-          "1 part",
           "3 parts",
-          "2 parts"
+          "1 part",
+          "2 parts",
+          "4 parts"
          ],
-         "answer": 3,
-         "explanation": "1/2 and 2/4 are equivalent fractions: cutting each half into 2 equal parts gives 2 parts out of 4, which is the same amount.",
+         "answer": 2,
+         "explanation": "Two parts of Grid B must be shaded. This is because Grid B's four equal pieces make the same whole, so two equal pieces show the same shaded amount as one half.",
          "src": [
           {
            "ch": 2,
@@ -7309,17 +7309,17 @@
          "prompt": "Sameer divides a shape into equal horizontal strips. What should he compare to find equivalent fractions?",
          "options": [
           "The shaded parts in each picture",
+          "The names of the shapes",
           "The spaces below the pictures",
-          "The number of letters in each fraction",
-          "The names of the shapes"
+          "The number of letters in each fraction"
          ],
          "answer": 0,
          "why": {
-          "The number of letters in each fraction": "Fraction names do not show how much of the whole is shaded.",
-          "The names of the shapes": "The shapes are not what equivalent fractions compare.",
-          "The spaces below the pictures": "Boxes are for writing answers, not checking shaded parts."
+          "The spaces below the pictures": "Fraction names do not show how much of the whole is shaded.",
+          "The number of letters in each fraction": "The shapes are not what equivalent fractions compare.",
+          "The names of the shapes": "Boxes are for writing answers, not checking shaded parts."
          },
-         "explanation": "The shaded regions show whether both fractions represent the same part.",
+         "explanation": "Sameer should compare the shaded parts in each picture. This is because horizontal lines make more equal parts while the shaded region stays the same, so the fraction gets a different name.",
          "f": [
           "2.2",
           "2.3",
@@ -7352,18 +7352,18 @@
          ],
          "prompt": "A child says, \"Different names alone show equivalent fractions.\" Why is this claim flawed?",
          "options": [
-          "Equal parts must appear on different sides.",
-          "Fraction names must always be longer.",
           "Equivalent fractions need different-sized wholes.",
-          "Different names alone do not show equal shaded regions."
+          "Different names alone do not show equal shaded regions.",
+          "Fraction names must always be longer.",
+          "Equal parts must appear on different sides."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Equivalent fractions need different-sized wholes.": "Equivalent fractions can use the same whole.",
-          "Equal parts must appear on different sides.": "The location of equal parts does not decide equivalence.",
-          "Fraction names must always be longer.": "Fraction names can be different lengths without being equivalent."
+          "Equal parts must appear on different sides.": "Equivalent fractions must show the same shaded region, not just different names.",
+          "Fraction names must always be longer.": "Equivalent fractions can use the same whole.",
+          "Equivalent fractions need different-sized wholes.": "The location of equal parts does not decide equivalence."
          },
-         "explanation": "Equivalent fractions must show the same shaded region, not just different names.",
+         "explanation": "Equivalent fractions need equal shaded regions, not different names alone. This is because one-third, two-sixths and three-ninths can show the same shaded part, which means the shaded region stays the same while its fraction gets another name.",
          "f": [
           "2.3",
           "2.5"
@@ -7739,18 +7739,18 @@
          ],
          "prompt": "Two plates hold one fifth and four fifths of a snack. Which plate holds more?",
          "options": [
-          "Both plates have equal amounts.",
-          "The one-fifth plate has more.",
           "The fraction kit cannot compare them.",
-          "The four-fifths plate has more."
+          "Both plates have equal amounts.",
+          "The four-fifths plate has more.",
+          "The one-fifth plate has more."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The one-fifth plate has more.": "This uses the smaller numerator with the same denominator.",
-          "Both plates have equal amounts.": "The same denominator does not make different numerators equal.",
-          "The fraction kit cannot compare them.": "A fraction kit can compare the two amounts."
+          "Both plates have equal amounts.": "This uses the smaller numerator with the same denominator.",
+          "The one-fifth plate has more.": "Four fifths is greater than one fifth with the same denominator.",
+          "The fraction kit cannot compare them.": "The same denominator does not make different numerators equal."
          },
-         "explanation": "Four fifths is greater than one fifth with the same denominator.",
+         "explanation": "The four-fifths plate has more than the one-fifth plate. This is because both fractions picture wholes of the same size made from five equal pieces, so four shaded parts are more than one shaded part.",
          "f": [
           "3.4",
           "3.8"
@@ -8179,7 +8179,7 @@
           "computed"
          ],
          "prompt": "There are 5 pieces of a quarter paratha. How many whole parathas do they make?",
-         "explanation": "There are 5 quarter-paratha pieces. Each whole paratha needs 4 quarter-pieces. Divide the number of pieces by 4: 5 ÷ 4 = 1.25 whole parathas.",
+         "explanation": "Five quarter-paratha pieces make 1.25 parathas, that is one and a quarter parathas. This is because a whole paratha cut into fourths needs four equal quarter pieces, so five pieces make one whole and one quarter more.",
          "steps": [
           "There are 5 quarter-paratha pieces.",
           "Each whole paratha needs 4 quarter-pieces.",
@@ -8229,8 +8229,8 @@
          "options": [
           "1.25",
           "4",
-          "2.5",
-          "20"
+          "20",
+          "2.5"
          ],
          "answer": 0,
          "why": {
@@ -8256,7 +8256,7 @@
           "computed"
          ],
          "prompt": "There are 4 whole parathas cut into fourths. How many quarter-paratha pieces are made?",
-         "explanation": "There are 4 whole parathas. Each whole paratha is cut into 4 quarter-pieces. Multiply to find all the pieces: 4 × 4 = 16 quarter-paratha pieces.",
+         "explanation": "Four whole parathas cut into fourths make 16 quarter-paratha pieces. This is because each whole paratha is cut into four equal quarter pieces, so counting four equal groups of four gives 16 pieces.",
          "steps": [
           "There are 4 whole parathas.",
           "Each whole paratha is cut into 4 quarter-pieces.",
@@ -8314,11 +8314,11 @@
          },
          "options": [
           "1",
-          "8",
           "16",
+          "8",
           "17"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
           "1": "You divided instead of finding all the quarter-pieces.",
           "8": "You used two pieces for each whole instead of four."
@@ -8932,18 +8932,18 @@
          ],
          "prompt": "On another day, the father cut all the parathas into fourths. Nine quarter-paratha pieces are together. What total do they make?",
          "options": [
-          "Nine quarter parathas",
+          "Two and one quarter parathas",
           "Two and three quarter parathas",
           "Three and one quarter parathas",
-          "Two and one quarter parathas"
+          "Nine quarter parathas"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Nine quarter parathas": "Nine fourths equal two wholes and one fourth.",
           "Two and three quarter parathas": "This uses one quarter too many after making two wholes.",
-          "Three and one quarter parathas": "This makes three wholes but forgets the extra quarter.",
-          "Nine quarter parathas": "This counts the pieces without joining them into wholes."
+          "Three and one quarter parathas": "This makes three wholes but forgets the extra quarter."
          },
-         "explanation": "Nine fourths equal two wholes and one fourth.",
+         "explanation": "Nine quarter-paratha pieces make two and one quarter parathas. This is because a whole paratha cut into fourths needs four equal quarter pieces, so eight pieces make two wholes and the ninth adds one quarter.",
          "f": [
           "4.8",
           "4.9"
@@ -10016,18 +10016,18 @@
          "context": "Tamanna is a student of Grade 5. In an activity, Grid A must be shaded red, Grid B blue, and Grid C yellow. She must find and mark a fraction in the grids. Grid A and Grid B are wholes of the same size, but Grid C is a different size. A fraction kit has two different fraction pieces that can make a whole. The text explains that equivalent fractions are different names for the same fraction.",
          "prompt": "Tamanna has marked a fraction in Grid A and a fraction in Grid B. What should she remember before comparing them?",
          "options": [
+          "The marked pieces need different names.",
           "The yellow grid must also be used.",
           "The two grids need equal-sized wholes.",
-          "The red and blue shades need to match.",
-          "The marked pieces need different names."
+          "The red and blue shades need to match."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The red and blue shades need to match.": "Shading colors do not affect fraction comparisons.",
-          "The marked pieces need different names.": "Different names may describe the same fraction.",
-          "The yellow grid must also be used.": "Another grid is not required for this comparison."
+          "The yellow grid must also be used.": "Fractions can be compared only when the wholes are the same size.",
+          "The red and blue shades need to match.": "Different names may describe the same fraction.",
+          "The marked pieces need different names.": "Another grid is not required for this comparison."
          },
-         "explanation": "Fractions can be compared only when the wholes are the same size.",
+         "explanation": "Tamanna should remember that the two grids need equal-sized wholes. This is because each whole must be pictured using equal pieces of the same size, which means the shaded parts can then be compared fairly.",
          "anchor": "mathematics-g5-ch2-l1-t1",
          "focus": -1
         },
@@ -10086,18 +10086,18 @@
          "context": "Sameer has shaded one-third of several figures. He uses horizontal lines to divide each figure into more equal parts. The differently named fractions show the same shaded region, so they are equivalent fractions. Sameer writes the equivalent fractions in the boxes below the images and ticks the pairs that are equivalent. He also fills blank spaces so the fractions become equivalent.",
          "prompt": "Sameer draws horizontal lines across one of the figures. What should the lines do for his method to work?",
          "options": [
-          "Create sections of several different sizes",
-          "Make all the resulting sections the same size",
           "Hide the one-third that was already shaded",
-          "Give every section a different shaded region"
+          "Create sections of several different sizes",
+          "Give every section a different shaded region",
+          "Make all the resulting sections the same size"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Give every section a different shaded region": "Different shaded regions would not show equivalent fractions.",
-          "Create sections of several different sizes": "Unequal sections do not support the equal-parts method.",
-          "Hide the one-third that was already shaded": "Hiding the shading would remove the region he is naming."
+          "Create sections of several different sizes": "Equal sections support the method Sameer is using.",
+          "Hide the one-third that was already shaded": "Unequal sections do not support the equal-parts method.",
+          "Give every section a different shaded region": "Hiding the shading would remove the region he is naming."
          },
-         "explanation": "Equal sections support the method Sameer is using.",
+         "explanation": "The lines should make all the resulting sections the same size. This is because horizontal lines divide the figure into more equal parts, which means the shaded region can stay the same while its fraction gets a different name.",
          "anchor": "mathematics-g5-ch2-l2-a1",
          "focus": -1
         },
@@ -10112,18 +10112,18 @@
          "context": "Sameer has shaded one-third of several figures. He uses horizontal lines to divide each figure into more equal parts. The differently named fractions show the same shaded region, so they are equivalent fractions. Sameer writes the equivalent fractions in the boxes below the images and ticks the pairs that are equivalent. He also fills blank spaces so the fractions become equivalent.",
          "prompt": "One fraction in a pair is one-third, and the other has a different name but shows the same shaded region. What should Sameer write in the blank box?",
          "options": [
-          "A fraction that names a region that does not match",
           "A fraction that names the matching region in another way",
-          "Nothing, because fractions with different names cannot match",
-          "A fraction based on sections of unequal sizes"
+          "A fraction that names a region that does not match",
+          "A fraction based on sections of unequal sizes",
+          "Nothing, because fractions with different names cannot match"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "A fraction that names a region that does not match": "A fraction for a different region would not match the shading.",
-          "A fraction based on sections of unequal sizes": "The method uses equal sections when finding equivalents.",
-          "Nothing, because fractions with different names cannot match": "Different names can still represent the same shaded region."
+          "A fraction that names a region that does not match": "It gives another name to the matching shaded region.",
+          "Nothing, because fractions with different names cannot match": "The method uses equal sections when finding equivalents.",
+          "A fraction based on sections of unequal sizes": "Different names can still represent the same shaded region."
          },
-         "explanation": "It gives another name to the matching shaded region.",
+         "explanation": "Sameer should write a fraction that names the matching region in another way. This is because horizontal lines make more equal parts, so the shaded region can stay the same while its fraction gets a different name, and one-third can also be named two-sixths or three-ninths.",
          "anchor": "mathematics-g5-ch2-l2-a1",
          "focus": -1
         },
@@ -10234,18 +10234,18 @@
          "context": "Maa took five half-paratha pieces, while Radhika took six. Maa’s pieces made two and a half parathas, and Radhika’s made three whole parathas. Dadiji took seven pieces from parathas cut in half. On another day, the father cut all the parathas into fourths, and nine quarter-paratha pieces made two and a quarter parathas. The family ordered two pizzas and cut each into equal slices. The exercise asks for fractions greater than one whole.",
          "prompt": "Dadiji has seven pieces from parathas cut in half. If the pieces are grouped into whole parathas and a remaining part, which arrangement is correct?",
          "options": [
-          "Three whole parathas and four half parathas",
-          "Three whole parathas and one half paratha",
           "Four whole parathas and one half paratha",
-          "Two whole parathas and three half parathas"
+          "Three whole parathas and four half parathas",
+          "Two whole parathas and three half parathas",
+          "Three whole parathas and one half paratha"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Two whole parathas and three half parathas": "This leaves three half-pieces instead of grouping them into pairs.",
-          "Three whole parathas and four half parathas": "Seven pieces contain three pairs and one remaining half.",
-          "Four whole parathas and one half paratha": "This arrangement needs more than seven half-paratha pieces."
+          "Three whole parathas and four half parathas": "Six pieces form three wholes, and the seventh is one half.",
+          "Four whole parathas and one half paratha": "Seven pieces contain three pairs and one remaining half.",
+          "Two whole parathas and three half parathas": "This arrangement needs more than seven half-paratha pieces."
          },
-         "explanation": "Six pieces form three wholes, and the seventh is one half.",
+         "explanation": "The arrangement is three whole parathas and one half paratha. This is because two half-paratha pieces make one whole paratha, so six of the seven pieces make three wholes and the seventh piece is one half.",
          "anchor": "mathematics-g5-ch2-l4-a1",
          "focus": -1
         },
@@ -12645,18 +12645,18 @@
          ],
          "prompt": "A path turns by a quarter turn. It turns by another quarter turn. A child says the final angle is acute. What is wrong with the claim?",
          "options": [
-          "It makes a right angle, not an acute one.",
-          "It makes an obtuse angle, not an acute one.",
           "It makes an acute angle because both turns are small.",
-          "It makes a straight angle, not an acute one."
+          "It makes an obtuse angle, not an acute one.",
+          "It makes a straight angle, not an acute one.",
+          "It makes a right angle, not an acute one."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "It makes a right angle, not an acute one.": "This is right: two quarter turns make a straight angle.",
           "It makes an obtuse angle, not an acute one.": "This mistake applies the obtuse rule to the two turns.",
-          "It makes a right angle, not an acute one.": "This mistake counts only the first quarter turn.",
-          "It makes an acute angle because both turns are small.": "This mistake calls two quarter turns smaller than a quarter."
+          "It makes an acute angle because both turns are small.": "This mistake counts only the first quarter turn."
          },
-         "explanation": "This is right: two quarter turns make a straight angle.",
+         "explanation": "The path's final angle is a straight angle. This is because a quarter turn looks like a right angle, so two quarter turns make a straight angle.",
          "f": [
           "2.2",
           "2.4"
@@ -12895,12 +12895,12 @@
          "prompt": "What do you fold to begin making the tool?",
          "options": [
           "A circle",
+          "Thicker paper",
           "A board",
-          "A straw",
-          "Thicker paper"
+          "A straw"
          ],
          "answer": 0,
-         "explanation": "The tool starts with a circle folded into equal parts.",
+         "explanation": "A circle is folded into eight equal parts to begin making the tool. This is because the tool uses a folded circle and a straw to show turns.",
          "src": [
           {
            "ch": 3,
@@ -15319,18 +15319,18 @@
          ],
          "prompt": "A child faces North at a school gate. The teacher gives one right angle clockwise. Which direction will the child face?",
          "options": [
-          "West",
+          "East",
           "South",
-          "North",
-          "East"
+          "West",
+          "North"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "North": "He thinks one right angle does not change the direction.",
+          "West": "He thinks one right angle does not change the direction.",
           "South": "He follows anti-clockwise instead of clockwise.",
-          "West": "He turns opposite to the clock hands."
+          "North": "One clockwise right angle from North leads to East."
          },
-         "explanation": "One clockwise right angle from North leads to East.",
+         "explanation": "The child will face East after one clockwise quarter turn. This is because clockwise movement is clock-hand movement, so a quarter turn moves the facing to the right, which means East.",
          "f": [
           "5.1",
           "5.10"
@@ -15358,18 +15358,18 @@
          ],
          "prompt": "A child faces North beside a building. The teacher gives one right angle anti-clockwise. Which direction will the child face?",
          "options": [
-          "South",
           "North",
-          "West",
-          "East"
+          "South",
+          "East",
+          "West"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "North": "He thinks one right angle does not change the direction.",
-          "South": "He follows clockwise instead of anti-clockwise.",
-          "East": "He swaps East and West in his mind."
+          "South": "He thinks one right angle does not change the direction.",
+          "North": "He follows clockwise instead of anti-clockwise.",
+          "East": "One anti-clockwise right angle from North leads to West."
          },
-         "explanation": "One anti-clockwise right angle from North leads to West.",
+         "explanation": "The child will face West after one anti-clockwise quarter turn. This is because anti-clockwise movement is the opposite of clock-hand movement, so a quarter turn moves the facing to the left, which means West.",
          "f": [
           "5.2",
           "5.10"
@@ -15398,17 +15398,17 @@
          "prompt": "A child faces South in a playground. The teacher gives one right angle anti-clockwise. Which direction will the child face?",
          "options": [
           "North",
-          "East",
           "South",
+          "East",
           "West"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
           "North": "He thinks anti-clockwise always leads back to North.",
-          "South": "He thinks one right angle does not change the direction.",
+          "South": "One anti-clockwise right angle from South leads to East.",
           "West": "He follows clockwise instead of anti-clockwise."
          },
-         "explanation": "One anti-clockwise right angle from South leads to East.",
+         "explanation": "The child will face East after one anti-clockwise quarter turn. This is because anti-clockwise movement is the opposite of clock-hand movement, so a quarter turn to the left of the starting direction leads to East.",
          "f": [
           "5.2",
           "5.10",
@@ -15441,18 +15441,18 @@
          ],
          "prompt": "A child faces South in a corridor. The teacher gives two right angles clockwise. Which direction will the child face?",
          "options": [
+          "South",
           "West",
-          "North",
           "East",
-          "South"
+          "North"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "South": "He counts only one of the two clockwise turns.",
+          "West": "Two clockwise right angles from South lead to North.",
           "East": "He thinks two equal turns cancel each other.",
-          "West": "He uses anti-clockwise instead of clockwise."
+          "South": "He uses anti-clockwise instead of clockwise."
          },
-         "explanation": "Two clockwise right angles from South lead to North.",
+         "explanation": "The child will face North after two clockwise quarter turns. This is because clockwise movement is clock-hand movement, so each quarter turn goes to the right and two quarter turns carry the facing to the opposite direction, which is North.",
          "f": [
           "5.1",
           "5.10",
@@ -15862,18 +15862,18 @@
          "context": "During a classroom activity, the teacher showed pictures of creatures that had each made a quarter turn once. She reminded the children that clock-hand movement is clockwise movement, while the opposite movement is anti-clockwise movement. The children could observe each direction by opening a tap, unscrewing a lid, or loosening a nut. The teacher then gave directions to rotate, and the children completed a table showing the directions they would face.",
          "prompt": "In the table case that starts at North and gives two right angles clockwise, what direction will the children face at the end?",
          "options": [
-          "They will face North.",
+          "They will face South.",
           "They will face East.",
           "They will face West.",
-          "They will face South."
+          "They will face North."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "They will face North.": "Two clockwise right angles from North end at South.",
           "They will face East.": "East is reached after only the first right angle.",
-          "They will face West.": "West would require an anti-clockwise turn from North.",
-          "They will face North.": "North is the starting direction, not the final direction."
+          "They will face West.": "West would require an anti-clockwise turn from North."
          },
-         "explanation": "Two clockwise right angles from North end at South.",
+         "explanation": "Starting at North, two right angles clockwise mean the children will face South at the end. This is because a right angle is a quarter of a full turn, so two right angles make a straight angle and turn North to the opposite direction, South.",
          "anchor": "mathematics-g5-ch3-l5-t1",
          "focus": -1
         },
@@ -15889,17 +15889,17 @@
          "prompt": "In the table case that starts at South and gives two right angles anti-clockwise, what direction will the children face at the end?",
          "options": [
           "They will face North.",
-          "They will face East.",
           "They will face South.",
+          "They will face East.",
           "They will face West."
          ],
          "answer": 0,
          "why": {
-          "They will face South.": "Two anti-clockwise right angles from South reach North.",
-          "They will face East.": "East is the direction after the first turn.",
+          "They will face East.": "Two anti-clockwise right angles from South reach North.",
+          "They will face South.": "East is the direction after the first turn.",
           "They will face West.": "West is not reached by two anti-clockwise right angles from South."
          },
-         "explanation": "From South, the first anti-clockwise right angle reaches East.",
+         "explanation": "Starting at South, two right angles anti-clockwise mean the children will face North at the end. This is because a right angle is a quarter of a full turn, so two anti-clockwise right angles make a straight angle and turn South to the opposite direction, North.",
          "anchor": "mathematics-g5-ch3-l5-t1",
          "focus": -1
         },
@@ -17732,17 +17732,17 @@
          "prompt": "A tank had 18 litres before refilling. It had 65 litres after. A child called 65 the amount added. What mistake was made?",
          "options": [
           "The final amount was called the added amount.",
-          "The added amount was called the starting amount.",
           "The starting amount was called the added amount.",
+          "The added amount was called the starting amount.",
           "The checked amount was called the final amount."
          ],
          "answer": 0,
          "why": {
-          "The starting amount was called the added amount.": "This confuses the starting amount with the amount added.",
-          "The added amount was called the starting amount.": "This reverses the meanings of added and starting amounts.",
+          "The added amount was called the starting amount.": "This confuses the starting amount with the amount added.",
+          "The starting amount was called the added amount.": "This reverses the meanings of added and starting amounts.",
           "The checked amount was called the final amount.": "This confuses the check with the final amount."
          },
-         "explanation": "This confuses the final amount with the amount added.",
+         "explanation": "The final amount was called the added amount: the tank had 18 litres before refilling and 65 litres after, while the amount added was 47 litres. This is because addition and subtraction can check each other, so 18 + 47 = 65 shows that 47 litres is what was added to reach the final amount.",
          "f": [
           "2.1",
           "2.2",
@@ -18377,7 +18377,7 @@
           "computed"
          ],
          "prompt": "The Talon–Sagres road route is 15,150 km long. A traveller drives 1561 km on a first road and 3386 km on a second road before taking this route. What is the total distance travelled on all three roads?",
-         "explanation": "The first two roads are 1561 km and 3386 km, and the Talon–Sagres route is 15,150 km. First add the first two roads: 1561 + 3386 = 4947 km. Then add the long route: 4947 + 15,150 = 20097 km.",
+         "explanation": "The total distance travelled on all three roads is 20,097 km, so the three road distances are added together. This is because large-number addition works in the same way as adding smaller numbers, which means 1,561 and 3,386 are added first and 15,150 is then added.",
          "steps": [
           "The first two roads are 1561 km and 3386 km, and the Talon–Sagres route is 15,150 km.",
           "First add the first two roads: 1561 + 3386 = 4947 km.",
@@ -18467,12 +18467,12 @@
           "total": "?"
          },
          "options": [
+          "20107",
           "13325",
           "20097",
-          "20098",
-          "20107"
+          "20098"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
           "13325": "You subtracted the second road instead of adding it.",
           "20098": "You counted one extra kilometre.",
@@ -21674,18 +21674,18 @@
          "context": "A minibus had 18 litres of fuel left before refuelling. After the fuel was added, the meter showed 65 litres. The amount added was found by subtracting the earlier reading from the later reading. The check uses 18 and 47 to make 65. Later, a learner practised with consecutive numbers, writing 1, 2, 3, 4 and 5, and then added its first three numbers.",
          "prompt": "How much fuel was added to the minibus?",
          "options": [
+          "18 litres",
           "18 litres and 47 litres together",
-          "47 litres",
           "65 litres",
-          "18 litres"
+          "47 litres"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "18 litres": "This was the amount left before refuelling.",
+          "18 litres and 47 litres together": "This is the difference between 65 litres and 18 litres.",
           "65 litres": "This was the meter reading after refuelling.",
-          "18 litres and 47 litres together": "These are the two parts of the check and make the final reading, not the amount added."
+          "18 litres": "These are the two parts of the check and make the final reading, not the amount added."
          },
-         "explanation": "This is the difference between 65 litres and 18 litres.",
+         "explanation": "The amount of fuel added to the minibus was 47 litres. This is because the minibus had 18 litres before refuelling, and 18 + 47 = 65 shows it had 65 litres after refuelling.",
          "anchor": "mathematics-g5-ch4-l2-t1",
          "focus": 0
         },
@@ -21701,17 +21701,17 @@
          "prompt": "The learner adds the first three numbers in the consecutive run. What should the sum be?",
          "options": [
           "6",
-          "5",
+          "3",
           "4",
-          "3"
+          "5"
          ],
          "answer": 0,
          "why": {
-          "3": "This is only the sum of 1 and 2.",
+          "5": "This is only the sum of 1 and 2.",
           "4": "This leaves out 2 from the first three numbers.",
-          "5": "This is not the sum of the first three numbers."
+          "3": "This is not the sum of the first three numbers."
          },
-         "explanation": "The sum of 1, 2 and 3 is 6.",
+         "explanation": "The sum of the first three numbers in the consecutive run is 6. This is because consecutive numbers follow one another without skipping any number, so the first three are 1, 2 and 3, which add to 6.",
          "anchor": "mathematics-g5-ch4-l2-t1",
          "focus": 0
         },
@@ -24869,18 +24869,18 @@
          ],
          "prompt": "One ribbon is 6 m 5 cm. Another ribbon is 6 m 50 cm. Which ribbon is longer?",
          "options": [
+          "The 6 m 5 cm ribbon is longer than the other.",
           "A ruler is needed before these ribbons can be compared.",
-          "The 6 m 50 cm ribbon is longer than the other.",
           "Both ribbons have exactly the same total length.",
-          "The 6 m 5 cm ribbon is longer than the other."
+          "The 6 m 50 cm ribbon is longer than the other."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The 6 m 5 cm ribbon is longer than the other.": "This wrongly thinks 5 cm is greater than 50 cm.",
+          "A ruler is needed before these ribbons can be compared.": "Both have 6 m, and 50 cm is greater than 5 cm.",
           "Both ribbons have exactly the same total length.": "This ignores the different centimetre amounts after the metres match.",
-          "A ruler is needed before these ribbons can be compared.": "This thinks a ruler is needed even after the units can be compared."
+          "The 6 m 5 cm ribbon is longer than the other.": "This thinks a ruler is needed even after the units can be compared."
          },
-         "explanation": "Both have 6 m, and 50 cm is greater than 5 cm.",
+         "explanation": "The 6 m 50 cm ribbon is longer than the other. This is because both ribbons have 6 metres, so after checking the number and unit, 50 centimetres is greater than 5 centimetres.",
          "f": [
           "2.4"
          ],
@@ -26229,18 +26229,18 @@
          ],
          "prompt": "A child walks 1,000 m along a straight path.\nHow far is the walk in kilometres?",
          "options": [
-          "The walk is 10 km long.",
-          "The walk is 1 km long.",
           "The walk is 1 m long.",
-          "The walk is 100 km long."
+          "The walk is 10 km long.",
+          "The walk is 100 km long.",
+          "The walk is 1 km long."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The walk is 100 km long.": "This mistake turns thousand into one hundred.",
-          "The walk is 10 km long.": "This mistake turns 1,000 m into ten kilometres.",
-          "The walk is 1 m long.": "This mistake keeps the distance in metres instead of kilometres."
+          "The walk is 10 km long.": "The correct answer uses the fact that 1,000 m is 1 km.",
+          "The walk is 1 m long.": "This mistake turns 1,000 m into ten kilometres.",
+          "The walk is 100 km long.": "This mistake keeps the distance in metres instead of kilometres."
          },
-         "explanation": "The correct answer uses the fact that 1,000 m is 1 km.",
+         "explanation": "The walk is 1 km long. This is because kilo means thousand, so 1,000 m makes one kilometre.",
          "f": [
           "3.8",
           "3.9",
@@ -26312,18 +26312,18 @@
          ],
          "prompt": "A child wants to find distances for three places around home.\nWhat should the child do first?",
          "options": [
-          "Choose a kilometre measure without measuring the places.",
-          "Change 1,000 m into 1 km before measuring any place.",
+          "Walk to all three places and count no steps at all.",
           "Mark points and draw a straight line on the school playground.",
-          "Walk to all three places and count no steps at all."
+          "Choose a kilometre measure without measuring the places.",
+          "Change 1,000 m into 1 km before measuring any place."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Walk to all three places and count no steps at all.": "This mistake walks around without counting the steps.",
-          "Change 1,000 m into 1 km before measuring any place.": "This mistake changes units before doing the measuring activity.",
-          "Choose a kilometre measure without measuring the places.": "This mistake chooses a unit without making any measurements."
+          "Choose a kilometre measure without measuring the places.": "The correct answer starts by marking points and drawing a straight line.",
+          "Change 1,000 m into 1 km before measuring any place.": "This mistake walks around without counting the steps.",
+          "Walk to all three places and count no steps at all.": "This mistake chooses a unit without making any measurements."
          },
-         "explanation": "The correct answer starts by marking points and drawing a straight line.",
+         "explanation": "The child should first mark points and draw a straight line on the school playground. This is because we count our steps after marking points and drawing a line, which helps us measure distances on the playground.",
          "f": [
           "3.3",
           "3.4",
@@ -26405,18 +26405,18 @@
          ],
          "prompt": "A child measures three places around home.\nWhat should the child compare to find the nearest and farthest places?",
          "options": [
-          "Compare the number of points marked at each place.",
-          "Compare the distances found from the step counts.",
           "Compare the order of the places on the worksheet.",
-          "Compare the names of the measuring tools used."
+          "Compare the number of points marked at each place.",
+          "Compare the names of the measuring tools used.",
+          "Compare the distances found from the step counts."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Compare the names of the measuring tools used.": "This mistake compares tools instead of the measured distances.",
-          "Compare the number of points marked at each place.": "This mistake compares marked points instead of the distances found.",
-          "Compare the order of the places on the worksheet.": "This mistake compares an order on paper instead of the distances found."
+          "Compare the number of points marked at each place.": "The correct answer compares distances found by relating steps to distance.",
+          "Compare the order of the places on the worksheet.": "This mistake compares marked points instead of the distances found.",
+          "Compare the names of the measuring tools used.": "This mistake compares an order on paper instead of the distances found."
          },
-         "explanation": "The correct answer compares distances found by relating steps to distance.",
+         "explanation": "The child should compare the distances found from the step counts. This is because the number of steps is related to the distance walked, so this relationship helps us find distances around home.",
          "f": [
           "3.6",
           "3.7",
@@ -26542,7 +26542,7 @@
           "300"
          ],
          "answer": 0,
-         "explanation": "3 km = 3,000 m, and 3,000 ÷ 300 = 10 gaps.",
+         "explanation": "There are 10 gaps of 300 m along the whole 3 km race. This is because kilo means thousand, so 3 km is 3,000 m, and 300 m fits into 3,000 m 10 times.",
          "src": [
           {
            "ch": 5,
@@ -28060,16 +28060,16 @@
          "options": [
           "A ruler with small millimetre marks",
           "A ruler with only centimetre marks",
-          "A ruler with uneven small marks",
-          "A ruler with no smaller marks"
+          "A ruler with no smaller marks",
+          "A ruler with uneven small marks"
          ],
          "answer": 0,
          "why": {
           "A ruler with only centimetre marks": "Centimetre marks alone do not use the smaller marks for precision.",
-          "A ruler with no smaller marks": "Without smaller marks, the measurement cannot be as precise.",
-          "A ruler with uneven small marks": "Uneven marks do not divide length into equal millimetre parts."
+          "A ruler with uneven small marks": "Without smaller marks, the measurement cannot be as precise.",
+          "A ruler with no smaller marks": "Uneven marks do not divide length into equal millimetre parts."
          },
-         "explanation": "Millimetre marks let the child measure smaller lengths more precisely.",
+         "explanation": "A ruler with small millimetre marks gives the more precise measurement. This is because a centimetre is divided into ten equal parts, and each part is one millimetre, so small marks help measure smaller lengths more precisely.",
          "f": [
           "5.2",
           "5.4",
@@ -28772,18 +28772,18 @@
          "context": "Saji walked 8 km 100 m in the whole day. There were 63 m of cable, and 16 m 75 cm was used. The length left was 46 m 25 cm. Small marks were used when the cable was measured. The cable was checked in both metres and centimetres.",
          "prompt": "Why were the small marks useful when the cable was measured?",
          "options": [
-          "They make one centimetre equal one hundred millimetres.",
           "They make one kilometre equal one hundred metres.",
           "They make the remaining cable longer.",
-          "They allow a small length to be measured with greater detail."
+          "They allow a small length to be measured with greater detail.",
+          "They make one centimetre equal one hundred millimetres."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "They make one centimetre equal one hundred millimetres.": "One centimetre equals ten millimetres, not one hundred.",
-          "They make one kilometre equal one hundred metres.": "One thousand metres equal one kilometre.",
-          "They make the remaining cable longer.": "Marks help with measurement but do not change the cable's length."
+          "They make one centimetre equal one hundred millimetres.": "Small marks measure smaller lengths and add precision to a measurement.",
+          "They make one kilometre equal one hundred metres.": "One centimetre equals ten millimetres, not one hundred.",
+          "They make the remaining cable longer.": "One thousand metres equal one kilometre."
          },
-         "explanation": "Small marks measure smaller lengths and add precision to a measurement.",
+         "explanation": "The small marks allow a small length to be measured with greater detail. This is because a centimetre is divided into ten equal millimetres, which lets small lengths be measured more precisely.",
          "anchor": "mathematics-g5-ch5-l5-t1",
          "focus": -1
         },
@@ -32094,17 +32094,17 @@
          "prompt": "A basket has 18 apples. A helper doubles the apples twice, then adds 18 apples. How many apples are in the basket?",
          "options": [
           "There are 90 apples in the basket.",
-          "There are 72 apples in the basket.",
           "There are 100 apples in the basket.",
-          "There are 54 apples in the basket."
+          "There are 54 apples in the basket.",
+          "There are 72 apples in the basket."
          ],
          "answer": 0,
          "why": {
-          "There are 54 apples in the basket.": "This doubles only once and then adds 18.",
-          "There are 72 apples in the basket.": "This forgets to add the final 18 apples.",
-          "There are 100 apples in the basket.": "This multiplies 20 by 5 instead of using the doubling route."
+          "There are 72 apples in the basket.": "This doubles only once and then adds 18.",
+          "There are 100 apples in the basket.": "This forgets to add the final 18 apples.",
+          "There are 54 apples in the basket.": "This multiplies 20 by 5 instead of using the doubling route."
          },
-         "explanation": "Doubling gives 36 and 72, and adding 18 gives 90.",
+         "explanation": "There are 90 apples in the basket. This is because doubling 18 gives 36 and doubling 36 gives 72, so adding 18 more gives 90.",
          "f": [
           "3.3",
           "3.4",
@@ -32230,18 +32230,18 @@
          ],
          "prompt": "A shop has 18 posters. Half are red. The shop prints 6 copies of each red poster. How many red posters are printed?",
          "options": [
-          "There are 36 red posters in all.",
-          "There are 18 red posters in all.",
+          "There are 54 red posters in all.",
           "There are 9 red posters in all.",
-          "There are 54 red posters in all."
+          "There are 18 red posters in all.",
+          "There are 36 red posters in all."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "There are 9 red posters in all.": "This counts one box but forgets to multiply by all 6 boxes.",
-          "There are 18 red posters in all.": "This counts all the posters instead of multiplying 6 by 9.",
-          "There are 36 red posters in all.": "This doubles 18 once instead of multiplying 6 by 9."
+          "There are 36 red posters in all.": "Half of 18 is 9, and 6 times 9 is 54.",
+          "There are 18 red posters in all.": "This counts one box but forgets to multiply by all 6 boxes.",
+          "There are 9 red posters in all.": "This counts all the posters instead of multiplying 6 by 9."
          },
-         "explanation": "Half of 18 is 9, and 6 times 9 is 54.",
+         "explanation": "There are 54 red posters in all. This is because halving 18 gives 9 red posters, so printing 6 copies of each of those 9 red posters gives 54.",
          "f": [
           "3.2",
           "3.10"
@@ -34218,16 +34218,16 @@
          "options": [
           "90",
           "100",
-          "54",
-          "10"
+          "10",
+          "54"
          ],
          "answer": 1,
          "why": {
           "90": "90 is the product of 18 and 5, not the changed product.",
-          "10": "10 is the product of 2 and 5.",
-          "54": "54 is six times nine."
+          "54": "10 is the product of 2 and 5.",
+          "10": "54 is six times nine."
          },
-         "explanation": "100 is the product of 20 and 5.",
+         "explanation": "The volunteer should expect the product to be 100. This is because 20 is 2 more than 18, so multiplying the extra 2 by 5 adds 10 to the product of 90.",
          "anchor": "mathematics-g5-ch6-l1-t1",
          "focus": -1
         },
@@ -39358,18 +39358,18 @@
          ],
          "prompt": "A second diameter is drawn, but only one endpoint is marked. What should be done before joining all four points?",
          "options": [
-          "Use a different thread.",
-          "Draw a third diameter.",
+          "Mark the second endpoint.",
           "Mark the circle's centre.",
-          "Mark the second endpoint."
+          "Draw a third diameter.",
+          "Use a different thread."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Mark the circle's centre.": "Marking the centre does not mark the missing endpoint.",
-          "Draw a third diameter.": "A third diameter does not mark the missing endpoint.",
-          "Use a different thread.": "Changing thread colour does not mark the missing endpoint."
+          "Use a different thread.": "Marking the other endpoint completes the four marked points.",
+          "Draw a third diameter.": "Marking the centre does not mark the missing endpoint.",
+          "Mark the circle's centre.": "A third diameter does not mark the missing endpoint."
          },
-         "explanation": "Marking the other endpoint completes the four marked points.",
+         "explanation": "The second endpoint of the second diameter should be marked. This is because each diameter has two marked endpoints, so two diameters give the four marked points to join.",
          "f": [
           "5.2",
           "5.3",
@@ -39402,18 +39402,18 @@
          ],
          "prompt": "A learner says four points can be joined after one diameter. What mistake is in this claim?",
          "options": [
-          "One diameter marks four endpoints.",
-          "Four diameters must be drawn.",
           "Only two endpoints have been marked.",
+          "Four diameters must be drawn.",
+          "One diameter marks four endpoints.",
           "The centre cannot stay marked."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "One diameter marks four endpoints.": "Two diameters provide four endpoints for joining.",
           "Four diameters must be drawn.": "Two diameters provide four endpoints, not four.",
-          "One diameter marks four endpoints.": "One diameter has two endpoints, not four.",
           "The centre cannot stay marked.": "The centre can stay marked while the shape is made."
          },
-         "explanation": "Two diameters provide four endpoints for joining.",
+         "explanation": "After one diameter, only two endpoints have been marked. This is because a diameter has two marked endpoints, so another diameter is needed to mark two more points and give four marked points to join.",
          "f": [
           "5.2",
           "5.3",
@@ -42428,13 +42428,13 @@
          ],
          "prompt": "Which kilogram-and-gram weight equals 3,500 grams?",
          "options": [
-          "3 kg 500 g",
           "3 kg 5 g",
           "35 kg",
-          "3 kg 50 g"
+          "3 kg 50 g",
+          "3 kg 500 g"
          ],
-         "answer": 0,
-         "explanation": "The text gives 3 kg 500 g as another way to show 3,500 grams.",
+         "answer": 3,
+         "explanation": "3 kg 500 g equals 3,500 grams. This is because 3 kg equals 3,000 g, and adding 500 g gives 3,500 g.",
          "src": [
           {
            "ch": 8,
@@ -45404,13 +45404,13 @@
          ],
          "prompt": "Riya has 4 litres of milk. She fills bottles that hold 500 ml each. How many bottles can she fill?",
          "options": [
-          "8",
-          "2",
           "10",
-          "4"
+          "8",
+          "4",
+          "2"
          ],
-         "answer": 0,
-         "explanation": "4 litres = 4,000 ml, and 4,000 ÷ 500 = 8 bottles.",
+         "answer": 1,
+         "explanation": "Riya can fill 8 bottles. This is because 4 litres is 4,000 millilitres, so sharing that amount into 500 millilitre bottles gives eight equal amounts.",
          "derived": [
           "2 l = 2000 ml",
           "four 500 ml = 2000 ml",
@@ -45686,7 +45686,7 @@
           "computed"
          ],
          "prompt": "Milk costs 40 rupees for 1 litre. Meena buys 5 litres for her family. How many rupees does she pay?",
-         "explanation": "The price is 40 rupees for each litre. Multiply the number of litres by the price of one litre. 5 x 40 = 200 rupees.",
+         "explanation": "Meena pays 200 rupees for 5 litres of milk. This is because one litre of milk costs 40 rupees, so 5 litres costs five times 40 rupees, which is 200 rupees.",
          "steps": [
           "The price is 40 rupees for each litre.",
           "Multiply the number of litres by the price of one litre.",
@@ -45738,12 +45738,12 @@
           ]
          },
          "options": [
-          "200",
-          "45",
+          "35",
           "25",
-          "35"
+          "200",
+          "45"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
           "25": "You multiplied the number of litres by itself instead of by the price.",
           "35": "You subtracted the number of litres from the price instead of multiplying.",
@@ -46070,18 +46070,18 @@
          "context": "Anu recorded the weights of some items in her house. She used one balance that shows kilograms and another that shows grams. The bag marked 2 kg has the same weight as the bag marked 2000 g. Anu also checked a bag marked 3 kg 500 g and a bag marked 2 kg 250 g. She also checked a bag marked 5 kg 50 g. Before recording each weight, she checked the number 0 on the scale she was using.",
          "prompt": "What would the balance showing grams read for the bag marked 2 kg 250 g?",
          "options": [
-          "Two thousand grams",
           "Five thousand fifty grams",
           "Three thousand five hundred grams",
+          "Two thousand grams",
           "Two thousand two hundred fifty grams"
          ],
          "answer": 3,
          "why": {
-          "Three thousand five hundred grams": "This reading belongs to the bag marked 3 kg 500 g.",
-          "Two thousand grams": "This reading belongs to the bag marked 2 kg.",
-          "Five thousand fifty grams": "This reading belongs to the bag marked 5 kg 50 g."
+          "Two thousand grams": "This reading belongs to the bag marked 3 kg 500 g.",
+          "Five thousand fifty grams": "This reading belongs to the bag marked 2 kg.",
+          "Three thousand five hundred grams": "This reading belongs to the bag marked 5 kg 50 g."
          },
-         "explanation": "Two kilograms and 250 grams equal this number of grams.",
+         "explanation": "The balance showing grams reads two thousand two hundred fifty grams. This is because 2 kg equals 2000 g, so adding the 250 g gives 2250 g.",
          "anchor": "mathematics-g5-ch8-l1-a1",
          "focus": -1
         },
@@ -46096,18 +46096,18 @@
          "context": "Anu recorded the weights of some items in her house. She used one balance that shows kilograms and another that shows grams. The bag marked 2 kg has the same weight as the bag marked 2000 g. Anu also checked a bag marked 3 kg 500 g and a bag marked 2 kg 250 g. She also checked a bag marked 5 kg 50 g. Before recording each weight, she checked the number 0 on the scale she was using.",
          "prompt": "If Anu checks the bag marked 5 kg 50 g on the balance showing grams, what weight should she record?",
          "options": [
+          "Three thousand five hundred grams",
           "Five thousand fifty grams",
           "Two thousand two hundred fifty grams",
-          "Three thousand grams",
-          "Three thousand five hundred grams"
+          "Three thousand grams"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Two thousand two hundred fifty grams": "This is the reading for the bag marked 2 kg 250 g.",
-          "Three thousand grams": "This is only the number of grams in three kilograms.",
-          "Three thousand five hundred grams": "This is the reading for the bag marked 3 kg 500 g."
+          "Two thousand two hundred fifty grams": "This is only the number of grams in three kilograms.",
+          "Three thousand grams": "This is the reading for the bag marked 3 kg 500 g.",
+          "Three thousand five hundred grams": "Five kilograms and 50 grams equal this number of grams."
          },
-         "explanation": "Five kilograms and 50 grams equal this number of grams.",
+         "explanation": "The balance showing grams should record five thousand fifty grams. This is because 5 kg is 2 kg plus 3 kg, which means 2000 g plus 3000 g, and adding 50 g gives 5050 g.",
          "anchor": "mathematics-g5-ch8-l1-a1",
          "focus": -1
         },
@@ -47526,7 +47526,7 @@
           "computed"
          ],
          "prompt": "A 15 cm ribbon is cut into 5 equal pieces. Which number sentence gives the length of each piece?",
-         "explanation": "Sharing 15 cm equally into 5 pieces is 15 ÷ 5 = 3 cm for each piece.",
+         "explanation": "Dividing the 15 cm ribbon into 5 equal pieces gives 3 cm for each piece. This is because the dividend equals the divisor multiplied by the quotient, so 5 equal pieces of 3 cm make 15 cm.",
          "steps": [
           "There are 3 ribbons and each ribbon is 5 cm long.",
           "The total length is 15 = 3 x 5.",
@@ -47599,12 +47599,12 @@
           }
          },
          "options": [
-          "15 − 5 = 10 cm",
           "15 ÷ 5 = 3 cm",
           "5 ÷ 15 = 3 cm",
-          "15 × 5 = 75 cm"
+          "15 × 5 = 75 cm",
+          "15 − 5 = 10 cm"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
           "15 × 5 = 75 cm": "Multiplying gives the length of five ribbons of 15 cm, not one piece.",
           "15 − 5 = 10 cm": "Subtracting the number of pieces does not share the ribbon.",
@@ -48799,7 +48799,7 @@
           "computed"
          ],
          "prompt": "27 coconuts are put into groups of 5. How many coconuts are left over after the fullest groups are made?",
-         "explanation": "There are 27 coconuts, with 5 coconuts in each full group. Dividing 27 by 5 gives 5 full groups and 2 coconuts left. The number of coconuts left over is 2 coconuts.",
+         "explanation": "27 coconuts make 5 full groups of 5, with 2 coconuts left over. This is because 5 groups of 5 make 25, so the remaining 2 coconuts are not enough to make another group of 5.",
          "steps": [
           "There are 27 coconuts, with 5 coconuts in each full group.",
           "Dividing 27 by 5 gives 5 full groups and 2 coconuts left.",
@@ -48857,10 +48857,10 @@
           ]
          },
          "options": [
-          "5",
+          "3",
           "5.4",
           "2",
-          "3"
+          "5"
          ],
          "answer": 2,
          "why": {
@@ -49446,17 +49446,17 @@
          "prompt": "At the farm, each customer receives 97 coconuts. Each bag holds 25. How many bags does each customer get?",
          "options": [
           "3 bags for each customer",
-          "6 bags for each customer",
           "4 bags for each customer",
+          "6 bags for each customer",
           "22 bags for each customer"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
           "3 bags for each customer": "Three bags hold 75 coconuts, and the rest needs another bag.",
-          "6 bags for each customer": "This mistakes the number of customers for the number of bags.",
+          "6 bags for each customer": "This counts the three full bags and the extra bag.",
           "22 bags for each customer": "This uses the total bags needed for 535 coconuts."
          },
-         "explanation": "This counts the three full bags and the extra bag.",
+         "explanation": "Each customer gets 4 bags for 97 coconuts. This is because three bags of 25 make 75 coconuts, leaving 22 coconuts that need one more bag.",
          "f": [
           "3.4",
           "3.6",
@@ -49499,18 +49499,18 @@
          ],
          "prompt": "At the farm, 535 coconuts need bags holding 25 each. How many bags are needed altogether?",
          "options": [
-          "97 bags are needed",
-          "22 bags are needed",
           "6 bags are needed",
+          "22 bags are needed",
+          "97 bags are needed",
           "535 bags are needed"
          ],
          "answer": 1,
          "why": {
-          "6 bags are needed": "Dividing 535 by 25 shows that 22 bags are needed.",
-          "97 bags are needed": "This mistakes one customer's coconuts for the number of bags.",
+          "97 bags are needed": "Dividing 535 by 25 shows that 22 bags are needed.",
+          "6 bags are needed": "This mistakes one customer's coconuts for the number of bags.",
           "535 bags are needed": "This counts coconuts instead of bags."
          },
-         "explanation": "This confuses the number of customers with the number of bags.",
+         "explanation": "535 coconuts need 22 bags altogether. This is because dividing 535 by 25 gives 21 full bags and 10 coconuts left, so one more bag is needed.",
          "f": [
           "3.6",
           "3.10",
@@ -49857,7 +49857,7 @@
           "computed"
          ],
          "prompt": "3 Hundreds are divided into 3 equal groups. How many Hundreds are in each group?",
-         "explanation": "Each group must contain the same number of Hundreds. Divide the number of Hundreds by 3. 3 ÷ 3 = 1 Hundreds.",
+         "explanation": "Each group contains 1 Hundred. This is because dividing into equal groups can be checked by multiplying, and 3 groups of 1 Hundred make 3 Hundreds.",
          "steps": [
           "Each group must contain the same number of Hundreds.",
           "Divide the number of Hundreds by 3.",
@@ -49930,12 +49930,12 @@
           }
          },
          "options": [
+          "1",
           "0",
           "6",
-          "1",
           "9"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
           "0": "You subtracted one Hundred instead of sharing equally.",
           "6": "You added one Hundred instead of sharing equally.",
@@ -51217,13 +51217,13 @@
          "title": "Puppet-show seats",
          "prompt": "How many shows can seat all 475 ticket buyers if each show seats 45 people?",
          "options": [
+          "11 shows",
           "475 shows",
-          "10 shows",
           "45 shows",
-          "11 shows"
+          "10 shows"
          ],
-         "answer": 3,
-         "explanation": "Ten shows seat 450 people. The remaining 25 people need one more show.",
+         "answer": 0,
+         "explanation": "Eleven shows are needed to seat all 475 ticket buyers when each show seats 45 people. This is because ten shows seat 450 people, so the remaining 25 people need one more show.",
          "derived": [
           "475 ÷ 45 = 10 remainder 25",
           "10 × 45 = 450",
@@ -51743,18 +51743,18 @@
          ],
          "prompt": "One label reads 25 + 10. Which label has the same value?",
          "options": [
-          "48 ÷ 3",
           "4 × 4",
+          "45 – 10",
           "8 × 9",
-          "45 – 10"
+          "48 ÷ 3"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "48 ÷ 3": "It confuses this pair with 48 ÷ 3 and 4 × 4.",
-          "8 × 9": "It confuses this pair with 8 × 9 and 70 + 2.",
-          "4 × 4": "It confuses this pair with 48 ÷ 3 and 4 × 4."
+          "48 ÷ 3": "Right: 25 + 10 and 45 – 10 have equal values.",
+          "4 × 4": "It confuses this pair with 48 ÷ 3 and 4 × 4.",
+          "8 × 9": "It confuses this pair with 8 × 9 and 70 + 2."
          },
-         "explanation": "Right: 25 + 10 and 45 – 10 have equal values.",
+         "explanation": "45 – 10 is the label that has the same value as 25 + 10. This is because checking each side gives 35 for 25 + 10 and 35 for 45 – 10, which means both sides have equal values.",
          "f": [
           "6.5"
          ],
@@ -52902,12 +52902,12 @@
          "prompt": "What should they draw when making letter A?",
          "options": [
           "Half of A along the fold",
-          "One-fourth of H along the fold",
           "One-fourth of H away from fold",
-          "Half of A away from fold"
+          "Half of A away from fold",
+          "One-fourth of H along the fold"
          ],
          "answer": 0,
-         "explanation": "Folding the paper in half helps them draw half of A along the fold.",
+         "explanation": "When making letter A, they should draw half of A along the half-fold. This is because reflection symmetry means a shape can match itself when folded, so opening the paper reveals the full letter.",
          "src": [
           {
            "ch": 10,
@@ -53663,18 +53663,18 @@
          ],
          "prompt": "A uses a vertical symmetry line, while H has two. Which explanation fits both methods?",
          "options": [
-          "Each method draws the whole letter before folding.",
           "Each method cuts first and draws after opening.",
           "Each method ignores the fold while making the letter.",
-          "Each fold guides the part that must be drawn."
+          "Each fold guides the part that must be drawn.",
+          "Each method draws the whole letter before folding."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Each method draws the whole letter before folding.": "Both methods draw only the folded part before cutting.",
-          "Each method cuts first and draws after opening.": "The drawing comes before cutting in the A method.",
-          "Each method ignores the fold while making the letter.": "Both methods use folds as guides for the drawing."
+          "Each method draws the whole letter before folding.": "A uses half along its fold, while H uses one-fourth.",
+          "Each method cuts first and draws after opening.": "Both methods draw only the folded part before cutting.",
+          "Each method ignores the fold while making the letter.": "The drawing comes before cutting in the A method."
          },
-         "explanation": "A uses half along its fold, while H uses one-fourth.",
+         "explanation": "Each fold guides the part that must be drawn: half of A along a half-fold and one-fourth of H along a one-fourth fold. This is because reflection symmetry lets a shape match itself when folded, so opening the paper reveals each full letter.",
          "f": [
           "1.3",
           "1.4",
@@ -53984,13 +53984,13 @@
          "title": "Where should cuts stop?",
          "prompt": "How far should the cuts along the X lines go?",
          "options": [
-          "Right at centre",
           "On outer edge",
+          "Halfway to centre",
           "Near one corner",
-          "Halfway to centre"
+          "Right at centre"
          ],
-         "answer": 3,
-         "explanation": "Cut along the four X lines, stopping about halfway to the centre.",
+         "answer": 1,
+         "explanation": "The cuts along the X lines must stop halfway to the centre. This is because the corners are then folded towards the centre, so a pin can be pushed through.",
          "src": [
           {
            "ch": 10,
@@ -54137,18 +54137,18 @@
          ],
          "prompt": "Lali says a firki needs a very tight pin. The wind is blowing. How should she check her claim?",
          "options": [
-          "Check whether the straw is straight.",
-          "Check whether the pin is tight.",
           "Count the four lines in the X shape.",
-          "Check whether the firki spins in the wind."
+          "Check whether the firki spins in the wind.",
+          "Check whether the pin is tight.",
+          "Check whether the straw is straight."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Count the four lines in the X shape.": "Counting X lines does not show whether the firki spins.",
-          "Check whether the straw is straight.": "Checking the straw misses the real test of spinning.",
-          "Check whether the pin is tight.": "Checking tightness misses the real test of spinning."
+          "Check whether the straw is straight.": "Spinning in the wind directly checks whether the finished firki works.",
+          "Check whether the pin is tight.": "Counting X lines does not show whether the firki spins.",
+          "Count the four lines in the X shape.": "Checking the straw misses the real test of spinning."
          },
-         "explanation": "Spinning in the wind directly checks whether the finished firki works.",
+         "explanation": "To check, see whether the firki spins in the wind. This is because the pin must be kept not too tight for the firki to spin in the wind.",
          "f": [
           "2.11",
           "2.12"
@@ -61093,18 +61093,18 @@
          ],
          "prompt": "A table's area is measured in triangle units. A child wants matching tiles. Which choice is correct?",
          "options": [
-          "Use square tiles, because squares can also cover tables.",
           "Use circle tiles, because circles can cover a table.",
-          "Use triangle tiles, because they match the area unit.",
-          "Use rectangle tiles, because rectangles can fill any region."
+          "Use rectangle tiles, because rectangles can fill any region.",
+          "Use square tiles, because squares can also cover tables.",
+          "Use triangle tiles, because they match the area unit."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Use square tiles, because squares can also cover tables.": "This mistake confuses usable square tiles with the matching unit.",
-          "Use rectangle tiles, because rectangles can fill any region.": "This mistake confuses usable rectangle tiles with the matching unit.",
-          "Use circle tiles, because circles can cover a table.": "This mistake thinks covering a table makes circles into tiles."
+          "Use square tiles, because squares can also cover tables.": "Triangle tiles match the triangle units.",
+          "Use circle tiles, because circles can cover a table.": "This mistake confuses usable square tiles with the matching unit.",
+          "Use rectangle tiles, because rectangles can fill any region.": "This mistake thinks covering a table makes circles into tiles."
          },
-         "explanation": "Triangle tiles match the triangle units.",
+         "explanation": "Use triangle tiles because they match the triangle area unit. This is because the area is found by filling the region with tiling shapes, and triangles can be used as tiles to measure in triangle units.",
          "f": [
           "2.4",
           "2.9",
@@ -61137,18 +61137,18 @@
          ],
          "prompt": "A table's area is measured in square units. A child wants matching tiles. Which choice is correct?",
          "options": [
+          "Use triangle tiles, because triangles can fill a region.",
           "Use rectangle tiles, because rectangles can cover tables.",
           "Use square tiles, because they match the area unit.",
-          "Use triangle tiles, because triangles can fill a region.",
           "Use circle tiles, because circles can cover tables."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Use triangle tiles, because triangles can fill a region.": "This mistake confuses usable triangle tiles with the matching unit.",
-          "Use rectangle tiles, because rectangles can cover tables.": "This mistake confuses usable rectangle tiles with the matching unit.",
+          "Use rectangle tiles, because rectangles can cover tables.": "Square tiles match the square units.",
+          "Use triangle tiles, because triangles can fill a region.": "This mistake confuses usable rectangle tiles with the matching unit.",
           "Use circle tiles, because circles can cover tables.": "This mistake thinks covering a table makes circles into tiles."
          },
-         "explanation": "Square tiles match the square units.",
+         "explanation": "Use square tiles because they match the square area unit. This is because the area is found by filling the region with tiling shapes, and squares can be used as tiles to measure in square units.",
          "f": [
           "2.4",
           "2.5",
@@ -61196,18 +61196,18 @@
          ],
          "prompt": "A table's area is measured in rectangle units. A child wants matching tiles. Which choice is correct?",
          "options": [
-          "Use triangle tiles, because triangles can fill a region.",
           "Use rectangle tiles, because they match the area unit.",
+          "Use triangle tiles, because triangles can fill a region.",
           "Use square tiles, because squares can also cover tables.",
           "Use circle tiles, because circles can cover tables."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Use triangle tiles, because triangles can fill a region.": "This mistake confuses usable triangle tiles with the matching unit.",
+          "Use triangle tiles, because triangles can fill a region.": "Rectangle tiles match the rectangle units.",
           "Use square tiles, because squares can also cover tables.": "This mistake confuses usable square tiles with the matching unit.",
           "Use circle tiles, because circles can cover tables.": "This mistake thinks covering a table makes circles into tiles."
          },
-         "explanation": "Rectangle tiles match the rectangle units.",
+         "explanation": "Use rectangle tiles because they match the rectangle area unit. This is because the area is found by filling the region with tiling shapes, and rectangles can be used as tiles to measure in rectangle units.",
          "f": [
           "2.4",
           "2.5",
@@ -61767,13 +61767,13 @@
          ],
          "prompt": "A rectangle is tiled with unit squares. Which calculation gives its area?",
          "options": [
-          "Add rows and columns",
-          "Subtract rows from columns",
           "Multiply rows by columns",
-          "Divide rows by columns"
+          "Divide rows by columns",
+          "Subtract rows from columns",
+          "Add rows and columns"
          ],
-         "answer": 2,
-         "explanation": "Area equals the number of rows multiplied by the number of columns.",
+         "answer": 0,
+         "explanation": "Multiplying the number of rows by the number of columns gives the rectangle's area. This is because unit squares can be placed in rows and columns to tile the rectangle, and each unit square has an area of 1 unit square.",
          "src": [
           {
            "ch": 11,
@@ -62290,18 +62290,18 @@
          ],
          "prompt": "Unit squares form rows and columns. How is the rectangle's area found?",
          "options": [
-          "Measure one side and use that length.",
           "Count every unit square in the rectangle.",
+          "Measure one side and use that length.",
           "Count only the squares in the top row.",
           "Count the empty spaces between the squares."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Measure one side and use that length.": "This confuses area with length.",
+          "Measure one side and use that length.": "This counts all the unit-square areas covering the rectangle.",
           "Count only the squares in the top row.": "This counts one row and misses the other rows.",
           "Count the empty spaces between the squares.": "This mistakes gaps for part of the area."
          },
-         "explanation": "This counts all the unit-square areas covering the rectangle.",
+         "explanation": "Counting every unit square in the rectangle gives the area it covers. This is because the unit squares can be placed in rows and columns to tile the rectangle, and each unit square has an area of 1 unit square.",
          "f": [
           "3.5",
           "3.9",
@@ -63491,18 +63491,18 @@
          ],
          "prompt": "A patchwork has 6 rows of 4 patches. How many patches are there?",
          "options": [
-          "4 patches",
-          "6 patches",
           "24 rows",
-          "24 patches"
+          "6 patches",
+          "24 patches",
+          "4 patches"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "4 patches": "Six rows of four patches make 24 patches.",
           "6 patches": "This counts only the rows and misses the patches in each row.",
-          "4 patches": "This counts only one row and misses the other rows.",
-          "24 rows": "This confuses the number of patches with the number of rows."
+          "24 rows": "This counts only one row and misses the other rows."
          },
-         "explanation": "Six rows of four patches make 24 patches.",
+         "explanation": "The patchwork contains 24 patches. This is because it has 6 rows with 4 patches in each row, so adding 4 patches six times gives the count.",
          "f": [
           "4.7",
           "4.8"
@@ -63618,18 +63618,18 @@
          ],
          "prompt": "Grandmother counts patches and finds the rectangle's area. Which pair gives both results?",
          "options": [
-          "6 patches; 24 square cm",
-          "4 patches; 24 square cm",
           "24 square cm; 24 patches",
-          "24 patches; 24 square cm"
+          "24 patches; 24 square cm",
+          "4 patches; 24 square cm",
+          "6 patches; 24 square cm"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "24 square cm; 24 patches": "This swaps the patch count with the area.",
-          "6 patches; 24 square cm": "Six gives one side, not the total patch count.",
-          "4 patches; 24 square cm": "Four gives one row's patches, not the total patch count."
+          "6 patches; 24 square cm": "Counting gives 24 patches, while the rectangle's area gives 24 square cm.",
+          "4 patches; 24 square cm": "This swaps the patch count with the area.",
+          "24 square cm; 24 patches": "Six gives one side, not the total patch count."
          },
-         "explanation": "Counting gives 24 patches, while the rectangle's area gives 24 square cm.",
+         "explanation": "The patchwork has 24 patches and an area of 24 square cm. This is because adding 4 patches six times gives the patch count, and multiplying length 6 cm by breadth 4 cm gives the area.",
          "f": [
           "4.8",
           "4.9",
@@ -66093,18 +66093,18 @@
          "context": "Grandmother is making another square patchwork with 6 rows and 4 patches in each row. There are 24 patches altogether. The patchwork rectangle has one side of length 6 and a non-equal side of length 4, giving an area of 24 square cm. Multiplying length and breadth gives area. While comparing the patchwork with other shapes, some have the same area, while others have the same perimeter. Each comparison needs the correct measurement.",
          "prompt": "How many patches are there in Grandmother’s patchwork altogether?",
          "options": [
-          "There are 4 patches in total.",
-          "There are 6 patches in total.",
           "There are 24 patches in total.",
+          "There are 6 patches in total.",
+          "There are 4 patches in total.",
           "There are 24 rows altogether."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "There are 4 patches in total.": "This counts every patch in all 6 rows.",
           "There are 6 patches in total.": "This counts only the number of rows.",
-          "There are 4 patches in total.": "This counts only the patches in one row.",
           "There are 24 rows altogether.": "This confuses the number of rows with the number of patches."
          },
-         "explanation": "This counts every patch in all 6 rows.",
+         "explanation": "The patchwork has 24 patches altogether. This is because it has 6 rows with 4 patches in each row, so 6 times 4 gives 24 patches.",
          "anchor": "mathematics-g5-ch11-l4-t1",
          "focus": 0
         },
@@ -70202,7 +70202,7 @@
           "computed"
          ],
          "prompt": "A timer runs for 4 minutes. How many seconds does it run for?",
-         "explanation": "The timer runs for 4 minutes. One minute contains 60 seconds. Multiply 4 by 60 to convert the minutes to seconds. The answer is 240 seconds.",
+         "explanation": "The timer runs for 240 seconds. This is because one minute is equal to 60 seconds, so 4 minutes are equal to four groups of 60 seconds.",
          "steps": [
           "The timer runs for 4 minutes.",
           "One minute contains 60 seconds.",
@@ -70253,12 +70253,12 @@
           ]
          },
          "options": [
-          "40",
-          "4",
+          "240",
           "64",
-          "240"
+          "4",
+          "40"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
           "4": "You copied the minutes instead of converting them to seconds.",
           "40": "You used 10 instead of 60 seconds in a minute.",
@@ -72220,18 +72220,18 @@
          "context": "At school, Akira, Sunita and Mary are taking part in a walking race of 200 metres. The race picture uses seconds as a new unit, and each participant took 1 minute. Since 1 minute contains 60 seconds, the class can express each recorded time in seconds. As the seconds hand moves, it shifts the minute hand. The class is checking the picture to identify the child who won and to state how much time the winning child took.",
          "prompt": "All three children took 1 minute. What can the class conclude when trying to identify one winning child?",
          "options": [
-          "Mary is the only child who can be named",
+          "Sunita is the only child who can be named",
           "Akira is the only child who can be named",
-          "The equal times do not single out one child",
-          "Sunita is the only child who can be named"
+          "Mary is the only child who can be named",
+          "The equal times do not single out one child"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "Mary is the only child who can be named": "Every participant has the same recorded time of 1 minute.",
           "Akira is the only child who can be named": "The equal times do not give Akira a unique recorded advantage.",
-          "Sunita is the only child who can be named": "The equal times do not give Sunita a unique recorded advantage.",
-          "Mary is the only child who can be named": "The equal times do not give Mary a unique recorded advantage."
+          "Sunita is the only child who can be named": "The equal times do not give Mary a unique recorded advantage."
          },
-         "explanation": "Every participant has the same recorded time of 1 minute.",
+         "explanation": "The equal times do not single out one child. This is because seconds help us notice small differences in race times, and there is no small difference between Akira, Sunita and Mary.",
          "anchor": "mathematics-g5-ch12-l3-t1",
          "focus": -1
         },
@@ -73762,13 +73762,13 @@
          ],
          "prompt": "Which action can help find more common multiples after 12?",
          "options": [
-          "Change both jumps",
-          "Continue the number line",
           "Use only the factor 1",
-          "Stop after 12"
+          "Change both jumps",
+          "Stop after 12",
+          "Continue the number line"
          ],
-         "answer": 1,
-         "explanation": "The number line can be continued to find more common multiples. The times tables of 3 and 4 can also help.",
+         "answer": 3,
+         "explanation": "Continuing the number line can help find more common multiples after 12. This is because common multiples can be found by looking at the multiples of each number, and the pattern can continue.",
          "src": [
           {
            "ch": 13,
@@ -73813,17 +73813,17 @@
          "prompt": "A shop packs 12 cards into boxes. Each box must hold 12 cards. How many boxes are needed?",
          "options": [
           "1 box.",
-          "3 boxes.",
           "6 boxes.",
-          "2 boxes."
+          "2 boxes.",
+          "3 boxes."
          ],
          "answer": 0,
          "why": {
-          "2 boxes.": "This wrongly splits one full box into two.",
-          "3 boxes.": "Three boxes would need more cards.",
-          "6 boxes.": "Six boxes would need more cards."
+          "3 boxes.": "This wrongly splits one full box into two.",
+          "6 boxes.": "Three boxes would need more cards.",
+          "2 boxes.": "Six boxes would need more cards."
          },
-         "explanation": "One box holds all 12 cards.",
+         "explanation": "One box is needed. This is because 12 is a factor of 12 and divides 12 completely, which means the 12 cards go into one group of 12.",
          "f": [
           "2.2",
           "2.4"
@@ -74169,13 +74169,13 @@
          ],
          "prompt": "Which numbers are common multiples of 3 and 6?",
          "options": [
-          "4 and 8",
-          "6 and 12",
           "8 and 16",
-          "3 and 6"
+          "4 and 8",
+          "3 and 6",
+          "6 and 12"
          ],
-         "answer": 1,
-         "explanation": "6 and 12 are common multiples of 3 and 6.",
+         "answer": 3,
+         "explanation": "The numbers 6 and 12 are common multiples of 3 and 6. This is because the spider jumps 3 and the grasshopper jumps 6, so both can land on 6 and 12 after whole jumps.",
          "src": [
           {
            "ch": 13,
@@ -74297,13 +74297,13 @@
          ],
          "prompt": "Which number is a common multiple of 4 and 6?",
          "options": [
-          "16",
-          "8",
           "24",
+          "8",
+          "16",
           "18"
          ],
-         "answer": 2,
-         "explanation": "24 is a common multiple of 4 and 6.",
+         "answer": 0,
+         "explanation": "The number 24 is a common multiple of 4 and 6. This is because the multiples of 4 and the multiples of 6 share 12, and the pattern can continue to share 24.",
          "src": [
           {
            "ch": 13,
@@ -74427,16 +74427,16 @@
          "options": [
           "Place 4",
           "Place 6",
-          "Place 16",
-          "Place 12"
+          "Place 12",
+          "Place 16"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
           "Place 4": "This only checks Robby's jump and forgets Deeku's jump.",
           "Place 6": "This only checks Deeku's jump and forgets Robby's jump.",
-          "Place 16": "This only checks Robby's jump and forgets Deeku's jump."
+          "Place 16": "12 is a common multiple of 4 and 6."
          },
-         "explanation": "12 is a common multiple of 4 and 6.",
+         "explanation": "Robby and Deeku first land together at Place 12. This is because starting at 0, Robby's jumps reach 4, 8 and 12, while Deeku's jumps reach 6 and 12, so 12 is the first shared place.",
          "f": [
           "3.5",
           "3.6",
@@ -74484,18 +74484,18 @@
          ],
          "prompt": "Robby starts at 0. His jump is 4 each time. Which place can he not reach with whole jumps?",
          "options": [
-          "Place 12",
-          "Place 18",
           "Place 4",
-          "Place 8"
+          "Place 8",
+          "Place 12",
+          "Place 18"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Place 4": "This forgets that 4 is a multiple of 4.",
-          "Place 8": "This forgets that 8 is a multiple of 4.",
-          "Place 12": "This forgets that 12 is a multiple of 4."
+          "Place 12": "This forgets that 4 is a multiple of 4.",
+          "Place 4": "This forgets that 12 is a multiple of 4.",
+          "Place 8": "This treats 18 as a multiple of 4."
          },
-         "explanation": "This treats 18 as a multiple of 4.",
+         "explanation": "Robby cannot reach Place 18 with whole jumps. This is because Robby jumps 4 each time, so he can reach only multiples of 4, and 18 is not a multiple of 4.",
          "f": [
           "3.5",
           "3.9",
@@ -77581,18 +77581,18 @@
          ],
          "prompt": "A sorting game has cards 90, 30, and 40. Which cards fit the 2, 5 and 10 box?",
          "options": [
-          "40, 56 and 62",
-          "90, 30 and 56",
           "75, 45 and 25",
-          "90, 30 and 40"
+          "90, 30 and 56",
+          "90, 30 and 40",
+          "40, 56 and 62"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "40, 56 and 62": "90, 30 and 40 are each divisible by 2, 5 and 10.",
           "90, 30 and 56": "This leaves out 40, which is divisible by 2, 5 and 10.",
-          "40, 56 and 62": "This leaves out 90, which is divisible by 2, 5 and 10.",
-          "75, 45 and 25": "This wrongly uses cards that are divisible only by 5."
+          "75, 45 and 25": "This leaves out 90, which is divisible by 2, 5 and 10."
          },
-         "explanation": "90, 30 and 40 are each divisible by 2, 5 and 10.",
+         "explanation": "90, 30 and 40 each belong in the group for numbers divisible by 2, 5 and 10. This is because each of these numbers is divisible by 10, which means it is also divisible by 2 and 5.",
          "f": [
           "6.1",
           "6.2",
@@ -77750,18 +77750,18 @@
          "context": "A rabbit and a frog begin a jumping game from 0. The rabbit jumps 4 each time, while the frog jumps 3 each time. The numbers they both touch are called common multiples. The first common multiple of 3 and 4 is 12. If they want to continue the game and discover more common multiples, they can extend the number line. Their times tables of 3 and 4 can help them check each place where both land.",
          "prompt": "Both animals touch 12 on their next shared landing place. Why can 12 be a common multiple in this game?",
          "options": [
-          "The frog can land on 12",
-          "3 and 4 are multiples of 12",
+          "12 is a multiple of both 3 and 4",
           "12 is a factor of both 3 and 4",
-          "12 is a multiple of both 3 and 4"
+          "3 and 4 are multiples of 12",
+          "The frog can land on 12"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "12 is a factor of both 3 and 4": "This reverses the correct factor relationship.",
-          "3 and 4 are multiples of 12": "This reverses the correct multiple relationship.",
-          "The frog can land on 12": "The rabbit can also reach 12 by jumping 4 each time."
+          "The frog can land on 12": "12 is a multiple of all its factors, including 3 and 4.",
+          "3 and 4 are multiples of 12": "This reverses the correct factor relationship.",
+          "12 is a factor of both 3 and 4": "This reverses the correct multiple relationship."
          },
-         "explanation": "12 is a multiple of all its factors, including 3 and 4.",
+         "explanation": "Twelve is a multiple of both 3 and 4. This is because a rabbit jumps 4 spaces each time and a frog jumps 3 spaces each time from 0, so both animals touch 12.",
          "anchor": "mathematics-g5-ch13-l2-a1",
          "focus": -1
         },
@@ -77820,18 +77820,18 @@
          "context": "At the end of a cobbled road, food is available. Robby the rabbit and Deeku the deer both start at 0. Robby jumps 4 each time, while Deeku jumps 6 each time. A spider jumps 3 each time, and a grasshopper jumps 6 each time. They continue their patterns along the road, looking for common multiples where their jump positions match before reaching the food.",
          "prompt": "Robby and Deeku are both at 12. After each makes one more jump, where will they be?",
          "options": [
-          "Robby will be at 18 and Deeku will be at 16.",
           "Robby and Deeku will both be at 18.",
+          "Robby will be at 16 and Deeku will be at 18.",
           "Robby will be at 16 and Deeku will be at 12.",
-          "Robby will be at 16 and Deeku will be at 18."
+          "Robby will be at 18 and Deeku will be at 16."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Robby will be at 18 and Deeku will be at 16.": "Deeku moves from 12 to 18 with a jump of 6.",
-          "Robby will be at 16 and Deeku will be at 12.": "The jump sizes were reversed in this option.",
-          "Robby and Deeku will both be at 18.": "Deeku must move forward by 6 rather than stay at 12."
+          "Robby will be at 18 and Deeku will be at 16.": "Robby moves from 12 to 16 with a jump of 4.",
+          "Robby and Deeku will both be at 18.": "Deeku moves from 12 to 18 with a jump of 6.",
+          "Robby will be at 16 and Deeku will be at 12.": "The jump sizes were reversed in this option."
          },
-         "explanation": "Robby moves from 12 to 16 with a jump of 4.",
+         "explanation": "After one more jump, Robby will be at 16 and Deeku will be at 18. This is because the multiples of 4 begin 4, 8, 12 and 16, while the multiples of 6 begin 6, 12 and 18, so the next numbers after 12 are 16 and 18.",
          "anchor": "mathematics-g5-ch13-l3-a5",
          "focus": -1
         },
@@ -77979,17 +77979,17 @@
          "prompt": "Using the first set, which number should the student put in the box for numbers divisible only by 2?",
          "options": [
           "Put 22 in that box.",
+          "Put 75 in that box.",
           "Put 25 in that box.",
-          "Put 90 in that box.",
-          "Put 75 in that box."
+          "Put 90 in that box."
          ],
          "answer": 0,
          "why": {
-          "Put 90 in that box.": "90 is also divisible by 5 and 10.",
-          "Put 75 in that box.": "75 is divisible by 5 rather than 2.",
-          "Put 25 in that box.": "25 is divisible by 5 rather than 2."
+          "Put 25 in that box.": "90 is also divisible by 5 and 10.",
+          "Put 90 in that box.": "75 is divisible by 5 rather than 2.",
+          "Put 75 in that box.": "25 is divisible by 5 rather than 2."
          },
-         "explanation": "22 is divisible by 2 but not by 5 or 10.",
+         "explanation": "22 should go in the box for numbers divisible only by 2. This is because 22 is divisible by 2, but it is not divisible by 5 or 10, which are the other groups.",
          "anchor": "mathematics-g5-ch13-l6-t1",
          "focus": -1
         },
@@ -80016,18 +80016,18 @@
          ],
          "prompt": "A girl stands at the centre of her room. A book lies east of her. What should she write for that direction?",
          "options": [
-          "Girl east of the book",
-          "Girl west of the book",
           "Book east of the girl",
-          "Book west of the girl"
+          "Book west of the girl",
+          "Girl east of the book",
+          "Girl west of the book"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Book west of the girl": "This mistakes west for the book's east direction.",
-          "Girl east of the book": "This names the girl instead of the book.",
-          "Girl west of the book": "This reverses both the named thing and its direction."
+          "Girl east of the book": "It names the book east of the girl.",
+          "Girl west of the book": "This mistakes west for the book's east direction.",
+          "Book west of the girl": "This reverses both the named thing and its direction."
          },
-         "explanation": "It names the book east of the girl.",
+         "explanation": "The book is east of the girl. This is because directions come from the girl at the room's centre, so the book is described in relation to her.",
          "f": [
           "2.7",
           "2.9",
@@ -81038,13 +81038,13 @@
          "title": "Let Us Do",
          "prompt": "What must your map show?",
          "options": [
+          "Different places in your city",
           "Different places in your school",
-          "Different places in your class",
           "Different places in your town",
-          "Different places in your city"
+          "Different places in your class"
          ],
-         "answer": 0,
-         "explanation": "Your map must show the different places in your school.",
+         "answer": 1,
+         "explanation": "Your map must show the different places in your school. This is because a map helps you find where things are and choose routes.",
          "src": [
           {
            "ch": 14,
@@ -81780,13 +81780,13 @@
          ],
          "prompt": "What must you fill in for each route?",
          "options": [
-          "Grid names and dates",
+          "Foods and prices",
           "Colours and shapes",
-          "Distances and directions",
-          "Foods and prices"
+          "Grid names and dates",
+          "Distances and directions"
          ],
-         "answer": 2,
-         "explanation": "You must fill in the distances and directions.",
+         "answer": 3,
+         "explanation": "You must write the distances and directions for each route. This is because the grid has one-centimetre marks and arrows show which way the ant may move.",
          "src": [
           {
            "ch": 14,
@@ -87008,13 +87008,13 @@
          ],
          "prompt": "What should you cut from waste paper?",
          "options": [
-          "narrow paper strips",
+          "long paper strips",
           "folded paper strips",
-          "short paper strips",
-          "long paper strips"
+          "narrow paper strips",
+          "short paper strips"
          ],
-         "answer": 3,
-         "explanation": "The text says to cut long paper strips from waste paper.",
+         "answer": 0,
+         "explanation": "You should cut long paper strips. This is because each friend puts a paper strip on an index finger and tears off the extra strip, so it must be long enough to put on the finger and have an extra strip to tear off.",
          "src": [
           {
            "ch": 15,
@@ -87389,13 +87389,13 @@
          ],
          "prompt": "Your strip extends above your index finger. What should you tear off?",
          "options": [
-          "the extra strip above your fingers",
           "the empty space beside the graph",
           "the strip just below your fingers",
+          "the extra strip above your fingers",
           "the line across the bar graph"
          ],
-         "answer": 0,
-         "explanation": "Tear off the extra strip extending above your fingers.",
+         "answer": 2,
+         "explanation": "You should tear off the extra strip above your fingers. This is because each strip is put on an index finger and the extra strip is torn off, so the strip on the finger shows that index finger's length.",
          "src": [
           {
            "ch": 15,
@@ -88142,18 +88142,18 @@
          ],
          "prompt": "A child says, 'The smallest finger must have the shortest strip, even if that strip is wider.' Why is this claim flawed?",
          "options": [
-          "The graph can compare fingers with different widths",
-          "Every finger needs two strips for a fair test.",
+          "A strip must always be as wide as the finger.",
           "Different widths do not give a fair length comparison.",
-          "A strip must always be as wide as the finger."
+          "The graph can compare fingers with different widths",
+          "Every finger needs two strips for a fair test."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "A strip must always be as wide as the finger.": "Wrong: strip width need not match finger width.",
-          "Every finger needs two strips for a fair test.": "Wrong: one correctly torn strip is enough for each finger.",
-          "The graph can compare fingers with different widths": "Wrong: comparing graph lengths still needs equal strip widths."
+          "The graph can compare fingers with different widths": "Right: a fair comparison needs equal strip widths.",
+          "Every finger needs two strips for a fair test.": "Wrong: strip width need not match finger width.",
+          "A strip must always be as wide as the finger.": "Wrong: comparing graph lengths still needs equal strip widths."
          },
-         "explanation": "Right: a fair comparison needs equal strip widths.",
+         "explanation": "Different widths do not give a fair length comparison. This is because all paper strips have the same width, so their lengths alone show whose index finger is longest.",
          "f": [
           "4.3",
           "4.4",
