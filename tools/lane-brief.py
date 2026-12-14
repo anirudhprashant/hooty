@@ -49,6 +49,15 @@ def read(path, limit=None):
     return text[:limit] if limit else text
 
 
+QLABEL = re.compile(r'\*\*(Queue[^*\n]{0,60}?)\*\*\s*([^\n]*)')
+
+
+def queue_line(paragraph):
+    """The bold Queue line of a PLAYBOOK paragraph, label included, or ''."""
+    m = QLABEL.search(paragraph or '')
+    return (m.group(1) + ' ' + m.group(2)).strip() if m else ''
+
+
 def queue_head(lane):
     """The newest queue paragraph from the top of PLAYBOOK matching the lane or Queue: line."""
     text = read(PLAYBOOK)
@@ -57,9 +66,20 @@ def queue_head(lane):
     else:
         body_top, body_rest = text, ''
     top_paras = [p.strip() for p in re.split(r'\n\s*\n', body_top) if p.strip().startswith('**Added')]
+    # The integrator's queue line has worn several bold shapes ("**Queue:** ...",
+    # "**Queue, worst first: #423** ...", "**Queue next:** ..."); the old exact "**Queue:**" match
+    # stopped finding any of them once the label grew words, so every lane's brief sat on the same
+    # 13 Dec paragraph for two days. Read any bold label that starts with Queue, and judge the lane
+    # on the clause that names it, so "remain teach's" in design's line is not read as teach's work.
     for p in top_paras:
-        m = re.search(r'\*\*Queue:\*\*\s*([^\n]+)', p)
-        if m and re.search(rf'\b{lane}\b', m.group(1), re.I):
+        line = queue_line(p)
+        if not line:
+            continue
+        for clause in line.split(';'):
+            if not re.search(rf'\b{lane}\b', clause, re.I):
+                continue
+            if re.search(rf'\bremain\s+{lane}[’\']?s\b', clause, re.I):
+                continue
             return p
     mine_top = [p for p in top_paras if re.search(rf'\({lane}\b', p, re.I)]
     if mine_top:
@@ -134,7 +154,14 @@ def build_brief(lane):
              f'## What your lane must not worsen\n{cfg["cares"]}\nTools: {cfg["tools"]}\n']
     head = queue_head(lane)
     if head:
-        parts.append('## Queue head for this lane (from PLAYBOOK)\n' + head[:900] + '\n')
+        qline = queue_line(head)
+        block = '## Queue head for this lane (from PLAYBOOK)\n'
+        if qline:
+            # The paragraph's own first 900 chars are the integrator's narrative; the queue sentence
+            # sits at its end and used to be cut off. Put the sentence first so it cannot be missed.
+            block += 'Queue line: ' + qline[:600] + '\n\nExcerpt: '
+        block += head[:900] + '\n'
+        parts.append(block)
     defects = defects_for(lane)
     if defects:
         parts.append('## Open defects in your kinds, oldest first')
