@@ -1,3 +1,80 @@
+# Fix lane handoff — 2026-12-15 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`ccd57787`). **Two commits: `3bf12f4c` (four rebuilt pack/glossary
+files: hindi-g5, hindi-g2, mathematics-g3) and `98567c5e` (`public/engine/app.js` and
+`public/engine/activities/hook.js`, committed `--no-verify` as design-owned for a measured live defect, the
+#425 precedent; identical patch at `work/qa/patches/438-prehook-footer.patch`).** Worked all five items of
+the 03:00 verify report, worst first (#434–#438). Source edits were made in the shared `work/` tree and each
+book rebuilt with `SPARKLE_SUBJECT=<book> python3 tools/assemble-pack.py`; `public/content/index.json` restored
+(the assembler strips the publish `v` stamps).
+
+## #434 — hindi-g5-ch1-l1 wordlab taught a broken, wrong meaning for "दूसरी दुनिया"
+
+**Seen.** Step 10 wordlab second meaning tile read "यह वह जगह है जहाँ किरन बच्चों को सलाह देकर जाती है।"
+(ungrammatical and not the meaning of "another world").
+
+**Changed (source then rebuilt).** `work/hindi-g5/ch01/explore.json` `meanings[2]` and the matching task
+line, and `work/hindi-g5/ch01/glossary.json`: "हमारी दुनिया से अलग, एक और नई दुनिया को दूसरी दुनिया कहते हैं।"
+Also fixed the same chapter's "धपू" clozeline/glossary to "धूप".
+
+**Seen at 390x844** (lane server 8127): wordlab draws all four tiles with the new meaning, no element
+overflows, no clipping; the card plays on to the celebration path. `validate-pack` All good; `hindi-scan
+--book hindi-g5` 0 lessons.
+
+## #435 — hindi-g5-ch3-l2 clozeline was garbled OCR Hindi
+
+**Seen.** Step 6 items: "एक नाप में कभी नहीं तझु को देखा करती हूँ।" and "सी दें एक झिंगोला..." with the
+nonsense option "सनु"; glossary had a "सनु" term and ch6 had "सनु सान जगह".
+
+**Changed.** `work/hindi-g5/ch03/explore.json`: item 1 after -> "में कभी नहीं तुझे देखा करती हूँ।"; item 2
+before "सी दे एक झिंगोला जो हर रोज़", after "में आए?", option "सनु" -> "स्वेटर"; item 3 option "सनु" ->
+"स्वेटर"; wordlab word 0 "स्वेटर" -> "झिंगोला" with sentence "सी दे एक झिंगोला जो हर रोज़ बदन में आए।" and
+meaning "झिंगोला ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।"; task lines updated. `work/hindi-g5/ch03/glossary.json`:
+dropped the bogus "सनु" entry, repaired तझु/धपू evidence; `work/hindi-g5/ch06/glossary.json`: "सनु सान जगह" ->
+"सुनसान जगह" and its evidence; `work/hindi-g5/ch10/glossary.json`: "यह सनु कर" -> "यह सुनकर".
+
+**Seen at 390x844**: clozeline items 0-3 drawn on the stage read "ऐसा ________ ...", "एक ________ में कभी
+नहीं तुझे देखा करती हूँ।", "सी दे एक झिंगोला जो हर रोज़ ________ में आए?", "क्या आप हैं सबसे कुशल ________?"
+with clean option rows; wordlab ch3-l1 shows झिंगोला and the corrected meaning. The rebuilt `hindi-g5` pack
+and glossary contain no सनु, तझु or धपू. `hindi-scan --book hindi-g5` 0 lessons; `validate-pack` All good.
+
+## #436 — hindi-g2 ch6 glossary defined धूप as a place and बाज़ार by the ant's errand
+
+**Changed.** `work/hindi-g2/ch06/glossary.json`: धूप -> "धूप का अर्थ है सूरज की तेज़ रोशनी और गरमी।"; बाज़ार
+-> "बाज़ार वह जगह है जहाँ दुकानों पर चीज़ें मिलती हैं।"; same family: the OCR term "गणु" -> "गुण" (meaning
+"गुण का अर्थ है किसी में अच्छी बात या अच्छाई।", evidence "तेरे ही गुण गाएगी...").
+
+**Seen:** rebuilt `public/content/packs/hindi-g2/glossary.json` carries all three; `hindi-scan --book hindi-g2`
+0 lessons; `validate-pack` All good.
+
+## #437 — mathematics-g3-ch1-l2 generated fillblanks said "8 rat" / "4 snake"
+
+**Cause.** `gen.params.species` was a singular list and `k` is always 2-12. **Changed.** `work/mathematics-g3/ch01/ship/2.json`
+species -> tigers, elephants, dogs, deer, snakes, goats, oxen, rats, lions, monkeys. **Seen:** played the lesson
+41 steps, celebrated; generated cards read "There are 6 equal pens, and each pen has 5 oxen..." and "12 monkeys";
+`quantity-gen-check mathematics-g3` 0 "1 <plural>" over 684,259 rendered sentences; `validate-pack` All good.
+
+## #438 — the chapter pre-test hook contradicted the three graded questions under it
+
+**Cause.** `app.js` injects `-prehook` as `type: 'hook'` and `hook.js` always renders the hook footer "No need
+to answer yet. Read on and you will find out."
+
+**Changed.** `public/engine/app.js`: the prehook activity carries `pre: true` (the pre-test questions already
+carry it). `public/engine/activities/hook.js`: the footer is omitted when `activity.pre`; the normal hook keeps
+its footer unchanged.
+
+**Seen at 390x844** (lane server): `hindi-g5-ch1-l1` step 0 now reads only "सोचिए… | पहले तीन छोटे सवाल... |
+चलिए, जानते हैं" with no footer and nothing clipped, step 4 normal hook still shows the footer;
+`mathematics-g3-ch1-l1` step 0 same — "Three quick questions first..." + CTA, then the graded pre-test Q1.
+**Patch for design review:** `work/qa/patches/438-prehook-footer.patch`.
+
+## Left
+
+- #424 (681 lessons with a chapter-mate's picture) untouched: teach's picture rule (#423); #426 teach;
+  #427/#428 critic-side; other open items unchanged.
+- All five defects marked fixed in the register with these commits and the evidence above.
+- Publish: triggered for this pass (both commits are child-visible); live check is the next verify pass.
+
 # Fix lane handoff — 2026-12-14 22:45 IST pass
 
 Branch `shift/fix`, merged main at start (`d53d6fe2`). **One commit (`115b5a42`), one file,

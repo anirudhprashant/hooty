@@ -8703,9 +8703,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live 71394acf pack + glossary: 'यह वह जगह है जहाँ किरन बच्चों को सलाह देकर जाती है।' for दूसरी दुनिया. गलत grammar (सलाह देने जाती है) and not the meaning of another world; book line is 'एक दूसरी दुनिया में मैं जाती हूँ।'. Fix in work/hindi-g5/ch01 source then reassemble.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-15 04:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "wordlab meanings[2] and glossary now 'हमारी दुनिया से अलग, एक और नई दुनिया को दूसरी दुनिया कहते हैं।'; 390x844 lane server wordlab step reads it whole, no overflow; hindi-scan 0"
+    }
+   ],
+   "fixed_at": "2026-12-15 04:02",
+   "fix_commit": "3bf12f4c",
+   "fix_evidence": "wordlab meanings[2] and glossary now 'हमारी दुनिया से अलग, एक और नई दुनिया को दूसरी दुनिया कहते हैं।'; 390x844 lane server wordlab step reads it whole, no overflow; hindi-scan 0"
   },
   {
    "id": 435,
@@ -8714,9 +8724,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live pack: two items offer 'सनु' as an option; item 2 reads 'एक नाप में कभी नहीं तझु को देखा करती हूँ।' (तझु not a word); item 3 answer reads 'सी दें एक झिंगोला जो हर रोज बदन में आए?'. Source work/hindi-g5/ch03/explore.json from OCR'd book text; ch6 glossary also has 'सनु' and 'सनु सान जगह' (सुनसान जगह).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-15 04:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "ch3 explore clozeline items 2/3 fixed (तुझे, सी दे एक झिंगोला ... बदन में आए?, सनु option replaced) and ch3/ch6 glossary OCR repaired; played step 6 items 1-3 read clean; pack has no सनु/तझु"
+    }
+   ],
+   "fixed_at": "2026-12-15 04:02",
+   "fix_commit": "3bf12f4c",
+   "fix_evidence": "ch3 explore clozeline items 2/3 fixed (तुझे, सी दे एक झिंगोला ... बदन में आए?, सनु option replaced) and ch3/ch6 glossary OCR repaired; played step 6 items 1-3 read clean; pack has no सनु/तझु"
   },
   {
    "id": 436,
@@ -8725,9 +8745,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live content/packs/hindi-g2/glossary.json: धूप = 'यह वह जगह है जहाँ से चींटी आने वाली है।' (धूप is sunshine); बाज़ार = 'यह वह जगह है जहाँ से चींटे को चीज़ें लानी हैं।'. Source work/hindi-g2/ch06/glossary.json.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-15 04:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "hindi-g2 ch6 glossary: धूप = sunshine, बाज़ार = place where things are bought, गणु -> गुण; strings confirmed in rebuilt pack glossary.json; hindi-scan 0"
+    }
+   ],
+   "fixed_at": "2026-12-15 04:02",
+   "fix_commit": "3bf12f4c",
+   "fix_evidence": "hindi-g2 ch6 glossary: धूप = sunshine, बाज़ार = place where things are bought, गणु -> गुण; strings confirmed in rebuilt pack glossary.json; hindi-scan 0"
   },
   {
    "id": 437,
@@ -8736,9 +8766,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "open",
+   "status": "fixed",
    "evidence": "gen template 'There are {n} equal pens, and each pen has {k} {species}.' with singular species list; live walk showed 'each pen has 8 rat.' and 'each pen has 4 snake.'; pluralise species or reword. One lesson/book.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-15 04:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "mathematics-g3-ch1-l2 gen species now plural; played lesson 41 steps: c2 '12 monkeys', c4 '5 oxen'; quantity-gen-check 0 '1 <plural>' in 684,259 sentences"
+    }
+   ],
+   "fixed_at": "2026-12-15 04:02",
+   "fix_commit": "3bf12f4c",
+   "fix_evidence": "mathematics-g3-ch1-l2 gen species now plural; played lesson 41 steps: c2 '12 monkeys', c4 '5 oxen'; quantity-gen-check 0 '1 <plural>' in 684,259 sentences"
   },
   {
    "id": 438,
@@ -8747,9 +8787,19 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-15 03:15",
-   "status": "open",
+   "status": "fixed",
    "evidence": "app.js:1050 injects -prehook as type 'hook' with explanation '', so the generic hook footer renders under 'पहले तीन छोटे सवाल...': 'अभी जवाब देने की जरूरत नहीं। आगे पढ़िए, जवाब मिल जाएगा।' (EN: 'No need to answer yet. Read on and you will find out.'). Next screen requires an answer.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-15 04:02",
+     "to": "fixed",
+     "why": "",
+     "evidence": "prehook carries pre:true; hook.js omits the hint when pre; 390x844 prehook steps 0 on hindi-g5-ch1-l1 and mathematics-g3-ch1-l1 read only the three-question line + CTA, normal hook keeps the footer; patch at work/qa/patches/438-prehook-footer.patch"
+    }
+   ],
+   "fixed_at": "2026-12-15 04:02",
+   "fix_commit": "98567c5e",
+   "fix_evidence": "prehook carries pre:true; hook.js omits the hint when pre; 390x844 prehook steps 0 on hindi-g5-ch1-l1 and mathematics-g3-ch1-l1 read only the three-question line + CTA, normal hook keeps the footer; patch at work/qa/patches/438-prehook-footer.patch"
   }
  ]
 }
