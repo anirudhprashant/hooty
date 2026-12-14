@@ -6902,6 +6902,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch2-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "polynomial values",
+          "notation"
+         ],
+         "prompt": "For p(x) = x² − 3x − 4, a classmate works out p(−2) by replacing each x with 2. What value should he get instead?",
+         "options": [
+          "14",
+          "−6",
+          "6",
+          "−2"
+         ],
+         "answer": 2,
+         "explanation": "p(−2) = (−2)² − 3(−2) − 4 = 4 + 6 − 4 = 6. The classmate used x = 2 and got −6; the minus signs change the middle term.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 11
+          },
+          {
+           "ch": 2,
+           "p": 11
+          }
+         ],
+         "why": {
+          "−6": "That is p(2), where 2 replaces x; the question asks for p(−2), so the middle term becomes +6.",
+          "−2": "This comes from treating (−2)² as −4; squaring a negative gives +4, so the value is 6.",
+          "14": "This flips the sign of the constant too; only the middle term changes sign, giving 6."
+         },
+         "anchor": "mathematics-g10-ch2-l2-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch2-l2-a5",
          "difficulty": 2,
@@ -6968,36 +7003,6 @@
          ],
          "anchor": "mathematics-g10-ch2-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch2-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "polynomial values",
-          "notation"
-         ],
-         "prompt": "How do you find the value p(k)?",
-         "options": [
-          "Replace x with 0.",
-          "Replace k with x.",
-          "Replace k with 0.",
-          "Replace x with k."
-         ],
-         "answer": 3,
-         "explanation": "To find p(k), replace x with k in the polynomial. This is because p(k) means the polynomial’s value at x = k, so k takes the place of x.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 11
-          },
-          {
-           "ch": 2,
-           "p": 11
-          }
-         ],
-         "anchor": "mathematics-g10-ch2-l2-a1",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -9680,15 +9685,15 @@
           "zeroes",
           "factorisation"
          ],
-         "prompt": "Which pair gives the zeroes of p(x) = 2x² − 8x + 6?",
+         "prompt": "A classmate factors 2x² − 8x + 6 as (2x − 2)(x − 3) and says the zeroes are 2 and 3. Where did the classmate go wrong?",
          "options": [
-          "2 and 6",
-          "2 and 3",
-          "1 and 3",
-          "1 and 2"
+          "The zeroes are 2 and 6 from the constant terms.",
+          "The factor (x − 3) should give x = −3.",
+          "The zero of 2x − 2 is x = 1, not x = 2.",
+          "There are no zeroes because the factors differ."
          ],
          "answer": 2,
-         "explanation": "Factoring gives 2(x − 1)(x − 3), so the zeroes are 1 and 3.",
+         "explanation": "Setting each factor to zero gives 2x − 2 = 0, so x = 1, and x − 3 = 0, so x = 3. The factorisation is right; the classmate read the constant inside (2x − 2) as the zero instead of solving it.",
          "src": [
           {
            "ch": 2,
@@ -9703,8 +9708,13 @@
            "p": 19
           }
          ],
+         "why": {
+          "The factor (x − 3) should give x = −3.": "x − 3 = 0 gives x = +3, so this factor was handled correctly.",
+          "There are no zeroes because the factors differ.": "A product is zero when either factor is zero; differing factors do not remove the zeroes.",
+          "The zeroes are 2 and 6 from the constant terms.": "2 and 6 are numbers inside the factors, not the values of x that make the factors zero."
+         },
          "anchor": "mathematics-g10-ch2-l5-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "worked",
@@ -11643,21 +11653,26 @@
           "x",
           "giant wheel"
          ],
-         "prompt": "What does x stand for?",
+         "prompt": "Akhila rode the Giant Wheel 4 times at ₹3 a ride and played Hoopla half as many times at ₹4 a game. How much did she spend on Hoopla games?",
          "options": [
-          "The number of Giant Wheel rides",
-          "The total amount spent",
-          "The number of ways to solve",
-          "The number of Hoopla games"
+          "₹8",
+          "₹20",
+          "₹4",
+          "₹12"
          ],
          "answer": 0,
-         "explanation": "The text uses x for the number of Giant Wheel rides Akhila had.",
+         "explanation": "Hoopla games = half of 4 = 2; at ₹4 each, 4y = 4 × 2 = ₹8. The ₹12 is the ride spend, and ₹20 is the whole trip.",
          "src": [
           {
            "ch": 3,
            "p": 25
           }
          ],
+         "why": {
+          "₹12": "₹12 is 4 rides × ₹3, the Giant Wheel spending, not the Hoopla spending.",
+          "₹20": "₹20 is Akhila's whole spend: ₹12 on rides plus ₹8 on Hoopla.",
+          "₹4": "₹4 is the cost of one Hoopla game; she played 2 games."
+         },
          "anchor": "mathematics-g10-ch3-l1-a1",
          "focus": 0
         },
@@ -11691,15 +11706,15 @@
           "spending",
           "total amount"
          ],
-         "prompt": "Which equation represents the total amount spent?",
+         "prompt": "Akhila had x Giant Wheel rides at ₹3 each and y Hoopla games at ₹4 each, spending ₹20. She played Hoopla half as many times as she rode. Which pair of equations models her trip?",
          "options": [
-          "3x - 4y = 20",
-          "-3x + 4y = 20",
-          "4x + 3y = 20",
-          "3x + 4y = 20"
+          "4x + 3y = 20 and y = x/2",
+          "3x + 4y = 20 and y = 2x",
+          "3x + 4y = 20 and x = y/2",
+          "3x + 4y = 20 and y = x/2"
          ],
          "answer": 3,
-         "explanation": "The equation 3x + 4y = 20 represents Akhila's total spending of ₹20.",
+         "explanation": "Rides cost ₹3 each, Hoopla ₹4 each, and together they cost ₹20, giving 3x + 4y = 20. Half as many Hoopla games as rides means y = x/2.",
          "src": [
           {
            "ch": 3,
@@ -11710,8 +11725,13 @@
            "p": 24
           }
          ],
+         "why": {
+          "3x + 4y = 20 and x = y/2": "This says rides are half the Hoopla games, the reverse of the text.",
+          "4x + 3y = 20 and y = x/2": "This charges ₹4 per ride and ₹3 per game, but the text has ₹3 rides and ₹4 games.",
+          "3x + 4y = 20 and y = 2x": "y = 2x would double the Hoopla games; the text says half."
+         },
          "anchor": "mathematics-g10-ch3-l1-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -11821,15 +11841,15 @@
           "methods",
           "pairs"
          ],
-         "prompt": "What can we say about finding the solutions of the pair?",
+         "prompt": "Akhila's pair is 3x + 4y = 20 and y = x/2. She tests x = 4 and y = 2. What does this tell her?",
          "options": [
-          "Several ways are possible",
-          "No way is possible",
-          "The pair gives no solution",
-          "Only one way is possible"
+          "Both equations are true, so (4, 2) is a solution.",
+          "Neither equation is true, so the pair has no solution.",
+          "Both equations are true, so the pair has no solution.",
+          "Only the first equation is true, so it is not a solution."
          ],
          "answer": 0,
-         "explanation": "The solutions of the pair can be found in several ways.",
+         "explanation": "Substituting gives 3(4) + 4(2) = 12 + 8 = 20, and y = x/2 gives 2 = 4/2. Both hold, which is what it means for the pair to share the solution (4, 2).",
          "src": [
           {
            "ch": 3,
@@ -11840,8 +11860,13 @@
            "p": 25
           }
          ],
+         "why": {
+          "Only the first equation is true, so it is not a solution.": "The second also holds: 2 = 4/2 is true, so the point satisfies both.",
+          "Neither equation is true, so the pair has no solution.": "Both equations are in fact true at (4, 2).",
+          "Both equations are true, so the pair has no solution.": "A point that makes both equations true is a common solution, so the pair does have one."
+         },
          "anchor": "mathematics-g10-ch3-l1-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -12124,20 +12149,23 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch3-l2-a4",
+         "type": "mcq",
+         "id": "mathematics-g10-ch3-l2-a2",
          "difficulty": 1,
          "tags": [
           "inconsistent",
-          "solution"
+          "linear-equations"
          ],
-         "title": "Complete the definition",
-         "prompt": "A pair of linear equations with no ______ is called an inconsistent pair.",
-         "answers": [
-          "solution"
+         "title": "Identify an inconsistent pair",
+         "prompt": "Which pair of linear equations is inconsistent?",
+         "options": [
+          "x + 2y = 4 and 3x + 6y = 15",
+          "x + 2y = 4 and 3x + 6y = 12",
+          "x + 2y = 4 and 2x + y = 4",
+          "x + 2y = 4 and x − 2y = 4"
          ],
-         "hint": "This means there is no common answer.",
-         "explanation": "An inconsistent pair has no common solution.",
+         "answer": 0,
+         "explanation": "In the first pair the x and y coefficients are in the ratio 1 : 3 (1/3 = 2/6), but the constants are not (4/15 ≠ 1/3). Equal coefficient ratios with a different constant ratio means parallel lines, so there is no solution.",
          "src": [
           {
            "ch": 3,
@@ -12148,6 +12176,11 @@
            "p": 25
           }
          ],
+         "why": {
+          "x + 2y = 4 and 3x + 6y = 12": "Here the constants share the ratio too (4/12 = 1/3), so the lines coincide and the pair has infinitely many solutions.",
+          "x + 2y = 4 and x − 2y = 4": "The coefficients are not proportional, so the lines meet at one point.",
+          "x + 2y = 4 and 2x + y = 4": "The coefficients are not proportional, so the lines meet at one point."
+         },
          "anchor": "mathematics-g10-ch3-l2-a1",
          "focus": 0
         },
@@ -12193,23 +12226,20 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g10-ch3-l2-a2",
+         "type": "fillblank",
+         "id": "mathematics-g10-ch3-l2-a4",
          "difficulty": 1,
          "tags": [
           "inconsistent",
-          "linear-equations"
+          "solution"
          ],
-         "title": "Identify an inconsistent pair",
-         "prompt": "Which definition describes an inconsistent pair?",
-         "options": [
-          "A pair of linear equations with no solution.",
-          "A pair of linear equations with a solution.",
-          "A pair whose lines meet at one point.",
-          "A pair with infinitely many common solutions."
+         "title": "Complete the definition",
+         "prompt": "A pair of linear equations with no ______ is called an inconsistent pair.",
+         "answers": [
+          "solution"
          ],
-         "answer": 0,
-         "explanation": "An inconsistent pair has equations with no common solution.",
+         "hint": "This means there is no common answer.",
+         "explanation": "An inconsistent pair has no common solution.",
          "src": [
           {
            "ch": 3,
@@ -13566,20 +13596,20 @@
           "deep",
           "find solution"
          ],
-         "prompt": "Two walking routes are shown as graph lines. They meet at (6, 0). What pair solves both route rules?",
+         "prompt": "Two routes are graphed from x + y = 6 and x − y = 6. They meet at one point. Which pair of values solves both equations?",
          "options": [
           "x = 0 and y = 6",
-          "x = 0 and y = 0",
           "x = 6 and y = 6",
+          "x = 3 and y = 3",
           "x = 6 and y = 0"
          ],
          "answer": 3,
          "why": {
-          "x = 0 and y = 6": "This swaps the two coordinates of the meeting point.",
-          "x = 6 and y = 6": "This uses 6 for both values, but the meeting point does not.",
-          "x = 0 and y = 0": "This chooses the origin, but the lines meet at B."
+          "x = 0 and y = 6": "This satisfies x + y = 6 but gives x − y = −6, not 6.",
+          "x = 3 and y = 3": "This satisfies x + y = 6 but gives x − y = 0, not 6.",
+          "x = 6 and y = 6": "This gives x + y = 12, so it is on neither line."
          },
-         "explanation": "Right: the meeting point gives x = 6 and y = 0.",
+         "explanation": "Adding the equations gives 2x = 12, so x = 6; then 6 + y = 6 gives y = 0. The point (6, 0) satisfies both equations.",
          "f": [
           "3.4",
           "3.5",
@@ -13600,7 +13630,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch3-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -13727,20 +13757,20 @@
           "deep",
           "graphical solution"
          ],
-         "prompt": "Champa's first equation is y = 2x – 2. Her two lines meet at (1, 0). What pair solves both equations?",
+         "prompt": "Champa graphs y = 2x − 2 and y = x − 1. At which point do the two lines meet?",
          "options": [
-          "x = 1 and y = 2",
-          "x = 0 and y = 1",
+          "x = 2 and y = 2",
+          "x = 2 and y = 1",
           "x = 1 and y = 0",
-          "x = 2 and y = 1"
+          "x = 0 and y = −2"
          ],
          "answer": 2,
          "why": {
-          "x = 0 and y = 1": "This swaps the pant and skirt counts, so it is reversed.",
-          "x = 2 and y = 1": "This uses equation numbers without using the meeting point.",
-          "x = 1 and y = 2": "This uses the equation numbers, but the meeting point is (1, 0)."
+          "x = 2 and y = 1": "This point is on y = x − 1 only; it gives 2, not 1, in y = 2x − 2.",
+          "x = 0 and y = −2": "This point is on y = 2x − 2 only; it gives −1, not −2, in y = x − 1.",
+          "x = 2 and y = 2": "This point is on y = 2x − 2 only; it gives 1, not 2, in y = x − 1."
          },
-         "explanation": "Right: x = 1 gives one pant, and y = 0 gives no skirt.",
+         "explanation": "Setting 2x − 2 = x − 1 gives x = 1; then y = 1 − 1 = 0. The meeting point is (1, 0), the only pair that makes both equations true.",
          "f": [
           "3.10",
           "3.11",
@@ -13921,15 +13951,15 @@
           "variables"
          ],
          "title": "Beginning substitution",
-         "prompt": "How does the substitution method begin?",
+         "prompt": "To solve x + y = 7 and x = y + 3 by substitution, what should replace x in the first equation?",
          "options": [
-          "One pair uses another",
-          "One number uses another",
-          "Both variables use numbers",
-          "One variable uses the other"
+          "y/3",
+          "y − 3",
+          "3y",
+          "y + 3"
          ],
          "answer": 3,
-         "explanation": "Substitution starts when one variable is written in terms of the other.",
+         "explanation": "The second equation already gives x in terms of y: x = y + 3. Substituting that into x + y = 7 gives (y + 3) + y = 7, one equation in y.",
          "src": [
           {
            "ch": 3,
@@ -13940,8 +13970,13 @@
            "p": 31
           }
          ],
+         "why": {
+          "y − 3": "x is 3 more than y, not 3 less; y − 3 would make x smaller than y.",
+          "3y": "x is y plus 3, not y multiplied by 3.",
+          "y/3": "x is y plus 3, not y divided by 3."
+         },
          "anchor": "mathematics-g10-ch3-l4-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -16648,20 +16683,20 @@
           "case"
          ],
          "context": "At a clothing stall, Champa uses a graph display to compare two relations. One relation is y = 2x – 2, and her two lines intersect at (1, 0). In the first worked check, points are joined as lines AB and PQ; both pass through B at (6, 0), giving x = 6 and y = 0. In another check, multiplying makes two equations identical, so their lines coincide and allow infinitely many solutions. She finally chooses one pant and no skirt.",
-         "prompt": "What ordered pair follows from the intersection of Champa’s two lines?",
+         "prompt": "Two lines meet at the single point (4, 2). Which statement must be true?",
          "options": [
-          "x = 0 and y = 0",
-          "x = 0 and y = 1",
-          "x = 6 and y = 0",
-          "x = 1 and y = 0"
+          "The pair has infinitely many solutions.",
+          "Only one of the equations is true at (4, 2).",
+          "The pair has no common solution.",
+          "x = 4 and y = 2 satisfies both equations."
          ],
          "answer": 3,
          "why": {
-          "x = 0 and y = 1": "This option reverses the coordinates of the intersection.",
-          "x = 6 and y = 0": "The value x = 6 belongs to B in the first worked check, not Champa’s intersection.",
-          "x = 0 and y = 0": "This option changes the x-coordinate of Champa’s intersection to zero."
+          "Only one of the equations is true at (4, 2).": "Both lines pass through the point, so both equations hold there.",
+          "The pair has no common solution.": "The shared point is a common solution, so the pair is consistent.",
+          "The pair has infinitely many solutions.": "Infinitely many solutions would need the lines to coincide; two lines that meet at one point give one solution."
          },
-         "explanation": "The intersection at (1, 0) gives x = 1 and y = 0.",
+         "explanation": "A point where both lines meet must satisfy both equations. That is exactly what (4, 2) does, so the pair has the common solution x = 4, y = 2.",
          "anchor": "mathematics-g10-ch3-l3-t1",
          "focus": -1
         },
@@ -17314,21 +17349,26 @@
           "quadratic-polynomial"
          ],
          "title": "Making a quadratic equation",
-         "prompt": "What gives a quadratic equation?",
+         "prompt": "Which expression, when set equal to zero, gives a quadratic equation?",
          "options": [
-          "Studying a polynomial by itself",
-          "Finding the area of a rectangular hall",
-          "Equating a quadratic polynomial to zero",
-          "Measuring a hall's breadth"
+          "x³ + 2x",
+          "3x² + 2x",
+          "x⁴ + 2",
+          "5x + 2"
          ],
-         "answer": 2,
-         "explanation": "Equating a quadratic polynomial to zero gives a quadratic equation.",
+         "answer": 1,
+         "explanation": "A quadratic equation comes from equating a degree-2 polynomial to zero. 3x² + 2x has highest power 2; the others have degree 1, 3 and 4.",
          "src": [
           {
            "ch": 4,
            "p": 38
           }
          ],
+         "why": {
+          "5x + 2": "This is degree 1; equated to zero it gives a linear equation.",
+          "x³ + 2x": "The highest power is 3, so it would give a cubic equation.",
+          "x⁴ + 2": "The highest power is 4, so it would give a quartic equation."
+         },
          "anchor": "mathematics-g10-ch4-l1-a1",
          "focus": 0
         },
@@ -17398,21 +17438,26 @@
           "breadth"
          ],
          "title": "Prayer hall measurements",
-         "prompt": "Which statement describes the prayer hall's length?",
+         "prompt": "The prayer hall's breadth is 8 m, and its length is one metre more than twice the breadth. What is its area?",
          "options": [
-          "One metre more than twice its breadth",
-          "Twice its breadth minus one metre",
-          "Exactly twice its breadth",
-          "One metre less than twice its breadth"
+          "153 m²",
+          "144 m²",
+          "128 m²",
+          "136 m²"
          ],
-         "answer": 0,
-         "explanation": "The length is one metre more than twice its breadth.",
+         "answer": 3,
+         "explanation": "Twice the breadth is 16 m, and one metre more makes the length 17 m. Area = length × breadth = 17 × 8 = 136 m².",
          "src": [
           {
            "ch": 4,
            "p": 38
           }
          ],
+         "why": {
+          "128 m²": "This uses length 16 m, twice the breadth with the extra metre forgotten.",
+          "153 m²": "This uses breadth 9 m instead of 8 m.",
+          "144 m²": "This multiplies 16 by 9, repeating both slips."
+         },
          "anchor": "mathematics-g10-ch4-l1-a1",
          "focus": 1
         },
@@ -17515,15 +17560,15 @@
           "quadratic-equations"
          ],
          "title": "Al-Khwarizmi's work",
-         "prompt": "Which contribution is linked with Al-Khwarizmi?",
+         "prompt": "Al-Khwarizmi studied each type of quadratic equation separately. Sridharacharya derived one formula that solves every quadratic. What is the real advantage of the formula?",
          "options": [
-          "Using a given positive sum and product",
-          "Studying quadratic equations of different types",
-          "Deriving the formula now known as the quadratic formula",
-          "Finding lengths through a geometrical approach"
+          "It solves every quadratic by one method.",
+          "It gives the area of a rectangle only.",
+          "It avoids using square roots.",
+          "It works only when all the numbers are whole."
          ],
-         "answer": 1,
-         "explanation": "Al-Khwarizmi studied quadratic equations of different types.",
+         "answer": 0,
+         "explanation": "A single formula replaces the case-by-case methods: any quadratic can be solved by substituting its coefficients. It uses square roots, and it needs no whole-number restriction.",
          "src": [
           {
            "ch": 4,
@@ -17542,6 +17587,11 @@
            "p": 39
           }
          ],
+         "why": {
+          "It works only when all the numbers are whole.": "The formula works for any real coefficients, decimals and fractions included.",
+          "It gives the area of a rectangle only.": "The formula gives the roots of a quadratic, not an area.",
+          "It avoids using square roots.": "The formula itself contains a square root, so it cannot avoid one."
+         },
          "anchor": "mathematics-g10-ch4-l1-a1",
          "focus": -1
         },
@@ -17701,20 +17751,20 @@
           "deep",
           "form equation"
          ],
-         "prompt": "Let x be a school garden's breadth in metres. Its length is one metre more than twice its breadth. Its area is 300 square metres. Which equation finds the breadth?",
+         "prompt": "A school garden's breadth is x metres. Its length is one metre more than twice its breadth, and its area is 300 square metres. Which equation finds x?",
          "options": [
-          "2x² + x + 300 = 0",
-          "2x² – x + 300 = 0",
-          "2x² – x – 300 = 0",
-          "2x² + x – 300 = 0"
+          "x(x + 1) = 300",
+          "x + (2x + 1) = 300",
+          "2x(2x + 1) = 300",
+          "x(2x + 1) = 300"
          ],
          "answer": 3,
          "why": {
-          "2x² + x + 300 = 0": "This keeps 300 on the same side instead of setting the polynomial to zero.",
-          "2x² – x – 300 = 0": "This changes the plus between the terms from the length relation.",
-          "2x² – x + 300 = 0": "This changes both the length relation and the sign of 300."
+          "x(x + 1) = 300": "This uses length x + 1, which forgets to double the breadth.",
+          "2x(2x + 1) = 300": "This doubles the breadth twice: length is 2x + 1, not 2x times (2x + 1).",
+          "x + (2x + 1) = 300": "Adding breadth and length gives a perimeter-style sum, not an area."
          },
-         "explanation": "This correctly expands the area x(2x+1) and subtracts 300.",
+         "explanation": "The length is 2x + 1 metres, and area is breadth × length, so x(2x + 1) = 300. Expanding gives 2x² + x − 300 = 0.",
          "f": [
           "1.1",
           "1.3",
@@ -18033,6 +18083,41 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "quadratic-equations",
+          "polynomials"
+         ],
+         "prompt": "A classmate sees 4x − 3x² + 2 = 0 and says it is not quadratic because the x² term is not written first. What is the best reply?",
+         "options": [
+          "It is cubic because −3 is the largest number.",
+          "It is not a polynomial because terms are out of order.",
+          "It is linear because the x² term has a minus sign.",
+          "It has degree 2 when written in standard form."
+         ],
+         "answer": 3,
+         "explanation": "Rewriting in descending order gives −3x² + 4x + 2 = 0. The highest power is 2, and a ≠ 0, so the equation is quadratic; the order of the terms does not matter.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 39
+          },
+          {
+           "ch": 4,
+           "p": 39
+          }
+         ],
+         "why": {
+          "It is linear because the x² term has a minus sign.": "A negative coefficient does not remove the square; the highest power is still 2.",
+          "It is not a polynomial because terms are out of order.": "Polynomials may be written in any order; descending order is only a convention.",
+          "It is cubic because −3 is the largest number.": "The degree comes from the highest power of x, not the size of a coefficient."
+         },
+         "anchor": "mathematics-g10-ch4-l2-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch4-l2-a5",
          "difficulty": 2,
@@ -18085,36 +18170,6 @@
          ],
          "anchor": "mathematics-g10-ch4-l2-a7",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch4-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "quadratic-equations",
-          "polynomials"
-         ],
-         "prompt": "Why is 4x – 3x² + 2 = 0 a quadratic equation?",
-         "options": [
-          "p(x) has only one term.",
-          "p(x) has degree 2.",
-          "p(x) has no constant term.",
-          "p(x) has no squared term."
-         ],
-         "answer": 1,
-         "explanation": "The squared term shows that p(x) has degree 2.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 39
-          },
-          {
-           "ch": 4,
-           "p": 39
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l2-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -18660,15 +18715,15 @@
           "simplifying",
           "quadratic"
          ],
-         "prompt": "What should you do before deciding whether an equation is quadratic?",
+         "prompt": "(x + 4)² = x² + 7x + 4 looks quadratic. What happens when you simplify it?",
          "options": [
-          "Ignore the simplified form.",
-          "Decide from its first appearance.",
-          "Treat every equation as quadratic.",
-          "Simplify it before deciding."
+          "It becomes 12 = 0, a false statement.",
+          "It stays quadratic because the square cannot be removed.",
+          "It becomes 8x + 16 = x² + 7x + 4, which is quadratic.",
+          "It becomes x + 12 = 0, which is linear."
          ],
          "answer": 3,
-         "explanation": "Simplifying reveals the actual form before you decide.",
+         "explanation": "Expanding the left side gives x² + 8x + 16. Subtracting x² + 7x + 4 from both sides leaves x + 12 = 0, a linear equation, so the original is not quadratic.",
          "src": [
           {
            "ch": 4,
@@ -18683,6 +18738,42 @@
            "p": 41
           }
          ],
+         "why": {
+          "It stays quadratic because the square cannot be removed.": "Expanding removes the bracket and the x² terms cancel, leaving degree 1.",
+          "It becomes 8x + 16 = x² + 7x + 4, which is quadratic.": "This stops before collecting all terms; moving everything to one side cancels x².",
+          "It becomes 12 = 0, a false statement.": "Subtracting gives x + 12 = 0, not 12 = 0; x = −12 solves it."
+         },
+         "anchor": "mathematics-g10-ch4-l3-a1",
+         "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "expanding",
+          "quadratic"
+         ],
+         "prompt": "A classmate says (x + 2)² = x² + 3x + 10 is quadratic. What does it simplify to?",
+         "options": [
+          "6 = 0",
+          "x + 6 = 0",
+          "x − 6 = 0",
+          "x² − 6 = 0"
+         ],
+         "answer": 2,
+         "explanation": "Expanding gives x² + 4x + 4 = x² + 3x + 10. Subtracting the right side leaves x − 6 = 0, a linear equation, so it is not quadratic.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 41
+          }
+         ],
+         "why": {
+          "x + 6 = 0": "Subtracting 10 from 4 gives −6, so the constant is −6, not +6.",
+          "x² − 6 = 0": "The x² terms on both sides cancel, so no x² term remains.",
+          "6 = 0": "The x term does not cancel; subtracting 3x from 4x leaves x."
+         },
          "anchor": "mathematics-g10-ch4-l3-a1",
          "focus": 0
         },
@@ -18705,32 +18796,6 @@
            "ch": 4,
            "p": 41
           },
-          {
-           "ch": 4,
-           "p": 41
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l3-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch4-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "expanding",
-          "quadratic"
-         ],
-         "prompt": "What does the left side of the second example expand to?",
-         "options": [
-          "6x² + 12x + 12",
-          "x² + x + 8",
-          "x² + 3x − 1",
-          "x² − 6x + 8"
-         ],
-         "answer": 1,
-         "explanation": "The left side of the second example expands to x² + x + 8.",
-         "src": [
           {
            "ch": 4,
            "p": 41
@@ -19752,21 +19817,26 @@
           "factorisation",
           "quadratic"
          ],
-         "prompt": "Which common factor is given for 6x² – x – 2?",
+         "prompt": "Factor 6x² − x − 2. Which pair of factors is correct?",
          "options": [
-          "(2x - 1)",
-          "(2x + 1)",
-          "(x - 2)",
-          "(x + 1)"
+          "(6x − 1)(x + 2)",
+          "(3x + 2)(2x − 1)",
+          "(2x − 2)(3x + 1)",
+          "(3x − 2)(2x + 1)"
          ],
-         "answer": 1,
-         "explanation": "The polynomial 6x² – x – 2 factors through (2x + 1).",
+         "answer": 3,
+         "explanation": "(3x − 2)(2x + 1) = 6x² + 3x − 4x − 2 = 6x² − x − 2. The product −12x² and sum −x split the middle term correctly.",
          "src": [
           {
            "ch": 4,
            "p": 43
           }
          ],
+         "why": {
+          "(3x + 2)(2x − 1)": "This expands to 6x² + x − 2; the middle sign is wrong.",
+          "(6x − 1)(x + 2)": "This expands to 6x² + 11x − 2, not 6x² − x − 2.",
+          "(2x − 2)(3x + 1)": "This expands to 6x² − 4x − 2, not 6x² − x − 2."
+         },
          "anchor": "mathematics-g10-ch4-l4-a1",
          "focus": 2
         },
@@ -19822,20 +19892,20 @@
           "deep",
           "factorise"
          ],
-         "prompt": "A repair shop needs the roots of 2x² − 5x + 3 = 0. Which factor pair follows from splitting the middle term?",
+         "prompt": "A repair shop needs the roots of 2x² − 5x + 3 = 0 to set a price. Which pair of roots is correct?",
          "options": [
-          "(2x − 1) and (x − 3)",
-          "(2x − 3) and (x − 1)",
-          "(2x + 3) and (x + 1)",
-          "(2x + 1) and (x + 3)"
+          "x = −1 and x = −3/2",
+          "x = 1 and x = 3/2",
+          "x = 1 and x = 3",
+          "x = 1/2 and x = 3"
          ],
          "answer": 1,
          "why": {
-          "(2x + 3) and (x + 1)": "Multiplying these factors gives +5x, not −5x.",
-          "(2x − 1) and (x − 3)": "Multiplying these factors gives −7x, not −5x.",
-          "(2x + 1) and (x + 3)": "Multiplying these factors gives +7x, not −5x."
+          "x = 1 and x = 3": "3 is the constant in the factor 2x − 3; solving 2x − 3 = 0 gives 3/2.",
+          "x = −1 and x = −3/2": "Both signs are flipped; substituting either gives a positive value, not zero.",
+          "x = 1/2 and x = 3": "The factor (2x − 3) gives x = 3/2, and (x − 1) gives x = 1."
          },
-         "explanation": "Splitting −5x as −2x −3x gives these two factors.",
+         "explanation": "Splitting −5x as −2x − 3x gives (2x − 3)(x − 1). Setting each factor to zero gives x = 3/2 and x = 1.",
          "f": [
           "4.7",
           "4.8",
@@ -19856,7 +19926,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch4-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -19900,20 +19970,20 @@
           "deep",
           "find roots"
          ],
-         "prompt": "Two switches use factors (2x + 1) and (3x − 2). Which pair makes both factors zero?",
+         "prompt": "A switch's circuit value is (2x + 1)(3x − 2). For which values of x is the value zero?",
          "options": [
-          "2x − 1 = 0 and 3x − 2 = 0",
-          "2x + 1 = 0 and 3x + 2 = 0",
-          "2x + 1 = 0 and 3x − 2 = 0",
-          "2x − 1 = 0 and 3x + 2 = 0"
+          "x = 1/2 and x = 2/3",
+          "x = −2 and x = 3",
+          "x = −1/2 and x = 2/3",
+          "x = 1/2 and x = −2/3"
          ],
          "answer": 2,
          "why": {
-          "2x − 1 = 0 and 3x + 2 = 0": "It changes the signs in both given factors.",
-          "2x + 1 = 0 and 3x + 2 = 0": "It changes the sign in the second given factor.",
-          "2x − 1 = 0 and 3x − 2 = 0": "It changes the sign in the first given factor."
+          "x = 1/2 and x = −2/3": "Both signs are reversed; substituting gives non-zero products.",
+          "x = −2 and x = 3": "These are the constant numbers in the factors, not the solutions of the factors set to zero.",
+          "x = 1/2 and x = 2/3": "The first sign is wrong: 2x + 1 = 0 gives x = −1/2, not 1/2."
          },
-         "explanation": "Each linear factor must equal zero to find the roots.",
+         "explanation": "A product is zero when a factor is zero. 2x + 1 = 0 gives x = −1/2, and 3x − 2 = 0 gives x = 2/3.",
          "f": [
           "4.9"
          ],
@@ -19924,7 +19994,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch4-l4-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -22945,15 +23015,15 @@
           "money-box",
           "birthdays"
          ],
-         "prompt": "Shakila puts ₹200 into the box when her daughter is how old?",
+         "prompt": "Shakila puts ₹100 in the box on her daughter's first birthday, then ₹50 more each birthday (₹150 at 2, ₹200 at 3). How much does she put in on the fifth birthday?",
          "options": [
-          "3",
-          "4",
-          "2",
-          "1"
+          "₹350",
+          "₹400",
+          "₹250",
+          "₹300"
          ],
-         "answer": 0,
-         "explanation": "The ₹200 deposit is third. It follows ₹100 and ₹150.",
+         "answer": 3,
+         "explanation": "The deposits are 100, 150, 200, ..., an AP with first term 100 and common difference 50. The 5th birthday gets 100 + 4 × 50 = ₹300.",
          "derived": [
           "3 years old = 1 year old + 2 yearly increases"
          ],
@@ -22971,6 +23041,11 @@
            "p": 50
           }
          ],
+         "why": {
+          "₹250": "₹250 is only one more ₹50 step after ₹200; the 5th birthday is two steps after the 3rd.",
+          "₹350": "₹350 is the sixth deposit (100 + 5 × 50), one birthday too late.",
+          "₹400": "₹400 doubles the ₹200; the pattern adds ₹50 each time, not doubles."
+         },
          "anchor": "mathematics-g10-ch5-l1-a1",
          "focus": -1
         },
@@ -26134,6 +26209,72 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch5-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "ap",
+          "tenth term",
+          "nth term"
+         ],
+         "title": "Find the Tenth Term",
+         "prompt": "Which term of the AP 2, 7, 12, ... is equal to 47?",
+         "options": [
+          "The 10th",
+          "The 47th",
+          "The 11th",
+          "The 9th"
+         ],
+         "answer": 0,
+         "explanation": "Using a + (n − 1)d = 47 with a = 2 and d = 5: (n − 1) × 5 = 45, so n − 1 = 9 and n = 10. 47 is the 10th term.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 58
+          }
+         ],
+         "why": {
+          "The 9th": "The 9th term is 2 + 8 × 5 = 42, not 47.",
+          "The 11th": "The 11th term is 2 + 10 × 5 = 52, not 47.",
+          "The 47th": "47 is the value of the term, not its position in the list."
+         },
+         "anchor": "mathematics-g10-ch5-l4-a1",
+         "focus": -1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g10-ch5-l4-a7",
+         "difficulty": 2,
+         "tags": [
+          "ap",
+          "terms",
+          "sequence"
+         ],
+         "title": "Find the Missing Term",
+         "prompt": "Which number is not a term of the AP 5, 11, 17, 23, ...?",
+         "options": [
+          "301",
+          "293",
+          "305",
+          "299"
+         ],
+         "answer": 0,
+         "explanation": "Every term is 5 + 6k. 299, 305 and 293 equal 5 plus a multiple of 6, but 301 − 5 = 296 is not divisible by 6, so 301 is not a term.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 59
+          }
+         ],
+         "why": {
+          "299": "299 = 5 + 6 × 49, so it is the 50th term.",
+          "305": "305 = 5 + 6 × 50, so it is the 51st term.",
+          "293": "293 = 5 + 6 × 48, so it is the 49th term."
+         },
+         "anchor": "mathematics-g10-ch5-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch5-l4-a6",
          "difficulty": 2,
@@ -26183,62 +26324,6 @@
          ],
          "anchor": "mathematics-g10-ch5-l4-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch5-l4-a7",
-         "difficulty": 2,
-         "tags": [
-          "ap",
-          "terms",
-          "sequence"
-         ],
-         "title": "Find the Missing Term",
-         "prompt": "Which number is not a term of the AP 5, 11, 17 and 23?",
-         "options": [
-          "5",
-          "301",
-          "17",
-          "11"
-         ],
-         "answer": 1,
-         "explanation": "301 is not a term of this AP. The other choices appear in it.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 59
-          }
-         ],
-         "anchor": "mathematics-g10-ch5-l4-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch5-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "ap",
-          "tenth term",
-          "nth term"
-         ],
-         "title": "Find the Tenth Term",
-         "prompt": "What is the 10th term of the AP 2, 7, 12 and so on?",
-         "options": [
-          "47",
-          "21",
-          "35",
-          "0"
-         ],
-         "answer": 0,
-         "explanation": "The 10th term of the AP 2, 7, 12 and so on is 47, using the general term a + (n – 1)d with a = 2 and d = 5. This is because the common difference is fixed at 5, so the 10th term is 2 + (10 – 1)5 = 47.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 58
-          }
-         ],
-         "anchor": "mathematics-g10-ch5-l4-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -27282,15 +27367,15 @@
           "collection"
          ],
          "title": "Shakila’s Collection",
-         "prompt": "Shakila’s daughter needs the money collected by her 21st birthday. Which sum should she use?",
+         "prompt": "Shakila deposits ₹100 on birthday 1, ₹150 on birthday 2, ₹200 on birthday 3, and so on. How much has she deposited by the 21st birthday?",
          "options": [
-          "The sum of the first 21 terms",
-          "The sum of the first 1000 terms",
-          "The sum of the first 100 terms",
-          "The sum of the first 20 terms"
+          "₹1,100",
+          "₹6,300",
+          "₹11,500",
+          "₹12,600"
          ],
-         "answer": 0,
-         "explanation": "The sum of the first 21 terms gives the money collected by Shakila’s daughter.",
+         "answer": 3,
+         "explanation": "This is the sum of an AP with a = 100, d = 50 and n = 21: S21 = 21/2 [2(100) + 20(50)] = 21/2 × 1200 = ₹12,600.",
          "src": [
           {
            "ch": 5,
@@ -27301,6 +27386,11 @@
            "p": 65
           }
          ],
+         "why": {
+          "₹11,500": "That is the total after 20 birthdays; the 21st deposit adds ₹1,100 more.",
+          "₹1,100": "That is only the 21st deposit, not the sum of all deposits.",
+          "₹6,300": "That is half the correct total, as if the 21/2 in the formula were not multiplied by 1200."
+         },
          "anchor": "mathematics-g10-ch5-l5-a1",
          "focus": -1
         },
@@ -29647,21 +29737,26 @@
           "shape",
           "size"
          ],
-         "prompt": "Which pair are congruent?",
+         "prompt": "Two photographs of the same monument are the same shape. One is 6 cm wide and the other is 12 cm wide. What is true about them?",
          "options": [
-          "Different shapes and different sizes",
-          "Different shapes and same size",
-          "Same shape and different sizes",
-          "Same shape and same size"
+          "They are congruent and similar.",
+          "They are neither similar nor congruent.",
+          "They are congruent because the shape matches.",
+          "They are similar but not congruent."
          ],
          "answer": 3,
-         "explanation": "Congruent figures have both the same shape and the same size.",
+         "explanation": "Similar figures have the same shape; congruent figures must also have the same size. The widths differ (6 cm and 12 cm), so the photos are similar but not congruent.",
          "src": [
           {
            "ch": 6,
            "p": 73
           }
          ],
+         "why": {
+          "They are congruent because the shape matches.": "Matching shape is not enough: congruent figures must also be the same size.",
+          "They are neither similar nor congruent.": "Same shape makes them similar, even though the sizes differ.",
+          "They are congruent and similar.": "Congruent figures are similar, but these differ in width, so they are not congruent."
+         },
          "anchor": "mathematics-g10-ch6-l1-a1",
          "focus": 1
         },
@@ -30842,23 +30937,28 @@
           "corresponding angles",
           "similar polygons"
          ],
-         "prompt": "What happens to corresponding angles of similar polygons?",
+         "prompt": "A photo of a sign is enlarged so every length becomes 3 times as long. A classmate says the angles become 3 times as large too. What is true?",
          "options": [
-          "They form a scale factor.",
-          "They are equal.",
-          "They are different.",
-          "They depend on the size."
+          "The shape stops being similar.",
+          "The angles stay equal; only the lengths grow.",
+          "Every angle becomes 3 times as large.",
+          "Every angle becomes one-third as large."
          ],
          "answer": 1,
-         "explanation": "Corresponding angles of similar polygons are equal.",
+         "explanation": "In similar polygons corresponding angles stay equal; only corresponding sides change by the scale factor. A 30° angle stays 30° while a 3 cm side becomes 9 cm.",
          "src": [
           {
            "ch": 6,
            "p": 75
           }
          ],
-         "anchor": "mathematics-g10-ch6-l2-a1",
-         "focus": 0
+         "why": {
+          "Every angle becomes 3 times as large.": "Angles do not scale with the sides; the enlargement keeps every angle unchanged.",
+          "Every angle becomes one-third as large.": "Dividing the angles is the same mistake in reverse; they stay unchanged.",
+          "The shape stops being similar.": "Scaling every length by the same factor keeps the shape similar."
+         },
+         "anchor": "mathematics-g10-ch6-l2-a6",
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -32063,15 +32163,15 @@
           "sides"
          ],
          "title": "Recognising Similar Triangles",
-         "prompt": "Which statement is true about similar triangles?",
+         "prompt": "In triangle ABC, DE is parallel to BC, with D on AB and E on AC. AD = 2 cm, DB = 4 cm and AE = 3 cm. What is EC?",
          "options": [
-          "Corresponding sides change ratios",
-          "Corresponding angles are equal",
-          "Every side has a different length",
-          "Every angle is a right angle"
+          "1.5 cm",
+          "6 cm",
+          "4 cm",
+          "9 cm"
          ],
          "answer": 1,
-         "explanation": "Similar triangles have equal corresponding angles. Their corresponding sides stay in the same ratio.",
+         "explanation": "A line parallel to one side divides the other two sides in the same ratio: AD/DB = AE/EC. So 2/4 = 3/EC, giving 2 × EC = 12 and EC = 6 cm.",
          "src": [
           {
            "ch": 6,
@@ -32082,6 +32182,11 @@
            "p": 75
           }
          ],
+         "why": {
+          "1.5 cm": "This inverts the ratio and computes 3 ÷ 2; the ratio is AD/DB = 2/4, not 4/2.",
+          "9 cm": "9 cm is the whole side AC (3 + 6), not the part EC.",
+          "4 cm": "4 cm is DB; the ratio does not copy that length onto AC."
+         },
          "anchor": "mathematics-g10-ch6-l3-a1",
          "focus": 0
         },
@@ -32893,21 +32998,26 @@
           "parallel-lines",
           "triangle"
          ],
-         "prompt": "In Example 1, how is line DE related to side BC?",
+         "prompt": "In triangle ABC, D is the midpoint of AB and E is the midpoint of AC. What is true about DE?",
          "options": [
-          "DE lies along side BC",
-          "DE is equal to side BC",
-          "DE meets BC at D",
-          "DE is parallel to BC"
+          "DE is parallel to BC and equal to it.",
+          "DE is perpendicular to BC.",
+          "DE is parallel to BC and half its length.",
+          "DE meets BC at its midpoint."
          ],
-         "answer": 3,
-         "explanation": "Example 1 says that line DE is parallel to side BC.",
+         "answer": 2,
+         "explanation": "The line joining the midpoints of two sides is parallel to the third side, and its length is half the third side: DE ∥ BC and DE = BC/2.",
          "src": [
           {
            "ch": 6,
            "p": 82
           }
          ],
+         "why": {
+          "DE is parallel to BC and equal to it.": "The midpoint line is half the third side, not equal to it.",
+          "DE meets BC at its midpoint.": "DE is parallel to BC, so the two never meet.",
+          "DE is perpendicular to BC.": "The midpoint theorem makes DE parallel to BC, not perpendicular."
+         },
          "anchor": "mathematics-g10-ch6-l4-a1",
          "focus": 2
         },
@@ -33869,21 +33979,26 @@
           "similarity",
           "triangles"
          ],
-         "prompt": "What does the symbol ~ mean when it is written between two triangles?",
+         "prompt": "Triangles PQR and XYZ are similar, written △PQR ~ △XYZ. Which side of XYZ corresponds to QR?",
          "options": [
-          "the triangles are identical",
-          "the triangles are similar",
-          "the triangles have equal sides",
-          "the triangles have equal areas"
+          "XZ",
+          "XY",
+          "QR",
+          "YZ"
          ],
-         "answer": 1,
-         "explanation": "The symbol ~ means that two triangles are similar.",
+         "answer": 3,
+         "explanation": "The order of letters gives the correspondence: P ↔ X, Q ↔ Y, R ↔ Z. So QR, made from Q and R, corresponds to YZ.",
          "src": [
           {
            "ch": 6,
            "p": 86
           }
          ],
+         "why": {
+          "XY": "XY matches PQ, the side made from P and Q.",
+          "XZ": "XZ matches PR, the side made from P and R.",
+          "QR": "QR is in the first triangle; the question asks for the matching side in XYZ."
+         },
          "anchor": "mathematics-g10-ch6-l5-a1",
          "focus": -1
         },
@@ -36316,17 +36431,17 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): Corresponding sides of similar triangles are in the same ratio.\nReason (R): Triangles with equal corresponding angles are called equiangular triangles.",
+         "prompt": "Assertion (A): Corresponding sides of similar triangles are in the same ratio.\nReason (R): In two equiangular triangles, the ratio of any corresponding sides is always the same.",
          "options": [
           "Both A and R are true, but R is not the correct explanation of A.",
           "A is false but R is true.",
           "Both A and R are true, and R is the correct explanation of A.",
           "A is true but R is false."
          ],
-         "answer": 0,
-         "explanation": "Both statements are true, but the definition of equiangular triangles does not explain the side ratio of similar triangles.",
+         "answer": 2,
+         "explanation": "Similar triangles have equal corresponding angles, so they are equiangular. The reason states the equiangular-triangle result that corresponding sides share one ratio, which is exactly the assertion.",
          "anchor": "mathematics-g10-ch6-l3-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "explain",
@@ -37077,6 +37192,50 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch7-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "algebra",
+          "geometry",
+          "coordinate geometry"
+         ],
+         "prompt": "A point is 3 units to the right of the y-axis and 5 units below the x-axis. Which pair gives its coordinates?",
+         "options": [
+          "(−3, 5)",
+          "(3, −5)",
+          "(5, −3)",
+          "(−5, 3)"
+         ],
+         "answer": 1,
+         "explanation": "The x-coordinate (abscissa) is the distance from the y-axis: 3 units right gives +3. The y-coordinate (ordinate) is the distance from the x-axis: 5 units below gives −5. So the point is (3, −5).",
+         "src": [
+          {
+           "ch": 7,
+           "p": 99
+          },
+          {
+           "ch": 7,
+           "p": 99
+          },
+          {
+           "ch": 7,
+           "p": 99
+          },
+          {
+           "ch": 7,
+           "p": 99
+          }
+         ],
+         "why": {
+          "(−3, 5)": "Both signs are wrong: right of the y-axis is positive x, and below the x-axis is negative y.",
+          "(5, −3)": "The two distances are swapped; 3 is the x-distance and 5 is the y-distance.",
+          "(−5, 3)": "This swaps the distances and flips both signs."
+         },
+         "anchor": "mathematics-g10-ch7-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch7-l1-a7",
          "difficulty": 2,
@@ -37118,45 +37277,6 @@
          ],
          "anchor": "mathematics-g10-ch7-l1-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch7-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "algebra",
-          "geometry",
-          "coordinate geometry"
-         ],
-         "prompt": "Coordinate geometry was developed as what?",
-         "options": [
-          "a method for studying geometry without algebra",
-          "an algebraic tool for studying geometry",
-          "a method for studying physics and engineering",
-          "a way to name the abscissa"
-         ],
-         "answer": 1,
-         "explanation": "Coordinate geometry was developed as an algebraic tool for studying geometry.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 99
-          },
-          {
-           "ch": 7,
-           "p": 99
-          },
-          {
-           "ch": 7,
-           "p": 99
-          },
-          {
-           "ch": 7,
-           "p": 99
-          }
-         ],
-         "anchor": "mathematics-g10-ch7-l1-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -38862,8 +38982,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A quadrilateral ABCD has four sides measuring 6 cm each and two diagonals measuring 8 cm each. The square test passes. What is the length of one side in centimetres?",
-         "explanation": "The four sides all have the same length, 6 cm. The two diagonals also have the same length, 8 cm. The square test passes, and each side has length 6 cm.",
+         "prompt": "The points A(0, 0), B(3, 0), C(3, 3) and D(0, 3) are the corners of a quadrilateral. Which is it?",
+         "explanation": "All four sides are 3 units, and both diagonals are √(3² + 3²) = 3√2, so the diagonals are equal. Equal sides with equal diagonals pass the square test.",
          "steps": [
           "The four sides all have the same length, 6 cm.",
           "The two diagonals also have the same length, 8 cm.",
@@ -38916,13 +39036,17 @@
           }
          },
          "options": [
-          "2",
-          "6",
-          "8",
-          "12"
+          "A square",
+          "A rhombus that is not a square",
+          "A rectangle that is not a square",
+          "A parallelogram with unequal diagonals"
          ],
-         "answer": 1,
-         "why": {},
+         "answer": 0,
+         "why": {
+          "A rectangle that is not a square": "A non-square rectangle has unequal sides; here all four sides are equal.",
+          "A rhombus that is not a square": "A rhombus with equal diagonals must be a square.",
+          "A parallelogram with unequal diagonals": "AC and BD are both 3√2, so the diagonals are equal."
+         },
          "id": "mathematics-g10-ch7-l3-c3",
          "src": [
           {
@@ -41619,21 +41743,26 @@
           "coordinates"
          ],
          "title": "Choose the distance formula",
-         "prompt": "Which formula gives the distance between P(x1, y1) and Q(x2, y2)?",
+         "prompt": "What is the distance between P(0, 0) and Q(3, 4)?",
          "options": [
-          "The mid-point formula",
-          "The distance formula",
-          "The internal section formula",
-          "The special distance formula"
+          "7",
+          "5",
+          "25",
+          "1"
          ],
          "answer": 1,
-         "explanation": "The distance formula gives the distance between P and Q.",
+         "explanation": "Using the distance formula, PQ = √[(3 − 0)² + (4 − 0)²] = √(9 + 16) = √25 = 5.",
          "src": [
           {
            "ch": 7,
            "p": 112
           }
          ],
+         "why": {
+          "7": "This adds 3 and 4; the distance uses squares and a square root.",
+          "25": "This is 9 + 16 before taking the square root.",
+          "1": "This subtracts 4 − 3, which is not the distance between the points."
+         },
          "anchor": "mathematics-g10-ch7-l6-a1",
          "focus": 0
         },
@@ -42237,7 +42366,7 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): R and S have a separation of two units.\nReason (R): Their horizontal coordinate difference is two units.",
+         "prompt": "Assertion (A): Points R(2, 3) and S(4, 3) are two units apart.\nReason (R): The x-coordinates of R and S differ by 2, and their y-coordinates are equal.",
          "options": [
           "Both A and R are true, and R is the correct explanation of A.",
           "A is true but R is false.",
@@ -42245,9 +42374,9 @@
           "Both A and R are true, but R is not the correct explanation of A."
          ],
          "answer": 0,
-         "explanation": "The horizontal coordinate difference explains the separation of R and S.",
-         "anchor": "mathematics-g10-ch7-l2-w1",
-         "focus": 1
+         "explanation": "The points lie on the same horizontal line y = 3, so their separation is just the difference in x-coordinates, 4 − 2 = 2. The reason states exactly that.",
+         "anchor": "mathematics-g10-ch7-l2-t1",
+         "focus": 3
         },
         {
          "type": "mcq",
@@ -42909,6 +43038,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch8-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "qutub-minar",
+          "triangles"
+         ],
+         "prompt": "You stand 50 m from the Qutub Minar and measure the angle to its top. Which triangle should you imagine to find the height?",
+         "options": [
+          "A rectangle 50 m wide.",
+          "A right triangle with 50 m and the height as the legs.",
+          "An equilateral triangle with side 50 m.",
+          "A circle with radius 50 m."
+         ],
+         "answer": 1,
+         "explanation": "The ground distance and the tower stand at right angles, so they form the two legs of a right triangle. The line of sight is the hypotenuse, and trigonometry links the measured angle to the unknown height.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 113
+          }
+         ],
+         "why": {
+          "An equilateral triangle with side 50 m.": "An equilateral triangle has no vertical side to represent the tower's height.",
+          "A circle with radius 50 m.": "A circle has no height to find and no right angle at the tower's base.",
+          "A rectangle 50 m wide.": "A rectangle gives no triangle to solve with an angle."
+         },
+         "anchor": "mathematics-g10-ch8-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch8-l1-a4",
          "difficulty": 2,
@@ -42960,32 +43120,6 @@
           {
            "ch": 8,
            "p": 114
-          }
-         ],
-         "anchor": "mathematics-g10-ch8-l1-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch8-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "qutub-minar",
-          "triangles"
-         ],
-         "prompt": "How can the top of Qutub Minar be studied?",
-         "options": [
-          "By counting stars",
-          "By drawing maps",
-          "By imagining a right triangle",
-          "By measuring circles"
-         ],
-         "answer": 2,
-         "explanation": "The top of Qutub Minar can be studied by imagining a right triangle. This is because trigonometry solves real-life problems with right-angled triangles, which appear in situations such as the top of Qutub Minar.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 113
           }
          ],
          "anchor": "mathematics-g10-ch8-l1-a1",
@@ -43784,14 +43918,15 @@
           "angle-a"
          ],
          "title": "Choose the Short Form",
-         "prompt": "Which short form means tangent for angle A?",
+         "prompt": "In right triangle ABC, right-angled at B, which ratio gives tan A?",
          "options": [
-          "tan A",
-          "sin A",
-          "cos A"
+          "BC/AC",
+          "BC/AB",
+          "AB/AC",
+          "AB/BC"
          ],
-         "answer": 0,
-         "explanation": "Tangent is written in short form as tan A.",
+         "answer": 1,
+         "explanation": "For angle A, BC is the opposite side and AB is the adjacent side, so tan A = opposite/adjacent = BC/AB.",
          "src": [
           {
            "ch": 8,
@@ -43802,8 +43937,13 @@
            "p": 115
           }
          ],
+         "why": {
+          "AB/BC": "This is the reciprocal, cot A, with adjacent over opposite.",
+          "BC/AC": "This is sin A, opposite over hypotenuse.",
+          "AB/AC": "This is cos A, adjacent over hypotenuse."
+         },
          "anchor": "mathematics-g10-ch8-l2-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -72155,23 +72295,28 @@
           "statistics",
           "grouped data"
          ],
-         "prompt": "Which pair appears in the classification of data?",
+         "prompt": "A class records marks: 10 appears 2 times and 20 appears 3 times. What is the mean mark?",
          "options": [
-          "Bar graph and histogram",
-          "Ungrouped and grouped",
-          "Cumulative frequency and ogive",
-          "Mean and median"
+          "30",
+          "16",
+          "25",
+          "15"
          ],
          "answer": 1,
-         "explanation": "Statistics includes ungrouped and grouped frequency distributions.",
+         "explanation": "Multiply each value by its frequency, add, then divide by the total frequency: (10 × 2 + 20 × 3) ÷ 5 = 80 ÷ 5 = 16.",
          "src": [
           {
            "ch": 13,
            "p": 171
           }
          ],
+         "why": {
+          "15": "This averages 10 and 20 equally and ignores that 20 appears more often.",
+          "30": "This adds the values 10 and 20 but never divides by the number of observations.",
+          "25": "This divides the sum of the values, 30, by 2 instead of by the 5 observations."
+         },
          "anchor": "mathematics-g10-ch13-l1-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
