@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-l4",
+ "id": "ch6-l4-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which rule describes a magic square?",
+  "options": [
+   "Rows, columns and diagonals have equal sums.",
+   "Rows and columns have equal sums, not diagonals.",
+   "Rows have equal sums, but columns do not.",
+   "Columns have equal sums, but rows do not."
+  ],
+  "answer": 0,
+  "explanation": "The defining rule includes rows, columns and diagonals. Each has the same sum."
+ },
+ "after": {
+  "prompt": "A 3 × 3 grid has equal row and column sums, but one diagonal sums to 12 instead of 15. Is it a magic square?",
+  "options": [
+   "No, because both diagonals must also have the common sum.",
+   "Yes, because equal rows and columns are enough.",
+   "Yes, because only the rows have to match.",
+   "No, because every cell must contain the number 5."
+  ],
+  "answer": 0,
+  "explanation": "A magic square needs the same magic sum in every row, every column and both diagonals. Equal rows and columns alone do not qualify when a diagonal is 12.",
+  "why": {
+   "Yes, because equal rows and columns are enough.": "Rows and columns are not enough; both diagonals must match the same magic sum too.",
+   "Yes, because only the rows have to match.": "Columns and diagonals must also have the common sum, so rows alone cannot make it magic.",
+   "No, because every cell must contain the number 5.": "Only the centre of a 1-to-9 magic square is 5; the other cells use different numbers."
+  }
+ },
+ "why": "the old card asked for the definition of a magic square in four sentence permutations; the replacement presents a grid with a wrong diagonal and asks whether it is magic, testing the defining rule"
+}

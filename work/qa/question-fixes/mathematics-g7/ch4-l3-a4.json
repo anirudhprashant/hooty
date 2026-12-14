@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch4-l3",
+ "id": "ch4-l3-a4",
+ "fails": [
+  "no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "What does 5m mean?",
+  "options": [
+   "5 + m",
+   "m + 5",
+   "5 × m",
+   "5 − m"
+  ],
+  "answer": 2,
+  "explanation": "5m means 5 × m. This is because a number before a letter means multiplication, so the number and the letter are multiplied together."
+ },
+ "after": {
+  "prompt": "When m = 4, what is the value of 5m?",
+  "options": [
+   "20",
+   "9",
+   "45",
+   "54"
+  ],
+  "answer": 0,
+  "explanation": "The number before a letter means multiplication, so 5m means 5 × m. With m = 4, 5 × 4 = 20.",
+  "why": {
+   "9": "This adds 5 and 4; 5m means 5 multiplied by m, not 5 plus m.",
+   "45": "This reverses the two digits instead of multiplying 5 by 4.",
+   "54": "This writes 5 and 4 side by side; the value of 5m must be their product, 20."
+  }
+ },
+ "why": "the old card asked the meaning of 5m (definition); the replacement evaluates 5m when m = 4 and uses 9 (5+4), 45 and 54 as misconception options"
+}

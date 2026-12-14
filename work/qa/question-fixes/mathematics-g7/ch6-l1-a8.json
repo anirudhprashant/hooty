@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-l1",
+ "id": "ch6-l1-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the largest possible number in a group of 8 people?",
+  "options": [
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "answer": 1,
+  "explanation": "The largest possible number in a group of 8 people is 7."
+ },
+ "after": {
+  "prompt": "In a line of 8 children, each child calls out how many children in front are taller. One child calls out 8. Why is that impossible?",
+  "options": [
+   "At most 7 children can stand in front of one child.",
+   "A child can only count children standing behind.",
+   "The line has only 7 children in it.",
+   "The tallest child must always call out 0."
+  ],
+  "answer": 0,
+  "explanation": "Each call counts taller children ahead, and the last child in a line of 8 has at most 7 children in front. So the largest possible call is 7, never 8.",
+  "why": {
+   "A child can only count children standing behind.": "The call counts children in front, not behind, so that does not explain why 8 is impossible.",
+   "The line has only 7 children in it.": "The line has 8 children; still, only 7 can be in front of any one child.",
+   "The tallest child must always call out 0.": "A tallest child may call out 0, but a shorter child can also call 0. That does not make 8 impossible."
+  }
+ },
+ "why": "the old card restated the concept sentence ('largest possible number is 7') as a recall item; the replacement asks why a call of 8 is impossible, so the child must bound the children in front"
+}

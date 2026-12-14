@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-l3",
+ "id": "ch1-l3-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A shopkeeper groups 9,87,65,01,234 as 3-3-3-3 from the right. What is wrong?",
+  "options": [
+   "The grouping should be 3-2-2-2 from the right.",
+   "The grouping should be 2-2-2-3 from the right.",
+   "The grouping should be all separate digits.",
+   "The grouping should be 3-3-3-2 from the right."
+  ],
+  "answer": 0,
+  "explanation": "This is the Indian system's 3-2-2-2 grouping from the right."
+ },
+ "after": {
+  "prompt": "The Indian grouping of a number is 7 | 42 | 18 | 03 | 560. Which group is in the lakhs place?",
+  "options": [
+   "18",
+   "42",
+   "03",
+   "7"
+  ],
+  "answer": 0,
+  "explanation": "Reading the Indian groups from the right gives 560 ones, 03 thousands, 18 lakhs, 42 crores and 7 arabs. So the lakhs group is 18.",
+  "why": {
+   "42": "42 is the crores group, one place to the left of lakhs.",
+   "03": "03 is the thousands group, one place to the right of lakhs.",
+   "7": "7 is the arabs group, two places to the left of lakhs."
+  }
+ },
+ "why": "the old card was four rewordings of the grouping pattern; the replacement makes the child read named Indian place groups (560 ones, 03 thousands, 18 lakhs, 42 crores, 7 arabs) and pick the lakhs group"
+}

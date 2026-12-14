@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch4-l1",
+ "id": "ch4-l1-d5",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A shopkeeper sells c coconuts and j kg of jaggery. Which calculation gives the total cost?",
+  "options": [
+   "c × 35 + j × 60",
+   "c × 60 + j × 35",
+   "c + j × 35",
+   "2 × c + 2 × j"
+  ],
+  "answer": 0,
+  "explanation": "This calculates both parts of the total cost correctly."
+ },
+ "after": {
+  "prompt": "Coconuts cost ₹35 each and jaggery ₹60 per kg. A shopkeeper sells 4 coconuts and 2 kg of jaggery. Which calculation gives the correct total cost?",
+  "options": [
+   "4 × 35 + 2 × 60 = ₹260",
+   "4 × 60 + 2 × 35 = ₹310",
+   "4 × 35 + 2 × 60 = ₹200",
+   "4 + 35 + 2 + 60 = ₹101"
+  ],
+  "answer": 0,
+  "explanation": "4 coconuts at ₹35 cost 4 × 35 = ₹140; 2 kg of jaggery at ₹60 costs 2 × 60 = ₹120; the total is ₹140 + ₹120 = ₹260.",
+  "why": {
+   "4 × 60 + 2 × 35 = ₹310": "This swaps the prices: ₹60 is per kg of jaggery, not per coconut.",
+   "4 × 35 + 2 × 60 = ₹200": "The expression is right but the total is wrong: ₹140 + ₹120 = ₹260, not ₹200.",
+   "4 + 35 + 2 + 60 = ₹101": "This adds the counts to the prices instead of multiplying count by price."
+  }
+ },
+ "why": "the old card repeated the concept formula c x 35 + j x 60 with no numbers; the replacement gives 4 coconuts and 2 kg jaggery so the child must substitute, multiply and add"
+}

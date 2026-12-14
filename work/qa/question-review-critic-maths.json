@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the Maths books with fewest real fixes written, never-reviewed mathematics-g4 to mathematics-g8 first. Explanation-only bulk files do not count as fixes: they change no prompt and no option.",
  "books": {
   "mathematics-g8": {
@@ -23,14 +23,14 @@
    "live_verified": "Live on hooty.org: mathematics-g5-ch4-l2-a5, mathematics-g5-ch12-l5-a2, mathematics-g5-ch13-l5-a6 and mathematics-g5-ch9-l6-a8 read back from https://hooty.org/content/packs/mathematics-g5/pack.json on 14 Dec with prompt, keyed option text and explanation matching the 11 Dec fix files word for word, so the 11 Dec g5 pass is applied and published. The 31 second-pass fixes are committed on shift/critic-maths and dry-run clean; they wait on the teach lane and integrator."
   },
   "mathematics-g7": {
-   "last_reviewed": "2026-12-11",
+   "last_reviewed": "2026-12-15",
    "questions_read": 60,
-   "fixes_written": 16,
-   "faults_per_100_before": 43.6,
+   "fixes_written": 71,
+   "faults_per_100_before": 41.8,
    "faults_per_100_after": null,
-   "note": "First real pass on this book. 1,312 questions, 572 faults. The sample is the 60 worst cards, all with at least two faults: 50 no-reason-given, 46 no-line-on-wrong-option, 20 options-are-permutations, 15 recall-only. 16 rewrites target the faults that make a card unanswerable or false: ch6-l6-a5 rests on a false general claim (4+4+4=12, not a 4; only 5 and 0 work), ch6-l5-a5 keys the Fibonacci count 13 that the lesson never teaches, ch2-l3-d3 builds on a 29-rupee change premise that cannot fit a 50-rupee bill, and eight cards point at figures or stories they do not carry (shown arrangement, Ruby's expression, angle f, the room, Design A/B/C, Raja/Joy counts). The rest replace story furniture and definition-only cards with applications: ch1-l1-a2, ch1-l6-a2, ch2-l2-x1/x2, ch2-l5-a2, ch3-l2-a4, ch5-l1-a6, ch5-l6-a2, ch6-l1-d2, ch7-l2-a2, ch10-l3-a2, ch10-l6-a2, ch11-l1-a2. All 16 dry-run clean against their source slots: 16 applied, 0 refused, 0 missing, 0 needs-source. Answer slots in this book are healthy (185/191/145/133 over 654 four-option cards); the source order bias is removed by the build shuffle, so do not spend a pass on slots.",
+   "note": "Second pass. The 16 files from 11 Dec are real rewrites; the apply dry-run reports 15 already in place and ch6-l5-a5 still waiting to be applied, so the 11 Dec pass was only partly live. This pass read the 60 worst cards again and wrote 55 rewrites, all dry-run clean (55 applied new, 0 refused, 0 missing, 0 needs-source, 0 unfair). Book-wide 1,312 questions, 549 faults (41.8 per 100): 360 no-reason-given, 104 no-line-on-wrong-option, 46 options-are-permutations, 20 recall-only, 11 answer-is-the-longest-option, 5 feedback-is-not-a-reason, 2 evidence-only, 1 page-order-key-offscreen. No wrong answer key this pass, but six cards were unanswerable or mislabelled: ch6-l6-a8 asked U+T+A for 'the final cryptarithm' no card carries (now gives U=9, T=1, A=0 and asks UTA=910); ch7-l4-d1 called the constructed triangle a 'kite' and offered step permutations; ch6-l4-x2 leaned on the Chautisa Yantra value 34 that sits in a matchpairs card, not the case passage; ch4-l5-a6 asked for position 8 with no design table on the card; ch5-l2-a2 keyed 'they intersect each other', which is true of every intersecting pair and not perpendicular-specific; ch6-l1-a8 restated the concept sentence 'largest possible number in a group of 8 is 7'. The rest replace definition and story recall (ch3-l6-a5, ch6-l4-a2, ch11-l3-a8, ch14-l3-a2, ch15-l6-a2, ch15-l3-a5, ch4-l3-a4, ch8-l2-a2, ch8-l5-a2, ch8-l4-a2, ch9-l2-a4, ch7-l1-a4, ch7-l6-a6), trivial arithmetic (ch8-l4-a5, ch8-l6-a5, ch5-l2-c6, ch5-l5-c3, ch3-l2-c3), story and formula echo (ch1-l6-a6, ch1-l6-a9, ch1-l2-a9, ch4-l1-d5, ch4-l6-a7, ch8-l1-a2), permutations (ch1-l3-d1, ch1-l3-d2, ch2-l3-d2, ch2-l6-a4, ch4-l2-d2, ch7-l3-d3, ch7-l3-x2, ch5-l5-a3, ch8-l2-x2, ch6-l4-x2) and weak distractors (ch3-l4-a5, ch3-l3-a2, ch3-l5-a2, ch7-l4-a6, ch7-l3-a2). Five deep/case cards were passed on content (ch2-l1-d3, ch2-l2-d4, ch2-l6-d1, ch4-l6-d5, and ch2-l2-x1 which is already the applied 11 Dec rewrite). All 55 rewrites carry a why line for every wrong option; the keyed option is at or under 1.44x the longest wrong option (largest ch8-l5-a8 1.44, then ch8-l4-a5 1.39, ch7-l3-x2 1.29). Live answer slots are healthy (185/191/145/134 over 655 four-option cards), so do not spend a pass on slots.",
    "published": null,
-   "live_verified": "Live on hooty.org: mathematics-g7-ch1-l1-a2 and mathematics-g7-ch10-l3-a2 read back from https://hooty.org/content/packs/mathematics-g7/pack.json on 12 Dec with the new prompt and keyed option text matching the 11 Dec fix files word for word (option order is reshuffled by the build, so the index differs). The 11 Dec g7 pass is now applied and published."
+   "live_verified": "Not on hooty.org yet: the 55 fixes are written to work/qa/question-fixes/mathematics-g7 and dry-run clean against work/mathematics-g7 sources; the teach lane applies them and the integrator publishes. The 11 Dec g7 pass is live for the cards checked (mathematics-g7-ch1-l1-a2 and ch10-l3-a2 read back from https://hooty.org/content/packs/mathematics-g7/pack.json matching the fix files), but the apply dry-run still shows ch6-l5-a5 from that pass as 'would apply', so it has not reached the source yet. The previous pass (mathematics-g10 second pass, 14 Dec) is verified live: mathematics-g10-ch7-l2-r1 and mathematics-g10-ch6-l3-r2 read back from https://hooty.org/content/packs/mathematics-g10/pack.json with prompt, keyed option and explanation matching the 14 Dec fix files word for word."
   },
   "mathematics-g4": {
    "last_reviewed": "2026-12-12",
@@ -105,9 +105,9 @@
  },
  "overrides": [],
  "next": {
-  "book": "mathematics-g7",
-  "faults_per_100": 41.8,
-  "why": "mathematics-g7 has the oldest review among the Maths books (11 Dec) and the fewest real fixes written (16) while still carrying 549 faults over 1,312 questions (41.8 per 100). g3 (53.1) and g2 (51.6) were reviewed on 13 Dec with new rewrites; g1 has 75 fixes; g10 has just had its second pass. A second pass on g7's worst cards is the next honest job."
+  "book": "mathematics-g3",
+  "faults_per_100": 53.1,
+  "why": "g7 now has a second pass (71 fixes). mathematics-g3 still has the highest fault rate in Maths (606 of 1,142, 53.1 per 100) and only 28 real fixes written (second-fewest after g4), while g1 (52.7) already has 75 fixes. A second pass on g3's worst cards is the next honest job."
  },
  "trail": [
   "10 Dec: mathematics-g9 (36 rewrites) and mathematics-g10 (38) written; both packs rebuilt locally and waiting on publish.",
@@ -134,6 +134,8 @@
   "14 Dec: mathematics-g9 second pass, 60 worst cards read, 35 rewrites, dry-run 35/35 clean (0 refused/missing/unfair), the 36 older g9 fixes already in place. Key findings: one false history card (Babylonians near 12), seven definition-recall cards, three cards unanswerable without their figure, four operation-permutation sets, two option sets that explained themselves, and 21 assertion-reason cards passed on format grounds.",
   "14 Dec: pipeline check passed. mathematics-g5-ch4-l5-a2 and mathematics-g5-ch9-l1-c9 read back live from https://hooty.org/content/packs/mathematics-g5/pack.json with prompt and keyed option matching the 13 Dec g5 fix files word for word, so the g5 second pass is on the site. The 35 g9 fixes wait on the teach lane and integrator.",
   "14 Dec: mathematics-g10 second pass, 60 worst cards read, 37 rewrites, dry-run 37 applied / 0 refused / 0 missing / 0 unfair, the 38 older g10 fixes already in place. Key findings: ch7-l3-c3 was impossible geometry (6 cm sides with 8 cm diagonals) and handed its answer; two cards pointed at examples not shown; three ordered-pair permutation sets; story recall and definition recall across chapters 3, 4, 5, 6, 7, 8 and 13; ch6-l3-r2 keyed R as not explaining a side ratio the lesson's equiangular result does explain; ch7-l2-r1 named R and S with no coordinates.",
-  "14 Dec: pipeline check passed. mathematics-g9-ch6-l6-d3 and mathematics-g9-ch5-l1-a6 read back live from https://hooty.org/content/packs/mathematics-g9/pack.json with prompt, keyed option and explanation matching the 14 Dec fix files word for word, so the g9 second pass is applied and published. The 37 g10 fixes wait on the teach lane and integrator."
+  "14 Dec: pipeline check passed. mathematics-g9-ch6-l6-d3 and mathematics-g9-ch5-l1-a6 read back live from https://hooty.org/content/packs/mathematics-g9/pack.json with prompt, keyed option and explanation matching the 14 Dec fix files word for word, so the g9 second pass is applied and published. The 37 g10 fixes wait on the teach lane and integrator.",
+  "15 Dec: mathematics-g7 second pass, 60 worst cards read, 55 rewrites, dry-run 55 new / 15 older already in place / 0 refused / 0 missing / 0 needs-source / 0 unfair; ch6-l5-a5 from 11 Dec still reports 'would apply'. Key findings: no wrong key, but ch6-l6-a8 named a cryptarithm not on the card, ch7-l4-d1 called a triangle a kite, ch5-l2-a2 keyed 'they intersect each other' which is true of any intersecting pair, ch4-l5-a6 asked for a design table not carried, and 25 of the 60 live explanations still lag the fuller work source text.",
+  "15 Dec: pipeline check passed. mathematics-g10-ch7-l2-r1 and mathematics-g10-ch6-l3-r2 read back from https://hooty.org/content/packs/mathematics-g10/pack.json with prompt, keyed option and explanation matching the 14 Dec fix files word for word, so the 14 Dec g10 second pass is applied and published. The 55 g7 fixes wait on the teach lane and integrator."
  ]
 }
