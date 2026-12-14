@@ -967,6 +967,9 @@ body.hl-on .key {
   .lesson:has(.activity--hook) > .lesson__stage > .activity { flex: 1 0 auto; min-height: 0; display: flex; flex-direction: column; }
   .lesson:has(.activity--hook) .lesson__scene { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   .lesson:has(.activity--hook) .lesson__scene-img { flex: 0 1 auto; min-height: 0; height: auto; aspect-ratio: 16 / 10; max-height: min(210px, 26vh); }
+  /* a portrait keeps its whole frame; the hook's free space goes into the picture first, and the
+     flex shrink still gives way first if the caption and question need the room */
+  .lesson:has(.activity--hook) .lesson__scene-frame { flex: 0 1 auto; min-height: 0; height: auto; aspect-ratio: 3 / 4; max-height: min(300px, 34vh); }
   .lesson:has(.activity--hook) .lesson__scene-cap { flex: 0 0 auto; }
   .activity--hook .hook { flex: 0 0 auto; }
   .activity--hook .hook__bubble { min-height: 0; }
@@ -1187,6 +1190,22 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
 
 /* a diagram is shown whole, never cropped to the photo banner */
 .lesson__scene-img--diagram { height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #fff7e8; }
+/* A picture no wider than it is square is shown whole too: the 16:10 band cut a third off its height
+   (a tall book plate lost its first and last panels, a statue its head and feet). It sits over a soft
+   blurred wash of itself, so the band keeps the width of its neighbours and the sides are not empty
+   paper, and it takes a taller frame where the card has the room. The engine adds the frame on load. */
+.lesson__scene-frame { position: relative; overflow: hidden; display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: min(300px, 36vh); background: #f3ead9; }
+.lesson__scene-frame::before {
+  content: ""; position: absolute; inset: -32px;
+  background: var(--scene-art) center / cover no-repeat;
+  filter: blur(26px) saturate(1.05) brightness(1.04); transform: scale(1.2);
+}
+.lesson .lesson__scene-frame > .lesson__scene-img--tall {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  max-height: none; aspect-ratio: auto; flex: none; min-height: 0;
+  object-fit: contain; background: transparent;
+  filter: drop-shadow(0 4px 12px rgba(28, 22, 12, 0.4));
+}
 
 /* ===== Maths: worked examples and visual models ============================================= */
 .model-fig { margin: var(--s3) 0 var(--s4); }
@@ -1260,6 +1279,7 @@ button, a, input, select, label, summary, [role="button"], [role="tab"], [role="
   .lesson:has(.activity):not(:has(.activity--concept, .activity--hook, .activity--passage)):not(.lesson--asks-picture) .lesson__scene { display: none; }
   .lesson--asks-picture:has(.activity):not(:has(.activity--concept, .activity--hook, .activity--passage)) .lesson__scene { background: transparent; }
   .lesson--asks-picture:has(.activity):not(:has(.activity--concept, .activity--hook, .activity--passage)) .lesson__scene-img,
+  .lesson--asks-picture:has(.activity):not(:has(.activity--concept, .activity--hook, .activity--passage)) .lesson__scene-frame,
   .lesson--asks-picture:has(.activity):not(:has(.activity--concept, .activity--hook, .activity--passage)) .lesson__scene-cap { display: none; }
 }
 
