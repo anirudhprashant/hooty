@@ -1,5 +1,5 @@
 {
- "next": 433,
+ "next": 434,
  "items": [
   {
    "id": 1,
@@ -8674,6 +8674,27 @@
    "fixed_at": "2026-12-15 00:57",
    "fix_commit": "5191a6ba",
    "fix_evidence": "Commit 5191a6ba: same wrapper fixes the class. hook-audit 44 books, 0 below the fold at 390x844; 72 sampled portrait hook lessons, 0 overflow; design-audit 181 drawn 0 flagged; fold-audit 181 widgets 0 failing; seen at 390 and 600 on the book plate, a statue, a map and a Hindi miniature"
+  },
+  {
+   "id": 433,
+   "title": "Lane briefs were pinned to the 13 Dec PLAYBOOK paragraph: queue_head matched only the exact **Queue:** label, so the newer **Queue, worst first:** labels matched nothing",
+   "where": "tools/lane-brief.py queue_head() and build_brief(); all five briefs",
+   "kind": "service",
+   "found_by": "teach",
+   "found_at": "2026-12-15 02:04",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-15 02:04",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/lane-brief.py reads any bold Queue label, judges the lane on the clause that names it (ignores \"remain teach's\" in another lane's line), and prints the queue sentence above the excerpt. Teach brief now shows 'Queue line: Queue, worst first: #423 (assembler picture rule, teach) then #424, #426, #431'; design gets its own 00:57 entry, fix the 23:15 line (#389)."
+    }
+   ],
+   "fixed_at": "2026-12-15 02:04",
+   "fix_commit": "9b9dc0b5",
+   "fix_evidence": "tools/lane-brief.py reads any bold Queue label, judges the lane on the clause that names it (ignores \"remain teach's\" in another lane's line), and prints the queue sentence above the excerpt. Teach brief now shows 'Queue line: Queue, worst first: #423 (assembler picture rule, teach) then #424, #426, #431'; design gets its own 00:57 entry, fix the 23:15 line (#389)."
   }
  ]
 }
