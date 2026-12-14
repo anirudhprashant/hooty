@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch7-l3",
+ "id": "mathematics-g10-ch7-l3-c3",
+ "fails": [
+  "absurd option",
+  "answer-guessable",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A quadrilateral ABCD has four sides measuring 6 cm each and two diagonals measuring 8 cm each. The square test passes. What is the length of one side in centimetres?",
+  "options": [
+   "2",
+   "8",
+   "6",
+   "12"
+  ],
+  "answer": 2,
+  "explanation": "The four sides all have the same length, 6 cm. The two diagonals also have the same length, 8 cm. The square test passes, and each side has length 6 cm."
+ },
+ "after": {
+  "prompt": "The points A(0, 0), B(3, 0), C(3, 3) and D(0, 3) are the corners of a quadrilateral. Which is it?",
+  "options": [
+   "A square",
+   "A rectangle that is not a square",
+   "A rhombus that is not a square",
+   "A parallelogram with unequal diagonals"
+  ],
+  "answer": 0,
+  "explanation": "All four sides are 3 units, and both diagonals are √(3² + 3²) = 3√2, so the diagonals are equal. Equal sides with equal diagonals pass the square test.",
+  "why": {
+   "A rectangle that is not a square": "A non-square rectangle has unequal sides; here all four sides are equal.",
+   "A rhombus that is not a square": "A rhombus with equal diagonals must be a square.",
+   "A parallelogram with unequal diagonals": "AC and BD are both 3√2, so the diagonals are equal."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch5-l5",
+ "id": "mathematics-g10-ch5-l5-a9",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Shakila’s daughter needs the money collected by her 21st birthday. Which sum should she use?",
+  "options": [
+   "The sum of the first 20 terms",
+   "The sum of the first 100 terms",
+   "The sum of the first 21 terms",
+   "The sum of the first 1000 terms"
+  ],
+  "answer": 2,
+  "explanation": "The sum of the first 21 terms gives the money collected by Shakila’s daughter."
+ },
+ "after": {
+  "prompt": "Shakila deposits ₹100 on birthday 1, ₹150 on birthday 2, ₹200 on birthday 3, and so on. How much has she deposited by the 21st birthday?",
+  "options": [
+   "₹12,600",
+   "₹11,500",
+   "₹1,100",
+   "₹6,300"
+  ],
+  "answer": 0,
+  "explanation": "This is the sum of an AP with a = 100, d = 50 and n = 21: S21 = 21/2 [2(100) + 20(50)] = 21/2 × 1200 = ₹12,600.",
+  "why": {
+   "₹11,500": "That is the total after 20 birthdays; the 21st deposit adds ₹1,100 more.",
+   "₹1,100": "That is only the 21st deposit, not the sum of all deposits.",
+   "₹6,300": "That is half the correct total, as if the 21/2 in the formula were not multiplied by 1200."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

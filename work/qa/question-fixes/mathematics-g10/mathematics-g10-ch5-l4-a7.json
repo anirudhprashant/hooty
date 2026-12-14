@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch5-l4",
+ "id": "mathematics-g10-ch5-l4-a7",
+ "fails": [
+  "answer-guessable",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which number is not a term of the AP 5, 11, 17 and 23?",
+  "options": [
+   "5",
+   "11",
+   "17",
+   "301"
+  ],
+  "answer": 3,
+  "explanation": "301 is not a term of this AP. The other choices appear in it."
+ },
+ "after": {
+  "prompt": "Which number is not a term of the AP 5, 11, 17, 23, ...?",
+  "options": [
+   "301",
+   "299",
+   "305",
+   "293"
+  ],
+  "answer": 0,
+  "explanation": "Every term is 5 + 6k. 299, 305 and 293 equal 5 plus a multiple of 6, but 301 − 5 = 296 is not divisible by 6, so 301 is not a term.",
+  "why": {
+   "299": "299 = 5 + 6 × 49, so it is the 50th term.",
+   "305": "305 = 5 + 6 × 50, so it is the 51st term.",
+   "293": "293 = 5 + 6 × 48, so it is the 49th term."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

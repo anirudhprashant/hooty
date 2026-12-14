@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch2-l2",
+ "id": "mathematics-g10-ch2-l2-a6",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "How do you find the value p(k)?",
+  "options": [
+   "Replace k with 0.",
+   "Replace k with x.",
+   "Replace x with k.",
+   "Replace x with 0."
+  ],
+  "answer": 2,
+  "explanation": "To find p(k), replace x with k in the polynomial. This is because p(k) means the polynomial’s value at x = k, so k takes the place of x."
+ },
+ "after": {
+  "prompt": "For p(x) = x² − 3x − 4, a classmate works out p(−2) by replacing each x with 2. What value should he get instead?",
+  "options": [
+   "6",
+   "−6",
+   "−2",
+   "14"
+  ],
+  "answer": 0,
+  "explanation": "p(−2) = (−2)² − 3(−2) − 4 = 4 + 6 − 4 = 6. The classmate used x = 2 and got −6; the minus signs change the middle term.",
+  "why": {
+   "−6": "That is p(2), where 2 replaces x; the question asks for p(−2), so the middle term becomes +6.",
+   "−2": "This comes from treating (−2)² as −4; squaring a negative gives +4, so the value is 6.",
+   "14": "This flips the sign of the constant too; only the middle term changes sign, giving 6."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

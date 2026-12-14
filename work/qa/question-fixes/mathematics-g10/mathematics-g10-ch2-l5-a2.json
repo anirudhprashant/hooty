@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch2-l5",
+ "id": "mathematics-g10-ch2-l5-a2",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which pair gives the zeroes of p(x) = 2x² − 8x + 6?",
+  "options": [
+   "1 and 3",
+   "2 and 3",
+   "1 and 2",
+   "2 and 6"
+  ],
+  "answer": 0,
+  "explanation": "Factoring gives 2(x − 1)(x − 3), so the zeroes are 1 and 3."
+ },
+ "after": {
+  "prompt": "A classmate factors 2x² − 8x + 6 as (2x − 2)(x − 3) and says the zeroes are 2 and 3. Where did the classmate go wrong?",
+  "options": [
+   "The zero of 2x − 2 is x = 1, not x = 2.",
+   "The factor (x − 3) should give x = −3.",
+   "There are no zeroes because the factors differ.",
+   "The zeroes are 2 and 6 from the constant terms."
+  ],
+  "answer": 0,
+  "explanation": "Setting each factor to zero gives 2x − 2 = 0, so x = 1, and x − 3 = 0, so x = 3. The factorisation is right; the classmate read the constant inside (2x − 2) as the zero instead of solving it.",
+  "why": {
+   "The factor (x − 3) should give x = −3.": "x − 3 = 0 gives x = +3, so this factor was handled correctly.",
+   "There are no zeroes because the factors differ.": "A product is zero when either factor is zero; differing factors do not remove the zeroes.",
+   "The zeroes are 2 and 6 from the constant terms.": "2 and 6 are numbers inside the factors, not the values of x that make the factors zero."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

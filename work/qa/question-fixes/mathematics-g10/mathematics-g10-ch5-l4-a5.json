@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch5-l4",
+ "id": "mathematics-g10-ch5-l4-a5",
+ "fails": [
+  "recall-only",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What is the 10th term of the AP 2, 7, 12 and so on?",
+  "options": [
+   "47",
+   "0",
+   "35",
+   "21"
+  ],
+  "answer": 0,
+  "explanation": "The 10th term of the AP 2, 7, 12 and so on is 47, using the general term a + (n – 1)d with a = 2 and d = 5. This is because the common difference is fixed at 5, so the 10th term is 2 + (10 – 1)5 = 47."
+ },
+ "after": {
+  "prompt": "Which term of the AP 2, 7, 12, ... is equal to 47?",
+  "options": [
+   "The 10th",
+   "The 9th",
+   "The 11th",
+   "The 47th"
+  ],
+  "answer": 0,
+  "explanation": "Using a + (n − 1)d = 47 with a = 2 and d = 5: (n − 1) × 5 = 45, so n − 1 = 9 and n = 10. 47 is the 10th term.",
+  "why": {
+   "The 9th": "The 9th term is 2 + 8 × 5 = 42, not 47.",
+   "The 11th": "The 11th term is 2 + 10 × 5 = 52, not 47.",
+   "The 47th": "47 is the value of the term, not its position in the list."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}

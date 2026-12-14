@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l3",
+ "id": "mathematics-g10-ch4-l3-a5",
+ "fails": [
+  "unanswerable-without-the-example",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What does the left side of the second example expand to?",
+  "options": [
+   "x² + 3x − 1",
+   "x² + x + 8",
+   "x² − 6x + 8",
+   "6x² + 12x + 12"
+  ],
+  "answer": 1,
+  "explanation": "The left side of the second example expands to x² + x + 8."
+ },
+ "after": {
+  "prompt": "A classmate says (x + 2)² = x² + 3x + 10 is quadratic. What does it simplify to?",
+  "options": [
+   "x − 6 = 0",
+   "x + 6 = 0",
+   "x² − 6 = 0",
+   "6 = 0"
+  ],
+  "answer": 0,
+  "explanation": "Expanding gives x² + 4x + 4 = x² + 3x + 10. Subtracting the right side leaves x − 6 = 0, a linear equation, so it is not quadratic.",
+  "why": {
+   "x + 6 = 0": "Subtracting 10 from 4 gives −6, so the constant is −6, not +6.",
+   "x² − 6 = 0": "The x² terms on both sides cancel, so no x² term remains.",
+   "6 = 0": "The x term does not cancel; subtracting 3x from 4x leaves x."
+  }
+ },
+ "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+}
