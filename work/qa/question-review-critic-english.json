@@ -63,14 +63,14 @@
    "note": "Second full sample on the book (30 cards read on 5 Dec, 60 now). Read all 60 of the audit sample against the eight rules. 35 rewrites, every one answerable from the lesson body, every one passing the audit's own faults() with no fault left (checked by importing tools/question-audit.py, not by eye), each wrong option carrying its own why line, correct option 0.81 to 1.33 times the longest distractor (audit bar 1.4), answers spread 9/9/9/8 over slots 0-3. Every before-block was confirmed against the live pack and located in the hooty-build work/english-g3 sources with tools/apply-question-fixes.py's own locate()+matches(), so the teach lane's apply will not refuse them. The 27 earlier fixes on the book were left untouched (no id overlap). The directory now holds 62 fix files in all: 27 from the 5 Dec pass and 35 from this one."
   },
   "english-g9": {
-   "last_reviewed": "2026-12-11",
-   "questions_read": 60,
-   "fixes_written": 57,
-   "faults_per_100_before": 76,
+   "last_reviewed": "2026-12-14",
+   "questions_read": 120,
+   "fixes_written": 93,
+   "faults_per_100_before": 74,
    "faults_per_100_after": null,
    "published": null,
-   "live_verified": "not yet for this pass's 34: they are in work/qa/question-fixes/english-g9 on shift/critic-english only. The 23 earlier g9 fixes (29 Nov to 6 Dec) are live on https://hooty.org/content/packs/english-g9/pack.json and were confirmed by reading their rewritten prompts back (ch1-l1-a2, ch1-l1-a6, ch8-l4-a5).",
-   "note": "Second pass on the book: 60 questions read (30 on 6 Dec, 60 now), all 60 of the audit sample read against the nine rules. 34 rewrites (21 explanation-only including 3 assertion-reason cards, 13 full prompt rewrites built from the lesson body) plus 1 needs-source (ch2-l3-a6, no Mesoba passage in the body). Every rewrite passes the audit's own faults() except the three r-cards, which keep no-line-on-wrong-option because apply-question-fixes.py writes a single why string for an assertion card. All 34 were checked against the real lesson sources in hooty-build with the apply script's own matches()/unfair_after(): 34 clean, 0 refused, 0 unfair. Correct options run 0.72 to 1.45 times the longest distractor."
+   "live_verified": "all 57 earlier g9 rewrite files read back fully (prompt, options and explanation) from https://hooty.org/content/packs/english-g9/pack.json on 14 Dec, so the 11 Dec pass is on the site. This pass's 35 sit in work/qa/question-fixes/english-g9 only; the teach lane applies and the integrator publishes, so the next pass reads them back from the live pack.",
+   "note": "Third pass on the book (30 on 6 Dec, 60 on 11 Dec, 60 now = 150 read). 632 mcq, 74 faults per 100, the worst English book with the fewest open fixes. Read all 60 of the audit sample against the nine rules and rewrote 35: 34 in-lesson cards plus the one deep card (ch1-l6-d5), spread ch1 2 / ch2 2 / ch3 3 / ch4 4 / ch5 12 / ch6 8 / ch7 3, with ch5 and ch6 carrying most of the story-furniture the sample surfaced. Every after-block passes the audit's own faults() at grade 9 with zero faults (imported tools/question-audit.py, not eyeballed), every wrong option has its own why line, correct options run 0.71 to 1.20 times the longest distractor, and all 35 before-blocks match the live pack exactly. Seven of the sampled cards named facts the lesson body never gives (ch7-l1-a8 walk/bag numbers, ch5-l5-a8 'late twentieth century', ch4-l1-a7 'pain of last month', ch4-l3-a8 the Vitamin-M joke, ch6-l1-a2 the tabla, ch5-l1-a6 swimming, ch2-l5-a9 sunny days) and are rebuilt from the body. 22 assertion-reason cards in the sample were left for the next pass because their fault is the verdict-style explanation, not the question."
   },
   "english-g4": {
    "last_reviewed": "2026-12-12",
@@ -104,12 +104,12 @@
   }
  },
  "live_check_this_pass": {
-  "book": "english-g2",
-  "checked_at": "2026-12-14T04:40+05:30",
-  "result": "All 35 fixes from the 13 Dec pass are live in https://hooty.org/content/packs/english-g2/pack.json: 35 of 35 prompts match the rewritten text, 0 still carry the before text, 0 ids missing. ch1-l1-a8 now reads 'Your friend says this bicycle can leave its track. What is wrong with it?' and ch1-l2-a7 'Which sentence uses the word 'pedal' in the right way?'.",
-  "note": "Script loaded the 35 fix files written on 13 Dec (by mtime), found each id in the live pack and compared prompt plus the correct option's text: 35 match, 0 stale, 0 missing. The 12 earlier g2 fixes were not re-checked this pass."
+  "book": "english-g6",
+  "checked_at": "2026-12-14T20:35+05:30",
+  "result": "All 65 fixes from the 14:20 pass are live in https://hooty.org/content/packs/english-g6/pack.json: 65 of 65 prompts match the rewritten text, 0 changed, 0 ids missing. ch1-l1-a2 now reads with its rebuilt explanation (\"Rama Natha did not look after the land even for one day...\") and ch1-l1-a6 with the eighty-one pots reasoning.",
+  "note": "Script loaded every english-g6 fix file, found each id in the live pack and compared the prompt exactly; also read the explanation back on the two sampled cards."
  },
- "next": "english-g8 is now the English book with the fewest fixes (13) at 68 faults per 100, ahead of english-g1 (13 fixes, 55 per 100) and english-g10 (15 fixes, 58 per 100). g6 still has 106 no-reason-given and 12 no-line-on-wrong-option open after this pass; the 3 feedback-is-not-a-reason cards (ch3-l5-d4, ch4-l2-a4, ch4-l5-d1) are outside the sample and untouched.",
+ "next": "english-g8 now has the fewest English fixes (33 files) at 68 faults per 100; english-g10 has 27 at 58; english-g1 has 13 at 55. english-g9 still carries 330 no-reason-given and 119 no-line-on-wrong-option, and its 22 assertion-reason cards in this pass's sample are untouched. Next pass: g8 or g10, and the g9 assertion-reason explanation line if g9 comes round again.",
  "trail": [
   {
    "date": "2026-12-09",
@@ -180,6 +180,13 @@
    "read": 60,
    "wrote": 35,
    "note": "first full 60-card sample on g6; 35 rewrites validated against hooty-build sources with the apply script's own matcher (35 applied, 0 refused); live check of english-g2 passed 35/35"
+  },
+  {
+   "date": "2026-12-14",
+   "book": "english-g9",
+   "read": 60,
+   "wrote": 35,
+   "note": "third pass; verified the 14:20 english-g6 pass live (65 of 65); 7 unanswerable cards rebuilt from the body"
   }
  ]
 }
