@@ -22,7 +22,9 @@ export default {
           el('p', { class: 'hook__text', text: activity.prompt || activity.title || '' }),
         ]),
       ]),
-      el('p', { class: 'hook__hint', text: w('No need to answer yet. Read on and you will find out.') }),
+      // A chapter pre-test hook announces three graded questions right after it, so the "no need to answer yet"
+      // footer would contradict the screen that follows.
+      ...(activity.pre ? [] : [el('p', { class: 'hook__hint', text: w('No need to answer yet. Read on and you will find out.') })]),
       el('div', { class: 'activity__actions' }, [back, next]),
     );
     return { root, check() { return true; } };
