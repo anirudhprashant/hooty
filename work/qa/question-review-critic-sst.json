@@ -84,43 +84,54 @@
    "fixes_written_after_pass": 35,
    "live_fixes_verified": 2,
    "note": "chosen as the oldest sample in the lane (12-11) with the thinnest coverage (17 fixes on 614 faults); 18 new rewrites aimed at the no-reason explanation shape, the ch4-l1 definition quartet, five permutation cards and the one three-option card; every after card clean under faults(), why line on every wrong option, slots 4/4/5/5, worst correct/distractor ratio 1.36; the 14 earlier class6 fixes sitting in slot 0 were rotated, so the whole 35-file set now runs 6/9/10/10 across the four slots"
+  },
+  {
+   "date": "2026-12-14",
+   "book": "social-science-g10",
+   "read": 60,
+   "rewritten": 16,
+   "faults_per_100": 56,
+   "fixes_written_before_pass": 47,
+   "fixes_written_after_pass": 63,
+   "live_fixes_verified": 2,
+   "note": "picked as the largest book (1661 questions, 930 faults) with the thinnest coverage (47 fixes, 2.8%) and the oldest g10 sample (12-12); 16 rewrites aimed at the 43-of-60 assertion-reason family (two keys that contradicted the lesson, one trivially unrelated reason), the six permutation d-cards and the recall/longest-answer a-slots; every after card re-runs clean through faults(), why line on every wrong option, correct option never the longest, worst ratio 1.41; apply --dry: 16 would apply, 43 already, 0 missing, 4 refused (ch2-l1-a9, ch3-l2-a4, ch5-l4-a2, ch6-l3-a6 orphaned by source drift)"
   }
  ],
  "coverage": {
   "class6-sst": {
    "questions": 958,
-   "faults": 614,
-   "per_100": 64,
-   "fixes": 35,
+   "faults": 527,
+   "per_100": 55,
+   "fixes": 192,
    "last_sample": "2026-12-14"
   },
   "social-science-g7": {
    "questions": 1424,
-   "faults": 988,
-   "per_100": 74,
+   "faults": 700,
+   "per_100": 49,
    "fixes": 65,
    "last_sample": "2026-12-12"
   },
   "social-science-g8": {
    "questions": 1141,
-   "faults": 827,
-   "per_100": 72,
+   "faults": 697,
+   "per_100": 61,
    "fixes": 48,
    "last_sample": "2026-12-13"
   },
   "social-science-g9": {
    "questions": 1094,
-   "faults": 858,
-   "per_100": 78,
+   "faults": 717,
+   "per_100": 66,
    "fixes": 67,
    "last_sample": "2026-12-13"
   },
   "social-science-g10": {
    "questions": 1661,
-   "faults": 1031,
-   "per_100": 66,
-   "fixes": 47,
-   "last_sample": "2026-12-12"
+   "faults": 930,
+   "per_100": 56,
+   "fixes": 63,
+   "last_sample": "2026-12-14"
   }
  },
  "live_check_2026_12_11": {
@@ -142,7 +153,7 @@
    "result": "all 30 earlier g9 files live"
   }
  },
- "next_book": "class6-sst ch4-l1 remaining definition cards, ch2-l1-a6 negation family, the 8 three-option cards, then ch09/ch11/ch12",
+ "next_book": "social-science-g10: re-anchor the 4 orphaned fixes (ch2-l1-a9, ch3-l2-a4, ch5-l4-a2, ch6-l3-a6), then the assertion-reason family's per-option feedback (build change), then ch14/ch20/ch5, the heaviest chapters; g7 is now the oldest sample (12-12)",
  "live_check_2026_12_12": {
   "book": "social-science-g9",
   "verified": [
@@ -174,5 +185,13 @@
    "social-science-g8-ch8-l2-a9"
   ],
   "result": "both rewritten prompts and full option sets present in https://hooty.org/content/packs/social-science-g8/pack.json (publisher reorders options, so keys sit in different slots live; why lines keyed by text survive)"
+ },
+ "live_check_2026_12_14_b": {
+  "book": "social-science-g10",
+  "verified": [
+   "social-science-g10-ch9-l4-d1",
+   "social-science-g10-ch1-l5-a6"
+  ],
+  "result": "both rewritten prompts present verbatim in https://hooty.org/content/packs/social-science-g10/pack.json"
  }
 }
