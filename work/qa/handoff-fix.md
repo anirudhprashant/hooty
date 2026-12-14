@@ -1,3 +1,75 @@
+# Fix lane handoff — 2026-12-14 17:45 IST pass
+
+Branch `shift/fix`, merged main at start (`aeb4d8f4`). One commit (`d2895aea`), three files, all
+under `public/content/packs/kannada-g3`. Worked the integrator's worst-first list: **#415 (a live
+Kannada lesson showing a lake beside a poem about a tin trumpet) and #416 (its checkpoint asking a
+section prompt instead of the hook question)**, both in the same lesson, both proven on one rebuild.
+
+## 1. #415 — the trumpet poem opened with lesson 2's lake
+
+**What the verifier saw.** `kannada-g3-ch1-l1` loads `media/ch1-l2-mavaturu-kere-lake-27de96.webp`.
+`work/kannada-g3/ch01/images.json` held exactly **one** picture, keyed `2`, and the assembler's
+fallback ("nothing passed the look test for this lesson: share the chapter's first good picture",
+`tools/assemble-pack.py` line ~97) lent it to **all seven** lessons of the chapter — a lake photo on
+the poem about Kasturi's painted tin trumpet.
+
+**Why not a photo.** I checked Wikimedia Commons and Openverse for a free painted tin trumpet: 14
+phrases (`toy trumpet`, `tin trumpet`, `Blechtröte`, `Tröte`, `Kinder trompet`, `tin horn`,
+`speelgoed trompet`, `natural trumpet`…). Nothing usable: the only candidate that is a metal horn is
+a ship's foghorn with chains (`File:Tröte.JPG`, CC BY 3.0 — "Nebelhorn für kleinere Schiffe", so
+calling it a tin trumpet would be a lie), the toy-trumpet hits are plastic funnels, and the museum
+natural trumpets are tarnished baroque instruments that do not read as a cheap painted tin toy.
+Generating one costs money this lane does not have his yes for.
+
+**What I did instead.** Drew the trumpet in the app's flat style
+(`ch1-l1-painted-tin-trumpet-637291.webp`, 1200x800, 10 KB): a tin tube, three painted hoops,
+a flared bell, a grey mouthpiece, credited **CC BY-NC-SA 4.0, own work**. It is `images.json` key
+`1`, so `l1` carries it and every lesson without its own picture now lends **this** one instead of the
+lake (`sorted()` puts `1` first). `l2` keeps the lake — its page is about the pond. Caption and alt
+are Kannada.
+
+**Seen, 390x844, the real lesson** (`http://127.0.0.1:8127/#/lesson/kannada-g3/kannada-g3-ch1-l1`,
+lane server): the hook card's picture area shows the trumpet with the caption
+`ಬಣ್ಣದ ತಗಡಿನ ತುತ್ತೂರಿ. ಕಸ್ತೂರಿ ಕೊಂಡದ್ದು ಇಂಥದ್ದೇ: ತಗಡಿನ ಕೊಳವೆ, ಬಣ್ಣದ ಪಟ್ಟಿಗಳು, ಅಗಲವಾದ ಬಾಯಿ.` and the
+credit line under it; the lesson plays **28 steps, 10/10, celebrated**; no console error.
+`validate-pack` All good; `lesson-audit --book kannada-g3` **1 flag** (the exam lesson's
+`same-shape-practice`/`no-interaction`, which was there before and is not mine).
+
+## 2. #416 — the checkpoint did not ask the hook's question
+
+**What it asked.** `ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ: ತುತ್ತೂರಿ ಪದ್ಯ` ("In your own words: the Tutturi poem"),
+while the answer it revealed was the trumpet story. Cause is the hook's wording, not the tool: the
+hook was an invitation, `ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿಗೆ ಏನಾಯಿತು ಎಂದು ನೋಡೋಣವೇ?`, and its inflected Kannada words
+(`ಕಸ್ತೂರಿಯ`, `ತುತ್ತೂರಿಗೆ`) share no exact token with the page's sentences (`ಕಸ್ತೂರಿ`, `ತುತ್ತೂರಿ`), so
+`checkpoint_text.choose()` could not tie the hook to a paragraph and fell back to the section ask.
+
+**Fixed in the source, not the checker.** `work/kannada-g3/ch01/reading.json` hook is now
+`ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು?` ("What happened to Kasturi's trumpet?") — the verifier's own question.
+Tested with `choose()` on the built activities before rebuilding: the reworded hook keeps itself
+(`prompt == hook`, 4 points), the old one does not. Rebuilt pack: `l1`'s checkpoint prompt is
+`ಕಸ್ತೂರಿಯ ತುತ್ತೂರಿ ಏನಾಯಿತು?`, answer the page's first three sentences, four points to tick.
+
+## Left, named
+
+- **The assembler still lends a picture it was never given.** `tools/assemble-pack.py` is teach's
+  file, so this pass fixed the data and not the rule. `kannada-g3 ch1 l4` (Ramanna and the forest
+  goddess) now shows a trumpet because nothing else exists for that lesson; it needs its own forest
+  picture, and the "share the chapter's first picture" fallback wants an integrator decision (an
+  explicit `"none"` value, so a lesson can honestly show no picture). Both are written into
+  `work/PLAYBOOK.md`.
+- `kannada-g3-ch1-l5` (Kannada vowels) also gets the trumpet by the same fallback — topically the
+  chapter's, but not that lesson's.
+- #417 (`mathematics-g4-ch1-l2`'s eight multiplication fillblanks) is untouched: seven replacement
+  questions is authoring, not a repair, and a wrong authored answer is worse than the arithmetic.
+- #418 (hindi-g4's phrase cut four ways) untouched.
+
+## Publish
+
+Picture and checkpoint both change what a child sees, so I triggered the publisher
+(`tools/lane-run.sh integrator`). Evidence to check after it runs: `public/content/build.json`
+`commit` should carry `d2895aea`, and `https://hooty.org/#/lesson/kannada-g3/kannada-g3-ch1-l1`
+should open on the trumpet, not the lake.
+
 # Fix lane handoff — 2026-12-14 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`44a17de2`). Worked the 03:00 verify report, worst item
