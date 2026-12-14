@@ -1,0 +1,37 @@
+{
+ "book": "class6-science",
+ "lesson": "science-ch7-l4",
+ "id": "science-ch7-l4-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A child tests a clinical thermometer in boiling water and ice. What can it measure?",
+  "options": [
+   "It can measure both boiling water and ice.",
+   "It can measure boiling water but cannot measure ice.",
+   "It can measure ice but cannot measure boiling water.",
+   "It cannot measure boiling water or ice."
+  ],
+  "answer": 3,
+  "explanation": "A clinical thermometer cannot measure boiling water or ice."
+ },
+ "after": {
+  "prompt": "A child tries to measure boiling water and ice with a clinical thermometer. What does the lesson say will happen?",
+  "options": [
+   "It cannot measure either one.",
+   "It can measure both of them.",
+   "It measures ice only, not boiling water.",
+   "Boiling water is measurable, but ice is not."
+  ],
+  "answer": 0,
+  "explanation": "The lesson says a clinical thermometer is meant for human body temperature and cannot measure the temperatures of boiling water or ice, so the child cannot use it for either one.",
+  "why": {
+   "It can measure both of them.": "This misses the restriction; a clinical thermometer is made for body temperature, not boiling water and ice.",
+   "It measures ice only, not boiling water.": "Ice is one of the two examples the lesson says a clinical thermometer cannot measure.",
+   "Boiling water is measurable, but ice is not.": "Boiling water is one of the two examples the lesson says a clinical thermometer cannot measure."
+  }
+ },
+ "why": "old options were 'both / only boiling / only ice / neither' flips; new one turns the two failures into distinct statements"
+}
