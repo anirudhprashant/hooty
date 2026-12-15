@@ -9,13 +9,13 @@
   "live_checked": "2026-12-14: the previous pass's book, science-g10, is live; science-g10-ch1-l1-a2 (sour milk) and science-g10-ch1-l1-a5 (magnesium powder) carry the rewritten prompt, explanation and keyed option in https://hooty.org/content/packs/science-g10/pack.json."
  },
  "science-g8": {
-  "last_reviewed": "2026-12-13",
+  "last_reviewed": "2026-12-15",
   "questions_read": 60,
-  "fixes_written": 40,
-  "fixes_total": 100,
-  "faults_per_100": 55,
-  "note": "live audit 944 cards, 521 fault instances (449 no-reason, 216 no-line-on-wrong-option, 11 permutations, 9 feedback-not-reason, 1 longest-answer, 1 recall-only); the older 73/100 read came from the stale local snapshot. 60 sampled worst-first across ch1-ch6 and ch13; all 60 prompts verified identical to the live pack before judging. 40 rewrites in work/qa/question-fixes/science-g8/, all clean on re-run of tools/question-audit.py faults(grade 8). 6 of the 60 asked facts their page never states (gas giants, onion peel, antibiotic duration, tank depth, chart-paper plate, masks) and were rewritten to the concept body's facts; the old ch13-l1-a8 needs-source record is replaced by a real rewrite on Earth's own facts.",
-  "live_checked": "2026-12-13: the previous pass's book, science-g9, is live; all 106 science-g9 fix files match https://hooty.org/content/packs/science-g9/pack.json on prompt and keyed option text, e.g. ch1-l1-a5 (leaf veins) and ch8-l4-x2 (display atom)."
+  "fixes_written": 60,
+  "fixes_total": 160,
+  "faults_per_100": 51,
+  "note": "live audit 944 cards, 479 fault instances (283 no-reason, 177 no-line-on-wrong-option, 9 feedback-not-reason, 9 permutations, 1 answer-is-the-longest-option); 60 sampled worst-first across ch1-ch13, all 60 prompts verified identical to the live pack and hooty-build source before judging. 60 rewrites in work/qa/question-fixes/science-g8/ (37 normal plus 23 assertion), all clean on re-run of tools/question-audit.py faults(grade 8) except the 23 assertion records' no-line flag, which a one-why assertion source cannot clear. 3 of the 60 asked facts their page never gives (ch11-l5-a9, ch11-l6-a8, ch12-l5-a9) and were rewritten to concept/worked-step facts. Max keyed/other length ratio 1.27; answer slots 15/15/15/15. All 100 earlier g8 fix files match the live pack.",
+  "live_checked": "2026-12-15: the previous pass's book, class6-science, is mostly live; science-ch2-l2-a8 (climber) and science-ch10-l2-a2 (germinated seed) match https://hooty.org/content/packs/class6-science/pack.json, but 10 of its 86 fix files (incl. science-ch9-l3-a7, science-ch10-l1-a2) are absent from the live pack and the build source."
  },
  "science-g9": {
   "last_reviewed": "2026-12-13",
@@ -44,7 +44,7 @@
   "note": "live audit 814 cards, 430 fault instances (254 no-reason, 138 no-line-on-wrong-option, 17 permutations, 14 feedback-not-reason, 7 recall-only). 60 sampled worst-first from the live pack across all 12 chapters, prompts verified identical to live before judging. 60 rewrites in work/qa/question-fixes/class6-science/, all clean on re-run of tools/question-audit.py faults(grade 6); max answer/other length ratio 1.32 and answer slots 15/15/15/15; each carries a why dict. All 26 earlier fix files verified live on 2026-12-15 (26/26 prompt match). No needs-source cards this pass.",
   "live_checked": "2026-12-15: the previous pass's book, science-g7, is live; science-g7-ch6-l4-a5 (chips diet) and science-g7-ch6-l4-a9 (sanitary pad disposal) match https://hooty.org/content/packs/science-g7/pack.json on prompt, explanation and keyed option."
  },
- "notes": "work/qa/QUESTION-BAR.md exists in this worktree as of 2026-12-13 and was read at the start of the science-g9 pass; the earlier note about it missing from the worktree is resolved. 2026-12-15 class6-science pass: 60 rewrites added, all 26 old files confirmed live; picked class6-science as the science book with the highest live faults per 100 (52.8) and the fewest fixes written.",
+ "notes": "work/qa/QUESTION-BAR.md exists in this worktree as of 2026-12-13 and was read at the start of the science-g9 pass; the earlier note about it missing from the worktree is resolved. 2026-12-15 class6-science pass: 60 rewrites added, all 26 old files confirmed live; picked class6-science as the science book with the highest live faults per 100 (52.8) and the fewest fixes written. 2026-12-15 science-g8 pass: 60 rewrites added (37 normal + 23 assertion), picking science-g8 as the science book with the highest live faults per 100 (50.7); all 100 earlier g8 fixes confirmed live; class6-science's 60 newest rewrites are 50/60 live with 10 not shipped.",
  "the-world-around-us-g5": {
   "last_reviewed": "2026-12-11",
   "questions_read": 60,
