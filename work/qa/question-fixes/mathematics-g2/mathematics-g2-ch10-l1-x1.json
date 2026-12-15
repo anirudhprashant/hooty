@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch10-l1",
+ "id": "mathematics-g2-ch10-l1-x1",
+ "fails": [
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Suppose the friend had spent 20 rupees more on rides. What would have happened?",
+  "options": [
+   "The friend would still have had 8 rupees left.",
+   "The friend would have had 28 rupees left.",
+   "The friend would not have had enough money, because 42 and 20 make more than 50.",
+   "The friend would have had exactly 50 rupees to spend."
+  ],
+  "answer": 2,
+  "explanation": null
+ },
+ "after": {
+  "prompt": "A friend starts with 50 rupees and spends 42. If she spends 20 rupees more on rides, what happens?",
+  "options": [
+   "She still has 8 rupees left",
+   "She has 28 rupees left",
+   "She has exactly 50 rupees",
+   "She is 12 rupees short"
+  ],
+  "answer": 3,
+  "explanation": "After spending 42 of 50, she has 8 left; spending 20 more needs 12 rupees beyond that, so 42 + 20 = 62 is 12 over 50.",
+  "why": {
+   "She still has 8 rupees left": "That is before the extra 20 rupees are spent.",
+   "She has 28 rupees left": "You added the extra 20 to the 8 left instead of to the 42 spent.",
+   "She has exactly 50 rupees": "The extra spending is more than the 8 she has left."
+  }
+ },
+ "why": "the old answer was the longest line and leaned on the case passage; the new one puts 50, 42 and 20 in the prompt and gives short answers"
+}

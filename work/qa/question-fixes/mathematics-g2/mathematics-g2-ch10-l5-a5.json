@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch10-l5",
+ "id": "mathematics-g2-ch10-l5-a5",
+ "fails": [
+  "no-line-on-wrong-option",
+  "recall-only",
+  "unanswerable-without-the-lesson"
+ ],
+ "before": {
+  "prompt": "How many rupees did Kanika have?",
+  "options": [
+   "43 rupees",
+   "57 rupees",
+   "14 rupees",
+   "60 rupees"
+  ],
+  "answer": 1,
+  "explanation": "Meera had 43 rupees. Kanika had 14 more, so 43 + 14 = 57 rupees."
+ },
+ "after": {
+  "prompt": "Meera has 43 rupees. Kanika has 14 rupees more. How much money does Kanika have?",
+  "options": [
+   "43 rupees",
+   "29 rupees",
+   "57 rupees",
+   "14 rupees"
+  ],
+  "answer": 2,
+  "explanation": "Kanika has 14 more than Meera's 43 rupees, so 43 + 14 = 57 rupees.",
+  "why": {
+   "43 rupees": "That is Meera's money, not Kanika's.",
+   "29 rupees": "You subtracted 14 from 43 instead of adding.",
+   "14 rupees": "That is only the extra amount, not the total."
+  }
+ },
+ "why": "the old card asked Kanika's amount with neither Meera nor the 14 in the prompt; the new one states the two numbers"
+}
