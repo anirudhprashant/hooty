@@ -4044,11 +4044,11 @@ export const WIDGETS = {
     },
   },
   numberwords: {
-    subject: 'maths', about: 'Numbers up to 100 in rows of ten counters (a full row is one ten): the numeral, the number name written in words (36 is Thirty Six), and how many tens and ones. For counting to 100, tens and ones, number names, writing numbers in words, tens frames.',
+    subject: 'maths', about: 'Numbers up to 100 in rows of ten counters (a full row is one ten): the numeral, the number name written in words (36 is thirty-six), and how many tens and ones. For counting to 100, tens and ones, number names, writing numbers in words, tens frames.',
     sliders: [['n', 'The number', 0, 100, 1, 36]],
     draw(v) {
-      const small = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'], tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
-      const word = v.n === 100 ? 'One Hundred' : v.n < 20 ? small[v.n] : tens[Math.floor(v.n / 10)] + (v.n % 10 ? ' ' + small[v.n % 10] : '');
+      const small = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+      const word = v.n === 100 ? 'one hundred' : v.n < 20 ? small[v.n] : tens[Math.floor(v.n / 10)] + (v.n % 10 ? '-' + small[v.n % 10] : '');
       const t = Math.floor(v.n / 10), o = v.n % 10, kids = [];
       for (let r = 0; r < 10; r++) {
         const y = 28 + r * 25;
