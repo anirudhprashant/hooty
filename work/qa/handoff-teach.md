@@ -1,81 +1,108 @@
-# teach handoff — 15 Dec, pass 13 (#423 + #424: pictures belong to their own lesson)
+# teach handoff — 15 Dec, pass 14 (#426: english-g2 ch1 l1's questions answer from the poem)
 
-*Earlier passes (#407 pass 8, #386 pass 7, #382 pass 6, #388 pass 5, #382/#350 pass 4, #276 pass 3,
-#276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261; pass 12 at
-g8) are in the private repo's history.*
+*Earlier passes (#423/#424 pass 13, #407 pass 8, #386 pass 7, #382 pass 6, #388 pass 5, #382/#350 pass 4,
+#276 pass 3, #276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261;
+pass 12 at g8) are in the private repo's history.*
 
 ## What this pass was
 
-The brief's queue head: **#423** (the integrator's ruling on the assembler picture fallback), which
-also fixes **#424** (679 lessons showing a chapter-mate's picture). Commit `67c6b9cc` on `shift/teach`,
-five tools, no chapter sources.
+The brief's queue head: **#426** — the 09:45 verify pass read `english-g2-ch1-l1` and found a Class 2
+lesson asking a 7-year-old to argue with a friend: *"Your friend says this bicycle can leave its track.
+What is wrong with that idea?"* with *"The bell pushes it off the track."* / *"It only leaves the track
+at night."*, and *"Why should you ring it?"* offering *"The friends can hear it and stop it."* It is a
+reader-judged defect: the mechanical audits read **0 faults** on every one of these cards.
 
-## The rule now
+Rewritten at source, no tools and no generator:
+`work/english-g2/ch01/ship/1.json` (a4, a5, a6, a7, a8) and `work/english-g2/ch01/deep.json` key `"1"`
+(think step 1, all five `questions`). The only product-repo commit is this handoff; the sources live in
+the shared `work/`.
 
-`tools/assemble-pack.py` and its mirror `tools/apply-images-direct.py`:
+## What was wrong (read as a 7-year-old)
 
-- A lesson shows **only its own `images.json` entry**. A lesson with no entry shows **no picture**:
-  the "chapter's first good picture" fallback is gone.
-- `"none"` in `images.json` is an explicit refusal, and it also refuses a shared image.
-- `"share": true` on a picture is the only way one fills a lesson with no entry of its own: reserved
-  for a genuinely chapter-wide map or chart. **None are marked yet** — design decides per lesson
-  whether empty or drawn is right; add the flag where a chapter-wide image is honest.
-- A listed file missing on disk prints `picture file missing, skipped:` and leaves the lesson without
-  a picture (no borrow).
-- `find-images.py`, `check-images.py`, `image-sheet.py` now survive non-dict entries (the `"none"`
-  marker would otherwise crash on `.get`, `['credit']` or `['file']`); `find-images.py` also no longer
-  copies `"none"` onto `boss` or counts it as a picture.
+| card | old text | fault |
+|---|---|---|
+| a8 | "Your friend says this bicycle can leave its track. What is wrong with that idea?" | contradiction puzzle about the idiom "always on track", not answerable from the page; options "The bell pushes it off the track." / "It only leaves the track at night." are junk |
+| d2 | "You ride past the friends… Why should you ring it?" | four options all "The friends can hear it and …" (stop it / ride away / follow it / move aside); the answer is the poem line copied, the other three absurd |
+| d1 | "What does the bell tell them?" | "You want a louder bell sound." (nonsense), why "A bell sound does not mean that you want more sound." |
+| d3 | "Which statement fits best?" | two options are both true ("The tyres and pedals have a color."), and US "color" in a book that writes colour |
+| d4, d5 | explanations | no reason connective (question-audit `no-reason-given` on both); d5 asked "What does 'pedals' describe here?" with "The black parts the bell makes while ringing." |
+| a6 | "Why do your friends move aside…" | option "because the bell has stopped" (nonsense) |
+| a4 | "The bicycle is ______." hint "Choose a colour." | blue (the seat) also fits the hint; "Good try!" lead |
+| a7 | order: "The bell rings." / "The bell makes a sound." / "The friends move aside." | two of three steps are the same event |
+| a5 | "Match each part to its description." with "The friends → Move aside" | the friends are not a bicycle part |
+| t1 | step 1 "You ride and pedals…" | grammar |
 
-## Numbers (44 packs, 4,180 lessons incl. exam lessons and chapter challenges)
+The previous critic rewrites (`question-fixes/english-g2/english-g2-ch1-l1-{a2,a6,a8,d2,d3}.json`) are
+what put these cards there; they are not re-touched.
 
-- **Before:** 4,180/4,180 carried a `topicScene` (every lesson, by fallback).
-- **After (same rule simulated over the packs):** **2,892 keep their own picture; 1,288 lose a
-  borrowed one** = **679 regular lessons + 529 exam lessons + 80 chapter challenges**. The 679 matches
-  #424's measure exactly.
-- Worst books: hindi-g2 93, hindi-g1 75, science-g9 67, mathematics-g10 52, mathematics-g8 49.
-- 50 chapters had a single backfill picture covering 4–6 lessons (212 of the 679); the rest were
-  lessons whose own find-images pass found nothing that passed the look test.
+## What the cards say now
+
+Every question is answerable from the poem's own words, every distractor is a misreading a child could
+actually hold, every why line names that misreading, and every explanation is two sentences: what is
+true in the answer's own words, then "This is because …".
+
+- **a8 "Always on Track"** — "The poem says, “my bicycle is always on track”. What does this mean?" →
+  "It always stays on its path." Others: always fast / always slowly / can leave its path (the same
+  stanza's three misreadings; the poem says sometimes fast, sometimes slow, always on track).
+- **d2** — "“Trin… trin… trin…” goes the bell. What does the bell make your friends do?" → "Move aside."
+  Others: stop the bicycle / ring their own bells / pedal faster.
+- **d1** — "…Your friends move aside. What does the bell tell them?" → "You need room to pass." Others:
+  follow you / show them your bell / stop the bicycle.
+- **d3** — "The seat is blue. The tyres are black. The pedals are black. Which two parts have the same
+  colour?" → "The tyres and the pedals." Others: seat+tyres / seat+pedals / seat+bell.
+- **d4** — same prompt and options (they were fair); explanation now names the reason and the why lines
+  quote the poem ("sometimes fast and sometimes slow… always on track").
+- **d5** — "“I pedal and I ride.” What does “pedal” mean here?" → "Push the pedals with your feet."
+  Others: sit on the blue seat while riding / ring the bell with your hand / move aside for your friends.
+- **a6** — "Why do your friends move aside when your bell rings?" → "because the bell tells them a
+  bicycle is coming"; others: want a turn / bell is very loud / bicycle is slow.
+- **a4** — "I have a ______ bicycle." (the poem's own line, so the colour is unambiguous); explanation
+  "My bicycle is red. This is because the poem says, “I have a red bicycle.”"
+- **a7** — "You ring the bell." → "The bell goes “Trin… trin… trin…”." → "The sound makes your friends
+  move aside."
+- **a5** — "Match each thing to its clue." (friends are a thing in the poem, not a bicycle part).
+- **t1** — step 1 "You ride and pedal, so the bicycle moves past the friends."
 
 ## Verified
 
-- Rebuilt `kannada-g3` (`SPARKLE_SUBJECT=kannada-g3 python3 tools/assemble-pack.py`): l1 keeps the
-  trumpet, l2 the lake; **l3, l4 (Ramanna), l5 (vowels), l6, exam and boss have no `topicScene`**.
-  `validate-pack.mjs` All good (only the pre-existing boss no-concept line).
-- Tested both new paths on `kannada-g3/ch01/images.json`, then restored and rebuilt clean: with l3
-  `"none"` and l4 marked `"share": true`, l3 stayed empty, l4 used its own picture and l5/l6/boss took
-  the shared one.
-- Played `kannada-g3-ch1-l4` at 390×844 with `play-lesson.mjs`: **26 steps, 12/12, celebrated**, no
-  HTTP/console errors; `topic scene: {"present":false}`. The hook is question + button with no empty
-  column; its lower half is plain white paper (shot `/tmp/teach423-0-hook.png`). The concept card
-  renders full width, no empty side column. Design owns the pictureless-hook look.
-- `node tools/lesson-audit.mjs`: **848 same-shape / 618 no-interaction / 120 long-prompt / 110
-  feedback-thin, no-checkpoint 0** — unchanged by this pass. `hindi-scan.py --live`: **0 lessons**.
-- `apply-images-direct.py kannada-g3 --dry`: 6 lessons would update (clears the stale borrowed scene).
-
-## Filed
-
-- **#445** (teaching, open): 31 lessons that lose their borrowed picture still tell a child to look at
-  "the picture" — full list in `work/qa/picture-refs-losing.json` (14 exam, 4 boss, 13 lesson cards).
-  Clear on-screen references (english-g3 ch4 l1/exam/boss; mathematics-g2 ch5-l2 c4; ch11-l2 c4 &
-  exam; mathematics-g4 ch6-exam; mathematics-g5 ch12-exam) need a prompt rewritten from the page's own
-  words; some hits are self-contained word problems ("a picture shows a chef driving a fire engine")
-  and should be read before touching. Not fixed this pass.
+- Rebuilt `SPARKLE_SUBJECT=english-g2 python3 tools/assemble-pack.py`, no `dropping invalid activities`
+  / `lint dropped` lines; `node tools/validate-pack.mjs public/content/packs/english-g2/pack.json` →
+  **All good** (generated pack churn discarded).
+- `question-audit` faults on l1's 11 question cards: **2 → 0** (d4/d5 `no-reason-given` gone). Book
+  total: no-reason-given **285 → 283**.
+- `node tools/lesson-audit.mjs --book english-g2`: 25 flagged (20 same-shape / 18 no-interaction /
+  2 feedback-thin) — same before and after; the audit cannot see a junk distractor.
+- `node tools/lesson-audit.mjs`: **1,078 flagged (848 same-shape / 618 no-interaction / 120 long-prompt /
+  107 feedback-thin), no-checkpoint 0** — unchanged.
+- Played `english-g2-ch1-l1` at 390×844 (`http://127.0.0.1:8132/#/lesson/english-g2/english-g2-ch1-l1`):
+  **28 steps, 11/11, celebrated, lesson played through cleanly**, no console/HTTP errors.
+  With `WRONG="What does the bell make your friends do"` the sheet reads: "Not quite / The bell does not
+  stop the bicycle; its sound makes your friends move aside. / The bell makes your friends move aside.
+  This is because its sound tells them a bicycle is coming, so they make room." Second miss "Pedal
+  faster." reads its own why line. Screenshots: `/tmp/teach426-shots/wrong-24.png`,
+  `/tmp/teach426-shots-19-mcq.png` (a8 at 390: prompt and four options whole, nothing clipped).
+- `hindi-scan --live`: 0 lessons.
 
 ## For the integrator
 
-- **Merge `shift/teach`** (`67c6b9cc`, 5 tools; generated pack churn discarded).
-- The publish rebuild carries the rule. After it, verify live: `kannada-g3-ch1-l4` and `-l5` have no
-  scene and no trumpet; `kannada-g3-ch1-l1` still shows the trumpet; expect ~1,288 lessons without a
-  scene (2,892 with).
-- Design: pictureless hooks on 1,288 lessons are a visible layout class; the ruling leaves empty-vs-
-  drawn to design. If a chapter has a genuinely chapter-wide map/chart, mark `"share": true` on that
-  one picture in its `images.json`.
+- Merge `shift/teach` (1 commit: this handoff). The publish re-assembles `english-g2` from the shared
+  work sources and carries the rewritten l1 cards; nothing in the pack needs hand-editing.
+- Verify live after the publish: `#/lesson/english-g2/english-g2-ch1-l1` — a8 now reads "The poem says,
+  “my bicycle is always on track”. What does this mean?", d2 "“Trin… trin… trin…” goes the bell. What
+  does the bell make your friends do?", d1 "…What does the bell tell them?"; 11 question cards in 16
+  activities.
 
-## What is left
+## Not fixed / left
 
-- **#426** (english-g2 ch1 l1 rote contradiction questions with nonsense distractors), then **#445**
-  (31 picture-reference cards), then the rest of g8's 74 batches → #409 → #382 → #387 → #366.
-- `social-science-g8` pool: 308 uncovered in 74 batches.
+- The chapter's Test practice still carries l1's case cards `x1`/`x2` ("The friends are beside the
+  bicycle's route. What should you do to make them move away from the way?" options include "Look only
+  at the blue seat.") — same family, read as clunky, **not touched this pass**.
+- The wider english-g2 question weakness (joke distractors across ch1-l2/l3/l6 and elsewhere) is
+  covered by the older open **#298/#299/#300**; this pass fixed only #426's lesson.
+- **Next in the queue: #445** (31 picture-reference cards), then g8's 74 batches → #409 → #382 → #387
+  → #366. `social-science-g8` pool: 308 uncovered in 74 batches.
+- Note: `tools/lane-brief.py`'s hard-coded teach gate line still says "1,103 (823/616/161/122)"; the
+  live audit is 1,078 (848/618/120/107). Not touched this pass.
 
 ## Rules that cost money
 
