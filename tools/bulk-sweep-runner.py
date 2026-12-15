@@ -87,12 +87,25 @@ def with_publish_lock(fn):
         return fn()
 
 
-def run_explanations(book, workers):
+def _timeout_left(deadline, grace=120):
+    """Seconds a child may run: up to the sweep deadline plus a grace window for its final batch.
+
+    Without this, one long book (social-science-g7 took 32 min on 13 Dec) outlived the cron's own
+    script timeout and the whole run was killed before it could save state or exit cleanly.
+    """
+    return max(60, int(deadline - time.time()) + grace)
+
+
+def run_explanations(book, workers, deadline):
     log(f'phase=explanations book={book} start')
-    r = subprocess.run(
-        [sys.executable, f'{HERE}/bulk-explanations.py', '--book', book, '--direct', '--workers', str(workers)],
-        cwd=ROOT, text=True,
-    )
+    try:
+        r = subprocess.run(
+            [sys.executable, f'{HERE}/bulk-explanations.py', '--book', book, '--direct', '--workers', str(workers)],
+            cwd=ROOT, text=True, timeout=_timeout_left(deadline),
+        )
+    except subprocess.TimeoutExpired:
+        log(f'phase=explanations book={book} hit the sweep deadline; stopping this pass')
+        return False
     if r.returncode != 0:
         log(f'phase=explanations book={book} exit={r.returncode}')
         return False
@@ -105,14 +118,18 @@ def run_explanations(book, workers):
     return True
 
 
-def run_distractors(book, workers):
+def run_distractors(book, workers, deadline):
     log(f'phase=distractors book={book} start')
     def _run():
         return subprocess.run(
             [sys.executable, f'{HERE}/distractor-why.py', book, '--workers', str(workers)],
-            cwd=ROOT, text=True,
+            cwd=ROOT, text=True, timeout=_timeout_left(deadline),
         )
-    r = with_publish_lock(_run)
+    try:
+        r = with_publish_lock(_run)
+    except subprocess.TimeoutExpired:
+        log(f'phase=distractors book={book} hit the sweep deadline; stopping this pass')
+        return False
     log(f'phase=distractors book={book} exit={r.returncode}')
     return r.returncode == 0
 
@@ -143,8 +160,12 @@ def run_kannada_next(deadline):
             if time.time() >= deadline or not budget_ok() or is_peak_utc():
                 return False
             log(f'phase=kannada book={slug} ch={ch} start')
-            r = subprocess.run([sys.executable, f'{HERE}/new-chapter.py', str(ch)],
-                               cwd=ROOT, env=env, text=True)
+            try:
+                r = subprocess.run([sys.executable, f'{HERE}/new-chapter.py', str(ch)],
+                                   cwd=ROOT, env=env, text=True, timeout=_timeout_left(deadline))
+            except subprocess.TimeoutExpired:
+                log(f'phase=kannada book={slug} ch={ch} hit the sweep deadline; stopping this pass')
+                return False
             log(f'phase=kannada book={slug} ch={ch} exit={r.returncode}')
             if r.returncode != 0:
                 return False
@@ -189,9 +210,9 @@ def main():
     for book in books:
         if book in state['explanations_done']:
             continue
-        if time.time() >= deadline or not budget_ok() or (not args.ignore_peak and is_peak_utc()):
+        if time.time() >= deadline - 120 or not budget_ok() or (not args.ignore_peak and is_peak_utc()):
             return 0
-        if run_explanations(book, args.workers):
+        if run_explanations(book, args.workers, deadline):
             state['explanations_done'].append(book)
             save_state(state)
 
@@ -199,9 +220,9 @@ def main():
     for book in books:
         if book in state['distractors_done']:
             continue
-        if time.time() >= deadline or not budget_ok() or (not args.ignore_peak and is_peak_utc()):
+        if time.time() >= deadline - 120 or not budget_ok() or (not args.ignore_peak and is_peak_utc()):
             return 0
-        if run_distractors(book, args.workers):
+        if run_distractors(book, args.workers, deadline):
             state['distractors_done'].append(book)
             save_state(state)
 
