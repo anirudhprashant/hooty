@@ -922,6 +922,13 @@ export const WIDGETS = {
     draw(v, p) {
       const count = { square: v.n * v.n, triangle: (v.n * (v.n + 1)) / 2, odd: 2 * v.n - 1, even: 2 * v.n, power2: 2 ** (v.n - 1) }[p.rule] ?? v.n * v.n, kids = [];
       if (p.rule === 'triangle') { const g = Math.min(28, 230 / v.n); for (let r = 0; r < v.n; r++) for (let i = 0; i <= r; i++) kids.push(CIRC(300 + (i - r / 2) * g, 30 + r * g, g * 0.38, C.b)); }
+      else if (p.rule === 'odd') {
+        // An odd term is an L: a row of n dots across the top and n-1 down the right side (2n-1 in all).
+        // Each new term adds one dot to the row and one to the side, so "two more each term" is visible.
+        const g = Math.min(30, 500 / v.n, 230 / v.n), x0 = 300 - ((v.n - 1) / 2) * g;
+        for (let r = 0; r < v.n; r++) kids.push(CIRC(x0 + r * g, 30, g * 0.38, C.o));
+        for (let r = 1; r < v.n; r++) kids.push(CIRC(x0 + (v.n - 1) * g, 30 + r * g, g * 0.38, C.o));
+      }
       else { const per = p.rule === 'square' ? v.n : Math.ceil(Math.sqrt(count * 2)), g = Math.min(30, 500 / per, 230 / Math.ceil(count / per)); for (let i = 0; i < count; i++) kids.push(CIRC(300 + ((i % per) - (per - 1) / 2) * g, 30 + Math.floor(i / per) * g, g * 0.38, C.o)); }
       return { kids, say: `Term ${v.n} has ${count} dot${count === 1 ? '' : 's'}.` };
     },
