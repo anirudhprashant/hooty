@@ -1,108 +1,115 @@
-# teach handoff — 15 Dec, pass 14 (#426: english-g2 ch1 l1's questions answer from the poem)
+# teach handoff — 16 Dec, pass 15 (#445: pictureless lessons stop telling children to look at a picture)
 
-*Earlier passes (#423/#424 pass 13, #407 pass 8, #386 pass 7, #382 pass 6, #388 pass 5, #382/#350 pass 4,
-#276 pass 3, #276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261;
-pass 12 at g8) are in the private repo's history.*
+*Earlier passes (#426 pass 14, #423/#424 pass 13, #407 pass 8, #386 pass 7, #382 pass 6, #388 pass 5,
+#382/#350 pass 4, #276 pass 3, #276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279,
+#266, #249/#258, #261; pass 12 at g8) are in the private repo's history.*
 
 ## What this pass was
 
-The brief's queue head: **#426** — the 09:45 verify pass read `english-g2-ch1-l1` and found a Class 2
-lesson asking a 7-year-old to argue with a friend: *"Your friend says this bicycle can leave its track.
-What is wrong with that idea?"* with *"The bell pushes it off the track."* / *"It only leaves the track
-at night."*, and *"Why should you ring it?"* offering *"The friends can hear it and stop it."* It is a
-reader-judged defect: the mechanical audits read **0 faults** on every one of these cards.
+The brief's queue head: **#445** — after #423/#424 removed the borrowed chapter picture, 31 lessons
+in `work/qa/picture-refs-losing.json` (14 exam, 4 boss, 13 lesson cards) still told a child to look
+at "the picture" the app will never draw. Examples: english-g3 ch4 l1 "Look closely at each person
+and the games in the picture", mathematics-g2 ch11-l2 c4 "How many children are in the picture
+altogether?", mathematics-g2 ch5-l2 c4 "6 vertical lines in the picture".
 
-Rewritten at source, no tools and no generator:
-`work/english-g2/ch01/ship/1.json` (a4, a5, a6, a7, a8) and `work/english-g2/ch01/deep.json` key `"1"`
-(think step 1, all five `questions`). The only product-repo commit is this handoff; the sources live in
-the shared `work/`.
+Read all 31 as a child. Two were self-contained and left as they are:
+- `english-g2-ch6-l3-a7` "Their drawing shows the route from school to home." — "their drawing" is
+  the drawing the children do in the text (draw your route inside the box), the answer is false, and
+  the explanation already says the route starts at home and ends at school.
+- `mathematics-g3-ch2-l2-d6` "Devika bought a toy engine. She draws it from far away. What should
+  the drawing show?" — a hypothetical the word problem defines; nothing on screen is implied.
 
-## What was wrong (read as a 7-year-old)
-
-| card | old text | fault |
-|---|---|---|
-| a8 | "Your friend says this bicycle can leave its track. What is wrong with that idea?" | contradiction puzzle about the idiom "always on track", not answerable from the page; options "The bell pushes it off the track." / "It only leaves the track at night." are junk |
-| d2 | "You ride past the friends… Why should you ring it?" | four options all "The friends can hear it and …" (stop it / ride away / follow it / move aside); the answer is the poem line copied, the other three absurd |
-| d1 | "What does the bell tell them?" | "You want a louder bell sound." (nonsense), why "A bell sound does not mean that you want more sound." |
-| d3 | "Which statement fits best?" | two options are both true ("The tyres and pedals have a color."), and US "color" in a book that writes colour |
-| d4, d5 | explanations | no reason connective (question-audit `no-reason-given` on both); d5 asked "What does 'pedals' describe here?" with "The black parts the bell makes while ringing." |
-| a6 | "Why do your friends move aside…" | option "because the bell has stopped" (nonsense) |
-| a4 | "The bicycle is ______." hint "Choose a colour." | blue (the seat) also fits the hint; "Good try!" lead |
-| a7 | order: "The bell rings." / "The bell makes a sound." / "The friends move aside." | two of three steps are the same event |
-| a5 | "Match each part to its description." with "The friends → Move aside" | the friends are not a bicycle part |
-| t1 | step 1 "You ride and pedals…" | grammar |
-
-The previous critic rewrites (`question-fixes/english-g2/english-g2-ch1-l1-{a2,a6,a8,d2,d3}.json`) are
-what put these cards there; they are not re-touched.
+The other 29 were rewritten, and in the same 31 lessons every sibling card still pointing at the
+absent picture was rewritten too, because a lesson that says "the picture" in its concept card and
+again in its quiz cards is the same defect. 145 field edits across 33 source files in 12 books
+(shared `work/`). No answers or option orders changed; where an option text changed to drop the
+picture ("Check the picture and correct the child…" → "Correct the child…"; "The picture has two
+dustbins." → "The street has two dustbins.") the matching `why` line was changed with it.
 
 ## What the cards say now
 
-Every question is answerable from the poem's own words, every distractor is a misreading a child could
-actually hold, every why line names that misreading, and every explanation is two sentences: what is
-true in the answer's own words, then "This is because …".
-
-- **a8 "Always on Track"** — "The poem says, “my bicycle is always on track”. What does this mean?" →
-  "It always stays on its path." Others: always fast / always slowly / can leave its path (the same
-  stanza's three misreadings; the poem says sometimes fast, sometimes slow, always on track).
-- **d2** — "“Trin… trin… trin…” goes the bell. What does the bell make your friends do?" → "Move aside."
-  Others: stop the bicycle / ring their own bells / pedal faster.
-- **d1** — "…Your friends move aside. What does the bell tell them?" → "You need room to pass." Others:
-  follow you / show them your bell / stop the bicycle.
-- **d3** — "The seat is blue. The tyres are black. The pedals are black. Which two parts have the same
-  colour?" → "The tyres and the pedals." Others: seat+tyres / seat+pedals / seat+bell.
-- **d4** — same prompt and options (they were fair); explanation now names the reason and the why lines
-  quote the poem ("sometimes fast and sometimes slow… always on track").
-- **d5** — "“I pedal and I ride.” What does “pedal” mean here?" → "Push the pedals with your feet."
-  Others: sit on the blue seat while riding / ring the bell with your hand / move aside for your friends.
-- **a6** — "Why do your friends move aside when your bell rings?" → "because the bell tells them a
-  bicycle is coming"; others: want a turn / bell is very loud / bicycle is slow.
-- **a4** — "I have a ______ bicycle." (the poem's own line, so the colour is unambiguous); explanation
-  "My bicycle is red. This is because the poem says, “I have a red bicycle.”"
-- **a7** — "You ring the bell." → "The bell goes “Trin… trin… trin…”." → "The sound makes your friends
-  move aside."
-- **a5** — "Match each thing to its clue." (friends are a thing in the poem, not a bicycle part).
-- **t1** — step 1 "You ride and pedal, so the bicycle moves past the friends."
+- **english-g3 ch4 l1** — concept title "Children at Play" (was "Look closely at the picture"),
+  body ends "Some women and an old man are there too."; the worked example asks "How can we tell
+  who is playing a game and who is not?"; quiz cards read "A boy is blindfolded…", "Every child is
+  playing a game.", "Children play games in an open space. What can we see there?", "There are
+  children and adults in the open space…"; exam context "Some children are not playing games…";
+  boss "There are no women in the open space."
+- **english-g3 ch10 l1** — concept body already described the street; worked problem "You want to
+  check the two dustbins on the street…"; matchpairs title "Street clues"; true/false "The street
+  has only one kind of animal." (also lost the "Good try!" lead); exam context "A street has things
+  on both sides of it…"; explain "Explain how the street shows that it contains more than just
+  people."
+- **mathematics-g2 ch5 l2** — the computed fillblanks now say "A drawing has 6 vertical lines, 2
+  horizontal lines, and 2 curved lines. How many straight lines are in the drawing?" (same numbers,
+  same answer), and the worked example, think step ("Complete the drawing…"), match pair and d4
+  follow. c1/c6/c7 templates changed in the source so a regeneration keeps the wording.
+- **mathematics-g2 ch11 l2** — c4 is now a real question: "There are 10 children at the fruit
+  party. Each child eats one fruit. How many fruits are eaten altogether?" (same total model,
+  template and steps rewritten); explain asks "…at the fruit party?"; the exam's case passage says
+  "at the fruit party" too.
+- **mathematics-g4 ch2** — c1 says "Jagat's front view shows 5 branches" (prompt + generator
+  template); exam case "Mini's first drawing… Which view has she drawn?" with "front view"/"back
+  view" why lines; boss pairs "Tree seen from the front / Building seen from the back / from the
+  top".
+- **english-g5 ch9 l6 (Job Mix-Up)** — "Each Job Mix-Up shows something unusual." (hook, concept,
+  checkpoint key points, a2, a5 pairs, a8 item, d1, exam passage/options/why) instead of
+  "Job Mix-Up pictures…"; "Explore list" instead of "Explore pictures".
+- **mathematics-g1 ch13** — d1 now names the four toy kinds from the page ("There are four kinds of
+  toy: elephants, teddy bears, cars and dolls…"); boss a1 "A toy box has elephants, teddy bears,
+  cars and dolls. How many different kinds of toy are there?"; concept body/key point "Have you
+  noticed how many toys there are?".
+- Smaller ones: mathematics-g10 ch4-l5 a9's explanation now states the three discriminant cases
+  instead of "shown here"; social-science-g9 ch15-l2 d2 gives 1959 seven founders → 45,000 members
+  (page facts) instead of "a photo shows … a map shows"; mathematics-g4 ch6-l3 x1/bus question and
+  passage give the lengths (30 m, 6 m) instead of pointing at a picture; mathematics-g4 ch12-l4 x1
+  asks for the digital label "for the time 8:00 at night"; mathematics-g5 ch12-l3 x1 "in seconds";
+  english-g2 ch1-l3 x1 "If the bicycle had no wheels…"; english-g4 ch4-l3 x2 "Two girls are on
+  their way to school…"; english-g5 ch5-l4 e1 "…in a drawing"; mathematics-g3 ch10-l1 a1 body
+  "Children measure length in informal and formal ways."; the g1 ch3-boss star hint no longer says
+  "in the picture".
 
 ## Verified
 
-- Rebuilt `SPARKLE_SUBJECT=english-g2 python3 tools/assemble-pack.py`, no `dropping invalid activities`
-  / `lint dropped` lines; `node tools/validate-pack.mjs public/content/packs/english-g2/pack.json` →
-  **All good** (generated pack churn discarded).
-- `question-audit` faults on l1's 11 question cards: **2 → 0** (d4/d5 `no-reason-given` gone). Book
-  total: no-reason-given **285 → 283**.
-- `node tools/lesson-audit.mjs --book english-g2`: 25 flagged (20 same-shape / 18 no-interaction /
-  2 feedback-thin) — same before and after; the audit cannot see a junk distractor.
-- `node tools/lesson-audit.mjs`: **1,078 flagged (848 same-shape / 618 no-interaction / 120 long-prompt /
-  107 feedback-thin), no-checkpoint 0** — unchanged.
-- Played `english-g2-ch1-l1` at 390×844 (`http://127.0.0.1:8132/#/lesson/english-g2/english-g2-ch1-l1`):
-  **28 steps, 11/11, celebrated, lesson played through cleanly**, no console/HTTP errors.
-  With `WRONG="What does the bell make your friends do"` the sheet reads: "Not quite / The bell does not
-  stop the bicycle; its sound makes your friends move aside. / The bell makes your friends move aside.
-  This is because its sound tells them a bicycle is coming, so they make room." Second miss "Pedal
-  faster." reads its own why line. Screenshots: `/tmp/teach426-shots/wrong-24.png`,
-  `/tmp/teach426-shots-19-mcq.png` (a8 at 390: prompt and four options whole, nothing clipped).
-- `hindi-scan --live`: 0 lessons.
+- Every one of the 145 edits read back from source (script: 145/145 new text present); rebuilt all
+  12 books with `SPARKLE_SUBJECT=<key> python3 tools/assemble-pack.py` — no new `dropping invalid
+  activities` / `lint dropped` from these edits, `validate-pack.mjs` All good on english-g3 and
+  mathematics-g2. Two pre-existing drops show in the build logs (`mathematics-g3-ch9-l4-a6`,
+  `mathematics-g5-ch15-l2-a7`); neither is in the 31 lessons and neither is in main's packs.
+- Played at 390×844 on local 8137:
+  - `english-g3-ch4-l1` — 27 steps, 10/10, celebrated; concept card "Children at Play" reads the
+    whole scene with no picture reference (screenshot `/tmp/teach445-shots-5-concept.png`).
+  - `mathematics-g2-ch11-l2` — 37 steps, 12/12, celebrated; c4 reads the fruit question.
+- `lesson-audit`: lane rebuilt 1,085 (856 same-shape / 618 no-interaction / 120 long-prompt / 106
+  feedback-thin, no-checkpoint 0) against main's pack 1,077 (848/618/120/106). The +8 are all
+  social-science-g9 lessons this pass did not touch (ch2-l5, ch3-l6, ch5-l4, ch6-l2, ch11-l1,
+  ch12-l6, ch13-l1, ch15-l5) — shared `work/social-science-g9/ch02/ship/5.json` changed 18:38 UTC,
+  after the 17:38 UTC publish, so rebuilding g9 for this pass's one ch15 edit pulled that pending
+  edit into the pack. Not caused by these edits; the next publish will settle it. (The brief's
+  hard-coded gate line still reads 1,103 — the older number; main's live audit is 1,077.)
+- `precheck-audit.py --packs`: 1 chapter (hindi-g8 ch03) on main as well as lane — pre-existing on
+  main, not 0 as the brief said.
+- Wider scan (not fixed this pass): 23 other no-scene lessons still contain a strict
+  "in/from the picture" phrase (e.g. mathematics-g1-ch3-l4 "Count the stars in the picture.",
+  english-g1-ch9-l4 "Think of the colour of leaves in the picture.", mathematics-g3-ch10-exam "The
+  jar shown in the picture"). These were never in #445 and were not read; next teach pass should
+  open two or three and either fix or file.
 
 ## For the integrator
 
-- Merge `shift/teach` (1 commit: this handoff). The publish re-assembles `english-g2` from the shared
-  work sources and carries the rewritten l1 cards; nothing in the pack needs hand-editing.
-- Verify live after the publish: `#/lesson/english-g2/english-g2-ch1-l1` — a8 now reads "The poem says,
-  “my bicycle is always on track”. What does this mean?", d2 "“Trin… trin… trin…” goes the bell. What
-  does the bell make your friends do?", d1 "…What does the bell tell them?"; 11 question cards in 16
-  activities.
+- Merge `shift/teach` (1 commit: this handoff). The publish re-assembles the 12 books from the
+  shared work sources and carries the rewritten cards; nothing hand-edited in any pack.
+- Check live: `#/lesson/english-g3/english-g3-ch4-l1` — the concept opens "Children are playing in
+  an open space… Some women and an old man are there too." and no card says "in the picture";
+  `#/lesson/mathematics-g2/mathematics-g2-ch11-l2` — one fillblank asks "There are 10 children at
+  the fruit party. Each child eats one fruit. How many fruits are eaten altogether?"
+- Register: #445 fixed with evidence (this pass's commit).
 
-## Not fixed / left
+## What is next
 
-- The chapter's Test practice still carries l1's case cards `x1`/`x2` ("The friends are beside the
-  bicycle's route. What should you do to make them move away from the way?" options include "Look only
-  at the blue seat.") — same family, read as clunky, **not touched this pass**.
-- The wider english-g2 question weakness (joke distractors across ch1-l2/l3/l6 and elsewhere) is
-  covered by the older open **#298/#299/#300**; this pass fixed only #426's lesson.
-- **Next in the queue: #445** (31 picture-reference cards), then g8's 74 batches → #409 → #382 → #387
-  → #366. `social-science-g8` pool: 308 uncovered in 74 batches.
-- Note: `tools/lane-brief.py`'s hard-coded teach gate line still says "1,103 (823/616/161/122)"; the
-  live audit is 1,078 (848/618/120/107). Not touched this pass.
+Queue after #445: **#468** (design 00:15 — `tools/explore-kits.mjs` 1193–1195 still generates
+Title Case / unhyphenated numberwords tasks) then g8's 74 batches → #387 (#409 and #382 are
+already fixed). Open teaching defects remain: #16, #22, #28, #5, #3, #14, and the 23-lesson
+picture scan above.
 
 ## Rules that cost money
 
