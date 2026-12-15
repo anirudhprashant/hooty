@@ -932,3 +932,8 @@
 2026-12-15 21:05 add #460 [teaching] english-g1 pass of 15 Dec: 293 faults over 531 questions (151 no-reason-given, 97 no-line-on-wrong-option, 17 too-long-for-grade); 35 rewrites applied in the 21:00 publish @ work/english-g1/**; work/qa/finds-critic-english.md
 2026-12-15 21:05 add #461 [teaching] social-science-g8 pass of 15 Dec: 694 faults over 1,141 questions (513 no-reason-given, 115 no-line-on-wrong-option, 33 permutations, 22 recall-only); 21 rewrites applied in the 21:00 publish @ work/social-science-g8/**; work/qa/finds-critic-sst.md
 2026-12-15 21:05 add #462 [service] Assertion-reason cards cannot carry per-option why lines: assemble-pack.py stores one why string for the assertion kind (101 cards in social-science-g8 alone) @ tools/assemble-pack.py assertion kind; tools/apply-question-fixes.py item['why']; social-science-g8 -r cards
+2026-12-15 21:13 verified #91 Exam card ids (ch2-exam-x1) cannot be traced to a source record, so their fixes are refused
+2026-12-15 21:13 verified #117 The fix applier refused every Class 6 SST fix: the pack text is the plain-English copy, ship holds the original wording
+2026-12-15 21:13 verified #118 A case-card fix whose after.why is a dict raises SystemExit instead of being written
+2026-12-15 21:13 verified #142 The reason check does not count a causal 'so', so 1,875 explanations that give a cause were scored as giving no reason
+2026-12-15 21:13 verified #143 Numeric options are scored by character length, so a two-digit answer among one-digit ones counts as 'the longest option' whether or not it is the odd one out
