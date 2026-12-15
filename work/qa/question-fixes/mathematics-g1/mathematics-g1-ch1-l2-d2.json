@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l2",
+ "id": "mathematics-g1-ch1-l2-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A red ball rests on a bed. What is the red ball's position relative to the bed, and why?",
+  "options": [
+   "The red ball is on the bed because it rests there.",
+   "The red ball is under the bed because it rests there.",
+   "The red ball is inside the bed because it rests there.",
+   "The red ball is outside the bed because it rests there."
+  ],
+  "answer": 0,
+  "explanation": "The red ball rests on the bed."
+ },
+ "after": {
+  "prompt": "A red ball rests on a bed. Where is the ball?",
+  "options": [
+   "Under the bed.",
+   "Inside the bed.",
+   "Behind the bed.",
+   "On the bed."
+  ],
+  "answer": 3,
+  "explanation": "The ball rests on top of the bed, so it is on the bed because 'on' names that position.",
+  "why": {
+   "Under the bed.": "Under would mean beneath the bed, but the ball is on top.",
+   "Inside the bed.": "Inside would mean within the bed, not resting on it.",
+   "Behind the bed.": "Behind tells front and back, not resting on top."
+  }
+ },
+ "why": "old options repeated 'because it rests there'; new one names the position from the same event"
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch2-l1",
+ "id": "mathematics-g1-ch2-l1-c2",
+ "fails": [
+  "no-line-on-wrong-option",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The round ball is 6 cm wide and the round marble is 4 cm wide. How many cm wider is the ball than the marble?",
+  "options": [
+   "10",
+   "4",
+   "2",
+   "6"
+  ],
+  "answer": 2,
+  "explanation": "The ball is 6 cm wide and the marble is 4 cm wide. The ball is wider, so subtract 4 cm from 6 cm. The difference is 2 cm, so the ball is 2 cm wider."
+ },
+ "after": {
+  "prompt": "A ball is 6 cm wide and a marble is 4 cm wide. How much wider is the ball?",
+  "options": [
+   "10 cm",
+   "6 cm",
+   "2 cm",
+   "4 cm"
+  ],
+  "answer": 2,
+  "explanation": "The ball is 2 cm wider because 6 cm - 4 cm = 2 cm; adding the widths would give 10 cm, which is not a difference.",
+  "why": {
+   "10 cm": "You added the two widths; the question asks for the difference.",
+   "6 cm": "That is the ball's whole width, not how much wider it is.",
+   "4 cm": "That is the marble's width, not the difference."
+  }
+ },
+ "why": "old prompt ran long and had no wrong-option lines; new one gives the width difference with a line per distractor"
+}

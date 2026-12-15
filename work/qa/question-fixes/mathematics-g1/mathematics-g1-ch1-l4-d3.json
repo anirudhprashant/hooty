@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l4",
+ "id": "mathematics-g1-ch1-l4-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "You count the engine again. The classmate calls this the count after the engine. Is the classmate right?",
+  "options": [
+   "No. Count only the bogies that come after the engine.",
+   "Yes. Count the engine with the bogies after it.",
+   "No. Count only the bogies before the engine.",
+   "Yes. Stop counting as soon as the engine is found."
+  ],
+  "answer": 0,
+  "explanation": "The count must use only the bogies that come after the engine."
+ },
+ "after": {
+  "prompt": "A train has an engine first, then 4 bogies. How many bogies are after the engine?",
+  "options": [
+   "5",
+   "4",
+   "3",
+   "0"
+  ],
+  "answer": 1,
+  "explanation": "The 4 bogies follow the engine, so there are 4 after it because the engine comes first.",
+  "why": {
+   "5": "You counted the engine with the bogies.",
+   "3": "You left out one bogie.",
+   "0": "That would mean no bogies follow the engine."
+  }
+ },
+ "why": "old card asked whether a classmate's count was right; new one counts bogies after the engine"
+}

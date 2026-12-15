@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch11-l1",
+ "id": "mathematics-g1-ch11-l1-c4",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The horse swing can seat 12 children, while the toy train can seat 4 children. How many more children can sit on the horse swing than on the toy train?",
+  "options": [
+   "8",
+   "12",
+   "16",
+   "-8"
+  ],
+  "answer": 0,
+  "explanation": "The horse swing seats 12 children and the toy train seats 4 children. To find how many more, subtract the smaller capacity from the larger capacity. 12 - 4 = 8 = 8 more children can sit on the horse swing."
+ },
+ "after": {
+  "prompt": "A horse swing seats 12 children. A toy train seats 4. How many more can the swing seat?",
+  "options": [
+   "12",
+   "16",
+   "4",
+   "8"
+  ],
+  "answer": 3,
+  "explanation": "Subtract the smaller number from the larger: 12 - 4 = 8, so the swing seats 8 more children because 8 + 4 = 12.",
+  "why": {
+   "12": "That is the swing's whole capacity, not how many more it seats.",
+   "16": "You added the two capacities instead of finding the difference.",
+   "4": "That is the train's capacity, not the difference."
+  }
+ },
+ "why": "old prompt ran long and carried a -8 option; new one gives the difference with a line per distractor"
+}

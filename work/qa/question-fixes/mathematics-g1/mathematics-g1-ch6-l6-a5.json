@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l6",
+ "id": "mathematics-g1-ch6-l6-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "The potter had 9 diyas. He sold 5 and then made 7 more. How many did he have?",
+  "options": [
+   "5",
+   "7",
+   "11",
+   "12"
+  ],
+  "answer": 2,
+  "explanation": "After selling 5, he had 4. Making 7 more gave him 11."
+ },
+ "after": {
+  "prompt": "The potter had 9 diyas. He sold 5 and then made 7 more. How many does he have?",
+  "options": [
+   "16",
+   "4",
+   "11",
+   "21"
+  ],
+  "answer": 2,
+  "explanation": "Start with 9, subtract the 5 sold to get 4, then add the 7 made: 4 + 7 = 11 diyas because 9 - 5 = 4.",
+  "why": {
+   "16": "You added 9 + 7 but forgot to take away the 5 sold.",
+   "4": "That is how many he had after selling, before he made 7 more.",
+   "21": "You added the 5 sold instead of subtracting it."
+  }
+ },
+ "why": "old card was sound but gave no per-option lines; new one keeps the two-step story with misconceptions for each wrong total"
+}

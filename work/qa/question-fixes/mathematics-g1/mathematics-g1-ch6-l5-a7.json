@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l5",
+ "id": "mathematics-g1-ch6-l5-a7",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which sum matches 15?",
+  "options": [
+   "8 + 7",
+   "9 + 9",
+   "16 + 1",
+   "10 + 2"
+  ],
+  "answer": 0,
+  "explanation": "The sum 8 + 7 matches 15. The other sums match 18, 17, and 12."
+ },
+ "after": {
+  "prompt": "A box holds 15 pencils. One group has 8 pencils. How many are in the other group?",
+  "options": [
+   "8",
+   "7",
+   "23",
+   "3"
+  ],
+  "answer": 1,
+  "explanation": "The two groups make 15, so the other group is 15 - 8 = 7 because 8 + 7 = 15.",
+  "why": {
+   "8": "That is the known group, not the missing group.",
+   "23": "You added 8 to 15 instead of subtracting.",
+   "3": "That would make only 11; 15 - 8 = 7."
+  }
+ },
+ "why": "old card asked 'which sum matches 15' with thin feedback; new one asks the missing part of 15"
+}

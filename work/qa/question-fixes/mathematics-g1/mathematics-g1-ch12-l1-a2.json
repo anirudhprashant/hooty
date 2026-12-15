@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch12-l1",
+ "id": "mathematics-g1-ch12-l1-a2",
+ "fails": [
+  "evidence-only",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which numbers are the coin values?",
+  "options": [
+   "1, 2, 5 and 10",
+   "10, 20, 50 and 100",
+   "1, 5, 20 and 100",
+   "2, 10, 20 and 50"
+  ],
+  "answer": 0,
+  "explanation": "These are the coin values in the text."
+ },
+ "after": {
+  "prompt": "A child needs ₹7. Which coins make exactly ₹7?",
+  "options": [
+   "₹5 and ₹1",
+   "₹5 and ₹2",
+   "₹2 and ₹2",
+   "₹10 and ₹1"
+  ],
+  "answer": 1,
+  "explanation": "The ₹5 and ₹2 coins add to ₹7, so they make exactly ₹7 because 5 + 2 = 7.",
+  "why": {
+   "₹5 and ₹1": "That makes ₹6, not ₹7.",
+   "₹2 and ₹2": "That makes ₹4, not ₹7.",
+   "₹10 and ₹1": "That makes ₹11, which is more than ₹7."
+  }
+ },
+ "why": "old card asked the coin list from the text; new one asks which coins make ₹7"
+}

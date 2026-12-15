@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l5",
+ "id": "mathematics-g1-ch1-l5-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "In the train game, Meera is after the singer. Who is before Meera?",
+  "options": [
+   "The singer is before Meera.",
+   "No child is before Meera.",
+   "Meera is before the singer.",
+   "Every child is before Meera."
+  ],
+  "answer": 0,
+  "explanation": "Meera is after the singer."
+ },
+ "after": {
+  "prompt": "In the train game, Meera is after the singer. Who is before Meera?",
+  "options": [
+   "Nobody comes before Meera.",
+   "Meera is ahead of the singer.",
+   "The singer comes before Meera.",
+   "Every child comes before Meera."
+  ],
+  "answer": 2,
+  "explanation": "Meera comes after the singer, so the singer comes before Meera because 'after' and 'before' point opposite ways.",
+  "why": {
+   "Nobody comes before Meera.": "The singer comes before Meera, so somebody does.",
+   "Meera is ahead of the singer.": "Meera is after the singer, so she is behind, not ahead.",
+   "Every child comes before Meera.": "Only the singer is known to be before Meera; one child is not every child."
+  }
+ },
+ "why": "old correct why line only restated the order; new one explains before/after and avoids mirrored options"
+}

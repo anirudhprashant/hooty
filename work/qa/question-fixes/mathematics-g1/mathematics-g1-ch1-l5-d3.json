@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l5",
+ "id": "mathematics-g1-ch1-l5-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The singer says nobody is before them. Where must the singer be in the train?",
+  "options": [
+   "The singer is at the front.",
+   "The singer is at the back.",
+   "The singer is in the middle.",
+   "The singer is outside the train."
+  ],
+  "answer": 0,
+  "explanation": "Nobody can be before the front child."
+ },
+ "after": {
+  "prompt": "In the train game, the singer says nobody is before them. Where must the singer be?",
+  "options": [
+   "The singer is at the back.",
+   "The singer is in the middle.",
+   "The singer is at the front.",
+   "The singer is outside the train."
+  ],
+  "answer": 2,
+  "explanation": "The singer is at the front because nobody can stand before the first child, while anyone behind the front has a child before them.",
+  "why": {
+   "The singer is at the back.": "A singer at the back would have every other child before them.",
+   "The singer is in the middle.": "A singer in the middle would have the front children before them.",
+   "The singer is outside the train.": "The game puts every child in one train, so nobody stands outside it."
+  }
+ },
+ "why": "old feedback lacked a reason; new one explains why nobody-before means the front"
+}

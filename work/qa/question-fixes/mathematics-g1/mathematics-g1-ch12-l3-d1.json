@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch12-l3",
+ "id": "mathematics-g1-ch12-l3-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The class has play notes and coins. How should customers practise paying?",
+  "options": [
+   "Pay using different combinations of play money.",
+   "Pay using only one combination of play money.",
+   "Pay using notes without using any coins.",
+   "Pay using coins without using any notes."
+  ],
+  "answer": 0,
+  "explanation": "Customers should use different combinations."
+ },
+ "after": {
+  "prompt": "You want to pay ₹15 in two ways. Which two payments both make ₹15?",
+  "options": [
+   "₹10 + ₹5 and ₹10 + ₹2",
+   "₹5 + ₹5 and ₹10 + ₹10",
+   "₹10 + ₹5 and ₹5 + ₹5 + ₹5",
+   "₹10 + ₹2 and ₹5 + ₹5"
+  ],
+  "answer": 2,
+  "explanation": "₹10 + ₹5 = ₹15 and three ₹5 coins also make ₹15, so both payments work because ₹5 x 3 = 15.",
+  "why": {
+   "₹10 + ₹5 and ₹10 + ₹2": "The second payment makes ₹12, not ₹15.",
+   "₹5 + ₹5 and ₹10 + ₹10": "These make ₹10 and ₹20, neither is ₹15.",
+   "₹10 + ₹2 and ₹5 + ₹5": "These make ₹12 and ₹10, not ₹15."
+  }
+ },
+ "why": "old card asked how customers should pay with no reason; new one asks two payments that both make ₹15"
+}

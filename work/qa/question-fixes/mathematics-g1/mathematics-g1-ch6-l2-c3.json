@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l2",
+ "id": "mathematics-g1-ch6-l2-c3",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Add 7 and 3 on a ginladi. How many beads do you count altogether?",
+  "options": [
+   "3",
+   "11",
+   "10",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "The two groups have 7 beads and 3 beads. Add the groups by counting the first group and then counting on the second group. 7 + 3 = 10 beads."
+ },
+ "after": {
+  "prompt": "Start at 7 on the ginladi and count on 3 beads. Where do you land?",
+  "options": [
+   "10",
+   "9",
+   "11",
+   "4"
+  ],
+  "answer": 0,
+  "explanation": "Counting on 3 from 7 gives 8, 9, 10, so you land on 10 because 7 + 3 = 10.",
+  "why": {
+   "9": "You counted on only 2 beads instead of 3.",
+   "11": "You counted on 4 beads; 7 + 3 = 10.",
+   "4": "You subtracted 3 from 7 instead of counting on."
+  }
+ },
+ "why": "old card was rote addition with no wrong-option lines; new one counts on the ginladi and names each misstep"
+}

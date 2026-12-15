@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch12-l1",
+ "id": "mathematics-g1-ch12-l1-d5",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade",
+  "two-correct-options"
+ ],
+ "before": {
+  "prompt": "Coins can have value 10. Notes can have value 20. Your shop needs a coin and a note. Both must be worth more than 5. Which pair works?",
+  "options": [
+   "1-value coin and 20-value note",
+   "5-value coin and 50-value note",
+   "10-value coin and 10-value note",
+   "10-value coin and 20-value note"
+  ],
+  "answer": 3,
+  "explanation": "Both values are worth more than 5."
+ },
+ "after": {
+  "prompt": "You need one coin and one note. Each must be worth more than ₹5. Which pair works?",
+  "options": [
+   "₹2 coin and ₹20 note",
+   "₹5 coin and ₹50 note",
+   "₹10 coin and ₹20 note",
+   "₹1 coin and ₹10 note"
+  ],
+  "answer": 2,
+  "explanation": "₹10 and ₹20 are both more than ₹5, so this coin-and-note pair works because every other pair has a coin worth ₹1, ₹2 or ₹5.",
+  "why": {
+   "₹2 coin and ₹20 note": "The note is fine, but the ₹2 coin is not worth more than ₹5.",
+   "₹5 coin and ₹50 note": "The note is fine, but ₹5 equals 5, not more than ₹5.",
+   "₹1 coin and ₹10 note": "The coin is worth only ₹1, which is not more than ₹5."
+  }
+ },
+ "why": "the old pair set had two correct options (₹10 coin + ₹10 note also beats ₹5, and its why line said 10 is not more than 5); new one keeps exactly one pair and adds a ₹1 coin distractor"
+}

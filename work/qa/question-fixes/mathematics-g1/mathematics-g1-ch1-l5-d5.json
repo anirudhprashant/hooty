@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l5",
+ "id": "mathematics-g1-ch1-l5-d5",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "At the slide, the children hold shoulders and make a train. Meera waits after the front child. Who is before Meera?",
+  "options": [
+   "The front child is after Meera.",
+   "Meera is before the front child.",
+   "No child is before Meera.",
+   "The front child is before Meera."
+  ],
+  "answer": 3,
+  "explanation": "Meera waits after the front child."
+ },
+ "after": {
+  "prompt": "At the slide, the children make a train. Meera waits after the front child. Who is before Meera?",
+  "options": [
+   "The front child comes before Meera.",
+   "No child comes before Meera.",
+   "Meera stands ahead of the front child.",
+   "The front child comes after Meera."
+  ],
+  "answer": 0,
+  "explanation": "Meera waits after the front child, so the front child is before Meera because 'after' and 'before' name opposite positions.",
+  "why": {
+   "No child comes before Meera.": "The front child comes before her, so one child does.",
+   "Meera stands ahead of the front child.": "Meera is after the front child, so she stands behind, not ahead.",
+   "The front child comes after Meera.": "Meera waits after the front child, so this reverses their order."
+  }
+ },
+ "why": "old options were mirrored word swaps; new one gives a reason and distinct sentences for each mistake"
+}
