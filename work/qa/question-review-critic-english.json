@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the books with the fewest fixes already written, spreading across grades. A book never reviewed counts as zero fixes.",
  "books": {
   "english-g2": {
@@ -23,14 +23,14 @@
    "note": "Second pass on the book (12 fixes existed at 28 Nov, 15 added now). Read all 60 of the audit sample against the eight rules. Fourteen cards got a new prompt, options and explanation built from the lesson body; ch7-l3-a9 was a good question with a restatement for feedback, so it is an explanation-only fix. Every rewrite passes the audit's own faults() with no fault left, carries a why line for each wrong option, keeps the answer at 0.78 to 1.32 times the longest distractor, and answers land 4/4/4/3 across slots 0-3."
   },
   "english-g8": {
-   "last_reviewed": "2026-12-10",
-   "questions_read": 90,
-   "fixes_written": 33,
-   "faults_per_100_before": 87,
+   "last_reviewed": "2026-12-15",
+   "questions_read": 150,
+   "fixes_written": 48,
+   "faults_per_100_before": 68,
    "faults_per_100_after": null,
    "published": null,
-   "live_verified": "not yet for this pass's 13: they are in work/qa/question-fixes/english-g8 on shift/critic-english only. The 20 earlier fixes from 29 Nov and 2 Dec are live and were confirmed live by reading their explanations back from https://hooty.org/content/packs/english-g8/pack.json (ch1-l2-a9, ch1-l6-a6 and ch3-l4-a7 all carry the extended 'This is because' feedback).",
-   "note": "Second pass on the book: 90 questions read in total (30 on 29 Nov, 60 now). Read all 60 of the audit sample against the eight rules. Thirteen rewrites, each grounded in the lesson body, each passing the audit's own faults() with no fault left, each carrying a why line for all three wrong options, correct options 0.78 to 1.32 times the longest distractor, answers at slots 0/1/2/3 as 4/3/3/3. Eleven of the 60 sample ids no longer exist on the live build (the a2 recall cards were pruned); every fix was checked against https://hooty.org/content/packs/english-g8/pack.json first, so three rewrites aimed at deleted ids were dropped and replaced, and all thirteen before-blocks match the live card exactly."
+   "live_verified": "the 14 Dec g9 pass is live: all 35 of its rewrite files matched the live https://hooty.org/content/packs/english-g9/pack.json on prompt (ch1-l6-a8 and ch1-l6-d5 read back word for word). This g8 pass's 35 are in work/qa/question-fixes/english-g8 on shift/critic-english only; apply-question-fixes.py --dry reports 35 would apply, 0 refused, 0 missing, and the 13 earlier g8 files already in place.",
+   "note": "Third g8 pass (30 on 29 Nov, 60 on 10 Dec, 60 now = 150 read). 401 questions, 272 faults (68 per 100, the worst English book with the fewest fixes: 180 no-reason-given, 82 no-line-on-wrong-option, 5 evidence-only, 2 options-are-permutations, 1 recall-only, 1 feedback-is-not-a-reason, 1 answer-is-the-longest-option). Read all 60 of the audit sample against the nine rules and rewrote 35: 34 ship cards plus deep card ch1-l1-d1, spread ch1 6 / ch2 6 / ch3 6 / ch4 8 / ch5 9. Every after-block passes the audit's own faults() at grade 8 with zero faults (imported tools/question-audit.py, not eyeballed), every wrong option has its own why line, correct option 0.78 to 1.24 times the longest distractor, answers spread 9/9/9/8 over slots 0-3, and each before-block matched the hooty-build work/english-g8 source through apply-question-fixes.py's own locate()+matches() (35 of 35 would apply, dry run clean). Six sampled facts the lesson body never gives were rebuilt from the body: ch2-l2-a9 (D Company's flight date), ch3-l3-a8 (what Encyclopedia thought Nolan changed), ch4-l1-a8 (dry cold winds / deodar forests), ch4-l2-a8 (wild ducks flying to Siberia), ch5-l4-a8 (Aryabhata's model), ch5-l6-a8 (Vigyan Ratna award). The sample's 19 assertion-reason (-r) cards were left for the next pass: their fault is the one-line verdict explanation and the assertion source shape carries no per-option why, so they need explanation-only rewrites."
   },
   "english-g5": {
    "last_reviewed": "2026-12-12",
@@ -104,12 +104,12 @@
   }
  },
  "live_check_this_pass": {
-  "book": "english-g6",
-  "checked_at": "2026-12-14T20:35+05:30",
-  "result": "All 65 fixes from the 14:20 pass are live in https://hooty.org/content/packs/english-g6/pack.json: 65 of 65 prompts match the rewritten text, 0 changed, 0 ids missing. ch1-l1-a2 now reads with its rebuilt explanation (\"Rama Natha did not look after the land even for one day...\") and ch1-l1-a6 with the eighty-one pots reasoning.",
-  "note": "Script loaded every english-g6 fix file, found each id in the live pack and compared the prompt exactly; also read the explanation back on the two sampled cards."
+  "book": "english-g9",
+  "checked_at": "2026-12-15T04:45+05:30",
+  "result": "35 of 35 of the 14 Dec pass's g9 fix files are live in https://hooty.org/content/packs/english-g9/pack.json: every rewritten prompt matched exactly, 0 missing, 0 changed. ch1-l6-a8 and ch1-l6-d5 read back word for word.",
+  "note": "Script loaded the 35 most recently written g9 fix files, found each id in the live pack and compared the prompt exactly."
  },
- "next": "english-g8 now has the fewest English fixes (33 files) at 68 faults per 100; english-g10 has 27 at 58; english-g1 has 13 at 55. english-g9 still carries 330 no-reason-given and 119 no-line-on-wrong-option, and its 22 assertion-reason cards in this pass's sample are untouched. Next pass: g8 or g10, and the g9 assertion-reason explanation line if g9 comes round again.",
+ "next": "Next pass: english-g10 (715 questions, 417 faults, 58 per 100, 15 fix files) then english-g1 (13 files, 55 per 100), or a g8 pass for the 19 assertion-reason cards in this sample. g8 still carries 180 no-reason-given and 82 no-line-on-wrong-option overall; 35 of the sample's 41 non-assertion cards are rewritten now. Five non-assertion cards in the sample were left open (ch2-l5-a6, ch4-l5-a8, ch5-l2-a2, ch5-l3-a2, ch5-l4-a8) plus ch1-l2-a9, which already carried an earlier fix.",
  "trail": [
   {
    "date": "2026-12-09",
@@ -187,6 +187,13 @@
    "read": 60,
    "wrote": 35,
    "note": "third pass; verified the 14:20 english-g6 pass live (65 of 65); 7 unanswerable cards rebuilt from the body"
+  },
+  {
+   "date": "2026-12-15",
+   "book": "english-g8",
+   "read": 60,
+   "wrote": 35,
+   "note": "third pass; 35 rewrites validated against hooty-build sources with the apply script's own matcher (35 would apply, 0 refused); live check of english-g9 passed 35/35"
   }
  ]
 }
