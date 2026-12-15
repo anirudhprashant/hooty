@@ -1262,17 +1262,17 @@
          "prompt": "During several cloudy days, a child notices that the weather changes in a repeated order. Which conclusion fits mathematics?",
          "options": [
           "The weather shows a pattern worth studying.",
-          "Weather is patternless because it sometimes changes.",
           "Technology can contain a repeating pattern.",
-          "Every cloudy day must be exactly the same."
+          "Every cloudy day must be exactly the same.",
+          "Weather is patternless because it sometimes changes."
          ],
          "answer": 0,
          "why": {
-          "Every cloudy day must be exactly the same.": "This mistake confuses a repeating pattern with every example being identical.",
-          "Weather is patternless because it sometimes changes.": "This mistake thinks any change means no pattern can exist.",
-          "Technology can contain a repeating pattern.": "This mistake wrongly limits patterns to technology."
+          "Weather is patternless because it sometimes changes.": "This mistake confuses a repeating pattern with every example being identical.",
+          "Technology can contain a repeating pattern.": "This mistake thinks any change means no pattern can exist.",
+          "Every cloudy day must be exactly the same.": "This mistake wrongly limits patterns to technology."
          },
-         "explanation": "Mathematics searches for patterns, and weather has them.",
+         "explanation": "The weather shows a pattern worth studying. This is because changing weather can show a repeated pattern, and mathematics searches for patterns and asks why they exist.",
          "f": [
           "1.1",
           "1.6"
@@ -1989,18 +1989,18 @@
          ],
          "prompt": "Square picture cards show 1, 4, 9 and 16 dots. Which next card keeps this pattern, and why?",
          "options": [
-          "27 dots, because it is the next cube number.",
-          "15 dots, because it follows the triangular list.",
           "64 dots, because it is the next cube number.",
-          "25 dots, because it is the next square number."
+          "27 dots, because it is the next cube number.",
+          "25 dots, because it is the next square number.",
+          "15 dots, because it follows the triangular list."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "15 dots, because it follows the triangular list.": "This uses the triangular-number sequence, which is a different pattern.",
-          "27 dots, because it is the next cube number.": "This uses the cube-number sequence, which is a different pattern.",
-          "64 dots, because it is the next cube number.": "This jumps ahead to a later cube-number term instead of the next square number."
+          "27 dots, because it is the next cube number.": "This uses the triangular-number sequence, which is a different pattern.",
+          "15 dots, because it follows the triangular list.": "The square-number sequence continues from 16 to 25.",
+          "64 dots, because it is the next cube number.": "This uses the cube-number sequence, which is a different pattern."
          },
-         "explanation": "The square-number sequence continues from 16 to 25.",
+         "explanation": "The next card has 25 dots, which is the next square number. This is because 5 rows with 5 in each row make 25, a square number total.",
          "f": [
           "2.8",
           "2.7",
@@ -2865,18 +2865,18 @@
          ],
          "prompt": "A child is thinking about powers of 2. Which approach uses the pictorial idea?",
          "options": [
-          "Hide the picture and guess each term.",
           "Treat each power as a single dot.",
-          "Draw a picture and study the pattern.",
-          "Use a picture for unrelated shapes."
+          "Use a picture for unrelated shapes.",
+          "Hide the picture and guess each term.",
+          "Draw a picture and study the pattern."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Hide the picture and guess each term.": "This avoids the picture instead of using it to understand the pattern.",
-          "Use a picture for unrelated shapes.": "This uses a picture without connecting it to powers of 2.",
-          "Treat each power as a single dot.": "This wrongly treats every power as the same single dot."
+          "Hide the picture and guess each term.": "There is a pictorial way to think about powers of 2.",
+          "Treat each power as a single dot.": "This avoids the picture instead of using it to understand the pattern.",
+          "Use a picture for unrelated shapes.": "This wrongly treats every power as the same single dot."
          },
-         "explanation": "There is a pictorial way to think about powers of 2.",
+         "explanation": "Drawing a picture and studying the pattern uses the pictorial way to think about powers of 2. This is because pictures make the pattern easier to see and offer a visual clue about the pattern.",
          "f": [
           "3.2",
           "3.8",
@@ -3377,13 +3377,13 @@
          "title": "Dots in a Grid",
          "prompt": "What can be made by counting dots in a square grid?",
          "options": [
-          "Square numbers",
+          "Mathematical patterns",
           "Counting numbers",
-          "Odd numbers",
-          "Mathematical patterns"
+          "Square numbers",
+          "Odd numbers"
          ],
-         "answer": 0,
-         "explanation": "Counting dots in a square grid can make square numbers.",
+         "answer": 2,
+         "explanation": "Counting dots in a square grid can show square numbers. This is because you multiply the number of rows by the number of dots in each row, so 3 x 3 = 9.",
          "src": [
           {
            "ch": 1,
@@ -5645,18 +5645,18 @@
          ],
          "prompt": "A tile maker draws a regular hexagon and labels every corner. How many corner labels should the maker add?",
          "options": [
-          "There should be four corner labels.",
           "There should be twelve corner labels.",
+          "There should be three corner labels.",
           "There should be six corner labels.",
-          "There should be three corner labels."
+          "There should be four corner labels."
          ],
          "answer": 2,
          "why": {
-          "There should be three corner labels.": "A hexagon has 6 sides, and a closed figure has as many corners as sides.",
-          "There should be four corner labels.": "This uses the side count of a quadrilateral instead of a hexagon.",
-          "There should be twelve corner labels.": "This uses the Koch snowflake's second count instead of the hexagon's corners."
+          "There should be four corner labels.": "A hexagon has 6 sides, and a closed figure has as many corners as sides.",
+          "There should be twelve corner labels.": "This uses the side count of a quadrilateral instead of a hexagon.",
+          "There should be three corner labels.": "This uses the Koch snowflake's second count instead of the hexagon's corners."
          },
-         "explanation": "This starts with the first regular polygon and misses the hexagon.",
+         "explanation": "A regular hexagon needs six corner labels. This is because a regular hexagon has six sides, following the counting numbers after the pentagon, and a closed shape has equal numbers of sides and corners.",
          "f": [
           "6.3",
           "6.4",
@@ -8725,18 +8725,17 @@
          "prompt": "You open scissors a little. Then you open them wider. What happens to the angle?",
          "options": [
           "It becomes smaller.",
-          "It becomes bigger.",
           "It disappears.",
-          "It stays the same."
+          "It stays the same.",
+          "It becomes bigger."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "It becomes smaller.": "This thinks more turning gives a smaller angle.",
-          "It stays the same.": "This ignores that more turning makes a bigger angle.",
-          "It becomes bigger.": "",
-          "It disappears.": "This thinks opening the scissors removes the angle."
+          "It becomes smaller.": "This confuses more turning with a smaller angle.",
+          "It disappears.": "Opening the blades wider makes a greater angle.",
+          "It stays the same.": "This assumes that opening the blades removes the angle."
          },
-         "explanation": "This is right. Opening the scissors wider makes a bigger angle.",
+         "explanation": "The angle becomes bigger. This is because opening the scissors wider makes more turning, and more turning makes a greater angle.",
          "f": [
           "2.7",
           "2.8",
@@ -8780,7 +8779,7 @@
           "The angle should stay unchanged.": "This ignores the extra turning of the compass arms.",
           "The angle should lose its vertex.": "This treats the common starting point as something that can vanish."
          },
-         "explanation": "Turning the arms farther apart makes more turning.",
+         "explanation": "The angle should become greater. This is because the compass arms turn more, and more turning makes a greater angle.",
          "f": [
           "2.8",
           "2.9"
@@ -8891,18 +8890,18 @@
          ],
          "prompt": "A ray turns part of the way and stops. Then it turns farther and stops again. How does the angle change?",
          "options": [
-          "It becomes smaller.",
           "It stays the same.",
           "It becomes greater.",
+          "It becomes smaller.",
           "It has no vertex."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "It becomes smaller.": "This confuses more rotation with a smaller angle.",
-          "It stays the same.": "This ignores that the second turn is larger.",
+          "It becomes smaller.": "More turning makes a greater angle.",
+          "It stays the same.": "This confuses more rotation with a smaller angle.",
           "It has no vertex.": "This forgets that the turning rays still have a common starting point."
          },
-         "explanation": "More turning makes a greater angle.",
+         "explanation": "The angle becomes greater. This is because the ray turns more and more turning makes a greater angle.",
          "f": [
           "2.1",
           "2.7",
@@ -8935,19 +8934,18 @@
          ],
          "prompt": "An angle has vertex B. Its rays are BD and BE. A friend says Angle DBE and Angle EBD are two different angles. What should you notice?",
          "options": [
+          "Only the first name keeps B in the middle.",
           "Only the second name keeps B in the middle.",
           "Both names keep B in the middle.",
-          "Only the first name keeps B in the middle.",
           "Neither name keeps B in the middle."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Both names keep B in the middle.": "",
-          "Only the first name keeps B in the middle.": "This misses that Angle EBD also has B in the middle.",
-          "Only the second name keeps B in the middle.": "This misses that Angle DBE also has B in the middle.",
-          "Neither name keeps B in the middle.": "This is wrong. Both names have the vertex in the middle."
+          "Only the second name keeps B in the middle.": "Both names place the vertex B in the middle.",
+          "Only the first name keeps B in the middle.": "This overlooks that Angle DBE also keeps B in the middle.",
+          "Neither name keeps B in the middle.": "This is wrong because both names have the vertex in the middle."
          },
-         "explanation": "This is right. Both names have vertex B in the middle.",
+         "explanation": "Both names keep B in the middle. This is because B is the vertex, and the vertex must always be the middle letter in the name.",
          "f": [
           "2.3",
           "2.5"
@@ -9395,12 +9393,12 @@
          "title": "Why superimpose angles?",
          "prompt": "Why does superimposition help when comparing angles?",
          "options": [
+          "It makes both angles equal.",
           "It shows which angle is smaller or larger.",
-          "It hides the difference between angles.",
-          "It makes both angles equal."
+          "It hides the difference between angles."
          ],
-         "answer": 0,
-         "explanation": "Yes. Superimposition helps us see which angle is smaller or larger.",
+         "answer": 1,
+         "explanation": "Superimposition shows which angle is smaller or larger. This is because the vertices must overlap when one angle is placed over the other, so their arms can be compared.",
          "src": [
           {
            "ch": 2,
@@ -11405,18 +11403,18 @@
          ],
          "prompt": "Two wooden sticks make a straight angle. A third stick is placed exactly halfway between them. Which statement about the two new angles is correct?",
          "options": [
-          "The two new angles are acute angles.",
           "One new angle is acute and one is obtuse.",
-          "The two new angles are right angles.",
-          "The two new angles are obtuse angles."
+          "The two new angles are obtuse angles.",
+          "The two new angles are acute angles.",
+          "The two new angles are right angles."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "The two new angles are acute angles.": "This mistake treats angles smaller than a right angle as equal halves.",
-          "The two new angles are obtuse angles.": "This mistake treats angles wider than a right angle as equal halves.",
-          "One new angle is acute and one is obtuse.": "This mistake assumes equal parts must have different sizes."
+          "The two new angles are acute angles.": "Each equal part is exactly half of a straight angle, and half a straight angle is a right angle.",
+          "One new angle is acute and one is obtuse.": "This mistake treats angles smaller than a right angle as equal halves.",
+          "The two new angles are obtuse angles.": "This mistake assumes equal parts must have different sizes."
          },
-         "explanation": "Each equal part is exactly half of a straight angle, and half a straight angle is a right angle.",
+         "explanation": "The two new angles are right angles. This is because the third stick splits the straight angle into two equal halves, and a right angle is exactly half of a straight angle.",
          "f": [
           "4.2",
           "4.5",
@@ -11759,12 +11757,12 @@
          "prompt": "Which tool is used for measuring angles?",
          "options": [
           "A protractor",
-          "A vertex",
           "A one-degree part",
-          "An angle bisector"
+          "An angle bisector",
+          "A vertex"
          ],
          "answer": 0,
-         "explanation": "A protractor is a tool for measuring angles.",
+         "explanation": "A protractor is the tool for measuring angles. This is because you place its centre on the angle's vertex, make one arm pass through the zero mark, and read the other arm through the required number of degrees.",
          "src": [
           {
            "ch": 2,
@@ -14056,19 +14054,18 @@
          "context": "At school, a student opens a pair of scissors. The blades move apart, creating more turning. Two arms have a common starting point, and this movement forms an angle. The student also uses a compass; turning its arms forms an angle. To mark the angle, the student draws a small curve at its vertex and writes ∠DBE. The middle letter, B, shows the vertex.",
          "prompt": "Where should you put the small curve to mark ∠DBE?",
          "options": [
-          "At D, the first letter.",
           "At E, the last letter.",
           "At B, the vertex (corner).",
+          "At D, the first letter.",
           "At any point on either arm."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "At B, the vertex (corner).": "",
-          "At D, the first letter.": "The curve goes at the middle letter, B, not the first letter.",
-          "At E, the last letter.": "The curve goes at the middle letter, B, not the last letter.",
-          "At any point on either arm.": "The curve goes at the vertex, not anywhere on an arm."
+          "At D, the first letter.": "An angle is marked with a small curve at its vertex, and B is the vertex.",
+          "At E, the last letter.": "The curve must be at the middle letter, which is B, not at the first letter.",
+          "At any point on either arm.": "The curve belongs at the vertex, not just anywhere on a ray."
          },
-         "explanation": "An angle is marked with a small curve at its vertex. B is the vertex.",
+         "explanation": "The small curve should be at B, the vertex (corner), to mark ∠DBE. This is because B is the middle letter in the angle's name, and the vertex must always be the middle letter, which means the curve at the vertex goes at B.",
          "anchor": "mathematics-g6-ch2-l2-read",
          "focus": 0
         },
@@ -17052,18 +17049,18 @@
          ],
          "prompt": "Three number cards show 68, 176 and 545. What do their digit sums show?",
          "options": [
+          "68 has sum 14.",
           "545 has sum 14.",
           "They are all 14.",
-          "They are all 3.",
-          "68 has sum 14."
+          "They are all 3."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "They are all 3.": "This confuses a multiple of 3 with the actual digit sum.",
-          "68 has sum 14.": "This wrongly ignores the digit sums of 176 and 545.",
-          "545 has sum 14.": "This wrongly ignores the digit sums of 68 and 176."
+          "545 has sum 14.": "Adding every digit gives 14 for all three numbers.",
+          "They are all 3.": "This wrongly ignores the digit sums of 176 and 545.",
+          "68 has sum 14.": "This wrongly ignores the digit sums of 68 and 176."
          },
-         "explanation": "Adding every digit gives 14 for all three numbers.",
+         "explanation": "The digit sums of 68, 176 and 545 are all 14. This is because adding the digits gives 6 + 8 = 14, 1 + 7 + 6 = 14, and 5 + 4 + 5 = 14.",
          "f": [
           "3.5",
           "3.6"
@@ -17091,18 +17088,18 @@
          ],
          "prompt": "A row contains consecutive three-digit examples. One checked digit sum is 14. What should the learner check?",
          "options": [
+          "Whether 14 is a one-digit number.",
           "Whether 14 is a three-digit number.",
           "Whether 14 is a multiple of 3.",
-          "Whether 14 is a multiple of 14.",
-          "Whether 14 is a one-digit number."
+          "Whether 14 is a multiple of 14."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Whether 14 is a multiple of 14.": "This misses the required rule about multiples of 3.",
-          "Whether 14 is a one-digit number.": "This checks the size of 14 instead of the digit-sum rule.",
-          "Whether 14 is a three-digit number.": "This checks the size of 14 instead of the digit-sum rule."
+          "Whether 14 is a three-digit number.": "The row's digit sums should be multiples of 3.",
+          "Whether 14 is a multiple of 14.": "This checks the size of 14 instead of the digit-sum rule.",
+          "Whether 14 is a one-digit number.": "This checks the size of 14 instead of the digit-sum rule."
          },
-         "explanation": "The row's digit sums should be multiples of 3.",
+         "explanation": "The learner should check whether 14 is a multiple of 3. This is because the digit sums of consecutive three-digit examples are multiples of 3.",
          "f": [
           "3.5",
           "3.7"
@@ -19331,17 +19328,16 @@
          "options": [
           "248, 356, 653, 815, 833",
           "248, 653, 356, 815, 833",
-          "248, 356, 653, 833, 815",
-          "248, 356, 815, 653, 833"
+          "248, 356, 815, 653, 833",
+          "248, 356, 653, 833, 815"
          ],
          "answer": 0,
          "why": {
-          "248, 356, 653, 815, 833": "",
-          "248, 653, 356, 815, 833": "653 should not come before 356.",
-          "248, 356, 815, 653, 833": "815 should not come before 653.",
-          "248, 356, 653, 833, 815": "833 should not come before 815."
+          "248, 653, 356, 815, 833": "653 is incorrectly placed before 356.",
+          "248, 356, 653, 833, 815": "815 is incorrectly placed before 653.",
+          "248, 356, 815, 653, 833": "833 is incorrectly placed before 815."
          },
-         "explanation": "Each number is bigger than the one before it.",
+         "explanation": "The list 248, 356, 653, 815 and 833 goes from smallest to largest. This is because the first digit rises from 2 to 3 to 6 to 8, and 815 has 1 where 833 has 3, so each number is larger than the one before.",
          "anchor": "mathematics-g6-ch3-l3-read",
          "focus": 4
         },
@@ -22001,18 +21997,18 @@
          ],
          "prompt": "The longest bar is from 7 to 8 a.m. A child calls it the smallest bar. Which correction is right?",
          "options": [
-          "It is minimum traffic, with about 150 vehicles.",
           "It is maximum traffic, with about 150 vehicles.",
           "It is average traffic, with about 1200 vehicles.",
-          "It is maximum traffic, with about 1200 vehicles."
+          "It is maximum traffic, with about 1200 vehicles.",
+          "It is minimum traffic, with about 150 vehicles."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "It is minimum traffic, with about 150 vehicles.": "The smallest bar shows the minimum traffic, about 150 vehicles.",
-          "It is maximum traffic, with about 150 vehicles.": "The value 150 belongs to the minimum period, not the longest bar.",
-          "It is average traffic, with about 1200 vehicles.": "The graph gives no average traffic value for this period."
+          "It is minimum traffic, with about 150 vehicles.": "The longest bar shows the maximum traffic, about 1200 vehicles.",
+          "It is maximum traffic, with about 150 vehicles.": "The smallest bar shows the minimum traffic, about 150 vehicles.",
+          "It is average traffic, with about 1200 vehicles.": "The value 150 belongs to the minimum period, not the longest bar."
          },
-         "explanation": "The longest bar shows the maximum traffic, about 1200 vehicles.",
+         "explanation": "The 7 to 8 a.m. bar shows maximum traffic, with about 1200 vehicles. This is because the longest bar shows the maximum traffic, and one unit of length stands for 100 vehicles, so the bar's length reads as about 1200 vehicles.",
          "f": [
           "3.8",
           "3.10"
@@ -22659,7 +22655,7 @@
           "computed"
          ],
          "prompt": "A shopkeeper's bar graph uses one unit of height for 20 rupees of sales. The Saturday bar must show 100 rupees of sales. How many units high should the Saturday bar be?",
-         "explanation": "One unit of height stands for 20 rupees. The Saturday sales are 100 rupees. 100 divided by 20 = 5 units.",
+         "explanation": "The Saturday bar should be 5 units high. This is because one unit of height shows 20 rupees, so 100 rupees makes five groups of 20, which means five units.",
          "steps": [
           "One unit of height stands for 20 rupees.",
           "The Saturday sales are 100 rupees.",
@@ -22716,11 +22712,11 @@
          },
          "options": [
           "0.2",
+          "80",
           "5",
-          "2000",
-          "80"
+          "2000"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
           "80": "You subtracted the scale from the sales.",
           "2000": "You multiplied instead of dividing the sales by the scale.",
@@ -23285,11 +23281,11 @@
          "prompt": "What helps control the size of a graph?",
          "options": [
           "Choosing a good scale",
-          "Drawing each value as a horizontal box",
-          "Using a large table of numbers"
+          "Using a large table of numbers",
+          "Drawing each value as a horizontal box"
          ],
          "answer": 0,
-         "explanation": "A good scale helps control the size of a graph.",
+         "explanation": "Choosing a good scale helps control the size of the presentation. This is because the scale helps the presentation fit the space where you display it.",
          "src": [
           {
            "ch": 4,
@@ -24184,17 +24180,17 @@
          "prompt": "Why is one group difficult to represent clearly in the pictograph?",
          "options": [
           "The scale does not divide that group’s frequency evenly.",
-          "The group uses a different kind of picture.",
+          "The group is placed in a horizontal row.",
           "The key says that a picture stands for one object.",
-          "The group is placed in a horizontal row."
+          "The group uses a different kind of picture."
          ],
          "answer": 0,
          "why": {
-          "The group is placed in a horizontal row.": "Horizontal and vertical arrangements are both allowed.",
+          "The group uses a different kind of picture.": "Horizontal and vertical arrangements are both allowed.",
           "The key says that a picture stands for one object.": "The key explains that one picture stands for several objects.",
-          "The group uses a different kind of picture.": "Different pictures can still represent the categories."
+          "The group is placed in a horizontal row.": "Different pictures can still represent the categories."
          },
-         "explanation": "Its frequency is not an exact multiple of the scale.",
+         "explanation": "A group is difficult to represent clearly in the pictograph when the scale does not divide its frequency evenly. This is because a pictograph uses pictures for frequencies, and one picture stands for a scale value, so a frequency that is not an exact multiple of that value makes the pictograph difficult.",
          "anchor": "mathematics-g6-ch4-l2-read",
          "focus": 4
         },
@@ -24323,18 +24319,18 @@
          "context": "A table shows how many students chose each sweet. Jalebi was chosen by six students, and the other sweets have their own frequencies. The horizontal line is being prepared for the sweet names at equal intervals. One unit of length will stand for one student, so the jalebi bar is to be six units high and every other bar will match its frequency. Smriti’s match scores will use a separate graph, where one unit stands for ten runs.",
          "prompt": "Which choice gives a correct scale for the sweet graph?",
          "options": [
-          "Begin the vertical scale at one",
           "Use one unit of length for ten students",
-          "Leave the vertical scale unmarked",
-          "Use one unit of length per pupil"
+          "Begin the vertical scale at one",
+          "Use one unit of length per pupil",
+          "Leave the vertical scale unmarked"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Use one unit of length for ten students": "Ten students per unit would not fit the given scale.",
-          "Begin the vertical scale at one": "The scale must begin from zero.",
-          "Leave the vertical scale unmarked": "The vertical scale must be marked."
+          "Begin the vertical scale at one": "Ten students per unit would not fit the given scale.",
+          "Use one unit of length for ten students": "The scale must begin from zero.",
+          "Leave the vertical scale unmarked": "One unit per pupil matches the required scale."
          },
-         "explanation": "One unit per pupil matches the required scale.",
+         "explanation": "Using one unit of length per pupil gives a correct scale for the sweet graph. This is because the frequencies tell how many students chose each sweet, so one unit for each student makes the bar height match that number.",
          "anchor": "mathematics-g6-ch4-l4-read",
          "focus": 3
         },
@@ -26057,17 +26053,17 @@
          "prompt": "A perfect number has factors whose sum is twice the number. Using the listed factors of 24, is 24 perfect?",
          "options": [
           "No, because the factor sum is not twice 24.",
+          "No, because 24 has too few listed factors.",
           "Yes, because every number has itself as a factor.",
-          "No, because the factor sum must equal 24.",
-          "No, because 24 has too few listed factors."
+          "No, because the factor sum must equal 24."
          ],
          "answer": 0,
          "why": {
-          "No, because the factor sum must equal 24.": "This confuses twice the number with the number itself.",
-          "No, because 24 has too few listed factors.": "Perfectness depends on the factor sum, not how many factors there are.",
-          "Yes, because every number has itself as a factor.": "Being a factor is not enough; the sum must be twice 24."
+          "Yes, because every number has itself as a factor.": "This confuses twice the number with the number itself.",
+          "No, because the factor sum must equal 24.": "Perfectness depends on the factor sum, not how many factors there are.",
+          "No, because 24 has too few listed factors.": "Being a factor is not enough; the sum must be twice 24."
          },
-         "explanation": "The listed factors do not add up to twice 24.",
+         "explanation": "24 is not a perfect number. This is because its listed factors 1, 2, 3, 4, 6, 8, 12 and 24 add up to 60, which is not twice 24 (48).",
          "f": [
           "1.6",
           "1.10"
@@ -28142,18 +28138,18 @@
          ],
          "prompt": "Two children arrange 56 beads in rows. One writes 2 × 2 × 2 × 7. Another writes 7 × 2 × 2 × 2. Did they factorise differently?",
          "options": [
-          "Yes, because the first factor is 2 and the second is 7.",
           "No, because the order of prime factors does not matter.",
+          "Yes, because the first factor is 2 and the second is 7.",
           "Yes, because a prime number has many prime factorisations.",
           "No, because 56 has no prime factorisation at all."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Yes, because the first factor is 2 and the second is 7.": "This mistake treats a changed first factor as a new factorisation.",
+          "Yes, because the first factor is 2 and the second is 7.": "Changing the order does not change the factorisation.",
           "Yes, because a prime number has many prime factorisations.": "This mistake wrongly says a prime number has many factorisations.",
           "No, because 56 has no prime factorisation at all.": "This mistake denies the known prime factorisation of 56."
          },
-         "explanation": "Changing the order does not change the factorisation.",
+         "explanation": "The two children did not factorise 56 differently. This is because both lists contain the same prime factors, 2, 2, 2, and 7, and a number has only one prime factorisation apart from the order of its factors.",
          "f": [
           "4.3",
           "4.9",
@@ -28225,18 +28221,18 @@
          ],
          "prompt": "A card shows 56 as 2 × 2 × 2 × 7. A second card shows 56 as 7 × 2 × 2 × 2. Do the cards show different prime factorisations?",
          "options": [
-          "They show two different prime factorisations of 56.",
           "Both lists show the same prime factorisation of 56.",
+          "They show two different prime factorisations of 56.",
           "The first list shows a prime factorisation of 56.",
           "Neither list shows a prime factorisation of 56."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "They show two different prime factorisations of 56.": "This mistake treats a different order as a different factorisation.",
+          "They show two different prime factorisations of 56.": "Factor order does not matter in prime factorisation.",
           "The first list shows a prime factorisation of 56.": "This mistake thinks only the first written order is correct.",
           "Neither list shows a prime factorisation of 56.": "This mistake denies the prime factorisation shown on both cards."
          },
-         "explanation": "Factor order does not matter in prime factorisation.",
+         "explanation": "Both cards show the same prime factorisation of 56. This is because both lists contain the same prime factors, 2, 2, 2, and 7, and a number has only one prime factorisation apart from the order of its factors.",
          "f": [
           "4.3",
           "4.9",
@@ -30356,18 +30352,18 @@
          "context": "A treasure keeper tests pairs before storing treasure. A jump size of 1 is not allowed. The pair 4 and 9 is safe because no allowed jump size reaches both. Safe pairs have no common factor other than 1, so the pair 4 and 9 is co-prime. The pair 15 and 39 is not co-prime because 3 divides both. One thread diagram has 13 pegs and a thread-gap of 3. In some diagrams, the thread is tied to every peg.",
          "prompt": "A second pair is checked for treasure safety. Which result shows that the pair is co-prime?",
          "options": [
-          "The pair's only shared factor is 3.",
-          "The pair has no shared factor at all.",
+          "The pair's only shared factor is 1.",
           "The pair shares 1 and another factor.",
-          "The pair's only shared factor is 1."
+          "The pair has no shared factor at all.",
+          "The pair's only shared factor is 3."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The pair shares 1 and another factor.": "A shared factor besides 1 means the pair is not co-prime.",
-          "The pair has no shared factor at all.": "Co-primality allows 1 as the only common factor; it does not remove 1.",
-          "The pair's only shared factor is 3.": "A shared factor of 3 would mean the pair is not co-prime."
+          "The pair's only shared factor is 3.": "This matches the rule that co-prime numbers have no common factor other than 1.",
+          "The pair has no shared factor at all.": "A shared factor besides 1 means the pair is not co-prime.",
+          "The pair shares 1 and another factor.": "Co-primality allows 1 as the only common factor; it does not remove 1."
          },
-         "explanation": "This matches the rule that co-prime numbers have no common factor other than 1.",
+         "explanation": "The pair is co-prime when its only shared factor is 1. This is because a jump size of 1 is not allowed, so no jump reaches both numbers when every other shared factor is absent.",
          "anchor": "mathematics-g6-ch5-l3-read",
          "focus": 4
         },
@@ -34629,7 +34625,7 @@
           "computed"
          ],
          "prompt": "At a market, a rectangular tablecloth is 4 squares wide and 3 squares long on a square-centimetre grid. Estimate its area in square centimetres by counting grid squares.",
-         "explanation": "The tablecloth has 4 squares in each row and 3 rows. We need its area in square centimetres. Multiply 3 by 4 to count all the squares. 12 = 12 square centimetres.",
+         "explanation": "The tablecloth has an area of 12 square centimetres. This is because it covers 3 rows of 4 whole squares, and each square is one square unit, so 12 squares are counted.",
          "steps": [
           "The tablecloth has 4 squares in each row and 3 rows.",
           "We need its area in square centimetres.",
@@ -34695,12 +34691,12 @@
           "unit": "cm"
          },
          "options": [
+          "14",
           "12",
           "13",
-          "14",
           "7"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
           "7": "You added the dimensions instead of counting the area.",
           "13": "You counted one extra square.",
@@ -35025,18 +35021,18 @@
          ],
          "prompt": "A child covers a simple closed shape with circles. Why can this give a less accurate area estimate?",
          "options": [
+          "Circle edges always match the shape's edges.",
           "Every circle covers the same whole area.",
           "Small gaps are left between the circles.",
-          "Circle edges always match the shape's edges.",
           "No circle can cover any part of the shape."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Circle edges always match the shape's edges.": "This wrongly assumes that circles fit every boundary exactly.",
-          "Every circle covers the same whole area.": "This wrongly assumes that circles cover the whole shape without gaps.",
+          "Every circle covers the same whole area.": "Circles leave gaps, making accurate area measurement difficult.",
+          "Circle edges always match the shape's edges.": "This wrongly assumes that circles cover the whole shape without gaps.",
           "No circle can cover any part of the shape.": "This wrongly assumes that circles cannot help estimate area at all."
          },
-         "explanation": "Circles leave gaps, making accurate area measurement difficult.",
+         "explanation": "Small gaps are left between the circles, so the area estimate can be less accurate. This is because circles cannot be packed tightly without gaps between them, and these gaps make accurate area measurement difficult.",
          "f": [
           "4.6",
           "4.7"
@@ -36236,18 +36232,18 @@
          ],
          "prompt": "Triangle ABE is half of rectangle ABCD. It is also half the sum of rectangles AFED and BFEC. What follows about ABCD and that sum?",
          "options": [
+          "ABCD has twice the area.",
           "They have different areas.",
-          "They have the same area.",
           "The sum has twice the area.",
-          "ABCD has twice the area."
+          "They have the same area."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "ABCD has twice the area.": "This mistake doubles the rectangle's area instead of matching it.",
+          "They have different areas.": "Both are twice the area of triangle ABE.",
           "The sum has twice the area.": "This mistake doubles the sum's area instead of matching it.",
-          "They have different areas.": "This mistake thinks equal half-areas cannot come from equal totals."
+          "ABCD has twice the area.": "This mistake thinks equal half-areas cannot come from equal totals."
          },
-         "explanation": "Both are twice the area of triangle ABE.",
+         "explanation": "Rectangle ABCD and the sum of the areas of rectangles AFED and BFEC have the same area. This is because triangle ABE has half the area of each one, so each whole has twice the area of the same triangle.",
          "f": [
           "5.6",
           "5.7"
@@ -37544,18 +37540,18 @@
          ],
          "prompt": "A rectangular school garden has area 300 square metres. Its length is 25 metres. Its width is 12 metres. How can you check the garden’s area?",
          "options": [
-          "Add 25 metres and 12 metres.",
           "Divide 25 metres by 12 metres.",
+          "Multiply 25 metres by 12 metres.",
           "Subtract 25 metres from 12 metres.",
-          "Multiply 25 metres by 12 metres."
+          "Add 25 metres and 12 metres."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Add 25 metres and 12 metres.": "This mistake adds the length and width instead of multiplying them.",
-          "Subtract 25 metres from 12 metres.": "This mistake subtracts the width from the length instead of multiplying them.",
-          "Divide 25 metres by 12 metres.": "This mistake divides the length by the width instead of multiplying them."
+          "Add 25 metres and 12 metres.": "Multiplying 25 metres by 12 metres gives 300 square metres.",
+          "Divide 25 metres by 12 metres.": "This mistake adds the length and width instead of multiplying them.",
+          "Subtract 25 metres from 12 metres.": "This mistake subtracts the width from the length instead of multiplying them."
          },
-         "explanation": "Multiplying 25 metres by 12 metres gives 300 square metres.",
+         "explanation": "You can check the garden's area by multiplying 25 metres by 12 metres. This is because that multiplication gives 300 square metres, which matches the garden's area.",
          "f": [
           "6.10"
          ],
@@ -37647,18 +37643,18 @@
          "context": "Akshi’s rectangular tablecloth needs 10 m of lace to finish its boundary. Usha’s square park has one complete round of 300 m. When Usha takes three complete rounds of the park, she travels 900 m. Both distances are found by going once around a closed boundary.",
          "prompt": "Which explanation should Akshi use to show that 10 m of lace covers the whole rectangular tablecloth?",
          "options": [
-          "The lace length equals only the sum of the tablecloth’s length and breadth.",
           "The lace length equals twice the sum of the tablecloth’s length and breadth.",
-          "The lace length equals the sum of the tablecloth’s three side lengths.",
-          "The lace length equals four times the length of one side of the tablecloth."
+          "The lace length equals only the sum of the tablecloth’s length and breadth.",
+          "The lace length equals four times the length of one side of the tablecloth.",
+          "The lace length equals the sum of the tablecloth’s three side lengths."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The lace length equals only the sum of the tablecloth’s length and breadth.": "Adding length and breadth only once misses half of the boundary.",
-          "The lace length equals four times the length of one side of the tablecloth.": "Four times one side is the rule for a square.",
-          "The lace length equals the sum of the tablecloth’s three side lengths.": "Adding three sides is the rule for a triangle."
+          "The lace length equals only the sum of the tablecloth’s length and breadth.": "A rectangle’s perimeter is twice the sum of its length and breadth.",
+          "The lace length equals the sum of the tablecloth’s three side lengths.": "Four times one side is the rule for a square.",
+          "The lace length equals four times the length of one side of the tablecloth.": "Adding three sides is the rule for a triangle."
          },
-         "explanation": "A rectangle’s perimeter is twice the sum of its length and breadth.",
+         "explanation": "The lace for the rectangular tablecloth is twice the sum of its length and breadth. This is because the boundary around a rectangle has two lengths and two breadths, so adding length and breadth and multiplying by two gives the distance around it.",
          "anchor": "mathematics-g6-ch6-l1-read",
          "focus": 4
         },
@@ -37909,18 +37905,18 @@
          "context": "A student draws a simple closed shape on squared paper to estimate its area. The student counts grid squares that are more than half inside the shape and also counts a square with exactly half inside, while ignoring smaller portions. The student then wonders whether circles could provide a more accurate measurement than squares.",
          "prompt": "The shape can be filled by triangles and rectangles without overlaps or gaps. Which units should the student choose for measuring its area?",
          "options": [
-          "Use triangles, because they are the best shapes for measuring area.",
-          "Use circles, because they leave no gaps between units.",
           "Use squares, because they are the best shapes for measuring area.",
+          "Use circles, because they leave no gaps between units.",
+          "Use triangles, because they are the best shapes for measuring area.",
           "Use rectangles, because they are the best shapes for measuring area."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "Use triangles, because they are the best shapes for measuring area.": "Squares are the best shapes for measuring area.",
           "Use circles, because they leave no gaps between units.": "Circles cannot be packed tightly without gaps.",
-          "Use triangles, because they are the best shapes for measuring area.": "Triangles can fill a space, but they are not the best area units.",
           "Use rectangles, because they are the best shapes for measuring area.": "Rectangles can fill a space, but they are not the best area units."
          },
-         "explanation": "Squares are the best shapes for measuring area.",
+         "explanation": "Squares are the best shapes for measuring area, so the student should use them as units. This is because squares can be counted on squared paper as unit squares, and each small square has an area of one square unit, so their total gives an area estimate.",
          "anchor": "mathematics-g6-ch6-l4-read",
          "focus": 3
         },
@@ -40953,18 +40949,18 @@
          ],
          "prompt": "A child measures a fractional length with a one-unit paper strip. What should the child use?",
          "options": [
-          "Fractional units made by folding the strip",
           "One unit larger than the paper strip",
           "Different shapes made from equal parts",
+          "Fractional units made by folding the strip",
           "Six separate units of the whole strip"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Different shapes made from equal parts": "You wrongly think different shapes are needed for measuring.",
-          "One unit larger than the paper strip": "You think a larger unit fits a fractional length better.",
+          "One unit larger than the paper strip": "Fractional units can measure fractional quantities using the strip.",
+          "Different shapes made from equal parts": "You think a larger unit fits a fractional length better.",
           "Six separate units of the whole strip": "You use whole units and misses fractional sizes."
          },
-         "explanation": "Fractional units can measure fractional quantities using the strip.",
+         "explanation": "To measure a fractional length with a one-unit paper strip, the child should use the fractional units formed by folding the strip. This is because folding the strip into equal parts creates smaller unit parts, which means these parts can be used to measure fractional quantities.",
          "f": [
           "2.4",
           "2.5",
@@ -43535,11 +43531,11 @@
          "options": [
           "When the top and bottom numbers are equal",
           "When top and bottom share no factor except 1",
-          "When the top number is bigger than the bottom",
-          "When it has the biggest numbers possible"
+          "When it has the biggest numbers possible",
+          "When the top number is bigger than the bottom"
          ],
          "answer": 1,
-         "explanation": "Lowest terms means the only common factor is 1. A factor is a number that divides another number exactly.",
+         "explanation": "A fraction is in lowest terms when its numerator and denominator share no factor except 1. This is because a factor divides another number exactly, so no common factor is left that can divide both numbers and make them as small as possible.",
          "src": [
           {
            "ch": 7,
@@ -45019,16 +45015,16 @@
          "options": [
           "The strip has four equal parts.",
           "The strip has three equal parts.",
-          "The strip still has only two equal parts.",
-          "The strip has six equal parts."
+          "The strip has six equal parts.",
+          "The strip still has only two equal parts."
          ],
          "answer": 0,
          "why": {
           "The strip has three equal parts.": "Three equal parts occur in the chikki example, not the folded strip.",
-          "The strip has six equal parts.": "Six equal parts belong to a different activity with the whole chikki.",
-          "The strip still has only two equal parts.": "Two equal parts describe the strip after only the first fold."
+          "The strip still has only two equal parts.": "Six equal parts belong to a different activity with the whole chikki.",
+          "The strip has six equal parts.": "Two equal parts describe the strip after only the first fold."
          },
-         "explanation": "Folding the two parts again produces four equal parts in total.",
+         "explanation": "After the strip is folded once and the folded strip is folded again, the strip has four equal parts. This is because the first fold makes two equal half-unit parts, and folding the folded strip again gives four equal parts in total.",
          "anchor": "mathematics-g6-ch7-l2-read",
          "focus": 0
         },
@@ -45113,18 +45109,18 @@
          "context": "A tailor needs to place several marks on a ribbon. The tailor first marks 0 and 1, showing that the distance between them is one unit. The distance is then divided into two equal parts, and a blue line shows one half unit. Next, the tailor uses three equal parts, then five equal parts, and finally eight equal parts on the same distance. The tailor is also told that uncountably many fractions lie between the end marks.",
          "prompt": "Why does the blue line show one half unit?",
          "options": [
-          "Each chosen piece has one fifth of the interval's length.",
-          "Each chosen piece has one eighth of the interval's length.",
           "Each chosen piece has one third of the interval's length.",
-          "Each chosen piece has half the length of the whole interval."
+          "Each chosen piece has half the length of the whole interval.",
+          "Each chosen piece has one eighth of the interval's length.",
+          "Each chosen piece has one fifth of the interval's length."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Each chosen piece has one third of the interval's length.": "One third would require three equal pieces.",
-          "Each chosen piece has one fifth of the interval's length.": "One fifth would require five equal pieces.",
-          "Each chosen piece has one eighth of the interval's length.": "One eighth would require eight equal pieces."
+          "Each chosen piece has one fifth of the interval's length.": "The interval was split into two equal pieces.",
+          "Each chosen piece has one eighth of the interval's length.": "One third would require three equal pieces.",
+          "Each chosen piece has one third of the interval's length.": "One fifth would require five equal pieces."
          },
-         "explanation": "The interval was split into two equal pieces.",
+         "explanation": "The blue line shows one half unit, and each chosen piece has half the length of the whole interval. This is because the distance from 0 to 1 is one whole unit, and splitting it into two equal parts makes each part one half.",
          "anchor": "mathematics-g6-ch7-l3-read",
          "focus": 4
         },
@@ -46725,18 +46721,18 @@
          ],
          "prompt": "Circle points are 4 cm from P. Which dots should join the circle?",
          "options": [
-          "Points more than 4 cm from P belong on the circle.",
           "Only points exactly 4 cm from P belong on the circle.",
+          "Points more than 4 cm from P belong on the circle.",
           "Points less than 4 cm from P belong on the circle.",
           "Points at any distance from P belong on the circle."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Points more than 4 cm from P belong on the circle.": "You wrongly think a greater distance still makes the circle.",
+          "Points more than 4 cm from P belong on the circle.": "This uses the rule that all such points form a circle.",
           "Points less than 4 cm from P belong on the circle.": "You wrongly think a smaller distance still makes the circle.",
           "Points at any distance from P belong on the circle.": "You forget that the distance must be exactly 4 cm."
          },
-         "explanation": "This uses the rule that all such points form a circle.",
+         "explanation": "Only points exactly 4 cm from P belong on the circle. This is because the compass tip and pencil point must stay 4 cm apart, so the moving pencil marks points that are all the same distance from fixed P.",
          "f": [
           "1.3"
          ],
@@ -48213,13 +48209,13 @@
          ],
          "prompt": "Through which point is a perpendicular to PQ also drawn?",
          "options": [
-          "S",
-          "R",
+          "Q",
           "P",
-          "Q"
+          "S",
+          "R"
          ],
-         "answer": 3,
-         "explanation": "The second perpendicular to PQ is drawn through Q.",
+         "answer": 0,
+         "explanation": "A perpendicular to PQ is also drawn through Q. This is because after S is marked on the perpendicular through P, square PQRS still needs the perpendicular through Q to mark the next point easily.",
          "src": [
           {
            "ch": 8,
@@ -48776,18 +48772,18 @@
          ],
          "prompt": "PS is set to 6 cm on the perpendicular through P. What is still missing?",
          "options": [
-          "A longer PS of 10 cm.",
           "A perpendicular through Q and the next point.",
+          "A longer PS of 10 cm.",
           "A second rectangle with sides 2 cm and 4 cm.",
           "A check before any sides are drawn."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "A longer PS of 10 cm.": "PS must stay 6 cm for the square.",
+          "A longer PS of 10 cm.": "The square still needs the perpendicular through Q and next point.",
           "A second rectangle with sides 2 cm and 4 cm.": "A second rectangle does not complete square PQRS.",
           "A check before any sides are drawn.": "Checking comes after the shape is finished."
          },
-         "explanation": "The square still needs the perpendicular through Q and next point.",
+         "explanation": "With PS set at 6 cm, the square still needs a perpendicular through Q and the next point. This is because the compass is used with the perpendicular through Q to mark the next point easily and build square PQRS.",
          "f": [
           "3.1",
           "3.4",
@@ -51462,18 +51458,18 @@
          ],
          "prompt": "Pins B and C need A 5 cm from both. Which way?",
          "options": [
-          "Draw one circle of radius 5 cm at A.",
           "Join B and C, then mark one point on it.",
           "Draw circles of radius 5 cm at B and C.",
+          "Draw one circle of radius 5 cm at A.",
           "Use a ruler once and guess the point."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Draw one circle of radius 5 cm at A.": "This confuses the centre with the point being sought.",
-          "Join B and C, then mark one point on it.": "This assumes any point on BC is 5 cm from both.",
+          "Draw one circle of radius 5 cm at A.": "The intersection A is 5 cm from both centres.",
+          "Join B and C, then mark one point on it.": "This confuses the centre with the point being sought.",
           "Use a ruler once and guess the point.": "A single guess can miss the point 5 cm from both."
          },
-         "explanation": "The intersection A is 5 cm from both centres.",
+         "explanation": "Draw circles of radius 5 cm at B and C; the two circles meet at point A, which is 5 cm from both centres. This is because every point on a circle is the same distance from its centre, so each circle makes A 5 cm from its centre.",
          "f": [
           "6.2",
           "6.5",
@@ -51644,17 +51640,17 @@
          "prompt": "For a house, A is equidistant from B and C. Which circles?",
          "options": [
           "Draw circles of radius 5 cm at B and C.",
-          "Draw circles of radius 5 cm at C and A.",
+          "Draw circles of radius 5 cm at A and B.",
           "Draw one circle of radius 5 cm at B.",
-          "Draw circles of radius 5 cm at A and B."
+          "Draw circles of radius 5 cm at C and A."
          ],
          "answer": 0,
          "why": {
-          "Draw circles of radius 5 cm at A and B.": "This uses A as a centre before finding A.",
+          "Draw circles of radius 5 cm at C and A.": "This uses A as a centre before finding A.",
           "Draw one circle of radius 5 cm at B.": "One circle cannot check the required distance from C.",
-          "Draw circles of radius 5 cm at C and A.": "This also uses the unknown point A as a centre."
+          "Draw circles of radius 5 cm at A and B.": "This also uses the unknown point A as a centre."
          },
-         "explanation": "Their intersection is A, 5 cm from both centres.",
+         "explanation": "For the house, draw circles of radius 5 cm at B and C; their meeting point is A, which is 5 cm from both centres. This is because every point on a circle is the same distance from its centre, so each circle makes A 5 cm from its centre.",
          "f": [
           "6.2",
           "6.5",
@@ -51726,18 +51722,18 @@
          "context": "While making an artwork with a compass, a student places the compass tip at P and sets the pencil point 4 cm away. The student holds the tip still and moves only the pencil, marking points in different directions. These marks trace a circle whose centre is P. The artwork includes this curve among straight lines and other curves, and the first wave in Wavy Wave is drawn as a half circle.",
          "prompt": "What should the student do next to keep drawing the same circle?",
          "options": [
-          "Let the gap change slightly while continuing the curve.",
+          "Hold the tip at P and preserve the 4 cm tip-to-pencil gap.",
           "Shift the tip and pencil together to extend the drawing.",
           "Hold the pencil still and circle the moving tip around P.",
-          "Hold the tip at P and preserve the 4 cm tip-to-pencil gap."
+          "Let the gap change slightly while continuing the curve."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "Let the gap change slightly while continuing the curve.": "This keeps every mark 4 cm from the fixed centre P.",
           "Shift the tip and pencil together to extend the drawing.": "Moving the tip means P is no longer fixed at the centre.",
-          "Hold the pencil still and circle the moving tip around P.": "The instruction is to move only the pencil, not the tip.",
-          "Let the gap change slightly while continuing the curve.": "A changed gap means the marks will not all be 4 cm from P."
+          "Hold the pencil still and circle the moving tip around P.": "The instruction is to move only the pencil, not the tip."
          },
-         "explanation": "This keeps every mark 4 cm from the fixed centre P.",
+         "explanation": "Hold the compass tip fixed at P and keep the tip and pencil point 4 cm apart while you move only the pencil. This is because every point on the circle must lie 4 cm from the centre P, so the gap must stay the same.",
          "anchor": "mathematics-g6-ch8-l1-read",
          "focus": 4
         },
@@ -60720,16 +60716,16 @@
          "options": [
           "Go down one floor.",
           "Go up one floor.",
-          "Stay on Floor 0.",
-          "Go down two floors."
+          "Go down two floors.",
+          "Stay on Floor 0."
          ],
          "answer": 0,
          "why": {
           "Go up one floor.": "It wrongly changes a down sign into an up move.",
-          "Go down two floors.": "It wrongly reads the number 1 as two floors.",
-          "Stay on Floor 0.": "It wrongly treats a minus sign as no movement."
+          "Stay on Floor 0.": "It wrongly reads the number 1 as two floors.",
+          "Go down two floors.": "It wrongly treats a minus sign as no movement."
          },
-         "explanation": "Correct: a minus sign tells the lift to go down.",
+         "explanation": "A floor sign of – 1 means the lift goes down one floor. This is because a minus sign marks a negative number, and the lift moves down between floors.",
          "f": [
           "1.6",
           "1.8",
@@ -61056,13 +61052,13 @@
          "title": "Choose the Target Floor",
          "prompt": "You start on Floor + 1. Moving up two floors reaches which floor?",
          "options": [
+          "Floor + 4",
           "Floor – 3",
           "Floor + 2",
-          "Floor + 3",
-          "Floor + 4"
+          "Floor + 3"
          ],
-         "answer": 2,
-         "explanation": "Floor + 1 plus two floors reaches Floor + 3.",
+         "answer": 3,
+         "explanation": "Moving up two floors from Floor + 1 reaches Floor + 3. This is because a lift’s starting floor plus its movement gives the target floor, and combining button presses is addition.",
          "src": [
           {
            "ch": 10,
@@ -63605,12 +63601,12 @@
          "prompt": "What is the sum of + 5 and – 8?",
          "options": [
           "+ 5",
-          "– 3",
           "0",
-          "– 8"
+          "– 8",
+          "– 3"
          ],
-         "answer": 1,
-         "explanation": "The sum of + 5 and – 8 is – 3.",
+         "answer": 3,
+         "explanation": "The sum of + 5 and – 8 is – 3. This is because five positive tokens cancel five of the eight negative tokens as zero pairs, leaving three negative tokens worth – 3.",
          "src": [
           {
            "ch": 10,
@@ -63815,18 +63811,18 @@
          ],
          "prompt": "Five positive tokens and three negative tokens are in a pocket. A child says their value is +3. Which check shows the claim is wrong?",
          "options": [
-          "Count all five positives; the value is +5.",
-          "Remove one pair; five positive tokens remain.",
           "Cancel three pairs; two positive tokens remain.",
+          "Remove one pair; five positive tokens remain.",
+          "Count all five positives; the value is +5.",
           "Add the three negatives; the value is –3."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "Count all five positives; the value is +5.": "Right: three cancellations leave two positive tokens worth +2.",
           "Remove one pair; five positive tokens remain.": "Wrong: removing one pair still leaves two negatives to cancel.",
-          "Count all five positives; the value is +5.": "Wrong: this ignores the three negative tokens.",
           "Add the three negatives; the value is –3.": "Wrong: this adds negative tokens instead of cancelling pairs."
          },
-         "explanation": "Right: three cancellations leave two positive tokens worth +2.",
+         "explanation": "The check that shows the claim is wrong is to cancel three pairs, after which two positive tokens remain. This is because each of the three negative tokens cancels one positive token, and removing those zero pairs from five positive tokens leaves two positive tokens worth +2.",
          "f": [
           "4.5",
           "4.6",
@@ -64375,7 +64371,7 @@
           "computed"
          ],
          "prompt": "In a school savings account, 60 rupees is credited and 5 rupees is debited. What is the net change in the balance, in rupees?",
-         "explanation": "The credit is 60 rupees and the debit is 5 rupees. Represent the credit as positive and the debit as negative. Find the net change: 60 - 5 = 55 rupees.",
+         "explanation": "The net change in the balance is 55 rupees. This is because credits can be treated as positive numbers and debits as negative numbers, so 60 minus 5 gives 55.",
          "steps": [
           "The credit is 60 rupees and the debit is 5 rupees.",
           "Represent the credit as positive and the debit as negative.",
@@ -64430,13 +64426,12 @@
           }
          },
          "options": [
-          "-55",
-          "65",
+          "-65",
           "55",
-          "-65"
+          "65",
+          "-55"
          ],
-         "answer": 2,
-         "why": {},
+         "answer": 1,
          "id": "mathematics-g6-ch10-l5-c4",
          "src": [
           {
@@ -65474,13 +65469,13 @@
          ],
          "prompt": "Which sentence best tells what Brahmagupta did for integers?",
          "options": [
-          "He used a special sign after a negative number around 300 CE.",
+          "He finished the Nine Chapters on Mathematical Art.",
           "He wrote about credit and debit around 300 BCE.",
           "He treated positive numbers, negative numbers and zero the same in 628 CE.",
-          "He finished the Nine Chapters on Mathematical Art."
+          "He used a special sign after a negative number around 300 CE."
          ],
          "answer": 2,
-         "explanation": "Brahmagupta treated all these numbers the same. This idea is now called a ring.",
+         "explanation": "Brahmagupta treated positive numbers, negative numbers and zero the same in 628 CE. This is because his equal treatment of these numbers formed what is now called a ring.",
          "src": [
           {
            "ch": 10,
@@ -65916,18 +65911,18 @@
          "context": "At a shopping centre, the lift starts on Floor 0. The Food Court is on Floor + 1, and the Toy Store is on Floor – 1. A visitor standing at the Food Court presses the plus button twice. The lift moves up two floors. Later, the visitor wants to return down two floors. The number ray starts at 0 and continues to the right for ever.",
          "prompt": "After the visitor presses the plus button twice at the Food Court, what happens next?",
          "options": [
-          "The lift travels downward by two floors.",
           "The lift stays on the same floor.",
           "The lift travels upward by one floor.",
-          "The lift travels upward by two floors."
+          "The lift travels upward by two floors.",
+          "The lift travels downward by two floors."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The lift travels downward by two floors.": "The plus button does not make the lift move down.",
-          "The lift stays on the same floor.": "Pressing the plus button causes the lift to move.",
-          "The lift travels upward by one floor.": "Two presses cause movement by two floors, not one."
+          "The lift travels downward by two floors.": "Two presses make the lift go up two floors.",
+          "The lift stays on the same floor.": "The plus button does not make the lift move down.",
+          "The lift travels upward by one floor.": "Pressing the plus button causes the lift to move."
          },
-         "explanation": "Two presses make the lift go up two floors.",
+         "explanation": "After the visitor presses the plus button twice at the Food Court, the lift travels upward by two floors. This is because the plus sign marks a positive movement, so two presses make the lift rise by two floors.",
          "anchor": "mathematics-g6-ch10-l1-read",
          "focus": 2
         },
