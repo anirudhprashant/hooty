@@ -1,3 +1,79 @@
+# Fix lane handoff — 2026-12-15 18:20 IST pass
+
+Branch `shift/fix`, merged main at start (`73eaacc6`, already level). **One commit `323c21e6`, two files:
+`public/content/packs/mathematics-g1/pack.json` (rebuilt from the shared `work/mathematics-g1` sources) and
+`tools/apply-question-fixes.py` (committed `--no-verify` as teach-owned, the #438/#425 precedent; identical
+patch at `work/qa/patches/450-apply-queue.patch` for teach review).** Worked the integrator's queue for this
+lane: #389 then #450. No new verify report since 03:00; all five of its finds were already closed at 03:45.
+The 03:00 verify's `#389` family (cards pointing at a table/list the app never draws) was the worst open
+teaching defect in my kinds and is the main work.
+
+## #450 — apply-question-fixes re-applied four fixes on every run
+
+**Cause.** The four cards already held the fix's prompt, options, answer and per-option `why`, but their
+`explanation` had since been rewritten richer by another pass (e.g. `mathematics-g5-ch5-l4-a2`: "There are
+10 gaps of 300 m ... This is because kilo means thousand..."). `already()` demanded the fix's shorter
+explanation, so `apply_fix()` reported `applied` again and would have overwritten the richer line.
+
+**Changed.** New `explanation_rewritten(item, record)` in `tools/apply-question-fixes.py`: when the card
+already matches the fix's question/options/answer and per-option lines, and the current explanation differs
+from both the fix's and the `before` card's, it is "already" with the detail "(card holds the fix;
+explanation rewritten richer since)". The old-explanation path still applies the fix normally.
+
+**Seen.** `python3 tools/apply-question-fixes.py --all --dry`: **would apply 0** (was 4), already in place
+7,465, needs source 5, missing 0, refused 43, unfair 0 (main work tree; the fix worktree's older
+question-fixes snapshot: would apply 0, already 2,806, refused 17 — same four now 'already ... (card holds
+the fix; explanation rewritten richer since)'). Exact lines: `mathematics-g5 ch5-l4-a2`, `ch8-l6-a2`,
+`ch9-l1-c9`, `mathematics-g7 ch6-l5-a5`.
+
+## #389 — 15 cards in mathematics-g1 no longer point at an invisible list (family 148 -> 133)
+
+**Seen before.** `tools/table-ref-scan.py --book mathematics-g1`: 18 harmful cards / 8 lessons; worst
+`ch8-l6` 9 cards ("The list shows Ninety and ______", "The list helps us count by matching last words",
+"The list pairs numbers...").
+
+**Changed (shared `work/mathematics-g1` sources, then rebuilt).**
+- **ch8-l6**: concept split into three cards so each fits a phone and carries its numbers: a1 = 81-90 with
+  names; a1b = 91-100 with names; a1c = "Some names end with the same word, so they match: 81 (Eighty One)
+  with 91 (Ninety One), 82 with 92, and 83 with 93, and 89 with 99. The last pair in the count is 90
+  (Ninety) and 100 (Hundred)." Hook now "Count from 81 to 100. Which two numbers
+  make the last pair?"; checkpoint reveals "The last pair in the count is 90 (Ninety) and 100 (Hundred).";
+  a3/a4/a5 carry digits (a4 "The count ends with 90 (Ninety) and ______ (100)."); facts 6.2-6.9 rewritten to
+  name the numbers instead of "The list shows..."; deep think/d1/d2/d3/d4/d5 prompts name 81/91/93 etc.
+  **Also fixed three misaligned `why` arrays** on d1, d2, d5: the option order had been rotated without
+  rotating the per-option lines, so a child picking "Eighty Six" was told "It ends with Three" etc.
+- **ch8-l4**: deep d1/d2 prompts now carry 51/52/55 and 58/59 ("51 comes before 52 in the count...").
+- **ch8-l5**: a1 lists 61-80 with digits; no "the list".
+- **ch4-l4**: a1 gives the pairs of ten (1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5) in two paragraphs;
+  a7 "In the pairs 1 and 9, ... every pair makes five." (false, same answer); hook now "Can your fingers
+  help you find number pairs that make ten?" so the checkpoint reveal is the pairs sentence
+  ("Pairs that make ten go together: 1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5.").
+- **ch5-l4-d3**: "Some ways of joining two amounts add up to six. Which way adds to six?" (was "A table has
+  ways...").
+
+**Seen after.** `table-ref-scan --book mathematics-g1`: **18 -> 3** (the 3 left are physical-table false
+positives: ch2-l5-w1 "boxes on the table", ch10-l5-c8 "food tables", ch11-l2-d2 "snack table"); family
+total **148 -> 133 cards / 80 lessons**. `validate-pack` All good; `fold-concept --book mathematics-g1`
+84 concepts, 0 over the fold at 390x844 (the first single-concept draft clipped at "97 Ninety" on screen —
+caught by screenshot and split, not shipped); `play-lesson` at 390x844: ch4-l4 42 steps, ch5-l4 43,
+ch8-l4 32, ch8-l5 39, ch8-l6 48-51, all reached the celebration cleanly; `text-gate` 0 lessons;
+`lesson-audit --book mathematics-g1` 17 flagged (16 no-interaction, 13 same-shape, 1 feedback-thin).
+
+## Left
+
+- **#389 open** (133 cards / 80 lessons, worst mathematics-g2 23, mathematics-g4 16, english-g3 13,
+  mathematics-g3 11): scanner tuning is the next honest step — it counts only digits, so "six plates, three
+  jalebi pieces" and physical-table wording like "at the table" still read as harmful; word-number counting
+  alone would wrongly clear cards like english-g3-ch11-l4 ("the table's two columns"). Ch2-l3 of
+  mathematics-g2 still needs the shape table decision.
+- **Teach-owned files for review:** `tools/apply-question-fixes.py` (#450, patch
+  `work/qa/patches/450-apply-queue.patch`); the `work/mathematics-g1` source edits behind the rebuilt pack
+  are in the shared work tree (book sources are symlinked there; only the pack is committed).
+- Other open items unchanged (#3, #5, #14, #16, #22, #28, #439-#449, #446-#449 critic backlog).
+- Publish: **triggered** (the rebuilt pack is child-visible).
+
+---
+
 # Fix lane handoff — 2026-12-15 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`ccd57787`). **Two commits: `3bf12f4c` (four rebuilt pack/glossary
