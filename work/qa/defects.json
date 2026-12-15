@@ -1,5 +1,5 @@
 {
- "next": 469,
+ "next": 471,
  "items": [
   {
    "id": 1,
@@ -9495,6 +9495,28 @@
    "found_at": "2026-12-16 00:29",
    "status": "open",
    "evidence": "Design review of #2245/#466 (2026-12-16 00:15 IST): widget prints 'thirty-six' now; explore-kits.mjs numberwords tasks still say 'Show twenty five.' and then 'Twenty Five is 2 tens and 5 ones.' ('Thirty Six is 3 tens and 6 ones.' for n=36); six live mathematics-g1 ch8 numberwords cards show the Title Case line; g3 explore.json fixed by hand still has the unhyphenated 'Show twenty five.'; kit is teach's file (tools/**).",
+   "history": []
+  },
+  {
+   "id": 469,
+   "title": "45 Kannada lines stay waiting after the 16 Dec text-repair pass: short drills, alphabet rows and 3 old-Kannada words fail the line gate, not any glyph",
+   "where": "work/kannada-*/kn/ch*.json damaged lists (g6 ch? '್ಕ ್ಖ ್ಗ ್ಘ ್ಙ', sl-g5/sl-g6 'ಕ್ ಖ್ ಗ್ ಘ್ ಙ್', g1 'ಪದ ಯಮ ಉಡ ಜಡ ಪಟ ಚರ', sl-g2 'ತಕ ತಕ ತಕ ತಕ', g10 'ಅಮ¼್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |')",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-16 03:04",
+   "status": "open",
+   "evidence": "32 damaged lines put back and 24 more cleaned by overrides this pass; remaining 45: 25 gate:few-known-words (e.g. 'ಪದ ಯಮ ಉಡ ಜಡ ಪಟ ಚರ' in kannada-g1; 'ಕ ಲಿ ಕು ರು ಗೆ ಮೊ' in kannada-g7), 11 gate:bare-virama (alphabet rows e.g. 'ಕ್ ಖ್ ಗ್ ಘ್ ಙ್' in kannada-sl-g5 and sl-g6), 6 fragment (e.g. '್ಕ ್ಖ ್ಗ ್ಘ ್ಙ' in kannada-g6), 3 unproven (kannada-g10 'ಅಮ¼್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |', 'ಕುಡಿದªರ್ + ಅಂದಮ್...', 'ನಿಮ್ಮನೋದಿಸಲಕ್ಕುಮೆಂದೊಡª'). None carries a fixable glyph left; most are real printed text the vocabulary gate or the alphabet-row test refuses. tools/kannada-repair.py --report; 45 damaged lines waiting, exit 1.",
+   "history": []
+  },
+  {
+   "id": 470,
+   "title": "15 Kannada paragraphs still print a latin s or ss inside Kannada after the 16 Dec text-repair pass (folk-poem ss, pluta notation s, dialogue s)",
+   "where": "work/kannada-g5/kn/ch*.json (4 'ss' lines), kannada-g6 'ಉದಾ: ಆss ಓss', kannada-g8 'ಅಣ್ಣಾs' and 'ಮಕ್ಕಳೇs', kannada-g9 'ಅದs! ಅದs!', 'ಹೇಳಿದರಿದನs?', 'ಗೊತ್ತಿಲ್ಲs?', kannada-sl-g10 'ಮೂಡಿs'/'ಚೆಂದಿರs'/'ಬಾಳೆs', kannada-sl-g6 'vೀಗಿನ'",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-16 03:04",
+   "status": "open",
+   "evidence": "after --apply and re-report: 45 damaged + 15 clean-labelled lines still key_damage. Exact lines: 'ತನ್ನssನ ತಾನನ ತಂದಾನ.', 'ಕುಣತ್ನssವ', 'ಬಂದ್ನಾssನ.', 'ಹಿಂದ್ನಾssನ.' (kannada-g5 folk poem); 'ಸ್ವರಗಳನ್ನು ಪ್ಲುತ ಸ್ವರಗಳೆನ್ನುವರು. ಉದಾ: ಆss ಓss' and 'ಬಾ, ಮಕ್ಕಳೇs ಇಲ್ಲಿ ಬನ್ನಿ - ಇಲ್ಲಿ (s) ಎಂದು ಗುರುತಿಸಲ್ಪಟ್ಟ...' (s is the book's own pluta notation); 'ಅದs! ಅದs!', 'ಹೇಳಿದರಿದನs?', 'ಗೊತ್ತಿಲ್ಲs?' (kannada-g9 play dialogue); 'ಮೂಡಿs ಬರ್ತಾನೆ ಚೆಂದಿರs', 'ಬಾಳೆs' (kannada-sl-g10); 'vೀಗಿನ' (kannada-sl-g6); 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' (kannada-g8). Context does not prove one letter each, so not guessed; register for the next pass.",
    "history": []
   }
  ]

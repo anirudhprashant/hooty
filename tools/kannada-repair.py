@@ -96,9 +96,17 @@ BASE = {'P': 'ಕ', 'U': 'ಗ', 'W': 'ಘ', 'Z': 'ಚ', 'b': 'ಛ', 'o': 'ಠ', 
         # is `mï`/`mÁ`/`mÉ`/`mË`. Every reading that starts with `u` is ಣ and every one that starts with `m`
         # is ಟ, so a bare `u` or `m` left when the tail stroke tore can only be that letter (`ದಿನಾಚgu` is
         # ದಿನಾಚರಣೆ, `ಪmೇ ಲ್` is ಪಟೇಲ್).
-        'u': 'ಣ', 'm': 'ಟ'}
+        'u': 'ಣ', 'm': 'ಟ',
+        # `Y` and `k` are the two Nudi keys the table has no `À` form for: Y prints ಙ (ವಾಙ್ಮಯ reads
+        # `ವಾY್ಮಯ`, `ದಿY್ನಾಗ` is ದಿಙ್ನಾಗ, the alphabet row prints `Y್`) and k prints ಞ (`ಕಿk್ಞಣ್ಣ` is
+        # ಕಿಞ್ಞಣ್ಣ, `ಕk್ಚು` is ಕಞ್ಚು, the row prints `k್`). Both are never a latin letter inside a Kannada
+        # word — the survey of all 20 books found no other context — so inside a keyed Kannada token they
+        # can only be that letter.
+        'Y': 'ಙ', 'k': 'ಞ'}
 # base + `s` prints the aspirated letter (zs ಧ, ¥s ಫ, ¨s ಭ), so that pair is read before the bare base.
-ASPIRATE = {'z': 'ಧ', '¥': 'ಫ', '¨': 'ಭ'}
+# `b` belongs here too: b alone is ಛ, but the page prints the same letter as `bsÀ` (`bsÀತ್ರಪತಿ` is ಛತ್ರಪತಿ,
+# `bsÁಯಾಚಿತ್ರ` is ಛಾಯಾಚಿತ್ರ); and `qs` is ಢ as the table says (`q` alone is ಡ or ಢ, so the pair fixes it).
+ASPIRATE = {'z': 'ಧ', '¥': 'ಫ', '¨': 'ಭ', 'b': 'ಛ', 'q': 'ಢ'}
 # Bases that print two different letters. Each reading is tried and the one that makes words the books already
 # print wins; a line where both readings survive is left alone rather than guessed.
 DOUBTFUL = {'g': ('ರ', 'ಝ'), 'z': ('ದ', 'ಧ'), '¥': ('ಪ', 'ಫ'), 'q': ('ಡ', 'ಢ'), '¨': ('ಬ', 'ಭ'), 'ª': ('ವ', 'ಮ')}
@@ -965,7 +973,20 @@ REORDER = (('ªi', 'ಮ'), ('iÀ\u0cc1', 'ಯ'), ('ª\u0cc0É', 'ವೇ'),
            # and never a letter, and no clean paragraph in the twenty books prints `ವi`, so nothing already
            # converted can be touched by this; the vocabulary gate still has to accept the finished line,
            # which is why the repair lands only where the result is a word the books print.
-           ('ವi', 'ಮ'))
+           ('ವi', 'ಮ'),
+           # The font's torn aspirate key, one step after conversion: `¨sÀ` (ಭ), `zsÀ` (ಧ) and `¥sÀ` (ಫ)
+           # lost their `s` half, so the base was converted (`ಬ`, `ದ`, `ಪ`) and the `s` left as a latin
+           # letter right beside it. Every occurrence in the twenty books is one of these three (`ಬಿs` is
+           # ಭಿ in ಅಭಿಮನ್ಯು, ಅಭಿವೃದ್ಧಿ, ಸ್ವಾಭಿಮಾನ, ಪಟ್ಟಾಭಿಷೇಕ; `ದಿs` is ಧಿ in ಅಧಿಕ, ಸಂಬಂಧಿಸಿದ, ಗಾಂಧೀಜಿ;
+           # `ಪಿs` is ಫಿ in ಕಾಫಿ), so the pair is read before the table and the vocabulary gate still decides
+           # whether the line comes back. `ದಿsೀ` and `ಬಿsೀ` are the same tear with the long ೀ sign, which
+           # has no short ಿ: `ದಿsೀರ` is ಧೀರ and `ಗಂಬಿsೀರ` is ಗಂಭೀರ, so the short sign is dropped with the s.
+           ('ಬಿsೀ', 'ಭೀ'), ('ಬಿs', 'ಭಿ'), ('ದಿsೀ', 'ಧೀ'), ('ದಿs', 'ಧಿ'), ('ಪಿs', 'ಫಿ'),
+           # `e` is the ಜ key's first half (`eÀ`), and it only survives beside the lost `್ಞ` of ಜ್ಞ: `ವಿe್ಞÁನಿ`
+           # is ವಿಜ್ಞಾನಿ, `e್ಞÁನಪೀಠ` is ಜ್ಞಾನಪೀಠ. It is not mapped alone because the one other bare `e`
+           # in the books is `ಕ್ರೋಮೋeೋಮು` (ಕ್ರೋಮೋಸೋಮು), where it is a different glyph — handled by its
+           # own exact override instead.
+           ('e್ಞ', 'ಜ್ಞ'))
 
 
 def reorder(text):
