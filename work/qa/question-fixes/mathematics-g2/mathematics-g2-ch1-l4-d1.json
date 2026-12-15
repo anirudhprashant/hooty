@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch1-l4",
+ "id": "mathematics-g2-ch1-l4-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "One box has 43 oranges. Another box has 34 oranges. Which box has more?",
+  "options": [
+   "The 43-orange box, because 4 tens beat 3 tens.",
+   "The 34-orange box, because 3 ones beat 4 ones.",
+   "The 43-orange box, because 3 tens beat 4 tens.",
+   "The 34-orange box, because 4 tens beat 3 tens."
+  ],
+  "answer": 0,
+  "explanation": null
+ },
+ "after": {
+  "prompt": "A box has 4 tens cards and 3 ones cards. How many oranges are in the box?",
+  "options": [
+   "34",
+   "7",
+   "40",
+   "43"
+  ],
+  "answer": 3,
+  "explanation": "Four tens cards make 40 and three ones cards make 3, so 40 + 3 = 43 oranges.",
+  "why": {
+   "34": "The digits are swapped: 3 tens and 4 ones make 34.",
+   "7": "You added 4 and 3 without the tens.",
+   "40": "You forgot the three ones cards."
+  }
+ },
+ "why": "the old card offered four reason-clause permutations of a 43-vs-34 comparison; the new one builds the number from tens and ones"
+}

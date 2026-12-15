@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch8-l4",
+ "id": "mathematics-g2-ch8-l4-c2",
+ "fails": [
+  "no-line-on-wrong-option",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The table of six is made from the table of three. If 12 is in the table of six, which table-of-three number was doubled to make it?",
+  "options": [
+   "7",
+   "9",
+   "6",
+   "12"
+  ],
+  "answer": 2,
+  "explanation": "The table-of-six entry 12 is given. We need the matching entry in the table of three. The table of six is made by doubling the table of three, so the matching number is 6. 12 = 6 + 6, so the answer is 6."
+ },
+ "after": {
+  "prompt": "12 is in the table of six. Which table-of-three number was doubled to give 12?",
+  "options": [
+   "12",
+   "9",
+   "24",
+   "6"
+  ],
+  "answer": 3,
+  "explanation": "The table of six is made by doubling the table of three, so 6 + 6 = 12 and the matching number is 6.",
+  "why": {
+   "12": "You kept the number instead of undoing the doubling.",
+   "9": "You added 3 to 6, but doubling needs two equal numbers.",
+   "24": "This doubles 12 again instead of halving it."
+  }
+ },
+ "why": "the old prompt ran 27 words and offered 7 and 9 as filler; the new one is 16 words with an answer in the table of three"
+}
