@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch11-l6",
+ "id": "mathematics-g3-ch11-l6-d5",
+ "fails": [
+  "options-are-permutations",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "Three same-sized balls sit in a play area. Their weights are all different. Red weighs more than orange. Green weighs more than red. Who is heaviest and lightest?",
+  "options": [
+   "Green is heaviest, and orange is lightest.",
+   "Orange is heaviest, and green is lightest.",
+   "Red is heaviest, and orange is lightest.",
+   "Green is heaviest, and red is lightest."
+  ],
+  "answer": 0,
+  "explanation": ""
+ },
+ "after": {
+  "prompt": "Red is heavier than orange. Green is heavier than red. Which ball is heaviest and which is lightest?",
+  "options": [
+   "Red heaviest, orange lightest",
+   "Green heaviest, red lightest",
+   "Green heaviest, orange lightest",
+   "Orange heaviest, green lightest"
+  ],
+  "answer": 2,
+  "explanation": "Green is heavier than red and red is heavier than orange, so the order is Green > Red > Orange. Green is heaviest and orange is lightest.",
+  "why": {
+   "Orange heaviest, green lightest": "This reverses the chain: orange is lighter than red, and green is heavier than red.",
+   "Red heaviest, orange lightest": "Red is heavier than orange, but green is heavier still.",
+   "Green heaviest, red lightest": "Red is heavier than orange, so orange is the lightest, not red."
+  }
+ },
+ "why": "the old card's reasoning was sound but 28 words long; the new one states the same chain in 17 words"
+}

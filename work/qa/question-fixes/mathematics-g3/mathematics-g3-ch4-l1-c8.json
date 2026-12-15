@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch4-l1",
+ "id": "mathematics-g3-ch4-l1-c8",
+ "fails": [
+  "no-line-on-wrong-option",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "Chirag got 9 story books for Nani Maa, and Nandini got 7 puzzle books for Nani Maa. Nani Maa puts 7 of the books into a gift box. How many books are left outside the box?",
+  "options": [
+   "10",
+   "-9",
+   "9",
+   "56"
+  ],
+  "answer": 2,
+  "explanation": "Chirag got 9 books and Nandini got 7 books. Add their gifts to find the total: 9 + 7 = 16 books. Then take the 7 books in the gift box away from the total, so 16 - 7 = 9 books are left."
+ },
+ "after": {
+  "prompt": "Chirag brings 9 books and Nandini brings 7. Nani Maa puts 7 books in a box. How many books are left outside?",
+  "options": [
+   "10",
+   "8",
+   "9",
+   "16"
+  ],
+  "answer": 2,
+  "explanation": "First add the books: 9 + 7 = 16. Then take out the 7 in the box: 16 − 7 = 9 books left outside.",
+  "why": {
+   "16": "This is the total before any books go into the box.",
+   "10": "16 − 6 is 10; the box holds 7 books, so one more must come out.",
+   "8": "16 − 8 is 8; the box holds 7, so one book too many was removed."
+  }
+ },
+ "why": "the old card carried an impossible negative option and a 27-word stem; the new one is shorter and uses only believable slips"
+}
