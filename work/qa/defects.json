@@ -1,5 +1,5 @@
 {
- "next": 468,
+ "next": 469,
  "items": [
   {
    "id": 1,
@@ -9474,6 +9474,17 @@
    "found_at": "2026-12-15 23:16",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 468,
+   "title": "explore-kits still generates numberwords tasks in Title Case / unhyphenated ('Show twenty five.', 'Thirty Six is 3 tens and 6 ones.') — a regenerated numberwords card brings the #466 wording back",
+   "where": "tools/explore-kits.mjs 1189-1200 numberwords tasks; mathematics-g1 ch8-l1..l6 live packs carry 'Twenty Five is 2 tens and 5 ones.' (#467), g3's fixed pack still says 'Show twenty five.'",
+   "kind": "teaching",
+   "found_by": "design",
+   "found_at": "2026-12-16 00:29",
+   "status": "open",
+   "evidence": "Design review of #2245/#466 (2026-12-16 00:15 IST): widget prints 'thirty-six' now; explore-kits.mjs numberwords tasks still say 'Show twenty five.' and then 'Twenty Five is 2 tens and 5 ones.' ('Thirty Six is 3 tens and 6 ones.' for n=36); six live mathematics-g1 ch8 numberwords cards show the Title Case line; g3 explore.json fixed by hand still has the unhyphenated 'Show twenty five.'; kit is teach's file (tools/**).",
    "history": []
   }
  ]
