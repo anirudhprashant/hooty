@@ -1,81 +1,86 @@
-# teach handoff — 15 Dec, pass 12 (g8 sweep continued: three lines applied; the brief's queue pointer fixed)
+# teach handoff — 15 Dec, pass 13 (#423 + #424: pictures belong to their own lesson)
 
 *Earlier passes (#407 pass 8, #386 pass 7, #382 pass 6, #388 pass 5, #382/#350 pass 4, #276 pass 3,
-#276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261; pass 11 at
-g7) are in the private repo's history.*
+#276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261; pass 12 at
+g8) are in the private repo's history.*
 
 ## What this pass was
 
-The brief's queue head (the sweep). `hindi-scan --live` rechecked first: **0 lessons**. Then two
-12-batch chunks on `social-science-g8` with `HOOTY_ROOT=~/agent-workspace/hooty-build`, so the shared
-fix queue and refusal cache are the ones main reads.
+The brief's queue head: **#423** (the integrator's ruling on the assembler picture fallback), which
+also fixes **#424** (679 lessons showing a chapter-mate's picture). Commit `67c6b9cc` on `shift/teach`,
+five tools, no chapter sources.
 
-## The sweep
+## The rule now
 
-- **g8 chunk 1** (12 batches, 21 questions): **1 written, 20 refused**.
-- **g8 chunk 2** (12 batches, 49 questions): **2 written, 38 refused**.
-- **Three written lines, each read against its page and two tightened by hand before applying:**
-  - `ch13-l3-x2`: "Population growth would become likely. This is because 2.1 is the replacement level
-    fertility rate, so a rate above 2.1 means each woman has more than two children on average and the
-    population is likely to grow." (the writer's first line said "fertility shows birth levels… births
-    can change population characteristics", filler; replaced with the page's own facts 3.7-3.9)
-  - `ch7-l6-d1`: "A factory with materials but a missing machine part may stop production. This is
-    because a missing input can make production fall, and a disruption in the supply chain can stop
-    the whole production process." (page facts 6.3, 6.8)
-  - `ch3-l6-d1`: "Shivaji's seal carried a Sanskrit inscription instead of the usual Persian one, so
-    he used an Indian language for official identity. This is because he promoted Marathi by
-    commissioning the Rājya-Vyavahāra-Koṣha, a work that reduced foreign loanwords in Marathi
-    diplomatic language." (page facts 6.1-6.3; dropped the writer's circular "which means Indian
-    languages had an official place" tail)
-- **Applied:** `apply-question-fixes.py social-science-g8`: **applied 3, already in place 231,
-  needs source 0, missing 0, refused 0, unfair 0**.
-- **Pool:** g8 **369 → 308 uncovered** (98 → 74 batches); 73 g8 refusals cached (27 failed-the-second-read,
-  22 not-in-reply, 20 model-declined, 4 repeats-itself); all books otherwise unchanged.
-- **Yield, stated:** 3 lines from 70 questions in 24 batches.
+`tools/assemble-pack.py` and its mirror `tools/apply-images-direct.py`:
 
-## Tool fix (commit `9b9dc0b5`, `tools/lane-brief.py` only)
+- A lesson shows **only its own `images.json` entry**. A lesson with no entry shows **no picture**:
+  the "chapter's first good picture" fallback is gone.
+- `"none"` in `images.json` is an explicit refusal, and it also refuses a shared image.
+- `"share": true` on a picture is the only way one fills a lesson with no entry of its own: reserved
+  for a genuinely chapter-wide map or chart. **None are marked yet** — design decides per lesson
+  whether empty or drawn is right; add the flag where a chapter-wide image is honest.
+- A listed file missing on disk prints `picture file missing, skipped:` and leaves the lesson without
+  a picture (no borrow).
+- `find-images.py`, `check-images.py`, `image-sheet.py` now survive non-dict entries (the `"none"`
+  marker would otherwise crash on `.get`, `['credit']` or `['file']`); `find-images.py` also no longer
+  copies `"none"` onto `boss` or counts it as a picture.
 
-The brief's queue head was a **13 Dec 21:00** paragraph even though PLAYBOOK has a new queue every
-pass. Root cause: `queue_head()` matched the exact label `**Queue:**`; the integrator's labels now
-read `**Queue, worst first: #423**` / `**Queue next:**` / `**Queue: design's ...**`, so the regex
-matched none of them and the function fell through to the last old-format paragraph that happened to
-name the lane. Every lane's brief was pinned the same way. Now it reads any bold label starting with
-Queue, judges the lane on the clause that names it (and ignores "remain teach's" in another lane's
-line), and `build_brief()` prints the queue sentence above the 900-char excerpt because the sentence
-sits at the end of the entry where the excerpt cut it off. Checked: teach now gets
-`#423 (assembler picture rule, teach) then #424, #426, #431`; design gets its own 00:57 entry; fix
-gets the 23:15 line (`fix #389`). The wrapper script runs main's copy, so this takes effect after the
-integrator merges `shift/teach`.
+## Numbers (44 packs, 4,180 lessons incl. exam lessons and chapter challenges)
 
-## Verification
+- **Before:** 4,180/4,180 carried a `topicScene` (every lesson, by fallback).
+- **After (same rule simulated over the packs):** **2,892 keep their own picture; 1,288 lose a
+  borrowed one** = **679 regular lessons + 529 exam lessons + 80 chapter challenges**. The 679 matches
+  #424's measure exactly.
+- Worst books: hindi-g2 93, hindi-g1 75, science-g9 67, mathematics-g10 52, mathematics-g8 49.
+- 50 chapters had a single backfill picture covering 4–6 lessons (212 of the 679); the rest were
+  lessons whose own find-images pass found nothing that passed the look test.
 
-- `SPARKLE_SUBJECT=social-science-g8 python3 tools/assemble-pack.py` rebuilt; all three explanations
-  string-checked in the lane's `pack.json`.
-- `node tools/lesson-audit.mjs --book social-science-g8`: **47 flagged** (same-shape 47, no-interaction
-  15, long-prompt 4), **feedback-thin 0**. Catalogue full scan: **1,081 flagged** (848 same-shape /
-  618 no-interaction / 120 long-prompt / 111 feedback-thin), no-checkpoint 0.
-- Played `social-science-g8-ch3-l6` at 390x844 with `WRONG="official seal"`: 27 steps, celebrated
-  11/12; the wrong pick reads "Not quite" / "Sanskrit appeared on Shivaji's own seal." / the new
-  explanation verbatim.
-- `python3 tools/hindi-scan.py --live`: **0 lessons**; generated pack churn discarded before the commit.
+## Verified
+
+- Rebuilt `kannada-g3` (`SPARKLE_SUBJECT=kannada-g3 python3 tools/assemble-pack.py`): l1 keeps the
+  trumpet, l2 the lake; **l3, l4 (Ramanna), l5 (vowels), l6, exam and boss have no `topicScene`**.
+  `validate-pack.mjs` All good (only the pre-existing boss no-concept line).
+- Tested both new paths on `kannada-g3/ch01/images.json`, then restored and rebuilt clean: with l3
+  `"none"` and l4 marked `"share": true`, l3 stayed empty, l4 used its own picture and l5/l6/boss took
+  the shared one.
+- Played `kannada-g3-ch1-l4` at 390×844 with `play-lesson.mjs`: **26 steps, 12/12, celebrated**, no
+  HTTP/console errors; `topic scene: {"present":false}`. The hook is question + button with no empty
+  column; its lower half is plain white paper (shot `/tmp/teach423-0-hook.png`). The concept card
+  renders full width, no empty side column. Design owns the pictureless-hook look.
+- `node tools/lesson-audit.mjs`: **848 same-shape / 618 no-interaction / 120 long-prompt / 110
+  feedback-thin, no-checkpoint 0** — unchanged by this pass. `hindi-scan.py --live`: **0 lessons**.
+- `apply-images-direct.py kannada-g3 --dry`: 6 lessons would update (clears the stale borrowed scene).
+
+## Filed
+
+- **#445** (teaching, open): 31 lessons that lose their borrowed picture still tell a child to look at
+  "the picture" — full list in `work/qa/picture-refs-losing.json` (14 exam, 4 boss, 13 lesson cards).
+  Clear on-screen references (english-g3 ch4 l1/exam/boss; mathematics-g2 ch5-l2 c4; ch11-l2 c4 &
+  exam; mathematics-g4 ch6-exam; mathematics-g5 ch12-exam) need a prompt rewritten from the page's own
+  words; some hits are self-contained word problems ("a picture shows a chef driving a fire engine")
+  and should be read before touching. Not fixed this pass.
 
 ## For the integrator
 
-- **Merge `shift/teach`**: `9b9dc0b5` (`tools/lane-brief.py`) plus the handoff commit.
-- The three applied explanations are in the shared `work/` sources (`work/social-science-g8/ch13/deep.json`,
-  `ch07/deep.json`, `ch03/deep.json`) and the fix files are in `work/qa/question-fixes/social-science-g8/`;
-  the publish rebuilds and carries them.
+- **Merge `shift/teach`** (`67c6b9cc`, 5 tools; generated pack churn discarded).
+- The publish rebuild carries the rule. After it, verify live: `kannada-g3-ch1-l4` and `-l5` have no
+  scene and no trumpet; `kannada-g3-ch1-l1` still shows the trumpet; expect ~1,288 lessons without a
+  scene (2,892 with).
+- Design: pictureless hooks on 1,288 lessons are a visible layout class; the ruling leaves empty-vs-
+  drawn to design. If a chapter has a genuinely chapter-wide map/chart, mark `"share": true` on that
+  one picture in its `images.json`.
 
 ## What is left
 
-- **The brief's next item is #423, not the sweep:** the assembler picture rule (`images.json` explicit
-  `none` for a lesson with no honest picture, `share: true` only for a genuinely chapter-wide image;
-  stop the borrow-the-first-picture default). Then #424, #426.
-- **g8 has 308 uncovered in 74 batches left** (two more 12-batch chunks); then the rest of the pool
-  (richest: `social-science-g10` 493, `social-science-g7` 409, `hindi-g1` 367, `english-g3` 365).
-- After that: #409 (14 live circular tails), #382, #387, #366, #326, #276.
+- **#426** (english-g2 ch1 l1 rote contradiction questions with nonsense distractors), then **#445**
+  (31 picture-reference cards), then the rest of g8's 74 batches → #409 → #382 → #387 → #366.
+- `social-science-g8` pool: 308 uncovered in 74 batches.
 
 ## Rules that cost money
-- Under ~50 tool calls and an hour: cost is calls x context, so the tail of a long pass is the expensive part.
-- One call that returns ten things, not ten calls that return one. Never paste a whole pack or a whole audit log into the conversation.
+
+- Under ~50 tool calls and an hour: cost is calls x context, so the tail of a long pass is the
+  expensive part.
+- One call that returns ten things, not ten calls that return one. Never paste a whole pack or a
+  whole audit log into the conversation.
 - One item, finished, committed, handoff written. Half a card is worse than none.

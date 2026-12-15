@@ -1,5 +1,5 @@
 {
- "next": 445,
+ "next": 446,
  "items": [
   {
    "id": 1,
@@ -8514,9 +8514,19 @@
    "kind": "design",
    "found_by": "integrator",
    "found_at": "2026-12-14 18:17",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live build fb5694d3: l4 and l5 carry media/ch1-l1-painted-tin-trumpet because the fallback shares the chapter's first picture; #415's fix moved the wrong-picture problem from all seven lessons to the two with no picture of their own",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-15 09:58",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Rule changed in tools/assemble-pack.py + tools/apply-images-direct.py: no implicit borrow; explicit 'none' and 'share': true supported (tested both, then restored). Rebuilt kannada-g3 ch1: l4 (Ramanna) and l5 (vowels) have no topicScene, l1/l2 keep their own; hook renders clean at 390x844."
+    }
+   ],
+   "fixed_at": "2026-12-15 09:58",
+   "fix_commit": "67c6b9cc",
+   "fix_evidence": "Rule changed in tools/assemble-pack.py + tools/apply-images-direct.py: no implicit borrow; explicit 'none' and 'share': true supported (tested both, then restored). Rebuilt kannada-g3 ch1: l4 (Ramanna) and l5 (vowels) have no topicScene, l1/l2 keep their own; hook renders clean at 390x844."
   },
   {
    "id": 424,
@@ -8525,9 +8535,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-14 19:21",
-   "status": "open",
+   "status": "fixed",
    "evidence": "",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-15 09:58",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Measured over 44 packs / 4,180 lessons: 1,288 borrowed topicScenes drop (679 lessons + 529 exam lessons + 80 boss entries), 2,892 keep their own; matches #424's 679 non-exam. java-g3 rebuilt + played (26 steps, 12/12) with no scene."
+    }
+   ],
+   "fixed_at": "2026-12-15 09:58",
+   "fix_commit": "67c6b9cc",
+   "fix_evidence": "Measured over 44 packs / 4,180 lessons: 1,288 borrowed topicScenes drop (679 lessons + 529 exam lessons + 80 boss entries), 2,892 keep their own; matches #424's 679 non-exam. java-g3 rebuilt + played (26 steps, 12/12) with no scene."
   },
   {
    "id": 425,
@@ -8945,6 +8965,17 @@
    "found_at": "2026-12-15 04:13",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 445,
+   "title": "31 lessons that lose their borrowed picture tell a child to look at a picture: their cards point at an illustration the app will not draw",
+   "where": "work/qa/picture-refs-losing.json (english-g3 ch4 l1/exam/boss 'look closely at the games in the picture'; mathematics-g2 ch11-l2 c4 'how many children are in the picture'; mathematics-g2 ch5-l2 c4 '6 vertical lines in the picture'; 14 exam, 4 boss, 13 lesson cards)",
+   "kind": "teaching",
+   "found_by": "teach",
+   "found_at": "2026-12-15 09:58",
+   "status": "open",
+   "evidence": "Found while applying #423/#424: these lessons have no images.json entry of their own, so the borrowed picture disappears on the next publish. Some hits are self-contained word problems ('a picture shows a chef driving a fire engine') and need reading; the clear on-screen references need a prompt rewritten in the page's own words, not an image.",
    "history": []
   }
  ]
