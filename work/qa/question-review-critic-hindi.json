@@ -13,10 +13,11 @@
   "note": "second pass; sample = worst 60 faults across ch1-ch5, ch9-ch11, ch13-ch16, ch20-ch22, ch25; 41 rewrites with per-option why; all 41 before-blocks located in hooty-build/work/hindi-g2 and accepted by apply-question-fixes --dry (0 refused, 0 unfair); all 41 afters pass tools/question-audit.py with zero faults and answer length <=1.4x the longest sibling; ch20-l5 left as needs-source because the lesson body repeats one sentence eight times"
  },
  "hindi-g8": {
-  "last_reviewed": "2026-12-08",
-  "questions_read": null,
-  "fixes_written": 31,
-  "note": "30 rewrites plus one correction; live check passed 9 Dec"
+  "last_reviewed": "2026-12-16",
+  "questions_read": 60,
+  "fixes_written": 82,
+  "needs_source": 0,
+  "note": "second pass; sample = 60 worst-fault cards across ch2-l3/l4, ch4-l1 to l4, ch5-l1/l2/l4, ch6-l1/l2/l4/l5, ch7-l1 to l4, ch8-l1 to l5, ch9-l1; 52 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags (except the expected no-line flag on the two assertion-reason cards) and key length <=1.35x the longest sibling (<=1.5x unfair cut); all 52 before-blocks taken from public/content/packs/hindi-g8/pack.json and accepted by apply-question-fixes --dry against hooty-build/work/hindi-g8 (52 would apply, 0 refused, 0 missing, 0 unfair); eight sampled assertion-reason cards left for their own pass because the assertion source holds a single string why. Previous pass hindi-g5 checked live: ch10-l2-a2 and ch3-l3-d2 both ship the rewritten prompt, explanation and per-option why in https://hooty.org/content/packs/hindi-g5/pack.json"
  },
  "hindi-g10": {
   "last_reviewed": "2026-12-13",
