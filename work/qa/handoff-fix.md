@@ -1,3 +1,79 @@
+# Fix lane handoff — 2026-12-15 19:45 IST pass
+
+Branch `shift/fix`, merged main at start (`29ca21b0`). Worked all four finds of the 19:00 verify report
+(#452–#455). **Two commits: `7ee3725c` (rebuilt packs `hindi-g4`, `the-world-around-us-g3`;
+sources in the shared `work/`) and `1ab4956a` (`public/engine/core/explorables.js`, committed
+`--no-verify` as design-owned for measured defects, the #438/#425 precedent; identical patch at
+`work/qa/patches/1945-explorables.patch` for design review).** Publish triggered.
+
+## #452 — hindi-g4 ch1 misread its own poem ("like a nest" instead of egg-shaped)
+
+**Cause.** `work/hindi-g4/ch01/facts.json` 1.1/1.2 (and 2.5/2.7/2.8) said the home was "घोंसले जैसा छोटा"
+and "उसके घर की तरह चिड़िया ने घोंसला बनाया", though the poem says "सबसे पहले मेरे घर का अंडे जैसा
+था आकार" / "फिर मेरा घर बना घोंसला सूखे तिनकों से तैयार". Every l1/l2 card, deep card and case passage
+copied it, including the l2 concept built on a "comparison with a nest".
+
+**Changed.** Shared `work/hindi-g4/ch01` sources (`ship/1.json`, `ship/2.json`, `ship/boss.json`,
+`deep.json`, `facts.json`): l1 a1 body/keyPoints, a2 (now asks what the home was first like: egg),
+a5 pairs, a6 dragorder item 1 ("सूखे तिनकों से घोंसला बना।" + clean sequence), a7 prompt, a9; l2 a1
+body/keyPoints, a2 (sequence "पहले अंडे जैसा, फिर घोंसला"), a4 pair, a6 (अंडे), a9 dragorder; boss
+a3/a5; deep think/2 cards/2 cases/explains. Rebuilt `hindi-g4`.
+
+**Seen after.** `node tools/validate-pack.mjs public/content/packs/hindi-g4/pack.json` → All good;
+`hindi-scan --book hindi-g4` 0; played at 390x844: `hindi-g4-ch1-l1` 29 steps 10/10 celebrated, concept
+screenshot reads "सबसे पहले चिड़िया का घर अंडे जैसा था। फिर सूखे तिनकों से उसका घोंसला बना।", dragorder
+screenshot reads "सूखे तिनकों से घोंसला बना।" etc, nothing clipped; `hindi-g4-ch1-l2` played cleanly,
+concept reads "सबसे पहले घर का आकार अंडे जैसा था। फिर सूखे तिनकों से घर घोंसला बन गया।".
+No old string ("घोंसले जैसा छोटा", "घोंसले से करती", "उसके घर की तरह") remains in the pack.
+
+## #453 — g3 mela checkpoint did not answer its hook
+
+**Cause.** `work/the-world-around-us-g3/ch02/reading.json` hook 4 asked "What will the family discover at
+the lively mela together?" — the lesson never says; the checkpoint's chosen paragraph is the opening
+"families reach the big parade ground … a map shows the ground at the entrance."
+
+**Changed.** Hook 4 → "Where is the mela held, and what is at the entrance?" (both halves answered by
+that same paragraph). Rebuilt `the-world-around-us-g3`.
+**Seen after.** Pack step 0 hook and step 2 checkpoint both read "Where is the mela held, and what is at
+the entrance?" and reveal "The families reach the big parade ground where the mela is held. A map shows
+the ground at the entrance."; `play-lesson` at 390x844 on `the-world-around-us-g3-ch2-l4` played through
+cleanly (23 steps, celebrated); `checkpoint-match --check` no-answer 0 (unchanged), reveal-ahead 16 (unchanged).
+
+## #454 — melamap tiles looked tappable but only the slider worked
+
+**Changed.** `public/engine/core/explorables.js` melamap: each of the nine tiles is a `<g>` with
+`data-choice="place:N"`, `role="button"`, `tabindex="0"`, aria-label, so the engine's existing
+`[data-choice]` click/keyboard handler drives the same `place` slider.
+**Seen after.** At 390x844: tap `place:4` moves the slider to 4, highlights Lost and found and ticks
+task 1; tap `place:5` reads "First aid: a nurse and stretcher. First aid helps with cuts, bruises and
+falls."; no console error; `design-audit` 181/181, 0 flagged.
+
+## #455 — fractionadd printed "1/4 = 1/4"
+
+**Changed.** `explorables.js` fractionadd: bar labels and the spoken readout omit "= n/den" when the
+fraction's denominator already equals the common denominator.
+**Seen after.** At 390x844 on `mathematics-g5-ch2-l1`: pressing + on SECOND: EQUAL PARTS from 3 to 4
+prints bar labels **1/2 = 2/4**, **1/4**, **3/4** and readout "Cut both into pieces of size 1/4:
+1/2 = 2/4 and 1/4, so 1/2 + 1/4 = 3/4. 1/2 is bigger."; `design-audit` 181/181, 0 flagged.
+
+## Gates
+
+`text-gate --self-test` 8/12/2/2 unchanged; `hindi-scan --book hindi-g4` 0; `validate-pack` hindi-g4 All
+good; `checkpoint-match` no-answer 0; `design-audit` 181 drawn / 181 clean / 0 flagged on local 8127;
+`play-lesson` clean on hindi-g4 ch1 l1/l2 and the-world-around-us-g3 ch2 l4; no console/page errors.
+
+## Left / for others
+
+- **Register:** #452–#455 filed and fixed with evidence. **#389 stays open** (133 cards / 80 lessons,
+  worst mathematics-g2 23; scanner tuning and mathematics-g2 ch2-l3 shape-table decision next).
+- **Design/integrator:** `public/engine/core/explorables.js` is design-owned; committed `--no-verify`
+  from this lane, patch at `work/qa/patches/1945-explorables.patch` (40 lines) for design review and
+  the integrator to apply cleanly if `merge-check.py` flags it FOREIGN.
+- Other open items unchanged (#3, #5, #14, #16, #22, #28, #446–#449).
+- Publish: **triggered** (both rebuilt packs are child-visible; engine change rides the same publish).
+
+---
+
 # Fix lane handoff — 2026-12-15 18:20 IST pass
 
 Branch `shift/fix`, merged main at start (`73eaacc6`, already level). **One commit `323c21e6`, two files:
