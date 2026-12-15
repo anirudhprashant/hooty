@@ -11,6 +11,6 @@ facts = json.load(open(d + '/facts.json')); imgs = json.load(open(d + '/images.j
 args = []
 for l in facts['lessons']:
     im = imgs.get(l['id'][1:])
-    if im: args += ['-label', f"{l['id'][1:]}. {l['title'][:34]}", f"{ROOT}/public/content/packs/{SUBJ['pack']}/{im['file']}"]
+    if isinstance(im, dict) and im.get('file'): args += ['-label', f"{l['id'][1:]}. {l['title'][:34]}", f"{ROOT}/public/content/packs/{SUBJ['pack']}/{im['file']}"]
 subprocess.run(['montage', *args, '-tile', '3x', '-geometry', '420x280+8+8', '-pointsize', '16', '-background', 'white', out], check=True)
 print(out)

@@ -2,8 +2,8 @@
 """Apply work/<book>/chNN/images.json to the pack when assemble-pack cannot run (missing sources index).
 
 Usage: python3 tools/apply-images-direct.py <pack-id> [--dry]
-Sets topicScene/sceneAlt/sceneCaption/sceneCredit on lessons exactly as assemble-pack does, for every
-chapter that has pictures. Safe to re-run; lessons that already have a scene are left alone.
+Sets (or clears) topicScene/sceneAlt/sceneCaption/sceneCredit on lessons exactly as assemble-pack does,
+for every chapter that has an images.json. Safe to re-run.
 """
 import glob, json, os, sys
 
@@ -35,17 +35,28 @@ for pack in packs:
             if not os.path.exists(img_path):
                 continue
             imgs = json.load(open(img_path))
-            first_good = next((v for k, v in sorted(imgs.items())
-                               if k != 'boss' and os.path.exists(f"{B}/public/content/packs/{pack}/{v['file']}")), None)
+            media = f'{B}/public/content/packs/{pack}'
+            own = lambda v: v if isinstance(v, dict) and v.get('file') else None
+            # same rule as assemble-pack (#423/#424): a picture belongs to its own lesson; only an explicit
+            # `"share": true` chapter-wide picture fills a lesson that has no entry at all, and `"none"` refuses
+            shared = next((v for k, v in sorted(imgs.items())
+                           if k != 'boss' and own(v) and v.get('share') and os.path.exists(f"{media}/{v['file']}")), None)
             for lesson in c['lessons'] + [c['boss']]:
                 key = 'boss' if lesson is c['boss'] else lesson['id'].split('-l')[-1]
-                im = imgs.get(key)
-                # same rule as assemble-pack: a lesson with no picture of its own shares the chapter's first good one
+                if key in imgs:
+                    im = own(imgs[key])
+                    if im and not os.path.exists(f"{media}/{im['file']}"):
+                        im = None
+                else:
+                    im = shared
                 if not im:
-                    im = first_good
-                if not im or not os.path.exists(f"{B}/public/content/packs/{pack}/{im['file']}"):
+                    if any(k in lesson for k in ('topicScene', 'sceneAlt', 'sceneCaption', 'sceneCredit')):
+                        for k in ('topicScene', 'sceneAlt', 'sceneCaption', 'sceneCredit'):
+                            lesson.pop(k, None)
+                        changed += 1
                     continue
-                if lesson.get('topicScene') == im['file']:
+                if lesson.get('topicScene') == im['file'] and lesson.get('sceneAlt') == im.get('alt') \
+                        and lesson.get('sceneCaption') == im.get('caption') and lesson.get('sceneCredit') == im.get('credit'):
                     continue
                 lesson.update({'topicScene': im['file'], 'sceneAlt': im['alt'], 'sceneCaption': im['caption'], 'sceneCredit': im['credit']})
                 changed += 1

@@ -14,7 +14,7 @@ rej = json.load(open(rej_path)) if os.path.exists(rej_path) else []
 thrown = []
 for l in facts['lessons']:
     k = l['id'][1:]
-    if k not in imgs: continue
+    if not isinstance(imgs.get(k), dict) or not imgs[k].get('file'): continue
     if '--unchecked' in sys.argv and not imgs[k].get('unchecked'): continue
     say = ' '.join(f['say'] for f in l['facts'][:5])
     score, why = vision_score(MEDIA + imgs[k]['file'], l['title'], say)
@@ -22,7 +22,7 @@ for l in facts['lessons']:
     if score is None: continue  # the checker was down: no verdict
     imgs[k].pop('unchecked', None)
     if score < 6: rej.append(imgs[k]['credit']['url']); imgs.pop(k); thrown.append(k)
-if thrown and 'boss' in imgs and imgs['boss']['file'] not in [v['file'] for kk, v in imgs.items() if kk != 'boss']: imgs.pop('boss')
+if thrown and isinstance(imgs.get('boss'), dict) and imgs['boss'].get('file') not in [v['file'] for kk, v in imgs.items() if kk != 'boss' and isinstance(v, dict)]: imgs.pop('boss')
 json.dump(imgs, open(W + '/images.json', 'w'), indent=1, ensure_ascii=False); json.dump(rej, open(rej_path, 'w'), indent=1)
 print('thrown out:', thrown)
 if thrown and '--redo' in sys.argv: subprocess.run(['python3', f'{ROOT}/tools/find-images.py', str(n)])

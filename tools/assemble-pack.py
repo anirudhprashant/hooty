@@ -88,18 +88,30 @@ for d in sorted(glob.glob(f'{WORK}/ch*/ship')):
     unit['chapters'].append(chapter)
     g = json.load(open(f'{d}/../glossary.json'))
     gloss['terms'] += [t for t in g['terms'] if t['term'].lower() not in seen and not seen.add(t['term'].lower())]
-# pictures (tools/find-images.py): a credited, accurate topic picture for every lesson and the chapter challenge
+# pictures (tools/find-images.py): a credited, accurate topic picture for every lesson and the chapter challenge.
+# A picture belongs to the lesson it was found for (#423/#424): the old default lent the chapter's first good
+# picture to every lesson that had none, so 679 lessons showed a classmate's picture (Rutherford captioned
+# with Acharya Kanada's illustration, a forest story with a tin trumpet). A lesson with no picture of its own
+# shows none: `"none"` in images.json is an explicit refusal, and only a picture marked `"share": true`
+# (a genuinely chapter-wide map or chart) is shown on a lesson that has no entry of its own.
+def _own_picture(v):
+    return v if isinstance(v, dict) and v.get('file') else None
+
 for u in pack['units']:
     for c in u['chapters']:
         f = f'{WORK}/ch{num(c):02d}/images.json'
         if not os.path.exists(f): continue
         imgs = json.load(open(f))
+        shared = next((v for k, v in sorted(imgs.items())
+                       if k != 'boss' and _own_picture(v) and v.get('share') and os.path.exists(P + v['file'])), None)
         for lesson in c['lessons'] + [c['boss']]:
-            im = imgs.get('boss' if lesson is c['boss'] else lesson['id'].split('-l')[-1])
-            if not im:  # nothing passed the look test for this lesson: share the chapter's first good picture
-                im = next((v for k, v in sorted(imgs.items()) if k != 'boss' and os.path.exists(P + v['file'])), None)
-            if im and not os.path.exists(P + im['file']):
-                print('picture file missing, skipped:', im['file']); im = next((v for k, v in sorted(imgs.items()) if k != 'boss' and os.path.exists(P + v['file'])), None)
+            key = 'boss' if lesson is c['boss'] else lesson['id'].split('-l')[-1]
+            if key in imgs:  # explicit "none", null or a picture: never borrow for a lesson that answered
+                im = _own_picture(imgs[key])
+                if im and not os.path.exists(P + im['file']):
+                    print('picture file missing, skipped:', im['file']); im = None
+            else:
+                im = shared
             if im:
                 lesson.update({'topicScene': im['file'], 'sceneAlt': im['alt'], 'sceneCaption': im['caption'], 'sceneCredit': im['credit']})
 
