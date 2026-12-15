@@ -1,5 +1,5 @@
 {
- "next": 452,
+ "next": 456,
  "items": [
   {
    "id": 1,
@@ -9103,6 +9103,90 @@
    "fix_evidence": "commit a96f5fad on shift/design: public/engine/core/hookscene.js (new) draws the current guide wondering on a hill, app.js adds figure.lesson__scene--drawn when a hook lesson has no topicScene and no HOOK_ART, i18n hookArt en/hi/kn, ui.css sizes the drawn scene like a photo (phone flex fills leftover height; 16:10 tablet band; square desktop side column), hides the duplicate avatar badge and pins actions 16px from the hint. Measured 390x844 doc 844 on 37 sampled pictureless hooks incl. the longest questions, 600x900 doc 900, 768x1024 16:10 crop keeps sun/bubble/guide, desktop 1280 side column 378x378; Hindi and Kannada hooks fit; hook-audit 44/44 0 below fold; design-audit 181/0; fold-audit 181/0; play-lesson clean on mathematics-g2-ch1-l6 at 390 and 600.",
    "verified_at": "2026-12-15 17:15",
    "verify_evidence": "hooty.org build 87d2264e (2026-12-15T11:37:09Z), 390x844: english-g2-ch1-l1 hook shows the drawn sunrise meadow with the yellow guide, orange ? thought bubble, sun and hills; question card and Let's find out button fully on screen, no clipping; mathematics-g2-ch1-l6 gate locally 38 steps clean, scene 344x368, button 724..780."
+  },
+  {
+   "id": 452,
+   "title": "hindi-g4 ch1 l1/l2 misread the poem: home was egg-shaped (अंडे जैसा) then became a nest, and dragorder item 1 is ungrammatical",
+   "where": "work/hindi-g4/ch01 ship/1.json ship/2.json ship/boss.json deep.json facts.json; hindi-g4-ch1-l1 step 1/6 and l2",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 20:07",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-15 20:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "work/hindi-g4/ch01 sources (ship/1.json, ship/2.json, ship/boss.json, deep.json, facts.json) rewritten to the poem: home first अंडे जैसा, then सूखे तिनकों का घोंसला; l1 a1/a2/a5/a6/a7/a9 and l2 a1/a2/a4/a6/a9 plus boss a3/a5 and deep cards/cases fixed; rebuilt pack; played l1 29 steps 10/10 and l2 at 390x844, concept and dragorder screenshots read clean; validate-pack hindi-g4 All good; hindi-scan hindi-g4 0"
+    }
+   ],
+   "fixed_at": "2026-12-15 20:07",
+   "fix_commit": "7ee3725c",
+   "fix_evidence": "work/hindi-g4/ch01 sources (ship/1.json, ship/2.json, ship/boss.json, deep.json, facts.json) rewritten to the poem: home first अंडे जैसा, then सूखे तिनकों का घोंसला; l1 a1/a2/a5/a6/a7/a9 and l2 a1/a2/a4/a6/a9 plus boss a3/a5 and deep cards/cases fixed; rebuilt pack; played l1 29 steps 10/10 and l2 at 390x844, concept and dragorder screenshots read clean; validate-pack hindi-g4 All good; hindi-scan hindi-g4 0"
+  },
+  {
+   "id": 453,
+   "title": "the-world-around-us-g3-ch2-l4 checkpoint asks 'What will the family discover at the lively mela together?' and reveals only the mela ground setting",
+   "where": "work/the-world-around-us-g3/ch02/reading.json hook 4; the-world-around-us-g3-ch2-l4 step 0 then step 2",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 20:07",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-15 20:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "work/the-world-around-us-g3/ch02/reading.json hook 4 is now 'Where is the mela held, and what is at the entrance?'; rebuilt pack: step 0 hook and step 2 checkpoint ask that and reveal 'The families reach the big parade ground where the mela is held. A map shows the ground at the entrance.'; checkpoint-match no-answer 0 unchanged"
+    }
+   ],
+   "fixed_at": "2026-12-15 20:07",
+   "fix_commit": "7ee3725c",
+   "fix_evidence": "work/the-world-around-us-g3/ch02/reading.json hook 4 is now 'Where is the mela held, and what is at the entrance?'; rebuilt pack: step 0 hook and step 2 checkpoint ask that and reveal 'The families reach the big parade ground where the mela is held. A map shows the ground at the entrance.'; checkpoint-match no-answer 0 unchanged"
+  },
+  {
+   "id": 454,
+   "title": "melamap's nine tiles look tappable but only the slider works (no data-choice on the tile groups)",
+   "where": "public/engine/core/explorables.js melamap draw; the-world-around-us-g3-ch2-l4 step 4",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-15 20:07",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-15 20:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "public/engine/core/explorables.js melamap: each of the nine tiles wrapped in a g with data-choice place:i, role=button, keyboard focus; measured at 390x844: clicking place:4 moves slider to 4 and readout to lost and found, clicking place:5 reads first aid and ticks task; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch"
+    }
+   ],
+   "fixed_at": "2026-12-15 20:07",
+   "fix_commit": "1ab4956a",
+   "fix_evidence": "public/engine/core/explorables.js melamap: each of the nine tiles wrapped in a g with data-choice place:i, role=button, keyboard focus; measured at 390x844: clicking place:4 moves slider to 4 and readout to lost and found, clicking place:5 reads first aid and ticks task; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch"
+  },
+  {
+   "id": 455,
+   "title": "fractionadd prints the tautology '1/4 = 1/4' on a bar label and in the readout when its denominator already equals the common denominator",
+   "where": "public/engine/core/explorables.js fractionadd draw; mathematics-g5-ch2-l1 step 9",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-15 20:07",
+   "status": "fixed",
+   "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-15 20:07",
+     "to": "fixed",
+     "why": "",
+     "evidence": "public/engine/core/explorables.js fractionadd: bar labels and readout drop the '= n/den' half when d === den; measured at 390x844 on mathematics-g5-ch2-l1: second equal parts 3 -> 4 now prints bar labels 1/2 = 2/4, 1/4, 3/4 and readout 'Cut both into pieces of size 1/4: 1/2 = 2/4 and 1/4, so 1/2 + 1/4 = 3/4'; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch"
+    }
+   ],
+   "fixed_at": "2026-12-15 20:07",
+   "fix_commit": "1ab4956a",
+   "fix_evidence": "public/engine/core/explorables.js fractionadd: bar labels and readout drop the '= n/den' half when d === den; measured at 390x844 on mathematics-g5-ch2-l1: second equal parts 3 -> 4 now prints bar labels 1/2 = 2/4, 1/4, 3/4 and readout 'Cut both into pieces of size 1/4: 1/2 = 2/4 and 1/4, so 1/2 + 1/4 = 3/4'; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch"
   }
  ]
 }
