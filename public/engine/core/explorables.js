@@ -7386,7 +7386,8 @@ export const WIDGETS = {
     subject: 'science',
     about: 'A map of the mela ground: the entrance with its map, food stalls, rides, games, the stage, the lost and found booth, first aid, the police post and the toilets. For reading a map of a place, and knowing where to go if you are lost or hurt.',
     params: {},
-    sliders: [['place', 'Which place on the map? (slide to look around)', 0, 8, 1, 0]],
+    sliders: [['place', 'Which place on the map?', 0, 8, 1, 0]],
+    drawnControls: ['place'],
     draw(v) {
       const places = [
         { n: 'Food stalls', note: 'hot food and sweets', icon: 'food' },
