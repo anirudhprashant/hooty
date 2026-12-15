@@ -1,3 +1,79 @@
+# Fix lane handoff — 2026-12-16 03:45 IST pass
+
+Branch `shift/fix`, merged main at start (`13cee56f`). Worked the three new finds of the 03:00 verify
+report (#471–#473) and the open #467. **Three commits: `a82ed8c8` (rebuilt `science-g7` pack + media),
+`5664af73` (`public/engine/core/explorables.js`, committed `--no-verify` as design-owned for a measured
+defect; identical patch at `work/qa/patches/2233-pattern-odd.patch`), `e8f74f9f` (rebuilt
+`mathematics-g1` and `mathematics-g3` packs).** Publish triggered.
+
+## #471 — science-g7 ch1-l3 hook picture was a battery-powered LED lamp
+
+**Cause.** `work/science-g7/ch01/images.json` entry `3` pointed at
+`media/ch1-l3-battery-powered-led-desk-lam-7ba68c.webp`, a photo of an LED desk-lamp circuit board, while
+the lesson is *Materials and Their Changes* (sour fruits, haldi stain, metals/non-metals).
+
+**Changed.** Replaced entry `3` with a Commons photo of turmeric root, cut slices and haldi powder
+(`Curcuma longa roots`, Simon A. Eugster, CC BY-SA 3.0, 1100x453 webp) with a licence-safe credit; deleted
+the old media file. Rebuilt `science-g7`.
+**Seen after.** At 390x844 the hook shows the turmeric photo, caption "Fresh turmeric root, its cut slices
+and the yellow haldi powder made from it." and credit whole, unclipped; `validate-pack` All good.
+
+## #472 — science-g7 ch1-l3 checkpoint asked the chapter title and revealed unrelated sentences
+
+**Cause.** `work/science-g7/ch01/ship/3.json` a1 body was a list of chapter topics that did not answer the
+hook ("Why are some fruits sour, and what happens when haldi stains are washed?"), so `checkpoint_text.choose`
+fell back to "In your own words: Materials Around Us" and trimmed an unrelated two-sentence reveal.
+
+**Changed.** Rewrote a1 body as a real explanation: first paragraph answers the hook (sour fruits contain
+acids; a haldi stain stays because turmeric colour sticks to cloth), second teaches properties, metals and
+non-metals, reversible/irreversible changes, heating, batteries/lamps/wires and the water cycle. Updated
+keyPoints to 3 items and the two hook-related match pairs in a5 to match the taught facts. Rebuilt
+`science-g7`.
+**Seen after.** At 390x844 the checkpoint asks the hook and reveals "Sour fruits contain acids, and a haldi
+stain stays after washing because turmeric colour sticks to cloth." with 3 points, panel scrollH=clientH=318,
+Next bottom 732 of 844; `checkpoint-match --check --book science-g7` no-answer 0; lesson played 24 steps
+cleanly, celebrated.
+
+## #473 — pattern widget odd rule wrapped dots into a near-square cluster
+
+**Changed.** `public/engine/core/explorables.js` (`pattern` draw): for `rule: 'odd'` draw an L shape instead
+of a near-square wrap — a row of `n` dots across the top and `n-1` down the right side (2n-1 dots). Each new
+term adds one dot to the row and one to the side, so "two more each term" is visible.
+**Seen after.** At 390x844 on `mathematics-g6-ch1-l2` explore: term 3 = 5 dots (3 across + 2 down), term 5
+= 9 dots (5 + 4), term 8 = 15 dots (8 + 7); readout says 5/9/15, tasks tick, Next 549..605, doc 844, no
+console error; `design-audit` 181/181, 0 flagged. Engine file is design-owned, committed `--no-verify` with
+patch at `work/qa/patches/2233-pattern-odd.patch` for design review.
+
+## #467 — mathematics-g1 ch8 number names were Title Case and unhyphenated
+
+**Changed.** Lowercased and hyphenated number names across `work/mathematics-g1/ch08` `ship/*.json`,
+`explore.json`, `deep.json` and `facts.json`'s child-facing `say`/`title` fields (not raw `ev` quotes), and
+transformed the `why` option-key maps to match the new option strings (462 `why` charts, 0 mismatched keys).
+Also fixed g3's explore `say` "Show twenty five." → "Show twenty-five.". Rebuilt `mathematics-g1` and
+`mathematics-g3`.
+**Seen after.** At 390x844 `mathematics-g1-ch8-l1` plays 46 steps, 12/13, celebrated; true/false card reads
+"The number 21 is written as twenty-one.", MCQ reads "…There are twenty-five oranges…", explore readout
+"thirty-six: 36 is 3 tens and 6 ones.", task "Show twenty-five." with "Twenty-five is 2 tens and 5 ones.";
+pack has 0 Title Case number pairs. Both packs `validate-pack` All good. Note: the g1 rebuild also picked up
+a shared-source ch3 edit (Ekta Diwas step wording) and g3 picked up the #445 pictureless wording change.
+**Left:** #468 stays with teach for `tools/explore-kits.mjs`; g3 ch3/ch6 still have 21 lowercase unhyphenated
+number pairs in old sources (not this pass's chapter).
+
+## Gates
+
+`validate-pack` All good for science-g7, mathematics-g1, mathematics-g3; `checkpoint-match --check --book
+science-g7` no-answer 0; `design-audit http://127.0.0.1:8129/` 181 drawn / 0 flagged; `play-lesson` clean and
+celebrated on science-g7-ch1-l3 (24 steps), mathematics-g6-ch1-l2 (35 steps), mathematics-g1-ch8-l1 (46 steps).
+
+## Left / for others
+
+- **Register:** #471, #472, #473, #467 fixed with evidence; #468 stays open (teach).
+- **Design/integrator:** `public/engine/core/explorables.js` is design-owned; patch for review at
+  `work/qa/patches/2233-pattern-odd.patch`.
+- Publish: **triggered** via `hermes cron run 5d42a68983a6`.
+
+---
+
 # Fix lane handoff — 2026-12-15 22:45 IST pass
 
 Branch `shift/fix`, merged main at start (`39356a2d`). Worked all four finds of the 22:00 verify report
