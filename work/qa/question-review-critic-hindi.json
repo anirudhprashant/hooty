@@ -53,11 +53,11 @@
   "note": "third pass; sample = the 60 worst-fault cards across ch1 (l2-l6), ch2 (l1,l2,l4), ch3 (l1-l3), ch4 (l1,l4), ch5 (l1,l4,l5 incl exam x2), ch6 (l1,l2,l4), ch7 (l1-l4), ch9-l5, ch13-l2; 15 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags and key length <=1.36x the longest sibling (<=1.5x unfair cut); all 15 before-blocks match hooty-build/work/hindi-g4 ship copies and ch5-l4-x2 matches deep.json extras.case, accepted by apply-question-fixes --dry (0 refused, 0 missing, 0 unfair); needs-source left alone: ch2-l4-a2 (idiom पाला पड़ना never glossed) and ch9-l5-a8 (jalebi चटकना with no stated cause). Previous pass hindi-g10 checked live: 3 of 3 rewrites present in pack.json with the key at the answer index."
  },
  "hindi-g5": {
-  "last_reviewed": "2026-12-11",
+  "last_reviewed": "2026-12-15",
   "questions_read": 60,
-  "fixes_written": 40,
+  "fixes_written": 53,
   "needs_source": 0,
-  "note": "sample 60 across ch1-ch6 (ch1 all six lessons, ch2 all six, ch5 l1-l5, ch6 l1-l6); 40 rewrites with per-option why; all 40 before-blocks verified against hooty-build/work/hindi-g5 sources, all 40 afters pass tools/question-audit.py with zero faults and answer length <=1.5x (three later shortened below 1.4x)"
+  "note": "second pass; sample = 60 worst-fault cards across ch1-ch11 (ch3 l3-l6 incl exam, ch4 l1-l5, ch5-l4 exam, ch6 l4-l6, ch7 l1-l6, ch8 l1-l4, ch9 l1,l3,l4,l6 + l3 exam, ch10 l1,l2, ch11 l1-l2); 13 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags and key length <=1.27x the longest sibling (<=1.5x unfair cut); before-blocks taken from public/content/packs/hindi-g5/pack.json, accepted by apply-question-fixes --dry against hooty-build/work/hindi-g5 (13 would apply, 0 refused, 0 missing, 0 unfair); worst shapes fixed: definition-recall ch6-l4-a8 and ch7-l4-a2, permutation pairs ch3-l3-d2 and ch4-l1-a5, 90-char exam keys ch5-l4-x1 and ch9-l3-x1, a card whose key is absent from the body ch8-l4-a8; previous pass hindi-g9 checked live: ch2-l1-a2 and ch3-l3-a7 both ship the rewritten prompt and three per-option why lines in https://hooty.org/content/packs/hindi-g9/pack.json"
  },
  "hindi-g7": {
   "last_reviewed": "2026-12-12",
