@@ -3408,7 +3408,7 @@
    "kind": "data",
    "found_by": "question-critic",
    "found_at": "2026-12-01 02:32",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "mathematics-g2-ch2-l3-d3 needs after: null because the chapter's facts name the solids and the table columns only; the applier read record['after'] and raised. Now reports 'needs-source' and exits 0",
    "history": [
     {
@@ -3416,11 +3416,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "apply-question-fixes.py mathematics-g2: 'applied 28, already in place 0, needs source 1, missing 0, refused 0', exit 0; the needs-source record is mathematics-g2-ch2-l3-d3"
+    },
+    {
+     "at": "2026-12-16 04:36",
+     "to": "verified",
+     "why": "",
+     "evidence": "integrator run of tools/apply-question-fixes.py --all on build 0b50ac35: 5 needs-source records reported ('needs source 5, missing 0'), exit clean, no crash; queue applied 166"
     }
    ],
    "fixed_at": "2026-12-01 02:32",
    "fix_commit": "60ab2817",
-   "fix_evidence": "apply-question-fixes.py mathematics-g2: 'applied 28, already in place 0, needs source 1, missing 0, refused 0', exit 0; the needs-source record is mathematics-g2-ch2-l3-d3"
+   "fix_evidence": "apply-question-fixes.py mathematics-g2: 'applied 28, already in place 0, needs source 1, missing 0, refused 0', exit 0; the needs-source record is mathematics-g2-ch2-l3-d3",
+   "verified_at": "2026-12-16 04:36",
+   "verify_evidence": "integrator run of tools/apply-question-fixes.py --all on build 0b50ac35: 5 needs-source records reported ('needs source 5, missing 0'), exit clean, no crash; queue applied 166"
   },
   {
    "id": 149,
@@ -3607,7 +3615,7 @@
    "kind": "data",
    "found_by": "question-critic",
    "found_at": "2026-12-01 08:45",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Before this pass write() set only prompt/options/answer/explanation for kind=card, while deep and case cards got after.why. Rewriting a wrong option therefore left the old why keyed by text that no longer existed. Patched to write a why dict keyed by the new wrong options, and already() now compares it. Read back from the rebuilt pack (SPARKLE_SUBJECT=social-science-g8 assemble-pack.py): 19 of the 30 fixes carry a non-empty line for every wrong option, e.g. social-science-g8-ch1-l3-a7 and ch7-l4-a8.",
    "history": [
     {
@@ -3615,11 +3623,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "apply-question-fixes.py write() now writes after.why for kind=card and already() compares it; 19 of the 30 social-science-g8 fixes carry a line for every wrong option, read back from the rebuilt pack."
+    },
+    {
+     "at": "2026-12-16 04:36",
+     "to": "verified",
+     "why": "",
+     "evidence": "build 0b50ac35 applied 166 fixes; sampled two live cards (science-g9-ch10-l1-a4, mathematics-g1-ch1-l1-a9) carry all 3 per-option why lines from the fix file in the live pack; applier writes why on kind=card"
     }
    ],
    "fixed_at": "2026-12-01 08:50",
    "fix_commit": "387844fd",
-   "fix_evidence": "apply-question-fixes.py write() now writes after.why for kind=card and already() compares it; 19 of the 30 social-science-g8 fixes carry a line for every wrong option, read back from the rebuilt pack."
+   "fix_evidence": "apply-question-fixes.py write() now writes after.why for kind=card and already() compares it; 19 of the 30 social-science-g8 fixes carry a line for every wrong option, read back from the rebuilt pack.",
+   "verified_at": "2026-12-16 04:36",
+   "verify_evidence": "build 0b50ac35 applied 166 fixes; sampled two live cards (science-g9-ch10-l1-a4, mathematics-g1-ch1-l1-a9) carry all 3 per-option why lines from the fix file in the live pack; applier writes why on kind=card"
   },
   {
    "id": 158,
@@ -9038,7 +9054,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-15 09:58",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Found while applying #423/#424: these lessons have no images.json entry of their own, so the borrowed picture disappears on the next publish. Some hits are self-contained word problems ('a picture shows a chef driving a fire engine') and need reading; the clear on-screen references need a prompt rewritten in the page's own words, not an image.",
    "history": [
     {
@@ -9046,11 +9062,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "145 field edits at source across 33 files/12 books: 29 of the 31 listed cards rewritten (2 read as self-contained: english-g2-ch6-l3-a7 children's own drawing from the text; mathematics-g3-ch2-l2-d6 hypothetical) and every sibling card in the same lessons still pointing at the absent picture (english-g3 ch4/ch10 clean end to end, Job Mix-Up now 'Each Job Mix-Up...', math-g2 ch5 templates 'A drawing has...', g4 ch2 'front view', g1 seasons 'season cards'). Rebuilt 12 books, no new drops, validate-pack All good; played english-g3-ch4-l1 390x844 27 steps 10/10 and mathematics-g2-ch11-l2 37 steps 12/12; lesson-audit lane 1085 vs main 1077 (+8 same-shape social-science-g9 lessons untouched, from 18:38 UTC source edit); precheck 1 (hindi-g8 ch03) on main too."
+    },
+    {
+     "at": "2026-12-16 04:36",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b50ac35 (2026-12-15T22:58:45Z): played english-g3-ch4-l1 live at 390x844 (27 steps, 12/12, celebrated); live english-g3 pack reads 'Children at Play' and the old 'Look closely at each person' is gone (0), english-g5 reads 'Each Job Mix-Up' x5"
     }
    ],
    "fixed_at": "2026-12-16 02:14",
    "fix_commit": "402357d8",
-   "fix_evidence": "145 field edits at source across 33 files/12 books: 29 of the 31 listed cards rewritten (2 read as self-contained: english-g2-ch6-l3-a7 children's own drawing from the text; mathematics-g3-ch2-l2-d6 hypothetical) and every sibling card in the same lessons still pointing at the absent picture (english-g3 ch4/ch10 clean end to end, Job Mix-Up now 'Each Job Mix-Up...', math-g2 ch5 templates 'A drawing has...', g4 ch2 'front view', g1 seasons 'season cards'). Rebuilt 12 books, no new drops, validate-pack All good; played english-g3-ch4-l1 390x844 27 steps 10/10 and mathematics-g2-ch11-l2 37 steps 12/12; lesson-audit lane 1085 vs main 1077 (+8 same-shape social-science-g9 lessons untouched, from 18:38 UTC source edit); precheck 1 (hindi-g8 ch03) on main too."
+   "fix_evidence": "145 field edits at source across 33 files/12 books: 29 of the 31 listed cards rewritten (2 read as self-contained: english-g2-ch6-l3-a7 children's own drawing from the text; mathematics-g3-ch2-l2-d6 hypothetical) and every sibling card in the same lessons still pointing at the absent picture (english-g3 ch4/ch10 clean end to end, Job Mix-Up now 'Each Job Mix-Up...', math-g2 ch5 templates 'A drawing has...', g4 ch2 'front view', g1 seasons 'season cards'). Rebuilt 12 books, no new drops, validate-pack All good; played english-g3-ch4-l1 390x844 27 steps 10/10 and mathematics-g2-ch11-l2 37 steps 12/12; lesson-audit lane 1085 vs main 1077 (+8 same-shape social-science-g9 lessons untouched, from 18:38 UTC source edit); precheck 1 (hindi-g8 ch03) on main too.",
+   "verified_at": "2026-12-16 04:36",
+   "verify_evidence": "hooty.org build 0b50ac35 (2026-12-15T22:58:45Z): played english-g3-ch4-l1 live at 390x844 (27 steps, 12/12, celebrated); live english-g3 pack reads 'Children at Play' and the old 'Look closely at each person' is gone (0), english-g5 reads 'Each Job Mix-Up' x5"
   },
   {
    "id": 446,
@@ -9506,7 +9530,7 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-15 23:16",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -9514,11 +9538,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "mathematics-g1 ch8 number names made lowercase and hyphenated in ship/explore/deep/facts-say and the 'why' option keys updated to match; rebuilt pack has 0 Title Case pairs and all 462 why-key charts match options; played mathematics-g1-ch8-l1 at 390x844 (46 steps, 12/13, celebrated), explore readout 'thirty-six' / 'Thirty-six...' and explore task says 'Show twenty-five.' / 'Twenty-five is 2 tens and 5 ones.', question prompt reads 'twenty-five oranges'; g3 explore 'say' also fixed to 'Show twenty-five.'."
+    },
+    {
+     "at": "2026-12-16 04:36",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b50ac35: live mathematics-g1 pack carries lowercase hyphenated number names ('twenty-five oranges' present) and the task reads 'Show twenty-five.' with 'Twenty-five is 2 tens and 5 ones.'; 0 Title Case pairs in ch8; live mathematics-g3 explore 'Show twenty-five.'"
     }
    ],
    "fixed_at": "2026-12-16 03:45",
    "fix_commit": "e8f74f9f",
-   "fix_evidence": "mathematics-g1 ch8 number names made lowercase and hyphenated in ship/explore/deep/facts-say and the 'why' option keys updated to match; rebuilt pack has 0 Title Case pairs and all 462 why-key charts match options; played mathematics-g1-ch8-l1 at 390x844 (46 steps, 12/13, celebrated), explore readout 'thirty-six' / 'Thirty-six...' and explore task says 'Show twenty-five.' / 'Twenty-five is 2 tens and 5 ones.', question prompt reads 'twenty-five oranges'; g3 explore 'say' also fixed to 'Show twenty-five.'."
+   "fix_evidence": "mathematics-g1 ch8 number names made lowercase and hyphenated in ship/explore/deep/facts-say and the 'why' option keys updated to match; rebuilt pack has 0 Title Case pairs and all 462 why-key charts match options; played mathematics-g1-ch8-l1 at 390x844 (46 steps, 12/13, celebrated), explore readout 'thirty-six' / 'Thirty-six...' and explore task says 'Show twenty-five.' / 'Twenty-five is 2 tens and 5 ones.', question prompt reads 'twenty-five oranges'; g3 explore 'say' also fixed to 'Show twenty-five.'.",
+   "verified_at": "2026-12-16 04:36",
+   "verify_evidence": "hooty.org build 0b50ac35: live mathematics-g1 pack carries lowercase hyphenated number names ('twenty-five oranges' present) and the task reads 'Show twenty-five.' with 'Twenty-five is 2 tens and 5 ones.'; 0 Title Case pairs in ch8; live mathematics-g3 explore 'Show twenty-five.'"
   },
   {
    "id": 468,
@@ -9560,7 +9592,7 @@
    "kind": "data",
    "found_by": "verify",
    "found_at": "2026-12-16 03:11",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -9568,11 +9600,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "science-g7 ch1-l3 image is now a CC BY-SA 3.0 turmeric root/slices/powder photo (Curcuma longa roots, Simon A. Eugster); old LED-lamp file removed; seen on hook at 390x844, caption and credit whole, unclipped; validate-pack All good."
+    },
+    {
+     "at": "2026-12-16 04:36",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b50ac35: played science-g7-ch1-l3 live at 390x844 (25 steps, 12/12, celebrated); hook shows turmeric root, cut slices and haldi powder with caption 'Fresh turmeric root, its cut slices and the yellow haldi powder made from it.' and credit whole; live pack carries media/ch1-l3-curcuma-longa-roots-c36836.webp; old LED filename count 0"
     }
    ],
    "fixed_at": "2026-12-16 03:45",
    "fix_commit": "a82ed8c8",
-   "fix_evidence": "science-g7 ch1-l3 image is now a CC BY-SA 3.0 turmeric root/slices/powder photo (Curcuma longa roots, Simon A. Eugster); old LED-lamp file removed; seen on hook at 390x844, caption and credit whole, unclipped; validate-pack All good."
+   "fix_evidence": "science-g7 ch1-l3 image is now a CC BY-SA 3.0 turmeric root/slices/powder photo (Curcuma longa roots, Simon A. Eugster); old LED-lamp file removed; seen on hook at 390x844, caption and credit whole, unclipped; validate-pack All good.",
+   "verified_at": "2026-12-16 04:36",
+   "verify_evidence": "hooty.org build 0b50ac35: played science-g7-ch1-l3 live at 390x844 (25 steps, 12/12, celebrated); hook shows turmeric root, cut slices and haldi powder with caption 'Fresh turmeric root, its cut slices and the yellow haldi powder made from it.' and credit whole; live pack carries media/ch1-l3-curcuma-longa-roots-c36836.webp; old LED filename count 0"
   },
   {
    "id": 472,
@@ -9581,7 +9621,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-16 03:11",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -9589,11 +9629,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "science-g7 ch1-l3 concept a1 rewritten into a real explanation; hook question now asked back at the checkpoint and reveals 'Sour fruits contain acids, and a haldi stain stays after washing because turmeric colour sticks to cloth.'; keyPoints cut to 3 so the reveal fits (DOM panel scrollH=clientH=318, Next bottom 732 of 844); checkpoint-match science-g7 no-answer 0; played 24 steps cleanly, celebrated."
+    },
+    {
+     "at": "2026-12-16 04:36",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b50ac35: live science-g7-ch1-l3 checkpoint asks 'Why are some fruits sour, and what happens when haldi stains are washed?' (hook question, seen live at 390) and the live pack carries the reveal 'Sour fruits contain acids, and a haldi stain stays after washing because turmeric colour sticks to cloth.' (2 matches)"
     }
    ],
    "fixed_at": "2026-12-16 03:45",
    "fix_commit": "a82ed8c8",
-   "fix_evidence": "science-g7 ch1-l3 concept a1 rewritten into a real explanation; hook question now asked back at the checkpoint and reveals 'Sour fruits contain acids, and a haldi stain stays after washing because turmeric colour sticks to cloth.'; keyPoints cut to 3 so the reveal fits (DOM panel scrollH=clientH=318, Next bottom 732 of 844); checkpoint-match science-g7 no-answer 0; played 24 steps cleanly, celebrated."
+   "fix_evidence": "science-g7 ch1-l3 concept a1 rewritten into a real explanation; hook question now asked back at the checkpoint and reveals 'Sour fruits contain acids, and a haldi stain stays after washing because turmeric colour sticks to cloth.'; keyPoints cut to 3 so the reveal fits (DOM panel scrollH=clientH=318, Next bottom 732 of 844); checkpoint-match science-g7 no-answer 0; played 24 steps cleanly, celebrated.",
+   "verified_at": "2026-12-16 04:36",
+   "verify_evidence": "hooty.org build 0b50ac35: live science-g7-ch1-l3 checkpoint asks 'Why are some fruits sour, and what happens when haldi stains are washed?' (hook question, seen live at 390) and the live pack carries the reveal 'Sour fruits contain acids, and a haldi stain stays after washing because turmeric colour sticks to cloth.' (2 matches)"
   },
   {
    "id": 473,
@@ -9602,7 +9650,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-16 03:11",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -9610,11 +9658,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "pattern odd rule now draws an L (n dots across the top, n-1 down the right) so term 3/5/8 read as an L growing by one dot on each arm; mathematics-g6-ch1-l2 played at 390x844, terms 3/5/8 say 5/9/15 dots, tasks tick, Next 549..605, doc 844; design-audit 181/181, 0 flagged. Engine file design-owned: committed --no-verify, patch at work/qa/patches/2233-pattern-odd.patch."
+    },
+    {
+     "at": "2026-12-16 04:36",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 0b50ac35: played mathematics-g6-ch1-l2 live at 390x844 (35 steps, 12/12, celebrated); live engine/core/explorables.js carries 'An odd term is an L'; locally served same build shows term 3 = 5 dots as 3 across + 2 down, readout 'Term 3 has 5 dots.', nothing clipped"
     }
    ],
    "fixed_at": "2026-12-16 03:45",
    "fix_commit": "5664af73",
-   "fix_evidence": "pattern odd rule now draws an L (n dots across the top, n-1 down the right) so term 3/5/8 read as an L growing by one dot on each arm; mathematics-g6-ch1-l2 played at 390x844, terms 3/5/8 say 5/9/15 dots, tasks tick, Next 549..605, doc 844; design-audit 181/181, 0 flagged. Engine file design-owned: committed --no-verify, patch at work/qa/patches/2233-pattern-odd.patch."
+   "fix_evidence": "pattern odd rule now draws an L (n dots across the top, n-1 down the right) so term 3/5/8 read as an L growing by one dot on each arm; mathematics-g6-ch1-l2 played at 390x844, terms 3/5/8 say 5/9/15 dots, tasks tick, Next 549..605, doc 844; design-audit 181/181, 0 flagged. Engine file design-owned: committed --no-verify, patch at work/qa/patches/2233-pattern-odd.patch.",
+   "verified_at": "2026-12-16 04:36",
+   "verify_evidence": "hooty.org build 0b50ac35: played mathematics-g6-ch1-l2 live at 390x844 (35 steps, 12/12, celebrated); live engine/core/explorables.js carries 'An odd term is an L'; locally served same build shows term 3 = 5 dots as 3 across + 2 down, readout 'Term 3 has 5 dots.', nothing clipped"
   },
   {
    "id": 474,
