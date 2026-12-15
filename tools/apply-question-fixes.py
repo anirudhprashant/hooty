@@ -252,36 +252,6 @@ def already(item, after):
     return True
 
 
-def explanation_rewritten(item, record):
-    """Card already holds the fix's question, answer and per-option lines, and its explanation has since
-    been rewritten by another pass (plain English, a richer-reason run) into something other than the
-    card the fix was written against. The fix is in place; re-writing its shorter line would undo the
-    later improvement on every run (#450: 4 fixes re-applied each publish for exactly this)."""
-    after, before = record['after'], record.get('before') or {}
-    if (normalise(item.get('prompt')) != normalise(after.get('prompt'))
-            or not same_options(item, after.get('options') or [])
-            or (item.get('options') or [None])[item.get('answer')] != after['options'][after['answer']]):
-        return False
-    why = item.get('why')
-    if isinstance(why, list):
-        ans = item.get('answer')
-        if not isinstance(ans, int) or not 0 <= ans < len(why):
-            return False
-        current = why[ans]
-    elif isinstance(why, str):
-        current = why
-    else:
-        want_why = after.get('why')
-        if isinstance(want_why, dict):
-            want = {option: want_why[option] for option in after['options']
-                    if option != after['options'][after['answer']] and want_why.get(option)}
-            if (item.get('why') or {}) != want:
-                return False
-        current = item.get('explanation') or ''
-    cur = normalise(current)
-    return cur != normalise(after['explanation']) and cur != normalise(before.get('explanation') or '')
-
-
 def explanation_in_place(item, after):
     """Is this slot already carrying the fix's feedback, even if the card's words have drifted since?
 
@@ -417,8 +387,6 @@ def apply_fix(book, record, dry):
     if all(normalise(slot['item'].get('prompt')) == normalise(record['after']['prompt'])
            and explanation_in_place(slot['item'], record['after']) for slot in slots):
         return 'already', f'{qid}: {record["lesson"]} (feedback already in place; card wording drifted since)'
-    if all(explanation_rewritten(slot['item'], record) for slot in slots):
-        return 'already', f'{qid}: {record["lesson"]} (card holds the fix; explanation rewritten richer since)'
     # Either the critic's text is still there, or an earlier run already wrote the question and left only
     # the per-option feedback to fill in. A source holding neither is somebody else's edit: refuse it.
     #
