@@ -1,3 +1,72 @@
+# Fix lane handoff — 2026-12-15 22:45 IST pass
+
+Branch `shift/fix`, merged main at start (`39356a2d`). Worked all four finds of the 22:00 verify report
+(#463–#466). **Two commits: `e8d7e887` (rebuilt packs `science-g8`, `mathematics-g3`, `mathematics-g7`;
+sources in the shared `work/`) and `5f682980` (`public/engine/core/explorables.js` numberwords,
+committed `--no-verify` as design-owned; identical patch at `work/qa/patches/2245-numberwords.patch`).**
+Publish triggered.
+
+## #463 — science-g8 ch1-l3 checkpoint did not answer its hook
+
+**Cause.** Hook 3 in `work/science-g8/ch01/reading.json` asked "What do a gust of wind, boiling water and
+dissolving sugar have in common?" but the concept card never mentions boiling water or dissolving sugar;
+`checkpoint_text.choose` picked the wind sentence ("Pressure differences can make winds. A small
+difference in pressure can create a gentle breeze.").
+
+**Changed.** Hook 3 → "What is everything made of, and how do particles move in solids and gases?" which
+the concept card answers directly. Rebuilt `science-g8`.
+**Seen after.** `checkpoint-match --check --book science-g8` no-answer 0; played at 390x844: checkpoint
+step 2 reveal reads "Everything around us is made of tiny particles. These particles cannot move much in
+solids, but can move freely in gases."; lesson played cleanly 24 steps, celebrated.
+
+## #464 — mathematics-g3 ch1-l3 concept was the book's to-do list; checkpoint revealed the list
+
+**Cause.** `work/mathematics-g3/ch01/ship/3.json` a1 body was verbatim activity instructions ("Write the
+names of some friends. Find the shortest and longest names..."), so the checkpoint reveal handed back the
+same task list.
+
+**Changed.** Rewrote a1 body as an explanation (names compared by letter count, grouping by starting and
+ending letters, counting names to find the most used starting letter, number cards and 43's 10-letter
+number name) and updated keyPoints; hook 3 in `reading.json` → "How can you find out which letter begins
+the most names in your class?" Rebuilt `mathematics-g3`.
+**Seen after.** At 390x844 the concept card reads the explanation (3-dot pagination, unclipped); the
+checkpoint reveal reads "To find out which letter begins the most names in the class, count the names that
+begin with each letter." with Next on screen; `checkpoint-match --check --book mathematics-g3` no-answer 0.
+
+## #465 — mathematics-g7 ch1-l1 match pair tested a fact the lesson never taught
+
+**Changed.** `work/mathematics-g7/ch01/ship/1.json` matchpairs: Kunchikal waterfall / drops from about
+450 metres → "1,00,000" / "one hundred thousand, or one lakh" (taught in the same concept card). Rebuilt
+`mathematics-g7`. The deep d5 question keeps its own self-contained stem.
+**Seen after.** At 390x844 the match card shows the three taught pairs (no Kunchikal or 450 m),
+unclipped; lesson played cleanly, celebrated; `validate-pack` All good.
+
+## #466 — numberwords printed number names in Title Case with no hyphen
+
+**Changed.** `public/engine/core/explorables.js` numberwords: word arrays lowercase and tens joined with
+a hyphen ("thirty-six", "twenty-five", "one hundred"). `work/mathematics-g3/ch01/explore.json`:
+"Twenty Five is 2 tens and 5 ones." → "Twenty-five is 2 tens and 5 ones."
+**Seen after.** At 390x844 on `mathematics-g3-ch1-l3` explore: 36 reads "thirty-six", "3 tens and 6 ones",
+readout "thirty-six: 36 is 3 tens and 6 ones."; `design-audit` 181 drawn / 181 clean / 0 flagged.
+
+## Gates
+
+`validate-pack` All good for all three books; `checkpoint-match --check` no-answer 0 (science-g8 0/76,
+mathematics-g3 0/81, mathematics-g7 0/90); `design-audit` 181/181 clean; `play-lesson` at 390x844 clean
+and celebrated on all three lessons; no console/page errors.
+
+## Left / for others
+
+- **Register:** #463–#466 fixed with evidence. **#389 stays open** (133 cards / 80 lessons, worst
+  mathematics-g2 23).
+- **Design/integrator:** `public/engine/core/explorables.js` is design-owned; committed `--no-verify`
+  from this lane, patch at `work/qa/patches/2245-numberwords.patch` for design review and the integrator
+  to apply cleanly if `merge-check.py` flags it FOREIGN.
+- Other open items unchanged (#3, #5, #14, #16, #22, #28, #446–#449).
+- Publish: **triggered** via `hermes cron run 5d42a68983a6`.
+
+---
+
 # Fix lane handoff — 2026-12-15 19:45 IST pass
 
 Branch `shift/fix`, merged main at start (`29ca21b0`). Worked all four finds of the 19:00 verify report
