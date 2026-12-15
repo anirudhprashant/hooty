@@ -27,9 +27,11 @@ UA = 'LumiLearningGame/1.0 (educational; ' + os.environ.get('LUMI_CONTACT', 'no 
 facts = json.load(open(f'{W}/facts.json'))
 out_path = f'{W}/images.json'
 out = json.load(open(out_path)) if os.path.exists(out_path) else {}
+is_pic = lambda v: isinstance(v, dict) and bool(v.get('file'))   # images.json may say "none" for a lesson
 used = set()
 for f in os.popen(f"ls {ROOT}/{SUBJ['work']}/ch*/images.json 2>/dev/null").read().split():
-    for v in json.load(open(f)).values(): used.add(v['credit']['url'])
+    for v in json.load(open(f)).values():
+        if is_pic(v) and v.get('credit'): used.add(v['credit']['url'])
 if os.path.exists(f'{MEDIA}/credits.json'): used |= {c['credit']['url'] for c in json.load(open(f'{MEDIA}/credits.json'))}
 if os.path.exists(f"{ROOT}/{SUBJ['work']}/rejected-images.json"): used |= set(json.load(open(f"{ROOT}/{SUBJ['work']}/rejected-images.json")))  # pictures a human threw out
 
@@ -141,9 +143,9 @@ STOP_AFTER = int(os.environ.get('HOOTY_STOP_AFTER', '0'))   # backfill mode: one
 for l in facts['lessons']:
     one(l)
     if l['id'][1:] not in out and os.environ.get('HOOTY_BROAD') != '0': one(l, broad=True)
-    if STOP_AFTER and len([k for k in out if k != 'boss']) >= STOP_AFTER:
+    if STOP_AFTER and len([k for k in out if k != 'boss' and is_pic(out[k])]) >= STOP_AFTER:
         print('stop-after reached, chapter is illustrated', flush=True); break
 # the chapter challenge reuses the first lesson's picture
-if '1' in out and 'boss' not in out: out['boss'] = out['1']
+if is_pic(out.get('1')) and 'boss' not in out: out['boss'] = out['1']
 json.dump(out, open(out_path, 'w'), indent=1, ensure_ascii=False)
-print('pictures:', len([k for k in out if k != 'boss']), 'of', len(facts['lessons']))
+print('pictures:', len([k for k in out if k != 'boss' and is_pic(out[k])]), 'of', len(facts['lessons']))
