@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "how_a_book_is_chosen": "Highest faults per 100 from tools/question-audit.py among the books with the fewest fixes already written, spreading across grades. A book never reviewed counts as zero fixes.",
  "books": {
   "english-g2": {
@@ -13,14 +13,14 @@
    "note": "Second pass on the book (60 read on 9 Dec, 60 now, 120 in all). Faults 65 per 100 over 557 mcq, the worst English book with fewest fixes (12). Read all 60 of the audit sample against the nine rules and rewrote 35, spread ch1 5 / ch2 3 / ch3 6 / ch4 6 / ch5 4 / ch6 4 / ch7 4 / ch9 1 / ch10 1 / ch11 1. Every after-block passes the audit's own faults() with no fault left (imported tools/question-audit.py, not eyeballed), every wrong option has its own why line, correct options run 0.73 to 1.25 times the longest distractor, answers land 17/12/6 over slots 0-2. Every before-block was checked against the live pack and located in hooty-build with apply-question-fixes.py's own locate()/matches(): 35 applied, 0 refused, 0 missing, and the 12 older g2 fixes read back as already in place. Five sampled cards named facts the lesson body never gives (ch7-l5-a6 shirt, ch3-l2-a9 elephant, ch5-l1-a8 poem's sight words, ch9-l6-a8 model sentence, ch3-l3-d4 'other than fish'); all five are rebuilt from the body instead of the page."
   },
   "english-g10": {
-   "last_reviewed": "2026-12-10",
-   "questions_read": 60,
-   "fixes_written": 27,
-   "faults_per_100_before": 77,
+   "last_reviewed": "2026-12-16",
+   "questions_read": 120,
+   "fixes_written": 50,
+   "faults_per_100_before": 54,
    "faults_per_100_after": null,
    "published": null,
-   "live_verified": "not yet: the 15 rewrites of this pass live in work/qa/question-fixes/english-g10 only. The teach lane applies them, the integrator publishes; read them back from https://hooty.org/content/packs/english-g10/pack.json next pass.",
-   "note": "Second pass on the book (12 fixes existed at 28 Nov, 15 added now). Read all 60 of the audit sample against the eight rules. Fourteen cards got a new prompt, options and explanation built from the lesson body; ch7-l3-a9 was a good question with a restatement for feedback, so it is an explanation-only fix. Every rewrite passes the audit's own faults() with no fault left, carries a why line for each wrong option, keeps the answer at 0.78 to 1.32 times the longest distractor, and answers land 4/4/4/3 across slots 0-3."
+   "live_verified": "the 15 Dec english-g1 pass is live: all 48 english-g1 fix files read back word for word from https://hooty.org/content/packs/english-g1/pack.json (ch1-l1-a6 and ch2-l1-a2 match word for word). This pass's 35 rewrites for english-g10 sit in work/qa/question-fixes/english-g10 only; the teach lane applies them and the integrator publishes, so the next pass reads them back from the live pack.",
+   "note": "Second pass on the book (60 on 10 Dec, 60 now = 120 read; 15 older fix files, 50 now). 389 faults over 715 questions (54 per 100, highest among the books with fewest fixes: 229 no-reason-given, 140 no-line-on-wrong-option, 17 answer-is-the-longest-option, 3 evidence-only). Read all 60 of the audit sample against the nine rules and rewrote 35 non-assertion cards: 22 in-lesson ship/k cards, 10 deep/case, 3 exam-x, spread ch1 1 / ch2 5 / ch3 6 / ch4 2 / ch5 7 / ch6 6 / ch7 6 / ch8 2. Every after-block passes the audit's own faults() at grade 10 with zero faults (imported tools/question-audit.py, not eyeballed), every wrong option has its own why line, correct option 0.81 to 1.27 times the longest distractor against the audit's 1.4 bar, answers land 9/9/9/8 over slots 0-3, all prompts 4-option. All 35 before-blocks locate and match the hooty-build work/english-g10 sources through apply-question-fixes.py's own locate()+matches(): 35 clean, 0 refused, 0 missing, 0 unfair. The sample's 18 assertion-reason (-r) cards were left for the next pass (explanation-only two-clause rewrites); 7 other non-r cards left open (ch5-l3-a2, ch5-l4-a2, ch6-l5-k2, ch7-l2-a9, ch7-l5-a2, ch8-l1-a2, ch8-l3-a2). ch8-l4-a5 already has a Dec 1 fix file in main and is live, so it was not re-written."
   },
   "english-g8": {
    "last_reviewed": "2026-12-15",
@@ -104,12 +104,12 @@
   }
  },
  "live_check_this_pass": {
-  "book": "english-g8",
-  "checked_at": "2026-12-15T20:15+05:30",
-  "result": "48 of 48 english-g8 fix files (the 15 Dec pass of 35 plus the 13 earlier) read back from https://hooty.org/content/packs/english-g8/pack.json with the new prompt text, 0 missing, 0 changed; ch1-l1-a2 and ch1-l1-a8 match word for word.",
-  "note": "Script compared each fix file after.prompt with the live pack activity prompt for every english-g8 fix file."
+  "book": "english-g1",
+  "checked_at": "2026-12-16T04:15+05:30",
+  "result": "48 of 48 english-g1 fix files read back from https://hooty.org/content/packs/english-g1/pack.json with the new prompt text, 0 missing, 0 changed; ch1-l1-a6 and ch2-l1-a2 match word for word.",
+  "note": "Script compared each fix file after.prompt with the live pack activity prompt for every english-g1 fix file."
  },
- "next": "Next pass: english-g10 (715 questions, 389 faults, 54 per 100, 15 fix files), then english-g3 (53.9, 63 files). english-g1 still carries 293 faults across 531 questions and 25 open sampled cards.",
+ "next": "Next pass: english-g10 assertion-reason (-r) cards and the 7 open non-r cards, or english-g3 (54 per 100, 63 fix files) as the next book, while keeping an eye on english-g2 (52 per 100, 47 files).",
  "trail": [
   {
    "date": "2026-12-09",
@@ -201,6 +201,13 @@
    "read": 60,
    "wrote": 35,
    "note": "second pass; 35 rewrites validated against hooty-build sources with the apply script own matcher (35 would apply, 0 refused); live check of english-g8 passed 48/48"
+  },
+  {
+   "date": "2026-12-16",
+   "book": "english-g10",
+   "read": 60,
+   "wrote": 35,
+   "note": "second pass; 35 rewrites validated against hooty-build sources with the apply script's own matcher (35 clean, 0 refused); live check of english-g1 passed 48/48"
   }
  ]
 }
