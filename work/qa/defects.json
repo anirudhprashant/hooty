@@ -1,5 +1,5 @@
 {
- "next": 463,
+ "next": 467,
  "items": [
   {
    "id": 1,
@@ -9165,13 +9165,19 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org build 2026-12-15T14:53:46Z, hindi-g4-ch1-l1 plays 29 steps 10/10, concept reads 'सबसे पहले चिड़िया का घर अंडे जैसा था। फिर सूखे तिनकों से उसका घोंसला बना।' (/tmp/livehi-5-concept.png); live pack carries 'सूखे तिनकों से घोंसला बना।' and neither old line remains"
+    },
+    {
+     "at": "2026-12-15 22:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 2026-12-15T15:36:08Z (6711c03e): hindi-g4 live pack l1 concept body now reads 'सबसे पहले चिड़िया का घर अंडे जैसा था। फिर सूखे तिनकों से उसका घोंसला बना।' and dragorder item 1 'सूखे तिनकों से घोंसला बना।'; old strings 'घोंसले जैसा छोटा' and 'उसके घर की तरह' count 0 in live pack, 'अंडे जैसा' 28."
     }
    ],
    "fixed_at": "2026-12-15 20:07",
    "fix_commit": "7ee3725c",
    "fix_evidence": "work/hindi-g4/ch01 sources (ship/1.json, ship/2.json, ship/boss.json, deep.json, facts.json) rewritten to the poem: home first अंडे जैसा, then सूखे तिनकों का घोंसला; l1 a1/a2/a5/a6/a7/a9 and l2 a1/a2/a4/a6/a9 plus boss a3/a5 and deep cards/cases fixed; rebuilt pack; played l1 29 steps 10/10 and l2 at 390x844, concept and dragorder screenshots read clean; validate-pack hindi-g4 All good; hindi-scan hindi-g4 0",
-   "verified_at": "2026-12-15 20:39",
-   "verify_evidence": "hooty.org build 2026-12-15T14:53:46Z, hindi-g4-ch1-l1 plays 29 steps 10/10, concept reads 'सबसे पहले चिड़िया का घर अंडे जैसा था। फिर सूखे तिनकों से उसका घोंसला बना।' (/tmp/livehi-5-concept.png); live pack carries 'सूखे तिनकों से घोंसला बना।' and neither old line remains"
+   "verified_at": "2026-12-15 22:16",
+   "verify_evidence": "Live build 2026-12-15T15:36:08Z (6711c03e): hindi-g4 live pack l1 concept body now reads 'सबसे पहले चिड़िया का घर अंडे जैसा था। फिर सूखे तिनकों से उसका घोंसला बना।' and dragorder item 1 'सूखे तिनकों से घोंसला बना।'; old strings 'घोंसले जैसा छोटा' and 'उसके घर की तरह' count 0 in live pack, 'अंडे जैसा' 28."
   },
   {
    "id": 453,
@@ -9194,13 +9200,19 @@
      "to": "verified",
      "why": "",
      "evidence": "hooty.org build 2026-12-15T14:53:46Z, the-world-around-us-g3-ch2-l4 plays clean; live pack and step 2 checkpoint read 'Where is the mela held, and what is at the entrance?' revealing 'The families reach the big parade ground where the mela is held. A map shows the ground at the entrance.'"
+    },
+    {
+     "at": "2026-12-15 22:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 2026-12-15T15:36:08Z (6711c03e): the-world-around-us-g3-ch2-l4 hook and checkpoint prompt both read 'Where is the mela held, and what is at the entrance?' and reveal 'The families reach the big parade ground where the mela is held. A map shows the ground at the entrance.' at 390x844."
     }
    ],
    "fixed_at": "2026-12-15 20:07",
    "fix_commit": "7ee3725c",
    "fix_evidence": "work/the-world-around-us-g3/ch02/reading.json hook 4 is now 'Where is the mela held, and what is at the entrance?'; rebuilt pack: step 0 hook and step 2 checkpoint ask that and reveal 'The families reach the big parade ground where the mela is held. A map shows the ground at the entrance.'; checkpoint-match no-answer 0 unchanged",
-   "verified_at": "2026-12-15 20:39",
-   "verify_evidence": "hooty.org build 2026-12-15T14:53:46Z, the-world-around-us-g3-ch2-l4 plays clean; live pack and step 2 checkpoint read 'Where is the mela held, and what is at the entrance?' revealing 'The families reach the big parade ground where the mela is held. A map shows the ground at the entrance.'"
+   "verified_at": "2026-12-15 22:16",
+   "verify_evidence": "Live build 2026-12-15T15:36:08Z (6711c03e): the-world-around-us-g3-ch2-l4 hook and checkpoint prompt both read 'Where is the mela held, and what is at the entrance?' and reveal 'The families reach the big parade ground where the mela is held. A map shows the ground at the entrance.' at 390x844."
   },
   {
    "id": 454,
@@ -9209,7 +9221,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-15 20:07",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -9217,11 +9229,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "public/engine/core/explorables.js melamap: each of the nine tiles wrapped in a g with data-choice place:i, role=button, keyboard focus; measured at 390x844: clicking place:4 moves slider to 4 and readout to lost and found, clicking place:5 reads first aid and ticks task; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch"
+    },
+    {
+     "at": "2026-12-15 22:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 2026-12-15T15:36:08Z: live explorables.js melamap wraps each tile in g[data-choice='place:i']; Playwright at 390x844 on live g3 mela lesson step explore: tapping tile place:4 moved the slider 0 -> 4 and readout to 'Lost and found'. Screenshot /tmp/1638-melamap.png"
     }
    ],
    "fixed_at": "2026-12-15 20:07",
    "fix_commit": "1ab4956a",
-   "fix_evidence": "public/engine/core/explorables.js melamap: each of the nine tiles wrapped in a g with data-choice place:i, role=button, keyboard focus; measured at 390x844: clicking place:4 moves slider to 4 and readout to lost and found, clicking place:5 reads first aid and ticks task; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch"
+   "fix_evidence": "public/engine/core/explorables.js melamap: each of the nine tiles wrapped in a g with data-choice place:i, role=button, keyboard focus; measured at 390x844: clicking place:4 moves slider to 4 and readout to lost and found, clicking place:5 reads first aid and ticks task; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch",
+   "verified_at": "2026-12-15 22:16",
+   "verify_evidence": "Live build 2026-12-15T15:36:08Z: live explorables.js melamap wraps each tile in g[data-choice='place:i']; Playwright at 390x844 on live g3 mela lesson step explore: tapping tile place:4 moved the slider 0 -> 4 and readout to 'Lost and found'. Screenshot /tmp/1638-melamap.png"
   },
   {
    "id": 455,
@@ -9230,7 +9250,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-15 20:07",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -9238,11 +9258,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "public/engine/core/explorables.js fractionadd: bar labels and readout drop the '= n/den' half when d === den; measured at 390x844 on mathematics-g5-ch2-l1: second equal parts 3 -> 4 now prints bar labels 1/2 = 2/4, 1/4, 3/4 and readout 'Cut both into pieces of size 1/4: 1/2 = 2/4 and 1/4, so 1/2 + 1/4 = 3/4'; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch"
+    },
+    {
+     "at": "2026-12-15 22:16",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 2026-12-15T15:36:08Z: live explorables.js fractionadd labels are d===den ? a/d : a/d = n/den (lines 2529-2530); no '1/4 = 1/4' appears in live mathematics-g5 pack or live engine; maths-g5 live pack hash matches local."
     }
    ],
    "fixed_at": "2026-12-15 20:07",
    "fix_commit": "1ab4956a",
-   "fix_evidence": "public/engine/core/explorables.js fractionadd: bar labels and readout drop the '= n/den' half when d === den; measured at 390x844 on mathematics-g5-ch2-l1: second equal parts 3 -> 4 now prints bar labels 1/2 = 2/4, 1/4, 3/4 and readout 'Cut both into pieces of size 1/4: 1/2 = 2/4 and 1/4, so 1/2 + 1/4 = 3/4'; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch"
+   "fix_evidence": "public/engine/core/explorables.js fractionadd: bar labels and readout drop the '= n/den' half when d === den; measured at 390x844 on mathematics-g5-ch2-l1: second equal parts 3 -> 4 now prints bar labels 1/2 = 2/4, 1/4, 3/4 and readout 'Cut both into pieces of size 1/4: 1/2 = 2/4 and 1/4, so 1/2 + 1/4 = 3/4'; design-audit 181/181 0 flagged; patch for design at work/qa/patches/1945-explorables.patch",
+   "verified_at": "2026-12-15 22:16",
+   "verify_evidence": "Live build 2026-12-15T15:36:08Z: live explorables.js fractionadd labels are d===den ? a/d : a/d = n/den (lines 2529-2530); no '1/4 = 1/4' appears in live mathematics-g5 pack or live engine; maths-g5 live pack hash matches local."
   },
   {
    "id": 456,
@@ -9319,6 +9347,50 @@
    "found_at": "2026-12-15 21:05",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 463,
+   "title": "science-g8 ch1-l3 checkpoint asks what wind, boiling water and dissolving sugar share and reveals only the wind sentence",
+   "where": "science-g8-ch1-l3 step 2 explain/checkpoint (live build 2026-12-15T15:36:08Z, 6711c03e)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 22:16",
+   "status": "open",
+   "evidence": "Pack card step 2 prompt 'What do a gust of wind, boiling water and dissolving sugar have in common?' reveals 'Pressure differences can make winds. A small difference in pressure can create a gentle breeze.' — never mentions particles, boiling water or dissolving sugar. The page's own body has the answering sentence 'Everything around us is made of tiny particles.'; same #326/#310 family. Repro: #/lesson/science-g8/science-g8-ch1-l3, step 1 concept then step 2 reveal. Seen 390x844 at 22:00 IST verify pass.",
+   "history": []
+  },
+  {
+   "id": 464,
+   "title": "mathematics-g3 ch1-l3 concept card is the book's to-do list, and its checkpoint answer is that list, not an answer",
+   "where": "mathematics-g3-ch1-l3 step 1 concept and step 2 explain/checkpoint",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 22:16",
+   "status": "open",
+   "evidence": "Concept body: 'Write the names of some friends. Find the shortest and longest names. Write the starting letter of your name... The number name of 43 has 10 letters.' — copy of the page's activity instructions, not teaching (#336 family). Step 2 asks 'Can you discover which letter begins the most names in your class?' and the good answer is 'Find the shortest and longest names. Write the starting letter of your name. Count names with the same starting letter.' — a to-do list that never answers the question. Live pack 2026-12-15T15:36:08Z; repro #/lesson/mathematics-g3/mathematics-g3-ch1-l3 steps 1-2.",
+   "history": []
+  },
+  {
+   "id": 465,
+   "title": "mathematics-g7 ch1-l1 matchpairs tests Kunchikal waterfall's height, a fact absent from the lesson's reading cards",
+   "where": "mathematics-g7-ch1-l1 matchpairs a6, pair 'Kunchikal waterfall' -> 'drops from about 450 metres'",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 22:16",
+   "status": "open",
+   "evidence": "The lesson's two concept cards teach lakh/comma reading only and never mention Kunchikal waterfall or 450 metres; the fact appears only inside the match card and later d5's question stem. Live pack 2026-12-15T15:36:08Z; repro #/lesson/mathematics-g7/mathematics-g7-ch1-l1, match step.",
+   "history": []
+  },
+  {
+   "id": 466,
+   "title": "numberwords widget prints Class 3 number names in Title Case with no hyphen ('Thirty Six', 'Twenty Five')",
+   "where": "widget numberwords in public/engine/core/explorables.js; mathematics-g3-ch1-l3 explore step",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-15 22:16",
+   "status": "open",
+   "evidence": "Explore readout for n=36 shows 'Thirty Six' and the 25 task says 'Twenty Five is 2 tens and 5 ones.' — class worksheets and the lesson use lowercase hyphenated number names (thirty-six, twenty-five). Seen live 390x844, #/lesson/mathematics-g3/mathematics-g3-ch1-l3 step 4.",
    "history": []
   }
  ]
