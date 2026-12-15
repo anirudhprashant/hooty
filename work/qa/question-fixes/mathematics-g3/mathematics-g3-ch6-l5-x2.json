@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch6-l5",
+ "id": "mathematics-g3-ch6-l5-x2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The sweets matching house 212 are ready. Which packing plan follows the box pattern?",
+  "options": [
+   "Pack groups of ten in big one-hundred boxes, place small ten-boxes inside them, and use loose packets for what remains.",
+   "Pack groups of ten in small boxes, place these inside loose packets, and use big one-hundred boxes for what remains.",
+   "Pack groups of ten in small boxes, place these inside big one-hundred boxes, and use loose packets for what remains.",
+   "Pack groups of one hundred in small boxes, place these inside big ten-boxes, and use loose packets for what remains."
+  ],
+  "answer": 2,
+  "explanation": ""
+ },
+ "after": {
+  "prompt": "House 212 needs 212 sweets packed in hundred-boxes, ten-boxes and loose packets. Which packing uses the fewest pieces?",
+  "options": [
+   "2 hundred-boxes, 1 ten-box, 2 loose",
+   "1 hundred-box, 11 ten-boxes, 2 loose",
+   "2 hundred-boxes, 0 ten-boxes, 12 loose",
+   "0 hundred-boxes, 21 ten-boxes, 2 loose"
+  ],
+  "answer": 0,
+  "explanation": "212 = 200 + 10 + 2, so the fewest pieces are 2 hundred-boxes, 1 ten-box and 2 loose sweets: 5 pieces in all. Any unpacked group of ten or extra ten-box can be packed smaller.",
+  "why": {
+   "1 hundred-box, 11 ten-boxes, 2 loose": "11 ten-boxes hold 110 sweets; ten of them could become one hundred-box, so this uses more pieces.",
+   "2 hundred-boxes, 0 ten-boxes, 12 loose": "12 loose sweets include a full group of ten that should be a ten-box.",
+   "0 hundred-boxes, 21 ten-boxes, 2 loose": "21 ten-boxes hold 210 sweets; ten ten-boxes should be packed as one hundred-box."
+  }
+ },
+ "why": "the old card had four permutations of a sentence and a shifted why array; the new one makes the child decompose 212 into the fewest packs"
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch11-l5",
+ "id": "mathematics-g3-ch11-l5-x2",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The daal-packet question offers half kilogram and kilogram as choices. You feel that the packet is lighter than the salt packet. Which response is best?",
+  "options": [
+   "Select kilogram because all packets used in the task look similar.",
+   "Check what is printed on the daal packet before selecting the lighter option.",
+   "Select quarter kilogram, which is one of the tea-packet choices.",
+   "Select half kilogram only from the feeling, without making a check."
+  ],
+  "answer": 1,
+  "explanation": ""
+ },
+ "after": {
+  "prompt": "A salt packet weighs 1 kilogram. A daal packet weighs half a kilogram. How much heavier is the salt packet?",
+  "options": [
+   "Two kilograms",
+   "Half a kilogram",
+   "One kilogram",
+   "One and a half kilograms"
+  ],
+  "answer": 1,
+  "explanation": "One kilogram minus half a kilogram leaves half a kilogram, so the salt packet is half a kilogram heavier.",
+  "why": {
+   "One kilogram": "This is the salt packet's own weight, not the difference.",
+   "One and a half kilograms": "This adds half a kilogram to one kilogram instead of subtracting.",
+   "Two kilograms": "This doubles one kilogram instead of comparing them."
+  }
+ },
+ "why": "the old card asked meta questions about the task's answer choices and had a shifted why array; the new one compares 1 kg with half a kg"
+}

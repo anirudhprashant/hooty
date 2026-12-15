@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch12-l3",
+ "id": "mathematics-g3-ch12-l3-d1",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "The grid starts with 521 to 530. Its next rows are 511 to 520 and 501 to 510. You move down two rows from the top. Which range is reached?",
+  "options": [
+   "The row from 501 to 510.",
+   "The row from 511 to 520.",
+   "The row from 491 to 500.",
+   "The row from 521 to 530."
+  ],
+  "answer": 0,
+  "explanation": ""
+ },
+ "after": {
+  "prompt": "A number grid's top row is 521 to 530. Each row below is 10 less. Which row is two rows down?",
+  "options": [
+   "521 to 530",
+   "501 to 510",
+   "511 to 520",
+   "491 to 500"
+  ],
+  "answer": 1,
+  "explanation": "One row below the top is 511 to 520 (10 less), and two rows below is 10 less again: 501 to 510.",
+  "why": {
+   "511 to 520": "That is one row below the top, not two.",
+   "491 to 500": "That is three rows below the top: 521 → 511 → 501 → 491.",
+   "521 to 530": "That is the top row itself."
+  }
+ },
+ "why": "the old 28-word stem repeated the first three rows; the new one states the rule and asks for the second step"
+}

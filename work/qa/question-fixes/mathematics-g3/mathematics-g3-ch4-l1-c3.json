@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch4-l1",
+ "id": "mathematics-g3-ch4-l1-c3",
+ "fails": [
+  "no-line-on-wrong-option",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "Three cards show 7, 2, and a blank. The cards make the subtraction statement 7 - 2 =?. What number is on the blank card?",
+  "options": [
+   "6",
+   "1",
+   "9",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "The first card shows 7 and the second card shows 2. To complete the subtraction statement, take 2 away from 7. 7 - 2 = 5, so the blank card shows 5."
+ },
+ "after": {
+  "prompt": "Nani Maa hides 4 marbles under a handkerchief. What number must Chirag say to make 9?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "13"
+  ],
+  "answer": 1,
+  "explanation": "The hidden number is 4. To make 9, count on from 4: 5, 6, 7, 8, 9, which is 5 more, so Chirag says 5.",
+  "why": {
+   "4": "4 repeats the hidden number; 4 + 4 = 8, not 9.",
+   "6": "4 + 6 = 10, which is one too many.",
+   "13": "This adds the hidden number to 9 instead of making 9."
+  }
+ },
+ "why": "the old generated template was rote subtraction with cards; the new one uses the lesson's making-9 trick"
+}

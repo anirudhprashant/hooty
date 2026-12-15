@@ -3,7 +3,8 @@
  "lesson": "mathematics-g3-ch12-l6",
  "id": "mathematics-g3-ch12-l6-a7",
  "fails": [
-  "no-reason-given"
+  "no-line-on-wrong-option",
+  "recall-only"
  ],
  "before": {
   "prompt": "Which pair is equal?",
@@ -14,18 +15,23 @@
    "350 + 50 / 400 + 15"
   ],
   "answer": 0,
-  "explanation": "Both expressions in the correct pair have the same value, 415."
- },
- "after": {
-  "prompt": "Which pair is equal?",
-  "options": [
-   "615 – 200 / 400 + 15",
-   "516 + 100 / 350 + 50",
-   "516 + 100 / 615 – 200",
-   "350 + 50 / 400 + 15"
-  ],
-  "answer": 0,
   "explanation": "615 – 200 and 400 + 15 are equal, so this pair matches. This is because taking 200 from 615 leaves 415, and adding 15 to 400 also makes 415."
  },
- "why": "the old feedback restated the fact; this gives the reason the page gives"
+ "after": {
+  "prompt": "Which expression is equal to 615 − 200?",
+  "options": [
+   "500 + 15",
+   "615 − 100",
+   "400 + 15",
+   "400 + 25"
+  ],
+  "answer": 2,
+  "explanation": "615 − 200 = 415, and 400 + 15 = 415 too, so the two expressions are equal.",
+  "why": {
+   "400 + 25": "400 + 25 is 425, not 415.",
+   "500 + 15": "500 + 15 is 515, not 415.",
+   "615 − 100": "615 − 100 is 515, not 415."
+  }
+ },
+ "why": "the old card asked which pair was equal among four pairs; the new one gives one expression to match"
 }
