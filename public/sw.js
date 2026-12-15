@@ -2,7 +2,7 @@
 // after the first visit. Never caches anything that identifies a child:
 // there is nothing to cache but static files.
 
-const CACHE = 'sparkle-7fe00bad33';
+const CACHE = 'sparkle-4fc749b6ba';
 
 const SHELL = [
   './',
@@ -37,6 +37,7 @@ const SHELL = [
   './engine/core/dom.js',
   './engine/core/gen.js',
   './engine/core/glossary.js',
+  './engine/core/hookscene.js',
   './engine/core/i18n.js',
   './engine/core/icons.js',
   './engine/core/models.js',

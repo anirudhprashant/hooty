@@ -3668,18 +3668,18 @@
          ],
          "prompt": "Six strips of ten cannot fill the 100 units grid. What must be done to finish the grid?",
          "options": [
-          "Make every strip a different color.",
-          "Use units only and collect no strips.",
+          "Collect more strips until there are ten.",
           "Keep six strips because six can fill it.",
-          "Collect more strips until there are ten."
+          "Use units only and collect no strips.",
+          "Make every strip a different color."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Keep six strips because six can fill it.": "It mistakes six collected strips for the full ten strips.",
-          "Use units only and collect no strips.": "It ignores that ten strips of ten are collected for the grid.",
-          "Make every strip a different color.": "It thinks changing colors changes how many strips are needed."
+          "Make every strip a different color.": "The players need ten strips of ten to complete the grid.",
+          "Use units only and collect no strips.": "It mistakes six collected strips for the full ten strips.",
+          "Keep six strips because six can fill it.": "It ignores that ten strips of ten are collected for the grid."
          },
-         "explanation": "The players need ten strips of ten to complete the grid.",
+         "explanation": "Collect more strips until there are ten. This is because a ten strip stands for ten units, so ten strips make 100 units.",
          "f": [
           "3.4",
           "3.11"
@@ -5867,18 +5867,18 @@
          ],
          "prompt": "Two piles of blocks each show four tens. One shows three ones. The other shows seven ones. Which pile has more blocks?",
          "options": [
-          "Both piles have equal ones.",
-          "The pile with three ones.",
           "The pile with seven ones.",
+          "The pile with three ones.",
+          "Both piles have equal ones.",
           "Each pile has four tens."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
+          "Both piles have equal ones.": "Seven ones are more than three ones.",
           "The pile with three ones.": "It treats the smaller ones count as more.",
-          "Both piles have equal ones.": "It thinks equal tens make equal ones.",
           "Each pile has four tens.": "It uses the shared tens to answer."
          },
-         "explanation": "Seven ones are more than three ones.",
+         "explanation": "The pile with seven ones has more blocks. This is because both piles have four tens, so the ones show which pile has more: seven ones are more than three ones.",
          "f": [
           "5.1",
           "5.4"
@@ -5906,18 +5906,18 @@
          ],
          "prompt": "43 oranges and 47 oranges each have four tens. A child says they are equal. Why is this wrong?",
          "options": [
-          "Both numbers have four tens.",
-          "47 has three tens, not four.",
           "43 has seven ones, not three.",
-          "47 has seven ones, not three."
+          "47 has seven ones, not three.",
+          "47 has three tens, not four.",
+          "Both numbers have four tens."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "43 has seven ones, not three.": "It swaps the ones counts.",
-          "Both numbers have four tens.": "It uses equal tens and ignores the ones.",
-          "47 has three tens, not four.": "It gives 47 the wrong tens count."
+          "Both numbers have four tens.": "47 has seven ones, while 43 has three ones.",
+          "47 has three tens, not four.": "It swaps the ones counts.",
+          "43 has seven ones, not three.": "It uses equal tens and ignores the ones."
          },
-         "explanation": "47 has seven ones, while 43 has three ones.",
+         "explanation": "47 has seven ones, not three. This is because both numbers have four tens, but 43 has three ones, which means the two numbers are not equal.",
          "f": [
           "5.1",
           "5.4"
@@ -6929,18 +6929,18 @@
          "context": "At the seashore, Surbhi has collected some seashells. She wants to help her mother make bracelets and necklaces. Her mother has made groups of shells for necklaces, and each shell necklace uses ten shells. Surbhi counts the shells one by one and also counts them in groups. Nearby balloons are shown in groups, while bananas are shown in bunches. The tongue twister says that she sells seashells at the seashore.",
          "prompt": "Why does Surbhi count the shells in groups as well as one by one?",
          "options": [
-          "To make necklaces using balloon groups instead of seashells.",
+          "To check the individual shells and organize the prepared groups for necklaces.",
           "To include the balloons and bananas in the total number of shells.",
           "To choose one counting method and avoid using the other method.",
-          "To check the individual shells and organize the prepared groups for necklaces."
+          "To make necklaces using balloon groups instead of seashells."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
+          "To make necklaces using balloon groups instead of seashells.": "Both counting methods help Surbhi check and organize the seashells.",
           "To include the balloons and bananas in the total number of shells.": "Balloons and bananas are separate objects from the collected seashells.",
-          "To choose one counting method and avoid using the other method.": "There is no need to avoid one counting method when both can be used.",
-          "To make necklaces using balloon groups instead of seashells.": "Necklaces are made with shells, not balloons."
+          "To choose one counting method and avoid using the other method.": "There is no need to avoid one counting method when both can be used."
          },
-         "explanation": "Both counting methods help Surbhi check and organize the seashells.",
+         "explanation": "Surbhi checks the individual shells and organizes the prepared groups for necklaces. This is because her mother has made groups of shells for necklaces, which Surbhi wants to help make, and each necklace uses ten shells.",
          "anchor": "mathematics-g2-ch1-l1-a1",
          "focus": -1
         },
@@ -7167,16 +7167,16 @@
          "options": [
           "The basket with 47 oranges actually has more.",
           "The basket with 43 oranges still has more.",
-          "The basket with 47 oranges has fewer oranges.",
-          "Both baskets have the same total."
+          "Both baskets have the same total.",
+          "The basket with 47 oranges has fewer oranges."
          ],
          "answer": 0,
          "why": {
           "The basket with 43 oranges still has more.": "The first estimate can be wrong; counting shows that 47 is larger.",
-          "Both baskets have the same total.": "The tens match, but the ones do not.",
-          "The basket with 47 oranges has fewer oranges.": "47 is more than 43, not smaller."
+          "The basket with 47 oranges has fewer oranges.": "The tens match, but the ones do not.",
+          "Both baskets have the same total.": "47 is more than 43, not smaller."
          },
-         "explanation": "Correct: counting confirms that 47 is more than 43.",
+         "explanation": "Counting should show that the basket with 47 oranges actually has more. This is because 43 and 47 both have four tens, but 47 has seven ones while 43 has three ones.",
          "anchor": "mathematics-g2-ch1-l5-t1",
          "focus": -1
         },
@@ -12940,18 +12940,18 @@
          ],
          "prompt": "A friend says all objects have three corners. How can you check this claim?",
          "options": [
+          "Find only objects that have exactly three corners.",
           "Look only for objects that have no corners.",
-          "Find objects with one, two, three, or no corners.",
           "Make every object have exactly four faces.",
-          "Find only objects that have exactly three corners."
+          "Find objects with one, two, three, or no corners."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Find only objects that have exactly three corners.": "Only three-corner objects cannot test the claim.",
+          "Look only for objects that have no corners.": "Finding each kind checks the claim against different corner counts.",
           "Make every object have exactly four faces.": "This changes the idea from corners to faces.",
-          "Look only for objects that have no corners.": "No-corner objects alone cannot test the claim."
+          "Find only objects that have exactly three corners.": "No-corner objects alone cannot test the claim."
          },
-         "explanation": "Finding each kind checks the claim against different corner counts.",
+         "explanation": "Finding objects with one, two, three, or no corners can check the claim. This is because objects can have different numbers of corners, so looking at each kind shows what corner counts objects have.",
          "f": [
           "5.5",
           "5.6",
@@ -19130,16 +19130,16 @@
          "options": [
           "Count the beads and write their matching number on the card.",
           "Choose a number without counting and write it on the card.",
-          "Count the number cards instead of the beads and write that number.",
-          "Leave the card blank because the beads do not need numbers."
+          "Leave the card blank because the beads do not need numbers.",
+          "Count the number cards instead of the beads and write that number."
          ],
          "answer": 0,
          "why": {
           "Choose a number without counting and write it on the card.": "A number chosen without counting may not match the beads.",
-          "Leave the card blank because the beads do not need numbers.": "The activity says to write the beads' numbers on the cards.",
-          "Count the number cards instead of the beads and write that number.": "The card must match the beads, not the number of cards."
+          "Count the number cards instead of the beads and write that number.": "The activity says to write the beads' numbers on the cards.",
+          "Leave the card blank because the beads do not need numbers.": "The card must match the beads, not the number of cards."
          },
-         "explanation": "Counting the beads identifies the number that belongs on the card.",
+         "explanation": "You should count the beads and write their matching number on the card. This is because you find a number on a ginladi by counting the beads, and a number card sits where that number belongs.",
          "anchor": "mathematics-g2-ch3-l1-a1",
          "focus": -1
         },
@@ -21544,18 +21544,18 @@
          ],
          "prompt": "You shine a torch on a leaf. You move it. What should you observe?",
          "options": [
-          "List objects that have the same traced shape.",
-          "Draw the leaf again without looking at its shadow.",
           "Wait and discuss the shadows at another time.",
-          "Observe and compare the shadow at each torch position."
+          "Draw the leaf again without looking at its shadow.",
+          "Observe and compare the shadow at each torch position.",
+          "List objects that have the same traced shape."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "List objects that have the same traced shape.": "This observes the shadow shape and size after changing the torch position.",
           "Draw the leaf again without looking at its shadow.": "This repeats drawing without using the observed shadow.",
-          "List objects that have the same traced shape.": "This uses tracing but ignores the torch and its shadow.",
-          "Wait and discuss the shadows at another time.": "This waits instead of checking the changed torch position."
+          "Wait and discuss the shadows at another time.": "This uses tracing but ignores the torch and its shadow."
          },
-         "explanation": "This observes the shadow shape and size after changing the torch position.",
+         "explanation": "Observe and compare the shadow at each torch position. This is because moving the torch lets you see whether the shadow size changes, so you watch both shadow shape and size at each position.",
          "f": [
           "2.1",
           "2.2",
@@ -25235,18 +25235,18 @@
          ],
          "prompt": "The paper was folded into a triangle. It is now unfolded. How many corners does it have?",
          "options": [
-          "It has four corners.",
           "It has three corners.",
+          "It has four corners.",
           "It has two corners.",
           "It has one corner."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "It has three corners.": "This mistake keeps counting the triangle's three corners.",
+          "It has three corners.": "Unfolding shows the square's four corners.",
           "It has two corners.": "This mistake counts only the corners on one side.",
           "It has one corner.": "This mistake treats the fold as leaving one corner."
          },
-         "explanation": "Unfolding shows the square's four corners.",
+         "explanation": "After you unfold the triangle, the paper has four corners. This is because opening the fold returns the paper to a square, and a square has four sides and four corners.",
          "f": [
           "5.1",
           "5.4",
@@ -25854,17 +25854,17 @@
          "prompt": "How is puppetry in Karnataka connected with the children's shadow role-play?",
          "options": [
           "Puppets in Karnataka depict Indian epic scenes, while the role-play uses different animal shadows and their sounds.",
+          "Puppetry is not an art form in Karnataka, so it cannot be connected with the role-play.",
           "Puppetry and the role-play are exactly alike because puppets create animals' sounds.",
-          "Both activities are connected only because the children saw Togalu at the village fair.",
-          "Puppetry is not an art form in Karnataka, so it cannot be connected with the role-play."
+          "Both activities are connected only because the children saw Togalu at the village fair."
          ],
          "answer": 0,
          "why": {
-          "Both activities are connected only because the children saw Togalu at the village fair.": "Wrong: seeing Togalu at the fair does not explain what puppetry and the role-play have in common.",
-          "Puppetry is not an art form in Karnataka, so it cannot be connected with the role-play.": "Wrong: puppetry is an art form practised in Karnataka.",
-          "Puppetry and the role-play are exactly alike because puppets create animals' sounds.": "Wrong: the children's role-play creates animal sounds; this does not mean all puppets do."
+          "Puppetry and the role-play are exactly alike because puppets create animals' sounds.": "Wrong: seeing Togalu at the fair does not explain what puppetry and the role-play have in common.",
+          "Both activities are connected only because the children saw Togalu at the village fair.": "Wrong: puppetry is an art form practised in Karnataka.",
+          "Puppetry is not an art form in Karnataka, so it cannot be connected with the role-play.": "Wrong: the children's role-play creates animal sounds; this does not mean all puppets do."
          },
-         "explanation": "Correct: puppetry shows Indian epic scenes, while the role-play uses animal shadows and animal sounds.",
+         "explanation": "Puppets in Karnataka depict scenes from Indian epics, while the children's shadow role-play uses different animal shadows and their sounds. This is because Nakul and his friends saw Togalu at a village fair and were fascinated by the shadow play, so they wanted to make shadows too.",
          "anchor": "mathematics-g2-ch4-l1-a1",
          "focus": 2
         },
@@ -32251,17 +32251,17 @@
          "prompt": "If you change the slanting line in the new shape to a curved line, what will happen?",
          "options": [
           "The shape will no longer fit Task A because it will include a curved line.",
+          "The shape will still fit Task A because curved lines are also one of the straight-line types.",
           "The shape will still fit Task A because one curved line is easier to use.",
-          "The shape will still fit Task A because it began with straight lines.",
-          "The shape will still fit Task A because curved lines are also one of the straight-line types."
+          "The shape will still fit Task A because it began with straight lines."
          ],
          "answer": 0,
          "why": {
-          "The shape will still fit Task A because it began with straight lines.": "The original shape followed the rule, but the changed shape does not.",
-          "The shape will still fit Task A because curved lines are also one of the straight-line types.": "Curved lines are not vertical, horizontal, or slanting lines.",
-          "The shape will still fit Task A because one curved line is easier to use.": "The number of lines or how easy they are to use does not change the rule."
+          "The shape will still fit Task A because one curved line is easier to use.": "The original shape followed the rule, but the changed shape does not.",
+          "The shape will still fit Task A because it began with straight lines.": "Curved lines are not vertical, horizontal, or slanting lines.",
+          "The shape will still fit Task A because curved lines are also one of the straight-line types.": "The number of lines or how easy they are to use does not change the rule."
          },
-         "explanation": "Task A requires the new shape to be made with straight lines.",
+         "explanation": "Changing the slanting line to a curved line means the new shape will no longer fit Task A. This is because Task A asks for new shapes made with straight lines, and a curved line is not a type of straight line.",
          "anchor": "mathematics-g2-ch5-l3-a1",
          "focus": 2
         },
@@ -35567,18 +35567,18 @@
          ],
          "prompt": "The ones in 36 and 47 total 13. You leave out the carried 1. What is wrong?",
          "options": [
-          "The tens should be seven.",
           "The tens should be eight.",
+          "The tens should be three.",
           "The ones should be eight.",
-          "The tens should be three."
+          "The tens should be seven."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The tens should be three.": "They used the wrong number of tens.",
-          "The tens should be seven.": "They counted the tens before adding the carried ten.",
-          "The ones should be eight.": "They put the carry in the ones column."
+          "The tens should be seven.": "They used the wrong number of tens.",
+          "The ones should be eight.": "They put the carry in the ones column.",
+          "The tens should be three.": "The carried ten makes the tens eight."
          },
-         "explanation": "The carried ten makes the tens eight.",
+         "explanation": "The tens should be eight. This is because the ones total is 13, so you regroup the ones and carry 1 to the tens, and the carried 1 joins the tens to make eight tens.",
          "f": [
           "3.5",
           "3.6",
@@ -38498,18 +38498,18 @@
          ],
          "prompt": "At a shop, Mansi has 30 in her fact family. She takes 20. What is left?",
          "options": [
-          "10 − 20 = 30",
-          "20 − 10 = 30",
+          "30 − 10 = 20",
           "30 − 20 = 10",
-          "30 − 10 = 20"
+          "10 − 20 = 30",
+          "20 − 10 = 30"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "30 − 10 = 20": "This takes away 10, but Mansi takes away 20.",
-          "20 − 10 = 30": "This starts with 20, but Mansi starts with 30.",
-          "10 − 20 = 30": "This takes away more than Mansi has."
+          "10 − 20 = 30": "Taking 20 from 30 leaves 10.",
+          "20 − 10 = 30": "This takes away 10, but Mansi takes away 20.",
+          "30 − 10 = 20": "This takes away more than Mansi has."
          },
-         "explanation": "Taking 20 from 30 leaves 10.",
+         "explanation": "The fact family is completed with 30 − 20 = 10. This is because 20 and 10 together make 30, so taking 20 from 30 leaves 10.",
          "f": [
           "6.1",
           "6.2",
@@ -38605,18 +38605,18 @@
          "context": "A learner is practising addition during a mathematics lesson. One ginladi task is to count 12 ahead of 25. Another task shows that 87 + 4 gives 91. The learner also makes 43 by adding 20, 20 and 3. Counting all the ginladi beads is difficult each time, so the learner writes numbers in place of the beads. The learner then adds the numbers on a number line. The marked line is called a number line.",
          "prompt": "If the learner uses the number line to add 4 to 87, what happens next?",
          "options": [
+          "The working stays at 87.",
           "The working reaches 43.",
           "The working reaches 91.",
-          "The working stays at 87.",
           "The working reaches 25."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The working stays at 87.": "Staying at 87 ignores the added 4.",
-          "The working reaches 43.": "43 is made by adding 20, 20 and 3.",
+          "The working reaches 43.": "Adding 4 to 87 gives 91, as shown in the case.",
+          "The working stays at 87.": "43 is made by adding 20, 20 and 3.",
           "The working reaches 25.": "25 comes from the task about counting 12 ahead of 25."
          },
-         "explanation": "Adding 4 to 87 gives 91, as shown in the case.",
+         "explanation": "On the number line, the working reaches 91. This is because adding means counting ahead, so counting 4 ahead of 87 gives the sum.",
          "anchor": "mathematics-g2-ch6-l2-a1",
          "focus": -1
         },
@@ -38746,17 +38746,17 @@
          "prompt": "The maker wants to draw lines showing the diyas left after selling 35. How many lines should he draw?",
          "options": [
           "40 lines",
-          "75 lines",
           "10 lines",
-          "35 lines"
+          "35 lines",
+          "75 lines"
          ],
          "answer": 0,
          "why": {
-          "35 lines": "35 is the number sold, not the number left.",
-          "75 lines": "75 is the number made before selling.",
-          "10 lines": "10 is not the number of diyas left."
+          "75 lines": "35 is the number sold, not the number left.",
+          "10 lines": "75 is the number made before selling.",
+          "35 lines": "10 is not the number of diyas left."
          },
-         "explanation": "Taking away 35 from 75 leaves 40.",
+         "explanation": "The maker should draw 40 lines to show the diyas left. This is because 75 diyas were made and 35 were sold, so moving 35 steps backward leaves 40 diyas to show.",
          "anchor": "mathematics-g2-ch6-l5-a1",
          "focus": 0
         },
@@ -38771,18 +38771,18 @@
          "context": "The maker made 75 diyas in one day. He sold 35 of them, so some diyas were still with him. He wanted to find the number left. He could draw lines to show it, or use the ginladi to find the subtraction answer. He could also count 75 and move 35 steps backward to check his taking away.",
          "prompt": "What subtraction should the maker use with the ginladi to find the number of diyas left?",
          "options": [
-          "32 − 12",
-          "35 − 75",
           "19 − 15",
-          "75 − 35"
+          "35 − 75",
+          "75 − 35",
+          "32 − 12"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "32 − 12": "Start with the 75 diyas made.",
           "35 − 75": "Take away the 35 diyas sold.",
-          "32 − 12": "The total made comes before the number sold.",
-          "19 − 15": "The other numbers are not from this case."
+          "19 − 15": "The total made comes before the number sold."
          },
-         "explanation": "Start with the 75 diyas made.",
+         "explanation": "The maker should use 75 − 35 with the ginladi to find the diyas left. This is because the maker starts with 75 diyas and sold 35, so the subtraction takes 35 away from 75 to find what remains.",
          "anchor": "mathematics-g2-ch6-l4-t1",
          "focus": 2
         },
@@ -44404,18 +44404,18 @@
          ],
          "prompt": "Raghu must make three glasses of nimbu pani. How much lemon juice does he need?",
          "options": [
-          "Three spoons of lemon juice.",
           "Two spoons of lemon juice.",
           "Six spoons of lemon juice.",
+          "Three spoons of lemon juice.",
           "Four spoons of lemon juice."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Three spoons of lemon juice.": "This counts one spoon for each glass instead of two.",
-          "Two spoons of lemon juice.": "This uses the amount needed for only one glass.",
+          "Three spoons of lemon juice.": "Two spoons in each of three glasses gives six spoons.",
+          "Two spoons of lemon juice.": "This counts one spoon for each glass instead of two.",
           "Four spoons of lemon juice.": "This counts two glasses with two spoons in each."
          },
-         "explanation": "Two spoons in each of three glasses gives six spoons.",
+         "explanation": "Raghu needs six spoons of lemon juice for three glasses. This is because one glass takes two spoons, so three times two spoons gives six spoons.",
          "f": [
           "5.2",
           "5.5",
@@ -45745,18 +45745,18 @@
          ],
          "prompt": "You fill a glass fully when only a little water is needed. What should the class discuss?",
          "options": [
-          "How many glasses fill each bottle",
-          "Why water is useful and important",
           "How to make sounds with glasses",
-          "Using water properly without wasting it"
+          "Why water is useful and important",
+          "Using water properly without wasting it",
+          "How many glasses fill each bottle"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
+          "How many glasses fill each bottle": "The text says to discuss using water properly without wasting it.",
           "Why water is useful and important": "Water's uses matter, but the problem here is wasting water.",
-          "How many glasses fill each bottle": "Bottle filling is a different activity from using water properly.",
-          "How to make sounds with glasses": "Glass sounds are a different activity from saving water."
+          "How to make sounds with glasses": "Bottle filling is a different activity from using water properly."
          },
-         "explanation": "The text says to discuss using water properly without wasting it.",
+         "explanation": "The class should talk about using water properly and not wasting it. This is because water has many uses and is important, so it should not be wasted.",
          "f": [
           "6.11",
           "6.12"
@@ -45956,16 +45956,16 @@
          "options": [
           "The eraser is the heavier object.",
           "The eraser is the lighter object.",
-          "Neither object can be compared with the other.",
-          "The ball is the heavier object."
+          "The ball is the heavier object.",
+          "Neither object can be compared with the other."
          ],
          "answer": 0,
          "why": {
           "The eraser is the lighter object.": "Going down does not show that the eraser is lighter.",
-          "The ball is the heavier object.": "If the eraser side goes down, it does not make the ball heavier.",
-          "Neither object can be compared with the other.": "The balance can compare the eraser and the ball."
+          "Neither object can be compared with the other.": "If the eraser side goes down, it does not make the ball heavier.",
+          "The ball is the heavier object.": "The balance can compare the eraser and the ball."
          },
-         "explanation": "The side that goes down contains the heavier object.",
+         "explanation": "The eraser is the heavier object. This is because on a paper-cup balance, the side that goes down holds the heavier thing, so an eraser that makes its side go down is heavier.",
          "anchor": "mathematics-g2-ch7-l3-a1",
          "focus": -1
         },
@@ -47010,13 +47010,13 @@
          ],
          "prompt": "How many wheels do four bicycles have altogether?",
          "options": [
-          "Ten",
-          "Eight",
           "Twelve",
-          "Six"
+          "Eight",
+          "Six",
+          "Ten"
          ],
          "answer": 1,
-         "explanation": "Four bicycles have eight wheels altogether.",
+         "explanation": "Four bicycles have eight wheels altogether. This is because each bicycle has two wheels, so four equal groups of two wheels make eight wheels.",
          "src": [
           {
            "ch": 8,
@@ -47038,7 +47038,7 @@
           "computed"
          ],
          "prompt": "A shop has 4 boxes with 5 laddoos in each box. How many laddoos are there altogether?",
-         "explanation": "There are 4 boxes with 5 laddoos in each box. We multiply the number of equal groups by the size of one group. 4 x 5 = 20 laddoos.",
+         "explanation": "There are twenty laddoos altogether. This is because four boxes have five laddoos each, so four equal groups of five are joined by multiplication to make twenty laddoos.",
          "steps": [
           "There are 4 boxes with 5 laddoos in each box.",
           "We multiply the number of equal groups by the size of one group.",
@@ -47098,10 +47098,10 @@
          "options": [
           "5",
           "4",
-          "20",
-          "9"
+          "9",
+          "20"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
           "4": "You counted only the number of boxes.",
           "5": "You counted only the number of laddoos in one box.",
@@ -47959,7 +47959,7 @@
           "computed"
          ],
          "prompt": "There are 4 boxes, with 4 laddoos in each box. If 2 more laddoos are added, how many laddoos are there altogether?",
-         "explanation": "The 4 boxes contain 4 laddoos each. First count the laddoos in all the boxes: 4 x 4 = 16. Then add the extra laddoos: 16 + 2 = 18. There are 18 laddoos altogether.",
+         "explanation": "There are 18 laddoos altogether. This is because four groups of four make sixteen, so adding two more laddoos makes eighteen altogether.",
          "steps": [
           "The 4 boxes contain 4 laddoos each.",
           "First count the laddoos in all the boxes: 4 x 4 = 16.",
@@ -48054,13 +48054,12 @@
           "total": "groups*size+extra"
          },
          "options": [
-          "16",
           "24",
           "10",
+          "16",
           "18"
          ],
          "answer": 3,
-         "why": {},
          "id": "mathematics-g2-ch8-l2-c2",
          "src": [
           {
@@ -62323,16 +62322,16 @@
          "options": [
           "A 25-paise coin",
           "A 50-paise coin",
-          "A 20-paise coin",
-          "A 10-paise coin"
+          "A 10-paise coin",
+          "A 20-paise coin"
          ],
          "answer": 1,
          "why": {
           "A 25-paise coin": "This mistake uses 25 paise instead of 50 paise.",
-          "A 10-paise coin": "This mistake uses 10 paise instead of 50 paise.",
-          "A 20-paise coin": "This mistake uses 20 paise instead of 50 paise."
+          "A 20-paise coin": "This mistake uses 10 paise instead of 50 paise.",
+          "A 10-paise coin": "This mistake uses 20 paise instead of 50 paise."
          },
-         "explanation": "Two 50-paise coins make one rupee.",
+         "explanation": "A 50-paise coin can pair with the same coin to make one rupee. This is because two 50-paise coins make 100 paise, and one hundred paise make one rupee.",
          "f": [
           "2.8",
           "2.9",
@@ -62708,12 +62707,12 @@
          "prompt": "What does Matru do in the game called ‘pop the balloon’?",
          "options": [
           "He pops balloons",
-          "He counts stars",
           "He builds houses",
-          "He draws maps"
+          "He draws maps",
+          "He counts stars"
          ],
          "answer": 0,
-         "explanation": "Matru pops balloons to win money in this game.",
+         "explanation": "Matru pops balloons in the game called ‘pop the balloon’. This is because to play, he must draw and colour the balloons he needs to pop and the game asks for the total amount he wins.",
          "src": [
           {
            "ch": 10,
@@ -66259,18 +66258,18 @@
          "context": "A student is planning how to pay 66 rupees using available amounts of 1, 2, 5, 10, 20, and 50 rupees. The student notices that different combinations can reach the same amount. One payment goal is 54 rupees, and another is 85 rupees. The student tests several payment plans and compares which available amounts are used.",
          "prompt": "To pay 66 rupees using exactly four available amounts, which payment plan should the student choose?",
          "options": [
-          "50 + 5 + 2 + 1",
-          "20 + 20 + 20 + 5 + 1",
           "50 + 10 + 5 + 1",
-          "50 + 10 + 2 + 2"
+          "50 + 10 + 2 + 2",
+          "50 + 5 + 2 + 1",
+          "20 + 20 + 20 + 5 + 1"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "50 + 10 + 2 + 2": "This uses four amounts, but its total is not 66 rupees.",
-          "50 + 5 + 2 + 1": "This also uses four amounts, but its total is not 66 rupees.",
-          "20 + 20 + 20 + 5 + 1": "Its total is 66 rupees, but it uses five amounts instead of four."
+          "50 + 5 + 2 + 1": "Adding these available amounts gives 66 rupees.",
+          "20 + 20 + 20 + 5 + 1": "This uses four amounts, but its total is not 66 rupees.",
+          "50 + 10 + 2 + 2": "Its total is 66 rupees, but it uses five amounts instead of four."
          },
-         "explanation": "Adding these available amounts gives 66 rupees.",
+         "explanation": "The student should choose 50 + 10 + 5 + 1 to pay 66 rupees with exactly four available amounts. This is because 50, 10, 5 and 1 are all available amounts, and 50 and 10 make 60, then 5 makes 65, then 1 makes 66 rupees.",
          "anchor": "mathematics-g2-ch10-l4-t1",
          "focus": -1
         },
@@ -67378,13 +67377,13 @@
          "title": "Choose What to Complete",
          "prompt": "What should you look at and complete?",
          "options": [
-          "the table and blanks",
-          "the picture and names",
           "the heading and colours",
-          "the section and title"
+          "the section and title",
+          "the picture and names",
+          "the table and blanks"
          ],
-         "answer": 0,
-         "explanation": "Look at the picture and complete the table and blanks.",
+         "answer": 3,
+         "explanation": "Read the table and complete the blanks. This is because the table records how many children chose each colour, and the blanks ask which colour is liked most and least.",
          "src": [
           {
            "ch": 11,
@@ -69438,18 +69437,18 @@
          ],
          "prompt": "Fruit groups have different child counts. Which are most and least liked?",
          "options": [
-          "The smallest group is most liked; the largest group is least liked.",
           "The largest group is most liked; the smallest group is least liked.",
-          "The largest group is most and least liked at the same time.",
-          "The first group is most liked; the last group is least liked."
+          "The smallest group is most liked; the largest group is least liked.",
+          "The first group is most liked; the last group is least liked.",
+          "The largest group is most and least liked at the same time."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The smallest group is most liked; the largest group is least liked.": "You swap the meanings of most and least.",
-          "The first group is most liked; the last group is least liked.": "Picture order does not show how many children like each fruit.",
-          "The largest group is most and least liked at the same time.": "A group cannot have both the largest and smallest counts."
+          "The smallest group is most liked; the largest group is least liked.": "More children mean the fruit is more liked.",
+          "The largest group is most and least liked at the same time.": "Picture order does not show how many children like each fruit.",
+          "The first group is most liked; the last group is least liked.": "A group cannot have both the largest and smallest counts."
          },
-         "explanation": "More children mean the fruit is more liked.",
+         "explanation": "The largest group is most liked and the smallest group is least liked. This is because every child in a fruit group likes that fruit, so more children in a group mean that fruit is liked more.",
          "f": [
           "2.5",
           "2.6"
@@ -70833,18 +70832,18 @@
          ],
          "prompt": "Children draw faces for school travel modes. Which group shows the mode used by most students?",
          "options": [
-          "The group drawn with different faces.",
+          "The group drawn first in the chart.",
           "The group with the fewest faces.",
-          "The group with the most faces.",
-          "The group drawn first in the chart."
+          "The group drawn with different faces.",
+          "The group with the most faces."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
+          "The group drawn with different faces.": "Most faces stand for the most students using that mode.",
           "The group with the fewest faces.": "The fewest faces show the least-used mode, not the most-used.",
-          "The group drawn first in the chart.": "Being drawn first does not tell us which group is larger.",
-          "The group drawn with different faces.": "Different face drawings do not change how students are counted."
+          "The group drawn first in the chart.": "Different face drawings do not change how students are counted."
          },
-         "explanation": "Most faces stand for the most students using that mode.",
+         "explanation": "The group with the most faces shows the mode used by the most students. This is because one face stands for one student, so more students make a larger face group.",
          "f": [
           "3.1",
           "3.2",
@@ -70883,17 +70882,17 @@
          "prompt": "Children want the mode used by least students. Which face group should they find?",
          "options": [
           "The group with the fewest faces.",
-          "The group drawn first in the chart.",
           "The group drawn with different faces.",
-          "The group with the most faces."
+          "The group with the most faces.",
+          "The group drawn first in the chart."
          ],
          "answer": 0,
          "why": {
-          "The group with the most faces.": "Most faces show the most-used mode, not the least-used.",
-          "The group drawn first in the chart.": "Being drawn first does not tell us which group is smallest.",
-          "The group drawn with different faces.": "Different face drawings do not change how students are counted."
+          "The group drawn first in the chart.": "Most faces show the most-used mode, not the least-used.",
+          "The group drawn with different faces.": "Being drawn first does not tell us which group is smallest.",
+          "The group with the most faces.": "Different face drawings do not change how students are counted."
          },
-         "explanation": "The fewest faces show the least-used mode.",
+         "explanation": "The group with the fewest faces shows the mode used by the least students. This is because one face stands for one student, so fewer students make a smaller face group.",
          "f": [
           "3.1",
           "3.2",
@@ -74234,18 +74233,18 @@
          "context": "During the first section of Data Handling, called Favourite Colours, children look at a picture and complete a table listing red, green, blue and yellow. The table has a heading for the number of children and is not yet filled in. The teacher says yellow is liked more than another colour, another colour is liked more than green, and one colour is liked less than another. Pupils must also name the most and least liked colours.",
          "prompt": "After looking at the picture, what should the children do to complete the table?",
          "options": [
-          "Copy the number-of-children heading into every row as the group size.",
           "Choose a favourite for each child without using the picture.",
           "Count each coloured group in the picture, write its size in the matching row, and close the gaps.",
+          "Copy the number-of-children heading into every row as the group size.",
           "Fill only the two favourite-colour spaces and ignore the group sizes."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Copy the number-of-children heading into every row as the group size.": "A heading is not a count for every colour.",
-          "Choose a favourite for each child without using the picture.": "Choosing without looking does not complete the table.",
+          "Copy the number-of-children heading into every row as the group size.": "This uses the picture to complete the missing group sizes.",
+          "Choose a favourite for each child without using the picture.": "A heading is not a count for every colour.",
           "Fill only the two favourite-colour spaces and ignore the group sizes.": "The table and both blanks must be completed."
          },
-         "explanation": "This uses the picture to complete the missing group sizes.",
+         "explanation": "Count each coloured group in the picture, write its number in the matching row, and close the gaps. This is because the table records how many children chose each colour, so counting each group gives the number for its row and lets the most and least liked colours be found.",
          "anchor": "mathematics-g2-ch11-l1-t1",
          "focus": 0
         },
@@ -74260,18 +74259,18 @@
          "context": "During the first section of Data Handling, called Favourite Colours, children look at a picture and complete a table listing red, green, blue and yellow. The table has a heading for the number of children and is not yet filled in. The teacher says yellow is liked more than another colour, another colour is liked more than green, and one colour is liked less than another. Pupils must also name the most and least liked colours.",
          "prompt": "If the picture changes, what should the children do next?",
          "options": [
-          "Keep the old sizes because the section name has not changed.",
           "Use the earlier comparison clues without checking the new picture.",
-          "Inspect the changed picture, adjust the recorded sizes, and recheck the greatest and smallest entries.",
-          "Change only the heading and leave every recorded size unchanged."
+          "Change only the heading and leave every recorded size unchanged.",
+          "Keep the old sizes because the section name has not changed.",
+          "Inspect the changed picture, adjust the recorded sizes, and recheck the greatest and smallest entries."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Keep the old sizes because the section name has not changed.": "Keeping old information may make the table incorrect.",
-          "Change only the heading and leave every recorded size unchanged.": "The heading does not need to change when the picture changes.",
-          "Use the earlier comparison clues without checking the new picture.": "The new picture must be checked before updating the table."
+          "Keep the old sizes because the section name has not changed.": "A changed picture may change the group sizes and the answers.",
+          "Use the earlier comparison clues without checking the new picture.": "Keeping old information may make the table incorrect.",
+          "Change only the heading and leave every recorded size unchanged.": "The new picture must be checked before updating the table."
          },
-         "explanation": "A changed picture may change the group sizes and the answers.",
+         "explanation": "Inspect the changed picture, adjust the recorded numbers, and recheck the greatest and smallest entries. This is because a changed picture can change the number in each coloured group, so the most and least liked colours may change too.",
          "anchor": "mathematics-g2-ch11-l1-t1",
          "focus": 0
         },
@@ -74402,7 +74401,7 @@
           "Select the game whose name has the most letters.": "Name length does not show how many students liked a game.",
           "Use the face drawings instead of the chart.": "Drawing faces does not replace the student counts."
          },
-         "explanation": "Comparing the counts finds the game with the greatest number.",
+         "explanation": "Compare the student counts and select the game with the largest count. This is because the chart shows how many students like each game, so the largest count means the most students like that game.",
          "anchor": "mathematics-g2-ch11-l4-w2",
          "focus": 0
         },
