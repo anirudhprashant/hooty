@@ -2526,13 +2526,14 @@ export const WIDGETS = {
         return wholes * (h + 6);
       };
       let y = 18;
-      y += bar(y, a1, d1, true, C.b, `${a1}/${d1} = ${n1}/${den}`) + 8;
-      y += bar(y, a2, d2, true, C.o, `${a2}/${d2} = ${n2}/${den}`) + 18;
+      y += bar(y, a1, d1, true, C.b, d1 === den ? `${a1}/${d1}` : `${a1}/${d1} = ${n1}/${den}`) + 8;
+      y += bar(y, a2, d2, true, C.o, d2 === den ? `${a2}/${d2}` : `${a2}/${d2} = ${n2}/${den}`) + 18;
       kids.push(L(x0, y - 9, x0 + bw, y - 9, INK, 2));
       const sg = g(sum, den) || 1, simp = den / sg === 1 ? `${sum / sg}` : `${sum / sg}/${den / sg}`;
       bar(y, sum, den, false, C.g, `${sum}/${den}${sg > 1 && sum ? ` = ${simp}` : ''}`);
       const cmp = n1 === n2 ? `${a1}/${d1} and ${a2}/${d2} are equal` : `${n1 > n2 ? `${a1}/${d1}` : `${a2}/${d2}`} is bigger`;
-      return { kids, say: `Cut both into pieces of size 1/${den}: ${a1}/${d1} = ${n1}/${den} and ${a2}/${d2} = ${n2}/${den}, so ${a1}/${d1} + ${a2}/${d2} = ${sum}/${den}${sg > 1 && sum ? ` = ${simp}` : ''}${sum > den ? `, which is more than one whole` : sum === den ? ', exactly one whole' : ''}. ${cmp}.` };
+      const f1 = d1 === den ? `${a1}/${d1}` : `${a1}/${d1} = ${n1}/${den}`, f2 = d2 === den ? `${a2}/${d2}` : `${a2}/${d2} = ${n2}/${den}`;
+      return { kids, say: `Cut both into pieces of size 1/${den}: ${f1} and ${f2}, so ${a1}/${d1} + ${a2}/${d2} = ${sum}/${den}${sg > 1 && sum ? ` = ${simp}` : ''}${sum > den ? `, which is more than one whole` : sum === den ? ', exactly one whole' : ''}. ${cmp}.` };
     },
   },
   placevalue: {
@@ -7405,10 +7406,13 @@ export const WIDGETS = {
       places.forEach((p, i) => {
         const col = i % 3, row = Math.floor(i / 3);
         const x = 18 + col * 190, y = 46 + row * 78, on = i === pick;
-        kids.push(R(x, y, 176, 68, on ? '#fff3d6' : '#ffffff', { w: on ? 4 : 2, s: on ? '#e8b44a' : '#e3dccb', r: 12 }));
-        kids.push(T(x + 88, y + 22, p.n, { z: 15, w: 800, f: INK }));
-        kids.push(T(x + 88, y + 44, p.note, { z: 14, w: 600, f: '#8a7aa8' }));
-        if (on) kids.push(T(x + 88, y + 62, 'here', { z: 14, w: 700, f: '#a05600' }));
+        const tile = [
+          R(x, y, 176, 68, on ? '#fff3d6' : '#ffffff', { w: on ? 4 : 2, s: on ? '#e8b44a' : '#e3dccb', r: 12 }),
+          T(x + 88, y + 22, p.n, { z: 15, w: 800, f: INK }),
+          T(x + 88, y + 44, p.note, { z: 14, w: 600, f: '#8a7aa8' }),
+        ];
+        if (on) tile.push(T(x + 88, y + 62, 'here', { z: 14, w: 700, f: '#a05600' }));
+        kids.push(s('g', { 'data-choice': `place:${i}`, role: 'button', tabindex: '0', 'aria-label': `${p.n}, ${p.note}`, style: 'cursor:pointer' }, tile));
       });
       const p = places[pick];
       return { kids, say: `${p.n}: ${p.note}. ${pick === 4 ? 'If you lose your family at the mela, go to the lost and found booth or the police post and wait there.' : pick === 5 ? 'First aid helps with cuts, bruises and falls.' : pick === 8 ? 'The map at the entrance shows where everything is, with the ambulance, police jeep and fire engine parked beside it.' : ''}` };
