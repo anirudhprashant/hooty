@@ -1,0 +1,38 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch2-l6",
+ "id": "english-g1-ch2-l6-d2",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "You put letter cards in order. The cards show L, M, N, O. A friend hides the next card. You need the hidden card. Which letter is hidden?",
+  "options": [
+   "P",
+   "Q",
+   "V",
+   "R"
+  ],
+  "answer": 0,
+  "explanation": "P comes after O in the alphabet."
+ },
+ "after": {
+  "prompt": "Letter cards L, M, N, O are on the table. A friend hides the next card. Which letter is hidden?",
+  "options": [
+   "Q",
+   "V",
+   "R",
+   "P"
+  ],
+  "answer": 3,
+  "explanation": "The alphabet goes L, M, N, O, P, so the next card after O is P. Q comes after P, R comes after Q, and V is much later.",
+  "why": {
+   "Q": "Q comes after P, not right after O.",
+   "V": "V is far later in the alphabet, not next after O.",
+   "R": "R comes after Q, so it is too late.",
+   "P": null
+  }
+ },
+ "why": "shortened the hidden-card stem and asked for the next letter after O"
+}
