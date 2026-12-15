@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l5",
+ "id": "mathematics-g1-ch1-l5-c6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "At the bus stop, 9 children form a train. Arun is in position 2. How many children are after Arun?",
+  "options": [
+   "6",
+   "7",
+   "1",
+   "8"
+  ],
+  "answer": 1,
+  "explanation": "There are 9 children in the bus-stop train, and Arun is in position 2. The number of children after Arun is 7. The answer is 7 children."
+ },
+ "after": {
+  "prompt": "Nine children stand in a line. Arun is 2nd. How many children are behind Arun?",
+  "options": [
+   "6",
+   "7",
+   "8",
+   "1"
+  ],
+  "answer": 1,
+  "explanation": "Arun is 2nd, so 1 child is in front and 9 - 2 = 7 children are behind him because 2 + 7 = 9.",
+  "why": {
+   "6": "You left out one of the children behind Arun.",
+   "8": "You counted Arun as well as the children behind him.",
+   "1": "You found the children in front of Arun, not behind him."
+  }
+ },
+ "why": "old feedback had no per-option lines; new one keeps the position count and names each wrong count"
+}

@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l6",
+ "id": "mathematics-g1-ch1-l6-c7",
+ "fails": [
+  "no-line-on-wrong-option",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "After cricket, children draw a group of 8 red balls and a group of 4 blue balls. How many more red balls than blue balls are there?",
+  "options": [
+   "8",
+   "4",
+   "5",
+   "12"
+  ],
+  "answer": 1,
+  "explanation": "The red group has 8 balls and the blue group has 4 balls. There are more red balls, so subtract the blue-ball count from the red-ball count. 8 - 4 = 4 balls. There are 4 more red balls than blue balls."
+ },
+ "after": {
+  "prompt": "There are 8 red balls and 4 blue balls. How many more red balls are there?",
+  "options": [
+   "8",
+   "4",
+   "12",
+   "5"
+  ],
+  "answer": 1,
+  "explanation": "To compare the groups, subtract the blue count from the red count: 8 - 4 = 4, because 4 + 4 = 8.",
+  "why": {
+   "8": "That is the number of red balls only, not the difference.",
+   "12": "You added the two groups instead of comparing them.",
+   "5": "That is one more than the difference; 8 - 4 = 4."
+  }
+ },
+ "why": "old prompt ran long and had no wrong-option lines; new one gives the difference with a line per distractor"
+}

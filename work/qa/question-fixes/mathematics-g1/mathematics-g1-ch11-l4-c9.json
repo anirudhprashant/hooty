@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch11-l4",
+ "id": "mathematics-g1-ch11-l4-c9",
+ "fails": [
+  "no-line-on-wrong-option",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "At a market stall, a shopkeeper counts apples in jumps of 3, starting at 0, and makes 3 jumps. How many apples does the count reach?",
+  "options": [
+   "10",
+   "12",
+   "6",
+   "9"
+  ],
+  "answer": 3,
+  "explanation": "Each jump adds 3 apples, and the shopkeeper makes 3 jumps. The total is found by multiplying: 3 x 3 = 9. Therefore, the count reaches 9 apples."
+ },
+ "after": {
+  "prompt": "A shopkeeper counts in jumps of 3 for 3 jumps, starting at 0. What number does she reach?",
+  "options": [
+   "6",
+   "12",
+   "10",
+   "9"
+  ],
+  "answer": 3,
+  "explanation": "Each jump adds 3, so 3 jumps give 3 x 3 = 9 because 3 + 3 + 3 = 9.",
+  "why": {
+   "6": "That is only 2 jumps of 3.",
+   "12": "That is 4 jumps of 3, one jump too many.",
+   "10": "Counting by 3s lands on 3, 6, 9 and 12, not 10."
+  }
+ },
+ "why": "old prompt ran long and had no line for one distractor; new one shortens the jump count and explains every wrong total"
+}

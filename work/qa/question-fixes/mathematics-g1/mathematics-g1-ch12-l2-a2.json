@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch12-l2",
+ "id": "mathematics-g1-ch12-l2-a2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What does one ball cost?",
+  "options": [
+   "₹10",
+   "₹14",
+   "₹20",
+   "₹30"
+  ],
+  "answer": 2,
+  "explanation": "One ball costs ₹20."
+ },
+ "after": {
+  "prompt": "A ball costs ₹20 and a car costs ₹14. How much more does the ball cost?",
+  "options": [
+   "₹34",
+   "₹20",
+   "₹14",
+   "₹6"
+  ],
+  "answer": 3,
+  "explanation": "Subtract the car's price from the ball's price: ₹20 - ₹14 = ₹6 because ₹14 + ₹6 = ₹20.",
+  "why": {
+   "₹34": "You added the two prices instead of subtracting.",
+   "₹20": "That is the ball's price, not the difference.",
+   "₹14": "That is the car's price, not the difference."
+  }
+ },
+ "why": "old card pointed at a price only in the passage and its feedback restated it; new one gives both prices and asks the difference"
+}

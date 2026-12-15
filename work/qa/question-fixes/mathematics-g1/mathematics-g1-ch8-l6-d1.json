@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch8-l6",
+ "id": "mathematics-g1-ch8-l6-d1",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "Numbers that end with the same word match, like 81 with 91. A sticker says Ninety Three (93). Which number ends with the same word?",
+  "options": [
+   "Eighty Six",
+   "Ninety Nine",
+   "Eighty Three",
+   "Eighty Eight"
+  ],
+  "answer": 2,
+  "explanation": "Eighty Three ends with Three, just like Ninety Three."
+ },
+ "after": {
+  "prompt": "A sticker says Ninety-Three (93). Which number ends with the word 'three'?",
+  "options": [
+   "Eighty-Six (86)",
+   "Ninety-Nine (99)",
+   "Eighty-Eight (88)",
+   "Eighty-Three (83)"
+  ],
+  "answer": 3,
+  "explanation": "Ninety-three ends with 'three', and eighty-three also ends with 'three', so 83 matches 93 because both share the same last word.",
+  "why": {
+   "Eighty-Six (86)": "Eighty-six ends with 'six', not 'three'.",
+   "Ninety-Nine (99)": "Ninety-nine ends with 'nine', not 'three'.",
+   "Eighty-Eight (88)": "Eighty-eight ends with 'eight', not 'three'."
+  }
+ },
+ "why": "old prompt ran long and feedback lacked a reason; new one shortens the number-name match and reasons from the last word"
+}

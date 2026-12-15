@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch13-l2",
+ "id": "mathematics-g1-ch13-l2-d1",
+ "fails": [
+  "no-reason-given",
+  "too-long-for-the-grade"
+ ],
+ "before": {
+  "prompt": "In a garden, orange flowers are more than purple flowers. Purple flowers are fewer than red flowers. What can we say about orange and red?",
+  "options": [
+   "Orange flowers are more than red flowers.",
+   "Orange flowers are fewer than red flowers.",
+   "Orange and red flowers have equal numbers.",
+   "We cannot tell how orange and red compare."
+  ],
+  "answer": 3,
+  "explanation": "The facts do not tell us how orange and red compare."
+ },
+ "after": {
+  "prompt": "Orange flowers are more than purple. Purple flowers are fewer than red. What can we say about orange and red?",
+  "options": [
+   "Orange is more than red.",
+   "We cannot tell.",
+   "Orange is fewer than red.",
+   "Orange and red are equal."
+  ],
+  "answer": 1,
+  "explanation": "Orange is more than purple and red is also more than purple, but both could sit above purple with either one larger, so we cannot tell how orange and red compare.",
+  "why": {
+   "Orange is more than red.": "Orange is more than purple does not force it above red.",
+   "Orange is fewer than red.": "Nothing says orange is below red; both are above purple.",
+   "Orange and red are equal.": "Equal counts are possible but not forced by the two clues."
+  }
+ },
+ "why": "old prompt ran long and feedback lacked a reason; new one shortens the two clues and explains why orange and red cannot be ordered"
+}

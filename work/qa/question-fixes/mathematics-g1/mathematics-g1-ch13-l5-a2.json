@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch13-l5",
+ "id": "mathematics-g1-ch13-l5-a2",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "How many times can 5 be subtracted from 25?",
+  "options": [
+   "3",
+   "5",
+   "9",
+   "17"
+  ],
+  "answer": 1,
+  "explanation": "You divide 25 by 5. The answer is 5."
+ },
+ "after": {
+  "prompt": "How many times can 5 be subtracted from 25?",
+  "options": [
+   "4",
+   "6",
+   "20",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "Subtracting 5 five times gives 25 -> 20 -> 15 -> 10 -> 5 -> 0, so the answer is 5 because 5 x 5 = 25.",
+  "why": {
+   "4": "Four subtractions leave 5, so one more is needed.",
+   "6": "The sixth subtraction would go below zero; 5 x 6 = 30.",
+   "20": "That is 25 - 5 once, not how many fives fit."
+  }
+ },
+ "why": "old card gave only 'divide 25 by 5' with no per-option lines; new one shows the repeated subtraction and names each wrong count"
+}

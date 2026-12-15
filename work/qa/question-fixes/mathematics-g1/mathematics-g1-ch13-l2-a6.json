@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch13-l2",
+ "id": "mathematics-g1-ch13-l2-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Five red, two blue, six orange and three purple flowers are counted. Which colour has the least flowers?",
+  "options": [
+   "Blue",
+   "Red",
+   "Orange",
+   "Purple"
+  ],
+  "answer": 0,
+  "explanation": "Blue has two flowers, the smallest of the four counts."
+ },
+ "after": {
+  "prompt": "There are 5 red, 2 blue, 6 orange and 3 purple flowers. Which colour has the fewest?",
+  "options": [
+   "Blue",
+   "Red",
+   "Purple",
+   "Orange"
+  ],
+  "answer": 0,
+  "explanation": "Blue has 2 flowers, the smallest count, because 2 < 3 < 5 < 6.",
+  "why": {
+   "Red": "Red has 5 flowers, more than blue's 2.",
+   "Purple": "Purple has 3 flowers, more than blue's 2.",
+   "Orange": "Orange has 6 flowers, the most, not the fewest."
+  }
+ },
+ "why": "old card was a valid count comparison but gave no reasons; new one keeps the counts and explains each wrong colour"
+}
