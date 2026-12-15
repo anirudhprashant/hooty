@@ -9053,7 +9053,7 @@
    "kind": "service",
    "found_by": "integrator",
    "found_at": "2026-12-15 11:25",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -9061,11 +9061,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "explanation_rewritten() in tools/apply-question-fixes.py: a card that already holds the fix's prompt/options/answer and per-option why, whose explanation was rewritten richer by a later pass, is now 'already' instead of re-applied; apply-question-fixes.py --all --dry: would apply 0 (was 4: mathematics-g5 ch5-l4-a2, ch8-l6-a2, ch9-l1-c9, mathematics-g7 ch6-l5-a5), already in place 7465 (main work), each of the four reads 'already ... (card holds the fix; explanation rewritten richer since)'"
+    },
+    {
+     "at": "2026-12-15 18:47",
+     "to": "verified",
+     "why": "",
+     "evidence": "Integrator patch 88e265d9 on main (fix-lane patch work/qa/patches/450-apply-queue.patch); live build 2d8ec980 (2026-12-15T13:07:00Z): apply-question-fixes --all now reports applied 0, already in place 7462 (the four former re-applies id mathematics-g5 ch5-l4-a2, ch8-l6-a2, ch9-l1-c9 and mathematics-g7 ch6-l5-a5 read 'already ... card holds the fix; explanation rewritten richer since'); live packs mathematics-g5 and mathematics-g7 still carry the richer explanations (kilo means thousand; 4,000 millilitres; dividend/divisor; long syllable 2 beats)"
     }
    ],
    "fixed_at": "2026-12-15 18:21",
    "fix_commit": "323c21e6",
-   "fix_evidence": "explanation_rewritten() in tools/apply-question-fixes.py: a card that already holds the fix's prompt/options/answer and per-option why, whose explanation was rewritten richer by a later pass, is now 'already' instead of re-applied; apply-question-fixes.py --all --dry: would apply 0 (was 4: mathematics-g5 ch5-l4-a2, ch8-l6-a2, ch9-l1-c9, mathematics-g7 ch6-l5-a5), already in place 7465 (main work), each of the four reads 'already ... (card holds the fix; explanation rewritten richer since)'"
+   "fix_evidence": "explanation_rewritten() in tools/apply-question-fixes.py: a card that already holds the fix's prompt/options/answer and per-option why, whose explanation was rewritten richer by a later pass, is now 'already' instead of re-applied; apply-question-fixes.py --all --dry: would apply 0 (was 4: mathematics-g5 ch5-l4-a2, ch8-l6-a2, ch9-l1-c9, mathematics-g7 ch6-l5-a5), already in place 7465 (main work), each of the four reads 'already ... (card holds the fix; explanation rewritten richer since)'",
+   "verified_at": "2026-12-15 18:47",
+   "verify_evidence": "Integrator patch 88e265d9 on main (fix-lane patch work/qa/patches/450-apply-queue.patch); live build 2d8ec980 (2026-12-15T13:07:00Z): apply-question-fixes --all now reports applied 0, already in place 7462 (the four former re-applies id mathematics-g5 ch5-l4-a2, ch8-l6-a2, ch9-l1-c9 and mathematics-g7 ch6-l5-a5 read 'already ... card holds the fix; explanation rewritten richer since'); live packs mathematics-g5 and mathematics-g7 still carry the richer explanations (kilo means thousand; 4,000 millilitres; dividend/divisor; long syllable 2 beats)"
   },
   {
    "id": 451,
