@@ -376,6 +376,19 @@ a.nav__item { text-decoration: none; }   /* the feedback tab is a link to /feedb
 .lesson__scene--sim { background: #FFF7E8; }
 .lesson__scene-sim { display: block; width: 100%; aspect-ratio: 2 / 1; background: #FFF7E8; }
 .lesson__scene-sim-svg { display: block; width: 100%; height: auto; }
+/* A hook that has no photograph of its own (a lesson that no longer borrows a classmate's cover, #423):
+   the same figure frame as a photo, holding a drawn scene of the guide wondering — so the first screen a
+   child sees is still a picture and not a question on an empty card. */
+.lesson__scene--drawn { position: relative; height: auto; aspect-ratio: 16 / 10; background: #FFF7E8; }
+.lesson__scene--drawn .lesson__scene-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* the drawn scene carries the guide in the picture, so the small avatar badge on the question bubble
+   would be the same character twice: the picture asks the question */
+.lesson:has(.lesson__scene--drawn) .hook__face { display: none; }
+.lesson:has(.lesson__scene--drawn) .hook__bubble::before { display: none; }
+.lesson:has(.lesson__scene--drawn) .activity--hook .activity__actions { margin-top: var(--s4); }
+.hookscene__think { animation: hook-think 6s ease-in-out infinite; }
+@keyframes hook-think { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (min-width: 960px) { .lesson__scene--drawn { aspect-ratio: 1 / 1; } }
 
 .mascot-strip { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); }
 .mascot-strip__img {
@@ -970,6 +983,12 @@ body.hl-on .key {
   /* a portrait keeps its whole frame; the hook's free space goes into the picture first, and the
      flex shrink still gives way first if the caption and question need the room */
   .lesson:has(.activity--hook) .lesson__scene-frame { flex: 0 1 auto; min-height: 0; height: auto; aspect-ratio: 3 / 4; max-height: min(300px, 34vh); }
+  /* a drawn scene takes the room the photograph would: the question card hugs its own words and the
+     scene fills whatever height is left, so neither leaves a blank half screen */
+  .lesson:has(.activity--hook) .lesson__scene--drawn { flex: 1 1 auto; min-height: 170px; height: auto; aspect-ratio: auto; }
+  .lesson:has(.lesson__scene--drawn) > .lesson__stage { flex: 0 0 auto; }
+  .lesson:has(.lesson__scene--drawn) .hook { padding-top: 0; }
+  .lesson:has(.lesson__scene--drawn) .hook__lead { padding-left: 0; }
   .lesson:has(.activity--hook) .lesson__scene-cap { flex: 0 0 auto; }
   .activity--hook .hook { flex: 0 0 auto; }
   .activity--hook .hook__bubble { min-height: 0; }
@@ -978,6 +997,7 @@ body.hl-on .key {
 @media (max-width: 699px) and (max-height: 699px) {
   /* a short phone cannot hold a picture, a caption and a whole question at once: keep the page natural,
      pin the way in, and let the caption and question scroll under it exactly as the explain card does */
+  .lesson__scene--drawn { height: 250px; aspect-ratio: auto; }
   .lesson:has(.activity--hook) .activity--hook .activity__actions {
     position: sticky; bottom: 0; z-index: 15;
     margin-top: var(--s4); padding-block: var(--s3) calc(var(--s3) + env(safe-area-inset-bottom, 0px));
