@@ -20,6 +20,7 @@ import { bookWord } from './core/bookwords.js';
 import { saveBook, getBook, deleteBook, listBooks } from './core/mybooks.js';
 import { buildMatcher, annotate, openTermCard, markKeys, plain } from './core/glossary.js';
 import { loadWidgets, widgetsLoaded, HOOK_ART } from './core/widgets.js';
+import { hookScene } from './core/hookscene.js';
 
 const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
@@ -1206,6 +1207,12 @@ function screenLesson() {
         // grown-ups screen, where someone can follow it.
         lesson.sceneCredit ? el('span', { class: 'credit-note', text: creditText }) : null,
       ]) : null,
+    ]));
+  } else if ((lesson.activities || [])[0]?.type === 'hook') {
+    // A hook with no photograph of its own (a lesson that no longer borrows a classmate's cover, #423):
+    // draw the guide wondering on a hill so the first screen a child sees is a picture, not a blank card.
+    side.append(el('figure', { class: 'lesson__scene lesson__scene--drawn' }, [
+      hookScene(mascotImage('idle') || '', t('hookArt')),
     ]));
   }
 
