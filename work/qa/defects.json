@@ -8585,7 +8585,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-14 19:22",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8593,11 +8593,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Rewrote english-g2-ch1-l1 a4/a5/a6/a7/a8 in work/english-g2/ch01/ship/1.json and the think step + d1-d5 in work/english-g2/ch01/deep.json key 1: every prompt answerable from the poem's own words, distractors are the stanza's misreadings (a8 'What does “always on track” mean?' -> 'It always stays on its path.'; d2 'What does the bell make your friends do?' -> 'Move aside.'; d1 'What does the bell tell them?' -> 'You need room to pass.'), every why line names its misreading, explanations 'This is because ...'. Rebuilt english-g2 (assemble-pack, validate-pack All good); question-audit faults on l1's 11 question cards 2 -> 0 (book 285 -> 283 no-reason-given); played at 390x844: 28 steps, 11/11, celebrated, WRONG mode reads the new why/explanation."
+    },
+    {
+     "at": "2026-12-15 17:15",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 87d2264e (2026-12-15T11:37:09Z), 390x844: english-g2-ch1-l1 played 28 steps, 11/11, celebrated; live pack carries the new prompts byte-exact (a4 'I have a ______ bicycle.', a8 'The poem says, “my bicycle is always on track”. What does this mean?' -> 'It always stays on its path.', d1/d2/d3 rewritten); question-audit 0 faults on the lesson's 11 cards."
     }
    ],
    "fixed_at": "2026-12-15 16:03",
    "fix_commit": "88c0428d",
-   "fix_evidence": "Rewrote english-g2-ch1-l1 a4/a5/a6/a7/a8 in work/english-g2/ch01/ship/1.json and the think step + d1-d5 in work/english-g2/ch01/deep.json key 1: every prompt answerable from the poem's own words, distractors are the stanza's misreadings (a8 'What does “always on track” mean?' -> 'It always stays on its path.'; d2 'What does the bell make your friends do?' -> 'Move aside.'; d1 'What does the bell tell them?' -> 'You need room to pass.'), every why line names its misreading, explanations 'This is because ...'. Rebuilt english-g2 (assemble-pack, validate-pack All good); question-audit faults on l1's 11 question cards 2 -> 0 (book 285 -> 283 no-reason-given); played at 390x844: 28 steps, 11/11, celebrated, WRONG mode reads the new why/explanation."
+   "fix_evidence": "Rewrote english-g2-ch1-l1 a4/a5/a6/a7/a8 in work/english-g2/ch01/ship/1.json and the think step + d1-d5 in work/english-g2/ch01/deep.json key 1: every prompt answerable from the poem's own words, distractors are the stanza's misreadings (a8 'What does “always on track” mean?' -> 'It always stays on its path.'; d2 'What does the bell make your friends do?' -> 'Move aside.'; d1 'What does the bell tell them?' -> 'You need room to pass.'), every why line names its misreading, explanations 'This is because ...'. Rebuilt english-g2 (assemble-pack, validate-pack All good); question-audit faults on l1's 11 question cards 2 -> 0 (book 285 -> 283 no-reason-given); played at 390x844: 28 steps, 11/11, celebrated, WRONG mode reads the new why/explanation.",
+   "verified_at": "2026-12-15 17:15",
+   "verify_evidence": "hooty.org build 87d2264e (2026-12-15T11:37:09Z), 390x844: english-g2-ch1-l1 played 28 steps, 11/11, celebrated; live pack carries the new prompts byte-exact (a4 'I have a ______ bicycle.', a8 'The poem says, “my bicycle is always on track”. What does this mean?' -> 'It always stays on its path.', d1/d2/d3 rewritten); question-audit 0 faults on the lesson's 11 cards."
   },
   {
    "id": 427,
@@ -9050,7 +9058,7 @@
    "kind": "design",
    "found_by": "design",
    "found_at": "2026-12-15 16:40",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "After #423/#424 615 lessons have a hook and no topicScene or HOOK_ART: the hook card filled the screen with 390px of blank white under the button at 390x844 (measured .activity--hook 716 tall, button at y354).",
    "history": [
     {
@@ -9058,11 +9066,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "commit a96f5fad on shift/design: public/engine/core/hookscene.js (new) draws the current guide wondering on a hill, app.js adds figure.lesson__scene--drawn when a hook lesson has no topicScene and no HOOK_ART, i18n hookArt en/hi/kn, ui.css sizes the drawn scene like a photo (phone flex fills leftover height; 16:10 tablet band; square desktop side column), hides the duplicate avatar badge and pins actions 16px from the hint. Measured 390x844 doc 844 on 37 sampled pictureless hooks incl. the longest questions, 600x900 doc 900, 768x1024 16:10 crop keeps sun/bubble/guide, desktop 1280 side column 378x378; Hindi and Kannada hooks fit; hook-audit 44/44 0 below fold; design-audit 181/0; fold-audit 181/0; play-lesson clean on mathematics-g2-ch1-l6 at 390 and 600."
+    },
+    {
+     "at": "2026-12-15 17:15",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 87d2264e (2026-12-15T11:37:09Z), 390x844: english-g2-ch1-l1 hook shows the drawn sunrise meadow with the yellow guide, orange ? thought bubble, sun and hills; question card and Let's find out button fully on screen, no clipping; mathematics-g2-ch1-l6 gate locally 38 steps clean, scene 344x368, button 724..780."
     }
    ],
    "fixed_at": "2026-12-15 16:40",
    "fix_commit": "a96f5fad",
-   "fix_evidence": "commit a96f5fad on shift/design: public/engine/core/hookscene.js (new) draws the current guide wondering on a hill, app.js adds figure.lesson__scene--drawn when a hook lesson has no topicScene and no HOOK_ART, i18n hookArt en/hi/kn, ui.css sizes the drawn scene like a photo (phone flex fills leftover height; 16:10 tablet band; square desktop side column), hides the duplicate avatar badge and pins actions 16px from the hint. Measured 390x844 doc 844 on 37 sampled pictureless hooks incl. the longest questions, 600x900 doc 900, 768x1024 16:10 crop keeps sun/bubble/guide, desktop 1280 side column 378x378; Hindi and Kannada hooks fit; hook-audit 44/44 0 below fold; design-audit 181/0; fold-audit 181/0; play-lesson clean on mathematics-g2-ch1-l6 at 390 and 600."
+   "fix_evidence": "commit a96f5fad on shift/design: public/engine/core/hookscene.js (new) draws the current guide wondering on a hill, app.js adds figure.lesson__scene--drawn when a hook lesson has no topicScene and no HOOK_ART, i18n hookArt en/hi/kn, ui.css sizes the drawn scene like a photo (phone flex fills leftover height; 16:10 tablet band; square desktop side column), hides the duplicate avatar badge and pins actions 16px from the hint. Measured 390x844 doc 844 on 37 sampled pictureless hooks incl. the longest questions, 600x900 doc 900, 768x1024 16:10 crop keeps sun/bubble/guide, desktop 1280 side column 378x378; Hindi and Kannada hooks fit; hook-audit 44/44 0 below fold; design-audit 181/0; fold-audit 181/0; play-lesson clean on mathematics-g2-ch1-l6 at 390 and 600.",
+   "verified_at": "2026-12-15 17:15",
+   "verify_evidence": "hooty.org build 87d2264e (2026-12-15T11:37:09Z), 390x844: english-g2-ch1-l1 hook shows the drawn sunrise meadow with the yellow guide, orange ? thought bubble, sun and hills; question card and Let's find out button fully on screen, no clipping; mathematics-g2-ch1-l6 gate locally 38 steps clean, scene 344x368, button 724..780."
   }
  ]
 }
