@@ -391,7 +391,11 @@
           "4"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "5": "That counts the locker's label as its toggle count, but a prime has only two factors and so two toggles.",
+          "4": "Four toggles would mean four factors, yet a prime number has just two factors and is toggled twice.",
+          "1": "Only the first person's turn would give one toggle, but a prime-numbered locker is toggled twice overall."
+         },
          "id": "mathematics-g8-ch1-l1-c2",
          "src": [
           {
@@ -638,6 +642,11 @@
            "p": 2
           }
          ],
+         "why": {
+          "It stays closed.": "That assumes an even number of toggles, but five factors give five toggles and an odd count leaves it open.",
+          "It is toggled once.": "This counts only the first person's opening, but every factor adds a toggle, so five factors give five toggles.",
+          "It is toggled twice.": "Two toggles belong to a number with two factors, while five factors produce five toggles and leave it open."
+         },
          "anchor": "mathematics-g8-ch1-l1-a5",
          "focus": 1
         },
@@ -3546,48 +3555,6 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch1-l5-a4",
-         "difficulty": 1,
-         "tags": [
-          "unit cubes",
-          "edge length"
-         ],
-         "prompt": "A cube with edge length 4 contains ______ unit cubes.",
-         "answers": [
-          "64"
-         ],
-         "hint": "Think about the number given in the text.",
-         "explanation": "A cube with edge length 4 contains 64 unit cubes.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 12
-          }
-         ],
-         "anchor": "mathematics-g8-ch1-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch1-l5-a3",
-         "difficulty": 1,
-         "tags": [
-          "perfect cubes"
-         ],
-         "prompt": "9 is a perfect cube.",
-         "answer": false,
-         "explanation": "The text says that 9 is not a perfect cube.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 12
-          }
-         ],
-         "anchor": "mathematics-g8-ch1-l5-a1",
-         "focus": 1
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g8-ch1-l5-a2",
          "difficulty": 1,
@@ -3617,8 +3584,36 @@
            "p": 12
           }
          ],
+         "why": {
+          "26": "Cubing multiplies a number by itself three times, giving 8 for 2 and 27 for 3, so 26 does not fit.",
+          "10": "Ten would need to come from multiplying one number by itself three times, but the perfect cubes named are 1, 8 and 27.",
+          "9": "That takes 3 × 3, a square, for a cube; cubing means multiplying a number three times, as in 3 × 3 × 3."
+         },
          "anchor": "mathematics-g8-ch1-l5-a1",
          "focus": 1
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g8-ch1-l5-a4",
+         "difficulty": 1,
+         "tags": [
+          "unit cubes",
+          "edge length"
+         ],
+         "prompt": "A cube with edge length 4 contains ______ unit cubes.",
+         "answers": [
+          "64"
+         ],
+         "hint": "Think about the number given in the text.",
+         "explanation": "A cube with edge length 4 contains 64 unit cubes.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 12
+          }
+         ],
+         "anchor": "mathematics-g8-ch1-l5-a1",
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -3691,6 +3686,40 @@
            "p": 12
           }
          ],
+         "anchor": "mathematics-g8-ch1-l5-a1",
+         "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g8-ch1-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "negative cubes"
+         ],
+         "prompt": "What is the cube of negative 6?",
+         "options": [
+          "Negative 125",
+          "Positive 216",
+          "Negative 216",
+          "Positive 125"
+         ],
+         "answer": 2,
+         "explanation": "The cube of negative 6 is negative 216.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 12
+          },
+          {
+           "ch": 1,
+           "p": 13
+          }
+         ],
+         "why": {
+          "Negative 125": "Five cubed supplies the 125, and the minus sign is tacked on, while negative six cubed is negative 216.",
+          "Positive 216": "Keeping the 216 but making the result positive ignores the sign; negative six cubed is negative 216.",
+          "Positive 125": "That combines five cubed with a positive sign, while negative six cubed is negative 216."
+         },
          "anchor": "mathematics-g8-ch1-l5-a1",
          "focus": 1
         },
@@ -4387,27 +4416,35 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch1-l6-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch1-l6-a2",
          "difficulty": 1,
          "tags": [
-          "history",
-          "sanskrit"
+          "cube",
+          "roots"
          ],
-         "prompt": "The Sanskrit word ______ was used for a solid cube.",
-         "answers": [
-          "ghana"
+         "prompt": "Which number is the cube root of 8?",
+         "options": [
+          "2",
+          "8",
+          "5",
+          "3"
          ],
-         "hint": "This word appears in the history part of the text.",
-         "explanation": "Ghana was the Sanskrit word used for a solid cube.",
+         "answer": 0,
+         "explanation": "The text states that 2 is the cube root of 8.",
          "src": [
           {
            "ch": 1,
-           "p": 16
+           "p": 14
           }
          ],
+         "why": {
+          "3": "That treats an odd addend in 3 + 5 as the root, but the cube root of 8 is 2.",
+          "8": "Treating the cubed number as its own cube root ignores that 2 cubed is 8.",
+          "5": "5 is the other odd addend in 3 + 5, while 2 cubed gives 8 and is its cube root."
+         },
          "anchor": "mathematics-g8-ch1-l6-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -4498,7 +4535,11 @@
           "7"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "7": "Taking 7 as the equal factor gives 343, not 216; three equal factors of 6 make 216.",
+          "216": "That treats the cubed number as its own root; 6 × 6 × 6 = 216, so 6 is the cube root.",
+          "36": "Multiplying 6 only twice gives 36, but a cube root undoes cubing: 6 × 6 × 6 = 216."
+         },
          "id": "mathematics-g8-ch1-l6-c2",
          "src": [
           {
@@ -4592,13 +4633,17 @@
           "size": 2
          },
          "options": [
-          "1",
+          "3",
           "8",
           "4",
           "2"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "3": "That picks an odd addend in 3 + 5, but 8's repeated prime factor is 2, so 2 is the cube root.",
+          "4": "Using 4 counts only two factors of 2, while 8's prime factor appears three times, giving cube root 2.",
+          "8": "8 is the cubed number itself; with its prime factor 2 appearing three times, 2 is the cube root."
+         },
          "id": "mathematics-g8-ch1-l6-c3",
          "src": [
           {
@@ -5591,6 +5636,11 @@
           "p": 12
          }
         ],
+        "why": {
+         "9": "This assumes multiplying a number twice makes a cube, but a cube comes from multiplying it three times, as 2×2×2=8.",
+         "10": "The perfect cubes include 1, 8 and 27, so 10 lies between cube 8 and cube 27 rather than being one.",
+         "25": "This mistakes a perfect square for a cube: 25 comes from 5 times 5, while a cube needs three equal factors, like 2×2×2=8."
+        },
         "anchor": "mathematics-g8-ch1-l5-a1",
         "focus": 1
        },
@@ -5750,6 +5800,11 @@
           "p": 8
          }
         ],
+        "why": {
+         "-8": "This picks the negative square root; the roots of 64 are positive 8 and negative 8, while the positive root is the one used.",
+         "7": "This guesses a nearby number as the root, but the positive number multiplied by itself to make 64 is 8.",
+         "6": "That reads six as the multiplier for 64, yet the square roots of 64 are positive 8 and negative 8, and the positive root is wanted."
+        },
         "anchor": "mathematics-g8-ch1-l4-a1",
         "focus": 2
        },
@@ -6730,27 +6785,18 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g8-ch2-l1-a8",
+         "type": "truefalse",
+         "id": "mathematics-g8-ch2-l1-a9",
          "difficulty": 3,
          "tags": [
           "thickness",
-          "comparison",
-          "burj khalifa"
+          "planes",
+          "comparison"
          ],
-         "title": "Compare with the Burj Khalifa",
-         "prompt": "After 26 folds, is the paper stack shorter than the Burj Khalifa?",
-         "options": [
-          "Yes, the stack is 670 m taller.",
-          "No, the stack is 830 m shorter.",
-          "Yes, the stack is 160 m shorter.",
-          "No, the stack is 160 m shorter."
-         ],
-         "answer": 3,
-         "explanation": "The stack is about 670 m thick. The Burj Khalifa is 830 m tall. So, it is 160 m shorter.",
-         "derived": [
-          "160 m = 830 - 670"
-         ],
+         "title": "Compare with plane height",
+         "prompt": "After 30 folds, the paper is shorter than the usual height where planes fly.",
+         "answer": false,
+         "explanation": "After 30 folds, the paper is about 10.7 km thick. This is about the typical height where planes fly.",
          "src": [
           {
            "ch": 2,
@@ -7177,26 +7223,34 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch2-l2-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch2-l2-a2",
          "difficulty": 1,
          "tags": [
           "base",
           "powers"
          ],
-         "title": "Complete the Power",
-         "prompt": "In five to the power 4, the base is ______.",
-         "answers": [
-          "5"
+         "title": "Find the Base",
+         "prompt": "Which number is the base in five to the power 4?",
+         "options": [
+          "4",
+          "5",
+          "625",
+          "25"
          ],
-         "hint": "Look for the number being multiplied.",
-         "explanation": "The base is the number being multiplied.",
+         "answer": 1,
+         "explanation": "Five is the base in five to the power 4. This is because the base is the number being multiplied, and in this power 5 is multiplied by itself 4 times.",
          "src": [
           {
            "ch": 2,
            "p": 22
           }
          ],
+         "why": {
+          "4": "This treats the power as the base, but the number being multiplied is five.",
+          "25": "The base is the single number being multiplied, five, not a combination of two factors.",
+          "625": "That is the result of multiplying five four times, not the number being multiplied as the base."
+         },
          "anchor": "mathematics-g8-ch2-l2-a1",
          "focus": 1
         },
@@ -7231,6 +7285,30 @@
            "p": 22
           }
          ]
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g8-ch2-l2-a4",
+         "difficulty": 1,
+         "tags": [
+          "base",
+          "powers"
+         ],
+         "title": "Complete the Power",
+         "prompt": "In five to the power 4, the base is ______.",
+         "answers": [
+          "5"
+         ],
+         "hint": "Look for the number being multiplied.",
+         "explanation": "The base is the number being multiplied.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 22
+          }
+         ],
+         "anchor": "mathematics-g8-ch2-l2-a1",
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -7355,38 +7433,6 @@
          ],
          "anchor": "mathematics-g8-ch2-l2-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch2-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "factors",
-          "powers"
-         ],
-         "title": "Write the Factor Form",
-         "prompt": "A rectangle's area is a × a × a × b × b. Which power form is correct?",
-         "options": [
-          "a cubed b squared",
-          "a times b to the power 5",
-          "a to the power 5, times b",
-          "a squared b cubed"
-         ],
-         "answer": 0,
-         "explanation": "There are three a-factors, so a is cubed, and two b-factors, so b is squared. Each exponent counts the factors of its own base.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 22
-          }
-         ],
-         "why": {
-          "a squared b cubed": "This swaps the exponents: there are three a-factors, not two, and two b-factors, not three.",
-          "a to the power 5, times b": "This adds the a and b factors into one exponent. Powers of different bases cannot be combined that way.",
-          "a times b to the power 5": "This puts the exponent 5 on b. Only the two b-factors are squared, and the three a-factors are cubed."
-         },
-         "anchor": "mathematics-g8-ch2-l2-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -9326,6 +9372,11 @@
            "p": 31
           }
          ],
+         "why": {
+          "8 times 10 to the power 6": "This splits 5900 into 8 and a power of 10, but 5900 becomes 5.9 times 10 to the power 3.",
+          "2.08 times 10 to the power 4": "This assumes 5900 splits into 2.08 and a power, while the conversion is 5.9 times 10 to the power 3.",
+          "5.9 times 10 to the power 4": "Close, except 5900 needs three decimal-place moves, which gives 5.9 times 10 to the power 3."
+         },
          "anchor": "mathematics-g8-ch2-l5-a1",
          "focus": 1
         },
@@ -11563,6 +11614,11 @@
           "p": 20
          }
         ],
+        "why": {
+         "It halves": "This assumes each fold removes half the thickness, yet every fold makes the paper twice as thick.",
+         "It triples": "That treats each fold as multiplying the thickness by three, while each fold multiplies it by two.",
+         "It stays": "This supposes folding leaves the thickness unchanged, but every fold makes the paper twice as thick."
+        },
         "anchor": "mathematics-g8-ch2-l1-t1",
         "focus": 1
        },
@@ -11594,6 +11650,11 @@
           "p": 36
          }
         ],
+        "why": {
+         "Linear": "This assumes a fixed amount is added each time, whereas equal extra folds create equal doublings.",
+         "Additive": "Adding a fixed amount would describe linear growth, but folding thickness keeps multiplying by two.",
+         "Scientific": "Scientific notation moves a decimal point using a power of ten, while multiplicative growth names this rapid fold growth."
+        },
         "anchor": "mathematics-g8-ch2-l1-a1",
         "focus": 2
        },
@@ -12034,6 +12095,81 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch3-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "reema",
+          "mesopotamia",
+          "writing"
+         ],
+         "title": "Reema's old paper",
+         "prompt": "In which region were the numbers on Reema's paper written?",
+         "options": [
+          "ancient India",
+          "Europe",
+          "ancient Mesopotamia",
+          "the Arab world"
+         ],
+         "answer": 2,
+         "explanation": "The numbers on Reema's paper were written in ancient Mesopotamia. This is because Mesopotamia was the ancient region in western Asia where Reema found the old paper showing numbers written there.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 48
+          }
+         ],
+         "why": {
+          "ancient India": "That gives ancient India the paper, but the old numbers were written in Mesopotamia.",
+          "the Arab world": "This puts the paper in the Arab world, yet ancient Mesopotamia, in western Asia, is where its numbers were written.",
+          "Europe": "Europe does not fit: ancient Mesopotamia, where Reema found the paper's numbers, lies in western Asia."
+         },
+         "anchor": "mathematics-g8-ch3-l1-a1",
+         "focus": 1
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g8-ch3-l1-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Reema finds old Mesopotamian number writing and wonders where our numbers began.",
+         "steps": [
+          "Reema's paper shows how numbers were written in ancient Mesopotamia.",
+          "Early people counted because they needed to track amounts and passing days.",
+          "They counted food, animals, goods and offerings to keep track.",
+          "Modern oral and written numbers began in India, answering Reema's question."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "1.5"
+         ],
+         "src": [
+          {
+           "ch": 3,
+           "p": 48
+          },
+          {
+           "ch": 3,
+           "p": 49
+          },
+          {
+           "ch": 3,
+           "p": 49
+          },
+          {
+           "ch": 3,
+           "p": 49
+          }
+         ]
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -12116,48 +12252,6 @@
          "focus": -1
         },
         {
-         "type": "worked",
-         "id": "mathematics-g8-ch3-l1-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "Reema finds old Mesopotamian number writing and wonders where our numbers began.",
-         "steps": [
-          "Reema's paper shows how numbers were written in ancient Mesopotamia.",
-          "Early people counted because they needed to track amounts and passing days.",
-          "They counted food, animals, goods and offerings to keep track.",
-          "Modern oral and written numbers began in India, answering Reema's question."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "1.1",
-          "1.3",
-          "1.4",
-          "1.5"
-         ],
-         "src": [
-          {
-           "ch": 3,
-           "p": 48
-          },
-          {
-           "ch": 3,
-           "p": 49
-          },
-          {
-           "ch": 3,
-           "p": 49
-          },
-          {
-           "ch": 3,
-           "p": 49
-          }
-         ]
-        },
-        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch3-l1-a5",
          "difficulty": 2,
@@ -12232,34 +12326,6 @@
          ],
          "anchor": "mathematics-g8-ch3-l1-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch3-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "bakhshali manuscript",
-          "digits",
-          "writing"
-         ],
-         "title": "The first written ten digits",
-         "prompt": "Where does the first known written use of ten digits appear?",
-         "options": [
-          "the Bakhshali manuscript",
-          "Indian texts",
-          "ancient Mesopotamia",
-          "Reema's old paper"
-         ],
-         "answer": 0,
-         "explanation": "Yes. The Bakhshali manuscript has the first known written use of ten digits.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 49
-          }
-         ],
-         "anchor": "mathematics-g8-ch3-l1-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -13932,27 +13998,34 @@
          "explanation": "Roman numerals use I, V, X, L and C. Symbols add from the largest down (XII is ten and one and one); a smaller symbol before a bigger one subtracts, which gives IV, IX, XL and XC."
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch3-l3-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch3-l3-a2",
          "difficulty": 1,
          "tags": [
-          "roman numerals",
-          "symbols"
+          "tally marks"
          ],
-         "prompt": "In the Roman system, ______ means 5.",
-         "answers": [
-          "V"
+         "prompt": "In a tally system, what does each mark show?",
+         "options": [
+          "The number zero.",
+          "One object was counted.",
+          "Two objects were counted.",
+          "A group of five."
          ],
-         "hint": "I means 1 and X means 10.",
-         "explanation": "V is the Roman symbol for 5.",
+         "answer": 1,
+         "explanation": "Each tally mark represents one object that was counted.",
          "src": [
           {
            "ch": 3,
-           "p": 58
+           "p": 55
           }
          ],
+         "why": {
+          "A group of five.": "Treating a mark as five objects ignores that each tally mark shows one object counted.",
+          "The number zero.": "This assumes a mark can stand for no objects, but each mark shows one object counted.",
+          "Two objects were counted.": "A mark standing for a pair reflects counting in twos, yet each tally mark shows one object counted."
+         },
          "anchor": "mathematics-g8-ch3-l3-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -15297,7 +15370,11 @@
           "30"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "30": "Adding the base five once gives thirty, but each base-5 landmark is five times the one before.",
+          "5": "Taking five as the next size mistakes the fixed base for a landmark; each box is five times the one before.",
+          "625": "This multiplies by five twice over, while the next landmark is just one multiplication beyond twenty-five."
+         },
          "id": "mathematics-g8-ch3-l4-c2",
          "src": [
           {
@@ -15469,12 +15546,16 @@
          },
          "options": [
           "1",
-          "243",
-          "4",
+          "9",
+          "6",
           "3"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "6": "Multiplying the two place numbers gives six, but successive base-3 landmarks multiply by the fixed base three.",
+          "9": "Squaring the base three assumes two steps of growth, but places 2 and 3 are only one landmark apart.",
+          "1": "Calling the two places equal ignores that each successive base-3 landmark is three times the one before it."
+         },
          "id": "mathematics-g8-ch3-l4-c4",
          "src": [
           {
@@ -18070,6 +18151,11 @@
           "p": 49
          }
         ],
+        "why": {
+         "Mesopotamia": "This credits Mesopotamia, whose base-60 positional system used a placeholder, but the ten digits 0 to 9 developed in India.",
+         "Egypt": "This treats Egypt as the source, but its base-10 system multiplied each landmark by ten while India developed the digits 0 to 9.",
+         "China": "This gives China the origin, but its rod system was decimal base 10 while the digits 0 to 9 developed in India."
+        },
         "anchor": "mathematics-g8-ch3-l1-a1",
         "focus": 1
        },
@@ -18224,6 +18310,11 @@
           "p": 63
          }
         ],
+        "why": {
+         "Ten times the previous one": "Ten times the previous landmark describes the base-10 Egyptian system, while base-n landmarks are powers of n.",
+         "Five times the previous one": "Five times the previous landmark describes the base-5 system, whereas base-n landmarks are powers of n.",
+         "Each symbol's position": "A symbol's position shows value in place value, while landmark numbers are the successive powers of the base n."
+        },
         "anchor": "mathematics-g8-ch3-l4-t1",
         "focus": 1
        },
@@ -18364,6 +18455,11 @@
           "p": 79
          }
         ],
+        "why": {
+         "It was only a placeholder for empty places.": "Zero served as a placeholder for a skipped place, but Indian mathematicians later gave it status as a number.",
+         "It was the Mayan symbol for five.": "The Mayan system used dots for 1 and bars for 5, while zero in India served as a placeholder and later as a number.",
+         "It marked every power of ten.": "Every power of ten is a landmark in a base-10 system; zero worked as a placeholder for a blank place and later became a number."
+        },
         "anchor": "mathematics-g8-ch3-l6-a1",
         "focus": 2
        }
@@ -18758,7 +18854,11 @@
           "6"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "3": "Halving one 6 cm diagonal gives 3 cm, which is only one half rather than the combined length of both diagonals.",
+          "6": "Six centimetres is the length of one diagonal, while adding the two equal 6 cm diagonals gives 12 cm.",
+          "24": "There are only two 6 cm diagonals to add, so their combined length is 12 cm rather than four times 6."
+         },
          "id": "mathematics-g8-ch4-l1-c2",
          "src": [
           {
@@ -19150,7 +19250,11 @@
           "12"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "8": "Two sides of the square add to 8 cm, but three sides of 4 cm each give 12 cm.",
+          "4": "Four centimetres is just one side of the square, while three equal 4 cm sides total 12 cm.",
+          "16": "Counting all four sides gives 16 cm, while only three sides of 4 cm each make the combined length 12 cm."
+         },
          "id": "mathematics-g8-ch4-l1-c6",
          "src": [
           {
@@ -19821,6 +19925,11 @@
            "p": 95
           }
          ],
+         "why": {
+          "It makes three right angles": "This treats three right angles as the result, yet a quadrilateral cannot have exactly three right angles.",
+          "It removes two of its angles": "This assumes a cut removes corners, but the quadrilateral keeps its four angles and splits into two triangles.",
+          "It changes the total to 180°": "The triangle total is 180°, but the quadrilateral's four angles add up to 360°."
+         },
          "anchor": "mathematics-g8-ch4-l2-a1",
          "focus": 0
         },
@@ -20595,26 +20704,47 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch4-l3-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch4-l3-a2",
          "difficulty": 1,
          "tags": [
+          "parallelogram",
           "opposite-sides",
-          "length"
+          "angles"
          ],
-         "title": "Matching sides",
-         "prompt": "Opposite sides of a parallelogram have equal ______.",
-         "answers": [
-          "length"
+         "title": "Spot the parallelogram",
+         "prompt": "Which sentence is true for a parallelogram?",
+         "options": [
+          "Opposite sides are parallel.",
+          "Opposite angles are always different.",
+          "Diagonals always have equal length.",
+          "Opposite sides have different lengths."
          ],
-         "hint": "Think about the measurements of matching sides.",
-         "explanation": "Opposite sides of a parallelogram have equal length.",
+         "answer": 0,
+         "explanation": "Opposite sides are parallel. Their lengths and opposite angles are also equal.",
          "src": [
+          {
+           "ch": 4,
+           "p": 109
+          },
+          {
+           "ch": 4,
+           "p": 97
+          },
+          {
+           "ch": 4,
+           "p": 98
+          },
           {
            "ch": 4,
            "p": 98
           }
          ],
+         "why": {
+          "Opposite sides have different lengths.": "Different lengths would break the match between opposite sides, since opposite sides have equal length.",
+          "Opposite angles are always different.": "Angles that are always different cannot also be equal, and opposite angles are equal.",
+          "Diagonals always have equal length.": "Equal diagonals are not required; their lengths need not be equal in a parallelogram."
+         },
          "anchor": "mathematics-g8-ch4-l3-a1",
          "focus": 0
         },
@@ -21263,6 +21393,10 @@
            "p": 98
           }
          ],
+         "why": {
+          "30°": "Adjacent angles add to 180°, and two 30° angles total only 60°.",
+          "180°": "The 180° is the total for both adjacent angles, so the second must be 180° minus 30°."
+         },
          "anchor": "mathematics-g8-ch4-l3-a1",
          "focus": 1
         },
@@ -21655,28 +21789,37 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch4-l4-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch4-l4-a2",
          "difficulty": 1,
          "tags": [
           "rhombus",
-          "parallelogram"
+          "sides",
+          "length"
          ],
-         "title": "Rhombus Group",
-         "prompt": "Every rhombus is also a ______.",
-         "answers": [
-          "parallelogram"
+         "title": "Equal Sides",
+         "prompt": "Which sentence is true about a rhombus?",
+         "options": [
+          "Some sides are longer than others.",
+          "Only some sides have equal lengths.",
+          "Each side has a different length.",
+          "All sides have the same length."
          ],
-         "hint": "A rhombus belongs to this shape group.",
-         "explanation": "Every rhombus is a parallelogram.",
+         "answer": 3,
+         "explanation": "Every side of a rhombus has the same length, so all sides are equal.",
          "src": [
           {
            "ch": 4,
-           "p": 101
+           "p": 99
           }
          ],
+         "why": {
+          "Only some sides have equal lengths.": "This assumes equal sides are optional, but a rhombus has all its sides the same length.",
+          "Each side has a different length.": "That treats every side as unique, while a rhombus has all its sides the same length.",
+          "Some sides are longer than others.": "Splitting the sides into longer and shorter groups clashes with a rhombus having all sides the same length."
+         },
          "anchor": "mathematics-g8-ch4-l4-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "worked",
@@ -22702,7 +22845,11 @@
           "80"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "140": "This treats angle ABD as larger than the whole angle ABC, but BD splits ABC into two equal parts.",
+          "40": "This makes ABD equal to the whole angle ABC, while BD splits ABC into two equal parts, giving 20 each.",
+          "80": "Doubling ABC to 80 treats the whole 40-degree angle as one half; BD halves it into 20-degree parts."
+         },
          "id": "mathematics-g8-ch4-l5-c2",
          "src": [
           {
@@ -23797,7 +23944,7 @@
         "prompt": "What is the sum of the four angles of any quadrilateral?",
         "options": [
          "90°",
-         "30°",
+         "270°",
          "360°",
          "180°"
         ],
@@ -23809,6 +23956,11 @@
           "p": 95
          }
         ],
+        "why": {
+         "180°": "This is the sum for one triangle made by a diagonal, while all four quadrilateral angles together total 360°.",
+         "90°": "This takes one right angle as the whole turn, but the four angles of a quadrilateral add to 360°.",
+         "270°": "This adds three right angles, but a quadrilateral cannot have exactly three right angles and its four angles total 360°."
+        },
         "anchor": "mathematics-g8-ch4-l2-a1",
         "focus": 2
        },
@@ -23965,6 +24117,11 @@
           "p": 97
          }
         ],
+        "why": {
+         "30°": "Adjacent angles in a parallelogram add to 180°, so 30° is the neighbouring angle while opposite angles are equal and angle D is 150°.",
+         "90°": "A right angle would make this parallelogram a rectangle, but its opposite angles are equal and angle D is 150°.",
+         "180°": "This is the total that adjacent angles in a parallelogram make together, not the single angle D of 150°."
+        },
         "anchor": "mathematics-g8-ch4-l3-a1",
         "focus": -1
        },
@@ -24039,6 +24196,11 @@
           "p": 106
          }
         ],
+        "why": {
+         "It has no parallel opposite sides.": "This denies any parallel pair, but a trapezium has at least one pair of parallel opposite sides.",
+         "It must have equal non-parallel sides.": "Only an isosceles trapezium has equal non-parallel sides; a trapezium needs at least one parallel opposite pair.",
+         "All four angles are right angles.": "Four right angles describe a rectangle, but a trapezium is defined by at least one parallel opposite pair, not by right angles."
+        },
         "anchor": "mathematics-g8-ch4-l5-a1",
         "focus": 2
        },
@@ -24074,6 +24236,11 @@
           "p": 101
          }
         ],
+        "why": {
+         "Rectangle": "A rectangle's opposite sides are equal and its angles are right, but all four sides are equal only in a square.",
+         "Parallelogram": "Opposite sides and angles are equal in a parallelogram, but it need not have right angles or four equal sides; a square does.",
+         "Kite": "A kite has two pairs of neighbouring equal sides, which gives neither four equal sides nor four right angles; a square has both."
+        },
         "anchor": "mathematics-g8-ch4-l1-a1",
         "focus": 1
        }
@@ -24233,26 +24400,34 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch5-l1-a3",
+         "type": "mcq",
+         "id": "mathematics-g8-ch5-l1-a2",
          "difficulty": 1,
          "tags": [
           "sums",
           "consecutive numbers"
          ],
-         "title": "Complete the Sum",
-         "prompt": "The number 12 equals ______ + 4 + 5.",
-         "answers": [
-          "3"
+         "title": "Find the Sum for 10",
+         "prompt": "Which sum shows the number 10?",
+         "options": [
+          "2 + 4 + 6",
+          "4 + 5 + 6",
+          "3 + 4 + 5",
+          "1 + 2 + 3 + 4"
          ],
-         "hint": "Check the three-number sum for 12.",
-         "explanation": "The complete sum is 3 + 4 + 5, which makes 12.",
+         "answer": 3,
+         "explanation": "These four consecutive numbers add up to 10.",
          "src": [
           {
            "ch": 5,
            "p": 112
           }
          ],
+         "why": {
+          "3 + 4 + 5": "This picks the run making 12; adding 1, 2, 3 and 4 is what makes 10.",
+          "2 + 4 + 6": "Skipping alternate numbers breaks the consecutive run; 10 comes from adding 1, 2, 3 and 4.",
+          "4 + 5 + 6": "The sum making 10 is 1 + 2 + 3 + 4, so a three-number run beginning at 4 is not the one."
+         },
          "anchor": "mathematics-g8-ch5-l1-a1",
          "focus": 0
         },
@@ -24312,6 +24487,30 @@
            "p": 115
           }
          ]
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g8-ch5-l1-a3",
+         "difficulty": 1,
+         "tags": [
+          "sums",
+          "consecutive numbers"
+         ],
+         "title": "Complete the Sum",
+         "prompt": "The number 12 equals ______ + 4 + 5.",
+         "answers": [
+          "3"
+         ],
+         "hint": "Check the three-number sum for 12.",
+         "explanation": "The complete sum is 3 + 4 + 5, which makes 12.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 112
+          }
+         ],
+         "anchor": "mathematics-g8-ch5-l1-a1",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -24467,27 +24666,6 @@
          },
          "anchor": "mathematics-g8-ch5-l1-a1",
          "focus": 1
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch5-l1-a4",
-         "difficulty": 2,
-         "tags": [
-          "odd numbers",
-          "consecutive numbers"
-         ],
-         "title": "Odd Numbers and Consecutive Numbers",
-         "prompt": "Every odd number is the sum of two consecutive numbers.",
-         "answer": true,
-         "explanation": "This is a rule about every odd number.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 112
-          }
-         ],
-         "anchor": "mathematics-g8-ch5-l1-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -25743,6 +25921,36 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch5-l3-a4",
+         "difficulty": 1,
+         "tags": [
+          "consecutive numbers"
+         ],
+         "prompt": "Which group contains four consecutive numbers with sum 34?",
+         "options": [
+          "3, 4, 5, 6",
+          "7, 8, 9, 10",
+          "6, 7, 8, 9",
+          "5, 6, 7, 8"
+         ],
+         "answer": 1,
+         "explanation": "The four consecutive numbers 7, 8, 9 and 10 add to 34.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 136
+          }
+         ],
+         "why": {
+          "3, 4, 5, 6": "This group totals 18, so it falls short of 34 even though four consecutive integers have a product divisible by 24.",
+          "5, 6, 7, 8": "These add to 26; being four consecutive integers guarantees a multiple of 24 in their product, not a sum of 34.",
+          "6, 7, 8, 9": "Close, except these add to 30, and the guaranteed multiple of 24 belongs to their product rather than their sum."
+         },
+         "anchor": "mathematics-g8-ch5-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -25817,6 +26025,40 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch5-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "remainders",
+          "multiples"
+         ],
+         "prompt": "Three numbers each leave remainder 2 on division by 6. Their sum is...",
+         "options": [
+          "An odd number",
+          "A multiple of 5",
+          "A number with remainder 2",
+          "A multiple of 6"
+         ],
+         "answer": 3,
+         "explanation": "Their three remainders add to 6, so the sum is a multiple of 6.",
+         "derived": [
+          "2 + 2 + 2 = 6"
+         ],
+         "src": [
+          {
+           "ch": 5,
+           "p": 138
+          }
+         ],
+         "why": {
+          "An odd number": "Each number is 6k + 2, which is even, and three even numbers added together still give an even total.",
+          "A number with remainder 2": "Adding three separate remainders of 2 gives 6, a whole multiple of 6, so no remainder of 2 is left over.",
+          "A multiple of 5": "The three remainders of 2 combine into 6, making the total a multiple of 6; five consecutive products giving 120 is a different guarantee."
+         },
+         "anchor": "mathematics-g8-ch5-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch5-l3-a5",
          "difficulty": 2,
@@ -25873,35 +26115,6 @@
          ],
          "anchor": "mathematics-g8-ch5-l3-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch5-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "remainders",
-          "multiples"
-         ],
-         "prompt": "Three numbers each leave remainder 2 on division by 6. Their sum is...",
-         "options": [
-          "An odd number",
-          "A multiple of 5",
-          "A number with remainder 2",
-          "A multiple of 6"
-         ],
-         "answer": 3,
-         "explanation": "Their three remainders add to 6, so the sum is a multiple of 6.",
-         "derived": [
-          "2 + 2 + 2 = 6"
-         ],
-         "src": [
-          {
-           "ch": 5,
-           "p": 138
-          }
-         ],
-         "anchor": "mathematics-g8-ch5-l3-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -26093,26 +26306,6 @@
          ],
          "anchor": "mathematics-g8-ch5-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch5-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "multiples",
-          "consecutive numbers"
-         ],
-         "prompt": "The product of five consecutive integers is always a multiple of 120.",
-         "answer": true,
-         "explanation": "The product of five consecutive integers is always a multiple of 120.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 148
-          }
-         ],
-         "anchor": "mathematics-g8-ch5-l3-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -27182,6 +27375,11 @@
            "p": 125
           }
          ],
+         "why": {
+          "9": "This treats a divisor as a possible remainder, but adding 427's digits repeatedly gives 13 and then 4.",
+          "2": "This picks the tens digit as the remainder, but repeatedly adding 427's digits gives 13 and then 4.",
+          "0": "This assumes 427 is divisible by 9, yet adding its digits gives 13, which leaves 4 over."
+         },
          "anchor": "mathematics-g8-ch5-l4-a6",
          "focus": 0
         },
@@ -28437,6 +28635,11 @@
            "p": 142
           }
          ],
+         "why": {
+          "9": "Seeing a multiple-of-9 part and assigning the whole sum digital root 9 ignores the extra 13, whose repeated digit sum is 4.",
+          "36": "Taking the 36b term as the answer leaves two digits, but a digital root is found by repeated digit sums until one digit remains.",
+          "13": "Stopping at the leftover 13 keeps two digits, while repeated digit sums reduce it to 1 + 3, which is 4."
+         },
          "anchor": "mathematics-g8-ch5-l5-a1",
          "focus": 2
         },
@@ -30153,6 +30356,11 @@
           "p": 112
          }
         ],
+        "why": {
+         "3 + 4 + 5": "This treats 3 + 4 + 5 as making 10, but those three consecutive numbers make 12.",
+         "2 + 3 + 4": "That three-number sum makes 9, so 1 + 2 + 3 + 4 is the combination that makes 10.",
+         "4 + 5 + 6": "This counts three consecutive numbers starting at 4; their sum is 15, not the 10 made by 1 + 2 + 3 + 4."
+        },
         "anchor": "mathematics-g8-ch5-l2-a1",
         "focus": 2
        },
@@ -30411,6 +30619,11 @@
           "p": 142
          }
         ],
+        "why": {
+         "2": "This counts 9a or 36b into the final digit, but both are multiples of 9, leaving 13's remainder 4.",
+         "6": "Treating 36b as a changing digit overlooks that 36b and 9a are multiples of 9, so 13 leaves remainder 4.",
+         "8": "This adds an extra 4 from the multiples of 9, yet 9a and 36b leave no remainder and 13 gives 4."
+        },
         "anchor": "mathematics-g8-ch5-l5-w2",
         "focus": 1
        }
@@ -30599,31 +30812,35 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch6-l1-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch6-l1-a5",
          "difficulty": 1,
          "tags": [
-          "distributivity",
-          "brackets"
+          "products",
+          "increase"
          ],
-         "prompt": "Using distributivity, a(b + c) = ab + ______.",
-         "answers": [
-          "ac"
+         "prompt": "In 23 × 27, increasing 27 by 1 increases the product by what?",
+         "options": [
+          "27 – 1",
+          "23 + 1",
+          "23",
+          "27"
          ],
-         "hint": "Multiply a by every term inside the brackets.",
-         "explanation": "Multiplying a by c gives ac. You have used the distributive rule correctly.",
+         "answer": 2,
+         "explanation": "The product gains one group of 23. So it increases by 23.",
          "src": [
           {
            "ch": 6,
-           "p": 137
-          },
-          {
-           "ch": 6,
-           "p": 137
+           "p": 136
           }
          ],
+         "why": {
+          "27": "This names the factor that changed, but each extra 1 on 27 adds one more copy of the unchanged 23.",
+          "23 + 1": "This adds one to the first factor as though it also increased, but only 27 changes, so the extra product is 23.",
+          "27 – 1": "This treats the rise as a fall from 27, but the product grows by the unchanged 23, so subtraction never enters."
+         },
          "anchor": "mathematics-g8-ch6-l1-a7",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "worked",
@@ -30658,24 +30875,35 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch6-l1-a2",
+         "type": "mcq",
+         "id": "mathematics-g8-ch6-l1-a3",
          "difficulty": 1,
          "tags": [
-          "brackets",
-          "multiplication"
+          "distributivity",
+          "algebra"
          ],
-         "prompt": "A number before brackets multiplies only the first term inside.",
-         "answer": false,
-         "explanation": "A number before brackets multiplies everything inside them. Great start!",
+         "prompt": "Which expression shows the distributive rule?",
+         "options": [
+          "a(b + c) = ab + ac",
+          "a(b + c) = a + bc",
+          "a(b + c) = (a + b)c",
+          "a(b + c) = ab + c"
+         ],
+         "answer": 0,
+         "explanation": "The distributive rule is a(b + c) = ab + ac, with a multiplying b and c separately. This is because a number before brackets multiplies every term inside them, so both parts are added.",
          "src": [
           {
            "ch": 6,
            "p": 137
           }
          ],
+         "why": {
+          "a(b + c) = ab + c": "This multiplies only the b by a, but a number before brackets multiplies everything inside, including c.",
+          "a(b + c) = a + bc": "This adds a instead of multiplying the b and c by it, but the number before brackets multiplies everything inside.",
+          "a(b + c) = (a + b)c": "This adds a to b before multiplying by c, but a outside brackets multiplies both b and c separately."
+         },
          "anchor": "mathematics-g8-ch6-l1-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -30759,7 +30987,9 @@
          ],
          "answer": 3,
          "why": {
-          "12": "You multiplied only 3 by 3 and forgot the 3 part."
+          "17": "This adds 9 and 8, but distributing 3 x (3 + 3) gives two equal 3 x 3 products worth 9 each.",
+          "19": "This adds 9 and 10, but distributing 3 x (3 + 3) gives two equal 3 x 3 products worth 9 each.",
+          "12": "This counts two 3s plus two more 3s, but the outside 3 multiplies each inner 3, giving 9 plus 9."
          },
          "id": "mathematics-g8-ch6-l1-c2",
          "src": [
@@ -33205,7 +33435,7 @@
          "prompt": "Which idea can make some multiplications quicker?",
          "options": [
           "Drawing a number line",
-          "Skipping the number",
+          "Splitting 11 into 1 and 1",
           "Adding all digits together",
           "Splitting a number into parts"
          ],
@@ -33217,6 +33447,11 @@
            "p": 143
           }
          ],
+         "why": {
+          "Adding all digits together": "Treating all digits as one sum misses the distributive split; splitting 11 into 10 + 1 is what makes multiplication quicker.",
+          "Drawing a number line": "A number line is a model, not the shortcut; splitting 11 into 10 + 1 is what makes multiplying quicker.",
+          "Splitting 11 into 1 and 1": "Splitting 11 as 1 + 1 loses the ten; the useful split is 10 + 1."
+         },
          "anchor": "mathematics-g8-ch6-l3-a1",
          "focus": 0
         },
@@ -33295,6 +33530,11 @@
            "p": 143
           }
          ],
+         "why": {
+          "Multiply by 10 and subtract the original": "Taking the original away gives nine copies, but 11 splits into 10 + 1, so the original must be added.",
+          "Multiply by 5 and add the original": "Five copies plus one copy is only six; the 11 trick needs ten copies plus the original.",
+          "Multiply by 100 and add the original": "That makes 101 copies, while the useful split for 11 is ten copies plus one."
+         },
          "anchor": "mathematics-g8-ch6-l3-a1",
          "focus": -1
         },
@@ -33352,7 +33592,7 @@
          "prompt": "What happens to the digits in this useful trick?",
          "options": [
           "They are all added together",
-          "They are removed from the number",
+          "They are multiplied together",
           "They are added in a useful way",
           "They stay separate"
          ],
@@ -33364,6 +33604,11 @@
            "p": 143
           }
          ],
+         "why": {
+          "They are all added together": "Combining every digit in one sum misses the useful part; the split 10 + 1 makes the digits add usefully.",
+          "They are multiplied together": "Multiplying digits together does not match the trick; splitting 11 into 10 + 1 makes the digits add in a useful way.",
+          "They stay separate": "Keeping every digit apart would miss the addition; splitting 11 into 10 + 1 lets the digits add in a useful way."
+         },
          "anchor": "mathematics-g8-ch6-l3-a1",
          "focus": 1
         },
@@ -33420,6 +33665,11 @@
            "p": 144
           }
          ],
+         "why": {
+          "Sridharacharya, 750 CE": "Sridharacharya lived in 750 CE, so the date 628 CE names Brahmagupta.",
+          "Bhaskaracharya, 1150 CE": "Bhaskaracharya lived in 1150 CE; the earlier date 628 CE names Brahmagupta.",
+          "Sridharacharya, 628 CE": "Sridharacharya belongs to 750 CE, while Brahmagupta is the one dated 628 CE."
+         },
          "anchor": "mathematics-g8-ch6-l3-a1",
          "focus": -1
         }
@@ -34766,56 +35016,38 @@
          ]
         },
         {
-         "type": "matchpairs",
-         "id": "mathematics-g8-ch6-l5-a8",
+         "type": "mcq",
+         "id": "mathematics-g8-ch6-l5-a7",
          "difficulty": 3,
          "tags": [
-          "expansion",
-          "simplification",
-          "matching"
+          "brackets",
+          "signs",
+          "powers"
          ],
-         "prompt": "Match each expression with its corrected simplification.",
-         "pairs": [
-          [
-           "5w² + 6w",
-           "5w² + 6w"
-          ],
-          [
-           "3a(2b × 3c)",
-           "18abc"
-          ],
-          [
-           "(-q + 2)²",
-           "q² – 4q + 4"
-          ],
-          [
-           "(5m + 6n)²",
-           "25m² + 60mn + 36n²"
-          ]
+         "prompt": "Which expression correctly simplifies -3p(-5p + 2q)?",
+         "options": [
+          "15p² + 6pq",
+          "-15p² - 6pq",
+          "-15p² + 6pq",
+          "15p² - 6pq"
          ],
-         "explanation": "Check the signs, powers and matching terms in each pair.",
+         "answer": 3,
+         "explanation": "15p² – 6pq is the correct simplification, with the outside factor multiplying every bracket term. This is because –3p × –5p = 15p² and –3p × 2q = –6pq, so both signs and powers are checked.",
          "derived": [
-          "60 = 2 × 5 × 6",
-          "18 = 3 × 2 × 3"
+          "15p² = (-3p) × (-5p)",
+          "6pq = 3p × 2q"
          ],
          "src": [
           {
            "ch": 6,
            "p": 150
-          },
-          {
-           "ch": 6,
-           "p": 150
-          },
-          {
-           "ch": 6,
-           "p": 150
-          },
-          {
-           "ch": 6,
-           "p": 150
           }
          ],
+         "why": {
+          "15p² + 6pq": "This treats the q term as though -3p times +2q is positive; a negative times a positive gives negative, so the product is -6pq.",
+          "-15p² - 6pq": "Multiplying two negative factors gives a positive product, so -3p times -5p must give +15p² rather than a negative square term.",
+          "-15p² + 6pq": "This flips the sign of both products; -3p times -5p is +15p² and -3p times +2q is -6pq."
+         },
          "anchor": "mathematics-g8-ch6-l5-a1",
          "focus": -1
         },
@@ -35381,7 +35613,7 @@
          "prompt": "Which statement about the three circle methods is correct?",
          "options": [
           "They give the same answer when simplified.",
-          "They describe different square-tile patterns.",
+          "Method 3 counts extra circles.",
           "They describe different circle counts.",
           "Only Method 2 uses the letter k."
          ],
@@ -35405,6 +35637,11 @@
            "p": 152
           }
          ],
+         "why": {
+          "They describe different circle counts.": "Counting these as different circle totals overlooks that all three methods simplify to the same answer.",
+          "Only Method 2 uses the letter k.": "The letter k appears in all three methods, so limiting it to Method 2 misses the other two.",
+          "Method 3 counts extra circles.": "Close, except Method 3 simplifies to the same circle count as the other two methods."
+         },
          "anchor": "mathematics-g8-ch6-l6-a1",
          "focus": 0
         },
@@ -36319,6 +36556,11 @@
           "p": 137
          }
         ],
+        "why": {
+         "a(b – c) = ab – ac": "That distributes across subtraction, while the rule for multiplication over addition multiplies a by both b and c.",
+         "a(b + c) = ab + c": "This lets a multiply b alone, but a number before brackets multiplies every term inside them.",
+         "a(b + c) = a + bc": "That treats the outside a as an added term, though a number before brackets multiplies everything inside."
+        },
         "anchor": "mathematics-g8-ch6-l3-a1",
         "focus": 0
        },
@@ -36482,6 +36724,11 @@
           "p": 139
          }
         ],
+        "why": {
+         "am + bn + mn": "That pairs each number with its own change, while expanding (a + m)(b + n) gives a times n and b times m.",
+         "ab + mn": "This counts the original product and the change product, leaving out the two mixed terms an and bm.",
+         "an + bm – mn": "That keeps the two mixed terms but subtracts the change product, while the increase adds all three terms."
+        },
         "anchor": "mathematics-g8-ch6-l1-a7",
         "focus": 2
        },
@@ -36538,7 +36785,12 @@
           "ch": 6,
           "p": 150
          }
-        ]
+        ],
+        "why": {
+         "25m² + 60mn – 36n²": "That makes the final square negative, but every term in the square of this sum is positive.",
+         "25m² – 60mn + 36n²": "That subtracts the middle term, yet squaring a sum needs its positive middle term.",
+         "25m² – 60mn – 36n²": "This makes both the middle term and final square negative, though every expanded term of this sum is positive."
+        }
        },
        {
         "type": "mcq",
@@ -36575,6 +36827,11 @@
           "p": 153
          }
         ],
+        "why": {
+         "k² + 2k": "That is the circle-count method k² + 2k, which matches (k + 1)² – 1 rather than the square-tile expression.",
+         "(k + 1)² – 1": "This is the circle-count method (k + 1)² – 1, the same count as k² + 2k.",
+         "(m + n)² – 4mn": "Subtracting four mn from the square of a sum collapses to the square of a difference, not the square-tile expression."
+        },
         "anchor": "mathematics-g8-ch6-l4-w1",
         "focus": 0
        }
@@ -36811,25 +37068,38 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch7-l1-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch7-l1-a2",
          "difficulty": 1,
          "tags": [
+          "similarity",
           "images",
           "change"
          ],
-         "prompt": "Image B is also a ______.",
-         "answers": [
-          "rectangle"
+         "prompt": "Which images look similar even though their sizes are different?",
+         "options": [
+          "A, C, and D",
+          "B and E",
+          "B only",
+          "E only"
          ],
-         "hint": "Think about the shape of image B.",
-         "explanation": "Image B is also a rectangle.",
+         "answer": 0,
+         "explanation": "Images A, C, and D look similar even though their sizes are different. This is because their widths and heights change by the same factor, so matching change factors can make images look similar.",
          "src": [
           {
            "ch": 7,
-           "p": 160
+           "p": 159
+          },
+          {
+           "ch": 7,
+           "p": 159
           }
          ],
+         "why": {
+          "B only": "This treats B as the only similar image, yet the tiger in B is elongated rather than looking like A, C and D.",
+          "B and E": "Both B and E distort the tiger in opposite ways, while A, C and D are the ones that look alike.",
+          "E only": "E compresses the tiger and makes it fatter, whereas A, C and D are the three that look similar."
+         },
          "anchor": "mathematics-g8-ch7-l1-a1",
          "focus": 0
         },
@@ -37187,6 +37457,11 @@
            "p": 160
           }
          ],
+         "why": {
+          "The same difference": "This treats the change as the same amount subtracted from each dimension, but A and C use one shared factor.",
+          "The same size": "A and C look similar even though their sizes differ, because both dimensions change by the same factor.",
+          "Different factors": "A and C change width and height by the same factor, so separate factors cannot explain their matching look."
+         },
          "anchor": "mathematics-g8-ch7-l1-a1",
          "focus": 0
         },
@@ -38161,24 +38436,34 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch7-l2-a3",
+         "type": "mcq",
+         "id": "mathematics-g8-ch7-l2-a2",
          "difficulty": 1,
          "tags": [
           "ratio",
-          "image d",
-          "width",
-          "height"
+          "relationship"
          ],
-         "prompt": "The ratio of width to height of image D is 90 : 60.",
-         "answer": true,
-         "explanation": "This is the width-to-height ratio given for image D.",
+         "title": "What Does a Ratio Show?",
+         "prompt": "Which statement describes a ratio?",
+         "options": [
+          "A pair of amounts that are always equal",
+          "A number used for measuring height",
+          "A relationship between two amounts",
+          "A symbol joining two ratios"
+         ],
+         "answer": 2,
+         "explanation": "A ratio represents a relationship between two quantities.",
          "src": [
           {
            "ch": 7,
            "p": 161
           }
          ],
+         "why": {
+          "A pair of amounts that are always equal": "Equality is not required: 90 and 60 form a ratio even though the two amounts differ.",
+          "A number used for measuring height": "A ratio relates width and height; the 90 : 60 example gives two amounts, not one height measurement.",
+          "A symbol joining two ratios": "The :: symbol marks two ratios as proportional, while a ratio itself compares two amounts such as 90 and 60."
+         },
          "anchor": "mathematics-g8-ch7-l2-a1",
          "focus": 0
         },
@@ -39775,6 +40060,11 @@
            "p": 162
           }
          ],
+         "why": {
+          "18": "18 is the endpoint of the 6-to-18 change, not the product obtained by multiplying 72 by 3.",
+          "72": "Leaving 72 unchanged skips the factor of change, which is 3 here.",
+          "96": "The 96 belongs to the proportional pair 72:96, not to the product 72 times 3."
+         },
          "anchor": "mathematics-g8-ch7-l3-a1",
          "focus": -1
         },
@@ -40395,6 +40685,11 @@
            "p": 173
           }
          ],
+         "why": {
+          "3 counters": "This treats the smaller share as the larger one, but 3 : 1 splits 12 counters into 9 and 3.",
+          "6 counters": "Splitting the 12 counters into two equal parts ignores that 3 : 1 makes one share three times the other.",
+          "12 counters": "Giving all 12 counters to one share leaves nothing for the other, yet 3 : 1 divides them into 9 and 3."
+         },
          "anchor": "mathematics-g8-ch7-l4-a1",
          "focus": 0
         },
@@ -42452,6 +42747,11 @@
           "p": 162
          }
         ],
+        "why": {
+         "Images A and B only": "This assumes B keeps the same width-to-height ratio, but B makes the tiger look elongated.",
+         "Images B and E": "B elongates the tiger and E compresses it, so neither matches the 3 : 2 width-to-height ratio.",
+         "Only image D": "A and C change width and height by the same factor as D, so all three are proportional."
+        },
         "anchor": "mathematics-g8-ch7-l2-w2",
         "focus": 1
        },
@@ -42597,6 +42897,11 @@
           "p": 163
          }
         ],
+        "why": {
+         "18": "Treating 18 glasses as 18 spoons ignores that 6 to 18 is a factor of 3, so the sugar must scale too.",
+         "20": "Adding 2 to 18 changes the ratio, while 6 to 18 is a factor of 3, not an addition.",
+         "12": "This shrinks the sugar as the glasses rise from 6 to 18, but both quantities must change by the same factor of 3."
+        },
         "anchor": "mathematics-g8-ch7-l3-w1",
         "focus": 1
        },
@@ -42627,6 +42932,11 @@
           "p": 164
          }
         ],
+        "why": {
+         "30 : 20": "This gives milk to decoction, while decoction-to-milk puts 20 mL first and 30 mL second.",
+         "20 : 20": "This sets both amounts equal, but the mix has 20 mL of decoction and 30 mL of milk.",
+         "30 : 30": "This gives decoction the milk amount, yet the decoction is 20 mL and the milk is 30 mL."
+        },
         "anchor": "mathematics-g8-ch7-l2-a1",
         "focus": -1
        },
@@ -42947,6 +43257,11 @@
            "p": 1
           }
          ],
+         "why": {
+          "by hundred": "That gives the Latin meaning of per centum, while the symbol % is read as per cent.",
+          "out hundred": "Out of hundred is the meaning of per centum, while the symbol % is read as per cent.",
+          "with hundred": "That adds 'with' to hundred, but per centum means by the hundred or out of hundred, and the symbol is read per cent."
+         },
          "anchor": "mathematics-g8-ch8-l1-a1",
          "focus": 0
         },
@@ -43256,7 +43571,11 @@
           "-50"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "18.75": "Multiplying 75 by 25% gives 18.75, while the difference between 75 parts and 25 parts is 50.",
+          "100": "Adding 75 and 25 gives 100, while the extra parts are the difference, 75 minus 25, which is 50.",
+          "-50": "Subtracting the larger discount from the smaller reverses the comparison; 75 parts minus 25 parts is 50."
+         },
          "id": "mathematics-g8-ch8-l1-c4",
          "src": [
           {
@@ -43287,7 +43606,7 @@
          "prompt": "Charan has 100 counters. 25% shows how many counters?",
          "options": [
           "25 groups of counters",
-          "No counters",
+          "75 counters",
           "100 counters",
           "25 counters"
          ],
@@ -43299,6 +43618,11 @@
            "p": 1
           }
          ],
+         "why": {
+          "100 counters": "That treats 25% as the whole collection, while 25% means 25 out of every 100 counters.",
+          "25 groups of counters": "This reads 25% as 25 groups, but 25% means 25 out of every 100 counters.",
+          "75 counters": "That counts the other part, while 25% means 25 out of every 100 counters."
+         },
          "anchor": "mathematics-g8-ch8-l1-a1",
          "focus": -1
         },
@@ -43765,6 +44089,42 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch8-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "percentages",
+          "proportions",
+          "denominator"
+         ],
+         "prompt": "Why can percentages make two proportions easy to compare?",
+         "options": [
+          "They use 100 as the common denominator.",
+          "They use 1000 as the common denominator.",
+          "They need a different denominator each time.",
+          "They use 10 as the common denominator."
+         ],
+         "answer": 0,
+         "explanation": "Both proportions use the same denominator, 100, so they are easy to compare.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 4
+          },
+          {
+           "ch": 8,
+           "p": 4
+          }
+         ],
+         "why": {
+          "They use 1000 as the common denominator.": "1000 also fits easily with decimals, but 100 is the denominator that gives enough detail and stays easy to understand.",
+          "They use 10 as the common denominator.": "Making 10 the common number for comparison leaves too little detail; 100 is the denominator that stays easy to understand.",
+          "They need a different denominator each time.": "Comparison depends on one common number, and percentages hold 100 steady for both proportions."
+         },
+         "anchor": "mathematics-g8-ch8-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g8-ch8-l2-a4",
          "difficulty": 1,
@@ -43787,37 +44147,6 @@
          ],
          "anchor": "mathematics-g8-ch8-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch8-l2-a2",
-         "difficulty": 1,
-         "tags": [
-          "percentages",
-          "proportions",
-          "denominator"
-         ],
-         "prompt": "Why can percentages make two proportions easy to compare?",
-         "options": [
-          "They use 100 as the common denominator.",
-          "They hide both original proportions from you.",
-          "They need a different denominator each time.",
-          "They use 10 as the common denominator."
-         ],
-         "answer": 0,
-         "explanation": "Both proportions use the same denominator, 100, so they are easy to compare.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 4
-          },
-          {
-           "ch": 8,
-           "p": 4
-          }
-         ],
-         "anchor": "mathematics-g8-ch8-l2-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -43991,6 +44320,51 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch8-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "denominator",
+          "10",
+          "100",
+          "decimals"
+         ],
+         "prompt": "Why is 10 too small as a denominator for many purposes?",
+         "options": [
+          "It would fit less easily with decimals.",
+          "It would make decimals harder to fit.",
+          "It cannot give enough detail.",
+          "It would make 100 harder to understand."
+         ],
+         "answer": 2,
+         "explanation": "Using 100 gives enough detail while remaining easy to grasp mentally.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 4
+          },
+          {
+           "ch": 8,
+           "p": 4
+          },
+          {
+           "ch": 8,
+           "p": 4
+          },
+          {
+           "ch": 8,
+           "p": 4
+          }
+         ],
+         "why": {
+          "It would make 100 harder to understand.": "Using 10 leaves too little detail, while the larger 100 still remains easy to understand.",
+          "It would make decimals harder to fit.": "10, 100 and 1000 all fit easily with decimals, so the trouble with 10 is the detail it cannot show.",
+          "It would fit less easily with decimals.": "Our base-10 numbers 10, 100 and 1000 fit easily with decimals; 10 falls short only on the detail it gives."
+         },
+         "anchor": "mathematics-g8-ch8-l2-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch8-l2-a5",
          "difficulty": 2,
@@ -44040,46 +44414,6 @@
          ],
          "anchor": "mathematics-g8-ch8-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch8-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "denominator",
-          "10",
-          "100",
-          "decimals"
-         ],
-         "prompt": "Why is 10 too small as a denominator for many purposes?",
-         "options": [
-          "It would fit less easily with decimals.",
-          "It would stop our base-10 system working.",
-          "It cannot give enough detail.",
-          "It would make 100 harder to understand."
-         ],
-         "answer": 2,
-         "explanation": "Using 100 gives enough detail while remaining easy to grasp mentally.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 4
-          },
-          {
-           "ch": 8,
-           "p": 4
-          },
-          {
-           "ch": 8,
-           "p": 4
-          },
-          {
-           "ch": 8,
-           "p": 4
-          }
-         ],
-         "anchor": "mathematics-g8-ch8-l2-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -46930,6 +47264,11 @@
            "p": 16
           }
          ],
+         "why": {
+          "Cost price": "This treats the quoted amount as what was paid to buy the item, but a quote is the shopkeeper's marked price.",
+          "Selling price": "That is what is paid after a discount, while the quoted price is the shopkeeper's marked price.",
+          "Tax": "Close, except the government receives part of the amount paid, while a quote is the shopkeeper's marked price."
+         },
          "anchor": "mathematics-g8-ch8-l5-a1",
          "focus": 0
         },
@@ -48183,6 +48522,11 @@
            "p": 21
           }
          ],
+         "why": {
+          "Interest": "This treats the ₹6000 as the extra money paid, but interest is the extra payment and the ₹6000 is the principal.",
+          "Discount": "This takes the ₹6000 as a discount, but the discounts mentioned are 30% and 20%, and the ₹6000 is the principal.",
+          "Depreciation": "Reading the ₹6000 as value lost through use and age confuses it with depreciation, since the ₹6000 is the principal."
+         },
          "anchor": "mathematics-g8-ch8-l6-a1",
          "focus": 0
         },
@@ -49257,7 +49601,7 @@
         "title": "Meaning of per centum",
         "prompt": "What does “per centum” mean?",
         "options": [
-         "For each person",
+         "For every hundred people",
          "By the hundred",
          "By the ten",
          "By the thousand"
@@ -49274,6 +49618,11 @@
           "p": 1
          }
         ],
+        "why": {
+         "By the thousand": "The Latin centum names a hundred, so the phrase is by the hundred or out of hundred rather than a thousand.",
+         "By the ten": "Our number system being base 10 does not change centum, which means a hundred rather than ten.",
+         "For every hundred people": "Centum means a hundred in general, so the phrase means by the hundred or out of hundred, not a count of people."
+        },
         "anchor": "mathematics-g8-ch8-l1-w1",
         "focus": 0
        },
@@ -49343,7 +49692,7 @@
         "prompt": "Why is a denominator of 100 useful for percentages?",
         "options": [
          "It gives enough detail for easy mental work.",
-         "It always uses a denominator below ten.",
+         "Ten is enough as the common denominator.",
          "It makes all fractions equal to one hundred.",
          "It removes the need for any comparison."
         ],
@@ -49367,6 +49716,11 @@
           "p": 4
          }
         ],
+        "why": {
+         "It makes all fractions equal to one hundred.": "A denominator of 100 makes 25% mean 25 out of 100, so the fraction's value is not itself one hundred.",
+         "It removes the need for any comparison.": "A common denominator is the number used for comparison, so 100 helps compare two proportions at once rather than removing the comparison.",
+         "Ten is enough as the common denominator.": "A denominator of 10 is too small for many purposes, while 100 gives enough detail and remains easy to understand."
+        },
         "anchor": "mathematics-g8-ch8-l2-a1",
         "focus": 2
        },
@@ -50140,6 +50494,11 @@
            "p": 36
           }
          ],
+         "why": {
+          "an original square": "This assumes halving keeps the square in its original orientation, but reversing the doubling construction draws a tilted smaller square inside.",
+          "a square on the diagonal": "Building on the diagonal gives double the area, while reversing that construction puts a tilted smaller square inside the larger one.",
+          "two identical squares": "Splitting the area between two separate squares misses the single tilted smaller square drawn inside the larger one."
+         },
          "anchor": "mathematics-g8-ch9-l1-a6",
          "focus": 2
         },
@@ -50964,8 +51323,8 @@
          "title": "Find the Hypotenuse",
          "prompt": "In a right-angled triangle, which side is the hypotenuse?",
          "options": [
-          "The side opposite a square",
-          "The side opposite a triangle",
+          "The side along the square's edge",
+          "The side of length 1 unit",
           "The side touching the right angle",
           "The side opposite the right angle"
          ],
@@ -50977,6 +51336,11 @@
            "p": 37
           }
          ],
+         "why": {
+          "The side touching the right angle": "That treats the two sides meeting at the right angle as the hypotenuse, but the hypotenuse is the side opposite it.",
+          "The side of length 1 unit": "A length of 1 unit belongs to the square's side, while the hypotenuse has length √2.",
+          "The side along the square's edge": "Square edges make the 1-unit square, while the hypotenuse is the diagonal whose square has area 2."
+         },
          "anchor": "mathematics-g8-ch9-l2-a1",
          "focus": 0
         },
@@ -51650,6 +52014,11 @@
            "p": 39
           }
          ],
+         "why": {
+          "It equals 1.42.": "That takes 1.42 as the exact value, but √2 lies between 1.41 and 1.42.",
+          "It is a terminating decimal.": "Calling it terminating assumes a decimal that stops; what is settled is that √2 lies between 1.41 and 1.42.",
+          "It is a fraction.": "A fraction would give one exact value; all that is fixed is that √2 lies between 1.41 and 1.42."
+         },
          "anchor": "mathematics-g8-ch9-l2-a1",
          "focus": -1
         },
@@ -52037,29 +52406,37 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch9-l3-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch9-l3-a2",
          "difficulty": 1,
          "tags": [
-          "equal sides",
+          "hypotenuse",
           "length",
           "diagram"
          ],
-         "title": "Meaning of a",
-         "prompt": "In the general diagram, a is the length of each ______ side.",
-         "answers": [
-          "equal"
+         "title": "Identify the Hypotenuse",
+         "prompt": "In the general diagram, what does c represent?",
+         "options": [
+          "the hypotenuse",
+          "a squared length",
+          "a square's area",
+          "an equal side"
          ],
-         "hint": "Use the word before 'side' in the text.",
-         "explanation": "Each equal side has length a in the general diagram.",
+         "answer": 0,
+         "explanation": "The letter c shows the length of the hypotenuse.",
          "src": [
           {
            "ch": 9,
            "p": 40
           }
          ],
+         "why": {
+          "an equal side": "This treats c as one of the equal sides, yet the equal sides are each length a and c is the hypotenuse.",
+          "a squared length": "This treats c as a squared length, but c is the hypotenuse itself while c² is its square.",
+          "a square's area": "This treats c as a square's area, but c names the hypotenuse's length; c² is the square of that length."
+         },
          "anchor": "mathematics-g8-ch9-l3-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -52621,8 +52998,9 @@
          ],
          "answer": 1,
          "why": {
-          "16": "You used the hypotenuse square instead of the equal-side square.",
-          "32": "You doubled the hypotenuse square instead of halving it."
+          "32": "This makes the equal-side square twice the hypotenuse square, yet c² = 2a² gives a² = c²/2 = 8.",
+          "16": "This takes the square on the hypotenuse as the requested area, yet c² = 4² = 16 and a² = c²/2 = 8.",
+          "9": "This takes the equal side as 3 cm, but c² = 2a² with c = 4 gives a² = 8."
          },
          "id": "mathematics-g8-ch9-l3-c8",
          "src": [
@@ -52972,7 +53350,7 @@
          "prompt": "What do you make first when combining two different squares?",
          "options": [
           "A second triangle",
-          "A smaller circle",
+          "A hypotenuse square",
           "A right-angled triangle",
           "A longer rectangle"
          ],
@@ -52984,6 +53362,11 @@
            "p": 42
           }
          ],
+         "why": {
+          "A longer rectangle": "This treats combining squares as stretching one shape, but the method first makes a right-angled triangle from the two side lengths.",
+          "A hypotenuse square": "This puts the square before the triangle, but a right-angled triangle is made first using the two side lengths.",
+          "A second triangle": "That assumes two triangles are needed, yet the first step is one right-angled triangle with the side lengths as perpendicular sides."
+         },
          "anchor": "mathematics-g8-ch9-l4-a1",
          "focus": -1
         },
@@ -53111,6 +53494,11 @@
            "p": 42
           }
          ],
+         "why": {
+          "Twice the larger area": "This assumes the larger square is doubled, but the hypotenuse square has the sum of both original areas.",
+          "The difference of the areas": "That treats the two squares as cancelling out, while the hypotenuse square has the sum of both original areas.",
+          "Only the larger area": "This drops the smaller square entirely, but the hypotenuse square carries the sum of both original areas."
+         },
          "anchor": "mathematics-g8-ch9-l4-a1",
          "focus": 2
         },
@@ -53423,20 +53811,23 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch9-l5-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch9-l5-a2",
          "difficulty": 1,
          "tags": [
           "primitive",
-          "factors"
+          "baudhāyana"
          ],
-         "title": "Meaning of Primitive",
-         "prompt": "The triple (3, 4, 5) is ______ because its terms share no factor above 1.",
-         "answers": [
-          "primitive"
+         "title": "The Primitive Triple",
+         "prompt": "Which statement about the triple (3, 4, 5) is correct?",
+         "options": [
+          "It is a primitive triple.",
+          "Its three terms share a factor above 1.",
+          "It was proved by Andrew Wiles.",
+          "It is not a right-angled triple."
          ],
-         "hint": "Use the name for a triple with no common factor above 1.",
-         "explanation": "A primitive triple has no common factor greater than 1.",
+         "answer": 0,
+         "explanation": "The triple (3, 4, 5) is a primitive triple. This is because its three terms have no common factor greater than 1.",
          "src": [
           {
            "ch": 9,
@@ -53445,10 +53836,19 @@
           {
            "ch": 9,
            "p": 49
+          },
+          {
+           "ch": 9,
+           "p": 51
           }
          ],
+         "why": {
+          "It is not a right-angled triple.": "This treats (3, 4, 5) as outside right-angled triples, but Baudhāyana triples are integer triples forming the sides of right-angled triangles.",
+          "It was proved by Andrew Wiles.": "Wiles proved Fermat’s Last Theorem in 1994, whereas (3, 4, 5) is a Baudhāyana triple.",
+          "Its three terms share a factor above 1.": "A shared factor above 1 would make the triple non-primitive, and (3, 4, 5) shares no such factor."
+         },
          "anchor": "mathematics-g8-ch9-l5-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "worked",
@@ -53486,6 +53886,34 @@
            "p": 48
           }
          ]
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g8-ch9-l5-a4",
+         "difficulty": 1,
+         "tags": [
+          "primitive",
+          "factors"
+         ],
+         "title": "Meaning of Primitive",
+         "prompt": "The triple (3, 4, 5) is ______ because its terms share no factor above 1.",
+         "answers": [
+          "primitive"
+         ],
+         "hint": "Use the name for a triple with no common factor above 1.",
+         "explanation": "A primitive triple has no common factor greater than 1.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 49
+          },
+          {
+           "ch": 9,
+           "p": 49
+          }
+         ],
+         "anchor": "mathematics-g8-ch9-l5-a1",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -53956,37 +54384,6 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g8-ch9-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "primitive",
-          "common factors"
-         ],
-         "title": "Why Not Primitive?",
-         "prompt": "Why is the triple (9, 12, 15) not primitive?",
-         "options": [
-          "No two terms share a common factor.",
-          "Its terms share a factor above 1.",
-          "Only one term is a multiple of 3.",
-          "No term is a multiple of 3."
-         ],
-         "answer": 1,
-         "explanation": "The numbers 9, 12 and 15 all share 3. This common factor is greater than 1.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 49
-          },
-          {
-           "ch": 9,
-           "p": 49
-          }
-         ],
-         "anchor": "mathematics-g8-ch9-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g8-ch9-l5-d1",
          "difficulty": 3,
          "tags": [
@@ -54282,6 +54679,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch9-l6-a3",
+         "difficulty": 1,
+         "tags": [
+          "hypotenuse",
+          "triangle"
+         ],
+         "prompt": "In the theorem’s statement, what does c represent?",
+         "options": [
+          "A right angle",
+          "The side sum",
+          "The hypotenuse",
+          "A shorter side"
+         ],
+         "answer": 2,
+         "explanation": "The theorem’s statement uses c for the side called the hypotenuse.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 54
+          }
+         ],
+         "why": {
+          "A shorter side": "Calling c a shorter side misses the statement’s point that c is the hypotenuse.",
+          "A right angle": "This reads c as an angle, while the statement gives c as the hypotenuse’s length.",
+          "The side sum": "This treats c as the sum of the sides, though c is the hypotenuse’s own length."
+         },
+         "anchor": "mathematics-g8-ch9-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch9-l6-a4",
          "difficulty": 1,
@@ -54399,23 +54827,34 @@
          "focus": 0
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch9-l6-a6",
-         "difficulty": 2,
+         "type": "mcq",
+         "id": "mathematics-g8-ch9-l6-a9",
+         "difficulty": 3,
          "tags": [
-          "lotus",
-          "subtraction",
-          "equation"
+          "triangle",
+          "hypotenuse",
+          "measurement"
          ],
-         "prompt": "Subtracting x² from both sides gives 9 = 2x + 1.",
-         "answer": true,
-         "explanation": "This equation is the direct result of subtracting x² from both sides.",
+         "prompt": "A right-angled triangle has shorter sides of 3 cm and 4 cm. What is its hypotenuse?",
+         "options": [
+          "3 cm",
+          "4 cm",
+          "7 cm",
+          "5 cm"
+         ],
+         "answer": 3,
+         "explanation": "A right-angled triangle with perpendicular sides 3 cm and 4 cm has hypotenuse 5 cm. This is because the new area equals the sum of both original areas, so 3² + 4² = 5².",
          "src": [
           {
            "ch": 9,
-           "p": 52
+           "p": 47
           }
          ],
+         "why": {
+          "7 cm": "Adding 3 and 4 ignores the theorem’s relation among all three sides, where c is the hypotenuse.",
+          "3 cm": "Using 3 cm for the hypotenuse gives c the length of a shorter side, though c names the hypotenuse.",
+          "4 cm": "Assigning 4 cm to the hypotenuse takes a shorter side for c, while c is the hypotenuse side."
+         },
          "anchor": "mathematics-g8-ch9-l6-a1",
          "focus": 0
         },
@@ -54447,33 +54886,6 @@
          ],
          "anchor": "mathematics-g8-ch9-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch9-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "triangle",
-          "hypotenuse",
-          "measurement"
-         ],
-         "prompt": "A right-angled triangle has shorter sides of 3 cm and 4 cm. What is its hypotenuse?",
-         "options": [
-          "3 cm",
-          "4 cm",
-          "7 cm",
-          "5 cm"
-         ],
-         "answer": 3,
-         "explanation": "A right-angled triangle with perpendicular sides 3 cm and 4 cm has hypotenuse 5 cm. This is because the new area equals the sum of both original areas, so 3² + 4² = 5².",
-         "src": [
-          {
-           "ch": 9,
-           "p": 47
-          }
-         ],
-         "anchor": "mathematics-g8-ch9-l6-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -55056,7 +55468,7 @@
         "prompt": "Which construction gives a square with twice the area of a given square?",
         "options": [
          "Double every side",
-         "Copy the area only",
+         "Halve every side",
          "A square on its diagonal",
          "Half the square"
         ],
@@ -55072,6 +55484,11 @@
           "p": 33
          }
         ],
+        "why": {
+         "Double every side": "Doubling every side makes the area four times as large, not twice.",
+         "Halve every side": "Shrinking every side belongs to the reverse construction that halves a square, so it cannot produce twice the area.",
+         "Half the square": "Halving the square is the reverse construction, producing half the area rather than double."
+        },
         "anchor": "mathematics-g8-ch9-l1-a1",
         "focus": 1
        },
@@ -55252,6 +55669,11 @@
           "p": 40
          }
         ],
+        "why": {
+         "c² = a²": "Setting c² equal to a² counts one equal side only, while the two equal sides each of length a give c² = 2a².",
+         "c² = 3a²": "A factor of 3 counts three equal sides, but an isosceles right triangle has only two equal sides, giving c² = 2a².",
+         "c² = 4a²": "A factor of 4 treats the hypotenuse as twice one equal side, while the relation for two equal sides is c² = 2a²."
+        },
         "anchor": "mathematics-g8-ch9-l6-a1",
         "focus": 0
        },
@@ -55283,6 +55705,11 @@
           "p": 38
          }
         ],
+        "why": {
+         "1.41 and 1.42": "The known bounds are 1.41 and 1.42, but that gap is wider than the gap from 1.414 to 1.415.",
+         "1.414 and 1.42": "A precise lower endpoint does not narrow the full interval, because 1.42 stays at hundredths and leaves a wider gap than 1.414 to 1.415.",
+         "1.41 and 1.415": "A precise upper endpoint still leaves 1.41 at hundredths, so this pair spans a wider gap than 1.414 to 1.415."
+        },
         "anchor": "mathematics-g8-ch9-l2-w1",
         "focus": 1
        },
@@ -55397,6 +55824,11 @@
           "p": 52
          }
         ],
+        "why": {
+         "3² − x² = (x + 1)²": "Subtracting x² treats the square on the hypotenuse as a difference, but it has the sum of both original areas.",
+         "3² + x² = (x − 1)²": "Using x − 1 for the stem's length makes the hypotenuse shorter than x, but the stem is given as x + 1 units long.",
+         "3² + 1² = (x + 1)²": "Replacing x² with 1² alters one perpendicular square, while the sum of both original areas must make the hypotenuse square."
+        },
         "anchor": "mathematics-g8-ch9-l6-t1",
         "focus": 3
        }
@@ -55731,6 +56163,11 @@
            "p": 55
           }
          ],
+         "why": {
+          "Related quantities always change in opposite ways": "Opposite changes would make one quantity rise as the other falls, while a proportional relationship changes both by the same factor.",
+          "Related quantities keep the same value": "Keeping both quantities at one fixed value is no proportional change; proportional quantities change by the same factor.",
+          "One quantity changes while another stays still": "A still quantity does not share the change; in a proportional relationship related quantities change by the same factor."
+         },
          "anchor": "mathematics-g8-ch10-l1-a1",
          "focus": 0
         },
@@ -55842,8 +56279,9 @@
          ],
          "answer": 1,
          "why": {
-          "12": "You multiplied the two numbers within the first ratio instead of across the ratios.",
-          "48": "You multiplied the two numbers within the second ratio instead of across the ratios."
+          "25": "Multiplying across gives three times eight and four times six, both twenty-four, so twenty-five does not match either cross-product.",
+          "12": "Twelve is three times four, while the cross-products are three times eight and four times six, both twenty-four.",
+          "48": "Forty-eight is six times eight, but cross-multiplication pairs three with eight and four with six, giving twenty-four each time."
          },
          "id": "mathematics-g8-ch10-l1-c2",
          "src": [
@@ -57376,7 +57814,7 @@
          "prompt": "A classroom sketch needs an accurate scale of 1 : 50. Which action is correct?",
          "options": [
           "Mark objects according to that scale.",
-          "Mark objects using road distance.",
+          "Mark objects at actual ground size.",
           "Mark objects without using a scale."
          ],
          "answer": 0,
@@ -57391,6 +57829,10 @@
            "p": 57
           }
          ],
+         "why": {
+          "Mark objects without using a scale.": "Leaving the scale out ignores that a ratio links map distance with actual ground distance.",
+          "Mark objects at actual ground size.": "This uses full ground size instead of the ratio, yet a scale compares map distance with actual ground distance."
+         },
          "anchor": "mathematics-g8-ch10-l2-a1",
          "focus": -1
         },
@@ -57715,6 +58157,88 @@
         },
         {
          "type": "mcq",
+         "id": "mathematics-g8-ch10-l3-a3",
+         "difficulty": 1,
+         "tags": [
+          "ratios",
+          "spice mix"
+         ],
+         "prompt": "Which ratio is given for Viswanath’s spice mix?",
+         "options": [
+          "4 : 2 : 1 : 0.5",
+          "8 : 4 : 2 : 1",
+          "8 : 4 : 1 : 2",
+          "8 : 2 : 4 : 1"
+         ],
+         "answer": 1,
+         "explanation": "This is the ratio given for Viswanath’s spice mix.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 57
+          },
+          {
+           "ch": 10,
+           "p": 57
+          }
+         ],
+         "why": {
+          "4 : 2 : 1 : 0.5": "That is Puneet’s halved mix; Viswanath’s own spice mix is listed as 8 : 4 : 2 : 1 before any reduction.",
+          "8 : 2 : 4 : 1": "Swapping the middle terms gives 8 : 2 : 4 : 1, but Viswanath’s order is 8 : 4 : 2 : 1.",
+          "8 : 4 : 1 : 2": "Moving 1 and 2 changes the order; Viswanath’s ratio runs 8 : 4 : 2 : 1."
+         },
+         "anchor": "mathematics-g8-ch10-l3-a1",
+         "focus": -1
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g8-ch10-l3-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Puneet wants half the chillies Viswanath used. How should he change the other ingredients?",
+         "steps": [
+          "He has half the chillies, so every ingredient must be halved.",
+          "Coriander becomes 4 spoons because 8 divided by 2 is 4.",
+          "Toor dal becomes 1 spoon and fenugreek becomes half a spoon.",
+          "His reduced ratio is 4 : 2 : 1 : 0.5, so all four parts share one factor."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "3.6",
+          "3.7",
+          "3.8",
+          "3.9",
+          "3.10"
+         ],
+         "src": [
+          {
+           "ch": 10,
+           "p": 57
+          },
+          {
+           "ch": 10,
+           "p": 57
+          },
+          {
+           "ch": 10,
+           "p": 57
+          },
+          {
+           "ch": 10,
+           "p": 57
+          },
+          {
+           "ch": 10,
+           "p": 57
+          }
+         ]
+        },
+        {
+         "type": "mcq",
          "difficulty": 1,
          "tags": [
           "practice",
@@ -57800,7 +58324,11 @@
           "17"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "8": "8 treats the multiplier as 2, but the third term 4 is multiplied by 4, which gives 16.",
+          "17": "Seventeen adds to the third term instead of scaling it, while multiplying 4 by 4 gives 16.",
+          "20": "20 multiplies the middle term 5 by 4; the third term is 4, and 4 × 4 gives 16."
+         },
          "id": "mathematics-g8-ch10-l3-c2",
          "src": [
           {
@@ -57810,53 +58338,6 @@
          ],
          "anchor": "mathematics-g8-ch10-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g8-ch10-l3-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "Puneet wants half the chillies Viswanath used. How should he change the other ingredients?",
-         "steps": [
-          "He has half the chillies, so every ingredient must be halved.",
-          "Coriander becomes 4 spoons because 8 divided by 2 is 4.",
-          "Toor dal becomes 1 spoon and fenugreek becomes half a spoon.",
-          "His reduced ratio is 4 : 2 : 1 : 0.5, so all four parts share one factor."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "3.6",
-          "3.7",
-          "3.8",
-          "3.9",
-          "3.10"
-         ],
-         "src": [
-          {
-           "ch": 10,
-           "p": 57
-          },
-          {
-           "ch": 10,
-           "p": 57
-          },
-          {
-           "ch": 10,
-           "p": 57
-          },
-          {
-           "ch": 10,
-           "p": 57
-          },
-          {
-           "ch": 10,
-           "p": 57
-          }
-         ]
         },
         {
          "type": "fillblank",
@@ -58049,36 +58530,6 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g8-ch10-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "ratios",
-          "paint",
-          "parts"
-         ],
-         "prompt": "In the purple-paint example, what does 1 part of white paint measure?",
-         "options": [
-          "5 litres",
-          "1 litre",
-          "10 litres",
-          "2 litres"
-         ],
-         "answer": 3,
-         "explanation": "Since 5 parts make 10 litres, each part makes 2 litres.",
-         "derived": [
-          "1 part = 10 litres ÷ 5 parts = 2 litres"
-         ],
-         "src": [
-          {
-           "ch": 10,
-           "p": 58
-          }
-         ],
-         "anchor": "mathematics-g8-ch10-l3-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
          "difficulty": 2,
          "tags": [
           "practice",
@@ -58174,7 +58625,11 @@
           "5"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "3": "3 is the third class's ratio term, but the first class's term is 5, and a second-class amount of 4 makes the multiplier 1.",
+          "9": "9 adds the first and second terms, but the first class's share is the term 5 when the second class's 4 rupees matches the term 4.",
+          "4": "4 uses the second class's rupee amount as the first share, but 4 rupees matches the second term 4, making the first term 5."
+         },
          "id": "mathematics-g8-ch10-l3-c5",
          "src": [
           {
@@ -58484,7 +58939,11 @@
           "4"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "8": "8 subtracts 4 from 12, but the fourth team's score was doubled to reach 12, so halving 12 gives 6.",
+          "4": "4 takes the third team's ratio term as the answer, but the fourth team's old score must double to 12, giving 6.",
+          "14": "14 adds 2 to 12, but doubling the old score produced 12, so undoing the doubling means halving 12 to 6."
+         },
          "id": "mathematics-g8-ch10-l3-c8",
          "src": [
           {
@@ -58758,7 +59217,11 @@
           "3"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "6": "6 leaves the third ingredient unchanged, but halving its 6 spoons gives 3 and adding 1 more spoon gives 4.",
+          "3.5": "3.5 adds half a spoon after halving; Puneet halves 6 to 3 and then adds 1 full spoon, giving 4.",
+          "3": "3 stops after halving 6 spoons, but Puneet then adds 1 spoon to each ingredient, making the third 4."
+         },
          "id": "mathematics-g8-ch10-l3-c9",
          "src": [
           {
@@ -59236,6 +59699,11 @@
            "p": 58
           }
          ],
+         "why": {
+          "3": "This uses the sum of the ratio terms, 2 plus 1, rather than the multiplier found by dividing 12 by 3.",
+          "8": "That is one of the shares after multiplying 2 by 4, not the number every ratio term is multiplied by.",
+          "12": "This treats the original total as the multiplier, though 12 is what gets divided by 3 before multiplying."
+         },
          "anchor": "mathematics-g8-ch10-l4-a1",
          "focus": 0
         },
@@ -59610,7 +60078,7 @@
          "prompt": "What does the example pie chart show?",
          "options": [
           "the proportions of students receiving each grade",
-          "the favourite games of students",
+          "student count for each grade",
           "the daily attendance of students",
           "the number of students in each classroom"
          ],
@@ -59622,6 +60090,11 @@
            "p": 60
           }
          ],
+         "why": {
+          "the number of students in each classroom": "This counts classrooms, but the example groups students by the grades they receive.",
+          "the daily attendance of students": "Attendance by day is a different measure; students are grouped by the grades they receive.",
+          "student count for each grade": "This assumes actual counts, yet student numbers appear only as a ratio and proportions are shown."
+         },
          "anchor": "mathematics-g8-ch10-l5-a1",
          "focus": 0
         },
@@ -60446,6 +60919,78 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch10-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "bricks",
+          "workers"
+         ],
+         "prompt": "The example is 4500 : 18000 :: 5 : x. How many workers are needed for 18000 bricks?",
+         "options": [
+          "4500",
+          "5",
+          "20",
+          "1.25"
+         ],
+         "answer": 2,
+         "explanation": "Correct! The text gives 20 workers for 18000 bricks.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 63
+          },
+          {
+           "ch": 10,
+           "p": 63
+          }
+         ],
+         "why": {
+          "5": "Holding the count at 5 assumes 18000 bricks need the same workers as 4500, but the brick total is four times larger, not the same.",
+          "1.25": "This applies the constant-product rule to workers and bricks, but xy=k fits quantities moving in opposite directions, like speed and time.",
+          "4500": "This reads the brick total as the worker count, but 4500 bricks were paired with 5 workers, not 4500 workers."
+         },
+         "anchor": "mathematics-g8-ch10-l6-a1",
+         "focus": -1
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g8-ch10-l6-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Two pumps fill a tank in 18 hours. If four pumps fill the same tank, how long do they take?",
+         "steps": [
+          "Two pumps take 18 hours, while four pumps take 9 hours.",
+          "The pump count doubles, but the filling time halves.",
+          "Their product stays the same, so the quantities are inverse.",
+          "Therefore, four pumps take 9 hours to fill the same tank."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "6.11",
+          "6.6",
+          "6.8"
+         ],
+         "src": [
+          {
+           "ch": 10,
+           "p": 66
+          },
+          {
+           "ch": 10,
+           "p": 64
+          },
+          {
+           "ch": 10,
+           "p": 64
+          }
+         ]
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -60607,43 +61152,6 @@
          ],
          "anchor": "mathematics-g8-ch10-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g8-ch10-l6-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "Two pumps fill a tank in 18 hours. If four pumps fill the same tank, how long do they take?",
-         "steps": [
-          "Two pumps take 18 hours, while four pumps take 9 hours.",
-          "The pump count doubles, but the filling time halves.",
-          "Their product stays the same, so the quantities are inverse.",
-          "Therefore, four pumps take 9 hours to fill the same tank."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "6.11",
-          "6.6",
-          "6.8"
-         ],
-         "src": [
-          {
-           "ch": 10,
-           "p": 66
-          },
-          {
-           "ch": 10,
-           "p": 64
-          },
-          {
-           "ch": 10,
-           "p": 64
-          }
-         ]
         },
         {
          "type": "fillblank",
@@ -61232,33 +61740,6 @@
           {
            "ch": 10,
            "p": 65
-          }
-         ],
-         "anchor": "mathematics-g8-ch10-l6-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch10-l6-a7",
-         "difficulty": 3,
-         "tags": [
-          "pumps",
-          "tank",
-          "inverse proportion"
-         ],
-         "prompt": "Two pumps fill a tank in 18 hours. How long do 4 pumps take?",
-         "options": [
-          "12 hours",
-          "9 hours",
-          "4 hours",
-          "18 hours"
-         ],
-         "answer": 1,
-         "explanation": "Four pumps take 9 hours. This is because when the pumps rise from 2 to 4, the time falls by the same factor, so 18 hours becomes 9 hours.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 66
           }
          ],
          "anchor": "mathematics-g8-ch10-l6-a1",
@@ -62038,6 +62519,11 @@
           "p": 55
          }
         ],
+        "why": {
+         "6 × 4 and 3 × 2": "This multiplies matching positions in the two ratios, while cross-products pair each term with the opposite ratio's term.",
+         "6 + 3 and 4 + 2": "This adds the terms inside each ratio, but cross-multiplication uses multiplication done across the two ratios.",
+         "6 − 3 and 4 − 2": "Subtracting terms gives differences within each ratio; cross-products come from multiplying across the two ratios."
+        },
         "anchor": "mathematics-g8-ch10-l1-a1",
         "focus": 2
        },
@@ -62209,6 +62695,11 @@
           "p": 57
          }
         ],
+        "why": {
+         "8 : 4 : 2 : 1": "This is Viswanath's full mixture; halving the chillies means every ingredient's term must also be halved.",
+         "6 : 3 : 2 : 1": "This reduces the first two terms by subtracting and leaves the rest unchanged; halving the chillies halves every term.",
+         "4 : 2 : 2 : 1": "This halves the first two terms only; reducing the chillies by half means all four terms change by that factor."
+        },
         "anchor": "mathematics-g8-ch10-l3-w1",
         "focus": 0
        },
@@ -62573,6 +63064,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch11-l1-a3",
+         "difficulty": 1,
+         "tags": [
+          "fractals",
+          "self-similarity"
+         ],
+         "prompt": "What makes a fractal self-similar?",
+         "options": [
+          "The shape has only one square hole.",
+          "The shape has eight remaining squares.",
+          "The shape is found only in trees.",
+          "The shape has similar patterns inside itself."
+         ],
+         "answer": 3,
+         "explanation": "Self-similarity means similar patterns appear within the same shape.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 70
+          }
+         ],
+         "why": {
+          "The shape has only one square hole.": "One removed square is only the first step; the same removal is repeated on each of the eight squares.",
+          "The shape is found only in trees.": "Trees are one example, since similar patterns also occur in clouds, coastlines, mountains and lightning.",
+          "The shape has eight remaining squares.": "Eight squares is just what remains after the first removal; self-similarity means similar patterns appear inside the shape."
+         },
+         "anchor": "mathematics-g8-ch11-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g8-ch11-l1-a4",
          "difficulty": 1,
@@ -62598,28 +63120,33 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g8-ch11-l1-a3",
-         "difficulty": 1,
+         "id": "mathematics-g8-ch11-l1-a6",
+         "difficulty": 2,
          "tags": [
-          "fractals",
-          "self-similarity"
+          "sierpinski carpet",
+          "squares"
          ],
-         "prompt": "What makes a fractal self-similar?",
+         "prompt": "Which statement about the Sierpinski Carpet is correct?",
          "options": [
-          "The shape has only one square hole.",
-          "The shape has eight remaining squares.",
-          "The shape is found only in trees.",
-          "The shape has similar patterns inside itself."
+          "It starts with one square hole.",
+          "It starts with one divided square.",
+          "It starts with eight remaining squares.",
+          "It starts with nine separate squares."
          ],
-         "answer": 3,
-         "explanation": "Self-similarity means similar patterns appear within the same shape.",
+         "answer": 1,
+         "explanation": "It starts with one square divided into nine smaller squares.",
          "src": [
           {
            "ch": 11,
            "p": 70
           }
          ],
-         "anchor": "mathematics-g8-ch11-l1-a1",
+         "why": {
+          "It starts with nine separate squares.": "One square is divided into nine smaller squares, so the nine are parts of a single starting square.",
+          "It starts with eight remaining squares.": "Eight squares appear only after the central square is removed; the starting shape is one divided square.",
+          "It starts with one square hole.": "The square hole appears when the central square is removed, after the start with one divided square."
+         },
+         "anchor": "mathematics-g8-ch11-l1-a5",
          "focus": 0
         },
         {
@@ -62648,32 +63175,6 @@
            "ch": 11,
            "p": 70
           },
-          {
-           "ch": 11,
-           "p": 70
-          }
-         ],
-         "anchor": "mathematics-g8-ch11-l1-a5",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch11-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "sierpinski carpet",
-          "squares"
-         ],
-         "prompt": "Which statement about the Sierpinski Carpet is correct?",
-         "options": [
-          "It starts with one square hole.",
-          "It starts with one divided square.",
-          "It starts with eight remaining squares.",
-          "It starts with nine separate squares."
-         ],
-         "answer": 1,
-         "explanation": "It starts with one square divided into nine smaller squares.",
-         "src": [
           {
            "ch": 11,
            "p": 70
@@ -63075,8 +63576,57 @@
            "p": 72
           }
          ],
+         "why": {
+          "Remove the central triangle": "This puts the removal first, yet the midpoints are joined to make four smaller triangles before the centre one goes.",
+          "Repeat on the new shape": "This places the repeating step too soon; the centre triangle is removed first, then the three remaining triangles are treated again.",
+          "Raise a triangle over each middle part": "That belongs to the Koch snowflake's construction; before the centre triangle goes, the midpoints of the starting triangle are joined."
+         },
          "anchor": "mathematics-g8-ch11-l2-a1",
          "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g8-ch11-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "koch snowflake",
+          "middle part"
+         ],
+         "title": "The Koch Snowflake Step",
+         "prompt": "Which action comes just before the middle part is removed?",
+         "options": [
+          "Divide each side into three equal parts",
+          "Repeat the procedure on the new shape",
+          "Remove the central triangle",
+          "Raise an equilateral triangle over the middle part"
+         ],
+         "answer": 3,
+         "explanation": "The triangle is raised over the middle part before that part is removed.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 73
+          },
+          {
+           "ch": 11,
+           "p": 73
+          },
+          {
+           "ch": 11,
+           "p": 73
+          },
+          {
+           "ch": 11,
+           "p": 73
+          }
+         ],
+         "why": {
+          "Divide each side into three equal parts": "Dividing the sides happens first; the equilateral triangle is then raised over each middle part, and that is what immediately precedes its removal.",
+          "Repeat the procedure on the new shape": "This is what follows the removal; the equilateral triangle over the middle part is raised before that part is taken away.",
+          "Remove the central triangle": "Removing the centre belongs to the Sierpinski triangle; for the snowflake, the triangle raised over each middle part comes just before it is removed."
+         },
+         "anchor": "mathematics-g8-ch11-l2-a1",
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -63160,45 +63710,6 @@
          ],
          "anchor": "mathematics-g8-ch11-l2-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch11-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "koch snowflake",
-          "middle part"
-         ],
-         "title": "The Koch Snowflake Step",
-         "prompt": "Which action comes just before the middle part is removed?",
-         "options": [
-          "Divide each side into three equal parts",
-          "Repeat the procedure on the new shape",
-          "Remove the central triangle",
-          "Raise an equilateral triangle over the middle part"
-         ],
-         "answer": 3,
-         "explanation": "The triangle is raised over the middle part before that part is removed.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 73
-          },
-          {
-           "ch": 11,
-           "p": 73
-          },
-          {
-           "ch": 11,
-           "p": 73
-          },
-          {
-           "ch": 11,
-           "p": 73
-          }
-         ],
-         "anchor": "mathematics-g8-ch11-l2-a1",
-         "focus": -1
         },
         {
          "type": "dragorder",
@@ -63613,30 +64124,35 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch11-l3-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch11-l3-a2",
          "difficulty": 1,
          "tags": [
+          "solid",
           "profile",
           "viewpoint"
          ],
-         "title": "Choose a place to look",
-         "prompt": "The outline of a solid can change when you change your ______.",
-         "answers": [
-          "viewpoint"
+         "title": "What do you see?",
+         "prompt": "When you look at a solid, what do you see?",
+         "options": [
+          "A shape seen from above",
+          "The material used to build it",
+          "Its profile from that viewpoint",
+          "A flat paper outline"
          ],
-         "hint": "Choose the place from which you look.",
-         "explanation": "Changing the viewpoint can change the profile's outline.",
+         "answer": 2,
+         "explanation": "Your viewpoint decides which profile of the solid you see.",
          "src": [
-          {
-           "ch": 11,
-           "p": 76
-          },
           {
            "ch": 11,
            "p": 76
           }
          ],
+         "why": {
+          "A flat paper outline": "Seeing a solid gives its outline from your viewpoint, not a flat paper cutout; foldable paper is only a way to make solids.",
+          "A shape seen from above": "Viewing from directly above is only one possible viewpoint; the outline seen depends on where the viewer stands.",
+          "The material used to build it": "Looking at a solid shows the outline from your viewpoint, while paper or cardboard is just the material used to make some solids."
+         },
          "anchor": "mathematics-g8-ch11-l3-a1",
          "focus": 0
         },
@@ -65347,7 +65863,11 @@
           "3"
          ],
          "answer": 1,
-         "why": {},
+         "why": {
+          "6": "A four-sided base is one face, and joining each of its four sides to the outside point gives four more, making five.",
+          "3": "Four sides of the polygonal base each join the outside point as a face, and the base itself adds one more, giving five.",
+          "4": "The four faces meeting at the outside point are only the sides; the four-sided polygonal base is one more, giving five."
+         },
          "id": "mathematics-g8-ch11-l4-c7",
          "src": [
           {
@@ -65805,7 +66325,7 @@
           "Flat shape for making a solid",
           "Solid shape without folding",
           "Path drawn on a plane",
-          "Boundary drawn on a circle"
+          "Solid unfolded in space"
          ],
          "answer": 0,
          "explanation": "A net is a flat shape for making a solid. This is because you get it by unfolding a solid onto a plane, so it can fold into a solid.",
@@ -65815,6 +66335,11 @@
            "p": 79
           }
          ],
+         "why": {
+          "Solid unfolded in space": "This assumes unfolding anywhere works, yet a net is the flat shape got by unfolding onto a plane.",
+          "Solid shape without folding": "Folding turns the flat net into a solid, so a solid already formed is not the net.",
+          "Path drawn on a plane": "A path on a plane suggests shortest routes, but a net is the flat shape that folds into a solid."
+         },
          "anchor": "mathematics-g8-ch11-l5-a1",
          "focus": 0
         },
@@ -66725,6 +67250,10 @@
            "p": 91
           }
          ],
+         "why": {
+          "front view": "This takes the front view to be on the horizontal plane, but the front view is on a vertical plane.",
+          "side view": "This puts the side view on the horizontal plane, while the horizontal plane carries the top view."
+         },
          "anchor": "mathematics-g8-ch11-l6-a1",
          "focus": 0
         },
@@ -67988,7 +68517,7 @@
         "title": "What is a fractal?",
         "prompt": "Which statement describes a fractal?",
         "options": [
-         "A shape with one flat face",
+         "A shape whose outline changes from each viewpoint",
          "A solid with square holes",
          "A shape with self-similarity",
          "A path that becomes straight"
@@ -68009,6 +68538,11 @@
           "p": 70
          }
         ],
+        "why": {
+         "A shape whose outline changes from each viewpoint": "Changing outline from each viewpoint describes a solid's profile, whereas fractals show similar patterns within themselves.",
+         "A solid with square holes": "Removing squares creates square holes in the Sierpinski Carpet, but fractals are shapes showing self-similarity.",
+         "A path that becomes straight": "An unfolding can turn a surface path into a straight line, while fractals repeat similar patterns through self-similarity."
+        },
         "anchor": "mathematics-g8-ch11-l1-a1",
         "focus": 0
        },
@@ -68179,6 +68713,11 @@
           "p": 91
          }
         ],
+        "why": {
+         "The vertical plane": "A vertical plane carries the front view, while the top view is taken on a horizontal plane.",
+         "The side plane": "The side plane gives the side view; the top view lies on a horizontal plane.",
+         "All three planes": "Three perpendicular projections are often taken, but the top view itself belongs on the horizontal plane."
+        },
         "anchor": "mathematics-g8-ch11-l6-t1",
         "focus": 2
        },
@@ -68289,7 +68828,7 @@
         "prompt": "Which statement describes a prism correctly?",
         "options": [
          "Two congruent polygons form opposite faces.",
-         "Its net has a circular boundary.",
+         "Its name comes from its vertex shape",
          "Every face is a parallelogram.",
          "A polygonal base has a point outside it."
         ],
@@ -68317,6 +68856,11 @@
           "p": 82
          }
         ],
+        "why": {
+         "A polygonal base has a point outside it.": "A polygonal base with an outside point describes a pyramid; a prism has two congruent opposite polygons.",
+         "Every face is a parallelogram.": "Only the other faces of a prism are parallelograms; its two opposite faces are congruent polygons.",
+         "Its name comes from its vertex shape": "Prism and pyramid names depend on their face shapes, so a prism takes its name from faces rather than vertices."
+        },
         "anchor": "mathematics-g8-ch11-l4-t1",
         "focus": 0
        },
@@ -69313,22 +69857,28 @@
          ]
         },
         {
-         "type": "dragorder",
-         "id": "mathematics-g8-ch12-l1-a8",
+         "type": "mcq",
+         "id": "mathematics-g8-ch12-l1-a9",
          "difficulty": 3,
          "tags": [
           "mean",
-          "method",
-          "steps"
+          "balance point",
+          "distances"
          ],
-         "title": "Steps for Finding the Mean",
-         "prompt": "Put the steps for finding the mean in order.",
-         "items": [
-          "Add all the values.",
-          "Divide by the number of values.",
-          "Find the arithmetic mean."
+         "title": "How the Mean Balances",
+         "prompt": "For 10, 10, 11 and 17, which statement shows the mean balances the values?",
+         "options": [
+          "The smallest and largest values are equally far away.",
+          "The values below and above it have equal counts.",
+          "The distances on both sides have equal totals.",
+          "The values on each side are equally spaced."
          ],
-         "explanation": "Adding and dividing gives the arithmetic mean.",
+         "answer": 2,
+         "explanation": "Below 12, the distances total 2 + 2 + 1 = 5. Above 12, the distance is 5.",
+         "derived": [
+          "Distances below 12: (12 - 10) + (12 - 10) + (12 - 11) = 5",
+          "Distance above 12: 17 - 12 = 5"
+         ],
          "src": [
           {
            "ch": 12,
@@ -69336,11 +69886,24 @@
           },
           {
            "ch": 12,
-           "p": 103
+           "p": 104
+          },
+          {
+           "ch": 12,
+           "p": 104
+          },
+          {
+           "ch": 12,
+           "p": 104
           }
          ],
+         "why": {
+          "The values below and above it have equal counts.": "Balance compares the total distances on each side, not the number of values sitting below and above the mean.",
+          "The smallest and largest values are equally far away.": "The mean is not always the midpoint of the smallest and largest values; balance depends on the total distance on each side.",
+          "The values on each side are equally spaced.": "Equal spacing on each side is a different claim; balance compares the total distances on the two sides."
+         },
          "anchor": "mathematics-g8-ch12-l1-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -70135,7 +70698,7 @@
          "title": "Reducing Every Value",
          "prompt": "You reduce every value by 1. What happens to the collection?",
          "options": [
-          "It doubles",
+          "The mean stays where it was",
           "It changes by 10",
           "It shifts up by 1",
           "It shifts down by 1"
@@ -70148,6 +70711,11 @@
            "p": 107
           }
          ],
+         "why": {
+          "It shifts up by 1": "Reducing each value by 1 lowers the collection by 1, so the shift is downward, not upward.",
+          "The mean stays where it was": "Reducing each value by 1 lowers the collection by 1, so the mean moves down with it.",
+          "It changes by 10": "Adding 10 to every value raises the mean by 10; reducing each value by 1 lowers it by 1."
+         },
          "anchor": "mathematics-g8-ch12-l2-a1",
          "focus": 2
         },
@@ -70917,26 +71485,37 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch12-l3-a2",
+         "type": "mcq",
+         "id": "mathematics-g8-ch12-l3-a3",
          "difficulty": 1,
          "tags": [
           "median",
-          "ordered data",
-          "largest value"
+          "first collection",
+          "middle value"
          ],
-         "title": "Largest or Middle?",
-         "prompt": "The median is always the largest value in ordered data.",
-         "answer": false,
-         "explanation": "The median is the middle value, not the largest value.",
+         "title": "Choose the Median",
+         "prompt": "What is the median of the first collection shown?",
+         "options": [
+          "11",
+          "7",
+          "8",
+          "9"
+         ],
+         "answer": 2,
+         "explanation": "The median of the first collection is 8.",
          "src": [
           {
            "ch": 12,
            "p": 108
           }
          ],
-         "anchor": "mathematics-g8-ch12-l3-a1",
-         "focus": 0
+         "why": {
+          "7": "A value just below the middle is not the median, because an equal number of values lies below 8 and above it.",
+          "9": "This places the middle above 8 before any value is added, but 11 enters later and the first median stays 8.",
+          "11": "This treats the added value as the middle of the first collection, but 11 is included only afterward and the first median is 8."
+         },
+         "anchor": "mathematics-g8-ch12-l3-a5",
+         "focus": -1
         },
         {
          "type": "dragorder",
@@ -71066,9 +71645,9 @@
          "prompt": "What is the missing wrestler's weight?",
          "options": [
           "43 kilograms",
-          "392 kilograms",
+          "9.5 kilograms",
           "11 kilograms",
-          "349 kilograms"
+          "8 kilograms"
          ],
          "answer": 0,
          "explanation": "The equation gives w = 392 − 349 = 43. So the missing weight is 43 kilograms.",
@@ -72693,7 +73272,7 @@
          "prompt": "What happens to Punjab’s monthly maximum temperature from January to June?",
          "options": [
           "It falls.",
-          "It changes every day.",
+          "It peaks in January.",
           "It rises.",
           "It stays mostly flat."
          ],
@@ -72709,6 +73288,11 @@
            "p": 118
           }
          ],
+         "why": {
+          "It falls.": "A fall would mean the line slopes down, yet Punjab’s maximum rises from January to June.",
+          "It stays mostly flat.": "Flat describes Kerala’s temperature; Punjab’s maximum rises from January to June.",
+          "It peaks in January.": "A temperature that rises from January to June makes January lower than the months after it."
+         },
          "anchor": "mathematics-g8-ch12-l5-a1",
          "focus": -1
         },
@@ -73312,6 +73896,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch12-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "infographics",
+          "information"
+         ],
+         "title": "Purpose of an Infographic",
+         "prompt": "What does an infographic do?",
+         "options": [
+          "Shows information clearly and quickly",
+          "Only works for activity strips",
+          "Only shows 48 coloured boxes",
+          "Uses many points per idea"
+         ],
+         "answer": 0,
+         "explanation": "An infographic communicates information and insights clearly and quickly.",
+         "src": [
+          {
+           "ch": 12,
+           "p": 123
+          }
+         ],
+         "why": {
+          "Only shows 48 coloured boxes": "Limiting an infographic to 48 coloured boxes mistakes one activity strip for the whole idea, since an infographic shows information and insights clearly and quickly.",
+          "Uses many points per idea": "Eighty close points smooth one sleep line, yet an infographic shows information and insights clearly and quickly.",
+          "Only works for activity strips": "An infographic shows information and insights clearly and quickly, so activity strips are only one use."
+         },
+         "anchor": "mathematics-g8-ch12-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch12-l6-a7",
          "difficulty": 2,
@@ -73422,67 +74038,6 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g8-ch12-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "infographics",
-          "rice",
-          "wheat"
-         ],
-         "title": "Meaning of +100",
-         "prompt": "What does a value of +100 show?",
-         "options": [
-          "A strong rice preference",
-          "No rice is consumed",
-          "No wheat is consumed",
-          "A strong wheat preference"
-         ],
-         "answer": 0,
-         "explanation": "+100 shows a strong preference for rice and the highest difference.",
-         "src": [
-          {
-           "ch": 12,
-           "p": 124
-          }
-         ],
-         "anchor": "mathematics-g8-ch12-l6-a1",
-         "focus": -1
-        },
-        {
-         "type": "dragorder",
-         "id": "mathematics-g8-ch12-l6-a8",
-         "difficulty": 3,
-         "tags": [
-          "sleep patterns",
-          "age"
-         ],
-         "title": "From Youngest to Oldest",
-         "prompt": "Put these groups in order from youngest to oldest.",
-         "items": [
-          "6-year-olds",
-          "Teenagers",
-          "People after 50"
-         ],
-         "explanation": "Daily sleep falls through teenage years and rises after age 50.",
-         "src": [
-          {
-           "ch": 12,
-           "p": 127
-          },
-          {
-           "ch": 12,
-           "p": 127
-          },
-          {
-           "ch": 12,
-           "p": 127
-          }
-         ],
-         "anchor": "mathematics-g8-ch12-l6-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g8-ch12-l6-a9",
          "difficulty": 3,
          "tags": [
@@ -73500,6 +74055,44 @@
          ],
          "answer": 0,
          "explanation": "Daily sleep decreases through teenage years, then rises after age 50.",
+         "src": [
+          {
+           "ch": 12,
+           "p": 127
+          },
+          {
+           "ch": 12,
+           "p": 127
+          },
+          {
+           "ch": 12,
+           "p": 127
+          }
+         ],
+         "why": {
+          "Sleep stays exactly the same through teenage years": "A flat teenage section assumes no change, but sleep decreases through teenage years, then rises after 50.",
+          "Sleep increases during every teenage year": "Every-year increase reverses the teenage trend, since sleep decreases through teenage years before rising after 50.",
+          "Sleep continues falling after age 50": "That extends the teenage fall past 50, where sleep rises instead of continuing downward."
+         },
+         "anchor": "mathematics-g8-ch12-l6-a1",
+         "focus": 2
+        },
+        {
+         "type": "dragorder",
+         "id": "mathematics-g8-ch12-l6-a8",
+         "difficulty": 3,
+         "tags": [
+          "sleep patterns",
+          "age"
+         ],
+         "title": "From Youngest to Oldest",
+         "prompt": "Put these groups in order from youngest to oldest.",
+         "items": [
+          "6-year-olds",
+          "Teenagers",
+          "People after 50"
+         ],
+         "explanation": "Daily sleep falls through teenage years and rises after age 50.",
          "src": [
           {
            "ch": 12,
@@ -73666,8 +74259,9 @@
          ],
          "answer": 3,
          "why": {
-          "30": "You subtracted the distances instead of adding them.",
-          "400": "You multiplied the two scores instead of finding the gap between them."
+          "51": "Forty above zero and ten below zero lie fifty apart, so counting both endpoints adds one too many.",
+          "30": "Subtracting ten from forty ignores that ten below zero must be added, giving a gap of fifty.",
+          "400": "Multiplying forty by ten mistakes the two distances for factors; their gap across zero is fifty."
          },
          "id": "mathematics-g8-ch12-l6-c2",
          "src": [
@@ -74377,6 +74971,11 @@
           "p": 103
          }
         ],
+        "why": {
+         "7": "Taking the larger value as the centre skips adding 3 and 7 and dividing by 2, which gives 5.",
+         "3": "The centre is not the lower of the two: add 3 and 7, then divide by 2 to get 5.",
+         "9": "Nine would sit above both values; the mean comes from adding 3 and 7 and dividing by 2."
+        },
         "anchor": "mathematics-g8-ch12-l1-t1",
         "focus": 1
        },
@@ -74461,6 +75060,11 @@
           "p": 110
          }
         ],
+        "why": {
+         "18": "The 18th position is a middle slot, yet the value there is 5, since positions 15 to 23 are all 5.",
+         "19": "The 19th position is the other middle slot, and its value is also 5.",
+         "5.22": "This takes the average family size as the median; the middle values at positions 18 and 19 are both 5."
+        },
         "anchor": "mathematics-g8-ch12-l4-t1",
         "focus": 2
        },
@@ -74488,6 +75092,11 @@
           "p": 107
          }
         ],
+        "why": {
+         "It falls by 3.": "Adding the same 3 to every value shifts the mean upward by 3, not downward.",
+         "It stays the same.": "Shifting every value equally moves the mean too: adding 10 to every value raises it by 10.",
+         "It becomes three times larger.": "Adding 3 to every value is a shift, not multiplication; adding 10 to every value raises the mean by 10."
+        },
         "anchor": "mathematics-g8-ch12-l2-t1",
         "focus": 1
        },
@@ -74945,6 +75554,41 @@
         },
         {
          "type": "mcq",
+         "id": "mathematics-g8-ch13-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "unknown-values",
+          "starting-number"
+         ],
+         "prompt": "Which letter represents the starting number?",
+         "options": [
+          "y",
+          "x",
+          "n",
+          "z"
+         ],
+         "answer": 1,
+         "explanation": "The starting number in the first trick is represented by x.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 135
+          },
+          {
+           "ch": 13,
+           "p": 135
+          }
+         ],
+         "why": {
+          "y": "This treats y as the starting value, but the first trick's starting number is x.",
+          "z": "Making z the starting value conflicts with the trick, where the original number is x.",
+          "n": "Assigning n to the starting number overlooks that this first trick starts with x."
+         },
+         "anchor": "mathematics-g8-ch13-l1-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
          "difficulty": 1,
          "tags": [
           "practice",
@@ -75268,33 +75912,6 @@
          "focus": 1
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch13-l1-a4",
-         "difficulty": 2,
-         "tags": [
-          "expressions",
-          "adding"
-         ],
-         "prompt": "After adding four, the expression is 2x + ______.",
-         "answers": [
-          "4"
-         ],
-         "hint": "Keep the doubled number.",
-         "explanation": "Adding four to 2x gives 2x + 4.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 135
-          },
-          {
-           "ch": 13,
-           "p": 135
-          }
-         ],
-         "anchor": "mathematics-g8-ch13-l1-a1",
-         "focus": -1
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g8-ch13-l1-a5",
          "difficulty": 2,
@@ -75321,6 +75938,11 @@
            "p": 135
           }
          ],
+         "why": {
+          "2x + 4": "Halving each term of 2x + 4 gives x + 2, while this choice makes no halving at all.",
+          "x + 4": "This halves only the x term and keeps the four whole, but dividing by two halves both terms.",
+          "2x + 2": "This halves only the four and leaves 2x untouched, though division by two applies to both terms."
+         },
          "anchor": "mathematics-g8-ch13-l1-a1",
          "focus": -1
         },
@@ -76797,48 +77419,6 @@
          ]
         },
         {
-         "type": "dragorder",
-         "id": "mathematics-g8-ch13-l2-a7",
-         "difficulty": 3,
-         "tags": [
-          "calculation",
-          "process"
-         ],
-         "prompt": "Put the first five operations in the correct order.",
-         "items": [
-          "Multiply M by 5",
-          "Add 6",
-          "Multiply by 4",
-          "Add 9",
-          "Multiply by 5"
-         ],
-         "explanation": "These operations build 5M into 100M + 165.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 136
-          },
-          {
-           "ch": 13,
-           "p": 137
-          },
-          {
-           "ch": 13,
-           "p": 137
-          },
-          {
-           "ch": 13,
-           "p": 137
-          },
-          {
-           "ch": 13,
-           "p": 137
-          }
-         ],
-         "anchor": "mathematics-g8-ch13-l2-a1",
-         "focus": -1
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g8-ch13-l2-a8",
          "difficulty": 3,
@@ -76866,6 +77446,47 @@
            "p": 137
           }
          ],
+         "why": {
+          "291 = 5M + 165 + D": "Leaving the month at 5M ignores the later multiplies by 4 and 5, which together turn it into 100M.",
+          "291 = 5M + 6 + 165 + D": "Keeping the first add 6 separate while leaving 5M ignores how the later multiplies fold them into 100M + 165 + D.",
+          "291 = 20M + 24 + 165 + D": "That stops the month at 20M and keeps 24 apart, though the final multiply by 5 gives 100M + 165 + D."
+         },
+         "anchor": "mathematics-g8-ch13-l2-a1",
+         "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g8-ch13-l2-a9",
+         "difficulty": 3,
+         "tags": [
+          "digits",
+          "day",
+          "decode"
+         ],
+         "prompt": "In 126 = 100M + D, which part gives D?",
+         "options": [
+          "The final one digit",
+          "The first two digits",
+          "The last two digits",
+          "The middle digit"
+         ],
+         "answer": 2,
+         "explanation": "The last two digits give D in 126 = 100M + D. This is because subtracting 165 leaves 100M + D, so D is shown by the last two digits.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 137
+          },
+          {
+           "ch": 13,
+           "p": 137
+          }
+         ],
+         "why": {
+          "The middle digit": "Picking the middle digit alone misses the final digit, since the last two digits together show the day.",
+          "The final one digit": "Taking only the final digit for D cuts short the last two digits that show the day.",
+          "The first two digits": "Assigning the opening pair to D mistakes the month's digit, since the digits before the last two show M."
+         },
          "anchor": "mathematics-g8-ch13-l2-a1",
          "focus": 1
         },
@@ -77256,7 +77877,7 @@
          "options": [
           "4",
           "10",
-          "20",
+          "14",
           "6"
          ],
          "answer": 3,
@@ -77267,6 +77888,11 @@
            "p": 138
           }
          ],
+         "why": {
+          "4": "Taking the subtracted four as the remainder ignores that removing four from ten leaves six.",
+          "10": "Leaving ten unchanged assumes no amount was taken away, while subtracting four from ten leaves six.",
+          "14": "This adds ten and four instead, reversing the subtraction that takes four from ten and leaves six."
+         },
          "anchor": "mathematics-g8-ch13-l3-a1",
          "focus": 1
         },
@@ -77420,7 +78046,11 @@
           "11"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "19": "Adding fifteen and four assumes the top combines with the left box, while the top is the sum of the two bottom boxes.",
+          "60": "Multiplying fifteen by four treats the pyramid as a product, while a two-row top is the sum of the two boxes below.",
+          "7": "Taking seven as the missing box makes four plus seven equal eleven, not the fifteen shown at the top."
+         },
          "id": "mathematics-g8-ch13-l3-c2",
          "src": [
           {
@@ -77916,7 +78546,11 @@
           "21"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "40": "Multiplying eight by five treats the rule as multiplication, but each later number adds the two numbers before it.",
+          "21": "Reaching twenty-one adds eight to thirteen, which skips the first step of adding eight and five.",
+          "18": "Adding five to thirteen gives the term after the next one, since the next number comes directly from eight and five."
+         },
          "id": "mathematics-g8-ch13-l3-c7",
          "src": [
           {
@@ -78704,30 +79338,6 @@
          "focus": -1
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch13-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "algebra",
-          "sums",
-          "grids"
-         ],
-         "prompt": "For a sum of 36, the equation is 4a + ______ = 36.",
-         "answers": [
-          "16"
-         ],
-         "hint": "Subtract this number from both sides.",
-         "explanation": "The full equation is 4a + 16 = 36.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 141
-          }
-         ],
-         "anchor": "mathematics-g8-ch13-l4-a1",
-         "focus": -1
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g8-ch13-l4-a6",
          "difficulty": 2,
@@ -78750,8 +79360,37 @@
            "p": 141
           }
          ],
+         "why": {
+          "a = 16": "Treating subtraction of 16 as if it left only a ignores that taking 16 from 4a + 16 leaves 4a.",
+          "a = 5": "That is the value reached after dividing by 4 as well; subtracting 16 first only gives 4a = 20.",
+          "4a = 36": "Keeping 36 unchanged on the right misses that subtracting 16 from both sides also lowers 36 to 20."
+         },
          "anchor": "mathematics-g8-ch13-l4-a1",
          "focus": 2
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g8-ch13-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "algebra",
+          "sums",
+          "grids"
+         ],
+         "prompt": "For a sum of 36, the equation is 4a + ______ = 36.",
+         "answers": [
+          "16"
+         ],
+         "hint": "Subtract this number from both sides.",
+         "explanation": "The full equation is 4a + 16 = 36.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 141
+          }
+         ],
+         "anchor": "mathematics-g8-ch13-l4-a1",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -78958,21 +79597,28 @@
          ]
         },
         {
-         "type": "dragorder",
-         "id": "mathematics-g8-ch13-l4-a7",
+         "type": "mcq",
+         "id": "mathematics-g8-ch13-l4-a8",
          "difficulty": 3,
          "tags": [
+          "calendar",
           "algebra",
           "grids"
          ],
-         "prompt": "Put these solving steps in order.",
-         "items": [
-          "Subtract 16 from both sides",
-          "Divide both sides by 4",
-          "Get a = 5"
+         "prompt": "Which grid is completed when a = 5?",
+         "options": [
+          "a, a + 1, a + 7 and a + 8",
+          "6, 7, 13 and 14",
+          "Only the top-left value",
+          "5, 6, 12 and 13"
          ],
-         "explanation": "Subtracting 16 gives 4a = 20. Dividing by 4 gives a = 5.",
+         "answer": 3,
+         "explanation": "With a = 5, the grid has 5, 6, 12 and 13.",
          "src": [
+          {
+           "ch": 13,
+           "p": 141
+          },
           {
            "ch": 13,
            "p": 141
@@ -78982,6 +79628,11 @@
            "p": 141
           }
          ],
+         "why": {
+          "6, 7, 13 and 14": "These are the entries when a is 6, but the sum 36 gives a = 5, so the third entry becomes 12.",
+          "a, a + 1, a + 7 and a + 8": "Leaving the pattern in symbols means a has not been replaced; putting a = 5 into each position gives 5, 6, 12 and 13.",
+          "Only the top-left value": "Filling only the starting cell ignores that a = 5 fixes all four positions as 5, 6, 12 and 13."
+         },
          "anchor": "mathematics-g8-ch13-l4-a1",
          "focus": -1
         },
@@ -79336,6 +79987,10 @@
            "p": 143
           }
          ],
+         "why": {
+          "Six": "Six counts every placement of the three digits, but once a digit is fixed in the first box only the other two can swap.",
+          "Three": "That counts the three possible first-box digits, but one first-box digit is already fixed and the remaining two have two orders."
+         },
          "anchor": "mathematics-g8-ch13-l5-a1",
          "focus": -1
         },
@@ -79442,6 +80097,10 @@
            "p": 143
           }
          ],
+         "why": {
+          "53 × 2": "This treats the larger two-digit factor as the winner, but 52 × 3 is bigger than 53 × 2.",
+          "32 × 5": "This assumes a multiplier of 5 wins, but the pair being compared is 52 × 3 against 53 × 2."
+         },
          "anchor": "mathematics-g8-ch13-l5-a1",
          "focus": 1
         },
@@ -79918,53 +80577,37 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g8-ch13-l6-a4",
+         "type": "mcq",
+         "id": "mathematics-g8-ch13-l6-a2",
          "difficulty": 1,
          "tags": [
-          "difference",
-          "subtraction"
+          "reversal",
+          "digits"
          ],
-         "prompt": "The difference between 47 and 74 is ______.",
-         "answers": [
-          "27"
+         "prompt": "Which number is the reversal of 74?",
+         "options": [
+          "27",
+          "74",
+          "44",
+          "47"
          ],
-         "hint": "Subtract the smaller number from the larger number.",
-         "explanation": "47 and 74 differ by 27.",
+         "answer": 3,
+         "explanation": "Reversing 74 changes its digit order to 47.",
          "src": [
           {
            "ch": 13,
-           "p": 144
-          }
-         ],
-         "anchor": "mathematics-g8-ch13-l6-a1",
-         "focus": 0
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g8-ch13-l6-a3",
-         "difficulty": 1,
-         "tags": [
-          "difference",
-          "divisibility"
-         ],
-         "prompt": "The difference between 47 and 74 is divisible by 9.",
-         "answer": true,
-         "explanation": "Their difference is 27, which leaves no remainder when divided by 9.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 144
-          },
-          {
-           "ch": 13,
-           "p": 144
+           "p": 145
           },
           {
            "ch": 13,
            "p": 145
           }
          ],
+         "why": {
+          "74": "This keeps the digits in their original places, while reversing changes their order to 47.",
+          "27": "This is the difference between 74 and its reversal, 47, not the reversed number itself.",
+          "44": "This repeats the ones digit, but reversing keeps both digits, 7 and 4, and only swaps their order."
+         },
          "anchor": "mathematics-g8-ch13-l6-a1",
          "focus": 0
         },
@@ -80569,6 +81212,38 @@
           "6 (generated problem)",
           "625 (generated problem)"
          ]
+        },
+        {
+         "type": "dragorder",
+         "id": "mathematics-g8-ch13-l6-a8",
+         "difficulty": 3,
+         "tags": [
+          "difference",
+          "process",
+          "reversal"
+         ],
+         "prompt": "Put the steps for finding the difference between 74 and 47 in order.",
+         "items": [
+          "Compare 74 with 47.",
+          "Subtract 47 from 74.",
+          "Write the difference, 27."
+         ],
+         "explanation": "The difference between 74 and 47 is 27.",
+         "derived": [
+          "27 = 74 - 47"
+         ],
+         "src": [
+          {
+           "ch": 13,
+           "p": 144
+          },
+          {
+           "ch": 13,
+           "p": 145
+          }
+         ],
+         "anchor": "mathematics-g8-ch13-l6-a1",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -81291,6 +81966,11 @@
           "p": 135
          }
         ],
+        "why": {
+         "x + 2": "Adding two is not what doubling does; doubling the starting number x gives 2x.",
+         "2x + 4": "This adds four as well, but adding four comes after the doubling step, which alone gives 2x.",
+         "x + 2 – x": "Combining the later divide-by-two and subtraction is not the doubling step; doubling x gives 2x."
+        },
         "anchor": "mathematics-g8-ch13-l1-w2",
         "focus": 0
        },
@@ -81466,6 +82146,11 @@
           "p": 137
          }
         ],
+        "why": {
+         "the month": "The month uses the digits before the last two; the last two digits show D, the day.",
+         "the year": "The code carries only month and day; no year appears, and its last two digits show D, the day.",
+         "the starting number": "The starting number belongs to the first doubling trick; in the date code the last two digits are D, the day."
+        },
         "anchor": "mathematics-g8-ch13-l2-t1",
         "focus": 3
        },
@@ -81898,6 +82583,11 @@
            "p": 149
           }
          ],
+         "why": {
+          "Add its length and width.": "This treats area as the sum of the two sides, while counting unit squares gives length multiplied by width.",
+          "Subtract width from length.": "This assumes area is the gap between the sides; counting non-overlapping unit squares gives length multiplied by width.",
+          "Divide its length by width.": "This assumes area is how many widths fit along the length; counting unit squares gives length multiplied by width."
+         },
          "anchor": "mathematics-g8-ch14-l1-a1",
          "focus": 1
         },
@@ -81930,6 +82620,11 @@
            "p": 150
           }
          ],
+         "why": {
+          "Two different-sized triangles": "This assumes the cut produces unequal pieces, but a diagonal makes two congruent triangles, each with half the rectangle's area.",
+          "Three congruent triangles": "This counts three pieces from one cut, while a single diagonal makes two congruent triangles, each holding half the area.",
+          "Four congruent triangles": "Four pieces would take more than one diagonal; one diagonal makes two congruent triangles, each half the rectangle's area."
+         },
          "anchor": "mathematics-g8-ch14-l1-a1",
          "focus": -1
         },
@@ -83791,7 +84486,11 @@
           "12"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "22": "That adds both routes' other sides instead of comparing them; the shared BC cancels, leaving 12 minus 10.",
+          "12": "This counts the first route's two other sides alone; subtracting the second route's 6 and 4 leaves 2.",
+          "10": "That gives only the second route's other-side total; the first route's 6 plus 6 is 2 more than 6 plus 4."
+         },
          "id": "mathematics-g8-ch14-l3-c4",
          "src": [
           {
@@ -83863,6 +84562,11 @@
            "p": 155
           }
          ],
+         "why": {
+          "Finding the area of ABC": "This treats OD and OB as area-finding lengths, but they are bases for comparing two triangles; ABC's area is already 15 square units.",
+          "Calculating BY": "BY is already calculated as 3.75 units; OD and OB instead serve as bases for comparing two triangles.",
+          "Finding a shared side": "When triangles share BC, that is the shared side; OD and OB are bases for comparing two triangles."
+         },
          "anchor": "mathematics-g8-ch14-l3-a1",
          "focus": -1
         },
@@ -84461,6 +85165,11 @@
            "p": 159
           }
          ],
+         "why": {
+          "a triangle and rectangle": "This treats the split as making a triangle plus a rectangle, but joining BD gives two triangles.",
+          "a triangle and trapezium": "That assumes one part is a trapezium, yet joining BD creates two triangles inside the quadrilateral.",
+          "two rectangles": "Joining BD gives two triangles, so it cannot leave the quadrilateral as two rectangles."
+         },
          "anchor": "mathematics-g8-ch14-l4-a1",
          "focus": 0
         },
@@ -85589,8 +86298,8 @@
          ],
          "prompt": "Which statement about a rhombus is true?",
          "options": [
-          "Side lengths keep changing.",
-          "One side has a unique length.",
+          "Only two sides have equal length.",
+          "The diagonals form just one triangle.",
           "All sides have equal length.",
           "Each side has a different length."
          ],
@@ -85602,6 +86311,11 @@
            "p": 165
           }
          ],
+         "why": {
+          "Each side has a different length.": "Every side having a different length would rule out equal sides, but a rhombus has all four sides equal.",
+          "Only two sides have equal length.": "Having just two equal sides confuses the triangles with the rhombus, whose four sides are all equal.",
+          "The diagonals form just one triangle.": "A single triangle misses one of the parts, since the diagonals form two isosceles triangles."
+         },
          "anchor": "mathematics-g8-ch14-l5-a1",
          "focus": 0
         },
@@ -87851,6 +88565,10 @@
           "p": 149
          }
         ],
+        "why": {
+         "The 8 cm by 3 cm rectangle": "This treats 8 times 3 as the bigger area, but 7 times 4 gives 28 while 8 times 3 gives 24.",
+         "Both rectangles need equal powder": "Equal powder would require equal areas, but one rectangle gives 28 square centimetres and the other 24."
+        },
         "anchor": "mathematics-g8-ch14-l1-t1",
         "focus": 3
        },
@@ -88028,6 +88746,10 @@
           "p": 165
          }
         ],
+        "why": {
+         "The width WZ equals diagonal BD": "Giving the width the whole of BD clashes with the joined rectangle, which has length AC and width WZ.",
+         "The width WZ equals diagonal AC": "This makes AC do double duty as diagonal and width, but the joined rectangle has length AC and width WZ."
+        },
         "anchor": "mathematics-g8-ch14-l5-w1",
         "focus": 0
        },
@@ -88071,7 +88793,7 @@
         "options": [
          "64.516 square centimetres",
          "6.4516 square centimetres",
-         "43,560 square centimetres",
+         "21 square centimetres",
          "29.7 square centimetres"
         ],
         "answer": 0,
@@ -88086,6 +88808,11 @@
           "p": 171
          }
         ],
+        "why": {
+         "6.4516 square centimetres": "This counts the area of one square inch, but ten square inches means ten such unit-square areas.",
+         "21 square centimetres": "This borrows 21 from an A4 sheet's side, but 21 cm is one side length and does not measure ten square inches.",
+         "29.7 square centimetres": "That treats 29.7 as an area because it appears on an A4 sheet, though 29.7 cm is that sheet's side length."
+        },
         "anchor": "mathematics-g8-ch14-l6-w2",
         "focus": 1
        },

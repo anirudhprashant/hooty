@@ -9772,13 +9772,13 @@
          ],
          "prompt": "In the shapes table, what does each row show?",
          "options": [
-          "What each object weighs",
-          "Where each object is kept",
           "What each object looks like",
-          "What each object is called"
+          "What each object is called",
+          "What each object weighs",
+          "Where each object is kept"
          ],
-         "answer": 2,
-         "explanation": "Each row of the table says what the object looks like.",
+         "answer": 0,
+         "explanation": "The table asks what each object looks like. This is because the columns are for faces, edges, and corners to help you describe each object.",
          "src": [
           {
            "ch": 2,
@@ -13047,7 +13047,7 @@
           "case"
          ],
          "context": "A learner looks at pictures of musical instruments and notices that some have shapes like a drum, matka, or shehnai. The learner ticks instruments with a shape like a matka and identifies the shape similar to a shehnai. The learner also matches instruments with solid shapes. Afterward, the class talks about locally available instruments and how they are played: a drum and tabla are beaten, a guitar and sitar use strings, and a shehnai and flute receive blown air.",
-         "prompt": "What should the learner do after seeing an instrument in the picture that has a shape like a matka?",
+         "prompt": "A learner sees an instrument that has a shape like a matka. What should the learner do?",
          "options": [
           "Leave it unticked because it has a drum-like shape.",
           "Write down that it is played by blowing air.",
@@ -27847,7 +27847,7 @@
           "lines"
          ],
          "title": "Thread and Lines",
-         "body": "Hold a piece of thread in your hands. Bring your hands closer together. The activity asks whether the thread is straight. A curved line is one kind of line. A standing line is also called a vertical line. Sleeping is another name for a line in the text. The sentence about standing, sleeping and slanting lines has a blank. Finally, children trace missing vertical, horizontal, slanting and curved lines in a given picture.",
+         "body": "Hold a piece of thread in your hands. Bring your hands closer together. The activity asks whether the thread is straight. A curved line is one kind of line. A standing line is also called a vertical line. Sleeping is another name for a line in the text. The sentence about standing, sleeping and slanting lines has a blank. Finally, children trace missing vertical, horizontal, slanting and curved lines in a given drawing.",
          "keyPoints": [
           "Ask whether the thread is straight after bringing your hands closer.",
           "Standing and vertical name the same kind of line.",
@@ -27919,9 +27919,9 @@
          "tags": [
           "worked"
          ],
-         "prompt": "A picture has 7 vertical lines and 4 horizontal lines. How many lines are there altogether?",
+         "prompt": "A drawing has 7 vertical lines and 4 horizontal lines. How many lines are there altogether?",
          "steps": [
-          "The picture has 7 vertical lines and 4 horizontal lines.",
+          "The drawing has 7 vertical lines and 4 horizontal lines.",
           "We need the total number of lines, so add the two groups.",
           "7 + 4 = 11 lines."
          ],
@@ -27941,7 +27941,7 @@
          },
          "result": "11",
          "gen": {
-          "template": "A picture has {v} vertical lines and {h} horizontal lines. How many lines are there altogether?",
+          "template": "A drawing has {v} vertical lines and {h} horizontal lines. How many lines are there altogether?",
           "params": {
            "v": [
             3,
@@ -27960,7 +27960,7 @@
            "total": "v+h"
           },
           "steps": [
-           "The picture has {v} vertical lines and {h} horizontal lines.",
+           "The drawing has {v} vertical lines and {h} horizontal lines.",
            "We need the total number of lines, so add the two groups.",
            "{v} + {h} = {answer} lines."
           ],
@@ -28034,7 +28034,7 @@
           "Hold the thread, because the activity starts with children holding thread.",
           "Bring the hands closer, because the children move their hands together.",
           "Ask if the thread is straight, because that is the activity’s question.",
-          "Complete the picture, because its missing lines can be traced."
+          "Complete the drawing, because its missing lines can be traced."
          ],
          "explanation": "Think it through with Hooty.",
          "f": [
@@ -28288,10 +28288,10 @@
           "practice",
           "computed"
          ],
-         "prompt": "A picture has 6 vertical lines, 2 horizontal lines, and 2 curved lines. How many straight lines are in the picture?",
-         "explanation": "The picture has 6 vertical lines, 2 horizontal lines, and 2 curved lines. Vertical and horizontal lines are straight, so add those two groups. 6 + 2 = 8 straight lines.",
+         "prompt": "A drawing has 6 vertical lines, 2 horizontal lines, and 2 curved lines. How many straight lines are in the drawing?",
+         "explanation": "The drawing has 6 vertical lines, 2 horizontal lines, and 2 curved lines. Vertical and horizontal lines are straight, so add those two groups. 6 + 2 = 8 straight lines.",
          "steps": [
-          "The picture has 6 vertical lines, 2 horizontal lines, and 2 curved lines.",
+          "The drawing has 6 vertical lines, 2 horizontal lines, and 2 curved lines.",
           "Vertical and horizontal lines are straight, so add those two groups.",
           "6 + 2 = 8 straight lines."
          ],
@@ -28302,7 +28302,7 @@
           "8 (generated problem)"
          ],
          "gen": {
-          "template": "A picture has {v} vertical lines, {h} horizontal lines, and {c} curved lines. How many straight lines are in the picture?",
+          "template": "A drawing has {v} vertical lines, {h} horizontal lines, and {c} curved lines. How many straight lines are in the drawing?",
           "params": {
            "v": [
             3,
@@ -28326,7 +28326,7 @@
            "straight": "v+h"
           },
           "steps": [
-           "The picture has {v} vertical lines, {h} horizontal lines, and {c} curved lines.",
+           "The drawing has {v} vertical lines, {h} horizontal lines, and {c} curved lines.",
            "Vertical and horizontal lines are straight, so add those two groups.",
            "{v} + {h} = {answer} straight lines."
           ],
@@ -28409,10 +28409,10 @@
           ],
           [
            "missing lines",
-           "given picture"
+           "given drawing"
           ]
          ],
-         "explanation": "Standing matches vertical, and the missing lines are in the picture.",
+         "explanation": "Standing matches vertical, and the missing lines are in the drawing.",
          "src": [
           {
            "ch": 5,
@@ -28572,10 +28572,10 @@
           "practice",
           "computed"
          ],
-         "prompt": "A cricket field picture has 6 slanting lines and 4 curved lines. How many more slanting lines than curved lines are in the picture?",
-         "explanation": "The picture has 6 slanting lines and 4 curved lines. We need the difference, so subtract the curved lines from the slanting lines. 6 - 4 = 2 lines.",
+         "prompt": "A cricket field drawing has 6 slanting lines and 4 curved lines. How many more slanting lines than curved lines are in the drawing?",
+         "explanation": "The drawing has 6 slanting lines and 4 curved lines. We need the difference, so subtract the curved lines from the slanting lines. 6 - 4 = 2 lines.",
          "steps": [
-          "The picture has 6 slanting lines and 4 curved lines.",
+          "The drawing has 6 slanting lines and 4 curved lines.",
           "We need the difference, so subtract the curved lines from the slanting lines.",
           "6 - 4 = 2 lines."
          ],
@@ -28586,7 +28586,7 @@
           "6 (generated problem)"
          ],
          "gen": {
-          "template": "A cricket field picture has {a} slanting lines and {b} curved lines. How many more slanting lines than curved lines are in the picture?",
+          "template": "A cricket field drawing has {a} slanting lines and {b} curved lines. How many more slanting lines than curved lines are in the drawing?",
           "params": {
            "a": [
             6,
@@ -28607,7 +28607,7 @@
            "difference": "a-b"
           },
           "steps": [
-           "The picture has {a} slanting lines and {b} curved lines.",
+           "The drawing has {a} slanting lines and {b} curved lines.",
            "We need the difference, so subtract the curved lines from the slanting lines.",
            "{a} - {b} = {answer} lines."
           ],
@@ -28665,10 +28665,10 @@
           "practice",
           "computed"
          ],
-         "prompt": "A school picture has 12 lines altogether, and 2 of them are curved. How many lines in the picture are not curved?",
-         "explanation": "The school picture has 12 lines altogether and 2 curved lines. The lines that are not curved are found by subtracting the curved lines. 12 - 2 = 10 lines.",
+         "prompt": "A school drawing has 12 lines altogether, and 2 of them are curved. How many lines in the drawing are not curved?",
+         "explanation": "The school drawing has 12 lines altogether and 2 curved lines. The lines that are not curved are found by subtracting the curved lines. 12 - 2 = 10 lines.",
          "steps": [
-          "The school picture has 12 lines altogether and 2 curved lines.",
+          "The school drawing has 12 lines altogether and 2 curved lines.",
           "The lines that are not curved are found by subtracting the curved lines.",
           "12 - 2 = 10 lines."
          ],
@@ -28679,7 +28679,7 @@
           "2 (generated problem)"
          ],
          "gen": {
-          "template": "A school picture has {a} lines altogether, and {b} of them are curved. How many lines in the picture are not curved?",
+          "template": "A school drawing has {a} lines altogether, and {b} of them are curved. How many lines in the drawing are not curved?",
           "params": {
            "a": [
             8,
@@ -28700,7 +28700,7 @@
            "notCurved": "a-b"
           },
           "steps": [
-           "The school picture has {a} lines altogether and {b} curved lines.",
+           "The school drawing has {a} lines altogether and {b} curved lines.",
            "The lines that are not curved are found by subtracting the curved lines.",
            "{a} - {b} = {answer} lines."
           ],
@@ -28756,7 +28756,7 @@
           "curved"
          ],
          "title": "Trace the Lines",
-         "prompt": "A picture uses vertical, horizontal, slanting and curved lines. Vertical lines are also called standing lines. Which name means the same as vertical?",
+         "prompt": "A drawing uses vertical, horizontal, slanting and curved lines. Vertical lines are also called standing lines. Which name means the same as vertical?",
          "options": [
           "Slanting",
           "Curved",
@@ -28914,7 +28914,7 @@
           "deep",
           "apply"
          ],
-         "prompt": "A missing line leans to one side in the picture. What should you trace?",
+         "prompt": "A missing line leans to one side in the drawing. What should you trace?",
          "options": [
           "A slanting line.",
           "A curved line.",
@@ -40559,18 +40559,18 @@
          ],
          "prompt": "You say handspan counts must match. Why can this be wrong?",
          "options": [
-          "The shelf must grow while someone carefully counts it.",
           "Different hands can make different counts for one shelf.",
-          "Handspans can disappear when someone counts the shelf twice.",
-          "One person must always make a bad counting mistake."
+          "The shelf must grow while someone carefully counts it.",
+          "One person must always make a bad counting mistake.",
+          "Handspans can disappear when someone counts the shelf twice."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The shelf must grow while someone carefully counts it.": "The shelf does not need to grow when a different handspan is used.",
-          "One person must always make a bad counting mistake.": "Different counts do not always mean that someone counted wrongly.",
-          "Handspans can disappear when someone counts the shelf twice.": "Handspans do not disappear when someone counts a shelf."
+          "The shelf must grow while someone carefully counts it.": "Different hands can make different handspan counts for the same shelf.",
+          "Handspans can disappear when someone counts the shelf twice.": "Different counts do not always mean that someone counted wrongly.",
+          "One person must always make a bad counting mistake.": "Handspans do not disappear when someone counts a shelf."
          },
-         "explanation": "Different hands can make different handspan counts for the same shelf.",
+         "explanation": "Different hands can make different counts for one shelf. This is because the bed should be 10 handspans long, but it was 8 handspans long, and the counting reached 14 handspans.",
          "f": [
           "1.3",
           "1.6",
@@ -43041,7 +43041,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch7-l3-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -43279,7 +43279,7 @@
          "steps": [
           "Watermelon cannot get up, so he needs the children's help.",
           "Mango calls other mangoes to sit on the other side, because their weight helps.",
-          "Children count the mangoes because the picture shows how many are needed.",
+          "Children count the mangoes because several mangoes together balance Watermelon.",
           "The other side then balances Watermelon with the right mangoes."
          ],
          "explanation": "Think it through with Hooty.",
@@ -43799,10 +43799,10 @@
           "Watermelon sits on one side.",
           "Watermelon could not get up from his seat.",
           "Mango calls other mangoes.",
-          "Children find how many mangoes can balance Watermelon.",
-          "The answer is found from the picture."
+          "Mangoes sit on the other side of the see-saw.",
+          "Children find how many mangoes balance Watermelon."
          ],
-         "explanation": "Watermelon sits and cannot get up. Mango calls other mangoes. Children find the answer from the picture.",
+         "explanation": "Watermelon sits and cannot get up. Mango calls other mangoes to sit on the other side. Children find how many mangoes balance Watermelon.",
          "src": [
           {
            "ch": 7,
@@ -55211,18 +55211,18 @@
          ],
          "prompt": "A calendar table puts January with April and June. What mistake has the maker made?",
          "options": [
-          "January belongs with February, not either group.",
           "January belongs after December, not before the table.",
           "January belongs with the seven-month group, not that group.",
+          "January belongs with February, not either group.",
           "January should not be named in the calendar table."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "January belongs with February, not either group.": "February is separate, while January belongs to the seven-month group.",
-          "January belongs after December, not before the table.": "The table does not place January after December.",
+          "January belongs with February, not either group.": "The table places January in the seven-month group.",
+          "January belongs after December, not before the table.": "February is separate, while January belongs to the seven-month group.",
           "January should not be named in the calendar table.": "January is the first month named in the table."
          },
-         "explanation": "The table places January in the seven-month group.",
+         "explanation": "January belongs with the seven-month group. This is because February sits separately, and another group has April, June, September and November, so January sits with the seven months.",
          "f": [
           "2.2",
           "2.5",
@@ -68890,19 +68890,19 @@
           "practice",
           "computed"
          ],
-         "prompt": "There are 10 children in the fruit-party picture. How many children are in the picture altogether?",
-         "explanation": "The picture shows 10 children altogether. We need the total number of children in the picture. The answer is 10 children.",
+         "prompt": "There are 10 children at the fruit party. Each child eats one fruit. How many fruits are eaten altogether?",
+         "explanation": "There are 10 children at the fruit party. Each child eats one fruit, so one fruit is needed for each child. 10 children eat 10 fruits altogether.",
          "steps": [
-          "The picture shows 10 children altogether.",
-          "We need the total number of children in the picture.",
-          "The answer is 10 children."
+          "There are 10 children at the fruit party.",
+          "Each child eats one fruit, so count one fruit for each child.",
+          "10 children eat 10 fruits altogether."
          ],
-         "hint": "Count all the children shown in the picture.",
+         "hint": "Give one fruit to every child.",
          "derived": [
           "10 (generated problem)"
          ],
          "gen": {
-          "template": "There are {total} children in the fruit-party picture. How many children are in the picture altogether?",
+          "template": "There are {total} children at the fruit party. Each child eats one fruit. How many fruits are eaten altogether?",
           "params": {
            "total": [
             8,
@@ -68915,16 +68915,16 @@
           "answer": "total",
           "vals": {},
           "steps": [
-           "The picture shows {total} children altogether.",
-           "We need the total number of children in the picture.",
-           "The answer is {answer} children."
+           "There are {total} children at the fruit party.",
+           "Each child eats one fruit, so count one fruit for each child.",
+           "{total} children eat {answer} fruits altogether."
           ],
           "model": {
            "type": "groups",
            "groups": "1",
            "size": "total"
           },
-          "hint": "Count all the children shown in the picture.",
+          "hint": "Give one fruit to every child.",
           "wrong": [],
           "wrongWhy": []
          },
@@ -68944,7 +68944,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch11-l2-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -74390,7 +74390,7 @@
           "exam",
           "case"
          ],
-         "context": "On Picnic Day, children at a fruit party eat their favourite fruits. They must complete the table by filling in its blanks. The table helps them find the total number of children in the picture, the numbers who like apples and guava, and the fruits liked by the most and fewest children. They must also compare the apple count with the banana count, and the orange count with the kiwi count.",
+         "context": "On Picnic Day, children at a fruit party eat their favourite fruits. They must complete the table by filling in its blanks. The table helps them find the total number of children at the fruit party, the numbers who like apples and guava, and the fruits liked by the most and fewest children. They must also compare the apple count with the banana count, and the orange count with the kiwi count.",
          "prompt": "If you change your favourite fruit from apple to guava, what happens to the counts?",
          "options": [
           "The total becomes bigger; the apple group becomes bigger and the guava group becomes smaller.",
@@ -74416,7 +74416,7 @@
           "exam",
           "case"
          ],
-         "context": "On Picnic Day, children at a fruit party eat their favourite fruits. They must complete the table by filling in its blanks. The table helps them find the total number of children in the picture, the numbers who like apples and guava, and the fruits liked by the most and fewest children. They must also compare the apple count with the banana count, and the orange count with the kiwi count.",
+         "context": "On Picnic Day, children at a fruit party eat their favourite fruits. They must complete the table by filling in its blanks. The table helps them find the total number of children at the fruit party, the numbers who like apples and guava, and the fruits liked by the most and fewest children. They must also compare the apple count with the banana count, and the orange count with the kiwi count.",
          "prompt": "If the guava count is lower than every other fruit count, which fruit is least liked?",
          "options": [
           "Kiwi, because its count is below all the others.",
@@ -74442,13 +74442,13 @@
           "exam",
           "written"
          ],
-         "prompt": "How does the class complete the table and find the total number of children in the picture?",
-         "answer": "Count each child under the fruit they like. Put these counts into the matching blanks, then add the counts for all the fruits. This gives the total number of children in the picture and helps check that every child has been included.",
+         "prompt": "How does the class complete the table and find the total number of children at the fruit party?",
+         "answer": "Count each child under the fruit they like. Put these counts into the matching blanks, then add the counts for all the fruits. This gives the total number of children at the fruit party and helps check that every child has been included.",
          "points": [
           "Each child is counted once under their favourite fruit.",
           "Each fruit count is placed in the correct blank.",
           "The counts for all the fruits are added.",
-          "The sum gives the total number of children in the picture."
+          "The sum gives the total number of children at the fruit party."
          ],
          "explanation": "Compare your answer with the points a teacher looks for."
         },
