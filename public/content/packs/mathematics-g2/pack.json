@@ -945,20 +945,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Surbhi is making shell necklaces. Each shell necklace uses ten shells. What should she check?",
+         "prompt": "Surbhi counts out groups of ten shells for necklaces. One group has only 9 shells. What should she do?",
          "options": [
-          "Check each group has ten shells.",
-          "Count all necklaces but check no shells.",
-          "Use each group without checking shells.",
-          "Give each necklace just one shell."
+          "Use the group as it is",
+          "Remove a shell from the group",
+          "Count the necklace as ready",
+          "Add one more shell to make ten"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Give each necklace just one shell.": "This mistake thinks one shell is enough for a necklace.",
-          "Use each group without checking shells.": "This mistake thinks any group can be used, but ten are needed.",
-          "Count all necklaces but check no shells.": "This mistake counts necklaces instead of checking their shells."
+          "Use the group as it is": "That necklace would have only 9 shells, not ten.",
+          "Count the necklace as ready": "A necklace is ready only when its group has ten shells.",
+          "Remove a shell from the group": "Taking one away makes 8, which is further from ten."
          },
-         "explanation": "Each necklace needs ten shells.",
+         "explanation": "Each necklace needs ten shells, so a group of only 9 must get one more shell to make ten.",
          "f": [
           "1.4",
           "1.9"
@@ -984,20 +984,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "The balloons are shown in groups. Surbhi wants to count them. What should she count?",
+         "prompt": "Surbhi sees 4 groups with 2 balloons in each group. How many balloons in all?",
          "options": [
-          "A different balloon from each group twice.",
-          "All the balloons inside every group.",
-          "Just one balloon from every group.",
-          "The number of balloon groups."
+          "2",
+          "4",
+          "6",
+          "8"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Just one balloon from every group.": "This mistake treats one balloon as the whole group.",
-          "The number of balloon groups.": "This mistake counts containers instead of the balloons inside.",
-          "A different balloon from each group twice.": "This mistake counts some balloons twice and misses others."
+          "4": "That is the number of groups, not the balloons.",
+          "6": "That is three groups of two, not four.",
+          "2": "That is one group only."
          },
-         "explanation": "A full group includes every balloon.",
+         "explanation": "Four groups of 2 make 2 + 2 + 2 + 2 = 8 balloons because there are four equal groups.",
          "f": [
           "1.1",
           "1.2",
@@ -1028,20 +1028,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "The bananas are shown in bunches. Surbhi wants the total. What should she count?",
+         "prompt": "There are 3 bunches of bananas. Each bunch has 5 bananas. How many bananas in all?",
          "options": [
-          "The bananas outside the bunches.",
-          "The number of banana bunches.",
-          "One banana from each bunch.",
-          "Every banana in all the bunches."
+          "15",
+          "10",
+          "5",
+          "8"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "One banana from each bunch.": "This mistake misses the other bananas in each bunch.",
-          "The number of banana bunches.": "This mistake treats each bunch as one banana.",
-          "The bananas outside the bunches.": "This mistake misses all the bananas inside the bunches."
+          "8": "You added 3 and 5 instead of taking three groups of five.",
+          "5": "That is one bunch only.",
+          "10": "That is two bunches, not three."
          },
-         "explanation": "Every banana inside every bunch adds to the total.",
+         "explanation": "Three bunches of 5 make 5 + 5 + 5 = 15 bananas because each bunch has five.",
          "f": [
           "1.1",
           "1.2",
@@ -1072,20 +1072,20 @@
           "deep",
           "choose"
          ],
-         "prompt": "The tongue twister says Surbhi sells seashells at the seashore. She wants to count her shells. Which plan works?",
+         "prompt": "Surbhi has 2 necklaces of ten shells and 3 loose shells. How many shells does she have?",
          "options": [
-          "Count every group, but never count its shells.",
-          "Count every shell, but never use groups.",
-          "Count every shell, or count them in groups.",
-          "Count one shell, then stop counting."
+          "20",
+          "5",
+          "23",
+          "32"
          ],
          "answer": 2,
          "why": {
-          "Count every group, but never count its shells.": "This mistake thinks counting groups does not need the shells.",
-          "Count every shell, but never use groups.": "This mistake wrongly believes that groups cannot be used.",
-          "Count one shell, then stop counting.": "This mistake stops before all the shells are counted."
+          "20": "You counted the necklaces but left out the 3 loose shells.",
+          "5": "You added the number of necklaces and the loose shells.",
+          "32": "You put the 3 ones before the 2 tens, making 32."
          },
-         "explanation": "Shells can be counted one by one or in groups.",
+         "explanation": "Two necklaces hold 20 shells because each has ten, and the 3 loose shells make 20 + 3 = 23.",
          "f": [
           "1.1",
           "1.2",
@@ -1106,7 +1106,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch1-l1-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -1116,20 +1116,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "Children are encouraged to count in groups. A child says groups only work for toys. How can Surbhi show the child?",
+         "prompt": "Surbhi counts shells in groups of ten. She makes 3 groups and has 4 shells left. How many shells?",
          "options": [
-          "Count only the shells one by one.",
-          "Make some groups but leave them uncounted.",
-          "Count her seashells in small groups.",
-          "Tell the child not to count shells."
+          "34",
+          "43",
+          "30",
+          "7"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Count only the shells one by one.": "This mistake thinks one-by-one counting rules out groups.",
-          "Make some groups but leave them uncounted.": "This mistake thinks making groups is the same as counting.",
-          "Tell the child not to count shells.": "This mistake thinks shells cannot be counted at all."
+          "30": "You left out the 4 leftover shells.",
+          "43": "The 4 was put before the 3 tens, making 43.",
+          "7": "You added the groups and the leftover shells."
          },
-         "explanation": "Seashells can be counted in groups too.",
+         "explanation": "Three groups of ten make 30 because each group is ten, and 4 more shells make 30 + 4 = 34.",
          "f": [
           "1.2",
           "1.3",
@@ -1150,7 +1150,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch1-l1-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -1160,20 +1160,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "Each shell necklace uses ten shells. You count only the necklaces. Why is that not enough?",
+         "prompt": "Surbhi makes 3 necklaces. Two have 10 shells; one has 9. How many shells in all?",
          "options": [
-          "Ten shells can make any number of necklaces.",
-          "Ten shells in each necklace must be checked.",
-          "Every group of necklaces has ten shells.",
-          "The number of necklaces is always ten."
+          "33",
+          "30",
+          "29",
+          "27"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The number of necklaces is always ten.": "This mistake confuses necklaces with shells.",
-          "Every group of necklaces has ten shells.": "This mistake assumes all necklaces together form one shell group.",
-          "Ten shells can make any number of necklaces.": "This mistake thinks ten shells can make any number of necklaces."
+          "30": "That assumes each necklace has ten shells, but one has nine.",
+          "27": "You took 3 from 30, but only one shell is missing.",
+          "33": "You added the 3 necklaces to the 30 shells."
          },
-         "explanation": "Counting necklaces alone cannot check that each one has ten shells.",
+         "explanation": "Two necklaces hold 20 shells and the third holds 9, so 10 + 10 + 9 = 29 shells, not 30.",
          "f": [
           "1.4",
           "1.9"
@@ -1523,7 +1523,7 @@
           "computed"
          ],
          "prompt": "A shop has 3 packs of ten laddoos. How many laddoos are there altogether?",
-         "explanation": "Three packs of ten laddoos make thirty laddoos. This is because each pack is a group of ten, so three groups of ten make 30.",
+         "explanation": "Each pack is a group of ten, so 3 packs make 3 × 10 = 30 laddoos.",
          "steps": [
           "Each of the 3 packs holds 10 laddoos.",
           "Combine the equal groups: 3 x 10 = 30.",
@@ -1580,13 +1580,17 @@
           "size": 10
          },
          "options": [
-          "13",
-          "7",
           "30",
-          "-7"
+          "33",
+          "13",
+          "3"
          ],
-         "answer": 2,
-         "why": {},
+         "answer": 0,
+         "why": {
+          "13": "You added 10 and 3 instead of taking three tens.",
+          "33": "You put a 3 in both the tens and ones places.",
+          "3": "You counted the packs, not the laddoos."
+         },
          "id": "mathematics-g2-ch1-l2-c3",
          "src": [
           {
@@ -2215,20 +2219,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "At a shop, some objects come in packs of ten. How can you count using groups?",
+         "prompt": "A shop packs 4 boxes of ten pencils. How many pencils are in the boxes?",
          "options": [
-          "Count each full pack as one group.",
-          "Ignore full packs and count loose items.",
-          "Open every pack and count all items.",
-          "Count one item from every pack."
+          "40",
+          "44",
+          "4",
+          "14"
          ],
          "answer": 0,
          "why": {
-          "Count one item from every pack.": "This mistakes one sample for the whole amount.",
-          "Open every pack and count all items.": "This ignores the easier groups of ten.",
-          "Ignore full packs and count loose items.": "This counts only objects outside their groups."
+          "14": "You added 10 and 4 instead of taking four tens.",
+          "4": "You counted the boxes, not the pencils.",
+          "44": "You put a 4 in both places instead of four tens."
          },
-         "explanation": "Grouping full packs helps you see number.",
+         "explanation": "Four boxes of ten make 4 × 10 = 40 pencils because each box holds ten.",
          "f": [
           "2.1",
           "2.10",
@@ -2249,7 +2253,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch1-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -2259,20 +2263,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Manoj's father sells chikoos. The chikoos are arranged in trays. Some chikoos are in trays of ten. How can Manoj count using the trays?",
+         "prompt": "Manoj's father has 1 tray of ten chikoos and 6 loose chikoos. How many chikoos does he have?",
          "options": [
-          "Count each tray of ten as one group.",
-          "Count only chikoos outside the trays.",
-          "Move all chikoos into one tray.",
-          "Choose one tray and guess the rest."
+          "10",
+          "16",
+          "61",
+          "7"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Count only chikoos outside the trays.": "This ignores the chikoos that are neatly grouped.",
-          "Choose one tray and guess the rest.": "This replaces counting with an unsupported guess.",
-          "Move all chikoos into one tray.": "This changes the groups instead of using them."
+          "10": "You counted the tray and left out the 6 loose chikoos.",
+          "7": "You added the tray and loose chikoos without the ten in the tray.",
+          "61": "You put the 6 ones before the 1 ten, making 61."
          },
-         "explanation": "Each tray of ten is already a useful group.",
+         "explanation": "One tray holds 10 chikoos, and 6 loose chikoos make 10 + 6 = 16 because the tray and loose ones join.",
          "f": [
           "2.2",
           "2.3",
@@ -2293,7 +2297,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch1-l2-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -2303,20 +2307,20 @@
           "deep",
           "count"
          ],
-         "prompt": "You see one block stick with joined blocks. How can you find the number of blocks?",
+         "prompt": "Two block sticks each show 10 blocks. How many blocks are on the two sticks?",
          "options": [
-          "Count a nearby ten strip instead.",
-          "Count the blocks from one end.",
-          "Count only the spaces between blocks.",
-          "Count the whole block stick once."
+          "20",
+          "12",
+          "10",
+          "22"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Count only the spaces between blocks.": "Spaces are not blocks, so this counts the wrong things.",
-          "Count a nearby ten strip instead.": "A ten strip is different from this block stick.",
-          "Count the whole block stick once.": "The stick is one object, but it holds many blocks."
+          "12": "You added 10 and 2 instead of two tens.",
+          "10": "That is one stick only.",
+          "22": "You put a 2 in both places instead of two tens."
          },
-         "explanation": "Each visible block must be counted to find the number.",
+         "explanation": "Each stick shows 10 blocks, so two sticks show 10 + 10 = 20 blocks.",
          "f": [
           "2.5",
           "2.6"
@@ -2342,20 +2346,20 @@
           "deep",
           "observe"
          ],
-         "prompt": "One ten strip is shown with joined units. How can you find how many units it has?",
+         "prompt": "A ten strip has 10 units. How many units do 3 ten strips have?",
          "options": [
-          "Count each unit on the ten strip.",
-          "Count the whole ten strip once.",
-          "Choose any number without looking.",
-          "Count only the gaps between units."
+          "13",
+          "33",
+          "30",
+          "10"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Count only the gaps between units.": "The gaps are not units, so this counts the wrong things.",
-          "Count the whole ten strip once.": "The strip holds many units, not just one.",
-          "Choose any number without looking.": "A guess cannot show how many units are really there."
+          "13": "You added 10 and 3 instead of taking three tens.",
+          "10": "That is one ten strip only.",
+          "33": "You put a 3 in both places instead of three tens."
          },
-         "explanation": "Counting the units gives the number shown on the strip.",
+         "explanation": "Three ten strips each hold 10 units, so 10 + 10 + 10 = 30 units.",
          "f": [
           "2.7",
           "2.8"
@@ -2425,20 +2429,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "You group sticks and bundles before counting objects. Why might this help you learn numbers?",
+         "prompt": "Why does counting in groups of ten help with a big number of objects?",
          "options": [
-          "Bundles remove the need to count.",
-          "Bundles work only with special sticks.",
-          "Groups only make the counting slower.",
-          "Groups make the amount easier to see."
+          "It makes the total number smaller",
+          "It only works when counting toys",
+          "It means you never need to count again",
+          "You can count tens then add the leftovers"
          ],
          "answer": 3,
          "why": {
-          "Bundles remove the need to count.": "Bundles still need counting, so counting is not removed.",
-          "Groups only make the counting slower.": "Grouping can make counting easier, not only slower.",
-          "Bundles work only with special sticks.": "Similar materials can also be grouped, not only sticks."
+          "It makes the total number smaller": "Grouping does not change the total; it only makes it easier to count.",
+          "It means you never need to count again": "You still count the groups and the leftovers.",
+          "It only works when counting toys": "Groups of ten work for shells, sticks and any objects."
          },
-         "explanation": "Grouping helps you notice and understand amounts.",
+         "explanation": "Grouping objects into tens lets you count whole groups of ten and then add the leftovers, so it is quicker than counting every object.",
          "f": [
           "2.10",
           "2.11"
@@ -2454,7 +2458,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch1-l2-a1",
-         "focus": -1
+         "focus": 2
         }
        ],
        "topicScene": "media/ch1-l2-dienes-blocks-used-by-a-8-ye-3150b3.webp",
@@ -3544,20 +3548,20 @@
           "deep",
           "convert"
          ],
-         "prompt": "You have 70 yellow units and 30 red units. Which strips show the same total?",
+         "prompt": "70 yellow units and 30 red units are traded for ten-strips. How many yellow and red strips?",
          "options": [
-          "Use ten yellow strips and ten red strips.",
-          "Use seven yellow strips and three red strips.",
-          "Use seven red strips and three yellow strips.",
-          "Use one yellow strip and one red strip."
+          "7 yellow and 3 red",
+          "7 red and 3 yellow",
+          "10 yellow and 10 red",
+          "1 yellow and 1 red"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Use seven red strips and three yellow strips.": "It matches the unit counts but swaps the colors.",
-          "Use ten yellow strips and ten red strips.": "It thinks ten strips of each color make only one grid.",
-          "Use one yellow strip and one red strip.": "It counts the strips but forgets that each has ten units."
+          "7 red and 3 yellow": "The counts are right but the colours are swapped.",
+          "10 yellow and 10 red": "That makes 200 units, not 100.",
+          "1 yellow and 1 red": "That is only 20 units, not 100."
          },
-         "explanation": "Seven yellow and three red strips match the two unit groups.",
+         "explanation": "Each ten-strip is 10 units, so 70 yellow units make 7 yellow strips and 30 red units make 3 red strips.",
          "f": [
           "3.1",
           "3.2",
@@ -4487,20 +4491,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "One box has 43 oranges. Another box has 34 oranges. Which box has more?",
+         "prompt": "A box has 4 tens cards and 3 ones cards. How many oranges are in the box?",
          "options": [
-          "The 43-orange box, because 3 tens beat 4 tens.",
-          "The 34-orange box, because 3 ones beat 4 ones.",
-          "The 34-orange box, because 4 tens beat 3 tens.",
-          "The 43-orange box, because 4 tens beat 3 tens."
+          "40",
+          "7",
+          "43",
+          "34"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The 34-orange box, because 3 ones beat 4 ones.": "It counts only the ones and gets their order backwards.",
-          "The 43-orange box, because 3 tens beat 4 tens.": "It swaps the tens and ones places.",
-          "The 34-orange box, because 4 tens beat 3 tens.": "It ignores that 4 tens are more than 3 tens."
+          "34": "The digits are swapped: 3 tens and 4 ones make 34.",
+          "7": "You added 4 and 3 without the tens.",
+          "40": "You forgot the three ones cards."
          },
-         "explanation": "The 4 tens are more than the 3 tens in 34.",
+         "explanation": "Four tens cards make 40 and three ones cards make 3, so 40 + 3 = 43 oranges.",
          "f": [
           "4.10"
          ],
@@ -4511,7 +4515,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch1-l4-a1",
-         "focus": -1
+         "focus": 0
         }
        ],
        "topicScene": "media/ch1-l4-gratnells-extra-deep-storage-4f6217.webp",
@@ -6997,20 +7001,20 @@
           "case"
          ],
          "context": "Manoj helps his father sell chikoos at the beach. The chikoos are kept in trays, and each full tray holds ten chikoos. In the morning, Manoj fills 3 trays and has 4 loose chikoos left over. In the afternoon, he fills 2 more trays and has 6 loose chikoos.",
-         "prompt": "How many chikoos did Manoj have in the morning?",
+         "prompt": "Manoj has 3 full trays of ten chikoos and 4 loose chikoos. How many chikoos does he have in all?",
          "options": [
-          "7 chikoos",
-          "30 chikoos",
-          "34 chikoos",
-          "43 chikoos"
+          "7",
+          "30",
+          "34",
+          "43"
          ],
          "answer": 2,
          "why": {
-          "30 chikoos": "This counts only the three full trays and leaves out the 4 loose chikoos.",
-          "43 chikoos": "This puts the 4 loose chikoos in front of the 30, which makes 43, not 34.",
-          "7 chikoos": "This adds the trays and the loose chikoos without the ten in each tray."
+          "30": "You counted the three full trays and left out the 4 loose chikoos.",
+          "43": "You put the 4 ones before the 3 tens, which makes 43.",
+          "7": "You added the number of trays and the loose chikoos."
          },
-         "explanation": "Three full trays hold 30 chikoos, and 30 + 4 = 34.",
+         "explanation": "Three full trays hold 30 chikoos because each tray holds ten, and 4 more make 30 + 4 = 34.",
          "anchor": "mathematics-g2-ch1-l2-t1",
          "focus": 0
         },
@@ -20070,6 +20074,39 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g2-ch4-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "animal sounds",
+          "role-play",
+          "children"
+         ],
+         "title": "Creating Sounds",
+         "prompt": "A class compares Togalu puppetry with the shadow role-play. Which pair is right?",
+         "options": [
+          "Puppetry uses animal shadows; role-play shows epic scenes",
+          "Puppetry shows epic scenes; role-play has only animal sounds",
+          "Puppetry uses animal sounds; role-play shows epic scenes",
+          "Puppetry shows epic scenes; role-play uses animal shadows"
+         ],
+         "answer": 3,
+         "explanation": "The puppets depict scenes from Indian epics, so that is puppetry; the shadow role-play uses animal shadows, and the children also make the animals' sounds.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 33
+          }
+         ],
+         "why": {
+          "Puppetry uses animal shadows; role-play shows epic scenes": "This swaps the two activities.",
+          "Puppetry shows epic scenes; role-play has only animal sounds": "The role-play uses animal shadows as well as sounds.",
+          "Puppetry uses animal sounds; role-play shows epic scenes": "Puppets show epic scenes; it is the role-play that uses animal sounds."
+         },
+         "anchor": "mathematics-g2-ch4-l1-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g2-ch4-l1-a4",
          "difficulty": 2,
@@ -20093,34 +20130,6 @@
          ],
          "anchor": "mathematics-g2-ch4-l1-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g2-ch4-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "animal sounds",
-          "role-play",
-          "children"
-         ],
-         "title": "Creating Sounds",
-         "prompt": "What do the children also create in the role-play?",
-         "options": [
-          "The animals’ sounds",
-          "The animals’ dances",
-          "The animals’ songs",
-          "The animals’ colours"
-         ],
-         "answer": 0,
-         "explanation": "The children also create the sounds of different animals.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 33
-          }
-         ],
-         "anchor": "mathematics-g2-ch4-l1-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -20626,20 +20635,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Puppetry is an art form practised in Karnataka. Its puppets show scenes from Indian epics. How can this art also include the shadow role-play?",
+         "prompt": "In the shadow role-play, a child makes animal shadows but no sounds. What is missing?",
          "options": [
-          "Show animal shadows but make no animal sounds.",
-          "Make animal sounds but show no animal shadows.",
-          "Show animal shadows and make animal sounds.",
-          "Hide animal shadows and keep only the puppet scenes."
+          "The epic story",
+          "The animals' sounds",
+          "The animal shadows",
+          "The puppet scenes"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Hide animal shadows and keep only the puppet scenes.": "This mistake thinks shadows should be hidden from the role-play.",
-          "Make animal sounds but show no animal shadows.": "This mistake leaves out the animal shadows.",
-          "Show animal shadows but make no animal sounds.": "This mistake leaves out the animal sounds."
+          "The animal shadows": "The child has already made the shadows.",
+          "The puppet scenes": "Puppet scenes belong to Togalu puppetry, not the role-play.",
+          "The epic story": "The role-play is about animals, not epic stories."
          },
-         "explanation": "The shadow role-play uses both animal shadows and animal sounds.",
+         "explanation": "The role-play uses animal shadows and the children also create the animals' sounds, so the sounds are missing here.",
          "f": [
           "1.7",
           "1.8",
@@ -20665,7 +20674,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch4-l1-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -22738,20 +22747,20 @@
           "deep",
           "infer"
          ],
-         "prompt": "While retelling the hide-and-seek game, Circle is asked about the photo frame and TV. Circle is then found behind the shoe box. Where did the hiding end?",
+         "prompt": "You colour 4 triangles red and 3 circles green. How many shapes are coloured in all?",
          "options": [
-          "The TV was where the search ended.",
-          "The shoe box was where the search ended.",
-          "Rectangle's hiding place was where the search ended.",
-          "The photo frame was where the search ended."
+          "12",
+          "4",
+          "7",
+          "3"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The photo frame was where the search ended.": "This confuses being asked about a place with being found there.",
-          "The TV was where the search ended.": "This confuses being asked about a place with being found there.",
-          "Rectangle's hiding place was where the search ended.": "This mistakes Rectangle's hiding place for Circle's hiding place."
+          "4": "That counts only the red triangles.",
+          "3": "That counts only the green circles.",
+          "12": "You multiplied 4 by 3 instead of adding."
          },
-         "explanation": "Circle is caught behind the shoe box.",
+         "explanation": "Four triangles and three circles make 4 + 3 = 7 shapes in all, because each shape is coloured once.",
          "f": [
           "3.3",
           "3.4",
@@ -22777,7 +22786,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch4-l3-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -24653,6 +24662,39 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g2-ch4-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "corners",
+          "nose",
+          "eyes"
+         ],
+         "title": "Make a Face",
+         "prompt": "A square sheet is folded along the line joining two opposite corners. What shape is the fold?",
+         "options": [
+          "A circle",
+          "A rectangle",
+          "A triangle",
+          "A square"
+         ],
+         "answer": 2,
+         "explanation": "Joining two opposite corners folds the square along its diagonal, so the folded piece is a triangle with three sides.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 39
+          }
+         ],
+         "why": {
+          "A square": "The fold is smaller than the whole square and has only three sides.",
+          "A circle": "A circle has no straight sides, so a corner fold cannot make it.",
+          "A rectangle": "A diagonal fold gives a triangle, not a rectangle with four sides."
+         },
+         "anchor": "mathematics-g2-ch4-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g2-ch4-l5-a4",
          "difficulty": 2,
@@ -24676,34 +24718,6 @@
          ],
          "anchor": "mathematics-g2-ch4-l5-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g2-ch4-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "corners",
-          "nose",
-          "eyes"
-         ],
-         "title": "Make a Face",
-         "prompt": "What do you make when you fold the third corner upwards?",
-         "options": [
-          "A folded triangle.",
-          "A shape with four sides.",
-          "The nose and eyes.",
-          "A new square."
-         ],
-         "answer": 2,
-         "explanation": "Folding the third corner upwards makes the nose and eyes.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 39
-          }
-         ],
-         "anchor": "mathematics-g2-ch4-l5-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -25687,15 +25701,15 @@
           "marks"
          ],
          "title": "Choose the Helpful Mark",
-         "prompt": "Kikku's mother jumps on the sixth tile. What should you put on the next tiles?",
+         "prompt": "Kikku jumps on every fourth tile: 4, 8, 12. Which tile comes next?",
          "options": [
-          "A circle mark",
-          "An × mark",
-          "A stamp mark",
-          "A leaf mark"
+          "14",
+          "15",
+          "13",
+          "16"
          ],
-         "answer": 1,
-         "explanation": "An × mark helps Kikku's mother on the next tiles.",
+         "answer": 3,
+         "explanation": "The pattern adds 4 each time because 4 + 4 = 8, 8 + 4 = 12 and 12 + 4 = 16.",
          "src": [
           {
            "ch": 4,
@@ -25706,8 +25720,13 @@
            "p": 43
           }
          ],
+         "why": {
+          "14": "This adds 2 instead of 4.",
+          "13": "This adds 1 instead of 4.",
+          "15": "This adds 3 instead of 4."
+         },
          "anchor": "mathematics-g2-ch4-l6-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -26777,8 +26796,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A yoga pose shows 4 curved lines and 4 horizontal lines. How many lines are shown in total?",
-         "explanation": "The pose has 4 curved lines and 4 horizontal lines. Add the two numbers of lines: 4 + 4 = 8 lines.",
+         "prompt": "A yoga pose shows 4 curved lines, 3 vertical lines and 2 horizontal lines. How many straight lines does it show?",
+         "explanation": "Vertical and horizontal lines are both straight, so 3 + 2 = 5 straight lines; the 4 curved lines do not count.",
          "steps": [
           "The pose has 4 curved lines and 4 horizontal lines.",
           "Add the two numbers of lines: 4 + 4 = 8 lines."
@@ -26853,15 +26872,16 @@
           ]
          },
          "options": [
-          "9",
-          "0",
-          "16",
-          "8"
+          "7",
+          "5",
+          "4",
+          "9"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "0": "You subtracted instead of adding the lines.",
-          "16": "You multiplied the two numbers instead of adding them."
+          "9": "You counted all the lines, including the curved ones.",
+          "7": "You added the 3 vertical lines to the 4 curved lines.",
+          "4": "That counts only the curved lines."
          },
          "id": "mathematics-g2-ch5-l1-c2",
          "src": [
@@ -26875,7 +26895,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch5-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -28850,20 +28870,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "You call an upright missing line “standing.” A friend calls it “vertical.” Are you two describing different lines?",
+         "prompt": "A child draws a line straight up and down and calls it a sleeping line. What is wrong?",
          "options": [
-          "No, both words name curved lines.",
-          "Yes, vertical lines can also be standing.",
-          "No, they use two names for one line.",
-          "Yes, standing lines can also be vertical."
+          "The line should be curved",
+          "An up-down line is vertical, not horizontal",
+          "A sleeping line goes up and down",
+          "Nothing is wrong with the name"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "No, both words name curved lines.": "Curved lines are not standing or vertical.",
-          "Yes, standing lines can also be vertical.": "Different words do not mean the lines are different.",
-          "Yes, vertical lines can also be standing.": "The two names still point to one line."
+          "A sleeping line goes up and down": "A sleeping line is horizontal, not up and down.",
+          "The line should be curved": "A straight up-and-down line is already a correct line; its name is the problem.",
+          "Nothing is wrong with the name": "Sleeping is another name for horizontal, so the name is wrong."
          },
-         "explanation": "Standing and vertical are two names for the same line.",
+         "explanation": "A line that goes straight up and down is a standing or vertical line, so calling it a sleeping line wrongly gives it the horizontal name.",
          "f": [
           "2.5",
           "2.8",
@@ -28884,7 +28904,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch5-l2-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -31249,20 +31269,20 @@
           "deep",
           "apply rule"
          ],
-         "prompt": "You make a poster. Task B asks for a design with any three types of lines. You use three types. Does the poster fit Task B?",
+         "prompt": "Task B asks for a design with any three types of lines. Which set fits Task B?",
          "options": [
-          "No, because it must use every type.",
-          "No, because all types must look the same.",
-          "No, because it needs exactly two types.",
-          "Yes, because it uses three types."
+          "Vertical and horizontal only",
+          "Curved lines only",
+          "Vertical, horizontal, slanting and curved",
+          "Vertical, horizontal and slanting"
          ],
          "answer": 3,
          "why": {
-          "No, because it must use every type.": "This mistake thinks Task B asks for every type.",
-          "No, because it needs exactly two types.": "This mistake applies the two-type idea to Task B.",
-          "No, because all types must look the same.": "This mistake confuses using types with making them look the same."
+          "Vertical and horizontal only": "That is only two types, not three.",
+          "Vertical, horizontal, slanting and curved": "That is four types, not three.",
+          "Curved lines only": "That is one type only."
          },
-         "explanation": "Task B asks for any three types.",
+         "explanation": "Task B asks for any three types, so this set fits because vertical, horizontal and slanting lines are exactly three types.",
          "f": [
           "4.5"
          ],
@@ -31272,7 +31292,7 @@
            "p": 48
           }
          ],
-         "anchor": "mathematics-g2-ch5-l4-a1",
+         "anchor": "mathematics-g2-ch5-l4-a5",
          "focus": 1
         },
         {
@@ -44318,15 +44338,15 @@
           "quantities"
          ],
          "title": "Choose the Correct Set",
-         "prompt": "Which set has the correct quantities for three glasses of nimbu pani?",
+         "prompt": "One glass of nimbu pani needs 2 spoons of lemon juice. How many spoons are needed for 3 glasses?",
          "options": [
-          "1 glass water, 3 spoons sugar, 6 spoons lemon juice, 3 pinches salt",
-          "3 glasses water, 3 spoons sugar, 2 spoons lemon juice, 3 pinches salt",
-          "3 glasses water, 3 spoons sugar, 6 spoons lemon juice, 3 pinches salt",
-          "3 glasses water, 1 spoon sugar, 6 spoons lemon juice, 3 pinches salt"
+          "3",
+          "5",
+          "6",
+          "2"
          ],
          "answer": 2,
-         "explanation": "Multiply each one-glass quantity by three. You have found every correct amount.",
+         "explanation": "Three glasses each need 2 spoons of lemon juice, so 2 + 2 + 2 = 6 spoons (3 × 2 = 6).",
          "derived": [
           "3 glasses of water = 3 × 1 glass",
           "3 spoons of sugar = 3 × 1 spoon",
@@ -44359,6 +44379,11 @@
            "p": 81
           }
          ],
+         "why": {
+          "5": "You added 2 and 3 instead of taking three groups of two.",
+          "3": "You used one spoon for each glass instead of two.",
+          "2": "That is the amount for one glass only."
+         },
          "anchor": "mathematics-g2-ch7-l5-a1",
          "focus": 0
         },
@@ -46092,20 +46117,20 @@
           "case"
          ],
          "context": "Raghu and his friends made nimbu pani for his grandmother. Raghu wants nimbu pani for himself and his two friends. He has to make three glasses, and he must find the correct quantity of each ingredient. The children find the ingredients in their favourite drink.",
-         "prompt": "Raghu is preparing one glass of nimbu pani. Which set of ingredients is correct?",
+         "prompt": "One glass of nimbu pani needs 2 spoons of lemon juice. Raghu makes 5 glasses. How many spoons?",
          "options": [
-          "One glass of water, two spoons of sugar, one spoon of lemon juice, and a pinch of salt",
-          "One glass of water, one spoon of sugar, two spoons of lemon juice, and a pinch of salt",
-          "One glass of water, one spoon of sugar, one spoon of lemon juice, and a pinch of salt",
-          "Two glasses of water, one spoon of sugar, two spoons of lemon juice, and a pinch of salt"
+          "10 spoons",
+          "7 spoons",
+          "5 spoons",
+          "8 spoons"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "One glass of water, two spoons of sugar, one spoon of lemon juice, and a pinch of salt": "The amounts of sugar and lemon juice have been swapped.",
-          "One glass of water, one spoon of sugar, one spoon of lemon juice, and a pinch of salt": "The recipe needs two spoons of lemon juice, not one.",
-          "Two glasses of water, one spoon of sugar, two spoons of lemon juice, and a pinch of salt": "The recipe needs one glass of water, not two."
+          "7 spoons": "You added 2 and 5 instead of taking five groups of two.",
+          "5 spoons": "That is the number of glasses, not the spoons.",
+          "8 spoons": "That would be 2 spoons for 4 glasses."
          },
-         "explanation": "This matches all the ingredient amounts needed for one glass.",
+         "explanation": "Five glasses each need 2 spoons, so 2 + 2 + 2 + 2 + 2 = 10 spoons (5 × 2 = 10).",
          "anchor": "mathematics-g2-ch7-l5-a1",
          "focus": 0
         },
@@ -46920,6 +46945,42 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g2-ch8-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "bicycles",
+          "wheels",
+          "adding"
+         ],
+         "prompt": "Which expression gives the number of wheels on 4 bicycles?",
+         "options": [
+          "4 × 2",
+          "4 × 4",
+          "2 + 2",
+          "4 + 2"
+         ],
+         "answer": 0,
+         "explanation": "Each bicycle has 2 wheels, so four bicycles make four groups of 2: 4 × 2 = 8 wheels.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 84
+          },
+          {
+           "ch": 8,
+           "p": 84
+          }
+         ],
+         "why": {
+          "4 + 2": "Adding 4 and 2 gives 6, which is not four groups of two.",
+          "4 × 4": "This uses 4 wheels per bicycle instead of 2.",
+          "2 + 2": "That counts the wheels on only two bicycles."
+         },
+         "anchor": "mathematics-g2-ch8-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g2-ch8-l1-a5",
          "difficulty": 2,
@@ -46998,37 +47059,6 @@
          ],
          "anchor": "mathematics-g2-ch8-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g2-ch8-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "bicycles",
-          "wheels",
-          "adding"
-         ],
-         "prompt": "How many wheels do four bicycles have altogether?",
-         "options": [
-          "Twelve",
-          "Eight",
-          "Six",
-          "Ten"
-         ],
-         "answer": 1,
-         "explanation": "Four bicycles have eight wheels altogether. This is because each bicycle has two wheels, so four equal groups of two wheels make eight wheels.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 84
-          },
-          {
-           "ch": 8,
-           "p": 84
-          }
-         ],
-         "anchor": "mathematics-g2-ch8-l1-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -49835,8 +49865,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "The table of six is made from the table of three. If 12 is in the table of six, which table-of-three number was doubled to make it?",
-         "explanation": "The table-of-six entry 12 is given. We need the matching entry in the table of three. The table of six is made by doubling the table of three, so the matching number is 6. 12 = 6 + 6, so the answer is 6.",
+         "prompt": "12 is in the table of six. Which table-of-three number was doubled to give 12?",
+         "explanation": "The table of six is made by doubling the table of three, so 6 + 6 = 12 and the matching number is 6.",
          "steps": [
           "The table-of-six entry 12 is given.",
           "We need the matching entry in the table of three.",
@@ -49895,15 +49925,16 @@
           "size": 6
          },
          "options": [
-          "12",
           "6",
+          "24",
           "9",
-          "7"
+          "12"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "9": "You halved the number and then added three.",
-          "12": "You did not undo the doubling."
+          "12": "You kept the number instead of undoing the doubling.",
+          "9": "You added 3 to 6, but doubling needs two equal numbers.",
+          "24": "This doubles 12 again instead of halving it."
          },
          "id": "mathematics-g2-ch8-l4-c2",
          "src": [
@@ -49917,7 +49948,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch8-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -53824,6 +53855,51 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g2-ch9-l1-a9",
+         "difficulty": 3,
+         "tags": [
+          "festivals",
+          "seasons",
+          "matches"
+         ],
+         "title": "Find the Correct Match",
+         "prompt": "Which group lists only festivals that belong to spring?",
+         "options": [
+          "Guru Purnima, Buddha Purnima, Shivratri and Holi",
+          "Janmashtami, Raksha Bandhan, Baisakhi and Holi",
+          "Gudi Padwa, Shivratri, Baisakhi and Holi",
+          "Dussehra, Sharad Purnima, Holi and Baisakhi"
+         ],
+         "answer": 2,
+         "explanation": "Spring matches Gudi Padwa, Shivratri, Baisakhi and Holi, so that is the only all-spring group; the other groups mix in autumn, summer or monsoon festivals.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 100
+          },
+          {
+           "ch": 9,
+           "p": 100
+          },
+          {
+           "ch": 9,
+           "p": 100
+          },
+          {
+           "ch": 9,
+           "p": 100
+          }
+         ],
+         "why": {
+          "Dussehra, Sharad Purnima, Holi and Baisakhi": "Dussehra and Sharad Purnima are autumn festivals, so this group is mixed.",
+          "Guru Purnima, Buddha Purnima, Shivratri and Holi": "Guru Purnima and Buddha Purnima are summer festivals, so this group is mixed.",
+          "Janmashtami, Raksha Bandhan, Baisakhi and Holi": "Janmashtami and Raksha Bandhan are monsoon festivals, so this group is mixed."
+         },
+         "anchor": "mathematics-g2-ch9-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g2-ch9-l1-a8",
          "difficulty": 3,
@@ -53878,66 +53954,26 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g2-ch9-l1-a9",
-         "difficulty": 3,
-         "tags": [
-          "festivals",
-          "seasons",
-          "matches"
-         ],
-         "title": "Find the Correct Match",
-         "prompt": "Which festival and season make a matched pair?",
-         "options": [
-          "Guru Purnima — Summer",
-          "Janmashtami — Autumn",
-          "Holi — Winter",
-          "Dussehra — Spring"
-         ],
-         "answer": 0,
-         "explanation": "Guru Purnima is matched with summer. Each other pair joins a festival with the wrong season.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 100
-          },
-          {
-           "ch": 9,
-           "p": 100
-          },
-          {
-           "ch": 9,
-           "p": 100
-          },
-          {
-           "ch": 9,
-           "p": 100
-          }
-         ],
-         "anchor": "mathematics-g2-ch9-l1-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g2-ch9-l1-d1",
          "difficulty": 3,
          "tags": [
           "deep",
           "sort signs"
          ],
-         "prompt": "A park sign shows blooming flowers and singing birds. It also shows a shining sun and a long day. How should the signs be sorted?",
+         "prompt": "A sign shows blooming flowers, singing birds, a shining sun and long days. Which sorting is right?",
          "options": [
-          "All signs fit autumn because falling leaves and pleasant winds are there.",
-          "All signs fit summer because the sun and long day are there.",
-          "Put all signs with spring because cheer and flowers belong there.",
-          "Flowers and birds fit spring; sun and long day fit summer."
+          "All four signs are autumn because leaves fall",
+          "All four signs are summer because the sun shines",
+          "Flowers and birds are spring; sun and long days are summer",
+          "All four signs are spring because flowers bloom"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Put all signs with spring because cheer and flowers belong there.": "You see spring signs but wrongly ignores the summer signs.",
-          "All signs fit summer because the sun and long day are there.": "You see summer signs but wrongly ignores the spring signs.",
-          "All signs fit autumn because falling leaves and pleasant winds are there.": "You use autumn signs that the park sign does not show."
+          "All four signs are spring because flowers bloom": "The sun and long days are summer signs too.",
+          "All four signs are summer because the sun shines": "Flowers and birds are spring signs, not summer.",
+          "All four signs are autumn because leaves fall": "Autumn signs such as falling leaves are not shown on the sign."
          },
-         "explanation": "The signs belong to both spring and summer.",
+         "explanation": "Blooming flowers and singing birds are spring signs, and a shining sun and long days are summer signs, so the sign shows both sets.",
          "f": [
           "1.2",
           "1.3",
@@ -54007,20 +54043,20 @@
           "deep",
           "find mistake"
          ],
-         "prompt": "A festival card shows Dussehra and Sharad purnima. Falling leaves and pleasant winds appear beside them. You call it spring. What best explains the mistake?",
+         "prompt": "Three of these belong to autumn. Which one does NOT?",
          "options": [
-          "Summer matches the leaves, winds, Dussehra and Sharad purnima.",
-          "Monsoon matches the leaves, winds, Dussehra and Sharad purnima.",
-          "Autumn matches the leaves, winds, Dussehra and Sharad purnima.",
-          "Spring matches the leaves, winds, Dussehra and Sharad purnima."
+          "Blooming flowers",
+          "Falling leaves",
+          "Dussehra",
+          "Sharad Purnima"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Spring matches the leaves, winds, Dussehra and Sharad purnima.": "You wrongly believe spring is matched with this autumn festival pair.",
-          "Summer matches the leaves, winds, Dussehra and Sharad purnima.": "You wrongly believe summer is matched with this autumn festival pair.",
-          "Monsoon matches the leaves, winds, Dussehra and Sharad purnima.": "You wrongly believe monsoon is matched with this autumn festival pair."
+          "Dussehra": "Dussehra matches autumn in the lesson.",
+          "Sharad Purnima": "Sharad Purnima matches autumn in the lesson.",
+          "Falling leaves": "Falling leaves are a sign of autumn."
          },
-         "explanation": "Autumn matches the leaves, winds, Dussehra and Sharad purnima.",
+         "explanation": "Dussehra, Sharad Purnima, falling leaves and pleasant winds belong to autumn because the lesson matches them there, but blooming flowers belong to spring.",
          "f": [
           "1.4",
           "1.6"
@@ -54423,6 +54459,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g2-ch9-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "months",
+          "calendar"
+         ],
+         "title": "The First Month",
+         "prompt": "January is the first month of the year. Which month is fourth?",
+         "options": [
+          "May",
+          "March",
+          "April",
+          "June"
+         ],
+         "answer": 2,
+         "explanation": "Counting from January gives the order: January first, February second, March third, so April is fourth.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 101
+          }
+         ],
+         "why": {
+          "March": "March comes third, just before April.",
+          "May": "May comes fifth, after April.",
+          "June": "June comes sixth."
+         },
+         "anchor": "mathematics-g2-ch9-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g2-ch9-l2-a4",
          "difficulty": 1,
@@ -54445,33 +54513,6 @@
          ],
          "anchor": "mathematics-g2-ch9-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g2-ch9-l2-a2",
-         "difficulty": 1,
-         "tags": [
-          "months",
-          "calendar"
-         ],
-         "title": "The First Month",
-         "prompt": "Which month is named first in the calendar?",
-         "options": [
-          "February",
-          "January",
-          "April",
-          "March"
-         ],
-         "answer": 1,
-         "explanation": "January is the first month named in the calendar.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 101
-          }
-         ],
-         "anchor": "mathematics-g2-ch9-l2-a1",
-         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -56283,20 +56324,20 @@
           "deep",
           "compare matches"
          ],
-         "prompt": "Cooking and growing a seed are activities. Which pair matches their durations?",
+         "prompt": "Which activity takes the longest time?",
          "options": [
-          "Cooking and seed take months.",
-          "Cooking and seed take hours.",
-          "Cooking takes hours; seed takes months.",
-          "Cooking takes months; seed takes hours."
+          "Playing a game",
+          "Filling a water tank",
+          "Growing a seed into a plant",
+          "Cooking a meal"
          ],
          "answer": 2,
          "why": {
-          "Cooking takes months; seed takes hours.": "This swaps the matches because both activities are treated alike.",
-          "Cooking and seed take hours.": "This treats the slow plant change like a quick cooking task.",
-          "Cooking and seed take months.": "This treats the quick cooking task like a slow plant change."
+          "Cooking a meal": "Cooking takes hours, much shorter than months.",
+          "Filling a water tank": "Filling a tank takes hours, not months.",
+          "Playing a game": "Playing takes a short time each day, not months."
          },
-         "explanation": "Cooking takes hours, while growing a seed takes months.",
+         "explanation": "Growing a seed into a plant takes months, while cooking a meal, filling a tank and playing take hours, so growing the seed is longest.",
          "f": [
           "3.1",
           "3.4",
@@ -56322,7 +56363,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch9-l3-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -56785,15 +56826,15 @@
           "evening"
          ],
          "title": "At Five in the Evening",
-         "prompt": "What happened at 5:00 in the evening?",
+         "prompt": "The wedding was at 10:00 at night. The children knew they would be late at 5:00 in the evening. Which time is first?",
          "options": [
-          "The family reached the railway station.",
-          "The train left for Vijayawada.",
-          "The family celebrated a wedding.",
-          "The children knew they would be late."
+          "It cannot be told",
+          "5:00 in the evening",
+          "10:00 at night",
+          "They were the same time"
          ],
-         "answer": 3,
-         "explanation": "The children knew this at 5:00 in the evening. They would be late.",
+         "answer": 1,
+         "explanation": "5:00 in the evening comes before 10:00 at night on the same day, so the evening comes first.",
          "src": [
           {
            "ch": 9,
@@ -56812,8 +56853,13 @@
            "p": 104
           }
          ],
+         "why": {
+          "10:00 at night": "Night comes after the evening on the same day.",
+          "They were the same time": "Evening and night are different parts of the day.",
+          "It cannot be told": "Both times are on the same day, so they can be ordered."
+         },
          "anchor": "mathematics-g2-ch9-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -56851,23 +56897,28 @@
           "25 november"
          ],
          "title": "Wedding Time",
-         "prompt": "On 25 November, at what time did the family celebrate the wedding?",
+         "prompt": "Which time came last: 8:25 in the morning, 1:15 in the afternoon, 5:00 in the evening or 10:00 at night?",
          "options": [
-          "8:25 in the morning",
-          "1:15 in the afternoon",
           "5:00 in the evening",
-          "10:00 at night"
+          "1:15 in the afternoon",
+          "10:00 at night",
+          "8:25 in the morning"
          ],
-         "answer": 3,
-         "explanation": "The wedding celebration on 25 November began at 10:00 at night.",
+         "answer": 2,
+         "explanation": "The times run in order through the day, so 10:00 at night comes after the morning, afternoon and evening times.",
          "src": [
           {
            "ch": 9,
            "p": 104
           }
          ],
+         "why": {
+          "5:00 in the evening": "Evening comes before night on the same day.",
+          "1:15 in the afternoon": "Afternoon comes before evening and night.",
+          "8:25 in the morning": "Morning is the earliest part of the day."
+         },
          "anchor": "mathematics-g2-ch9-l4-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -56877,20 +56928,20 @@
           "deep",
           "sequencing"
          ],
-         "prompt": "The family planned Manglagiri hills at 11:00 in the morning. The wedding was at 10:00 at night on 25 November. If both were on 25 November, what should happen first?",
+         "prompt": "Hills at 11:00 in the morning; wedding at 10:00 at night, same day. Which comes first?",
          "options": [
-          "Wedding first, because 25 November is later.",
-          "Hills first, because 11 is greater than 10.",
-          "Wedding first, because night comes before morning.",
-          "Hills first, because morning comes before night."
+          "Hills, because morning is before night",
+          "Wedding, because 10 is less than 11",
+          "Hills, because 11 is more than 10",
+          "Wedding, because night is before morning"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Wedding first, because night comes before morning.": "This confuses the order of morning and night.",
-          "Hills first, because 11 is greater than 10.": "This compares clock numbers instead of clock times.",
-          "Wedding first, because 25 November is later.": "This compares dates instead of the two times."
+          "Wedding, because night is before morning": "Night follows morning on the same day.",
+          "Hills, because 11 is more than 10": "Compare the times of day, not the numbers alone: night comes after morning.",
+          "Wedding, because 10 is less than 11": "10:00 at night is later than 11:00 in the morning, so the smaller number does not come first."
          },
-         "explanation": "Morning comes before night on the same day.",
+         "explanation": "Morning comes before night on the same day, so 11:00 in the morning is earlier than 10:00 at night.",
          "f": [
           "4.5",
           "4.6"
@@ -56916,20 +56967,20 @@
           "deep",
           "explain meaning"
          ],
-         "prompt": "At 5:00 in the evening, the children knew they would be late. A child said, \"They had already finished the trip.\" Why is this claim wrong?",
+         "prompt": "At 5:00 in the evening the children knew they would be late. What does 'late' mean here?",
          "options": [
-          "Late means the trip was complete before 5:00.",
-          "Late means the trip ended exactly at 5:00.",
-          "Late means missing the expected time, not finishing early.",
-          "Late means the family had not left home."
+          "They would reach before the expected time",
+          "They would reach exactly on time",
+          "They would reach after the expected time",
+          "They had already finished the trip"
          ],
          "answer": 2,
          "why": {
-          "Late means the trip was complete before 5:00.": "This mistakes being late for being early.",
-          "Late means the family had not left home.": "This mistakes not leaving for being late.",
-          "Late means the trip ended exactly at 5:00.": "This treats a guessed finish time as the real one."
+          "They would reach before the expected time": "Reaching before the expected time is being early.",
+          "They had already finished the trip": "They were still travelling at 5:00, so the trip was not finished.",
+          "They would reach exactly on time": "Exactly on time is not late."
          },
-         "explanation": "Being late means missing an expected time, not finishing early.",
+         "explanation": "Being late means missing the expected time, so the family would reach after the time they expected.",
          "f": [
           "4.8"
          ],
@@ -58657,8 +58708,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "Sarah's green line to school is 10 cm long, while Nia's coloured path is 5 cm long. How many cm longer is Sarah's green line than Nia's path?",
-         "explanation": "Sarah's green line is 10 cm and Nia's path is 5 cm. Find how much longer the green line is by subtracting: 10 - 5 = 5. Sarah's green line is 5 cm longer.",
+         "prompt": "Sarah's line is 10 cm. Nia's path is 5 cm. How much longer is Sarah's line?",
+         "explanation": "Sarah's line is 10 cm and Nia's is 5 cm, so 10 − 5 = 5 cm longer.",
          "steps": [
           "Sarah's green line is 10 cm and Nia's path is 5 cm.",
           "Find how much longer the green line is by subtracting: 10 - 5 = 5.",
@@ -58736,16 +58787,16 @@
           ]
          },
          "options": [
-          "15",
-          "-5",
-          "5",
-          "50"
+          "10 cm",
+          "5 cm",
+          "50 cm",
+          "15 cm"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "15": "You added the path lengths instead of finding the difference.",
-          "50": "You multiplied the path lengths instead of finding the difference.",
-          "-5": "You subtracted the paths in the wrong order."
+          "15 cm": "You added the two lengths instead of finding the difference.",
+          "10 cm": "That repeats Sarah's length; the question asks for the difference.",
+          "50 cm": "You multiplied the lengths instead of subtracting."
          },
          "id": "mathematics-g2-ch9-l6-c6",
          "src": [
@@ -62832,15 +62883,15 @@
           "balloon",
           "money"
          ],
-         "prompt": "Which group should Matru target for the best money?",
+         "prompt": "Matru must pop balloons of three different colours. He has popped a red and a blue balloon. What should he pop next?",
          "options": [
-          "Three different colours",
-          "Two matching colours",
-          "One repeated colour",
-          "Four mixed colours"
+          "A green balloon",
+          "A blue balloon",
+          "A red balloon",
+          "A red-and-blue pair"
          ],
          "answer": 0,
-         "explanation": "Matru should target three differently coloured balloons for the highest money.",
+         "explanation": "Matru needs three different colours, so the third balloon must be a colour he has not used yet; green is the only new colour here.",
          "src": [
           {
            "ch": 10,
@@ -62851,8 +62902,13 @@
            "p": 119
           }
          ],
+         "why": {
+          "A red balloon": "Red is already used, so it would repeat a colour.",
+          "A blue balloon": "Blue is already used, so it would repeat a colour.",
+          "A red-and-blue pair": "Both colours are already used, and that is two more balloons."
+         },
          "anchor": "mathematics-g2-ch10-l3-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -65621,6 +65677,40 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g2-ch10-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "rupees",
+          "adding"
+         ],
+         "prompt": "Meera has 43 rupees. Kanika has 14 rupees more. How much money does Kanika have?",
+         "options": [
+          "14 rupees",
+          "43 rupees",
+          "57 rupees",
+          "29 rupees"
+         ],
+         "answer": 2,
+         "explanation": "Kanika has 14 more than Meera's 43 rupees, so 43 + 14 = 57 rupees.",
+         "derived": [
+          "57 rupees = 43 + 14"
+         ],
+         "src": [
+          {
+           "ch": 10,
+           "p": 122
+          }
+         ],
+         "why": {
+          "43 rupees": "That is Meera's money, not Kanika's.",
+          "29 rupees": "You subtracted 14 from 43 instead of adding.",
+          "14 rupees": "That is only the extra amount, not the total."
+         },
+         "anchor": "mathematics-g2-ch10-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g2-ch10-l5-a6",
          "difficulty": 2,
@@ -65653,35 +65743,6 @@
            "ch": 10,
            "p": 122
           },
-          {
-           "ch": 10,
-           "p": 122
-          }
-         ],
-         "anchor": "mathematics-g2-ch10-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g2-ch10-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "rupees",
-          "adding"
-         ],
-         "prompt": "How many rupees did Kanika have?",
-         "options": [
-          "60 rupees",
-          "43 rupees",
-          "14 rupees",
-          "57 rupees"
-         ],
-         "answer": 3,
-         "explanation": "Meera had 43 rupees. Kanika had 14 more, so 43 + 14 = 57 rupees.",
-         "derived": [
-          "57 rupees = 43 + 14"
-         ],
-         "src": [
           {
            "ch": 10,
            "p": 122
@@ -66098,20 +66159,20 @@
           "case"
          ],
          "context": "On Saturday, Rupal went to the local fair with her friends. Her mother had given her 50 rupees, and Rupal spent most of that money on her favourite rides. One friend also came with 50 rupees. By the time they walked home, that friend had only 8 rupees left. The friend had paid 20 rupees for rides, 20 rupees for snacks, and 2 rupees more for candies.",
-         "prompt": "Suppose the friend had spent 20 rupees more on rides. What would have happened?",
+         "prompt": "A friend starts with 50 rupees and spends 42. If she spends 20 rupees more on rides, what happens?",
          "options": [
-          "The friend would have had exactly 50 rupees to spend.",
-          "The friend would not have had enough money, because 42 and 20 make more than 50.",
-          "The friend would have had 28 rupees left.",
-          "The friend would still have had 8 rupees left."
+          "She is 12 rupees short",
+          "She has exactly 50 rupees",
+          "She has 28 rupees left",
+          "She still has 8 rupees left"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The friend would still have had 8 rupees left.": "Mistake: thinks 20 more rupees spent changes nothing about the 8 left.",
-          "The friend would have had 28 rupees left.": "Mistake: adds the extra 20 to the 8 leftover instead of to the 42 spent.",
-          "The friend would have had exactly 50 rupees to spend.": "Mistake: confuses the money spent with the whole 50 rupees."
+          "She still has 8 rupees left": "That is before the extra 20 rupees are spent.",
+          "She has 28 rupees left": "You added the extra 20 to the 8 left instead of to the 42 spent.",
+          "She has exactly 50 rupees": "The extra spending is more than the 8 she has left."
          },
-         "explanation": "Right: 42 + 20 = 62, which is past the 50 rupees the friend came with.",
+         "explanation": "After spending 42 of 50, she has 8 left; spending 20 more needs 12 rupees beyond that, so 42 + 20 = 62 is 12 over 50.",
          "anchor": "mathematics-g2-ch10-l1-a1",
          "focus": -1
         },
@@ -68297,20 +68358,20 @@
           "deep",
           "explain table"
          ],
-         "prompt": "A child makes a class favourites chart. Green is written under the number of children heading. Why is this wrong?",
+         "prompt": "A class chart has columns for Colour and Number of children. A child writes 'Green' in the second column. What belongs there instead?",
          "options": [
-          "That heading needs a colour name, not a count.",
-          "Yellow may appear under that heading.",
-          "That heading needs a count, not a colour name.",
-          "Every row needs the same colour name twice."
+          "A colour such as blue",
+          "The name of the class",
+          "A count such as 7",
+          "The title of the chart"
          ],
          "answer": 2,
          "why": {
-          "That heading needs a colour name, not a count.": "This swaps the colour row and the number column.",
-          "Every row needs the same colour name twice.": "Repeating a colour does not record how many children chose it.",
-          "Yellow may appear under that heading.": "Other listed colours can also be counted in the table."
+          "A colour such as blue": "A colour name belongs in the Colour column, not the number column.",
+          "The title of the chart": "A title names the whole chart and does not count children.",
+          "The name of the class": "The column asks for a number of children, not a class name."
          },
-         "explanation": "Green tells the colour, but the heading asks how many children.",
+         "explanation": "The second column is headed Number of children, so it needs a count such as 7; colour names belong in the first column.",
          "f": [
           "1.2",
           "1.9"
@@ -68635,23 +68696,28 @@
           "blanks"
          ],
          "title": "Complete the Table",
-         "prompt": "What should you do with the table?",
+         "prompt": "A fruit table shows apples 8, guava 6, banana 4, orange 3 and kiwi 2. How many children in all?",
          "options": [
-          "Fill in its blanks.",
-          "Compare orange and kiwi.",
-          "Choose the least liked fruit.",
-          "Count the apples aloud."
+          "23",
+          "17",
+          "20",
+          "21"
          ],
          "answer": 0,
-         "explanation": "The text says to complete the table and fill in the blanks.",
+         "explanation": "Adding every row gives 8 + 6 + 4 + 3 + 2 = 23 children, because no row is left out.",
          "src": [
           {
            "ch": 11,
            "p": 123
           }
          ],
+         "why": {
+          "21": "You left out the 2 kiwi children.",
+          "20": "You left out the 3 orange children.",
+          "17": "You left out the 6 guava children."
+         },
          "anchor": "mathematics-g2-ch11-l2-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -69329,15 +69395,15 @@
           "favourite"
          ],
          "title": "Choose the Correct Tasks",
-         "prompt": "Which answer states two tasks correctly?",
+         "prompt": "The table shows apples 8, guava 6, banana 4, orange 3 and kiwi 2. Which fruit is liked most and which least?",
          "options": [
-          "Count apples and guava; find only the most liked fruit.",
-          "Count apples and guava; find the most and least liked fruits.",
-          "Count apples and banana; find most and least liked fruits.",
-          "Count guava and orange; find most and least liked fruits."
+          "Apple most; kiwi least",
+          "Apple most; guava least",
+          "Kiwi most; apple least",
+          "Guava most; orange least"
          ],
-         "answer": 1,
-         "explanation": "Count the apples and guava, then find both the most and the least liked fruits.",
+         "answer": 0,
+         "explanation": "Apples have the highest count (8) and kiwi the lowest (2), so apple is liked most and kiwi least.",
          "src": [
           {
            "ch": 11,
@@ -69356,8 +69422,13 @@
            "p": 124
           }
          ],
+         "why": {
+          "Kiwi most; apple least": "This swaps the highest and lowest counts.",
+          "Guava most; orange least": "Guava has 6 and orange 3, which are not the highest and lowest.",
+          "Apple most; guava least": "Guava (6) is not the lowest; kiwi (2) is."
+         },
          "anchor": "mathematics-g2-ch11-l2-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -69710,6 +69781,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g2-ch11-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "faces",
+          "students",
+          "chart"
+         ],
+         "prompt": "One face stands for 1 student. Bus has 7 faces; bicycle has 4. How many more take the bus?",
+         "options": [
+          "3",
+          "7",
+          "4",
+          "11"
+         ],
+         "answer": 0,
+         "explanation": "Seven faces mean 7 bus students and four faces mean 4 bicycle students, so 7 − 4 = 3 more take the bus.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 126
+          }
+         ],
+         "why": {
+          "11": "You added the two groups instead of finding the difference.",
+          "7": "That is the bus number; compare it with the bicycle group.",
+          "4": "That is the bicycle number, not the difference."
+         },
+         "anchor": "mathematics-g2-ch11-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g2-ch11-l3-a5",
          "difficulty": 1,
@@ -69749,33 +69852,6 @@
          ],
          "anchor": "mathematics-g2-ch11-l3-a6",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g2-ch11-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "faces",
-          "students",
-          "chart"
-         ],
-         "prompt": "What does one face in the chart stand for?",
-         "options": [
-          "one bicycle",
-          "one student",
-          "one bus",
-          "one mode"
-         ],
-         "answer": 1,
-         "explanation": "One face stands for one student.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 126
-          }
-         ],
-         "anchor": "mathematics-g2-ch11-l3-a1",
-         "focus": 0
         },
         {
          "type": "truefalse",
@@ -71278,15 +71354,15 @@
           "games",
           "liked"
          ],
-         "prompt": "Which game does the text say is liked more than another game?",
+         "prompt": "Pithu is liked more than another game, and that game is liked more than football. Which game is liked least?",
          "options": [
-          "Gilli-danda",
-          "Pithu",
           "Football",
-          "Kabaddi"
+          "The other game",
+          "Cannot be told",
+          "Pithu"
          ],
-         "answer": 1,
-         "explanation": "Pithu is liked more than another game. You can find this by reading the chart carefully.",
+         "answer": 0,
+         "explanation": "Pithu is above the other game and the other game is above football, so football has the fewest students and is liked least.",
          "src": [
           {
            "ch": 11,
@@ -71297,6 +71373,11 @@
            "p": 128
           }
          ],
+         "why": {
+          "Pithu": "Pithu is above two games, so it is not the least.",
+          "The other game": "That game is above football, so it is not the least.",
+          "Cannot be told": "The two comparisons put football below both games."
+         },
          "anchor": "mathematics-g2-ch11-l4-a1",
          "focus": 2
         },
@@ -72211,20 +72292,20 @@
           "deep",
           "possibility"
          ],
-         "prompt": "The chart lists Gilli-danda, Kabaddi, Pithu, football and cricket. Pithu has more students than Kabaddi. Another game has more students than football. Which choice is possible?",
+         "prompt": "Pithu has more students than Kabaddi. One other game has more students than football. What must be true?",
          "options": [
-          "Neither Pithu nor Kabaddi can be most liked.",
-          "Pithu could still be the most liked game.",
-          "Football must be the most liked game.",
-          "Kabaddi must be the least liked game."
+          "Football is the most liked game",
+          "Pithu is the most liked game",
+          "Kabaddi is the least liked game",
+          "Football is not the most liked game"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Kabaddi must be the least liked game.": "This mistake assumes one comparison proves the smallest count.",
-          "Football must be the most liked game.": "This mistake ignores the game liked more than football.",
-          "Neither Pithu nor Kabaddi can be most liked.": "This mistake treats an unknown comparison as a known limit."
+          "Pithu is the most liked game": "Pithu could lead, but another game could also have more students than Pithu.",
+          "Kabaddi is the least liked game": "Kabaddi could be lowest, but the comparisons do not force it.",
+          "Football is the most liked game": "Impossible, because one other game has more students than football."
          },
-         "explanation": "The comparisons do not rule out Pithu being highest.",
+         "explanation": "Another game already has more students than football, so football cannot be the most liked game; which game is highest is not fixed.",
          "f": [
           "4.3",
           "4.6",
@@ -72250,7 +72331,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch11-l4-a1",
-         "focus": -1
+         "focus": 2
         }
        ],
        "topicScene": "media/ch11-l4-playing-kabaddi-74675e.webp",
@@ -72511,6 +72592,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g2-ch11-l5-a3",
+         "difficulty": 1,
+         "tags": [
+          "vegetables",
+          "table"
+         ],
+         "prompt": "You ask 12 children about vegetables. 5 like carrots, 4 like peas and 3 like beans. How many like carrots and peas together?",
+         "options": [
+          "5",
+          "12",
+          "9",
+          "8"
+         ],
+         "answer": 2,
+         "explanation": "Five children like carrots and four like peas, so 5 + 4 = 9 like carrots and peas together.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 128
+          }
+         ],
+         "why": {
+          "12": "That is the whole group, not just the carrot and pea children.",
+          "8": "You added 5 and 3 instead of 5 and 4.",
+          "5": "That counts only the carrot children."
+         },
+         "anchor": "mathematics-g2-ch11-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g2-ch11-l5-a2",
          "difficulty": 1,
@@ -72529,32 +72641,6 @@
          ],
          "anchor": "mathematics-g2-ch11-l5-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g2-ch11-l5-a3",
-         "difficulty": 1,
-         "tags": [
-          "vegetables",
-          "table"
-         ],
-         "prompt": "What should you write in the vegetable table?",
-         "options": [
-          "The number of vegetables grown in each garden",
-          "The number of children who like each vegetable",
-          "The number of grandparents living with each family",
-          "The number of family members in each home"
-         ],
-         "answer": 1,
-         "explanation": "Write how many children like each vegetable. This makes the table useful.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 128
-          }
-         ],
-         "anchor": "mathematics-g2-ch11-l5-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -73265,20 +73351,20 @@
           "deep",
           "reading tables"
          ],
-         "prompt": "Completed table: Carrots have more children than peas. Which pair fills the most and least blanks?",
+         "prompt": "Carrots are liked by more children than peas. If 7 children like carrots, which could be the number for peas?",
          "options": [
-          "Peas are most; carrots are least.",
-          "Carrots are most; peas are least.",
-          "Carrots are both most and least.",
-          "Peas are both most and least."
+          "9",
+          "7",
+          "10",
+          "5"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Peas are most; carrots are least.": "This swaps the larger and smaller counts.",
-          "Carrots are both most and least.": "Carrots have more likes, so carrots cannot be least liked.",
-          "Peas are both most and least.": "Peas have fewer likes, so peas cannot be most liked."
+          "7": "That would mean equal numbers, not more carrots.",
+          "9": "That is more than 7, so carrots would not be more.",
+          "10": "That is more than 7, so carrots would not be more."
          },
-         "explanation": "More children like carrots, and fewer children like peas.",
+         "explanation": "Peas must have fewer children than carrots, so with 7 carrot children the pea number must be less than 7; 5 fits.",
          "f": [
           "5.3",
           "5.4",
@@ -73299,7 +73385,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch11-l5-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -73496,23 +73582,28 @@
           "shapes",
           "lines"
          ],
-         "prompt": "What should you do when matching shapes?",
+         "prompt": "You need two groups of balls that total 30. Which pair works?",
          "options": [
-          "Write the shapes' names.",
-          "Count the shapes twice.",
-          "Join the shapes with lines.",
-          "Cut the shapes into pieces."
+          "10 and 12",
+          "18 and 20",
+          "12 and 18",
+          "12 and 20"
          ],
          "answer": 2,
-         "explanation": "Matching shapes should be joined with lines.",
+         "explanation": "12 + 18 = 30, so those two groups make the total.",
          "src": [
           {
            "ch": 11,
            "p": 130
           }
          ],
+         "why": {
+          "12 and 20": "12 + 20 = 32, which is 2 too many.",
+          "18 and 20": "18 + 20 = 38, which is too many.",
+          "10 and 12": "10 + 12 = 22, which is 8 short."
+         },
          "anchor": "mathematics-g2-ch11-l6-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "worked",
