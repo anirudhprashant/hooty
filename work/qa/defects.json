@@ -1,5 +1,5 @@
 {
- "next": 451,
+ "next": 452,
  "items": [
   {
    "id": 1,
@@ -9042,6 +9042,27 @@
    "status": "open",
    "evidence": "",
    "history": []
+  },
+  {
+   "id": 451,
+   "title": "A hook with no picture opens on a question and a button over an empty white card (615 lessons after #423 stopped lending covers)",
+   "where": "public/engine/app.js scene branch; public/css/ui.css; mathematics-g2-ch1-l6 step 0 at 390x844; hook-audit",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-12-15 16:40",
+   "status": "fixed",
+   "evidence": "After #423/#424 615 lessons have a hook and no topicScene or HOOK_ART: the hook card filled the screen with 390px of blank white under the button at 390x844 (measured .activity--hook 716 tall, button at y354).",
+   "history": [
+    {
+     "at": "2026-12-15 16:40",
+     "to": "fixed",
+     "why": "",
+     "evidence": "commit a96f5fad on shift/design: public/engine/core/hookscene.js (new) draws the current guide wondering on a hill, app.js adds figure.lesson__scene--drawn when a hook lesson has no topicScene and no HOOK_ART, i18n hookArt en/hi/kn, ui.css sizes the drawn scene like a photo (phone flex fills leftover height; 16:10 tablet band; square desktop side column), hides the duplicate avatar badge and pins actions 16px from the hint. Measured 390x844 doc 844 on 37 sampled pictureless hooks incl. the longest questions, 600x900 doc 900, 768x1024 16:10 crop keeps sun/bubble/guide, desktop 1280 side column 378x378; Hindi and Kannada hooks fit; hook-audit 44/44 0 below fold; design-audit 181/0; fold-audit 181/0; play-lesson clean on mathematics-g2-ch1-l6 at 390 and 600."
+    }
+   ],
+   "fixed_at": "2026-12-15 16:40",
+   "fix_commit": "a96f5fad",
+   "fix_evidence": "commit a96f5fad on shift/design: public/engine/core/hookscene.js (new) draws the current guide wondering on a hill, app.js adds figure.lesson__scene--drawn when a hook lesson has no topicScene and no HOOK_ART, i18n hookArt en/hi/kn, ui.css sizes the drawn scene like a photo (phone flex fills leftover height; 16:10 tablet band; square desktop side column), hides the duplicate avatar badge and pins actions 16px from the hint. Measured 390x844 doc 844 on 37 sampled pictureless hooks incl. the longest questions, 600x900 doc 900, 768x1024 16:10 crop keeps sun/bubble/guide, desktop 1280 side column 378x378; Hindi and Kannada hooks fit; hook-audit 44/44 0 below fold; design-audit 181/0; fold-audit 181/0; play-lesson clean on mathematics-g2-ch1-l6 at 390 and 600."
   }
  ]
 }
