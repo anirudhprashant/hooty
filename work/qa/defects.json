@@ -10076,7 +10076,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-16 22:30",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live build 5231c516 (built 2026-12-16T15:42:23Z, 44 books): explain chk prompt 'How many friends will join the birds sharing a mango?' answer 'The birds watch a squirrel eating a mango. One bird joins, so two of them eat it. More birds join, and the number eating grows.' The concept body's 4th sentence 'At the end, nine birds and animals had eaten the mango.' holds the answer but tools/checkpoint_text.py _trim cap=130 drops it; the points list still prints 'Nine birds and animals ate at the end.' Played live 16 Dec 22:00 IST, step 6 of #/lesson/mathematics-g1/mathematics-g1-ch3-l1.",
    "history": [
     {
@@ -10084,11 +10084,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/checkpoint_text.py now reads 'how many' (KCOUNT_Q/COUNT_Q + HIN_COUNT) as kind 'count' whose evidence is a number; _trim anchors a count reveal on the numbered sentence (largest count on a tie) instead of the first word-overlap sentence. mathematics-g1-ch3-l1 reveal at 390x844 reads 'More birds join, and the number eating grows. At the end, nine birds and animals had eaten the mango.' (Next bottom 641 vs 844, lesson 26 steps celebrated); 14 count-checkpoint reveals move across 9 rebuilt books (all carry a number), checkpoint-match --check 3103/0 no-answer/0 echo unchanged; tools/play-lesson.mjs REVEAL now opens a spoken checkpoint's reveal; patch work/qa/patches/4495-count-question-reveal.patch"
+    },
+    {
+     "at": "2026-12-16 23:23",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 23112854 (built 2026-12-16T17:46:22Z, 44 books): played hooty.org mathematics-g1-ch3-l1 at 390x844 — step 6 checkpoint reveal reads 'More birds join, and the number eating grows. At the end, nine birds and animals had eaten the mango.' and the points list 'Nine birds and animals ate at the end.'; 26 steps, 10/10, 100%, celebrated, Next bottom 641 vs 844; 1,027 explain answers across mathematics-g1..g10 + hindi-g3 compare equal to local (0 mismatch; the 14 moved reveals live)."
     }
    ],
    "fixed_at": "2026-12-16 22:56",
    "fix_commit": "8b755fa7",
-   "fix_evidence": "tools/checkpoint_text.py now reads 'how many' (KCOUNT_Q/COUNT_Q + HIN_COUNT) as kind 'count' whose evidence is a number; _trim anchors a count reveal on the numbered sentence (largest count on a tie) instead of the first word-overlap sentence. mathematics-g1-ch3-l1 reveal at 390x844 reads 'More birds join, and the number eating grows. At the end, nine birds and animals had eaten the mango.' (Next bottom 641 vs 844, lesson 26 steps celebrated); 14 count-checkpoint reveals move across 9 rebuilt books (all carry a number), checkpoint-match --check 3103/0 no-answer/0 echo unchanged; tools/play-lesson.mjs REVEAL now opens a spoken checkpoint's reveal; patch work/qa/patches/4495-count-question-reveal.patch"
+   "fix_evidence": "tools/checkpoint_text.py now reads 'how many' (KCOUNT_Q/COUNT_Q + HIN_COUNT) as kind 'count' whose evidence is a number; _trim anchors a count reveal on the numbered sentence (largest count on a tie) instead of the first word-overlap sentence. mathematics-g1-ch3-l1 reveal at 390x844 reads 'More birds join, and the number eating grows. At the end, nine birds and animals had eaten the mango.' (Next bottom 641 vs 844, lesson 26 steps celebrated); 14 count-checkpoint reveals move across 9 rebuilt books (all carry a number), checkpoint-match --check 3103/0 no-answer/0 echo unchanged; tools/play-lesson.mjs REVEAL now opens a spoken checkpoint's reveal; patch work/qa/patches/4495-count-question-reveal.patch",
+   "verified_at": "2026-12-16 23:23",
+   "verify_evidence": "Live build 23112854 (built 2026-12-16T17:46:22Z, 44 books): played hooty.org mathematics-g1-ch3-l1 at 390x844 — step 6 checkpoint reveal reads 'More birds join, and the number eating grows. At the end, nine birds and animals had eaten the mango.' and the points list 'Nine birds and animals ate at the end.'; 26 steps, 10/10, 100%, celebrated, Next bottom 641 vs 844; 1,027 explain answers across mathematics-g1..g10 + hindi-g3 compare equal to local (0 mismatch; the 14 moved reveals live)."
   },
   {
    "id": 496,
