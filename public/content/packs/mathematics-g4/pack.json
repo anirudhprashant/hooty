@@ -1943,43 +1943,44 @@
          "tags": [
           "worked"
          ],
-         "prompt": "One shape is counted as having 6 flat faces. What number is recorded for its faces?",
+         "prompt": "Each cube has 6 flat faces. How many flat faces do 4 cubes have?",
          "steps": [
-          "The table records 6 flat faces for the shape.",
-          "The question asks for the number of flat faces.",
-          "6 flat faces is the answer, so the answer is 6 flat faces."
+          "Each cube has 6 flat faces.",
+          "There are 4 cubes.",
+          "6 x 4 = 24 flat faces."
          ],
          "modelSpec": null,
-         "result": "6",
+         "result": "24",
          "gen": {
-          "template": "The table shows a shape with {f} flat faces. What number is recorded for its faces?",
+          "template": "Each cube has 6 flat faces. How many flat faces do {n} cubes have?",
           "params": {
-           "f": [
+           "n": [
+            2,
+            3,
             4,
-            5,
-            6,
-            8
+            5
            ]
           },
           "where": [],
-          "answer": "f",
+          "answer": "6*n",
           "vals": {
-           "recorded_faces": "f"
+           "total_faces": "6*n"
           },
           "steps": [
-           "The table records {f} flat faces for the shape.",
-           "The question asks for the number of flat faces.",
-           "{f} flat faces is the answer, so the answer is {answer} flat faces."
+           "Each cube has 6 flat faces.",
+           "There are {n} cubes.",
+           "6 x {n} = {answer} flat faces."
           ],
           "model": null,
-          "hint": "Look at the faces number in the table.",
+          "hint": "Multiply the faces on one cube by the number of cubes.",
           "wrong": [],
           "wrongWhy": []
          },
          "explanation": "Watch how it is solved.",
          "f": [],
          "derived": [
-          "6 (generated problem)"
+          "4 (generated problem)",
+          "24 (generated problem)"
          ]
         },
         {
@@ -2126,51 +2127,47 @@
           "practice",
           "computed"
          ],
-         "prompt": "A solid has 5 corners and 12 straight edges. How many corners and edges are there altogether?",
-         "explanation": "The solid has 5 corners and 12 straight edges. Add the two counts to find the total. 5 + 12 = 17 corners and edges.",
+         "prompt": "A class has 3 square pyramids. Each square pyramid has 5 corners and 8 straight edges. How many corners and straight edges are there altogether?",
+         "explanation": "Each square pyramid has 5 corners and 8 straight edges, so one shape has 5 + 8 = 13 corners and edges. There are 3 shapes, so 13 x 3 = 39 corners and edges.",
          "steps": [
-          "The solid has 5 corners and 12 straight edges.",
-          "Add the two counts to find the total.",
-          "5 + 12 = 17 corners and edges."
+          "Each square pyramid has 5 corners and 8 straight edges.",
+          "5 + 8 = 13 corners and edges on one shape.",
+          "There are 3 shapes, so 13 x 3 = 39 corners and edges."
          ],
-         "hint": "Add the number of corners to the number of straight edges.",
+         "hint": "First add the corners and edges on one square pyramid, then multiply by the number of pyramids.",
          "derived": [
-          "12 (generated problem)",
-          "17 (generated problem)",
-          "5 (generated problem)"
+          "3 (generated problem)",
+          "13 (generated problem)",
+          "39 (generated problem)"
          ],
          "gen": {
-          "template": "A solid has {v} corners and {e} straight edges. How many corners and edges are there altogether?",
+          "template": "A class has {n} square pyramids. Each square pyramid has 5 corners and 8 straight edges. How many corners and straight edges are there altogether?",
           "params": {
-           "v": [
+           "n": [
+            2,
+            3,
             4,
-            5,
-            8
-           ],
-           "e": [
-            6,
-            8,
-            9,
-            12
+            5
            ]
           },
           "where": [],
-          "answer": "v+e",
+          "answer": "n*(5+8)",
           "vals": {
-           "total": "v+e"
+           "one_shape": "5+8",
+           "total": "n*(5+8)"
           },
           "steps": [
-           "The solid has {v} corners and {e} straight edges.",
-           "Add the two counts to find the total.",
-           "{v} + {e} = {answer} corners and edges."
+           "Each square pyramid has 5 corners and 8 straight edges.",
+           "5 + 8 = {one_shape} corners and edges on one shape.",
+           "There are {n} shapes, so {one_shape} x {n} = {answer} corners and edges."
           ],
           "model": null,
-          "hint": "Add the number of corners to the number of straight edges.",
+          "hint": "First add the corners and edges on one square pyramid, then multiply by the number of pyramids.",
           "wrong": [],
           "wrongWhy": []
          },
          "answers": [
-          "17"
+          "39"
          ],
          "id": "mathematics-g4-ch1-l3-c2",
          "src": [
@@ -2189,52 +2186,57 @@
           "practice",
           "computed"
          ],
-         "prompt": "A solid has 6 flat faces and 4 corners. How many more flat faces than corners does it have?",
-         "explanation": "The solid has 6 flat faces and 4 corners. Subtract 4 from 6 to find how many more flat faces there are. 6 - 4 = 2 more flat faces.",
+         "prompt": "A box holds 3 cubes and 2 triangular pyramids. Each cube has 6 flat faces and each triangular pyramid has 4 flat faces. How many more flat faces do the cubes have?",
+         "explanation": "The cubes have 3 x 6 = 18 flat faces. The triangular pyramids have 2 x 4 = 8 flat faces. Subtract: 18 - 8 = 10 more flat faces.",
          "steps": [
-          "The solid has 6 flat faces and 4 corners.",
-          "Subtract 4 from 6 to find how many more flat faces there are.",
-          "6 - 4 = 2 more flat faces."
+          "The cubes have 3 x 6 = 18 flat faces.",
+          "The triangular pyramids have 2 x 4 = 8 flat faces.",
+          "18 - 8 = 10 more flat faces."
          ],
-         "hint": "Subtract the number of corners from the number of flat faces.",
+         "hint": "Find the flat faces in each group, then subtract.",
          "derived": [
           "2 (generated problem)",
-          "4 (generated problem)",
-          "6 (generated problem)"
+          "3 (generated problem)",
+          "8 (generated problem)",
+          "10 (generated problem)",
+          "18 (generated problem)"
          ],
          "gen": {
-          "template": "A solid has {f} flat faces and {v} corners. How many more flat faces than corners does it have?",
+          "template": "A box holds {n} cubes and {m} triangular pyramids. Each cube has 6 flat faces and each triangular pyramid has 4 flat faces. How many more flat faces do the cubes have?",
           "params": {
-           "f": [
-            4,
-            5,
-            6,
-            8
-           ],
-           "v": [
+           "n": [
+            2,
+            3,
             4,
             5
+           ],
+           "m": [
+            2,
+            3,
+            4
            ]
           },
           "where": [
-           "f >= v"
+           "6*n >= 4*m"
           ],
-          "answer": "f-v",
+          "answer": "6*n-4*m",
           "vals": {
-           "difference": "f-v"
+           "cube_faces": "6*n",
+           "pyr_faces": "4*m",
+           "difference": "6*n-4*m"
           },
           "steps": [
-           "The solid has {f} flat faces and {v} corners.",
-           "Subtract {v} from {f} to find how many more flat faces there are.",
-           "{f} - {v} = {answer} more flat faces."
+           "The cubes have {n} x 6 = {cube_faces} flat faces.",
+           "The triangular pyramids have {m} x 4 = {pyr_faces} flat faces.",
+           "{cube_faces} - {pyr_faces} = {answer} more flat faces."
           ],
           "model": null,
-          "hint": "Subtract the number of corners from the number of flat faces.",
+          "hint": "Find the flat faces in each group, then subtract.",
           "wrong": [],
           "wrongWhy": []
          },
          "answers": [
-          "2"
+          "10"
          ],
          "id": "mathematics-g4-ch1-l3-c3",
          "src": [
@@ -2244,7 +2246,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch1-l3-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -2253,51 +2255,47 @@
           "practice",
           "computed"
          ],
-         "prompt": "At school, a cardboard box has 8 flat faces and 5 corners. How many faces and corners does the box have altogether?",
-         "explanation": "The cardboard box has 8 flat faces and 5 corners. Add these two counts. 8 + 5 = 13 faces and corners.",
+         "prompt": "At school, there are 4 cuboid cardboard boxes. Each box has 6 flat faces and 8 corners. How many faces and corners do the boxes have altogether?",
+         "explanation": "Each cuboid box has 6 flat faces and 8 corners, so one box has 6 + 8 = 14 faces and corners. There are 4 boxes, so 14 x 4 = 56 faces and corners.",
          "steps": [
-          "The cardboard box has 8 flat faces and 5 corners.",
-          "Add these two counts.",
-          "8 + 5 = 13 faces and corners."
+          "Each box has 6 flat faces and 8 corners.",
+          "6 + 8 = 14 faces and corners on one box.",
+          "There are 4 boxes, so 14 x 4 = 56 faces and corners."
          ],
-         "hint": "Add the number of flat faces to the number of corners.",
+         "hint": "Add the faces and corners on one box, then multiply by the number of boxes.",
          "derived": [
-          "13 (generated problem)",
-          "5 (generated problem)",
-          "8 (generated problem)"
+          "4 (generated problem)",
+          "14 (generated problem)",
+          "56 (generated problem)"
          ],
          "gen": {
-          "template": "At school, a cardboard box has {f} flat faces and {v} corners. How many faces and corners does the box have altogether?",
+          "template": "At school, there are {n} cuboid cardboard boxes. Each box has 6 flat faces and 8 corners. How many faces and corners do the boxes have altogether?",
           "params": {
-           "f": [
+           "n": [
+            2,
+            3,
             4,
-            5,
-            6,
-            8
-           ],
-           "v": [
-            4,
-            5,
-            8
+            5
            ]
           },
           "where": [],
-          "answer": "f+v",
+          "answer": "n*(6+8)",
           "vals": {
-           "total": "f+v"
+           "one_box": "6+8",
+           "total": "n*(6+8)"
           },
           "steps": [
-           "The cardboard box has {f} flat faces and {v} corners.",
-           "Add these two counts.",
-           "{f} + {v} = {answer} faces and corners."
+           "Each box has 6 flat faces and 8 corners.",
+           "6 + 8 = {one_box} faces and corners on one box.",
+           "There are {n} boxes, so {one_box} x {n} = {answer} faces and corners."
           ],
           "model": null,
-          "hint": "Add the number of flat faces to the number of corners.",
+          "hint": "Add the faces and corners on one box, then multiply by the number of boxes.",
           "wrong": [],
           "wrongWhy": []
          },
          "answers": [
-          "13"
+          "56"
          ],
          "id": "mathematics-g4-ch1-l3-c4",
          "src": [
@@ -2316,21 +2314,20 @@
           "practice",
           "computed"
          ],
-         "prompt": "In a market, laddoos are packed in 2 boxes, and each box has 6 straight edges. How many straight edges are there altogether?",
-         "explanation": "There are 2 boxes and each box has 6 straight edges. Multiply the number of boxes by the edges on each box. 2 x 6 = 12 straight edges.",
+         "prompt": "In a market, laddoos are packed in 3 cuboid boxes, and each box has 12 straight edges. How many straight edges are there altogether?",
+         "explanation": "There are 3 cuboid boxes and each box has 12 straight edges. Multiply: 3 x 12 = 36 straight edges.",
          "steps": [
-          "There are 2 boxes and each box has 6 straight edges.",
+          "There are 3 boxes and each box has 12 straight edges.",
           "Multiply the number of boxes by the edges on each box.",
-          "2 x 6 = 12 straight edges."
+          "3 x 12 = 36 straight edges."
          ],
          "hint": "Multiply the number of boxes by the number of edges on one box.",
          "derived": [
-          "12 (generated problem)",
-          "2 (generated problem)",
-          "6 (generated problem)"
+          "3 (generated problem)",
+          "36 (generated problem)"
          ],
          "gen": {
-          "template": "In a market, {item} are packed in {n} boxes, and each box has {e} straight edges. How many straight edges are there altogether?",
+          "template": "In a market, {item} are packed in {n} cuboid boxes, and each box has 12 straight edges. How many straight edges are there altogether?",
           "params": {
            "item": [
             "laddoos",
@@ -2342,22 +2339,17 @@
             3,
             4,
             5
-           ],
-           "e": [
-            6,
-            8,
-            12
            ]
           },
           "where": [],
-          "answer": "n*e",
+          "answer": "n*12",
           "vals": {
-           "total_edges": "n*e"
+           "total_edges": "n*12"
           },
           "steps": [
-           "There are {n} boxes and each box has {e} straight edges.",
+           "There are {n} boxes and each box has 12 straight edges.",
            "Multiply the number of boxes by the edges on each box.",
-           "{n} x {e} = {answer} straight edges."
+           "{n} x 12 = {answer} straight edges."
           ],
           "model": null,
           "hint": "Multiply the number of boxes by the number of edges on one box.",
@@ -2365,7 +2357,7 @@
           "wrongWhy": []
          },
          "answers": [
-          "12"
+          "36"
          ],
          "id": "mathematics-g4-ch1-l3-c5",
          "src": [
@@ -2384,51 +2376,47 @@
           "practice",
           "computed"
          ],
-         "prompt": "A toy bus has 4 corners and 12 straight edges. How many corners and edges does the toy bus have altogether?",
-         "explanation": "The toy bus has 4 corners and 12 straight edges. Add the number of corners and straight edges. 4 + 12 = 16 corners and edges.",
+         "prompt": "A toy shop has 3 cube-shaped blocks. Each block has 8 corners and 12 straight edges. How many corners and edges are there altogether?",
+         "explanation": "Each cube-shaped block has 8 corners and 12 straight edges, so one block has 8 + 12 = 20 corners and edges. There are 3 blocks, so 20 x 3 = 60 corners and edges.",
          "steps": [
-          "The toy bus has 4 corners and 12 straight edges.",
-          "Add the number of corners and straight edges.",
-          "4 + 12 = 16 corners and edges."
+          "Each cube-shaped block has 8 corners and 12 straight edges.",
+          "8 + 12 = 20 corners and edges on one block.",
+          "There are 3 blocks, so 20 x 3 = 60 corners and edges."
          ],
-         "hint": "Add the corners and the straight edges.",
+         "hint": "Add the corners and edges on one block, then multiply by the number of blocks.",
          "derived": [
-          "12 (generated problem)",
-          "16 (generated problem)",
-          "4 (generated problem)"
+          "3 (generated problem)",
+          "20 (generated problem)",
+          "60 (generated problem)"
          ],
          "gen": {
-          "template": "A toy bus has {v} corners and {e} straight edges. How many corners and edges does the toy bus have altogether?",
+          "template": "A toy shop has {n} cube-shaped blocks. Each block has 8 corners and 12 straight edges. How many corners and edges are there altogether?",
           "params": {
-           "v": [
+           "n": [
+            2,
+            3,
             4,
-            5,
-            8
-           ],
-           "e": [
-            6,
-            8,
-            9,
-            12
+            5
            ]
           },
           "where": [],
-          "answer": "v+e",
+          "answer": "n*(8+12)",
           "vals": {
-           "total": "v+e"
+           "one_block": "8+12",
+           "total": "n*(8+12)"
           },
           "steps": [
-           "The toy bus has {v} corners and {e} straight edges.",
-           "Add the number of corners and straight edges.",
-           "{v} + {e} = {answer} corners and edges."
+           "Each cube-shaped block has 8 corners and 12 straight edges.",
+           "8 + 12 = {one_block} corners and edges on one block.",
+           "There are {n} blocks, so {one_block} x {n} = {answer} corners and edges."
           ],
           "model": null,
-          "hint": "Add the corners and the straight edges.",
+          "hint": "Add the corners and edges on one block, then multiply by the number of blocks.",
           "wrong": [],
           "wrongWhy": []
          },
          "answers": [
-          "16"
+          "60"
          ],
          "id": "mathematics-g4-ch1-l3-c6",
          "src": [
@@ -2447,52 +2435,56 @@
           "practice",
           "computed"
          ],
-         "prompt": "In a school collection, one solid has 6 flat faces and another has 4 flat faces. How many more flat faces does the first solid have?",
-         "explanation": "The first solid has 6 flat faces and the second has 4 flat faces. Subtract 4 from 6. 6 - 4 = 2 more flat faces.",
+         "prompt": "In a school collection, there are 2 cubes and 2 triangular pyramids. Each cube has 6 flat faces and each triangular pyramid has 4 flat faces. How many more flat faces do the cubes have?",
+         "explanation": "The cubes have 2 x 6 = 12 flat faces. The triangular pyramids have 2 x 4 = 8 flat faces. Subtract: 12 - 8 = 4 more flat faces.",
          "steps": [
-          "The first solid has 6 flat faces and the second has 4 flat faces.",
-          "Subtract 4 from 6.",
-          "6 - 4 = 2 more flat faces."
+          "The cubes have 2 x 6 = 12 flat faces.",
+          "The triangular pyramids have 2 x 4 = 8 flat faces.",
+          "12 - 8 = 4 more flat faces."
          ],
-         "hint": "Subtract the smaller number of flat faces from the larger number.",
+         "hint": "Find the flat faces in each group, then subtract.",
          "derived": [
           "2 (generated problem)",
           "4 (generated problem)",
-          "6 (generated problem)"
+          "8 (generated problem)",
+          "12 (generated problem)"
          ],
          "gen": {
-          "template": "In a school collection, one solid has {f} flat faces and another has {v} flat faces. How many more flat faces does the first solid have?",
+          "template": "In a school collection, there are {n} cubes and {m} triangular pyramids. Each cube has 6 flat faces and each triangular pyramid has 4 flat faces. How many more flat faces do the cubes have?",
           "params": {
-           "f": [
-            5,
-            6,
-            8
-           ],
-           "v": [
+           "n": [
             2,
+            3,
             4,
             5
+           ],
+           "m": [
+            2,
+            3,
+            4
            ]
           },
           "where": [
-           "f >= v"
+           "6*n >= 4*m"
           ],
-          "answer": "f-v",
+          "answer": "6*n-4*m",
           "vals": {
-           "difference": "f-v"
+           "cube_faces": "6*n",
+           "pyr_faces": "4*m",
+           "difference": "6*n-4*m"
           },
           "steps": [
-           "The first solid has {f} flat faces and the second has {v} flat faces.",
-           "Subtract {v} from {f}.",
-           "{f} - {v} = {answer} more flat faces."
+           "The cubes have {n} x 6 = {cube_faces} flat faces.",
+           "The triangular pyramids have {m} x 4 = {pyr_faces} flat faces.",
+           "{cube_faces} - {pyr_faces} = {answer} more flat faces."
           ],
           "model": null,
-          "hint": "Subtract the smaller number of flat faces from the larger number.",
+          "hint": "Find the flat faces in each group, then subtract.",
           "wrong": [],
           "wrongWhy": []
          },
          "answers": [
-          "2"
+          "4"
          ],
          "id": "mathematics-g4-ch1-l3-c7",
          "src": [
@@ -2511,17 +2503,17 @@
          "tags": [
           "worked"
          ],
-         "prompt": "A class sorts shapes into a group of 5 solids with 6 flat faces each and a group of 4 solids with 8 flat faces each. How many flat faces are there altogether?",
+         "prompt": "A class sorts shapes into a group of 3 cubes with 6 flat faces each and a group of 2 triangular pyramids with 4 flat faces each. How many flat faces are there altogether?",
          "steps": [
-          "The first group has 5 solids with 6 flat faces each, so it has 30 flat faces.",
-          "The second group has 4 solids with 8 flat faces each, so it has 32 flat faces.",
+          "The first group has 3 cubes with 6 flat faces each, so it has 18 flat faces.",
+          "The second group has 2 triangular pyramids with 4 flat faces each, so it has 8 flat faces.",
           "Add the two group totals.",
-          "30 + 32 = 62 flat faces altogether."
+          "18 + 8 = 26 flat faces altogether."
          ],
          "modelSpec": null,
-         "result": "62",
+         "result": "26",
          "gen": {
-          "template": "A class sorts shapes into a group of {n} solids with {f} flat faces each and a group of {m} solids with {g} flat faces each. How many flat faces are there altogether?",
+          "template": "A class sorts shapes into a group of {n} cubes with 6 flat faces each and a group of {m} triangular pyramids with 4 flat faces each. How many flat faces are there altogether?",
           "params": {
            "n": [
             2,
@@ -2529,34 +2521,22 @@
             4,
             5
            ],
-           "f": [
-            4,
-            5,
-            6
-           ],
            "m": [
             2,
             3,
             4
-           ],
-           "g": [
-            5,
-            6,
-            8
            ]
           },
-          "where": [
-           "f != g"
-          ],
-          "answer": "n*f+m*g",
+          "where": [],
+          "answer": "6*n+4*m",
           "vals": {
-           "first_group": "n*f",
-           "second_group": "m*g",
-           "total_faces": "n*f+m*g"
+           "first_group": "6*n",
+           "second_group": "4*m",
+           "total_faces": "6*n+4*m"
           },
           "steps": [
-           "The first group has {n} solids with {f} flat faces each, so it has {first_group} flat faces.",
-           "The second group has {m} solids with {g} flat faces each, so it has {second_group} flat faces.",
+           "The first group has {n} cubes with 6 flat faces each, so it has {first_group} flat faces.",
+           "The second group has {m} triangular pyramids with 4 flat faces each, so it has {second_group} flat faces.",
            "Add the two group totals.",
            "{first_group} + {second_group} = {answer} flat faces altogether."
           ],
@@ -2568,13 +2548,11 @@
          "explanation": "Watch how it is solved.",
          "f": [],
          "derived": [
-          "30 (generated problem)",
-          "32 (generated problem)",
-          "4 (generated problem)",
-          "5 (generated problem)",
-          "6 (generated problem)",
-          "62 (generated problem)",
-          "8 (generated problem)"
+          "2 (generated problem)",
+          "3 (generated problem)",
+          "8 (generated problem)",
+          "18 (generated problem)",
+          "26 (generated problem)"
          ]
         },
         {
@@ -2656,60 +2634,39 @@
           "practice",
           "computed"
          ],
-         "prompt": "A school has 2 identical solid models. Each model has 5 faces, 8 corners and 9 edges. How many features are there when we add the faces and corners, subtract the edges, and then multiply by 2?",
-         "explanation": "Each model has 5 faces, 8 corners and 9 edges. For one model, 5 + 8 - 9 gives 4 features. There are 2 models, so 4 x 2 = 8 features in all. The answer is 8 features.",
+         "prompt": "A school has 3 identical cube models. Each model has 6 faces, 8 corners and 12 edges. How many features are there when we add the faces and corners, subtract the edges, and then multiply by 3?",
+         "explanation": "Each cube model has 6 faces, 8 corners and 12 edges, so for one model 6 + 8 - 12 = 2 features. There are 3 models, so 2 x 3 = 6 features in all.",
          "steps": [
-          "Each model has 5 faces, 8 corners and 9 edges.",
-          "For one model, 5 + 8 - 9 gives 4 features.",
-          "There are 2 models, so 4 x 2 = 8 features in all.",
-          "The answer is 8 features."
+          "Each model has 6 faces, 8 corners and 12 edges.",
+          "For one model, 6 + 8 - 12 gives 2 features.",
+          "There are 3 models, so 2 x 3 = 6 features in all.",
+          "The answer is 6 features."
          ],
          "hint": "Find the feature count for one model before multiplying by the number of models.",
          "derived": [
           "2 (generated problem)",
-          "4 (generated problem)",
-          "5 (generated problem)",
-          "8 (generated problem)",
-          "9 (generated problem)"
+          "3 (generated problem)",
+          "6 (generated problem)"
          ],
          "gen": {
-          "template": "A school has {n} identical solid models. Each model has {f} faces, {v} corners and {e} edges. How many features are there when we add the faces and corners, subtract the edges, and then multiply by {n}?",
+          "template": "A school has {n} identical cube models. Each model has 6 faces, 8 corners and 12 edges. How many features are there when we add the faces and corners, subtract the edges, and then multiply by {n}?",
           "params": {
            "n": [
             2,
             3,
             4,
             5
-           ],
-           "f": [
-            4,
-            5,
-            6,
-            8
-           ],
-           "v": [
-            4,
-            5,
-            8
-           ],
-           "e": [
-            6,
-            8,
-            9,
-            12
            ]
           },
-          "where": [
-           "f + v >= e"
-          ],
-          "answer": "n*(f+v-e)",
+          "where": [],
+          "answer": "n*(6+8-12)",
           "vals": {
-           "one_model": "f+v-e",
-           "total_features": "n*(f+v-e)"
+           "one_model": "6+8-12",
+           "total_features": "n*(6+8-12)"
           },
           "steps": [
-           "Each model has {f} faces, {v} corners and {e} edges.",
-           "For one model, {f} + {v} - {e} gives {one_model} features.",
+           "Each model has 6 faces, 8 corners and 12 edges.",
+           "For one model, 6 + 8 - 12 gives {one_model} features.",
            "There are {n} models, so {one_model} x {n} = {answer} features in all.",
            "The answer is {answer} features."
           ],
@@ -2719,7 +2676,7 @@
           "wrongWhy": []
          },
          "answers": [
-          "8"
+          "6"
          ],
          "id": "mathematics-g4-ch1-l3-c8",
          "src": [
@@ -2738,66 +2695,58 @@
           "practice",
           "computed"
          ],
-         "prompt": "Two solids have 5 faces and 8 corners in total, while the other has 4 faces and 5 corners. How many more faces and corners does the first solid have?",
-         "explanation": "The first solid has 5 faces and 8 corners, so its total is 13. The second solid has 4 faces and 5 corners, so its total is 9. Subtract the smaller total from the larger total. 13 - 9 = 4 more faces and corners.",
+         "prompt": "One group has 2 cubes. Each cube has 6 faces and 8 corners. Another group has 2 square pyramids. Each square pyramid has 5 faces and 5 corners. How many more faces and corners does the first group have?",
+         "explanation": "The cubes have 2 x (6 + 8) = 28 faces and corners. The square pyramids have 2 x (5 + 5) = 20 faces and corners. Subtract: 28 - 20 = 8 more faces and corners.",
          "steps": [
-          "The first solid has 5 faces and 8 corners, so its total is 13.",
-          "The second solid has 4 faces and 5 corners, so its total is 9.",
+          "The cubes have 2 x (6 + 8) = 28 faces and corners.",
+          "The square pyramids have 2 x (5 + 5) = 20 faces and corners.",
           "Subtract the smaller total from the larger total.",
-          "13 - 9 = 4 more faces and corners."
+          "28 - 20 = 8 more faces and corners."
          ],
-         "hint": "Find each solid's total of faces and corners, then compare the totals.",
+         "hint": "Find each group total of faces and corners, then compare.",
          "derived": [
-          "13 (generated problem)",
-          "4 (generated problem)",
-          "5 (generated problem)",
+          "2 (generated problem)",
           "8 (generated problem)",
-          "9 (generated problem)"
+          "20 (generated problem)",
+          "28 (generated problem)"
          ],
          "gen": {
-          "template": "Two solids have {f1} faces and {v1} corners in total, while the other has {f2} faces and {v2} corners. How many more faces and corners does the first solid have?",
+          "template": "One group has {n} cubes. Each cube has 6 faces and 8 corners. Another group has {m} square pyramids. Each square pyramid has 5 faces and 5 corners. How many more faces and corners does the first group have?",
           "params": {
-           "f1": [
-            5,
-            6,
-            8
-           ],
-           "v1": [
-            4,
-            5,
-            8
-           ],
-           "f2": [
+           "n": [
+            2,
+            3,
             4,
             5
            ],
-           "v2": [
-            4,
-            5
+           "m": [
+            2,
+            3,
+            4
            ]
           },
           "where": [
-           "f1 + v1 >= f2 + v2"
+           "14*n >= 10*m"
           ],
-          "answer": "(f1+v1)-(f2+v2)",
+          "answer": "14*n-10*m",
           "vals": {
-           "first_total": "f1+v1",
-           "second_total": "f2+v2",
-           "difference": "(f1+v1)-(f2+v2)"
+           "first_total": "14*n",
+           "second_total": "10*m",
+           "difference": "14*n-10*m"
           },
           "steps": [
-           "The first solid has {f1} faces and {v1} corners, so its total is {first_total}.",
-           "The second solid has {f2} faces and {v2} corners, so its total is {second_total}.",
+           "The cubes have {n} x (6 + 8) = {first_total} faces and corners.",
+           "The square pyramids have {m} x (5 + 5) = {second_total} faces and corners.",
            "Subtract the smaller total from the larger total.",
            "{first_total} - {second_total} = {answer} more faces and corners."
           ],
           "model": null,
-          "hint": "Find each solid's total of faces and corners, then compare the totals.",
+          "hint": "Find each group total of faces and corners, then compare.",
           "wrong": [],
           "wrongWhy": []
          },
          "answers": [
-          "4"
+          "8"
          ],
          "id": "mathematics-g4-ch1-l3-c9",
          "src": [
@@ -3594,7 +3543,7 @@
            "p": 5
           }
          ],
-         "anchor": "mathematics-g4-ch1-l4-a7",
+         "anchor": "mathematics-g4-ch1-l4-a1",
          "focus": -1
         },
         {
