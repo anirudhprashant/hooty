@@ -1980,15 +1980,15 @@
           "an"
          ],
          "title": "Find the shared word",
-         "prompt": "Which word comes before both ‘apple’ and ‘axe’?",
+         "prompt": "Mira writes 'a apple' and 'a axe'. What is her mistake?",
          "options": [
-          "a",
-          "rat",
-          "cat",
-          "an"
+          "She needs 'a' before both words",
+          "She needs 'an' only before apple",
+          "She needs 'an' before both words",
+          "She needs 'an' only before axe"
          ],
-         "answer": 3,
-         "explanation": "The word ‘an’ comes before both ‘apple’ and ‘axe’.",
+         "answer": 2,
+         "explanation": "'An' comes before apple and axe, so Mira should use 'an' before both words.",
          "src": [
           {
            "ch": 1,
@@ -1999,6 +1999,11 @@
            "p": 4
           }
          ],
+         "why": {
+          "She needs 'a' before both words": "'A' comes before words like cat and mat, not before apple or axe.",
+          "She needs 'an' only before axe": "'An' comes before apple too, since apple begins with a.",
+          "She needs 'an' only before apple": "'An' comes before axe too, since axe begins with a."
+         },
          "anchor": "english-g2-ch1-l4-a1",
          "focus": 1
         },
@@ -2466,23 +2471,28 @@
           "bicycle parts"
          ],
          "title": "Choose the Correct Name",
-         "prompt": "Which word completes this sentence: 'A bicycle has a ___'?",
+         "prompt": "A child writes 'A bicycle has a seet.' Why is this marked wrong?",
          "options": [
-          "seats",
-          "saet",
-          "seet",
-          "seat"
+          "Because a bicycle has no seat",
+          "Because the part name is pedal",
+          "Because the part name is seats",
+          "Because the exact part name is seat"
          ],
          "answer": 3,
-         "explanation": "The text uses the exact name 'seat'.",
+         "explanation": "The lesson gives the exact name 'seat', so 'seet' is wrong because it changes the part name.",
          "src": [
           {
            "ch": 1,
            "p": 5
           }
          ],
+         "why": {
+          "Because a bicycle has no seat": "The lesson lists seat as one of the bicycle's named parts.",
+          "Because the part name is seats": "The lesson uses the singular name 'seat', not 'seats'.",
+          "Because the part name is pedal": "A pedal is another named part; it does not spell 'seet'."
+         },
          "anchor": "english-g2-ch1-l5-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -3121,6 +3131,38 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch1-l6-a9",
+         "difficulty": 3,
+         "tags": [
+          "helmet",
+          "safety",
+          "journey"
+         ],
+         "prompt": "Ravi is about to ride his bicycle. What should he put on before he starts?",
+         "options": [
+          "A little helmet",
+          "A paper hat",
+          "A red scarf",
+          "A black bag"
+         ],
+         "answer": 0,
+         "explanation": "The text says to wear your little helmet before going everywhere, so Ravi should put on his helmet before riding.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 2
+          }
+         ],
+         "why": {
+          "A red scarf": "The text does not ask for a scarf; it names a little helmet.",
+          "A paper hat": "A paper hat is not the thing the text says to wear.",
+          "A black bag": "The text says to wear a helmet, not to carry a bag."
+         },
+         "anchor": "english-g2-ch1-l6-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "english-g2-ch1-l6-a8",
          "difficulty": 3,
@@ -3143,33 +3185,6 @@
          ],
          "anchor": "english-g2-ch1-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch1-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "helmet",
-          "safety",
-          "journey"
-         ],
-         "prompt": "What should you put on before going everywhere?",
-         "options": [
-          "A red scarf",
-          "A paper hat",
-          "A little helmet",
-          "A black bag"
-         ],
-         "answer": 2,
-         "explanation": "You put on a little helmet before going everywhere.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 2
-          }
-         ],
-         "anchor": "english-g2-ch1-l6-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -3484,20 +3499,20 @@
           "case"
          ],
          "context": "Here is the text for my child. You need some air to keep the bicycle moving. You put on a little helmet. Then you go happily everywhere. Our sight-word list includes “I,” “and,” “is,” “in,” and “my.”",
-         "prompt": "You find a word that is not on the sight-word list. It is on the text's new-word list. Which word is it?",
+         "prompt": "Which word from the text is a new word, not a sight word?",
          "options": [
-          "is",
-          "and",
-          "I",
-          "pedal"
+          "The word my",
+          "The word pedal",
+          "The word in",
+          "The word and"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "I": "“I” is included on the sight-word list.",
-          "and": "“And” is included on the sight-word list.",
-          "is": "“Is” is included on the sight-word list."
+          "The word and": "And is named in the sight-word list, so it is not a new word.",
+          "The word in": "In is named in the sight-word list, so it is not a new word.",
+          "The word my": "My is named in the sight-word list, so it is not a new word."
          },
-         "explanation": "“Pedal” is the word included on the new-word list.",
+         "explanation": "Pedal is on the new-word list, while and, in and my are sight words, so pedal is the new word.",
          "anchor": "english-g2-ch1-l2-a1",
          "focus": 2
         },
@@ -8669,21 +8684,26 @@
           "mobile"
          ],
          "title": "Where Will You Hear Sounds?",
-         "prompt": "Where will the teacher share the sounds?",
+         "prompt": "You hear a cackling sound on the mobile. Which animal made it?",
          "options": [
-          "On a chalkboard",
-          "In a letter box",
-          "On a mobile",
-          "On a picture card"
+          "A sheep",
+          "A hen",
+          "A duck",
+          "A cat"
          ],
-         "answer": 2,
-         "explanation": "The teacher will share sounds on a mobile. Listen closely.",
+         "answer": 1,
+         "explanation": "A hen makes a cackling sound, so the cackling sound you hear comes from a hen.",
          "src": [
           {
            "ch": 3,
            "p": 20
           }
          ],
+         "why": {
+          "A duck": "A duck makes a quack sound, not a cackle.",
+          "A sheep": "A sheep makes a bleat sound, not a cackle.",
+          "A cat": "A cat says meow, not a cackling sound."
+         },
          "anchor": "english-g2-ch3-l2-a1",
          "focus": 0
         },
@@ -9628,6 +9648,37 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch3-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "picture words",
+          "inch"
+         ],
+         "prompt": "The horse trots, the lamb leaps and the snake crawls. Which word is a picture word, not an action?",
+         "options": [
+          "leaps",
+          "crawls",
+          "trots",
+          "inch"
+         ],
+         "answer": 3,
+         "explanation": "Inch is in the picture-word list, while trots, leaps and crawls are animal actions, so inch is the picture word.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 25
+          }
+         ],
+         "why": {
+          "trots": "Trots is the action of the horse, not a picture word.",
+          "leaps": "Leaps is the action of the lamb, not a picture word.",
+          "crawls": "Crawls is the action of the snake, not a picture word."
+         },
+         "anchor": "english-g2-ch3-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "english-g2-ch3-l4-a4",
          "difficulty": 2,
@@ -9711,32 +9762,6 @@
          ],
          "anchor": "english-g2-ch3-l4-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch3-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "picture words",
-          "inch"
-         ],
-         "prompt": "Which one is a picture word?",
-         "options": [
-          "crawls",
-          "leaps",
-          "trots",
-          "inch"
-         ],
-         "answer": 3,
-         "explanation": "Well done! An inch is one of the picture words.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 25
-          }
-         ],
-         "anchor": "english-g2-ch3-l4-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -10201,6 +10226,43 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch3-l5-a7",
+         "difficulty": 2,
+         "tags": [
+          "rangoli",
+          "draw",
+          "colour"
+         ],
+         "title": "Make a Rangoli",
+         "prompt": "You clap three times while singing the 'I' song, and then the song ends with three more claps. What do you do next?",
+         "options": [
+          "Draw and colour a rangoli",
+          "Clap three more times",
+          "Sing the song again",
+          "Write your name in a book"
+         ],
+         "answer": 0,
+         "explanation": "The song's claps come before the drawing, so after the last set of claps you draw and colour a rangoli.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 26
+          },
+          {
+           "ch": 3,
+           "p": 26
+          }
+         ],
+         "why": {
+          "Clap three more times": "The song ends with the second set of three claps, so there are no more claps to do.",
+          "Sing the song again": "The song ends after the second set of claps, so you move on to the next task.",
+          "Write your name in a book": "The next task is drawing and colouring a rangoli, not writing your name."
+         },
+         "anchor": "english-g2-ch3-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g2-ch3-l5-a6",
          "difficulty": 2,
@@ -10242,38 +10304,6 @@
          ],
          "anchor": "english-g2-ch3-l5-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch3-l5-a7",
-         "difficulty": 2,
-         "tags": [
-          "rangoli",
-          "draw",
-          "colour"
-         ],
-         "title": "Make a Rangoli",
-         "prompt": "What are children asked to do with the rangoli?",
-         "options": [
-          "Sing it and colour it",
-          "Clap it and draw it",
-          "Draw it and colour it",
-          "Read it and colour it"
-         ],
-         "answer": 2,
-         "explanation": "Children are asked to draw the rangoli and then colour it.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 26
-          },
-          {
-           "ch": 3,
-           "p": 26
-          }
-         ],
-         "anchor": "english-g2-ch3-l5-a1",
-         "focus": 2
         },
         {
          "type": "truefalse",
@@ -12401,21 +12431,26 @@
           "ava",
           "mother"
          ],
-         "prompt": "What does Onshangla call Ava?",
+         "prompt": "Onshangla calls Ava her mother in her own language. What are the children learning?",
          "options": [
-          "Her friend",
-          "Her sister",
-          "Her mother",
-          "Her teacher"
+          "Draw two things they can smell",
+          "Share a drawing with a friend",
+          "Say mother in their mother tongue",
+          "Count the sounds in a name"
          ],
          "answer": 2,
-         "explanation": "Onshangla calls Ava her mother. This shows what children call their mothers.",
+         "explanation": "Onshangla calls Ava her mother, which is how children learn to say mother in their mother tongue, so that is what they are learning.",
          "src": [
           {
            "ch": 4,
            "p": 31
           }
          ],
+         "why": {
+          "Draw two things they can smell": "Drawing and smelling comes later, after learning to say mother.",
+          "Share a drawing with a friend": "Sharing drawings is the last step, not the mother-tongue task.",
+          "Count the sounds in a name": "Counting sounds in a name belongs to a different lesson."
+         },
          "anchor": "english-g2-ch4-l3-a1",
          "focus": 0
         },
@@ -12942,6 +12977,41 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch4-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "alone",
+          "example"
+         ],
+         "prompt": "The family question asks about activities with family members. Which activity fits that question?",
+         "options": [
+          "Walking with your grandfather",
+          "Answering the questions",
+          "Taking a bath alone",
+          "Filling in the blanks"
+         ],
+         "answer": 0,
+         "explanation": "Walking with your grandfather is the example of an activity with a family member, so it fits the family question.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 33
+          },
+          {
+           "ch": 4,
+           "p": 34
+          }
+         ],
+         "why": {
+          "Taking a bath alone": "A bath you take alone is not an activity with a family member.",
+          "Filling in the blanks": "Filling in blanks is the writing task, not an activity with family.",
+          "Answering the questions": "Answering questions is part of the writing task, not the family question."
+         },
+         "anchor": "english-g2-ch4-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "truefalse",
          "id": "english-g2-ch4-l4-a9",
          "difficulty": 3,
@@ -12964,36 +13034,6 @@
          ],
          "anchor": "english-g2-ch4-l4-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch4-l4-a8",
-         "difficulty": 3,
-         "tags": [
-          "alone",
-          "example"
-         ],
-         "prompt": "What is the example of doing something alone?",
-         "options": [
-          "walking with grandfather",
-          "answering questions",
-          "taking a bath",
-          "filling in blanks"
-         ],
-         "answer": 2,
-         "explanation": "Taking a bath is the given example of doing something alone.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 33
-          },
-          {
-           "ch": 4,
-           "p": 34
-          }
-         ],
-         "anchor": "english-g2-ch4-l4-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -13443,15 +13483,15 @@
           "exercises",
           "teacher"
          ],
-         "prompt": "During eye exercises, what should you do?",
+         "prompt": "During eye exercises, only the eyes should move. Which child is doing the exercise correctly?",
          "options": [
-          "Stare at the sun.",
-          "Close your eyes and splash water.",
-          "Repeat each movement your teacher instructs.",
-          "Sit very close to the TV."
+          "Vikram stares at the sun without blinking",
+          "Ravi turns his whole head to follow the teacher",
+          "Anu closes her eyes and splashes water instead",
+          "Meera moves only her eyes as her teacher says"
          ],
-         "answer": 2,
-         "explanation": "Children repeat eye movements as their teacher instructs.",
+         "answer": 3,
+         "explanation": "The text says children repeat their teacher's eye movements and only the eyes should move, so Meera is doing the exercise correctly.",
          "src": [
           {
            "ch": 4,
@@ -13470,6 +13510,11 @@
            "p": 35
           }
          ],
+         "why": {
+          "Ravi turns his whole head to follow the teacher": "Turning the whole head moves more than the eyes, which the text says not to do.",
+          "Anu closes her eyes and splashes water instead": "Splashing water is a way to care for eyes, not the eye-exercise movement.",
+          "Vikram stares at the sun without blinking": "Staring at the sun is not the eye exercise and can hurt the eyes."
+         },
          "anchor": "english-g2-ch4-l5-a1",
          "focus": 2
         },
@@ -13859,6 +13904,42 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch4-l6-a7",
+         "difficulty": 2,
+         "tags": [
+          "an",
+          "orange",
+          "reading"
+         ],
+         "prompt": "A child writes 'an fox'. Which word from the lesson belongs after 'an' instead?",
+         "options": [
+          "The word orange",
+          "The word lock",
+          "The word top",
+          "The word fox"
+         ],
+         "answer": 0,
+         "explanation": "'An' comes before words that begin with o, and orange begins with o, so orange is the word that can follow 'an'.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 36
+          },
+          {
+           "ch": 4,
+           "p": 36
+          }
+         ],
+         "why": {
+          "The word fox": "Fox begins with f, so 'a fox' is right, not 'an fox'.",
+          "The word lock": "Lock begins with l, so 'a lock' is right, not 'an lock'.",
+          "The word top": "Top begins with t, so 'a top' is right, not 'an top'."
+         },
+         "anchor": "english-g2-ch4-l6-a6",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g2-ch4-l6-a5",
          "difficulty": 2,
@@ -13922,34 +14003,35 @@
         },
         {
          "type": "mcq",
-         "id": "english-g2-ch4-l6-a7",
-         "difficulty": 2,
+         "id": "english-g2-ch4-l6-a9",
+         "difficulty": 3,
          "tags": [
           "an",
-          "orange",
-          "reading"
+          "letter-o",
+          "new-words"
          ],
-         "prompt": "Which word can come after the word an?",
+         "prompt": "Which sentence uses 'a' and 'an' correctly?",
          "options": [
-          "fox",
-          "orange",
-          "lock",
-          "top"
+          "She saw an orange and an fox.",
+          "She saw a orange and a fox.",
+          "She saw an fox and a apple.",
+          "She saw a fox and an orange."
          ],
-         "answer": 1,
-         "explanation": "Orange begins with o, so an comes before it.",
+         "answer": 3,
+         "explanation": "'An' comes before words beginning with o like orange, while 'a' comes before fox, so 'She saw a fox and an orange' is correct.",
          "src": [
-          {
-           "ch": 4,
-           "p": 36
-          },
           {
            "ch": 4,
            "p": 36
           }
          ],
+         "why": {
+          "She saw an fox and a apple.": "'Fox' and 'apple' should take 'a fox' and 'an apple', not 'an fox' and 'a apple'.",
+          "She saw a orange and a fox.": "Orange begins with o, so it needs 'an orange'.",
+          "She saw an orange and an fox.": "Fox begins with f, so it needs 'a fox', not 'an fox'."
+         },
          "anchor": "english-g2-ch4-l6-a6",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -13975,33 +14057,6 @@
          ],
          "anchor": "english-g2-ch4-l6-a6",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch4-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "an",
-          "letter-o",
-          "new-words"
-         ],
-         "prompt": "Which word comes before words beginning with o?",
-         "options": [
-          "lock",
-          "dot",
-          "fox",
-          "an"
-         ],
-         "answer": 3,
-         "explanation": "The word an comes before words beginning with o.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 36
-          }
-         ],
-         "anchor": "english-g2-ch4-l6-a6",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -15150,23 +15205,28 @@
           "new words",
           "boat"
          ],
-         "prompt": "Which word appears in the list of new words?",
+         "prompt": "The poem names ways to travel. Which one can take you all the way to the moon?",
          "options": [
-          "moon",
-          "train",
-          "bus",
-          "boat"
+          "A train",
+          "A rocket",
+          "A bus",
+          "A plane"
          ],
-         "answer": 3,
-         "explanation": "Good choice! Boat is listed among the poem's new words.",
+         "answer": 1,
+         "explanation": "The poem says a rocket can take you to the moon, so a rocket is the way to travel there.",
          "src": [
           {
            "ch": 5,
            "p": 38
           }
          ],
+         "why": {
+          "A bus": "A bus is a travel choice in the poem, but it cannot reach the moon.",
+          "A train": "A train is a travel word in the poem, but it stays on land.",
+          "A plane": "A plane is a travel word in the poem, but the rocket is the one named for the moon."
+         },
          "anchor": "english-g2-ch5-l1-a1",
-         "focus": -1
+         "focus": 3
         },
         {
          "type": "matchpairs",
@@ -16841,6 +16901,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch5-l4-a2",
+         "difficulty": 1,
+         "tags": [
+          "drawing",
+          "vehicle"
+         ],
+         "title": "What should you draw?",
+         "prompt": "Ravi draws a flying car with wings because he likes it. Why should his teacher accept it?",
+         "options": [
+          "It is a real vehicle",
+          "The teacher chose it for him",
+          "It is the vehicle he likes most",
+          "It has no wheels"
+         ],
+         "answer": 2,
+         "explanation": "The text says you draw the vehicle you like most and the teacher accepts all your ideas, so Ravi's flying car should be accepted.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 39
+          }
+         ],
+         "why": {
+          "It is a real vehicle": "A drawing can show a vehicle that is not real, and the teacher still accepts it.",
+          "The teacher chose it for him": "The child chooses the vehicle; the teacher accepts the child's idea.",
+          "It has no wheels": "A vehicle may have wheels or wings, and either is accepted."
+         },
+         "anchor": "english-g2-ch5-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g2-ch5-l4-a4",
          "difficulty": 1,
@@ -16868,33 +16960,6 @@
          ],
          "anchor": "english-g2-ch5-l4-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch5-l4-a2",
-         "difficulty": 1,
-         "tags": [
-          "drawing",
-          "vehicle"
-         ],
-         "title": "What should you draw?",
-         "prompt": "Which vehicle are you asked to draw?",
-         "options": [
-          "A vehicle chosen for you",
-          "The vehicle you like most",
-          "A vehicle your teacher draws",
-          "The vehicle named in class"
-         ],
-         "answer": 1,
-         "explanation": "You are asked to draw the vehicle you like most.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 39
-          }
-         ],
-         "anchor": "english-g2-ch5-l4-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -18687,20 +18752,20 @@
           "case"
          ],
          "context": "In a lesson called “Let us write,” the teacher gives children a list of vehicles and explains that they must sort them into different groups. The vehicles are sorted by the surface on which they move, so the groups are land, air and water. The first example to complete is the bus, and the teacher helps the children classify all the vehicles. Some words are new, so the teacher may describe them.",
-         "prompt": "If the teacher sorts the car, helicopter and boat, where should they go?",
+         "prompt": "A class sorts a car, a helicopter and a boat by the surface each moves on. Which match is wrong?",
          "options": [
-          "The car goes with air vehicles, the helicopter with land vehicles, and the boat with water vehicles.",
-          "The car goes with water vehicles, the helicopter with air vehicles, and the boat with land vehicles.",
-          "The car goes with land vehicles, the helicopter with water vehicles, and the boat with air vehicles.",
-          "The car goes with land vehicles, the helicopter with air vehicles, and the boat with water vehicles."
+          "The helicopter is grouped with air vehicles",
+          "The boat is grouped with land vehicles",
+          "The boat is grouped with water vehicles",
+          "The car is grouped with land vehicles"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The car goes with air vehicles, the helicopter with land vehicles, and the boat with water vehicles.": "The car and helicopter have been placed in the wrong groups.",
-          "The car goes with land vehicles, the helicopter with water vehicles, and the boat with air vehicles.": "The helicopter and boat have been placed in the wrong groups.",
-          "The car goes with water vehicles, the helicopter with air vehicles, and the boat with land vehicles.": "The car and boat have been placed in the wrong groups."
+          "The car is grouped with land vehicles": "A car moves on land, so this match is right.",
+          "The helicopter is grouped with air vehicles": "A helicopter flies in the air, so this match is right.",
+          "The boat is grouped with water vehicles": "A boat moves on water, so this match is right."
          },
-         "explanation": "Correct: each vehicle matches the surface on which it moves.",
+         "explanation": "A boat moves on water, so grouping the boat with land vehicles is wrong, while the other matches name the right surface.",
          "anchor": "english-g2-ch5-l5-t1",
          "focus": 2
         },
@@ -19833,23 +19898,28 @@
           "school",
           "friends"
          ],
-         "prompt": "Who reaches school on time?",
+         "prompt": "The teacher reads a word aloud. What should the children do?",
          "options": [
-          "Ravi and the teacher",
-          "Ravi and his classmates",
-          "The teacher and his friend",
-          "Ravi and his friend"
+          "Say the word back together",
+          "Write the word in a copy",
+          "Close their eyes and rest",
+          "Point to an object for that word"
          ],
          "answer": 3,
-         "explanation": "Ravi reaches school on time with his friend.",
+         "explanation": "The lesson says children hear words read by their teacher and then point to an object for each word, so they point to the object for that word.",
          "src": [
           {
            "ch": 6,
            "p": 43
           }
          ],
+         "why": {
+          "Say the word back together": "The listening task asks them to point to an object, not to repeat the word.",
+          "Write the word in a copy": "Writing comes in another task, not this listening step.",
+          "Close their eyes and rest": "The task is to point to an object for the word, not to rest."
+         },
          "anchor": "english-g2-ch6-l2-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -20762,15 +20832,15 @@
           "list",
           "lizards"
          ],
-         "prompt": "Which one is in the list of things?",
+         "prompt": "The class asks family members about a long journey. Which question fits that task?",
          "options": [
-          "the jumbled letters",
-          "the transport modes",
-          "the lizards",
-          "the family members"
+          "Where did the person go, and how did they travel?",
+          "Which lizard did the person see on the way?",
+          "What did the person eat for dinner?",
+          "How many letters are in the person's name?"
          ],
-         "answer": 2,
-         "explanation": "Good choice. The list of things includes lizards.",
+         "answer": 0,
+         "explanation": "The task asks where the person had gone and the modes of transport used, so the question about place and travel fits.",
          "src": [
           {
            "ch": 6,
@@ -20789,8 +20859,13 @@
            "p": 46
           }
          ],
+         "why": {
+          "What did the person eat for dinner?": "Food is not what the task asks about a long journey.",
+          "How many letters are in the person's name?": "Counting letters is another task, not the journey questions.",
+          "Which lizard did the person see on the way?": "Lizards are in Ravi's list of things, not the long-journey question."
+         },
          "anchor": "english-g2-ch6-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -21370,23 +21445,28 @@
           "words"
          ],
          "title": "Use the Given Words",
-         "prompt": "What do the children do with the given words?",
+         "prompt": "The children bring old magazine pictures of vehicles to class. What should they do with each picture?",
          "options": [
-          "Paste pictures on paper",
-          "Cut pictures from magazines",
-          "Make sentences using the words",
-          "Write vehicle names"
+          "Paste it and write the vehicle's name below",
+          "Cut it into small pieces and throw it away",
+          "Write a sentence about a bus only",
+          "Keep it inside the bag and say nothing"
          ],
-         "answer": 2,
-         "explanation": "The children make sentences using the given words.",
+         "answer": 0,
+         "explanation": "The lesson says to bring a vehicle picture, paste it on a sheet of paper and write its name below, so that is what to do with each picture.",
          "src": [
           {
            "ch": 6,
            "p": 47
           }
          ],
+         "why": {
+          "Cut it into small pieces and throw it away": "The pictures are pasted on a sheet, not cut up and thrown away.",
+          "Write a sentence about a bus only": "Each picture gets the name of its own vehicle, not a sentence about a bus.",
+          "Keep it inside the bag and say nothing": "The pictures are pasted and displayed, not kept hidden in a bag."
+         },
          "anchor": "english-g2-ch6-l5-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -21743,20 +21823,20 @@
           "case"
          ],
          "context": "Ravi and his friend travel to school on foot. Their path goes across paddy fields and through a mango grove, and it is the shortest route they take. Along the way, they jump over canals. Their school journey is full of fun, and they repeat it every day.",
-         "prompt": "Imagine a shorter path crosses the paddy fields. What should Ravi and his friend choose so that their route remains the shortest one they take?",
+         "prompt": "Ravi knows a shorter path to school. Why should he and his friend take it?",
          "options": [
-          "They should keep the current path because walking is fun.",
-          "They should take the shorter path because it is shorter.",
-          "They should take the shorter path because it crosses the paddy fields.",
-          "They should keep the current path because it goes through the mango grove."
+          "Because walking is more fun",
+          "Because it crosses the paddy fields",
+          "Because it goes through the mango grove",
+          "Because it is shorter than their usual route"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "They should keep the current path because walking is fun.": "Enjoyment does not decide which path is shortest.",
-          "They should take the shorter path because it crosses the paddy fields.": "Crossing paddy fields alone does not prove a path is shorter.",
-          "They should keep the current path because it goes through the mango grove.": "Passing the grove does not make the current path shortest."
+          "Because it crosses the paddy fields": "Crossing paddy fields does not make a path shorter.",
+          "Because walking is more fun": "Having fun is not the reason a path is chosen as shortest.",
+          "Because it goes through the mango grove": "Going through the grove does not make the path shorter."
          },
-         "explanation": "The shorter path would best meet the shortest-route rule.",
+         "explanation": "Their route is the shortest one they take, so a shorter path keeps it the shortest route to school.",
          "anchor": "english-g2-ch6-l1-a1",
          "focus": 1
         },
@@ -22632,23 +22712,28 @@
           "poem",
           "town"
          ],
-         "prompt": "What does the poem begin by telling us about?",
+         "prompt": "The house stands in the street, and the street belongs to the town. Which place holds all the others?",
          "options": [
-          "the speaker's own room",
-          "the speaker's own street",
-          "the speaker's own town",
-          "the speaker's own house"
+          "The town",
+          "The street",
+          "The house",
+          "The room"
          ],
-         "answer": 2,
-         "explanation": "The poem starts by introducing the speaker's own town.",
+         "answer": 0,
+         "explanation": "The room is part of the house, the house is in the street and the street is in the town, so the town holds all the others.",
          "src": [
           {
            "ch": 7,
            "p": 48
           }
          ],
+         "why": {
+          "The street": "The street contains the house, but the town contains the street too.",
+          "The house": "The house contains the room but sits inside the street and town.",
+          "The room": "The room is only one part inside the house."
+         },
          "anchor": "english-g2-ch7-l1-a1",
-         "focus": 0
+         "focus": 4
         },
         {
          "type": "truefalse",
@@ -22774,23 +22859,28 @@
           "basket",
           "bed"
          ],
-         "prompt": "Where is the basket kept?",
+         "prompt": "Flowers are in the basket, the basket is on the bed, and the bed is in the room. Where are the flowers?",
          "options": [
-          "on the bed",
-          "in the basket",
-          "on the street",
-          "in the flowers"
+          "In the bed under the basket",
+          "In the basket on the street",
+          "In a basket on the bed",
+          "In the room under the bed"
          ],
-         "answer": 0,
-         "explanation": "The basket is kept on the bed.",
+         "answer": 2,
+         "explanation": "The basket sits on the bed inside the room, so the flowers in the basket are in a basket on the bed.",
          "src": [
           {
            "ch": 7,
            "p": 48
           }
          ],
+         "why": {
+          "In the basket on the street": "The basket is on the bed, not on the street.",
+          "In the bed under the basket": "The basket is on top of the bed, not under it.",
+          "In the room under the bed": "The flowers are inside the basket, which is on the bed."
+         },
          "anchor": "english-g2-ch7-l1-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -23235,21 +23325,26 @@
           "new-words"
          ],
          "title": "The First New Word",
-         "prompt": "Which word is first in the new word list?",
+         "prompt": "A child reads 'train, street, flower'. What do these words have in common in this lesson?",
          "options": [
-          "House",
-          "Train",
-          "Basket",
-          "Flower"
+          "They are all new words",
+          "They are all sight words",
+          "They are all names of places",
+          "They are all names of vehicles"
          ],
-         "answer": 1,
-         "explanation": "Train is the first new word in the list.",
+         "answer": 0,
+         "explanation": "Train, street and flower are all named among the six new words, so they share that.",
          "src": [
           {
            "ch": 7,
            "p": 49
           }
          ],
+         "why": {
+          "They are all sight words": "The sight words are the five word list; these three are new words instead.",
+          "They are all names of vehicles": "Only train is a vehicle; street and flower are not.",
+          "They are all names of places": "Train and flower are not places, only street is."
+         },
          "anchor": "english-g2-ch7-l2-a1",
          "focus": 0
         },
@@ -24108,6 +24203,41 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch7-l4-a4",
+         "difficulty": 2,
+         "tags": [
+          "letter-counting",
+          "poem"
+         ],
+         "prompt": "The class counts the letter e in the poem, then counts u. What should they do next?",
+         "options": [
+          "Count the letter e again",
+          "Write the whole poem again",
+          "Say which letter appeared more often",
+          "Draw a picture of the poem"
+         ],
+         "answer": 2,
+         "explanation": "After counting e and u, the lesson says to write the numbers and say which letter appeared more often, so that is the next step.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 51
+          },
+          {
+           "ch": 7,
+           "p": 51
+          }
+         ],
+         "why": {
+          "Count the letter e again": "The letter e has already been counted, so repeat counting it is not the next step.",
+          "Draw a picture of the poem": "Drawing comes in another task, not after counting letters.",
+          "Write the whole poem again": "The lesson asks which letter appeared more often, not to copy the poem."
+         },
+         "anchor": "english-g2-ch7-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g2-ch7-l4-a5",
          "difficulty": 2,
@@ -24147,36 +24277,6 @@
          ],
          "answer": 0,
          "explanation": "After counting e and u, we say which letter appeared more often. This is because comparing carefully is how we learn to observe.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 51
-          },
-          {
-           "ch": 7,
-           "p": 51
-          }
-         ],
-         "anchor": "english-g2-ch7-l4-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch7-l4-a4",
-         "difficulty": 2,
-         "tags": [
-          "letter-counting",
-          "poem"
-         ],
-         "prompt": "After counting e, which letter do we count next?",
-         "options": [
-          "e",
-          "o",
-          "a",
-          "u"
-         ],
-         "answer": 3,
-         "explanation": "We count u next.",
          "src": [
           {
            "ch": 7,
@@ -26971,6 +27071,39 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch8-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "regularly",
+          "sentences",
+          "practice"
+         ],
+         "title": "What do the children practise?",
+         "prompt": "The teacher asks what you might see with closed eyes. Which answer is a full sentence?",
+         "options": [
+          "A cloud that is in the sky.",
+          "Cloud in the sky.",
+          "I might see a cloud in the sky.",
+          "Seeing a cloud in the sky."
+         ],
+         "answer": 2,
+         "explanation": "A full sentence needs a subject and a verb and gives a complete answer, so 'I might see a cloud in the sky' is the full sentence.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 57
+          }
+         ],
+         "why": {
+          "Cloud in the sky.": "This is only a phrase; it has no verb to make a complete sentence.",
+          "Seeing a cloud in the sky.": "This phrase has no subject, so it is not a full sentence.",
+          "A cloud that is in the sky.": "This is a phrase about a cloud, not a complete sentence with a main verb."
+         },
+         "anchor": "english-g2-ch8-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "dragorder",
          "id": "english-g2-ch8-l3-a9",
          "difficulty": 3,
@@ -27003,34 +27136,6 @@
          ],
          "anchor": "english-g2-ch8-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch8-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "regularly",
-          "sentences",
-          "practice"
-         ],
-         "title": "What do the children practise?",
-         "prompt": "What do the children do regularly?",
-         "options": [
-          "Change every answer into a question",
-          "Answer only with one word",
-          "Skip the sentence structures",
-          "Practise the sentence structures"
-         ],
-         "answer": 3,
-         "explanation": "They practise the sentence structures regularly.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 57
-          }
-         ],
-         "anchor": "english-g2-ch8-l3-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -27493,15 +27598,15 @@
           "animals"
          ],
          "title": "Look up!",
-         "prompt": "What do you do when seeing animals in the poem?",
+         "prompt": "Two children look at the same cloud. Why might they see different animals in it?",
          "options": [
-          "Looks up at the clouds",
-          "Writes three things",
-          "Looks down at the ground",
-          "Joins coloured dots"
+          "Because the sky changes colour at night",
+          "Because only one child looks up",
+          "Because each child finds different pictures in it",
+          "Because the clouds hold real animals"
          ],
-         "answer": 0,
-         "explanation": "You look up at the clouds when seeing the animals.",
+         "answer": 2,
+         "explanation": "The poem says everyone finds different pictures in the same sky, so two children may see different animals in the same cloud.",
          "src": [
           {
            "ch": 8,
@@ -27512,6 +27617,11 @@
            "p": 58
           }
          ],
+         "why": {
+          "Because the clouds hold real animals": "Clouds do not hold real animals; the child sees shapes in them.",
+          "Because the sky changes colour at night": "The poem talks about cloud shapes in the sky, not night colours.",
+          "Because only one child looks up": "Both children can look up; the poem says everyone finds different pictures."
+         },
          "anchor": "english-g2-ch8-l4-a1",
          "focus": -1
         },
@@ -29720,6 +29830,42 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g2-ch9-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "wind",
+          "leaf",
+          "fly"
+         ],
+         "prompt": "The fly asks the cow if she knows his name. What does the cow do?",
+         "options": [
+          "Says no and sends him to the leaves",
+          "Says nothing and flies away",
+          "Says yes and tells him his name",
+          "Says no and sends him to the grass"
+         ],
+         "answer": 3,
+         "explanation": "The cow does not know the fly's name, so she says no and sends him to the grass.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 62
+          },
+          {
+           "ch": 9,
+           "p": 62
+          }
+         ],
+         "why": {
+          "Says no and sends him to the leaves": "The cow sends the fly to the grass; the grass sends him to fallen leaves.",
+          "Says yes and tells him his name": "The cow says no, because she does not know his name.",
+          "Says nothing and flies away": "The cow answers the fly and sends him to the grass."
+         },
+         "anchor": "english-g2-ch9-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g2-ch9-l2-a4",
          "difficulty": 2,
@@ -29778,23 +29924,36 @@
         },
         {
          "type": "mcq",
-         "id": "english-g2-ch9-l2-a6",
-         "difficulty": 2,
+         "id": "english-g2-ch9-l2-a9",
+         "difficulty": 3,
          "tags": [
-          "wind",
+          "fly",
+          "name",
           "leaf",
-          "fly"
+          "remembered"
          ],
-         "prompt": "What happened when the wind blew?",
+         "prompt": "Why did the fly remember his name?",
          "options": [
-          "A leaf began flying.",
-          "The wind said his name.",
-          "The grass said his name.",
-          "The cow said his name."
+          "The grass spoke his name",
+          "The wind spoke his name",
+          "He saw a leaf start flying",
+          "The cow spoke his name"
          ],
-         "answer": 0,
-         "explanation": "The wind blew, and the leaf began to fly. The leaf did not answer.",
+         "answer": 2,
+         "explanation": "The fly remembered his name because he saw a leaf begin to fly, so the flying leaf brought his name back.",
          "src": [
+          {
+           "ch": 9,
+           "p": 62
+          },
+          {
+           "ch": 9,
+           "p": 62
+          },
+          {
+           "ch": 9,
+           "p": 62
+          },
           {
            "ch": 9,
            "p": 62
@@ -29804,6 +29963,11 @@
            "p": 62
           }
          ],
+         "why": {
+          "The cow spoke his name": "The cow said she did not know his name, so she could not have spoken it.",
+          "The grass spoke his name": "The grass also said no and sent him to fallen leaves.",
+          "The wind spoke his name": "The wind blew, but it did not speak his name."
+         },
          "anchor": "english-g2-ch9-l2-a1",
          "focus": 2
         },
@@ -29831,50 +29995,6 @@
            "ch": 9,
            "p": 62
           },
-          {
-           "ch": 9,
-           "p": 62
-          },
-          {
-           "ch": 9,
-           "p": 62
-          },
-          {
-           "ch": 9,
-           "p": 62
-          },
-          {
-           "ch": 9,
-           "p": 62
-          },
-          {
-           "ch": 9,
-           "p": 62
-          }
-         ],
-         "anchor": "english-g2-ch9-l2-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g2-ch9-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "fly",
-          "name",
-          "leaf",
-          "remembered"
-         ],
-         "prompt": "Why did the fly remember his name?",
-         "options": [
-          "The cow spoke the fly’s name.",
-          "The wind spoke the fly’s name.",
-          "The grass spoke the fly’s name.",
-          "He saw a leaf start flying."
-         ],
-         "answer": 3,
-         "explanation": "The fly saw the leaf begin to fly. Seeing this, he remembered his name.",
-         "src": [
           {
            "ch": 9,
            "p": 62
@@ -30258,21 +30378,26 @@
           "tree",
           "eyes"
          ],
-         "prompt": "What do children do before they listen quietly?",
+         "prompt": "Which child is ready to listen quietly under the tree?",
          "options": [
-          "Read a book.",
-          "Close their eyes.",
-          "Wave their hands.",
-          "Clap loudly."
+          "Chitra is clapping loudly",
+          "Balu is talking to his friend",
+          "Asha closed her eyes to listen",
+          "Dev is reading a book aloud"
          ],
-         "answer": 1,
-         "explanation": "Children close their eyes and then listen quietly.",
+         "answer": 2,
+         "explanation": "The lesson says the children close their eyes and listen quietly, so Asha is the one ready to listen.",
          "src": [
           {
            "ch": 9,
            "p": 64
           }
          ],
+         "why": {
+          "Balu is talking to his friend": "Talking stops you from listening quietly with closed eyes.",
+          "Chitra is clapping loudly": "Clapping loudly makes noise instead of listening quietly.",
+          "Dev is reading a book aloud": "Reading aloud is not the quiet listening the children do."
+         },
          "anchor": "english-g2-ch9-l3-a1",
          "focus": 1
         },
@@ -30394,20 +30519,26 @@
           "sounds",
           "note"
          ],
-         "prompt": "Which row contains only things in the listening note?",
+         "prompt": "The lesson asks you to notice certain words. Which row has only those words?",
          "options": [
-          "animals, birds, leaves",
-          "found, quietly, eyes",
-          "name, task, eyes"
+          "name, ask, hear",
+          "close, sit, talk",
+          "eyes, tree, quietly",
+          "caw, chirp, roar"
          ],
          "answer": 0,
-         "explanation": "Animals, birds and leaves all appear in the listening note.",
+         "explanation": "The lesson tells you to notice words like name, ask, hear and sounds, while caw, chirp and roar are animal sounds to practise, so the first row is right.",
          "src": [
           {
            "ch": 9,
            "p": 64
           }
          ],
+         "why": {
+          "caw, chirp, roar": "These are animal sounds to practise, not the words the lesson asks you to notice.",
+          "eyes, tree, quietly": "These words come from the scene of sitting under the tree, not the notice list.",
+          "close, sit, talk": "These are actions in the listening steps, not the words to notice."
+         },
          "anchor": "english-g2-ch9-l3-a1",
          "focus": -1
         },
@@ -30781,15 +30912,15 @@
           "name",
           "fly"
          ],
-         "prompt": "Whose name did the fly forget?",
+         "prompt": "The fly asks an ant, a tree, a cow and grass for clues. What is the fly trying to find out?",
          "options": [
-          "his own name",
-          "the cow's name",
-          "the leaf's name",
-          "the ant's name"
+          "Where the tree grows",
+          "Who lives in the grass",
+          "Which leaf can fly",
+          "His own name"
          ],
-         "answer": 0,
-         "explanation": "The leaf helped the fly remember his own name.",
+         "answer": 3,
+         "explanation": "The fly forgot his own name, so he asked each helper for clues to find out his own name.",
          "src": [
           {
            "ch": 9,
@@ -30800,8 +30931,13 @@
            "p": 65
           }
          ],
+         "why": {
+          "Where the tree grows": "The tree is a helper the fly asks; the fly is not asking where trees grow.",
+          "Who lives in the grass": "The grass is another helper; the fly wants his name, not who lives there.",
+          "Which leaf can fly": "A flying leaf gives him a clue, but the fly is trying to find out his name."
+         },
          "anchor": "english-g2-ch9-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -31359,23 +31495,28 @@
           "milk"
          ],
          "title": "Who asks for milk?",
-         "prompt": "Who asks the cow for some milk?",
+         "prompt": "The cat has no grass or water for the cow. What does the cat promise to do?",
          "options": [
-          "A leaf",
-          "The cow",
-          "You",
-          "The cat"
+          "Give some milk",
+          "Bring some water",
+          "Say thank you",
+          "Bring some grass"
          ],
-         "answer": 3,
-         "explanation": "Good choice! The cat asks the cow for milk.",
+         "answer": 2,
+         "explanation": "The cat has neither grass nor water, so the cat promises to say thank you, and then the cow agrees to give milk.",
          "src": [
           {
            "ch": 9,
            "p": 66
           }
          ],
+         "why": {
+          "Bring some grass": "The cat has neither grass nor water, so it cannot bring grass.",
+          "Bring some water": "The cat has neither grass nor water, so it cannot bring water.",
+          "Give some milk": "It is the cow who gives milk; the cat asks for it."
+         },
          "anchor": "english-g2-ch9-l5-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -31467,15 +31608,15 @@
           "writing"
          ],
          "title": "What do you say?",
-         "prompt": "What do children say when they see a leaf?",
+         "prompt": "In the project, you find a leaf picture in the story. What do you write beside it?",
          "options": [
-          "Write ‘some milk’",
-          "Say ‘thank you’",
-          "Say ‘my name’",
-          "Say ‘give me’"
+          "Some milk",
+          "Thank you",
+          "Give me",
+          "My name"
          ],
-         "answer": 3,
-         "explanation": "Well done! Children say “give me” when they see a leaf.",
+         "answer": 2,
+         "explanation": "The project says when you see the leaf, say 'give me' and write 'give me' beside it, so that is what you write.",
          "src": [
           {
            "ch": 9,
@@ -31486,8 +31627,13 @@
            "p": 66
           }
          ],
+         "why": {
+          "Thank you": "The cat promises to say thank you, but the leaf project asks for 'give me'.",
+          "Some milk": "Some milk is what the cat asks the cow for, not what is written by the leaf.",
+          "My name": "The other project step is to tell the meaning of your name, not write it by the leaf."
+         },
          "anchor": "english-g2-ch9-l5-a5",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -31904,15 +32050,15 @@
           "bl",
           "words"
          ],
-         "prompt": "Which word begins with the bl blend?",
+         "prompt": "A child sorts words into two groups. Which row has only words with the bl blend?",
          "options": [
-          "plant",
-          "plum",
-          "black",
-          "plate"
+          "black, blue, blanket",
+          "black, plant, plum",
+          "plant, plum, plate",
+          "blue, plate, plant"
          ],
-         "answer": 2,
-         "explanation": "Black begins with the bl blend. It is one of the bl words.",
+         "answer": 0,
+         "explanation": "Blue, black and blanket all begin with the bl blend, while plant, plum and plate begin with pl, so the first row is right.",
          "src": [
           {
            "ch": 9,
@@ -31923,6 +32069,11 @@
            "p": 67
           }
          ],
+         "why": {
+          "plant, plum, plate": "Plant, plum and plate all begin with the pl blend, not bl.",
+          "black, plant, plum": "Plant and plum begin with pl, so this row mixes the blends.",
+          "blue, plate, plant": "Plate and plant begin with pl, so this row mixes the blends."
+         },
          "anchor": "english-g2-ch9-l6-a1",
          "focus": 0
         },
@@ -34454,15 +34605,15 @@
           "crow",
           "qualities"
          ],
-         "prompt": "What can children do with the crow?",
+         "prompt": "The lesson says real beauty lies in good qualities. What should you praise in a crow?",
          "options": [
-          "Teach it English words",
-          "Put it in the box",
-          "Write its skin tone",
-          "Talk about its good qualities"
+          "Its loud voice",
+          "Its bright feathers",
+          "Its good qualities",
+          "Its dark colour"
          ],
-         "answer": 3,
-         "explanation": "You can talk about the crow's good qualities and say what you like about it.",
+         "answer": 2,
+         "explanation": "The lesson says real beauty lies in good qualities, so you praise a crow for its good qualities, not its colour.",
          "src": [
           {
            "ch": 10,
@@ -34473,6 +34624,11 @@
            "p": 70
           }
          ],
+         "why": {
+          "Its dark colour": "Colour is not what matters; the lesson says beauty lies in good qualities.",
+          "Its bright feathers": "Feathers do not decide beauty either; good qualities are what matter.",
+          "Its loud voice": "A loud voice is not named as a good quality in the lesson."
+         },
          "anchor": "english-g2-ch10-l3-a1",
          "focus": 0
         },
@@ -34875,21 +35031,26 @@
           "drawing"
          ],
          "title": "What goes in the box?",
-         "prompt": "What can children draw in the box?",
+         "prompt": "You draw your favourite bird in a box. Where should the grass and trees go?",
          "options": [
-          "Each syllable",
-          "Their favourite bird",
-          "Their own name",
-          "Grass and trees"
+          "Under the box",
+          "In the blank beside the name",
+          "Inside the bird's body",
+          "In the background"
          ],
-         "answer": 1,
-         "explanation": "Children can draw their favourite bird in a box.",
+         "answer": 3,
+         "explanation": "The lesson says to draw the grass and trees in the background, so they go behind your favourite bird.",
          "src": [
           {
            "ch": 10,
            "p": 72
           }
          ],
+         "why": {
+          "In the blank beside the name": "The blank beside the bird is for the bird's name, not grass and trees.",
+          "Inside the bird's body": "Grass and trees are scenery in the background, not part of the bird.",
+          "Under the box": "The background is behind the bird inside the picture, not under the box."
+         },
          "anchor": "english-g2-ch10-l4-a1",
          "focus": 0
         },
