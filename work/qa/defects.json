@@ -10105,9 +10105,19 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-16 22:30",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Live build 5231c516 (built 2026-12-16T15:42:23Z, 44 books), read each explain answer: hindi-g6-ch2-l2 asks 'क्या तुम जानना चाहोगे कि मल्हार ने अपनी सफलता का रास्ता कैसे बनाया?' and reveals 'इस कहानी में तुम्हें सफलता का रास्ता दिखेगा। सफलता का कोई गुरु-मंत्र नहीं है।' (the answer 'लगन, साधना और खेल भावना मंत्र थे' is in the concept body, not the reveal); mathematics-g9-ch1-l1 asks 'How did ancient people give exact places a number?' and reveals the definition 'A coordinate system is a structured framework for describing locations...' while the body's 'Ancient streets ran North–South and East–West... Merchants counted units to find shops' answers it; science-g10-ch1-l1 asks 'Why does milk left out on a summer day smell different by evening?' and reveals 'Look around you. Milk left out in summer changes. An iron pan in damp air changes. Food you eat gets digested.' Same family as #287/#326/#352; none of the four lessons is in work/qa/checkpoint-narration.json.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 02:17",
+     "to": "fixed",
+     "why": "",
+     "evidence": "tools/checkpoint_text.py: SCENE_TOUR/is_tour() — a tour line cannot be the answer; anchor shifts to the sentence it introduces when it shares >=1 word with the hook; reveal skips scene/tour neighbours. Hooks rewritten work/mathematics-g9/ch01/reading.json ('How did merchants in ancient cities find their way to a shop?' -> Ancient streets ... Merchants counted units to find shops) and work/science-g10/ch01/reading.json ('What do we call a chemical change?' -> When such a chemical change happens, we say a chemical reaction has taken place); hindi-g6-ch2-l2 now reveals 'सफलता का कोई गुरु-मंत्र नहीं है। लगन, साधना और खेल भावना सफलता के बड़े मंत्र माने गए हैं।' choose() all 3,103: 17 reveals move, all read; checkpoint-match --check 3,103 / no-answer 0 / echo 0 / echo-prompt 9; played the 3 at 390x844: 27 steps 11/11, 42 steps 13/14, 25 steps 10/10, Next 702/756/629 vs 844."
+    }
+   ],
+   "fixed_at": "2026-12-17 02:17",
+   "fix_commit": "e8850238",
+   "fix_evidence": "tools/checkpoint_text.py: SCENE_TOUR/is_tour() — a tour line cannot be the answer; anchor shifts to the sentence it introduces when it shares >=1 word with the hook; reveal skips scene/tour neighbours. Hooks rewritten work/mathematics-g9/ch01/reading.json ('How did merchants in ancient cities find their way to a shop?' -> Ancient streets ... Merchants counted units to find shops) and work/science-g10/ch01/reading.json ('What do we call a chemical change?' -> When such a chemical change happens, we say a chemical reaction has taken place); hindi-g6-ch2-l2 now reveals 'सफलता का कोई गुरु-मंत्र नहीं है। लगन, साधना और खेल भावना सफलता के बड़े मंत्र माने गए हैं।' choose() all 3,103: 17 reveals move, all read; checkpoint-match --check 3,103 / no-answer 0 / echo 0 / echo-prompt 9; played the 3 at 390x844: 27 steps 11/11, 42 steps 13/14, 25 steps 10/10, Next 702/756/629 vs 844."
   },
   {
    "id": 497,
