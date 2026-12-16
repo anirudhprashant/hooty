@@ -3616,6 +3616,40 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch1-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "negative cubes"
+         ],
+         "prompt": "A classmate says the cube of −6 is 216. Which correction is right?",
+         "options": [
+          "Cancelling two minus signs leaves −6",
+          "An even base always gives a positive cube",
+          "Three negative factors give −216",
+          "Cubing means multiplying by 3, so −18"
+         ],
+         "answer": 2,
+         "explanation": "(−6)³ means (−6) × (−6) × (−6). Three negative factors multiply to a negative product, −216, because an odd number of minus signs stays negative.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 12
+          },
+          {
+           "ch": 1,
+           "p": 13
+          }
+         ],
+         "why": {
+          "Cancelling two minus signs leaves −6": "The three factors are −6, −6 and −6, not two negatives cancelling; all three negative factors multiply to −216.",
+          "An even base always gives a positive cube": "A negative number cubed stays negative because there are three negative factors; being even does not change the sign of a cube.",
+          "Cubing means multiplying by 3, so −18": "Cubing is multiplying the number by itself three times, not multiplying it by 3."
+         },
+         "anchor": "mathematics-g8-ch1-l5-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch1-l5-a6",
          "difficulty": 2,
@@ -3686,40 +3720,6 @@
            "p": 12
           }
          ],
-         "anchor": "mathematics-g8-ch1-l5-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch1-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "negative cubes"
-         ],
-         "prompt": "What is the cube of negative 6?",
-         "options": [
-          "Negative 125",
-          "Positive 216",
-          "Negative 216",
-          "Positive 125"
-         ],
-         "answer": 2,
-         "explanation": "The cube of negative 6 is negative 216.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 12
-          },
-          {
-           "ch": 1,
-           "p": 13
-          }
-         ],
-         "why": {
-          "Negative 125": "Five cubed supplies the 125, and the minus sign is tacked on, while negative six cubed is negative 216.",
-          "Positive 216": "Keeping the 216 but making the result positive ignores the sign; negative six cubed is negative 216.",
-          "Positive 125": "That combines five cubed with a positive sign, while negative six cubed is negative 216."
-         },
          "anchor": "mathematics-g8-ch1-l5-a1",
          "focus": 1
         },
@@ -7667,20 +7667,20 @@
           "deep",
           "match factors"
          ],
-         "prompt": "Three blue beads each use a. Two red beads each use b. Which expression shows all the factors in power form?",
+         "prompt": "Three blue beads use a three times and two red use b twice: a×a×a×b×b. Which power form is right?",
          "options": [
-          "a to the power 3, then b to the power 2",
-          "a to the power 4, then b to the power 2",
-          "a to the power 3, then b to the power 4",
-          "a to the power 2, then b to the power 4"
+          "a cubed times b squared",
+          "(a + b) to the power 5",
+          "3a times 2b",
+          "a cubed times b to the power 4"
          ],
          "answer": 0,
          "why": {
-          "a to the power 2, then b to the power 4": "It uses two a-factors and four b-factors instead.",
-          "a to the power 3, then b to the power 4": "It gives b four powers although there are only two b-factors.",
-          "a to the power 4, then b to the power 2": "It gives a four powers although there are only three a-factors."
+          "a cubed times b to the power 4": "This gives b four factors although only two b-factors are present.",
+          "3a times 2b": "This multiplies the counts by the bases; 3a means a+a+a, not a×a×a.",
+          "(a + b) to the power 5": "This adds the two bases and adds the exponents, turning a product into a sum."
          },
-         "explanation": "Three a-factors give a cubed, and two b-factors give b squared.",
+         "explanation": "a is used as a factor three times, so it is a cubed; b is used twice, so it is b squared. The product is a cubed times b squared, because each exponent counts the repeated factors of its base.",
          "f": [
           "2.8"
          ],
@@ -11481,22 +11481,22 @@
           "case"
          ],
          "context": "A workshop tests a 16-unit line by erasing half, which leaves 8 units. Halving the 16 units twice can be written using powers of 2, while halving three times gives 2 units. After ten halvings, the display gives 2⁻⁶ units. The same display also shows the text's negative-power examples 10⁻³ and 7⁻².",
-         "prompt": "The first erasure halves a 16-unit line. Which calculation gives the remaining 8 units?",
+         "prompt": "A 16-unit line is halved ten times. Which power of 2 shows the length left?",
          "options": [
-          "16 × 2",
-          "16 ÷ 2",
-          "2 ÷ 16",
-          "16 ÷ 2³"
+          "2 to the power 6",
+          "2 to the power −6",
+          "2 to the power −4",
+          "2 to the power −10"
          ],
          "answer": 1,
          "why": {
-          "16 × 2": "Multiplying by 2 would not halve the line.",
-          "2 ÷ 16": "The original 16 must be divided, not 2.",
-          "16 ÷ 2³": "The power 2³ represents three halvings, not one."
+          "2 to the power 6": "A positive exponent multiplies by 2 six times instead of halving ten times.",
+          "2 to the power −4": "This subtracts 8 from 4 instead of 10; ten halvings give 4 − 10 = −6.",
+          "2 to the power −10": "This forgets that 16 itself is 2⁴, so the exponent starts at 4, not 0."
          },
-         "explanation": "Erasing half means dividing 16 by 2.",
+         "explanation": "16 = 2⁴. Ten halvings divide by 2 ten times, so subtract the exponent: 4 − 10 = −6. The length left is 2 to the power −6 units, because a negative exponent counts repeated halving.",
          "anchor": "mathematics-g8-ch2-l4-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -16944,13 +16944,13 @@
          ],
          "prompt": "The Hindu system is a place-value system. Why does 205 need the 0?",
          "options": [
-          "Because 2 + 0 + 5 must equal 7",
-          "Because 0 adds 200 to the number",
-          "Because every number must contain a zero",
-          "It holds the empty tens place, so 205 does not read as 25"
+          "It makes the digits total seven",
+          "It adds 200 to the number",
+          "It turns the 5 into fifty",
+          "It holds the empty tens place"
          ],
          "answer": 3,
-         "explanation": "In 205 the 2 is in the hundreds place and the 5 in the ones place. The 0 marks the empty tens place; without it the digits would slide along and the number would read as 25.",
+         "explanation": "In 205 the 2 is in the hundreds place and the 5 in the ones place. The 0 is needed because it holds the empty tens place; without it the digits would slide along and the number would read as 25.",
          "src": [
           {
            "ch": 3,
@@ -16958,9 +16958,9 @@
           }
          ],
          "why": {
-          "Because 0 adds 200 to the number": "The 2 in the hundreds place, not the 0, gives the 200. The 0 only marks the empty tens place.",
-          "Because 2 + 0 + 5 must equal 7": "The digit sum is not the reason for the 0. The 0 keeps the 2 and the 5 in their correct places.",
-          "Because every number must contain a zero": "Most numbers contain no zero at all. 205 needs one only because its tens place is empty."
+          "It adds 200 to the number": "The 2 in the hundreds place, not the 0, gives the 200. The 0 only marks the empty tens place.",
+          "It makes the digits total seven": "The digit sum is not the reason for the 0. The 0 keeps the 2 and the 5 in their correct places.",
+          "It turns the 5 into fifty": "The 5 stays in the ones place; it is the 0 that marks the empty tens place."
          },
          "anchor": "mathematics-g8-ch3-l6-a1",
          "focus": 1
@@ -18040,20 +18040,20 @@
           "case"
          ],
          "context": "A class is preparing a display about number systems. It compares the Egyptian written system, developed around 3000 BCE, with a new base-5 system. Each Egyptian landmark number is ten times the previous one, while each new-system landmark is five times the previous one. A model abacus has lines representing successive powers of ten. The display says both systems make representation and arithmetic efficient, and that the Egyptian system worked fairly efficiently up to a crore.",
-         "prompt": "Why does the model abacus fit the Egyptian number system rather than the new base-5 system?",
+         "prompt": "A model abacus has lines for powers of 10. Which system does it fit, and why?",
          "options": [
-          "The Egyptian base is five, matching the abacus's successive powers of ten.",
-          "The Egyptian base is ten, matching the abacus's successive powers of five.",
-          "The Egyptian base is ten, matching the abacus's successive powers of ten.",
-          "The Egyptian base is five, matching the abacus's successive powers of five."
+          "New base-10, because its lines are ten apart",
+          "Egyptian base-5, because its landmarks grow by five",
+          "Egyptian base-10, because its landmarks are ten times apart",
+          "New base-5, because both count in fives"
          ],
          "answer": 2,
          "why": {
-          "The Egyptian base is five, matching the abacus's successive powers of five.": "Five is the multiplier in the new system.",
-          "The Egyptian base is ten, matching the abacus's successive powers of five.": "The abacus lines represent powers of ten.",
-          "The Egyptian base is five, matching the abacus's successive powers of ten.": "Five is not the Egyptian base."
+          "New base-5, because both count in fives": "The new system is base-5, but the abacus lines are powers of ten, not powers of five.",
+          "Egyptian base-5, because its landmarks grow by five": "The Egyptian landmarks grow by ten, not five; five is the new system's multiplier.",
+          "New base-10, because its lines are ten apart": "The new system is base-5, not base-10; it is the Egyptian system that matches the abacus."
          },
-         "explanation": "The Egyptian system and abacus both use ten as the base.",
+         "explanation": "The abacus lines represent successive powers of ten, and the Egyptian system's landmarks are ten times the previous one. The new system is base-5, because its landmarks are five times the previous one, so the abacus fits the Egyptian base-10 system.",
          "anchor": "mathematics-g8-ch3-l4-w1",
          "focus": -1
         },
@@ -24408,15 +24408,15 @@
           "consecutive numbers"
          ],
          "title": "Find the Sum for 10",
-         "prompt": "Which sum shows the number 10?",
+         "prompt": "Every odd number is the sum of two consecutive numbers. Which pair adds to 15?",
          "options": [
-          "2 + 4 + 6",
-          "4 + 5 + 6",
-          "3 + 4 + 5",
-          "1 + 2 + 3 + 4"
+          "6 and 9",
+          "4 and 11",
+          "5 and 10",
+          "7 and 8"
          ],
          "answer": 3,
-         "explanation": "These four consecutive numbers add up to 10.",
+         "explanation": "15 is odd, and 7 and 8 are consecutive: 7 + 8 = 15. The other pairs also add to 15, but their two numbers are not consecutive, because they differ by more than 1.",
          "src": [
           {
            "ch": 5,
@@ -24424,9 +24424,9 @@
           }
          ],
          "why": {
-          "3 + 4 + 5": "This picks the run making 12; adding 1, 2, 3 and 4 is what makes 10.",
-          "2 + 4 + 6": "Skipping alternate numbers breaks the consecutive run; 10 comes from adding 1, 2, 3 and 4.",
-          "4 + 5 + 6": "The sum making 10 is 1 + 2 + 3 + 4, so a three-number run beginning at 4 is not the one."
+          "5 and 10": "5 + 10 = 15, but 5 and 10 differ by 5, so they are not consecutive.",
+          "6 and 9": "6 + 9 = 15, but 6 and 9 differ by 3, so they are not consecutive.",
+          "4 and 11": "4 + 11 = 15, but 4 and 11 differ by 7, so they are not consecutive."
          },
          "anchor": "mathematics-g8-ch5-l1-a1",
          "focus": 0
@@ -25666,20 +25666,20 @@
           "deep",
           "prove"
          ],
-         "prompt": "Two piles of marbles each have a multiple of 8 marbles. What must be true about their sum and difference?",
+         "prompt": "Two piles each hold a multiple of 8 marbles. Which reasoning shows their sum and difference are both multiples of 8?",
          "options": [
-          "The sum is divisible, but the difference is not.",
-          "Neither the sum nor difference is divisible by 8.",
-          "The sum and difference are both divisible by 8.",
-          "The difference is divisible, but the sum is not."
+          "Both results are even, and every even number is a multiple of 8",
+          "The two piles must be equal, so both results are multiples of 8",
+          "Adding or subtracting whole groups of 8 leaves whole groups of 8",
+          "Subtracting breaks a group of 8, but adding keeps it whole"
          ],
          "answer": 2,
          "why": {
-          "The sum is divisible, but the difference is not.": "The difference works the same way: taking 8s out of 8s leaves 8s, so 24 − 16 = 8 divides by 8.",
-          "The difference is divisible, but the sum is not.": "The sum works the same way: adding two groups of 8 gives more 8s, so 24 + 16 = 40 divides by 8.",
-          "Neither the sum nor difference is divisible by 8.": "Both are divisible. Every step here only adds or removes whole groups of 8."
+          "Both results are even, and every even number is a multiple of 8": "Even numbers such as 6 and 10 are not multiples of 8; evenness alone is not enough.",
+          "Subtracting breaks a group of 8, but adding keeps it whole": "Taking whole groups of 8 away also leaves whole groups of 8, as 24 − 16 = 8 shows.",
+          "The two piles must be equal, so both results are multiples of 8": "The piles need not be equal: 16 and 24 are different multiples of 8, yet their sum and difference are still multiples of 8."
          },
-         "explanation": "Take 16 and 24 marbles. Both divide by 8, and so do their sum (40) and their difference (8). Adding or taking away groups of 8 can only leave whole groups of 8.",
+         "explanation": "A multiple of 8 is a whole number of groups of 8. Adding or subtracting whole groups of 8 still leaves whole groups of 8, because the result can be regrouped into 8s: for example, 16 + 24 = 40 and 24 − 16 = 8.",
          "f": [
           "2.8",
           "2.9"
@@ -25695,7 +25695,7 @@
           }
          ],
          "anchor": "mathematics-g8-ch5-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -33297,20 +33297,20 @@
           "deep",
           "model pairs"
          ],
-         "prompt": "Red beads have count a and blue beads have count b. Every red bead is paired with every blue bead. m red beads and n blue beads arrive. Which expression counts all pairs?",
+         "prompt": "Four red and three blue beads are paired in every possible way. Then two red and one blue arrive. How many pairs now?",
          "options": [
-          "Use (a + m)(b + n) for the pair count.",
-          "Use (a + n)(b + m) for the pair count.",
-          "Use a + b + m + n for the pair count.",
-          "Use (a + b)(m + n) for the pair count."
+          "24",
+          "22",
+          "10",
+          "14"
          ],
          "answer": 0,
          "why": {
-          "Use (a + b)(m + n) for the pair count.": "It treats old totals and added totals as the new counts.",
-          "Use (a + n)(b + m) for the pair count.": "It swaps the changes, so each new count uses the wrong change.",
-          "Use a + b + m + n for the pair count.": "It adds separate counts instead of counting every pairing."
+          "14": "14 counts only the old 4 × 3 = 12 pairs plus the new 2 × 1 = 2 pairs; it misses old red with new blue and new red with old blue.",
+          "22": "22 adds 4 × 3, 2 × 3 and 1 × 4 but misses the 2 new red paired with 1 new blue, which adds 2 more.",
+          "10": "10 adds the bead counts 6 + 4 instead of multiplying red by blue."
          },
-         "explanation": "It multiplies the new red count by the new blue count.",
+         "explanation": "The new counts are 4 + 2 = 6 red and 3 + 1 = 4 blue. Every red pairs with every blue, so there are 6 × 4 = 24 pairs, because the total is (a + m)(b + n).",
          "f": [
           "2.1",
           "2.5"
@@ -36157,22 +36157,20 @@
           "case"
          ],
          "context": "A student is checking a change in a product. The current product is 23 × 27. One factor is increased by 1 while the other stays the same. The student writes 23(27 + 1) and then expands it. A classmate asks whether increasing both factors by 1 would give (a + 1)(b + 1), and how the product would change. The student also wonders how to expand (a + 1)(b – 1) when one factor increases and the other decreases.",
-         "prompt": "Which expansion is correct for (a + 1)(b – 1)?",
+         "prompt": "A student writes (a + 1)(b − 1) = ab − 1. Testing a = 3 and b = 5, which correction is right?",
          "options": [
-          "ab + a – b – 1",
-          "ab + b – a – 1",
-          "ab + b + a + 1",
-          "ab – b + a – 1"
+          "Left side is 14, so ab − 1 is right",
+          "Left side is 16, not 14: it is ab + b − a − 1",
+          "Left side is 16: the expansion is ab + a − b − 1",
+          "Left side is 16: the expansion is ab − a − b − 1"
          ],
          "answer": 1,
          "why": {
-          "ab + a – b – 1": "This reverses the signs of the a and b terms.",
-          "ab + b + a + 1": "This fails to keep the negative sign on the subtracted factor.",
-          "ab – b + a – 1": "This reverses the signs of the b and a terms."
+          "Left side is 14, so ab − 1 is right": "At a = 3 and b = 5 the left side is 4 × 4 = 16, not 14; the two sides differ.",
+          "Left side is 16: the expansion is ab + a − b − 1": "This gives 15 + 3 − 5 − 1 = 12, not 16; the signs on a and b are reversed.",
+          "Left side is 16: the expansion is ab − a − b − 1": "This gives 15 − 3 − 5 − 1 = 6, not 16; it subtracts b instead of adding it."
          },
-         "explanation": "Correct: this matches the distributive expansion.",
-         "anchor": "mathematics-g8-ch6-l6-a1",
-         "focus": -1
+         "explanation": "With a = 3 and b = 5, (a + 1)(b − 1) = 4 × 4 = 16, while ab − 1 = 14. Multiplying out gives ab − a + b − 1, which equals ab + b − a − 1, because each term in a + 1 multiplies each term in b − 1."
         },
         {
          "type": "mcq",
@@ -39059,20 +39057,20 @@
           "deep",
           "interpret"
          ],
-         "prompt": "Image D is printed as a poster. What does 3 : 2 mean for its width and height?",
+         "prompt": "A poster's width to height is 3 : 2. If the poster is 45 cm wide, how high is it?",
          "options": [
-          "For every 3 units wide, there are 2 units high.",
-          "For every 2 units wide, there are 3 units high.",
-          "For every 2 units wide, there are 2 units high.",
-          "For every 3 units wide, there are 3 units high."
+          "30 cm",
+          "67.5 cm",
+          "90 cm",
+          "22.5 cm"
          ],
          "answer": 0,
          "why": {
-          "For every 2 units wide, there are 3 units high.": "This reverses the order of the two quantities.",
-          "For every 3 units wide, there are 3 units high.": "This gives equal parts, so it does not match 3 : 2.",
-          "For every 2 units wide, there are 2 units high.": "This ignores the second term in the given ratio."
+          "67.5 cm": "This multiplies 45 by 3/2 instead of 2/3, using the ratio reversed.",
+          "22.5 cm": "This divides 45 by 2 instead of by 3 parts of width.",
+          "90 cm": "This doubles the width; the height is 2 parts of 15 cm, not 2 × 45."
          },
-         "explanation": "This reads 3 parts of width for every 2 parts of height.",
+         "explanation": "The ratio 3 : 2 means 3 parts of width for every 2 parts of height. Width 45 cm is 3 parts, so one part is 45 ÷ 3 = 15 cm. Height is 2 parts, so 2 × 15 = 30 cm, because both quantities scale by the same factor.",
          "f": [
           "2.4",
           "2.6"
@@ -43634,20 +43632,20 @@
           "deep",
           "connect fraction"
          ],
-         "prompt": "A box has 100 equal beads. Exactly 25 beads are yellow. Which fraction shows the yellow part?",
+         "prompt": "A box has 100 equal beads and 25 are yellow. What percent of the beads are yellow?",
          "options": [
-          "1 out of 100, because a percentage has denominator 100.",
-          "25 out of 100, because a percentage has denominator 100.",
-          "100 out of 25, because a percentage has denominator 100.",
-          "25 out of 25, because a percentage has denominator 100."
+          "75%",
+          "25%",
+          "2.5%",
+          "4%"
          ],
          "answer": 1,
          "why": {
-          "1 out of 100, because a percentage has denominator 100.": "This wrongly changes the yellow group from 25 beads to one.",
-          "25 out of 25, because a percentage has denominator 100.": "This wrongly makes the whole equal to the yellow group.",
-          "100 out of 25, because a percentage has denominator 100.": "This wrongly swaps the yellow group with the whole."
+          "75%": "75% is the part that is not yellow (100 − 25 = 75), not the yellow part.",
+          "4%": "4% comes from dividing 100 by 25, which reverses the fraction.",
+          "2.5%": "2.5% comes from dividing 25 by 10; the whole is 100, so the fraction is 25/100."
          },
-         "explanation": "25 yellow beads are out of 100 beads.",
+         "explanation": "25 yellow beads out of 100 means 25 out of every 100, which is 25%. Percent means 'out of 100', because a percentage is a fraction whose denominator is 100.",
          "f": [
           "1.4",
           "1.5",
@@ -43673,7 +43671,7 @@
           }
          ],
          "anchor": "mathematics-g8-ch8-l1-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -49131,20 +49129,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Interest is added back each term. What happens to principal and interest?",
+         "prompt": "₹6,000 earns 10% interest per year, added back each year. What is the amount after 2 years?",
          "options": [
-          "Both principal and interest increase.",
-          "Principal stays fixed, but interest grows.",
-          "Principal grows, but interest stays fixed.",
-          "Both principal and interest decrease."
+          "₹7,260",
+          "₹6,000",
+          "₹6,600",
+          "₹7,200"
          ],
          "answer": 0,
          "why": {
-          "Both principal and interest decrease.": "This reverses the growth caused by compounding.",
-          "Principal grows, but interest stays fixed.": "This thinks interest can stay fixed while principal grows.",
-          "Principal stays fixed, but interest grows.": "This thinks interest can grow while principal stays fixed."
+          "₹7,200": "₹7,200 is simple interest: two separate ₹600 gains, not interest on the new ₹6,600.",
+          "₹6,600": "₹6,600 is the amount after only one year; the second year is missing.",
+          "₹6,000": "₹6,000 is the starting principal, with no interest added."
          },
-         "explanation": "The principal and interest both increase.",
+         "explanation": "First year: 10% of ₹6,000 is ₹600, giving ₹6,600. Second year: 10% is taken on ₹6,600, which is ₹660, giving ₹7,260, because interest added back earns interest too.",
          "f": [
           "6.7",
           "6.8"
@@ -55153,20 +55151,20 @@
           "case"
          ],
          "context": "A student prepares a display about a square of side 1 unit. The square can be made from two isosceles right triangles. The student identifies the side opposite the right angle as the hypotenuse. The display compares square PEAR with square REST. REST has twice the area of PEAR, and the area calculation gives 2 square units for REST. The student labels the hypotenuse c and needs to explain the place of √2.",
-         "prompt": "Which pair of bounds should the student use for a closer estimate of the hypotenuse?",
+         "prompt": "A unit square's diagonal is √2. Which statement correctly places √2?",
          "options": [
-          "1.414 and 1.42",
-          "1.414 and 1.415",
-          "1.41 and 1.42",
-          "1 and 2"
+          "Greater than 1.42, because 1.42² falls short of 2",
+          "Between 1.41 and 1.42, because 1.41² < 2 < 1.42²",
+          "Equal to 1.41, because 1.41² is almost 2",
+          "Less than 1.41, because √2 is below 2"
          ],
          "answer": 1,
          "why": {
-          "1.41 and 1.42": "These are the wider bounds and do not give the closer estimate.",
-          "1 and 2": "This pair is wider than the closer bounds for √2.",
-          "1.414 and 1.42": "This pair mixes one closer bound with a wider bound."
+          "Equal to 1.41, because 1.41² is almost 2": "1.41² = 1.9881, which is less than 2; √2 is slightly more than 1.41.",
+          "Less than 1.41, because √2 is below 2": "√2 is about 1.414, which is above 1.41.",
+          "Greater than 1.42, because 1.42² falls short of 2": "1.42² = 2.0164, which is greater than 2, so √2 is below 1.42."
          },
-         "explanation": "These are the stated closer bounds for √2.",
+         "explanation": "1.41² = 1.9881 and 1.42² = 2.0164. Since 2 lies between those squares, √2 lies between 1.41 and 1.42, because squaring positive numbers preserves order.",
          "anchor": "mathematics-g8-ch9-l2-t1",
          "focus": 0
         },
@@ -55243,21 +55241,21 @@
           "case"
          ],
          "context": "In the general diagram, the two equal sides have length a and the hypotenuse has length c. The area of square SQVU is twice the area of square PQRS. The designer uses the relationship between these squares to check the triangle’s side lengths. In one design, each equal side is 12 units. The text gives 16² = 256 and 17² = 289. A second design has two other sides of length 6, and its missing hypotenuse must also be checked.",
-         "prompt": "Which statement correctly expresses the relationship between the hypotenuse and an equal side in the general diagram?",
+         "prompt": "In an isosceles right triangle, the square on the hypotenuse has area 18 cm². What is each equal side?",
          "options": [
-          "The square of an equal side is twice the square of the hypotenuse.",
-          "The hypotenuse is twice as long as an equal side.",
-          "The square of the hypotenuse equals the square of an equal side.",
-          "The square of the hypotenuse is twice the square of an equal side."
+          "9 cm",
+          "6 cm",
+          "4.24 cm",
+          "3 cm"
          ],
          "answer": 3,
          "why": {
-          "The square of an equal side is twice the square of the hypotenuse.": "This reverses the roles of the hypotenuse and an equal side.",
-          "The hypotenuse is twice as long as an equal side.": "This confuses a squared relationship with a direct length relationship.",
-          "The square of the hypotenuse equals the square of an equal side.": "This omits the factor of 2 in the general relationship."
+          "9 cm": "9 is a², not a; take the square root of 9 to get the side length.",
+          "6 cm": "6 is half of the hypotenuse-square number 18; the relation gives a² = 9, so a = 3.",
+          "4.24 cm": "4.24 is about √18, the hypotenuse length, not the equal side."
          },
-         "explanation": "This restates c² = 2a² and matches the stated square-area relationship.",
-         "anchor": "mathematics-g8-ch9-l3-w2",
+         "explanation": "c² = 2a², so 18 = 2a² and a² = 9, giving a = 3 cm. The equal side is 3 cm because its square is half the square of the hypotenuse.",
+         "anchor": "mathematics-g8-ch9-l2-t1",
          "focus": -1
         },
         {
@@ -58163,15 +58161,15 @@
           "ratios",
           "spice mix"
          ],
-         "prompt": "Which ratio is given for Viswanath’s spice mix?",
+         "prompt": "A spice mix uses coriander : chillies : toor dal : fenugreek = 8 : 4 : 2 : 1. With 12 spoons of chillies, how many spoons of coriander?",
          "options": [
-          "4 : 2 : 1 : 0.5",
-          "8 : 4 : 2 : 1",
-          "8 : 4 : 1 : 2",
-          "8 : 2 : 4 : 1"
+          "32 spoons",
+          "24 spoons",
+          "6 spoons",
+          "16 spoons"
          ],
          "answer": 1,
-         "explanation": "This is the ratio given for Viswanath’s spice mix.",
+         "explanation": "The chillies term is 4, and 12 ÷ 4 = 3, so the scale factor is 3. Coriander is 8 × 3 = 24 spoons, because every term is multiplied by the same factor.",
          "src": [
           {
            "ch": 10,
@@ -58183,9 +58181,9 @@
           }
          ],
          "why": {
-          "4 : 2 : 1 : 0.5": "That is Puneet’s halved mix; Viswanath’s own spice mix is listed as 8 : 4 : 2 : 1 before any reduction.",
-          "8 : 2 : 4 : 1": "Swapping the middle terms gives 8 : 2 : 4 : 1, but Viswanath’s order is 8 : 4 : 2 : 1.",
-          "8 : 4 : 1 : 2": "Moving 1 and 2 changes the order; Viswanath’s ratio runs 8 : 4 : 2 : 1."
+          "32 spoons": "32 comes from 8 × 4, multiplying by the chillies term instead of by the scale factor 3.",
+          "16 spoons": "16 comes from doubling 8; the chillies went from 4 to 12, a factor of 3.",
+          "6 spoons": "6 is half of 12; coriander is the larger term, so it must be more than 12, not less."
          },
          "anchor": "mathematics-g8-ch10-l3-a1",
          "focus": -1
@@ -59766,15 +59764,15 @@
           "cement",
           "sets"
          ],
-         "prompt": "What amount of cement is needed for 20 such sets?",
+         "prompt": "A builder mixes cement and sand in the ratio 1 : 2. The batch has 90 units of mixture. How much cement is in it?",
          "options": [
-          "110 units",
-          "20 units",
-          "5.5 units",
-          "30 units"
+          "18 units",
+          "30 units",
+          "45 units",
+          "60 units"
          ],
          "answer": 1,
-         "explanation": "Multiplying the cement term by 20 gives 20 units of cement.",
+         "explanation": "The ratio 1 : 2 has 1 + 2 = 3 parts. Divide 90 by 3 to get 30 units per part; cement is 1 part, so it is 30 units, because both materials share the same part size.",
          "src": [
           {
            "ch": 10,
@@ -59785,6 +59783,11 @@
            "p": 59
           }
          ],
+         "why": {
+          "60 units": "60 is the sand share: 2 parts × 30, not the cement share.",
+          "45 units": "45 is half of 90, which would make cement and sand equal parts.",
+          "18 units": "18 comes from dividing 90 by 5; the ratio has 3 parts, not 5."
+         },
          "anchor": "mathematics-g8-ch10-l4-a1",
          "focus": -1
         },
@@ -60744,20 +60747,20 @@
           "deep",
           "interpret chart"
          ],
-         "prompt": "A pie chart shows a large Grade A slice and a smaller Grade E slice. What does this show?",
+         "prompt": "A pie chart shows five grades in the ratio 12 : 10 : 8 : 6 : 4. What angle does Grade E receive?",
          "options": [
-          "Grade A has more students than Grade E.",
-          "The chart tells us the exact student count.",
-          "Grade A and Grade E have equal student counts.",
-          "Grade E has more students than Grade A."
+          "36°",
+          "30°",
+          "40°",
+          "54°"
          ],
          "answer": 0,
          "why": {
-          "Grade A and Grade E have equal student counts.": "The slices have different sizes, so their shares differ.",
-          "Grade E has more students than Grade A.": "A smaller slice means fewer students, not more.",
-          "The chart tells us the exact student count.": "A pie chart shows proportions, not the exact number of students."
+          "40°": "40° uses one part as 10°; the 40 parts make one part 9°, so Grade E is 36°.",
+          "54°": "54° belongs to Grade D, which has 6 parts (6 × 9° = 54°).",
+          "30°": "30° would come from 4 parts of 7.5°; each part is 9° here."
          },
-         "explanation": "A larger slice means a larger proportion of students.",
+         "explanation": "The ratio has 12 + 10 + 8 + 6 + 4 = 40 parts, so one part is 360° ÷ 40 = 9°. Grade E is 4 parts, giving 4 × 9° = 36°, because its share is 4/40 of the circle.",
          "f": [
           "5.1",
           "5.3",
@@ -61839,20 +61842,20 @@
           "deep",
           "calculate"
          ],
-         "prompt": "A builder knows 4500 bricks need 5 workers. 18000 bricks need 20 workers. Which calculation gives the worker count?",
+         "prompt": "A 90 km journey takes 3 hours at 30 km/h. How long does the same journey take at 45 km/h?",
          "options": [
-          "Multiply 20 by 4500, then divide by 18000.",
-          "Multiply 5 by 18000, then divide by 4500.",
-          "Multiply 20 by 18000, then divide by 4500.",
-          "Multiply 5 by 4500, then divide by 18000."
+          "3 hours",
+          "2 hours",
+          "4.5 hours",
+          "1.5 hours"
          ],
          "answer": 1,
          "why": {
-          "Multiply 5 by 4500, then divide by 18000.": "This reverses the brick ratio, so it scales in the wrong direction.",
-          "Multiply 20 by 18000, then divide by 4500.": "This starts with the answer and makes the final count too large.",
-          "Multiply 20 by 4500, then divide by 18000.": "This reverses the ratio and starts from the final worker count."
+          "1.5 hours": "1.5 hours comes from dividing 45 by 30; the journey still covers 90 km, and 45 × 1.5 = 67.5 km.",
+          "4.5 hours": "4.5 hours multiplies the 3 hours by 1.5 instead of dividing, making faster travel slower.",
+          "3 hours": "3 hours is the time at 30 km/h; raising speed to 45 km/h must reduce the time."
          },
-         "explanation": "This uses the direct proportion between bricks and workers.",
+         "explanation": "Speed × time = 90 km for the journey. At 45 km/h, time = 90 ÷ 45 = 2 hours, because speed rises by a factor of 1.5 and time falls by the same factor.",
          "f": [
           "6.1",
           "6.2",
@@ -63904,20 +63907,20 @@
           "deep",
           "sequence"
          ],
-         "prompt": "You want the first Koch change on one side. Which plan works?",
+         "prompt": "An equilateral triangle has 3 cm sides. In one Koch step, each side is divided into thirds and the middle third is replaced by two equal segments. What is the new perimeter?",
          "options": [
-          "Divide into thirds, remove the middle, then raise a triangle.",
-          "Divide into thirds, raise a triangle, then keep the middle.",
-          "Divide into thirds, raise a triangle, then remove the middle.",
-          "Divide into halves, raise a triangle, then remove the middle."
+          "6 cm",
+          "18 cm",
+          "12 cm",
+          "9 cm"
          ],
          "answer": 2,
          "why": {
-          "Divide into halves, raise a triangle, then remove the middle.": "The side must be divided into three equal parts, not two.",
-          "Divide into thirds, raise a triangle, then keep the middle.": "The middle part is removed after the triangle is raised.",
-          "Divide into thirds, remove the middle, then raise a triangle.": "The triangle is raised before the middle part is removed."
+          "9 cm": "9 cm is the original perimeter; the Koch step lengthens each side from 3 cm to 4 cm.",
+          "18 cm": "18 cm doubles the perimeter, but each side grows from 3 cm to 4 cm, not 6 cm.",
+          "6 cm": "6 cm halves the perimeter; the construction adds segments instead."
          },
-         "explanation": "This follows the required order: divide, raise, then remove.",
+         "explanation": "Each 3 cm side becomes four equal 1 cm segments, so each side is 4 cm. The new perimeter is 3 × 4 = 12 cm, because the middle third is replaced by two segments, turning 3 parts into 4.",
          "f": [
           "2.7",
           "2.8",
@@ -63938,7 +63941,7 @@
           }
          ],
          "anchor": "mathematics-g8-ch11-l2-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -68013,20 +68016,20 @@
           "deep",
           "projection"
          ],
-         "prompt": "Sunlight shines straight down on a flat sheet. A cube sits above it. Is its shadow like a projection?",
+         "prompt": "Sunlight falls perpendicular to a flat sheet under a cube. Why can the shadow be treated as a projection?",
          "options": [
-          "No, because a shadow has no exact outline.",
-          "No, because sunlight is not a projector.",
-          "Yes, because every shadow is a side view.",
-          "Yes, because straight sunlight makes projection-like shadows."
+          "Shadows have no outline, unlike projections",
+          "Every shadow is just a side view of the object",
+          "Sunlight bends around the cube's edges",
+          "Perpendicular light makes the shadow match a projection"
          ],
          "answer": 3,
          "why": {
-          "No, because sunlight is not a projector.": "This mistake thinks sunlight cannot make a projection.",
-          "No, because a shadow has no exact outline.": "This mistake ignores that the shadow is exactly like a projection.",
-          "Yes, because every shadow is a side view.": "This mistake treats every shadow as a side view."
+          "Every shadow is just a side view of the object": "A shadow is not automatically a side view; the perpendicular sunlight makes it projection-like.",
+          "Shadows have no outline, unlike projections": "This is false: a shadow does have an outline, and perpendicular sunlight makes that outline match a projection.",
+          "Sunlight bends around the cube's edges": "Light does not bend around the cube; the straight rays cast the shadow."
          },
-         "explanation": "Straight sunlight makes the shadow look exactly like a projection.",
+         "explanation": "When sunlight falls perpendicular to the plane, the shadow is indistinguishable from a projection of the cube, because the parallel light rays meet the plane straight on.",
          "f": [
           "6.6",
           "6.7"
@@ -68042,7 +68045,7 @@
           }
          ],
          "anchor": "mathematics-g8-ch11-l6-a6",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -71284,20 +71287,20 @@
           "deep",
           "compare scaling"
          ],
-         "prompt": "Two equal lists change in different ways. One list doubles every value. The other multiplies every value by 5. What happens to their means?",
+         "prompt": "Two lists each have mean 6. One doubles every value; the other multiplies every value by 5. What are the new means?",
          "options": [
-          "Both means rise by one point.",
-          "The first becomes five times; the second doubles.",
-          "Both means stay exactly as they were.",
-          "The first doubles; the second becomes five times."
+          "6 and 6",
+          "12 and 11",
+          "8 and 11",
+          "12 and 30"
          ],
          "answer": 3,
          "why": {
-          "The first becomes five times; the second doubles.": "This swaps the two mean changes.",
-          "Both means stay exactly as they were.": "This mistake thinks changing every value leaves its mean unchanged.",
-          "Both means rise by one point.": "This mistake treats a scaling change as adding the same small amount."
+          "12 and 11": "12 is right for doubling; the second list's mean becomes 5 × 6 = 30, not 6 + 5 = 11.",
+          "8 and 11": "These add 2 and 5 to 6 instead of multiplying; multiplying every value multiplies the mean.",
+          "6 and 6": "Changing every value by the same factor changes the mean; it does not stay 6."
          },
-         "explanation": "Doubling doubles one mean; multiplying by 5 makes the other five times.",
+         "explanation": "Doubling every value doubles the mean: 6 × 2 = 12. Multiplying every value by 5 multiplies the mean by 5: 6 × 5 = 30, because scaling every value scales the total by the same factor.",
          "f": [
           "2.6",
           "2.7"
@@ -71494,15 +71497,15 @@
           "middle value"
          ],
          "title": "Choose the Median",
-         "prompt": "What is the median of the first collection shown?",
+         "prompt": "Six wrestlers weigh 5, 6, 8, 9, 11 and 12 kg. What is their median weight?",
          "options": [
-          "11",
-          "7",
-          "8",
-          "9"
+          "17 kg",
+          "8.5 kg",
+          "8 kg",
+          "9 kg"
          ],
-         "answer": 2,
-         "explanation": "The median of the first collection is 8.",
+         "answer": 1,
+         "explanation": "In order, the six values are 5, 6, 8, 9, 11, 12. The two middle values are 8 and 9, so the median is (8 + 9) ÷ 2 = 8.5 kg, because an even number of values has two middle values to average.",
          "src": [
           {
            "ch": 12,
@@ -71510,9 +71513,9 @@
           }
          ],
          "why": {
-          "7": "A value just below the middle is not the median, because an equal number of values lies below 8 and above it.",
-          "9": "This places the middle above 8 before any value is added, but 11 enters later and the first median stays 8.",
-          "11": "This treats the added value as the middle of the first collection, but 11 is included only afterward and the first median is 8."
+          "8 kg": "8 is only the lower middle value; with six values the median averages 8 and 9.",
+          "9 kg": "9 is only the upper middle value; the median averages both middle values.",
+          "17 kg": "17 is the sum of the two middle values, not their average."
          },
          "anchor": "mathematics-g8-ch12-l3-a5",
          "focus": -1
@@ -71642,15 +71645,15 @@
           "weight"
          ],
          "title": "Find the Missing Weight",
-         "prompt": "What is the missing wrestler's weight?",
+         "prompt": "Known wrestlers weigh 349 kg in total. With the missing wrestler the team weighs 392 kg. What is the missing weight?",
          "options": [
-          "43 kilograms",
-          "9.5 kilograms",
-          "11 kilograms",
-          "8 kilograms"
+          "741 kg",
+          "392 kg",
+          "43 kg",
+          "349 kg"
          ],
-         "answer": 0,
-         "explanation": "The equation gives w = 392 − 349 = 43. So the missing weight is 43 kilograms.",
+         "answer": 2,
+         "explanation": "The total 392 kg is made of the known 349 kg plus the missing weight w, so 349 + w = 392. Subtracting 349 gives w = 392 − 349 = 43 kg, because subtraction undoes the addition.",
          "derived": [
           "392 - 349 = 43"
          ],
@@ -71672,6 +71675,11 @@
            "p": 109
           }
          ],
+         "why": {
+          "741 kg": "741 comes from adding 392 and 349; the missing weight is the difference, not the sum.",
+          "349 kg": "349 kg is the total of the known wrestlers, not the missing one.",
+          "392 kg": "392 kg is the team's total; the missing weight is what remains after 349 kg."
+         },
          "anchor": "mathematics-g8-ch12-l3-a5",
          "focus": -1
         },
@@ -71918,20 +71926,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "A data set is arranged in order. Its median is 8. What must be true about 8?",
+         "prompt": "The ordered weights are 4, 7, 8, 9 and 15 kg. Why is 8 the median?",
          "options": [
-          "It has more values above it than below it.",
-          "It has equal values below and above it.",
-          "It has no values below or above it.",
-          "It has more values below it than above it."
+          "It is the most frequent value in the list",
+          "It is the middle value: two values are below and two above",
+          "It is the difference between 15 and 7",
+          "It is the average of 4 and 15, the smallest and largest"
          ],
          "answer": 1,
          "why": {
-          "It has more values below it than above it.": "This would mean more values lie below the middle.",
-          "It has more values above it than below it.": "This would mean more values lie above the middle.",
-          "It has no values below or above it.": "A median can have values on both sides of it."
+          "It is the average of 4 and 15, the smallest and largest": "The average of 4 and 15 is 9.5, not 8; the median is the middle value, 8.",
+          "It is the most frequent value in the list": "Every value appears once, so frequency does not pick 8; the middle position does.",
+          "It is the difference between 15 and 7": "15 − 7 = 8, but that coincidence does not make 8 the median; its middle position does."
          },
-         "explanation": "Equal numbers below and above 8 are needed for a median.",
+         "explanation": "In an ordered list of five values, the median is the middle value. Exactly two values, 4 and 7, lie below 8 and two, 9 and 15, lie above it, because the median has an equal number of values on each side.",
          "f": [
           "3.1",
           "3.2",
@@ -72006,20 +72014,20 @@
           "deep",
           "solve"
          ],
-         "prompt": "A wrestler’s weight is w kilograms. The weights give 349 + w = 392. Which calculation finds w?",
+         "prompt": "A wrestler's weight is w kg, and 349 + w = 392. Which calculation finds w?",
          "options": [
-          "Add 392 to 349.",
-          "Subtract 349 from 392.",
-          "Add 349 to 392.",
-          "Divide 349 by 392."
+          "Subtract 392 from 349: w = −43 kg",
+          "Subtract 349 from 392: w = 43 kg",
+          "Add 349 to 392: w = 741 kg",
+          "Divide 392 by 349: w = 1.12 kg"
          ],
          "answer": 1,
          "why": {
-          "Add 349 to 392.": "Adding another weight would make the total larger than 392.",
-          "Add 392 to 349.": "This gives the same addition in the wrong order.",
-          "Divide 349 by 392.": "Division does not undo the addition shown in the equation."
+          "Add 349 to 392: w = 741 kg": "Adding instead of subtracting makes w much too large; 349 must be removed from 392.",
+          "Subtract 392 from 349: w = −43 kg": "This subtracts in the wrong order and gives a negative value; 392 is the total to subtract 349 from.",
+          "Divide 392 by 349: w = 1.12 kg": "The equation adds 349; undoing addition needs subtraction, not division."
          },
-         "explanation": "Subtracting 349 from 392 leaves the missing 43 kilograms.",
+         "explanation": "To undo adding 349, subtract 349 from both sides: w = 392 − 349 = 43 kg, because subtraction is the inverse of addition.",
          "f": [
           "3.6",
           "3.7",
@@ -74499,20 +74507,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A 6-year-old averages 9.5 hours of sleep. Sleep falls through teenage years, then rises after 50. Which pattern fits?",
+         "prompt": "Manoj's activity strip uses 48 boxes for a full day, and each box shows 30 minutes. How many boxes show 6 hours of sleep?",
          "options": [
-          "About 9.5 hours at six, unchanged as teenagers, then more after 50.",
-          "About 9.5 hours at six, less as teenagers, then less after 50.",
-          "About 9.5 hours at six, less as teenagers, then more after 50.",
-          "About 9.5 hours at six, more as teenagers, then less after 50."
+          "24 boxes",
+          "18 boxes",
+          "12 boxes",
+          "6 boxes"
          ],
          "answer": 2,
          "why": {
-          "About 9.5 hours at six, more as teenagers, then less after 50.": "It reverses both the teenage fall and the later rise.",
-          "About 9.5 hours at six, unchanged as teenagers, then more after 50.": "It wrongly treats teenage sleep time as unchanged.",
-          "About 9.5 hours at six, less as teenagers, then less after 50.": "It wrongly keeps sleep falling after age 50."
+          "6 boxes": "6 boxes would cover only 6 × 30 = 180 minutes, or 3 hours.",
+          "24 boxes": "24 boxes is half a day (12 hours), not 6 hours.",
+          "18 boxes": "18 boxes would cover 18 × 30 = 540 minutes, or 9 hours."
          },
-         "explanation": "It follows the fall through teenage years and rise after 50.",
+         "explanation": "6 hours is 6 × 60 = 360 minutes. Each box is 30 minutes, so 360 ÷ 30 = 12 boxes, because each box covers half an hour.",
          "f": [
           "6.10",
           "6.11",
@@ -74533,7 +74541,7 @@
           }
          ],
          "anchor": "mathematics-g8-ch12-l6-a1",
-         "focus": 2
+         "focus": 1
         }
        ]
       },
