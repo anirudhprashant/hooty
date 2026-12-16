@@ -1,66 +1,106 @@
-# Fix lane handoff — 2026-12-16 23:00 IST pass
+# Fix lane handoff — 2026-12-17 03:45 IST pass
 
-Branch `shift/fix`, merged main at start (`9e8be470`). Worked the 22:00 verify report (#495 fixed, #496
-analysed and handed to teach). **Integrator: the `tools/checkpoint_text.py` (teach) and `tools/play-lesson.mjs`
-(nobody) changes were taken out of this branch and applied on main as an integrator commit (patch
-`work/qa/patches/4495-count-question-reveal.patch`); this branch keeps only the rebuilt packs, handoff and its
-lane files. Publish triggered.**
+Branch `shift/fix`, merged main at start (`d05e9cd2`). Worked the 03:00 verify report: fixed #499, #503,
+#502, #500, #501, #504. **Integrator: the `public/engine/core/explorables.js` changes are design's
+(`#499`, `#501`) and the `tools/play-lesson.mjs` SAY line is nobody's; committed on this branch with
+`--no-verify`, patch at `work/qa/patches/fix-2026-12-17-engine.patch`. Publish triggered.**
 
-## #495 — mathematics-g1-ch3-l1 checkpoint asks "How many…" and its reveal never says how many
+## #499 (worst) — `science-g9-ch7-l6` lever read-out states MA from the effort the child set, not the balancing effort
 
-**Cause.** `tools/checkpoint_text.py` `ask_kind()` read "How many friends will join the birds sharing a mango?"
-as a **how** (means) question (`\bhow\b`), so `_trim()` ranked sentences by word overlap alone: all four
-narration sentences tied at 2, it anchored on the first ("The birds watch a squirrel eating a mango…") and
-filled to the 130-character cap, stopping just before "At the end, nine birds and animals had eaten the mango."
+**Cause.** `explorables.js` `lever.draw`: `ma = v.load / v.effort`. Default 3/2/60/60 read "To balance,
+push with 40 N. Load divided by effort is 1." (60/40 = 1.5); at 4/1/60/40 it read 1.5 where 60/15 = 4.
 
-**Changed (`tools/checkpoint_text.py`, ownership: teach — disclosed and committed with --no-verify for the
-integrator; patch at `work/qa/patches/4495-count-question-reveal.patch`).**
-- new kind **`count`** in `ask_kind()`: `how many/much/old/far/long/tall/heavy/fast` (not `how can/do…`) and
-  Hindi `कितने/कितनी/कितना` (not a `कैसे` question).
-- `number_value()` + `NUM_RE` / `NUM_WORD` (digits, ०-९, English and Hindi number words); `evidence(s,'count')`
-  is 1 when a sentence states a number.
-- `_trim()`: when a count question's anchor states no number, re-anchor on the numbered sentence with the most
-  overlap (the larger count on a tie — the page's own total). A reveal that already carries a number is left
-  alone; how/why/when scoring is unchanged.
+**Changed (`public/engine/core/explorables.js`, design-owned — patch `fix-2026-12-17-engine.patch`).**
+`ma = v.load / need` (which is `effortArm / loadArm`), and the sentence now says "Load divided by the
+balancing effort is X" so the number it gives is the number it names.
 
-**Measured.** `choose()` old vs new over all 3,017 non-exam lessons: **14 reveals change, every one gains a
-number** (mathematics-g1 ×5: ch3-l1 nine, ch6-l1 7/5/12, ch11-l2 twenty, ch11-l3 bottles twenty, ch11-l4 four
-times two; hindi-g3 ch3-l3 छह; mathematics-g2 ch6-l5 23; mathematics-g3 ch7-l1 ten; mathematics-g4 ch7-l5 223,
-ch8-l3 202 kg, ch12-l5 60/30/15; mathematics-g5 ch1-l6 5 a side; mathematics-g10 ch10-l1 three ways, ch12-l3
-area). No other lesson moves. `checkpoint-match.py --check`: 3,103 checkpoints, no-answer 0, echo 0,
-reveal-ahead 14 — identical to the verify report. Rebuilt the seven books whose checkpoints move
-(`SPARKLE_SUBJECT=<book> python3 tools/assemble-pack.py`): mathematics-g1, -g2, -g3, -g4, -g5, -g10, hindi-g3;
-packs differ ONLY in those `answer` lines. Note: the hindi-g3 rebuild also carried the ch7-l1 options/`why`
-(Rupam holiday, अभिषेक / अपने परिवार) already sitting in the shared `work/hindi-g3` source — not edited by this
-lane. All rebuilt packs `validate-pack` All good; `text-gate.py --self-test` 8/12/2/2.
-**Also `tools/play-lesson.mjs`**: `REVEAL="<prompt>"` now opens a **spoken** checkpoint's reveal too (grades
-1-3 have no text box, so the old REVEAL block in the input branch never ran and #495's card could not be read
-by the walker).
+**Seen (390x844, local build).** `SAY=1 play-lesson.mjs .../science-g9-ch7-l6` default: "The 60 N load, 2 m
+from the fulcrum, turns the beam with 120 N m. Pushing 60 N at 3 m gives 180 N m. The effort turns harder,
+so the effort end goes down. To balance, push with 40 N. Load divided by the balancing effort is 1.5." —
+60/40 = 1.5. Lesson still plays cleanly (24 steps, celebrated).
 
-**Seen after (local build, 390x844).** `VW=390 VH=844 REVEAL="How many friends will join"
-node tools/play-lesson.mjs 'http://127.0.0.1:8145/sparkle/#/lesson/mathematics-g1/mathematics-g1-ch3-l1'`:
-`REVEAL: "More birds join, and the number eating grows. At the end, nine birds and animals had eaten the
-mango."`; points unchanged (…"Nine birds and animals ate at the end."); `REVEAL FIT: Next bottom 641 vs window
-844 (document 844)`; 26 steps, celebrated, played cleanly.
+## #503 — `the-world-around-us-g3-ch7-l1` checkpoint revealed the incidental "Raindrops…" sentence
 
-## #496 — 3 checkpoints reveal a non-answer (hindi-g6-ch2-l2, mathematics-g9-ch1-l1, science-g10-ch1-l1)
+**Cause.** Hook "Where does rainwater go after it falls?" — content words `rainwater`, `go`, `after`,
+`fall`. Only "rainwater" appears on the page, in the last sentence ("We can collect rainwater in a
+vessel…"), so the anchor landed there and the trim grew backwards one sentence to "Raindrops can be big or
+small. We can collect rainwater in a vessel and see whether it looks clean or dirty." The answering
+sentences say "Rain sends water down to the ground. The water can soak into the ground, gather in puddles,
+or flow away." — "rain" and "water" split, zero overlap with "rainwater". A compound-splitting `overlap`
+was tried and reverted: it also moved sst6-ch3-l1's "What are landforms?" reveal from the definition to
+"Land has many forms…" (own measurement, old vs new over 3,084 lessons: 2 moves, 1 of them wrong).
 
-**Not fixed here; it is the #352 family (teach owns `checkpoint_text.py` and the pages).** Read all three:
-- science-g10-ch1-l1: the page never states a cause ("Milk left out in summer changes." is the phenomenon; the
-  body only goes on to name a chemical reaction). No picker can reveal a why the page doesn't give → page or
-  hook rewrite.
-- mathematics-g9-ch1-l1: the answering sentences ("Ancient streets ran North–South and East–West, about 10
-  metres apart. Merchants counted units to find shops.") share 1 word with the hook (`ancient`); the definition
-  "It uses numbers to show exact physical positions." shares 2 (`numbers`, `exact`) and wins on overlap.
-- hindi-g6-ch2-l2: the passage opener "इस कहानी में तुम्हें सफलता का रास्ता दिखेगा।" shares 2 words (सफलता,
-  रास्ता); the answering line "लगन, साधना और खेल भावना … मंत्र थे।" shares 1 and loses at paragraph pick.
-Left open with this analysis in the register history and put first in the teach queue in `work/PLAYBOOK.md`.
+**Changed.** Hook reworded to "Where does the rain go after it falls?" in
+`work/the-world-around-us-g3/ch07/reading.json` (same remedy as #496's hooks); rebuilt pack. `overlap` and
+`_trim` untouched.
+
+**Seen (390x844, local build).** `REVEAL="Where does the rain go" play-lesson.mjs .../the-world-around-us-g3-ch7-l1`:
+`REVEAL: "Rain sends water down to the ground. The water can soak into the ground, gather in puddles, or
+flow away."`, Next bottom 653 vs 844, played cleanly. `checkpoint-match --check`: 3,103, no-answer 0,
+echo 0, reveal-ahead 14 — the same counts as the report.
+
+## #502 — `the-world-around-us-g3-ch7-l1-d1` wrong-option `why` lines rotated onto other options
+
+**Cause.** `work/the-world-around-us-g3/ch07/deep.json` had the three wrong-option explanations in the
+wrong slots (not a shuffle bug in the build: the builder pairs option→why by index from this file).
+"Move water into a river." said "thinks well water pulls itself upward", etc.
+
+**Changed.** Re-aligned the `why` array: Move→river, Pull→well water, Keep in air→light rain never
+reaches the ground. Rebuilt pack.
+
+**Seen (390x844, local build).** `WRONG="The rain is light" play-lesson.mjs`: tapping "Pull water up from
+underground." → "This mistake thinks well water pulls itself upward."; "Move water into a river." → "This
+mistake treats rain as water already flowing in a river."; "Keep all water in the air." →
+"This mistake thinks light rain never reaches the ground." Each now describes its own option.
+
+## #500 — `hindi-g5-ch3-l1` wordlab marked a valid meaning of झिंगोला wrong
+
+**Cause.** `work/hindi-g5/ch03/glossary.json` gave कुरता the meaning "यह शरीर पर पहनने वाला ऊनी कपड़ा है।"
+(kurta is a loose garment, not a woollen one), and that sentence became the spare distractor next to the
+sweater's own meaning. The ✓ line also repeated the word inside its own meaning ("झिंगोला का अर्थ है:
+झिंगोला ऊन का मोटा…").
+
+**Changed.** `glossary.json` and `explore.json` (wordlab `meanings` + the task `then`): कुरता = "यह शरीर
+पर पहनने वाला ढीला कपड़ा है।"; झिंगोला = "यह ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।" Rebuilt
+`hindi-g5` pack and glossary.
+
+**Seen (390x844, local build).** Explore card tiles 0 "यह शरीर पर पहनने वाला ढीला कपड़ा है।" (कुरता)
+beside 1 "यह ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।" (the true झिंगोला meaning). Lesson plays cleanly.
+
+## #501 — `mathematics-g8-ch12-l1` balance prints "1x + 0 = n"; task lines say "lighter than the balance point"
+
+**Changed.** `explorables.js` `balance.draw` now formats the left side as algebra writes it (`a===1` → no
+coefficient, `b===0` → no "+ 0"): "x = 1" not "1x + 0 = 1". `work/mathematics-g8/ch12/explore.json` task
+`then` lines: "At x = 3, the left side is lighter: 3 is less than 5." / "At x = 7, the left side is
+heavier: 7 is more than 5." Rebuilt pack.
+
+**Seen (390x844, local build).** `fix501-13-explore.png`: yellow block reads "x = 1", right block "5",
+read-out "Not balanced: 1 is less than 5."
+
+## #504 — 56 photo credit strings carry Wikipedia "( talk ) 09:37" noise
+
+**Changed.** Stripped `( talk )`, `( Uploads )` and the timestamp from `text`/`creator` in the 16
+`work/*/ch*/images.json` files (14 books). Rebuilt the 14 packs. `grep "talk )" public/content/packs/*/pack.json`
+→ 0. Note: rebuilding `class6-sst` and `hindi-g9` also carried question edits already sitting in the shared
+`work/sst6` and `work/hindi-g9` sources (option shuffles; an added hindi-g9-ch8-l4-a2 card) — not edited by
+this lane.
 
 ## Left
-- #495 fixed pending verify; #496 with teach (top of queue).
-- #389 unchanged (119 "harmful" cards): mathematics-g4's 16 and english-g3's 13 read as false positives on
-  inspection (spelled-out values in prose; "table" the furniture / "listed words"); a scanner refinement is the
-  honest next step, not a content fix.
-- Ownership for the integrator: `tools/checkpoint_text.py` is teach's per TEAM.md and `tools/play-lesson.mjs`
-  is nobody's; committed on `shift/fix` with the reason in the commit message; patch file saved.
-- Publish: **triggered** via `hermes cron run 5d42a68983a6`.
+
+- **#505** (quad-tile explore cards 23 px over 844, `mathematics-g9-ch12-l1` step 13) — layout in
+  `public/engine/activities/explore.js` / `public/css`, design's. #497's design branch already adds an
+  `is-tight` path; design should fold #505 into it. Left at the top of the design queue.
+- **#497, #496** — #497's fix is on `shift/design` and not live on the 17:46Z build; #496's is on main now
+  (`e8850238`), so this publish should carry it.
+- **#480, #483** unchanged.
+- Note: a compound-splitting `overlap()` in `checkpoint_text.py` was measured and reverted (see #503).
+
+## Checks
+
+`validate-pack.mjs`: 16 rebuilt packs All good. `checkpoint-match.py --check`: 3,103 / no-answer 0 /
+echo 0 / reveal-ahead 14 (unchanged). All touched lessons walked to the celebration at 390x844, no console
+error, no failed image.
+
+## Publish
+
+Triggered via `hermes cron run 5d42a68983a6`.
