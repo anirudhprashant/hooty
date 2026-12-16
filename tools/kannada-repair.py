@@ -639,8 +639,16 @@ def refuse(reason):
     return None
 
 
-def accepts(text):
-    """The line as reading text, or None when a stray glyph or a broken mark order is still in it."""
+def accepts(text, trust=False):
+    """The line as reading text, or None when a stray glyph or a broken mark order is still in it.
+
+    `trust` marks a line that arrived with no glyph of the font in it at all (no latin-1 residue, no Latin
+    key). Such a line is the converter's own reading of the page, not a repair choice: the vocabulary floors
+    below exist to stop a rebuilt key from landing on a word no book prints, and they refuse the book's own
+    drills whenever the drill is made of one- and two-letter words (`ಪದ ಯಮ ಉಡ ಜಡ ಪಟ ಚರ`, the `ಕ್ ಖ್ ಗ್` rows,
+    the folk songs set one syllable to a token). Skipping the floors for those lines restores the printed
+    exercise without loosening anything about a rebuilt glyph, which still goes through the full gate.
+    """
     global REFUSAL
     REFUSAL = None
     text = ' '.join(text.split())
@@ -673,7 +681,8 @@ def accepts(text):
     # A word can end on a virama: the books print `ಸೆಪ್ಟಂಬರ್`, `ಪೊಲೀಸ್`, `ಸರ್`, `ಪಟೇಲ್` and seventy more like
     # them in clean type, so "no word ends on a bare virama" was false and held back whole lines of month names.
     # What a torn line produces is a token ending in a virama that is not a word, so the vocabulary decides.
-    if any(token.strip(PUNCT).endswith('\u0CCD') and not known(token.strip(PUNCT)) for token in text.split()):
+    if not trust and any(token.strip(PUNCT).endswith('\u0CCD') and not known(token.strip(PUNCT))
+                         for token in text.split()):
         return refuse('bare-virama')
     # The PDF sometimes prints the same ending twice in a row ("ನನ್ನ ನ್ನು" for ನನ್ನನ್ನು). The tell is the
     # overlap: the next token opens with the conjunct the previous one closes on. A real pair of words that
@@ -696,21 +705,23 @@ def accepts(text):
                 and (earlier, later) not in LEGAL_PAIRS):
             return refuse('two-signs')
     words = [word for word in WORD.findall(text) if len(word) >= 2]
-    if len(words) < 3:
+    if not trust and len(words) < 3:
         return refuse('too-few-words')
     # No Kannada line opens on a case ending. `ದಲ್ಲಿ ನೀಡಿರುವ ಅಕ್ಷರಗಳ` is the tail of a sentence whose head was
     # cut off at the page break, and every word in it is real; the tell is the first: a bare `ದಲ್ಲಿ`, `ಗಳ` or
     # `ನ್ನು` only ever hangs off a word before it. Without this the gate put a dozen such tails back.
     first = text.split()[0]
-    if first in ENDINGS or first.rstrip('.,;?!') in ENDINGS:
+    if not trust and (first in ENDINGS or first.rstrip('.,;?!') in ENDINGS):
         return refuse('opens-on-ending')
     # A plural suffix cannot stand alone in prose, mid-line or not: `ಗಳು` and `ಗಳಲಿ` are the page's own space
     # printed inside a word (ಅಕ್ಷರಗಳಲ್ಲಿ reached the page as `ಅಕ್ಷರ ಗಳಲಿ`, and a join then wrote it back as
     # two words). The space is a wrong split that reads as real words and passes the corpus test, so it is
     # refused here and the line waits for a proof that puts the word back together. Only these two exact
     # tokens are named: a word may start with `ಗಳ` (ಗಳಿಸು, ಗಳಿಕೆ), so the test cannot be a prefix.
-    if any(token.strip(PUNCT) in ('ಗಳು', 'ಗಳಲಿ') for token in tokens[1:]):
+    if not trust and any(token.strip(PUNCT) in ('ಗಳು', 'ಗಳಲಿ') for token in tokens[1:]):
         return refuse('plural-split')
+    if trust:
+        return text
     # Three of the line's words must already stand somewhere in a clean paragraph. That is what separates a
     # repaired sentence from a plausible-looking pile of syllables: the chart debris above can never pass it.
     # Three, not two, since the corpus began taking anusvara words: a torn line could hit two by luck
@@ -838,7 +849,7 @@ def readings(token, fixups):
     return out
 
 
-def read_line(text, fixups):
+def read_line(text, fixups, trust=False):
     """The line as reading text, or None when a token holding a font key has no printed reading.
 
     A word the font set in two glyph runs reaches the page with a space inside it (`ಕರೆ` at the end of one
@@ -848,13 +859,13 @@ def read_line(text, fixups):
     that makes the line read — because a second merge in the same line would be a different repair and this
     gate is not the place to guess which.
     """
-    line = read_line_words(text, fixups)
+    line = read_line_words(text, fixups, trust)
     if line:
         return mend_spaces(line, fixups)
     tokens = text.split()
     for index in range(len(tokens) - 1):
         joined = tokens[:index] + [tokens[index] + tokens[index + 1]] + tokens[index + 2:]
-        line = read_line_words(' '.join(joined), fixups)
+        line = read_line_words(' '.join(joined), fixups, trust)
         if line:
             return mend_spaces(line, fixups)
     return None
@@ -879,6 +890,14 @@ def mend_spaces(text, fixups):
     while index < len(tokens) - 1:
         first, second = tokens[index], tokens[index + 1]
         core_first, core_second = first.strip(PUNCT), second.strip(PUNCT)
+        # A punctuation mark between two tokens is the book's list separator, not a torn word: welding the
+        # comma-stripped halves of `ಣ, ನ, ಮ` into `ನಮ` invented a word on 16 Dec when the nasal keys were
+        # repaired. Both halves must be bare Kannada slices and at least two letters long, so two one-letter
+        # list items can never join into a printed word by accident.
+        if (not re.fullmatch('[\u0C80-\u0CFF]+', first) or not re.fullmatch('[\u0C80-\u0CFF]+', second)
+                or len(core_first) < 2 or len(core_second) < 2):
+            index += 1
+            continue
         # A case tail can be welded onto the word before it, and so can a fragment that cannot stand as a word
         # at all. Welding two ordinary printed words that happen to join into a third printed word is how
         # `ನಡೆ ನುಡಿ` became `ನಡೆನುಡಿ` — two words of the book's own prose run together because the compound
@@ -898,7 +917,7 @@ def mend_spaces(text, fixups):
     return ' '.join(tokens)
 
 
-def read_line_words(text, fixups):
+def read_line_words(text, fixups, trust=False):
     """Put the font's keys back, and accept the line only when every rebuilt token is a word the books print.
 
     The gate is the books' own vocabulary: a token holding a font key is not a guess, it is one of the few
@@ -941,12 +960,12 @@ def read_line_words(text, fixups):
             return None                               # a key no printed word supports: wait, do not guess
         holes.append((index, options))
     if not holes:
-        return accepts(swap_marks(' '.join(tokens)))
+        return accepts(swap_marks(' '.join(tokens)), trust)
     for combo in itertools.product(*[options for _, options in holes]):
         trial = list(tokens)
         for (index, _), reading in zip(holes, combo):
             trial[index] = reading
-        candidate = accepts(swap_marks(' '.join(trial)))
+        candidate = accepts(swap_marks(' '.join(trial)), trust)
         if candidate:
             return candidate
     return None
@@ -1153,6 +1172,14 @@ def merge_torn(text, fixups):
     return [' '.join(tokens[:start] + [reading] + tokens[end:])]
 
 
+# The alphabet lesson's dead-consonant rows print the halant form with the virama copied before the letter
+# (`ïP ïQ` becomes `್ಕ ್ಖ`), because the Nudi font draws the dead consonant from its subscript sign. A line
+# that is nothing but three or more of those tokens is the book's own chart, and Unicode writes each dead
+# letter consonant first (`ಕ್`); no word of Kannada prose opens on a virama, so the swap is safe when the
+# whole line is the chart and cannot touch a torn tail inside a sentence.
+DEAD_ROW = re.compile(r'^(?:\s*\u0CCD[\u0C95-\u0CB9]){3,}\s*$')
+
+
 def clean_candidate(text, fixups, chart=True, band=True):
     """A repaired line, or None while a stray glyph is still in it, or when the result is not real Kannada.
 
@@ -1162,6 +1189,22 @@ def clean_candidate(text, fixups, chart=True, band=True):
     join exists to recover. `ಎಚg ್ಚ U` + `À ೂ` came back as nothing at all with it on, and dropping a word is
     worse than leaving the line damaged.
     """
+    # A line with no stray glyph of the font in it is the converter's own reading of the page, not a rebuild.
+    # Its vocabulary floors may be skipped (see accepts); a line carrying any residue or Latin key still has
+    # to prove every rebuilt word against the books. An exact override is the same kind of certainty: once
+    # the file's own replacements leave no stray glyph behind, nothing in the line was guessed.
+    # The two Nudi keys the table has no `À` form for survive as plain `Y` and `k` (BASE documents that they
+    # are ಙ and ಞ everywhere in these books, and the alphabet rows print them as `ಅಂ ಅಃ Y k`), so the bare
+    # tokens (and the keys inside a torn token) become the two letters before the gate looks at the line.
+    if re.search('[\u0C80-\u0CFF]', text):
+        text = re.sub(r'(?<![A-Za-z])Y(?![A-Za-z])', '\u0C99', text)
+        text = re.sub(r'(?<![A-Za-z])k(?![A-Za-z])', '\u0C9E', text)
+    probe = text
+    for glyph, replacement in (fixups or {}).items():
+        probe = probe.replace(glyph, replacement)
+    trust = not re.search(r'[A-Za-z\u0080-\u00FF]', probe)
+    if DEAD_ROW.match(text):
+        text = re.sub(r'\u0CCD([\u0C95-\u0CB9])', lambda m: m.group(1) + '\u0CCD', text)
     if band:
         text = band_free(text, chart_debris=chart)
     text, certain = rebuild_signs(reorder(text))
@@ -1180,10 +1223,10 @@ def clean_candidate(text, fixups, chart=True, band=True):
     # order the corpus had already learned, and the vocabulary gate refused the right word.
     for glyph, replacement in (fixups or {}).items():
         text = text.replace(glyph, replacement)
-    line = read_line(text, fixups)
+    line = read_line(text, fixups, trust)
     if not line:
         for variant in merge_torn(text, fixups):
-            line = read_line(variant, fixups)
+            line = read_line(variant, fixups, trust)
             if line:
                 break
     if line:
@@ -1191,7 +1234,7 @@ def clean_candidate(text, fixups, chart=True, band=True):
         # word is the only proof it accepts, but the join still costs a word of the line, and accepts() wants
         # three of them, so the finished line goes back through the gate rather than past it.
         merged = mend_spaces(line, fixups)
-        return accepts(merged)
+        return accepts(merged, trust)
     return None
 
 
@@ -1581,12 +1624,21 @@ def key_damage(text):
     `ಮೈದಾನzಲಿ`, `ಪತಿP್ರ ಂ`, `ಕೋಪUೂ`). A token holding both Kannada and Latin is damage in every book here,
     and no shipped paragraph has one except these, so the test is exact: an all-Latin token (a code, a name)
     is left alone, a mixed one is not.
+
+    Two exceptions the corpus itself proves. The textbook's pluta/elongation mark is a Latin `s` (or `ss`)
+    printed in a Latin font and named in the book's own words ("ಇಲ್ಲಿ (s) ಎಂದು ಗುರುತಿಸಲ್ಪಟ್ಟ ಆ, ಏ ಅಕ್ಷರಗಳು",
+    ಮಗ್ಗದ ಸಾಹೇಬ p23), so a token whose only Latin is `s` is notation, not a key. And the two Nudi keys
+    `Y`/`k` stand alone as letters in the alphabet rows and nasal lists (`Y, k, ಣ, ನ, ಮ`), which is the
+    same damage as a torn key inside a word and is repaired with it (`clean_candidate` maps them to ಙ/ಞ).
     """
+    has_kannada = bool(re.search('[\u0C80-\u0CFF]', text))
     for token in text.split():
         core = token.strip(PUNCT)
         if not any('\u0C80' <= char <= '\u0CFF' for char in core):
+            if has_kannada and core in ('Y', 'k'):
+                return True
             continue
-        if re.search('[A-Za-z\u0080-\u00FF]', core):
+        if re.search('[A-Za-z\u0080-\u00FF]', core.replace('s', '')):
             return True
     return False
 
