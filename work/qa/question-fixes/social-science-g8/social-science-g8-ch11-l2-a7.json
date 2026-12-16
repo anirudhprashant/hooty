@@ -1,0 +1,37 @@
+{
+ "book": "social-science-g8",
+ "lesson": "social-science-g8-ch11-l2",
+ "id": "social-science-g8-ch11-l2-a7",
+ "fails": [
+  "no-reason-given",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many judges serve with the Chief Justice?",
+  "options": [
+   "26",
+   "65",
+   "5",
+   "33"
+  ],
+  "answer": 3,
+  "explanation": "The Supreme Court has one Chief Justice and 33 judges."
+ },
+ "after": {
+  "prompt": "A student says the Supreme Court has 33 judges in total, including the Chief Justice. What is the correction?",
+  "options": [
+   "There are 33 judges, and the Chief Justice is one of them.",
+   "The Chief Justice serves with only 5 other judges.",
+   "The Chief Justice serves with 33 other judges.",
+   "There are 65 judges because judges retire at that age."
+  ],
+  "answer": 2,
+  "explanation": "The Supreme Court has one Chief Justice and 33 other judges, so the court has 34 judges in all rather than 33.",
+  "why": {
+   "There are 33 judges, and the Chief Justice is one of them.": "The page gives 33 judges serving with the Chief Justice, so the Chief Justice is not counted among those 33.",
+   "The Chief Justice serves with only 5 other judges.": "This confuses the five-year High Court qualification with the number of judges.",
+   "There are 65 judges because judges retire at that age.": "65 is the retirement age on the page, not the number of judges."
+  }
+ },
+ "why": "old numeric recall became a correction of a student's off-by-one count"
+}
