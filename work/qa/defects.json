@@ -1,5 +1,5 @@
 {
- "next": 481,
+ "next": 483,
  "items": [
   {
    "id": 1,
@@ -9785,6 +9785,28 @@
    "found_at": "2026-12-16 16:10",
    "status": "open",
    "evidence": "The page says nothing about a resource curse or resource-based industries; the correct option \"Plenty need not bring wealth; India developed resource-based industries\" and its old explanation are unsupported. A bulk rewrite was rejected on the lane read and cached as rejected-on-lane-read; #43 unanswerable list does not include this id.",
+   "history": []
+  },
+  {
+   "id": 481,
+   "title": "Four Kannada g1 warm-up headings '(ಪಾಠ - N : ಪಾಠಪೂರ್ವ ಚಟುವಟಿಕೆ)' fall back into damaged after every cut: ktbs-book clean_line strips 'ಪಾಠ - N' and then refuses the 2-word remnant",
+   "where": "tools/ktbs-book.py clean_line() HEADER strip + lessons_of() warm-up page skip; work/kannada-g1/kn/ch01, ch02, ch03, ch06 damaged[]; page lines work/kn/kannada-g1/p1-01-p021.txt:1, p026:1, p030:1, p049:1",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-16 16:53",
+   "status": "open",
+   "evidence": "16 Dec 16:35 pass: after 'python3 tools/ktbs-book.py --all' 49 damaged, 4 of them these headings: '(ಪಾಠ - 2 : ಪಾಠಪೂರ್ವ ಚಟುವಟಿಕೆ)' (ch01), '(ಪಾಠ - 3 …)' (ch02), '(ಪಾಠ - 4 …)' (ch03), '(ಪಾಠ - 7 …)' (ch06). clean_line: HEADER matches 'ಪಾಠ - 2' at offset 1 (<60), strips it, leaves 'ಪಾಠಪೂರ್ವ ಚಟುವಟಿಕೆ)' = 2 WORD tokens < 3 → None; the damaged recorder then re-adds the raw line because it has 3. --apply accepts it and puts it in the cut ('4 lines put back', candidate == page line), so write_pages has nothing to write and the next ktbs-book run drops all 4 again (the 03:04 pass ended at 45, not 49). They are real printed page headings for the next lesson's pre-lesson activity, and that warm-up page sits in the previous lesson's page range (activities land at the end of the wrong lesson). Same threshold loses any refused line under 3 WORD tokens with no damaged record: an override that removed the only latin-1 glyph from 'ಅಮ¼್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |' made the 2-token line vanish from the cut (reverted). Fix belongs in ktbs-book: accept/keep the bracketed warm-up heading and start the next lesson at that spread, and park every refused line as damaged regardless of WORD count.",
+   "history": []
+  },
+  {
+   "id": 482,
+   "title": "The 15 'clean-labelled font key' Kannada lines are mostly the book's own pluta 's' (Latin s, deliberate) — only 2 are unexplained",
+   "where": "work/kannada-g5/kn/ch08 (4 'ss' folk-song lines), kannada-g6/kn/ch01 'ಆss ಓss', kannada-g8/kn/ch01 'ಅಣ್ಣಾs'/'ಮಕ್ಕಳೇs'/'… (s) …', kannada-g9/kn/ch06 'ಅದs!'/'ಹೇಳಿದರಿದನs?'/'ಗೊತ್ತಿಲ್ಲs?', kannada-sl-g10/kn/ch08 'ಮೂಡಿs'/'ಚೆಂದಿರs'/'ಬಾಳೆs'; unexplained: kannada-sl-g6/kn/ch13 'vೀಗಿನ', kannada-g8/kn/ch04 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ'",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-16 16:53",
+   "status": "open",
+   "evidence": "16 Dec 16:35 pass, tools/kannada-repair.py --report '15 more lines are filed as clean but still print a font key': key_damage() flags any Latin letter inside a Kannada word, and 13 of the 15 are the schoolbook's pluta/elongation mark, set in Latin type on purpose. PDF font spans: g6 p1-01.pdf p19 'ss' in Vrinda next to the Nudi text; g8 p1-01.pdf p23 TimesNewRomanPSMT 's' and '‘s’' in the sentence that defines it — ‘s’ ಪ್ಲುತಸ್ವರದ ಸಂಕೇತವಾಗಿದೆ; g5 p2-01.pdf p32 'ss' BookmanOldStyle; sl-g10 p2-01.pdf p35-36 's' MinionPro-Regular; g9 p2-01.pdf p18 'CzÀs' is the Nudi01k s glyph in the play's dialogue. Nothing to repair and nothing may be deleted. Two lines are really corrupt and stay waiting: 'vೀಗಿನ' (sl-g6 ch13: base key v = ತ gives ತೀಗಿನ, not in the 68k corpus) and 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' (g8 glossary, Nudi01kBold sÁå¸À, glyph s unknown). Suggestion: key_damage()/report() can exempt s/ss that is not the second half of an aspirate key (q/z/¥/¨ + s), or report those separately, so the next pass does not chase 13 non-defects.",
    "history": []
   }
  ]

@@ -1753,6 +1753,12 @@ def fixups_into_pages(slug=None, dry=False):
     form it has ever seen and the right one is refused as unproven. The mappings correct the page
     first; after the next cut the corpus carries the right forms, and the repair gate can prove words
     it used to refuse.
+
+    One hazard learned on 16 Dec: an override that removes the last latin-1 glyph from a short damaged
+    line can drop it below ktbs-book's ">= 3 WORD tokens" bar for `damaged` (clean_line needs 3 too), so
+    the next cut neither reads it nor parks it and the line vanishes from the lesson. Seen with
+    'ಅಮ¼್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |' → 'ಅಮಳ್ಗಳ್ …' (2 words), reverted; defect #481. Before overriding the
+    only glyph of a line, count its Kannada words: three are needed for the cut to keep it either way.
     """
     fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
     files = lines = replacements = 0
