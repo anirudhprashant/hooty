@@ -1190,9 +1190,12 @@ export const KITS = {
     grades: [1, 3], perChapter: { 1: 6 }, match: [/counting \d+ to \d+|\d+ to \d+/, /\bwritten as\b/, /\btens? frames?\b/, /\bnumber (names?|list)\b/, /\bmissing numbers?\b/, /\beach box can hold ten\b|\btens\b/],
     title: 'Count to a hundred', takeaway: 'Every full row is a ten: tens and ones tell you the number, and the number name says it in words.',
     tasks: [
-      { say: 'Show thirty six. How many tens and ones?', when: 'n == 36', then: 'Thirty Six is 3 tens and 6 ones.' },
+      // Number names in a sentence are lowercase and hyphenated, the same as the widget prints them (thirty-six)
+      // and the same as the chapter's own text. The number 48 also lives past the widget's opening 36, so its
+      // challenge can be reached: a `when` already true at the start is dropped by auto-explore.
+      { say: 'Show forty-eight. How many tens and ones?', when: 'n == 48', then: 'Forty-eight is 4 tens and 8 ones.' },
       { say: 'Show fifty: five full rows.', when: 'n == 50', then: 'Fifty is 5 tens and no ones.' },
-      { say: 'Show twenty five.', when: 'n == 25', then: 'Twenty Five is 2 tens and 5 ones.' },
+      { say: 'Show twenty-five.', when: 'n == 25', then: 'Twenty-five is 2 tens and 5 ones.' },
       { say: 'Fill every row: show one hundred.', when: 'n == 100', then: 'Ten tens make one hundred.' },
     ],
   },
