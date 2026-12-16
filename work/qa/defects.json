@@ -1,5 +1,5 @@
 {
- "next": 479,
+ "next": 480,
  "items": [
   {
    "id": 1,
@@ -3437,7 +3437,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-01 02:32",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "87 of the 401 recall-only flags carried a digit, e.g. 'What is half of 18?' and 'What is the ones total when you add 36 and 47?'. A digit plus an operation word now exempts the prompt; recall-only 401 -> 385. The remaining digit cases are genuine recall ('How many coconuts can give 1 litre of oil?' where the chapter states 8)",
    "history": [
     {
@@ -3445,11 +3445,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "RECALL skipped when the prompt has a digit and an operation word; recall-only 401 -> 385, and ch6-l3-a6 ('the ones total when you add 36 and 47') now scores clean"
+    },
+    {
+     "at": "2026-12-16 11:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build a33a3370: question-audit over the published packs reads recall-only 163 site-wide (mathematics-g2 2), down from 385 after the digit+operation exemption; arithmetic 'How many/What is' prompts no longer flagged."
     }
    ],
    "fixed_at": "2026-12-01 02:32",
    "fix_commit": "60ab2817",
-   "fix_evidence": "RECALL skipped when the prompt has a digit and an operation word; recall-only 401 -> 385, and ch6-l3-a6 ('the ones total when you add 36 and 47') now scores clean"
+   "fix_evidence": "RECALL skipped when the prompt has a digit and an operation word; recall-only 401 -> 385, and ch6-l3-a6 ('the ones total when you add 36 and 47') now scores clean",
+   "verified_at": "2026-12-16 11:17",
+   "verify_evidence": "Live build a33a3370: question-audit over the published packs reads recall-only 163 site-wide (mathematics-g2 2), down from 385 after the digit+operation exemption; arithmetic 'How many/What is' prompts no longer flagged."
   },
   {
    "id": 150,
@@ -3539,7 +3547,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-01 03:10",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live build e86f398e. Seven of the eight fill-blanks are 'how many small turns' number sums: 3 vs 10, 4x2, 7 vs 12, 2+5, 4x5, 4+3 vs 8, 2x3 vs 20. Only a4 asks about the angle idea itself (the curve at the vertex). A Class 6 child can answer all seven with addition and multiplication without using 'more turning makes a greater angle', which is the lesson's one concept.",
    "history": [
     {
@@ -3565,13 +3573,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "mathematics-g6-ch2-l2 now carries four concept-practice cards (k1 arms-length vs turning, k2 direction does not change size, k3 compass opened further, k4 what makes an angle bigger), each with a why line for every wrong option; packs rebuilt, lesson 26 -> 28 activities, 4 of 14 graded practice cards now ask the idea instead of computing a number. assemble-pack keeps tagged concept-practice cards through both recall caps; calc-problems prints the shape mix per generated lesson and warns on a one-shape set."
+    },
+    {
+     "at": "2026-12-16 11:17",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build a33a3370 (2026-12-16T05:37:05Z): hooty.org mathematics-g6-ch2-l2 pack carries the four concept-practice cards k1-k4 (arms-length turn, direction no size change, compass opens wider, what makes an angle bigger), each with per-option why; played live 390x844 clean."
     }
    ],
    "fixed_at": "2026-12-01 19:52",
    "fix_commit": "",
    "fix_evidence": "mathematics-g6-ch2-l2 now carries four concept-practice cards (k1 arms-length vs turning, k2 direction does not change size, k3 compass opened further, k4 what makes an angle bigger), each with a why line for every wrong option; packs rebuilt, lesson 26 -> 28 activities, 4 of 14 graded practice cards now ask the idea instead of computing a number. assemble-pack keeps tagged concept-practice cards through both recall caps; calc-problems prints the shape mix per generated lesson and warns on a one-shape set.",
-   "verified_at": "2026-12-01 09:17",
-   "verify_evidence": "",
+   "verified_at": "2026-12-16 11:17",
+   "verify_evidence": "Live build a33a3370 (2026-12-16T05:37:05Z): hooty.org mathematics-g6-ch2-l2 pack carries the four concept-practice cards k1-k4 (arms-length turn, direction no size change, compass opens wider, what makes an angle bigger), each with per-option why; played live 390x844 clean.",
    "reopened_why": "Still live on build 4a83f01c: mathematics-g6-ch2-l2 still has 7 of 8 fill-blanks as 'how many (more) small turns' sums (c2 3-vs-10, c3 4x2-vs-3, c4 7-vs-12, c6 2+5, c7 5-vs-7, c8 4+3-vs-8, c9 2x3-vs-20). The rewrite changed the stories, not the shape: only a4 asks about the angle idea (the curve at the vertex), so the arithmetic-only path is unchanged."
   },
   {
@@ -4259,7 +4273,7 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-02 03:14",
-   "status": "fixed",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -4285,14 +4299,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "The reopened half is closed by the #192 reader pass: 990 third-person reader strings now address the child, including the live example the verify pass named ('What should the child say?' -> 'What should you say?'), and person-voice --check reads 0 mixed/ungrammatical across the seven Class 1-3 books. The pronoun-held remainder is #233."
+    },
+    {
+     "at": "2026-12-16 11:17",
+     "to": "open",
+     "why": "Live english-g2 pack still carries 3 third-person/mixed strings the person-voice --check flags: ch3-l3-a4 'A child writes only a list of new words. What is missing from the task?', ch7-l2-a9 'A child makes the word train...', ch8 deep 'The elephant is among the clouds above the child...' (person-voice --check exit 1, 3 still mixed).",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-04 17:46",
    "fix_commit": "f3f33ef7",
    "fix_evidence": "The reopened half is closed by the #192 reader pass: 990 third-person reader strings now address the child, including the live example the verify pass named ('What should the child say?' -> 'What should you say?'), and person-voice --check reads 0 mixed/ungrammatical across the seven Class 1-3 books. The pronoun-held remainder is #233.",
-   "verified_at": "2026-12-02 21:17",
+   "verified_at": "2026-12-16 11:17",
    "verify_evidence": "",
-   "reopened_why": "the mixed-voice half is fixed and live (english-g1 'You hear mother and moon…'), but the item's own scope is not: live mathematics-g1-ch1-l2-t1 still asks 'What should the child say?' and answers 'You say IN…', and 1,743 'the child'/'A child' strings remain across the Class 1-5 packs; #192 carries the remainder and #196 the Class 1 worked card"
+   "reopened_why": "Live english-g2 pack still carries 3 third-person/mixed strings the person-voice --check flags: ch3-l3-a4 'A child writes only a list of new words. What is missing from the task?', ch7-l2-a9 'A child makes the word train...', ch8 deep 'The elephant is among the clouds above the child...' (person-voice --check exit 1, 3 still mixed)."
   },
   {
    "id": 184,
@@ -9559,7 +9579,7 @@
    "kind": "teaching",
    "found_by": "design",
    "found_at": "2026-12-16 00:29",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Design review of #2245/#466 (2026-12-16 00:15 IST): widget prints 'thirty-six' now; explore-kits.mjs numberwords tasks still say 'Show twenty five.' and then 'Twenty Five is 2 tens and 5 ones.' ('Thirty Six is 3 tens and 6 ones.' for n=36); six live mathematics-g1 ch8 numberwords cards show the Title Case line; g3 explore.json fixed by hand still has the unhyphenated 'Show twenty five.'; kit is teach's file (tools/**).",
    "history": [
     {
@@ -9567,11 +9587,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "explore-kits.mjs numberwords tasks now read 'Show twenty-five.' / 'Twenty-five is 2 tens and 5 ones.'; the dead n==36 task (widget opens at 36) replaced with 'Show forty-eight.' -> 'Forty-eight is 4 tens and 8 ones.'. Refreshed 8 cards via auto-explore --refresh=numberwords: mathematics-g1 ch08 l1-l6 and mathematics-g3 ch01 l3-l4 each now carry 4 lowercase-hyphenated tasks. Both books rebuilt, validate-pack All good, Title Case scan 0 in both packs; played mathematics-g3-ch1-l3 at 390x844, 23 steps 10/10, explore task 'Show forty-eight. How many tens and ones?'"
+    },
+    {
+     "at": "2026-12-16 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build a33a3370 (2026-12-16T05:37:05Z): hooty.org mathematics-g1 and mathematics-g3 packs carry lowercase hyphenated tasks 'Show twenty-five.' / 'Show forty-eight.' and zero 'Twenty Five'; played live mathematics-g3-ch1-l3 390x844 (25 steps, 10/11, celebrated), explore readout 'thirty-six', task 'Show forty-eight. How many tens and ones?'."
     }
    ],
    "fixed_at": "2026-12-16 10:00",
    "fix_commit": "565676dc",
-   "fix_evidence": "explore-kits.mjs numberwords tasks now read 'Show twenty-five.' / 'Twenty-five is 2 tens and 5 ones.'; the dead n==36 task (widget opens at 36) replaced with 'Show forty-eight.' -> 'Forty-eight is 4 tens and 8 ones.'. Refreshed 8 cards via auto-explore --refresh=numberwords: mathematics-g1 ch08 l1-l6 and mathematics-g3 ch01 l3-l4 each now carry 4 lowercase-hyphenated tasks. Both books rebuilt, validate-pack All good, Title Case scan 0 in both packs; played mathematics-g3-ch1-l3 at 390x844, 23 steps 10/10, explore task 'Show forty-eight. How many tens and ones?'"
+   "fix_evidence": "explore-kits.mjs numberwords tasks now read 'Show twenty-five.' / 'Twenty-five is 2 tens and 5 ones.'; the dead n==36 task (widget opens at 36) replaced with 'Show forty-eight.' -> 'Forty-eight is 4 tens and 8 ones.'. Refreshed 8 cards via auto-explore --refresh=numberwords: mathematics-g1 ch08 l1-l6 and mathematics-g3 ch01 l3-l4 each now carry 4 lowercase-hyphenated tasks. Both books rebuilt, validate-pack All good, Title Case scan 0 in both packs; played mathematics-g3-ch1-l3 at 390x844, 23 steps 10/10, explore task 'Show forty-eight. How many tens and ones?'",
+   "verified_at": "2026-12-16 11:18",
+   "verify_evidence": "Live build a33a3370 (2026-12-16T05:37:05Z): hooty.org mathematics-g1 and mathematics-g3 packs carry lowercase hyphenated tasks 'Show twenty-five.' / 'Show forty-eight.' and zero 'Twenty Five'; played live mathematics-g3-ch1-l3 390x844 (25 steps, 10/11, celebrated), explore readout 'thirty-six', task 'Show forty-eight. How many tens and ones?'."
   },
   {
    "id": 469,
@@ -9735,6 +9763,17 @@
    "found_at": "2026-12-16 05:20",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 479,
+   "title": "mathematics-g4 pass of 16 Dec: 396 faults over 1,188 questions (251 no-reason-given, 82 no-line-on-wrong-option, 29 permutations); 56 rewrites applied in this publish",
+   "where": "work/mathematics-g4/**; work/qa/finds-critic-maths.md",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-16 11:17",
+   "status": "open",
+   "evidence": "critic-maths second pass 16 Dec: 56 rewrites dry-run clean (38 ship, 14 deep.json, 4 case), 56/56 prompts+explanations read back from live pack a33a3370; 4 build-time exam copies (ch7-l1-q2/q4, ch8-l1-q4, ch9-l1-q4) have no slot for apply-question-fixes; one old ch1-l3-a2 fix needs refresh.",
    "history": []
   }
  ]
