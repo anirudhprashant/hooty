@@ -9559,9 +9559,19 @@
    "kind": "teaching",
    "found_by": "design",
    "found_at": "2026-12-16 00:29",
-   "status": "open",
+   "status": "fixed",
    "evidence": "Design review of #2245/#466 (2026-12-16 00:15 IST): widget prints 'thirty-six' now; explore-kits.mjs numberwords tasks still say 'Show twenty five.' and then 'Twenty Five is 2 tens and 5 ones.' ('Thirty Six is 3 tens and 6 ones.' for n=36); six live mathematics-g1 ch8 numberwords cards show the Title Case line; g3 explore.json fixed by hand still has the unhyphenated 'Show twenty five.'; kit is teach's file (tools/**).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-16 10:00",
+     "to": "fixed",
+     "why": "",
+     "evidence": "explore-kits.mjs numberwords tasks now read 'Show twenty-five.' / 'Twenty-five is 2 tens and 5 ones.'; the dead n==36 task (widget opens at 36) replaced with 'Show forty-eight.' -> 'Forty-eight is 4 tens and 8 ones.'. Refreshed 8 cards via auto-explore --refresh=numberwords: mathematics-g1 ch08 l1-l6 and mathematics-g3 ch01 l3-l4 each now carry 4 lowercase-hyphenated tasks. Both books rebuilt, validate-pack All good, Title Case scan 0 in both packs; played mathematics-g3-ch1-l3 at 390x844, 23 steps 10/10, explore task 'Show forty-eight. How many tens and ones?'"
+    }
+   ],
+   "fixed_at": "2026-12-16 10:00",
+   "fix_commit": "565676dc",
+   "fix_evidence": "explore-kits.mjs numberwords tasks now read 'Show twenty-five.' / 'Twenty-five is 2 tens and 5 ones.'; the dead n==36 task (widget opens at 36) replaced with 'Show forty-eight.' -> 'Forty-eight is 4 tens and 8 ones.'. Refreshed 8 cards via auto-explore --refresh=numberwords: mathematics-g1 ch08 l1-l6 and mathematics-g3 ch01 l3-l4 each now carry 4 lowercase-hyphenated tasks. Both books rebuilt, validate-pack All good, Title Case scan 0 in both packs; played mathematics-g3-ch1-l3 at 390x844, 23 steps 10/10, explore task 'Show forty-eight. How many tens and ones?'"
   },
   {
    "id": 469,
