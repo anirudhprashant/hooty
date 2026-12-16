@@ -1,0 +1,38 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch7-l3",
+ "id": "ch7-l3-a2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the cost of each orange?",
+  "options": [
+   "₹12",
+   "₹21",
+   "₹50",
+   "₹200"
+  ],
+  "answer": 1,
+  "explanation": "Yes! Each orange costs ₹21."
+ },
+ "after": {
+  "prompt": "Each orange costs ₹21. Sudama buys 2 oranges and pays with a ₹100 note. How much change should he get?",
+  "options": [
+   "₹29",
+   "₹42",
+   "₹58",
+   "₹79"
+  ],
+  "answer": 2,
+  "explanation": "Two oranges cost 2 × ₹21 = ₹42, so change is ₹100 − ₹42 = ₹58.",
+  "why": {
+   "₹29": "₹29 is the change from ₹50 for one orange, not from ₹100 for two.",
+   "₹42": "₹42 is the cost of the two oranges, not the change left.",
+   "₹79": "₹79 is ₹100 minus ₹21, which pays for only one orange."
+  }
+ },
+ "why": "the old card asked the orange's price with no story context and 'Yes!' as feedback; the rewrite uses the lesson's ₹21 oranges and ₹100 note to make a two-step change problem"
+}

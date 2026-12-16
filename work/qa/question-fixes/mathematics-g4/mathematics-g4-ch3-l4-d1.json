@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch3-l4",
+ "id": "ch3-l4-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The crayons arrangement is used for an activity. Which marking plan is correct?",
+  "options": [
+   "Circle odd crayons numbers and square even crayons numbers.",
+   "Circle even crayons numbers and square odd crayons numbers.",
+   "Square odd crayons numbers and circle even crayons numbers.",
+   "Circle both odd crayons numbers and even crayons numbers."
+  ],
+  "answer": 0,
+  "explanation": "Right: it circles odd numbers and squares even numbers."
+ },
+ "after": {
+  "prompt": "A child has 9 crayons and pairs them. How many crayons are left without a partner, and is 9 even or odd?",
+  "options": [
+   "0 left; 9 is even",
+   "2 left; 9 is odd",
+   "1 left; 9 is even",
+   "1 left; 9 is odd"
+  ],
+  "answer": 3,
+  "explanation": "9 makes 4 pairs with 1 crayon left over, so 9 is odd because it cannot pair fully.",
+  "why": {
+   "0 left; 9 is even": "9 cannot make complete pairs; one crayon is left over, so it is odd.",
+   "2 left; 9 is odd": "Two left over would not match 9; pairing 9 leaves only 1.",
+   "1 left; 9 is even": "One left over is exactly what makes 9 odd, not even."
+  }
+ },
+ "why": "the old options were orders of the same marking plan; the rewrite makes the child pair 9 crayons and connect the leftover to odd"
+}

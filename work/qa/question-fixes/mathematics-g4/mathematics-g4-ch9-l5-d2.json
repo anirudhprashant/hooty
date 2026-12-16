@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch9-l5",
+ "id": "ch9-l5-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Each autorickshaw can carry 8 passengers. There are 125 autorickshaws. Which thinking finds the passenger total?",
+  "options": [
+   "Count 8 passengers for each of 125 autorickshaws.",
+   "Count 125 passengers for each of 8 autorickshaws.",
+   "Add 8 and 125 to find the passenger total.",
+   "Subtract 125 from 8 to find the passenger total."
+  ],
+  "answer": 0,
+  "explanation": "It counts the 8 passengers in each of the 125 autorickshaws."
+ },
+ "after": {
+  "prompt": "Each autorickshaw carries 8 passengers. There are 125 autorickshaws. How many passengers travel in all?",
+  "options": [
+   "133",
+   "117",
+   "2000",
+   "1000"
+  ],
+  "answer": 3,
+  "explanation": "There are 125 equal groups of 8 passengers, so multiply: 125 × 8 = 1000 passengers in all.",
+  "why": {
+   "133": "133 is 125 + 8, adding one rickshaw's passengers instead of multiplying.",
+   "117": "117 is 125 − 8, subtracting instead of multiplying the groups.",
+   "2000": "2000 is 8 × 250, double the answer; 125 × 8 = 1000."
+  }
+ },
+ "why": "the old options were four wordings of the same counting rule; the rewrite asks for the total passengers and makes each distractor a real operation error"
+}

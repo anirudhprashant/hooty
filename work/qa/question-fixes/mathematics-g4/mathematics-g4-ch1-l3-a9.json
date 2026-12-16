@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch1-l3",
+ "id": "ch1-l3-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "The flat-face groups are 1, 2, 4, 5, 6 and 8. Which set contains only flat-face groups?",
+  "options": [
+   "1, 2, 4 and 5",
+   "1, 2, 4 and 9",
+   "2, 4, 6 and 9",
+   "1, 5, 6 and 12"
+  ],
+  "answer": 0,
+  "explanation": "The flat-face groups include 1, 2, 4, 5, 6 and 8. The groups 9 and 12 belong to straight-edge groups."
+ },
+ "after": {
+  "prompt": "The flat-face list is 1, 2, 4, 5, 6, 8. The straight-edge list is 6, 8, 9, 12. Which numbers are on both lists?",
+  "options": [
+   "9 and 12",
+   "6 and 8",
+   "1, 2, 4 and 5",
+   "6, 8, 9 and 12"
+  ],
+  "answer": 1,
+  "explanation": "6 and 8 appear in both lists, because the flat-face groups include 6 and 8 and the edge groups also include 6 and 8.",
+  "why": {
+   "9 and 12": "9 and 12 are only on the straight-edge list, so they are not on both lists.",
+   "1, 2, 4 and 5": "These numbers are only on the flat-face list; they never appear on the edge list.",
+   "6, 8, 9 and 12": "This is the whole edge list; 9 and 12 are not on the flat-face list."
+  }
+ },
+ "why": "the old card repeated the flat-face list in the stem and asked which set was inside it; the rewrite compares the two lists the lesson gives and finds their overlap"
+}
