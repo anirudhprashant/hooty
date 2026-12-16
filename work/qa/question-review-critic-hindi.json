@@ -61,10 +61,10 @@
   "note": "second pass; sample = 60 worst-fault cards across ch1-ch11 (ch3 l3-l6 incl exam, ch4 l1-l5, ch5-l4 exam, ch6 l4-l6, ch7 l1-l6, ch8 l1-l4, ch9 l1,l3,l4,l6 + l3 exam, ch10 l1,l2, ch11 l1-l2); 13 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags and key length <=1.27x the longest sibling (<=1.5x unfair cut); before-blocks taken from public/content/packs/hindi-g5/pack.json, accepted by apply-question-fixes --dry against hooty-build/work/hindi-g5 (13 would apply, 0 refused, 0 missing, 0 unfair); worst shapes fixed: definition-recall ch6-l4-a8 and ch7-l4-a2, permutation pairs ch3-l3-d2 and ch4-l1-a5, 90-char exam keys ch5-l4-x1 and ch9-l3-x1, a card whose key is absent from the body ch8-l4-a8; previous pass hindi-g9 checked live: ch2-l1-a2 and ch3-l3-a7 both ship the rewritten prompt and three per-option why lines in https://hooty.org/content/packs/hindi-g9/pack.json"
  },
  "hindi-g7": {
-  "last_reviewed": "2026-12-12",
+  "last_reviewed": "2026-12-17",
   "questions_read": 60,
-  "fixes_written": 43,
+  "fixes_written": 95,
   "needs_source": 1,
-  "note": "sample 60 across ch1-ch8; 43 rewrites with per-option why; all 43 accepted by apply-question-fixes --dry against hooty-build/work/hindi-g7 sources (0 refused, 0 unfair); answer length checked <=1.4x longest and <=1.5x shortest sibling; ch7-l5-a9 left alone because the lesson body inverts विशेषण/विशेष्य"
+  "note": "third pass; sample = 60 worst-fault cards across ch1 (l1-l4, exam), ch2 (l1-l5, exam), ch3-l1, ch4-l3, ch5 (l3, l4), ch6 (l1, l2, l4), ch7 (l1, l4, l5), ch8 (l3, l4, l5, exam), ch9 (l1-l4), ch10 (l1, l2, l4, l5); 52 rewrites with per-option why (41 of them new prompt/options, 11 kept the stem and filled reason + why lines), every after passes tools/question-audit.py faults with zero flags and key length <=1.35x the longest sibling (<=1.5x unfair cut); all before-blocks taken from public/content/packs/hindi-g7/pack.json; accepted by apply-question-fixes --dry against hooty-build/work/hindi-g7 (52 would apply, 0 refused, 0 missing, 0 unfair); ch7-l5-a9 left alone again because the lesson body inverts विशेषण/विशेष्य; previous pass hindi-g4 checked live: ch10-l1-a6 and ch9-l4-a5 both ship the rewritten prompt, options set, key, explanation and per-option why in https://hooty.org/content/packs/hindi-g4/pack.json"
  }
 }
