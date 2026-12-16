@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch12-l3",
+ "id": "ch12-l3-a9",
+ "fails": [
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "What is the missing wrestler's weight?",
+  "options": [
+   "11 kilograms",
+   "43 kilograms",
+   "8 kilograms",
+   "9.5 kilograms"
+  ],
+  "answer": 1,
+  "explanation": "The equation gives w = 392 − 349 = 43. So the missing weight is 43 kilograms."
+ },
+ "after": {
+  "prompt": "Known wrestlers weigh 349 kg in total. With the missing wrestler the team weighs 392 kg. What is the missing weight?",
+  "options": [
+   "43 kg",
+   "741 kg",
+   "349 kg",
+   "392 kg"
+  ],
+  "answer": 0,
+  "explanation": "The total 392 kg is made of the known 349 kg plus the missing weight w, so 349 + w = 392. Subtracting 349 gives w = 392 − 349 = 43 kg, because subtraction undoes the addition.",
+  "why": {
+   "741 kg": "741 comes from adding 392 and 349; the missing weight is the difference, not the sum.",
+   "349 kg": "349 kg is the total of the known wrestlers, not the missing one.",
+   "392 kg": "392 kg is the team's total; the missing weight is what remains after 349 kg."
+  }
+ },
+ "why": "the old card asked for the missing weight with no equation on the card; the new one gives the two totals so 392 − 349 is the whole step"
+}

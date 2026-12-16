@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch11-l2",
+ "id": "ch11-l2-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "You want the first Koch change on one side. Which plan works?",
+  "options": [
+   "Divide into thirds, raise a triangle, then remove the middle.",
+   "Divide into halves, raise a triangle, then remove the middle.",
+   "Divide into thirds, raise a triangle, then keep the middle.",
+   "Divide into thirds, remove the middle, then raise a triangle."
+  ],
+  "answer": 0,
+  "explanation": "This follows the required order: divide, raise, then remove."
+ },
+ "after": {
+  "prompt": "An equilateral triangle has 3 cm sides. In one Koch step, each side is divided into thirds and the middle third is replaced by two equal segments. What is the new perimeter?",
+  "options": [
+   "12 cm",
+   "9 cm",
+   "18 cm",
+   "6 cm"
+  ],
+  "answer": 0,
+  "explanation": "Each 3 cm side becomes four equal 1 cm segments, so each side is 4 cm. The new perimeter is 3 × 4 = 12 cm, because the middle third is replaced by two segments, turning 3 parts into 4.",
+  "why": {
+   "9 cm": "9 cm is the original perimeter; the Koch step lengthens each side from 3 cm to 4 cm.",
+   "18 cm": "18 cm doubles the perimeter, but each side grows from 3 cm to 4 cm, not 6 cm.",
+   "6 cm": "6 cm halves the perimeter; the construction adds segments instead."
+  }
+ },
+ "why": "the old card was four orderings of the construction steps, two of which described the same order; the new one makes the child compute the first Koch perimeter"
+}

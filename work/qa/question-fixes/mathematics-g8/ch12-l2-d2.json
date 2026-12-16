@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch12-l2",
+ "id": "ch12-l2-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Two equal lists change in different ways. One list doubles every value. The other multiplies every value by 5. What happens to their means?",
+  "options": [
+   "The first doubles; the second becomes five times.",
+   "The first becomes five times; the second doubles.",
+   "Both means stay exactly as they were.",
+   "Both means rise by one point."
+  ],
+  "answer": 0,
+  "explanation": "Doubling doubles one mean; multiplying by 5 makes the other five times."
+ },
+ "after": {
+  "prompt": "Two lists each have mean 6. One doubles every value; the other multiplies every value by 5. What are the new means?",
+  "options": [
+   "12 and 30",
+   "12 and 11",
+   "8 and 11",
+   "6 and 6"
+  ],
+  "answer": 0,
+  "explanation": "Doubling every value doubles the mean: 6 × 2 = 12. Multiplying every value by 5 multiplies the mean by 5: 6 × 5 = 30, because scaling every value scales the total by the same factor.",
+  "why": {
+   "12 and 11": "12 is right for doubling; the second list's mean becomes 5 × 6 = 30, not 6 + 5 = 11.",
+   "8 and 11": "These add 2 and 5 to 6 instead of multiplying; multiplying every value multiplies the mean.",
+   "6 and 6": "Changing every value by the same factor changes the mean; it does not stay 6."
+  }
+ },
+ "why": "the old card's options were sentence permutations of 'first doubles; second becomes five times'; the new one asks for both new means from mean 6"
+}
