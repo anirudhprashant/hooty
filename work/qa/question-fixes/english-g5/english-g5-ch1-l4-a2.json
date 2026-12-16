@@ -20,13 +20,18 @@
  "after": {
   "prompt": "A child arranges three stones from lightest to heaviest. Which stone must come first?",
   "options": [
-   "The pebble",
-   "The boulder",
    "The brick",
+   "The boulder",
+   "The pebble",
    "Any stone, because order does not matter"
   ],
-  "answer": 0,
-  "explanation": "Ascending order starts with the smallest or lightest stone, because the list grows towards the biggest, so the pebble goes first and the boulder last."
+  "answer": 2,
+  "explanation": "Ascending order starts with the smallest or lightest stone, since the list grows towards the biggest, so the pebble goes first and the boulder last.",
+  "why": {
+   "The brick": "A brick is heavier than a pebble, so it comes later in ascending order.",
+   "The boulder": "The boulder is the heaviest, so it belongs last and not first.",
+   "Any stone, because order does not matter": "Ascending order does matter, because the lightest stone must come first and the heaviest last."
+  }
  },
- "why": "the old card asked for the definition; the new one makes the child apply it to three objects"
+ "why": "the old card asked for the definition; the new one makes the child apply it to three objects; 17 Dec: added the per-option why lines"
 }
