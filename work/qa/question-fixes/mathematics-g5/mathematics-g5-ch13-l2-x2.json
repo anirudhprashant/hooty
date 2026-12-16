@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch13-l2",
+ "id": "mathematics-g5-ch13-l2-x2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "If the rabbit's jump changes from 4 to 6, which pair should be checked to find their common multiples?",
+  "options": [
+   "The frog's jump of 3 and the rabbit's new jump of 6",
+   "The frog's jump of 3 and the rabbit's old jump of 4",
+   "The frog's jump of 4 and the rabbit's new jump of 6",
+   "The frog's jump of 6 and the rabbit's new jump of 3"
+  ],
+  "answer": 0,
+  "explanation": "The new rabbit jump is 6, while the frog's jump remains 3."
+ },
+ "after": {
+  "prompt": "A rabbit jumps 6 spaces at a time. A frog jumps 3 spaces at a time. Both start at 0. Which landing after 0 do both animals share first?",
+  "options": [
+   "12",
+   "6",
+   "18",
+   "9"
+  ],
+  "answer": 1,
+  "explanation": "Shared landings are common multiples of 6 and 3; the first after 0 is 6, because the rabbit's first jump is 6 and the frog also lands there.",
+  "why": {
+   "12": "12 is a shared landing, but 6 is reached first by both.",
+   "18": "18 is a later shared landing; both reach 6 sooner.",
+   "9": "The frog reaches 9, but the rabbit lands only on multiples of 6."
+  }
+ },
+ "why": "the old case asked which jump pair to check and offered four pair permutations; the new one asks for the first shared landing with the changed jumps"
+}

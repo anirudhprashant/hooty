@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch5-l2",
+ "id": "mathematics-g5-ch5-l2-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A shop has a 456 cm rod and a 5 m rod. Which rod is longer?",
+  "options": [
+   "The 5 m rod is longer than the 456 cm rod.",
+   "The 456 cm rod is longer than the 5 m rod.",
+   "Both given rods have exactly the same total length.",
+   "A ruler is needed before these rods can be compared."
+  ],
+  "answer": 0,
+  "explanation": "After conversion, 5 m is greater than 456 cm."
+ },
+ "after": {
+  "prompt": "A child says a 456 cm rod is longer than a 5 m rod because 456 is more than 5. What is right?",
+  "options": [
+   "The 456 cm rod is longer; 456 > 5.",
+   "They are equal; 5 m = 456 cm.",
+   "The 5 m rod is longer; 5 m = 500 cm.",
+   "The 5 m rod is shorter; 5 < 456."
+  ],
+  "answer": 2,
+  "explanation": "Five metres is 500 centimetres, and 500 cm is more than 456 cm, so the 5 m rod is longer.",
+  "why": {
+   "The 456 cm rod is longer; 456 > 5.": "That compares 456 with 5 without changing 5 m into centimetres.",
+   "They are equal; 5 m = 456 cm.": "5 m is 500 cm, not 456 cm.",
+   "The 5 m rod is shorter; 5 < 456.": "Comparing bare numbers ignores the units; 5 m is 500 cm."
+  }
+ },
+ "why": "the old card gave the answer in a four-way sentence permutation; the new one makes the child convert 5 m to 500 cm to defeat the bare-number trap"
+}

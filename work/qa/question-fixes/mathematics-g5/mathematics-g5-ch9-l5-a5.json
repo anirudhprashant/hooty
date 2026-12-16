@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch9-l5",
+ "id": "mathematics-g5-ch9-l5-a5",
+ "fails": [
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How many shows can seat all 475 ticket buyers if each show seats 45 people?",
+  "options": [
+   "475 shows",
+   "10 shows",
+   "45 shows",
+   "11 shows"
+  ],
+  "answer": 3,
+  "explanation": "Eleven shows are needed to seat all 475 ticket buyers when each show seats 45 people. This is because ten shows seat 450 people, so the remaining 25 people need one more show."
+ },
+ "after": {
+  "prompt": "A show seats 45 people. 475 tickets are sold. A child says 10 shows are enough. What is the flaw?",
+  "options": [
+   "10 shows are enough; the 25 extra can join the last show.",
+   "475 ÷ 45 is 11 remainder 20, so 11 shows are needed.",
+   "10 shows seat 450, so 25 people need an 11th show.",
+   "475 ÷ 45 is exactly 10, so 10 shows are enough."
+  ],
+  "answer": 2,
+  "explanation": "475 ÷ 45 = 10 remainder 25; ten shows seat 450 people, so the remaining 25 need an 11th show because everyone must be seated.",
+  "why": {
+   "10 shows are enough; the 25 extra can join the last show.": "The last show is already full at 45 people, so it cannot take 25 more.",
+   "475 ÷ 45 is 11 remainder 20, so 11 shows are needed.": "The division is 10 remainder 25, not 11 remainder 20.",
+   "475 ÷ 45 is exactly 10, so 10 shows are enough.": "45 × 10 = 450, leaving 25 people without seats."
+  }
+ },
+ "why": "the old card asked the show count directly with weak distractors; the new one makes the child spot why rounding down to ten shows fails"
+}

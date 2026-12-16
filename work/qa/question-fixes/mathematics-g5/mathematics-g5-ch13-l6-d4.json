@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch13-l6",
+ "id": "mathematics-g5-ch13-l6-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "At a sorting game, cards show 84 and 30. Which boxes should take them?",
+  "options": [
+   "84 in 2-only; 30 in 2, 5 and 10.",
+   "84 in 5-only; 30 in 2-only.",
+   "84 in 10-only; 30 in 2-only.",
+   "30 in 2-only; 84 in 5-only."
+  ],
+  "answer": 0,
+  "explanation": "84 fits 2-only; 30 fits 2, 5 and 10."
+ },
+ "after": {
+  "prompt": "A sorting box takes numbers divisible by 2, 5 and 10. Which card belongs in the box?",
+  "options": [
+   "84",
+   "30",
+   "45",
+   "66"
+  ],
+  "answer": 1,
+  "explanation": "30 ends in 0, so 30 is divisible by 10, 5 and 2; the other cards are not divisible by all three.",
+  "why": {
+   "84": "84 is divisible by 2 but not by 5 or 10 because it does not end in 0 or 5.",
+   "45": "45 is divisible by 5 but odd, so it is not divisible by 2 or 10.",
+   "66": "66 is divisible by 2 but not by 5 or 10."
+  }
+ },
+ "why": "the old card offered four box-assignment permutations; the new one asks which number fits the combined 2, 5 and 10 rule"
+}

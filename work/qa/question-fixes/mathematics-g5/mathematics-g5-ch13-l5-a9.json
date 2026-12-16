@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch13-l5",
+ "id": "mathematics-g5-ch13-l5-a9",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Sher Khan hunts every third day. Bagheera hunts every fifth day. They start together. When do they next hunt together?",
+  "options": [
+   "After 3 days",
+   "After 5 days",
+   "After 15 days",
+   "After 30 days"
+  ],
+  "answer": 2,
+  "explanation": "Their next shared hunting day is after 15 days. This is 3 × 5 days."
+ },
+ "after": {
+  "prompt": "Sher Khan hunts every 3rd day. Bagheera every 5th day. They start together today. When do they next hunt together?",
+  "options": [
+   "After 8 days, because 3 + 5 = 8.",
+   "After 2 days, because 5 - 3 = 2.",
+   "After 3 days, when Sher Khan next hunts.",
+   "After 15 days, the first common multiple of 3 and 5."
+  ],
+  "answer": 3,
+  "explanation": "A shared day must be a multiple of both 3 and 5; the first common multiple is 15, so they next hunt together after 15 days.",
+  "why": {
+   "After 8 days, because 3 + 5 = 8.": "Days they both hunt must be multiples of 3 and multiples of 5, not a sum.",
+   "After 2 days, because 5 - 3 = 2.": "The difference of their cycles is not a shared hunting day.",
+   "After 3 days, when Sher Khan next hunts.": "On day 3 Bagheera does not hunt; Bagheera hunts on multiples of 5."
+  }
+ },
+ "why": "the old card was the bare LCM question; the new one puts the add-the-cycles and subtract-the-cycles errors beside the correct common multiple"
+}

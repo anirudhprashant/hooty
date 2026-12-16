@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch12-l1",
+ "id": "mathematics-g5-ch12-l1-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How much time passed from 01:15 p.m. to 01:42 p.m.?",
+  "options": [
+   "27 minutes",
+   "42 minutes",
+   "15 minutes"
+  ],
+  "answer": 0,
+  "explanation": "From 01:15 p.m. to 01:42 p.m., 27 minutes pass."
+ },
+ "after": {
+  "prompt": "A painting class starts at 1:15 p.m. and ends at 1:42 p.m. A child says it lasted 42 minutes. What is the correct length?",
+  "options": [
+   "27 minutes",
+   "42 minutes",
+   "15 minutes",
+   "57 minutes"
+  ],
+  "answer": 0,
+  "explanation": "Elapsed time is the end minus the start: from 1:15 to 1:42 is 42 - 15 = 27 minutes, so the class lasted 27 minutes.",
+  "why": {
+   "42 minutes": "42 is the ending minute on the clock, not the time passed since 1:15.",
+   "15 minutes": "15 is the starting minute; it is not the length of the class.",
+   "57 minutes": "57 is 42 + 15, adding the start and end minutes instead of subtracting."
+  }
+ },
+ "why": "the old card just asked the elapsed time; the new one makes the child correct someone who read the end minute as the duration"
+}
