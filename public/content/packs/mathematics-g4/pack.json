@@ -273,6 +273,39 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g4-ch1-l1-a8",
+         "difficulty": 3,
+         "tags": [
+          "street",
+          "buildings",
+          "models"
+         ],
+         "title": "A Street Project",
+         "prompt": "Diksha builds a model of a building with boxes and bottles. What can her model still show?",
+         "options": [
+          "The building's real height",
+          "The building's exact number of bricks",
+          "The building's street address",
+          "The building's shape and main parts"
+         ],
+         "answer": 3,
+         "explanation": "A model is smaller than the real building but keeps its shape and main parts, because boxes and bottles are shaped to stand for them.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 2
+          }
+         ],
+         "why": {
+          "The building's real height": "A model is much smaller than the real building, so it cannot show the real height.",
+          "The building's exact number of bricks": "A model uses boxes and bottles, not the building's real bricks, so it cannot show their exact count.",
+          "The building's street address": "An address is not part of the building's shape, so a model does not show it."
+         },
+         "anchor": "mathematics-g4-ch1-l1-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g4-ch1-l1-a9",
          "difficulty": 3,
@@ -301,34 +334,6 @@
          ],
          "anchor": "mathematics-g4-ch1-l1-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g4-ch1-l1-a8",
-         "difficulty": 3,
-         "tags": [
-          "street",
-          "buildings",
-          "models"
-         ],
-         "title": "A Street Project",
-         "prompt": "What should you model after observing a street?",
-         "options": [
-          "A coconut shell",
-          "The tallest building",
-          "The main buildings",
-          "Every box"
-         ],
-         "answer": 2,
-         "explanation": "The project is to observe a street and model its main buildings.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 2
-          }
-         ],
-         "anchor": "mathematics-g4-ch1-l1-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -2573,6 +2578,46 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g4-ch1-l3-a9",
+         "difficulty": 3,
+         "tags": [
+          "flat faces",
+          "straight edges",
+          "groups"
+         ],
+         "prompt": "The flat-face list is 1, 2, 4, 5, 6, 8. The straight-edge list is 6, 8, 9, 12. Which numbers are on both lists?",
+         "options": [
+          "9 and 12",
+          "6, 8, 9 and 12",
+          "1, 2, 4 and 5",
+          "6 and 8"
+         ],
+         "answer": 3,
+         "explanation": "6 and 8 appear in both lists, because the flat-face groups include 6 and 8 and the edge groups also include 6 and 8.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 4
+          },
+          {
+           "ch": 1,
+           "p": 4
+          },
+          {
+           "ch": 1,
+           "p": 4
+          }
+         ],
+         "why": {
+          "9 and 12": "9 and 12 are only on the straight-edge list, so they are not on both lists.",
+          "1, 2, 4 and 5": "These numbers are only on the flat-face list; they never appear on the edge list.",
+          "6, 8, 9 and 12": "This is the whole edge list; 9 and 12 are not on the flat-face list."
+         },
+         "anchor": "mathematics-g4-ch1-l3-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g4-ch1-l3-a8",
          "difficulty": 3,
@@ -2592,41 +2637,6 @@
          ],
          "explanation": "The listed flat-face groups in increasing order are 1, 2, 4, 5, 6 and 8.",
          "src": [
-          {
-           "ch": 1,
-           "p": 4
-          },
-          {
-           "ch": 1,
-           "p": 4
-          }
-         ],
-         "anchor": "mathematics-g4-ch1-l3-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g4-ch1-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "flat faces",
-          "straight edges",
-          "groups"
-         ],
-         "prompt": "The flat-face groups are 1, 2, 4, 5, 6 and 8. Which set contains only flat-face groups?",
-         "options": [
-          "1, 2, 4 and 5",
-          "1, 5, 6 and 12",
-          "2, 4, 6 and 9",
-          "1, 2, 4 and 9"
-         ],
-         "answer": 0,
-         "explanation": "The flat-face groups include 1, 2, 4, 5, 6 and 8. The groups 9 and 12 belong to straight-edge groups.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 4
-          },
           {
            "ch": 1,
            "p": 4
@@ -2900,20 +2910,20 @@
           "deep",
           "correct claim"
          ],
-         "prompt": "The flat-face groups are 1, 2, 4, 5, 6 and 8. A group label says 9 flat faces. Why is that wrong?",
+         "prompt": "The flat-face list is 1, 2, 4, 5, 6, 8 and the edge list is 6, 8, 9, 12. Which group number is on the edge list only?",
          "options": [
-          "The flat-face groups include 9, while the edge groups do not.",
-          "The edge groups include 9, while the flat-face groups do not.",
-          "9 belongs to both sorting lists.",
-          "9 belongs to neither sorting list."
+          "8",
+          "6",
+          "9",
+          "5"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The flat-face groups include 9, while the edge groups do not.": "This swaps the two sorting lists and gives the wrong source.",
-          "9 belongs to both sorting lists.": "Eight appears in both lists, but nine appears only with edges.",
-          "9 belongs to neither sorting list.": "Nine is listed with edges, so neither is not correct."
+          "6": "6 is on both lists, because it belongs to the flat-face groups and the edge groups.",
+          "8": "8 is on both lists too, so it is not edge-only.",
+          "5": "5 is on the flat-face list only; it never appears on the edge list."
          },
-         "explanation": "The edge groups include 9, while the flat-face groups do not.",
+         "explanation": "9 is the only number that appears on the edge list but not on the flat-face list, because the flat-face list has 1, 2, 4, 5, 6, 8.",
          "f": [
           "3.9",
           "3.10",
@@ -3104,21 +3114,26 @@
           "corners",
           "colouring"
          ],
-         "prompt": "Which clue tells you to colour a shape blue?",
+         "prompt": "A shape has no corners. According to the sorting clues, how should it be coloured?",
          "options": [
-          "A rectangular face",
-          "A curved face",
-          "A triangular face",
-          "No corner"
+          "Blue",
+          "It gets a star",
+          "It gets a smiley",
+          "Red"
          ],
-         "answer": 3,
-         "explanation": "The blue clue is for shapes with no corner.",
+         "answer": 0,
+         "explanation": "Shapes with no corner are coloured blue, because that is the clue the lesson gives for the colour blue.",
          "src": [
           {
            "ch": 1,
            "p": 5
           }
          ],
+         "why": {
+          "Red": "Red is the clue for shapes with a rectangular face, not for shapes with no corner.",
+          "It gets a smiley": "A smiley is drawn on shapes with a triangular face, so a no-corner shape only gets blue colouring.",
+          "It gets a star": "A star is drawn on shapes with a curved face; the question asks for the colour clue."
+         },
          "anchor": "mathematics-g4-ch1-l4-a7",
          "focus": -1
         },
@@ -3289,6 +3304,37 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g4-ch1-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "edges",
+          "sorting"
+         ],
+         "prompt": "A cube has only straight edges, while a cylinder has curved edges. Which sorting rule separates them?",
+         "options": [
+          "Straight edges or curved edges",
+          "Triangular faces or rectangular faces",
+          "Red colour or blue colour",
+          "Numbers 1 and 6"
+         ],
+         "answer": 0,
+         "explanation": "The cube's edges are straight and the cylinder's edges are curved, so sorting by straight or curved edges puts them in different groups.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 6
+          }
+         ],
+         "why": {
+          "Red colour or blue colour": "Colour is a clue for faces, not for edges, so it does not sort these shapes by their edges.",
+          "Triangular faces or rectangular faces": "This rule sorts faces; the cylinder has no triangular or rectangular face to compare.",
+          "Numbers 1 and 6": "These are die-face numbers, not kinds of edges."
+         },
+         "anchor": "mathematics-g4-ch1-l4-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g4-ch1-l4-a4",
          "difficulty": 2,
@@ -3310,32 +3356,6 @@
          ],
          "anchor": "mathematics-g4-ch1-l4-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g4-ch1-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "edges",
-          "sorting"
-         ],
-         "prompt": "Which pair can be used to sort shapes by their edges?",
-         "options": [
-          "Red and blue",
-          "Triangular and rectangular",
-          "Straight and curved",
-          "1 and 6"
-         ],
-         "answer": 2,
-         "explanation": "Edges are sorted as straight or curved.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "mathematics-g4-ch1-l4-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -4505,8 +4525,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A yoga picture shows 5 acute angles, 2 right angles and 4 obtuse angles. How many angles are shown altogether?",
-         "explanation": "The picture has 5 acute angles, 2 right angles and 4 obtuse angles. First add the acute and right angles to get 7. Now add the obtuse angles: 7 + 4 = 11 angles.",
+         "prompt": "A yoga pose has a 60° angle and a 100° angle. Which is obtuse, and why?",
+         "explanation": "A right angle is 90°, so 100° is obtuse because it is larger than 90°, while 60° is acute because it is smaller than 90°.",
          "steps": [
           "The picture has 5 acute angles, 2 right angles and 4 obtuse angles.",
           "First add the acute and right angles to get 7.",
@@ -4567,16 +4587,16 @@
           ]
          },
          "options": [
-          "9",
-          "11",
-          "6",
-          "7"
+          "100°, because it is smaller than a right angle",
+          "Both are acute, because both are less than 180°",
+          "100°, because it is larger than a right angle",
+          "60°, because it is smaller than a right angle"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "6": "You forgot to count the acute angles.",
-          "7": "You forgot to count the obtuse angles.",
-          "9": "You forgot to count the right angles."
+          "60°, because it is smaller than a right angle": "60° is smaller than a right angle, which makes it acute, not obtuse.",
+          "100°, because it is smaller than a right angle": "100° is larger than 90°, so the label obtuse is right but the reason is wrong.",
+          "Both are acute, because both are less than 180°": "Acute angles are less than 90°, and 100° is not; both being under 180° does not make them acute."
          },
          "id": "mathematics-g4-ch1-l5-c7",
          "src": [
@@ -5059,23 +5079,28 @@
           "centre",
           "circles"
          ],
-         "prompt": "Which point is the centre of the circle?",
+         "prompt": "Mina marks a point A and then marks many points the same distance from A and joins them. What has she drawn?",
          "options": [
-          "Point A",
-          "A crease",
-          "A compass point",
-          "A border point"
+          "A circle, with A on its border",
+          "A triangle, with A as its centre",
+          "A circle, with A as its centre",
+          "A square, with A as a corner"
          ],
-         "answer": 0,
-         "explanation": "Point A is the fixed middle point of the circle.",
+         "answer": 2,
+         "explanation": "A circle is the set of points all the same distance from A, so the fixed point A in the middle is its centre.",
          "src": [
           {
            "ch": 1,
            "p": 16
           }
          ],
+         "why": {
+          "A circle, with A on its border": "A is the fixed middle point; points on the border are the ones at the same distance from it.",
+          "A square, with A as a corner": "A square's corners are not all the same distance from one corner, so this cannot make a square.",
+          "A triangle, with A as its centre": "A triangle has three corners, not a ring of points at one distance from a centre."
+         },
          "anchor": "mathematics-g4-ch1-l6-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -6345,20 +6370,20 @@
           "case"
          ],
          "context": "During the text, the children look at three different views of the same cube and use a die. On the die, the face numbered 6 is opposite the face numbered 1. The shapes are sorted into groups with straight edges and curved edges, and into groups based on triangular or rectangular faces. Some shapes have both rectangular and triangular faces. The children also follow decoration rules: rectangular faces are red, triangular faces get smileys, curved faces get stars, and shapes with no corner are blue.",
-         "prompt": "A shape has a triangular face and a curved face. Which decorations should be added?",
+         "prompt": "A shape has a triangular face and a curved face. A child draws only a smiley on it. What is still missing?",
          "options": [
-          "Red colouring on the triangular face and a star on the curved face.",
-          "A smiley on the triangular face and red colouring on the curved face.",
-          "A smiley on the triangular face and a star on the curved face.",
-          "A star on the triangular face and red colouring on the curved face."
+          "A star, because the triangular face needs one",
+          "A star, because the curved face needs one",
+          "Red colouring, because the triangular face needs it",
+          "Nothing, because one mark is enough"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "A smiley on the triangular face and red colouring on the curved face.": "Curved faces receive stars.",
-          "Red colouring on the triangular face and a star on the curved face.": "Red applies to rectangular faces.",
-          "A star on the triangular face and red colouring on the curved face.": "The other options mix up the rules."
+          "Red colouring, because the triangular face needs it": "Red is for a rectangular face, not a triangular one, so no red colouring is needed.",
+          "A star, because the triangular face needs one": "The triangular face already has the smiley; the star belongs to the curved face.",
+          "Nothing, because one mark is enough": "Each matching face gets its own mark, so the curved face still needs a star."
          },
-         "explanation": "Triangular faces receive smileys.",
+         "explanation": "The triangular face gets the smiley and the curved face gets a star, so the shape still needs a star because it has a curved face.",
          "anchor": "mathematics-g4-ch1-l4-a7",
          "focus": -1
         },
@@ -7058,23 +7083,28 @@
           "hiding",
           "jagat"
          ],
-         "prompt": "What does Jagat tell the children to do?",
+         "prompt": "Mini, Bholu and Rani draw the same brick, but their drawings look different. What explains this?",
          "options": [
-          "Hide",
-          "Climb",
-          "Draw",
-          "Sleep"
+          "They each drew a different brick",
+          "Bricks change shape when drawn",
+          "Only one of the drawings is correct",
+          "They looked at the brick from different views"
          ],
-         "answer": 0,
-         "explanation": "Jagat tells all the children to hide, and he will find them.",
+         "answer": 3,
+         "explanation": "The same brick looks different from the front, top and side, so the drawings differ because the children used different views.",
          "src": [
           {
            "ch": 2,
            "p": 24
           }
          ],
+         "why": {
+          "They each drew a different brick": "The lesson says all three draw the same brick, so the brick is not the reason.",
+          "Bricks change shape when drawn": "A brick keeps its shape; only the direction of looking changes the picture.",
+          "Only one of the drawings is correct": "Each view shows a real view of the brick, so more than one drawing can be right."
+         },
          "anchor": "mathematics-g4-ch2-l1-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -7984,15 +8014,15 @@
           "views",
           "drawings"
          ],
-         "prompt": "Jagat draws a building picture from the front. Which label fits it?",
+         "prompt": "Jagat looks down at a matchbox building from above and draws it. Which view is his drawing?",
          "options": [
-          "top picture",
-          "side picture",
-          "front view",
-          "back picture"
+          "Side view",
+          "Back view",
+          "Front view",
+          "Top view"
          ],
-         "answer": 2,
-         "explanation": "A picture drawn from the front shows a front view.",
+         "answer": 3,
+         "explanation": "Looking at the building from above shows its top view, because the top is the part facing the viewer.",
          "src": [
           {
            "ch": 2,
@@ -8003,6 +8033,11 @@
            "p": 27
           }
          ],
+         "why": {
+          "Front view": "A front view is drawn from the front, not from above.",
+          "Side view": "A side view is drawn from the side, so it does not come from looking down.",
+          "Back view": "A back view is drawn from behind, not from above."
+         },
          "anchor": "mathematics-g4-ch2-l2-a1",
          "focus": 1
         },
@@ -10917,21 +10952,26 @@
           "flying"
          ],
          "title": "What Can a Drone Do?",
-         "prompt": "What can a drone do while it is flying?",
+         "prompt": "A drone flies over the school and takes a photo. How is this photo different from one taken standing at the gate?",
          "options": [
-          "Read books",
-          "Take pictures",
-          "Wash clothes",
-          "Make lunch"
+          "It shows the inside of the office",
+          "It shows only the front wall",
+          "It shows the school from above",
+          "It is taken from ground level"
          ],
-         "answer": 1,
-         "explanation": "A drone can take pictures while it is flying.",
+         "answer": 2,
+         "explanation": "A flying drone takes a picture from above, because it is in the air over the school, so it gives an overhead view.",
          "src": [
           {
            "ch": 2,
            "p": 31
           }
          ],
+         "why": {
+          "It shows only the front wall": "The drone is over the school, so its photo can show the school from above, not just the front wall.",
+          "It is taken from ground level": "A drone flies in the air, so its photo is not taken from ground level.",
+          "It shows the inside of the office": "The drone is outside over the school, so its photo does not show the inside of a room."
+         },
          "anchor": "mathematics-g4-ch2-l5-a1",
          "focus": 0
         },
@@ -11438,20 +11478,20 @@
           "deep",
           "correct a claim"
          ],
-         "prompt": "A child says, “The school looks green, so its walls are green.” What is wrong?",
+         "prompt": "The school looks green in the drone photo, but its walls are red bricks. What follows?",
          "options": [
-          "The school looks green, but its walls are red bricks.",
-          "The school looks red, and its walls are red bricks.",
-          "The school looks red, but its walls are green bricks.",
-          "The school looks green, and its walls are green bricks."
+          "The walls must be painted green",
+          "A photo's colour does not tell us the wall material",
+          "The drone's camera must be broken",
+          "Red bricks always look green from above"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "The school looks red, but its walls are green bricks.": "The school does not look red in the drone picture.",
-          "The school looks green, and its walls are green bricks.": "Its walls are red bricks, not green bricks.",
-          "The school looks red, and its walls are red bricks.": "The drone picture shows a green school, not a red one."
+          "The walls must be painted green": "The walls are red bricks, so the green in the photo does not mean green paint.",
+          "The drone's camera must be broken": "The camera gives a view from above; the walls simply look different from there.",
+          "Red bricks always look green from above": "The lesson says the school looks green, not that every red brick turns green."
          },
-         "explanation": "The school looks green, while its walls are made of red bricks.",
+         "explanation": "The photo shows how the school looks from above, while the walls are made of red bricks, so the photo's green colour does not tell us the wall material.",
          "f": [
           "5.3",
           "5.4"
@@ -15295,20 +15335,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "Cups in one group are paired. Cups in another group have no partners. Which patterns are shown?",
+         "prompt": "A teacher puts 14 cups in one group and 15 cups in another, then pairs the cups inside each group. Which group has one cup left over?",
          "options": [
-          "The first group is odd, and the second group is odd.",
-          "The first group is even, and the second group is odd.",
-          "The first group is even, and the second group is even.",
-          "The first group is odd, and the second group is even."
+          "Neither group",
+          "The 15-cup group",
+          "Both groups",
+          "The 14-cup group"
          ],
          "answer": 1,
          "why": {
-          "The first group is odd, and the second group is even.": "This mistake swaps the even and odd patterns.",
-          "The first group is even, and the second group is even.": "This mistake ignores that the second group cannot be paired.",
-          "The first group is odd, and the second group is odd.": "This mistake treats paired objects as odd and ignores the even pattern."
+          "The 14-cup group": "14 is even, so every cup in it has a partner and none is left over.",
+          "Both groups": "Only the odd group leaves one cup; the even group pairs fully.",
+          "Neither group": "15 is odd, so it pairs into 7 pairs with one cup still without a partner."
          },
-         "explanation": "Paired objects show even, while objects that cannot pair show odd.",
+         "explanation": "14 cups make 7 pairs with none left over, while 15 cups make 7 pairs with 1 cup left, so the 15-cup group has the left-over cup.",
          "f": [
           "3.6",
           "3.7",
@@ -15328,7 +15368,7 @@
            "p": 36
           }
          ],
-         "anchor": "mathematics-g4-ch3-l3-a1",
+         "anchor": "mathematics-g4-ch3-l3-a7",
          "focus": -1
         }
        ],
@@ -15578,23 +15618,28 @@
           "crayons",
           "odd numbers"
          ],
-         "prompt": "What should you do to odd crayons numbers?",
+         "prompt": "In the crayons activity, which number should have a square drawn around it?",
          "options": [
-          "Draw a line through them.",
-          "Circle them.",
-          "Leave them unmarked.",
-          "Square them."
+          "45",
+          "17",
+          "31",
+          "24"
          ],
-         "answer": 1,
-         "explanation": "Odd crayons numbers should be circled. This is the rule for the crayons activity.",
+         "answer": 3,
+         "explanation": "Even numbers get squares, and 24 is even because it makes 12 pairs with none left over; 17, 31 and 45 are odd and get circles.",
          "src": [
           {
            "ch": 3,
            "p": 37
           }
          ],
+         "why": {
+          "17": "17 is odd because it leaves 1 over when paired, so it gets a circle, not a square.",
+          "31": "31 is odd, so it should be circled rather than squared.",
+          "45": "45 is odd, so it gets a circle; only even crayon numbers get squares."
+         },
          "anchor": "mathematics-g4-ch3-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -15724,15 +15769,15 @@
           "even numbers",
           "odd numbers"
          ],
-         "prompt": "What can the crayons arrangement be used for?",
+         "prompt": "A child marks 12 with a circle and 13 with a square. What mistake did the child make?",
          "options": [
-          "A measuring activity.",
-          "An even-odd activity.",
-          "A spelling activity.",
-          "A reading activity."
+          "The marks are right because 12 is odd and 13 is even",
+          "Both numbers are odd and need circles",
+          "12 is even and needs a square; 13 is odd and needs a circle",
+          "Both numbers are even and need squares"
          ],
-         "answer": 1,
-         "explanation": "You can use the crayons arrangement for the even-odd activity. You will discuss which numbers are even and odd.",
+         "answer": 2,
+         "explanation": "Even numbers get squares and odd numbers get circles, so 12 should have a square and 13 should have a circle.",
          "src": [
           {
            "ch": 3,
@@ -15747,7 +15792,12 @@
            "p": 37
           }
          ],
-         "anchor": "mathematics-g4-ch3-l4-a1",
+         "why": {
+          "Both numbers are even and need squares": "13 is odd, not even, so it cannot have a square.",
+          "Both numbers are odd and need circles": "12 is even, so it needs a square rather than a circle.",
+          "The marks are right because 12 is odd and 13 is even": "12 is even and 13 is odd, so the child has swapped the two marks."
+         },
+         "anchor": "mathematics-g4-ch3-l4-a7",
          "focus": 2
         },
         {
@@ -16117,20 +16167,20 @@
           "deep",
           "apply rules"
          ],
-         "prompt": "The crayons arrangement is used for an activity. Which marking plan is correct?",
+         "prompt": "A child has 9 crayons and pairs them. How many crayons are left without a partner, and is 9 even or odd?",
          "options": [
-          "Circle both odd crayons numbers and even crayons numbers.",
-          "Square odd crayons numbers and circle even crayons numbers.",
-          "Circle even crayons numbers and square odd crayons numbers.",
-          "Circle odd crayons numbers and square even crayons numbers."
+          "1 left; 9 is odd",
+          "1 left; 9 is even",
+          "2 left; 9 is odd",
+          "0 left; 9 is even"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Circle even crayons numbers and square odd crayons numbers.": "This swaps the even and odd rules.",
-          "Square odd crayons numbers and circle even crayons numbers.": "This gives odd numbers the even-number mark.",
-          "Circle both odd crayons numbers and even crayons numbers.": "This circles even numbers too, which is wrong."
+          "0 left; 9 is even": "9 cannot make complete pairs; one crayon is left over, so it is odd.",
+          "2 left; 9 is odd": "Two left over would not match 9; pairing 9 leaves only 1.",
+          "1 left; 9 is even": "One left over is exactly what makes 9 odd, not even."
          },
-         "explanation": "Right: it circles odd numbers and squares even numbers.",
+         "explanation": "9 makes 4 pairs with 1 crayon left over, so 9 is odd because it cannot pair fully.",
          "f": [
           "4.1",
           "4.2",
@@ -16151,7 +16201,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch3-l4-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -16161,20 +16211,20 @@
           "deep",
           "correct errors"
          ],
-         "prompt": "A learner says odd crayons numbers need squares. What is the correct rule?",
+         "prompt": "A learner says, 'Odd numbers are squared because they come in pairs.' What is wrong with that?",
          "options": [
-          "Odd numbers need circles, not squares.",
-          "Odd numbers need squares, not circles.",
-          "Even numbers need circles, not squares.",
-          "Both even and odd numbers need circles."
+          "Odd numbers leave one over and get circles",
+          "Odd numbers pair fully, so they are circled",
+          "Odd numbers leave one over, so they are squared",
+          "Both odd and even numbers are squared"
          ],
          "answer": 0,
          "why": {
-          "Odd numbers need squares, not circles.": "This repeats the mistaken claim about odd numbers.",
-          "Even numbers need circles, not squares.": "This confuses the odd-number rule with the even-number rule.",
-          "Both even and odd numbers need circles.": "This gives even crayons numbers the odd-number mark."
+          "Odd numbers pair fully, so they are circled": "Odd numbers never pair fully; one is always left without a partner.",
+          "Odd numbers leave one over, so they are squared": "Leaving one over makes a number odd, and odd crayon numbers get circles, not squares.",
+          "Both odd and even numbers are squared": "Only even numbers are squared; odd numbers are circled because they leave one over."
          },
-         "explanation": "Right: odd crayons numbers must be circled.",
+         "explanation": "Odd numbers cannot pair fully; one is left over, so the rule circles odd numbers and squares even numbers instead.",
          "f": [
           "4.1",
           "4.2"
@@ -16189,8 +16239,8 @@
            "p": 37
           }
          ],
-         "anchor": "mathematics-g4-ch3-l4-a1",
-         "focus": 1
+         "anchor": "mathematics-g4-ch3-l4-a7",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -16200,20 +16250,20 @@
           "deep",
           "correct errors"
          ],
-         "prompt": "A learner says even page numbers need circles. What is the correct rule?",
+         "prompt": "Shirley finds that her Maths book page numbers follow the even-odd rule. On which pages does she draw circles?",
          "options": [
-          "Even page numbers need squares, not circles.",
-          "Both even and odd page numbers need circles.",
-          "Odd page numbers need squares, not circles.",
-          "Even page numbers need circles, not squares."
+          "Pages 2, 4 and 6",
+          "All page numbers",
+          "Pages 10, 12 and 14",
+          "Pages 1, 3 and 5"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Even page numbers need circles, not squares.": "This repeats the mistaken claim about even pages.",
-          "Odd page numbers need squares, not circles.": "This confuses the even-page rule with the odd-page rule.",
-          "Both even and odd page numbers need circles.": "This gives odd page numbers the even-page mark."
+          "Pages 2, 4 and 6": "These are even page numbers, so they get squares, not circles.",
+          "Pages 10, 12 and 14": "All three are even, so they would be squared.",
+          "All page numbers": "Even pages get squares and odd pages get circles, so not every page gets a circle."
          },
-         "explanation": "Right: even page numbers must have squares.",
+         "explanation": "Odd page numbers get circles, so pages 1, 3 and 5 get circles because each is an odd number.",
          "f": [
           "4.8",
           "4.9"
@@ -16229,7 +16279,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch3-l4-a7",
-         "focus": 2
+         "focus": 1
         }
        ],
        "topicScene": "media/ch3-l4-child-engaged-in-drawing-act-d44fcf.webp",
@@ -21357,23 +21407,28 @@
           "town",
           "karnataka"
          ],
-         "prompt": "In which town is the Thousand Pillars Temple, one of 18 Jain temples?",
+         "prompt": "In the early 1900s about 200 Indian rhinoceroses were left; now there are about 4000. Which calculation finds how many more there are now?",
          "options": [
-          "Moodubidiri town",
-          "Karnataka state in India",
-          "Assam state in India",
-          "The whole of India"
+          "4000 + 200",
+          "4000 − 200",
+          "200 × 4000",
+          "4000 ÷ 200"
          ],
-         "answer": 0,
-         "explanation": "Yes! The temple is famous among Jain temples in Moodubidiri town.",
+         "answer": 1,
+         "explanation": "To find how many more rhinoceroses there are now, take the earlier 200 away from 4000, so the difference is 4000 − 200.",
          "src": [
           {
            "ch": 4,
            "p": 45
           }
          ],
+         "why": {
+          "4000 + 200": "Adding gives the total if you put the two counts together, not how many more there are now.",
+          "200 × 4000": "Multiplying compares groups of 200, not the extra rhinoceroses.",
+          "4000 ÷ 200": "Dividing asks how many groups of 200 fit in 4000; finding the difference needs subtraction."
+         },
          "anchor": "mathematics-g4-ch4-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -23387,8 +23442,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "Which is greater, the four-digit number 1500 or the four-digit number 2300?",
-         "explanation": "The two numbers are 1500 and 2300. Comparing their digits from the Thousands place to the Ones place shows that 2300 is greater. The greater number is 2300.",
+         "prompt": "A child compares 2300 and 1500 and checks the hundreds first. Why should the child check the thousands first?",
+         "explanation": "The thousands digit is compared first because 2 thousands is more than 1 thousand, so 2300 is greater than 1500 before the hundreds matter.",
          "steps": [
           "The two numbers are 1500 and 2300.",
           "Comparing their digits from the Thousands place to the Ones place shows that 2300 is greater.",
@@ -23468,16 +23523,16 @@
           ]
          },
          "options": [
-          "2299",
-          "2300",
-          "230",
-          "1500"
+          "2300 has 2 thousands, more than 1 thousand, so it is greater",
+          "The numbers are equal because both have 4 digits",
+          "1500 has 5 hundreds, more than 3 hundreds, so it is greater",
+          "2300 is greater because 300 is more than 500"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "230": "You compared only the tens part of the numbers.",
-          "1500": "You chose the smaller number.",
-          "2299": "You changed the greater number instead of identifying it."
+          "1500 has 5 hundreds, more than 3 hundreds, so it is greater": "Hundreds only decide when the thousands digits match; 2 thousands already beats 1 thousand.",
+          "The numbers are equal because both have 4 digits": "Having 4 digits does not make numbers equal; 2300 and 1500 have different thousands.",
+          "2300 is greater because 300 is more than 500": "300 is less than 500, so this reason is wrong even though 2300 is greater."
          },
          "id": "mathematics-g4-ch4-l6-c4",
          "src": [
@@ -23488,6 +23543,37 @@
          ],
          "anchor": "mathematics-g4-ch4-l6-a1",
          "focus": -1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g4-ch4-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "slider",
+          "increasing"
+         ],
+         "prompt": "The place-value slider decreases 3369 by 2. Which number does it show?",
+         "options": [
+          "3367",
+          "3371",
+          "3359",
+          "3368"
+         ],
+         "answer": 0,
+         "explanation": "Decreasing 3369 by 2 gives 3367, because 3369 − 2 = 3367.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 54
+          }
+         ],
+         "why": {
+          "3368": "3368 is only 1 less than 3369, so the slider went down by 1, not 2.",
+          "3371": "3371 is more than 3369, so this shows an increase, not a decrease.",
+          "3359": "3359 is 10 less, which changes the tens digit instead of subtracting 2."
+         },
+         "anchor": "mathematics-g4-ch4-l6-a1",
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -23529,32 +23615,6 @@
          ],
          "anchor": "mathematics-g4-ch4-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g4-ch4-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "slider",
-          "increasing"
-         ],
-         "prompt": "What does the place-value slider do to 1895?",
-         "options": [
-          "Decreases it by 2",
-          "Increases it by 10",
-          "Decreases it by 1",
-          "Increases it by 1"
-         ],
-         "answer": 3,
-         "explanation": "The slider increases 1895 by 1.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 54
-          }
-         ],
-         "anchor": "mathematics-g4-ch4-l6-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -24252,20 +24312,20 @@
           "case"
          ],
          "context": "A learner is using Dienes blocks for a maths lesson. The learner shows thirty-four with Three Tens and four Ones, then checks that Thirty plus four equals thirty-four. For another example, the learner uses two Hundreds, five Tens and no Ones to show 250, because Two Hundred plus fifty equals two hundred fifty. The learner also groups Fourteen Ones as one Ten and four Ones, and shows 106 with One Hundred, no Tens and six Ones.",
-         "prompt": "If the learner uses Three Tens and four Ones, what place-value description is correct?",
+         "prompt": "A child has 14 Ones and regroups them into Tens and Ones. Which group shows the same value?",
          "options": [
-          "The Tens place shows three and the Ones place shows four.",
-          "The Tens place shows four and the Ones place shows three.",
-          "The Tens place shows thirty and the Ones place shows four.",
-          "The Hundreds place shows three and the Ones place shows four."
+          "4 Tens and 1 One",
+          "1 Ten and 4 Ones",
+          "14 Tens and 0 Ones",
+          "1 Ten and 14 Ones"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "The Tens place shows four and the Ones place shows three.": "This swaps the values of the Tens and Ones places.",
-          "The Hundreds place shows three and the Ones place shows four.": "The three belongs in the Tens place, not the Hundreds place.",
-          "The Tens place shows thirty and the Ones place shows four.": "Thirty is the whole total, not the number of Tens shown."
+          "4 Tens and 1 One": "This swaps the digits; 4 Tens is 40, far more than 14 Ones.",
+          "1 Ten and 14 Ones": "This keeps the 14 Ones as well, so it counts 24, not 14.",
+          "14 Tens and 0 Ones": "14 Tens is 140, not 14; 14 Ones only make 1 Ten and 4 Ones."
          },
-         "explanation": "Correct: Three Tens and four Ones make thirty-four.",
+         "explanation": "14 Ones are 1 Ten and 4 Ones left, because 10 Ones make 1 Ten and 14 − 10 = 4.",
          "anchor": "mathematics-g4-ch4-l5-a1",
          "focus": -1
         },
@@ -27136,23 +27196,28 @@
           "dhokla",
           "sharing"
          ],
-         "prompt": "Who gets extra dhokla when Idha and Vinayak give their shares?",
+         "prompt": "The same dhokla is shared equally among 6 people, and later among 8 people. What happens to each person's share?",
          "options": [
-          "Vinayak",
-          "All guests",
-          "Sumedha",
-          "Idha"
+          "Each share is smaller with 8 people",
+          "There is no share with 8 people",
+          "Each share is larger with 8 people",
+          "Each share stays the same"
          ],
-         "answer": 2,
-         "explanation": "Idha and Vinayak give their shares to Sumedha.",
+         "answer": 0,
+         "explanation": "Sharing among 8 people makes 8 equal parts instead of 6, so each part is smaller because more people share the same whole.",
          "src": [
           {
            "ch": 5,
            "p": 68
           }
          ],
+         "why": {
+          "Each share is larger with 8 people": "More equal parts cannot make each part larger; each part gets smaller.",
+          "Each share stays the same": "The whole is unchanged but there are more shares, so each share must shrink.",
+          "There is no share with 8 people": "The lesson says the dhokla can be shared equally among any number of people, including 8."
+         },
          "anchor": "mathematics-g4-ch5-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "worked",
@@ -30492,15 +30557,15 @@
           "equal-parts"
          ],
          "title": "Equal Parts of Barfis",
-         "prompt": "Which statement about the barfis is true?",
+         "prompt": "Mummy divides 16 barfis into 4 equal parts instead of 8 equal parts. How does each part change, and how many barfis are in it?",
          "options": [
-          "Each equal part has ten barfis.",
-          "Each equal part has four barfis.",
-          "Each equal part has two barfis.",
-          "Each equal part has three barfis."
+          "It doubles from 2 to 4 barfis",
+          "It stays at 4 barfis",
+          "It halves from 4 to 2 barfis",
+          "It grows to 8 barfis"
          ],
-         "answer": 1,
-         "explanation": "Sixteen barfis are divided into four equal parts. Each part contains four barfis.",
+         "answer": 0,
+         "explanation": "With 8 parts each part has 16 ÷ 8 = 2 barfis; with 4 parts each has 16 ÷ 4 = 4, so each part doubles.",
          "src": [
           {
            "ch": 5,
@@ -30511,6 +30576,11 @@
            "p": 75
           }
          ],
+         "why": {
+          "It halves from 4 to 2 barfis": "Fewer parts means bigger parts, not smaller ones; 4 parts give 4 barfis each.",
+          "It stays at 4 barfis": "The number of parts changes, so the size of each part cannot stay the same.",
+          "It grows to 8 barfis": "8 barfis would be half the whole, but 16 shared into 4 parts gives 4 each."
+         },
          "anchor": "mathematics-g4-ch5-l6-a5",
          "focus": -1
         },
@@ -32078,15 +32148,15 @@
           "length"
          ],
          "title": "Choose the Unit",
-         "prompt": "Which word is the unit used for measuring length?",
+         "prompt": "A child says, 'Height, width and depth are units of length, just like the metre.' What is wrong?",
          "options": [
-          "depth",
-          "breadth",
-          "height",
-          "metre"
+          "Only height is a unit; width and depth are not",
+          "The metre is a word for length, not a unit",
+          "They are all units of length, so nothing is wrong",
+          "Height, width and depth are words for length, not units"
          ],
          "answer": 3,
-         "explanation": "The metre is the unit used for measuring length.",
+         "explanation": "The metre is the unit because it measures length; height, width and depth only name which length is being measured.",
          "src": [
           {
            "ch": 6,
@@ -32097,8 +32167,13 @@
            "p": 80
           }
          ],
+         "why": {
+          "They are all units of length, so nothing is wrong": "Height, width and depth are not units; they are words describing length in different directions.",
+          "Only height is a unit; width and depth are not": "None of the three is a unit; all three are length words.",
+          "The metre is a word for length, not a unit": "The metre is exactly the unit, so this trades the mistake for another."
+         },
          "anchor": "mathematics-g4-ch6-l1-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "worked",
@@ -32491,21 +32566,26 @@
           "metre"
          ],
          "title": "Check Your Arm",
-         "prompt": "What do children check about their arm?",
+         "prompt": "Rohan's arm is about half a metre long. Which sentence about his arm is true?",
          "options": [
-          "Whether it is exactly one metre long",
-          "Whether it is less than one metre long",
-          "Whether it is more than one metre long",
-          "Whether it is one metre broad"
+          "It is exactly one metre long",
+          "It is more than one metre long",
+          "It is less than one metre long",
+          "It is one metre broad"
          ],
-         "answer": 1,
-         "explanation": "Children check whether their arm is less than one metre long.",
+         "answer": 2,
+         "explanation": "Half a metre is less than one metre, so Rohan's arm is less than one metre long.",
          "src": [
           {
            "ch": 6,
            "p": 80
           }
          ],
+         "why": {
+          "It is more than one metre long": "Half a metre is smaller than one metre, not larger.",
+          "It is exactly one metre long": "Half a metre is only part of a metre, so it is not equal to one metre.",
+          "It is one metre broad": "Broad describes width, and half a metre is still less than one metre."
+         },
          "anchor": "mathematics-g4-ch6-l1-a1",
          "focus": -1
         },
@@ -34838,8 +34918,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "The picture shows one bus made of 2 equal sections, with each section about 6 metres long. About how long is one bus in metres?",
-         "explanation": "Each section is about 6 metres long. There are 2 equal sections. Add all the equal section lengths by multiplying: 12 = 2 x 6. The answer is 12 metres.",
+         "prompt": "A bus has 2 equal sections, each about 6 m long. A child says 2 + 6 = 8, so the bus is 8 m. What is the mistake?",
+         "explanation": "There are 2 equal sections of 6 m each, so the length is 2 × 6 = 12 m; adding 2 + 6 treats the sections as different lengths.",
          "steps": [
           "Each section is about 6 metres long.",
           "There are 2 equal sections.",
@@ -34899,16 +34979,16 @@
           "size": 6
          },
          "options": [
-          "-4",
-          "4",
-          "8",
-          "12"
+          "The child added 6 and 6 but wrote 8",
+          "The child multiplied 2 by 6 but wrote 8",
+          "The child subtracted 6 from 2",
+          "The child added 2 to 6 instead of multiplying 2 by 6"
          ],
          "answer": 3,
          "why": {
-          "4": "You doubled the number of sections instead of multiplying by the length of each section.",
-          "8": "You added the number of sections to one section's length instead of multiplying.",
-          "-4": "You subtracted one section's length instead of multiplying."
+          "The child multiplied 2 by 6 but wrote 8": "2 × 6 = 12, not 8, and the child's working shows an addition 2 + 6.",
+          "The child added 6 and 6 but wrote 8": "6 + 6 = 12, and 8 comes from adding 2 + 6, not from adding the two sections.",
+          "The child subtracted 6 from 2": "The working 2 + 6 is an addition; no subtraction was used."
          },
          "id": "mathematics-g4-ch6-l3-c4",
          "src": [
@@ -35538,15 +35618,15 @@
           "division"
          ],
          "title": "Count the 6-Metre Lengths",
-         "prompt": "About how many 6-metre lengths make a length of about 30 metres?",
+         "prompt": "A blue whale is about 30 m long, and a bus is about 6 m long. About how many bus lengths make one whale length?",
          "options": [
+          "About 36",
           "About 6",
-          "About 2",
-          "About 5",
-          "About 30"
+          "About 24",
+          "About 5"
          ],
-         "answer": 2,
-         "explanation": "About 30 divided by about 6 gives about 5.",
+         "answer": 3,
+         "explanation": "30 metres divided into 6-metre lengths gives 30 ÷ 6 = 5, so about 5 bus lengths make the whale's length.",
          "derived": [
           "About 5 = about 30 / about 6"
          ],
@@ -35560,8 +35640,13 @@
            "p": 83
           }
          ],
+         "why": {
+          "About 6": "This uses the bus length as the answer; 6 × 6 = 36, which is too long.",
+          "About 24": "24 is 30 − 6, a subtraction, not the number of 6 m lengths that fit in 30 m.",
+          "About 36": "36 is 6 × 6, the length of 6 buses; the question asks how many 6 m lengths fit in 30 m."
+         },
          "anchor": "mathematics-g4-ch6-l3-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -37367,23 +37452,28 @@
           "metres",
           "centimetres"
          ],
-         "prompt": "Which length equals 230 cm?",
+         "prompt": "Ramu says his height is 120 cm. Shamu says his height is 1 m 20 cm. Who is right?",
          "options": [
-          "5 m 50 cm",
-          "1 m 40 cm",
-          "2 m 30 cm",
-          "4 m 60 cm"
+          "Only Shamu is right, because height must be in metres",
+          "Both are right, because 1 m = 100 cm and 1 m 20 cm = 120 cm",
+          "Neither is right, because 120 cm is 12 m",
+          "Only Ramu is right, because height must be in cm"
          ],
-         "answer": 2,
-         "explanation": "2 m 30 cm is equal to 230 cm.",
+         "answer": 1,
+         "explanation": "One metre is 100 cm, so 1 m 20 cm is 100 + 20 = 120 cm; both children describe the same height.",
          "src": [
           {
            "ch": 6,
            "p": 90
           }
          ],
+         "why": {
+          "Only Ramu is right, because height must be in cm": "Height can be written in metres and centimetres too, as Shamu does.",
+          "Only Shamu is right, because height must be in metres": "Centimetres are a valid length unit, so Ramu's 120 cm is correct as well.",
+          "Neither is right, because 120 cm is 12 m": "120 cm is 1 m 20 cm, not 12 m; 12 m would be 1200 cm."
+         },
          "anchor": "mathematics-g4-ch6-l5-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -39455,20 +39545,20 @@
           "case"
          ],
          "context": "Children in a class are learning about the length around shapes. They first try footsteps, thumbprints and block printing as non-formal units. Later, they measure the boundaries of shapes around them and write the measured perimeters in the given spaces. On a dot grid of 1 cm, they check their measurements. They also draw three different shapes with a perimeter of 20 cm, then compare their boundaries and decide which are longest and shortest.",
-         "prompt": "The children want a more accurate measurement after using non-formal units. What should they use next?",
+         "prompt": "A child measures a desk with footsteps, then with a measuring tape. Why are the tape measurements more useful to compare with a friend?",
          "options": [
-          "Footsteps",
-          "A scale or measuring tape",
-          "Block printing",
-          "Thumbprints"
+          "A tape uses standard units, so lengths match",
+          "Footsteps are always longer than tapes",
+          "Footsteps cannot measure straight lines",
+          "A tape always gives bigger numbers"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Footsteps": "Footsteps are non-formal units.",
-          "Thumbprints": "Thumbprints are non-formal units.",
-          "Block printing": "Block printing is a non-formal unit."
+          "Footsteps are always longer than tapes": "A footstep is not a fixed unit at all, so it can be shorter or longer than a tape reading.",
+          "A tape always gives bigger numbers": "The tape gives an accurate measurement, not automatically a bigger number.",
+          "Footsteps cannot measure straight lines": "Footsteps can go along a straight line; the problem is that their size varies."
          },
-         "explanation": "This gives a more accurate measurement.",
+         "explanation": "A measuring tape uses a standard unit such as centimetres, so different children get the same result, while footsteps vary from person to person.",
          "anchor": "mathematics-g4-ch6-l6-a1",
          "focus": -1
         },
@@ -42566,23 +42656,28 @@
           "cost"
          ],
          "title": "Orange Cost",
-         "prompt": "What is the cost of each orange?",
+         "prompt": "Each orange costs ₹21. Sudama buys 2 oranges and pays with a ₹100 note. How much change should he get?",
          "options": [
-          "₹50",
-          "₹12",
-          "₹200",
-          "₹21"
+          "₹58",
+          "₹29",
+          "₹79",
+          "₹42"
          ],
-         "answer": 3,
-         "explanation": "Yes! Each orange costs ₹21.",
+         "answer": 0,
+         "explanation": "Two oranges cost 2 × ₹21 = ₹42, so change is ₹100 − ₹42 = ₹58.",
          "src": [
           {
            "ch": 7,
            "p": 99
           }
          ],
+         "why": {
+          "₹29": "₹29 is the change from ₹50 for one orange, not from ₹100 for two.",
+          "₹42": "₹42 is the cost of the two oranges, not the change left.",
+          "₹79": "₹79 is ₹100 minus ₹21, which pays for only one orange."
+         },
          "anchor": "mathematics-g4-ch7-l3-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -45135,8 +45230,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A market stall sold 30 packets of laddoos and 15 packets of samosas. How many more packets of laddoos did the stall sell than samosas?",
-         "explanation": "The stall sold 30 packets of laddoos and 15 packets of samosas. To find how many more laddoos were sold, take away 15 from 30. 30 - 15 = 15 more packets.",
+         "prompt": "A stall sold 30 packets of laddoos and 15 packets of samosas. A child writes 30 + 15 = 45 for 'how many more laddoos'. What should the child do instead?",
+         "explanation": "How many more compares the two amounts, so subtract the smaller 15 from the larger 30; 30 − 15 = 15 more laddoo packets.",
          "steps": [
           "The stall sold 30 packets of laddoos and 15 packets of samosas.",
           "To find how many more laddoos were sold, take away 15 from 30.",
@@ -45214,15 +45309,16 @@
           ]
          },
          "options": [
-          "16",
-          "-15",
-          "15",
-          "45"
+          "Subtract 15 from 30 to get 15 more",
+          "Add and then double 45 to get 90",
+          "Nothing; 45 is the number more",
+          "Subtract 30 from 15, which goes below zero"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "45": "You added the two packet counts instead of subtracting.",
-          "-15": "You subtracted in the wrong direction, so the result was negative."
+          "Subtract 30 from 15, which goes below zero": "Taking 30 from 15 goes below zero; subtract the smaller number from the larger.",
+          "Add and then double 45 to get 90": "Doubling the sum counts both packets twice and still does not compare the two groups.",
+          "Nothing; 45 is the number more": "45 is the total packets, not how many more laddoos there are."
          },
          "id": "mathematics-g4-ch7-l5-c5",
          "src": [
@@ -45802,20 +45898,20 @@
           "deep",
           "choose method"
          ],
-         "prompt": "At lunch, 83 children eat pusaw. 46 eat fruit plates. Which subtraction finds the extra children?",
+         "prompt": "At lunch, 83 children eat pusaw and 46 eat fruit plates. How many more children eat pusaw than fruit plates?",
          "options": [
-          "Take 46 away from 83",
-          "Add 46 to 83",
-          "Take 83 away from 46",
-          "Add 83 to 46"
+          "37",
+          "129",
+          "46",
+          "47"
          ],
          "answer": 0,
          "why": {
-          "Take 83 away from 46": "This takes away the larger group from the smaller group.",
-          "Add 46 to 83": "This adds the groups, so it does not find the difference.",
-          "Add 83 to 46": "This also adds the groups instead of taking one away."
+          "46": "46 is the number of children eating fruit plates, not the difference.",
+          "129": "129 is 83 + 46, the total children, not how many more.",
+          "47": "47 is one more than 46, so the subtraction is off by one; 83 − 46 = 37."
          },
-         "explanation": "Taking the smaller group from the larger group finds the extra.",
+         "explanation": "Subtract the smaller group from the larger group: 83 − 46 = 37, so 37 more children eat pusaw.",
          "f": [
           "5.1",
           "5.2"
@@ -45831,7 +45927,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch7-l5-a5",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -46939,20 +47035,20 @@
           "deep",
           "place value"
          ],
-         "prompt": "Ram Chacha got 264 mangoes. The daily train travels 131 km. Which option gives the correct place values for both numbers?",
+         "prompt": "Ram Chacha got 264 mangoes. What is the value of the digit 2 in 264?",
          "options": [
-          "264: 2 hundreds, 6 tens, 4 ones. 131: 1 hundred, 3 tens, 1 one.",
-          "264: 6 hundreds, 2 tens, 4 ones. 131: 1 hundred, 3 tens, 1 one.",
-          "264: 2 hundreds, 6 tens, 4 ones. 131: 1 hundred, 1 ten, 3 ones.",
-          "264: 2 hundreds, 6 tens, 4 ones. 131: 3 hundreds, 1 ten, 1 one."
+          "20",
+          "2",
+          "2000",
+          "200"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "264: 2 hundreds, 6 tens, 4 ones. 131: 3 hundreds, 1 ten, 1 one.": "It swaps the hundreds and tens digits in 131.",
-          "264: 6 hundreds, 2 tens, 4 ones. 131: 1 hundred, 3 tens, 1 one.": "It swaps the hundreds and tens digits in 264.",
-          "264: 2 hundreds, 6 tens, 4 ones. 131: 1 hundred, 1 ten, 3 ones.": "It swaps the tens and ones digits in 131."
+          "20": "20 is the tens place value; the 2 in 264 is in the hundreds place.",
+          "2": "2 is the digit's face value; here it stands for hundreds.",
+          "2000": "2000 is the thousands place, one place too far left for this 3-digit number."
          },
-         "explanation": "It gives the correct hundreds, tens, and ones for both numbers.",
+         "explanation": "The 2 is in the hundreds place, so its value is 2 hundreds, which is 200.",
          "f": [
           "6.1",
           "6.7"
@@ -49811,30 +49907,36 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g4-ch8-l3-a4",
+         "type": "mcq",
+         "id": "mathematics-g4-ch8-l3-a2",
          "difficulty": 1,
          "tags": [
-          "food",
-          "atta",
-          "rice",
-          "pulses"
+          "weighing",
+          "machines",
+          "objects"
          ],
-         "prompt": "The four food items are atta, rice, pulses and salt.",
-         "answer": false,
-         "explanation": "The four food items are atta, rice, pulses and sugar. Salt is another item.",
+         "prompt": "A shopkeeper wants to know whether a bag of rice is heavier than 1 kg. Which tool should she use, and why?",
+         "options": [
+          "A clock, to compare the bag with 1 hour",
+          "A measuring tape, to compare the bag with 1 m",
+          "A weighing balance, to compare the bag with a 1 kg weight",
+          "A bottle, to compare the bag with 1 litre"
+         ],
+         "answer": 2,
+         "explanation": "A weighing balance compares the bag's weight with a 1 kg weight, so it shows whether the bag is heavier than 1 kg.",
          "src": [
-          {
-           "ch": 8,
-           "p": 120
-          },
           {
            "ch": 8,
            "p": 120
           }
          ],
+         "why": {
+          "A measuring tape, to compare the bag with 1 m": "A tape measures length, not weight, so it cannot tell whether the bag is heavier than 1 kg.",
+          "A clock, to compare the bag with 1 hour": "A clock measures time, so it says nothing about the bag's weight.",
+          "A bottle, to compare the bag with 1 litre": "A litre measures capacity, not weight, so it cannot answer the question."
+         },
          "anchor": "mathematics-g4-ch8-l3-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "worked",
@@ -49869,31 +49971,30 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g4-ch8-l3-a2",
+         "type": "truefalse",
+         "id": "mathematics-g4-ch8-l3-a4",
          "difficulty": 1,
          "tags": [
-          "weighing",
-          "machines",
-          "objects"
+          "food",
+          "atta",
+          "rice",
+          "pulses"
          ],
-         "prompt": "What do weighing machines do?",
-         "options": [
-          "Weigh different objects",
-          "Find monthly food use",
-          "Count kilogram packets",
-          "Lift heavy weights"
-         ],
-         "answer": 0,
-         "explanation": "Weighing machines help us find how heavy different objects are.",
+         "prompt": "The four food items are atta, rice, pulses and salt.",
+         "answer": false,
+         "explanation": "The four food items are atta, rice, pulses and sugar. Salt is another item.",
          "src": [
+          {
+           "ch": 8,
+           "p": 120
+          },
           {
            "ch": 8,
            "p": 120
           }
          ],
          "anchor": "mathematics-g4-ch8-l3-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -53102,20 +53203,20 @@
           "deep",
           "plan a check"
          ],
-         "prompt": "We can estimate and then check capacity by measuring. A teaspoon and bowl are containers to estimate. Which plan is correct?",
+         "prompt": "A child estimates a bowl holds 2 litres. A 500 mL mug fills the bowl exactly 4 times. What is the bowl's capacity?",
          "options": [
-          "Measure both, then estimate both capacities.",
-          "Measure the bowl, then guess the teaspoon.",
-          "Estimate both, then guess both capacities.",
-          "Estimate both, then measure both capacities."
+          "4 litres",
+          "2 litres",
+          "500 millilitres",
+          "1 litre"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Measure both, then estimate both capacities.": "This reverses the order of estimating and checking.",
-          "Estimate both, then guess both capacities.": "Guessing does not check the estimated capacities.",
-          "Measure the bowl, then guess the teaspoon.": "This leaves the teaspoon unchecked and replaces measuring with guessing."
+          "1 litre": "1 litre is 1000 mL, which is only two 500 mL mugs, not four.",
+          "4 litres": "4 litres would need eight 500 mL mugs; four mugs make 2000 mL.",
+          "500 millilitres": "500 mL is the mug's capacity, not the whole bowl's."
          },
-         "explanation": "This estimates both containers and then measures both to check them.",
+         "explanation": "Four mugs of 500 mL give 4 × 500 = 2000 mL, and 1000 mL is 1 litre, so the bowl holds 2 litres.",
          "f": [
           "5.6",
           "5.7"
@@ -57634,22 +57735,27 @@
           "multiples"
          ],
          "title": "Cars and their wheels",
-         "prompt": "Which multiplication starts the calculation for ten groups of 4 wheels?",
+         "prompt": "Ten groups of 4 wheels are needed for toy cars. A child adds 4 ten times. Which multiplication gives the same total?",
          "options": [
           "10 × 3",
           "10 × 4",
-          "10 × 6",
+          "10 + 4",
           "10 × 8"
          ],
          "answer": 1,
-         "explanation": "The car calculation starts with 10 × 4.",
+         "explanation": "Adding 4 ten times is ten groups of 4, so the multiplication is 10 × 4 = 40 wheels.",
          "src": [
           {
            "ch": 9,
            "p": 137
           }
          ],
-         "anchor": "mathematics-g4-ch9-l4-a5",
+         "why": {
+          "10 × 3": "There are 4 wheels in each group, not 3.",
+          "10 + 4": "Adding 10 and 4 gives 14, not ten groups of 4.",
+          "10 × 8": "8 is not the number of wheels in a group; ten groups of 4 uses 10 × 4."
+         },
+         "anchor": "mathematics-g4-ch9-l4-a1",
          "focus": 0
         },
         {
@@ -58684,8 +58790,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "There are 6 buses at school and each bus carries 20 children. How many children are carried altogether?",
-         "explanation": "There are 6 buses and each bus carries 20 children. To find the total for equal groups, multiply the number of buses by the size of one group. 6 x 20 = 120 children altogether.",
+         "prompt": "Six buses each carry 20 children. A child says 6 + 20 = 26 children. What mistake did the child make?",
+         "explanation": "There are 6 equal groups of 20 children, so multiply: 6 × 20 = 120 children; adding 6 + 20 does not give 26.",
          "steps": [
           "There are 6 buses and each bus carries 20 children.",
           "To find the total for equal groups, multiply the number of buses by the size of one group.",
@@ -58738,16 +58844,16 @@
           ]
          },
          "options": [
-          "60",
-          "120",
-          "26",
-          "-14"
+          "The child subtracted 20 from 6",
+          "The child added instead of multiplying 6 by 20",
+          "The child counted 6 buses twice",
+          "The child multiplied 6 by 20 and got 26"
          ],
          "answer": 1,
          "why": {
-          "26": "You added the number of buses and children instead of multiplying.",
-          "60": "You used 10 instead of the number of children in each bus.",
-          "-14": "You subtracted instead of multiplying."
+          "The child multiplied 6 by 20 and got 26": "6 × 20 = 120, and the working 6 + 20 shows an addition, not multiplication.",
+          "The child subtracted 20 from 6": "6 − 20 is negative, but the child added 6 and 20 to get 26.",
+          "The child counted 6 buses twice": "Counting the buses twice would give 12 buses, not the sum 26."
          },
          "id": "mathematics-g4-ch9-l5-c7",
          "src": [
@@ -59017,20 +59123,20 @@
           "deep",
           "reasoning"
          ],
-         "prompt": "Each autorickshaw can carry 8 passengers. There are 125 autorickshaws. Which thinking finds the passenger total?",
+         "prompt": "Each autorickshaw carries 8 passengers. There are 125 autorickshaws. How many passengers travel in all?",
          "options": [
-          "Count 125 passengers for each of 8 autorickshaws.",
-          "Subtract 125 from 8 to find the passenger total.",
-          "Add 8 and 125 to find the passenger total.",
-          "Count 8 passengers for each of 125 autorickshaws."
+          "117",
+          "1000",
+          "2000",
+          "133"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Count 125 passengers for each of 8 autorickshaws.": "It swaps the number of vehicles with the passengers in each vehicle.",
-          "Add 8 and 125 to find the passenger total.": "Adding the counts does not multiply the passengers in every autorickshaw.",
-          "Subtract 125 from 8 to find the passenger total.": "Subtracting the counts does not find the passenger total."
+          "133": "133 is 125 + 8, adding one rickshaw's passengers instead of multiplying.",
+          "117": "117 is 125 − 8, subtracting instead of multiplying the groups.",
+          "2000": "2000 is 8 × 250, double the answer; 125 × 8 = 1000."
          },
-         "explanation": "It counts the 8 passengers in each of the 125 autorickshaws.",
+         "explanation": "There are 125 equal groups of 8 passengers, so multiply: 125 × 8 = 1000 passengers in all.",
          "f": [
           "5.4",
           "5.5"
@@ -59346,15 +59452,15 @@
           "packets"
          ],
          "title": "Counting Packets",
-         "prompt": "How many packets hold all 800 rubber bands?",
+         "prompt": "A fancy shop packs 800 rubber bands into packets of 4. How many packets does the shop need?",
          "options": [
-          "245 packets",
-          "600 packets",
-          "259 packets",
-          "200 packets"
+          "400 packets",
+          "200 packets",
+          "196 packets",
+          "804 packets"
          ],
-         "answer": 3,
-         "explanation": "There are 200 packets, and 4 rubber bands in each packet make 800 rubber bands in all. This is because 800 divided by 4 gives 200, which means 4 times 200 is 800.",
+         "answer": 1,
+         "explanation": "800 rubber bands split into groups of 4, so 800 ÷ 4 = 200 packets.",
          "derived": [
           "200 packets = 800 / 4"
          ],
@@ -59368,6 +59474,11 @@
            "p": 146
           }
          ],
+         "why": {
+          "400 packets": "400 packets of 4 would hold 1600 bands, twice too many.",
+          "804 packets": "804 is 800 + 4; packing does not add the packet size to the total.",
+          "196 packets": "196 is 200 − 4; dividing 800 by 4 gives exactly 200."
+         },
          "anchor": "mathematics-g4-ch9-l6-a1",
          "focus": 0
         },
@@ -59610,15 +59721,15 @@
           "museum"
          ],
          "title": "Children for the Museum",
-         "prompt": "Seven buses take 245 children. How many children can each bus take equally?",
+         "prompt": "Seven buses take 245 children, with the same number in each bus. How many children are in each bus?",
          "options": [
-          "259 children",
-          "35 children",
           "7 children",
-          "600 children"
+          "34 children",
+          "35 children",
+          "42 children"
          ],
-         "answer": 1,
-         "explanation": "245 ÷ 7 = 35 children in each bus.",
+         "answer": 2,
+         "explanation": "Sharing 245 equally among 7 buses means 245 ÷ 7 = 35 children, because 35 × 7 = 245.",
          "derived": [
           "35 children = 245 / 7"
          ],
@@ -59628,6 +59739,11 @@
            "p": 147
           }
          ],
+         "why": {
+          "34 children": "34 × 7 = 238, seven short of 245, so each bus needs one more.",
+          "42 children": "42 × 7 = 294, too many; 245 ÷ 7 is 35.",
+          "7 children": "7 is the number of buses, not the number of children in each bus."
+         },
          "anchor": "mathematics-g4-ch9-l6-a1",
          "focus": -1
         },
@@ -60358,20 +60474,20 @@
           "case"
          ],
          "context": "A display combines vehicles, cupcakes and carts. Ten tricycles use 10 × 3 wheels, and ten cars use 10 × 4. Radha has 18 boxes with 4 cupcakes each. Twenty carts need 160 bamboo rods, while three carts need 24. For twenty-three carts, work starts with 23 × 8. The student compares 6 × 8 with 60 × 8 and 10 × 4 with 30 × 4, then uses partial quotients for the cart division.",
-         "prompt": "If the twenty-three carts are split into twenty carts and three carts, what should the student do next?",
+         "prompt": "Twenty carts need 160 bamboo rods, and three carts need 24 rods. How many rods do twenty-three carts need?",
          "options": [
-          "Subtract the rods for three carts from the rods for twenty carts.",
-          "Add the rods for twenty carts to the rods for three carts.",
-          "Use only the rods for twenty carts and ignore the three carts.",
-          "Use only the rods for three carts and ignore the twenty carts."
+          "184 rods",
+          "160 rods",
+          "136 rods",
+          "187 rods"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Subtract the rods for three carts from the rods for twenty carts.": "Subtraction would leave out the rods needed for the three carts.",
-          "Use only the rods for twenty carts and ignore the three carts.": "This ignores the three carts in the group.",
-          "Use only the rods for three carts and ignore the twenty carts.": "This ignores the twenty carts in the group."
+          "160 rods": "160 is only the rods for twenty carts; the three carts still need 24 more.",
+          "136 rods": "136 is 160 − 24, which takes rods away instead of adding the three carts.",
+          "187 rods": "Adding 160 and 24 gives 184; 187 does not match the two parts."
          },
-         "explanation": "The two groups together cover all twenty-three carts.",
+         "explanation": "Because 23 = 20 + 3, the rods add: 160 + 24 = 184 bamboo rods.",
          "anchor": "mathematics-g4-ch9-l4-a1",
          "focus": -1
         },
@@ -61080,6 +61196,41 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g4-ch10-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "totals",
+          "choices"
+         ],
+         "prompt": "In the NIM game the target is 10. Which total should you leave for your opponent so you can reach 10 on your next turn?",
+         "options": [
+          "8",
+          "6",
+          "7",
+          "9"
+         ],
+         "answer": 2,
+         "explanation": "From 7, if your opponent adds 1 you add 2, and if they add 2 you add 1, so either way you reach 10.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 149
+          },
+          {
+           "ch": 10,
+           "p": 149
+          }
+         ],
+         "why": {
+          "8": "If you leave 8, your opponent can add 2 and reach 10 before your next turn.",
+          "9": "If you leave 9, your opponent can add 1 and win immediately.",
+          "6": "From 6 your opponent can add 1 to reach 7, the winning total they want to leave you."
+         },
+         "anchor": "mathematics-g4-ch10-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g4-ch10-l1-a5",
          "difficulty": 2,
@@ -61120,36 +61271,6 @@
          ],
          "anchor": "mathematics-g4-ch10-l1-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g4-ch10-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "totals",
-          "choices"
-         ],
-         "prompt": "After a player chooses 2, what happens next?",
-         "options": [
-          "The choice is added to the previous total.",
-          "The choice stays separate from the previous total.",
-          "The choice is removed from the previous total.",
-          "The choice replaces the previous total."
-         ],
-         "answer": 0,
-         "explanation": "Each choice is added to the previous total. This keeps the running total correct.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 149
-          },
-          {
-           "ch": 10,
-           "p": 149
-          }
-         ],
-         "anchor": "mathematics-g4-ch10-l1-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -61655,20 +61776,20 @@
           "deep",
           "respond"
          ],
-         "prompt": "In NIM Game, the total is 6. You add 1. The other player can add 1 or 2. What should you add next?",
+         "prompt": "In NIM the total is 7 after your turn. Your friend can add 1 or 2. What should you add next to reach 10?",
          "options": [
-          "Add 1 after 2, and add 2 after 1.",
-          "Add 2 after 2, and add 1 after 1.",
-          "Add 2 after 1, and add 1 after 2.",
-          "Add 1 after 1, and add 2 after 2."
+          "Add 2 after their 1, or 1 after their 2",
+          "Copy their number: add 1 for 1 and 2 for 2",
+          "Always add 1, whatever they chose",
+          "Always add 2, whatever they chose"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Add 1 after 1, and add 2 after 2.": "If they add 1, your 2 is needed to reach 10.",
-          "Add 2 after 2, and add 1 after 1.": "If they add 2, your 2 lets them reach 10 next.",
-          "Add 1 after 2, and add 2 after 1.": "If they add 2, your 1 is needed to reach 10."
+          "Always add 1, whatever they chose": "If they added 1, the total is 8 and adding 1 only reaches 9, not 10.",
+          "Always add 2, whatever they chose": "If they added 2, the total is 9 and adding 2 overshoots 10.",
+          "Copy their number: add 1 for 1 and 2 for 2": "Copying gives 8 + 1 = 9 or 9 + 2 = 11, so it never makes exactly 10."
          },
-         "explanation": "If they add 1, your 2 reaches 10.",
+         "explanation": "If they add 1 the total is 8, so add 2; if they add 2 the total is 9, so add 1; both reach 10.",
          "f": [
           "1.1",
           "1.4",
@@ -61753,20 +61874,20 @@
           "deep",
           "counter"
          ],
-         "prompt": "Player 1 starts NIM Game by adding 2. What should Player 2 do?",
+         "prompt": "Player 1 starts NIM by adding 2, so the total is 2. What should Player 2 do?",
          "options": [
-          "Add 2, then answer each choice to keep control.",
-          "Add 2, then always add 1 on later turns.",
-          "Add 1, then always add 2 on later turns.",
-          "Add 1, then answer each choice to keep control."
+          "Add 2, then respond to each choice to reach 7, then 10",
+          "Add 2, then always add 2 on every later turn",
+          "Add 1, then respond to each choice to reach 7, then 10",
+          "Add 1, then add 1 on every later turn"
          ],
          "answer": 0,
          "why": {
-          "Add 1, then answer each choice to keep control.": "Adding 1 gives Player 1 a guaranteed winning plan.",
-          "Add 2, then always add 1 on later turns.": "Always adding 1 cannot handle both possible choices.",
-          "Add 1, then always add 2 on later turns.": "Always adding 2 cannot handle both possible choices."
+          "Add 1, then add 1 on every later turn": "Adding 1 makes 3, and 3 lets Player 1 take control of the winning totals.",
+          "Add 2, then always add 2 on every later turn": "Adding 2 always lets Player 1 steer the total away from 7 and 10.",
+          "Add 1, then respond to each choice to reach 7, then 10": "Starting with 1 leaves 3; Player 1 can then add 1 to take the winning total 4 instead."
          },
-         "explanation": "Careful answers let Player 2 reach 7 and then 10.",
+         "explanation": "Player 2 adds 2 to make 4, because after Player 1's next choice Player 2 can add the amount that makes 7, then the amount that makes 10.",
          "f": [
           "1.1",
           "1.2",
@@ -61802,7 +61923,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch10-l1-a1",
-         "focus": -1
+         "focus": 1
         }
        ],
        "topicScene": "media/ch10-l1-defense-gov-news-photo-10101-bb3edd.webp",
@@ -62758,23 +62879,28 @@
           "red-frame",
           "rows"
          ],
-         "prompt": "A guide points to a red-frame row. What should you do?",
+         "prompt": "Some rows of the addition chart contain only even numbers. Which list could be one of those rows?",
          "options": [
-          "Add the two row numbers",
-          "Add the marked diagonal numbers",
-          "Count the number 9 cells",
-          "Move the blue window frame"
+          "1, 3, 5, 7",
+          "3, 5, 7, 9",
+          "2, 4, 6, 8",
+          "1, 2, 3, 4"
          ],
-         "answer": 0,
-         "explanation": "In a red-frame row, you add the two numbers together.",
+         "answer": 2,
+         "explanation": "Every number in 2, 4, 6, 8 is even, so that row has only even numbers; the other lists include odd numbers.",
          "src": [
           {
            "ch": 10,
            "p": 151
           }
          ],
-         "anchor": "mathematics-g4-ch10-l2-a6",
-         "focus": 0
+         "why": {
+          "1, 3, 5, 7": "Every number here is odd, so this is an odd row, not an even row.",
+          "1, 2, 3, 4": "This list mixes odd numbers 1 and 3 with even numbers 2 and 4.",
+          "3, 5, 7, 9": "All four numbers are odd, so none belongs to an even-only row."
+         },
+         "anchor": "mathematics-g4-ch10-l2-a1",
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -63341,15 +63467,15 @@
           "digits"
          ],
          "title": "Reverse the Digits",
-         "prompt": "What do you get when you reverse the digits of 27?",
+         "prompt": "Reverse-and-add starts with 45 and its reverse 54. What is 45 + 54?",
          "options": [
-          "27",
-          "55",
-          "72",
+          "109",
+          "45",
+          "89",
           "99"
          ],
-         "answer": 2,
-         "explanation": "The digits of 27 are reversed to make 72.",
+         "answer": 3,
+         "explanation": "Add the ones 5 + 4 = 9 and the tens 4 + 5 = 9, so 45 + 54 = 99.",
          "src": [
           {
            "ch": 10,
@@ -63360,8 +63486,13 @@
            "p": 151
           }
          ],
+         "why": {
+          "89": "The ones add to 9 and the tens add to 9, so both digits should be 9.",
+          "109": "No carry is needed: 45 + 54 stays under 100.",
+          "45": "45 is only the first number, not the sum with its reverse."
+         },
          "anchor": "mathematics-g4-ch10-l3-a7",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -65763,6 +65894,55 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g4-ch10-l5-a9",
+         "difficulty": 3,
+         "tags": [
+          "map",
+          "leopards",
+          "census",
+          "more"
+         ],
+         "title": "Map and leopard change",
+         "prompt": "Assam has 5719 elephants and Meghalaya has 1754. How many more elephants does Assam have?",
+         "options": [
+          "3965",
+          "3964",
+          "4000",
+          "7463"
+         ],
+         "answer": 0,
+         "explanation": "Assam has the larger count, so subtract: 5719 − 1754 = 3965 more elephants.",
+         "derived": [
+          "Tigers, elephants and leopards = 3 animal types"
+         ],
+         "src": [
+          {
+           "ch": 10,
+           "p": 155
+          },
+          {
+           "ch": 10,
+           "p": 156
+          },
+          {
+           "ch": 10,
+           "p": 156
+          },
+          {
+           "ch": 10,
+           "p": 156
+          }
+         ],
+         "why": {
+          "3964": "This is one less than 3965; check 5719 − 1754 carefully.",
+          "7463": "7463 is 5719 + 1754, the total elephants in both places.",
+          "4000": "4000 is a rounded estimate, not the exact difference 3965."
+         },
+         "anchor": "mathematics-g4-ch10-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g4-ch10-l5-a8",
          "difficulty": 3,
@@ -65799,50 +65979,6 @@
          ],
          "anchor": "mathematics-g4-ch10-l5-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g4-ch10-l5-a9",
-         "difficulty": 3,
-         "tags": [
-          "map",
-          "leopards",
-          "census",
-          "more"
-         ],
-         "title": "Map and leopard change",
-         "prompt": "Which choice describes the map and the change from 2018 to 2022?",
-         "options": [
-          "3 animal types; 8820 more",
-          "3 animal types; 749 more",
-          "4 animal types; 3965 more",
-          "2 animal types; 749 less"
-         ],
-         "answer": 1,
-         "explanation": "The map covers three animal types. The 2022 leopard population was 749 more than in 2018.",
-         "derived": [
-          "Tigers, elephants and leopards = 3 animal types"
-         ],
-         "src": [
-          {
-           "ch": 10,
-           "p": 155
-          },
-          {
-           "ch": 10,
-           "p": 156
-          },
-          {
-           "ch": 10,
-           "p": 156
-          },
-          {
-           "ch": 10,
-           "p": 156
-          }
-         ],
-         "anchor": "mathematics-g4-ch10-l5-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -66078,20 +66214,20 @@
           "deep",
           "calculate backwards"
          ],
-         "prompt": "Central India and the Eastern Ghats had 8820 leopards. The 2022 population was 749 more than in 2018. What operation finds the 2018 population?",
+         "prompt": "In 2022 there were 8820 leopards in Central India and the Eastern Ghats, which was 749 more than in 2018. How many leopards were there in 2018?",
          "options": [
-          "Subtract 8820 from 749",
-          "Add 8820 and 749",
-          "Add 749 to 8820",
-          "Subtract 749 from 8820"
+          "8820",
+          "8070",
+          "9569",
+          "8071"
          ],
          "answer": 3,
          "why": {
-          "Add 749 to 8820": "This mistake adds the extra instead of taking it away.",
-          "Subtract 8820 from 749": "This mistake reverses the larger and smaller numbers.",
-          "Add 8820 and 749": "This mistake adds the two populations instead of finding the earlier one."
+          "9569": "9569 is 8820 + 749; the 2022 number is more, so 2018 must be smaller.",
+          "8820": "8820 is the 2022 count; the 2018 count was 749 fewer.",
+          "8070": "This is one less than 8071; 8820 − 749 = 8071."
          },
-         "explanation": "Taking away the extra 749 finds the earlier population.",
+         "explanation": "The 2018 number plus 749 equals 8820, so subtract: 8820 − 749 = 8071 leopards in 2018.",
          "f": [
           "5.5",
           "5.6"
@@ -67601,20 +67737,20 @@
           "deep",
           "interpret difference"
          ],
-         "prompt": "At a park, October visitors were 1587 fewer than November visitors. A child says November must have twice as many visitors. What mistake did the child make?",
+         "prompt": "October visitors were 1587 fewer than November visitors. A child says, 'So November had 1587 visitors.' What is wrong?",
          "options": [
-          "The fact gives equal counts for both months.",
-          "The fact gives a change for only one month.",
-          "The fact gives a doubling, not a difference.",
-          "The fact gives a difference, not a doubling."
+          "November had exactly twice as many visitors as October",
+          "Nothing is wrong; November had 1587 visitors",
+          "1587 is the difference, so November had 1587 more than October",
+          "October had 1587 more visitors than November"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The fact gives a doubling, not a difference.": "The fact says more by 1587, so it is about a difference.",
-          "The fact gives equal counts for both months.": "November has 1587 more visitors, so the counts are not equal.",
-          "The fact gives a change for only one month.": "The change links both months because it compares them."
+          "October had 1587 more visitors than November": "The fact says October was fewer, so November is the larger month.",
+          "November had exactly twice as many visitors as October": "The fact states a difference of 1587, not a doubling ratio.",
+          "Nothing is wrong; November had 1587 visitors": "1587 is how much more November had, not November's total."
          },
-         "explanation": "The fact tells us the difference, but not the ratio.",
+         "explanation": "The fact gives only the difference, so November had 1587 more visitors than October, not 1587 visitors in total.",
          "f": [
           "6.10"
          ],
@@ -69775,23 +69911,28 @@
           "halves"
          ],
          "title": "What Is Symmetry?",
-         "prompt": "Which sentence describes symmetry?",
+         "prompt": "Which object shows a line of symmetry?",
          "options": [
-          "The shape has no halves.",
-          "The two halves are different.",
-          "Both halves of the shape match.",
-          "One half is missing."
+          "A butterfly with matching left and right wings",
+          "A torn paper with one missing corner",
+          "A boot with a different pattern on each side",
+          "A scalene triangle with three different sides"
          ],
-         "answer": 2,
-         "explanation": "Symmetry means two halves match.",
+         "answer": 0,
+         "explanation": "A butterfly's left and right wings match when folded along the middle, so that middle line is a line of symmetry.",
          "src": [
           {
            "ch": 11,
            "p": 165
           }
          ],
+         "why": {
+          "A boot with a different pattern on each side": "Different patterns mean the two sides do not match when folded.",
+          "A torn paper with one missing corner": "One missing corner makes the two halves different, so they cannot match.",
+          "A scalene triangle with three different sides": "A scalene triangle has no fold where both halves match because its sides are all different."
+         },
          "anchor": "mathematics-g4-ch11-l2-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "worked",
@@ -70017,8 +70158,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "A paper airplane with symmetry flies for 10 seconds, while one without symmetry flies for 7 seconds. How many seconds longer does the plane with symmetry fly?",
-         "explanation": "The plane with symmetry flies for 10 seconds. The plane without symmetry flies for 7 seconds, and 10 is longer. Subtract the shorter time from the longer time to find the extra time. 10 - 7 = 3 seconds longer.",
+         "prompt": "A symmetric plane flies for 10 s and a plane without symmetry flies for 7 s. A child says the symmetric plane flew 17 s longer. What mistake did the child make?",
+         "explanation": "How many seconds longer is the difference: 10 − 7 = 3 s, so adding 10 + 7 = 17 gives the total time, not the extra.",
          "steps": [
           "The plane with symmetry flies for 10 seconds.",
           "The plane without symmetry flies for 7 seconds, and 10 is longer.",
@@ -70096,13 +70237,17 @@
           ]
          },
          "options": [
-          "-3",
-          "17",
-          "3",
-          "7"
+          "Added 10 and 7 instead of subtracting",
+          "Subtracted 10 from 7 to get 17",
+          "Subtracted 7 from 10 to get 3",
+          "Subtracted 7 from 10 and got 17"
          ],
-         "answer": 2,
-         "why": {},
+         "answer": 0,
+         "why": {
+          "Subtracted 7 from 10 and got 17": "10 − 7 is 3, not 17; to get 17 the child added.",
+          "Subtracted 10 from 7 to get 17": "7 − 10 goes below zero and gives no 17; the child added instead.",
+          "Subtracted 7 from 10 to get 3": "This is the correct difference, so it does not describe the child's mistake of saying 17."
+         },
          "id": "mathematics-g4-ch11-l2-c4",
          "src": [
           {
@@ -70335,8 +70480,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At a bus stop, a symmetric paper airplane flies for 10 seconds and a plane without symmetry flies for 3 seconds. How many seconds longer does the symmetric plane fly?",
-         "explanation": "The symmetric plane flies for 10 seconds. The plane without symmetry flies for 3 seconds, and 10 is longer. The extra flying time is found by subtraction. 10 - 3 = 7 seconds longer.",
+         "prompt": "A plane without symmetry flew for 3 s. The symmetric plane flew 7 s longer. How long did the symmetric plane fly?",
+         "explanation": "Seven seconds longer means add 7 to the plane's 3 s, so 3 + 7 = 10 s.",
          "steps": [
           "The symmetric plane flies for 10 seconds.",
           "The plane without symmetry flies for 3 seconds, and 10 is longer.",
@@ -70414,13 +70559,17 @@
           ]
          },
          "options": [
-          "-7",
-          "7",
-          "13",
-          "3"
+          "4 s",
+          "10 s",
+          "21 s",
+          "7 s"
          ],
          "answer": 1,
-         "why": {},
+         "why": {
+          "4 s": "4 s is 7 − 3, but 'longer' means add 7 to 3.",
+          "21 s": "21 s is 3 × 7; the times are added, not multiplied.",
+          "7 s": "7 s is only the extra time, not the total flight time."
+         },
          "id": "mathematics-g4-ch11-l2-c7",
          "src": [
           {
@@ -70438,8 +70587,8 @@
           "practice",
           "computed"
          ],
-         "prompt": "At a market stall, 4 children each share 3 observations about the flight of two paper airplanes. How many observations are shared altogether?",
-         "explanation": "Each of the 4 children shares 3 observations. All the children share the same number of observations. Multiply the number of children by the observations per child. 4 x 3 = 12 observations.",
+         "prompt": "Four children each share 3 observations. A child says the total is 3 + 4 = 7. What is the correct total and why?",
+         "explanation": "There are 4 children with 3 observations each, so 4 equal groups of 3 give 4 × 3 = 12 observations.",
          "steps": [
           "Each of the 4 children shares 3 observations.",
           "All the children share the same number of observations.",
@@ -70502,13 +70651,17 @@
           "size": 3
          },
          "options": [
-          "1",
-          "7",
-          "16",
-          "12"
+          "16, because 4 × 4 = 16",
+          "7, because 4 + 3 = 7",
+          "9, because 3 groups of 3 make 9",
+          "12, because 4 equal groups of 3 make 4 × 3"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "7, because 4 + 3 = 7": "Adding the number of children to the observations does not count each child's 3.",
+          "9, because 3 groups of 3 make 9": "There are 4 children, so there are 4 groups of 3, not 3 groups.",
+          "16, because 4 × 4 = 16": "Each child shares 3 observations, not 4, so the second factor is 3."
+         },
          "id": "mathematics-g4-ch11-l2-c8",
          "src": [
           {
@@ -71018,21 +71171,26 @@
           "cut",
           "corner"
          ],
-         "prompt": "What should you do at the corner of the paper?",
+         "prompt": "Mini folds her paper twice before cutting. Why does the opened paper show the cut on both sides of the fold?",
          "options": [
-          "Make a curved cut",
-          "Make a straight cut",
-          "Make a tiny cut",
-          "Make a round cut"
+          "Each fold makes the cut appear on both sides",
+          "The paper stretches when it is opened",
+          "The fold changes the colour of the paper",
+          "The scissors cut twice through the paper"
          ],
-         "answer": 1,
-         "explanation": "Make a straight cut at the corner.",
+         "answer": 0,
+         "explanation": "Folding puts layers of paper on top of each other, so one cut goes through every layer and opens out on both sides of the fold.",
          "src": [
           {
            "ch": 11,
            "p": 166
           }
          ],
+         "why": {
+          "The paper stretches when it is opened": "Opening only unfolds the paper; it does not stretch it into a matching mark.",
+          "The scissors cut twice through the paper": "The scissors make one cut, but it passes through both folded layers.",
+          "The fold changes the colour of the paper": "Folding does not change colour; it lines up matching parts so one cut appears on both sides."
+         },
          "anchor": "mathematics-g4-ch11-l3-a1",
          "focus": 1
         },
@@ -73485,21 +73643,26 @@
           "catty wall",
           "paper"
          ],
-         "prompt": "What do you take first to start the catty wall?",
+         "prompt": "The catty-wall tiles fit together with no gaps and no overlaps. Why does that matter?",
          "options": [
-          "A plain paper rectangle",
-          "A square piece of paper",
-          "A folded paper sheet",
-          "A larger paper piece"
+          "The tiles cover the surface completely without leaving holes",
+          "Overlapping tiles make the wall stronger",
+          "Tiles must overlap so the shapes stay equal",
+          "Gaps between tiles make the pattern symmetrical"
          ],
-         "answer": 1,
-         "explanation": "The text starts with a square piece of paper.",
+         "answer": 0,
+         "explanation": "No gaps or overlaps means every part of the surface is covered once, so the tiles fit together as a complete pattern.",
          "src": [
           {
            "ch": 11,
            "p": 173
           }
          ],
+         "why": {
+          "Overlapping tiles make the wall stronger": "The lesson describes tiles fitting perfectly, so overlap would break the pattern.",
+          "Gaps between tiles make the pattern symmetrical": "Gaps leave uncovered space and break the complete tiling.",
+          "Tiles must overlap so the shapes stay equal": "Equal tiles can fit side by side without overlap; overlap is not required."
+         },
          "anchor": "mathematics-g4-ch11-l6-a1",
          "focus": 0
         },

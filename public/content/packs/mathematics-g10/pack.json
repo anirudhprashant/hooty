@@ -2128,6 +2128,52 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch1-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "hcf",
+          "lcm",
+          "product"
+         ],
+         "prompt": "The HCF of 6 and 20 is 2. What is their LCM?",
+         "options": [
+          "40",
+          "20",
+          "60",
+          "80"
+         ],
+         "answer": 2,
+         "explanation": "Using the product relation, 6 × 20 = 120. Then 120 ÷ 2 = 60, so the LCM is 60.",
+         "derived": [
+          "6 × 20 = 120",
+          "120 ÷ 2 = 60",
+          "2 × 20 = 40",
+          "4 × 20 = 80"
+         ],
+         "src": [
+          {
+           "ch": 1,
+           "p": 4
+          },
+          {
+           "ch": 1,
+           "p": 4
+          },
+          {
+           "ch": 1,
+           "p": 4
+          }
+         ],
+         "why": {
+          "20": "Choosing the larger number as the LCM would make HCF times LCM 40, but the product of 6 and 20 is 120.",
+          "40": "Doubling the larger number to get 40 makes HCF times LCM 80, but the product of 6 and 20 is 120.",
+          "80": "Quadrupling 20 to reach 80 makes HCF times LCM 160, whereas the product of 6 and 20 is 120."
+         },
+         "anchor": "mathematics-g10-ch1-l3-a6",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch1-l3-a5",
          "difficulty": 2,
@@ -2178,47 +2224,6 @@
          ],
          "anchor": "mathematics-g10-ch1-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch1-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "hcf",
-          "lcm",
-          "product"
-         ],
-         "prompt": "The HCF of 6 and 20 is 2. What is their LCM?",
-         "options": [
-          "40",
-          "20",
-          "60",
-          "80"
-         ],
-         "answer": 2,
-         "explanation": "Using the product relation, 6 × 20 = 120. Then 120 ÷ 2 = 60, so the LCM is 60.",
-         "derived": [
-          "6 × 20 = 120",
-          "120 ÷ 2 = 60",
-          "2 × 20 = 40",
-          "4 × 20 = 80"
-         ],
-         "src": [
-          {
-           "ch": 1,
-           "p": 4
-          },
-          {
-           "ch": 1,
-           "p": 4
-          },
-          {
-           "ch": 1,
-           "p": 4
-          }
-         ],
-         "anchor": "mathematics-g10-ch1-l3-a6",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -3068,6 +3073,37 @@
         },
         {
          "type": "mcq",
+         "id": "mathematics-g10-ch1-l4-a2",
+         "difficulty": 1,
+         "tags": [
+          "irrational numbers",
+          "integers"
+         ],
+         "prompt": "Which statement matches an irrational number?",
+         "options": [
+          "It must always be written as p divided by q.",
+          "It cannot be written as p divided by q.",
+          "In this form, p and q can be non-integers.",
+          "In this form, q can be any integer, including zero."
+         ],
+         "answer": 1,
+         "explanation": "Good choice. An irrational number cannot be written as p divided by q.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 6
+          }
+         ],
+         "why": {
+          "It must always be written as p divided by q.": "Assuming every number can be written as p divided by q clashes with the definition that an irrational number cannot.",
+          "In this form, q can be any integer, including zero.": "Allowing zero treats q as unconstrained, yet q is an integer and cannot be zero in that form.",
+          "In this form, p and q can be non-integers.": "Letting p and q be non-integers ignores the requirement that both are integers, with q also not zero."
+         },
+         "anchor": "mathematics-g10-ch1-l4-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
          "id": "mathematics-g10-ch1-l4-a4",
          "difficulty": 2,
          "tags": [
@@ -3148,24 +3184,43 @@
          "focus": -1
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch1-l4-a6",
-         "difficulty": 2,
+         "type": "mcq",
+         "id": "mathematics-g10-ch1-l4-a8",
+         "difficulty": 3,
          "tags": [
           "prime factors",
-          "prime factorisation"
+          "proof"
          ],
-         "prompt": "The prime factors p1 through pn must all be different.",
-         "answer": false,
-         "explanation": "Not quite. They need not be distinct, so some prime factors may repeat.",
+         "prompt": "After p divides a squared, which conclusion follows?",
+         "options": [
+          "p is one listed prime factor.",
+          "q is one listed prime factor.",
+          "a has no prime factors.",
+          "a has one prime factor."
+         ],
+         "answer": 0,
+         "explanation": "That is correct. Since p divides a squared, it must match one of the listed prime factors.",
          "src": [
+          {
+           "ch": 1,
+           "p": 6
+          },
+          {
+           "ch": 1,
+           "p": 6
+          },
           {
            "ch": 1,
            "p": 6
           }
          ],
+         "why": {
+          "a has one prime factor.": "Close, except p dividing a only makes p a prime factor of a; it does not mean a has exactly one prime factor.",
+          "q is one listed prime factor.": "Mixing q into this theorem assumes q is a prime factor, but q only appears in the fraction form and the theorem concerns p and a.",
+          "a has no prime factors.": "No prime factors at all would make the prime factorisation of a impossible, yet the proof begins with that product of primes."
+         },
          "anchor": "mathematics-g10-ch1-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "dragorder",
@@ -3220,40 +3275,6 @@
          "hint": "Complete the useful theorem's statement.",
          "explanation": "Perfect. The theorem links a prime dividing a squared with that prime dividing a.",
          "src": [
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "mathematics-g10-ch1-l4-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch1-l4-a8",
-         "difficulty": 3,
-         "tags": [
-          "prime factors",
-          "proof"
-         ],
-         "prompt": "After p divides a squared, which conclusion follows?",
-         "options": [
-          "p is one listed prime factor.",
-          "q is one listed prime factor.",
-          "a has no prime factors.",
-          "a has one prime factor."
-         ],
-         "answer": 0,
-         "explanation": "That is correct. Since p divides a squared, it must match one of the listed prime factors.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          },
-          {
-           "ch": 1,
-           "p": 6
-          },
           {
            "ch": 1,
            "p": 6
@@ -3969,8 +3990,9 @@
          ],
          "answer": 0,
          "why": {
-          "10": "You used the first bundle count instead of the shared factor.",
-          "20": "You added the bundle counts instead of finding their common factor."
+          "20": "Twenty is twice 10, not a factor shared with 6; the evenness of both counts gives the common factor 2.",
+          "10": "Ten is one of the bundle counts, and the common factor that contradicts coprimality is 2.",
+          "3": "Three divides 6 but not 10, so no shared factor; both bundle counts being even gives 2."
          },
          "id": "mathematics-g10-ch1-l5-c3",
          "src": [
@@ -4513,22 +4535,35 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch1-l6-a3",
+         "type": "mcq",
+         "id": "mathematics-g10-ch1-l6-a2",
          "difficulty": 1,
          "tags": [
           "irrational",
+          "rational",
+          "product",
           "quotient"
          ],
-         "prompt": "The quotient of a non-zero rational number and an irrational number is rational.",
-         "answer": false,
-         "explanation": "Good try! The quotient is irrational, not rational.",
+         "prompt": "What is the product of a non-zero rational number and an irrational number?",
+         "options": [
+          "An irrational number",
+          "A rational number",
+          "A composite number",
+          "An integer"
+         ],
+         "answer": 0,
+         "explanation": "Great choice! This product is irrational.",
          "src": [
           {
            "ch": 1,
            "p": 8
           }
          ],
+         "why": {
+          "A rational number": "Multiplying by a non-zero rational leaves the value irrational; assuming the product can become rational reverses that rule.",
+          "A composite number": "This assumes the product has a composite number's unique prime factorisation, while multiplying an irrational by a non-zero rational keeps it irrational.",
+          "An integer": "This treats the product as landing on an integer value, but a non-zero rational times an irrational stays irrational."
+         },
          "anchor": "mathematics-g10-ch1-l6-a1",
          "focus": 0
         },
@@ -5382,6 +5417,11 @@
           "p": 1
          }
         ],
+        "why": {
+         "It uses a remainder equal to the divisor.": "This treats the remainder as able to match the divisor, but division leaves a smaller remainder.",
+         "It works only with composite numbers.": "Euclid’s algorithm divides positive integers, so primes work just as well as composites in finding a shared factor.",
+         "It finds prime factorisations of numbers.": "Euclid’s method leaves a smaller remainder and finds the highest shared factor, not a product of primes."
+        },
         "anchor": "mathematics-g10-ch1-l1-a1",
         "focus": 0
        },
@@ -5499,7 +5539,7 @@
          "It cannot be written as p divided by q.",
          "It can always be written as p divided by q.",
          "It must have a prime factorisation.",
-         "It must be a composite number."
+         "It must be a square root of a prime."
         ],
         "answer": 0,
         "explanation": "An irrational number cannot have the form p divided by q.",
@@ -5513,6 +5553,11 @@
           "p": 6
          }
         ],
+        "why": {
+         "It can always be written as p divided by q.": "This assumes every number can be expressed as one integer over another, while an irrational number cannot.",
+         "It must be a square root of a prime.": "The difference between 5 and √3 is irrational, yet it is not the square root of a prime.",
+         "It must have a prime factorisation.": "Prime factorisation belongs to natural numbers, so an irrational number cannot be broken into a product of primes."
+        },
         "anchor": "mathematics-g10-ch1-l4-a1",
         "focus": 0
        },
@@ -5652,6 +5697,11 @@
           "p": 4
          }
         ],
+        "why": {
+         "It can differ for the same composite number.": "Once factors are placed in ascending order, a composite number has only one prime-factor form.",
+         "Repeated prime factors must be removed.": "Repeated primes are allowed as often as needed and combine into powers, not something to remove.",
+         "Only composite numbers have prime factors.": "Prime numbers count too, since every natural number can be written as a product of prime factors."
+        },
         "anchor": "mathematics-g10-ch1-l2-a1",
         "focus": 2
        }
@@ -6032,8 +6082,9 @@
          ],
          "answer": 3,
          "why": {
-          "1": "You used the power just below the highest power.",
-          "3": "You added one to the highest power."
+          "3": "One step too high: the degree is the highest power actually present, which is the exponent on that top term.",
+          "4": "Going above the top exponent adds powers that are absent; the degree is the largest power present.",
+          "1": "A power of one makes the polynomial linear, while the top term here reaches x to the power two."
          },
          "id": "mathematics-g10-ch2-l1-c3",
          "src": [
@@ -6859,6 +6910,37 @@
         },
         {
          "type": "mcq",
+         "id": "mathematics-g10-ch2-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "polynomial values",
+          "substitution"
+         ],
+         "prompt": "What is the value of p(2)?",
+         "options": [
+          "−6",
+          "−4",
+          "0",
+          "4"
+         ],
+         "answer": 0,
+         "explanation": "The value p(2) is −6 when x is replaced by 2 in p(x) = x² − 3x − 4. This is because 2² − 3·2 − 4 equals 4 − 6 − 4, which is −6.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 11
+          }
+         ],
+         "why": {
+          "0": "This treats the input 2 as a zero, but substituting x = −1 or 4 is what gives zero.",
+          "−4": "Choosing −4 uses x = 0 instead of x = 2; the value at 0 is −4 while at 2 it is −6.",
+          "4": "A zero at x = 4 is being mistaken for the value at x = 2, which is −6."
+         },
+         "anchor": "mathematics-g10-ch2-l2-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
          "id": "mathematics-g10-ch2-l2-a6",
          "difficulty": 2,
          "tags": [
@@ -6961,59 +7043,6 @@
          "focus": 2
         },
         {
-         "type": "dragorder",
-         "id": "mathematics-g10-ch2-l2-a8",
-         "difficulty": 3,
-         "tags": [
-          "polynomial values",
-          "method"
-         ],
-         "prompt": "Put these steps in order to find p(k).",
-         "items": [
-          "Replace x with k.",
-          "Work out the value.",
-          "Write it as p(k)."
-         ],
-         "explanation": "First replace x, then work out and record the value.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 11
-          },
-          {
-           "ch": 2,
-           "p": 11
-          }
-         ],
-         "anchor": "mathematics-g10-ch2-l2-a1",
-         "focus": 1
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch2-l2-a7",
-         "difficulty": 3,
-         "tags": [
-          "linear polynomials",
-          "zeroes",
-          "coefficients"
-         ],
-         "prompt": "For a linear polynomial, solving p(k) = ak + b = 0 finds its zero.",
-         "answer": true,
-         "explanation": "This equation sets the polynomial’s value to zero.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 11
-          },
-          {
-           "ch": 2,
-           "p": 11
-          }
-         ],
-         "anchor": "mathematics-g10-ch2-l2-a1",
-         "focus": 2
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g10-ch2-l2-a9",
          "difficulty": 3,
@@ -7045,8 +7074,41 @@
            "p": 11
           }
          ],
+         "why": {
+          "0 and 2": "Reading 0 and 2 as zeroes ignores that they give −4 and −6, while x = −1 or 4 gives zero.",
+          "−4 and 3": "Those numbers are the constant −4 and the x-coefficient −3 with sign ignored, not the zeroes; x = −1 and 4 give zero.",
+          "2 and −6": "This pairs the input 2 with its output −6, but zeroes are the inputs −1 and 4 themselves."
+         },
          "anchor": "mathematics-g10-ch2-l2-a1",
          "focus": 0
+        },
+        {
+         "type": "dragorder",
+         "id": "mathematics-g10-ch2-l2-a8",
+         "difficulty": 3,
+         "tags": [
+          "polynomial values",
+          "method"
+         ],
+         "prompt": "Put these steps in order to find p(k).",
+         "items": [
+          "Replace x with k.",
+          "Work out the value.",
+          "Write it as p(k)."
+         ],
+         "explanation": "First replace x, then work out and record the value.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 11
+          },
+          {
+           "ch": 2,
+           "p": 11
+          }
+         ],
+         "anchor": "mathematics-g10-ch2-l2-a1",
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -11144,6 +11206,11 @@
           "p": 10
          }
         ],
+        "why": {
+         "1": "That takes the degree to be one, as if the polynomial were linear, but the highest power present is 2.",
+         "3": "Reading the coefficient 3 as a power would make it cubic, yet the highest power of y is 2.",
+         "4": "The constant term 4 is not a power of y; the highest power in the expression is 2."
+        },
         "anchor": "mathematics-g10-ch2-l1-a1",
         "focus": 0
        },
@@ -11267,7 +11334,12 @@
           "ch": 2,
           "p": 11
          }
-        ]
+        ],
+        "why": {
+         "−4": "That value belongs to p(0), not p(2); substituting x = 2 gives 4 − 6 − 4, which is −6.",
+         "0": "A zero output occurs at x = −1 or x = 4, while substituting x = 2 produces −6.",
+         "4": "The number 4 is a zero's x-value, not the output at 2; p(2) works out to −6."
+        }
        },
        {
         "type": "truefalse",
@@ -11362,6 +11434,11 @@
           "p": 14
          }
         ],
+        "why": {
+         "0 and 3": "At x = 0 the value is −4, not zero, and the zeroes of this quadratic are −1 and 4.",
+         "1 and 3": "Those are the zeroes of 2x² − 8x + 6, a different quadratic; for x² − 3x − 4, −1 and 4 give zero.",
+         "2 and −4": "The value at x = 2 is −6, not zero; the x-values where this quadratic equals zero are −1 and 4."
+        },
         "anchor": "mathematics-g10-ch2-l2-a1",
         "focus": -1
        },
@@ -11439,6 +11516,11 @@
           "p": 22
          }
         ],
+        "why": {
+         "3 and 1": "The zero at 3 is right, but the calculation p(−1) ends in zero, so the second zero is −1.",
+         "−3 and 1": "Both signs are reversed: p(3) and p(−1) both end in zero, so the zeroes are 3 and −1.",
+         "−3 and −1": "The zero x = −1 is right, but the other zero is 3, where p(3) ends in zero."
+        },
         "anchor": "mathematics-g10-ch2-l3-w2",
         "focus": 2
        }
@@ -12309,7 +12391,11 @@
           "14"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "14": "Splitting the 28 equally treats both bags as the same size, but the second bag holds 6 more.",
+          "34": "Adding the extra 6 to the combined total gives 34, but 28 already counts both bags together.",
+          "22": "Subtracting the 6 extra leaves 22, which is twice the first bag; dividing that equally gives 11."
+         },
          "id": "mathematics-g10-ch3-l2-c2",
          "src": [
           {
@@ -14810,7 +14896,7 @@
          "options": [
           "One constant",
           "One variable",
-          "All terms",
+          "One equation",
           "Both variables"
          ],
          "answer": 1,
@@ -14825,6 +14911,11 @@
            "p": 34
           }
          ],
+         "why": {
+          "Both variables": "This assumes both unknowns disappear together, but elimination removes one variable first and leaves a one-variable equation.",
+          "One constant": "This treats a constant as the target, yet elimination removes one variable by making that variable's coefficients numerically equal.",
+          "One equation": "This treats the subtraction as discarding an equation, but it cancels the chosen variable and leaves a one-variable equation."
+         },
          "anchor": "mathematics-g10-ch3-l5-a1",
          "focus": 0
         },
@@ -14951,6 +15042,11 @@
            "p": 35
           }
          ],
+         "why": {
+          "Remove every constant": "This assumes multiplying by a non-zero constant strips constants, yet the multiplication is meant to make one variable's coefficients equal.",
+          "Create unequal coefficients": "This assumes the multipliers' purpose is unequal coefficients, yet suitable non-zero constants make the chosen coefficients numerically equal.",
+          "Choose a new variable": "This puts choosing the variable after multiplying, but a variable is chosen first and the constants only make its coefficients equal."
+         },
          "anchor": "mathematics-g10-ch3-l5-a6",
          "focus": 0
         },
@@ -15280,31 +15376,35 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch3-l6-a4",
+         "type": "mcq",
+         "id": "mathematics-g10-ch3-l6-a2",
          "difficulty": 1,
          "tags": [
-          "parallel lines",
-          "solutions"
+          "graphs",
+          "linear equations"
          ],
-         "prompt": "A parallel pair has ______ solution.",
-         "answers": [
-          "no"
+         "prompt": "What does the graph of a pair of linear equations show?",
+         "options": [
+          "Two lines",
+          "One point",
+          "One curve",
+          "One line"
          ],
-         "hint": "Think about where parallel lines meet.",
-         "explanation": "Parallel lines do not meet, so their pair has no solution.",
+         "answer": 0,
+         "explanation": "The graph of a pair of linear equations is represented by two lines.",
          "src": [
-          {
-           "ch": 3,
-           "p": 35
-          },
           {
            "ch": 3,
            "p": 37
           }
          ],
+         "why": {
+          "One point": "Taking the single solution point as the whole graph misses that a pair of linear equations makes two lines.",
+          "One curve": "Assuming a linear equation bends into a curve ignores that the pair makes two lines.",
+          "One line": "Close, except the pair makes two lines, not one combined line."
+         },
          "anchor": "mathematics-g10-ch3-l6-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "worked",
@@ -15341,6 +15441,33 @@
            "p": 37
           }
          ]
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g10-ch3-l6-a4",
+         "difficulty": 1,
+         "tags": [
+          "parallel lines",
+          "solutions"
+         ],
+         "prompt": "A parallel pair has ______ solution.",
+         "answers": [
+          "no"
+         ],
+         "hint": "Think about where parallel lines meet.",
+         "explanation": "Parallel lines do not meet, so their pair has no solution.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 35
+          },
+          {
+           "ch": 3,
+           "p": 37
+          }
+         ],
+         "anchor": "mathematics-g10-ch3-l6-a1",
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -15475,30 +15602,6 @@
          ],
          "anchor": "mathematics-g10-ch3-l6-a1",
          "focus": 1
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch3-l6-a7",
-         "difficulty": 2,
-         "tags": [
-          "parallel lines",
-          "consistent pairs"
-         ],
-         "prompt": "A parallel pair of linear equations is consistent.",
-         "answer": false,
-         "explanation": "Parallel pairs are inconsistent and have no solution.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 35
-          },
-          {
-           "ch": 3,
-           "p": 37
-          }
-         ],
-         "anchor": "mathematics-g10-ch3-l6-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -16790,6 +16893,11 @@
           "p": 24
          }
         ],
+        "why": {
+         "4x + 3y = 20": "This swaps the ride and Hoopla coefficients, while Akhila's spending is represented by 3x + 4y = 20.",
+         "3x + 4y = 4": "This takes the total spent as ₹4, when Akhila's total spending was ₹20 and gave 3x + 4y = 20.",
+         "4x + 3y = 3": "This both swaps the coefficients and makes the total ₹3, while Akhila's spending is represented by 3x + 4y = 20."
+        },
         "anchor": "mathematics-g10-ch3-l1-a1",
         "focus": 0
        },
@@ -16949,6 +17057,11 @@
           "p": 37
          }
         ],
+        "why": {
+         "(0, 1)": "Swapping the coordinates places the crossing at (0, 1), but Champa's intersection has x = 1 and y = 0.",
+         "(2, 2)": "This assumes both coordinates are equal at the crossing, while Champa's intersection has x = 1 and y = 0.",
+         "(6, 0)": "Point B at (6, 0) lies on both first-example lines, which is separate from Champa's intersection at (1, 0)."
+        },
         "anchor": "mathematics-g10-ch3-l3-t1",
         "focus": 0
        },
@@ -17042,6 +17155,11 @@
           "p": 25
          }
         ],
+        "why": {
+         "Parallel pair": "Parallel lines never meet and have no solution, while the second example has infinitely many solutions.",
+         "Intersecting pair": "Intersecting lines give one unique solution, but the second example has infinitely many solutions.",
+         "Inconsistent pair": "An inconsistent pair has no common solution, whereas the second example has infinitely many solutions."
+        },
         "anchor": "mathematics-g10-ch3-l3-a1",
         "focus": 2
        },
@@ -17916,6 +18034,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "standard-form",
+          "quadratic-equations"
+         ],
+         "prompt": "Which expression shows the standard form of a quadratic equation?",
+         "options": [
+          "ax² + bx + c = 0",
+          "ax + b = 0",
+          "x² = ax + b",
+          "a + bx = 0"
+         ],
+         "answer": 0,
+         "explanation": "The standard form of a quadratic equation is ax² + bx + c = 0, with terms written in descending order of degrees. This is because the number a is not zero and polynomial terms are written in descending order of degrees, so the x² term comes first.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 39
+          },
+          {
+           "ch": 4,
+           "p": 39
+          }
+         ],
+         "why": {
+          "a + bx = 0": "This treats a as a constant added to bx, so the highest power is 1; standard form needs a nonzero ax² term.",
+          "x² = ax + b": "Leaving x² alone on one side does not set all terms to zero; standard form is ax² + bx + c = 0.",
+          "ax + b = 0": "With only ax and b, the degree is 1, while a quadratic equation must have degree 2."
+         },
+         "anchor": "mathematics-g10-ch4-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g10-ch4-l2-a4",
          "difficulty": 1,
@@ -17929,30 +18082,6 @@
          "hint": "Use the name given in your book.",
          "explanation": "This name is given to ax² + bx + c = 0.",
          "src": [
-          {
-           "ch": 4,
-           "p": 39
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l2-a1",
-         "focus": 0
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch4-l2-a3",
-         "difficulty": 1,
-         "tags": [
-          "standard-form",
-          "real-numbers"
-         ],
-         "prompt": "In the standard form, a can equal zero.",
-         "answer": false,
-         "explanation": "The standard form requires a to be a non-zero real number.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 39
-          },
           {
            "ch": 4,
            "p": 39
@@ -19241,6 +19370,78 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l4-a3",
+         "difficulty": 1,
+         "tags": [
+          "roots",
+          "quadratic"
+         ],
+         "prompt": "Which number is a root of 2x² – 3x + 1 = 0?",
+         "options": [
+          "1",
+          "0",
+          "2",
+          "3"
+         ],
+         "answer": 0,
+         "explanation": "Replacing x by 1 makes the left side zero, so 1 is a root.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 42
+          },
+          {
+           "ch": 4,
+           "p": 42
+          }
+         ],
+         "why": {
+          "0": "Treating zero as the solution gives 0 – 0 + 1 = 1, which does not satisfy 2x² – 3x + 1 = 0.",
+          "2": "This assumes 2 makes the expression zero, but substituting gives 8 – 6 + 1 = 3, so it does not satisfy the equation.",
+          "3": "Taking 3 as a root assumes 18 – 9 + 1 vanishes, yet that total is 10, so the equation is not satisfied."
+         },
+         "anchor": "mathematics-g10-ch4-l4-a1",
+         "focus": 0
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g10-ch4-l4-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "A student must choose a root for 2x² − 3x + 1 = 0. How can a quick test show the choice?",
+         "steps": [
+          "Try x = 1 because it is easy to replace.",
+          "Substituting gives 2(1)² − 3(1) + 1 = 0.",
+          "A number that satisfies the quadratic equation is a root.",
+          "So 1 is the root of this equation."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "4.1",
+          "4.2",
+          "4.3"
+         ],
+         "src": [
+          {
+           "ch": 4,
+           "p": 42
+          },
+          {
+           "ch": 4,
+           "p": 42
+          },
+          {
+           "ch": 4,
+           "p": 42
+          }
+         ]
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch4-l4-a5",
          "difficulty": 1,
@@ -19289,43 +19490,6 @@
          ],
          "anchor": "mathematics-g10-ch4-l4-a1",
          "focus": 2
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g10-ch4-l4-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "A student must choose a root for 2x² − 3x + 1 = 0. How can a quick test show the choice?",
-         "steps": [
-          "Try x = 1 because it is easy to replace.",
-          "Substituting gives 2(1)² − 3(1) + 1 = 0.",
-          "A number that satisfies the quadratic equation is a root.",
-          "So 1 is the root of this equation."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "4.1",
-          "4.2",
-          "4.3"
-         ],
-         "src": [
-          {
-           "ch": 4,
-           "p": 42
-          },
-          {
-           "ch": 4,
-           "p": 42
-          },
-          {
-           "ch": 4,
-           "p": 42
-          }
-         ]
         },
         {
          "type": "mcq",
@@ -19679,37 +19843,6 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g10-ch4-l4-a8",
-         "difficulty": 3,
-         "tags": [
-          "factorisation",
-          "quadratic"
-         ],
-         "prompt": "Factor 6x² − x − 2. Which pair of factors is correct?",
-         "options": [
-          "(6x − 1)(x + 2)",
-          "(3x + 2)(2x − 1)",
-          "(2x − 2)(3x + 1)",
-          "(3x − 2)(2x + 1)"
-         ],
-         "answer": 3,
-         "explanation": "(3x − 2)(2x + 1) = 6x² + 3x − 4x − 2 = 6x² − x − 2. The product −12x² and sum −x split the middle term correctly.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 43
-          }
-         ],
-         "why": {
-          "(3x + 2)(2x − 1)": "This expands to 6x² + x − 2; the middle sign is wrong.",
-          "(6x − 1)(x + 2)": "This expands to 6x² + 11x − 2, not 6x² − x − 2.",
-          "(2x − 2)(3x + 1)": "This expands to 6x² − 4x − 2, not 6x² − x − 2."
-         },
-         "anchor": "mathematics-g10-ch4-l4-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g10-ch4-l4-d1",
          "difficulty": 3,
          "tags": [
@@ -20049,6 +20182,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l5-a3",
+         "difficulty": 1,
+         "tags": [
+          "coefficients",
+          "quadratic"
+         ],
+         "prompt": "In 2x² – 4x + 3 = 0, what is the value of a?",
+         "options": [
+          "2",
+          "0",
+          "–4",
+          "3"
+         ],
+         "answer": 0,
+         "explanation": "The coefficient of x² is 2, so a equals 2.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 45
+          }
+         ],
+         "why": {
+          "–4": "That uses the x-term's coefficient; the a in b² – 4ac is the number multiplying x², here 2.",
+          "3": "That takes the constant term; in b² – 4ac the a-slot is the coefficient of x², which is 2.",
+          "0": "That treats the x² term as absent; its multiplier is 2, so the a in b² – 4ac is 2."
+         },
+         "anchor": "mathematics-g10-ch4-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g10-ch4-l5-a4",
          "difficulty": 1,
@@ -20077,32 +20241,6 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g10-ch4-l5-a3",
-         "difficulty": 1,
-         "tags": [
-          "coefficients",
-          "quadratic"
-         ],
-         "prompt": "In 2x² – 4x + 3 = 0, what is the value of a?",
-         "options": [
-          "2",
-          "0",
-          "–4",
-          "3"
-         ],
-         "answer": 0,
-         "explanation": "The coefficient of x² is 2, so a equals 2.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 45
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g10-ch4-l5-a5",
          "difficulty": 2,
          "tags": [
@@ -20113,7 +20251,7 @@
          "options": [
           "two equal real roots",
           "two distinct real roots",
-          "four real roots",
+          "only one real root",
           "no real roots"
          ],
          "answer": 3,
@@ -20128,6 +20266,11 @@
            "p": 45
           }
          ],
+         "why": {
+          "only one real root": "This expects a single real root when the discriminant is negative; below zero gives none.",
+          "two equal real roots": "Equal real roots come when the discriminant equals zero; here b² – 4ac is 16 – 24, below zero.",
+          "two distinct real roots": "Distinct real roots come when the discriminant is greater than zero; here b² – 4ac is 16 – 24, below zero."
+         },
          "anchor": "mathematics-g10-ch4-l5-a1",
          "focus": 1
         },
@@ -20693,6 +20836,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "pythagoras",
+          "quadratic-equation"
+         ],
+         "prompt": "Which equation comes from Pythagoras for the pole?",
+         "options": [
+          "(x + 7)² + x² = 12²",
+          "(x + 7)² + x² = 5²",
+          "x² + 7x − 60 = 0",
+          "(x + 7)² + x² = 13²"
+         ],
+         "answer": 3,
+         "explanation": "Pythagoras adds the squares of the gate distances. These distances are x and x + 7.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 45
+          },
+          {
+           "ch": 4,
+           "p": 46
+          }
+         ],
+         "why": {
+          "(x + 7)² + x² = 12²": "This treats 12 as the diameter, but the diameter is 13 metres and 12 is the pole's distance from gate A.",
+          "(x + 7)² + x² = 5²": "That makes 5 the diameter, but 5 metres is the pole's distance from gate B and the diameter is 13 metres.",
+          "x² + 7x − 60 = 0": "This is the simplified quadratic, but the 13-metre diameter enters Pythagoras as 13², not as this equation."
+         },
+         "anchor": "mathematics-g10-ch4-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g10-ch4-l6-a3",
          "difficulty": 1,
@@ -20722,30 +20900,6 @@
          ],
          "anchor": "mathematics-g10-ch4-l6-a1",
          "focus": 0
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch4-l6-a4",
-         "difficulty": 1,
-         "tags": [
-          "distance",
-          "roots"
-         ],
-         "prompt": "The value x = –12 can be used as the pole's distance from gate B.",
-         "answer": false,
-         "explanation": "The value x = –12 must be ignored because a distance must be positive.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 46
-          },
-          {
-           "ch": 4,
-           "p": 46
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l6-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -20837,6 +20991,41 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch4-l6-a9",
+         "difficulty": 3,
+         "tags": [
+          "discriminant",
+          "quadratic-formula"
+         ],
+         "prompt": "Why can the quadratic formula be used for the pole equation?",
+         "options": [
+          "b² − 4ac is positive.",
+          "The equation has no roots.",
+          "The discriminant is zero.",
+          "The discriminant is negative."
+         ],
+         "answer": 0,
+         "explanation": "The formula can be used when b² − 4ac is at least zero. Here, it is 289, so this condition is met.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 46
+          },
+          {
+           "ch": 4,
+           "p": 47
+          }
+         ],
+         "why": {
+          "The discriminant is zero.": "This expects a zero discriminant, but the discriminant here is 289, which is greater than zero.",
+          "The discriminant is negative.": "That assumes a negative discriminant, while the discriminant here is 289, which is greater than zero.",
+          "The equation has no roots.": "This assumes there are no roots, but the quadratic formula gives x = 5 or x = –12."
+         },
+         "anchor": "mathematics-g10-ch4-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g10-ch4-l6-a8",
          "difficulty": 3,
@@ -20886,36 +21075,6 @@
          ],
          "anchor": "mathematics-g10-ch4-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch4-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "discriminant",
-          "quadratic-formula"
-         ],
-         "prompt": "Why can the quadratic formula be used for the pole equation?",
-         "options": [
-          "b² − 4ac is positive.",
-          "The equation has no roots.",
-          "The discriminant is zero.",
-          "The discriminant is negative."
-         ],
-         "answer": 0,
-         "explanation": "The formula can be used when b² − 4ac is at least zero. Here, it is 289, so this condition is met.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 46
-          },
-          {
-           "ch": 4,
-           "p": 47
-          }
-         ],
-         "anchor": "mathematics-g10-ch4-l6-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -21721,6 +21880,11 @@
           "p": 39
          }
         ],
+        "why": {
+         "only a": "This treats a as the only real coefficient, but a, b and c are all real numbers.",
+         "only b": "That assumes b alone must be real, yet a, b and c are each real numbers.",
+         "only c": "Singling out c ignores the rule that a, b and c are all real numbers."
+        },
         "anchor": "mathematics-g10-ch4-l2-a1",
         "focus": 1
        },
@@ -21900,6 +22064,11 @@
           "p": 38
          }
         ],
+        "why": {
+         "2x2 – x + 300 = 0": "A negative x-term with a positive 300 is assumed here; the hall example connects length, breadth and area without fixing that sign pair.",
+         "x2 + 2x – 300 = 0": "Swapping the 2 and 1 between x² and x is unsupported; the hall example links length, breadth and area.",
+         "2x2 + x + 300 = 0": "This makes the constant positive 300, while the hall relation only connects length, breadth and area."
+        },
         "anchor": "mathematics-g10-ch4-l1-a1",
         "focus": 1
        },
@@ -23472,17 +23641,23 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch5-l2-a3",
+         "type": "mcq",
+         "id": "mathematics-g10-ch5-l2-a2",
          "difficulty": 1,
          "tags": [
-          "terms",
-          "common difference"
+          "arithmetic progression",
+          "terms"
          ],
-         "title": "True or False",
-         "prompt": "In 100, 70, 40, 10, each term is 30 less than the preceding term.",
-         "answer": true,
-         "explanation": "Each step goes down by 30, so the difference stays the same.",
+         "title": "Find the Progression",
+         "prompt": "Which list is an arithmetic progression?",
+         "options": [
+          "1, 2, 3, 4",
+          "1, 3, 2, 4",
+          "1, 4, 3, 2",
+          "2, 3, 1, 4"
+         ],
+         "answer": 0,
+         "explanation": "The list 1, 2, 3, 4 is an arithmetic progression. This is because each term comes from adding one fixed number, one, to the term before it, so consecutive terms have equal differences.",
          "src": [
           {
            "ch": 5,
@@ -23493,6 +23668,11 @@
            "p": 51
           }
          ],
+         "why": {
+          "1, 4, 3, 2": "This takes the jump from 1 to 4 as the fixed step, but the later steps go down by one.",
+          "1, 3, 2, 4": "This treats the repeated jump of two as enough, but the step from 3 to 2 goes down by one.",
+          "2, 3, 1, 4": "This lets the step change from plus one to minus two, but consecutive terms need one fixed difference."
+         },
          "anchor": "mathematics-g10-ch5-l2-a1",
          "focus": -1
         },
@@ -24283,8 +24463,8 @@
          "title": "Explain the Pattern",
          "prompt": "Which statement explains why 1, 2, 3, 4 is an arithmetic progression?",
          "options": [
-          "Each term is 30 more.",
-          "Each term is 30 less.",
+          "Each term is two more.",
+          "Each term is two less.",
           "Each term is one more.",
           "Each term is one less."
          ],
@@ -24304,6 +24484,11 @@
            "p": 52
           }
          ],
+         "why": {
+          "Each term is two more.": "This makes the step from 1 to 2 equal to two, but adding two to 1 gives 3.",
+          "Each term is two less.": "This subtracts two at every step even though the list climbs from 1 to 2, so the step must be positive.",
+          "Each term is one less.": "This treats the common difference as negative, but the list climbs from 1 to 2, so the added step is plus one."
+         },
          "anchor": "mathematics-g10-ch5-l2-a1",
          "focus": -1
         },
@@ -24957,6 +25142,49 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch5-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "common difference",
+          "consecutive terms"
+         ],
+         "title": "Calculate the Common Difference",
+         "prompt": "An AP has consecutive terms 1 and 3. What is its common difference?",
+         "options": [
+          "5",
+          "3",
+          "2",
+          "1"
+         ],
+         "answer": 2,
+         "explanation": "Subtract the earlier term from the next term. So, d = 3 - 1 = 2.",
+         "derived": [
+          "d = 3 - 1 = 2"
+         ],
+         "src": [
+          {
+           "ch": 5,
+           "p": 53
+          },
+          {
+           "ch": 5,
+           "p": 53
+          },
+          {
+           "ch": 5,
+           "p": 54
+          }
+         ],
+         "why": {
+          "1": "Treating the first term as the gap ignores that subtracting 1 from 3 gives the common difference, 2.",
+          "3": "The second term is a term, not the jump; subtract the earlier 1 from the later 3 to get d.",
+          "5": "Giving the next term after 3 mistakes that term for the common difference, which is 3 minus 1, or 2."
+         },
+         "anchor": "mathematics-g10-ch5-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch5-l3-a6",
          "difficulty": 2,
@@ -24994,44 +25222,6 @@
           {
            "ch": 5,
            "p": 52
-          }
-         ],
-         "anchor": "mathematics-g10-ch5-l3-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch5-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "common difference",
-          "consecutive terms"
-         ],
-         "title": "Calculate the Common Difference",
-         "prompt": "An AP has consecutive terms 1 and 3. What is its common difference?",
-         "options": [
-          "5",
-          "3",
-          "2",
-          "1"
-         ],
-         "answer": 2,
-         "explanation": "Subtract the earlier term from the next term. So, d = 3 - 1 = 2.",
-         "derived": [
-          "d = 3 - 1 = 2"
-         ],
-         "src": [
-          {
-           "ch": 5,
-           "p": 53
-          },
-          {
-           "ch": 5,
-           "p": 53
-          },
-          {
-           "ch": 5,
-           "p": 54
           }
          ],
          "anchor": "mathematics-g10-ch5-l3-a1",
@@ -25396,6 +25586,45 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch5-l3-a7",
+         "difficulty": 3,
+         "tags": [
+          "arithmetic progression",
+          "equal differences"
+         ],
+         "title": "Why Is This List Not an AP?",
+         "prompt": "The list 1, 1, 2, 3, 5 is not an AP. Why?",
+         "options": [
+          "The same number appears twice in the list.",
+          "It skips the number 4.",
+          "Its consecutive differences are unequal.",
+          "A finite list cannot be an AP."
+         ],
+         "answer": 2,
+         "explanation": "The differences are 0, 1, 1 and 2. They are not all equal.",
+         "derived": [
+          "consecutive differences = 0, 1, 1, 2"
+         ],
+         "src": [
+          {
+           "ch": 5,
+           "p": 53
+          },
+          {
+           "ch": 5,
+           "p": 53
+          }
+         ],
+         "why": {
+          "A finite list cannot be an AP.": "A finite AP has a limited number of terms and a last term, so being finite does not stop it being an AP.",
+          "The same number appears twice in the list.": "Repeating a term is not the test; an AP requires the same common difference at every consecutive step.",
+          "It skips the number 4.": "Skipping 4 is not the test; an AP needs the same common difference between each term and the term after it."
+         },
+         "anchor": "mathematics-g10-ch5-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g10-ch5-l3-a8",
          "difficulty": 3,
@@ -25428,40 +25657,6 @@
          ],
          "anchor": "mathematics-g10-ch5-l3-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch5-l3-a7",
-         "difficulty": 3,
-         "tags": [
-          "arithmetic progression",
-          "equal differences"
-         ],
-         "title": "Why Is This List Not an AP?",
-         "prompt": "The list 1, 1, 2, 3, 5 is not an AP. Why?",
-         "options": [
-          "The same number appears twice in the list.",
-          "The list has no second term.",
-          "Its consecutive differences are unequal.",
-          "Its first term comes after its second."
-         ],
-         "answer": 2,
-         "explanation": "The differences are 0, 1, 1 and 2. They are not all equal.",
-         "derived": [
-          "consecutive differences = 0, 1, 1, 2"
-         ],
-         "src": [
-          {
-           "ch": 5,
-           "p": 53
-          },
-          {
-           "ch": 5,
-           "p": 53
-          }
-         ],
-         "anchor": "mathematics-g10-ch5-l3-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -27577,32 +27772,36 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch5-l6-a4",
+         "type": "mcq",
+         "id": "mathematics-g10-ch5-l6-a2",
          "difficulty": 1,
          "tags": [
-          "common difference",
-          "fixed number"
+          "arithmetic progression",
+          "same rule"
          ],
-         "title": "Complete the Definition",
-         "prompt": "The fixed number d is called the common ______.",
-         "answers": [
-          "difference"
+         "title": "Choose the Description",
+         "prompt": "Which statement describes an arithmetic progression?",
+         "options": [
+          "The common difference applies only once.",
+          "Each next term follows the same rule.",
+          "Each term uses a different rule.",
+          "The common difference changes every time."
          ],
-         "hint": "This number stays the same for each new term.",
-         "explanation": "The fixed number d is called the common difference.",
+         "answer": 1,
+         "explanation": "In an arithmetic progression, each next term follows the same rule. This is because the same common difference d is added to every next term, so consecutive differences are equal.",
          "src": [
-          {
-           "ch": 5,
-           "p": 72
-          },
           {
            "ch": 5,
            "p": 72
           }
          ],
+         "why": {
+          "The common difference changes every time.": "A changing common difference would break the rule, since the same d is added for every next term.",
+          "Each term uses a different rule.": "If each term used its own rule, consecutive differences could not all be equal.",
+          "The common difference applies only once.": "A one-time addition of d would leave later terms without the same common difference."
+         },
          "anchor": "mathematics-g10-ch5-l6-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -27652,31 +27851,32 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g10-ch5-l6-a2",
+         "type": "fillblank",
+         "id": "mathematics-g10-ch5-l6-a4",
          "difficulty": 1,
          "tags": [
-          "arithmetic progression",
-          "same rule"
+          "common difference",
+          "fixed number"
          ],
-         "title": "Choose the Description",
-         "prompt": "Which statement describes an arithmetic progression?",
-         "options": [
-          "Only the first term follows a rule.",
-          "Each next term follows the same rule.",
-          "Each term uses a different rule.",
-          "The terms are chosen at random."
+         "title": "Complete the Definition",
+         "prompt": "The fixed number d is called the common ______.",
+         "answers": [
+          "difference"
          ],
-         "answer": 1,
-         "explanation": "In an arithmetic progression, each next term follows the same rule. This is because the same common difference d is added to every next term, so consecutive differences are equal.",
+         "hint": "This number stays the same for each new term.",
+         "explanation": "The fixed number d is called the common difference.",
          "src": [
+          {
+           "ch": 5,
+           "p": 72
+          },
           {
            "ch": 5,
            "p": 72
           }
          ],
          "anchor": "mathematics-g10-ch5-l6-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -29015,6 +29215,11 @@
           "p": 49
          }
         ],
+        "why": {
+         "500": "This takes the yearly jump as five hundred, but the common difference is the fixed salary increase itself, found by subtracting successive terms.",
+         "50": "This treats the annual raise as fifty units, yet the common difference is the single fixed amount added each year.",
+         "30": "This treats the yearly change as thirty, while the common difference is the one fixed number added between successive salaries."
+        },
         "anchor": "mathematics-g10-ch5-l4-t1",
         "focus": 1
        },
@@ -29204,6 +29409,11 @@
           "p": 57
          }
         ],
+        "why": {
+         "a + nd": "This adds n copies of d, but the first term a is already there before any d; the nth term adds d n–1 times.",
+         "a + (n + 1)d": "The nth term adds d only n–1 times; n+1 would add two extra d values beyond the pattern a+d, a+2d, a+3d.",
+         "a + (n – 1) + d": "Here the first term comes out as a+d, though the first term is simply a and d is multiplied by n–1."
+        },
         "anchor": "mathematics-g10-ch5-l3-a1",
         "focus": 2
        },
@@ -29275,10 +29485,10 @@
         "title": "Adding the arrangements",
         "prompt": "What did adding Gauss's forward and reverse arrangements give?",
         "options": [
-         "the last term",
+         "the original sum",
          "twice the original sum",
-         "the common difference",
-         "the general term"
+         "the sum of 101",
+         "half the original sum"
         ],
         "answer": 1,
         "explanation": "The forward and reverse sums together make twice the original sum.",
@@ -29292,6 +29502,11 @@
           "p": 64
          }
         ],
+        "why": {
+         "the sum of 101": "Each pair summed to 101, but adding both arrangements doubled the whole original sum, not just one pair's value.",
+         "the original sum": "Reversing and adding the two arrangements gave twice the original sum, so the result is doubled rather than unchanged.",
+         "half the original sum": "Adding the forward and reverse arrangements doubled the original sum; halving it moves in the opposite direction."
+        },
         "anchor": "mathematics-g10-ch5-l5-a1",
         "focus": 0
        },
@@ -31646,6 +31861,11 @@
            "p": 77
           }
          ],
+         "why": {
+          "Polygon A is larger than polygon C.": "Linking A to B and B to C through similarity fixes shape, not which polygon is larger.",
+          "Polygon B is similar to neither polygon.": "The links state that A is similar to B and B to C, so B connects both polygons instead of matching neither.",
+          "Polygon A and polygon C differ in shape.": "Similarity carries through the chain from A to B and B to C, so A and C have the same shape."
+         },
          "anchor": "mathematics-g10-ch6-l2-a6",
          "focus": 0
         },
@@ -35451,13 +35671,14 @@
          "options": [
           "60",
           "120",
-          "61",
+          "90",
           "30"
          ],
          "answer": 0,
          "why": {
-          "30": "You assumed the alternate angles were complementary.",
-          "120": "You used the supplementary angle instead of the alternate angle."
+          "120": "That treats the alternate angle as supplementary, but SAS pairs equal angles rather than angles that add to 180°.",
+          "90": "This makes the alternate angle a right angle, yet SAS only pairs one angle with an equal matching angle, so 60° stays 60°.",
+          "30": "This halves the 60° angle, but SAS pairs one angle with an equal matching angle, so the alternate angle stays 60°."
          },
          "id": "mathematics-g10-ch6-l6-c6",
          "src": [
@@ -35523,14 +35744,15 @@
          },
          "options": [
           "60",
-          "31",
+          "15",
           "150",
           "30"
          ],
          "answer": 3,
          "why": {
-          "60": "You assumed the crossing lines formed right angles.",
-          "150": "You used a supplementary angle instead of the vertical angle."
+          "150": "That makes the opposite angle supplementary, but SAS pairs one angle with an equal matching angle, so 30° stays 30°.",
+          "60": "This doubles the 30° angle, but SAS pairs equal angles, so the vertically opposite angle keeps the same 30°.",
+          "15": "Halving the given angle assumes proportionality splits angles, but SAS makes matching angles equal, so the opposite angle is 30°."
          },
          "id": "mathematics-g10-ch6-l6-c7",
          "src": [
@@ -36355,6 +36577,11 @@
           "p": 77
          }
         ],
+        "why": {
+         "Two squares with different sizes": "Different sizes do not stop squares being similar: corresponding angles are equal and corresponding sides keep the same ratio.",
+         "Two equilateral triangles with different sizes": "Making an equilateral triangle larger keeps its corresponding angles equal and its corresponding sides in one ratio.",
+         "Photographs of the same monument in different sizes": "The same monument keeps matching angles, while the different sizes only change the scale factor."
+        },
         "anchor": "mathematics-g10-ch6-l3-a1",
         "focus": 2
        },
@@ -36496,9 +36723,9 @@
         ],
         "prompt": "Which pair gives the girl's walking distance and shadow length?",
         "options": [
-         "40 degrees and 4 seconds",
+         "1.6 metres and 1.6 metres",
          "1.6 metres and 4.8 metres",
-         "4.8 seconds and 1.6 metres",
+         "4.8 metres and 4.8 metres",
          "4.8 metres and 1.6 metres"
         ],
         "answer": 3,
@@ -36609,6 +36836,11 @@
           "p": 90
          }
         ],
+        "why": {
+         "All three sides are in the same ratio": "This uses all three proportional side pairs, which is the SSS criterion; SAS needs the two sides enclosing the equal angle.",
+         "Two corresponding angles are equal": "Two equal angles are enough for the AA criterion; SAS needs one equal angle and its two including sides proportional.",
+         "One angle is equal, but its sides need not be proportional": "An equal angle alone cannot settle similarity; the two sides enclosing it must also be proportional."
+        },
         "anchor": "mathematics-g10-ch6-l6-a1",
         "focus": 0
        },
@@ -37264,7 +37496,11 @@
           "3"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "40": "Multiplying the two distances from the y-axis treats distance as a product, not the 3 cm gap between 8 and 5.",
+          "13": "Adding the distances from the y-axis assumes opposite sides; both coordinates are positive, so the gap is 8 - 5.",
+          "-3": "Taking 5 - 8 gives a negative length, while a distance is the positive gap of 3 cm."
+         },
          "id": "mathematics-g10-ch7-l1-c5",
          "src": [
           {
@@ -37729,6 +37965,11 @@
            "p": 102
           }
          ],
+         "why": {
+          "0 units": "Matching y-coordinates do not make the points identical; their horizontal gap is 6 minus 4, which is 2 units.",
+          "4 units": "Using 4 takes one point's x-coordinate, but the horizontal difference between 4 and 6 is 2 units.",
+          "5 units": "This treats the separation as 5, yet 6 minus 4 gives a horizontal gap of 2 units."
+         },
          "anchor": "mathematics-g10-ch7-l2-a1",
          "focus": 1
         },
@@ -38138,7 +38379,11 @@
           "12"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "16": "Squaring the 4-unit vertical gap and stopping gives 16, before the required positive square root is taken.",
+          "-4": "Reversing the subtraction gives a negative value, while distance comes from the positive square root only.",
+          "12": "Adding the y-coordinates 4 and 8 gives 12, but the vertical gap is 8 minus 4, and the positive square root of 4² is 4."
+         },
          "id": "mathematics-g10-ch7-l2-c5",
          "src": [
           {
@@ -38999,6 +39244,11 @@
            "p": 104
           }
          ],
+         "why": {
+          "(5, 7)": "This puts the larger number second, so five minus seven is minus two, when the condition needs plus two.",
+          "(1, 3)": "Choosing one and three as the pair subtracts three from one, landing at minus two instead of plus two.",
+          "(3, 5)": "Three minus five gives minus two, so this pair must be flipped to make x larger than y by two."
+         },
          "anchor": "mathematics-g10-ch7-l3-a1",
          "focus": -1
         },
@@ -40516,6 +40766,11 @@
            "p": 107
           }
          ],
+         "why": {
+          "2 : 1": "This assumes the point splits the segment into two parts and a double part, but a mid-point makes the two parts equal.",
+          "3 : 1": "That borrows the unequal split giving (7, 3), but a mid-point cuts the segment into two equal parts.",
+          "2 : 7": "This imagines two parts against seven, yet a mid-point makes both parts equal, so each gets one share."
+         },
          "anchor": "mathematics-g10-ch7-l5-a1",
          "focus": 0
         },
@@ -42434,7 +42689,7 @@
          "A single number",
          "One straight line",
          "A pair of coordinate axes",
-         "Two equal lengths"
+         "Only the abscissa"
         ],
         "answer": 2,
         "explanation": "A pair of coordinate axes is needed to locate a point.",
@@ -42444,6 +42699,11 @@
           "p": 99
          }
         ],
+        "why": {
+         "A single number": "That fixes only one coordinate; locating a point needs a pair of coordinate axes.",
+         "One straight line": "One straight line cannot supply both coordinates, because locating a point needs a pair of coordinate axes.",
+         "Only the abscissa": "The abscissa supplies just the distance from the y-axis; a point also needs the ordinate from the x-axis."
+        },
         "anchor": "mathematics-g10-ch7-l1-t1",
         "focus": 0
        },
@@ -42549,7 +42809,12 @@
           "ch": 7,
           "p": 106
          }
-        ]
+        ],
+        "why": {
+         "(5, 12)": "Swapping the two answers puts y first, but substitution gives x = 12 and y = 5.",
+         "(12, 4)": "Choosing y as 4 misreads the substitution, which yields x = 12 and y = 5.",
+         "(15, 36)": "That swaps B's coordinates, which are (36, 15); P itself is (12, 5)."
+        }
        },
        {
         "type": "matchpairs",
@@ -42634,6 +42899,11 @@
           "p": 112
          }
         ],
+        "why": {
+         "(m₁x₁ + m₂x₂)/(m₁ + m₂)": "Putting each weight on its own point gives x = 5, while the 3 : 1 point is (7, 3).",
+         "(m₁x₂ – m₂x₁)/(m₁ + m₂)": "Subtracting the second term gives x = 5, while the 3 : 1 point is (7, 3).",
+         "(m₁x₁ – m₂x₂)/(m₁ + m₂)": "Subtracting the own-point term gives x = 1, while the 3 : 1 point is (7, 3)."
+        },
         "anchor": "mathematics-g10-ch7-l4-a1",
         "focus": 2
        }
@@ -42786,6 +43056,37 @@
         },
         {
          "type": "mcq",
+         "id": "mathematics-g10-ch8-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "trigonometry",
+          "triangles"
+         ],
+         "prompt": "Which situation begins the study of trigonometry?",
+         "options": [
+          "The name's Greek roots",
+          "Angles in a board game",
+          "Triangles in real life",
+          "Triangle side lengths"
+         ],
+         "answer": 2,
+         "explanation": "Trigonometry begins with right-angled triangles in real-life situations.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 113
+          }
+         ],
+         "why": {
+          "The name's Greek roots": "Taking the Greek roots as the start misses that they only explain the name's meaning.",
+          "Triangle side lengths": "Side lengths are part of what the study relates, but real-life triangles such as a river's width are the starting situations.",
+          "Angles in a board game": "A board game is not one of the real-life situations; those include a river's width, a balloon's altitude and Qutub Minar."
+         },
+         "anchor": "mathematics-g10-ch8-l1-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
          "id": "mathematics-g10-ch8-l1-a6",
          "difficulty": 2,
          "tags": [
@@ -42924,27 +43225,6 @@
            "ch": 8,
            "p": 114
           },
-          {
-           "ch": 8,
-           "p": 114
-          }
-         ],
-         "anchor": "mathematics-g10-ch8-l1-a1",
-         "focus": -1
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch8-l1-a9",
-         "difficulty": 3,
-         "tags": [
-          "history",
-          "egypt",
-          "babylon"
-         ],
-         "prompt": "The earliest known work on trigonometry was recorded in Egypt and Babylon.",
-         "answer": true,
-         "explanation": "The text says the earliest known work was recorded in Egypt and Babylon.",
-         "src": [
           {
            "ch": 8,
            "p": 114
@@ -43609,6 +43889,42 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch8-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "opposite-side",
+          "angle-a"
+         ],
+         "title": "Find the Opposite Side",
+         "prompt": "In right triangle ABC, which side is opposite angle A?",
+         "options": [
+          "BC and AC",
+          "AB",
+          "BC",
+          "AC"
+         ],
+         "answer": 2,
+         "explanation": "BC is the side opposite angle A.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 114
+          },
+          {
+           "ch": 8,
+           "p": 114
+          }
+         ],
+         "why": {
+          "AC": "That makes AC the opposite side, but AC is the hypotenuse and BC is opposite angle A.",
+          "AB": "AB is the side adjacent to A, not opposite; BC is the side opposite angle A.",
+          "BC and AC": "Counting AC as opposite too ignores its role: AC is the hypotenuse, and only BC is opposite angle A."
+         },
+         "anchor": "mathematics-g10-ch8-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch8-l2-a5",
          "difficulty": 2,
@@ -43691,27 +44007,6 @@
          },
          "anchor": "mathematics-g10-ch8-l2-a1",
          "focus": 0
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch8-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "angle-c",
-          "side-positions"
-         ],
-         "title": "Changing the Angle",
-         "prompt": "When angle C is considered, the positions of the sides stay the same.",
-         "answer": false,
-         "explanation": "The positions of the sides change when angle C replaces angle A.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 115
-          }
-         ],
-         "anchor": "mathematics-g10-ch8-l2-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -43856,13 +44151,17 @@
           ]
          },
          "options": [
-          "10.8",
-          "1.8",
-          "1.6",
+          "4",
+          "20",
+          "9",
           "0.8"
          ],
          "answer": 3,
-         "why": {},
+         "why": {
+          "4": "This gives the adjacent side's length itself, while a cosine is one of the ratios involving sides.",
+          "9": "Adding 4 and 5 gives 9, but a trigonometric ratio compares sides rather than adding them.",
+          "20": "Multiplying 4 and 5 gives 20, but a trigonometric ratio is a ratio involving sides, not a product."
+         },
          "id": "mathematics-g10-ch8-l2-c3",
          "src": [
           {
@@ -44126,29 +44425,53 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch8-l2-a7",
+         "type": "mcq",
+         "id": "mathematics-g10-ch8-l2-a9",
          "difficulty": 3,
          "tags": [
-          "reciprocal-ratios",
-          "cosecant",
-          "secant"
+          "side-roles",
+          "angle-a",
+          "trigonometric-ratios"
          ],
-         "title": "Complete the Ratio Word",
-         "prompt": "Cosecant, secant, and cotangent are called ______ ratios.",
-         "answers": [
-          "reciprocal"
+         "title": "Check the Side Roles",
+         "prompt": "Which statement gives the correct side roles for angle A?",
+         "options": [
+          "AC is opposite and BC is adjacent.",
+          "BC is adjacent and AB is opposite.",
+          "BC is opposite and AB is adjacent.",
+          "AC is adjacent and AB is opposite."
          ],
-         "hint": "These ratios are the reverse of other ratios.",
-         "explanation": "Cosecant, secant, and cotangent are reciprocal ratios.",
+         "answer": 2,
+         "explanation": "For angle A, BC is opposite and AB is the adjacent side.",
          "src": [
+          {
+           "ch": 8,
+           "p": 114
+          },
+          {
+           "ch": 8,
+           "p": 114
+          },
+          {
+           "ch": 8,
+           "p": 114
+          },
+          {
+           "ch": 8,
+           "p": 115
+          },
           {
            "ch": 8,
            "p": 115
           }
          ],
+         "why": {
+          "BC is adjacent and AB is opposite.": "Swapping the side roles puts BC adjacent to A and AB opposite, but BC is opposite A and AB is adjacent.",
+          "AC is opposite and BC is adjacent.": "This makes the hypotenuse AC opposite A, while BC is the opposite side and AC is the hypotenuse.",
+          "AC is adjacent and AB is opposite.": "This places AC adjacent to A and AB opposite, but AB is adjacent and BC is opposite A."
+         },
          "anchor": "mathematics-g10-ch8-l2-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -44302,13 +44625,14 @@
          "options": [
           "18",
           "32",
-          "19",
+          "72",
           "6"
          ],
          "answer": 0,
          "why": {
-          "6": "You found only the ratio denominator instead of the side length.",
-          "32": "You inverted the sine ratio."
+          "6": "This takes one quarter of 24, but 3 out of 4 means three quarters of the 24 cm hypotenuse.",
+          "32": "This uses four thirds of 24, turning 3 out of 4 upside down rather than taking three quarters.",
+          "72": "This multiplies 24 by 3 alone, leaving out the four parts that 3 out of 4 calls for."
          },
          "id": "mathematics-g10-ch8-l2-c7",
          "src": [
@@ -44689,6 +45013,65 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch8-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "history",
+          "sine"
+         ],
+         "title": "The First Modern Sine",
+         "prompt": "Which work first used the modern idea of sine?",
+         "options": [
+          "The name cosinus",
+          "The name jiva",
+          "The name sinus",
+          "The Aryabhatiyam"
+         ],
+         "answer": 3,
+         "explanation": "The modern idea of sine was first used in the Aryabhatiyam.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 116
+          }
+         ],
+         "why": {
+          "The name sinus": "A name is being treated as the first use, but the modern sine idea appears in the Aryabhatiyam before jiva became sinus.",
+          "The name jiva": "Treating jiva as the origin misses that Aryabhata’s Aryabhatiyam first used the modern sine idea, and jiva was only the shortened half-chord.",
+          "The name cosinus": "This puts cosine first, but cosine arose later to calculate the sine of a complementary angle."
+         },
+         "anchor": "mathematics-g10-ch8-l3-a1",
+         "focus": 0
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g10-ch8-l3-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "A triangular kite keeps the same corner angle while its sides change. What happens to its trigonometric ratio?",
+         "steps": [
+          "First, imagine two triangular kites with the same corner angle.",
+          "Next, imagine that their side sizes change.",
+          "The trigonometric ratio stays the same because the angle has not changed.",
+          "So, changing the sides does not change this ratio."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "3.12"
+         ],
+         "src": [
+          {
+           "ch": 8,
+           "p": 117
+          }
+         ]
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -44767,33 +45150,6 @@
          "focus": -1
         },
         {
-         "type": "worked",
-         "id": "mathematics-g10-ch8-l3-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "A triangular kite keeps the same corner angle while its sides change. What happens to its trigonometric ratio?",
-         "steps": [
-          "First, imagine two triangular kites with the same corner angle.",
-          "Next, imagine that their side sizes change.",
-          "The trigonometric ratio stays the same because the angle has not changed.",
-          "So, changing the sides does not change this ratio."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "3.12"
-         ],
-         "src": [
-          {
-           "ch": 8,
-           "p": 117
-          }
-         ]
-        },
-        {
          "type": "matchpairs",
          "id": "mathematics-g10-ch8-l3-a6",
          "difficulty": 2,
@@ -44840,34 +45196,6 @@
            "ch": 8,
            "p": 116
           },
-          {
-           "ch": 8,
-           "p": 116
-          },
-          {
-           "ch": 8,
-           "p": 116
-          }
-         ],
-         "anchor": "mathematics-g10-ch8-l3-a1",
-         "focus": 1
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch8-l3-a4",
-         "difficulty": 2,
-         "tags": [
-          "aryabhata",
-          "half-chord"
-         ],
-         "title": "Aryabhata’s Name for a Half-Chord",
-         "prompt": "Aryabhata used ______ for a half-chord.",
-         "answers": [
-          "ardha-jya"
-         ],
-         "hint": "It was later shortened to jya or jiva.",
-         "explanation": "Aryabhata used the word ardha-jya for a half-chord.",
-         "src": [
           {
            "ch": 8,
            "p": 116
@@ -45199,6 +45527,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch8-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "cosine",
+          "history"
+         ],
+         "title": "The Shortened ‘cos’ Notation",
+         "prompt": "Which notation did Sir Jonas Moore first use in 1674?",
+         "options": [
+          "The notation ‘sin’",
+          "The notation ‘cos’",
+          "The notation ‘jya’",
+          "The notation ‘sinus’"
+         ],
+         "answer": 1,
+         "explanation": "Sir Jonas Moore first used the shortened notation ‘cos’ in 1674.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 116
+          }
+         ],
+         "why": {
+          "The notation ‘sin’": "Gunter was the one who first used ‘sin’; Jonas Moore’s 1674 notation was ‘cos’.",
+          "The notation ‘jya’": "The short form jya came from ardha-jya, while 1674 belongs to Jonas Moore’s first use of ‘cos’.",
+          "The notation ‘sinus’": "The word sinus arose from jiva meaning curve, and Jonas Moore’s 1674 first use was ‘cos’."
+         },
+         "anchor": "mathematics-g10-ch8-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g10-ch8-l3-a7",
          "difficulty": 3,
@@ -45235,33 +45595,6 @@
          ],
          "anchor": "mathematics-g10-ch8-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch8-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "cosine",
-          "history"
-         ],
-         "title": "The Shortened ‘cos’ Notation",
-         "prompt": "Which notation did Sir Jonas Moore first use in 1674?",
-         "options": [
-          "The notation ‘sin’",
-          "The notation ‘cos’",
-          "The notation ‘jya’",
-          "The notation ‘sinus’"
-         ],
-         "answer": 1,
-         "explanation": "Sir Jonas Moore first used the shortened notation ‘cos’ in 1674.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 116
-          }
-         ],
-         "anchor": "mathematics-g10-ch8-l3-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -45627,6 +45960,10 @@
            "p": 122
           }
          ],
+         "why": {
+          "BC and AC": "This puts the hypotenuse in the equal pair, but the equal sides are the two perpendicular sides, AB and BC.",
+          "AB and AC": "That pairs the hypotenuse with one perpendicular side, though the equal sides are the two perpendicular sides AB and BC."
+         },
          "anchor": "mathematics-g10-ch8-l4-a1",
          "focus": 0
         },
@@ -46178,6 +46515,75 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch8-l5-a2",
+         "difficulty": 1,
+         "tags": [
+          "tangent",
+          "90 degrees"
+         ],
+         "title": "Tangent at 90°",
+         "prompt": "What is the tangent of 90°?",
+         "options": [
+          "0",
+          "1",
+          "same as 0°",
+          "not defined"
+         ],
+         "answer": 3,
+         "explanation": "The tangent of 90° is not defined, so this option is correct.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 125
+          }
+         ],
+         "why": {
+          "0": "That assumes tangent stays at its 0° value, but tangent is not defined at 90°.",
+          "1": "This treats tangent like sine's value of 1 at 90°, but tangent is not defined at 90°.",
+          "same as 0°": "Repeating the 0° value at 90° assumes tangent behaves the same at both angles, but it is not defined at 90°."
+         },
+         "anchor": "mathematics-g10-ch8-l5-a1",
+         "focus": 1
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g10-ch8-l5-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "A folding door opens from 30° to 60°. How do sine and cosine change?",
+         "steps": [
+          "The door starts at 30° and ends at 60°, so it grows.",
+          "Both angles are between 0° and 90°, where sine increases.",
+          "Therefore, sine at 30° is smaller than sine at 60°.",
+          "Cosine decreases over that range, so the 60° cosine is smaller."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "5.6",
+          "5.7",
+          "5.10"
+         ],
+         "src": [
+          {
+           "ch": 8,
+           "p": 125
+          },
+          {
+           "ch": 8,
+           "p": 125
+          },
+          {
+           "ch": 8,
+           "p": 126
+          }
+         ]
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -46239,43 +46645,6 @@
          ],
          "anchor": "mathematics-g10-ch8-l5-a1",
          "focus": -1
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g10-ch8-l5-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "A folding door opens from 30° to 60°. How do sine and cosine change?",
-         "steps": [
-          "The door starts at 30° and ends at 60°, so it grows.",
-          "Both angles are between 0° and 90°, where sine increases.",
-          "Therefore, sine at 30° is smaller than sine at 60°.",
-          "Cosine decreases over that range, so the 60° cosine is smaller."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "5.6",
-          "5.7",
-          "5.10"
-         ],
-         "src": [
-          {
-           "ch": 8,
-           "p": 125
-          },
-          {
-           "ch": 8,
-           "p": 125
-          },
-          {
-           "ch": 8,
-           "p": 126
-          }
-         ]
         },
         {
          "type": "fillblank",
@@ -46691,49 +47060,6 @@
           "60 (generated problem)",
           "90 (generated problem)"
          ]
-        },
-        {
-         "type": "matchpairs",
-         "id": "mathematics-g10-ch8-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "example 7",
-          "example 8",
-          "angles"
-         ],
-         "title": "Match the angles",
-         "prompt": "Match each angle to its measure.",
-         "pairs": [
-          [
-           "angle PRQ",
-           "30°"
-          ],
-          [
-           "angle QPR",
-           "60°"
-          ],
-          [
-           "angle A in Example 8",
-           "45°"
-          ],
-          [
-           "angle B in Example 8",
-           "15°"
-          ]
-         ],
-         "explanation": "These are the angle measures given in Examples 7 and 8.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 126
-          },
-          {
-           "ch": 8,
-           "p": 126
-          }
-         ],
-         "anchor": "mathematics-g10-ch8-l5-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -48131,9 +48457,9 @@
         ],
         "prompt": "Which task can be solved by imagining a right triangle?",
         "options": [
-         "Testing the sound of a bell",
-         "Choosing a book from a shelf",
-         "Counting the colours of flowers",
+         "Multiplying sin by A",
+         "Finding the cotangent at 0°",
+         "Finding the tangent at 90°",
          "Finding the altitude of a balloon"
         ],
         "answer": 3,
@@ -48148,6 +48474,11 @@
           "p": 114
          }
         ],
+        "why": {
+         "Finding the tangent at 90°": "A tangent value at 90° does not exist, because tangent is not defined there.",
+         "Finding the cotangent at 0°": "Cotangent is not defined at 0°, so there is no ratio there to find.",
+         "Multiplying sin by A": "Treating sin A as a product misses that sin A is a ratio, not a multiplication."
+        },
         "anchor": "mathematics-g10-ch8-l1-t1",
         "focus": 3
        },
@@ -48251,6 +48582,11 @@
           "p": 116
          }
         ],
+        "why": {
+         "Edmund Gunter": "Gunter first used the short form ‘sin’; the modern idea of sine came from the Aryabhatiyam.",
+         "Sir Jonas Moore": "Moore first used ‘cos’ in 1674, whereas the modern idea of sine began in the Aryabhatiyam.",
+         "Pythagoras": "Greek roots explain the name, but the modern idea of sine first appeared in the Aryabhatiyam."
+        },
         "anchor": "mathematics-g10-ch8-l3-a1",
         "focus": 0
        },
@@ -48364,6 +48700,11 @@
           "p": 124
          }
         ],
+        "why": {
+         "Sine 1, cosine 0": "That swaps the starting values: at 0° sine is 0 and cosine is 1.",
+         "Sine 0, cosine 0": "Cosine decreases from 1 to 0 only across 0° to 90°, so at 0° it equals 1.",
+         "Sine 1, cosine 1": "At 0°, sine already equals 0, while cosine still equals 1."
+        },
         "anchor": "mathematics-g10-ch8-l5-a1",
         "focus": 0
        }
@@ -48658,6 +48999,11 @@
            "p": 133
           }
          ],
+         "why": {
+          "angle of elevation": "This treats AC as the angle itself, but AC is the line joining the eye to the top; the angle lies between it and the horizontal.",
+          "horizontal line": "A horizontal line runs level from the eye; AC joins the eye to the minar’s top, making it the line of sight.",
+          "angle of depression": "This labels AC with the downward angle, but AC joins the eye to the minar’s top and is the line of sight."
+         },
          "anchor": "mathematics-g10-ch9-l1-a1",
          "focus": 0
         },
@@ -48915,15 +49261,16 @@
           ]
          },
          "options": [
-          "31",
+          "15",
           "0",
-          "225",
+          "180",
           "30"
          ],
          "answer": 3,
          "why": {
-          "0": "You subtracted the depression angle instead of adding the two angles around the horizontal.",
-          "225": "You multiplied the angles even though they are joined across the horizontal."
+          "180": "An upward line 15° above horizontal and a downward line 15° below are not opposite rays; the gap between them is the two angles added, 30°.",
+          "15": "This counts only the elevation side; the depression side also lies below the horizontal, so both 15° angles make 30° between the sight lines.",
+          "0": "Up and down angles lie on opposite sides of the horizontal, so they add rather than cancel; the separation is 30°."
          },
          "id": "mathematics-g10-ch9-l1-c4",
          "src": [
@@ -49893,6 +50240,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch9-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "minar",
+          "height",
+          "segments"
+         ],
+         "prompt": "Which two parts add together to make the minar’s full height?",
+         "options": [
+          "BC plus BD",
+          "AB plus AE",
+          "AB plus BC",
+          "AE plus AB"
+         ],
+         "answer": 0,
+         "explanation": "The text states that the total height is the sum of BC and BD.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 135
+          }
+         ],
+         "why": {
+          "AB plus BC": "This takes AB as part of the total, but AB appears in the tan and cot ratios while full height is BC plus BD.",
+          "AE plus AB": "That joins AE to AB, yet AE stands in for BD and BC supplies the other part of the full height.",
+          "AB plus AE": "AB belongs with BC in the tan and cot ratios, not added to AE, since full height is BC plus BD."
+         },
+         "anchor": "mathematics-g10-ch9-l2-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -50032,45 +50411,6 @@
          ],
          "anchor": "mathematics-g10-ch9-l2-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g10-ch9-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "tower",
-          "angle",
-          "measurement"
-         ],
-         "prompt": "Which value is the tower’s angle of elevation?",
-         "options": [
-          "60 degrees",
-          "15 metres",
-          "15√3 metres",
-          "15√3 degrees"
-         ],
-         "answer": 0,
-         "explanation": "The tower example gives an angle of elevation of 60 degrees.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 135
-          },
-          {
-           "ch": 9,
-           "p": 135
-          },
-          {
-           "ch": 9,
-           "p": 135
-          },
-          {
-           "ch": 9,
-           "p": 135
-          }
-         ],
-         "anchor": "mathematics-g10-ch9-l2-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -51202,6 +51542,91 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch9-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "pole",
+          "height"
+         ],
+         "prompt": "How high must the electrician reach on the pole?",
+         "options": [
+          "1.3 metres",
+          "5 metres",
+          "4.28 metres",
+          "3.7 metres"
+         ],
+         "answer": 3,
+         "explanation": "The height is 5 metres minus 1.3 metres, which gives 3.7 metres.",
+         "derived": [
+          "5 - 1.3 = 3.7"
+         ],
+         "src": [
+          {
+           "ch": 9,
+           "p": 136
+          },
+          {
+           "ch": 9,
+           "p": 136
+          },
+          {
+           "ch": 9,
+           "p": 136
+          },
+          {
+           "ch": 9,
+           "p": 136
+          }
+         ],
+         "why": {
+          "1.3 metres": "Close, except 1.3 metres is only the gap below the top; subtracting it from 5 metres gives 3.7.",
+          "5 metres": "Using the pole's full height ignores that she stops 1.3 metres below its top, leaving 3.7 metres.",
+          "4.28 metres": "That value sits above her required reach; the 1.3 metre gap below a 5 metre top settles it at 3.7."
+         },
+         "anchor": "mathematics-g10-ch9-l3-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g10-ch9-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "ladder",
+          "distance"
+         ],
+         "prompt": "How far from the pole should the ladder’s foot stand?",
+         "options": [
+          "3.7 metres",
+          "28.5 metres",
+          "2.14 metres",
+          "4.28 metres"
+         ],
+         "answer": 2,
+         "explanation": "The foot of the ladder should be 2.14 metres from the pole.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 136
+          },
+          {
+           "ch": 9,
+           "p": 136
+          },
+          {
+           "ch": 9,
+           "p": 137
+          }
+         ],
+         "why": {
+          "4.28 metres": "Counting along the sloping ladder instead of along the ground ignores the 60 degree angle, which puts the foot 2.14 metres out.",
+          "28.5 metres": "That distance belongs to the chimney observer, whereas the ladder's foot is fixed by the 3.7 metre reach and 60 degree angle at 2.14 metres.",
+          "3.7 metres": "Using the reach height as the ground gap ignores the 60 degree angle; the foot stands 3.7 divided by tan 60, about 2.14 metres."
+         },
+         "anchor": "mathematics-g10-ch9-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g10-ch9-l3-a4",
          "difficulty": 2,
@@ -51216,26 +51641,6 @@
          ],
          "hint": "It is the longest side of the triangle.",
          "explanation": "The sloping ladder is the hypotenuse of triangle BDC.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 136
-          }
-         ],
-         "anchor": "mathematics-g10-ch9-l3-a1",
-         "focus": 1
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch9-l3-a3",
-         "difficulty": 2,
-         "tags": [
-          "ladder",
-          "angle"
-         ],
-         "prompt": "The ladder leans at 60 degrees to the horizontal.",
-         "answer": true,
-         "explanation": "A 60-degree inclination matches the required position of the ladder.",
          "src": [
           {
            "ch": 9,
@@ -51361,31 +51766,6 @@
            "ch": 9,
            "p": 136
           },
-          {
-           "ch": 9,
-           "p": 136
-          },
-          {
-           "ch": 9,
-           "p": 137
-          }
-         ],
-         "anchor": "mathematics-g10-ch9-l3-a1",
-         "focus": 2
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch9-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "chimney",
-          "angle",
-          "elevation"
-         ],
-         "prompt": "The chimney’s top is seen at 60 degrees from the horizontal.",
-         "answer": false,
-         "explanation": "The chimney’s top is seen at 45 degrees, not 60 degrees.",
-         "src": [
           {
            "ch": 9,
            "p": 136
@@ -51686,6 +52066,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch9-l4-a3",
+         "difficulty": 1,
+         "tags": [
+          "flagstaff",
+          "angles"
+         ],
+         "prompt": "Which value shows the angle to the flagstaff's top?",
+         "options": [
+          "10 metres",
+          "10√3 metres",
+          "30 degrees",
+          "45 degrees"
+         ],
+         "answer": 3,
+         "explanation": "The flagstaff's top is seen at an angle of 45 degrees.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 137
+          }
+         ],
+         "why": {
+          "30 degrees": "That is the angle to the building's top; the flagstaff's top is seen at 45 degrees.",
+          "10√3 metres": "That measures the distance from P to the building, while an angle is measured in degrees.",
+          "10 metres": "That is the building's height; the flagstaff's top is seen at an angle of 45 degrees."
+         },
+         "anchor": "mathematics-g10-ch9-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g10-ch9-l4-a4",
          "difficulty": 1,
@@ -51804,63 +52215,6 @@
          "focus": 1
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch9-l4-a7",
-         "difficulty": 2,
-         "tags": [
-          "triangles",
-          "method"
-         ],
-         "prompt": "Triangle PAD is considered before triangle PAB.",
-         "answer": false,
-         "explanation": "Triangle PAB is considered first. Triangle PAD is also right-angled.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 137
-          },
-          {
-           "ch": 9,
-           "p": 138
-          }
-         ],
-         "anchor": "mathematics-g10-ch9-l4-a1",
-         "focus": 1
-        },
-        {
-         "type": "dragorder",
-         "id": "mathematics-g10-ch9-l4-a8",
-         "difficulty": 3,
-         "tags": [
-          "method",
-          "flagstaff",
-          "height"
-         ],
-         "prompt": "Put these calculation steps in order.",
-         "items": [
-          "Consider right-angled triangle PAB first",
-          "Write DB = x metres",
-          "Write AD = 10 plus x metres"
-         ],
-         "explanation": "Start with PAB, name the unknown, then write the full height.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 138
-          },
-          {
-           "ch": 9,
-           "p": 138
-          },
-          {
-           "ch": 9,
-           "p": 138
-          }
-         ],
-         "anchor": "mathematics-g10-ch9-l4-a1",
-         "focus": 1
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g10-ch9-l4-a9",
          "difficulty": 3,
@@ -51898,8 +52252,45 @@
            "p": 138
           }
          ],
+         "why": {
+          "7.32 metres": "That gives only the flagstaff's height DB, while AD is the building's 10 metres plus x.",
+          "10 metres": "That is just the building's height; AD also includes the flagstaff's x metres."
+         },
          "anchor": "mathematics-g10-ch9-l4-a1",
          "focus": 2
+        },
+        {
+         "type": "dragorder",
+         "id": "mathematics-g10-ch9-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "method",
+          "flagstaff",
+          "height"
+         ],
+         "prompt": "Put these calculation steps in order.",
+         "items": [
+          "Consider right-angled triangle PAB first",
+          "Write DB = x metres",
+          "Write AD = 10 plus x metres"
+         ],
+         "explanation": "Start with PAB, name the unknown, then write the full height.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 138
+          },
+          {
+           "ch": 9,
+           "p": 138
+          },
+          {
+           "ch": 9,
+           "p": 138
+          }
+         ],
+         "anchor": "mathematics-g10-ch9-l4-a1",
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -52628,28 +53019,36 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch9-l5-a4",
+         "type": "mcq",
+         "id": "mathematics-g10-ch9-l5-a3",
          "difficulty": 1,
          "tags": [
           "shadow",
           "length",
-          "metres"
+          "tower"
          ],
-         "prompt": "The longer shadow is ______ metres longer than the shorter shadow.",
-         "answers": [
-          "40"
+         "prompt": "Which letter represents the shorter shadow’s length?",
+         "options": [
+          "3x",
+          "40",
+          "x",
+          "h"
          ],
-         "hint": "Think about the difference between the two shadow lengths.",
-         "explanation": "The longer shadow is 40 metres longer than the shorter shadow.",
+         "answer": 2,
+         "explanation": "The letter x represents the shorter shadow’s length.",
          "src": [
           {
            "ch": 9,
            "p": 138
           }
          ],
+         "why": {
+          "h": "This uses a letter that names no shadow in the equation, where the shorter shadow's length is x.",
+          "40": "This treats 40 as the shorter shadow's label, but 40 is only the extra length of the longer shadow.",
+          "3x": "That treats the 3x in the equation as the shorter shadow, but the shorter shadow is x."
+         },
          "anchor": "mathematics-g10-ch9-l5-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "worked",
@@ -53629,6 +54028,10 @@
            "p": 139
           }
          ],
+         "why": {
+          "Both equal to 30 degrees": "This assumes the two downward angles match, but the building uses 30 degrees and 45 degrees.",
+          "Both equal to 45 degrees": "Making both angles 45 degrees ignores the 30-degree downward angle in the building example."
+         },
          "anchor": "mathematics-g10-ch9-l6-a1",
          "focus": 1
         },
@@ -53766,7 +54169,7 @@
           "3(√3 + 1) metres",
           "8 metres",
           "3(√3 − 1) metres",
-          "3(1 + 1) metres"
+          "3 metres"
          ],
          "answer": 0,
          "explanation": "The calculation gives the width as 3(√3 + 1) metres.",
@@ -53780,6 +54183,11 @@
            "p": 141
           }
          ],
+         "why": {
+          "3(√3 − 1) metres": "This subtracts, but the bridge is 3 metres above the banks and trigonometric ratios determine the river’s width.",
+          "3 metres": "That takes the bridge’s height above the banks as the width, while trigonometric ratios determine that distance.",
+          "8 metres": "A fixed 8 metres ignores the trigonometric ratios that determine heights, lengths and distances between distant objects."
+         },
          "anchor": "mathematics-g10-ch9-l6-a1",
          "focus": 2
         },
@@ -54401,6 +54809,11 @@
           "p": 133
          }
         ],
+        "why": {
+         "The student’s eye to the minar’s foot": "That drops the line from eye to foot, while the line of sight joins the student’s eye to the minar’s top.",
+         "The minar’s top to the ground": "A vertical drop from the top measures height, not the sight line that starts at the student’s eye.",
+         "The student’s feet to the minar’s foot": "Ground-level distance runs between feet and foot, but the line of sight begins at the eye and ends at the top."
+        },
         "anchor": "mathematics-g10-ch9-l1-t1",
         "focus": 1
        },
@@ -54544,6 +54957,11 @@
           "p": 136
          }
         ],
+        "why": {
+         "3.7 metres": "That is the reach on the pole, but the ladder is the hypotenuse at 60 degrees, so it must be longer.",
+         "2.14 metres": "This takes the base next to the 60-degree angle, while the ladder is the hypotenuse from ground to pole.",
+         "5 metres": "Five metres is the pole’s full height, while the ladder touches 1.3 metres below its top, at 3.7 metres."
+        },
         "anchor": "mathematics-g10-ch9-l3-a1",
         "focus": 0
        },
@@ -54627,9 +55045,9 @@
         "prompt": "What can the river example help us find?",
         "options": [
          "The width of the river",
-         "The number of trees nearby",
-         "The weather above the river",
-         "The colour of the bridge"
+         "The height of the flagstaff",
+         "The student’s height",
+         "The height of the bridge"
         ],
         "answer": 0,
         "explanation": "Trigonometric ratios find lengths and distances, including the river’s width.",
@@ -54651,6 +55069,11 @@
           "p": 143
          }
         ],
+        "why": {
+         "The height of the bridge": "The bridge already stands 3 metres above the banks, so its height is a given fact, not the river example’s unknown.",
+         "The height of the flagstaff": "The flagstaff belongs to the 10-metre building diagram with 30- and 45-degree views, not the river example.",
+         "The student’s height": "The student’s height helps find the minar’s full height, not the river example with its 3-metre-high bridge."
+        },
         "anchor": "mathematics-g10-ch9-l6-a1",
         "focus": 2
        }
@@ -54919,6 +55342,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g10-ch10-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "radius",
+          "centre",
+          "circle"
+         ],
+         "prompt": "What is the radius of a circle?",
+         "options": [
+          "The fixed point inside a circle",
+          "The distance to an inside point",
+          "The constant distance from the centre",
+          "The distance between two points"
+         ],
+         "answer": 2,
+         "explanation": "The radius is the constant distance of the points from the centre.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 144
+          }
+         ],
+         "why": {
+          "The distance between two points": "This takes the radius as the gap between any two points, though a circle's radius measures from the centre out to its points.",
+          "The fixed point inside a circle": "That describes the centre, the fixed point, while the radius is the distance from it to the circle's points.",
+          "The distance to an inside point": "This takes the radius as reaching an inside point, but the radius is the distance from the centre to the circle's points."
+         },
+         "anchor": "mathematics-g10-ch10-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -55080,31 +55535,6 @@
          ],
          "anchor": "mathematics-g10-ch10-l1-a1",
          "focus": 0
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch10-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "line",
-          "circle",
-          "positions"
-         ],
-         "prompt": "There are only two possible positions of a line in relation to a circle.",
-         "answer": false,
-         "explanation": "There are three possible positions, and no other position is possible.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 144
-          },
-          {
-           "ch": 10,
-           "p": 145
-          }
-         ],
-         "anchor": "mathematics-g10-ch10-l1-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -56196,7 +56626,7 @@
          ],
          "prompt": "Which line meets a circle at only one point?",
          "options": [
-          "A point",
+          "Short chord",
           "A chord",
           "A secant",
           "A tangent"
@@ -56209,6 +56639,11 @@
            "p": 145
           }
          ],
+         "why": {
+          "A chord": "Choosing a chord treats it as the one-point line, but as a line nears tangent position its chord only becomes shorter, while the tangent meets once.",
+          "A secant": "This takes a secant as the one-point case, though the tangent is only a special kind of secant meeting the circle once.",
+          "Short chord": "This treats the shortened chord as the one-point meeting, though a line nearing the tangent position still has a chord."
+         },
          "anchor": "mathematics-g10-ch10-l2-a1",
          "focus": 0
         },
@@ -57018,6 +57453,10 @@
            "p": 146
           }
          ],
+         "why": {
+          "XY": "This treats the tangent itself as the perpendicular at P, but the radius at the point of contact is what meets it at a right angle.",
+          "OQ": "A right angle at the point of contact belongs to the radius there, not to every segment drawn from the centre to another point."
+         },
          "anchor": "mathematics-g10-ch10-l3-a1",
          "focus": 1
         },
@@ -57069,6 +57508,11 @@
            "p": 146
           }
          ],
+         "why": {
+          "OP is parallel to XY": "Parallel would mean the two keep the same direction, while the radius and tangent meet at a right angle at the point of contact.",
+          "OP is equal to XY": "A right angle tells how the radius and tangent meet, not that their lengths match; matching lengths is a separate claim.",
+          "OP is longer than XY": "The right angle says nothing about which is longer; it only fixes that the radius and tangent meet at right angles."
+         },
          "anchor": "mathematics-g10-ch10-l3-a1",
          "focus": 1
         },
@@ -57171,6 +57615,10 @@
            "p": 147
           }
          ],
+         "why": {
+          "XY": "XY is the tangent touching the circle at one point; the perpendicular distance from the centre to it is the radius at that point of contact.",
+          "OQ": "The segment OQ is not the perpendicular to the tangent; the radius at the point of contact is what meets the tangent at a right angle."
+         },
          "anchor": "mathematics-g10-ch10-l3-a1",
          "focus": -1
         },
@@ -58405,6 +58853,11 @@
            "p": 149
           }
          ],
+         "why": {
+          "OP": "Choosing OP treats the radius as the touching line, but AB is the line that touches the smaller circle at P.",
+          "PQ": "Taking PQ as the tangent confuses it with the chord that OT splits into two equal 4 cm parts.",
+          "OT": "Picking OT selects the line that splits chord PQ into two 4 cm parts, while AB touches the smaller circle at P."
+         },
          "anchor": "mathematics-g10-ch10-l5-a1",
          "focus": -1
         },
@@ -59726,6 +60179,11 @@
           "p": 144
          }
         ],
+        "why": {
+         "A non-intersecting line": "Keeping clear of the circle gives no common point at all, so it cannot supply the pair you need.",
+         "A tangent line": "A tangent touches the circle at only one point, the point of contact, so it never gives a pair.",
+         "A radius line": "A radius is the constant distance from the centre to the circle, not a line meeting it twice."
+        },
         "anchor": "mathematics-g10-ch10-l1-t1",
         "focus": 1
        },
@@ -59868,6 +60326,11 @@
           "p": 148
          }
         ],
+        "why": {
+         "A point inside the circle": "No tangent can pass through a point inside the circle; every line there cuts the circle at two points.",
+         "A point on the circle": "Standing on the circle gives only one tangent, not the pair: each point has exactly one.",
+         "The centre of the circle": "The centre lies inside the circle, and no tangent can pass through any inside point."
+        },
         "anchor": "mathematics-g10-ch10-l4-a1",
         "focus": 2
        },
@@ -60076,25 +60539,34 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch11-l1-a4",
+         "type": "mcq",
+         "id": "mathematics-g10-ch11-l1-a2",
          "difficulty": 1,
          "tags": [
           "sector",
-          "radius"
+          "radius",
+          "arc"
          ],
-         "prompt": "The part of a circle enclosed by two radii and their corresponding arc is a ______.",
-         "answers": [
-          "sector"
+         "prompt": "Which description names a sector?",
+         "options": [
+          "Part between a chord and its corresponding arc",
+          "Part between two radii",
+          "The angle inside a sector",
+          "Part enclosed by two radii and their corresponding arc"
          ],
-         "hint": "Look for two radii and an arc.",
-         "explanation": "This description gives the definition of a sector.",
+         "answer": 3,
+         "explanation": "Two radii and their corresponding arc enclose a sector.",
          "src": [
           {
            "ch": 11,
            "p": 154
           }
          ],
+         "why": {
+          "Part between a chord and its corresponding arc": "This uses a chord and its matching arc; a sector is enclosed by two radii and their matching arc.",
+          "The angle inside a sector": "The angle AOB is a sector's angle, while the sector itself is the region enclosed by the radii and arc.",
+          "Part between two radii": "A sector is enclosed by two radii and their matching arc, so the region between radii alone does not name it."
+         },
          "anchor": "mathematics-g10-ch11-l1-a1",
          "focus": 0
         },
@@ -60136,23 +60608,19 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g10-ch11-l1-a2",
+         "type": "fillblank",
+         "id": "mathematics-g10-ch11-l1-a4",
          "difficulty": 1,
          "tags": [
           "sector",
-          "radius",
-          "arc"
+          "radius"
          ],
-         "prompt": "Which description names a sector?",
-         "options": [
-          "Part between a chord and its corresponding arc",
-          "A chord of the circle with centre O",
-          "The angle inside a sector",
-          "Part enclosed by two radii and their corresponding arc"
+         "prompt": "The part of a circle enclosed by two radii and their corresponding arc is a ______.",
+         "answers": [
+          "sector"
          ],
-         "answer": 3,
-         "explanation": "Two radii and their corresponding arc enclose a sector.",
+         "hint": "Look for two radii and an arc.",
+         "explanation": "This description gives the definition of a sector.",
          "src": [
           {
            "ch": 11,
@@ -63145,6 +63613,11 @@
            "p": 154
           }
          ],
+         "why": {
+          "Sector OAQB minus triangle OAB": "Using the major sector ignores APB's own sector OAPB; segment APB is sector OAPB minus triangle OAB.",
+          "Sector OAPB plus triangle OAB": "Adding triangle OAB treats the triangle as extra area, yet segment APB is sector OAPB minus triangle OAB.",
+          "Circle area minus triangle OAB": "Starting with the whole circle skips sector OAPB, yet segment APB is sector OAPB minus triangle OAB."
+         },
          "anchor": "mathematics-g10-ch11-l4-a1",
          "focus": 1
         },
@@ -63436,12 +63909,16 @@
          },
          "options": [
           "45",
-          "-45",
+          "10",
           "65",
           "55"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "65": "Adding 10 to 55 treats the triangle as extra area, but segment APB is sector OAPB minus triangle OAB.",
+          "10": "Choosing 10 gives only triangle OAB's area, while segment APB is sector OAPB minus triangle OAB.",
+          "55": "Keeping 55 keeps the whole sector, but segment APB equals sector OAPB minus the triangle's area."
+         },
          "id": "mathematics-g10-ch11-l4-c4",
          "src": [
           {
@@ -64203,6 +64680,11 @@
            "p": 156
           }
          ],
+         "why": {
+          "21 cm": "That is the radius used in the other worked sector, while this 30° sector has radius 4 cm.",
+          "30°": "This takes the sector's angle for its radius; the angle is 30° and the radius is 4 cm.",
+          "120°": "Choosing 120° uses the radius-21 sector's angle, while the 30° sector's radius is 4 cm."
+         },
          "anchor": "mathematics-g10-ch11-l5-a1",
          "focus": 2
         },
@@ -64327,6 +64809,11 @@
            "p": 157
           }
          ],
+         "why": {
+          "OA": "OA is one of the radii bounding the 120° angle AOB, ending at A rather than meeting AB at a right angle.",
+          "OB": "OB is the other bounding radius of that 120° sector, meeting AB at B instead of at a right angle.",
+          "AB": "AB is the segment the perpendicular is drawn to, so choosing it names the target rather than the perpendicular."
+         },
          "anchor": "mathematics-g10-ch11-l5-a1",
          "focus": 2
         },
@@ -65333,6 +65820,11 @@
           "p": 154
          }
         ],
+        "why": {
+         "AQB": "Labelling the larger part as minor is the slip: AQB is the major segment, while APB is the smaller minor segment.",
+         "OAPB": "Choosing OAPB means taking a sector, but the minor segment is the part APB between chord and arc.",
+         "OAB": "OAB is the triangle removed from sector OAPB, not the minor segment, which is APB."
+        },
         "anchor": "mathematics-g10-ch11-l4-a6",
         "focus": 2
        },
@@ -65360,6 +65852,11 @@
           "p": 155
          }
         ],
+        "why": {
+         "AQB": "AQB is the major arc belonging with sector OAQB, whereas sector OAPB uses the matching arc APB.",
+         "AB": "AB is the chord joining the boundary points, while the sector OAPB needs the curved arc APB.",
+         "OAB": "Naming triangle OAB confuses the straight-sided triangle with the sector’s arc, which is APB."
+        },
         "anchor": "mathematics-g10-ch11-l3-a1",
         "focus": 0
        },
@@ -65545,6 +66042,11 @@
           "p": 156
          }
         ],
+        "why": {
+         "46.1 cm²": "That value belongs to the 330° major sector, whereas the 30° sector is the small part, about 4.19 cm².",
+         "462 cm²": "That matches the 21 cm radius with 120° angle, whereas the 30° sector with radius 4 cm is about 4.19 cm².",
+         "441√3 divided by 4 cm²": "Treating the answer as a triangle calculation misses the sector area, which for 30° and radius 4 cm is about 4.19 cm²."
+        },
         "anchor": "mathematics-g10-ch11-l5-a1",
         "focus": 2
        },
@@ -65616,9 +66118,9 @@
         "prompt": "A lighthouse beam lights an 80° slice of a circle. Which shape names the lit part?",
         "options": [
          "A sector",
-         "Ten equal sectors",
-         "A blade of 25 cm",
-         "Eight equally spaced ribs"
+         "A quadrant",
+         "A major sector",
+         "A segment"
         ],
         "answer": 0,
         "explanation": "The lighthouse light in the text covers an 80-degree sector.",
@@ -65640,6 +66142,11 @@
           "p": 159
          }
         ],
+        "why": {
+         "A segment": "That would put the lit slice between a chord and its arc, but an 80° slice between two radii is a sector.",
+         "A quadrant": "An 80° slice is close to a quarter, yet a quadrant is one quarter of 360°, or 90°, so this is just a sector.",
+         "A major sector": "Choosing the larger part would be the 280° remainder, while the lit 80° part is the minor sector."
+        },
         "anchor": "mathematics-g10-ch11-l2-w1",
         "focus": 1
        }
@@ -65886,7 +66393,7 @@
          "title": "Choose the true statement",
          "prompt": "Which statement about combined solids is true?",
          "options": [
-          "Basic shapes never join in daily life.",
+          "Only buildings and monuments are combined solids.",
           "Combined solids appear only in laboratories.",
           "Solids in daily life can join basic shapes.",
           "Every combined object fits one earlier solid."
@@ -65903,6 +66410,11 @@
            "p": 162
           }
          ],
+         "why": {
+          "Combined solids appear only in laboratories.": "Laboratory test tubes are one example, while truck containers and buildings also join basic shapes.",
+          "Only buildings and monuments are combined solids.": "Buildings and monuments are examples, but a laboratory test tube and a truck container also join basic shapes.",
+          "Every combined object fits one earlier solid.": "Some combined objects cannot be classified as one of the earlier solids, so the fit is not universal."
+         },
          "anchor": "mathematics-g10-ch12-l1-a1",
          "focus": 0
         },
@@ -67494,7 +68006,11 @@
           "4686"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "6072": "Doubling the hemisphere accounts for a full sphere, while this solid has only one hemisphere's curved surface to add.",
+          "4686": "Including the hemisphere's flat circular face adds a hidden face; the curved surfaces of a hemisphere-plus-cylinder shape are what count.",
+          "7458": "Totals for both solids count the circular faces that are covered where they meet, although hidden circular faces stay hidden."
+         },
          "id": "mathematics-g10-ch12-l2-c4",
          "src": [
           {
@@ -68465,31 +68981,6 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch12-l3-a4",
-         "difficulty": 1,
-         "tags": [
-          "hemisphere",
-          "diameter",
-          "measurement"
-         ],
-         "title": "Hemisphere Measurement",
-         "prompt": "The hemisphere's diameter is ______ cm.",
-         "answers": [
-          "4.2"
-         ],
-         "hint": "Check the measurement given for the hemisphere.",
-         "explanation": "The hemisphere's given diameter is 4.2 cm.",
-         "src": [
-          {
-           "ch": 12,
-           "p": 164
-          }
-         ],
-         "anchor": "mathematics-g10-ch12-l3-a1",
-         "focus": 0
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g10-ch12-l3-a2",
          "difficulty": 1,
@@ -68513,6 +69004,36 @@
            "ch": 12,
            "p": 164
           },
+          {
+           "ch": 12,
+           "p": 164
+          }
+         ],
+         "why": {
+          "A cube and a cylinder": "This assumes a cylinder joins the cube, while the decorative block is a cube joined to a hemisphere.",
+          "A cone and a cylinder": "That pairing belongs to the wooden rocket; the decorative block joins a cube to a hemisphere.",
+          "A cone and a sphere": "This assumes the block uses a cone and a sphere, but its two parts are a cube and a hemisphere."
+         },
+         "anchor": "mathematics-g10-ch12-l3-a1",
+         "focus": 0
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g10-ch12-l3-a4",
+         "difficulty": 1,
+         "tags": [
+          "hemisphere",
+          "diameter",
+          "measurement"
+         ],
+         "title": "Hemisphere Measurement",
+         "prompt": "The hemisphere's diameter is ______ cm.",
+         "answers": [
+          "4.2"
+         ],
+         "hint": "Check the measurement given for the hemisphere.",
+         "explanation": "The hemisphere's given diameter is 4.2 cm.",
+         "src": [
           {
            "ch": 12,
            "p": 164
@@ -68644,6 +69165,11 @@
            "p": 165
           }
          ],
+         "why": {
+          "The cylinder's curved surface": "This treats the curved side as the orange addition, though that surface is already part of the yellow area.",
+          "The cylinder's one base": "One base belongs to the yellow painted area, while the cone-base ring is the part marked orange.",
+          "The hemisphere's curved surface": "The hemisphere's curved surface is added for the decorative block, whereas the orange area is the ring at the cone's base."
+         },
          "anchor": "mathematics-g10-ch12-l3-a7",
          "focus": 2
         },
@@ -68968,6 +69494,11 @@
            "p": 166
           }
          ],
+         "why": {
+          "A hemisphere with a cone mounted on it": "This puts a cone on the hemisphere, but the bird-bath is a cylinder with a hemispherical depression at one end.",
+          "A cylinder with hemispheres at both ends": "That puts a hemisphere at each end, while the cylinder has only one hemispherical depression at one end.",
+          "A hemisphere mounted on a cubical block": "This places the hemisphere on a cubical block, but the bird-bath's hemisphere is a depression in one end of its cylinder."
+         },
          "anchor": "mathematics-g10-ch12-l4-a1",
          "focus": 0
         },
@@ -69102,6 +69633,11 @@
            "p": 166
           }
          ],
+         "why": {
+          "The curved areas of the cylinder and cone": "This counts a cone's curved area, but the bird-bath combines the curved areas of its cylinder and hemisphere.",
+          "The curved areas of the hemisphere and cube": "That brings in a cube, but the bird-bath's surface area includes the curved areas of both parts: cylinder and hemisphere.",
+          "The curved areas of the cylinder and cubical block": "This includes a cubical block, whereas the bird-bath's surface area is the curved areas of its cylinder and hemisphere."
+         },
          "anchor": "mathematics-g10-ch12-l4-a1",
          "focus": 0
         },
@@ -69142,6 +69678,11 @@
            "p": 167
           }
          ],
+         "why": {
+          "the toy": "That assigns 3.3 square metres to the toy, but the bird-bath's total surface area is 3.3 square metres.",
+          "the vessel": "This gives the vessel the 3.3 square metres, while that total surface area belongs to the bird-bath.",
+          "the tent": "That credits the tent with 3.3 square metres, but the bird-bath's total surface area is 3.3 square metres."
+         },
          "anchor": "mathematics-g10-ch12-l4-a1",
          "focus": 0
         },
@@ -69604,10 +70145,10 @@
          ],
          "prompt": "What happens to the surface when two solids are joined?",
          "options": [
-          "Some length disappears.",
+          "Surface areas are added.",
           "Some volume disappears.",
           "Some surface disappears.",
-          "Some height disappears."
+          "All surface remains."
          ],
          "answer": 2,
          "explanation": "Some surface disappears where the two solids are joined.",
@@ -69621,6 +70162,11 @@
            "p": 167
           }
          ],
+         "why": {
+          "Some volume disappears.": "Volume is never lost in joining, since the joined solid's volume is the sum of its constituent volumes.",
+          "All surface remains.": "Joining makes some surface disappear, so the whole surface does not stay.",
+          "Surface areas are added.": "Simply adding the surface areas ignores the surface that disappears when the solids are joined."
+         },
          "anchor": "mathematics-g10-ch12-l5-a1",
          "focus": 0
         },
@@ -69945,29 +70491,42 @@
          "focus": -1
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g10-ch12-l5-a6",
+         "type": "mcq",
+         "id": "mathematics-g10-ch12-l5-a7",
          "difficulty": 2,
          "tags": [
-          "shed",
-          "base",
-          "measurement"
+          "glass",
+          "capacity",
+          "hemisphere"
          ],
-         "prompt": "The shed’s base measures 7 metres by 8 metres.",
-         "answer": false,
-         "explanation": "The base measures 7 metres by 15 metres, not 7 metres by 8 metres.",
+         "prompt": "How is the glass’s actual capacity found?",
+         "options": [
+          "By adding the hemisphere’s volume to apparent capacity.",
+          "By subtracting the hemisphere’s volume from apparent capacity.",
+          "By adding both surface areas."
+         ],
+         "answer": 1,
+         "explanation": "Apparent capacity uses the cylinder formula. Subtract the hemisphere’s volume.",
          "src": [
           {
            "ch": 12,
-           "p": 167
+           "p": 168
           },
           {
            "ch": 12,
-           "p": 167
+           "p": 168
+          },
+          {
+           "ch": 12,
+           "p": 168
           }
          ],
+         "why": {
+          "By adding the hemisphere’s volume to apparent capacity.": "The sum rule is for a joined solid's volume, so it does not establish adding the hemisphere to apparent capacity.",
+          "By adding both surface areas.": "Adding surface areas ignores that when solids are joined, some of their surface disappears."
+         },
          "anchor": "mathematics-g10-ch12-l5-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -70801,7 +71360,7 @@
           "A hemisphere and a cone",
           "A cylinder and a sphere",
           "A cuboid and a cone",
-          "A cylinder and a cube"
+          "A sphere and a cone"
          ],
          "answer": 0,
          "explanation": "The toy combines a hemisphere and a right circular cone. This is because its rounded lower part is a hemisphere and a right circular cone sits above it.",
@@ -70811,6 +71370,11 @@
            "p": 169
           }
          ],
+         "why": {
+          "A cylinder and a sphere": "The cylinder fits around the toy, and the rounded lower part is a hemisphere rather than a whole sphere.",
+          "A cuboid and a cone": "A cuboid has no place here; the lower rounded part is a hemisphere under the cone.",
+          "A sphere and a cone": "A sphere is a whole ball, while the rounded lower part is called a hemisphere beneath the cone."
+         },
          "anchor": "mathematics-g10-ch12-l6-a1",
          "focus": 0
         },
@@ -70940,6 +71504,11 @@
            "p": 169
           }
          ],
+         "why": {
+          "The cone's volume": "This removes only the cone, but the toy also includes the hemispherical lower part.",
+          "The hemisphere's volume": "Subtracting only the hemisphere leaves the cone's volume inside the cylinder unaccounted for.",
+          "The cylinder's volume": "This subtracts the container from itself, whereas the required difference is cylinder volume minus toy volume."
+         },
          "anchor": "mathematics-g10-ch12-l6-a1",
          "focus": 2
         },
@@ -71489,7 +72058,7 @@
         ],
         "prompt": "Which shape best describes a truck container?",
         "options": [
-         "A cone with a cube at each end",
+         "A cylinder with a hemisphere at one end",
          "A cube with a cylinder on top",
          "A cylinder with a cone at each end",
          "A cylinder with a hemisphere at each end"
@@ -71506,6 +72075,11 @@
           "p": 161
          }
         ],
+        "why": {
+         "A cylinder with a hemisphere at one end": "Leaving one end bare gives a weaker match: a truck container may have a hemisphere at each end.",
+         "A cube with a cylinder on top": "Putting the cylinder above a cube ignores the cylinder with hemispheres at both ends that a truck container may form.",
+         "A cylinder with a cone at each end": "Cones take the place of the rounded ends, while a truck container uses hemispheres at both ends."
+        },
         "anchor": "mathematics-g10-ch12-l1-t1",
         "focus": 1
        },
@@ -71703,7 +72277,7 @@
         "prompt": "Which calculation gives the shed's required volume?",
         "options": [
          "Base area plus cuboid height",
-         "Machinery volume plus workers' volume",
+         "Cuboid's volume plus a full cylinder's volume",
          "Cuboid's volume plus half cylinder's volume",
          "Cuboid's surface area plus half cylinder's volume"
         ],
@@ -71719,6 +72293,11 @@
           "p": 168
          }
         ],
+        "why": {
+         "Cuboid's surface area plus half cylinder's volume": "Mixing surface area with volume spoils the sum: the shed's volume adds cuboid and half-cylinder volumes.",
+         "Cuboid's volume plus a full cylinder's volume": "Counting a whole cylinder overstates it, since the shed has only a half cylinder above its cuboid.",
+         "Base area plus cuboid height": "Adding base area to height ignores the half cylinder, which is one of the shed's constituent volumes."
+        },
         "anchor": "mathematics-g10-ch12-l5-a1",
         "focus": 2
        },
@@ -71933,7 +72512,7 @@
          ],
          "prompt": "Which items can show data clearly using graphs?",
          "options": [
-          "Sigma and frequency",
+          "Cumulative frequency",
           "Mean and median",
           "Ungrouped and grouped data",
           "Bar graphs and histograms"
@@ -71946,6 +72525,11 @@
            "p": 171
           }
          ],
+         "why": {
+          "Mean and median": "The mean and median represent ungrouped data, whereas graphs are the things that show data.",
+          "Cumulative frequency": "Cumulative frequency gives a running total; an ogive is the curve made from that data.",
+          "Ungrouped and grouped data": "That names ways of classifying frequency distributions; graphs are the displays that show data."
+         },
          "anchor": "mathematics-g10-ch13-l1-a1",
          "focus": 2
         },
@@ -72014,6 +72598,11 @@
            "p": 171
           }
          ],
+         "why": {
+          "Multiply each value by its frequency": "That step belongs to grouped data; the mean still adds the products and divides by total frequency.",
+          "Add the frequencies together": "Adding frequencies gives the total frequency, but the mean divides the value sum by that count.",
+          "Use the cumulative frequency": "Cumulative frequency supplies a running total, not the value sum that gets divided by the observation count."
+         },
          "anchor": "mathematics-g10-ch13-l1-a1",
          "focus": 2
         },
@@ -72357,7 +72946,7 @@
          "title": "Why group the data?",
          "prompt": "Why do we convert ungrouped data into grouped data?",
          "options": [
-          "To remove every observation.",
+          "To make the mean exact.",
           "To make all observations equal.",
           "To shorten large sets of data.",
           "To change the mean formula."
@@ -72374,6 +72963,11 @@
            "p": 173
           }
          ],
+         "why": {
+          "To make the mean exact.": "Class marks make the grouped mean approximate, so grouping never makes the mean exact.",
+          "To change the mean formula.": "Grouping shortens a large set of observations; it does not change the mean formula.",
+          "To make all observations equal.": "Each class gets one representative value, not one shared value that makes all observations equal."
+         },
          "anchor": "mathematics-g10-ch13-l2-a1",
          "focus": 0
         },
@@ -72543,7 +73137,7 @@
           "class marks",
           "upper limits",
           "chosen widths",
-          "empty classes"
+          "class frequencies"
          ],
          "answer": 0,
          "explanation": "Class marks represent groups of observations, so the grouped result is approximate.",
@@ -72561,6 +73155,11 @@
            "p": 174
           }
          ],
+         "why": {
+          "class frequencies": "Frequencies are multiplied by class marks; the approximation itself comes from those class marks.",
+          "chosen widths": "Widths only set the class intervals; the grouped mean is approximate because it uses class marks.",
+          "upper limits": "This treats the approximation as coming from upper limits, but it comes from using class marks."
+         },
          "anchor": "mathematics-g10-ch13-l2-a1",
          "focus": 0
         },
@@ -72845,6 +73444,11 @@
            "p": 174
           }
          ],
+         "why": {
+          "Multiply each class mark by its frequency": "Doing that alongside large values is what makes the work slow and tiring; subtracting one fixed value avoids it.",
+          "Add a different number to every class mark": "This varies the adjustment mark by mark, while the simplifying move is to subtract one fixed number from every class mark.",
+          "Choose many class marks as assumed means": "Setting up several reference marks goes beyond the single assumed mean a chosen from the class marks."
+         },
          "anchor": "mathematics-g10-ch13-l3-a1",
          "focus": 0
         },
@@ -73569,6 +74173,11 @@
            "p": 183
           }
          ],
+         "why": {
+          "The first value in a group": "A group’s first value is only its first value; the mode is the observation occurring most often, selected by maximum frequency.",
+          "The value occurring least often": "Choosing the least frequent observation reverses the test; the mode is the value that occurs most often.",
+          "The greatest frequency alone": "A greatest frequency is a count, not the observation itself; the mode is the value occurring most often."
+         },
          "anchor": "mathematics-g10-ch13-l4-a1",
          "focus": 0
         },
@@ -73758,7 +74367,11 @@
           "7"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "7": "The value 7 appears 4 times, so it does not have maximum frequency; the value 4 occurs 8 times.",
+          "8": "The value 8 appears only 3 times, while the mode is the value occurring most often, here 4.",
+          "5": "Five is not one of the observed values; the mode must be an observation occurring most often, which is 4."
+         },
          "id": "mathematics-g10-ch13-l4-c2",
          "src": [
           {
@@ -73937,7 +74550,11 @@
           "1"
          ],
          "answer": 2,
-         "why": {},
+         "why": {
+          "1": "One is not a boundary of the class 7 to 8; the lower limit is its lowest boundary, 7.",
+          "15": "Fifteen comes from adding 7 and 8, but the lower limit is the lowest boundary alone, 7.",
+          "8": "Eight is the class’s upper boundary, while the lower limit is the lowest boundary, 7."
+         },
          "id": "mathematics-g10-ch13-l4-c4",
          "src": [
           {
@@ -74326,7 +74943,11 @@
           "9"
          ],
          "answer": 0,
-         "why": {},
+         "why": {
+          "4": "Four is the smallest count, while each mode has greatest frequency; both modal stall types have 8 customers.",
+          "9": "Nine exceeds the shared mode frequency by one; each of the two modal stall types has 8 customers.",
+          "12": "Twelve comes from adding 8 and 4, but each mode’s frequency is that stall type’s own count, 8."
+         },
          "id": "mathematics-g10-ch13-l4-c7",
          "src": [
           {
@@ -74919,6 +75540,11 @@
            "p": 188
           }
          ],
+         "why": {
+          "The largest observation's value": "Picking the largest observation describes the top of the ordered list, while the median is the value in the middle position.",
+          "The smallest observation's value": "The smallest observation sits at the bottom of the ascending order; the median instead takes the middle-most value.",
+          "The total of all observations": "Adding every observation gives a total, while the median is the value of the middle-most observation after arranging the values."
+         },
          "anchor": "mathematics-g10-ch13-l5-a1",
          "focus": 1
         },
@@ -75690,30 +76316,6 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g10-ch13-l6-a4",
-         "difficulty": 1,
-         "tags": [
-          "median",
-          "observations"
-         ],
-         "title": "Complete the formula symbol",
-         "prompt": "In the grouped median formula, the total number of observations is written as ______.",
-         "answers": [
-          "n"
-         ],
-         "hint": "Use one letter from the grouped median formula.",
-         "explanation": "The total number of observations is written as n.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 193
-          }
-         ],
-         "anchor": "mathematics-g10-ch13-l6-a1",
-         "focus": 1
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g10-ch13-l6-a2",
          "difficulty": 1,
@@ -75736,8 +76338,36 @@
            "p": 193
           }
          ],
+         "why": {
+          "n": "This treats the total number of observations as the class boundary, but that total is n while l marks the lower limit.",
+          "mean": "Taking an average for a boundary symbol mixes two ideas: the mean uses all observations, while l marks the lower limit."
+         },
          "anchor": "mathematics-g10-ch13-l6-a1",
          "focus": 0
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g10-ch13-l6-a4",
+         "difficulty": 1,
+         "tags": [
+          "median",
+          "observations"
+         ],
+         "title": "Complete the formula symbol",
+         "prompt": "In the grouped median formula, the total number of observations is written as ______.",
+         "answers": [
+          "n"
+         ],
+         "hint": "Use one letter from the grouped median formula.",
+         "explanation": "The total number of observations is written as n.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 193
+          }
+         ],
+         "anchor": "mathematics-g10-ch13-l6-a1",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -75883,6 +76513,11 @@
            "p": 197
           }
          ],
+         "why": {
+          "2Median = Mode + 3Mean": "This weights the median by 2 and the mean by 3, while the mean uses all observations and the mode shows the most frequent item.",
+          "3Mode = Median + 2Mean": "This puts the multiplier 3 on the mode, though the mean uses all observations and the mode is the most frequent item.",
+          "2Mode = Median + 3Mean": "That arrangement gives the mode a multiplier of 2, while the mean uses every observation and the mode shows the most frequent item."
+         },
          "anchor": "mathematics-g10-ch13-l6-a5",
          "focus": -1
         },
@@ -76682,6 +77317,11 @@
           "p": 171
          }
         ],
+        "why": {
+         "Bar graph": "This assumes bars display the cumulative totals, but an ogive is the curve made from cumulative frequency data.",
+         "Histogram": "Bars grouped over intervals are not the cumulative-frequency curve; an ogive is the curve made from cumulative frequency data.",
+         "Frequency polygon": "This assumes ordinary frequencies trace the curve, while an ogive is the curve made from cumulative frequency data."
+        },
         "anchor": "mathematics-g10-ch13-l1-a1",
         "focus": 1
        },
@@ -76873,6 +77513,11 @@
           "p": 174
          }
         ],
+        "why": {
+         "The frequency": "Frequencies are what multiply each class mark; the fixed number subtracted from every class mark is the assumed mean a.",
+         "The median": "This subtracts the median from class marks, but the fixed number removed is the assumed mean a.",
+         "The mode": "The mode is the most frequent observation, whereas each class mark is reduced by the chosen assumed mean a."
+        },
         "anchor": "mathematics-g10-ch13-l3-a1",
         "focus": 1
        },
@@ -77219,7 +77864,7 @@
           "Fall freely with interference",
           "Fall freely without bias",
           "Land on a chosen side",
-          "Stay still after release"
+          "Fall freely with bias"
          ],
          "answer": 1,
          "explanation": "A random toss lets the coin fall freely without bias or interference. This is because a fair coin is symmetrical, so neither side has an advantage.",
@@ -77229,6 +77874,11 @@
            "p": 202
           }
          ],
+         "why": {
+          "Fall freely with bias": "A free fall rules out bias; the coin drops without bias or interference and can land either side.",
+          "Land on a chosen side": "A free fall leaves no choice of side; the coin can land head up or tail up, equally likely.",
+          "Fall freely with interference": "Nothing hinders the drop; the coin falls freely without bias or interference and either side is equally likely."
+         },
          "anchor": "mathematics-g10-ch14-l1-a1",
          "focus": -1
         },
@@ -79129,6 +79779,11 @@
            "p": 206
           }
          ],
+         "why": {
+          "It has one favourable outcome.": "This treats elementary as matching a single favourable outcome, but greater than 4 matches both 5 and 6 on a die.",
+          "It has three favourable outcomes.": "Counting three here overlooks that only 5 and 6 on a die are greater than 4, giving two favourable outcomes.",
+          "It has four favourable outcomes.": "That count belongs to the event less than or equal to 4, while greater than 4 has just 5 and 6."
+         },
          "anchor": "mathematics-g10-ch14-l3-a1",
          "focus": 0
         },
@@ -79933,9 +80588,9 @@
          "prompt": "What is the probability of getting 8 in one throw of a die?",
          "options": [
           "0",
-          "13",
+          "A certain event",
           "1",
-          "4"
+          "A sure event"
          ],
          "answer": 0,
          "explanation": "Getting 8 in one throw of a die is an impossible event with probability 0. This is because a die has only 1 to 6, so 8 cannot be thrown.",
@@ -79949,6 +80604,11 @@
            "p": 207
           }
          ],
+         "why": {
+          "A sure event": "A sure event has probability 1, but getting 8 cannot occur, so it is impossible with probability 0.",
+          "A certain event": "A certain event has probability 1, while getting 8 cannot occur, so its probability is 0 as an impossible event.",
+          "1": "Probability 1 belongs to a sure event, but getting 8 cannot occur, so it has probability 0."
+         },
          "anchor": "mathematics-g10-ch14-l4-a1",
          "focus": -1
         },
@@ -79966,8 +80626,8 @@
          "options": [
           "0",
           "1",
-          "52",
-          "13"
+          "Not a sure event",
+          "An impossible event"
          ],
          "answer": 1,
          "explanation": "Getting a number less than 7 is a sure event with probability 1. This is because every number on a die is less than 7, so it is certain to happen.",
@@ -79981,6 +80641,11 @@
            "p": 207
           }
          ],
+         "why": {
+          "0": "Getting less than 7 can happen every time, so it is a sure event with probability 1, not 0.",
+          "An impossible event": "Getting less than 7 is not impossible; it is a sure event, and a sure event has probability 1.",
+          "Not a sure event": "This treats the outcome as not sure, but getting less than 7 is a sure event with probability 1."
+         },
          "anchor": "mathematics-g10-ch14-l4-a1",
          "focus": -1
         },
@@ -81338,7 +82003,7 @@
          ],
          "prompt": "Where do all possible stopping times lie in the musical-chair example?",
          "options": [
-          "Before 0 minutes",
+          "Between 1 and 2 minutes",
           "Between 0 and 2 minutes",
           "Only at 0 minutes",
           "After 2 minutes"
@@ -81351,6 +82016,11 @@
            "p": 210
           }
          ],
+         "why": {
+          "Only at 0 minutes": "Treating every stop as zero ignores that musical-chair stopping times can lie anywhere between 0 and 2 minutes.",
+          "After 2 minutes": "Every stop after the two-minute mark conflicts with musical-chair stopping times staying between 0 and 2 minutes.",
+          "Between 1 and 2 minutes": "Narrowing the range to the final minute misses stopping times that can lie anywhere between 0 and 2 minutes."
+         },
          "anchor": "mathematics-g10-ch14-l6-a1",
          "focus": -1
         },
@@ -82246,6 +82916,11 @@
           "p": 202
          }
         ],
+        "why": {
+         "Biased": "This assumes one side has an advantage, yet a symmetrical fair coin gives neither side an advantage, which is what unbiased means.",
+         "Unequal": "Different chances for the two sides would break fairness, since head and tail are equally likely.",
+         "Certain": "A guaranteed landing ignores that the coin can land head up or tail up, both equally likely."
+        },
         "anchor": "mathematics-g10-ch14-l1-a1",
         "focus": 0
        },
@@ -82400,6 +83075,11 @@
           "p": 206
          }
         ],
+        "why": {
+         "1": "Counting just one number over 4 misses that both 5 and 6 are greater than 4.",
+         "3": "Including 4 among the qualifying faces adds a number that is not greater than 4, so only two remain.",
+         "4": "Allowing four faces to qualify is too many, since numbers greater than 4 are only 5 and 6."
+        },
         "anchor": "mathematics-g10-ch14-l3-t1",
         "focus": 2
        },
@@ -82489,6 +83169,10 @@
           "p": 210
          }
         ],
+        "why": {
+         "They can all be counted separately.": "Counting every outcome separately cannot work when an experiment has infinitely many possible outcomes.",
+         "The present definition applies directly.": "Using the usual definition unchanged fails because infinitely many outcomes cannot be counted one by one."
+        },
         "anchor": "mathematics-g10-ch14-l6-t1",
         "focus": 0
        },
