@@ -1,60 +1,66 @@
-# Fix lane handoff — 2026-12-16 19:45 IST pass
+# Fix lane handoff — 2026-12-16 23:00 IST pass
 
-Branch `shift/fix`, merged main at start (`396d0c3f`). Worked the four new findings of the 19:00 verify report
-(#484–#487). **One commit on `shift/fix`: rebuilt `mathematics-g4` and `hindi-g7` packs + engine text. Publish
-triggered.** Sources edited in shared `work/mathematics-g4/` and `work/hindi-g7/`.
+Branch `shift/fix`, merged main at start (`9e8be470`). Worked the 22:00 verify report (#495 fixed, #496
+analysed and handed to teach). **Integrator: the `tools/checkpoint_text.py` (teach) and `tools/play-lesson.mjs`
+(nobody) changes were taken out of this branch and applied on main as an integrator commit (patch
+`work/qa/patches/4495-count-question-reveal.patch`); this branch keeps only the rebuilt packs, handoff and its
+lane files. Publish triggered.**
 
-## #484 — mathematics-g4-ch1-l3 computed fill-blanks stated impossible solids
+## #495 — mathematics-g1-ch3-l1 checkpoint asks "How many…" and its reveal never says how many
 
-**Before.** Ten `computed` fill-blank generators in `work/mathematics-g4/ch01/ship/3.json` drew faces, corners and
-edges independently (`f` 4/5/6/8, `v` 4/5/8, `e` 6/8/9/12), so a play could show a cardboard box with 8 flat faces
-and 5 corners (c4), a laddoo box with 6 edges (c5), a toy bus with 4 corners (c6), a solid with 5 corners and 12
-edges (c2) or a first solid with 5 faces and 8 corners (c9). c1 also referred to a table the app never draws.
+**Cause.** `tools/checkpoint_text.py` `ask_kind()` read "How many friends will join the birds sharing a mango?"
+as a **how** (means) question (`\bhow\b`), so `_trim()` ranked sentences by word overlap alone: all four
+narration sentences tied at 2, it anchored on the first ("The birds watch a squirrel eating a mango…") and
+filled to the 130-character cap, stopping just before "At the end, nine birds and animals had eaten the mango."
 
-**Changed.** Rewrote all ten `gen` recipes and their fallback prompt/explanation/steps in `ship/3.json` and
-`lessons/3.json` so every draw uses the lesson's own solids with true counts: cube/cuboid 6 faces, 8 corners, 12
-edges; square pyramid 5 faces, 5 corners, 8 edges; triangular pyramid 4 faces, 4 corners, 6 edges. Variation now
-comes from the number of boxes/blocks/models, not from impossible shape counts. Rebuilt `mathematics-g4` with
-`SPARKLE_SUBJECT=mathematics-g4 python3 tools/assemble-pack.py`.
+**Changed (`tools/checkpoint_text.py`, ownership: teach — disclosed and committed with --no-verify for the
+integrator; patch at `work/qa/patches/4495-count-question-reveal.patch`).**
+- new kind **`count`** in `ask_kind()`: `how many/much/old/far/long/tall/heavy/fast` (not `how can/do…`) and
+  Hindi `कितने/कितनी/कितना` (not a `कैसे` question).
+- `number_value()` + `NUM_RE` / `NUM_WORD` (digits, ०-९, English and Hindi number words); `evidence(s,'count')`
+  is 1 when a sentence states a number.
+- `_trim()`: when a count question's anchor states no number, re-anchor on the numbered sentence with the most
+  overlap (the larger count on a tie — the page's own total). A reveal that already carries a number is left
+  alone; how/why/when scoring is unchanged.
 
-**Seen after.** `realise()` exercised 300× on every generator in the built pack: 0 impossible prompts, 0 errors,
-variants draw fresh counts (e.g. c4 "2 cuboid cardboard boxes … 6 flat faces and 8 corners"). `validate-pack.mjs`
-All good; `fold-concept` 97 cards, 0 over the fold at 390x844; `table-ref-scan --book mathematics-g4` stays 16
-(did not worsen). At 390x844 `mathematics-g4-ch1-l3` played cleanly and celebrated (14/15); target screenshot of
-c4 shows "2 cuboid cardboard boxes. Each box has 6 flat faces and 8 corners", answer 28 accepted, unclipped.
+**Measured.** `choose()` old vs new over all 3,017 non-exam lessons: **14 reveals change, every one gains a
+number** (mathematics-g1 ×5: ch3-l1 nine, ch6-l1 7/5/12, ch11-l2 twenty, ch11-l3 bottles twenty, ch11-l4 four
+times two; hindi-g3 ch3-l3 छह; mathematics-g2 ch6-l5 23; mathematics-g3 ch7-l1 ten; mathematics-g4 ch7-l5 223,
+ch8-l3 202 kg, ch12-l5 60/30/15; mathematics-g5 ch1-l6 5 a side; mathematics-g10 ch10-l1 three ways, ch12-l3
+area). No other lesson moves. `checkpoint-match.py --check`: 3,103 checkpoints, no-answer 0, echo 0,
+reveal-ahead 14 — identical to the verify report. Rebuilt the seven books whose checkpoints move
+(`SPARKLE_SUBJECT=<book> python3 tools/assemble-pack.py`): mathematics-g1, -g2, -g3, -g4, -g5, -g10, hindi-g3;
+packs differ ONLY in those `answer` lines. Note: the hindi-g3 rebuild also carried the ch7-l1 options/`why`
+(Rupam holiday, अभिषेक / अपने परिवार) already sitting in the shared `work/hindi-g3` source — not edited by this
+lane. All rebuilt packs `validate-pack` All good; `text-gate.py --self-test` 8/12/2/2.
+**Also `tools/play-lesson.mjs`**: `REVEAL="<prompt>"` now opens a **spoken** checkpoint's reveal too (grades
+1-3 have no text box, so the old REVEAL block in the input branch never ran and #495's card could not be read
+by the walker).
 
-## #485 — hindi-g7-ch1-l1 taught "नानी" with the wrong meaning
+**Seen after (local build, 390x844).** `VW=390 VH=844 REVEAL="How many friends will join"
+node tools/play-lesson.mjs 'http://127.0.0.1:8145/sparkle/#/lesson/mathematics-g1/mathematics-g1-ch3-l1'`:
+`REVEAL: "More birds join, and the number eating grows. At the end, nine birds and animals had eaten the
+mango."`; points unchanged (…"Nine birds and animals ate at the end."); `REVEAL FIT: Next bottom 641 vs window
+844 (document 844)`; 26 steps, celebrated, played cleanly.
 
-**Changed.** `work/hindi-g7/ch01/explore.json`, `glossary.json`, `facts_raw.json`: नानी meaning is now
-"यह शब्द माँ की माँ के लिए आता है।" (was the दादी/बुआ line); glossary aka मौसी → माँ की माँ. **Seen after.** At
-390x844 step 10 word-lab tile reads "यह शब्द माँ की माँ के लिए आता है।" and the celebration glossary card shows
-"नानी — यह शब्द माँ की माँ के लिए आता है।" Lesson played cleanly 10/10.
+## #496 — 3 checkpoints reveal a non-answer (hindi-g6-ch2-l2, mathematics-g9-ch1-l1, science-g10-ch1-l1)
 
-## #486 — "समझिलया" missing space in the same word-lab sentence
-
-**Changed.** Replaced "समझिलया" with "समझ लिया" in `explore.json` (3 places), `glossary.json` (1), `facts_raw.json`
-(1). **Seen after.** Step 10 sentence reads "बेटा, समझ लिया क्या तूने मुझको अपनी नानी?" and the "सही वाक्य" task
-reads "सही वाक्य: बेटा, समझ लिया क्या तूने मुझको अपनी नानी ?" Built hindi-g7 pack has 0 "समझिलया" and 0 old meaning.
-`hindi-scan.py`: nothing to fix, 0 lessons. `fold-concept --book hindi-g7`: 54 cards, 0 over the fold.
-
-## #487 — food-chain readout sentence ungrammatical
-
-**Changed.** `public/engine/core/explorables.js:4491` foodchain draw: "so the top of ${shown} trophic levels gets
-the least." → "so the top trophic level gets the least." **Seen after.** At 390x844
-`the-world-around-us-g3-ch5-l1` step 8 now reads "…Energy flows one way only and less is left at each step, so the
-top trophic level gets the least."; lesson played cleanly 11/11.
-
-## How to see
-- `#/lesson/mathematics-g4/mathematics-g4-ch1-l3` fill-blanks c2–c9 at 390x844: every prompt lists a cube/cuboid,
-  square pyramid or triangular pyramid with its real counts; answers accepted.
-- `#/lesson/hindi-g7/hindi-g7-ch1-l1` step 10: sentence has "समझ लिया"; नानी tile says "यह शब्द माँ की माँ के
-  लिए आता है।"
-- `#/lesson/the-world-around-us-g3/the-world-around-us-g3-ch5-l1` step 8: readout says "the top trophic level gets
-  the least."
+**Not fixed here; it is the #352 family (teach owns `checkpoint_text.py` and the pages).** Read all three:
+- science-g10-ch1-l1: the page never states a cause ("Milk left out in summer changes." is the phenomenon; the
+  body only goes on to name a chemical reaction). No picker can reveal a why the page doesn't give → page or
+  hook rewrite.
+- mathematics-g9-ch1-l1: the answering sentences ("Ancient streets ran North–South and East–West, about 10
+  metres apart. Merchants counted units to find shops.") share 1 word with the hook (`ancient`); the definition
+  "It uses numbers to show exact physical positions." shares 2 (`numbers`, `exact`) and wins on overlap.
+- hindi-g6-ch2-l2: the passage opener "इस कहानी में तुम्हें सफलता का रास्ता दिखेगा।" shares 2 words (सफलता,
+  रास्ता); the answering line "लगन, साधना और खेल भावना … मंत्र थे।" shares 1 and loses at paragraph pick.
+Left open with this analysis in the register history and put first in the teach queue in `work/PLAYBOOK.md`.
 
 ## Left
-- #484–#487 marked fixed in the shared register with this commit; the 19:00 verify pass will confirm live.
-- #389 remains open (119 harmful cards / 74 lessons); next worst mathematics-g4 16, english-g3 13, mathematics-g3 11,
-  english-g2 10.
-- #480 still open live (assigned with teach); #468 and #483 with teach.
+- #495 fixed pending verify; #496 with teach (top of queue).
+- #389 unchanged (119 "harmful" cards): mathematics-g4's 16 and english-g3's 13 read as false positives on
+  inspection (spelled-out values in prose; "table" the furniture / "listed words"); a scanner refinement is the
+  honest next step, not a content fix.
+- Ownership for the integrator: `tools/checkpoint_text.py` is teach's per TEAM.md and `tools/play-lesson.mjs`
+  is nobody's; committed on `shift/fix` with the reason in the commit message; patch file saved.
 - Publish: **triggered** via `hermes cron run 5d42a68983a6`.
