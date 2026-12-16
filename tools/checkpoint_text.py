@@ -233,10 +233,29 @@ ANAPH = re.compile(r'^(this|these|those|that|such|it|its|they|their|them|he|she|
 # it (#382). Hindi and Kannada book passages open sections the same way.
 SCENE = re.compile(r'^(?:now\s+)?(?:imagine|suppose|picture|let us|let\'s|'
                    r'कल्पना|सोचिए|मान लीजिए|ಮನಸ್ಸಿನಲ್ಲಿ)\b', re.I)
+# The reading passages were written as a second-person tour, so a section opens by telling the
+# child what they are about to see ("इस कहानी में तुम्हें सफलता का रास्ता दिखेगा।") and moves
+# them to the next stop ("अब तुम उसकी शुरुआती यात्रा पर हो।"). These announce the text rather
+# than state a fact: they shared the hook's own words ("सफलता", "रास्ता") and beat the sentence
+# that answers it on hindi-g6 ch2 l2 (#496). A sentence that only says what the reader will be
+# shown cannot be the answer; the sentence after it is where the page starts saying something.
+SCENE_TOUR = re.compile(
+    r'^(?:इस\s+(?:कहानी|पाठ|अध्याय|खेल|अभ्यास|पुस्तक) में\s+(?:तुम्हें|आपको|हम)\s.*'
+    r'(?:दिखेगा|दिखेगी|दिखेंगे|मिलेगा|मिलेगी|सीखेंगे|पढ़ेंगे)'
+    r'|यही\s+सुनावट\s+तुम्हें\s'
+    r'|(?:अब\s+)?तुम्हें\s+(?:अब\s+)?.*(?:दिखेगा|दिखेगी)\s*।?$'
+    r'|(?:अब\s+)?तुम\s+.*(?:पर\s+हो|पहुँचोगे|पहुँचोगी)\s*।?$'
+    r'|यहाँ\s+तुम\s+.*(?:पहुँचोगे|पहुँचोगी)'
+    r'|यह\s+समझो\s+कि\s)', re.I)
 # The same invitation in second person: "You may wonder how each compares with one whole unit.",
 # "You open your atlas and wonder how many continents you will visit." A statement ABOUT the text
 # ("The speaker imagines joining the hawker") is not an invitation and stays.
 SCENE_2P = re.compile(r'^you\b[^.!?]{0,90}\b(?:wonder|wonders|imagines?)\b', re.I)
+
+
+def is_tour(sentence):
+    """A line that narrates the reader's tour of the text, not a fact from it (#496)."""
+    return bool(SCENE_TOUR.match((sentence or '').strip()))
 
 
 def is_scene(sentence):
@@ -467,6 +486,14 @@ def _trim(para, question, cap=130):
         best = max(range(len(sents)), key=lambda i: (overlap(question, sents[i]),
                                                      1 if _states_cause(sents[i]) else 0))
     s = sents[best]
+    # A tour line says what the child is about to see; the sentence after it starts the content
+    # ("इस कहानी में ... दिखेगा।" -> "सफलता का कोई गुरु-मंत्र नहीं है।"). Move the anchor there
+    # when that sentence still touches the question; a tour line beside the answer is not part of
+    # the answer (#496).
+    if is_tour(s) and best + 1 < len(sents) and not is_scene(sents[best + 1]) \
+            and overlap(question, sents[best + 1]) >= 1:
+        best += 1
+        s = sents[best]
     # A scene-setter answers nothing, whatever the ask: "Imagine meeting fractions during this tour.
     # You may wonder how each compares with one whole unit." shares the hook's words and would be
     # revealed as the answer to "How do you compare a fraction with one whole?" while the two
@@ -496,6 +523,10 @@ def _trim(para, question, cap=130):
             best = max(marked, key=lambda i: (overlap(question, sents[i]), number_value(sents[i]), -i))
             s = sents[best]
     lo = hi = best
+    # A reveal anchored on a real statement keeps clear of scene-setters and tour lines around it;
+    # one that is itself a scene or tour line (no statement on the page touches the question) is
+    # left as it was, so the growth rule cannot turn a bad reveal into a shorter bad one.
+    clean = not is_scene(sents[best]) and not is_tour(sents[best])
     while True:
         grew = False
         # The neighbour before the answer is often the procedure ("Next, you place both hands together in
@@ -505,6 +536,8 @@ def _trim(para, question, cap=130):
             if not (0 <= cand < len(sents)):
                 continue
             if cand < lo and kind != 'fact' and is_step(sents[cand]) and not HOWTO.search(question or ''):
+                continue
+            if clean and (is_scene(sents[cand]) or is_tour(sents[cand])):
                 continue
             if len(' '.join(sents[min(lo, cand):max(hi, cand) + 1])) <= cap:
                 lo, hi = min(lo, cand), max(hi, cand)
