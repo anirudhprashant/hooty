@@ -1,0 +1,37 @@
+{
+ "book": "the-world-around-us-g3",
+ "lesson": "the-world-around-us-g3-ch2-l3",
+ "id": "the-world-around-us-g3-ch2-l3-d5",
+ "fails": [
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Rohit's father buys five full and four half tickets. How many tickets does he buy altogether?",
+  "options": [
+   "Eight tickets altogether",
+   "Nine tickets altogether",
+   "Seven tickets altogether",
+   "Ten tickets altogether"
+  ],
+  "answer": 1,
+  "explanation": "This mistake counts only three of the four half tickets."
+ },
+ "after": {
+  "prompt": "Rohit's father buys five full tickets and four half tickets. How many tickets does he buy altogether?",
+  "options": [
+   "8 tickets",
+   "9 tickets",
+   "7 tickets",
+   "10 tickets"
+  ],
+  "answer": 1,
+  "explanation": "Five full tickets and four half tickets are nine tickets in all, because 5 + 4 = 9 and each half ticket still counts as one ticket.",
+  "why": {
+   "8 tickets": "5 + 3 = 8 leaves out one of the four half tickets.",
+   "7 tickets": "5 + 2 = 7 leaves out two of the four half tickets.",
+   "10 tickets": "5 + 5 = 10 counts an extra ticket; 5 + 4 = 9."
+  }
+ },
+ "why": "the old feedback restated the fact without a reason; the new card asks for the reason and ties it to the lesson fact"
+}
