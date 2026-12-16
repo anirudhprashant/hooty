@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch9-l6",
+ "id": "ch9-l6-a5",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Seven buses take 245 children. How many children can each bus take equally?",
+  "options": [
+   "35 children",
+   "7 children",
+   "600 children",
+   "259 children"
+  ],
+  "answer": 0,
+  "explanation": "245 ÷ 7 = 35 children in each bus."
+ },
+ "after": {
+  "prompt": "Seven buses take 245 children, with the same number in each bus. How many children are in each bus?",
+  "options": [
+   "34 children",
+   "35 children",
+   "42 children",
+   "7 children"
+  ],
+  "answer": 1,
+  "explanation": "Sharing 245 equally among 7 buses means 245 ÷ 7 = 35 children, because 35 × 7 = 245.",
+  "why": {
+   "34 children": "34 × 7 = 238, seven short of 245, so each bus needs one more.",
+   "42 children": "42 × 7 = 294, too many; 245 ÷ 7 is 35.",
+   "7 children": "7 is the number of buses, not the number of children in each bus."
+  }
+ },
+ "why": "the old card paired a correct 35 with 600 and 259; the rewrite keeps the equal-sharing division and makes the distractors near misses (34, 42, 7)"
+}

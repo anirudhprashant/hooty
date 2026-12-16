@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch10-l5",
+ "id": "ch10-l5-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Central India and the Eastern Ghats had 8820 leopards. The 2022 population was 749 more than in 2018. What operation finds the 2018 population?",
+  "options": [
+   "Subtract 749 from 8820",
+   "Add 749 to 8820",
+   "Subtract 8820 from 749",
+   "Add 8820 and 749"
+  ],
+  "answer": 0,
+  "explanation": "Taking away the extra 749 finds the earlier population."
+ },
+ "after": {
+  "prompt": "In 2022 there were 8820 leopards in Central India and the Eastern Ghats, which was 749 more than in 2018. How many leopards were there in 2018?",
+  "options": [
+   "8071",
+   "9569",
+   "8820",
+   "8070"
+  ],
+  "answer": 0,
+  "explanation": "The 2018 number plus 749 equals 8820, so subtract: 8820 − 749 = 8071 leopards in 2018.",
+  "why": {
+   "9569": "9569 is 8820 + 749; the 2022 number is more, so 2018 must be smaller.",
+   "8820": "8820 is the 2022 count; the 2018 count was 749 fewer.",
+   "8070": "This is one less than 8071; 8820 − 749 = 8071."
+  }
+ },
+ "why": "the old card had two duplicate 'add' options and asked for the operation; the rewrite asks for the 2018 number itself and separates sum, unchanged and off-by-one"
+}

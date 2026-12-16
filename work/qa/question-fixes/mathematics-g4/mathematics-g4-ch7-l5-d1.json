@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch7-l5",
+ "id": "ch7-l5-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "At lunch, 83 children eat pusaw. 46 eat fruit plates. Which subtraction finds the extra children?",
+  "options": [
+   "Take 46 away from 83",
+   "Take 83 away from 46",
+   "Add 46 to 83",
+   "Add 83 to 46"
+  ],
+  "answer": 0,
+  "explanation": "Taking the smaller group from the larger group finds the extra."
+ },
+ "after": {
+  "prompt": "At lunch, 83 children eat pusaw and 46 eat fruit plates. How many more children eat pusaw than fruit plates?",
+  "options": [
+   "37",
+   "46",
+   "129",
+   "47"
+  ],
+  "answer": 0,
+  "explanation": "Subtract the smaller group from the larger group: 83 − 46 = 37, so 37 more children eat pusaw.",
+  "why": {
+   "46": "46 is the number of children eating fruit plates, not the difference.",
+   "129": "129 is 83 + 46, the total children, not how many more.",
+   "47": "47 is one more than 46, so the subtraction is off by one; 83 − 46 = 37."
+  }
+ },
+ "why": "the old options were the same add/subtract sentence with the numbers swapped; the rewrite asks for the actual difference between the two lunch groups"
+}
