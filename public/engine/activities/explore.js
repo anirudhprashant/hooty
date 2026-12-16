@@ -123,6 +123,13 @@ export default {
         el('span', {}, [el('span', { class: 'explore__ask', text: t.say }), t.done && t.then && (!long || i === justDone) ? el('span', { class: 'explore__then', text: t.then }) : null]),
       ]) : null)).filter(Boolean));
       finished.hidden = left >= 0;
+      // A finished card swaps the checklist for the takeaway, and on a phone the takeaway can then outgrow the
+      // card's cap: 123 of 1,199 explore cards measured 17 Dec, worst 139 px over an 844 screen with Next unseen.
+      // Where the finished card does not fit, the readout sentence steps aside (kept in the DOM for the screen
+      // reader, which still announces it as a control moves) and the takeaway panel sets a step smaller; a
+      // card that already fits keeps both.
+      root.classList.remove('is-tight');
+      if (left < 0 && root.scrollHeight > root.clientHeight + 1) root.classList.add('is-tight');
       // A row that has just ticked can land under the panel's edge; bring the line the child just earned into view.
       if (list.scrollHeight > list.clientHeight + 2) list.querySelector('.explore__task.is-now')?.scrollIntoView({ block: 'nearest' });
       requestAnimationFrame(markCut);
