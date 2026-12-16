@@ -1,3 +1,60 @@
+# Fix lane handoff — 2026-12-16 17:45 IST pass
+
+Branch `shift/fix`, merged main at start (`9dccb0bc`). Worked the standing #389 family: 133+ cards that ask a
+child to read values off a table the app never draws. Cleared **mathematics-g2** — 15 genuine cards across 6
+lessons rewritten to carry the data on the card or drop the hidden-table phrasing. **One commit on `shift/fix`: rebuilt
+`public/content/packs/mathematics-g2/pack.json` (and index) plus this handoff. Publish triggered.** Sources edited in shared
+`work/mathematics-g2/` (not tracked in the lane branch).
+
+## #389 — mathematics-g2: 15 cards pointed at a table the app never draws
+
+**Before.** `tools/table-ref-scan.py --book mathematics-g2` listed **22 harmful cards / 11 lessons**:
+ch2-l3 (6: concept, truefalse, t1, d2, d3, e1 — the solid-shapes table), ch11-l1 (2: concept, dragorder —
+the colour table), ch11-l2 (e1 — fruit-party table), ch11-l4 (3: concept, a2, d1 — games table), ch11-l5
+(c6 — grandparent table), ch7-l2 (2: truefalse, e1 — measuring table). Global family was 134 harmful / 82
+lessons at scan start (register carried 133 / 80 from 15 Dec).
+
+**Changed.** In `work/mathematics-g2/ch02|ch07|ch11/ship` and `deep.json`:
+- ch2-l3 a1 now teaches cube/cuboid 6 faces 12 edges 8 corners, cone 1+1 faces and 1 corner, cylinder 2 flat
+  + 1 curved faces and 2 curved edges, sphere 1 curved face / no corners; a3 "A cube has 12 straight edges.";
+  t1 compares cube and cone counts; d2/d3 carry cube and cone counts and correct option/why wording; e1 asks
+  how you describe a solid shape from its faces, edges and corners. Two short paragraphs so the concept
+  bubble does not scroll.
+- ch7-l2 a3 teaches estimated (guess) vs actual (measured) length; e1 asks why both are recorded.
+- ch11-l1 a1 carries sample counts (red 3, green 3, blue 4, yellow 6) and names the table columns; a9 asks the
+  listed colour order directly.
+- ch11-l2 e1 carries fruit counts and adds 8+6+4+3+2=23.
+- ch11-l4 a1/a2/d1 carry Kabaddi 9, Pithu 8, football 4, cricket 5 and the "Number of Students" heading; d1's
+  answer-index why lines realigned to the option order.
+- ch11-l5 c6 template drops "the grandparent table records" for "one family has {a} grandparents living with
+  them and another family has {b}" (regenerated 5+6=11 on rebuild).
+Rebuilt `mathematics-g2` with `SPARKLE_SUBJECT=mathematics-g2 python3 tools/assemble-pack.py`.
+
+**After.** `table-ref-scan.py --book mathematics-g2`: **22 → 7 harmful** (3 lessons) — all 7 are the known
+false-positive families: ch4-l4 5 cards (Catch the Corner around a physical table), ch4-l5 w1 (5 paper
+sheets on a table), ch8-l4 a5 (multiplication tables). Global family **134 → 119 harmful / 74 lessons**.
+`validate-pack.mjs` OK; `fold-concept.mjs --book mathematics-g2` 75 cards, 0 over the fold at 390x844;
+`table-ref-scan --book mathematics-g2` 7; all 6 affected lessons played cleanly at 390x844 and celebrated
+(ch2-l3 14/14, ch7-l2 14/14, ch11-l1 17/17, ch11-l2 12/12, ch11-l4 15/16 walker guess, ch11-l5 11/13 walker
+guess — walker answers file does not know renamed prompts). Screenshots `/tmp/fix389-*.png` and target shots
+`/tmp/sparkle-shots/lesson-target-mathematics-g2-*.png` show d2, a3, c6, d1, a9 unclipped; concept shots show
+short page 1 text with 4 pagination dots and no cut.
+
+**How to see.** At 390x844 open `#/lesson/mathematics-g2/mathematics-g2-ch2-l3`: step 1 concept reads the
+solid-shape counts (two short pages), t1 asks for cube/cone faces and corners, d2 carries 6/12/8. Open
+`#/lesson/mathematics-g2/mathematics-g2-ch11-l4`: a2 gives Kabaddi 9 and Pithu 8, d1 gives Pithu 8 / Kabaddi
+6 / football 4 / cricket 5. Run `python3 tools/table-ref-scan.py --book mathematics-g2 --list`.
+
+## Left
+- #389 stays **open**: 119 harmful cards / 74 lessons remain, worst mathematics-g4 16, english-g3 13,
+  mathematics-g3 11, english-g2 10, mathematics-g5 9; plus false-positive tails.
+- #3, #5, #14, #16, #22, #28 remain open in the kinds list; #468 with teach; #483 with teach.
+- Register #389 updated in shared `hooty-build/work/qa/defects.json` with this progress.
+- Publish: **triggered** via `hermes cron run 5d42a68983a6`.
+- The lane server was started on 127.0.0.1:8127 for playback checks.
+
+---
+
 # Fix lane handoff — 2026-12-16 03:45 IST pass
 
 Branch `shift/fix`, merged main at start (`13cee56f`). Worked the three new finds of the 03:00 verify
