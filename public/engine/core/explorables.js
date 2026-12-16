@@ -4488,7 +4488,7 @@ export const WIDGETS = {
       const food = Math.round(v.sun / 100 * 10) / 10;
       // Two sentences: the drawing already names each trophic level, and the lecture version of this readout was
       // what pushed Next off a phone screen.
-      const say = `The grass keeps about 1 part in every 100 of the sunlight: about ${food} unit${food === 1 ? '' : 's'} from ${v.sun}. Energy flows one way only and less is left at each step, so the top of ${shown} trophic levels gets the least.`;
+      const say = `The grass keeps about 1 part in every 100 of the sunlight: about ${food} unit${food === 1 ? '' : 's'} from ${v.sun}. Energy flows one way only and less is left at each step, so the top trophic level gets the least.`;
       return { kids, say };
     },
   },
