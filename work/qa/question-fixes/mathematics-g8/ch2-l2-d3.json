@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch2-l2",
+ "id": "ch2-l2-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Three blue beads each use a. Two red beads each use b. Which expression shows all the factors in power form?",
+  "options": [
+   "a to the power 3, then b to the power 2",
+   "a to the power 2, then b to the power 4",
+   "a to the power 3, then b to the power 4",
+   "a to the power 4, then b to the power 2"
+  ],
+  "answer": 0,
+  "explanation": "Three a-factors give a cubed, and two b-factors give b squared."
+ },
+ "after": {
+  "prompt": "Three blue beads use a three times and two red use b twice: a×a×a×b×b. Which power form is right?",
+  "options": [
+   "a cubed times b squared",
+   "a cubed times b to the power 4",
+   "3a times 2b",
+   "(a + b) to the power 5"
+  ],
+  "answer": 0,
+  "explanation": "a is used as a factor three times, so it is a cubed; b is used twice, so it is b squared. The product is a cubed times b squared, because each exponent counts the repeated factors of its base.",
+  "why": {
+   "a cubed times b to the power 4": "This gives b four factors although only two b-factors are present.",
+   "3a times 2b": "This multiplies the counts by the bases; 3a means a+a+a, not a×a×a.",
+   "(a + b) to the power 5": "This adds the two bases and adds the exponents, turning a product into a sum."
+  }
+ },
+ "why": "the old option set reordered the same phrases; the new one turns exponent-as-count into choices and each wrong option is a real exponent slip"
+}

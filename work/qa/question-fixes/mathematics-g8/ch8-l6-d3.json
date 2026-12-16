@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch8-l6",
+ "id": "ch8-l6-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Interest is added back each term. What happens to principal and interest?",
+  "options": [
+   "Both principal and interest increase.",
+   "Both principal and interest decrease.",
+   "Principal grows, but interest stays fixed.",
+   "Principal stays fixed, but interest grows."
+  ],
+  "answer": 0,
+  "explanation": "The principal and interest both increase."
+ },
+ "after": {
+  "prompt": "₹6,000 earns 10% interest per year, added back each year. What is the amount after 2 years?",
+  "options": [
+   "₹7,260",
+   "₹7,200",
+   "₹6,600",
+   "₹6,000"
+  ],
+  "answer": 0,
+  "explanation": "First year: 10% of ₹6,000 is ₹600, giving ₹6,600. Second year: 10% is taken on ₹6,600, which is ₹660, giving ₹7,260, because interest added back earns interest too.",
+  "why": {
+   "₹7,200": "₹7,200 is simple interest: two separate ₹600 gains, not interest on the new ₹6,600.",
+   "₹6,600": "₹6,600 is the amount after only one year; the second year is missing.",
+   "₹6,000": "₹6,000 is the starting principal, with no interest added."
+  }
+ },
+ "why": "the old card asked a four-way permutation of 'both increase/fixed'; the new one computes compounding on the book's ₹6,000 principal and includes simple interest as a distractor"
+}

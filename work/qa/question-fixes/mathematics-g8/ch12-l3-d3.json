@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch12-l3",
+ "id": "ch12-l3-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A wrestler’s weight is w kilograms. The weights give 349 + w = 392. Which calculation finds w?",
+  "options": [
+   "Subtract 349 from 392.",
+   "Add 349 to 392.",
+   "Add 392 to 349.",
+   "Divide 349 by 392."
+  ],
+  "answer": 0,
+  "explanation": "Subtracting 349 from 392 leaves the missing 43 kilograms."
+ },
+ "after": {
+  "prompt": "A wrestler's weight is w kg, and 349 + w = 392. Which calculation finds w?",
+  "options": [
+   "Subtract 349 from 392: w = 43 kg",
+   "Add 349 to 392: w = 741 kg",
+   "Subtract 392 from 349: w = −43 kg",
+   "Divide 392 by 349: w = 1.12 kg"
+  ],
+  "answer": 0,
+  "explanation": "To undo adding 349, subtract 349 from both sides: w = 392 − 349 = 43 kg, because subtraction is the inverse of addition.",
+  "why": {
+   "Add 349 to 392: w = 741 kg": "Adding instead of subtracting makes w much too large; 349 must be removed from 392.",
+   "Subtract 392 from 349: w = −43 kg": "This subtracts in the wrong order and gives a negative value; 392 is the total to subtract 349 from.",
+   "Divide 392 by 349: w = 1.12 kg": "The equation adds 349; undoing addition needs subtraction, not division."
+  }
+ },
+ "why": "the old options were four operation phrases reordered; the new one states each calculation with its result and names what is wrong with each"
+}
