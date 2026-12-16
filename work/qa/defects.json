@@ -7940,7 +7940,7 @@
   {
    "id": 389,
    "title": "133 cards in 80 lessons ask a child to read values off a table the app never draws (mathematics-g1 ch4/ch5/ch8 cleared 15 Dec: 18 -> 3 physical-table false positives left; family 148 -> 133)",
-   "where": "full family measured by tools/table-ref-scan.py: 133 harmful cards / 80 lessons (15 Dec, mathematics-g1 ch4-l4, ch5-l4, ch8-l4/l5/l6 cleared); mathematics-g1 left with 3 hits that are physical-table false positives (ch2-l5-w1 'boxes on the table', ch10-l5-c8 'food tables', ch11-l2-d2 'snack table'); worst books mathematics-g2 23 / mathematics-g1 3 / mathematics-g4 16 / english-g3 13 / mathematics-g3 11; scanner still misses spelled-out numbers (six plates, three pieces) so physical-table cards stay counted",
+   "where": "full family measured by tools/table-ref-scan.py: 119 harmful cards / 74 lessons (16 Dec fix pass cleared mathematics-g2 15 genuine cards: concept/table-answer cards in ch2-l3, ch7-l2, ch11-l1/l2/l4/l5; left 7 physical-table/multiplication-table false positives ch4-l4 x5, ch4-l5 w1, ch8-l4 a5); worst books mathematics-g4 16 / english-g3 13 / mathematics-g3 11 / english-g2 10; mathematics-g1 3 physical-table false positives; scanner still misses spelled-out numbers (six plates, three pieces) so physical-table cards stay counted",
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-12 20:51",
@@ -7958,6 +7958,12 @@
      "to": "open",
      "why": "mathematics-g1 ch4-l4, ch5-l4, ch8-l4, ch8-l5, ch8-l6 cleared: 15 cards, book 18 -> 3 (3 left are physical-table false positives)",
      "evidence": "work/mathematics-g1/ch08: l6 concept split into three cards (81-90 list, 91-100 list, pairs of last words: 81 with 91, 82 with 92, 83 with 93, 89 with 99, last pair 90 and 100) so every card carries its numbers; hook 'Count from 81 to 100. Which two numbers make the last pair?' and checkpoint reveal 'The last pair in the count is 90 (Ninety) and 100 (Hundred).'; facts 6.2-6.9 rewritten to name the numbers (no 'the list'); deep d1/d2/d3/d5 prompts name 81/91/93 and the why lines re-aligned to their options (three were swapped); l4 d1/d2 prompts carry 51/52/55 and 58/59; l5 a1 lists 61-80 with digits; ch4-l4 a1 gives the pairs of ten (1 and 9 ... 5 and 5), a7 asks whether those pairs make five, hook asks for pairs that make ten (checkpoint reveals the pairs of ten); ch5-l4-d3 no longer says 'a table has ways'. Rebuilt pack; table-ref-scan --book mathematics-g1 18 -> 3; validate-pack All good; fold-concept 84 cards 0 over the fold at 390x844; play-lesson ch4-l4 (42 steps), ch5-l4 (43), ch8-l4 (32), ch8-l5 (39), ch8-l6 (48-51) all celebrated cleanly at 390x844; text-gate 0"
+    },
+    {
+     "at": "2026-12-16 18:11",
+     "to": "open",
+     "why": "mathematics-g2 cleared: 15 genuine cards + 1 sentence now carry the data on screen; 22 -> 7 (all physical/multiplication-table false positives)",
+     "evidence": "work/mathematics-g2 sources: ch2-l3 a1 concept now gives cube/cuboid/cone/cylinder/sphere faces, edges and corners as two short paragraphs; a3 truefalse teaches cube=12 edges; deep t1/d2/d3/e1 carry the cube and cone counts and a filled edges answer; ch7-l2 a3/e1 teach estimated vs actual length without a hidden table; ch11-l1 a1 carries sample colour counts (red3 green3 blue4 yellow6) and a9 asks the listed order directly; ch11-l2 e1 gives 8+6+4+3+2=23; ch11-l4 a1/a2/d1 give Kabaddi 9, Pithu 8, football 4, cricket 5 and heading meaning; ch11-l5 c6 template drops 'the grandparent table records' for 'one family has ... another has ...' (generated 5+6=11 on rebuild). Rebuilt mathematics-g2 pack; tools/table-ref-scan.py --book mathematics-g2 22 -> 7 (ch4-l4 x5 Catch the Corner physical table, ch4-l5 w1 paper sheets on a table, ch8-l4 a5 multiplication tables), total 134 -> 119 cards. validate-pack All good; fold-concept mathematics-g2 75 cards 0 over fold at 390x844; played ch2-l3, ch7-l2, ch11-l1, ch11-l2, ch11-l4, ch11-l5 all clean and celebrated; d2 answer and d1 why lines realigned after option shuffle; screenshots /tmp/fix389-*.png and /tmp/sparkle-shots/lesson-target-mathematics-g2-*.png."
     }
    ]
   },
