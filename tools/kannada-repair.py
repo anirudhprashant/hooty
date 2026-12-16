@@ -1638,7 +1638,12 @@ def key_damage(text):
             if has_kannada and core in ('Y', 'k'):
                 return True
             continue
-        if re.search('[A-Za-z\u0080-\u00FF]', core.replace('s', '')):
+        stripped = core.replace('s', '')
+        # A token that opens on `s`, or joins `s` to a vowel sign/virama (`sಾ್ಯಸ`, the glossary's broken
+        # `ವ್ಯಾಸ`), is not the pluta mark: the mark hangs after a Kannada letter (`ಅಣ್ಣಾs`, `ತನ್ನssನ`) and
+        # never carries a sign itself, so those stay damage and are reported.
+        if (core.startswith('s') or re.search('s[\u0CBE-\u0CD6]', core)
+                or re.search('[A-Za-z\u0080-\u00FF]', stripped)):
             return True
     return False
 
