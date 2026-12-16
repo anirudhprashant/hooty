@@ -1,5 +1,5 @@
 {
- "next": 483,
+ "next": 484,
  "items": [
   {
    "id": 1,
@@ -4427,7 +4427,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-02 20:01",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4435,11 +4435,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "990 of the reader-facing strings rewritten to 'you' by tools/person-voice.py --reader (147 lines, card-level cast guard, why re-keying); child references in the 7 packs 1,757 -> 587; all 7 packs validate-pack All good, chapters/lessons/activities unchanged, why entries identical (582/1206/1248/1157/1045/1241/1098), lesson-audit 1,437 -> 1,432, person-voice --check 0 mixed; read at 390 on english-g1-ch7-l1 ('You have chilla. Where is the chilla?', 28 steps 8/9 celebrated) and mathematics-g1-ch2-l4 ('You have 3 rolling marbles...', 44 steps 12/13). The 440 remaining strings are filed as #233 with their four families."
+    },
+    {
+     "at": "2026-12-16 17:22",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 660aa180: hooty.org packs read english-g1-ch7-l1 a6 'You have chilla. Where is the chilla?' (second-person class 1-3 wording); live packs carry you/your 767/1,478/769/1,266 in english-g1/g2/g3 and mathematics-g1 vs child 49/285/215/330; the 3 remaining mixed strings are the english-g2 items separately reopened as #183."
     }
    ],
    "fixed_at": "2026-12-04 17:46",
    "fix_commit": "f3f33ef7",
-   "fix_evidence": "990 of the reader-facing strings rewritten to 'you' by tools/person-voice.py --reader (147 lines, card-level cast guard, why re-keying); child references in the 7 packs 1,757 -> 587; all 7 packs validate-pack All good, chapters/lessons/activities unchanged, why entries identical (582/1206/1248/1157/1045/1241/1098), lesson-audit 1,437 -> 1,432, person-voice --check 0 mixed; read at 390 on english-g1-ch7-l1 ('You have chilla. Where is the chilla?', 28 steps 8/9 celebrated) and mathematics-g1-ch2-l4 ('You have 3 rolling marbles...', 44 steps 12/13). The 440 remaining strings are filed as #233 with their four families."
+   "fix_evidence": "990 of the reader-facing strings rewritten to 'you' by tools/person-voice.py --reader (147 lines, card-level cast guard, why re-keying); child references in the 7 packs 1,757 -> 587; all 7 packs validate-pack All good, chapters/lessons/activities unchanged, why entries identical (582/1206/1248/1157/1045/1241/1098), lesson-audit 1,437 -> 1,432, person-voice --check 0 mixed; read at 390 on english-g1-ch7-l1 ('You have chilla. Where is the chilla?', 28 steps 8/9 celebrated) and mathematics-g1-ch2-l4 ('You have 3 rolling marbles...', 44 steps 12/13). The 440 remaining strings are filed as #233 with their four families.",
+   "verified_at": "2026-12-16 17:22",
+   "verify_evidence": "live build 660aa180: hooty.org packs read english-g1-ch7-l1 a6 'You have chilla. Where is the chilla?' (second-person class 1-3 wording); live packs carry you/your 767/1,478/769/1,266 in english-g1/g2/g3 and mathematics-g1 vs child 49/285/215/330; the 3 remaining mixed strings are the english-g2 items separately reopened as #183."
   },
   {
    "id": 193,
@@ -4494,7 +4502,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-02 21:16",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4502,11 +4510,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "12 chapters reordered so the pretest (app.js takes the first three graded boss questions) asks about the text; hindi-g6-ch1-l1 step 3 read 'इस कविता के लेखक कौन हैं?' before the poem, now 'मलय पवन मलय पर्वत से चलने वाली सुगंधित हवा है।' (played at 390). tools/precheck-audit.py: 14 chapters flagged from sources -> 0 in built packs."
+    },
+    {
+     "at": "2026-12-16 17:22",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 660aa180: precheck-audit --packs flags 1 chapter (hindi-g8 ch03), hindi-g6 ch01 clean; live hindi-g6 pack ch1-l1 opens hook -> passage -> concept -> checkpoint, no poet-name question before the poem (the 'इस कविता के लेखक कौन हैं?' string sits only in boss-a6 after the reading)."
     }
    ],
    "fixed_at": "2026-12-03 01:51",
    "fix_commit": "b31923c5",
-   "fix_evidence": "12 chapters reordered so the pretest (app.js takes the first three graded boss questions) asks about the text; hindi-g6-ch1-l1 step 3 read 'इस कविता के लेखक कौन हैं?' before the poem, now 'मलय पवन मलय पर्वत से चलने वाली सुगंधित हवा है।' (played at 390). tools/precheck-audit.py: 14 chapters flagged from sources -> 0 in built packs."
+   "fix_evidence": "12 chapters reordered so the pretest (app.js takes the first three graded boss questions) asks about the text; hindi-g6-ch1-l1 step 3 read 'इस कविता के लेखक कौन हैं?' before the poem, now 'मलय पवन मलय पर्वत से चलने वाली सुगंधित हवा है।' (played at 390). tools/precheck-audit.py: 14 chapters flagged from sources -> 0 in built packs.",
+   "verified_at": "2026-12-16 17:22",
+   "verify_evidence": "live build 660aa180: precheck-audit --packs flags 1 chapter (hindi-g8 ch03), hindi-g6 ch01 clean; live hindi-g6 pack ch1-l1 opens hook -> passage -> concept -> checkpoint, no poet-name question before the poem (the 'इस कविता के लेखक कौन हैं?' string sits only in boss-a6 after the reading)."
   },
   {
    "id": 196,
@@ -4537,7 +4553,7 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-02 21:16",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -4551,11 +4567,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "position rebuilt as one room (window, table with its four legs, handled basket, moving ball) in b92a193a + a358b7bd; the lesson hook now opens on that card with the ball under the table instead of the chapter photo of a cow and hayrick. At 390: hook page 844 with the CTA at 538-594, explore Next 581-637 untouched and 628-684 with all challenges ticked; design-audit 181/0, fold-audit 181/0; lesson 21 steps 9/9 celebrated."
+    },
+    {
+     "at": "2026-12-16 17:22",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 660aa180 at 390x844: played mathematics-g1-ch1-l2 live, step 0 hook shows the one-room card (window, table with a red ball underneath, basket) under 'Where is the ball hiding, and how can we help it find its way?', not the cow/hayrick photo; walk played through cleanly."
     }
    ],
    "fixed_at": "2026-12-04 16:45",
    "fix_commit": "a358b7bd",
-   "fix_evidence": "position rebuilt as one room (window, table with its four legs, handled basket, moving ball) in b92a193a + a358b7bd; the lesson hook now opens on that card with the ball under the table instead of the chapter photo of a cow and hayrick. At 390: hook page 844 with the CTA at 538-594, explore Next 581-637 untouched and 628-684 with all challenges ticked; design-audit 181/0, fold-audit 181/0; lesson 21 steps 9/9 celebrated."
+   "fix_evidence": "position rebuilt as one room (window, table with its four legs, handled basket, moving ball) in b92a193a + a358b7bd; the lesson hook now opens on that card with the ball under the table instead of the chapter photo of a cow and hayrick. At 390: hook page 844 with the CTA at 538-594, explore Next 581-637 untouched and 628-684 with all challenges ticked; design-audit 181/0, fold-audit 181/0; lesson 21 steps 9/9 celebrated.",
+   "verified_at": "2026-12-16 17:22",
+   "verify_evidence": "live build 660aa180 at 390x844: played mathematics-g1-ch1-l2 live, step 0 hook shows the one-room card (window, table with a red ball underneath, basket) under 'Where is the ball hiding, and how can we help it find its way?', not the cow/hayrick photo; walk played through cleanly."
   },
   {
    "id": 199,
@@ -9807,6 +9831,17 @@
    "found_at": "2026-12-16 16:53",
    "status": "open",
    "evidence": "16 Dec 16:35 pass, tools/kannada-repair.py --report '15 more lines are filed as clean but still print a font key': key_damage() flags any Latin letter inside a Kannada word, and 13 of the 15 are the schoolbook's pluta/elongation mark, set in Latin type on purpose. PDF font spans: g6 p1-01.pdf p19 'ss' in Vrinda next to the Nudi text; g8 p1-01.pdf p23 TimesNewRomanPSMT 's' and '‘s’' in the sentence that defines it — ‘s’ ಪ್ಲುತಸ್ವರದ ಸಂಕೇತವಾಗಿದೆ; g5 p2-01.pdf p32 'ss' BookmanOldStyle; sl-g10 p2-01.pdf p35-36 's' MinionPro-Regular; g9 p2-01.pdf p18 'CzÀs' is the Nudi01k s glyph in the play's dialogue. Nothing to repair and nothing may be deleted. Two lines are really corrupt and stay waiting: 'vೀಗಿನ' (sl-g6 ch13: base key v = ತ gives ತೀಗಿನ, not in the 68k corpus) and 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' (g8 glossary, Nudi01kBold sÁå¸À, glyph s unknown). Suggestion: key_damage()/report() can exempt s/ss that is not the second half of an aspirate key (q/z/¥/¨ + s), or report those separately, so the next pass does not chase 13 non-defects.",
+   "history": []
+  },
+  {
+   "id": 483,
+   "title": "The recall cap now prefers mcq once distractor-why fills their why lines, so 15 lessons crossed the 70% same-type line and lesson flags rose 1,073 to 1,083",
+   "where": "tools/assemble-pack.py keep_best(); science-g10 14 lessons + hindi-g2-ch6-l2; build 660aa180",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-16 17:22",
+   "status": "open",
+   "evidence": "ledger 16 Dec 11:42Z: same-shape 866 -> 881; science-g10 gained 14 flags (ch1-l5, ch10-l1, ch10-l6, ch11-l2, ch12-l4, ch12-l5, ch12-l6, ch13-l5...), hindi-g2 gained 1 (ch6-l2); distractor-why filled 538 why lines / 111 swaps on 10:41-10:50Z and keep_best's value now ranks those mcq above truefalse/fillblank",
    "history": []
   }
  ]
