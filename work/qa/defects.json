@@ -1,5 +1,5 @@
 {
- "next": 506,
+ "next": 509,
  "items": [
   {
    "id": 1,
@@ -10105,7 +10105,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-16 22:30",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live build 5231c516 (built 2026-12-16T15:42:23Z, 44 books), read each explain answer: hindi-g6-ch2-l2 asks 'क्या तुम जानना चाहोगे कि मल्हार ने अपनी सफलता का रास्ता कैसे बनाया?' and reveals 'इस कहानी में तुम्हें सफलता का रास्ता दिखेगा। सफलता का कोई गुरु-मंत्र नहीं है।' (the answer 'लगन, साधना और खेल भावना मंत्र थे' is in the concept body, not the reveal); mathematics-g9-ch1-l1 asks 'How did ancient people give exact places a number?' and reveals the definition 'A coordinate system is a structured framework for describing locations...' while the body's 'Ancient streets ran North–South and East–West... Merchants counted units to find shops' answers it; science-g10-ch1-l1 asks 'Why does milk left out on a summer day smell different by evening?' and reveals 'Look around you. Milk left out in summer changes. An iron pan in damp air changes. Food you eat gets digested.' Same family as #287/#326/#352; none of the four lessons is in work/qa/checkpoint-narration.json.",
    "history": [
     {
@@ -10113,11 +10113,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/checkpoint_text.py: SCENE_TOUR/is_tour() — a tour line cannot be the answer; anchor shifts to the sentence it introduces when it shares >=1 word with the hook; reveal skips scene/tour neighbours. Hooks rewritten work/mathematics-g9/ch01/reading.json ('How did merchants in ancient cities find their way to a shop?' -> Ancient streets ... Merchants counted units to find shops) and work/science-g10/ch01/reading.json ('What do we call a chemical change?' -> When such a chemical change happens, we say a chemical reaction has taken place); hindi-g6-ch2-l2 now reveals 'सफलता का कोई गुरु-मंत्र नहीं है। लगन, साधना और खेल भावना सफलता के बड़े मंत्र माने गए हैं।' choose() all 3,103: 17 reveals move, all read; checkpoint-match --check 3,103 / no-answer 0 / echo 0 / echo-prompt 9; played the 3 at 390x844: 27 steps 11/11, 42 steps 13/14, 25 steps 10/10, Next 702/756/629 vs 844."
+    },
+    {
+     "at": "2026-12-17 04:35",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 9d3c2ecc (2026-12-16T22:54:07Z, 44 books), played at 390x844: mathematics-g9-ch1-l1 reveal 'Ancient streets ran North–South and East–West, about 10 metres apart. Merchants counted units to find shops.'; science-g10-ch1-l1 hook 'What do we call a chemical change?' reveal 'When such a chemical change happens, we say a chemical reaction has taken place.'; hindi-g6-ch2-l2 reveal 'सफलता का कोई गुरु-मंत्र नहीं है। लगन, साधना और खेल भावना सफलता के बड़े मंत्र माने गए हैं।'; all three played cleanly."
     }
    ],
    "fixed_at": "2026-12-17 02:17",
    "fix_commit": "e8850238",
-   "fix_evidence": "tools/checkpoint_text.py: SCENE_TOUR/is_tour() — a tour line cannot be the answer; anchor shifts to the sentence it introduces when it shares >=1 word with the hook; reveal skips scene/tour neighbours. Hooks rewritten work/mathematics-g9/ch01/reading.json ('How did merchants in ancient cities find their way to a shop?' -> Ancient streets ... Merchants counted units to find shops) and work/science-g10/ch01/reading.json ('What do we call a chemical change?' -> When such a chemical change happens, we say a chemical reaction has taken place); hindi-g6-ch2-l2 now reveals 'सफलता का कोई गुरु-मंत्र नहीं है। लगन, साधना और खेल भावना सफलता के बड़े मंत्र माने गए हैं।' choose() all 3,103: 17 reveals move, all read; checkpoint-match --check 3,103 / no-answer 0 / echo 0 / echo-prompt 9; played the 3 at 390x844: 27 steps 11/11, 42 steps 13/14, 25 steps 10/10, Next 702/756/629 vs 844."
+   "fix_evidence": "tools/checkpoint_text.py: SCENE_TOUR/is_tour() — a tour line cannot be the answer; anchor shifts to the sentence it introduces when it shares >=1 word with the hook; reveal skips scene/tour neighbours. Hooks rewritten work/mathematics-g9/ch01/reading.json ('How did merchants in ancient cities find their way to a shop?' -> Ancient streets ... Merchants counted units to find shops) and work/science-g10/ch01/reading.json ('What do we call a chemical change?' -> When such a chemical change happens, we say a chemical reaction has taken place); hindi-g6-ch2-l2 now reveals 'सफलता का कोई गुरु-मंत्र नहीं है। लगन, साधना और खेल भावना सफलता के बड़े मंत्र माने गए हैं।' choose() all 3,103: 17 reveals move, all read; checkpoint-match --check 3,103 / no-answer 0 / echo 0 / echo-prompt 9; played the 3 at 390x844: 27 steps 11/11, 42 steps 13/14, 25 steps 10/10, Next 702/756/629 vs 844.",
+   "verified_at": "2026-12-17 04:35",
+   "verify_evidence": "Live build 9d3c2ecc (2026-12-16T22:54:07Z, 44 books), played at 390x844: mathematics-g9-ch1-l1 reveal 'Ancient streets ran North–South and East–West, about 10 metres apart. Merchants counted units to find shops.'; science-g10-ch1-l1 hook 'What do we call a chemical change?' reveal 'When such a chemical change happens, we say a chemical reaction has taken place.'; hindi-g6-ch2-l2 reveal 'सफलता का कोई गुरु-मंत्र नहीं है। लगन, साधना और खेल भावना सफलता के बड़े मंत्र माने गए हैं।'; all three played cleanly."
   },
   {
    "id": 497,
@@ -10126,7 +10134,7 @@
    "kind": "design",
    "found_by": "design",
    "found_at": "2026-12-17 00:41",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Survey of all 1,199 explore activities in the 44 packs, mounted in the app shell at 390x844 and driven to the done state (checklist hidden, takeaway shown): 123 exceed the 844 screen, 4 already 6 px over at start (quadtile), and the live lesson adds the 80 px lesson bar above the card (foodchain the-world-around-us-g3-ch5-l1 measured doc 954, done panel 682-890, Next 898-954, takeaway cut mid-sentence). Found while reviewing the #487 foodchain patch.",
    "history": [
     {
@@ -10134,11 +10142,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "paintTasks adds .is-tight when a finished card's scrollHeight exceeds its phone cap; CSS hides the readout sentence for sight (still in the DOM / aria-live) and sets the takeaway 15px/1.4 + 10/12 padding inside the max-width 699 phone block. Re-survey of 1,199 explore cards: 123 over -> 0. Live lesson the-world-around-us-g3-ch5-l1 done: doc 954 -> 844, Next 898..954 -> 709..765, takeaway 208 -> 146; income done (is-tight) doc 983 -> 844, Next 695; shadow (1 task) 844/705; pattern (2 tasks, fits) keeps say 51 and done 103, Next 658. design-audit 181/181 0 flagged, fold-audit 181 widgets 0 taller 0 failing. Seen at 390 (foodchain done, income done, pattern done), 600x900 foodchain done."
+    },
+    {
+     "at": "2026-12-17 04:35",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 9d3c2ecc at 390x844: the-world-around-us-g3-ch5-l1 all 3 explore tasks ticked -> is-tight, doc 844 = window, Next bottom 765, takeaway box 555..701 text whole; science-g9-ch7-l6 done state Next -27px above fold; screenshot opened."
     }
    ],
    "fixed_at": "2026-12-17 00:42",
    "fix_commit": "8bb571af",
-   "fix_evidence": "paintTasks adds .is-tight when a finished card's scrollHeight exceeds its phone cap; CSS hides the readout sentence for sight (still in the DOM / aria-live) and sets the takeaway 15px/1.4 + 10/12 padding inside the max-width 699 phone block. Re-survey of 1,199 explore cards: 123 over -> 0. Live lesson the-world-around-us-g3-ch5-l1 done: doc 954 -> 844, Next 898..954 -> 709..765, takeaway 208 -> 146; income done (is-tight) doc 983 -> 844, Next 695; shadow (1 task) 844/705; pattern (2 tasks, fits) keeps say 51 and done 103, Next 658. design-audit 181/181 0 flagged, fold-audit 181 widgets 0 taller 0 failing. Seen at 390 (foodchain done, income done, pattern done), 600x900 foodchain done."
+   "fix_evidence": "paintTasks adds .is-tight when a finished card's scrollHeight exceeds its phone cap; CSS hides the readout sentence for sight (still in the DOM / aria-live) and sets the takeaway 15px/1.4 + 10/12 padding inside the max-width 699 phone block. Re-survey of 1,199 explore cards: 123 over -> 0. Live lesson the-world-around-us-g3-ch5-l1 done: doc 954 -> 844, Next 898..954 -> 709..765, takeaway 208 -> 146; income done (is-tight) doc 983 -> 844, Next 695; shadow (1 task) 844/705; pattern (2 tasks, fits) keeps say 51 and done 103, Next 658. design-audit 181/181 0 flagged, fold-audit 181 widgets 0 taller 0 failing. Seen at 390 (foodchain done, income done, pattern done), 600x900 foodchain done.",
+   "verified_at": "2026-12-17 04:35",
+   "verify_evidence": "Live build 9d3c2ecc at 390x844: the-world-around-us-g3-ch5-l1 all 3 explore tasks ticked -> is-tight, doc 844 = window, Next bottom 765, takeaway box 555..701 text whole; science-g9-ch7-l6 done state Next -27px above fold; screenshot opened."
   },
   {
    "id": 498,
@@ -10158,9 +10174,18 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-17 03:30",
-   "status": "open",
+   "status": "verified",
    "evidence": "live 390x844: default arms 3/2, load 60, effort 60 reads 'To balance, push with 40 N. Load divided by effort is 1.' (60/40 = 1.5). Set effort arm 4, load arm 1, load 60, effort 40 reads 'To balance, push with 15 N. Load divided by effort is 1.5.' (60/15 = 4). At balance effort 40 it reads 1.5 correctly. Sentence should use the balance effort (need), i.e. 1.5 and 4.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 04:35",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 9d3c2ecc: science-g9-ch7-l6 explore readout at defaults reads 'To balance, push with 40 N. Load divided by the balancing effort is 1.5.'; live /engine/core/explorables.js and explorables chunk carry the balancing-effort formula."
+    }
+   ],
+   "verified_at": "2026-12-17 04:35",
+   "verify_evidence": "Live build 9d3c2ecc: science-g9-ch7-l6 explore readout at defaults reads 'To balance, push with 40 N. Load divided by the balancing effort is 1.5.'; live /engine/core/explorables.js and explorables chunk carry the balancing-effort formula."
   },
   {
    "id": 500,
@@ -10169,9 +10194,18 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-17 03:30",
-   "status": "open",
+   "status": "verified",
    "evidence": "live step 10, word झिंगोला: tile 0 'यह शरीर पर पहनने वाला ऊनी कपड़ा है।' -> ✕ 'यह नहीं। ऊपर का वाक्य फिर पढ़िए'; tile 1 'झिंगोला ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।' -> ✓. Both describe a woollen sweater; कुरता is not woollen. The ✓ line also reads 'हाँ! झिंगोला का अर्थ है झिंगोला ऊन का मोटा...' (word repeated in its own meaning).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 04:35",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live pack hindi-g5 (build 9d3c2ecc): कुरता meaning 'यह शरीर पर पहनने वाला ढीला कपड़ा है।' and झिंगोला 'यह ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।'); no duplicate word inside its meaning."
+    }
+   ],
+   "verified_at": "2026-12-17 04:35",
+   "verify_evidence": "Live pack hindi-g5 (build 9d3c2ecc): कुरता meaning 'यह शरीर पर पहनने वाला ढीला कपड़ा है।' and झिंगोला 'यह ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।'); no duplicate word inside its meaning."
   },
   {
    "id": 501,
@@ -10180,9 +10214,18 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-17 03:30",
-   "status": "open",
+   "status": "verified",
    "evidence": "live DOM at x=1/5/7: yellow block reads '1x + 0 = 1' / '1x + 0 = 5' / '1x + 0 = 7'; only balance card in 44 live packs with a=1,b=0 (the others print '2x + 3 = 11'). Tasks 2/3 then-lines: 'At x = 3, one side is lighter than the balance point.' / 'At x = 7, one side is heavier than the balance point.'",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 04:35",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 9d3c2ecc: mathematics-g8-ch12-l1 explore tasks then = 'At x = 3, the left side is lighter: 3 is less than 5.' / 'heavier: 7 is more than 5.'; live explorables.js/chunk carry 'const lhs =' so the block prints 'x = n' not '1x + 0 = n'."
+    }
+   ],
+   "verified_at": "2026-12-17 04:35",
+   "verify_evidence": "Live build 9d3c2ecc: mathematics-g8-ch12-l1 explore tasks then = 'At x = 3, the left side is lighter: 3 is less than 5.' / 'heavier: 7 is more than 5.'; live explorables.js/chunk carry 'const lhs =' so the block prints 'x = n' not '1x + 0 = n'."
   },
   {
    "id": 502,
@@ -10191,9 +10234,18 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-17 03:30",
-   "status": "open",
+   "status": "verified",
    "evidence": "live WRONG run at 390x844: pick 'Keep all water in the air.' -> FEEDBACK 'This mistake treats rain as water already flowing in a river.'; pack: 'Move water into a river.' -> 'This mistake thinks well water pulls itself upward.'; 'Pull water up from underground.' -> 'This mistake thinks light rain never reaches the ground.' A three-way rotation; every wrong why names another option.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 04:35",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live pack the-world-around-us-g3 (build 9d3c2ecc): ch7-l1-d1 why keys map each wrong option to its own mistake (Keep all water in the air -> 'thinks light rain never reaches the ground'; Move water into a river -> 'treats rain as water already flowing in a river'; Pull water up from underground -> 'thinks well water pulls itself upward')."
+    }
+   ],
+   "verified_at": "2026-12-17 04:35",
+   "verify_evidence": "Live pack the-world-around-us-g3 (build 9d3c2ecc): ch7-l1-d1 why keys map each wrong option to its own mistake (Keep all water in the air -> 'thinks light rain never reaches the ground'; Move water into a river -> 'treats rain as water already flowing in a river'; Pull water up from underground -> 'thinks well water pulls itself upward')."
   },
   {
    "id": 503,
@@ -10202,9 +10254,18 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-17 03:30",
-   "status": "open",
+   "status": "verified",
    "evidence": "live pack answer: 'Raindrops can be big or small. We can collect rainwater in a vessel and see whether it looks clean or dirty.'; the concept body's first sentences ('Rain sends water down to the ground. The water can soak into the ground, gather in puddles, or flow away.') answer it. Same family as #352/#496; checkpoint-match reads clean on word overlap.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 04:35",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 9d3c2ecc, played 390x844: the-world-around-us-g3-ch7-l1 chk prompt 'Where does the rain go after it falls?' reveal 'Rain sends water down to the ground. The water can soak into the ground, gather in puddles, or flow away.'; Next bottom 653 vs 844."
+    }
+   ],
+   "verified_at": "2026-12-17 04:35",
+   "verify_evidence": "Live build 9d3c2ecc, played 390x844: the-world-around-us-g3-ch7-l1 chk prompt 'Where does the rain go after it falls?' reveal 'Rain sends water down to the ground. The water can soak into the ground, gather in puddles, or flow away.'; Next bottom 653 vs 844."
   },
   {
    "id": 504,
@@ -10213,9 +10274,18 @@
    "kind": "text",
    "found_by": "verify",
    "found_at": "2026-12-17 03:30",
-   "status": "open",
+   "status": "verified",
    "evidence": "grep of 44 live packs: 56 occurrences in 14 books (the-world-around-us-g3 6, hindi-g9 6, english-g3 6, social-science-g9 6, mathematics-g5 6, english-g5 6, class6-sst 4, mathematics-g10 4, +6 books 2 each); the hook caption shows 'Picture: Spiritualfade ( talk ) 09:37, Public domain, via Wikimedia Commons' at 390.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 04:35",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 9d3c2ecc: all 43 live packs fetched and grepped — 0 occurrences of '( talk )' and 0 of '( Uploads )' (was 56 across 14 books)."
+    }
+   ],
+   "verified_at": "2026-12-17 04:35",
+   "verify_evidence": "Live build 9d3c2ecc: all 43 live packs fetched and grepped — 0 occurrences of '( talk )' and 0 of '( Uploads )' (was 56 across 14 books)."
   },
   {
    "id": 505,
@@ -10226,6 +10296,39 @@
    "found_at": "2026-12-17 03:30",
    "status": "open",
    "evidence": "live 390x844 at the start: document 867, .activity__actions Next bottom 867 vs window 844; screenshot shows the yellow Next button cut by the bottom edge; 4 chips, 4-line say, task row. DESIGN-BAR note said 6 px over.",
+   "history": []
+  },
+  {
+   "id": 506,
+   "title": "mathematics-g5 third critic pass of 17 Dec: 421 faults over 1,232 questions (34/100) — 269 no-reason-given, 85 no-line-on-wrong-option, 42 permutations; 60 rewrites applied live",
+   "where": "work/mathematics-g5/**; work/qa/finds-critic-maths.md",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-17 04:35",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 507,
+   "title": "hindi-g7 critic pass of 17 Dec: 175 no-reason-given, 103 no-line-on-wrong-option; 52 rewrites applied live; ch7-l5-a9 and 8 assertion r-cards left open",
+   "where": "work/hindi-g7/**; work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-17 04:35",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 508,
+   "title": "the-world-around-us-g3 critic pass of 17 Dec: 265 no-reason-given over 784 questions, 5 no-why-line; 58 rewrites applied live; 2 dragorder prompts still need teach",
+   "where": "work/the-world-around-us-g3/**; work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-17 04:35",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
