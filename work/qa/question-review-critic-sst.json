@@ -117,6 +117,17 @@
    "fixes_written_after_pass": 87,
    "live_fixes_verified": 3,
    "note": "highest faults-per-100 book (66 on 717) with thinnest coverage (67 files, 8.4%); 20 rewrites aimed at the praise-feedback recall a-slots, the malformed ch1-l3-a8 prompt, the three-option ch14-l6-a5, the junk-number ch7-l5-a8, and the unanswerable ch5-l1-a7. Every after card re-runs clean through faults(), why line on every wrong option, slots 5/5/5/5, worst ratio 1.16. apply --dry: 20 would apply, 67 already, 0 refused"
+  },
+  {
+   "date": "2026-12-16",
+   "book": "social-science-g8",
+   "read": 60,
+   "rewritten": 20,
+   "faults_per_100": 55,
+   "fixes_written_before_pass": 69,
+   "fixes_written_after_pass": 89,
+   "live_fixes_verified": 2,
+   "note": "picked as highest faults-per-100 book (55 on 633) with fewest fixes among the leaders (69 files vs 192 class6-sst, 63 g10); 45 of the sample 60 were assertion-reason cards still blocked by the build dropping per-option why in the assertion branch; all 15 non-r sample cards plus 5 non-r cards beyond sample rewritten; every after clean under faults(), why line on every wrong option, slots 5/5/5/5, worst ratio 1.20; dry run: 20 would apply, 69 already, 0 refused"
   }
  ],
  "coverage": {
@@ -129,29 +140,29 @@
   },
   "social-science-g7": {
    "questions": 1424,
-   "faults": 700,
+   "faults": 701,
    "per_100": 49,
    "fixes": 65,
    "last_sample": "2026-12-12"
   },
   "social-science-g8": {
    "questions": 1141,
-   "faults": 694,
-   "per_100": 61,
-   "fixes": 69,
-   "last_sample": "2026-12-15"
+   "faults": 633,
+   "per_100": 55,
+   "fixes": 89,
+   "last_sample": "2026-12-16"
   },
   "social-science-g9": {
    "questions": 1094,
-   "faults": 717,
-   "per_100": 66,
+   "faults": 585,
+   "per_100": 53,
    "fixes": 87,
    "last_sample": "2026-12-16"
   },
   "social-science-g10": {
    "questions": 1661,
-   "faults": 930,
-   "per_100": 56,
+   "faults": 905,
+   "per_100": 54,
    "fixes": 63,
    "last_sample": "2026-12-14"
   }
@@ -175,7 +186,7 @@
    "result": "all 30 earlier g9 files live"
   }
  },
- "next_book": "g8 (57 per 100 on 69 fixes) or g7 (oldest sample, 12-12); g9's 101 assertion-reason cards stay blocked on per-option feedback for the assertion kind; g9's remaining recall a-slots and one three-option card remain.",
+ "next_book": "g10 (54 per 100 on 63 fixes) or g7 (49 per 100 on 65 fixes, oldest sample 12-12); g8's 101 assertion-reason cards stay blocked on per-option feedback for the assertion kind, and 41 of 69 pre-pass g8 fix files sit in slot 0.",
  "live_check_2026_12_12": {
   "book": "social-science-g9",
   "verified": [
@@ -232,5 +243,13 @@
    "social-science-g8-ch9-l5-d3"
   ],
   "result": "all three rewritten prompts and full option sets present verbatim in https://hooty.org/content/packs/social-science-g8/pack.json"
+ },
+ "live_check_2026_12_16_b": {
+  "book": "social-science-g9",
+  "verified": [
+   "social-science-g9-ch1-l3-a8",
+   "social-science-g9-ch7-l5-a8"
+  ],
+  "result": "both rewritten prompts and why keys present in https://hooty.org/content/packs/social-science-g9/pack.json"
  }
 }
