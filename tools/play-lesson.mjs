@@ -491,6 +491,31 @@ for (; steps < 60; steps++) {
     await page.waitForTimeout(180);
   }
 
+  // A spoken checkpoint (grades 1-3) has no text box, so the input branch above never ran and REVEAL
+  // stayed silent on the one card a pass most wants to read (mathematics-g1 ch3 l1, #495). Open its
+  // reveal here, the same way: the button reads "Show a good answer" then "Next".
+  if (process.env.REVEAL && state.kind === 'explain' && (state.prompt || '').includes(process.env.REVEAL)
+      && (await page.locator('.explain__reveal[hidden]').count())) {
+    await page.locator('.activity__actions .btn--primary:visible').last().click().catch(() => {});
+    await page.waitForTimeout(600);
+    const seenSpoken = await page.evaluate(() => {
+      const a = document.querySelector('.activity');
+      const n = a?.querySelector('.activity__actions .btn');
+      const r = n?.getBoundingClientRect();
+      return {
+        reveal: (a?.querySelector('.explain__reveal')?.textContent || '').trim(),
+        points: [...(a?.querySelectorAll('.explain__reveal li, .explain__points li') || [])].map((x) => x.textContent.trim()),
+        nextBottom: r ? Math.round(r.bottom) : null,
+        doc: document.documentElement.scrollHeight,
+        win: window.innerHeight,
+      };
+    });
+    console.log(`  REVEAL: ${JSON.stringify(seenSpoken.reveal)}`);
+    console.log(`  REVEAL POINTS: ${JSON.stringify(seenSpoken.points)}`);
+    console.log(`  REVEAL FIT: Next bottom ${seenSpoken.nextBottom} vs window ${seenSpoken.win} (document ${seenSpoken.doc})`);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}-reveal.png` });
+  }
+
   trace('  submit');
   // 5. submit / continue. Text activities put their Check button in
   //    .input-row, not .activity__actions.

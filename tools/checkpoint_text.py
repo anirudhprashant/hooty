@@ -145,6 +145,48 @@ MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'augus
 WHEN_Q = re.compile(r'कब\b|किस समय|किस महीने|किन महीनों|which month|what time|what year', re.I)
 HIN_MARK = ('क्योंकि', 'इसलिए', 'द्वारा', 'क्यों कि')
 KAN_MARK = ('ಕಾರಣ', 'ಆದ್ದರಿಂದ')
+# A "how many" question is answered by the sentence that states the count, so a number is its
+# evidence. ask_kind() used to read "How many friends..." as a "how" (means) question, scored every
+# sentence on word overlap alone and trimmed the reveal around the first sentence of the story -- on
+# mathematics-g1 ch3 l1 that was "The birds watch a squirrel eating a mango. One bird joins, so two of
+# them eat it. More birds join, and the number eating grows.", stopping at the 130-character cap just
+# before the page's own "At the end, nine birds and animals had eaten the mango". The prompt asked how
+# many and the reveal never said (#495).
+COUNT_Q = re.compile(r'\bhow (?:many|much|old|far|long|tall|heavy|fast)\b', re.I)
+HOWCAN_Q = re.compile(r'\bhow (?:can|could|do|does|would|should|will|might)\b', re.I)
+HIN_COUNT = re.compile(r'कितने|कितनी|कितना')
+NUM_WORD = {
+    'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9,
+    'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15,
+    'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20, 'thirty': 30,
+    'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90,
+    'hundred': 100, 'thousand': 1000, 'dozen': 12, 'half': 0,
+    'एक': 1, 'दो': 2, 'तीन': 3, 'चार': 4, 'पाँच': 5, 'पांच': 5, 'छह': 6, 'सात': 7, 'आठ': 8, 'नौ': 9,
+    'दस': 10, 'ग्यारह': 11, 'बारह': 12, 'तेरह': 13, 'चौदह': 14, 'पंद्रह': 15, 'सोलह': 16,
+    'सत्रह': 17, 'अठारह': 18, 'उन्नीस': 19, 'बीस': 20, 'तीस': 30, 'चालीस': 40, 'पचास': 50,
+    'साठ': 60, 'सत्तर': 70, 'अस्सी': 80, 'नब्बे': 90, 'सौ': 100, 'हज़ार': 1000, 'हजार': 1000,
+    'लाख': 100000, 'करोड़': 10000000,
+}
+NUM_RE = re.compile(r'(?<![A-Za-z0-9])(\d{1,4})(?![A-Za-z0-9])|([०-९])|\b(' +
+                    '|'.join(sorted(NUM_WORD, key=len, reverse=True)) + r')\b', re.I)
+DEV = '०१२३४५६७८९'
+
+
+def number_value(sentence):
+    """The largest number a sentence states (0 when it states none). A count answer's own mark."""
+    best = 0
+    for m in NUM_RE.finditer(sentence or ''):
+        t = m.group(0)
+        if m.group(1):
+            v = int(m.group(1))
+        elif m.group(2):
+            v = DEV.index(m.group(2))
+        else:
+            v = NUM_WORD.get(t.lower(), NUM_WORD.get(t, 0))
+        best = max(best, v)
+    return best
+
+
 STEP_START = re.compile(r'^(first|second|third|next|then|now|finally|lastly|after that|before you|step\s*\d)\b',
                         re.I)
 HOWTO = re.compile(r'\bhow (can|could|do|does|would|should|will|might) (you|we|i)\b.*'
@@ -155,12 +197,18 @@ STEP_VERB = re.compile(r'\b(place|put|pour|take|mix|add|hold|dip|tie|cut|keep|pr
 
 
 def ask_kind(question):
-    """'how' / 'why' when the question asks for a means or a cause, else 'fact'.
+    """'count' / 'how' / 'why' when the question asks for a number, a means or a cause, else 'fact'.
 
-    A fact question ("which, who, when, how many") is answered by any true statement, so it is not
-    asked for evidence; only an explanation question can be answered with a restatement or a step.
+    A fact question ("which, who, when") is answered by any true statement, so it is not asked for
+    evidence. A count question ("how many", कितने) is answered by the sentence that states the number,
+    which is its evidence. Only an explanation question can be answered with a restatement or a step.
     """
-    ql = (question or '').lower()
+    q0 = question or ''
+    ql = q0.lower()
+    if COUNT_Q.search(q0) and not HOWCAN_Q.search(q0):
+        return 'count'
+    if HIN_COUNT.search(q0) and not re.search(r'कैसे', q0):
+        return 'count'
     if WHEN_Q.search(question or ''):
         return 'when'
     if re.search(r'what makes|\bwhy\b|क्यों|क्यो|क्या कारण|किस कारण|ಏಕೆ', ql):
@@ -211,7 +259,9 @@ def anaphoric(sentence):
 
 
 def evidence(sentence, kind):
-    """1 when the sentence names a means (how) or a cause (why), else 0. Page words only."""
+    """1 when the sentence names a means (how), a cause (why) or a number (count), else 0. Page words only."""
+    if kind == 'count':
+        return 1 if number_value(sentence) else 0
     if kind == 'when':
         words = set(re.sub(r'[^a-z\u0900-\u097F ]', ' ', (sentence or '').lower()).split())
         return 1 if words & set(MONTHS) else 0
@@ -437,6 +487,14 @@ def _trim(para, question, cap=130):
         rival = _best_idx(sents, question, kind)
         if rival != best and overlap(question, sents[rival]) >= 1:
             best = rival
+    if kind == 'count' and not evidence(s, 'count'):
+        # The anchor states no number: a count question's answer is the numbered sentence that shares
+        # the most with the question, and the larger count when two tie (the total at the end of the
+        # page's own account, math-g1 ch3 l1's "nine"). Only moves a reveal that had no number.
+        marked = [i for i, x in enumerate(sents) if number_value(x) and overlap(question, x) >= 1]
+        if marked:
+            best = max(marked, key=lambda i: (overlap(question, sents[i]), number_value(sents[i]), -i))
+            s = sents[best]
     lo = hi = best
     while True:
         grew = False
