@@ -145,6 +145,12 @@ for (; steps < 60; steps++) {
     };
   });
   if (!state.kind) break;
+  // SAY=1 prints an explore card's own read-out sentence before any slider is moved, so a wrong number in the
+  // read-out (the lever's mechanical advantage, #499) can be read off the screen instead of computed from source.
+  if (process.env.SAY && state.kind === 'explore') {
+    const say = await page.locator('.explore__say').first().textContent().catch(() => '');
+    if (say) console.log(`  SAY: ${JSON.stringify(say.trim())}`);
+  }
   // A paged card (word lab, finish-the-sentence) keeps everything after page 1 out of every screenshot the
   // walker takes, so a broken sentence on word 2 of a word-lab card has never been seen by a pass. PAGER=n
   // turns the card to page n before the shot.

@@ -907,10 +907,12 @@ export const WIDGETS = {
     draw(v, p) {
       const left = p.a * v.x + p.b, diff = left - p.c, tilt = Math.max(-14, Math.min(14, diff * 2)), cx = 300, cy = 90;
       const dx = 170 * Math.cos(rad(tilt)), dy = 170 * Math.sin(rad(tilt));
+      // Write the left side the way algebra writes it: "x = 3", not "1x + 0 = 3" (#501).
+      const lhs = `${p.a === 1 ? '' : p.a}x${p.b ? ` + ${p.b}` : ''}`;
       return { kids: [
         s('polygon', { points: `${cx - 30},280 ${cx + 30},280 ${cx},${cy}`, fill: C.p, stroke: INK, 'stroke-width': 3 }),
         L(cx - dx, cy + dy, cx + dx, cy - dy, INK, 8),
-        R(cx - dx - 70, cy + dy + 6, 140, 56, C.y, { r: 10, w: 3 }), T(cx - dx, cy + dy + 42, `${p.a}x + ${p.b} = ${left}`, { z: 17 }),
+        R(cx - dx - 70, cy + dy + 6, 140, 56, C.y, { r: 10, w: 3 }), T(cx - dx, cy + dy + 42, `${lhs} = ${left}`, { z: 17 }),
         R(cx + dx - 60, cy - dy + 6, 120, 56, C.sky, { r: 10, w: 3 }), T(cx + dx, cy - dy + 42, p.c, { z: 22 }),
       ], say: diff === 0 ? `Balanced! When x = ${v.x}, both sides equal ${p.c}.` : `Not balanced: ${left} is ${diff > 0 ? 'more' : 'less'} than ${p.c}.` };
     },
@@ -1863,7 +1865,7 @@ export const WIDGETS = {
     draw(v) {
       const px = 44, pivot = 300, beamY = 150, loadX = pivot - v.loadArm * px, effortX = pivot + v.effortArm * px;
       const loadM = v.load * v.loadArm, effortM = v.effort * v.effortArm, diff = effortM - loadM, balanced = Math.abs(diff) < 0.5;
-      const tilt = Math.max(-10, Math.min(10, diff / 30)), need = v.load * v.loadArm / v.effortArm, ma = v.load / v.effort;
+      const tilt = Math.max(-10, Math.min(10, diff / 30)), need = v.load * v.loadArm / v.effortArm, ma = v.load / need;
       const beam = s('g', { transform: `rotate(${tilt} ${pivot} ${beamY})` }, [
         R(pivot - v.loadArm * px - 22, beamY - 9, (v.loadArm + v.effortArm) * px + 44, 18, '#d4a72c', { w: 3, r: 5 }),
         R(loadX - 24, beamY - 58, 48, 48, '#8338ec', { w: 3, r: 4 }),
@@ -1876,7 +1878,7 @@ export const WIDGETS = {
       kids.push(L(loadX, 268, pivot, 268, '#6b45c8', 2, { 'stroke-dasharray': '5 4' }), L(pivot, 268, effortX, 268, '#2f5fd0', 2, { 'stroke-dasharray': '5 4' }));
       kids.push(T(300, 292, `load arm ${v.loadArm} m  ·  effort arm ${v.effortArm} m`, { z: 16 }));
       kids.push(T(pivot, beamY + 104, 'fulcrum', { z: 16, f: '#6b5a8a' }), T(300, 24, balanced ? 'balanced' : diff > 0 ? 'the effort end goes down' : 'the load end stays down', { z: 17, f: balanced ? '#058a68' : '#c2510e' }));
-      const say = `The ${v.load} N load, ${v.loadArm} m from the fulcrum, turns the beam with ${loadM} N m. Pushing ${v.effort} N at ${v.effortArm} m gives ${effortM} N m. ${balanced ? 'The two turning effects are equal, so the beam stays level.' : diff > 0 ? 'The effort turns harder, so the effort end goes down.' : 'The load turns harder, so the beam will not lift.'} To balance, push with ${num(need, 1)} N. Load divided by effort is ${num(ma, 2)}.`;
+      const say = `The ${v.load} N load, ${v.loadArm} m from the fulcrum, turns the beam with ${loadM} N m. Pushing ${v.effort} N at ${v.effortArm} m gives ${effortM} N m. ${balanced ? 'The two turning effects are equal, so the beam stays level.' : diff > 0 ? 'The effort turns harder, so the effort end goes down.' : 'The load turns harder, so the beam will not lift.'} To balance, push with ${num(need, 1)} N. Load divided by the balancing effort is ${num(ma, 2)}.`;
       return { kids, say };
     },
   },
