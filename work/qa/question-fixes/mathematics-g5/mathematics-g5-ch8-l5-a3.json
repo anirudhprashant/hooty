@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch8-l5",
+ "id": "mathematics-g5-ch8-l5-a3",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "How does Sam's petrol amount compare with Tina's?",
+  "options": [
+   "More than Tina by 2 l 800 ml",
+   "Less than Tina by 2 l 800 ml",
+   "Equal to the 2 l 500 ml Tina buys",
+   "Twice the 2 l 500 ml Tina buys"
+  ],
+  "answer": 0,
+  "explanation": "Sam buys 2 l 800 ml more than Tina."
+ },
+ "after": {
+  "prompt": "Tina buys 2 l 500 ml of petrol. Sam buys 5 l 300 ml. How much more does Sam buy?",
+  "options": [
+   "2 l 800 ml",
+   "3 l 200 ml",
+   "3 l 800 ml",
+   "7 l 800 ml"
+  ],
+  "answer": 0,
+  "explanation": "5 l 300 ml = 4 l 1,300 ml; subtracting 2 l 500 ml leaves 2 l 800 ml, so Sam buys 2 l 800 ml more.",
+  "why": {
+   "3 l 200 ml": "This subtracts 5 - 2 and 500 - 300 separately, forgetting to borrow a litre for 2 l 500 ml.",
+   "3 l 800 ml": "This borrows a litre for the millilitres but forgets to reduce 5 l to 4 l.",
+   "7 l 800 ml": "This adds the two amounts instead of finding the difference; the question asks how much more."
+  }
+ },
+ "why": "the old card relied on Sam's amount from the story; the new one gives both amounts and tests borrowing across litres and millilitres"
+}

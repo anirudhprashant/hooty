@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch12-l1",
+ "id": "mathematics-g5-ch12-l1-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "How much time passed from 09:15 a.m. to 11:30 a.m.?",
+  "options": [
+   "2 hours 15 minutes",
+   "2 hours 30 minutes",
+   "1 hour 15 minutes"
+  ],
+  "answer": 0,
+  "explanation": "From 09:15 a.m. to 11:30 a.m., 2 hours 15 minutes pass."
+ },
+ "after": {
+  "prompt": "A film starts at 09:50 a.m. and ends at 11:20 a.m. How long does it last?",
+  "options": [
+   "1 hour 20 minutes",
+   "2 hours 30 minutes",
+   "1 hour 30 minutes",
+   "1 hour 10 minutes"
+  ],
+  "answer": 2,
+  "explanation": "From 09:50 to 10:00 is 10 minutes and from 10:00 to 11:20 is 1 hour 20 minutes, so the film lasts 1 hour 30 minutes.",
+  "why": {
+   "1 hour 20 minutes": "That counts only 10:00 to 11:20; the 10 minutes from 09:50 to 10:00 are missing.",
+   "2 hours 30 minutes": "The film starts at 09:50, not 08:50, so 2 hours 30 minutes is an hour too long.",
+   "1 hour 10 minutes": "That counts only 09:50 to 11:00; the extra 20 minutes to 11:20 are missing."
+  }
+ },
+ "why": "the old card was a simple elapsed-time drill; the new one crosses the hour and includes the missing-ten-minutes trap"
+}

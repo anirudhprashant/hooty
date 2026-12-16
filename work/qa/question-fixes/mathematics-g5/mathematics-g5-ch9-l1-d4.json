@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch9-l1",
+ "id": "mathematics-g5-ch9-l1-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Thirty-five counters sit in seven equal piles. Which calculation finds the number in each pile?",
+  "options": [
+   "Thirty-five divided by seven.",
+   "Thirty-five divided by five.",
+   "Five times seven.",
+   "Seven times five."
+  ],
+  "answer": 0,
+  "explanation": "Dividing the total by the number of piles finds each size."
+ },
+ "after": {
+  "prompt": "35 counters are shared equally into 7 piles. A child divides 35 by 5 to find each share. What is wrong?",
+  "options": [
+   "She divided by 5; she should divide by 7 piles, giving 5 in each.",
+   "Nothing is wrong; 35 ÷ 5 gives each pile's share.",
+   "She should multiply 35 × 7 to find a share.",
+   "She should subtract 7 from 35 to find a share."
+  ],
+  "answer": 0,
+  "explanation": "Sharing 35 counters into 7 piles means 35 ÷ 7 = 5, so dividing by 5 swaps the number of piles with the share.",
+  "why": {
+   "Nothing is wrong; 35 ÷ 5 gives each pile's share.": "35 ÷ 5 = 7, which is the number of piles, not the share; the divisor must be 7.",
+   "She should multiply 35 × 7 to find a share.": "Multiplication gives the total 245, not the number in one pile.",
+   "She should subtract 7 from 35 to find a share.": "35 - 7 = 28, which is not the size of an equal share."
+  }
+ },
+ "why": "the old options were four operation permutations; the new one asks what is wrong with dividing by 5 instead of the number of piles"
+}

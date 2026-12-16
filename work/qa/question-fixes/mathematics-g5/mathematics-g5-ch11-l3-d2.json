@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch11-l3",
+ "id": "mathematics-g5-ch11-l3-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A child measures one side of a tiled rectangle. Why is this incomplete?",
+  "options": [
+   "It gives length, but area needs square units.",
+   "It gives area, but length needs square units.",
+   "It finds both area and length together.",
+   "It finds neither area nor any length."
+  ],
+  "answer": 0,
+  "explanation": "One side gives length, while area uses square units."
+ },
+ "after": {
+  "prompt": "A rectangle is tiled with 3 rows of 4 unit squares. A child says the area is 7 unit squares. What is right?",
+  "options": [
+   "Area is 3 + 4 = 7 unit squares, so the child is right.",
+   "Area is 3 × 4 = 12 unit squares, not 3 + 4.",
+   "Area is 4 - 3 = 1 unit square.",
+   "Area is 2 × (3 + 4) = 14 unit squares."
+  ],
+  "answer": 1,
+  "explanation": "The number of unit squares is the number of rows times the number of columns: 3 × 4 = 12, because area counts squares, not sums the sides.",
+  "why": {
+   "Area is 3 + 4 = 7 unit squares, so the child is right.": "Adding rows and columns does not count tiles; 3 rows of 4 make 12.",
+   "Area is 4 - 3 = 1 unit square.": "Subtracting the rows and columns does not count the tiled squares.",
+   "Area is 2 × (3 + 4) = 14 unit squares.": "This adds rows and columns, then doubles; counting the tiles gives 12."
+  }
+ },
+ "why": "the old card asked why measuring one side is incomplete, with four sentence permutations; the new one makes the child catch the add-rows-and-columns error"
+}

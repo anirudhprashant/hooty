@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch8-l3",
+ "id": "mathematics-g5-ch8-l3-a6",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Rathna bought rice altogether. Which amount did she buy?",
+  "options": [
+   "4 kg 250 g",
+   "2 kg 500 g",
+   "1 kg 750 g",
+   "750 g"
+  ],
+  "answer": 0,
+  "explanation": "Rathna bought 4 kg 250 g of rice altogether."
+ },
+ "after": {
+  "prompt": "Rathna bought 2 kg 500 g of rice, then 1 kg 750 g more. How much rice did she buy altogether?",
+  "options": [
+   "3 kg 250 g",
+   "4 kg 150 g",
+   "3 kg 750 g",
+   "4 kg 250 g"
+  ],
+  "answer": 3,
+  "explanation": "2 kg 500 g + 1 kg 750 g = 3 kg 1,250 g; since 1,000 g = 1 kg, that is 4 kg 250 g.",
+  "why": {
+   "3 kg 250 g": "This adds 2 + 1 = 3 kg and 500 + 750 = 1,250 g, then forgets that 1,000 g is 1 kg.",
+   "4 kg 150 g": "500 g + 750 g = 1,250 g = 1 kg 250 g, so the grams part is 250 g, not 150 g.",
+   "3 kg 750 g": "This keeps only one of the amounts; both 2 kg 500 g and 1 kg 750 g must be added."
+  }
+ },
+ "why": "the old card asked 'how much rice' with the amounts missing; the new one supplies the two amounts and tests carrying grams into kilograms"
+}
