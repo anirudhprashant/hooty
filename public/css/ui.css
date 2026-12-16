@@ -1557,6 +1557,16 @@ html.picture-open, html.picture-open body { overflow: hidden; }
     row-gap: 8px;
   }
   .lesson .activity--explore > * { flex: 0 0 auto; margin-top: 0; margin-bottom: 0; }
+  /* Once the challenges are done the checklist goes and the takeaway is the one panel, but on a long card the
+     takeaway then pushed Next up to 139 px under an 844 phone (123 of 1,199 explore cards, measured 17 Dec).
+     A finished card that would outgrow the screen gives up the readout sentence (kept for the screen reader,
+     which still announces it as a control moves) and sets the takeaway one step smaller; a card that already
+     fits keeps both. */
+  .lesson .activity--explore.is-tight .explore__say {
+    position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .lesson .activity--explore.is-tight .explore__done { font-size: 15px; line-height: 1.4; padding: 10px 12px; }
   /* The row the child is working on has to be whole inside that panel: at 0.9375rem a two-line challenge is
      73 px and the panel gets 57, so the rows are set a step smaller on a phone (14 px, the floor). */
   .lesson .activity--explore .explore__task { padding: 8px 10px; font-size: 0.875rem; line-height: 1.35; gap: var(--s2); }
