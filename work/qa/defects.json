@@ -1,5 +1,5 @@
 {
- "next": 495,
+ "next": 497,
  "items": [
   {
    "id": 1,
@@ -10067,6 +10067,28 @@
    "found_at": "2026-12-16 21:23",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 495,
+   "title": "mathematics-g1-ch3-l1 checkpoint asks 'How many friends will join the birds sharing a mango?' but its reveal is trimmed before 'At the end, nine birds and animals had eaten the mango', so the number never appears",
+   "where": "mathematics-g1-ch3-l1 chk (step 6), live pack mathematics-g1",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-16 22:30",
+   "status": "open",
+   "evidence": "Live build 5231c516 (built 2026-12-16T15:42:23Z, 44 books): explain chk prompt 'How many friends will join the birds sharing a mango?' answer 'The birds watch a squirrel eating a mango. One bird joins, so two of them eat it. More birds join, and the number eating grows.' The concept body's 4th sentence 'At the end, nine birds and animals had eaten the mango.' holds the answer but tools/checkpoint_text.py _trim cap=130 drops it; the points list still prints 'Nine birds and animals ate at the end.' Played live 16 Dec 22:00 IST, step 6 of #/lesson/mathematics-g1/mathematics-g1-ch3-l1.",
+   "history": []
+  },
+  {
+   "id": 496,
+   "title": "3 of 4 checkpoints sampled this pass reveal a sentence that does not answer its question: hindi-g6-ch2-l2, mathematics-g9-ch1-l1, science-g10-ch1-l1",
+   "where": "hindi-g6-ch2-l2 chk step 5; mathematics-g9-ch1-l1 chk step 6; science-g10-ch1-l1 chk step 6 (live packs)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-16 22:30",
+   "status": "open",
+   "evidence": "Live build 5231c516 (built 2026-12-16T15:42:23Z, 44 books), read each explain answer: hindi-g6-ch2-l2 asks 'क्या तुम जानना चाहोगे कि मल्हार ने अपनी सफलता का रास्ता कैसे बनाया?' and reveals 'इस कहानी में तुम्हें सफलता का रास्ता दिखेगा। सफलता का कोई गुरु-मंत्र नहीं है।' (the answer 'लगन, साधना और खेल भावना मंत्र थे' is in the concept body, not the reveal); mathematics-g9-ch1-l1 asks 'How did ancient people give exact places a number?' and reveals the definition 'A coordinate system is a structured framework for describing locations...' while the body's 'Ancient streets ran North–South and East–West... Merchants counted units to find shops' answers it; science-g10-ch1-l1 asks 'Why does milk left out on a summer day smell different by evening?' and reveals 'Look around you. Milk left out in summer changes. An iron pan in damp air changes. Food you eat gets digested.' Same family as #287/#326/#352; none of the four lessons is in work/qa/checkpoint-narration.json.",
    "history": []
   }
  ]
