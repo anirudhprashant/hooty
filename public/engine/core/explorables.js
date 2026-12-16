@@ -920,16 +920,21 @@ export const WIDGETS = {
     params: { rule: 'square' },
     sliders: [['n', 'Term number', 1, 8, 1, 3]],
     draw(v, p) {
-      const count = { square: v.n * v.n, triangle: (v.n * (v.n + 1)) / 2, odd: 2 * v.n - 1, even: 2 * v.n, power2: 2 ** (v.n - 1) }[p.rule] ?? v.n * v.n, kids = [];
-      if (p.rule === 'triangle') { const g = Math.min(28, 230 / v.n); for (let r = 0; r < v.n; r++) for (let i = 0; i <= r; i++) kids.push(CIRC(300 + (i - r / 2) * g, 30 + r * g, g * 0.38, C.b)); }
+      const count = { square: v.n * v.n, triangle: (v.n * (v.n + 1)) / 2, odd: 2 * v.n - 1, even: 2 * v.n, power2: 2 ** (v.n - 1) }[p.rule] ?? v.n * v.n, pts = [];
+      let g;
+      if (p.rule === 'triangle') { g = Math.min(28, 230 / v.n); for (let r = 0; r < v.n; r++) for (let i = 0; i <= r; i++) pts.push([300 + (i - r / 2) * g, r * g]); }
       else if (p.rule === 'odd') {
         // An odd term is an L: a row of n dots across the top and n-1 down the right side (2n-1 in all).
         // Each new term adds one dot to the row and one to the side, so "two more each term" is visible.
-        const g = Math.min(30, 500 / v.n, 230 / v.n), x0 = 300 - ((v.n - 1) / 2) * g;
-        for (let r = 0; r < v.n; r++) kids.push(CIRC(x0 + r * g, 30, g * 0.38, C.o));
-        for (let r = 1; r < v.n; r++) kids.push(CIRC(x0 + (v.n - 1) * g, 30 + r * g, g * 0.38, C.o));
+        g = Math.min(30, 500 / v.n, 230 / v.n);
+        const x0 = 300 - ((v.n - 1) / 2) * g;
+        for (let r = 0; r < v.n; r++) pts.push([x0 + r * g, 0]);
+        for (let r = 1; r < v.n; r++) pts.push([x0 + (v.n - 1) * g, r * g]);
       }
-      else { const per = p.rule === 'square' ? v.n : Math.ceil(Math.sqrt(count * 2)), g = Math.min(30, 500 / per, 230 / Math.ceil(count / per)); for (let i = 0; i < count; i++) kids.push(CIRC(300 + ((i % per) - (per - 1) / 2) * g, 30 + Math.floor(i / per) * g, g * 0.38, C.o)); }
+      else { const per = p.rule === 'square' ? v.n : Math.ceil(Math.sqrt(count * 2)); g = Math.min(30, 500 / per, 230 / Math.ceil(count / per)); for (let i = 0; i < count; i++) pts.push([300 + ((i % per) - (per - 1) / 2) * g, Math.floor(i / per) * g]); }
+      // Centre the figure vertically in the 300-unit stage: anchored at the top, the 5-dot term 3 sat in the panel's top fifth.
+      const rad = g * 0.38, ys = pts.map((q) => q[1]), dy = 150 - (Math.min(...ys) + Math.max(...ys)) / 2;
+      const kids = pts.map(([x, y]) => CIRC(x, y + dy, rad, p.rule === 'triangle' ? C.b : C.o));
       return { kids, say: `Term ${v.n} has ${count} dot${count === 1 ? '' : 's'}.` };
     },
   },
