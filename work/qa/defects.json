@@ -1,5 +1,5 @@
 {
- "next": 497,
+ "next": 499,
  "items": [
   {
    "id": 1,
@@ -10107,6 +10107,38 @@
    "found_at": "2026-12-16 22:30",
    "status": "open",
    "evidence": "Live build 5231c516 (built 2026-12-16T15:42:23Z, 44 books), read each explain answer: hindi-g6-ch2-l2 asks 'क्या तुम जानना चाहोगे कि मल्हार ने अपनी सफलता का रास्ता कैसे बनाया?' and reveals 'इस कहानी में तुम्हें सफलता का रास्ता दिखेगा। सफलता का कोई गुरु-मंत्र नहीं है।' (the answer 'लगन, साधना और खेल भावना मंत्र थे' is in the concept body, not the reveal); mathematics-g9-ch1-l1 asks 'How did ancient people give exact places a number?' and reveals the definition 'A coordinate system is a structured framework for describing locations...' while the body's 'Ancient streets ran North–South and East–West... Merchants counted units to find shops' answers it; science-g10-ch1-l1 asks 'Why does milk left out on a summer day smell different by evening?' and reveals 'Look around you. Milk left out in summer changes. An iron pan in damp air changes. Food you eat gets digested.' Same family as #287/#326/#352; none of the four lessons is in work/qa/checkpoint-narration.json.",
+   "history": []
+  },
+  {
+   "id": 497,
+   "title": "A finished explore card pushes Next up to 139 px under an 844 phone when the takeaway replaces the checklist (123 of 1,199 cards)",
+   "where": "public/engine/activities/explore.js paintTasks + public/css/ui.css phone explore block; worst social-science-g10-ch8-l3 income 139 px, social-science-g10-ch22-l1 sortlab 123, ppc g9 ch8-l1/l2 99, foodchain 6 cards 87-110",
+   "kind": "design",
+   "found_by": "design",
+   "found_at": "2026-12-17 00:41",
+   "status": "fixed",
+   "evidence": "Survey of all 1,199 explore activities in the 44 packs, mounted in the app shell at 390x844 and driven to the done state (checklist hidden, takeaway shown): 123 exceed the 844 screen, 4 already 6 px over at start (quadtile), and the live lesson adds the 80 px lesson bar above the card (foodchain the-world-around-us-g3-ch5-l1 measured doc 954, done panel 682-890, Next 898-954, takeaway cut mid-sentence). Found while reviewing the #487 foodchain patch.",
+   "history": [
+    {
+     "at": "2026-12-17 00:42",
+     "to": "fixed",
+     "why": "",
+     "evidence": "paintTasks adds .is-tight when a finished card's scrollHeight exceeds its phone cap; CSS hides the readout sentence for sight (still in the DOM / aria-live) and sets the takeaway 15px/1.4 + 10/12 padding inside the max-width 699 phone block. Re-survey of 1,199 explore cards: 123 over -> 0. Live lesson the-world-around-us-g3-ch5-l1 done: doc 954 -> 844, Next 898..954 -> 709..765, takeaway 208 -> 146; income done (is-tight) doc 983 -> 844, Next 695; shadow (1 task) 844/705; pattern (2 tasks, fits) keeps say 51 and done 103, Next 658. design-audit 181/181 0 flagged, fold-audit 181 widgets 0 taller 0 failing. Seen at 390 (foodchain done, income done, pattern done), 600x900 foodchain done."
+    }
+   ],
+   "fixed_at": "2026-12-17 00:42",
+   "fix_commit": "8bb571af",
+   "fix_evidence": "paintTasks adds .is-tight when a finished card's scrollHeight exceeds its phone cap; CSS hides the readout sentence for sight (still in the DOM / aria-live) and sets the takeaway 15px/1.4 + 10/12 padding inside the max-width 699 phone block. Re-survey of 1,199 explore cards: 123 over -> 0. Live lesson the-world-around-us-g3-ch5-l1 done: doc 954 -> 844, Next 898..954 -> 709..765, takeaway 208 -> 146; income done (is-tight) doc 983 -> 844, Next 695; shadow (1 task) 844/705; pattern (2 tasks, fits) keeps say 51 and done 103, Next 658. design-audit 181/181 0 flagged, fold-audit 181 widgets 0 taller 0 failing. Seen at 390 (foodchain done, income done, pattern done), 600x900 foodchain done."
+  },
+  {
+   "id": 498,
+   "title": "3 Kannada lines still wait after the 17 Dec text-repair pass: one glyph word, one page-break split, one Latin x",
+   "where": "work/kannada-g10/kn/ch04.json 'ಅಮ¼್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |'; work/kannada-g10/kn/ch08.json 'ಕಪ್ಪಡಮುಟ್ಟಿರುಳುಂ ... ನಿಮ್ಮನೋದಿಸಲಕ್ಕುಮೆಂದೊಡª'; work/kannada-sl-g5/kn/ch10.json 'ಮಾದರಿ : ಭಯ x ಅಭಯ'",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-17 01:00",
+   "status": "open",
+   "evidence": "17 Dec 00:35 pass: report went 48 -> 3 damaged (35+ lines put back by clean-source trust, dead-consonant row order, ಕುಡಿದªರ್ override, Y/k nasal keys). Remaining exact lines: (1) 'ಅಮ¼್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |' — ¼ = ಳ, parallel next line prints 'ದಮಳ್ಗಳ್', but the line has only 2 WORD tokens so overriding the glyph makes it vanish on the next ktbs cut (defect #481), needs ktbs-book to keep <3-WORD damaged lines; (2) 'ನಿಮ್ಮನೋದಿಸಲಕ್ಕುಮೆಂದೊಡª' — the word continues on the next physical line as 'ÀUÀð¼ÀÄ«ÄA' = ವರ್ಗಳುಮಿಂ, i.e. 'ಎಂದೊಡವರ್ಗಳುಮಿಂ', needs the run stitched (defect #334), not a mapping; (3) 'ಮಾದರಿ : ಭಯ x ಅಭಯ' — x is the printed Latin cross in the antonym pair, dropped as band debris; keeping it needs an accepted symbol.",
    "history": []
   }
  ]
