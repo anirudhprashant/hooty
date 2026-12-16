@@ -1,5 +1,5 @@
 {
- "next": 499,
+ "next": 506,
  "items": [
   {
    "id": 1,
@@ -10149,6 +10149,83 @@
    "found_at": "2026-12-17 01:00",
    "status": "open",
    "evidence": "17 Dec 00:35 pass: report went 48 -> 3 damaged (35+ lines put back by clean-source trust, dead-consonant row order, ಕುಡಿದªರ್ override, Y/k nasal keys). Remaining exact lines: (1) 'ಅಮ¼್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |' — ¼ = ಳ, parallel next line prints 'ದಮಳ್ಗಳ್', but the line has only 2 WORD tokens so overriding the glyph makes it vanish on the next ktbs cut (defect #481), needs ktbs-book to keep <3-WORD damaged lines; (2) 'ನಿಮ್ಮನೋದಿಸಲಕ್ಕುಮೆಂದೊಡª' — the word continues on the next physical line as 'ÀUÀð¼ÀÄ«ÄA' = ವರ್ಗಳುಮಿಂ, i.e. 'ಎಂದೊಡವರ್ಗಳುಮಿಂ', needs the run stitched (defect #334), not a mapping; (3) 'ಮಾದರಿ : ಭಯ x ಅಭಯ' — x is the printed Latin cross in the antonym pair, dropped as band debris; keeping it needs an accepted symbol.",
+   "history": []
+  },
+  {
+   "id": 499,
+   "title": "lever readout: 'Load divided by effort is X' uses the effort the child set, not the effort that balances, so it contradicts the sentence before it",
+   "where": "science-g9-ch7-l6 explore (lever widget, public/engine/core/explorables.js lever.draw say)",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-17 03:30",
+   "status": "open",
+   "evidence": "live 390x844: default arms 3/2, load 60, effort 60 reads 'To balance, push with 40 N. Load divided by effort is 1.' (60/40 = 1.5). Set effort arm 4, load arm 1, load 60, effort 40 reads 'To balance, push with 15 N. Load divided by effort is 1.5.' (60/15 = 4). At balance effort 40 it reads 1.5 correctly. Sentence should use the balance effort (need), i.e. 1.5 and 4.",
+   "history": []
+  },
+  {
+   "id": 500,
+   "title": "hindi-g5-ch3-l1 wordlab: a tile that is a valid meaning of the word is marked wrong, because 'कुरता' is given the meaning of a woollen garment",
+   "where": "work/hindi-g5/ch03/glossary.json कुरता meaning; work/hindi-g5/ch03/explore.json wordlab meanings[0]",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-17 03:30",
+   "status": "open",
+   "evidence": "live step 10, word झिंगोला: tile 0 'यह शरीर पर पहनने वाला ऊनी कपड़ा है।' -> ✕ 'यह नहीं। ऊपर का वाक्य फिर पढ़िए'; tile 1 'झिंगोला ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।' -> ✓. Both describe a woollen sweater; कुरता is not woollen. The ✓ line also reads 'हाँ! झिंगोला का अर्थ है झिंगोला ऊन का मोटा...' (word repeated in its own meaning).",
+   "history": []
+  },
+  {
+   "id": 501,
+   "title": "mathematics-g8-ch12-l1 balance card prints '1x + 0 = n' and its task lines say 'one side is lighter than the balance point'",
+   "where": "mathematics-g8-ch12-l1 explore params {a:1,b:0,c:5}; work/mathematics-g8 ch12 explore tasks",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-17 03:30",
+   "status": "open",
+   "evidence": "live DOM at x=1/5/7: yellow block reads '1x + 0 = 1' / '1x + 0 = 5' / '1x + 0 = 7'; only balance card in 44 live packs with a=1,b=0 (the others print '2x + 3 = 11'). Tasks 2/3 then-lines: 'At x = 3, one side is lighter than the balance point.' / 'At x = 7, one side is heavier than the balance point.'",
+   "history": []
+  },
+  {
+   "id": 502,
+   "title": "the-world-around-us-g3-ch7-l1-d1 wrong-option why lines belong to other options (pick 'Keep all water in the air.' and the sheet talks about a river)",
+   "where": "the-world-around-us-g3-ch7-l1-d1 mcq why dict (live pack)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-17 03:30",
+   "status": "open",
+   "evidence": "live WRONG run at 390x844: pick 'Keep all water in the air.' -> FEEDBACK 'This mistake treats rain as water already flowing in a river.'; pack: 'Move water into a river.' -> 'This mistake thinks well water pulls itself upward.'; 'Pull water up from underground.' -> 'This mistake thinks light rain never reaches the ground.' A three-way rotation; every wrong why names another option.",
+   "history": []
+  },
+  {
+   "id": 503,
+   "title": "the-world-around-us-g3-ch7-l1 checkpoint asks 'Where does rainwater go after it falls?' and reveals the big/small + vessel sentence",
+   "where": "the-world-around-us-g3-ch7-l1-chk (step 6, spoken checkpoint)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-17 03:30",
+   "status": "open",
+   "evidence": "live pack answer: 'Raindrops can be big or small. We can collect rainwater in a vessel and see whether it looks clean or dirty.'; the concept body's first sentences ('Rain sends water down to the ground. The water can soak into the ground, gather in puddles, or flow away.') answer it. Same family as #352/#496; checkpoint-match reads clean on word overlap.",
+   "history": []
+  },
+  {
+   "id": 504,
+   "title": "56 photo credit strings carry Wikipedia scrape noise '( talk ) 09:37' and '( Uploads )' across 14 books",
+   "where": "sceneCredit.text / sceneCredit.creator; e.g. the-world-around-us-g3-ch7-l1 'Spiritualfade ( talk ) 09:37, Public domain'; science-g7 'Eboelen ( talk ) ( Uploads ), CC0'; mathematics-g7 'Nevit Dilmen ( talk )'",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-17 03:30",
+   "status": "open",
+   "evidence": "grep of 44 live packs: 56 occurrences in 14 books (the-world-around-us-g3 6, hindi-g9 6, english-g3 6, social-science-g9 6, mathematics-g5 6, english-g5 6, class6-sst 4, mathematics-g10 4, +6 books 2 each); the hook caption shows 'Picture: Spiritualfade ( talk ) 09:37, Public domain, via Wikimedia Commons' at 390.",
+   "history": []
+  },
+  {
+   "id": 505,
+   "title": "Quad-tile explore cards start 23 px over an 844 phone: mathematics-g9-ch12-l1 doc 867, Next cut in half",
+   "where": "mathematics-g9-ch12-l1 (and mathematics-g7-ch14-l6, mathematics-g9-ch12-l2/-l6 per DESIGN-BAR note)",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-17 03:30",
+   "status": "open",
+   "evidence": "live 390x844 at the start: document 867, .activity__actions Next bottom 867 vs window 844; screenshot shows the yellow Next button cut by the bottom edge; 4 chips, 4-line say, task row. DESIGN-BAR note said 6 px over.",
    "history": []
   }
  ]
