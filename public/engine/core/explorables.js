@@ -3252,18 +3252,85 @@ export const WIDGETS = {
     subject: 'maths', about: 'Draw a circle with a compass: open the compass to a radius and every point on the circle is that far from the centre. Turn a fold line: every diameter passes through the centre and is twice the radius. For circles, centre, radius, diameter, using a compass (no pi).',
     sliders: [['r', 'Open the compass (radius in cm)', 1, 6, 1, 3], ['fold', 'Turn the fold line (degrees)', 0, 165, 15, 0]],
     // what this control has chosen, in words: a bare index tells a child nothing
-    sliderText: (v, key) => (key === 'r' ? `radius ${v.r} cm` : String(v[key])),
+    sliderText: (v, key) => (key === 'r' ? `radius ${v.r} cm` : `turned ${v.fold}°`),
     draw(v) {
-      const cx = 220, cy = 150, k = 20, rad = v.r * k, a = (v.fold * Math.PI) / 180, kids = [];
-      for (let i = 0; i < 24; i++) { const t = (i / 24) * Math.PI * 2; kids.push(CIRC(cx + rad * Math.cos(t), cy + rad * Math.sin(t), 2.5, '#9b8db8', { w: 0 })); }
-      kids.push(CIRC(cx, cy, rad, 'none', { s: C.p, w: 3 }));
-      const dx = rad * Math.cos(a), dy = -rad * Math.sin(a);
-      kids.push(L(cx - dx, cy - dy, cx + dx, cy + dy, C.o, 4, { 'stroke-dasharray': '10 6' }), L(cx, cy, cx + rad, cy, '#058a68', 4));
-      // the compass: needle on the centre, pencil on the circle
-      kids.push(L(cx, cy, cx + rad / 2, cy - 70, INK, 4), L(cx + rad / 2, cy - 70, cx + rad, cy, '#e2583e', 4), CIRC(cx + rad / 2, cy - 72, 6, INK, { w: 0 }));
-      kids.push(CIRC(cx, cy, 5, INK, { w: 0 }), T(cx - 14, cy + 20, 'centre', { z: 16, w: 600 }));
-      kids.push(T(470, 70, `radius: ${v.r} cm`, { z: 18, w: 700, f: '#058a68' }), T(470, 110, `diameter: ${2 * v.r} cm`, { z: 18, w: 700, f: '#c2510e' }), T(470, 150, `${v.r} + ${v.r} = ${2 * v.r}`, { z: 16, w: 600 }));
-      return { kids, say: `With the compass open to ${v.r} cm, every point on the circle is ${v.r} cm from the centre: that is the radius. The fold line is a diameter. Wherever it is turned it passes through the centre and is ${2 * v.r} cm long, twice the radius.` };
+      const rCm = Math.max(1, Math.min(6, v.r | 0));
+      const fold = Math.max(0, Math.min(165, Math.round((v.fold || 0) / 15) * 15));
+      const cx = 198, cy = 158, rad = rCm * 16, kids = [];
+      // A sheet of drawing paper on a warm wooden desk, a real drawing compass standing on it: needle
+      // at the centre, pencil on the rim, the circle it has drawn, the fold-line diameter, and one
+      // taped note carrying the read-out. The compass keeps a fixed leg length, so opening the radius
+      // spreads the legs wider and brings the hinge lower, the way a real pair does.
+      kids.push(s('defs', {}, [
+        s('linearGradient', { id: 'cp-desk', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F6E3BF' }), s('stop', { offset: '100%', 'stop-color': '#E4BE87' })]),
+        s('radialGradient', { id: 'cp-glow', gradientUnits: 'userSpaceOnUse', cx: '104', cy: '0', r: '250' }, [s('stop', { offset: '0%', 'stop-color': '#FFE7A8', 'stop-opacity': '0.6' }), s('stop', { offset: '100%', 'stop-color': '#FFE7A8', 'stop-opacity': '0' })]),
+        s('linearGradient', { id: 'cp-paper', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFFEF9' }), s('stop', { offset: '100%', 'stop-color': '#FFF7E6' })]),
+        s('linearGradient', { id: 'cp-metal', x1: '0', y1: '0', x2: '1', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F7FAFB' }), s('stop', { offset: '55%', 'stop-color': '#C9D4DA' }), s('stop', { offset: '100%', 'stop-color': '#8C99A3' })]),
+        s('linearGradient', { id: 'cp-note', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFFDF8' }), s('stop', { offset: '100%', 'stop-color': '#FFF5E2' })]),
+      ]));
+      kids.push(R(0, 0, W, H, 'url(#cp-desk)', { w: 0 }));
+      kids.push(s('circle', { cx: 104, cy: 0, r: 250, fill: 'url(#cp-glow)' }));
+      for (const [gy, op] of [[10, 0.12], [291, 0.1]]) kids.push(s('path', { d: `M -10 ${gy} Q 150 ${gy - 4} 300 ${gy} T 610 ${gy - 2}`, fill: 'none', stroke: '#C99C5E', 'stroke-width': 2, opacity: op }));
+      // the sheet, its soft shadow, and a faint pencil dust at the edge
+      kids.push(R(20, 21, 566, 266, 'rgba(90,60,20,0.16)', { w: 0, r: 6 }));
+      kids.push(R(16, 16, 566, 266, 'url(#cp-paper)', { w: 2.2, s: '#E3D4B4', r: 6 }));
+      // 24 guide dots at the same distance from the centre, then the circle drawn through them
+      for (let i = 0; i < 24; i++) { const t = (i / 24) * Math.PI * 2; kids.push(CIRC(cx + rad * Math.cos(t), cy + rad * Math.sin(t), 2.2, '#8D7FB5', { w: 0, x: { opacity: 0.62 } })); }
+      kids.push(CIRC(cx, cy, rad, 'none', { s: '#6B45C8', w: 3.2 }));
+      // the fold line: a diameter crease rotating about the centre; its two ends are marked on the rim
+      const fa = ((fold + 150) * Math.PI) / 180, fx = rad * Math.cos(fa), fy = rad * Math.sin(fa);
+      kids.push(L(cx + fx, cy - fy, cx - fx, cy + fy, C.o, 3.6, { 'stroke-dasharray': '10 7' }));
+      const endR = Math.max(2.8, Math.min(4.6, rad * 0.085));
+      kids.push(CIRC(cx + fx, cy - fy, endR, '#FFFDF7', { s: C.o, w: 2.4 }), CIRC(cx - fx, cy + fy, endR, '#FFFDF7', { s: C.o, w: 2.4 }));
+      // the radius: the opening between the needle at the centre and the pencil on the rim
+      kids.push(L(cx, cy, cx + rad, cy, C.g, 3.6));
+      // label the centre from the corner of the sheet, outside every circle the crease can cross, so
+      // the turning diameter never has to cut through the word
+      kids.push(L(89, 45, 190, 150, 'rgba(42,26,74,0.5)', 1.8));
+      kids.push(T(34, 45, 'centre', { z: 17, w: 800, a: 'start' }));
+      // the compass: fixed leg length, hinge above the span, needle leg to the centre, pencil leg to the rim
+      const LEG = 116, half = rad / 2, hd = Math.sqrt(LEG * LEG - half * half);
+      const hx = cx + half, hy = cy - hd, px = cx + rad, py = cy;
+      const poly = (a, b, wa, wb, fill, more = {}, dx = 0, dy = 0) => {
+        const ux = b[0] - a[0], uy = b[1] - a[1], len = Math.hypot(ux, uy) || 1;
+        const nx = -uy / len, ny = ux / len;
+        const pts = [[a[0] + nx * wa, a[1] + ny * wa], [b[0] + nx * wb, b[1] + ny * wb], [b[0] - nx * wb, b[1] - ny * wb], [a[0] - nx * wa, a[1] - ny * wa]]
+          .map(([x, y]) => `${num(x + dx)} ${num(y + dy)}`).join(' L ');
+        return s('path', { d: `M ${pts} Z`, fill, ...more });
+      };
+      kids.push(poly([hx, hy], [cx, cy], 4.5, 1.4, 'rgba(70,45,15,0.13)', { stroke: 'none' }, 5, 7));
+      kids.push(poly([hx, hy], [px, py], 4.5, 1.4, 'rgba(70,45,15,0.13)', { stroke: 'none' }, 5, 7));
+      kids.push(s('ellipse', { cx: hx + 6, cy: hy + 9, rx: 11, ry: 8, fill: 'rgba(70,45,15,0.12)' }));
+      // needle leg
+      kids.push(poly([hx, hy], [cx, cy], 5, 1.4, 'url(#cp-metal)', { stroke: '#46525A', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      // pencil leg: metal bar down to a clamp, then a pencil whose graphite tip meets the circle
+      const ux = (px - hx) / LEG, uy = (py - hy) / LEG, at = (d) => [px - ux * d, py - uy * d];
+      kids.push(poly([hx, hy], at(30), 5, 3.4, 'url(#cp-metal)', { stroke: '#46525A', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      kids.push(poly(at(40), at(9), 3.8, 3.8, C.y, { stroke: '#8A5A00', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }));
+      kids.push(poly(at(9), at(2.6), 3.8, 1.2, '#EBC792', { stroke: '#8A5A00', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
+      kids.push(poly(at(2.8), at(0), 1.3, 0.4, '#2a1a4a', { stroke: 'none' }));
+      kids.push(poly(at(37), at(29), 4.6, 4.6, '#8E9BA5', { stroke: '#46525A', 'stroke-width': 1.6 }));
+      // hinge, stem and knob
+      kids.push(L(hx, hy - 6, hx, hy - 13, '#5E6B72', 5.5));
+      kids.push(CIRC(hx, hy - 15.4, 5.2, 'url(#cp-metal)', { s: '#46525A', w: 1.8 }));
+      kids.push(CIRC(hx - 1.5, hy - 17, 1.5, 'rgba(255,255,255,0.75)', { w: 0 }));
+      kids.push(CIRC(hx, hy, 10.5, 'url(#cp-metal)', { s: '#46525A', w: 2 }));
+      kids.push(CIRC(hx, hy, 5.6, '#DCE5EA', { s: '#5E6B72', w: 1.6 }));
+      kids.push(CIRC(hx, hy, 2.2, '#46525A', { w: 0 }));
+      kids.push(CIRC(cx, cy, 4.2, INK, { w: 0 }));
+      // the taped note is the one read-out: radius and diameter in their own colours, then the sum
+      kids.push(R(402, 44, 172, 228, 'rgba(90,60,20,0.14)', { w: 0, r: 10 }));
+      kids.push(R(398, 40, 172, 228, 'url(#cp-note)', { w: 2.4, s: '#D8C49C', r: 10 }));
+      kids.push(s('g', { transform: 'rotate(-13 422 44)' }, [R(404, 38, 36, 12, '#F4E6BC', { w: 1.2, s: '#D8C49C', r: 1.5, x: { opacity: 0.92 } })]));
+      kids.push(s('g', { transform: 'rotate(12 554 44)' }, [R(536, 38, 36, 12, '#F4E6BC', { w: 1.2, s: '#D8C49C', r: 1.5, x: { opacity: 0.92 } })]));
+      kids.push(L(412, 80, 438, 80, C.g, 4.2), T(446, 86, 'radius', { z: 18, w: 800, a: 'start', f: '#05795C' }));
+      kids.push(T(412, 128, `${rCm} cm`, { z: 36, w: 800, a: 'start', f: '#05795C' }));
+      kids.push(L(412, 142, 556, 142, '#E6D8BC', 1.6));
+      kids.push(L(412, 164, 438, 164, C.o, 4.2, { 'stroke-dasharray': '7 4' }), T(446, 170, 'diameter', { z: 18, w: 800, a: 'start', f: '#B84A14' }));
+      kids.push(T(412, 212, `${2 * rCm} cm`, { z: 44, w: 800, a: 'start', f: '#C2510E' }));
+      kids.push(L(412, 226, 556, 226, '#E6D8BC', 1.6));
+      kids.push(T(483, 254, `${rCm} + ${rCm} = ${2 * rCm}`, { z: 20, w: 800 }));
+      return { kids, say: `Open to ${rCm} cm, the compass draws a circle where every point is ${rCm} cm from the centre: that is the radius. The fold line is a diameter, ${2 * rCm} cm long, twice the radius, and it always passes through the centre.` };
     },
   },
   gridwalk: {
