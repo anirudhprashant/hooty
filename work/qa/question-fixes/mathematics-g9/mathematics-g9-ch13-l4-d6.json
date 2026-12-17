@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch13-l4",
+ "id": "mathematics-g9-ch13-l4-d6",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "At a ticket counter, x means one adult ticket. y means one child ticket. The groups give 2x + 3y = 600 and 3x + 2y = 700. What must the ordered pair of costs do?",
+  "options": [
+   "Give adult then child costs satisfying both equations.",
+   "Give child then adult costs satisfying both equations.",
+   "Give adult then child costs satisfying only first equation.",
+   "Give child then adult costs satisfying only first equation."
+  ],
+  "answer": 0,
+  "explanation": "The pair puts x first, y second, and satisfies both equations."
+ },
+ "after": {
+  "prompt": "At a ticket counter, x is the price of an adult ticket and y of a child ticket. The equations 2x + 3y = 600 and 3x + 2y = 700 hold. What is the price of one adult ticket?",
+  "options": [
+   "₹180",
+   "₹80",
+   "₹100",
+   "₹260"
+  ],
+  "answer": 0,
+  "explanation": "Multiplying the first equation by 3 and the second by 2 gives 6x + 9y = 1800 and 6x + 4y = 1400. Subtracting gives 5y = 400, so y = ₹80; then 2x + 3(80) = 600 gives 2x = 360 and x = ₹180, because the pair (180, 80) satisfies both equations.",
+  "why": {
+   "₹80": "That is the child ticket price; x is the adult price.",
+   "₹100": "Check: 2(100) + 3(80) = 440, not 600, so (100, 80) does not fit the equations.",
+   "₹260": "Check: 3(260) + 2(80) = 940, not 700, so (260, 80) does not fit the equations."
+  }
+ },
+ "why": "the old options were four rewordings of what an ordered pair must do; the rewrite solves the lesson's ticket equations for the adult price"
+}

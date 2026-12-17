@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch9-l1",
+ "id": "mathematics-g9-ch9-l1-c2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "very-long-prompt"
+ ],
+ "before": {
+  "prompt": "A school-bag rule says, “If a bag has a steel ball, then it is too heavy for the small box.” Its converse says, “If a bag is too heavy for the small box, then it has a steel ball.” Among 10 bags that are too heavy, 4 contain a steel ball and the others contain other heavy objects; how many are counterexamples to the converse?",
+  "options": [
+   "14",
+   "10",
+   "40",
+   "6"
+  ],
+  "answer": 3,
+  "explanation": "Among the 10 heavy bags, 4 contain a steel ball. The other heavy bags are counterexamples, so 10 - 4 = 6. There are 6 counterexamples to the converse."
+ },
+ "after": {
+  "prompt": "Rule: if a bag has a steel ball, it is too heavy for the small box. Which bag is a counterexample to the converse?",
+  "options": [
+   "A light bag with a steel ball",
+   "A light bag with no steel ball",
+   "A too-heavy bag with no steel ball",
+   "A too-heavy bag with a steel ball"
+  ],
+  "answer": 2,
+  "explanation": "The converse says every too-heavy bag contains a steel ball. A too-heavy bag with no steel ball makes that false, because its condition (too heavy) holds but the conclusion (steel ball) fails.",
+  "why": {
+   "A light bag with a steel ball": "The converse only makes a claim about too-heavy bags, so a light bag cannot break it.",
+   "A light bag with no steel ball": "This bag is not too heavy, so it does not meet the converse's condition.",
+   "A too-heavy bag with a steel ball": "This agrees with the converse, so it is an example supporting it, not a counterexample."
+  }
+ },
+ "why": "the 65-word stem and its one-digit answer were rewritten; the question now names the converse and asks the child to pick the bag that breaks it"
+}
