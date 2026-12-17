@@ -2374,7 +2374,10 @@ export const WIDGETS = {
   quadtile: {
     steppers: true,
     subject: 'maths', about: 'One quadrilateral you reshape with sliders, its four angles added up to 360, and then copies of the same four-sided shape fitted edge to edge all around it with no gaps or overlaps. For quadrilaterals, the angle sum of a quadrilateral, tiling and tessellation, 4-gons, parallelograms and the midpoint theorem.',
-    sliders: [['push', 'Push the top corner sideways', -3, 3, 1, 1], ['lift', 'Lift the top corner', 2, 6, 1, 4], ['wide', 'Move the right corner', 5, 9, 1, 7], ['tiles', 'Fit copies around it', 0, 2, 1, 1]],
+    // Chip labels stay short enough to sit on one line in the 2x2 tray at 390 wide (the old "Push the top corner
+    // sideways" and "Move the right corner" wrapped and added a line to each row of chips, pushing Next 23 px
+    // under an 844 phone on all four quadtile cards, #505).
+    sliders: [['push', 'Push top corner', -3, 3, 1, 1], ['lift', 'Lift top corner', 2, 6, 1, 4], ['wide', 'Move right corner', 5, 9, 1, 7], ['tiles', 'Fit copies around it', 0, 2, 1, 1]],
     draw(v) {
       const cx = v.wide, cy = v.lift, dx = v.push;
       const base = [[0, 0], [8, 0], [cx, cy], [dx, cy * 0.7]];
@@ -2410,15 +2413,20 @@ export const WIDGETS = {
         const lx = X(p[0] + (c0[0] - p[0]) * 0.26), ly = Y(p[1] + (c0[1] - p[1]) * 0.26);
         kids.push(CIRC(X(p[0]), Y(p[1]), u > 15 ? 7 : 5, C.b, { w: 2.5 }));
         if (u > 15) {
-          kids.push(T(lx, ly + 5, `${num(angs[i], 0)}°`, { z: 15, f: '#2a1a4a' }));
+          // One decimal, the same precision the readout sums, so the corner label and the sum agree (a corner
+          // drawn "93°" beside a sum written "92.7°" reads as a mistake).
+          kids.push(T(lx, ly + 5, `${num(angs[i], 1)}°`, { z: 15, f: '#2a1a4a' }));
           kids.push(T(X(p[0]) + (p[0] < c0[0] ? -18 : 18), Y(p[1]) + (p[1] > c0[1] ? -14 : 18), names[i], { z: 14, w: 600, f: '#6b5a8a' }));
         }
       });
       const parts = angs.map((a) => num(a, 1));
+      // The readout is the card's one sentence about the state, so it says the sum and what the sum is for in
+      // as few lines as the chips leave: the old six-line version (both "one full turn" and "360 degrees",
+      // explanations of the tiling repeated) ran the card past an 844 phone at the start (#505).
       const tail = v.tiles === 0
-        ? 'Move the sliders: however you bend the shape, the four angles still add up to 360 degrees.'
-        : `Copies of this same shape fit all around it with no gaps and no overlaps, because four corners meeting at a point make one full turn (${num(360, 0)} degrees).`;
-      return { kids, say: `The four angles are ${parts.join('° + ')}° = 360°, the same as one full turn. ${tail}` };
+        ? 'Move the corners: the four angles always add up to 360°.'
+        : 'Four corners meet at a point with no gaps, so copies fit all around it.';
+      return { kids, say: `The four angles are ${parts.join('° + ')}° = 360°, one full turn. ${tail}` };
     },
   },
   factors: {

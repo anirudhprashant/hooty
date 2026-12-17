@@ -1635,6 +1635,13 @@ html.picture-open, html.picture-open body { overflow: hidden; }
 .activity--explore.is-steppers .explore__chip-label { font-size: 10.5px; }
 .activity--explore.is-steppers .explore__chip-val { font-size: 22px; }
 .activity--explore.is-steppers > .activity__actions { margin-top: var(--s3); }
+/* On a phone the card is a flex column, so the margins above add to its row-gap instead of collapsing: the
+   readout sat 20 px off the tray and the task row 20 px off Next where every other explore card keeps one
+   8 px gap. Zero them there so a stepper card has the same rhythm as the rest, and the four-chip quadtile
+   card (whose labels wrap and whose readout is long) starts inside the screen (#505). */
+@media (max-width: 699px) {
+  .lesson .activity--explore.is-steppers > * { margin-top: 0; margin-bottom: 0; }
+}
 /* A stepper card that also turns a page (the money card's price): the pager is one tight row above the tray, so a
    choice of eight prices costs 44 px instead of a chip's 74. */
 .explore__turned { margin: 6px 0 0; }
