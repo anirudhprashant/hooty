@@ -4544,15 +4544,15 @@
           "product",
           "quotient"
          ],
-         "prompt": "What is the product of a non-zero rational number and an irrational number?",
+         "prompt": "A student says 2√3 must be rational because 2 is rational. Which reply explains why it is not?",
          "options": [
-          "An irrational number",
-          "A rational number",
-          "A composite number",
-          "An integer"
+          "Any rational number times another number is always rational, so 2√3 is rational.",
+          "If 2√3 were rational, dividing by 2 would make √3 rational, which is impossible.",
+          "It is irrational only because the multiplier 2 is an even number.",
+          "It is neither rational nor irrational, because √3 is not a real number."
          ],
-         "answer": 0,
-         "explanation": "Great choice! This product is irrational.",
+         "answer": 1,
+         "explanation": "The product of a non-zero rational and an irrational is irrational. If 2√3 were rational, dividing by 2 would make √3 rational, which is impossible because √3 is irrational.",
          "src": [
           {
            "ch": 1,
@@ -4560,12 +4560,12 @@
           }
          ],
          "why": {
-          "A rational number": "Multiplying by a non-zero rational leaves the value irrational; assuming the product can become rational reverses that rule.",
-          "A composite number": "This assumes the product has a composite number's unique prime factorisation, while multiplying an irrational by a non-zero rational keeps it irrational.",
-          "An integer": "This treats the product as landing on an integer value, but a non-zero rational times an irrational stays irrational."
+          "Any rational number times another number is always rational, so 2√3 is rational.": "Multiplying by a rational does not always keep a number rational; an irrational times a non-zero rational stays irrational.",
+          "It is irrational only because the multiplier 2 is an even number.": "Being even does not make a multiplier special; 2 is simply a non-zero rational.",
+          "It is neither rational nor irrational, because √3 is not a real number.": "√3 is a real number, and every real number is either rational or irrational."
          },
-         "anchor": "mathematics-g10-ch1-l6-a1",
-         "focus": 0
+         "anchor": "mathematics-g10-ch1-l6-a6",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -4928,20 +4928,20 @@
           "deep",
           "spot contradiction"
          ],
-         "prompt": "The proof has √3 = 5 − a/b. Why is this a contradiction?",
+         "prompt": "A proof reaches √3 = 5 − a/b, where a and b are integers. What does this equation contradict?",
          "options": [
-          "The right side is rational, but √3 is irrational.",
-          "The right side has no square root, so equality cannot be checked.",
-          "The right side is irrational, but √3 is rational.",
-          "Both sides are rational, so the original assumption is true."
+          "5 is an integer, but a/b is only a fraction.",
+          "a and b are coprime, but 5 has a factor of 5.",
+          "√3 is rational, but a/b is irrational.",
+          "√3 is irrational, but 5 − a/b is rational."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "The right side is irrational, but √3 is rational.": "It reverses which side is rational and which is irrational.",
-          "Both sides are rational, so the original assumption is true.": "It removes the contradiction instead of showing one.",
-          "The right side has no square root, so equality cannot be checked.": "Having no square root does not decide whether the sides match."
+          "5 is an integer, but a/b is only a fraction.": "Both facts are true, but neither contradicts the equation by itself.",
+          "√3 is rational, but a/b is irrational.": "This reverses the roles: √3 is irrational and a/b is rational.",
+          "a and b are coprime, but 5 has a factor of 5.": "Coprimality is an assumption of the proof, not the contradiction the equation creates."
          },
-         "explanation": "The equality makes rational √3, which clashes with its irrationality.",
+         "explanation": "Since 5 and a/b are rational, their difference 5 − a/b is rational. The equation would make √3 equal to a rational number, which contradicts the fact that √3 is irrational.",
          "f": [
           "6.5",
           "6.6"
@@ -5134,7 +5134,7 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): Every composite number can be factorised as a product of primes.\nReason (R): Every positive integer can be written as a product of its prime factors.",
+         "prompt": "Assertion (A): Every composite number can be written as a product of primes.\nReason (R): Repeatedly dividing by the smallest prime factor breaks the number into prime factors.",
          "options": [
           "Both A and R are true, but R is not the correct explanation of A.",
           "A is false but R is true.",
@@ -5142,7 +5142,7 @@
           "A is true but R is false."
          ],
          "answer": 2,
-         "explanation": "Both statements are true, and the general prime-factor fact explains the composite-number statement.",
+         "explanation": "Dividing repeatedly by the smallest prime factor must end in primes, so the process explains why every composite number has a prime factorisation; both statements are true and R explains A.",
          "anchor": "mathematics-g10-ch1-l6-a6",
          "focus": 2
         },
@@ -11713,13 +11713,13 @@
          ],
          "prompt": "Akhila had x Giant Wheel rides at ₹3 each and y Hoopla games at ₹4 each, spending ₹20. She played Hoopla half as many times as she rode. Which pair of equations models her trip?",
          "options": [
-          "4x + 3y = 20 and y = x/2",
-          "3x + 4y = 20 and y = 2x",
-          "3x + 4y = 20 and x = y/2",
+          "4x + 3y = 20 and y = 2x",
+          "3x + 3y = 20 and y = x/2",
+          "3x + 4y = 20 and x = 2y",
           "3x + 4y = 20 and y = x/2"
          ],
          "answer": 3,
-         "explanation": "Rides cost ₹3 each, Hoopla ₹4 each, and together they cost ₹20, giving 3x + 4y = 20. Half as many Hoopla games as rides means y = x/2.",
+         "explanation": "Rides cost ₹3 and games ₹4, so the spending is 3x + 4y = 20 because x counts rides. Half as many games as rides means y = x/2, and both equations must hold together.",
          "src": [
           {
            "ch": 3,
@@ -11731,9 +11731,9 @@
           }
          ],
          "why": {
-          "3x + 4y = 20 and x = y/2": "This says rides are half the Hoopla games, the reverse of the text.",
-          "4x + 3y = 20 and y = x/2": "This charges ₹4 per ride and ₹3 per game, but the text has ₹3 rides and ₹4 games.",
-          "3x + 4y = 20 and y = 2x": "y = 2x would double the Hoopla games; the text says half."
+          "3x + 4y = 20 and x = 2y": "x = 2y says rides are twice the games, the reverse of half.",
+          "4x + 3y = 20 and y = 2x": "This swaps the prices (₹4 per ride) and doubles the games, so both parts are wrong.",
+          "3x + 3y = 20 and y = x/2": "It charges ₹3 for both, but a game costs ₹4."
          },
          "anchor": "mathematics-g10-ch3-l1-a1",
          "focus": 0
@@ -19893,20 +19893,20 @@
           "deep",
           "factorise"
          ],
-         "prompt": "A repair shop needs the roots of 2x² − 5x + 3 = 0 to set a price. Which pair of roots is correct?",
+         "prompt": "By factorising, solve 2x² − 5x + 3 = 0. Which values are the roots?",
          "options": [
-          "x = −1 and x = −3/2",
-          "x = 1 and x = 3/2",
-          "x = 1 and x = 3",
-          "x = 1/2 and x = 3"
+          "1/2 and 2/3",
+          "1 and 3",
+          "−1 and −3/2",
+          "1 and 3/2"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "x = 1 and x = 3": "3 is the constant in the factor 2x − 3; solving 2x − 3 = 0 gives 3/2.",
-          "x = −1 and x = −3/2": "Both signs are flipped; substituting either gives a positive value, not zero.",
-          "x = 1/2 and x = 3": "The factor (2x − 3) gives x = 3/2, and (x − 1) gives x = 1."
+          "1 and 3": "3 comes from the factor 2x − 3; solving 2x − 3 = 0 gives 3/2, not 3.",
+          "−1 and −3/2": "Both signs are reversed; substituting −1 gives 2 + 5 + 3 = 10, not zero.",
+          "1/2 and 2/3": "These invert each root; the factors give 1 and 3/2."
          },
-         "explanation": "Splitting −5x as −2x − 3x gives (2x − 3)(x − 1). Setting each factor to zero gives x = 3/2 and x = 1.",
+         "explanation": "Splitting −5x as −2x − 3x gives (2x − 3)(x − 1). Setting each factor to zero gives x = 3/2 and x = 1, because a product is zero only when a factor is zero.",
          "f": [
           "4.7",
           "4.8",
@@ -19927,7 +19927,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch4-l4-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -19971,20 +19971,20 @@
           "deep",
           "find roots"
          ],
-         "prompt": "A switch's circuit value is (2x + 1)(3x − 2). For which values of x is the value zero?",
+         "prompt": "A circuit's value is (2x + 1)(3x − 2). For which values of x is the value zero?",
          "options": [
-          "x = 1/2 and x = 2/3",
-          "x = −2 and x = 3",
-          "x = −1/2 and x = 2/3",
-          "x = 1/2 and x = −2/3"
+          "−1/2 and −2/3",
+          "−2 and 3",
+          "1/2 and 3",
+          "−1/2 and 2/3"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "x = 1/2 and x = −2/3": "Both signs are reversed; substituting gives non-zero products.",
-          "x = −2 and x = 3": "These are the constant numbers in the factors, not the solutions of the factors set to zero.",
-          "x = 1/2 and x = 2/3": "The first sign is wrong: 2x + 1 = 0 gives x = −1/2, not 1/2."
+          "1/2 and 3": "1/2 is the wrong sign for 2x + 1 = 0, and 3 is the constant in the other factor, not its root.",
+          "−2 and 3": "−2 and 3 are the constant terms, not the values that make the factors zero.",
+          "−1/2 and −2/3": "Only the first sign is right; 3x − 2 = 0 gives +2/3, not −2/3."
          },
-         "explanation": "A product is zero when a factor is zero. 2x + 1 = 0 gives x = −1/2, and 3x − 2 = 0 gives x = 2/3.",
+         "explanation": "A product is zero only when either factor is zero, so 2x + 1 = 0 gives x = −1/2 and 3x − 2 = 0 gives x = 2/3.",
          "f": [
           "4.9"
          ],
@@ -19995,7 +19995,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch4-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -21305,20 +21305,20 @@
           "deep",
           "apply Pythagoras"
          ],
-         "prompt": "A pole is on the boundary of a circular park with diameter 13 metres. Its gate distances are x metres and x + 7 metres. Which equation follows from Pythagoras?",
+         "prompt": "A pole at the edge of a circular park of diameter 13 m has two gate paths of x m and (x + 7) m meeting at a right angle. Which equation follows from Pythagoras?",
          "options": [
-          "(x + 7)² + x² = 13²",
           "x² + 7² = 13²",
-          "(x + 7)² − x² = 13²",
-          "(x + 7)² + x² = 13"
+          "2x² + 7² = 13²",
+          "(x + 7)² + x² = 13²",
+          "(x + 7)² − x² = 13²"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "(x + 7)² + x² = 13": "This forgets that the 13-metre diameter must also be squared.",
-          "(x + 7)² − x² = 13²": "This subtracts the squared distances instead of adding them.",
-          "x² + 7² = 13²": "This replaces the distance x + 7 with just 7."
+          "x² + 7² = 13²": "x² + 7² ignores the cross term 14x in (x + 7)².",
+          "(x + 7)² − x² = 13²": "Pythagoras adds the squares of the two legs; subtracting gives a difference, not the hypotenuse squared.",
+          "2x² + 7² = 13²": "2x² + 7² is not (x + 7)² + x²; expanding (x + 7)² gives x² + 14x + 49."
          },
-         "explanation": "Pythagoras adds the squares of the two gate distances.",
+         "explanation": "The two gate paths are perpendicular legs, and the diameter 13 m is the hypotenuse, so Pythagoras gives (x + 7)² + x² = 13² because the legs' squares add to the hypotenuse's square.",
          "f": [
           "6.1",
           "6.2",
@@ -21338,7 +21338,7 @@
            "p": 46
           }
          ],
-         "anchor": "mathematics-g10-ch4-l6-a1",
+         "anchor": "mathematics-g10-ch4-l6-a5",
          "focus": -1
         },
         {
@@ -21481,7 +21481,7 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): Al-Khwarizmi studied quadratic equations of different types.\nReason (R): Because Sridharacharya derived the quadratic formula, Al-Khwarizmi’s work is the reason the formula is now called the quadratic formula.",
+         "prompt": "Assertion (A): Al-Khwarizmi studied quadratic equations of different types.\nReason (R): Al-Khwarizmi derived the formula now known as the quadratic formula.",
          "options": [
           "Both A and R are true, but R is not the correct explanation of A.",
           "A is false but R is true.",
@@ -21489,7 +21489,7 @@
           "Both A and R are true, and R is the correct explanation of A."
          ],
          "answer": 2,
-         "explanation": "Al-Khwarizmi did study different types, but Sridharacharya’s derivation explains the name of the quadratic formula.",
+         "explanation": "Al-Khwarizmi studied each type separately, but it was Sridharacharya who derived the general formula now called the quadratic formula, so R is false while A is true.",
          "anchor": "mathematics-g10-ch4-l1-a1",
          "focus": -1
         },
@@ -30706,20 +30706,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "Two circles have different radii. Which conclusion is correct?",
+         "prompt": "Circle P has radius 3 cm and circle Q has radius 5 cm. Which statement is correct?",
          "options": [
-          "They are congruent, but they are not similar.",
-          "They are not congruent, but they are similar.",
-          "They are congruent and similar because they are circles.",
-          "They are not congruent, and they are not similar."
+          "They are congruent, not similar: both are circles.",
+          "They are similar, not congruent: same shape, different size.",
+          "They are neither similar nor congruent: radii differ.",
+          "They are congruent and similar: every circle matches."
          ],
          "answer": 1,
          "why": {
-          "They are congruent, but they are not similar.": "It confuses having one shape with having both shape and size.",
-          "They are not congruent, and they are not similar.": "It wrongly treats different circles as different shapes.",
-          "They are congruent and similar because they are circles.": "It assumes all circles are congruent simply because they are circles."
+          "They are congruent, not similar: both are circles.": "They are not congruent because congruent circles must have equal radii; circles are always similar, not the reverse.",
+          "They are congruent and similar: every circle matches.": "They share shape, but different radii mean different size, so they cannot be congruent.",
+          "They are neither similar nor congruent: radii differ.": "Their radii differ, yes, but that blocks congruence only; all circles are similar because shape is unchanged."
          },
-         "explanation": "It is right: different radii mean not congruent, but circles are similar.",
+         "explanation": "Circles always have the same shape, so the two circles are similar. They are not congruent because congruence also needs equal size, and radii 3 cm and 5 cm differ.",
          "f": [
           "1.4",
           "1.5"
@@ -30735,7 +30735,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch6-l1-a1",
-         "focus": 2
+         "focus": 1
         }
        ]
       },
@@ -39226,15 +39226,15 @@
           "equidistance",
           "relation"
          ],
-         "prompt": "Which pair satisfies x – y = 2?",
+         "prompt": "A student says (3, 5) satisfies x − y = 2 because adding 2 to 3 gives 5. What is the error?",
          "options": [
-          "(7, 5)",
-          "(5, 7)",
-          "(1, 3)",
-          "(3, 5)"
+          "There is no error: (3, 5) makes x − y equal 2.",
+          "The rule should be y − x = 2, not x − y = 2.",
+          "x and y must be equal for the relation to hold.",
+          "x − y is 3 − 5 = −2, so the sign is wrong."
          ],
-         "answer": 0,
-         "explanation": "For (7, 5), 7 – 5 = 2, so the relation is satisfied.",
+         "answer": 3,
+         "explanation": "Substitute the pair into the rule: x − y = 3 − 5 = −2, not 2. The student added instead of subtracting, so the sign is wrong.",
          "derived": [
           "7 - 5 = 2"
          ],
@@ -39245,9 +39245,9 @@
           }
          ],
          "why": {
-          "(5, 7)": "This puts the larger number second, so five minus seven is minus two, when the condition needs plus two.",
-          "(1, 3)": "Choosing one and three as the pair subtracts three from one, landing at minus two instead of plus two.",
-          "(3, 5)": "Three minus five gives minus two, so this pair must be flipped to make x larger than y by two."
+          "There is no error: (3, 5) makes x − y equal 2.": "3 − 5 equals −2, so (3, 5) does not satisfy x − y = 2.",
+          "The rule should be y − x = 2, not x − y = 2.": "Changing the rule to y − x would change the question; for x − y = 2 the pair must have x two more than y.",
+          "x and y must be equal for the relation to hold.": "Equal x and y would give x − y = 0, not 2."
          },
          "anchor": "mathematics-g10-ch7-l3-a1",
          "focus": -1
@@ -39402,20 +39402,20 @@
           "deep",
           "explain meaning"
          ],
-         "prompt": "The graph of x – y = 2 is the perpendicular bisector of AB. A point lies there. What is true?",
+         "prompt": "The line x − y = 2 is the perpendicular bisector of AB. A point P lies on this line. Which statement about P must be true?",
          "options": [
-          "Closer to A than B",
-          "Closer to B than A",
-          "Equidistant from A and B",
-          "Makes a right angle with AB"
+          "PA = PB.",
+          "PA < PB.",
+          "PA > PB.",
+          "P lies on AB."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Closer to A than B": "A point on the perpendicular bisector is not closer to A.",
-          "Closer to B than A": "A point on the perpendicular bisector is not closer to B.",
-          "Makes a right angle with AB": "They mistake perpendicular for a right-angle conclusion."
+          "PA > PB.": "Points closer to B lie on B's side of the perpendicular bisector, not on it.",
+          "PA < PB.": "Points closer to A lie on A's side of the perpendicular bisector, not on it.",
+          "P lies on AB.": "P is on the bisector line, not on segment AB except at the midpoint; on AB only the midpoint is equidistant."
          },
-         "explanation": "Points on the perpendicular bisector are equally distant from A and B.",
+         "explanation": "A perpendicular bisector is the set of points equidistant from A and B, so P lies on it only when PA = PB because P is the same distance from both endpoints.",
          "f": [
           "3.9"
          ],
@@ -41767,15 +41767,15 @@
           "coordinates"
          ],
          "title": "Choose the distance formula",
-         "prompt": "What is the distance between P(0, 0) and Q(3, 4)?",
+         "prompt": "A grid point is exactly 5 units from the origin (0, 0). Which coordinates fit?",
          "options": [
-          "7",
-          "5",
-          "25",
-          "1"
+          "(3, 4)",
+          "(3, 5)",
+          "(4, 4)",
+          "(2, 5)"
          ],
-         "answer": 1,
-         "explanation": "Using the distance formula, PQ = √[(3 − 0)² + (4 − 0)²] = √(9 + 16) = √25 = 5.",
+         "answer": 0,
+         "explanation": "Using the distance formula, (3, 4) gives √(3² + 4²) = √(9 + 16) = √25 = 5, so it is exactly 5 units from (0, 0).",
          "src": [
           {
            "ch": 7,
@@ -41783,12 +41783,12 @@
           }
          ],
          "why": {
-          "7": "This adds 3 and 4; the distance uses squares and a square root.",
-          "25": "This is 9 + 16 before taking the square root.",
-          "1": "This subtracts 4 − 3, which is not the distance between the points."
+          "(3, 5)": "(3, 5) gives √(9 + 25) = √34, which is more than 5.",
+          "(4, 4)": "(4, 4) gives √(16 + 16) = √32, not 5.",
+          "(2, 5)": "(2, 5) gives √(4 + 25) = √29, not 5."
          },
          "anchor": "mathematics-g10-ch7-l6-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -42489,7 +42489,7 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): The section formula used in the case finds a point outside AB.\nReason (R): Similarity provides a relation between the parts of AB.",
+         "prompt": "Assertion (A): The section formula for internal division places P outside AB.\nReason (R): Similarity gives a relation between the parts of AB.",
          "options": [
           "Both A and R are true, and R is the correct explanation of A.",
           "Both A and R are true, but R is not the correct explanation of A.",
@@ -42497,7 +42497,7 @@
           "A is true but R is false."
          ],
          "answer": 2,
-         "explanation": "The claim about an external point is false, while the stated role of similarity is true.",
+         "explanation": "Internal division means P lies between A and B, so A is false; similarity does give a relation between the parts of AB, so R is true. The section formula is built for a point inside AB.",
          "anchor": "mathematics-g10-ch7-l4-a1",
          "focus": -1
         },
@@ -42527,7 +42527,7 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): The y-axis divides the given line segment in the ratio 5 : 1.\nReason (R): The y-axis divides the segment at its mid-point.",
+         "prompt": "Assertion (A): The y-axis divides the segment joining (5, −6) and (−1, −4) in the ratio 5 : 1.\nReason (R): The y-axis divides that segment at its midpoint.",
          "options": [
           "A is true but R is false.",
           "Both A and R are true, and R is the correct explanation of A.",
@@ -42535,9 +42535,9 @@
           "A is false but R is true."
          ],
          "answer": 0,
-         "explanation": "The y-axis ratio is 5 : 1, whereas a mid-point divides a segment in the ratio 1 : 1.",
-         "anchor": "mathematics-g10-ch7-l5-a1",
-         "focus": 0
+         "explanation": "At the y-axis x = 0, the segment goes from x = 5 to x = 0 to x = −1, so the ratio is 5 : 1 and A is true. The midpoint has x = 2, not 0, so it is not on the y-axis and R is false because a midpoint would need ratio 1 : 1.",
+         "anchor": "mathematics-g10-ch7-l5-w1",
+         "focus": 1
         },
         {
          "type": "explain",
@@ -42566,22 +42566,22 @@
           "case"
          ],
          "context": "A student is studying the line segment joining A and B. The point P divides AB internally, and PA : PB = m1 : m2. The student uses the section formula to find each coordinate of P: the x-coordinate combines m1 x2 and m2 x1, while the y-coordinate combines m1 y2 and m2 y1. The student also checks P’s distance from the origin using the special distance formula. The external section formula is left for higher classes.",
-         "prompt": "If the ratio PA : PB changes from m1 : m2 to m2 : m1, which pair of coordinates will the section formula now give for P?",
+         "prompt": "A(1, 2) and B(6, 7). P divides AB in the ratio 2 : 3. Which are P's coordinates?",
          "options": [
-          "(m1 x1 + m2 x2)/(m1 + m2); (m1 y1 + m2 y2)/(m1 + m2)",
-          "(m1 x2 + m2 x1)/(m1 + m2); (m1 y2 + m2 y1)/(m1 + m2)",
-          "(m2 x2 + m1 x1)/(m1 + m2); (m2 y2 + m1 y1)/(m1 + m2)",
-          "(m2 x1 + m1 x2)/(m1 + m2); (m2 y1 + m1 y2)/(m2 + m1)"
+          "(3.5, 4.5)",
+          "(4, 5)",
+          "(3, 4)",
+          "(3, 5)"
          ],
          "answer": 2,
          "why": {
-          "(m1 x2 + m2 x1)/(m1 + m2); (m1 y2 + m2 y1)/(m1 + m2)": "The second option ignores the change in the ratio.",
-          "(m1 x1 + m2 x2)/(m1 + m2); (m1 y1 + m2 y2)/(m1 + m2)": "The third option attaches the ratio terms to the wrong endpoint coordinates.",
-          "(m2 x1 + m1 x2)/(m1 + m2); (m2 y1 + m1 y2)/(m2 + m1)": "The fourth option pairs the x- and y-coordinates incorrectly."
+          "(4, 5)": "(4, 5) is what the section formula gives when the ratio is reversed to 3 : 2.",
+          "(3.5, 4.5)": "(3.5, 4.5) is the midpoint, which uses the ratio 1 : 1, not 2 : 3.",
+          "(3, 5)": "(3, 5) has the right x but adds the ratio parts wrongly for y."
          },
-         "explanation": "The first option swaps the ratio terms while retaining the correct endpoint coordinates.",
+         "explanation": "Using ratio 2 : 3, x = (2×6 + 3×1)/5 = 15/5 = 3 and y = (2×7 + 3×2)/5 = 20/5 = 4, so P is (3, 4).",
          "anchor": "mathematics-g10-ch7-l6-a1",
-         "focus": 1
+         "focus": 3
         },
         {
          "type": "mcq",
@@ -44434,15 +44434,15 @@
           "trigonometric-ratios"
          ],
          "title": "Check the Side Roles",
-         "prompt": "Which statement gives the correct side roles for angle A?",
+         "prompt": "In right triangle ABC, the right angle is at B. Which statement names the sides correctly for angle A?",
          "options": [
-          "AC is opposite and BC is adjacent.",
-          "BC is adjacent and AB is opposite.",
-          "BC is opposite and AB is adjacent.",
-          "AC is adjacent and AB is opposite."
+          "AB is opposite, and AC is adjacent.",
+          "AC is opposite, and BC is adjacent.",
+          "BC is opposite, and AB is adjacent.",
+          "BC is opposite, and AB is the hypotenuse."
          ],
          "answer": 2,
-         "explanation": "For angle A, BC is opposite and AB is the adjacent side.",
+         "explanation": "Angle A is at vertex A, so the side across from it, BC, is opposite; AB touches angle A and is adjacent; AC is the hypotenuse, across from the right angle B.",
          "src": [
           {
            "ch": 8,
@@ -44466,12 +44466,12 @@
           }
          ],
          "why": {
-          "BC is adjacent and AB is opposite.": "Swapping the side roles puts BC adjacent to A and AB opposite, but BC is opposite A and AB is adjacent.",
-          "AC is opposite and BC is adjacent.": "This makes the hypotenuse AC opposite A, while BC is the opposite side and AC is the hypotenuse.",
-          "AC is adjacent and AB is opposite.": "This places AC adjacent to A and AB opposite, but AB is adjacent and BC is opposite A."
+          "AC is opposite, and BC is adjacent.": "AC faces the right angle B, so it is the hypotenuse; BC faces A and is opposite, not adjacent.",
+          "AB is opposite, and AC is adjacent.": "AB is adjacent to A, not opposite; AC is the hypotenuse, not adjacent.",
+          "BC is opposite, and AB is the hypotenuse.": "AB is a leg next to A, not the hypotenuse; AC is the hypotenuse because it faces the right angle B."
          },
          "anchor": "mathematics-g10-ch8-l2-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -47209,20 +47209,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A kite string turns from 30° to 60°. Both angles are between 0° and 90°. Which pair of changes must happen?",
+         "prompt": "A kite string's angle with the ground rises from 30° to 60°. Which change in the sine and cosine readings is correct?",
          "options": [
-          "Sine decreases, while cosine increases.",
-          "Sine increases, while cosine increases.",
-          "Sine increases, while cosine decreases.",
-          "Sine decreases, while cosine decreases."
+          "Both fall, with sine and cosine each dropping toward 0.5.",
+          "Sine rises 0.5 to 0.87; cosine falls 0.87 to 0.5.",
+          "Both rise, with sine and cosine each reaching about 0.87.",
+          "Sine falls as the angle grows, while cosine climbs."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Sine decreases, while cosine increases.": "This mistake reverses both changes between the angles.",
-          "Sine increases, while cosine increases.": "This mistake reverses the change in cosine.",
-          "Sine decreases, while cosine decreases.": "This mistake reverses the change in sine."
+          "Both rise, with sine and cosine each reaching about 0.87.": "Sine does rise, but cosine falls over 0° to 90°, so both cannot rise.",
+          "Both fall, with sine and cosine each dropping toward 0.5.": "Cosine falls, but sine rises; both cannot fall.",
+          "Sine falls as the angle grows, while cosine climbs.": "This reverses the trends: sine rises with the angle and cosine falls."
          },
-         "explanation": "Sine increases and cosine decreases as the angle grows.",
+         "explanation": "As the angle grows from 30° to 60°, sine increases from 0.5 to √3/2 ≈ 0.87 while cosine decreases from √3/2 ≈ 0.87 to 0.5, so the two readings move in opposite directions.",
          "f": [
           "5.6",
           "5.7",
@@ -47243,7 +47243,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch8-l5-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -48306,22 +48306,22 @@
           "case"
          ],
          "context": "A builder is checking two triangular braces. The first is a right triangle with a 45° angle. To find its trigonometric ratios, the builder uses BC opposite, AB adjacent, and AC as the hypotenuse. The second brace is equilateral, with side AB taken as 2a. A perpendicular from A to BC divides it into equal halves and creates equal angles. The smaller right triangle has 30° and 60° angles, so Pythagoras’ theorem can be used to relate AD and a.",
-         "prompt": "Which ratio should the builder use to calculate the cosine of the 45° angle in the first brace?",
+         "prompt": "In right triangle ABC, angle B = 90° and angle A = 45°. Which ratio equals cos A?",
          "options": [
-          "BC divided by AB",
-          "AC divided by AB",
-          "AB divided by AC",
-          "BC divided by AC"
+          "AC over AB",
+          "AB/BC",
+          "BC/AC",
+          "AB/AC"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "BC divided by AC": "This is the sine ratio because it uses opposite BC.",
-          "AC divided by AB": "This puts the hypotenuse first and reverses cosine.",
-          "BC divided by AB": "This is the tangent ratio because it uses opposite over adjacent."
+          "BC/AC": "BC is opposite A; BC/AC is sin A, not cos A.",
+          "AB/BC": "AB/BC is adjacent/opposite = cot A, not cos A.",
+          "AC over AB": "AC/AB is hypotenuse/adjacent = sec A, the reciprocal of cos A."
          },
-         "explanation": "Cosine uses the adjacent side AB over the hypotenuse AC.",
+         "explanation": "For angle A, AB is adjacent and AC is the hypotenuse, so cos A = adjacent/hypotenuse = AB/AC because cosine is adjacent over hypotenuse.",
          "anchor": "mathematics-g10-ch8-l4-t1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -48396,20 +48396,20 @@
           "case"
          ],
          "context": "A school workshop uses the measurements from Example 6: side BC is 5 times the square root of 3 centimetres, and hypotenuse AC is 10 centimetres. A design group also studies the angle pair in Example 7, where angle PRQ is 30° and angle QPR is 60°. During the activity, angle A is increased between 0° and 90°, while the angles A and B in Example 8, 45° and 15°, are compared on a display.",
-         "prompt": "If angle A is increased while remaining between 0° and 90°, how should the sine and cosine readings on the display change?",
+         "prompt": "A 10 m rope is tied to the ground at an angle of 30° to the ground. How high is its other end?",
          "options": [
-          "Both sine and cosine fall.",
-          "Both sine and cosine rise.",
-          "Sine falls while cosine rises.",
-          "Sine rises while cosine falls."
+          "17.3 m",
+          "10 m",
+          "8.66 m",
+          "5 m"
          ],
          "answer": 3,
          "why": {
-          "Sine falls while cosine rises.": "This reverses the stated trends.",
-          "Both sine and cosine rise.": "Both quantities cannot follow those trends.",
-          "Both sine and cosine fall.": "Sine increases while cosine decreases over the interval."
+          "8.66 m": "8.66 m is 10 cos 30°, which uses the ground distance, not the height.",
+          "10 m": "10 m is the rope itself, the hypotenuse, not the vertical height.",
+          "17.3 m": "17.3 m is 10 tan 60°, which uses the wrong angle and ratio."
          },
-         "explanation": "This reverses the stated trends.",
+         "explanation": "The rope is the hypotenuse and the height is the side opposite the 30° angle, so height = 10 × sin 30° = 10 × 0.5 = 5 m, because sin 30° is half.",
          "anchor": "mathematics-g10-ch8-l1-a1",
          "focus": -1
         },
@@ -49958,20 +49958,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A child sees a tower's top. The line of sight is claimed to end at its base. Why is that wrong?",
+         "prompt": "A girl on the ground looks up at a kite caught in a tree. What is her line of sight?",
          "options": [
-          "Sight runs from the tower's top to the ground below.",
-          "Sight runs from the observer's eye to the viewed point.",
-          "Sight runs from the tower's base to the observer's eye.",
-          "Sight runs from the observer's eye to the tower's base."
+          "The straight line from her eye to the kite.",
+          "The straight line from her feet to the tree's base.",
+          "The vertical line from the kite to the ground.",
+          "The ground line from her feet to the tree."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Sight runs from the tower's base to the observer's eye.": "This reverses the line of sight's starting and ending points.",
-          "Sight runs from the observer's eye to the tower's base.": "It mistakes the viewed top for the tower's base.",
-          "Sight runs from the tower's top to the ground below.": "The line of sight reaches the viewed point, not the ground."
+          "The straight line from her feet to the tree's base.": "This joins feet to tree base along the ground, not eye to the viewed kite.",
+          "The vertical line from the kite to the ground.": "This is a vertical drop from the kite, not the line along which she looks.",
+          "The ground line from her feet to the tree.": "This is the ground distance, not the line of sight from eye to kite."
          },
-         "explanation": "It joins the observer's eye to the point being viewed.",
+         "explanation": "The line of sight joins the observer's eye to the point being viewed, so here it is the line from her eye to the kite because she is looking at the kite.",
          "f": [
           "1.2",
           "1.3",
@@ -49997,7 +49997,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch9-l1-a1",
-         "focus": -1
+         "focus": 0
         }
        ],
        "topicScene": "media/ch9-l1-angle-of-elevation-and-angle-8404ab.webp",
@@ -50248,15 +50248,15 @@
           "height",
           "segments"
          ],
-         "prompt": "Which two parts add together to make the minar’s full height?",
+         "prompt": "A minar stands on a 4 m platform. From a point 10 m away on the ground, the top of the minar is at 45°. How tall is the minar itself?",
          "options": [
-          "BC plus BD",
-          "AB plus AE",
-          "AB plus BC",
-          "AE plus AB"
+          "10 m",
+          "4 m",
+          "6 m",
+          "14 m"
          ],
-         "answer": 0,
-         "explanation": "The text states that the total height is the sum of BC and BD.",
+         "answer": 2,
+         "explanation": "At 45°, tan 45° = 1, so the full height above ground is 10 m. The platform takes 4 m of that, so the minar itself is 10 − 4 = 6 m high because the full height is the sum of platform and minar.",
          "src": [
           {
            "ch": 9,
@@ -50264,12 +50264,12 @@
           }
          ],
          "why": {
-          "AB plus BC": "This takes AB as part of the total, but AB appears in the tan and cot ratios while full height is BC plus BD.",
-          "AE plus AB": "That joins AE to AB, yet AE stands in for BD and BC supplies the other part of the full height.",
-          "AB plus AE": "AB belongs with BC in the tan and cot ratios, not added to AE, since full height is BC plus BD."
+          "10 m": "10 m is the full height from the ground to the top, including the 4 m platform.",
+          "14 m": "14 m adds the platform instead of subtracting it.",
+          "4 m": "4 m is only the platform's height."
          },
          "anchor": "mathematics-g10-ch9-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -51260,20 +51260,20 @@
           "deep",
           "choose ratios"
          ],
-         "prompt": "Which pair of ratios can connect AB, BC, and angle A?",
+         "prompt": "In right triangle ABC, angle B = 90°, AB = 12 m and BC = 5 m. Which equation correctly relates angle A to the given sides?",
          "options": [
-          "tan A and cot A, because both use AB and BC.",
-          "cot A and BC, because both use AB and BC.",
-          "BD and AE, because both use AB and BC.",
-          "tan A and AB, because both use AB and BC."
+          "sin A = BC / AB",
+          "cos A = BC / AB",
+          "cot A = BC / AB",
+          "tan A = BC / AB"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "tan A and AB, because both use AB and BC.": "This wrongly treats AB as a ratio.",
-          "cot A and BC, because both use AB and BC.": "This wrongly treats BC as a ratio.",
-          "BD and AE, because both use AB and BC.": "BD and AE are heights, not ratios using AB and BC."
+          "sin A = BC / AB": "sin A is opposite/hypotenuse, so it needs AC, not AB.",
+          "cos A = BC / AB": "cos A is adjacent/hypotenuse, so it needs AC, not BC over AB.",
+          "cot A = BC / AB": "cot A is adjacent/opposite = AB/BC, the reciprocal of tan A, not BC/AB."
          },
-         "explanation": "Both tan A and cot A involve AB and BC.",
+         "explanation": "For angle A, BC is opposite and AB is adjacent; tan A = opposite/adjacent = BC/AB, because tangent connects the two legs.",
          "f": [
           "2.6",
           "2.7"
@@ -51835,20 +51835,20 @@
           "deep",
           "verify"
          ],
-         "prompt": "Triangle BDC is right-angled. The ladder, height, and base are 4.28, 3.7, and 2.14 metres. Which check?",
+         "prompt": "A ladder 4.28 m long reaches 3.7 m up a pole, with its foot 2.14 m from the pole. Which calculation checks that the ladder, pole and ground form a right angle?",
          "options": [
-          "4.28² + 2.14², then take the square root",
-          "3.7 + 2.14, then take the square root",
-          "4.28² + 3.7², then take the square root",
-          "3.7² + 2.14², then take the square root"
+          "4.28 squared plus 2.14 squared, then square root.",
+          "4.28 squared plus 3.7 squared, then square root.",
+          "3.7 plus 2.14, then square root.",
+          "3.7 squared plus 2.14 squared, then square root."
          ],
          "answer": 3,
          "why": {
-          "4.28² + 2.14², then take the square root": "This includes the hypotenuse instead of the two shorter sides.",
-          "4.28² + 3.7², then take the square root": "This also includes the hypotenuse instead of both shorter sides.",
-          "3.7 + 2.14, then take the square root": "This adds lengths before squaring them."
+          "4.28 squared plus 2.14 squared, then square root.": "This treats the 4.28 m ladder as a leg; the ladder is the longest side, the hypotenuse.",
+          "3.7 plus 2.14, then square root.": "This adds the legs without squaring them, and √5.84 is far from 4.28.",
+          "4.28 squared plus 3.7 squared, then square root.": "This pairs the hypotenuse with one leg; Pythagoras needs the two legs 3.7 and 2.14."
          },
-         "explanation": "The two shorter sides are squared and added to find the hypotenuse.",
+         "explanation": "The ladder is the hypotenuse, 4.28 m. Squaring the legs gives 3.7² + 2.14² = 13.69 + 4.5796 = 18.2696, and √18.2696 ≈ 4.28, so a right angle is confirmed because the two legs' squares add to the hypotenuse's square.",
          "f": [
           "3.5",
           "3.7",
@@ -52707,20 +52707,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "AB is the building, and BD is the flagstaff. AD is the full height. Why must the building height be subtracted?",
+         "prompt": "A flagstaff stands on a 10 m building. From P, the building's top is at 30° and the flagstaff's top is at 45°; PB = 10√3 m. How tall is the flagstaff?",
          "options": [
-          "PA contains AB and BD, so BD equals AD minus AB.",
-          "AD contains AB and BD, so BD equals AD minus AB.",
-          "AB contains AD and BD, so BD equals AD minus AB.",
-          "AD is only BD, so BD equals AD minus AB."
+          "7.32 m",
+          "17.32 m",
+          "27.32 m",
+          "10 m"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "AD is only BD, so BD equals AD minus AB.": "AD is larger than BD because it also contains the building.",
-          "AB contains AD and BD, so BD equals AD minus AB.": "The building AB does not contain the taller full height AD.",
-          "PA contains AB and BD, so BD equals AD minus AB.": "PA is the viewing distance, not a height containing the flagstaff."
+          "17.32 m": "17.32 m is the full height AD from the ground to the flagstaff's top, including the building.",
+          "10 m": "10 m is the building AB alone.",
+          "27.32 m": "27.32 m adds the building instead of subtracting it from the full height."
          },
-         "explanation": "The full height AD has the building AB and flagstaff BD.",
+         "explanation": "At 45°, AD = PB × tan 45° = 10√3 ≈ 17.32 m is the full height. The building is 10 m of that, so the flagstaff is 17.32 − 10 = 7.32 m because the full height is building plus flagstaff.",
          "f": [
           "4.3",
           "4.7",
@@ -54331,20 +54331,20 @@
           "deep",
           "rearranging"
          ],
-         "prompt": "The building relation is PD + DC = AC. The example gives DC = 8 metres. Which equation is correct?",
+         "prompt": "From the top of a 30 m building, the angle of depression to the top of a shorter building 20 m away is 45°. How tall is the shorter building?",
          "options": [
-          "PD = AC ÷ 8 metres",
-          "PD = AC − 8 metres",
-          "PD = 8 − AC metres",
-          "PD = AC + 8 metres"
+          "50 m",
+          "10 m",
+          "30 m",
+          "20 m"
          ],
          "answer": 1,
          "why": {
-          "PD = AC + 8 metres": "Subtracting DC from both sides gives this equation.",
-          "PD = 8 − AC metres": "This subtracts AC from DC instead of removing DC.",
-          "PD = AC ÷ 8 metres": "This divides AC instead of subtracting DC."
+          "20 m": "20 m is the drop caused by the 45° line of sight, not the height left standing.",
+          "30 m": "30 m is the height of the taller building where the observer stands.",
+          "50 m": "50 m adds the drop to the taller building instead of subtracting it."
          },
-         "explanation": "This adds DC instead of subtracting it from AC.",
+         "explanation": "The horizontal gap is 20 m, and tan 45° = 1, so the drop is 20 m. The shorter building is 30 − 20 = 10 m tall because the drop must be subtracted from the 30 m height.",
          "f": [
           "6.7",
           "6.8"
@@ -54460,15 +54460,15 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): The student is looking at the top of the minar.\nReason (R): AC is called the line of sight.",
+         "prompt": "Assertion (A): The line AC from the student's eye to the minar's top is the line of sight.\nReason (R): The student is looking down at the minar's top.",
          "options": [
           "A is false but R is true.",
           "A is true but R is false.",
           "Both A and R are true, and R is the correct explanation of A.",
           "Both A and R are true, but R is not the correct explanation of A."
          ],
-         "answer": 3,
-         "explanation": "Both statements are true, but naming the line of sight does not explain what the student is viewing.",
+         "answer": 1,
+         "explanation": "The line from the eye to the top is the line of sight, so A is true. The top is above the horizontal, so the student looks up and R is false because looking down would mean depression.",
          "anchor": "mathematics-g10-ch9-l1-a1",
          "focus": 0
         },
@@ -55225,59 +55225,36 @@
          ]
         },
         {
-         "type": "matchpairs",
-         "id": "mathematics-g10-ch10-l1-a4",
+         "type": "mcq",
+         "id": "mathematics-g10-ch10-l1-a2",
          "difficulty": 1,
          "tags": [
-          "line",
-          "circle",
-          "secant",
-          "tangent"
+          "radius",
+          "centre",
+          "circle"
          ],
-         "prompt": "Match each line position to its name.",
-         "pairs": [
-          [
-           "no common point",
-           "non-intersecting"
-          ],
-          [
-           "two common points",
-           "secant"
-          ],
-          [
-           "one common point",
-           "tangent"
-          ]
+         "prompt": "A wheel's centre is O. Point P on the rim gives OP = 10 cm. Q is another point on the rim. How long is OQ?",
+         "options": [
+          "10 cm",
+          "100 cm",
+          "5 cm",
+          "20 cm"
          ],
-         "explanation": "Each name describes how many common points the line and circle have.",
+         "answer": 0,
+         "explanation": "Every point on a circle is the same distance from the centre, so OQ is a radius like OP; both are 10 cm because all radii of one circle are equal.",
          "src": [
-          {
-           "ch": 10,
-           "p": 144
-          },
-          {
-           "ch": 10,
-           "p": 144
-          },
-          {
-           "ch": 10,
-           "p": 144
-          },
-          {
-           "ch": 10,
-           "p": 144
-          },
-          {
-           "ch": 10,
-           "p": 144
-          },
           {
            "ch": 10,
            "p": 144
           }
          ],
+         "why": {
+          "5 cm": "5 cm is half the radius, not another radius.",
+          "20 cm": "20 cm is the diameter, twice the radius.",
+          "100 cm": "100 cm comes from squaring 10, but OQ is a length from centre to rim."
+         },
          "anchor": "mathematics-g10-ch10-l1-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "worked",
@@ -55342,36 +55319,59 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g10-ch10-l1-a2",
+         "type": "matchpairs",
+         "id": "mathematics-g10-ch10-l1-a4",
          "difficulty": 1,
          "tags": [
-          "radius",
-          "centre",
-          "circle"
+          "line",
+          "circle",
+          "secant",
+          "tangent"
          ],
-         "prompt": "What is the radius of a circle?",
-         "options": [
-          "The fixed point inside a circle",
-          "The distance to an inside point",
-          "The constant distance from the centre",
-          "The distance between two points"
+         "prompt": "Match each line position to its name.",
+         "pairs": [
+          [
+           "no common point",
+           "non-intersecting"
+          ],
+          [
+           "two common points",
+           "secant"
+          ],
+          [
+           "one common point",
+           "tangent"
+          ]
          ],
-         "answer": 2,
-         "explanation": "The radius is the constant distance of the points from the centre.",
+         "explanation": "Each name describes how many common points the line and circle have.",
          "src": [
+          {
+           "ch": 10,
+           "p": 144
+          },
+          {
+           "ch": 10,
+           "p": 144
+          },
+          {
+           "ch": 10,
+           "p": 144
+          },
+          {
+           "ch": 10,
+           "p": 144
+          },
+          {
+           "ch": 10,
+           "p": 144
+          },
           {
            "ch": 10,
            "p": 144
           }
          ],
-         "why": {
-          "The distance between two points": "This takes the radius as the gap between any two points, though a circle's radius measures from the centre out to its points.",
-          "The fixed point inside a circle": "That describes the centre, the fixed point, while the radius is the distance from it to the circle's points.",
-          "The distance to an inside point": "This takes the radius as reaching an inside point, but the radius is the distance from the centre to the circle's points."
-         },
          "anchor": "mathematics-g10-ch10-l1-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -56046,20 +56046,20 @@
           "deep",
           "apply labels"
          ],
-         "prompt": "A straight path touches a round park at one point. Another path crosses it at two points. Which comparison is correct?",
+         "prompt": "A path touches a circular park at exactly one point. A second path crosses the park at two points. What are the two paths called, in order?",
          "options": [
-          "Both paths are tangent to the round park boundary.",
-          "The first path is tangent, while the second path is secant.",
-          "The first path is secant, while the second path is tangent.",
-          "Both paths are non-intersecting with the round park boundary."
+          "The first is a tangent; the second is a secant.",
+          "Secant for the first, tangent for the second.",
+          "The first is a chord; the second is a tangent.",
+          "The first is a radius; the second is a diameter."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The first path is secant, while the second path is tangent.": "This swaps the one-point path and the two-point path.",
-          "Both paths are tangent to the round park boundary.": "This mistakes a two-point crossing for one-point touching.",
-          "Both paths are non-intersecting with the round park boundary.": "This mistakes two meeting paths for lines with no meeting."
+          "Secant for the first, tangent for the second.": "This reverses them: touching once is tangent, crossing twice is secant.",
+          "The first is a chord; the second is a tangent.": "A chord is a segment inside the circle joining two points; the first path touches at one point, so it is a tangent.",
+          "The first is a radius; the second is a diameter.": "Radius and diameter are segments from the centre, not paths through the circle; and the second path crosses at two points, making it a secant."
          },
-         "explanation": "One common point makes the first path a tangent.",
+         "explanation": "A line with one common point with a circle is a tangent; a line with two common points is a secant, so the first path is the tangent because it touches once.",
          "f": [
           "1.6",
           "1.7",
@@ -56198,20 +56198,20 @@
           "deep",
           "predict change"
          ],
-         "prompt": "A line first touches a circle at one point, then moves across it. What should happen to its common points?",
+         "prompt": "A line touches a circle at one point, then moves across and cuts it. How many common points does the line have before and after?",
          "options": [
-          "They change from one to zero.",
-          "They change from two to one.",
-          "They stay at one all the time.",
-          "They change from one to two."
+          "It keeps exactly one common point throughout.",
+          "It loses its only common point as it moves in.",
+          "It starts with one common point and ends with two.",
+          "It begins with two common points, then drops to one."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "They change from one to zero.": "This reverses the change from touching to crossing.",
-          "They change from two to one.": "This wrongly makes the crossing have fewer common points.",
-          "They stay at one all the time.": "This wrongly assumes the line keeps only its first common point."
+          "It begins with two common points, then drops to one.": "This reverses the move: a tangent has one point, and cutting across a circle gives two.",
+          "It keeps exactly one common point throughout.": "Only a tangent keeps one point; once it moves inside, it meets the circle twice.",
+          "It loses its only common point as it moves in.": "The line is moving into the circle, so it gains a second point rather than losing the first."
          },
-         "explanation": "A tangent has one common point, while a secant has two.",
+         "explanation": "Touching once makes the line a tangent, and cutting across makes it a secant, so the count goes from one common point to two because it now passes through the circle.",
          "f": [
           "1.6",
           "1.8"
@@ -61389,20 +61389,20 @@
           "deep",
           "deduce"
          ],
-         "prompt": "A round pie has centre O. Its major sector is OAQB. The angle AOB belongs to the other sector. What is the angle of the major sector?",
+         "prompt": "In a circle, a minor sector has a central angle of 110°. What is the central angle of the major sector?",
          "options": [
-          "It equals 360° plus angle AOB.",
-          "It equals angle AOB minus 360°.",
-          "It equals 360° minus angle AOB.",
-          "It equals angle AOB alone."
+          "360°",
+          "250°",
+          "110°",
+          "70°"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "It equals 360° plus angle AOB.": "This wrongly adds the other angle instead of subtracting it.",
-          "It equals angle AOB alone.": "This uses the other sector's angle for the major sector.",
-          "It equals angle AOB minus 360°.": "This subtracts in the wrong direction."
+          "110°": "110° is the minor sector's own angle, not the major one.",
+          "360°": "360° is the whole circle, which would leave no room for the minor sector.",
+          "70°": "70° comes from 180° − 110°; a half circle is not the other sector."
          },
-         "explanation": "The major angle is 360° minus the other sector's angle.",
+         "explanation": "The minor and major sectors together make the full circle, so the major angle is 360° − 110° = 250° because the two central angles add to 360°.",
          "f": [
           "1.6",
           "1.7"
@@ -61418,7 +61418,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch11-l1-a1",
-         "focus": 3
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -61428,20 +61428,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A round sign has a chord and an arc. A child calls their enclosed part a sector. Which reply shows the mistake and gives the right idea?",
+         "prompt": "A chord AB and arc AQB enclose a region inside a circle. What is this region called?",
          "options": [
-          "That part is a segment, not a sector.",
-          "That part is a sector, not a segment.",
-          "That part is a chord, not a sector.",
-          "That part is an arc, not a sector."
+          "A sector",
+          "A quadrant",
+          "A semicircle",
+          "A segment"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "That part is a sector, not a segment.": "This keeps the mistake and swaps the two names.",
-          "That part is an arc, not a sector.": "This confuses the enclosed region with its curved boundary.",
-          "That part is a chord, not a sector.": "This confuses the enclosed region with its straight boundary."
+          "A sector": "A sector is enclosed by two radii and an arc, not by a chord and an arc.",
+          "A quadrant": "A quadrant is a quarter of a circle bounded by two radii, not a chord and arc.",
+          "A semicircle": "A semicircle needs the chord to be a diameter; here AB is a general chord, so the region is a segment."
          },
-         "explanation": "A chord and its arc enclose a segment, not a sector.",
+         "explanation": "A region bounded by a chord and its matching arc is a segment, because a sector instead is bounded by two radii and an arc.",
          "f": [
           "1.1",
           "1.2"
@@ -61457,7 +61457,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch11-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -64457,20 +64457,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "A round pizza has a small curved piece APB cut from one side. Which calculation gives this piece’s area?",
+         "prompt": "A pizza has centre O. A small piece APB is cut off by chord AB and arc APB. Which calculation gives the area of this minor segment?",
          "options": [
-          "the triangle OAB area minus the sector OAPB area",
-          "the sector OAPB area minus the triangle OAB area",
-          "the circle area minus the sector OAPB area",
-          "the circle area minus the triangle OAB area"
+          "Subtract the sector OAPB from the circle.",
+          "Subtract the triangle OAB from the sector OAPB.",
+          "Subtract the triangle OAB from the circle.",
+          "Subtract triangle OAB from the major sector OAQB."
          ],
          "answer": 1,
          "why": {
-          "the triangle OAB area minus the sector OAPB area": "This reverses the subtraction and treats the triangle as the larger region.",
-          "the circle area minus the sector OAPB area": "This treats the major segment as though the minor sector were removed.",
-          "the circle area minus the triangle OAB area": "This ignores the sector and subtracts the triangle from the whole circle."
+          "Subtract the sector OAPB from the circle.": "Sector OAPB removed from the circle leaves the major region, not the minor segment.",
+          "Subtract the triangle OAB from the circle.": "Removing only the triangle from the circle leaves most of the circle, not the small segment.",
+          "Subtract triangle OAB from the major sector OAQB.": "The major sector is the wrong starting piece; the minor segment lies in the minor sector OAPB."
          },
-         "explanation": "This subtracts the triangle from the sector to leave the minor segment.",
+         "explanation": "The minor segment is the part of sector OAPB left after removing triangle OAB, so its area is sector area minus triangle area because the triangle is the only part inside the sector that is not segment.",
          "f": [
           "4.1",
           "4.2",
@@ -64496,7 +64496,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch11-l4-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -65599,20 +65599,20 @@
           "case"
          ],
          "context": "A circular sign-maker is making a curved panel whose outer edge is arc APB. This arc corresponds to sector OAPB, and its central angle is q degrees. The circle has radius r, so the sign-maker can use the whole circumference, 2πr, to work out how much material is needed for the curved edge. The maker wants a method that can also be used when the central angle changes.",
-         "prompt": "The sign-maker changes q but keeps r the same. Which procedure should be used to find the new length of arc APB?",
+         "prompt": "A circle has radius 7 cm. An arc subtends a 90° angle at the centre. What is the arc's length? (Use π = 22/7.)",
          "options": [
-          "Multiply 2πr by 360 and then divide the result by q.",
-          "Multiply q by 2πr and use the result without dividing by 360.",
-          "Find 2πr divided by 360, and then multiply that one-degree length by q.",
-          "Divide 2πr by q and then multiply the result by 360."
+          "11 cm",
+          "44 cm",
+          "22 cm",
+          "5.5 cm"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Multiply q by 2πr and use the result without dividing by 360.": "The division by 360 is missing.",
-          "Divide 2πr by q and then multiply the result by 360.": "The one-degree length has been calculated incorrectly.",
-          "Multiply 2πr by 360 and then divide the result by q.": "The one-degree length has been calculated incorrectly."
+          "22 cm": "22 cm is half the circumference, which is the arc for 180°, not 90°.",
+          "44 cm": "44 cm is the whole circumference, for 360°.",
+          "5.5 cm": "5.5 cm is one eighth of the circumference, which would be a 45° arc."
          },
-         "explanation": "This applies the Unitary Method correctly.",
+         "explanation": "The circumference is 2 × 22/7 × 7 = 44 cm. A 90° arc is 90/360 = 1/4 of the circle, so its length is 44 ÷ 4 = 11 cm because arc length is proportional to the central angle.",
          "anchor": "mathematics-g10-ch11-l3-a1",
          "focus": -1
         },
@@ -68649,20 +68649,20 @@
           "deep",
           "combine areas"
          ],
-         "prompt": "A tin joins a cylinder and hemisphere at their flat faces. Which areas count for the outside?",
+         "prompt": "A tin is made by joining a cylinder and a hemisphere at one flat circular face. Which surfaces are visible on the outside?",
          "options": [
-          "Add the cylinder’s total area and the hemisphere’s total area.",
-          "Add the cylinder’s curved area and the hemisphere’s curved area.",
-          "Add the cylinder’s curved area and the hemisphere’s flat circle.",
-          "Add the cylinder’s flat circle and the hemisphere’s curved area."
+          "The cylinder's curved side and the hemisphere's dome.",
+          "The cylinder's two flat ends and the hemisphere's dome.",
+          "The hemisphere's flat face and the cylinder's curved side.",
+          "The cylinder's curved side and one flat end."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Add the cylinder’s total area and the hemisphere’s total area.": "This mistake counts the hidden circular faces through total areas.",
-          "Add the cylinder’s flat circle and the hemisphere’s curved area.": "This mistake counts the cylinder’s hidden circular face.",
-          "Add the cylinder’s curved area and the hemisphere’s flat circle.": "This mistake counts the hemisphere’s hidden circular face."
+          "The cylinder's two flat ends and the hemisphere's dome.": "One flat end is covered by the hemisphere, so it is not visible; the join hides it.",
+          "The cylinder's curved side and one flat end.": "This drops the hemisphere's dome and leaves the hidden flat end showing.",
+          "The hemisphere's flat face and the cylinder's curved side.": "The hemisphere's flat face is the glued join, hidden inside, not an outside surface."
          },
-         "explanation": "Both curved surfaces remain visible.",
+         "explanation": "The flat circle where the two solids meet is hidden inside the join, so only the cylinder's curved side and the hemisphere's curved dome show because those are the exposed surfaces.",
          "f": [
           "2.2",
           "2.3",
@@ -68688,7 +68688,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch12-l2-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -71045,20 +71045,20 @@
           "deep",
           "shed volume"
          ],
-         "prompt": "The shed has a cuboid surmounted by a half cylinder. Its base measures 7 metres by 15 metres. The cuboidal portion is 8 metres high. Which calculation gives its volume?",
+         "prompt": "A shed has a cuboid base 7 m by 15 m and 8 m high, with a half cylinder of radius 3.5 m on top. Which expression gives the shed's volume?",
          "options": [
-          "Use only the half cylinder's volume, because the cuboid adds none.",
-          "Subtract the half cylinder's volume from the cuboid's volume.",
-          "Add the cuboid's volume and the half cylinder's volume.",
-          "Use only the cuboid's volume, because the half cylinder adds none."
+          "π(3.5)²×15",
+          "7×15×8 + ½π(3.5)²×15",
+          "7×15×8 + π(7)²×15",
+          "7×15×8"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Subtract the half cylinder's volume from the cuboid's volume.": "The half cylinder adds volume rather than taking volume away.",
-          "Use only the cuboid's volume, because the half cylinder adds none.": "The half cylinder is part of the shed, so its volume must be included.",
-          "Use only the half cylinder's volume, because the cuboid adds none.": "The cuboid is part of the shed, so its volume must be included."
+          "7×15×8 + π(7)²×15": "This uses the 7 m width as the radius and a full cylinder; the roof is only half a cylinder with radius 3.5 m.",
+          "7×15×8": "This uses the cuboid alone and ignores the half cylinder on top.",
+          "π(3.5)²×15": "This ignores the cuboid and also treats the half cylinder as a full one."
          },
-         "explanation": "The shed's volume is the cuboid's volume plus the half cylinder's volume.",
+         "explanation": "The solid is a cuboid plus a half cylinder, so their volumes add: 7×15×8 for the cuboid and ½π(3.5)²×15 for the half cylinder, because the half-cylinder volume is half of πr²h.",
          "f": [
           "5.4",
           "5.5",
@@ -71133,20 +71133,20 @@
           "deep",
           "actual capacity"
          ],
-         "prompt": "A glass has a hemispherical part and a cylindrical part. The cylinder formula gives its apparent capacity. Which expression gives its actual capacity?",
+         "prompt": "A glass has an apparent capacity of 900 mL. A hemispherical part inside takes up 250 mL. What is the actual capacity?",
          "options": [
-          "The hemisphere's volume minus the apparent capacity.",
-          "The apparent capacity plus the hemisphere's volume.",
-          "The cylinder's surface area minus the hemisphere's volume.",
-          "The apparent capacity minus the hemisphere's volume."
+          "250 mL",
+          "1150 mL",
+          "900 mL",
+          "650 mL"
          ],
          "answer": 3,
          "why": {
-          "The apparent capacity plus the hemisphere's volume.": "The hemisphere removes capacity rather than adding it.",
-          "The cylinder's surface area minus the hemisphere's volume.": "Surface area measures outside size, not the space inside.",
-          "The hemisphere's volume minus the apparent capacity.": "The order is reversed, so the difference becomes negative."
+          "1150 mL": "This adds the hemisphere's volume; the hemisphere is empty space, so it must be removed.",
+          "900 mL": "900 mL is the apparent capacity, before removing the hemisphere.",
+          "250 mL": "250 mL is only the hemispherical part's volume, not what is left."
          },
-         "explanation": "The hemispherical space is missing from the apparent cylinder capacity.",
+         "explanation": "The apparent capacity counts the whole cylinder, but the hemispherical part is missing space, so the actual capacity is 900 − 250 = 650 mL because the hemisphere's volume must be subtracted.",
          "f": [
           "5.10",
           "5.11",
@@ -71435,21 +71435,26 @@
           "volume"
          ],
          "title": "Sugar syrup",
-         "prompt": "Which statement about gulab jamun is correct?",
+         "prompt": "A gulab jamun has a volume of 60 cm³. About 30% of that volume is sugar syrup. What volume of syrup is in it?",
          "options": [
-          "It has about 30% as syrup",
-          "It has no syrup at all",
-          "Only its outer part has syrup",
-          "Syrup fills the whole volume"
+          "42 cm³",
+          "20 cm³",
+          "30 cm³",
+          "18 cm³"
          ],
-         "answer": 0,
-         "explanation": "Each gulab jamun has about 30% of its volume as sugar syrup.",
+         "answer": 3,
+         "explanation": "10% of 60 cm³ is 6 cm³, so 30% is 3 × 6 = 18 cm³ because 30 percent means 30 out of 100 of the total.",
          "src": [
           {
            "ch": 12,
            "p": 170
           }
          ],
+         "why": {
+          "42 cm³": "42 cm³ is the remaining 70%, the part that is not syrup.",
+          "20 cm³": "20 cm³ is one third of 60, close to but not 30%.",
+          "30 cm³": "30 cm³ uses the percent number as a volume, but 30% of 60 is 18."
+         },
          "anchor": "mathematics-g10-ch12-l6-a1",
          "focus": -1
         },
@@ -71520,20 +71525,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "A toy has a cone on a hemisphere. How do we find the space left inside its cylinder?",
+         "prompt": "A toy is a hemisphere of radius 2 cm with a cone of height 2 cm on top. It sits inside a cylinder of radius 2 cm and height 4 cm. What volume is left inside the cylinder?",
          "options": [
-          "Subtract the cylinder volume from the hemisphere and cone volumes.",
-          "Add the hemisphere and cone volumes to the cylinder volume.",
-          "Add only the hemisphere volume to the cylinder volume.",
-          "Subtract the hemisphere and cone volumes from the cylinder volume."
+          "4π cm³",
+          "8π cm³",
+          "24π cm³",
+          "16π cm³"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Add the hemisphere and cone volumes to the cylinder volume.": "Adding the toy volume includes the toy instead of removing it.",
-          "Add only the hemisphere volume to the cylinder volume.": "The cone is also part of the toy, so it must be included.",
-          "Subtract the cylinder volume from the hemisphere and cone volumes.": "The subtraction must start with the larger cylinder volume."
+          "16π cm³": "16π cm³ is the whole cylinder, with nothing subtracted for the toy.",
+          "24π cm³": "24π cm³ adds the toy to the cylinder instead of subtracting it.",
+          "4π cm³": "4π cm³ is too small; the toy takes 8π of the 16π cylinder, leaving 8π."
          },
-         "explanation": "This matches the rule: cylinder volume minus the toy’s volume.",
+         "explanation": "The cylinder has volume π(2)²(4) = 16π cm³. The toy has hemisphere volume (2/3)π(2)³ = 16π/3 and cone volume (1/3)π(2)²(2) = 8π/3, totaling 8π. The space left is 16π − 8π = 8π cm³ because the toy's volume is subtracted from the cylinder.",
          "f": [
           "6.1",
           "6.2",
