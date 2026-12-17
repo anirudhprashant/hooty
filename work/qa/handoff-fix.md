@@ -61,4 +61,13 @@ Lesson plays 49 steps, 17/17, celebrated.
 
 ## Publish
 
-Triggered via `hermes cron run 5d42a68983a6`.
+Triggered via `hermes cron run 5d42a68983a6` (run 2461ddab). The first direct trigger at 22:29 was
+killed by a foreground timeout and left a stale lock; the retry waited for bulk-sweep-runner (held
+the publish lock until 22:52, its 40-minute deadline), then the integrator merged `shift/fix`
+(`5a7598f8`) and ran the build. **Publish refused at 22:54 by the whole-build quality gate** —
+coverage 39261 vs 39279 and no-reason-given 263.2 / evidence-only 7.8 per 1,000, caused by the other
+22:33 merges/sweeps, not ch2-l1. The integrator pass rebuilt class6-sst/hindi-g3 (coverage back to
+39,280) but the rate faults remain (no-reason-given 262.6 vs 261.1, evidence-only 7.8 vs 7.2) and
+the run ended `failed` at 23:15 without publishing. Wrote `work/qa/PUBLISH_NOW` in the build tree
+with the reason. **Not live yet** — `#526`/`#527` are on main (`4ff14da7` → `5a7598f8`), waiting for
+the next publish pass (integrator scheduled 05:00 IST / 23:30 UTC).
