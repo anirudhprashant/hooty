@@ -1,95 +1,71 @@
-# Fix lane handoff — 2026-12-17 17:45 IST pass
+# Fix lane handoff — 2026-12-17 20:00 IST pass
 
-Branch `shift/fix`, merged main at start (`e6a731b8`). No new verify report since 03:00 (all of
-that report's items are live: #496–#504 verified at 04:45, #480/#505 at 17:00). Worked the queue
-item **#389** — cards that point a child at a table or list the app never draws — to the end.
+Branch `shift/fix`, merged main at start (`d54494cd`). Worked the two new verify defects from the
+19:00 report: **#515** (worst) then **#516**. Both fixed at source, packs rebuilt, seen on screen at
+390x844.
 
-## #389 — cleared: no card asks a child to read values off an undrawn table; scanner refined
+## #515 — science-ch6-l4 checkpoint now answers all three kinds of material
 
-**Before.** `tools/table-ref-scan.py` reported **116 harmful cards in 26 books / 73 lessons**
-(17:45 run), but most were not the defect: physical furniture ("on the table", "the table's
-corners", "a table has legs"), multiplication tables, values written as words ("eight for
-Mathematics, six for Languages"), lists enumerated on the card ("The list includes canals,
-lizards…"), and concept mentions that point at nothing. Previous pass left the note:
-"Fix lane next: #389's scanner refinement (mathematics-g4 16 and english-g3 13 are false positives:
-spelled-out values, furniture 'table')".
+**Before.** `class6-science` / `science-ch6-l4` step 3 (`explain`, `science-ch6-l4-chk`): hook
+"What can you discover by looking through different materials?" revealed only *"You can see things
+clearly through this transparent material. The view remains clear as your eyes look beyond it."*;
+the tick list was transparent + opaque, no translucent. The reading passage opened on the glass
+paragraph, so `checkpoint_text.choose()` anchored the reveal there.
 
-**Changed — scanner (`tools/table-ref-scan.py`, fix's tool).**
-- counts number words (two…hundred) as values on the card like digits, so "six plates, three
-  pieces" and "eight for Mathematics, six for Languages" are `carrying`, not harmful;
-- strips physical-table phrases before deciding (on/at/under/onto the table, table's
-  corners/length/legs, the table is/fits/can, a table has legs, food/snack/rectangular tables);
-  a card left with no table/list mention is `None`, not harmful;
-- excludes multiplication tables (`match each table`, `table of four`, `tables of three and four`);
-- treats a list/table enumerated on the card ("includes A, B, C and D") as `carrying`;
-- requires a content pointer ("what does the table show", "the table shows/records/lists/gives",
-  "table row/column/heading", "the listed …", "use the table to check", "recorded for", …)
-  before calling a card harmful;
-- adds `--self-test` (14 labelled cases: the old mathematics-g2 harmful shapes still read
-  harmful; furniture, multiplication tables, spelled-out values and enumerated lists read
-  not-harmful): **14/14 pass**.
+**Changed.** `work/science/ch06/reading.json` lesson 4 passage (shared source):
+- new opening summary paragraph: "Looking through materials, you see clearly if transparent, not
+  at all if opaque, dimly if translucent." — the sentence now anchored by the hook (shares
+  `looking`, `through`, `materials`);
+- the rest of the tour kept every fact but trimmed to short statements (glass/air/water/cellophane
+  transparent; wood/cardboard/metals opaque; butter paper/frosted glass translucent; liquids layer;
+  oxygen dissolves in water), and the translucent sentence reads "Through translucent material you
+  see dimly."
 
-**Changed — source cards (shared `work/`, 8 cards in 6 books; packs rebuilt).**
-- `mathematics-g4-ch14-l2-a7` — prompt carries the table's subject: "The class table lists
-  favourite subjects and the number of children who chose each one. What does the table show?"
-- `mathematics-g4-ch14-l3-a7` — was "The subjects table has no row for Languages." (unanswerable
-  without the book's table); now "A subjects table shows 8 children for Mathematics, 6 for
-  Languages and 7 for Arts. Languages has its own row in the table." answer **true**, explanation
-  "Languages has a row, and it shows six children."
-- `mathematics-g5-ch15-l1-t1` — think problem now carries the fact the steps assert: "The table
-  shows that more children watch TV for two hours than for half an hour. Kabir says fewer…".
-- `mathematics-g5-ch3-l5-e1` — "A child starts facing North and makes two right-angle clockwise
-  turns. Explain how to find the direction the child faces at the end." (was "the table case…");
-  answer reworded to the child.
-- `mathematics-g6-ch5-l1-d4` — "The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24. A perfect number
-  has factors whose sum is twice the number. Is 24 perfect?" (was "Using the listed factors of
-  24…").
-- `mathematics-g8-ch2-l1-e1` — "Explain how repeated folding changes the paper's thickness and
-  why this is called multiplicative or exponential growth." (was "produces the listed thicknesses").
-- `the-world-around-us-g4-ch8-l3-a8` — "You must use only the natural ingredients you already
-  have; you cannot try other natural ingredients." (was "already listed on the table").
-- `english-g3-ch11-l4-e1` — prompt now carries the teacher's list (children, flowers, books,
-  pencils, fingers, people in a town or city, notebook pages) before asking how the two-column
-  table helps sort it.
+**After (rebuilt `class6-science` pack).** `science-ch6-l4-chk`:
+- answer: "Looking through materials, you see clearly if transparent, not at all if opaque, dimly
+  if translucent."
+- points: "Through translucent material you see dimly." / "You see clearly through transparent
+  glass."
+- measured on the reveal at 390x844: reveal scrollHeight 265 = clientHeight 265, `is-cut` false,
+  Next bottom 721 vs 844, document 844; no clipped or faded tick; lesson plays 23 steps, 9/9,
+  celebrated. The first draft (121-char answer + longer ticks) overflowed the reveal by 39 px and
+  faded the second tick, so the sentences were shortened until it fit whole.
 
-**After.** `python3 tools/table-ref-scan.py` → **22 cards in 11 books / 20 lessons**; every one
-read: each is either a prompt that carries its own data ("a study table has five rows for India",
-"The lesson lists drumbeats and rock carvings first, then messengers and pigeons…", "A boy…
-makes a list: she cooks well, she looks fine, she reads a lot"), a spatial "bag is in the table",
-a generic definition ("a more-than table gives the number of observations…"), or a concept
-question whose table's columns/categories the lesson's concept card teaches (mathematics-g4 ch14
-l2/l3/l5, mathematics-g5 ch15 a8/d1). None requires values off an undrawn table. One card left
-deliberately: `english-g2-ch5-l5-a6` ("check it against the list") — its body was reworded and
-reverted because the shorter paragraph made the lesson's checkpoint reveal `a6`'s instruction
-sentence instead of `a1`'s content sentence; it is a concept instruction with no answer, kept as a
-read lead.
+## #516 — hindi-g4-ch1-l1-d4 distractor now grammatical, why matches the option
 
-**Proved.**
-- `node tools/validate-pack.mjs` on all 6 rebuilt packs: **All good**; activity counts identical
-  before/after (english-g3 1189, mathematics-g4 1753, mathematics-g5 1801, mathematics-g6 1336,
-  mathematics-g8 1806, the-world-around-us-g4 1001), 0 added, 0 removed; changed cards are exactly
-  the 8 above.
-- `python3 tools/checkpoint-match.py --check`: 3,103 / no-answer 0 / echo 0 / reveal-ahead 12 /
-  restatement 1 — unchanged.
-- `node tools/lesson-audit.mjs`: 1,092 flagged — unchanged.
-- `play-lesson.mjs` at 390x844 on local build (port 8147), each played to the celebration:
-  - `mathematics-g4-ch14-l3` 42 steps, 16/16 — TARGET a7 reads "A subjects table shows 8 children
-    for Mathematics, 6 for Languages and 7 for Arts. Languages has its own row in the table."
-  - `mathematics-g4-ch14-l2` 43 steps, 13/15 — TARGET a7 reads the new prompt.
-  - `mathematics-g5-ch15-l1` 22 steps, 10/10 — TARGET t1 shows the new problem and its 3 steps,
-    Next bottom −248 px.
-  - `mathematics-g5-ch3-l5` 46 steps, 18/18; `mathematics-g6-ch5-l1` 51 steps, 16/16 (TARGET d4
-    reads the factors of 24 prompt); `mathematics-g8-ch2-l1` 50 steps, 17/17;
-    `the-world-around-us-g4-ch8-l3` 22 steps (TARGET a8 reads the new prompt);
-    `english-g3-ch11-l4` 22 steps, 12/12.
-- `work/qa/defects.json` #389 fixed with this evidence.
+**Before.** Option 1 "चिड़िया के पंखों की दोनों कोमल तरु" (ungrammatical, तरु = tree) and its why
+"गलत, क्योंकि पंखों की लंबाई संसार का अर्थ नहीं होती।" (explains "length of wings", a word the
+option never uses).
+
+**Changed.** `work/hindi-g4/ch01/deep.json` lesson 1 question 4 (shared source):
+- option 1 → "चिड़िया के पंखों का कोमल फैलाव" (the soft spread of the bird's wings);
+- its why → "गलत, क्योंकि पंखों का फैलाव संसार नहीं, उड़ान की एक बात है।"
+
+**After (rebuilt `hindi-g4` pack).** `hindi-g4-ch1-l1-d4` options (seeded shuffle): "चिड़िया के
+घोंसले के मज़बूत तिनके", "चिड़िया के पंखों का कोमल फैलाव", "चिड़िया के आसपास की पूरी दुनिया"
+(correct), "चिड़िया की उड़ान के हरे-भरे रंग"; why keyed by option text, no "पंखों की लंबाई" or
+"कोमल तरु" anywhere in the pack. Played at 390x844 with WRONG: picked "पंखों का कोमल फैलाव" and
+the sheet reads "अभी नहीं — गलत, क्योंकि पंखों का फैलाव संसार नहीं, उड़ान की एक बात है।"; lesson
+completes 29 steps, 10/10, celebrated.
+
+## Proved
+
+- `node tools/validate-pack.mjs` on both rebuilt packs: **All good**.
+- `python3 tools/checkpoint-match.py --check`: 3,103 / no-answer 0 / echo 0 / echo-prompt 9 /
+  reveal-ahead 12 / restatement 1 — unchanged.
+- `node tools/lesson-audit.mjs`: **1,092** flagged — unchanged.
+- `play-lesson.mjs` at 390x844 on local server (port 8148): `class6-science/ch6-l4` 23 steps,
+  9/9, celebrated, TARGET `science-ch6-l4-chk` read on screen; `hindi-g4/ch1-l1` 29 steps, 10/10,
+  celebrated, TARGET `hindi-g4-ch1-l1-d4` read on screen (WRONG feedback read).
+- Pack diffs are only these two lessons (+ `index.json` v-hashes, assembler's normal output).
+- `work/qa/defects.json` #515 and #516 fixed with this evidence.
 
 ## Left
 
-- **english-g2-ch5-l5-a6** kept as a read lead (checkpoint reveal tie, see above); not harmful.
-- `public/content/index.json` lost the per-book `v` hashes on rebuild (assemble-pack's normal
-  output; the publisher writes them back).
-- No new verify defects; the next verify pass re-tests #389 and the 8 cards live.
+- No new verify defects from the 19:00 report; both fixed.
+- Queue next for fix: teach **#16 → #22** as the brief says (teach's queue); design weekly wall
+  **20 Dec**; critics rotate; critic-maths skip `computed` cards (#513).
+- Disk 92% (16 G free).
 
 ## Publish
 
