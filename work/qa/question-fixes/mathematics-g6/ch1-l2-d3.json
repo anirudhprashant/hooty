@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch1-l2",
+ "id": "mathematics-g6-ch1-l2-d3",
+ "fails": [
+  "1  no-reason-given"
+ ],
+ "before": {
+  "prompt": "A robot makes groups with 1, 2, 4 and 8 blocks. Which next group follows the same pattern and why?",
+  "options": [
+   "10 blocks, because it adds two each time.",
+   "12 blocks, because it adds four each time.",
+   "16 blocks, because it doubles each time.",
+   "25 blocks, because it follows the square pattern."
+  ],
+  "answer": 2,
+  "explanation": "Doubling 8 gives 16, which is the next listed powers-of-2 term."
+ },
+ "after": {
+  "prompt": "Robot groups have 1, 2, 4 and 8 blocks. Which group comes next, and why?",
+  "options": [
+   "16 blocks, because each group doubles the one before.",
+   "12 blocks, because the count adds 4 each time.",
+   "10 blocks, because the count adds 2 each time.",
+   "25 blocks, because the next square number is 25."
+  ],
+  "answer": 0,
+  "explanation": "Each group doubles the one before: 1 → 2 → 4 → 8, so the next is 8 × 2 = 16 blocks, because 16 is the next power of 2.",
+  "why": {
+   "12 blocks, because the count adds 4 each time.": "Adding 4 to 8 gives 12, but the pattern doubles, it does not add 4.",
+   "10 blocks, because the count adds 2 each time.": "Adding 2 to 8 gives 10, but the pattern doubles, it does not add 2.",
+   "25 blocks, because the next square number is 25.": "25 follows the square numbers, not this doubling sequence; 8 × 2 = 16."
+  }
+ },
+ "why": "the old card had the right row of options but a bare explanation with no cause; the rewrite tightens the prompt and names each distractor's wrong rule"
+}

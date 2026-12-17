@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l2",
+ "id": "mathematics-g6-ch5-l2-a7",
+ "fails": [
+  "2  no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "In the sieve, what are all crossed-out numbers except 1?",
+  "options": [
+   "Composite numbers",
+   "Prime numbers",
+   "Twin primes",
+   "Rectangular arrangements"
+  ],
+  "answer": 0,
+  "explanation": "The crossed-out numbers, except 1, are composite numbers."
+ },
+ "after": {
+  "prompt": "In a sieve, 4, 6, 8, 9 and 10 are crossed out, while 1 is set aside. Why are those five crossed out?",
+  "options": [
+   "They each have exactly two factors, so they are prime.",
+   "They are all even numbers, so 2 divides each one.",
+   "They are all square numbers, so they cannot be prime.",
+   "They each have more than two factors, so they are composite."
+  ],
+  "answer": 3,
+  "explanation": "Composite numbers have more than two factors, so the sieve crosses them out; 9 = 3 × 3 is odd but still composite, which is why being even is not the reason. 1 is set aside because it has only one factor.",
+  "why": {
+   "They each have exactly two factors, so they are prime.": "Prime numbers are the ones left in the sieve, because they have exactly two factors.",
+   "They are all even numbers, so 2 divides each one.": "9 is odd, so not all crossed-out numbers are even.",
+   "They are all square numbers, so they cannot be prime.": "Only 4 and 9 are squares; 6, 8 and 10 are composite without being square."
+  }
+ },
+ "why": "the old card asked what the crossed-out numbers are called, a one-word recall; the rewrite asks why they are crossed out and makes 9 the counterexample to the even-number shortcut"
+}

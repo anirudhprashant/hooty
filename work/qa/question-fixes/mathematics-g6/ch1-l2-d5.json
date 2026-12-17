@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch1-l2",
+ "id": "mathematics-g6-ch1-l2-d5",
+ "fails": [
+  "1  no-reason-given"
+ ],
+ "before": {
+  "prompt": "A staircase shows 1, 2, 3, 5 and 8 steps. A child says the next is 10. What is the best correction?",
+  "options": [
+   "Use 10, because the list should count on by one.",
+   "Use 12, because the list should stay with even numbers.",
+   "Use 13, because this is the Virahānka-number sequence.",
+   "Use 16, because this is the powers-of-2 sequence."
+  ],
+  "answer": 2,
+  "explanation": "The Virahānka-number sequence continues from 8 to 13."
+ },
+ "after": {
+  "prompt": "A staircase has 1, 2, 3, 5 and 8 steps. A child says the next is 10. What is the best correction?",
+  "options": [
+   "Use 9, because the steps simply count on by one.",
+   "Use 13, because each term adds the two before it.",
+   "Use 12, because the steps always stay even.",
+   "Use 16, because the pattern doubles each time."
+  ],
+  "answer": 1,
+  "explanation": "This is the Virahānka-number sequence: 1 + 2 = 3, 2 + 3 = 5, 3 + 5 = 8, so the next is 5 + 8 = 13, because each term is the sum of the two before it.",
+  "why": {
+   "Use 9, because the steps simply count on by one.": "Counting on by one from 8 gives 9, but the gaps grow (2, 3, 5), so the pattern is not +1.",
+   "Use 12, because the steps always stay even.": "The sequence alternates odd and even; adding the two previous terms gives 13.",
+   "Use 16, because the pattern doubles each time.": "Doubling 8 gives 16, which is the powers-of-2 pattern, not this sequence."
+  }
+ },
+ "why": "the old card asked the same correction but its explanation merely announced 13 with no rule; the rewrite puts the sum-of-two-previous rule in the answer and in every wrong-option why"
+}

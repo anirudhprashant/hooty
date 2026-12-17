@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch1-exam",
+ "id": "mathematics-g6-ch1-l2-x2",
+ "fails": [
+  "1  no-reason-given"
+ ],
+ "before": {
+  "prompt": "The Virahānka-number card ends at 5. Which number should come immediately next?",
+  "options": [
+   "The next number is 6.",
+   "The next number is 7.",
+   "The next number is 8.",
+   "The next number is 13."
+  ],
+  "answer": 2,
+  "explanation": "8 is the next term after 5 in the Virahānka numbers."
+ },
+ "after": {
+  "prompt": "The Virahānka-number sequence begins 1, 2, 3, 5. What is the next number, and why?",
+  "options": [
+   "8, because each number is the sum of the two before it.",
+   "6, because the sequence adds 1 each time.",
+   "10, because 5 doubles.",
+   "13, because 5 + 8 = 13."
+  ],
+  "answer": 0,
+  "explanation": "1 + 2 = 3, 2 + 3 = 5, so the next is 3 + 5 = 8; each term is the sum of the two before it, because that is the Virahānka rule.",
+  "why": {
+   "6, because the sequence adds 1 each time.": "Adding 1 to 5 gives 6, but the last two terms before 5 are 2 and 3.",
+   "10, because 5 doubles.": "Doubling 5 gives 10, but the sequence adds the two previous terms.",
+   "13, because 5 + 8 = 13.": "13 comes after 8 (5 + 8), so it is not the next term."
+  }
+ },
+ "why": "the old card ended at 5 and asked for a bare number with four 'The next number is' options; the rewrite supplies the opening terms and asks for the rule"
+}

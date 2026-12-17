@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch1-l6",
+ "id": "mathematics-g6-ch1-l6-d2",
+ "fails": [
+  "1  no-reason-given"
+ ],
+ "before": {
+  "prompt": "The first three Koch snowflake shapes have 3, 12, and 48 line segments. What pattern do their counts show?",
+  "options": [
+   "The segment count is multiplied the same way each time.",
+   "The segment count grows by three each time.",
+   "The segment count stays the same each time.",
+   "The segment count drops by twelve each time."
+  ],
+  "answer": 0,
+  "explanation": "The changes from 3 to 12 and from 12 to 48 use the same multiplication."
+ },
+ "after": {
+  "prompt": "The first three Koch snowflake shapes have 3, 12 and 48 line segments. Which rule turns each count into the next?",
+  "options": [
+   "Multiply by 4 each time",
+   "Add 9 each time",
+   "Multiply by 3 each time",
+   "Add 12 each time"
+  ],
+  "answer": 0,
+  "explanation": "3 × 4 = 12 and 12 × 4 = 48, so each stage multiplies the segment count by 4, because every segment is replaced by 4 smaller segments.",
+  "why": {
+   "Add 9 each time": "3 + 9 = 12 works once, but 12 + 9 = 21, not 48.",
+   "Multiply by 3 each time": "3 × 3 = 9, not 12, so multiplying by 3 does not fit.",
+   "Add 12 each time": "3 + 12 = 15, not 12."
+  }
+ },
+ "why": "the old card asked what pattern the counts show with a wordy correct option; the rewrite asks for the rule and gives short numeric competitors that can each be checked against the three counts"
+}

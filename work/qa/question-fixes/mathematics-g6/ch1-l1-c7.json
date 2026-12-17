@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch1-l1",
+ "id": "mathematics-g6-ch1-l1-c7",
+ "fails": [
+  "1  no-reason-given"
+ ],
+ "before": {
+  "prompt": "A bus journey follows the same 4-minute pattern between each pair of stops. If the bus makes 5 such journeys, how many minutes does it travel?",
+  "options": [
+   "20",
+   "24",
+   "9",
+   "16"
+  ],
+  "answer": 0,
+  "explanation": "Each trip takes 4 minutes. There are 5 trips, all the same. Multiply the minutes for one trip by the number of trips. 4 x 5 = 20 minutes."
+ },
+ "after": {
+  "prompt": "A bus takes the same 4 minutes between each pair of stops. In 5 trips between stops, how many minutes does the bus travel?",
+  "options": [
+   "9 minutes",
+   "16 minutes",
+   "20 minutes",
+   "24 minutes"
+  ],
+  "answer": 2,
+  "explanation": "Five equal trips of 4 minutes each take 4 × 5 = 20 minutes, because equal groups of 4 minutes are multiplied by the 5 trips.",
+  "why": {
+   "9 minutes": "9 adds 4 and 5 instead of multiplying them.",
+   "16 minutes": "16 is 4 × 4, one trip too few.",
+   "24 minutes": "24 is 4 × 6, one trip too many."
+  }
+ },
+ "why": "the old prompt and explanation were fine arithmetic but lacked a because-clause; the rewrite keeps the same trip pattern, makes the wording self-contained, and names the add/miscount slips"
+}

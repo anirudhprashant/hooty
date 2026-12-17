@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch1-l5",
+ "id": "mathematics-g6-ch1-l5-d1",
+ "fails": [
+  "1  no-reason-given"
+ ],
+ "before": {
+  "prompt": "A path of tiles follows triangle, square, triangle, square. What should the next tile be, and why?",
+  "options": [
+   "The next triangle continues the order",
+   "The next square repeats the last shape",
+   "A new polygon starts another order",
+   "A different shape breaks the order"
+  ],
+  "answer": 0,
+  "explanation": "A triangle continues the repeated order of shapes."
+ },
+ "after": {
+  "prompt": "A path of tiles repeats: triangle, square, triangle, square, ... What will the 9th tile be?",
+  "options": [
+   "Square",
+   "Triangle",
+   "Pentagon",
+   "It cannot be told"
+  ],
+  "answer": 1,
+  "explanation": "The pattern repeats every 2 tiles: odd positions are triangles and even positions are squares. The 9th position is odd, so it is a triangle, because 9 ÷ 2 leaves remainder 1.",
+  "why": {
+   "Square": "The 9th is an odd position, so it matches the 1st, 3rd and 5th tiles, which are triangles.",
+   "Pentagon": "The pattern only uses triangles and squares, so no pentagon appears.",
+   "It cannot be told": "The repeating order is clear, so the 9th tile is determined."
+  }
+ },
+ "why": "the old card offered four sentence fragments about the next tile; the rewrite asks for the 9th tile so the child has to use the odd/even position rule"
+}

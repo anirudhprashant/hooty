@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch7-l6",
+ "id": "mathematics-g6-ch7-l6-a2",
+ "fails": [
+  "2  no-line-on-wrong-option",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Which fraction is greater: 9/5 or 5/9?",
+  "options": [
+   "9/5",
+   "5/9",
+   "They are equal",
+   "You cannot tell"
+  ],
+  "answer": 0,
+  "explanation": "With denominator 45, compare numerators 81 and 25. Since 81 is greater, 9/5 is greater."
+ },
+ "after": {
+  "prompt": "A classmate says 5/9 is greater than 9/5 because 9 is the larger number. What is the best correction?",
+  "options": [
+   "5/9 is greater, because 9 is bigger than 5.",
+   "They are equal, because the same digits are used.",
+   "9/5 is greater, because it is more than 1 while 5/9 is less than 1.",
+   "5/9 is greater, because a smaller denominator makes a fraction bigger."
+  ],
+  "answer": 2,
+  "explanation": "9/5 is greater. It is more than 1 because 9 > 5, while 5/9 is less than 1 because 5 < 9, so 9/5 is the larger fraction without needing a common denominator.",
+  "why": {
+   "5/9 is greater, because 9 is bigger than 5.": "9 is the denominator in 5/9, so 5 parts out of 9 is less than 1, not bigger than 9/5.",
+   "They are equal, because the same digits are used.": "The same two digits in different places do not make the fractions equal; 5/9 and 9/5 are reciprocals.",
+   "5/9 is greater, because a smaller denominator makes a fraction bigger.": "Here 9/5 has the smaller denominator 5, but it is 9/5 that is bigger; the numerator and denominator must be compared together."
+  }
+ },
+ "why": "the old card offered 9/5, 5/9, equal, cannot tell, a choice with two token permutations; the rewrite uses a classmate's error and asks for the comparison-to-1 reason"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch10-l4",
+ "id": "mathematics-g6-ch10-l4-a2",
+ "fails": [
+  "2  no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which token is positive?",
+  "options": [
+   "The green token",
+   "The red token",
+   "The empty pocket"
+  ],
+  "answer": 0,
+  "explanation": "Green tokens are positive, while red tokens are negative."
+ },
+ "after": {
+  "prompt": "A lift starts at floor 0. To show its moves, the attendant takes 3 green tokens and 2 red tokens. Each green token is +1 and each red token is −1. Which floor is the lift on now?",
+  "options": [
+   "5",
+   "1",
+   "−1",
+   "0"
+  ],
+  "answer": 1,
+  "explanation": "3 green tokens add +3 and 2 red tokens add −2. One green and one red cancel as a zero pair, leaving +1, so the lift is on floor 1.",
+  "why": {
+   "5": "5 adds all 3 + 2 tokens without letting the red tokens cancel the green ones.",
+   "−1": "This swaps the counts: 3 red and 2 green would give −1.",
+   "0": "Cancelling gives +1, not 0, because 3 green is one more than 2 red."
+  }
+ },
+ "why": "the old card asked which token is positive, a one-word definition lookup; the rewrite applies green=+1, red=−1 and zero pairs to a lift trip"
+}
