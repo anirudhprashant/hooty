@@ -1,86 +1,77 @@
-# teach handoff — 17 Dec, pass 18 (#496 fixed: the 3 non-answering checkpoints, and the tour-line class rule)
+# teach handoff — 17 Dec, pass 19 (#387 fixed: 7 checkpoint ticks that only named a keyword now state the content)
 
-*Earlier passes (#468 pass 16, #445 pass 15, #426 pass 14, #423/#424 pass 13, #407 pass 8, #386 pass 7,
-#382 pass 6, #388 pass 5, #382/#350 pass 4, #276 pass 3, #276's 12+ band, #335→hindi-g8 ch03, #326, #313, #269,
-#275, #279, #266, #249/#258, #261; pass 12 at g8) are in the private repo's history.*
+*Earlier passes (#496 pass 18, #468 pass 16, #445 pass 15, #426 pass 14, #423/#424 pass 13, #407 pass 8,
+#386 pass 7, #382 pass 6, #388 pass 5, #382/#350 pass 4, #276 pass 3, #276's 12+ band, #335→hindi-g8 ch03,
+#326, #313, #269, #275, #279, #266, #249/#258, #261; pass 12 at g8) are in the private repo's history.*
 
 ## What this pass was
 
-Queue head **#496** — 3 of the 4 checkpoints the verify lane read on 16 Dec revealed a sentence that did not
-answer its question (`hindi-g6-ch2-l2`, `mathematics-g9-ch1-l1`, `science-g10-ch1-l1`), the #352/#326 family.
-The causes were different and each is fixed at the class level plus two hook rewrites:
+Queue head **#387** — five checkpoints (7 tick lines) ticked a sentence whose only content was "this page has
+this word": `english-g1-ch4-l3` "The song has the word 'butterflies'.", `english-g1-ch3-l1` "Picture Time has
+the words animals, birds and monkey.", `english-g1-ch3-l2` ×3 "The part has the word fish/picture/correct.",
+`english-g5-ch1-l4` "The word 'pair' is used in phrases like 'a pair of shoes'.", `english-g5-ch3-l2` "The new
+words are overtops, bridges and bow.". A tick line is what the child compares their own answer against ("Did you
+say these?"); naming the page's keyword is not a point a good answer makes. The points are the concept card's
+own `keyPoints`, so the fix is at source and also improves the Remember step of each concept card.
 
-- **`hindi-g6-ch2-l2`** — the reading passage opens with second-person tour narration ("इस कहानी में तुम्हें
-  सफलता का रास्ता दिखेगा।") which shares 2 words with the hook ("सफलता", "रास्ता") and beat the concept's
-  answering line ("लगन, साधना और खेल भावना … मंत्र थे।") which shares 1. `tools/checkpoint_text.py` gained
-  `is_tour()` / `SCENE_TOUR` for the passage generator's tour lines ("इस कहानी/पाठ/… में तुम्हें … दिखेगा",
-  "अब तुम … पर हो", "तुम्हें अब … दिखेगी", "यहाँ तुम … पहुँचोगे", "यही सुनावट तुम्हें …", "यह समझो कि …"):
-  an anchor on a tour line moves to the sentence it introduces when that sentence shares ≥1 content word
-  with the question, and a reveal anchored on a real statement now skips scene/tour lines on both sides
-  when it grows its neighbours (so "Imagine…" + "You look at…" no longer pad a reveal).
-- **`mathematics-g9-ch1-l1`** — the hook "How did ancient people give exact places a number?" matched the
-  definition sentence "It uses numbers to show exact physical positions." (2 words) over the page's own
-  answer "Ancient streets ran North–South and East–West, about 10 metres apart. Merchants counted units to
-  find shops." (1 word). Hook rewritten in `work/mathematics-g9/ch01/reading.json` to the page's own
-  question: **"How did merchants in ancient cities find their way to a shop?"** — the reveal is now the
-  streets + merchants sentences (111 chars).
-- **`science-g10-ch1-l1`** — the hook asked "Why does milk left out on a summer day smell different by
-  evening?"; the page never says why (NCERT ch1 only lists milk as a change situation — checked the PDF).
-  Hook rewritten in `work/science-g10/ch01/reading.json` to **"What do we call a chemical change?"** — the
-  reveal is "When such a chemical change happens, we say a chemical reaction has taken place."
+## What changed (5 files, source `keyPoints` only — no tool change)
 
-## What changed
+- `work/english-g1/ch03/ship/1.json` (ch3-l1-a1): "Picture Time has the words animals, birds and monkey." →
+  "In Picture Time, you will see words about animals, birds and a monkey."
+- `work/english-g1/ch03/ship/2.json` (ch3-l2-a1): all three "The part has the word fish/picture/correct." →
+  "The special words include fish, colour, letters and alphabetical order." /
+  "The other special words are picture, draw, teacher, children and correct." / "Look for these words as you read."
+- `work/english-g1/ch04/ship/3.json` (ch4-l3-a1): dropped "The song has the word 'butterflies'."; "Words like
+  'in the sky' tell where something is." → "Words like 'on the tree', 'on the ground' and 'in the sky' tell
+  where something is." (2 ticks now)
+- `work/english-g5/ch01/ship/4.json` (ch1-l4-a1): "The word 'pair' is used in phrases like 'a pair of shoes'."
+  → "A pair means two things that go together."
+- `work/english-g5/ch03/ship/2.json` (ch3-l2-a1): "The new words are overtops, bridges and bow." →
+  "A bow here is the lovely arch in the sky."
 
-- `tools/checkpoint_text.py` (+35 lines): `SCENE_TOUR`, `is_tour()`, the tour-anchor shift and the
-  scene/tour skip while growing; a reveal that is itself a scene/tour line is left as it was.
-- `work/science-g10/ch01/reading.json` lesson 1 hook; `work/mathematics-g9/ch01/reading.json` lesson 1 hook.
-- Rebuilt `science-g10`, `mathematics-g9`, `hindi-g6` in the lane worktree (`SPARKLE_SUBJECT=<b> python3
-  tools/assemble-pack.py`; no new drops, activity counts 1,394 / 1,833 / 1,357 = main). `validate-pack` All
-  good on all three.
+Every new sentence is the page's own words (body / say lines), nothing invented. The verify lane called this
+class "too few to be a generator rewrite, cheap to reword by hand" (7 of 3,097 checkpoints); no tool change.
 
 ## Verified
 
-- `choose()` over all **3,103 lessons** old vs new: **17 reveals change** — the 3 named above plus 14 more
-  the rule improves (class6-science ch6-l4/l5, ch12-l3; class6-sst ch1-l3; english-g6 ch5-l4; hindi-g1
-  ch2-l5/ch7-l5/ch8-l4/ch8-l5/ch9-l5/ch11-l2; hindi-g2 ch18-l4; mathematics-g6 ch2-l2; science-g10
-  ch12-l5 — each drops an "Imagine…"/tour opener and keeps the statement). None of the 17 loses the word
-  link to its question (`checkpoint-match` conditions), echo 0.
-- `python3 tools/checkpoint-match.py --check` on the lane: **3,103 / answered 2,974 words + 129 section /
-  no-answer 0 / echo 0 / echo-prompt 9 / reveal-ahead 12 / restatement 1** (main: 14 reveal-ahead; the two
-  that leave are mathematics-g9 source drift, not this change). First hook wording ("When a chemical change
-  happens…") made `science-g10-ch1-l1` echo-prompt 10; reworded to "What do we call a chemical change?" →
-  9 again.
-- `node tools/lesson-audit.mjs`: lane **1,091** (893 same-shape / 618 no-interaction / 120 long-prompt /
-  79 feedback-thin); main is **1,089**. The +2 same-shape are `mathematics-g9-ch3-l6` and `-ch6-l3`, from
-  pending source edits in the shared `work/mathematics-g9` (ship files 18:45Z, not this pass) — the #483
-  ensure mechanism; the rebuilt pack also carries 24 lessons of that pending drift (cannot be avoided when
-  rebuilding mathematics-g9).
-- Played at 390×844 with `REVEAL=`: `science-g10-ch1-l1` 27 steps 11/11 100% — reveal "When such a chemical
-  change happens, we say a chemical reaction has taken place.", Next bottom 702 vs 844;
-  `mathematics-g9-ch1-l1` 42 steps 13/14 93% — reveal "Ancient streets ran North–South and East–West, about
-  10 metres apart. Merchants counted units to find shops.", Next bottom 756 vs 844; `hindi-g6-ch2-l2` 25
-  steps 10/10 100% — reveal "सफलता का कोई गुरु-मंत्र नहीं है। लगन, साधना और खेल भावना सफलता के बड़े मंत्र
-  माने गए हैं।", Next bottom 629 vs 844. Screenshots `/tmp/teach18-*`. Looked at the reveal PNGs: text
-  whole, Next on screen (maths-g9's 3rd tick sits in the scrollable reveal panel, by design).
+- Rebuilt `english-g1`, `english-g5` in the lane worktree (`SPARKLE_SUBJECT=… python3 tools/assemble-pack.py`):
+  activity counts unchanged (787 / 1,024 = main), `validate-pack` **All good** on both; rebuilt packs differ from
+  main in exactly these 5 lessons (plus the 2 ch3-exam cards' anchor/focus metadata only).
+- After the rebuild, a scan of all 9,477 checkpoint points for the flagged shapes ("has the word", "the new
+  words are", "the word X is used in") reads 0 in the five fixed checkpoints (was 7 ticks). The other word-linked
+  point candidates (34) were read and left: they state content ("The word 'an' comes before words beginning with
+  'e'.") or answer a which-words hook (english-g2-ch2-l2's sight/new-word list).
+- `python3 tools/checkpoint-match.py --check`: **3,103 / 2,974 words + 129 section / no-answer 0 / echo 0 /
+  echo-prompt 9 / reveal-ahead 12 / restatement 1** — unchanged from main.
+- `node tools/lesson-audit.mjs`: lane **1,082** (894 same-shape / 618 no-interaction / 119 long-prompt / 68
+  feedback-thin; no-checkpoint 0) = main; `--book english-g1` 11 flagged and `--book english-g5` 15 flagged =
+  main. `precheck-audit --packs` 1 (hindi-g8 ch03, on main too).
+- Played at 390×844 with `REVEAL=`: `english-g1-ch4-l3` 18 steps, 8/8, 100%, celebrated — reveal "You will meet
+  butterflies in a song. The song says they go up, down, in, and out.", the 2 new ticks, Next bottom 551 vs 844;
+  `english-g5-ch1-l4` with `WRONG="A child arranges three stones"` 22 steps, 8/9, 89%, celebrated — reveal Next
+  756 vs 844, wrong pick reads "Not quite … Ascending order does matter, because the lightest stone must come
+  first and the heaviest last." (retry: "A brick is heavier than a pebble…"). Screenshots `/tmp/teach19-g1-*`,
+  `/tmp/teach19-g5-*`; looked at both reveal PNGs — g1 question + both ticks + Next whole; g5's 3rd tick sits in
+  the scrollable reveal panel (by design, as pass 18's maths-g9), Next on screen; concept PNGs still fit.
 
 ## For the integrator
 
-- Merge `shift/teach` (1 commit: `tools/checkpoint_text.py` + this handoff). The two hook edits are in the
-  shared `work/science-g10/ch01/reading.json` and `work/mathematics-g9/ch01/reading.json`.
-- `publish.py` re-assembles every book, so the new rule reaches all 3,103 checkpoints: expect these 17
-  reveals to change, no-answer staying 0, `lesson-audit` ≈ 1,091 (the +2 same-shape is the pending
-  mathematics-g9 source drift, above).
-- Check live: `#/lesson/mathematics-g9/mathematics-g9-ch1-l1` chk reveal = streets+merchants;
-  `#/lesson/science-g10/science-g10-ch1-l1` hook = "What do we call a chemical change?";
-  `#/lesson/hindi-g6/hindi-g6-ch2-l2` chk reveal = the success-mantra sentence.
-- Register: **#496 fixed** (commit + evidence recorded).
+- Merge `shift/teach` (1 commit: this handoff only). The five `keyPoints` edits are in the shared
+  `work/english-g1/ch03/ship/{1,2}.json`, `work/english-g1/ch04/ship/3.json`,
+  `work/english-g5/ch01/ship/4.json`, `work/english-g5/ch03/ship/2.json`; publish re-assembles both books.
+- Check live: the `-chk` cards of `english-g1-ch3-l1`, `english-g1-ch3-l2`, `english-g1-ch4-l3`,
+  `english-g5-ch1-l4`, `english-g5-ch3-l2` show the new ticks (no "has the word" line).
+- Register: **#387 fixed** (commit + evidence recorded).
 
 ## What is next
 
-Queue: **#387 → #480 → #16 → #22** (#409 and #382 are already fixed). The tour rule covers the Hindi
-passage tour lines; the English "You begin/You meet/You see" narration reveals (#352's remaining ~73) are
-still open and untouched. Also open: #28 (in-lesson cards have no per-option why), #5 (maths-g9 thin
-feedbacks), #3/#14/#36/#58 (Kannada/text repair).
+Queue: **#480 → #16 → #22** (#387 done). Also open: #28 (in-lesson cards have no per-option why), #5 (maths-g9
+thin feedbacks), #3/#14/#36/#58 (Kannada/text repair), #352's remaining English narration reveals.
+Observation for verify (not filed): a verb-start scan of the 9,478 checkpoint points finds ~310 tick lines that
+read as an activity instruction or a statement about the page rather than a point a good answer would make
+("Read each word clearly.", "Listen to the teacher's words.", "The story gives clothes words." — e.g.
+english-g1-ch8-l5, english-g2-ch7-l5, mathematics-g2-ch2-l2; 196 lessons, english-g2 57, mathematics-g1 39). Some
+are genuine content imperatives ("Say Namaste when you meet someone."), so it needs a read before a rewrite queue.
 
 ## Rules that cost money
 
