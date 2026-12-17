@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l6",
+ "id": "mathematics-g10-ch4-l6-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A pole is on the boundary of a circular park with diameter 13 metres. Its gate distances are x metres and x + 7 metres. Which equation follows from Pythagoras?",
+  "options": [
+   "(x + 7)² + x² = 13²",
+   "x² + 7² = 13²",
+   "(x + 7)² − x² = 13²",
+   "(x + 7)² + x² = 13"
+  ],
+  "answer": 0,
+  "explanation": "Pythagoras adds the squares of the two gate distances."
+ },
+ "after": {
+  "prompt": "A pole at the edge of a circular park of diameter 13 m has two gate paths of x m and (x + 7) m meeting at a right angle. Which equation follows from Pythagoras?",
+  "options": [
+   "x² + 7² = 13²",
+   "(x + 7)² − x² = 13²",
+   "(x + 7)² + x² = 13²",
+   "2x² + 7² = 13²"
+  ],
+  "answer": 2,
+  "explanation": "The two gate paths are perpendicular legs, and the diameter 13 m is the hypotenuse, so Pythagoras gives (x + 7)² + x² = 13² because the legs' squares add to the hypotenuse's square.",
+  "why": {
+   "x² + 7² = 13²": "x² + 7² ignores the cross term 14x in (x + 7)².",
+   "(x + 7)² − x² = 13²": "Pythagoras adds the squares of the two legs; subtracting gives a difference, not the hypotenuse squared.",
+   "2x² + 7² = 13²": "2x² + 7² is not (x + 7)² + x²; expanding (x + 7)² gives x² + 14x + 49."
+  }
+ },
+ "why": "the old wrong options were reorderings of the same symbols; the new ones include the missing cross term and the doubled-square error"
+}

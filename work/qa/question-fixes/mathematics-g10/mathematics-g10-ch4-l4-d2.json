@@ -3,35 +3,35 @@
  "lesson": "mathematics-g10-ch4-l4",
  "id": "mathematics-g10-ch4-l4-d2",
  "fails": [
-  "options-are-permutations",
-  "no-reason-given"
+  "no-reason-given",
+  "options-are-permutations"
  ],
  "before": {
-  "prompt": "A repair shop needs the roots of 2x² − 5x + 3 = 0. Which factor pair follows from splitting the middle term?",
-  "options": [
-   "(2x − 3) and (x − 1)",
-   "(2x + 3) and (x + 1)",
-   "(2x − 1) and (x − 3)",
-   "(2x + 1) and (x + 3)"
-  ],
-  "answer": 0,
-  "explanation": "Splitting −5x as −2x −3x gives these two factors."
- },
- "after": {
   "prompt": "A repair shop needs the roots of 2x² − 5x + 3 = 0 to set a price. Which pair of roots is correct?",
   "options": [
+   "x = −1 and x = −3/2",
    "x = 1 and x = 3/2",
    "x = 1 and x = 3",
-   "x = −1 and x = −3/2",
    "x = 1/2 and x = 3"
   ],
-  "answer": 0,
-  "explanation": "Splitting −5x as −2x − 3x gives (2x − 3)(x − 1). Setting each factor to zero gives x = 3/2 and x = 1.",
+  "answer": 1,
+  "explanation": "Splitting −5x as −2x − 3x gives (2x − 3)(x − 1). Setting each factor to zero gives x = 3/2 and x = 1."
+ },
+ "after": {
+  "prompt": "By factorising, solve 2x² − 5x + 3 = 0. Which values are the roots?",
+  "options": [
+   "1 and 3",
+   "−1 and −3/2",
+   "1/2 and 2/3",
+   "1 and 3/2"
+  ],
+  "answer": 3,
+  "explanation": "Splitting −5x as −2x − 3x gives (2x − 3)(x − 1). Setting each factor to zero gives x = 3/2 and x = 1, because a product is zero only when a factor is zero.",
   "why": {
-   "x = 1 and x = 3": "3 is the constant in the factor 2x − 3; solving 2x − 3 = 0 gives 3/2.",
-   "x = −1 and x = −3/2": "Both signs are flipped; substituting either gives a positive value, not zero.",
-   "x = 1/2 and x = 3": "The factor (2x − 3) gives x = 3/2, and (x − 1) gives x = 1."
+   "1 and 3": "3 comes from the factor 2x − 3; solving 2x − 3 = 0 gives 3/2, not 3.",
+   "−1 and −3/2": "Both signs are reversed; substituting −1 gives 2 + 5 + 3 = 10, not zero.",
+   "1/2 and 2/3": "These invert each root; the factors give 1 and 3/2."
   }
  },
- "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+ "why": "the old options shared the same token set; the new distractors are distinct wrong root pairs with specific causes"
 }

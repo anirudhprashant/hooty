@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch11-l4",
+ "id": "mathematics-g10-ch11-l4-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A round pizza has a small curved piece APB cut from one side. Which calculation gives this piece’s area?",
+  "options": [
+   "the triangle OAB area minus the sector OAPB area",
+   "the sector OAPB area minus the triangle OAB area",
+   "the circle area minus the sector OAPB area",
+   "the circle area minus the triangle OAB area"
+  ],
+  "answer": 1,
+  "explanation": "This subtracts the triangle from the sector to leave the minor segment."
+ },
+ "after": {
+  "prompt": "A pizza has centre O. A small piece APB is cut off by chord AB and arc APB. Which calculation gives the area of this minor segment?",
+  "options": [
+   "Subtract the triangle OAB from the sector OAPB.",
+   "Subtract the sector OAPB from the circle.",
+   "Subtract the triangle OAB from the circle.",
+   "Subtract triangle OAB from the major sector OAQB."
+  ],
+  "answer": 0,
+  "explanation": "The minor segment is the part of sector OAPB left after removing triangle OAB, so its area is sector area minus triangle area because the triangle is the only part inside the sector that is not segment.",
+  "why": {
+   "Subtract the sector OAPB from the circle.": "Sector OAPB removed from the circle leaves the major region, not the minor segment.",
+   "Subtract the triangle OAB from the circle.": "Removing only the triangle from the circle leaves most of the circle, not the small segment.",
+   "Subtract triangle OAB from the major sector OAQB.": "The major sector is the wrong starting piece; the minor segment lies in the minor sector OAPB."
+  }
+ },
+ "why": "the old card's options were sector/triangle subtraction permutations; the new ones keep the same fact but phrase each as a distinct mistake"
+}

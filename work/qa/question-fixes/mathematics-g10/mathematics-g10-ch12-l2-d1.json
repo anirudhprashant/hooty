@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch12-l2",
+ "id": "mathematics-g10-ch12-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A tin joins a cylinder and hemisphere at their flat faces. Which areas count for the outside?",
+  "options": [
+   "Add the cylinder’s total area and the hemisphere’s total area.",
+   "Add the cylinder’s curved area and the hemisphere’s curved area.",
+   "Add the cylinder’s curved area and the hemisphere’s flat circle.",
+   "Add the cylinder’s flat circle and the hemisphere’s curved area."
+  ],
+  "answer": 1,
+  "explanation": "Both curved surfaces remain visible."
+ },
+ "after": {
+  "prompt": "A tin is made by joining a cylinder and a hemisphere at one flat circular face. Which surfaces are visible on the outside?",
+  "options": [
+   "The cylinder's two flat ends and the hemisphere's dome.",
+   "The cylinder's curved side and the hemisphere's dome.",
+   "The cylinder's curved side and one flat end.",
+   "The hemisphere's flat face and the cylinder's curved side."
+  ],
+  "answer": 1,
+  "explanation": "The flat circle where the two solids meet is hidden inside the join, so only the cylinder's curved side and the hemisphere's curved dome show because those are the exposed surfaces.",
+  "why": {
+   "The cylinder's two flat ends and the hemisphere's dome.": "One flat end is covered by the hemisphere, so it is not visible; the join hides it.",
+   "The cylinder's curved side and one flat end.": "This drops the hemisphere's dome and leaves the hidden flat end showing.",
+   "The hemisphere's flat face and the cylinder's curved side.": "The hemisphere's flat face is the glued join, hidden inside, not an outside surface."
+  }
+ },
+ "why": "the old options were four permutations of 'curved/flat surfaces add'; the new ones describe distinct surface errors"
+}

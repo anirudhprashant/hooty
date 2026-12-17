@@ -3,35 +3,35 @@
  "lesson": "mathematics-g10-ch4-l4",
  "id": "mathematics-g10-ch4-l4-d4",
  "fails": [
-  "options-are-permutations",
-  "no-reason-given"
+  "no-reason-given",
+  "options-are-permutations"
  ],
  "before": {
-  "prompt": "Two switches use factors (2x + 1) and (3x − 2). Which pair makes both factors zero?",
-  "options": [
-   "2x + 1 = 0 and 3x − 2 = 0",
-   "2x − 1 = 0 and 3x + 2 = 0",
-   "2x + 1 = 0 and 3x + 2 = 0",
-   "2x − 1 = 0 and 3x − 2 = 0"
-  ],
-  "answer": 0,
-  "explanation": "Each linear factor must equal zero to find the roots."
- },
- "after": {
   "prompt": "A switch's circuit value is (2x + 1)(3x − 2). For which values of x is the value zero?",
   "options": [
-   "x = −1/2 and x = 2/3",
-   "x = 1/2 and x = −2/3",
+   "x = 1/2 and x = 2/3",
    "x = −2 and x = 3",
-   "x = 1/2 and x = 2/3"
+   "x = −1/2 and x = 2/3",
+   "x = 1/2 and x = −2/3"
   ],
-  "answer": 0,
-  "explanation": "A product is zero when a factor is zero. 2x + 1 = 0 gives x = −1/2, and 3x − 2 = 0 gives x = 2/3.",
+  "answer": 2,
+  "explanation": "A product is zero when a factor is zero. 2x + 1 = 0 gives x = −1/2, and 3x − 2 = 0 gives x = 2/3."
+ },
+ "after": {
+  "prompt": "A circuit's value is (2x + 1)(3x − 2). For which values of x is the value zero?",
+  "options": [
+   "1/2 and 3",
+   "−1/2 and 2/3",
+   "−2 and 3",
+   "−1/2 and −2/3"
+  ],
+  "answer": 1,
+  "explanation": "A product is zero only when either factor is zero, so 2x + 1 = 0 gives x = −1/2 and 3x − 2 = 0 gives x = 2/3.",
   "why": {
-   "x = 1/2 and x = −2/3": "Both signs are reversed; substituting gives non-zero products.",
-   "x = −2 and x = 3": "These are the constant numbers in the factors, not the solutions of the factors set to zero.",
-   "x = 1/2 and x = 2/3": "The first sign is wrong: 2x + 1 = 0 gives x = −1/2, not 1/2."
+   "1/2 and 3": "1/2 is the wrong sign for 2x + 1 = 0, and 3 is the constant in the other factor, not its root.",
+   "−2 and 3": "−2 and 3 are the constant terms, not the values that make the factors zero.",
+   "−1/2 and −2/3": "Only the first sign is right; 3x − 2 = 0 gives +2/3, not −2/3."
   }
  },
- "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+ "why": "the old options shared a token set; the new ones separate sign errors and constant-term confusion"
 }

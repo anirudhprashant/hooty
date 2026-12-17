@@ -3,36 +3,35 @@
  "lesson": "mathematics-g10-ch7-l6",
  "id": "mathematics-g10-ch7-l6-a2",
  "fails": [
-  "recall-only",
   "no-reason-given",
-  "no-line-on-wrong-option"
+  "recall-only"
  ],
  "before": {
-  "prompt": "Which formula gives the distance between P(x1, y1) and Q(x2, y2)?",
-  "options": [
-   "The distance formula",
-   "The mid-point formula",
-   "The internal section formula",
-   "The special distance formula"
-  ],
-  "answer": 0,
-  "explanation": "The distance formula gives the distance between P and Q."
- },
- "after": {
   "prompt": "What is the distance between P(0, 0) and Q(3, 4)?",
   "options": [
-   "5",
    "7",
+   "5",
    "25",
    "1"
   ],
-  "answer": 0,
-  "explanation": "Using the distance formula, PQ = √[(3 − 0)² + (4 − 0)²] = √(9 + 16) = √25 = 5.",
+  "answer": 1,
+  "explanation": "Using the distance formula, PQ = √[(3 − 0)² + (4 − 0)²] = √(9 + 16) = √25 = 5."
+ },
+ "after": {
+  "prompt": "A grid point is exactly 5 units from the origin (0, 0). Which coordinates fit?",
+  "options": [
+   "(3, 5)",
+   "(3, 4)",
+   "(4, 4)",
+   "(2, 5)"
+  ],
+  "answer": 1,
+  "explanation": "Using the distance formula, (3, 4) gives √(3² + 4²) = √(9 + 16) = √25 = 5, so it is exactly 5 units from (0, 0).",
   "why": {
-   "7": "This adds 3 and 4; the distance uses squares and a square root.",
-   "25": "This is 9 + 16 before taking the square root.",
-   "1": "This subtracts 4 − 3, which is not the distance between the points."
+   "(3, 5)": "(3, 5) gives √(9 + 25) = √34, which is more than 5.",
+   "(4, 4)": "(4, 4) gives √(16 + 16) = √32, not 5.",
+   "(2, 5)": "(2, 5) gives √(4 + 25) = √29, not 5."
   }
  },
- "why": "the old card tested recall or a permutation; the replacement asks for reasoning and gives a line for each wrong option."
+ "why": "the old card asked for the distance 5 in the recall-flagged frame; the new one asks which point is 5 units away, so the formula must be checked against candidates"
 }

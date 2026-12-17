@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch12-l6",
+ "id": "mathematics-g10-ch12-l6-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A toy has a cone on a hemisphere. How do we find the space left inside its cylinder?",
+  "options": [
+   "Subtract the cylinder volume from the hemisphere and cone volumes.",
+   "Add the hemisphere and cone volumes to the cylinder volume.",
+   "Add only the hemisphere volume to the cylinder volume.",
+   "Subtract the hemisphere and cone volumes from the cylinder volume."
+  ],
+  "answer": 3,
+  "explanation": "This matches the rule: cylinder volume minus the toy’s volume."
+ },
+ "after": {
+  "prompt": "A toy is a hemisphere of radius 2 cm with a cone of height 2 cm on top. It sits inside a cylinder of radius 2 cm and height 4 cm. What volume is left inside the cylinder?",
+  "options": [
+   "16π cm³",
+   "8π cm³",
+   "24π cm³",
+   "4π cm³"
+  ],
+  "answer": 1,
+  "explanation": "The cylinder has volume π(2)²(4) = 16π cm³. The toy has hemisphere volume (2/3)π(2)³ = 16π/3 and cone volume (1/3)π(2)²(2) = 8π/3, totaling 8π. The space left is 16π − 8π = 8π cm³ because the toy's volume is subtracted from the cylinder.",
+  "why": {
+   "16π cm³": "16π cm³ is the whole cylinder, with nothing subtracted for the toy.",
+   "24π cm³": "24π cm³ adds the toy to the cylinder instead of subtracting it.",
+   "4π cm³": "4π cm³ is too small; the toy takes 8π of the 16π cylinder, leaving 8π."
+  }
+ },
+ "why": "the old options were subtraction-order permutations; the new card computes the cylinder-minus-toy volume with the lesson's 2 cm/4 cm model"
+}

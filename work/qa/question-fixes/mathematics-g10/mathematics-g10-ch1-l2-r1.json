@@ -1,0 +1,32 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch1-l2",
+ "id": "mathematics-g10-ch1-l2-r1",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Assertion (A): Every composite number can be factorised as a product of primes.\nReason (R): Every positive integer can be written as a product of its prime factors.",
+  "options": [
+   "Both A and R are true, but R is not the correct explanation of A.",
+   "A is false but R is true.",
+   "Both A and R are true, and R is the correct explanation of A.",
+   "A is true but R is false."
+  ],
+  "answer": 2,
+  "explanation": "Both statements are true, and the general prime-factor fact explains the composite-number statement."
+ },
+ "after": {
+  "prompt": "Assertion (A): Every composite number can be written as a product of primes.\nReason (R): Repeatedly dividing by the smallest prime factor breaks the number into prime factors.",
+  "options": [
+   "Both A and R are true, and R is the correct explanation of A.",
+   "Both A and R are true, but R is not the correct explanation of A.",
+   "A is true but R is false.",
+   "A is false but R is true."
+  ],
+  "answer": 0,
+  "explanation": "Dividing repeatedly by the smallest prime factor must end in primes, so the process explains why every composite number has a prime factorisation; both statements are true and R explains A."
+ },
+ "why": "the old reason said every positive integer is a product of primes, which is false for 1; the new reason gives the actual repeated-division explanation"
+}

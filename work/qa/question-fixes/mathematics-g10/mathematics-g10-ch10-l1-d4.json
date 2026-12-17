@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch10-l1",
+ "id": "mathematics-g10-ch10-l1-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A line first touches a circle at one point, then moves across it. What should happen to its common points?",
+  "options": [
+   "They change from one to zero.",
+   "They change from two to one.",
+   "They stay at one all the time.",
+   "They change from one to two."
+  ],
+  "answer": 3,
+  "explanation": "A tangent has one common point, while a secant has two."
+ },
+ "after": {
+  "prompt": "A line touches a circle at one point, then moves across and cuts it. How many common points does the line have before and after?",
+  "options": [
+   "It begins with two common points, then drops to one.",
+   "It keeps exactly one common point throughout.",
+   "It loses its only common point as it moves in.",
+   "It starts with one common point and ends with two."
+  ],
+  "answer": 3,
+  "explanation": "Touching once makes the line a tangent, and cutting across makes it a secant, so the count goes from one common point to two because it now passes through the circle.",
+  "why": {
+   "It begins with two common points, then drops to one.": "This reverses the move: a tangent has one point, and cutting across a circle gives two.",
+   "It keeps exactly one common point throughout.": "Only a tangent keeps one point; once it moves inside, it meets the circle twice.",
+   "It loses its only common point as it moves in.": "The line is moving into the circle, so it gains a second point rather than losing the first."
+  }
+ },
+ "why": "the old options were 'one to zero/two...' permutations; the new ones phrase the wrong changes as distinct misconceptions"
+}

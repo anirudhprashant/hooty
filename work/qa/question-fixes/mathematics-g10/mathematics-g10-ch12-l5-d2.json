@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch12-l5",
+ "id": "mathematics-g10-ch12-l5-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The shed has a cuboid surmounted by a half cylinder. Its base measures 7 metres by 15 metres. The cuboidal portion is 8 metres high. Which calculation gives its volume?",
+  "options": [
+   "Use only the half cylinder's volume, because the cuboid adds none.",
+   "Subtract the half cylinder's volume from the cuboid's volume.",
+   "Add the cuboid's volume and the half cylinder's volume.",
+   "Use only the cuboid's volume, because the half cylinder adds none."
+  ],
+  "answer": 2,
+  "explanation": "The shed's volume is the cuboid's volume plus the half cylinder's volume."
+ },
+ "after": {
+  "prompt": "A shed has a cuboid base 7 m by 15 m and 8 m high, with a half cylinder of radius 3.5 m on top. Which expression gives the shed's volume?",
+  "options": [
+   "7×15×8 + π(7)²×15",
+   "7×15×8 + ½π(3.5)²×15",
+   "7×15×8",
+   "π(3.5)²×15"
+  ],
+  "answer": 1,
+  "explanation": "The solid is a cuboid plus a half cylinder, so their volumes add: 7×15×8 for the cuboid and ½π(3.5)²×15 for the half cylinder, because the half-cylinder volume is half of πr²h.",
+  "why": {
+   "7×15×8 + π(7)²×15": "This uses the 7 m width as the radius and a full cylinder; the roof is only half a cylinder with radius 3.5 m.",
+   "7×15×8": "This uses the cuboid alone and ignores the half cylinder on top.",
+   "π(3.5)²×15": "This ignores the cuboid and also treats the half cylinder as a full one."
+  }
+ },
+ "why": "the old options were permutations of 'use only/add/subtract'; the new one gives a real expression with the half factor"
+}

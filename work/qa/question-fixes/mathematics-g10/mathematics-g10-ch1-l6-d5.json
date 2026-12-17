@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch1-l6",
+ "id": "mathematics-g10-ch1-l6-d5",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The proof has √3 = 5 − a/b. Why is this a contradiction?",
+  "options": [
+   "The right side is rational, but √3 is irrational.",
+   "The right side has no square root, so equality cannot be checked.",
+   "The right side is irrational, but √3 is rational.",
+   "Both sides are rational, so the original assumption is true."
+  ],
+  "answer": 0,
+  "explanation": "The equality makes rational √3, which clashes with its irrationality."
+ },
+ "after": {
+  "prompt": "A proof reaches √3 = 5 − a/b, where a and b are integers. What does this equation contradict?",
+  "options": [
+   "5 is an integer, but a/b is only a fraction.",
+   "√3 is rational, but a/b is irrational.",
+   "√3 is irrational, but 5 − a/b is rational.",
+   "a and b are coprime, but 5 has a factor of 5."
+  ],
+  "answer": 2,
+  "explanation": "Since 5 and a/b are rational, their difference 5 − a/b is rational. The equation would make √3 equal to a rational number, which contradicts the fact that √3 is irrational.",
+  "why": {
+   "5 is an integer, but a/b is only a fraction.": "Both facts are true, but neither contradicts the equation by itself.",
+   "√3 is rational, but a/b is irrational.": "This reverses the roles: √3 is irrational and a/b is rational.",
+   "a and b are coprime, but 5 has a factor of 5.": "Coprimality is an assumption of the proof, not the contradiction the equation creates."
+  }
+ },
+ "why": "the old options were four rewordings of the same sentence; the new one asks which side is rational and why that clashes with √3"
+}
