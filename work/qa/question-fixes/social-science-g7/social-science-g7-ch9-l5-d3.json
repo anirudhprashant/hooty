@@ -1,0 +1,43 @@
+{
+ "book": "social-science-g7",
+ "lesson": "social-science-g7-ch9-l5",
+ "id": "social-science-g7-ch9-l5-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A guide says that all people in ancient Greece could vote. Which detail would correct this broad claim?",
+  "options": [
+   "In some parts, women, workers and slaves could not vote.",
+   "In some parts, women and workers could vote but slaves could not.",
+   "In some parts, women, workers and slaves could vote.",
+   "In some parts, slaves could vote but women and workers could not."
+  ],
+  "answer": 0,
+  "explanation": "This gives the exact groups excluded and keeps the “some parts” limit.",
+  "why": {
+   "In some parts, women, workers and slaves could vote.": "This reverses the fact by making all three groups able to vote.",
+   "In some parts, women and workers could vote but slaves could not.": "This wrongly allows women to vote, although they could not.",
+   "In some parts, slaves could vote but women and workers could not.": "This wrongly allows slaves to vote, although they could not."
+  }
+ },
+ "after": {
+  "prompt": "A guide says that all people in ancient Greece could vote. Which detail would correct this broad claim?",
+  "options": [
+   "In some parts, women, workers and slaves could not vote.",
+   "In some parts, women and workers could vote, but slaves could not.",
+   "In some parts, all three groups could vote freely.",
+   "In some parts, slaves could vote, while women and workers could not."
+  ],
+  "answer": 0,
+  "explanation": "The lesson says that in some parts of ancient Greece women, workers and slaves could not vote, which is why the guide's claim about all people is too broad.",
+  "why": [
+   "The lesson says that in some parts of ancient Greece women, workers and slaves could not vote, which is why the guide's claim about all people is too broad.",
+   "This allows women to vote, but the lesson says women, workers and slaves could not vote in some parts.",
+   "This reverses the fact by making all three groups able to vote.",
+   "This allows slaves to vote, but the lesson says slaves could not vote in some parts."
+  ]
+ },
+ "why": "the options were mirrored 'could/could not' permutations; reworded so no pair shares a token bag and the feedback names the specific excluded group."
+}
