@@ -1,5 +1,5 @@
 {
- "next": 525,
+ "next": 526,
  "items": [
   {
    "id": 1,
@@ -10709,6 +10709,17 @@
    "fix_evidence": "source edit work/science-g8/ch01/ship/3.json a8: items now \"Learn that everything is made of tiny particles.\" -> \"Find out that particles move freely in gases.\" -> \"Understand why water boils at a certain temperature.\", explanation matches; all three facts taught in the card above (pages 2 and 4); played order card at 390x844 chips whole, Next -344/-357, lesson 24 steps 10/10 celebrated; checkpoint-match 3,103/no-answer 0/echo 0/reveal-ahead 12 unchanged; lesson-audit 1,091 unchanged.",
    "verified_at": "2026-12-17 23:22",
    "verify_evidence": "live hooty.org build 47b235fb: science-g8-ch1-l3-a8 items are 'Learn that everything is made of tiny particles.' -> 'Find out that particles move freely in gases.' -> 'Understand why water boils at a certain temperature.' and concept a1 pages now state particles move freely in gases and why water boils; lesson played 24 steps 10/10 100% celebrated."
+  },
+  {
+   "id": 525,
+   "title": "Kannada g10 ch8 line break splits ಎಂದೊಡವರ್ಗಳುಮಿಂ: one damaged line still waits and the next shipped paragraph opens mid-word 'ರ್ಗಳುಮಿಂ'",
+   "where": "work/kannada-g10/kn/ch08.json damaged[0] + paragraphs[38]; work/kn/kannada-g10/p2-01-p041.txt lines 11-12",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-18 00:55",
+   "status": "open",
+   "evidence": "damaged line: 'ಕಪ್ಪಡಮುಟ್ಟಿರುಳುಂ ಪಗಲುಮಲಸದೆ ನಿರ್ಬಂಧದಿಂದೋದಲಾರ್ಪೊಡೆ ನಿಮ್ಮನೋದಿಸಲಕ್ಕುಮೆಂದೊಡª'; next paragraph (already shipped): 'ರ್ಗಳುಮಿಂ ದಯೆಗೆಯ್ಯಿಂ ಮಹಾಪ್ರಸಾದಮೆಂದು ಪೊಡಮಟ್ಟು ಹರ್ಷಚಿತ್ತರಾಗಿ ಒಳ್ಳಿತಪ್ಪ ದಿವಸ ವಾರ'; the printed word wraps at the page line: PDF line 11 ends qÀª and line 12 starts ÀUÀð¼ÀÄ«ÄA = ಎಂದೊಡ + ವರ್ಗಳುಮಿಂ (raw combined ದೊಡವರ್ಗಳುಮಿಂ); repair leaves it damaged because the whole token ಎಂದೊಡªರ್ಗಳುಮಿಂ is not in the corpus, and joining needs the word stitched without a space (defect #334/#498 class)",
+   "history": []
   }
  ]
 }

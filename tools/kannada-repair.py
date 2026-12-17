@@ -57,12 +57,30 @@ OVERRIDES = f'{ROOT}/work/qa/kannada-overrides.json'
 # words land as `…ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.` and a re-extraction heals on the next pass instead of losing it.
 WHITE_JUNK = {'sಾ್ಯಸ': '', 's್ಯಾಸ': ''}
 
+# One exact glyph word that can be proved from its own printed context but cannot live in the shared overrides
+# file: kannada-g10 p084 prints `CªÀÄ¼ÎÀ¼ï` for ಅಮಳ್ಗಳ್, the same word as the clean `zÀªÀÄ¼ÀÎ¼ï` (ದಮಳ್ಗಳ್)
+# with the font's head stroke copied after the ಗ vattakshara (`¼ÎÀ` instead of `¼ÀÎ`). `¼` is ಳ in the Nudi
+# table and the only Kannada reading is ಅಮಳ್ಗಳ್, so the repair is certain; the corpus cannot prove it because
+# the line's own page is the only place the word is printed. It stays out of work/qa/kannada-overrides.json
+# because at page level the override would turn the line into the two-word `ಅಮಳ್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |`, which
+# ktbs-book's clean_line() drops without even parking it as damaged (defect #481). Here apply() joins a short
+# repaired line onto the next paragraph, so the printed poem lands whole instead of vanishing.
+REPAIR_ONLY = {'ಅಮ¼್ಗಳ್': 'ಅಮಳ್ಗಳ್'}
+
 
 def repair_fixups():
     """The overrides file plus the invisible white-span forms: the repair's own fixed-up table."""
     table = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
     table.update(WHITE_JUNK)
+    table.update(REPAIR_ONLY)
     return table
+
+
+# The book's own "opposite of" mark: `ಮಾದರಿ : ಭಯ x ಅಭಯ`, `ಮಾದರಿ : ಜಾಗ್ರತೆ x ಅಜಾಗ್ರತೆ`. A standalone
+# Latin `x` between two Kannada words is typography the textbook prints (the same lines already ship in
+# kannada-g7 ch03 and kannada-sl-g5 ch02/ch08), not a Nudi key: every Nudi consonant key is glued to its
+# vowel/tail glyph (`xÀ` is ಥ), so a bare `x` token with Kannada on both sides can only be this mark.
+OPPOSITE_X = re.compile(r'(?<=[\u0C80-\u0CFF])\s+x\s+(?=[\u0C80-\u0CFF])')
 
 
 RESIDUE = re.compile(r'[\u0080-\u00FF]')
@@ -320,6 +338,8 @@ def debris(token):
     """
     if token == '\u2022':
         return False                                  # a list bullet, which the book itself prints
+    if token == 'x':
+        return False                                  # the book's "opposite of" mark (see OPPOSITE_X), not band furniture
     if NUMBERING.match(token):
         return False
     if all('\u0CBE' <= char <= '\u0CD6' or '\u0CE2' <= char <= '\u0CE3' for char in token):
@@ -677,8 +697,10 @@ def accepts(text, trust=False):
     text = ' '.join(text.split())
     if RESIDUE.search(text):
         return refuse('residue')
-    if re.search(r'[A-Za-z]', text):
-        return refuse('latin')            # a Latin letter left inside Kannada is still damage
+    # A standalone `x` between two Kannada words is the book's own opposite mark, not damage; any other
+    # Latin letter left inside Kannada is still damage.
+    if re.search(r'[A-Za-z]', OPPOSITE_X.sub(' ', text)):
+        return refuse('latin')
     if text[:1] and '\u0CBE' <= text[0] <= '\u0CD6':
         return refuse('headless')         # the line starts mid-word; its head never reached the page
     # ಅನುಸ್ವಾರ and ವಿಸರ್ಗ close a syllable that already carries its letter, so `ಂ` and `ಃ` can never stand
@@ -1225,7 +1247,10 @@ def clean_candidate(text, fixups, chart=True, band=True):
     probe = text
     for glyph, replacement in (fixups or {}).items():
         probe = probe.replace(glyph, replacement)
-    trust = not re.search(r'[A-Za-z\u0080-\u00FF]', probe)
+    # The book's standalone `x` opposite mark (see OPPOSITE_X) is not a font key, so it must not make a
+    # line look like it was rebuilt from torn glyphs and send it through the vocabulary floors that refuse
+    # the short `ಮಾದರಿ : ಭಯ x ಅಭಯ` exercise line (ಭಯ is a two-letter word the corpus does not list).
+    trust = not re.search(r'[A-Za-z\u0080-\u00FF]', OPPOSITE_X.sub(' ', probe))
     if DEAD_ROW.match(text):
         text = re.sub(r'\u0CCD([\u0C95-\u0CB9])', lambda m: m.group(1) + '\u0CCD', text)
     if band:
@@ -1979,10 +2004,39 @@ def apply(slug=None, dry=False):
                 candidate = None
             if candidate and not keeps_letters(item['text'], candidate):
                 candidate = None
+            merged_ok = False
             if candidate and len(WORD.findall(candidate)) < 3:
                 # ktbs-book keeps only page lines with three or more Kannada word tokens, and a line written
                 # back under that bar is dropped by the next cut without even being parked as damaged
-                # (defect #481). A rebuild this short would vanish from the book, so it waits in `damaged`.
+                # (defect #481). Joining it onto the printed line next to it keeps every word and clears the
+                # bar: the g10 p084 poem line `ಅಮಳ್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |` belongs with the `ದಮಳ್ಗಳ್ … ||` line
+                # right below it. The next paragraph is tried first (it is the following printed line), the
+                # line before only when there is no next one. Both halves already passed the repair gate, so
+                # the joined line is re-checked structurally and never re-imposes the word floors that the
+                # repair-only fixup legitimately skips.
+                place = min(item['at'], len(paragraphs))
+                if place < len(paragraphs):
+                    following = paragraphs[place]
+                    joined = candidate + ' ' + following
+                    if (len(WORD.findall(joined)) >= 3 and keeps_words(following, joined)
+                            and accepts(joined, trust=True)):
+                        paragraphs[place] = joined
+                        fixes.append((book, following, joined))
+                        fixes.append((book, item['text'], ''))
+                        merged_ok = True
+                if not merged_ok and place > 0:
+                    before = paragraphs[place - 1]
+                    joined = before + ' ' + candidate
+                    if (len(WORD.findall(joined)) >= 3 and keeps_words(before, joined)
+                            and accepts(joined, trust=True)):
+                        paragraphs[place - 1] = joined
+                        fixes.append((book, before, joined))
+                        fixes.append((book, item['text'], ''))
+                        merged_ok = True
+                if merged_ok:
+                    repaired += 1
+                    touched = True
+                    continue
                 candidate = None
             if candidate:
                 place = min(item['at'], len(paragraphs))
