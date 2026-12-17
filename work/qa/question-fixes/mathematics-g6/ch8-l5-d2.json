@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch8-l5",
+ "id": "mathematics-g6-ch8-l5-d2",
+ "fails": [
+  "2  no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "One rectangular tile has four equal sides. Another has equal adjacent sides. What is each shape?",
+  "options": [
+   "The first is a square; the second is also a square.",
+   "The first is a square; the second is only a rectangle.",
+   "The first is only a rectangle; the second is a square.",
+   "Both are only rectangles, because equal sides change nothing."
+  ],
+  "answer": 0,
+  "explanation": "Four equal sides and equal adjacent sides both lead to a square."
+ },
+ "after": {
+  "prompt": "A rectangle has two adjacent sides that are both 6 cm long. What must be true of the other two sides?",
+  "options": [
+   "Each is 12 cm, so the shape is a long rectangle.",
+   "Each is also 6 cm, so the shape is a square.",
+   "They can be any length at all.",
+   "Each is 3 cm, so the shape is half as wide."
+  ],
+  "answer": 1,
+  "explanation": "In a rectangle opposite sides are equal. If one length and one width are both 6 cm, then all four sides are 6 cm, so the shape is a square because a rectangle with equal adjacent sides is a square.",
+  "why": {
+   "Each is 12 cm, so the shape is a long rectangle.": "Opposite sides match the 6 cm sides, so they are 6 cm, not 12 cm.",
+   "They can be any length at all.": "A rectangle's opposite sides are fixed equal, so they cannot be any length.",
+   "Each is 3 cm, so the shape is half as wide.": "The adjacent sides are both 6 cm, so the opposite sides are 6 cm, not 3 cm."
+  }
+ },
+ "why": "the old options were four permutations of 'square/only rectangle' sentences; the rewrite gives concrete 6 cm sides and makes the child apply the opposite-sides-equal rule"
+}

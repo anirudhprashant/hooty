@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch10-l6",
+ "id": "mathematics-g6-ch10-l6-a4",
+ "fails": [
+  "2  no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which statement about the grid is true?",
+  "options": [
+   "The border sum uses only the top row.",
+   "The top and bottom rows have the same border sum.",
+   "The left and right columns have different border sums."
+  ],
+  "answer": 1,
+  "explanation": "The top and bottom rows always have the same border sum."
+ },
+ "after": {
+  "prompt": "A grid's top row adds to 12 and its left column adds to 9. What does the border-sum rule say about the other sides?",
+  "options": [
+   "The right column is 12; the bottom row is not fixed.",
+   "All four sides add to 12",
+   "The bottom row and right column cannot be found",
+   "Bottom row 12 and right column 9"
+  ],
+  "answer": 3,
+  "explanation": "Opposite rows share a border sum and opposite columns share one too. The bottom row is opposite the top, so it adds to 12; the right column is opposite the left, so it adds to 9.",
+  "why": {
+   "The right column is 12; the bottom row is not fixed.": "This swaps the row and column sums; rows match top-to-bottom and columns match left-to-right.",
+   "All four sides add to 12": "Only the top and bottom share 12; the left and right columns share 9.",
+   "The bottom row and right column cannot be found": "The border-sum rule explicitly compares opposite rows and opposite columns."
+  }
+ },
+ "why": "the old card asked which statement about the grid is true, a property recall; the rewrite gives top and left sums and asks the child to apply the opposite-side rule"
+}

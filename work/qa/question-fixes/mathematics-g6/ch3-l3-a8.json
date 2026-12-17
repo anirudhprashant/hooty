@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l3",
+ "id": "mathematics-g6-ch3-l3-a8",
+ "fails": [
+  "2  no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What can happen to numbers with digit sum 14?",
+  "options": [
+   "They must all begin with 1.",
+   "They can become increasingly large.",
+   "They must all use one digit.",
+   "They must all have the same digits."
+  ],
+  "answer": 1,
+  "explanation": "Numbers with digit sum 14 can be made bigger and bigger."
+ },
+ "after": {
+  "prompt": "Meera says a number with digit sum 14 can have at most three digits. Which number proves her wrong?",
+  "options": [
+   "491",
+   "662",
+   "95",
+   "1193"
+  ],
+  "answer": 3,
+  "explanation": "1 + 1 + 9 + 3 = 14 and 1193 has four digits, so a number with digit sum 14 can have more than three digits because extra digits can still add up to 14.",
+  "why": {
+   "491": "4 + 9 + 1 = 14, but 491 has only three digits, so it does not prove Meera wrong.",
+   "662": "6 + 6 + 2 = 14, but 662 has only three digits.",
+   "95": "9 + 5 = 14, but 95 has only two digits."
+  }
+ },
+ "why": "the old card asked a vague 'what can happen' with a giveaway option 'bigger and bigger'; the rewrite uses a child's claim and asks for a counterexample, which is verifiable by digit sum"
+}

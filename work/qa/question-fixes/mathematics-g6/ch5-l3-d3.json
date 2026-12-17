@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l3",
+ "id": "mathematics-g6-ch5-l3-d3",
+ "fails": [
+  "2  no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A treasure pair shares a factor other than 1. What must be true about the pair?",
+  "options": [
+   "It is not co-prime, and it is not a safe pair.",
+   "It is co-prime, and it is a safe pair.",
+   "It is co-prime, but it is not a safe pair.",
+   "It is not co-prime, but it is a safe pair."
+  ],
+  "answer": 0,
+  "explanation": "Both rules reject a factor other than 1."
+ },
+ "after": {
+  "prompt": "Ravi says 15 and 39 are co-prime because both are odd. What is wrong with his claim?",
+  "options": [
+   "They share the factor 3, so they are not co-prime.",
+   "They share the factor 5, so they are not co-prime.",
+   "Odd numbers can never be co-prime.",
+   "They are co-prime, because both are odd."
+  ],
+  "answer": 0,
+  "explanation": "15 = 3 × 5 and 39 = 3 × 13, so 3 is a common factor. A safe, co-prime pair has no common factor other than 1, so Ravi is wrong because sharing 3 stops the pair being co-prime.",
+  "why": {
+   "They share the factor 5, so they are not co-prime.": "39 is not divisible by 5, so 5 is not the shared factor; the shared factor is 3.",
+   "Odd numbers can never be co-prime.": "Many odd pairs are co-prime, such as 5 and 9, so being odd does not decide it.",
+   "They are co-prime, because both are odd.": "Sharing the factor 3 means the pair is not co-prime, whatever their parity."
+  }
+ },
+ "why": "the old card gave four permutations of co-prime/safe pair phrases; the rewrite uses the lesson's own pair 15 and 39 and asks the child to spot Ravi's parity shortcut"
+}

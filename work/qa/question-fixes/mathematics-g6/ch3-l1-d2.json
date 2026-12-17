@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l1",
+ "id": "mathematics-g6-ch3-l1-d2",
+ "fails": [
+  "2  no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "At a playground, five children stand from tallest to shortest. The tallest stands first. What numbers can they say?",
+  "options": [
+   "The first says 0; four others say 1.",
+   "The first says 1; four others say 0.",
+   "The first says 2; four others say 1.",
+   "The first says 0; four others say 2."
+  ],
+  "answer": 0,
+  "explanation": "Only the first has no taller neighbour; the other four have one."
+ },
+ "after": {
+  "prompt": "Five children stand in a line from tallest to shortest. How many children have two neighbours taller than themselves?",
+  "options": [
+   "1",
+   "2",
+   "0",
+   "5"
+  ],
+  "answer": 2,
+  "explanation": "No child has two taller neighbours. Every middle child has one taller neighbour and one shorter neighbour, while the shortest child stands at the end with only one neighbour, so nobody can have two; that is why the count is 0.",
+  "why": {
+   "1": "Only the shortest child is shorter than a neighbour, and at the end that child has just one neighbour, not two.",
+   "2": "Two taller neighbours would need a child between two taller ones; in a sorted line each middle child has one taller and one shorter neighbour.",
+   "5": "Nobody has two taller neighbours, so not all five can say 2."
+  }
+ },
+ "why": "the old options were four permutations of 'says 0/says 1'; the rewrite asks a counting question that catches the trap that the shortest child is at the end and has only one neighbour"
+}

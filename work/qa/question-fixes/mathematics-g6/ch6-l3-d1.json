@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l3",
+ "id": "mathematics-g6-ch6-l3-d1",
+ "fails": [
+  "2  no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A room floor has an area of 20 square metres. A square carpet covers 9 square metres. What area is left uncovered?",
+  "options": [
+   "20 minus 9 square metres",
+   "20 plus 9 square metres",
+   "9 minus 20 square metres",
+   "20 divided by 9 square metres"
+  ],
+  "answer": 0,
+  "explanation": "Subtracting the covered area gives 11 square metres uncovered."
+ },
+ "after": {
+  "prompt": "A room floor has an area of 20 square metres. A square carpet covers 9 square metres of it. What area is left uncovered?",
+  "options": [
+   "9 square metres",
+   "29 square metres",
+   "11 square metres",
+   "180 square metres"
+  ],
+  "answer": 2,
+  "explanation": "The uncovered area is 20 − 9 = 11 square metres, because the carpet takes away 9 of the 20 square metres, leaving 11.",
+  "why": {
+   "9 square metres": "9 square metres is what the carpet covers, not what is left.",
+   "29 square metres": "29 comes from 20 + 9; adding the covered part instead of removing it.",
+   "180 square metres": "180 comes from 20 × 9; multiplying does not find the uncovered area."
+  }
+ },
+ "why": "the old options were four arithmetic phrases ('20 minus 9 square metres') that permuted the same tokens; the rewrite asks for the numeric area and makes each distractor a wrong operation with a reason"
+}

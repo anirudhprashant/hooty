@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch1-l4",
+ "id": "mathematics-g6-ch1-l4-d1",
+ "fails": [
+  "1  no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child makes square dot grids and adds one more odd-number layer each time. What should the child expect after each addition?",
+  "options": [
+   "The dots can form a larger square grid.",
+   "The dots must form a long, thin rectangle.",
+   "The dots will stop making any new pattern.",
+   "The dots will form a circle around the grid."
+  ],
+  "answer": 0,
+  "explanation": "This is right. Adding odd numbers gives square numbers."
+ },
+ "after": {
+  "prompt": "A child has a 3 by 3 square grid of 9 dots and adds a layer of 7 dots. What should the child get?",
+  "options": [
+   "A 3 by 4 rectangle with 12 dots",
+   "A 3 by 5 rectangle with 15 dots",
+   "A 4 by 4 square grid with 16 dots",
+   "A 5 by 5 square grid with 25 dots"
+  ],
+  "answer": 2,
+  "explanation": "9 + 7 = 16, and 16 dots fit as a 4 by 4 square grid. Adding the next odd number 7 to 3² = 9 gives 4² = 16, because an odd layer grows the square by one row and one column.",
+  "why": {
+   "A 3 by 4 rectangle with 12 dots": "12 dots would be a 3 by 4 grid, but 9 + 7 = 16.",
+   "A 3 by 5 rectangle with 15 dots": "15 dots is 3 × 5, but 9 + 7 = 16.",
+   "A 5 by 5 square grid with 25 dots": "5 by 5 has 25 dots, which would need a layer of 16 dots, not 7."
+  }
+ },
+ "why": "the old card asked what 'should the child expect after each addition' with giveaway options; the rewrite gives 9 + 7 and asks the child to build the resulting square"
+}
