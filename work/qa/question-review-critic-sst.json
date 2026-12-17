@@ -150,6 +150,17 @@
    "fixes_written_after_pass": 85,
    "live_fixes_verified": 2,
    "note": "picked as the oldest sample in the lane (12-12) with the thinnest coverage (65 fix files against 192 class6-sst, 89 g8, 87 g9, 79 g10) at 49 per 100 on 701 faults; 20 rewrites aimed at the eight permutation d-cards in the sample, the five facts that appear only in a question and in no teaching card (Lincoln, Iran, Constitution maker, Bhutanese pilgrims, Velapura), the definition/recall a-slots and the two longest-answer x-cards. Every after card re-runs clean through faults(), why line on every wrong option, slots 5/5/5/5, worst ratio 1.32; apply --dry: 20 would apply, 65 already, 0 refused"
+  },
+  {
+   "date": "2026-12-18",
+   "book": "social-science-g10",
+   "read": 60,
+   "rewritten": 20,
+   "faults_per_100": 53,
+   "fixes_written_before_pass": 79,
+   "fixes_written_after_pass": 99,
+   "live_fixes_verified": 2,
+   "note": "g10 picked as highest faults-per-100 book with fewest fixes (53 per 100 on 874 faults, 79 fix files vs class6-sst 192). 59 of the sample were assertion-reason cards still blocked by the build dropping per-option why in the assertion branch, so the 1 non-r sampled card (ch16-l5-a7) plus 19 non-r structure cards were rewritten, clearing every remaining structural flag class in the non-r mcq layer. Also found no fix file in the lane (0 of 3,987) targets a non-mcq card and dragorder is unreachable by the applier. Every after card re-runs clean through faults(), why line on every wrong option, slots 5/5/5/5, worst ratio 1.25; dry run: 20 would apply, 79 already, 0 refused."
   }
  ],
  "coverage": {
@@ -185,8 +196,8 @@
    "questions": 1661,
    "faults": 874,
    "per_100": 53,
-   "fixes": 79,
-   "last_sample": "2026-12-17"
+   "fixes": 99,
+   "last_sample": "2026-12-18"
   }
  },
  "live_check_2026_12_11": {
@@ -208,7 +219,7 @@
    "result": "all 30 earlier g9 files live"
   }
  },
- "next_book": "g10: 53 per 100 on 874 faults with 79 fix files (thinnest coverage among the top rates); g9 ties at 53 with 87, g8 sits at 52 with 89, class6-sst's 55 is covered by 192 files. g7 is now 85 files and still has 16 permutation cards, 8 recall cards and 12 longest-answer cards.",
+ "next_book": "g9 (53 per 100 on 585 faults, 87 fix files) or g8 (52 per 100 on 592 faults, 89 files); g7 is down to 46 per 100 on 85 files. g10 still has 287 non-r mcqs with only no-reason-given and six ch21/ch22 structural cards, plus the 141 blocked assertion-reason cards.",
  "live_check_2026_12_12": {
   "book": "social-science-g9",
   "verified": [
@@ -289,5 +300,13 @@
    "social-science-g10-ch20-l4-a9"
   ],
   "result": "both rewritten prompts and full option sets present verbatim in https://hooty.org/content/packs/social-science-g10/pack.json (publisher reorders options; the answer option text matches)"
+ },
+ "live_check_2026_12_18": {
+  "book": "social-science-g7",
+  "verified": [
+   "social-science-g7-ch16-l3-a8",
+   "social-science-g7-ch9-l2-a9"
+  ],
+  "result": "both rewritten prompts, full option sets, matching answer text and 3 why keys present in https://hooty.org/content/packs/social-science-g7/pack.json (publisher reorders options; why is keyed by option text)"
  }
 }
