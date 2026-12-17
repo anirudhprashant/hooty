@@ -198,23 +198,28 @@
           "nature"
          ],
          "title": "Where Can You Find Patterns?",
-         "prompt": "Where can you see patterns?",
+         "prompt": "A child says patterns can be seen only in mathematics books. Which reply best corrects the child?",
          "options": [
-          "In nature and around us",
-          "Only in mathematics books",
-          "Only in science labs",
-          "In one kind of shop"
+          "They appear only in one kind of shop.",
+          "They are everywhere around us, in many daily activities.",
+          "They appear only in science laboratories.",
+          "They appear only in mathematics textbooks."
          ],
-         "answer": 0,
-         "explanation": "Patterns can be seen in nature and all around us. This is because patterns wait in familiar objects at home and school, and they appear in shopping, cooking, games, weather and technology.",
+         "answer": 1,
+         "explanation": "Patterns can be seen in nature, homes, schools, shopping, cooking, games, weather and technology, so they are around us in many everyday activities; textbooks are only one place.",
          "src": [
           {
            "ch": 1,
            "p": 1
           }
          ],
+         "why": {
+          "They appear only in mathematics textbooks.": "This repeats the child's mistake; patterns also appear in everyday life.",
+          "They appear only in science laboratories.": "Science labs are not the only place; patterns appear at home, in shops and in nature.",
+          "They appear only in one kind of shop.": "Patterns appear in many kinds of places, not just one kind of shop."
+         },
          "anchor": "mathematics-g6-ch1-l1-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "worked",
@@ -1214,21 +1219,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "A child sees the same tile shape again and again on the floor. What should mathematics help the child do next?",
+         "prompt": "A child notices the same tile shape repeated across a floor. What should mathematics help the child do next?",
          "options": [
-          "Stop looking once the pattern is found.",
-          "Ignore the pattern and do not explain it.",
-          "Think every floor must have this same pattern.",
-          "Ask why the tile pattern happens."
+          "Avoid the pattern instead of explaining it.",
+          "Find the reason why the tile pattern happens.",
+          "Assume every floor has the same pattern.",
+          "Stop looking once the pattern is noticed."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Ask why the tile pattern happens.": "",
-          "Think every floor must have this same pattern.": "This mistake thinks one pattern means every floor is the same.",
-          "Stop looking once the pattern is found.": "This mistake thinks finding a pattern ends the search.",
-          "Ignore the pattern and do not explain it.": "This mistake says explaining is something to avoid."
+          "Stop looking once the pattern is noticed.": "Finding a pattern is only the start; mathematics also looks for its reason.",
+          "Assume every floor has the same pattern.": "Seeing one pattern does not prove every floor repeats it; that is an untested assumption.",
+          "Avoid the pattern instead of explaining it.": "Mathematics does not avoid patterns; it seeks their explanation."
          },
-         "explanation": "This is right. Mathematics also looks for reasons why patterns exist.",
+         "explanation": "Mathematics looks for patterns and their explanations, so after noticing the repeated tiles the child should ask why the pattern happens, because explaining patterns is part of mathematics.",
          "f": [
           "1.1",
           "1.2",
@@ -1565,15 +1569,15 @@
           "odd-numbers"
          ],
          "title": "Identify the Sequence",
-         "prompt": "Which sequence begins 1, 3, 5, 7?",
+         "prompt": "The sequence 1, 3, 5, 7 continues with 9. Which rule explains why?",
          "options": [
-          "The odd-number sequence",
-          "The even-number sequence",
-          "The powers-of-3 sequence",
-          "The square-number sequence"
+          "Add 2 each time; the numbers are odd.",
+          "Add 1 each time; every number counts on.",
+          "Add 4 each time; the numbers are odd.",
+          "Multiply by 2 each time; the numbers double."
          ],
          "answer": 0,
-         "explanation": "The odd-number sequence begins 1, 3, 5, 7. It continues with larger odd numbers.",
+         "explanation": "Each term is 2 more than the one before: 1 + 2 = 3, 3 + 2 = 5, 5 + 2 = 7, so the next term is 9; adding 2 to an odd number gives the next odd number.",
          "src": [
           {
            "ch": 1,
@@ -1592,6 +1596,11 @@
            "p": 3
           }
          ],
+         "why": {
+          "Add 1 each time; every number counts on.": "Adding 1 to 1 gives 2, not 3, so counting on by one does not fit.",
+          "Multiply by 2 each time; the numbers double.": "Doubling 1 gives 2 and doubling 3 gives 6, so doubling does not fit.",
+          "Add 4 each time; the numbers are odd.": "Adding 4 to 1 gives 5, which skips 3."
+         },
          "anchor": "mathematics-g6-ch1-l2-a1",
          "focus": 1
         },
@@ -1948,20 +1957,20 @@
           "deep",
           "reason forward"
          ],
-         "prompt": "A robot makes groups with 1, 2, 4 and 8 blocks. Which next group follows the same pattern and why?",
+         "prompt": "Robot groups have 1, 2, 4 and 8 blocks. Which group comes next, and why?",
          "options": [
-          "16 blocks, because it doubles each time.",
-          "25 blocks, because it follows the square pattern.",
-          "10 blocks, because it adds two each time.",
-          "12 blocks, because it adds four each time."
+          "10 blocks, because the count adds 2 each time.",
+          "25 blocks, because the next square number is 25.",
+          "16 blocks, because each group doubles the one before.",
+          "12 blocks, because the count adds 4 each time."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "10 blocks, because it adds two each time.": "This adds a fixed two rather than doubling the preceding group size.",
-          "12 blocks, because it adds four each time.": "This adds a fixed four rather than doubling the preceding group size.",
-          "25 blocks, because it follows the square pattern.": "This switches to the square-number sequence instead of powers of 2."
+          "12 blocks, because the count adds 4 each time.": "Adding 4 to 8 gives 12, but the pattern doubles, it does not add 4.",
+          "10 blocks, because the count adds 2 each time.": "Adding 2 to 8 gives 10, but the pattern doubles, it does not add 2.",
+          "25 blocks, because the next square number is 25.": "25 follows the square numbers, not this doubling sequence; 8 × 2 = 16."
          },
-         "explanation": "Doubling 8 gives 16, which is the next listed powers-of-2 term.",
+         "explanation": "Each group doubles the one before: 1 → 2 → 4 → 8, so the next is 8 × 2 = 16 blocks, because 16 is the next power of 2.",
          "f": [
           "2.11",
           "2.8"
@@ -2031,20 +2040,20 @@
           "deep",
           "find error"
          ],
-         "prompt": "A staircase shows 1, 2, 3, 5 and 8 steps. A child says the next is 10. What is the best correction?",
+         "prompt": "A staircase has 1, 2, 3, 5 and 8 steps. A child says the next is 10. What is the best correction?",
          "options": [
-          "Use 12, because the list should stay with even numbers.",
-          "Use 13, because this is the Virahānka-number sequence.",
-          "Use 10, because the list should count on by one.",
-          "Use 16, because this is the powers-of-2 sequence."
+          "Use 13, because each term adds the two before it.",
+          "Use 12, because the steps always stay even.",
+          "Use 9, because the steps simply count on by one.",
+          "Use 16, because the pattern doubles each time."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Use 10, because the list should count on by one.": "This counts on by one instead of following the pattern shown by the list.",
-          "Use 12, because the list should stay with even numbers.": "This tries to make the whole list even, but the list is not an even-number sequence.",
-          "Use 16, because this is the powers-of-2 sequence.": "This switches from the Virahānka-number sequence to the powers-of-2 sequence."
+          "Use 9, because the steps simply count on by one.": "Counting on by one from 8 gives 9, but the gaps grow (2, 3, 5), so the pattern is not +1.",
+          "Use 12, because the steps always stay even.": "The sequence alternates odd and even; adding the two previous terms gives 13.",
+          "Use 16, because the pattern doubles each time.": "Doubling 8 gives 16, which is the powers-of-2 pattern, not this sequence."
          },
-         "explanation": "The Virahānka-number sequence continues from 8 to 13.",
+         "explanation": "This is the Virahānka-number sequence: 1 + 2 = 3, 2 + 3 = 5, 3 + 5 = 8, so the next is 5 + 8 = 13, because each term is the sum of the two before it.",
          "f": [
           "2.10",
           "2.6",
@@ -2075,20 +2084,20 @@
           "deep",
           "reason forward"
          ],
-         "prompt": "A plant has 1, 3, 9 and 27 leaves at four stages. Which next count and reason fits the same pattern?",
+         "prompt": "A plant has 1, 3, 9 and 27 leaves at four stages. Which next count fits the pattern, and why?",
          "options": [
-          "125 leaves, because it is the next cube number.",
-          "81 leaves, because the count is multiplied by three.",
-          "64 leaves, because the count doubles each time.",
-          "27 leaves, because the count should stay the same."
+          "81 leaves, because the count is multiplied by 3 each time.",
+          "125 leaves, because the next cube number is 125.",
+          "54 leaves, because the count doubles each time.",
+          "30 leaves, because the count adds 3 each time."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "64 leaves, because the count doubles each time.": "This switches to the powers-of-2 pattern rather than powers of 3.",
-          "125 leaves, because it is the next cube number.": "This switches to the cube-number pattern rather than powers of 3.",
-          "27 leaves, because the count should stay the same.": "This keeps the same count, but a growing pattern should not stay still."
+          "54 leaves, because the count doubles each time.": "Doubling 27 gives 54, but doubling 3 gives 6, not 9.",
+          "125 leaves, because the next cube number is 125.": "125 is 5 cubed; the pattern multiplies by 3, so it gives 81.",
+          "30 leaves, because the count adds 3 each time.": "Adding 3 to 27 gives 30, but the steps grow: +2, +6, +18."
          },
-         "explanation": "Multiplying 27 by three gives 81, the next listed powers-of-3 term.",
+         "explanation": "Each stage multiplies by 3: 1 × 3 = 3, 3 × 3 = 9, 9 × 3 = 27, so 27 × 3 = 81, because 81 is the next power of 3.",
          "f": [
           "2.12",
           "2.11",
@@ -2757,6 +2766,46 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch1-l3-a9",
+         "difficulty": 3,
+         "tags": [
+          "numbers",
+          "pictures",
+          "roles"
+         ],
+         "prompt": "A square grid shows 36 as 6 × 6. A triangular pile shows 36 as 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8. What does this show about 36?",
+         "options": [
+          "The same number can be shown by different shapes.",
+          "36 cannot be shown as a square.",
+          "36 changes its value from shape to shape.",
+          "Only triangles can show number patterns."
+         ],
+         "answer": 0,
+         "explanation": "Both pictures contain 36 dots, one arranged as a 6 by 6 square and one as a triangular pile, so the same number can play different roles, because 36 is both a square number and a triangular number.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 5
+          },
+          {
+           "ch": 1,
+           "p": 5
+          },
+          {
+           "ch": 1,
+           "p": 5
+          }
+         ],
+         "why": {
+          "36 changes its value from shape to shape.": "The number of dots stays 36 in both shapes; only the arrangement changes.",
+          "36 cannot be shown as a square.": "6 × 6 = 36 is exactly a square grid, so 36 can be shown as a square.",
+          "Only triangles can show number patterns.": "The square grid also shows a number pattern; triangles are not the only way."
+         },
+         "anchor": "mathematics-g6-ch1-l3-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g6-ch1-l3-a8",
          "difficulty": 3,
@@ -2780,41 +2829,6 @@
          ],
          "anchor": "mathematics-g6-ch1-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch1-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "numbers",
-          "pictures",
-          "roles"
-         ],
-         "prompt": "What does the triangle and square picture of 36 show?",
-         "options": [
-          "Each shape shows a different number.",
-          "The number changes between shapes.",
-          "Only triangles use dots.",
-          "The number can play different roles."
-         ],
-         "answer": 3,
-         "explanation": "A number can play different roles. This is because thirty-six dots can form both a triangle and a square.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 5
-          },
-          {
-           "ch": 1,
-           "p": 5
-          },
-          {
-           "ch": 1,
-           "p": 5
-          }
-         ],
-         "anchor": "mathematics-g6-ch1-l3-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -2907,20 +2921,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "The page shows pictures for seven number sequences. A child says only seven sequences can ever be pictured. What is the flaw?",
+         "prompt": "A page shows pictures for seven number sequences. A child concludes that only seven number sequences can ever be pictured. What is the flaw?",
          "options": [
-          "Many sequences can be pictured, not just seven.",
+          "They are examples; many more sequences can be pictured.",
+          "Exactly seven is right because seven are shown.",
           "Every sequence needs the same picture.",
-          "Pictures cannot show number sequences.",
-          "Exactly seven sequences can ever be pictured."
+          "Pictures cannot show any number sequence."
          ],
          "answer": 0,
          "why": {
-          "Exactly seven sequences can ever be pictured.": "This keeps the mistaken idea that seven is the total.",
-          "Pictures cannot show number sequences.": "This wrongly denies that many number sequences can be shown with pictures.",
-          "Every sequence needs the same picture.": "This wrongly assumes that different sequences use one identical picture."
+          "Pictures cannot show any number sequence.": "The seven pictures do show sequences, so pictures can show them.",
+          "Every sequence needs the same picture.": "Different sequences use different pictures; one shared picture would not show seven patterns.",
+          "Exactly seven is right because seven are shown.": "Seeing seven examples is not proof that no more exist; they are only the ones on the page."
          },
-         "explanation": "The seven shown are not the limit of pictures.",
+         "explanation": "The page shows seven examples, not a limit. Pictures can show many different number sequences, because each sequence can be drawn with its own dot pattern.",
          "f": [
           "3.1",
           "3.3"
@@ -3283,6 +3297,39 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch1-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "square numbers",
+          "dots",
+          "square grid"
+         ],
+         "title": "Dots in a Grid",
+         "prompt": "A child makes a square grid with 5 dots along each side. How many dots are in the grid, and what kind of number is it?",
+         "options": [
+          "15 dots, an odd number",
+          "25 dots, a square number",
+          "10 dots, an even number",
+          "20 dots, a multiple of 4"
+         ],
+         "answer": 1,
+         "explanation": "A square grid is rows × dots per row = 5 × 5 = 25, so it shows the square number 25, because a square number is made by multiplying a number by itself.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 6
+          }
+         ],
+         "why": {
+          "10 dots, an even number": "10 comes from 5 + 5, adding only two sides instead of multiplying rows by columns.",
+          "20 dots, a multiple of 4": "20 comes from 5 × 4, using one row too few.",
+          "15 dots, an odd number": "15 comes from 5 × 3, not 5 × 5."
+         },
+         "anchor": "mathematics-g6-ch1-l4-a6",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g6-ch1-l4-a7",
          "difficulty": 2,
@@ -3364,34 +3411,6 @@
          ],
          "anchor": "mathematics-g6-ch1-l4-a6",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch1-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "square numbers",
-          "dots",
-          "square grid"
-         ],
-         "title": "Dots in a Grid",
-         "prompt": "What can be made by counting dots in a square grid?",
-         "options": [
-          "Mathematical patterns",
-          "Counting numbers",
-          "Square numbers",
-          "Odd numbers"
-         ],
-         "answer": 2,
-         "explanation": "Counting dots in a square grid can show square numbers. This is because you multiply the number of rows by the number of dots in each row, so 3 x 3 = 9.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "mathematics-g6-ch1-l4-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -3555,21 +3574,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A child makes square dot grids. Each time, the child adds a layer with an odd number of dots. What should the child expect after each addition?",
+         "prompt": "A child has a 3 by 3 square grid of 9 dots and adds a layer of 7 dots. What should the child get?",
          "options": [
-          "The dots will stop making a new pattern.",
-          "The dots must make a long, thin rectangle.",
-          "The dots can make a bigger square grid.",
-          "The dots will make a circle around the grid."
+          "A 4 by 4 square grid with 16 dots",
+          "A 3 by 5 rectangle with 15 dots",
+          "A 3 by 4 rectangle with 12 dots",
+          "A 5 by 5 square grid with 25 dots"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The dots can make a bigger square grid.": "",
-          "The dots must make a long, thin rectangle.": "This mistake thinks the grid becomes a rectangle.",
-          "The dots will stop making a new pattern.": "This mistake thinks the pattern will stop.",
-          "The dots will make a circle around the grid.": "This mistake thinks the grid becomes a circle."
+          "A 3 by 4 rectangle with 12 dots": "12 dots would be a 3 by 4 grid, but 9 + 7 = 16.",
+          "A 3 by 5 rectangle with 15 dots": "15 dots is 3 × 5, but 9 + 7 = 16.",
+          "A 5 by 5 square grid with 25 dots": "5 by 5 has 25 dots, which would need a layer of 16 dots, not 7."
          },
-         "explanation": "This is right. Adding odd numbers gives square numbers.",
+         "explanation": "9 + 7 = 16, and 16 dots fit as a 4 by 4 square grid. Adding the next odd number 7 to 3² = 9 gives 4² = 16, because an odd layer grows the square by one row and one column.",
          "f": [
           "4.5"
          ],
@@ -3590,21 +3608,20 @@
           "deep",
           "visualise"
          ],
-         "prompt": "A child adds the first six odd numbers with beads. Which plan best shows why the total is a square number?",
+         "prompt": "A child adds the first six odd numbers: 1 + 3 + 5 + 7 + 9 + 11. Which picture best shows why the total is a square number?",
          "options": [
-          "Line up the dots and check the gaps.",
-          "Cover some dots so the total looks smaller.",
-          "Draw a square grid and count all the dots.",
-          "Put the dots in pairs and ignore the rest."
+          "Put the dots into pairs and ignore the rest.",
+          "Arrange all 36 dots in a 6 by 6 square grid.",
+          "Line all 36 dots in one long row.",
+          "Cover some dots so the total looks smaller."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Draw a square grid and count all the dots.": "",
-          "Line up the dots and check the gaps.": "Checking the gaps does not show the dots make a square grid.",
-          "Put the dots in pairs and ignore the rest.": "Pairs can leave dots out, so they do not show the whole sum.",
-          "Cover some dots so the total looks smaller.": "Covering dots hides the proof. It does not explain the square total."
+          "Line all 36 dots in one long row.": "A long row shows 36 dots but not why 36 is a square; arranging rows and columns does.",
+          "Put the dots into pairs and ignore the rest.": "Pairing shows evenness, not the square shape, and ignoring dots loses part of the sum.",
+          "Cover some dots so the total looks smaller.": "Covering dots hides part of the sum, so it cannot show why 36 is square."
          },
-         "explanation": "This is right. A picture in a square grid makes the sum clear.",
+         "explanation": "The sum is 36, and 6 × 6 = 36, so all 36 dots fill a 6 by 6 square grid; the first six odd numbers add to 6², because adding odd numbers one by one grows a square.",
          "f": [
           "4.2",
           "4.3",
@@ -3679,21 +3696,20 @@
           "deep",
           "check"
          ],
-         "prompt": "A classmate adds odd numbers. They draw the total as a rectangle. What is the best next check?",
+         "prompt": "Maya adds 1 + 3 + 5 + 7 and gets 16. She arranges 16 dots as an 8 by 2 rectangle. What should she try instead?",
          "options": [
-          "Change every odd number to an even number.",
-          "Leave out dots that do not fit the pattern.",
-          "Try putting all the dots in a square grid.",
-          "Add more dots without checking the shape."
+          "Remove two dots to leave 14.",
+          "Change every odd number into an even number.",
+          "Arrange the 16 dots as a 4 by 4 square.",
+          "Add 9 dots to get 25."
          ],
          "answer": 2,
          "why": {
-          "Try putting all the dots in a square grid.": "",
-          "Add more dots without checking the shape.": "This makes the total bigger without checking if it is a square.",
-          "Change every odd number to an even number.": "This changes the rule instead of using it.",
-          "Leave out dots that do not fit the pattern.": "This hides dots that do not match. It does not test the square pattern."
+          "Add 9 dots to get 25.": "Adding 9 gives 25, a different total; the check needed is for 16.",
+          "Remove two dots to leave 14.": "Removing dots changes the sum from 16, so it cannot show the original total.",
+          "Change every odd number into an even number.": "Changing the addends changes the problem; the odd numbers are the rule being checked."
          },
-         "explanation": "This is right. A square grid checks if the dots make a square number.",
+         "explanation": "1 + 3 + 5 + 7 = 16, and 16 = 4 × 4, so a 4 by 4 square grid shows the total is a square number, because the 16 dots fill a square.",
          "f": [
           "4.3",
           "4.5"
@@ -4560,20 +4576,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A path of tiles follows triangle, square, triangle, square. What should the next tile be, and why?",
+         "prompt": "A path of tiles repeats: triangle, square, triangle, square, ... What will the 9th tile be?",
          "options": [
-          "A new polygon starts another order",
-          "The next square repeats the last shape",
-          "A different shape breaks the order",
-          "The next triangle continues the order"
+          "Pentagon",
+          "Triangle",
+          "It cannot be told",
+          "Square"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The next square repeats the last shape": "A square only repeats the last shape in the order.",
-          "A new polygon starts another order": "Starting a new polygon ignores the order already shown.",
-          "A different shape breaks the order": "Choosing a different shape breaks the established pattern."
+          "Square": "The 9th is an odd position, so it matches the 1st, 3rd and 5th tiles, which are triangles.",
+          "Pentagon": "The pattern only uses triangles and squares, so no pentagon appears.",
+          "It cannot be told": "The repeating order is clear, so the 9th tile is determined."
          },
-         "explanation": "A triangle continues the repeated order of shapes.",
+         "explanation": "The pattern repeats every 2 tiles: odd positions are triangles and even positions are squares. The 9th position is odd, so it is a triangle, because 9 ÷ 2 leaves remainder 1.",
          "f": [
           "5.1",
           "5.5"
@@ -4599,21 +4615,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "A child puts some shapes in a pile. The shapes have no order. What is missing to make a shape sequence?",
+         "prompt": "A child has a pile of shapes in no particular order. What is missing to turn it into a shape sequence?",
          "options": [
-          "More dimensions for each shape",
-          "A group of complete graphs",
-          "A label for each shape",
-          "An order that makes a pattern"
+          "An order that makes a pattern",
+          "A different colour for each shape",
+          "More shapes of the same size",
+          "A label on every shape"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "An order that makes a pattern": "",
-          "A label for each shape": "Labels do not make an ordered pattern.",
-          "More dimensions for each shape": "More dimensions do not show an order or pattern.",
-          "A group of complete graphs": "Complete graphs are not needed to find the missing order."
+          "A label on every shape": "Labels name shapes but do not put them in a pattern order.",
+          "More shapes of the same size": "More shapes still leave them unordered, so no sequence appears.",
+          "A different colour for each shape": "Colours do not supply the repeated order that a shape sequence needs."
          },
-         "explanation": "A shape sequence needs an order that makes a pattern.",
+         "explanation": "A shape sequence is an ordered pattern, so the pile needs an order that repeats or follows a rule; labels, colours or more shapes do not create the order, because a sequence is defined by its pattern of arrangement.",
          "f": [
           "5.5"
          ],
@@ -4887,15 +4902,15 @@
           "sides",
           "number sequences"
          ],
-         "prompt": "Which named regular polygon has 3 sides?",
+         "prompt": "Regular polygons are named in order of their sides, starting with the 3-sided triangle. What is the fourth shape in this order?",
          "options": [
-          "Pentagon",
+          "Quadrilateral",
+          "Heptagon",
           "Hexagon",
-          "Triangle",
-          "Quadrilateral"
+          "Pentagon"
          ],
          "answer": 2,
-         "explanation": "The triangle is the named regular polygon with 3 sides. This is because the sides of regular polygons follow the counting numbers starting at 3, and the triangle is the first named shape.",
+         "explanation": "The sides count up from 3: triangle 3, quadrilateral 4, pentagon 5, hexagon 6. The fourth shape has 3 + 3 = 6 sides, so it is a hexagon because each step adds one side.",
          "src": [
           {
            "ch": 1,
@@ -4906,6 +4921,11 @@
            "p": 11
           }
          ],
+         "why": {
+          "Pentagon": "The pentagon has 5 sides, so it is the third shape.",
+          "Quadrilateral": "The quadrilateral has 4 sides, so it is the second shape.",
+          "Heptagon": "The heptagon has 7 sides, so it is the fifth shape."
+         },
          "anchor": "mathematics-g6-ch1-l6-a1",
          "focus": 0
         },
@@ -5687,20 +5707,20 @@
           "deep",
           "pattern"
          ],
-         "prompt": "The first three Koch snowflake shapes have 3, 12, and 48 line segments. What pattern do their counts show?",
+         "prompt": "The first three Koch snowflake shapes have 3, 12 and 48 line segments. Which rule turns each count into the next?",
          "options": [
-          "The segment count drops by twelve each time.",
-          "The segment count grows by three each time.",
-          "The segment count is multiplied the same way each time.",
-          "The segment count stays the same each time."
+          "Add 12 each time",
+          "Add 9 each time",
+          "Multiply by 4 each time",
+          "Multiply by 3 each time"
          ],
          "answer": 2,
          "why": {
-          "The segment count grows by three each time.": "This mistakes a repeated multiplication for adding the first count.",
-          "The segment count stays the same each time.": "This ignores the clear rise from 3 to 12 to 48.",
-          "The segment count drops by twelve each time.": "This mistakes a multiplication pattern for subtraction."
+          "Add 9 each time": "3 + 9 = 12 works once, but 12 + 9 = 21, not 48.",
+          "Multiply by 3 each time": "3 × 3 = 9, not 12, so multiplying by 3 does not fit.",
+          "Add 12 each time": "3 + 12 = 15, not 12."
          },
-         "explanation": "The changes from 3 to 12 and from 12 to 48 use the same multiplication.",
+         "explanation": "3 × 4 = 12 and 12 × 4 = 48, so each stage multiplies the segment count by 4, because every segment is replaced by 4 smaller segments.",
          "f": [
           "6.8"
          ],
@@ -5751,20 +5771,20 @@
           "case"
          ],
          "context": "While shopping, a student notices patterns in the things around them. At school, the student sees patterns in daily routines and in the movements of the sun, moon and stars. When the weather changes, the student wonders whether the pattern will happen again and why it exists. Mathematics helps the student search for explanations and use them in situations far beyond the first discovery.",
-         "prompt": "In the case, what should the student do after noticing a pattern in the weather?",
+         "prompt": "A student notices it rains every Tuesday for four weeks. What should mathematics encourage the student to do next?",
          "options": [
-          "Guess a reason without checking it against the pattern.",
-          "Use the observation only for weather and ignore similar situations.",
-          "Work out why it happens and consider where else the explanation could be useful.",
-          "Keep noticing it but make no effort to find a reason."
+          "Decide the pattern is useless and ignore it completely.",
+          "Guess a reason without checking whether it fits.",
+          "Stop looking once the pattern has been noticed.",
+          "Look for a reason and test whether the pattern continues."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Keep noticing it but make no effort to find a reason.": "Observation alone leaves the reason unanswered.",
-          "Use the observation only for weather and ignore similar situations.": "Restricting use overlooks explanations' value in other situations.",
-          "Guess a reason without checking it against the pattern.": "A guess is not a search for an explanation."
+          "Stop looking once the pattern has been noticed.": "Noticing a pattern is only the start; mathematics also seeks a reason.",
+          "Guess a reason without checking whether it fits.": "A guess is not an explanation unless it is checked against the pattern.",
+          "Decide the pattern is useless and ignore it completely.": "Ignoring the pattern stops the mathematical search."
          },
-         "explanation": "This seeks both the pattern and an explanation.",
+         "explanation": "Mathematics looks for patterns and explains why they exist. Noticing the Tuesday rain is the pattern; asking why it happens and whether it holds is the next step, because an explanation must be checked.",
          "anchor": "mathematics-g6-ch1-l1-read",
          "focus": 0
         },
@@ -5777,20 +5797,20 @@
           "case"
          ],
          "context": "While shopping, a student notices patterns in the things around them. At school, the student sees patterns in daily routines and in the movements of the sun, moon and stars. When the weather changes, the student wonders whether the pattern will happen again and why it exists. Mathematics helps the student search for explanations and use them in situations far beyond the first discovery.",
-         "prompt": "If the student explains a pattern seen at school, what is a sensible next step?",
+         "prompt": "A student finds that square tiles fit a floor without gaps. Where else could this explanation be useful?",
          "options": [
-          "Use it in a new setting without considering what it explains.",
-          "Keep it at school because it may not work elsewhere.",
-          "Look for another setting where the explanation could help.",
-          "Search for a different explanation and ignore the one already found."
+          "In paving a path or packing square boxes.",
+          "Nowhere, because one explanation works once.",
+          "Only on that one floor and nowhere else.",
+          "Only in a textbook example of that floor."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Keep it at school because it may not work elsewhere.": "This wrongly assumes that explanations work only where they begin.",
-          "Use it in a new setting without considering what it explains.": "Applying an explanation still requires understanding what it explains.",
-          "Search for a different explanation and ignore the one already found.": "A valid explanation should not be discarded without a reason."
+          "Only on that one floor and nowhere else.": "The explanation does not depend on that floor; it applies wherever square tiles fit.",
+          "Nowhere, because one explanation works once.": "A useful explanation can be reused; finding it once does not limit it to once.",
+          "Only in a textbook example of that floor.": "The explanation applies in real situations, not only in a textbook."
          },
-         "explanation": "An explanation can be applied in situations far beyond its discovery.",
+         "explanation": "An explanation can be used in new situations. The same reason, that square tiles fit without gaps, helps pack square boxes or pave a path, because the pattern is the same.",
          "anchor": "mathematics-g6-ch1-l1-read",
          "focus": 0
         },
@@ -5821,20 +5841,20 @@
           "case"
          ],
          "context": "At a school mathematics activity, a learner checks several cards of number sequences. The odd-number card shows 1, 3, 5, 7, while the even-number card shows 2, 4, 6, 8. Other cards show triangular numbers 1, 3, 6, 10, 15; cube numbers 1, 8, 27, 64, and 125; and Virahānka numbers 1, 2, 3, 5, 8, and 13. A powers-of-3 card shows 1, 3, 9. The learner calls the teacher’s attention to a gap and asks which listed number should fit.",
-         "prompt": "The learner wants to continue the even-number card after 2, 4, 6. Which number should be placed next?",
+         "prompt": "A sequence card shows 2, 4, 6, ___. Which rule continues the pattern?",
          "options": [
-          "The next number is 9.",
-          "The next number is 7.",
-          "The next number is 10.",
-          "The next number is 8."
+          "Add 4 each time",
+          "Add 1 each time",
+          "Add 2 each time",
+          "Multiply by 2 each time"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The next number is 7.": "7 is odd, so it cannot continue the even-number sequence.",
-          "The next number is 9.": "9 is odd, so it cannot continue the even-number sequence.",
-          "The next number is 10.": "10 is even, but 8 comes before it."
+          "Add 1 each time": "Adding 1 to 2 gives 3, which is not the next term.",
+          "Multiply by 2 each time": "Doubling 2 gives 4, but doubling 4 gives 8, not 6.",
+          "Add 4 each time": "Adding 4 to 2 gives 6, which skips 4."
          },
-         "explanation": "8 is the next even number after 6.",
+         "explanation": "2 + 2 = 4 and 4 + 2 = 6, so the next is 6 + 2 = 8, because this even-number sequence increases by 2 at each step.",
          "anchor": "mathematics-g6-ch1-l2-read",
          "focus": 2
         },
@@ -5847,21 +5867,20 @@
           "case"
          ],
          "context": "At a school mathematics activity, a learner checks several cards of number sequences. The odd-number card shows 1, 3, 5, 7, while the even-number card shows 2, 4, 6, 8. Other cards show triangular numbers 1, 3, 6, 10, 15; cube numbers 1, 8, 27, 64, and 125; and Virahānka numbers 1, 2, 3, 5, 8, and 13. A powers-of-3 card shows 1, 3, 9. The learner calls the teacher’s attention to a gap and asks which listed number should fit.",
-         "prompt": "The Virahānka-number list ends at 5. Which number comes next?",
+         "prompt": "The Virahānka-number sequence begins 1, 2, 3, 5. What is the next number, and why?",
          "options": [
-          "The next number is 8.",
-          "The next number is 6.",
-          "The next number is 13.",
-          "The next number is 7."
+          "10, because 5 doubles.",
+          "8, because each number is the sum of the two before it.",
+          "13, because 5 + 8 = 13.",
+          "6, because the sequence adds 1 each time."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "The next number is 6.": "6 is in the triangular numbers, not in this list.",
-          "The next number is 7.": "7 does not come after 5 in this list.",
-          "The next number is 8.": "",
-          "The next number is 13.": "13 comes later, after 8. So it is not the next one."
+          "6, because the sequence adds 1 each time.": "Adding 1 to 5 gives 6, but the last two terms before 5 are 2 and 3.",
+          "10, because 5 doubles.": "Doubling 5 gives 10, but the sequence adds the two previous terms.",
+          "13, because 5 + 8 = 13.": "13 comes after 8 (5 + 8), so it is not the next term."
          },
-         "explanation": "8 is the next term after 5 in the Virahānka numbers.",
+         "explanation": "1 + 2 = 3, 2 + 3 = 5, so the next is 3 + 5 = 8; each term is the sum of the two before it, because that is the Virahānka rule.",
          "anchor": "mathematics-g6-ch1-l2-read",
          "focus": 2
         },
@@ -5927,20 +5946,20 @@
           "case"
          ],
          "context": "Ravi is preparing a mathematics display about patterns in shapes. He arranges a shape sequence using regular polygons, from a triangle through to a decagon, and labels another sequence of complete graphs from K2 to K6. The display also has stacked squares, stacked triangles, and a Koch snowflake. Ravi explains that geometry studies patterns in shapes and that shape sequences are an important kind of shape pattern.",
-         "prompt": "If Ravi checks that the polygon sequence follows the full stated range, which polygon should be its final example?",
+         "prompt": "A sequence of regular polygons starts with a triangle and adds one side each time: triangle, quadrilateral, pentagon, ... What is the eighth polygon in this sequence?",
          "options": [
-          "The starting polygon",
-          "The final polygon in the stated range",
-          "A polygon in the middle of the range",
-          "The polygon immediately before the final one"
+          "Octagon",
+          "Heptagon",
+          "Decagon",
+          "Nonagon"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The starting polygon": "The triangle begins the stated range.",
-          "A polygon in the middle of the range": "A middle polygon does not complete the range.",
-          "The polygon immediately before the final one": "The octagon comes before the decagon."
+          "Octagon": "An octagon has 8 sides, so it is the sixth polygon, not the eighth.",
+          "Nonagon": "A nonagon has 9 sides, so it is the seventh polygon.",
+          "Heptagon": "A heptagon has 7 sides, so it is the fifth polygon."
          },
-         "explanation": "The stated polygon sequence runs through to the decagon.",
+         "explanation": "The nth polygon has n + 2 sides, so the 8th has 8 + 2 = 10 sides, which is a decagon, because the sequence adds one side each time from the triangle's 3 sides.",
          "anchor": "mathematics-g6-ch1-l5-read",
          "focus": 2
         },
@@ -5953,22 +5972,22 @@
           "case"
          ],
          "context": "Ravi is preparing a mathematics display about patterns in shapes. He arranges a shape sequence using regular polygons, from a triangle through to a decagon, and labels another sequence of complete graphs from K2 to K6. The display also has stacked squares, stacked triangles, and a Koch snowflake. Ravi explains that geometry studies patterns in shapes and that shape sequences are an important kind of shape pattern.",
-         "prompt": "Lina wants to study the branch connected with Ravi's display. Which response should she use?",
+         "prompt": "A display shows regular polygons, complete graphs and the Koch snowflake. Which branch of mathematics studies these patterns of shapes?",
          "options": [
-          "She should study geometry, the branch concerned with patterns in shapes.",
-          "She should study only the Koch snowflake, because it is one example in the display.",
-          "She should study complete graphs alone, because the display includes only K2 to K6.",
-          "She should study regular polygons alone, because all the display items are regular polygons."
+          "Number theory",
+          "Arithmetic",
+          "Geometry",
+          "Statistics"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "She should study only the Koch snowflake, because it is one example in the display.": "The Koch snowflake is one example, not the branch of mathematics.",
-          "She should study complete graphs alone, because the display includes only K2 to K6.": "Complete graphs are only one part of the display.",
-          "She should study regular polygons alone, because all the display items are regular polygons.": "Regular polygons are only one part, and the display has other examples."
+          "Number theory": "Number theory studies patterns in whole numbers, not shape patterns.",
+          "Arithmetic": "Arithmetic studies numbers and operations, not the patterns of shapes.",
+          "Statistics": "Statistics deals with data and chance, not shape sequences."
          },
-         "explanation": "Geometry is the branch that studies patterns in shapes.",
+         "explanation": "Geometry studies patterns in shapes, so polygons, complete graphs and the Koch snowflake belong to geometry, because they are all shape patterns.",
          "anchor": "mathematics-g6-ch1-l5-read",
-         "focus": 2
+         "focus": 4
         },
         {
          "type": "explain",
@@ -6532,26 +6551,34 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g6-ch2-l1-a4",
+         "type": "mcq",
+         "id": "mathematics-g6-ch2-l1-a2",
          "difficulty": 1,
          "tags": [
           "point",
-          "capital letter"
+          "exact place"
          ],
-         "title": "Name a point",
-         "prompt": "We can name a point with one ______ letter.",
-         "answers": [
-          "capital"
+         "title": "Find the exact place",
+         "prompt": "A map marks a lamp post with a dot labelled L. What does the dot represent?",
+         "options": [
+          "A ray, which starts at L and goes on",
+          "A point, which marks one exact place",
+          "A line, which goes on forever both ways",
+          "A line segment, which joins two places"
          ],
-         "hint": "It is the large kind of letter.",
-         "explanation": "We use one capital letter to name a point. You have it!",
+         "answer": 1,
+         "explanation": "A dot marks an exact place, and in geometry that is a point; points have no length, breadth or height, so they mark only one place.",
          "src": [
           {
            "ch": 2,
            "p": 13
           }
          ],
+         "why": {
+          "A line segment, which joins two places": "A segment joins two points; here the dot is a single place.",
+          "A ray, which starts at L and goes on": "A ray is a path starting at a point; the dot itself is just the point.",
+          "A line, which goes on forever both ways": "A line goes on forever; the dot only locates the lamp post."
+         },
          "anchor": "mathematics-g6-ch2-l1-a1",
          "focus": -1
         },
@@ -6603,23 +6630,20 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g6-ch2-l1-a2",
+         "type": "fillblank",
+         "id": "mathematics-g6-ch2-l1-a4",
          "difficulty": 1,
          "tags": [
           "point",
-          "exact place"
+          "capital letter"
          ],
-         "title": "Find the exact place",
-         "prompt": "Which one marks an exact place?",
-         "options": [
-          "Line segment",
-          "Point",
-          "Ray",
-          "Line"
+         "title": "Name a point",
+         "prompt": "We can name a point with one ______ letter.",
+         "answers": [
+          "capital"
          ],
-         "answer": 1,
-         "explanation": "A point marks an exact place. This is because points have no length, breadth or height, so they mark only one exact place.",
+         "hint": "It is the large kind of letter.",
+         "explanation": "We use one capital letter to name a point. You have it!",
          "src": [
           {
            "ch": 2,
@@ -6627,7 +6651,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch2-l1-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -6965,15 +6989,15 @@
           "initial point"
          ],
          "title": "Name a ray",
-         "prompt": "Which points help us name a ray?",
+         "prompt": "A ray is named by its initial point first, then another point on the ray. In ray PQ, which point is the starting point?",
          "options": [
-          "Only the initial point",
-          "Any two points",
-          "Two end points and no other point",
-          "The starting point and another point on it"
+          "Both P and Q",
+          "Point P",
+          "Point Q",
+          "Neither point"
          ],
-         "answer": 3,
-         "explanation": "A ray's name starts with its initial point. It also uses another point on the ray.",
+         "answer": 1,
+         "explanation": "A ray's name begins with its initial point, so the first letter P is the starting point; Q is another point the ray passes through.",
          "src": [
           {
            "ch": 2,
@@ -6984,8 +7008,13 @@
            "p": 15
           }
          ],
+         "why": {
+          "Point Q": "Q is another point on the ray, not the starting point.",
+          "Both P and Q": "A ray has only one starting point, and it is named first.",
+          "Neither point": "Every ray starts at one point, and its name begins with that point."
+         },
          "anchor": "mathematics-g6-ch2-l1-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -7464,18 +7493,18 @@
          ],
          "prompt": "Two shops are marked by Point A and Point B. A child wants the shortest path joining them. What should be drawn?",
          "options": [
-          "A point placed between Point A and Point B",
-          "A line segment joining Point A and Point B",
-          "A line through Point A and Point B",
-          "A ray starting at Point A through Point B"
+          "A point between A and B",
+          "A ray starting at A through B",
+          "A line segment joining A and B",
+          "A line through A and B"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "A ray starting at Point A through Point B": "A ray extends from an initial point, so it is longer than the joining path.",
-          "A line through Point A and Point B": "A line continues in both directions without any end.",
-          "A point placed between Point A and Point B": "A point has no length, so it cannot join two places."
+          "A ray starting at A through B": "A ray starts at A and continues past B, so it is longer than the path from A to B.",
+          "A line through A and B": "A line continues forever in both directions, beyond the two shops.",
+          "A point between A and B": "A point marks a place but has no length, so it cannot join the two shops."
          },
-         "explanation": "A line segment is the shortest path joining two points.",
+         "explanation": "A line segment joins the two points by the shortest path, because it stops at A and B and goes straight between them; a line or ray extends beyond them.",
          "f": [
           "1.2",
           "1.5",
@@ -8269,7 +8298,6 @@
           "11"
          ],
          "answer": 0,
-         "why": {},
          "id": "mathematics-g6-ch2-l2-c5",
          "src": [
           {
@@ -8554,20 +8582,20 @@
           "angle",
           "rotation"
          ],
-         "prompt": "An angle is drawn on paper. Which of these makes the angle bigger?",
+         "prompt": "An angle is drawn on paper. Which change makes the angle itself bigger?",
          "options": [
-          "Turning one arm through more small turns.",
+          "Drawing a bigger curve at the vertex.",
           "Drawing the arms with a thicker pen.",
-          "Drawing both arms longer.",
-          "Drawing a bigger curve at the vertex."
+          "Turning one arm through more small turns.",
+          "Drawing both arms longer."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Drawing both arms longer.": "Longer arms reach further, but the turning stays the same, so the angle stays the same.",
-          "Drawing a bigger curve at the vertex.": "The curve only marks the angle. It can be small or big without the turning changing.",
-          "Drawing the arms with a thicker pen.": "A thicker line is only a thicker line. The size of the angle is set by the turning."
+          "Drawing both arms longer.": "Longer arms reach farther, but the amount of turning stays the same.",
+          "Drawing a bigger curve at the vertex.": "The curve marks the angle; its size does not set the angle's measure.",
+          "Drawing the arms with a thicker pen.": "A thicker pen changes the line's width, not the turn between the arms."
          },
-         "explanation": "Only the amount of turning decides the size of an angle. Longer arms, a bigger curve or a thicker pen leave the angle exactly as it was.",
+         "explanation": "An angle's size depends only on how much one arm turns from the other, so turning an arm more makes it bigger; longer arms, a bigger curve or thicker ink change the drawing, not the turning.",
          "f": [
           "2.7",
           "2.8"
@@ -8809,16 +8837,16 @@
          "options": [
           "The last letter must be the vertex.",
           "The symbol must replace the vertex.",
-          "The first letter must be the vertex.",
-          "The middle letter is not the vertex."
+          "The middle letter is not the vertex.",
+          "The first letter must be the vertex."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The first letter must be the vertex.": "This mistakes the first letter for the required middle letter.",
-          "The last letter must be the vertex.": "This mistakes the last letter for the required middle letter.",
-          "The symbol must replace the vertex.": "This thinks the angle symbol marks the vertex instead of the angle."
+          "The first letter must be the vertex.": "For angle names the vertex is the middle letter, not the first; Angle DBE or EBD would work.",
+          "The last letter must be the vertex.": "The vertex is the middle letter, not the last; Angle EBD would work.",
+          "The symbol must replace the vertex.": "The angle symbol only stands for the word 'angle'; it does not name the vertex."
          },
-         "explanation": "B must always be the middle letter.",
+         "explanation": "The angle is formed at the common starting point B, so B must be the middle letter of its name; Angle DEB puts E in the middle, which is wrong.",
          "f": [
           "2.3",
           "2.4",
@@ -8849,20 +8877,20 @@
           "deep",
           "locate"
          ],
-         "prompt": "Two rays meet at point B. Where should the small curve be drawn?",
+         "prompt": "Two rays meet at point B. Where should the small curve that marks the angle be drawn?",
          "options": [
-          "At the end of the first ray.",
-          "At the common starting point.",
-          "At the end of the second ray.",
-          "At the middle of either ray."
+          "At the end of the second ray",
+          "At the end of the first ray",
+          "At the common starting point B",
+          "At the middle of either ray"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "At the end of the first ray.": "This puts the mark away from the common starting point.",
-          "At the end of the second ray.": "This puts the mark away from the common starting point.",
-          "At the middle of either ray.": "This puts the mark along a ray rather than at the vertex."
+          "At the end of the first ray": "The end of an arm is not where the two rays meet.",
+          "At the end of the second ray": "The other arm's end is not the common starting point.",
+          "At the middle of either ray": "Points along one arm are not the vertex where the two arms meet."
          },
-         "explanation": "The small curve belongs at the vertex.",
+         "explanation": "An angle is formed where the two rays share their starting point, so the curve is drawn at that vertex B, because that is where the arms meet.",
          "f": [
           "2.1",
           "2.6"
@@ -9353,6 +9381,47 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch2-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "angles",
+          "superimposition",
+          "comparison"
+         ],
+         "title": "Why superimpose angles?",
+         "prompt": "Why does superimposition help when comparing two angles?",
+         "options": [
+          "It shows which angle is smaller or larger.",
+          "It changes the size of the angles.",
+          "It makes both angles equal.",
+          "It hides the difference between the angles."
+         ],
+         "answer": 0,
+         "explanation": "In superimposition one angle is placed over the other with the vertices matching, so you can see which arms open wider; that shows which angle is smaller or larger, because the overlap compares the turning.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 22
+          },
+          {
+           "ch": 2,
+           "p": 22
+          },
+          {
+           "ch": 2,
+           "p": 22
+          }
+         ],
+         "why": {
+          "It makes both angles equal.": "Placing one over the other does not change either angle; it only compares them.",
+          "It hides the difference between the angles.": "Superimposition reveals the difference rather than hiding it.",
+          "It changes the size of the angles.": "Moving a copy does not resize an angle; the turning stays the same."
+         },
+         "anchor": "mathematics-g6-ch2-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g6-ch2-l3-a4",
          "difficulty": 2,
@@ -9380,41 +9449,6 @@
          ],
          "anchor": "mathematics-g6-ch2-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch2-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "angles",
-          "superimposition",
-          "comparison"
-         ],
-         "title": "Why superimpose angles?",
-         "prompt": "Why does superimposition help when comparing angles?",
-         "options": [
-          "It makes both angles equal.",
-          "It shows which angle is smaller or larger.",
-          "It hides the difference between angles."
-         ],
-         "answer": 1,
-         "explanation": "Superimposition shows which angle is smaller or larger. This is because the vertices must overlap when one angle is placed over the other, so their arms can be compared.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 22
-          },
-          {
-           "ch": 2,
-           "p": 22
-          },
-          {
-           "ch": 2,
-           "p": 22
-          }
-         ],
-         "anchor": "mathematics-g6-ch2-l3-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -10596,6 +10630,47 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch2-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "acute angle",
+          "right angle",
+          "obtuse angle"
+         ],
+         "title": "Smaller or Larger?",
+         "prompt": "A door opens 120° from its closed position. What type of angle do the door and its frame make at the hinge?",
+         "options": [
+          "Right angle",
+          "Acute angle",
+          "Obtuse angle",
+          "Straight angle"
+         ],
+         "answer": 2,
+         "explanation": "120° is greater than a right angle of 90° but smaller than a straight angle of 180°, so it is an obtuse angle because an obtuse angle lies between those two.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 31
+          },
+          {
+           "ch": 2,
+           "p": 31
+          },
+          {
+           "ch": 2,
+           "p": 31
+          }
+         ],
+         "why": {
+          "Acute angle": "An acute angle is smaller than a right angle (less than 90°), not 120°.",
+          "Right angle": "A right angle is exactly 90°, but the door turned 120°.",
+          "Straight angle": "A straight angle is 180°, which is a straight line, not 120°."
+         },
+         "anchor": "mathematics-g6-ch2-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g6-ch2-l4-a6",
          "difficulty": 2,
@@ -10644,41 +10719,6 @@
          ],
          "anchor": "mathematics-g6-ch2-l4-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch2-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "acute angle",
-          "right angle",
-          "obtuse angle"
-         ],
-         "title": "Smaller or Larger?",
-         "prompt": "Which angle is smaller than a right angle?",
-         "options": [
-          "Obtuse angle",
-          "Straight angle",
-          "Acute angle"
-         ],
-         "answer": 2,
-         "explanation": "An acute angle is smaller than a right angle.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 31
-          },
-          {
-           "ch": 2,
-           "p": 31
-          },
-          {
-           "ch": 2,
-           "p": 31
-          }
-         ],
-         "anchor": "mathematics-g6-ch2-l4-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -13564,6 +13604,42 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch2-l6-a8",
+         "difficulty": 3,
+         "tags": [
+          "reflex",
+          "straight angle",
+          "degrees"
+         ],
+         "prompt": "A gate opens through 200°. What type of angle do its edges make at the hinge?",
+         "options": [
+          "Reflex angle",
+          "Obtuse angle",
+          "Right angle",
+          "Acute angle"
+         ],
+         "answer": 0,
+         "explanation": "200° is more than a straight angle of 180° and less than a full turn of 360°, so it is a reflex angle because reflex angles lie between those two limits.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 51
+          },
+          {
+           "ch": 2,
+           "p": 51
+          }
+         ],
+         "why": {
+          "Acute angle": "An acute angle is less than 90°, far smaller than 200°.",
+          "Right angle": "A right angle is exactly 90°, not 200°.",
+          "Obtuse angle": "An obtuse angle is between 90° and 180°, so 200° has passed a straight angle."
+         },
+         "anchor": "mathematics-g6-ch2-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g6-ch2-l6-a9",
          "difficulty": 3,
@@ -13608,37 +13684,6 @@
          ],
          "anchor": "mathematics-g6-ch2-l6-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch2-l6-a8",
-         "difficulty": 3,
-         "tags": [
-          "reflex",
-          "straight angle",
-          "degrees"
-         ],
-         "prompt": "Which angle is more than a straight angle (180°) but less than 360°?",
-         "options": [
-          "An acute angle",
-          "An obtuse angle",
-          "A right angle",
-          "A reflex angle"
-         ],
-         "answer": 3,
-         "explanation": "A reflex angle is more than 180° and less than 360°.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 51
-          },
-          {
-           "ch": 2,
-           "p": 51
-          }
-         ],
-         "anchor": "mathematics-g6-ch2-l6-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -15404,20 +15449,20 @@
           "deep",
           "reason backwards"
          ],
-         "prompt": "At a playground, five children stand from tallest to shortest. The tallest stands first. What numbers can they say?",
+         "prompt": "Five children stand in a line from tallest to shortest. How many children have two neighbours taller than themselves?",
          "options": [
-          "The first says 0; four others say 2.",
-          "The first says 2; four others say 1.",
-          "The first says 0; four others say 1.",
-          "The first says 1; four others say 0."
+          "5",
+          "0",
+          "1",
+          "2"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The first says 1; four others say 0.": "It wrongly treats the tallest child as having a taller neighbour.",
-          "The first says 2; four others say 1.": "An end child has only one neighbour, so cannot say 2.",
-          "The first says 0; four others say 2.": "The other four each have one taller neighbour, not two."
+          "1": "Only the shortest child is shorter than a neighbour, and at the end that child has just one neighbour, not two.",
+          "2": "Two taller neighbours would need a child between two taller ones; in a sorted line each middle child has one taller and one shorter neighbour.",
+          "5": "Nobody has two taller neighbours, so not all five can say 2."
          },
-         "explanation": "Only the first has no taller neighbour; the other four have one.",
+         "explanation": "No child has two taller neighbours. Every middle child has one taller neighbour and one shorter neighbour, while the shortest child stands at the end with only one neighbour, so nobody can have two; that is why the count is 0.",
          "f": [
           "1.3",
           "1.5",
@@ -15443,7 +15488,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch3-l1-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -16836,16 +16881,16 @@
           "digit sum",
           "increasingly large"
          ],
-         "title": "Make Numbers Bigger and Bigger",
-         "prompt": "What can happen to numbers with digit sum 14 (the digits added together)?",
+         "title": "Make Numbers Increasingly Large",
+         "prompt": "Meera says a number with digit sum 14 can have at most three digits. Which number proves her wrong?",
          "options": [
-          "They must all start with 1.",
-          "They can get bigger and bigger.",
-          "They must all be one-digit numbers.",
-          "They must all have the same digits."
+          "491",
+          "662",
+          "95",
+          "1193"
          ],
-         "answer": 1,
-         "explanation": "Numbers with digit sum 14 can be made bigger and bigger.",
+         "answer": 3,
+         "explanation": "1 + 1 + 9 + 3 = 14 and 1193 has four digits, so a number with digit sum 14 can have more than three digits because extra digits can still add up to 14.",
          "src": [
           {
            "ch": 3,
@@ -16856,6 +16901,11 @@
            "p": 79
           }
          ],
+         "why": {
+          "491": "4 + 9 + 1 = 14, but 491 has only three digits, so it does not prove Meera wrong.",
+          "662": "6 + 6 + 2 = 14, but 662 has only three digits.",
+          "95": "9 + 5 = 14, but 95 has only two digits."
+         },
          "anchor": "mathematics-g6-ch3-l3-a1",
          "focus": 2
         },
@@ -17365,21 +17415,26 @@
           "patterns"
          ],
          "title": "Matching Clock Patterns",
-         "prompt": "Which statement about a usual 12-hour clock is true?",
+         "prompt": "On a usual 12-hour clock, which time has all its digits the same?",
          "options": [
-          "It changes its digit patterns each year.",
-          "It can show times with matching digit patterns.",
-          "It cannot show times with matching digit patterns.",
-          "It shows matching digit patterns only at night."
+          "5:50",
+          "5:05",
+          "5:55",
+          "5:15"
          ],
-         "answer": 1,
-         "explanation": "A usual 12-hour clock can show times with matching digit patterns.",
+         "answer": 2,
+         "explanation": "At 5:55 the hour digit is 5 and the minute digits are 5 and 5, so all three digits match; the matching pattern comes from every digit being 5.",
          "src": [
           {
            "ch": 3,
            "p": 64
           }
          ],
+         "why": {
+          "5:05": "The 0 in the middle does not match the 5s.",
+          "5:15": "The 1 in the middle breaks the match.",
+          "5:50": "The 0 is last, so the last digit does not match the hour 5."
+         },
          "anchor": "mathematics-g6-ch3-l5-a0",
          "focus": -1
         },
@@ -24343,20 +24398,20 @@
           "case"
          ],
          "context": "A table shows how many students chose each sweet. Jalebi was chosen by six students, and the other sweets have their own frequencies. The horizontal line is being prepared for the sweet names at equal intervals. One unit of length will stand for one student, so the jalebi bar is to be six units high and every other bar will match its frequency. Smriti’s match scores will use a separate graph, where one unit stands for ten runs.",
-         "prompt": "What should Smriti do before drawing the score bars?",
+         "prompt": "Smriti scored 20, 40 and 50 runs in three matches. She wants the tallest bar to fit a grid 6 squares high. Which vertical scale should she use?",
          "options": [
-          "Begin the vertical scale at ten runs",
-          "Use one unit of length for one run",
-          "Mark a horizontal scale with one run per unit",
-          "Mark the vertical scale with ten runs per unit and start at zero"
+          "One square = 100 runs, starting at 0",
+          "One square = 10 runs, starting at 0",
+          "One square = 1 run, starting at 0",
+          "One square = 10 runs, starting at 20"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Mark a horizontal scale with one run per unit": "The scale belongs on the vertical line.",
-          "Use one unit of length for one run": "One run per unit would not use the given scale.",
-          "Begin the vertical scale at ten runs": "The unit markings must begin from zero."
+          "One square = 1 run, starting at 0": "At 1 run per square, 50 runs would need 50 squares, far more than six.",
+          "One square = 10 runs, starting at 20": "Starting at 20 cuts off the first 20 runs, so the bars would not show the true scores from zero.",
+          "One square = 100 runs, starting at 0": "At 100 runs per square, 50 runs would be only half a square, too small to read."
          },
-         "explanation": "Ten runs per unit from zero is the correct scale.",
+         "explanation": "With one square for 10 runs, 50 runs is five squares high, so the tallest bar fits in six squares. The scale starts at 0, because bar heights must be measured from zero to show the true scores.",
          "anchor": "mathematics-g6-ch4-l4-read",
          "focus": 3
         },
@@ -25712,23 +25767,28 @@
          "tags": [
           "common factors"
          ],
-         "prompt": "Which pair lists the common factors of 14 and 36?",
+         "prompt": "A teacher has 14 red and 36 blue counters. She packs identical packets using all the counters, with equal reds and equal blues in each packet. What is the greatest number of packets?",
          "options": [
-          "3 and 4",
-          "1 and 3",
-          "1 and 2",
-          "2 and 4"
+          "2",
+          "6",
+          "7",
+          "4"
          ],
-         "answer": 2,
-         "explanation": "The numbers 1 and 2 both go into 14 and 36. This is because common factors are the jumps that reach both numbers.",
+         "answer": 0,
+         "explanation": "The number of packets must divide both 14 and 36. Their common factors are 1 and 2, so the greatest is 2, because 14 = 2 × 7 and 36 = 2 × 18 and 7 and 18 share no factor.",
          "src": [
           {
            "ch": 5,
            "p": 110
           }
          ],
+         "why": {
+          "4": "4 divides 36 but not 14, so 4 packets cannot use all 14 red counters equally.",
+          "6": "6 divides 36 but not 14, so 6 packets cannot work for the red counters.",
+          "7": "7 divides 14 but not 36, so the blue counters could not be shared equally."
+         },
          "anchor": "mathematics-g6-ch5-l1-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -26432,23 +26492,28 @@
           "sieve",
           "composite"
          ],
-         "prompt": "In a sieve, what are the crossed-out numbers, except 1?",
+         "prompt": "In a sieve, 4, 6, 8, 9 and 10 are crossed out, while 1 is set aside. Why are those five crossed out?",
          "options": [
-          "Twin primes",
-          "Composite numbers",
-          "Numbers in rectangle shapes",
-          "Prime numbers"
+          "They are all square numbers, so they cannot be prime.",
+          "They each have exactly two factors, so they are prime.",
+          "They each have more than two factors, so they are composite.",
+          "They are all even numbers, so 2 divides each one."
          ],
-         "answer": 1,
-         "explanation": "The crossed-out numbers, except 1, are composite numbers.",
+         "answer": 2,
+         "explanation": "Composite numbers have more than two factors, so the sieve crosses them out; 9 = 3 × 3 is odd but still composite, which is why being even is not the reason. 1 is set aside because it has only one factor.",
          "src": [
           {
            "ch": 5,
            "p": 113
           }
          ],
+         "why": {
+          "They each have exactly two factors, so they are prime.": "Prime numbers are the ones left in the sieve, because they have exactly two factors.",
+          "They are all even numbers, so 2 divides each one.": "9 is odd, so not all crossed-out numbers are even.",
+          "They are all square numbers, so they cannot be prime.": "Only 4 and 9 are squares; 6, 8 and 10 are composite without being square."
+         },
          "anchor": "mathematics-g6-ch5-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -26459,15 +26524,15 @@
           "prime",
           "factors"
          ],
-         "prompt": "Which pair is a pair of twin primes?",
+         "prompt": "Two primes that differ by 2 are called twin primes. Which pair is a pair of twin primes?",
          "options": [
-          "2 and 19",
+          "7 and 11",
+          "3 and 7",
           "5 and 7",
-          "2 and 5",
-          "2 and 13"
+          "2 and 5"
          ],
-         "answer": 1,
-         "explanation": "Twin primes are pairs of primes with a difference of 2. The numbers 5 and 7 fit.",
+         "answer": 2,
+         "explanation": "Twin primes are two primes with a difference of 2. 7 - 5 = 2 and both 5 and 7 are prime, so 5 and 7 are twin primes because they satisfy both parts of the rule.",
          "derived": [
           "5 - 2 = 3",
           "13 - 2 = 11",
@@ -26484,8 +26549,13 @@
            "p": 114
           }
          ],
+         "why": {
+          "2 and 5": "Both are prime, but their difference is 3, not 2.",
+          "3 and 7": "Both are prime, but their difference is 4, not 2.",
+          "7 and 11": "Both are prime, but their difference is 4, not 2."
+         },
          "anchor": "mathematics-g6-ch5-l2-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -27263,20 +27333,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "A treasure pair shares a factor other than 1. What must be true about the pair?",
+         "prompt": "Ravi says 15 and 39 are co-prime because both are odd. What is wrong with his claim?",
          "options": [
-          "It is not co-prime, and it is not a safe pair.",
-          "It is co-prime, but it is not a safe pair.",
-          "It is co-prime, and it is a safe pair.",
-          "It is not co-prime, but it is a safe pair."
+          "They share the factor 3, so they are not co-prime.",
+          "Odd numbers can never be co-prime.",
+          "They share the factor 5, so they are not co-prime.",
+          "They are co-prime, because both are odd."
          ],
          "answer": 0,
          "why": {
-          "It is co-prime, and it is a safe pair.": "This wrongly treats a shared factor as no shared factor.",
-          "It is co-prime, but it is not a safe pair.": "This gets co-prime right but gets safety wrong.",
-          "It is not co-prime, but it is a safe pair.": "This gets non-co-prime right but gets safety wrong."
+          "They share the factor 5, so they are not co-prime.": "39 is not divisible by 5, so 5 is not the shared factor; the shared factor is 3.",
+          "Odd numbers can never be co-prime.": "Many odd pairs are co-prime, such as 5 and 9, so being odd does not decide it.",
+          "They are co-prime, because both are odd.": "Sharing the factor 3 means the pair is not co-prime, whatever their parity."
          },
-         "explanation": "Both rules reject a factor other than 1.",
+         "explanation": "15 = 3 × 5 and 39 = 3 × 13, so 3 is a common factor. A safe, co-prime pair has no common factor other than 1, so Ravi is wrong because sharing 3 stops the pair being co-prime.",
          "f": [
           "3.4",
           "3.5"
@@ -27292,7 +27362,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch5-l3-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -31659,14 +31729,15 @@
           "distance"
          ],
          "title": "One round of the park",
-         "prompt": "Usha takes three rounds of her square park. She travels 900 m. How far is one round?",
+         "prompt": "Usha jogged 3 equal rounds of a square park and covered 900 m in total. How long is each side of the park?",
          "options": [
-          "900 m",
-          "10 m",
-          "300 m"
+          "300 m",
+          "150 m",
+          "225 m",
+          "75 m"
          ],
-         "answer": 2,
-         "explanation": "One complete round of Usha’s square park covers 300 m.",
+         "answer": 3,
+         "explanation": "Three rounds cover 900 m, so one round is 900 ÷ 3 = 300 m. A square has 4 equal sides, so each side is 300 ÷ 4 = 75 m, because the perimeter is the distance around all four sides.",
          "src": [
           {
            "ch": 6,
@@ -31677,6 +31748,11 @@
            "p": 131
           }
          ],
+         "why": {
+          "150 m": "150 m is half of one 300 m round, not one of its four sides.",
+          "225 m": "225 m is 900 ÷ 4, which forgets that the 900 m covers 3 rounds, not one.",
+          "300 m": "300 m is the length of one whole round, the perimeter; one side is a quarter of it."
+         },
          "anchor": "mathematics-g6-ch6-l1-a1",
          "focus": -1
         },
@@ -34081,20 +34157,20 @@
           "deep",
           "subtract"
          ],
-         "prompt": "A room floor has an area of 20 square metres. A square carpet covers 9 square metres. What area is left uncovered?",
+         "prompt": "A room floor has an area of 20 square metres. A square carpet covers 9 square metres of it. What area is left uncovered?",
          "options": [
-          "20 plus 9 square metres",
-          "20 divided by 9 square metres",
-          "20 minus 9 square metres",
-          "9 minus 20 square metres"
+          "29 square metres",
+          "180 square metres",
+          "9 square metres",
+          "11 square metres"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "20 plus 9 square metres": "Adding is a mistake because it does not remove the covered part.",
-          "9 minus 20 square metres": "Reversing the subtraction is a mistake because the carpet covers only part.",
-          "20 divided by 9 square metres": "Dividing is a mistake because division does not find the uncovered area."
+          "9 square metres": "9 square metres is what the carpet covers, not what is left.",
+          "29 square metres": "29 comes from 20 + 9; adding the covered part instead of removing it.",
+          "180 square metres": "180 comes from 20 × 9; multiplying does not find the uncovered area."
          },
-         "explanation": "Subtracting the covered area gives 11 square metres uncovered.",
+         "explanation": "The uncovered area is 20 − 9 = 11 square metres, because the carpet takes away 9 of the 20 square metres, leaving 11.",
          "f": [
           "3.1",
           "3.2",
@@ -36765,15 +36841,15 @@
           "length",
           "width"
          ],
-         "prompt": "A garden is a rectangle. Its area is 300 square metres. Its length is 25 metres. What is its width?",
+         "prompt": "A rectangular garden has an area of 300 square metres and a length of 25 metres. What is its width?",
          "options": [
-          "11 metres",
-          "172 metres",
-          "12 metres",
-          "20 metres"
+          "11 m",
+          "12 m",
+          "20 m",
+          "275 m"
          ],
-         "answer": 2,
-         "explanation": "The width is 12 metres. Multiply 25 by 12 to get 300.",
+         "answer": 1,
+         "explanation": "The area of a rectangle is length × width, so the width is 300 ÷ 25 = 12 m, because 25 × 12 = 300.",
          "derived": [
           "12 metres = 300 / 25",
           "300 = 25 × 12"
@@ -36784,6 +36860,11 @@
            "p": 153
           }
          ],
+         "why": {
+          "11 m": "25 × 11 = 275, which is not 300.",
+          "20 m": "25 × 20 = 500, which is not 300.",
+          "275 m": "275 is 300 − 25; subtracting does not undo the multiplication in the area rule."
+         },
          "anchor": "mathematics-g6-ch6-l6-a1",
          "focus": -1
         },
@@ -37947,22 +38028,22 @@
           "case"
          ],
          "context": "At a paper-craft stall, a worker cuts a rectangular sheet ABCD along a diagonal. The two triangular pieces are placed together so that they overlap exactly, and the worker marks one red and the other blue. The red and blue pieces cover the same area. A diagram also shows triangle ABE, divided into AEF and BEF, with rectangles AFED and BFEC alongside it. The worker wants to explain why each triangular half covers half of the whole sheet.",
-         "prompt": "The worker places the red and blue pieces so that they overlap exactly. What should the worker tell customers about their areas?",
+         "prompt": "A worker cuts a rectangular sheet 8 cm long and 5 cm wide along a diagonal into two triangles. What is the area of each triangle?",
          "options": [
-          "The red piece covers more than the blue piece.",
-          "The blue piece covers more than the red piece.",
-          "The two pieces differ in area by half of the sheet.",
-          "The two pieces cover equal amounts of the sheet."
+          "40 cm²",
+          "13 cm²",
+          "80 cm²",
+          "20 cm²"
          ],
          "answer": 3,
          "why": {
-          "The red piece covers more than the blue piece.": "The overlap does not show that red covers more.",
-          "The blue piece covers more than the red piece.": "The overlap does not show that blue covers more.",
-          "The two pieces differ in area by half of the sheet.": "Exact overlap rules out a difference of half the sheet."
+          "40 cm²": "40 cm² is the whole rectangle, not one triangle.",
+          "13 cm²": "13 comes from adding 8 and 5, which gives a length, not an area.",
+          "80 cm²": "80 comes from doubling the rectangle's area; each triangle is half of it."
          },
-         "explanation": "Exact overlap shows that the pieces cover the same area.",
+         "explanation": "The rectangle's area is 8 × 5 = 40 cm². The diagonal splits it into two equal triangles, so each has half: 40 ÷ 2 = 20 cm², because a diagonal cuts a rectangle into two triangles of equal area.",
          "anchor": "mathematics-g6-ch6-l5-read",
-         "focus": 1
+         "focus": 3
         },
         {
          "type": "mcq",
@@ -43527,23 +43608,28 @@
           "lowest terms",
           "common factor"
          ],
-         "prompt": "When is a fraction in lowest terms?",
+         "prompt": "Which fraction is written in lowest terms?",
          "options": [
-          "When the top and bottom numbers are equal",
-          "When top and bottom share no factor except 1",
-          "When it has the biggest numbers possible",
-          "When the top number is bigger than the bottom"
+          "6/8",
+          "3/4",
+          "5/15",
+          "9/12"
          ],
          "answer": 1,
-         "explanation": "A fraction is in lowest terms when its numerator and denominator share no factor except 1. This is because a factor divides another number exactly, so no common factor is left that can divide both numbers and make them as small as possible.",
+         "explanation": "3/4 is in lowest terms because 3 and 4 share no factor except 1, so the fraction cannot be made simpler; the others can all be divided top and bottom.",
          "src": [
           {
            "ch": 7,
            "p": 172
           }
          ],
+         "why": {
+          "6/8": "6 and 8 share the factor 2, so 6/8 simplifies to 3/4.",
+          "9/12": "9 and 12 share the factor 3, so 9/12 simplifies to 3/4.",
+          "5/15": "5 and 15 share the factor 5, so 5/15 simplifies to 1/3."
+         },
          "anchor": "mathematics-g6-ch7-l5-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -44452,15 +44538,15 @@
           "denominator"
          ],
          "title": "Which Fraction Is Greater?",
-         "prompt": "Which fraction is greater: 9/5 or 5/9?",
+         "prompt": "A classmate says 5/9 is greater than 9/5 because 9 is the larger number. What is the best correction?",
          "options": [
-          "They are equal",
-          "9/5",
-          "5/9",
-          "You cannot tell"
+          "9/5 is greater, because it is more than 1 while 5/9 is less than 1.",
+          "5/9 is greater, because 9 is bigger than 5.",
+          "They are equal, because the same digits are used.",
+          "5/9 is greater, because a smaller denominator makes a fraction bigger."
          ],
-         "answer": 1,
-         "explanation": "With denominator 45, compare numerators 81 and 25. Since 81 is greater, 9/5 is greater.",
+         "answer": 0,
+         "explanation": "9/5 is greater. It is more than 1 because 9 > 5, while 5/9 is less than 1 because 5 < 9, so 9/5 is the larger fraction without needing a common denominator.",
          "derived": [
           "9/5 = 81/45 because 81 = 9 x 9",
           "5/9 = 25/45 because 25 = 5 x 5",
@@ -44480,6 +44566,11 @@
            "p": 173
           }
          ],
+         "why": {
+          "5/9 is greater, because 9 is bigger than 5.": "9 is the denominator in 5/9, so 5 parts out of 9 is less than 1, not bigger than 9/5.",
+          "They are equal, because the same digits are used.": "The same two digits in different places do not make the fractions equal; 5/9 and 9/5 are reciprocals.",
+          "5/9 is greater, because a smaller denominator makes a fraction bigger.": "Here 9/5 has the smaller denominator 5, but it is 9/5 that is bigger; the numerator and denominator must be compared together."
+         },
          "anchor": "mathematics-g6-ch7-l6-a1b",
          "focus": -1
         },
@@ -45177,20 +45268,20 @@
           "case"
          ],
          "context": "At a school fair, a juice stall records how much drink it pours. One small order needs four thirds of a jug, while one large order needs seven halves of a jug. The stall worker writes one amount as a mixed number and leaves the other as a regular fraction, because not every fraction greater than one unit can be written as a mixed number. Each amount is greater than one unit.",
-         "prompt": "If the small order changes from four thirds of a jug to three halves of a jug, what should the worker tell the customer?",
+         "prompt": "A jug holds 3 halves of a litre of juice. Which mixed number shows the same amount?",
          "options": [
-          "The new amount is a fraction smaller than one unit.",
-          "The new amount is greater than one unit and equals one whole unit plus one half.",
-          "The new amount is less than one whole unit plus one half.",
-          "The new amount no longer has a whole-number part."
+          "2 1/2 litres",
+          "1 1/3 litres",
+          "1 1/2 litres",
+          "3 litres"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The new amount is a fraction smaller than one unit.": "A fraction smaller than one has its numerator smaller than its denominator.",
-          "The new amount no longer has a whole-number part.": "Three halves can be shown with a whole-number part.",
-          "The new amount is less than one whole unit plus one half.": "Three halves equals one whole unit plus one half, not less."
+          "1 1/3 litres": "1 1/3 is 4 thirds, not 3 halves.",
+          "2 1/2 litres": "2 1/2 is 5 halves, which is more than 3 halves.",
+          "3 litres": "3 whole litres is 6 halves, not 3 halves."
          },
-         "explanation": "The numerator three is larger than the denominator two.",
+         "explanation": "3 halves = 3 ÷ 2 = 1 whole and 1 half, so it is 1 1/2 litres, because 2 halves make one whole and 1 half is left over.",
          "anchor": "mathematics-g6-ch7-l4-read",
          "focus": 1
         },
@@ -50249,21 +50340,26 @@
           "angle r"
          ],
          "title": "Follow Diagonal PR",
-         "prompt": "What does diagonal PR do to angle R?",
+         "prompt": "In rectangle PQRS, diagonal PR splits the right angle at P into two angles, c and d. What is c + d?",
          "options": [
-          "It leaves it unchanged.",
-          "It removes the right angle.",
-          "It divides it into two smaller angles.",
-          "It turns it into angle c and d."
+          "45°",
+          "360°",
+          "90°",
+          "180°"
          ],
          "answer": 2,
-         "explanation": "Diagonal PR divides angle R into two smaller angles.",
+         "explanation": "The angle at P is a right angle of 90°. The diagonal only splits it into two parts, so c + d = 90°, because the two parts together make the original right angle.",
          "src": [
           {
            "ch": 8,
            "p": 204
           }
          ],
+         "why": {
+          "45°": "45° would mean the two parts are equal halves, but the question does not say c and d are equal.",
+          "180°": "180° is a straight angle, twice the right angle at P.",
+          "360°": "360° is a full turn, four right angles."
+         },
          "anchor": "mathematics-g6-ch8-l5-a1",
          "focus": 3
         },
@@ -50808,20 +50904,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "One rectangular tile has four equal sides. Another has equal adjacent sides. What is each shape?",
+         "prompt": "A rectangle has two adjacent sides that are both 6 cm long. What must be true of the other two sides?",
          "options": [
-          "The first is a square; the second is also a square.",
-          "Both are only rectangles, because equal sides change nothing.",
-          "The first is only a rectangle; the second is a square.",
-          "The first is a square; the second is only a rectangle."
+          "Each is 12 cm, so the shape is a long rectangle.",
+          "Each is 3 cm, so the shape is half as wide.",
+          "They can be any length at all.",
+          "Each is also 6 cm, so the shape is a square."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "The first is a square; the second is only a rectangle.": "Equal adjacent sides also make the second shape a square.",
-          "The first is only a rectangle; the second is a square.": "Four equal sides make the first shape a square.",
-          "Both are only rectangles, because equal sides change nothing.": "This wrongly thinks equal adjacent sides do not make a square."
+          "Each is 12 cm, so the shape is a long rectangle.": "Opposite sides match the 6 cm sides, so they are 6 cm, not 12 cm.",
+          "They can be any length at all.": "A rectangle's opposite sides are fixed equal, so they cannot be any length.",
+          "Each is 3 cm, so the shape is half as wide.": "The adjacent sides are both 6 cm, so the opposite sides are 6 cm, not 3 cm."
          },
-         "explanation": "Four equal sides and equal adjacent sides both lead to a square.",
+         "explanation": "In a rectangle opposite sides are equal. If one length and one width are both 6 cm, then all four sides are 6 cm, so the shape is a square because a rectangle with equal adjacent sides is a square.",
          "f": [
           "5.9",
           "5.12"
@@ -52570,6 +52666,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch9-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "patterns",
+          "repeated-parts"
+         ],
+         "prompt": "A flower has five matching petals arranged in the same pattern around its centre. A child says this is not symmetry because the petals are separate parts. What is the best correction?",
+         "options": [
+          "The flower has symmetry only if it is a circle.",
+          "The petals repeat in a definite pattern, so the flower has symmetry.",
+          "The flower has symmetry only if all its parts are different.",
+          "The flower has no symmetry because its petals are separate parts."
+         ],
+         "answer": 1,
+         "explanation": "Symmetry means parts of a figure repeat in a definite pattern. The five matching petals repeat around the centre, so the flower is symmetrical because separate parts can still repeat in a pattern.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 217
+          },
+          {
+           "ch": 9,
+           "p": 218
+          }
+         ],
+         "why": {
+          "The flower has symmetry only if all its parts are different.": "Symmetry needs repeated parts, not all-different parts.",
+          "The flower has symmetry only if it is a circle.": "Many shapes besides a circle have symmetry; matching petals around a centre are enough.",
+          "The flower has no symmetry because its petals are separate parts.": "Separate parts can repeat; their matching arrangement is what gives the symmetry."
+         },
+         "anchor": "mathematics-g6-ch9-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g6-ch9-l1-a4",
          "difficulty": 1,
@@ -52584,36 +52715,6 @@
          "hint": "Think of parts returning in the same way.",
          "explanation": "Symmetry happens when parts repeat in a definite pattern.",
          "src": [
-          {
-           "ch": 9,
-           "p": 218
-          }
-         ],
-         "anchor": "mathematics-g6-ch9-l1-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch9-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "patterns",
-          "repeated-parts"
-         ],
-         "prompt": "Which statement about repeated parts is correct?",
-         "options": [
-          "They must follow a changing pattern.",
-          "They never form a pattern.",
-          "They can follow a definite pattern.",
-          "They can form any shape at random."
-         ],
-         "answer": 2,
-         "explanation": "Repeated parts can follow a definite pattern. This is an important part of symmetry.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 217
-          },
           {
            "ch": 9,
            "p": 218
@@ -53161,15 +53262,15 @@
           "rotation",
           "petals"
          ],
-         "prompt": "The rangoli turns by 90˚ around its centre. What happens next?",
+         "prompt": "A rangoli looks exactly the same after a 90° turn about its centre. What does this show?",
          "options": [
-          "The red petals stay changed, and the other parts disappear.",
-          "The red petals return, and the other parts return too.",
-          "The red petals disappear, and the other parts stay changed.",
-          "The red petals return, but the other parts stay changed."
+          "It is symmetric only when turned a full 360°.",
+          "It has no symmetry because a turn changes it.",
+          "It is symmetric only at the start, not after a turn.",
+          "Its parts repeat in a definite pattern around the centre."
          ],
-         "answer": 1,
-         "explanation": "The petals return after a 90˚ turn. The other parts return in the same way.",
+         "answer": 3,
+         "explanation": "A 90° turn about the centre lands the rangoli on itself, so its parts repeat in a definite pattern around that centre; that repeating pattern is what symmetry means.",
          "src": [
           {
            "ch": 9,
@@ -53180,7 +53281,12 @@
            "p": 218
           }
          ],
-         "anchor": "mathematics-g6-ch9-l1-a7",
+         "why": {
+          "It has no symmetry because a turn changes it.": "A 90° turn that lands the same picture is exactly what shows symmetry.",
+          "It is symmetric only at the start, not after a turn.": "The match after the turn is the evidence of repeating parts, not just its starting look.",
+          "It is symmetric only when turned a full 360°.": "Every picture matches after a full 360° turn, so the 90° match is the meaningful symmetry."
+         },
+         "anchor": "mathematics-g6-ch9-l1-a1",
          "focus": 0
         },
         {
@@ -56112,15 +56218,15 @@
           "windmill",
           "rotational-symmetry"
          ],
-         "prompt": "Which statement about the paper windmill is true?",
+         "prompt": "A paper windmill looks the same after turns of 90°, 180°, 270° and 360°. A child turns it by 45°. What happens?",
          "options": [
-          "It looks the same after a 90° rotation.",
-          "It has no centre of rotation.",
-          "It looks the same after any turn less than 90°.",
-          "Its two halves overlap when folded."
+          "It looks the same, because 45° is halfway to 90°.",
+          "It looks the same, because every turn leaves it unchanged.",
+          "It looks different, because 45° is not one of its symmetry angles.",
+          "It cannot be turned by 45° at all."
          ],
-         "answer": 0,
-         "explanation": "A 90° rotation about its centre makes the windmill look exactly the same.",
+         "answer": 2,
+         "explanation": "The windmill only matches itself after 90°, 180°, 270° or 360° turns. A 45° turn lands between those matching positions, so it looks different because 45° is not a symmetry angle of this windmill.",
          "src": [
           {
            "ch": 9,
@@ -56139,8 +56245,13 @@
            "p": 230
           }
          ],
+         "why": {
+          "It looks the same, because 45° is halfway to 90°.": "Halfway to 90° is not a matching position; the first matching turn is 90°.",
+          "It looks the same, because every turn leaves it unchanged.": "Only the symmetry angles 90°, 180°, 270° and 360° leave it unchanged.",
+          "It cannot be turned by 45° at all.": "It can be turned by 45°; it simply will not look the same."
+         },
          "anchor": "mathematics-g6-ch9-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -58296,28 +58407,36 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g6-ch9-l6-a4",
+         "type": "mcq",
+         "id": "mathematics-g6-ch9-l6-a2",
          "difficulty": 1,
          "tags": [
-          "centre",
+          "circle",
           "rotation"
          ],
-         "title": "The Centre of Rotation",
-         "prompt": "The point about which a rotation occurs is called the ______ of rotation.",
-         "answers": [
-          "centre"
+         "title": "What Happens After Rotation?",
+         "prompt": "Why does a circle look exactly the same after a turn by any angle about its centre?",
+         "options": [
+          "It has only one line of symmetry.",
+          "Every point on its edge is the same distance from the centre.",
+          "It has no corners, so turning cannot change it.",
+          "Its diameter is longer than its radius."
          ],
-         "hint": "Write one word from the text.",
-         "explanation": "The point about which a rotation occurs is called the centre of rotation.",
+         "answer": 1,
+         "explanation": "Turning the circle about its centre moves every edge point to another point at the same distance from the centre, so the circle lands on itself; this works for any angle because that distance never changes.",
          "src": [
           {
            "ch": 9,
-           "p": 241
+           "p": 237
           }
          ],
-         "anchor": "mathematics-g6-ch9-l6-a5",
-         "focus": -1
+         "why": {
+          "It has no corners, so turning cannot change it.": "Having no corners does not keep the outline matching; the equal distance from the centre does.",
+          "Its diameter is longer than its radius.": "The diameter being twice the radius is true for every circle, but it does not explain why a turn matches the circle.",
+          "It has only one line of symmetry.": "A circle has infinitely many lines of symmetry through its centre, not only one."
+         },
+         "anchor": "mathematics-g6-ch9-l6-a1",
+         "focus": 0
         },
         {
          "type": "worked",
@@ -58357,31 +58476,28 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g6-ch9-l6-a2",
+         "type": "fillblank",
+         "id": "mathematics-g6-ch9-l6-a4",
          "difficulty": 1,
          "tags": [
-          "circle",
+          "centre",
           "rotation"
          ],
-         "title": "What Happens After Rotation?",
-         "prompt": "What happens to a circle after a rotation (a turn) by any angle?",
-         "options": [
-          "It loses its symmetry.",
-          "It looks exactly the same.",
-          "It becomes a straight line.",
-          "It becomes a different circle."
+         "title": "The Centre of Rotation",
+         "prompt": "The point about which a rotation occurs is called the ______ of rotation.",
+         "answers": [
+          "centre"
          ],
-         "answer": 1,
-         "explanation": "A circle lands exactly on itself after any turn. This is rotational symmetry.",
+         "hint": "Write one word from the text.",
+         "explanation": "The point about which a rotation occurs is called the centre of rotation.",
          "src": [
           {
            "ch": 9,
-           "p": 237
+           "p": 241
           }
          ],
-         "anchor": "mathematics-g6-ch9-l6-a1",
-         "focus": 0
+         "anchor": "mathematics-g6-ch9-l6-a5",
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -63092,14 +63208,15 @@
           "colours",
           "positive"
          ],
-         "prompt": "Which token is positive?",
+         "prompt": "A lift starts at floor 0. To show its moves, the attendant takes 3 green tokens and 2 red tokens. Each green token is +1 and each red token is −1. Which floor is the lift on now?",
          "options": [
-          "The red token",
-          "The green token",
-          "The empty pocket"
+          "0",
+          "−1",
+          "1",
+          "5"
          ],
-         "answer": 1,
-         "explanation": "Green tokens are positive, while red tokens are negative.",
+         "answer": 2,
+         "explanation": "3 green tokens add +3 and 2 red tokens add −2. One green and one red cancel as a zero pair, leaving +1, so the lift is on floor 1.",
          "src": [
           {
            "ch": 10,
@@ -63110,6 +63227,11 @@
            "p": 256
           }
          ],
+         "why": {
+          "5": "5 adds all 3 + 2 tokens without letting the red tokens cancel the green ones.",
+          "−1": "This swaps the counts: 3 red and 2 green would give −1.",
+          "0": "Cancelling gives +1, not 0, because 3 green is one more than 2 red."
+         },
          "anchor": "mathematics-g6-ch10-l4-a1",
          "focus": 0
         },
@@ -64136,21 +64258,26 @@
           "credit"
          ],
          "title": "What does a credit show?",
-         "prompt": "A credit in a bank book shows that money was:",
+         "prompt": "Ahmed's passbook shows a credit of ₹500 and a debit of ₹300. He started with ₹1,000. What is his new balance?",
          "options": [
-          "added",
-          "taken out",
-          "charged",
-          "measured"
+          "₹1,500",
+          "₹800",
+          "₹300",
+          "₹1,200"
          ],
-         "answer": 0,
-         "explanation": "A credit shows that money was added to a bank account.",
+         "answer": 3,
+         "explanation": "A credit adds and a debit subtracts: ₹1,000 + ₹500 = ₹1,500, then ₹1,500 − ₹300 = ₹1,200, so his new balance is ₹1,200.",
          "src": [
           {
            "ch": 10,
            "p": 259
           }
          ],
+         "why": {
+          "₹800": "This subtracts both the credit and the debit instead of adding the credit.",
+          "₹1,500": "This adds the credit but forgets to subtract the debit.",
+          "₹300": "This keeps only the debit amount and ignores the starting ₹1,000 and the credit."
+         },
          "anchor": "mathematics-g6-ch10-l5-a1",
          "focus": -1
         },
@@ -64873,22 +65000,33 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g6-ch10-l6-a2",
+         "type": "mcq",
+         "id": "mathematics-g6-ch10-l6-a4",
          "difficulty": 1,
          "tags": [
           "border-sum",
           "grid-rules"
          ],
-         "prompt": "The border sum uses the top row and the bottom row. It also uses the left and right columns.",
-         "answer": true,
-         "explanation": "Yes. The border sum uses both rows and both columns.",
+         "prompt": "A grid's top row adds to 12 and its left column adds to 9. What does the border-sum rule say about the other sides?",
+         "options": [
+          "The bottom row and right column cannot be found",
+          "The right column is 12; the bottom row is not fixed.",
+          "Bottom row 12 and right column 9",
+          "All four sides add to 12"
+         ],
+         "answer": 2,
+         "explanation": "Opposite rows share a border sum and opposite columns share one too. The bottom row is opposite the top, so it adds to 12; the right column is opposite the left, so it adds to 9.",
          "src": [
           {
            "ch": 10,
            "p": 263
           }
          ],
+         "why": {
+          "The right column is 12; the bottom row is not fixed.": "This swaps the row and column sums; rows match top-to-bottom and columns match left-to-right.",
+          "All four sides add to 12": "Only the top and bottom share 12; the left and right columns share 9.",
+          "The bottom row and right column cannot be found": "The border-sum rule explicitly compares opposite rows and opposite columns."
+         },
          "anchor": "mathematics-g6-ch10-l6-a1",
          "focus": 0
         },
@@ -64935,6 +65073,26 @@
          ]
         },
         {
+         "type": "truefalse",
+         "id": "mathematics-g6-ch10-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "border-sum",
+          "grid-rules"
+         ],
+         "prompt": "The border sum uses the top row and the bottom row. It also uses the left and right columns.",
+         "answer": true,
+         "explanation": "Yes. The border sum uses both rows and both columns.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 263
+          }
+         ],
+         "anchor": "mathematics-g6-ch10-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g6-ch10-l6-a3",
          "difficulty": 1,
@@ -64956,31 +65114,6 @@
          ],
          "anchor": "mathematics-g6-ch10-l6-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch10-l6-a4",
-         "difficulty": 1,
-         "tags": [
-          "border-sum",
-          "grid-rules"
-         ],
-         "prompt": "Which statement about the grid is true?",
-         "options": [
-          "The left and right columns have different border sums.",
-          "The border sum uses only the top row.",
-          "The top and bottom rows have the same border sum."
-         ],
-         "answer": 2,
-         "explanation": "The top and bottom rows always have the same border sum.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 263
-          }
-         ],
-         "anchor": "mathematics-g6-ch10-l6-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -65757,20 +65890,20 @@
           "deep",
           "apply rule"
          ],
-         "prompt": "In the example, the circled numbers add to –1. If a player chooses one number, what happens next?",
+         "prompt": "A 2 by 2 grid has top row 2, 6 and bottom row 5, 4. A player chooses 6. Which number is left?",
          "options": [
-          "The other rows and columns are all struck out.",
-          "Its row and column are both struck out.",
-          "Its row is struck out, but its column remains.",
-          "Its column is struck out, but its row remains."
+          "None",
+          "5",
+          "2",
+          "4"
          ],
          "answer": 1,
          "why": {
-          "Its row is struck out, but its column remains.": "This leaves the column, but the game strikes out both lines.",
-          "Its column is struck out, but its row remains.": "This leaves the row, but the game strikes out both lines.",
-          "The other rows and columns are all struck out.": "The rule strikes out the chosen number's row and column, not all others."
+          "2": "2 is in the same row as 6, so it is struck out too.",
+          "4": "4 is in the same column as 6, so it is struck out too.",
+          "None": "The bottom-left cell 5 is in neither the chosen row nor the chosen column, so it remains."
          },
-         "explanation": "The game strikes out the chosen number's row and column.",
+         "explanation": "Choosing 6 strikes out its row (2 and 6) and its column (6 and 4). The only cell left is 5, because it lies in neither the chosen row nor the chosen column.",
          "f": [
           "6.4",
           "6.5"
