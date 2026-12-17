@@ -10332,9 +10332,19 @@
    "kind": "design",
    "found_by": "verify",
    "found_at": "2026-12-17 03:30",
-   "status": "open",
+   "status": "fixed",
    "evidence": "live 390x844 at the start: document 867, .activity__actions Next bottom 867 vs window 844; screenshot shows the yellow Next button cut by the bottom edge; 4 chips, 4-line say, task row. DESIGN-BAR note said 6 px over.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 16:47",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Quad-tile card at 390x844 (local preview 8127, mathematics-g9-ch12-l1): doc 867 -> 844, card scrollHeight 787 -> 692 (= the calc(100dvh-152px) cap), Next 811..867 -> 700..756 (fold -88). Chip labels fit one line (chip 93 -> 76, tray 192 -> 160); readout 6 lines -> 4 at all 525 slider values; stepper margins no longer add to the phone flex row-gap. Other quadtile cards g7-ch14-l6/-g9-ch12-l2/-l6: doc 844, Next bottom 754/754/756. 600x900: doc 900, Next 792. design-audit 181 drawn 0 flagged; fold-audit 181 widgets 0 failing; play-lesson 42 steps celebrated."
+    }
+   ],
+   "fixed_at": "2026-12-17 16:47",
+   "fix_commit": "e5273886",
+   "fix_evidence": "Quad-tile card at 390x844 (local preview 8127, mathematics-g9-ch12-l1): doc 867 -> 844, card scrollHeight 787 -> 692 (= the calc(100dvh-152px) cap), Next 811..867 -> 700..756 (fold -88). Chip labels fit one line (chip 93 -> 76, tray 192 -> 160); readout 6 lines -> 4 at all 525 slider values; stepper margins no longer add to the phone flex row-gap. Other quadtile cards g7-ch14-l6/-g9-ch12-l2/-l6: doc 844, Next bottom 754/754/756. 600x900: doc 900, Next 792. design-audit 181 drawn 0 flagged; fold-audit 181 widgets 0 failing; play-lesson 42 steps celebrated."
   },
   {
    "id": 506,
