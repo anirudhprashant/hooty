@@ -21,7 +21,10 @@ Exit 0 only when nothing is left. A line that cannot be repaired stays in `damag
 
 A repair has to be proved, not guessed. Every token the torn-key rules rebuild (see BASE, ASPIRATE and
 DOUBTFUL below) must be a word the books already print; a line holding a rebuild no book supports is left in
-`damaged` for the next pass. Two behaviours worth knowing:
+`damaged` for the next pass. A repaired line that would come out under three Kannada word tokens is joined
+onto the paragraph before it, in the cut and in the page, because ktbs-book's clean_line() drops a shorter
+line without even parking it as damaged (defect #481); the kannada-g8 p080 glossary tail is the case that
+found this. Two behaviours worth knowing:
    --polish is not safe on the alphabet lessons. The book prints single letters there as the exercise itself
    ("ಅಗಲ ಕಲರವ ... ಈಗ ಈರ ಈಚಲ ಊಟ"), and the band test deletes those as page furniture. Defect #26 covers it;
    that is why the aggressive run test is switched on only inside `--apply`.
@@ -42,6 +45,26 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OVERRIDES = f'{ROOT}/work/qa/kannada-overrides.json'
+# Invisible white-span junk, kept here and not in the overrides file on purpose. kannada-g8 p080 prints the
+# glossary's last line as `ಸಾಧನ-ಸಹಾಯ.`, and the span that follows it in the PDF is Nudi01kBold in colour
+# 0xffffff: white on white, never printed on the page, so its glyphs are not text and dropping them removes
+# nothing a child can see (read off the page image). Its conversion is `sಾ್ಯಸ`, and tidy()'s sign swap turns
+# that into `s್ಯಾಸ` before the overrides run, so both forms are listed. It cannot go in the overrides file:
+# kannada-text.py applies that file at extraction too, and with the junk gone the line would stand alone as
+# the two-word `ಸಾಧನ-ಸಹಾಯ.`, which ktbs-book's clean_line() refuses without even parking it as damaged
+# (defect #481) — the glossary tail would vanish on the next re-extraction. In the repair it is safe because
+# apply() joins a repaired line that is too short for the cut onto the glossary line above it, so the printed
+# words land as `…ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.` and a re-extraction heals on the next pass instead of losing it.
+WHITE_JUNK = {'sಾ್ಯಸ': '', 's್ಯಾಸ': ''}
+
+
+def repair_fixups():
+    """The overrides file plus the invisible white-span forms: the repair's own fixed-up table."""
+    table = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+    table.update(WHITE_JUNK)
+    return table
+
+
 RESIDUE = re.compile(r'[\u0080-\u00FF]')
 WORD = re.compile(r'[\u0C80-\u0CFF]{2,}')
 
@@ -1249,7 +1272,7 @@ def residual(text):
     explained.
     """
     text, _ = rebuild_signs(reorder(band_free(text, chart_debris=True)))
-    fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+    fixups = repair_fixups()
     return tidy(shards(join_tails(text), fixups).replace('À', ''))
 
 
@@ -1659,7 +1682,7 @@ def report(slug=None):
     headless = 0
     tails = 0
     both = 0
-    fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+    fixups = repair_fixups()
     why = collections.Counter()
     unproven = collections.Counter()
     for path, lesson in lessons(slug):
@@ -1937,7 +1960,7 @@ def write_pages(fixes):
 
 
 def apply(slug=None, dry=False):
-    fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+    fixups = repair_fixups()
     repaired = remaining = keyed_left = 0
     fixes = []
     for path, lesson in lessons(slug):
@@ -1956,6 +1979,11 @@ def apply(slug=None, dry=False):
                 candidate = None
             if candidate and not keeps_letters(item['text'], candidate):
                 candidate = None
+            if candidate and len(WORD.findall(candidate)) < 3:
+                # ktbs-book keeps only page lines with three or more Kannada word tokens, and a line written
+                # back under that bar is dropped by the next cut without even being parked as damaged
+                # (defect #481). A rebuild this short would vanish from the book, so it waits in `damaged`.
+                candidate = None
             if candidate:
                 place = min(item['at'], len(paragraphs))
                 paragraphs.insert(place, candidate)
@@ -1969,21 +1997,52 @@ def apply(slug=None, dry=False):
         # count lied: the cut only drops latin-1 residue, so eleven lines on 4 Dec were printing a stray `g`,
         # `U` or `P` inside a Kannada word and the report called them clean. The same proof decides: a
         # candidate that cannot keep every printed word stays exactly as it was.
-        for index, paragraph in enumerate(paragraphs):
+        index = 0
+        while index < len(paragraphs):
+            paragraph = paragraphs[index]
             if not key_damage(paragraph):
+                index += 1
                 continue
             candidate = clean_candidate(paragraph, fixups, chart=False, band=False)
             if candidate and not keeps_words(paragraph, candidate):
                 candidate = None
             if candidate and not keeps_letters(paragraph, candidate):
                 candidate = None
-            if candidate:
-                paragraphs[index] = candidate
+            if not candidate:
+                keyed_left += 1
+                index += 1
+                continue
+            # A repaired line that is too short for the cut joins the paragraph before it instead of standing
+            # alone. ktbs-book's clean_line() keeps only lines with three or more Kannada word tokens, so the
+            # two-word line written back to the page would be dropped by the next cut without even being
+            # parked as damaged (defect #481). The case that found this is kannada-g8 p080: the glossary's
+            # last entry prints `ಸಾಧನ-ಸಹಾಯ.` on a line of its own (its tail in the PDF is invisible white
+            # text, see WHITE_JUNK), and the glossary line above it ends on the `;` of the same list. The two
+            # page lines are rewritten — the line above becomes the joined text, this one becomes blank — so
+            # the printed words survive the next cut as one line.
+            if len(WORD.findall(candidate)) < 3:
+                if index == 0:
+                    keyed_left += 1
+                    index += 1
+                    continue
+                before = paragraphs[index - 1]
+                joined = before.rstrip() + ' ' + candidate
+                if not (keeps_words(paragraph, joined) and keeps_letters(paragraph, joined)):
+                    keyed_left += 1
+                    index += 1
+                    continue
+                paragraphs[index - 1] = joined
+                del paragraphs[index]
                 repaired += 1
                 touched = True
-                fixes.append((book, paragraph, candidate))
-            else:
-                keyed_left += 1
+                fixes.append((book, before, joined))
+                fixes.append((book, paragraph, ''))
+                continue
+            paragraphs[index] = candidate
+            repaired += 1
+            touched = True
+            fixes.append((book, paragraph, candidate))
+            index += 1
         # Write this lesson when it changed. The old test asked whether *any* lesson had been repaired yet,
         # so a damaged line that was the only one in its lesson never went back: 53 lines were put back while
         # four stayed in `damaged` even though the rules could read them.
@@ -2021,7 +2080,7 @@ def main():
         fixups_into_pages(args.book, args.dry)
         sys.exit(0)
     if args.join:
-        fixups = json.load(open(OVERRIDES)) if os.path.exists(OVERRIDES) else {}
+        fixups = repair_fixups()
         join_pages(fixups, args.book, args.dry)
         sys.exit(0)
     if args.polish:

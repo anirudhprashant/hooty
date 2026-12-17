@@ -1,5 +1,5 @@
 {
- "next": 514,
+ "next": 515,
  "items": [
   {
    "id": 1,
@@ -10432,6 +10432,17 @@
    "found_at": "2026-12-17 11:31",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 514,
+   "title": "35 Kannada lines that convert clean are parked as damaged on every cut: the band test reads real 2-codepoint words as alphabet band and the 3-WORD bar drops short verse lines from the cut and the export",
+   "where": "tools/ktbs-book.py drop_inline_band()/BAND_TOK and clean_line(); work/kannada-*/kn/ch*.json damaged lists; sources/kannada-g10/chapters/ch04.txt; sources/kannada-g8/chapters/ch04.txt",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-17 17:00",
+   "status": "open",
+   "evidence": "17 Dec 16:35 pass: after ktbs-book --all, kannada-repair --report says 38 damaged; 35 of them have no glyph damage at all (clean_candidate returns the line unchanged): '(ಪಾಠ - 2 : ಪಾಠಪೂರ್ವ ಚಟುವಟಿಕೆ)', the halant rows 'ಕ್ ಖ್ ಗ್ ಘ್ ಙ್' etc, 'ಪದ ಯಮ ಉಡ ಜಡ ಪಟ ಚರ', 'ಮಾದರಿ : ವಿ ಕ ಕ ಟ ವಿ', 'ಜಳ ಜಳ ಜಳ ಜಳ', 'ನಾ ಯೀ ಗೂ ಗೇ ಲೋ ಸೈ ಕೌ', 'ಉದಾ : ಲ ಮೃ ಯ ಗಾ : ಮೃಗಾಲಯ', 'ಆಗ ಬಾ | ಈಗ ಬಾ | ಹೋಗಿ ಬಾ | ಎನ್ನದಲೆ |', 'ಸರ್ವಜನಮುಂ ಬಂಜೆಯೆನ್ನದಿರ್ದಪುದೆ ತನ |'. --apply puts them in the cut but write_pages writes 0 (candidate == page line), so the next ktbs-book run re-parks all 35 (same family as #481/#469). Visible loss in the exported source: sources/kannada-g10/chapters/ch04.txt prints the yamaka verse as only 'ಉದಾ:- ಕೆಲದೊಳ್ ಪುಳಿಂದಿಯಿರೆ / ರ್ಬುಲಿ ಬಂದೊಡಮಂಜನಳ್ಕ ನೋಡಂನೋಡಂ || / ಸಲೆ ಪಸಿವಂ ಮರೆದು ತಣಿದು ಬೇಡಂಬೇಡಂ || ... ದಮಳ್ಗಳ್ ನೃಪಶಾಸ್ತ್ರ ಪರಿಣತರವರಂ ||' — the printed lines 'ಚಲದಿಂ ಕಾಡಂಕಾಡಂ |', 'ಅಮ¼್ಗಳ್ ನಯವಿಕ್ರಮಗುಣ |', 'ಸಮರದೊಳಗಗ್ರ ಶೌರ್ಯಂ |', 'ಸಮರಸ ಸಂಪನ್ನನಾವನುದಾರನಪ್ಪನ್ ||' are in no cut paragraph and no exported chapter (each has 2-3 WORD tokens; clean_line keeps only >= 3). Mechanism: ktbs-book BAND_TOK is ^[unicode Kannada or A-Za-z@|!]{1,2}$ measured in codepoints not syllables, so 'ಭಯ' (ಭ+ಯ) is a band token; drop_inline_band then drops the run 'ಭಯ x' from 'ಮಾದರಿ : ಭಯ x ಅಭಯ', leaving 2 words, which is why that line is one of the 3 left in #498. Fix belongs in ktbs-book: keep verse/drill lines under 3 WORD tokens, count Kannada syllables not codepoints, and park every refused line as damaged regardless of WORD count.",
    "history": []
   }
  ]
