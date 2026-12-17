@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch8-l5",
+ "id": "mathematics-g10-ch8-l5-x1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "If angle A is increased while remaining between 0° and 90°, how should the sine and cosine readings on the display change?",
+  "options": [
+   "Both sine and cosine fall.",
+   "Both sine and cosine rise.",
+   "Sine falls while cosine rises.",
+   "Sine rises while cosine falls."
+  ],
+  "answer": 3,
+  "explanation": "This reverses the stated trends."
+ },
+ "after": {
+  "prompt": "A 10 m rope is tied to the ground at an angle of 30° to the ground. How high is its other end?",
+  "options": [
+   "5 m",
+   "8.66 m",
+   "10 m",
+   "17.3 m"
+  ],
+  "answer": 0,
+  "explanation": "The rope is the hypotenuse and the height is the side opposite the 30° angle, so height = 10 × sin 30° = 10 × 0.5 = 5 m, because sin 30° is half.",
+  "why": {
+   "8.66 m": "8.66 m is 10 cos 30°, which uses the ground distance, not the height.",
+   "10 m": "10 m is the rope itself, the hypotenuse, not the vertical height.",
+   "17.3 m": "17.3 m is 10 tan 60°, which uses the wrong angle and ratio."
+  }
+ },
+ "why": "the old feedback was 'this reverses the stated trends' and its options were permutations; the new card applies sin 30° to a rope"
+}

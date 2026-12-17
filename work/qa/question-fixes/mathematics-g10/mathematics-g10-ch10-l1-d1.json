@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch10-l1",
+ "id": "mathematics-g10-ch10-l1-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A straight path touches a round park at one point. Another path crosses it at two points. Which comparison is correct?",
+  "options": [
+   "Both paths are tangent to the round park boundary.",
+   "The first path is tangent, while the second path is secant.",
+   "The first path is secant, while the second path is tangent.",
+   "Both paths are non-intersecting with the round park boundary."
+  ],
+  "answer": 1,
+  "explanation": "One common point makes the first path a tangent."
+ },
+ "after": {
+  "prompt": "A path touches a circular park at exactly one point. A second path crosses the park at two points. What are the two paths called, in order?",
+  "options": [
+   "Secant for the first, tangent for the second.",
+   "The first is a chord; the second is a tangent.",
+   "The first is a tangent; the second is a secant.",
+   "The first is a radius; the second is a diameter."
+  ],
+  "answer": 2,
+  "explanation": "A line with one common point with a circle is a tangent; a line with two common points is a secant, so the first path is the tangent because it touches once.",
+  "why": {
+   "Secant for the first, tangent for the second.": "This reverses them: touching once is tangent, crossing twice is secant.",
+   "The first is a chord; the second is a tangent.": "A chord is a segment inside the circle joining two points; the first path touches at one point, so it is a tangent.",
+   "The first is a radius; the second is a diameter.": "Radius and diameter are segments from the centre, not paths through the circle; and the second path crosses at two points, making it a secant."
+  }
+ },
+ "why": "the old options were permutations of tangent/secant labels; the new ones also test chord, radius and diameter confusions"
+}

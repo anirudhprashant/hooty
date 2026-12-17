@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch7-l6",
+ "id": "mathematics-g10-ch7-l6-x1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "If the ratio PA : PB changes from m1 : m2 to m2 : m1, which pair of coordinates will the section formula now give for P?",
+  "options": [
+   "(m1 x1 + m2 x2)/(m1 + m2); (m1 y1 + m2 y2)/(m1 + m2)",
+   "(m1 x2 + m2 x1)/(m1 + m2); (m1 y2 + m2 y1)/(m1 + m2)",
+   "(m2 x2 + m1 x1)/(m1 + m2); (m2 y2 + m1 y1)/(m1 + m2)",
+   "(m2 x1 + m1 x2)/(m1 + m2); (m2 y1 + m1 y2)/(m2 + m1)"
+  ],
+  "answer": 2,
+  "explanation": "The first option swaps the ratio terms while retaining the correct endpoint coordinates."
+ },
+ "after": {
+  "prompt": "A(1, 2) and B(6, 7). P divides AB in the ratio 2 : 3. Which are P's coordinates?",
+  "options": [
+   "(3, 4)",
+   "(4, 5)",
+   "(3.5, 4.5)",
+   "(3, 5)"
+  ],
+  "answer": 0,
+  "explanation": "Using ratio 2 : 3, x = (2×6 + 3×1)/5 = 15/5 = 3 and y = (2×7 + 3×2)/5 = 20/5 = 4, so P is (3, 4).",
+  "why": {
+   "(4, 5)": "(4, 5) is what the section formula gives when the ratio is reversed to 3 : 2.",
+   "(3.5, 4.5)": "(3.5, 4.5) is the midpoint, which uses the ratio 1 : 1, not 2 : 3.",
+   "(3, 5)": "(3, 5) has the right x but adds the ratio parts wrongly for y."
+  }
+ },
+ "why": "the old symbolic options were permutations; the new numeric version tests the section formula and shows the reversed-ratio trap concretely"
+}

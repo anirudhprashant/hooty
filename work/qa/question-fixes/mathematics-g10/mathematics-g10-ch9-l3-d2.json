@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch9-l3",
+ "id": "mathematics-g10-ch9-l3-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Triangle BDC is right-angled. The ladder, height, and base are 4.28, 3.7, and 2.14 metres. Which check?",
+  "options": [
+   "4.28² + 2.14², then take the square root",
+   "3.7 + 2.14, then take the square root",
+   "4.28² + 3.7², then take the square root",
+   "3.7² + 2.14², then take the square root"
+  ],
+  "answer": 3,
+  "explanation": "The two shorter sides are squared and added to find the hypotenuse."
+ },
+ "after": {
+  "prompt": "A ladder 4.28 m long reaches 3.7 m up a pole, with its foot 2.14 m from the pole. Which calculation checks that the ladder, pole and ground form a right angle?",
+  "options": [
+   "3.7 squared plus 2.14 squared, then square root.",
+   "4.28 squared plus 2.14 squared, then square root.",
+   "3.7 plus 2.14, then square root.",
+   "4.28 squared plus 3.7 squared, then square root."
+  ],
+  "answer": 0,
+  "explanation": "The ladder is the hypotenuse, 4.28 m. Squaring the legs gives 3.7² + 2.14² = 13.69 + 4.5796 = 18.2696, and √18.2696 ≈ 4.28, so a right angle is confirmed because the two legs' squares add to the hypotenuse's square.",
+  "why": {
+   "4.28 squared plus 2.14 squared, then square root.": "This treats the 4.28 m ladder as a leg; the ladder is the longest side, the hypotenuse.",
+   "3.7 plus 2.14, then square root.": "This adds the legs without squaring them, and √5.84 is far from 4.28.",
+   "4.28 squared plus 3.7 squared, then square root.": "This pairs the hypotenuse with one leg; Pythagoras needs the two legs 3.7 and 2.14."
+  }
+ },
+ "why": "the old options were power-permutations that the token test saw as identical; the new ones use the words 'squared' and distinct wrong side pairs"
+}

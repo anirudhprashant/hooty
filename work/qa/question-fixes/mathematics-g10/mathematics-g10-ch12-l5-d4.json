@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch12-l5",
+ "id": "mathematics-g10-ch12-l5-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A glass has a hemispherical part and a cylindrical part. The cylinder formula gives its apparent capacity. Which expression gives its actual capacity?",
+  "options": [
+   "The hemisphere's volume minus the apparent capacity.",
+   "The apparent capacity plus the hemisphere's volume.",
+   "The cylinder's surface area minus the hemisphere's volume.",
+   "The apparent capacity minus the hemisphere's volume."
+  ],
+  "answer": 3,
+  "explanation": "The hemispherical space is missing from the apparent cylinder capacity."
+ },
+ "after": {
+  "prompt": "A glass has an apparent capacity of 900 mL. A hemispherical part inside takes up 250 mL. What is the actual capacity?",
+  "options": [
+   "650 mL",
+   "1150 mL",
+   "900 mL",
+   "250 mL"
+  ],
+  "answer": 0,
+  "explanation": "The apparent capacity counts the whole cylinder, but the hemispherical part is missing space, so the actual capacity is 900 − 250 = 650 mL because the hemisphere's volume must be subtracted.",
+  "why": {
+   "1150 mL": "This adds the hemisphere's volume; the hemisphere is empty space, so it must be removed.",
+   "900 mL": "900 mL is the apparent capacity, before removing the hemisphere.",
+   "250 mL": "250 mL is only the hemispherical part's volume, not what is left."
+  }
+ },
+ "why": "the old options were permutations of 'apparent +/- hemisphere'; the new one makes the subtraction numeric"
+}

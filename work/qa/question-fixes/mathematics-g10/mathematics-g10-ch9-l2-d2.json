@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch9-l2",
+ "id": "mathematics-g10-ch9-l2-d2",
+ "fails": [
+  "no-reason-given",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which pair of ratios can connect AB, BC, and angle A?",
+  "options": [
+   "tan A and cot A, because both use AB and BC.",
+   "cot A and BC, because both use AB and BC.",
+   "BD and AE, because both use AB and BC.",
+   "tan A and AB, because both use AB and BC."
+  ],
+  "answer": 0,
+  "explanation": "Both tan A and cot A involve AB and BC."
+ },
+ "after": {
+  "prompt": "In right triangle ABC, angle B = 90°, AB = 12 m and BC = 5 m. Which equation correctly relates angle A to the given sides?",
+  "options": [
+   "sin A = BC / AB",
+   "tan A = BC / AB",
+   "cos A = BC / AB",
+   "cot A = BC / AB"
+  ],
+  "answer": 1,
+  "explanation": "For angle A, BC is opposite and AB is adjacent; tan A = opposite/adjacent = BC/AB, because tangent connects the two legs.",
+  "why": {
+   "sin A = BC / AB": "sin A is opposite/hypotenuse, so it needs AC, not AB.",
+   "cos A = BC / AB": "cos A is adjacent/hypotenuse, so it needs AC, not BC over AB.",
+   "cot A = BC / AB": "cot A is adjacent/opposite = AB/BC, the reciprocal of tan A, not BC/AB."
+  }
+ },
+ "why": "the old options paired ratio names with a vague 'both use AB and BC' phrase; the new card asks which ratio is actually correct"
+}
