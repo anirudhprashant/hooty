@@ -9899,9 +9899,19 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-16 16:53",
-   "status": "open",
+   "status": "fixed",
    "evidence": "16 Dec 16:35 pass, tools/kannada-repair.py --report '15 more lines are filed as clean but still print a font key': key_damage() flags any Latin letter inside a Kannada word, and 13 of the 15 are the schoolbook's pluta/elongation mark, set in Latin type on purpose. PDF font spans: g6 p1-01.pdf p19 'ss' in Vrinda next to the Nudi text; g8 p1-01.pdf p23 TimesNewRomanPSMT 's' and '‘s’' in the sentence that defines it — ‘s’ ಪ್ಲುತಸ್ವರದ ಸಂಕೇತವಾಗಿದೆ; g5 p2-01.pdf p32 'ss' BookmanOldStyle; sl-g10 p2-01.pdf p35-36 's' MinionPro-Regular; g9 p2-01.pdf p18 'CzÀs' is the Nudi01k s glyph in the play's dialogue. Nothing to repair and nothing may be deleted. Two lines are really corrupt and stay waiting: 'vೀಗಿನ' (sl-g6 ch13: base key v = ತ gives ತೀಗಿನ, not in the 68k corpus) and 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' (g8 glossary, Nudi01kBold sÁå¸À, glyph s unknown). Suggestion: key_damage()/report() can exempt s/ss that is not the second half of an aspirate key (q/z/¥/¨ + s), or report those separately, so the next pass does not chase 13 non-defects.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-17 17:06",
+     "to": "fixed",
+     "why": "",
+     "evidence": "17 Dec 16:35 text-repair pass: both unexplained lines repaired, not guessed. (1) kannada-sl-g6 ch13 p033 'ಏ.. ಇಬ್ರಾಹಿಂ ಆ vೀಗಿನ ಕಂಬ ಏಕದಂ' -> '...ತೀಗಿನ...': the PDF glyph run is vÂÃ = ತ + ಿ + ೀ (Nudi spells ತಿ as w and Â is the i-sign as in tÂ = ಣಿ), so the letter the font prints is ತ, the long ೀ stays as printed; override vೀಗಿನ -> ತೀಗಿನ in work/qa/kannada-overrides.json, applied to the page with --fixups. (2) kannada-g8 ch04 p080 glossary 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' -> '...ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.' (one line): the PDF span after the printed full stop is Nudi01kBold in colour 0xffffff (invisible white text), read off the page image; the repair drops it (WHITE_JUNK) and joins the two-word tail onto the glossary line above it in cut and page, so the next cut keeps it. --report: 3 damaged, 0 keyed (was 3 damaged + 2 keyed); ktbs-book --book kannada-g8 and --book kannada-sl-g6 recut keep both lines. The other 13 key_damage lines were the book's own pluta s and are no longer flagged as keyed."
+    }
+   ],
+   "fixed_at": "2026-12-17 17:06",
+   "fix_commit": "344adf65",
+   "fix_evidence": "17 Dec 16:35 text-repair pass: both unexplained lines repaired, not guessed. (1) kannada-sl-g6 ch13 p033 'ಏ.. ಇಬ್ರಾಹಿಂ ಆ vೀಗಿನ ಕಂಬ ಏಕದಂ' -> '...ತೀಗಿನ...': the PDF glyph run is vÂÃ = ತ + ಿ + ೀ (Nudi spells ತಿ as w and Â is the i-sign as in tÂ = ಣಿ), so the letter the font prints is ತ, the long ೀ stays as printed; override vೀಗಿನ -> ತೀಗಿನ in work/qa/kannada-overrides.json, applied to the page with --fixups. (2) kannada-g8 ch04 p080 glossary 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' -> '...ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.' (one line): the PDF span after the printed full stop is Nudi01kBold in colour 0xffffff (invisible white text), read off the page image; the repair drops it (WHITE_JUNK) and joins the two-word tail onto the glossary line above it in cut and page, so the next cut keeps it. --report: 3 damaged, 0 keyed (was 3 damaged + 2 keyed); ktbs-book --book kannada-g8 and --book kannada-sl-g6 recut keep both lines. The other 13 key_damage lines were the book's own pluta s and are no longer flagged as keyed."
   },
   {
    "id": 483,
