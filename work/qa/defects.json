@@ -1,5 +1,5 @@
 {
- "next": 526,
+ "next": 528,
  "items": [
   {
    "id": 1,
@@ -406,11 +406,17 @@
      "to": "open",
      "why": "tools/option-tone-audit.py on build b8484153: 24,705 MCQs, 4,884 leak a qualifier (19.8%), 416 free by tone (1.7%). Still open, but far below the 2,622 last pass reported - that number does not reproduce with this tool.",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-18 03:14",
+     "to": "open",
+     "why": "18 Dec teach pass: social-science-g7 leak 426 -> 63 (42% -> 6.2%) via new tools/tone-repair.py (372 repaired, 22 gate-refused, 44 second-read-rejected); whole site 5,124 -> 4,761 (21.2% -> 19.7%). #16 stays open: 4,761 across 42 books, worst social-science-g10 429 (36%). commit 68096406",
+     "evidence": ""
     }
    ],
-   "verified_at": "2026-11-29 03:13",
+   "verified_at": "2026-12-18 03:14",
    "verify_evidence": "",
-   "reopened_why": "tools/option-tone-audit.py on build b8484153: 24,705 MCQs, 4,884 leak a qualifier (19.8%), 416 free by tone (1.7%). Still open, but far below the 2,622 last pass reported - that number does not reproduce with this tool."
+   "reopened_why": "18 Dec teach pass: social-science-g7 leak 426 -> 63 (42% -> 6.2%) via new tools/tone-repair.py (372 repaired, 22 gate-refused, 44 second-read-rejected); whole site 5,124 -> 4,761 (21.2% -> 19.7%). #16 stays open: 4,761 across 42 books, worst social-science-g10 429 (36%). commit 68096406"
   },
   {
    "id": 17,
@@ -10719,6 +10725,28 @@
    "found_at": "2026-12-18 00:55",
    "status": "open",
    "evidence": "damaged line: 'ಕಪ್ಪಡಮುಟ್ಟಿರುಳುಂ ಪಗಲುಮಲಸದೆ ನಿರ್ಬಂಧದಿಂದೋದಲಾರ್ಪೊಡೆ ನಿಮ್ಮನೋದಿಸಲಕ್ಕುಮೆಂದೊಡª'; next paragraph (already shipped): 'ರ್ಗಳುಮಿಂ ದಯೆಗೆಯ್ಯಿಂ ಮಹಾಪ್ರಸಾದಮೆಂದು ಪೊಡಮಟ್ಟು ಹರ್ಷಚಿತ್ತರಾಗಿ ಒಳ್ಳಿತಪ್ಪ ದಿವಸ ವಾರ'; the printed word wraps at the page line: PDF line 11 ends qÀª and line 12 starts ÀUÀð¼ÀÄ«ÄA = ಎಂದೊಡ + ವರ್ಗಳುಮಿಂ (raw combined ದೊಡವರ್ಗಳುಮಿಂ); repair leaves it damaged because the whole token ಎಂದೊಡªರ್ಗಳುಮಿಂ is not in the corpus, and joining needs the word stitched without a space (defect #334/#498 class)",
+   "history": []
+  },
+  {
+   "id": 526,
+   "title": "mathematics-g9-ch2-l1 worked w2's first step talks about 'journey length' in a bus fare problem",
+   "where": "mathematics-g9-ch2-l1 step 32 (worked w2, math-g9-ch2-l1-w2)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-18 03:13",
+   "status": "open",
+   "evidence": "Live build 47b235fb (built 2026-12-17T17:48:33Z), live pack mathematics-g9: prompt 'A bus fare for one passenger is 4x + 3 rupees, where x = 3. If 5 passengers travel, what is the total fare in rupees?' step 1 reads 'The journey length is represented by x, and x is 3.' x is the value inside the fare formula, not a length; the remaining steps correctly compute 4*3+3=15, 5*15=75. Template string lives in work/mathematics-g9/ch02/ship/1.json gen.steps. Repro: live mathematics-g9-ch2-l1, open worked card w2.",
+   "history": []
+  },
+  {
+   "id": 527,
+   "title": "mathematics-g9-ch2-l1 checkpoint asks what makes an expression linear but the reveal stops before the sentence that says so",
+   "where": "mathematics-g9-ch2-l1 step 6 (checkpoint mathematics-g9-ch2-l1-chk)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-18 03:13",
+   "status": "open",
+   "evidence": "Live build 47b235fb, live pack mathematics-g9: checkpoint prompt 'How can we discover what makes an algebraic expression linear?' reveals answer 'This chapter studies algebraic expressions of a special kind called linear polynomials. Raju’s total is 4x + 5y + 3.' The lesson's concept paragraph does answer it in its last two sentences ('An expression with one variable and its powers is a univariate polynomial. A polynomial of degree 1 is linear.') but the reveal keeps only the head of the paragraph. The tick points do mention 'Degree 1 means linear', so the card is salvageable but the reveal itself does not answer the question. Repro: live mathematics-g9-ch2-l1 step 6, type any text, Show a good answer.",
    "history": []
   }
  ]
