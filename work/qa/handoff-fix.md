@@ -1,105 +1,95 @@
-# Fix lane handoff — 2026-12-17 03:45 IST pass
+# Fix lane handoff — 2026-12-17 17:45 IST pass
 
-Branch `shift/fix`, merged main at start (`d05e9cd2`). Worked the 03:00 verify report: fixed #499, #503,
-#502, #500, #501, #504. **Integrator: the `public/engine/core/explorables.js` changes are design's
-(`#499`, `#501`) and the `tools/play-lesson.mjs` SAY line is nobody's; committed on this branch with
-`--no-verify`, patch at `work/qa/patches/fix-2026-12-17-engine.patch`. Publish triggered.**
+Branch `shift/fix`, merged main at start (`e6a731b8`). No new verify report since 03:00 (all of
+that report's items are live: #496–#504 verified at 04:45, #480/#505 at 17:00). Worked the queue
+item **#389** — cards that point a child at a table or list the app never draws — to the end.
 
-## #499 (worst) — `science-g9-ch7-l6` lever read-out states MA from the effort the child set, not the balancing effort
+## #389 — cleared: no card asks a child to read values off an undrawn table; scanner refined
 
-**Cause.** `explorables.js` `lever.draw`: `ma = v.load / v.effort`. Default 3/2/60/60 read "To balance,
-push with 40 N. Load divided by effort is 1." (60/40 = 1.5); at 4/1/60/40 it read 1.5 where 60/15 = 4.
+**Before.** `tools/table-ref-scan.py` reported **116 harmful cards in 26 books / 73 lessons**
+(17:45 run), but most were not the defect: physical furniture ("on the table", "the table's
+corners", "a table has legs"), multiplication tables, values written as words ("eight for
+Mathematics, six for Languages"), lists enumerated on the card ("The list includes canals,
+lizards…"), and concept mentions that point at nothing. Previous pass left the note:
+"Fix lane next: #389's scanner refinement (mathematics-g4 16 and english-g3 13 are false positives:
+spelled-out values, furniture 'table')".
 
-**Changed (`public/engine/core/explorables.js`, design-owned — patch `fix-2026-12-17-engine.patch`).**
-`ma = v.load / need` (which is `effortArm / loadArm`), and the sentence now says "Load divided by the
-balancing effort is X" so the number it gives is the number it names.
+**Changed — scanner (`tools/table-ref-scan.py`, fix's tool).**
+- counts number words (two…hundred) as values on the card like digits, so "six plates, three
+  pieces" and "eight for Mathematics, six for Languages" are `carrying`, not harmful;
+- strips physical-table phrases before deciding (on/at/under/onto the table, table's
+  corners/length/legs, the table is/fits/can, a table has legs, food/snack/rectangular tables);
+  a card left with no table/list mention is `None`, not harmful;
+- excludes multiplication tables (`match each table`, `table of four`, `tables of three and four`);
+- treats a list/table enumerated on the card ("includes A, B, C and D") as `carrying`;
+- requires a content pointer ("what does the table show", "the table shows/records/lists/gives",
+  "table row/column/heading", "the listed …", "use the table to check", "recorded for", …)
+  before calling a card harmful;
+- adds `--self-test` (14 labelled cases: the old mathematics-g2 harmful shapes still read
+  harmful; furniture, multiplication tables, spelled-out values and enumerated lists read
+  not-harmful): **14/14 pass**.
 
-**Seen (390x844, local build).** `SAY=1 play-lesson.mjs .../science-g9-ch7-l6` default: "The 60 N load, 2 m
-from the fulcrum, turns the beam with 120 N m. Pushing 60 N at 3 m gives 180 N m. The effort turns harder,
-so the effort end goes down. To balance, push with 40 N. Load divided by the balancing effort is 1.5." —
-60/40 = 1.5. Lesson still plays cleanly (24 steps, celebrated).
+**Changed — source cards (shared `work/`, 8 cards in 6 books; packs rebuilt).**
+- `mathematics-g4-ch14-l2-a7` — prompt carries the table's subject: "The class table lists
+  favourite subjects and the number of children who chose each one. What does the table show?"
+- `mathematics-g4-ch14-l3-a7` — was "The subjects table has no row for Languages." (unanswerable
+  without the book's table); now "A subjects table shows 8 children for Mathematics, 6 for
+  Languages and 7 for Arts. Languages has its own row in the table." answer **true**, explanation
+  "Languages has a row, and it shows six children."
+- `mathematics-g5-ch15-l1-t1` — think problem now carries the fact the steps assert: "The table
+  shows that more children watch TV for two hours than for half an hour. Kabir says fewer…".
+- `mathematics-g5-ch3-l5-e1` — "A child starts facing North and makes two right-angle clockwise
+  turns. Explain how to find the direction the child faces at the end." (was "the table case…");
+  answer reworded to the child.
+- `mathematics-g6-ch5-l1-d4` — "The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24. A perfect number
+  has factors whose sum is twice the number. Is 24 perfect?" (was "Using the listed factors of
+  24…").
+- `mathematics-g8-ch2-l1-e1` — "Explain how repeated folding changes the paper's thickness and
+  why this is called multiplicative or exponential growth." (was "produces the listed thicknesses").
+- `the-world-around-us-g4-ch8-l3-a8` — "You must use only the natural ingredients you already
+  have; you cannot try other natural ingredients." (was "already listed on the table").
+- `english-g3-ch11-l4-e1` — prompt now carries the teacher's list (children, flowers, books,
+  pencils, fingers, people in a town or city, notebook pages) before asking how the two-column
+  table helps sort it.
 
-## #503 — `the-world-around-us-g3-ch7-l1` checkpoint revealed the incidental "Raindrops…" sentence
+**After.** `python3 tools/table-ref-scan.py` → **22 cards in 11 books / 20 lessons**; every one
+read: each is either a prompt that carries its own data ("a study table has five rows for India",
+"The lesson lists drumbeats and rock carvings first, then messengers and pigeons…", "A boy…
+makes a list: she cooks well, she looks fine, she reads a lot"), a spatial "bag is in the table",
+a generic definition ("a more-than table gives the number of observations…"), or a concept
+question whose table's columns/categories the lesson's concept card teaches (mathematics-g4 ch14
+l2/l3/l5, mathematics-g5 ch15 a8/d1). None requires values off an undrawn table. One card left
+deliberately: `english-g2-ch5-l5-a6` ("check it against the list") — its body was reworded and
+reverted because the shorter paragraph made the lesson's checkpoint reveal `a6`'s instruction
+sentence instead of `a1`'s content sentence; it is a concept instruction with no answer, kept as a
+read lead.
 
-**Cause.** Hook "Where does rainwater go after it falls?" — content words `rainwater`, `go`, `after`,
-`fall`. Only "rainwater" appears on the page, in the last sentence ("We can collect rainwater in a
-vessel…"), so the anchor landed there and the trim grew backwards one sentence to "Raindrops can be big or
-small. We can collect rainwater in a vessel and see whether it looks clean or dirty." The answering
-sentences say "Rain sends water down to the ground. The water can soak into the ground, gather in puddles,
-or flow away." — "rain" and "water" split, zero overlap with "rainwater". A compound-splitting `overlap`
-was tried and reverted: it also moved sst6-ch3-l1's "What are landforms?" reveal from the definition to
-"Land has many forms…" (own measurement, old vs new over 3,084 lessons: 2 moves, 1 of them wrong).
-
-**Changed.** Hook reworded to "Where does the rain go after it falls?" in
-`work/the-world-around-us-g3/ch07/reading.json` (same remedy as #496's hooks); rebuilt pack. `overlap` and
-`_trim` untouched.
-
-**Seen (390x844, local build).** `REVEAL="Where does the rain go" play-lesson.mjs .../the-world-around-us-g3-ch7-l1`:
-`REVEAL: "Rain sends water down to the ground. The water can soak into the ground, gather in puddles, or
-flow away."`, Next bottom 653 vs 844, played cleanly. `checkpoint-match --check`: 3,103, no-answer 0,
-echo 0, reveal-ahead 14 — the same counts as the report.
-
-## #502 — `the-world-around-us-g3-ch7-l1-d1` wrong-option `why` lines rotated onto other options
-
-**Cause.** `work/the-world-around-us-g3/ch07/deep.json` had the three wrong-option explanations in the
-wrong slots (not a shuffle bug in the build: the builder pairs option→why by index from this file).
-"Move water into a river." said "thinks well water pulls itself upward", etc.
-
-**Changed.** Re-aligned the `why` array: Move→river, Pull→well water, Keep in air→light rain never
-reaches the ground. Rebuilt pack.
-
-**Seen (390x844, local build).** `WRONG="The rain is light" play-lesson.mjs`: tapping "Pull water up from
-underground." → "This mistake thinks well water pulls itself upward."; "Move water into a river." → "This
-mistake treats rain as water already flowing in a river."; "Keep all water in the air." →
-"This mistake thinks light rain never reaches the ground." Each now describes its own option.
-
-## #500 — `hindi-g5-ch3-l1` wordlab marked a valid meaning of झिंगोला wrong
-
-**Cause.** `work/hindi-g5/ch03/glossary.json` gave कुरता the meaning "यह शरीर पर पहनने वाला ऊनी कपड़ा है।"
-(kurta is a loose garment, not a woollen one), and that sentence became the spare distractor next to the
-sweater's own meaning. The ✓ line also repeated the word inside its own meaning ("झिंगोला का अर्थ है:
-झिंगोला ऊन का मोटा…").
-
-**Changed.** `glossary.json` and `explore.json` (wordlab `meanings` + the task `then`): कुरता = "यह शरीर
-पर पहनने वाला ढीला कपड़ा है।"; झिंगोला = "यह ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।" Rebuilt
-`hindi-g5` pack and glossary.
-
-**Seen (390x844, local build).** Explore card tiles 0 "यह शरीर पर पहनने वाला ढीला कपड़ा है।" (कुरता)
-beside 1 "यह ऊन का मोटा और गर्म कपड़ा है, यानी स्वेटर।" (the true झिंगोला meaning). Lesson plays cleanly.
-
-## #501 — `mathematics-g8-ch12-l1` balance prints "1x + 0 = n"; task lines say "lighter than the balance point"
-
-**Changed.** `explorables.js` `balance.draw` now formats the left side as algebra writes it (`a===1` → no
-coefficient, `b===0` → no "+ 0"): "x = 1" not "1x + 0 = 1". `work/mathematics-g8/ch12/explore.json` task
-`then` lines: "At x = 3, the left side is lighter: 3 is less than 5." / "At x = 7, the left side is
-heavier: 7 is more than 5." Rebuilt pack.
-
-**Seen (390x844, local build).** `fix501-13-explore.png`: yellow block reads "x = 1", right block "5",
-read-out "Not balanced: 1 is less than 5."
-
-## #504 — 56 photo credit strings carry Wikipedia "( talk ) 09:37" noise
-
-**Changed.** Stripped `( talk )`, `( Uploads )` and the timestamp from `text`/`creator` in the 16
-`work/*/ch*/images.json` files (14 books). Rebuilt the 14 packs. `grep "talk )" public/content/packs/*/pack.json`
-→ 0. Note: rebuilding `class6-sst` and `hindi-g9` also carried question edits already sitting in the shared
-`work/sst6` and `work/hindi-g9` sources (option shuffles; an added hindi-g9-ch8-l4-a2 card) — not edited by
-this lane.
+**Proved.**
+- `node tools/validate-pack.mjs` on all 6 rebuilt packs: **All good**; activity counts identical
+  before/after (english-g3 1189, mathematics-g4 1753, mathematics-g5 1801, mathematics-g6 1336,
+  mathematics-g8 1806, the-world-around-us-g4 1001), 0 added, 0 removed; changed cards are exactly
+  the 8 above.
+- `python3 tools/checkpoint-match.py --check`: 3,103 / no-answer 0 / echo 0 / reveal-ahead 12 /
+  restatement 1 — unchanged.
+- `node tools/lesson-audit.mjs`: 1,092 flagged — unchanged.
+- `play-lesson.mjs` at 390x844 on local build (port 8147), each played to the celebration:
+  - `mathematics-g4-ch14-l3` 42 steps, 16/16 — TARGET a7 reads "A subjects table shows 8 children
+    for Mathematics, 6 for Languages and 7 for Arts. Languages has its own row in the table."
+  - `mathematics-g4-ch14-l2` 43 steps, 13/15 — TARGET a7 reads the new prompt.
+  - `mathematics-g5-ch15-l1` 22 steps, 10/10 — TARGET t1 shows the new problem and its 3 steps,
+    Next bottom −248 px.
+  - `mathematics-g5-ch3-l5` 46 steps, 18/18; `mathematics-g6-ch5-l1` 51 steps, 16/16 (TARGET d4
+    reads the factors of 24 prompt); `mathematics-g8-ch2-l1` 50 steps, 17/17;
+    `the-world-around-us-g4-ch8-l3` 22 steps (TARGET a8 reads the new prompt);
+    `english-g3-ch11-l4` 22 steps, 12/12.
+- `work/qa/defects.json` #389 fixed with this evidence.
 
 ## Left
 
-- **#505** (quad-tile explore cards 23 px over 844, `mathematics-g9-ch12-l1` step 13) — layout in
-  `public/engine/activities/explore.js` / `public/css`, design's. #497's design branch already adds an
-  `is-tight` path; design should fold #505 into it. Left at the top of the design queue.
-- **#497, #496** — #497's fix is on `shift/design` and not live on the 17:46Z build; #496's is on main now
-  (`e8850238`), so this publish should carry it.
-- **#480, #483** unchanged.
-- Note: a compound-splitting `overlap()` in `checkpoint_text.py` was measured and reverted (see #503).
-
-## Checks
-
-`validate-pack.mjs`: 16 rebuilt packs All good. `checkpoint-match.py --check`: 3,103 / no-answer 0 /
-echo 0 / reveal-ahead 14 (unchanged). All touched lessons walked to the celebration at 390x844, no console
-error, no failed image.
+- **english-g2-ch5-l5-a6** kept as a read lead (checkpoint reveal tie, see above); not harmful.
+- `public/content/index.json` lost the per-book `v` hashes on rebuild (assemble-pack's normal
+  output; the publisher writes them back).
+- No new verify defects; the next verify pass re-tests #389 and the 8 cards live.
 
 ## Publish
 
