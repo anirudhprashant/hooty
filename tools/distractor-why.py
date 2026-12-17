@@ -36,6 +36,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORK_DIR = {'class6-science': 'science', 'class6-sst': 'sst6'}
+DEFAULT_META = {'class6-sst': ('6', 'Social Science'), 'class6-science': ('6', 'Science')}
 import llm_route  # noqa: E402  the shared route (Open Design, then OpenCode Go)
 
 BANNED = re.compile(r'not quite|try again|try it again|incorrect|that is wrong|wrong answer|'
@@ -85,10 +87,19 @@ def quote_on_page(quote, page):
     return len(q) >= 30 and q in norm(page)
 
 
-def prompt_for(lesson, mcqs, grade='', subject='Social Science', path=None):
+def prompt_for(lesson, mcqs, grade='', subject='Social Science', path=None, hindi=False):
     body = page_body(lesson, path)
     questions = json.dumps([{'id': a['id'], 'prompt': a['prompt'], 'options': a['options'], 'answer': a['answer']}
                             for a in mcqs], ensure_ascii=False, indent=1)
+    if hindi:
+        lang_rules = f"""- Write EVERY `why` line (and any replaced absurd distractor option) in simple Hindi using **Devanagari script** (सरल हिंदी, देवनागरी लिपि में) appropriate for Class {grade or "this class"}. **Never write English or Romanized Hindi.**
+- 8 to 26 words. One sentence in natural teacher tone (e.g., "यह तो पाठ की दूसरी घटना है, यहाँ ...", "इसमें ... मान लिया गया है, जबकि ..."). Vary sentence openings across lines.
+- Never use filler/scolding phrases (like not quite, try again, incorrect, wrong answer, अच्छा प्रयास, या पाठ दोबारा पढ़ें)."""
+    else:
+        lang_rules = """- 8 to 26 words. One sentence. Plain English a 15-year-old reads without stopping.
+- Vary the shape between lines: "This treats ... but the children play ... outside", "Close, except the rain falls in ...", "That is what happened after ... not what the summit was for". At most one line in three may begin with "You".
+- Never say not quite, try again, incorrect, wrong answer, or tell the child to read again."""
+
     return f"""The child has just read this page of a Class {grade} {subject} lesson, "{lesson['title']}":
 
 --- PAGE THEY READ (your only source of facts) ---
@@ -104,9 +115,7 @@ Write, for every WRONG option of every question, the one line the child sees aft
 How the line must work:
 - It names what the child's choice assumes and the one fact on the page that settles it. "You counted one drum too few" style: the specific slip, not the topic.
 - Do NOT simply repeat the option back. Say the idea behind it, then the fact that rules it out.
-- 8 to 26 words. One sentence. Plain English a 15-year-old reads without stopping.
-- Vary the shape between lines: "This treats ... but the children play ... outside", "Close, except the rain falls in ...", "That is what happened after ... not what the summit was for". At most one line in three may begin with "You".
-- Never say not quite, try again, incorrect, wrong answer, or tell the child to read again.
+{lang_rules}
 - Never mention the page, book, text, lesson or picture: state the fact itself, the way a teacher speaks.
 - Use no fact that is not in the lesson above. If it does not settle the point, say the closest true thing it does show.
 - If an option is a joke or an absurdity rather than something a child could believe, replace that option with a wrong idea a child could plausibly hold, built from the page's own words, no longer than the other options and clearly ruled out by the page. Keep the number of options, keep the correct option's text exactly.
@@ -162,7 +171,7 @@ def check(q, out, hindi):
 
 
 def ask(lesson, mcqs, hindi, grade='', subject='Social Science', tries=2, path=None):
-    prompt = prompt_for(lesson, mcqs, grade, subject, path)
+    prompt = prompt_for(lesson, mcqs, grade, subject, path, hindi=hindi)
     last = None
     for attempt in range(tries):
         try:
@@ -264,7 +273,7 @@ def run_file(path, args, hindi, skip=()):
              'refused': [], 'unanswerable': []}
     if args.dry:
         entry['status'] = 'would-ask'
-        entry['prompt'] = prompt_for(lesson, mcqs, args.grade, args.subject, path)
+        entry['prompt'] = prompt_for(lesson, mcqs, args.grade, args.subject, path, hindi=hindi)
         return entry
     out, route, err = ask(lesson, mcqs, hindi, args.grade, args.subject, path=path)
     if out is None:
@@ -327,7 +336,8 @@ def main():
     ap.add_argument('--subject', default='Social Science', help='the subject name, for the prompt')
     args = ap.parse_args()
 
-    pattern = f'{ROOT}/work/{args.book}/ch*/ship/*.json'
+    work_name = WORK_DIR.get(args.book, args.book)
+    pattern = f'{ROOT}/work/{work_name}/ch*/ship/*.json'
     files = sorted(glob.glob(pattern))
     if args.chapter:
         files = [f for f in files if re.search(rf'/ch0*{args.chapter}/', f)]
@@ -340,11 +350,15 @@ def main():
         try:
             meta = json.load(open(f'{ROOT}/tools/subjects.json'))
             meta = meta.get('subjects', meta).get(args.book, {})
-            args.grade = args.grade or str(meta.get('grade') or '')
+            def_grade, def_subj = DEFAULT_META.get(args.book, ('', args.subject))
+            args.grade = args.grade or str(meta.get('grade') or def_grade)
             if args.subject == 'Social Science':
-                args.subject = meta.get('name') or args.subject
+                args.subject = meta.get('name') or def_subj
         except Exception:
-            pass
+            def_grade, def_subj = DEFAULT_META.get(args.book, ('', args.subject))
+            args.grade = args.grade or def_grade
+            if args.subject == 'Social Science':
+                args.subject = def_subj
     side = f'{ROOT}/work/qa/unanswerable-{args.book}.json'
     known = set()
     if os.path.exists(side):
@@ -399,7 +413,7 @@ def main():
     # side list against chapter 3 alone and drop every other chapter's held questions, so running the
     # book chapter by chapter lost the list it had just built.
     alive = set()
-    for f in sorted(glob.glob(f'{ROOT}/work/{args.book}/ch*/ship/*.json')):
+    for f in sorted(glob.glob(f'{ROOT}/work/{work_name}/ch*/ship/*.json')):
         for a in json.load(open(f)).get('activities', []):
             if a.get('type') == 'mcq':
                 alive.add((a.get('id'), a.get('prompt')))

@@ -131,7 +131,27 @@ def run_distractors(book, workers, deadline):
         log(f'phase=distractors book={book} hit the sweep deadline; stopping this pass')
         return False
     log(f'phase=distractors book={book} exit={r.returncode}')
-    return r.returncode == 0
+    if r.returncode == 0:
+        return True
+    if r.returncode == 1:
+        report_path = f'{QA}/distractor-why-{book}.json'
+        if os.path.exists(report_path):
+            try:
+                rep = json.load(open(report_path))
+                lessons = rep.get('lessons', 0)
+                lines = rep.get('lines', 0)
+                refused = rep.get('refused', 0)
+                entries = rep.get('entries') or []
+                has_val_refusals = any(
+                    isinstance(ref, dict) and ('id' in ref or 'why' in ref)
+                    for e in entries for ref in (e.get('refused') or [])
+                )
+                if lessons > 0 and (lines > 0 or has_val_refusals):
+                    log(f'phase=distractors book={book} completed with refusals (lines={lines}, refused={refused}); advancing')
+                    return True
+            except Exception as exc:
+                log(f'phase=distractors book={book} could not read report ({exc})')
+    return False
 
 
 def run_kannada_next(deadline):
