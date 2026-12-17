@@ -56,7 +56,7 @@ class "too few to be a generator rewrite, cheap to reword by hand" (7 of 3,097 c
 
 ## For the integrator
 
-- Merge `shift/teach` (1 commit: this handoff only). The five `keyPoints` edits are in the shared
+- Merge `shift/teach` (2 commits, both `work/qa/handoff-teach.md` only). The five `keyPoints` edits are in the shared
   `work/english-g1/ch03/ship/{1,2}.json`, `work/english-g1/ch04/ship/3.json`,
   `work/english-g5/ch01/ship/4.json`, `work/english-g5/ch03/ship/2.json`; publish re-assembles both books.
 - Check live: the `-chk` cards of `english-g1-ch3-l1`, `english-g1-ch3-l2`, `english-g1-ch4-l3`,
@@ -67,7 +67,7 @@ class "too few to be a generator rewrite, cheap to reword by hand" (7 of 3,097 c
 
 Queue: **#480 → #16 → #22** (#387 done). Also open: #28 (in-lesson cards have no per-option why), #5 (maths-g9
 thin feedbacks), #3/#14/#36/#58 (Kannada/text repair), #352's remaining English narration reveals.
-Observation for verify (not filed): a verb-start scan of the 9,478 checkpoint points finds ~310 tick lines that
+Observation, filed as **#511**: a verb-start scan of the 9,477 checkpoint points finds ~310 tick lines that
 read as an activity instruction or a statement about the page rather than a point a good answer would make
 ("Read each word clearly.", "Listen to the teacher's words.", "The story gives clothes words." — e.g.
 english-g1-ch8-l5, english-g2-ch7-l5, mathematics-g2-ch2-l2; 196 lessons, english-g2 57, mathematics-g1 39). Some
