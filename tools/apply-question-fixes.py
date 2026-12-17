@@ -412,6 +412,14 @@ def apply_fix(book, record, dry):
     slots = locate(book, qid, record.get('before'))
     if not slots:
         return 'missing', f'{qid}: no source question with this id in {os.path.relpath(work_dir(book), ROOT)}'
+    # A computed card is rendered from `gen.template` with fresh parameters (d, gaps, ...) filled in, so the
+    # options and answer a child sees are regenerated for that instance. Writing the critic's static prompt,
+    # options and why over it leaves the old template in place with numbers for one instance: the why keys
+    # then no longer match the options and the card is dropped at assemble (mathematics-g6-ch1-l1-c7,
+    # 17 Dec, took the build from 39,279 to 39,278 questions). Leave computed cards alone until a fix can
+    # rewrite the template itself; the critic should not be asked to score them statically.
+    if any(slot['kind'] == 'card' and slot['item'].get('gen') for slot in slots):
+        return 'computed', f'{qid}: computed card (gen template) — static rewrite would go stale, skipped'
     if all(already(slot['item'], record['after']) for slot in slots):
         return 'already', f'{qid}: {record["lesson"]}'
     if all(normalise(slot['item'].get('prompt')) == normalise(record['after']['prompt'])
@@ -457,7 +465,7 @@ def main():
         parser.error('name one book, or --all')
 
     books = books_with_fixes() if args.all else [args.book]
-    tally = {'applied': 0, 'already': 0, 'missing': 0, 'mismatch': 0, 'needs-source': 0, 'unfair': 0}
+    tally = {'applied': 0, 'already': 0, 'missing': 0, 'mismatch': 0, 'needs-source': 0, 'unfair': 0, 'computed': 0}
     for book in books:
         records = [json.load(open(path)) for path in sorted(glob.glob(f'{FIXES}/{book}/*.json'))]
         if not records:
@@ -470,7 +478,8 @@ def main():
     verb = 'would apply' if args.dry else 'applied'
     print(f'{verb} {tally["applied"]}, already in place {tally["already"]}, '
           f'needs source {tally["needs-source"]}, '
-          f'missing {tally["missing"]}, refused {tally["mismatch"]}, unfair {tally["unfair"]}')
+          f'missing {tally["missing"]}, refused {tally["mismatch"]}, unfair {tally["unfair"]}, '
+          f'computed {tally["computed"]}')
     return 1 if tally['missing'] or tally['mismatch'] or tally['unfair'] else 0
 
 
