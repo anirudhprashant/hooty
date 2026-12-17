@@ -292,15 +292,15 @@
           "locations"
          ],
          "title": "What Is a Coordinate System?",
-         "prompt": "What is a coordinate system?",
+         "prompt": "Which one is a coordinate system?",
          "options": [
-          "A grid merchants counted to find shops",
-          "A framework for describing locations",
-          "A list for recording ancient street names",
-          "A method for measuring shop distances"
+          "A seat list pairing each row letter with a number",
+          "A note saying the shop is near the temple",
+          "A list of shop names in alphabetical order",
+          "A map with a drawing of every shop"
          ],
-         "answer": 1,
-         "explanation": "A coordinate system is a structured framework for describing locations. This is because it uses numbers to show exact physical positions.",
+         "answer": 0,
+         "explanation": "A coordinate system is a structured framework that uses numbers to give exact positions. A row letter plus a seat number fixes one exact seat, because each seat has one such pair, so it works like a grid reference.",
          "src": [
           {
            "ch": 1,
@@ -312,12 +312,12 @@
           }
          ],
          "why": {
-          "A list for recording ancient street names": "This treats the system as a record of street names, while it is a structured framework using numbers for exact physical positions.",
-          "A grid merchants counted to find shops": "Counting units helped merchants find shops, yet a coordinate system is a structured framework for describing exact physical positions.",
-          "A method for measuring shop distances": "Merchants counted units to find shops, but a coordinate system is a structured framework for describing locations with numbers."
+          "A list of shop names in alphabetical order": "Alphabetical order is not a position; it has no numbers marking locations.",
+          "A map with a drawing of every shop": "A drawing shows shapes and pictures, not a structured set of numbers giving exact positions.",
+          "A note saying the shop is near the temple": "A vague description gives no exact position; coordinates use numbers."
          },
          "anchor": "mathematics-g9-ch1-l1-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -23048,20 +23048,20 @@
           "deep",
           "difference square"
          ],
-         "prompt": "A square board has side a − b. Which expression gives its area?",
+         "prompt": "A square board has side length a − b. A classmate writes its area as a² − b². Which expression is correct?",
          "options": [
           "a² − 2ab + b²",
-          "a² + 2ab + b²",
-          "a² + 2ab − b²",
-          "a² − 2ab − b²"
+          "a² + b²",
+          "a² − 2ab − b²",
+          "a² − b²"
          ],
          "answer": 0,
          "why": {
-          "a² + 2ab + b²": "This is the square-of-a-sum, not the square-of-a-difference.",
-          "a² − 2ab − b²": "The last term stays positive because it is b².",
-          "a² + 2ab − b²": "Both the middle term and last term have wrong signs."
+          "a² + b²": "This keeps only the first and last squares; it drops the −2ab middle term entirely.",
+          "a² − b²": "That is the difference of two squares. For a = 5 and b = 2 it gives 21, but the board's area is 3² = 9.",
+          "a² − 2ab − b²": "The last term must be +b² because (−b)² is positive, so the minus sign on b² is wrong."
          },
-         "explanation": "Replacing b by −b changes 2ab to −2ab.",
+         "explanation": "The area is (a − b)². Expanding gives a² − 2ab + b², because replacing b by −b in (a + b)² changes the middle term to −2ab while the last term stays +b²; the classmate's a² − b² is the difference of two squares, not the square of a difference.",
          "f": [
           "3.9",
           "3.10"
@@ -23077,7 +23077,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch4-l3-a1",
-         "focus": 1
+         "focus": -1
         }
        ],
        "topicScene": "media/ch4-l3-urban-geometry-square-tiles--734989.webp",
@@ -27176,15 +27176,15 @@
           "circle"
          ],
          "title": "Find the Centre",
-         "prompt": "What is the centre of a circle?",
+         "prompt": "A peg P holds one end of a tight 5 cm thread, and a pencil at the other end traces a curve. Which set of points does the pencil trace?",
          "options": [
-          "The middle of a chord",
-          "The end of a radius",
-          "The fixed point",
-          "A point on the circle"
+          "Points exactly 5 cm from P",
+          "Points on one straight line through P",
+          "Points 5 cm or less from P",
+          "Points 5 cm or more from P"
          ],
-         "answer": 2,
-         "explanation": "The fixed point in the definition of a circle is called its centre.",
+         "answer": 0,
+         "explanation": "A circle is the set of all points equally distant from one fixed point. The thread keeps every traced point exactly 5 cm from P, so the trace is the circle with centre P and radius 5 cm, because the distance never changes.",
          "src": [
           {
            "ch": 5,
@@ -27196,12 +27196,12 @@
           }
          ],
          "why": {
-          "The middle of a chord": "This treats the centre as a chord's midpoint, but the centre is the fixed point all circle points are equally distant from.",
-          "A point on the circle": "Placing the centre on the circle ignores that the centre is the fixed point every point of the circle is equally distant from.",
-          "The end of a radius": "That names an endpoint, but a radius's circle endpoint is a point on the circle; the centre is the fixed point the radius is measured from."
+          "Points 5 cm or less from P": "That fills the disc inside the circle; the thread holds the pencil at exactly 5 cm, not any shorter distance.",
+          "Points 5 cm or more from P": "That includes points outside the circle; the thread cannot stretch beyond 5 cm.",
+          "Points on one straight line through P": "A single line is only a ruler line; turning the thread all the way round traces points in every direction."
          },
          "anchor": "mathematics-g9-ch5-l1-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -35174,15 +35174,15 @@
           "arcs",
           "semicircles"
          ],
-         "prompt": "What is the arc length of a semicircle with radius r?",
+         "prompt": "A semicircular plate has radius 10 cm. What is the length of its curved edge? (Use π = 3.14.)",
          "options": [
-          "πr divided by 2",
-          "πr",
-          "πr divided by 4",
-          "2πr"
+          "62.8 cm",
+          "15.7 cm",
+          "314 cm",
+          "31.4 cm"
          ],
-         "answer": 1,
-         "explanation": "The text gives the arc length of a semicircle as πr.",
+         "answer": 3,
+         "explanation": "A semicircle's arc is half of the full circumference 2πr, so its length is πr = 3.14 × 10 = 31.4 cm, because the curved edge is exactly one semicircle of the circle.",
          "src": [
           {
            "ch": 6,
@@ -35190,12 +35190,12 @@
           }
          ],
          "why": {
-          "πr divided by 2": "This treats the semicircle as a quarter circle, but a quarter circle's arc is πr divided by 2 and a semicircle's is πr.",
-          "2πr": "2πr doubles the semicircle arc of πr by counting both semicircles that together form the complete circle.",
-          "πr divided by 4": "That divides the semicircle's πr arc into four, though a quarter circle alone has arc πr divided by 2."
+          "15.7 cm": "That is πr ÷ 2, the arc of a quarter circle, not a semicircle.",
+          "62.8 cm": "That is 2πr, the whole circumference, which doubles the semicircle's curved edge.",
+          "314 cm": "That is πr², the area in square centimetres, not a length."
          },
          "anchor": "mathematics-g9-ch6-l3-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -35560,20 +35560,20 @@
           "deep",
           "error spotting"
          ],
-         "prompt": "Each straight section is 84.39 m. A student says one lap is 84.39 m. Why is this wrong?",
+         "prompt": "A track has two straight sections of 84.39 m each. Its two semicircular bends together form one full circle of radius 36.8 m. What is the length of one lap?",
          "options": [
-          "The student counts both straights but ignores the curves.",
-          "The student counts one straight and ignores the curves.",
-          "The student counts the curves but ignores both straights.",
-          "The student treats the curved part as one straight section."
+          "231.22 m",
+          "168.78 m",
+          "315.61 m",
+          "400.00 m"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The student counts both straights but ignores the curves.": "168.78 m covers the straights, but the curved part is still missing.",
-          "The student counts the curves but ignores both straights.": "231.22 m covers the curves, but both straight sections are still missing.",
-          "The student treats the curved part as one straight section.": "The curved part has arc length, not the length of one straight."
+          "168.78 m": "That adds only the two straight sections and ignores the curved bends.",
+          "231.22 m": "That is the full circle from the bends alone; both straight sections are missing.",
+          "315.61 m": "That counts only one straight section, so it is one straight short of a full lap."
          },
-         "explanation": "One lap includes both straight sections and the curved part.",
+         "explanation": "A lap is both straights plus the full circle traced by the two bends: 2 × 84.39 = 168.78 m and 2π × 36.8 ≈ 231.22 m, so 168.78 + 231.22 = 400.00 m, because the two semicircular bends together make one complete circle.",
          "f": [
           "3.3",
           "3.6",
@@ -37222,20 +37222,20 @@
           "deep",
           "correct"
          ],
-         "prompt": "A circle inside a triangle touches all three sides. A student calls it the circumcircle. What is wrong?",
+         "prompt": "A circle drawn inside a triangle touches all three of its sides. A classmate calls it the circumcircle. Which correction is right?",
          "options": [
-          "It is the circumcircle; the incircle passes through the vertices.",
-          "It is both circles because every triangle has two circles.",
-          "It is the incircle; the circumcircle passes through the vertices.",
-          "It is neither circle because a triangle cannot have circles."
+          "Circumcircle, because it touches all three sides",
+          "Incircle, because it passes through all three vertices",
+          "Incircle, because it touches all three sides",
+          "Circumcircle, because it passes through all three vertices"
          ],
          "answer": 2,
          "why": {
-          "It is the circumcircle; the incircle passes through the vertices.": "This reverses the two circles’ roles.",
-          "It is both circles because every triangle has two circles.": "This wrongly merges the incircle and circumcircle into one circle.",
-          "It is neither circle because a triangle cannot have circles.": "This denies the incircle and circumcircle described by the facts."
+          "Circumcircle, because it touches all three sides": "Touching all three sides is the incircle's definition; the circumcircle passes through the vertices.",
+          "Incircle, because it passes through all three vertices": "The incircle does not pass through the vertices; the circle through the vertices is the circumcircle.",
+          "Circumcircle, because it passes through all three vertices": "The description matches a circumcircle, but the circle in the question touches the sides, so it is the incircle."
          },
-         "explanation": "The touching circle is the incircle, while the circumcircle passes through vertices.",
+         "explanation": "The circle that fits inside a triangle and touches all three sides is the incircle; the circumcircle is the circle through the three vertices, because the two circles have different defining points.",
          "f": [
           "5.5",
           "5.6"
@@ -50265,20 +50265,20 @@
           "deep",
           "order method"
          ],
-         "prompt": "A learner wants the formula for Sₙ. Which reasoning leads to the correct formula?",
+         "prompt": "Let S be the sum of the first ten natural numbers. A learner adds the sum in order and again in reverse, so each of the 10 columns totals 11. What is 2S?",
          "options": [
-          "Divide, reverse, then add the result by 2.",
-          "Reverse, add, then divide the result by 2.",
-          "Reverse, divide, then add the result by 2.",
-          "Add, reverse, then divide the result by 2."
+          "121",
+          "55",
+          "110",
+          "100"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Reverse, divide, then add the result by 2.": "This divides before the double sum is found.",
-          "Add, reverse, then divide the result by 2.": "This reverses after adding, so the forms never match.",
-          "Divide, reverse, then add the result by 2.": "This divides before finding the double sum."
+          "55": "55 is S itself; the question asks for 2S, the total before dividing by 2.",
+          "100": "That would be 10 × 10; each pair adds to 1 + 10 = 11, not 10.",
+          "121": "That is 11 × 11, squaring the pair total instead of adding 11 ten times."
          },
-         "explanation": "Reversing and adding gives 2Sₙ, and dividing by 2 gives Sₙ.",
+         "explanation": "Ten columns of 11 give 2S = 10 × 11 = 110, because the sum and its reverse count every number twice; dividing by 2 then gives S = 55.",
          "f": [
           "5.5",
           "5.6",
@@ -50304,7 +50304,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch8-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -57227,15 +57227,15 @@
           "propositions",
           "falsity"
          ],
-         "prompt": "What is a counterexample?",
+         "prompt": "A student says, “Every number ending in 0 is divisible by 4.” Which number shows this claim is false?",
          "options": [
-          "An instance that demonstrates a proposition is false.",
-          "An instance that proves a proposition is true.",
-          "A rule that explains why a proposition is true.",
-          "A test that checks whether a proposition is true."
+          "20",
+          "10",
+          "40",
+          "60"
          ],
-         "answer": 0,
-         "explanation": "It demonstrates falsity for one proposition. That is exactly what a counterexample does.",
+         "answer": 1,
+         "explanation": "10 ends in 0 but 10 ÷ 4 = 2.5, so it is not divisible by 4; that makes it a counterexample, because it fits the condition 'ends in 0' and fails the conclusion 'divisible by 4'.",
          "src": [
           {
            "ch": 9,
@@ -57243,12 +57243,12 @@
           }
          ],
          "why": {
-          "An instance that proves a proposition is true.": "That assumes a single instance establishes a proposition as true, but a counterexample is an instance showing it false.",
-          "A rule that explains why a proposition is true.": "A rule explaining why something is true is different from a counterexample, which is an instance showing a proposition is false.",
-          "A test that checks whether a proposition is true.": "Testing a claim is what a counterexample helps with, but it does so by showing the proposition is false."
+          "20": "20 ÷ 4 = 5 exactly, so 20 supports the claim instead of breaking it.",
+          "40": "40 ÷ 4 = 10 exactly, so it is not a counterexample.",
+          "60": "60 ÷ 4 = 15 exactly, so it is not a counterexample."
          },
          "anchor": "mathematics-g9-ch9-l6-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -59403,15 +59403,15 @@
          "tags": [
           "weighted average"
          ],
-         "prompt": "What is a weighted average?",
+         "prompt": "Class A has 20 students averaging 60 marks. Class B has 10 students averaging 90 marks. Which statement about the combined average is right?",
          "options": [
-          "An average used for one collection.",
-          "A more general kind of average.",
-          "A simple average that ignores sizes.",
-          "A result found without group sizes."
+          "It lies nearer 90 because 90 is the higher average",
+          "It is exactly 75, halfway between the two averages",
+          "It lies nearer 60 because Class A has more students",
+          "It is 60 because the larger class sets the average"
          ],
-         "answer": 1,
-         "explanation": "A weighted average is a more general kind of average.",
+         "answer": 2,
+         "explanation": "The weighted average is (20 × 60 + 10 × 90) ÷ 30 = 2100 ÷ 30 = 70, which is nearer 60, because the 20-student class has twice the weight of the 10-student class.",
          "src": [
           {
            "ch": 10,
@@ -59419,12 +59419,12 @@
           }
          ],
          "why": {
-          "A simple average that ignores sizes.": "This treats a weighted average as a simple average that ignores group sizes, yet weighted averages use the collection sizes p, q and r.",
-          "An average used for one collection.": "This limits a weighted average to a single collection, but the general formula takes three averages a, b and c with their collection sizes.",
-          "A result found without group sizes.": "This says the result needs no group sizes, while the general formula includes p, q and r as collection sizes."
+          "It is exactly 75, halfway between the two averages": "75 is the simple average of 60 and 90; that only works when the two classes are the same size.",
+          "It lies nearer 90 because 90 is the higher average": "A higher value does not pull the average more; the size of the group decides the weight.",
+          "It is 60 because the larger class sets the average": "Class A does not set the average alone; Class B still pulls the combined mean up to 70."
          },
          "anchor": "mathematics-g9-ch10-l1-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -67564,21 +67564,26 @@
           "time",
           "comparison"
          ],
-         "prompt": "Using digit addition, about how long does 334 + 272 take?",
+         "prompt": "A child adds 334 + 272 using digit addition. About how long should it take?",
          "options": [
-          "Counting dots one by one",
-          "One minute",
-          "Ten minutes",
-          "45 seconds"
+          "half a minute",
+          "one minute",
+          "45 seconds",
+          "ten minutes"
          ],
-         "answer": 3,
-         "explanation": "Digit addition for 334 + 272 takes about 45 seconds.",
+         "answer": 2,
+         "explanation": "Digit addition groups the digits into units, tens and hundreds, so 334 + 272 takes about 45 seconds, because the grouped method adds place values instead of counting all 606 dots one by one.",
          "src": [
           {
            "ch": 11,
            "p": 39
           }
          ],
+         "why": {
+          "ten minutes": "Ten minutes is the time to count the dots one by one, not the digit-addition time.",
+          "one minute": "One minute is the digit-addition time for 3347 + 2729, which has more digits than 334 + 272.",
+          "half a minute": "Half a minute is the digit-addition time for 33 + 27; 334 + 272 has three-digit numbers."
+         },
          "anchor": "mathematics-g9-ch11-l2-a1",
          "focus": -1
         },
@@ -68737,15 +68742,15 @@
           "gcd",
           "divisors"
          ],
-         "prompt": "What is the greatest common divisor of 375 and 825?",
+         "prompt": "The common-divisor list of 375 and 825 is 1, 3, 5, 15, 25, 75. Why is 75 the greatest common divisor?",
          "options": [
-          "1",
-          "825",
-          "375",
-          "75"
+          "It is the largest divisor of 375 alone",
+          "It is the rightmost entry of the increasing common-divisor list",
+          "It is the midpoint of the common-divisor list",
+          "It is the first entry, because 1 divides both numbers"
          ],
-         "answer": 3,
-         "explanation": "75 is the greatest common divisor of 375 and 825.",
+         "answer": 1,
+         "explanation": "The divisors are listed in increasing order, so the greatest common divisor is the rightmost item in the common-divisor list: 75, because every common divisor appears in the list and 75 is the largest of them.",
          "src": [
           {
            "ch": 11,
@@ -68757,12 +68762,12 @@
           }
          ],
          "why": {
-          "1": "A common-divisor list always includes 1, but the greatest common divisor is the rightmost item, which is 75.",
-          "375": "This is a divisor of only the smaller number; a common divisor has to appear in both divisor lists.",
-          "825": "This divides only the larger number, while common divisors are shared by both divisor lists."
+          "It is the first entry, because 1 divides both numbers": "1 is the first entry, but the greatest common divisor is the largest common divisor, not the smallest.",
+          "It is the largest divisor of 375 alone": "A common divisor must divide both numbers; 375's largest divisor is 375 itself, not 75.",
+          "It is the midpoint of the common-divisor list": "The gcd is an entry, not a middle position; the rightmost entry is 75."
          },
          "anchor": "mathematics-g9-ch11-l4-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -75544,20 +75549,20 @@
           "deep",
           "match uses"
          ],
-         "prompt": "A physics law uses parallelograms to combine physical quantities. A workshop needs exact scaled copies. A steam engine needs Watt’s linkage. Which plan is correct?",
+         "prompt": "In triangle ABC, D and E are the midpoints of AB and AC. If BC is 10 cm, which statement is correct?",
          "options": [
-          "Use parallelograms for copies, pantographs for quantities, and Watt’s linkage in engines.",
-          "Use parallelograms for quantities, pantographs for engines, and Watt’s linkage for copies.",
-          "Use parallelograms for quantities, pantographs for copies, and Watt’s linkage in engines.",
-          "Use parallelograms for copies, pantographs for engines, and Watt’s linkage for quantities."
+          "DE = 10 cm, parallel to BC",
+          "DE = 5 cm, perpendicular to BC",
+          "DE = 5 cm, parallel to BC",
+          "DE = 20 cm, parallel to BC"
          ],
          "answer": 2,
          "why": {
-          "Use parallelograms for copies, pantographs for quantities, and Watt’s linkage in engines.": "This swaps the roles of parallelograms and pantographs.",
-          "Use parallelograms for quantities, pantographs for engines, and Watt’s linkage for copies.": "This puts the pantograph in an engine and the linkage in copying.",
-          "Use parallelograms for copies, pantographs for engines, and Watt’s linkage for quantities.": "This puts the parallelogram, pantograph, and linkage in wrong roles."
+          "DE = 10 cm, parallel to BC": "That copies BC's length; the midpoint segment is half of BC.",
+          "DE = 5 cm, perpendicular to BC": "DE is half of BC, but the midpoint theorem makes it parallel to BC, not perpendicular.",
+          "DE = 20 cm, parallel to BC": "That doubles BC instead of halving it."
          },
-         "explanation": "Each tool is matched to its stated use in the facts.",
+         "explanation": "The segment joining two midpoints is parallel to the third side and half its length, so DE = 10 ÷ 2 = 5 cm and DE is parallel to BC, because the midpoint theorem gives both facts.",
          "f": [
           "4.1",
           "4.3",
@@ -75578,7 +75583,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch12-l4-a1",
-         "focus": 1
+         "focus": 2
         }
        ],
        "topicScene": "media/ch12-l4-zeichenmaschine-alm-732b86.webp",
@@ -75748,15 +75753,15 @@
           "medians",
           "triangle"
          ],
-         "prompt": "Which three segments are called the medians of triangle ABC?",
+         "prompt": "In triangle ABC the medians meet at G. On median AD, AG is 6 cm. How long is GD?",
          "options": [
-          "CM, MP and AC",
-          "AR, BQ and CP",
-          "AC, CM and MP",
-          "PQ, SR and QR"
+          "6 cm",
+          "12 cm",
+          "2 cm",
+          "3 cm"
          ],
-         "answer": 1,
-         "explanation": "Well spotted! The text names AR, BQ and CP as the medians of triangle ABC.",
+         "answer": 3,
+         "explanation": "The centroid divides every median in the ratio 2 : 1 from the vertex, so AG : GD = 2 : 1. With AG = 6 cm, GD = 6 ÷ 2 = 3 cm, because the longer part lies towards the vertex.",
          "src": [
           {
            "ch": 12,
@@ -75764,9 +75769,9 @@
           }
          ],
          "why": {
-          "PQ, SR and QR": "This takes sides of the midpoint figure PQRS as medians, but AR, BQ and CP are the medians of triangle ABC.",
-          "CM, MP and AC": "This treats CM and MP as medians, but the three medians of triangle ABC are AR, BQ and CP.",
-          "AC, CM and MP": "That set starts with side AC and adds CM and MP, while the medians of ABC are AR, BQ and CP."
+          "12 cm": "That doubles AG; GD is the shorter part next to the midpoint, so it is AG ÷ 2.",
+          "6 cm": "That makes both parts equal, but the centroid splits the median 2 : 1, so GD is half of AG.",
+          "2 cm": "That would make AG : GD = 3 : 1; the centroid's ratio is 2 : 1, so GD = 3 cm."
          },
          "anchor": "mathematics-g9-ch12-l5-a1",
          "focus": 0
@@ -75954,6 +75959,38 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch12-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "medians",
+          "centroid",
+          "ratio"
+         ],
+         "prompt": "In triangle PQR, the centroid is 6 cm from vertex P along a median. How long is the whole median?",
+         "options": [
+          "12 cm",
+          "18 cm",
+          "9 cm",
+          "8 cm"
+         ],
+         "answer": 2,
+         "explanation": "The centroid divides the median in the ratio 2 : 1 from the vertex. The 6 cm from vertex P is the 2-part, so the 1-part is 3 cm and the whole median is 6 + 3 = 9 cm, because the longer part is towards the vertex.",
+         "src": [
+          {
+           "ch": 12,
+           "p": 66
+          }
+         ],
+         "why": {
+          "8 cm": "8 cm splits the median 6 : 2, which is 3 : 1; the centroid's ratio is 2 : 1.",
+          "12 cm": "That doubles the 6 cm part instead of adding its half.",
+          "18 cm": "That treats 6 cm as one-third from the vertex, but the centroid is one-third from the midpoint."
+         },
+         "anchor": "mathematics-g9-ch12-l5-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch12-l5-a6",
          "difficulty": 2,
@@ -76007,38 +76044,6 @@
          ],
          "anchor": "mathematics-g9-ch12-l5-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch12-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "medians",
-          "centroid",
-          "ratio"
-         ],
-         "prompt": "Which part of every median is longer?",
-         "options": [
-          "Both parts are equal",
-          "The part towards the midpoint",
-          "The part towards the vertex",
-          "The part away from the vertex"
-         ],
-         "answer": 2,
-         "explanation": "Good choice. The longer part of every median lies towards its vertex.",
-         "src": [
-          {
-           "ch": 12,
-           "p": 66
-          }
-         ],
-         "why": {
-          "The part away from the vertex": "This reverses the 2 : 1 split: the longer part is towards the vertex and the shorter one is away from it.",
-          "Both parts are equal": "Equal parts would make the division 1 : 1, while every median is divided 2 : 1 with the longer part towards the vertex.",
-          "The part towards the midpoint": "The midpoint-side part is the shorter one under the 2 : 1 split, since the longer part points towards the vertex."
-         },
-         "anchor": "mathematics-g9-ch12-l5-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -78912,20 +78917,20 @@
           "deep",
           "identify"
          ],
-         "prompt": "A shop record shows 60x + 50y - 280 = 0. What values fit a, b, and c?",
+         "prompt": "A shop record gives 60x + 50y = 280 for x kg of mangoes and y kg of bananas. What does 280 represent?",
          "options": [
-          "60, -50, -280",
-          "60, 50, 280",
-          "60, 50, -280",
-          "-60, 50, -280"
+          "The total cost of the mangoes and bananas",
+          "The total number of kilograms bought",
+          "The cost of one kilogram of mangoes",
+          "The difference between the two prices"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "60, 50, 280": "This treats -280 as positive and forgets the equation's sign.",
-          "-60, 50, -280": "This changes the sign of the x coefficient without a reason.",
-          "60, -50, -280": "This changes the sign of the y coefficient without a reason."
+          "The cost of one kilogram of mangoes": "60 is the price of one kilogram of mangoes; 280 is the whole bill.",
+          "The total number of kilograms bought": "The amounts bought are x and y kilograms; 280 is a cost in rupees.",
+          "The difference between the two prices": "The two prices are ₹60 and ₹50 per kilogram, so their difference is 10, not 280."
          },
-         "explanation": "The coefficients are 60 and 50; the constant is -280.",
+         "explanation": "The left side 60x + 50y adds the cost of the mangoes to the cost of the bananas, so the right side 280 is the total cost of the purchase, because both sides of the equation represent the same total cost.",
          "f": [
           "1.8",
           "1.9"
@@ -82475,20 +82480,20 @@
           "deep",
           "interpret pair"
          ],
-         "prompt": "At a ticket counter, x means one adult ticket. y means one child ticket. The groups give 2x + 3y = 600 and 3x + 2y = 700. What must the ordered pair of costs do?",
+         "prompt": "At a ticket counter, x is the price of an adult ticket and y of a child ticket. The equations 2x + 3y = 600 and 3x + 2y = 700 hold. What is the price of one adult ticket?",
          "options": [
-          "Give child then adult costs satisfying only first equation.",
-          "Give child then adult costs satisfying both equations.",
-          "Give adult then child costs satisfying both equations.",
-          "Give adult then child costs satisfying only first equation."
+          "₹260",
+          "₹80",
+          "₹180",
+          "₹100"
          ],
          "answer": 2,
          "why": {
-          "Give child then adult costs satisfying both equations.": "The order is wrong because x is adult and y is child.",
-          "Give adult then child costs satisfying only first equation.": "The order is right, but checking only the first equation is not enough.",
-          "Give child then adult costs satisfying only first equation.": "It has the wrong order and does not check both equations."
+          "₹80": "That is the child ticket price; x is the adult price.",
+          "₹100": "Check: 2(100) + 3(80) = 440, not 600, so (100, 80) does not fit the equations.",
+          "₹260": "Check: 3(260) + 2(80) = 940, not 700, so (260, 80) does not fit the equations."
          },
-         "explanation": "The pair puts x first, y second, and satisfies both equations.",
+         "explanation": "Multiplying the first equation by 3 and the second by 2 gives 6x + 9y = 1800 and 6x + 4y = 1400. Subtracting gives 5y = 400, so y = ₹80; then 2x + 3(80) = 600 gives 2x = 360 and x = ₹180, because the pair (180, 80) satisfies both equations.",
          "f": [
           "4.4",
           "4.5",
