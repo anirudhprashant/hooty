@@ -1,5 +1,5 @@
 {
- "next": 512,
+ "next": 514,
  "items": [
   {
    "id": 1,
@@ -7906,7 +7906,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-12 03:13",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -7914,11 +7914,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "5 concept keyPoints rewritten at source (work/english-g1/ch03/ship/{1,2}.json, ch04/ship/3.json, work/english-g5/ch01/ship/4.json, ch03/ship/2.json): the 7 keyword-only ticks replaced with the page's own content sentences ('In Picture Time, you will see words about animals, birds and a monkey.', 'The special words include fish, colour, letters and alphabetical order.' + 2 more, 'Words like on the tree, on the ground and in the sky tell where something is.', 'A pair means two things that go together.', 'A bow here is the lovely arch in the sky.'); rebuilt english-g1+english-g5 (validate-pack All good, activity counts 787/1,024 = main), scan of all 9,477 checkpoint points reads 0 in these 5 (was 7 ticks), checkpoint-match check unchanged (3103 / no-answer 0 / echo 0), lesson-audit 1,082 = main, played english-g1-ch4-l3 18 steps 8/8 reveal Next 551/844 and english-g5-ch1-l4 with WRONG 22 steps 8/9 reveal Next 756/844 reading the ascending-order wrong-answer reason."
+    },
+    {
+     "at": "2026-12-17 11:31",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build e4c1ccec (2026-12-17T05:49:56Z): english-g1-ch3-l1 checkpoint reveal lists 'In Picture Time, you will see words about animals, birds and a monkey.' / 'The song counts from one to ten.' / 'The song tells of a fish caught alive and let go again.'; ch3-l2 and ch4-l3 points checked in live pack, Next bottom 630/844, played 26 steps 10/10 celebrated"
     }
    ],
    "fixed_at": "2026-12-17 10:00",
    "fix_commit": "698775c8",
-   "fix_evidence": "5 concept keyPoints rewritten at source (work/english-g1/ch03/ship/{1,2}.json, ch04/ship/3.json, work/english-g5/ch01/ship/4.json, ch03/ship/2.json): the 7 keyword-only ticks replaced with the page's own content sentences ('In Picture Time, you will see words about animals, birds and a monkey.', 'The special words include fish, colour, letters and alphabetical order.' + 2 more, 'Words like on the tree, on the ground and in the sky tell where something is.', 'A pair means two things that go together.', 'A bow here is the lovely arch in the sky.'); rebuilt english-g1+english-g5 (validate-pack All good, activity counts 787/1,024 = main), scan of all 9,477 checkpoint points reads 0 in these 5 (was 7 ticks), checkpoint-match check unchanged (3103 / no-answer 0 / echo 0), lesson-audit 1,082 = main, played english-g1-ch4-l3 18 steps 8/8 reveal Next 551/844 and english-g5-ch1-l4 with WRONG 22 steps 8/9 reveal Next 756/844 reading the ascending-order wrong-answer reason."
+   "fix_evidence": "5 concept keyPoints rewritten at source (work/english-g1/ch03/ship/{1,2}.json, ch04/ship/3.json, work/english-g5/ch01/ship/4.json, ch03/ship/2.json): the 7 keyword-only ticks replaced with the page's own content sentences ('In Picture Time, you will see words about animals, birds and a monkey.', 'The special words include fish, colour, letters and alphabetical order.' + 2 more, 'Words like on the tree, on the ground and in the sky tell where something is.', 'A pair means two things that go together.', 'A bow here is the lovely arch in the sky.'); rebuilt english-g1+english-g5 (validate-pack All good, activity counts 787/1,024 = main), scan of all 9,477 checkpoint points reads 0 in these 5 (was 7 ticks), checkpoint-match check unchanged (3103 / no-answer 0 / echo 0), lesson-audit 1,082 = main, played english-g1-ch4-l3 18 steps 8/8 reveal Next 551/844 and english-g5-ch1-l4 with WRONG 22 steps 8/9 reveal Next 756/844 reading the ascending-order wrong-answer reason.",
+   "verified_at": "2026-12-17 11:31",
+   "verify_evidence": "hooty.org build e4c1ccec (2026-12-17T05:49:56Z): english-g1-ch3-l1 checkpoint reveal lists 'In Picture Time, you will see words about animals, birds and a monkey.' / 'The song counts from one to ten.' / 'The song tells of a fish caught alive and let go again.'; ch3-l2 and ch4-l3 points checked in live pack, Next bottom 630/844, played 26 steps 10/10 celebrated"
   },
   {
    "id": 388,
@@ -10382,6 +10390,28 @@
    "found_at": "2026-12-17 10:01",
    "status": "open",
    "evidence": "Verb-start scan of all 9,478 checkpoint points after the #387 rewrites: 310 points open with an instruction verb (read/say/listen/draw/put/use/choose/...), 196 lessons; the same family as #387 (a tick is what a child compares their own answer to) and #102 (concept cards reciting classroom activity). Not all are wrong (e.g. english-g1-ch2-l1 'Say Namaste when you meet someone.' is content), so this is a measured lead that needs reading before a rewrite queue.",
+   "history": []
+  },
+  {
+   "id": 512,
+   "title": "mathematics-g6 second pass: 56 critic rewrites live, 4 computed-card rewrites skipped (gen template renders fresh numbers)",
+   "where": "work/qa/question-fixes/mathematics-g6 (60 files); 56 ship/deep/exam cards live in build e4c1ccec, 4 computed (ch1-l1-c7, ch2-l1-c2, ch2-l1-c8, ch2-l2-c5) restored and skipped",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-17 11:31",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 513,
+   "title": "Question fixes on computed (gen) cards never reach a child: static prompt/options/why are overwritten by gen.template at render and can orphan why keys and drop the card",
+   "where": "tools/apply-question-fixes.py; 153 fix files across mathematics-g1..g10 target gen cards; mathematics-g6-ch1-l1-c7 dropped at assemble 17 Dec (39,279 -> 39,278), fixed by skipping gen cards (e4c1ccec)",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-17 11:31",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
