@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l3",
+ "id": "mathematics-g9-ch4-l3-d4",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A square board has side a − b. Which expression gives its area?",
+  "options": [
+   "a² − 2ab + b²",
+   "a² + 2ab + b²",
+   "a² − 2ab − b²",
+   "a² + 2ab − b²"
+  ],
+  "answer": 0,
+  "explanation": "Replacing b by −b changes 2ab to −2ab."
+ },
+ "after": {
+  "prompt": "A square board has side length a − b. A classmate writes its area as a² − b². Which expression is correct?",
+  "options": [
+   "a² − 2ab + b²",
+   "a² + b²",
+   "a² − b²",
+   "a² − 2ab − b²"
+  ],
+  "answer": 0,
+  "explanation": "The area is (a − b)². Expanding gives a² − 2ab + b², because replacing b by −b in (a + b)² changes the middle term to −2ab while the last term stays +b²; the classmate's a² − b² is the difference of two squares, not the square of a difference.",
+  "why": {
+   "a² + b²": "This keeps only the first and last squares; it drops the −2ab middle term entirely.",
+   "a² − b²": "That is the difference of two squares. For a = 5 and b = 2 it gives 21, but the board's area is 3² = 9.",
+   "a² − 2ab − b²": "The last term must be +b² because (−b)² is positive, so the minus sign on b² is wrong."
+  }
+ },
+ "why": "the four options were the same three tokens reordered; the rewrite asks the classmate's a² − b² mistake and gives distinct wrong identities with a checked counterexample (a = 5, b = 2)"
+}

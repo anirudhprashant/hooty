@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch8-l5",
+ "id": "mathematics-g9-ch8-l5-d2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A learner wants the formula for Sₙ. Which reasoning leads to the correct formula?",
+  "options": [
+   "Reverse, add, then divide the result by 2.",
+   "Reverse, divide, then add the result by 2.",
+   "Add, reverse, then divide the result by 2.",
+   "Divide, reverse, then add the result by 2."
+  ],
+  "answer": 0,
+  "explanation": "Reversing and adding gives 2Sₙ, and dividing by 2 gives Sₙ."
+ },
+ "after": {
+  "prompt": "Let S be the sum of the first ten natural numbers. A learner adds the sum in order and again in reverse, so each of the 10 columns totals 11. What is 2S?",
+  "options": [
+   "55",
+   "110",
+   "100",
+   "121"
+  ],
+  "answer": 1,
+  "explanation": "Ten columns of 11 give 2S = 10 × 11 = 110, because the sum and its reverse count every number twice; dividing by 2 then gives S = 55.",
+  "why": {
+   "55": "55 is S itself; the question asks for 2S, the total before dividing by 2.",
+   "100": "That would be 10 × 10; each pair adds to 1 + 10 = 11, not 10.",
+   "121": "That is 11 × 11, squaring the pair total instead of adding 11 ten times."
+  }
+ },
+ "why": "the old option set was four step orders; the rewrite checks the reversed-sum reasoning by asking what 2S equals before the division by 2"
+}

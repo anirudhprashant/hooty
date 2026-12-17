@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch6-l3",
+ "id": "mathematics-g9-ch6-l3-d5",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Each straight section is 84.39 m. A student says one lap is 84.39 m. Why is this wrong?",
+  "options": [
+   "The student counts one straight and ignores the curves.",
+   "The student counts both straights but ignores the curves.",
+   "The student counts the curves but ignores both straights.",
+   "The student treats the curved part as one straight section."
+  ],
+  "answer": 0,
+  "explanation": "One lap includes both straight sections and the curved part."
+ },
+ "after": {
+  "prompt": "A track has two straight sections of 84.39 m each. Its two semicircular bends together form one full circle of radius 36.8 m. What is the length of one lap?",
+  "options": [
+   "168.78 m",
+   "231.22 m",
+   "315.61 m",
+   "400.00 m"
+  ],
+  "answer": 3,
+  "explanation": "A lap is both straights plus the full circle traced by the two bends: 2 × 84.39 = 168.78 m and 2π × 36.8 ≈ 231.22 m, so 168.78 + 231.22 = 400.00 m, because the two semicircular bends together make one complete circle.",
+  "why": {
+   "168.78 m": "That adds only the two straight sections and ignores the curved bends.",
+   "231.22 m": "That is the full circle from the bends alone; both straight sections are missing.",
+   "315.61 m": "That counts only one straight section, so it is one straight short of a full lap."
+  }
+ },
+ "why": "the old options were four rewordings of 'the student counts only one part'; the rewrite makes the child rebuild the 400 m lap from the lesson's 84.39 m straights and 36.8 m bends"
+}
