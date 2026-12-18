@@ -1,114 +1,89 @@
-# teach handoff — 18 Dec, pass 21 (#16: social-science-g7's absolute-qualifier leak 426 → 63, via `tools/tone-repair.py`)
+# teach handoff — 18 Dec, pass 22 (#483: the recall cap keeps a mixed set — same-shape 1,064 → 597, 449 lessons fixed)
 
-*Earlier passes (#480 pass 20, #387 pass 19, #496 pass 18, #468 pass 16, #445 pass 15, #426 pass 14, #423/#424 pass 13,
+*Earlier passes (#16 pass 21, #480 pass 20, #387 pass 19, #496 pass 18, #468 pass 16, #445 pass 15, #426 pass 14, #423/#424 pass 13,
 #407 pass 8, #386 pass 7, #382 pass 6, #388 pass 5, #382/#350 pass 4, #276 pass 3, #276's 12+ band, #335→hindi-g8
 ch03, #326, #313, #269, #275, #279, #266, #249/#258, #261; pass 12 at g8) are in the private repo's history.*
 
 ## What this pass was
 
-Queue head **#16** — 5,124 of 24,211 MCQs site-wide leaked an absolute qualifier: a wrong option says
-"only / every / must / always / without / never" while the key has none, so a child can pick by tone. Worst book
-**social-science-g7**: 426 of 1,014 MCQs (42%), 29 answerable by tone alone. The rule (PLAYBOOK, 28 Nov): no option
-carries an absolute unless the absolute is the point of the question; deleting the word is NOT a repair (it turns
-the distractor into a true claim); each replacement is a different wrong belief a child could hold that the page
-rules out.
-
-This pass built the authoring tool for that class and emptied the worst book with it.
+Queue head **#483** — the recall cap (`keep_best()` in `tools/assemble-pack.py`) started preferring mcq once the
+distractor-why sweep filled their `why` lines: a fully explained mcq is worth +2.0 in `card_value`, above every
+true/false, so the six kept recall cards became 3 mcq of 6 and — with the deep block (5-6 mcq, not cap-controlled)
+in front of them — the lesson's practice set read 8-9 of 11-12 mcq, over the 70% `same-shape-practice` line.
 
 ## What changed
 
-- **New tool `tools/tone-repair.py`** (teach-owned). Per chapter, in batches of 5 leaked questions:
-  the model reads the chapter's own pages and rewrites ONLY the flagged distractors into a different wrong belief,
-  keeping the correct option, its index and every untouched option byte-identical; it writes a fresh `why` line
-  for each replaced option. Mechanical gate before anything is kept: no absolute in any wrong option, no duplicate
-  options, new option ≤ 1.8× the longest sibling and ≥ 3 words, a fresh 5–36-word `why` for each replaced option
-  (no "not quite/try again", no "the page says/according to the page"). Then a **second read** (another call with
-  the same pages) judges every new option — false per the page, believable, no sweeping qualifier, why names the
-  misconception — and anything it cannot defend falls back to the original. It edits
-  `work/<book>/chNN/ship/N.json` and `chNN/deep.json` only, is **idempotent** (a rerun sees only what still
-  leaks), and writes before/after to `work/qa/tone-repair-<book>.json` (per-chapter copies `-ch<N>.json` kept).
-- **Sources repaired:** 88 JSON files under `work/social-science-g7/` (20 chapters, ship + deep), 372 questions
-  accepted of 438 source leaks found: 22 refused at the gate (23 `why` lines across them used the banned
-  "the text…" source citation, 5 missing why, 2 length) and 44 rejected by the second read (26: the chapter pages
-  do not rule the new distractor out / its why uses a non-page fact; 12: the new distractor was still a sweeping
-  qualifier, e.g. "each morning" = every; 1 not believable). Examples:
-  - `ch2-l1-a2` "Weather means only the temperature of the air." → "Weather is the weight of the air above a
-    place." (why: weather is the state of the atmosphere, while the weight of air is atmospheric pressure)
-  - `ch1-l1-d1` "India must belong to only one of these areas." → "India is part of Asia but sits outside the
-    Indian Subcontinent." (why: that treats the Subcontinent as a separate area; it is India and its neighbours
-    together)
-  - `ch5-l3-a2` the three "Only …" guild lists → "Kings, soldiers and royal servants" / "Priests, scribes and
-    village headmen" / "Sailors, soldiers and temple priests", each ruled out by the guild membership sentence,
-    whys rewritten to match
-- **One restored question re-explained:** `ch12-l1-x2` had been lint-dropped for "answer is the longest by far";
-  once its distractors were rewritten it re-entered the ch12 exam, so its `explanation` (`why[answer]` in
-  `work/social-science-g7/ch12/deep.json`) was rewritten to give a reason from the case passage (the household and
-  seller agreed a price, so the product could become available; a market is buying and selling through
-  buyer-seller agreement). That keeps `no-reason-given` flat.
+- **`tools/assemble-pack.py`, `keep_best()`** (teach-owned), commit `2ff26c70`. A per-type ceiling:
+  `type_cap = max(2, cap // 3)` → 2 of the six recall slots while another kind is still in the pool. Applied
+  while filling the six (`roomy = [i for i in pool if types.get(t) < type_cap]; if roomy: pool = roomy`); the
+  ceiling is skipped only when nothing else is left to fill a slot, so a set still reaches six. The true/false
+  hard limit of two stays and the half-point new-type nudge stays inside the ceiling. No new card was written;
+  a different (often weaker-valued) card from the lesson's own recall pool takes the slot.
+- **No source edits.** The source questions are unchanged; the change is which six of the lesson's own recall
+  cards survive the cap. Packs and `public/content/index.json` rebuilt for measurement then reverted (build artefacts).
 
-## Numbers (pack vs pack)
+## Numbers (same sources, all 44 books rebuilt, old vs new `keep_best`)
 
-| Measure | before | after |
+| Measure | old | new |
 |---|---|---|
-| `option-tone-audit.py --book social-science-g7` | **426** leak / 29 tone-free / 1,014 MCQs (42%) | **63** / 6 / 1,015 (6.2%) |
-| `option-tone-audit.py` (whole site) | 5,124 leak / 405 tone-free (21.2%) | **4,761** / 382 (19.7%) |
-| `question-audit.py --book social-science-g7` | 660 faults (615 no-reason-given, 6 answer-is-longest) | **657** (615, **3**) |
-| `lesson-audit.mjs` (whole site) | 1,091 (906 / 618 / 118 / 64) | 1,091 = main |
-| `lesson-audit.mjs --book social-science-g7` | 60 (56 same-shape / 22 no-interaction / 3 long-prompt) | 60 = main |
-| `checkpoint-match.py --check` | 3,103 / 2,974 words + 129 / no-answer 0 / echo 0 | unchanged |
+| `lesson-audit.mjs` flags (whole site) | 1,217 (1,064 same-shape / 618 no-interaction / 119 long-prompt / 33 feedback-thin) | **768** (597 / 618 / 118 / 33) |
+| same-shape-practice | 1,064 (539 non-exam + 525 exam) | **597** (74 non-exam + 523 exam) |
+| lessons fixed / newly flagged | — | **449 fixed, 0 new** |
+| `question-audit.py` faults | 14,110 (no-reason-given 10,414; no-line 1,707) | **13,435** (9,860; 1,683) |
+| `option-tone-audit.py` | 4,812 leak / 24,702 MCQs | **4,665** / 23,567 |
+| lessons / chapters / books | 3,632 / 548 / 44 | 3,632 / 548 / 44 (unchanged) |
 | `validate-pack.mjs` | All good | All good |
+| `quality-gate.py` (against live baseline) | — | 39,280 questions, no class worse |
+| `pack-counts.py --check` | — | 44 books, 3,632 lessons, none smaller |
+| `checkpoint-match.py --check` | 3,103 / no-answer 0 / echo 0 / reveal-ahead 14 | unchanged |
 
-- 363 distinct lesson MCQs stopped leaking (426 → 63); the other 9 accepted repairs are boss cards (8, now in the
-  pack's boss lessons) and `ch12-l1-x2` (newly admitted after its lint drop cleared). The 63 left are what the
-  22 gate refusals + 44 second-read rejections left behind. No new leak appeared.
-- The whole-site drop is −363 net: only social-science-g7 was touched.
-- `ch12-l1-x2` is the only question added (1,424 → 1,425 questions in the book); `answer-is-the-longest-option`
-  6 → 3 (three repaired cards whose distractors had been far shorter).
+- Published live before this pass (build `397f6556`, 17 Dec 23:44Z): lesson flags **1,172** (same-shape **1,011**),
+  question faults 14,365. The old-code rebuild on today's sources reads 1,217 — the gap is source edits since
+  that publish (critic passes), not this change.
+- **What is left:** the 74 non-exam same-shape lessons are pool-limited: the lesson's own ship set has no further
+  non-mcq card to swap in (e.g. `class6-science science-ch1-l1`: recall candidates are 3 mcq, 2 tf, 1 fillblank,
+  and the fillblank is lint-dropped; `social-science-g7 9`, `social-science-g9 7`, `english-g9 5` top the rest).
+  Fixing them needs a new non-mcq card written at source, not an assembler change.
+- The 523 exam lessons are all-mcq by construction ("Test practice") and stay flagged — a separate question for
+  the audit's owner, not this cap.
 
 ## Verified / seen
 
-- Rebuilt the book (`SPARKLE_SUBJECT=social-science-g7 python3 tools/assemble-pack.py`): no `dropping invalid`,
-  no `lint dropped` line any more (the ch12-l1-x2 one is cleared), 116 recall-cap trims as before, 120 checkpoints.
-- Played `social-science-g7-ch2-l1` at 390×844 (server 8127): **26 steps, 8/9 (89%), celebrated**. With
-  `WRONG="It is raining in Chennai"` on a2: wrong pick `Weather is the weight of the air above a place.` →
-  "Not quite" + "Weather is the state of the atmosphere at a time and place, while the weight of air is
-  atmospheric pressure."; a second wrong pick shows its own line "Weather differs from place to place, which is
-  why each city has its own forecast."
-- Looked at `/tmp/g7play/wrong-13.png` (390×844): the question, all four options, the crossed-out pick C and the
-  feedback sheet are whole and readable, nothing clipped.
-- Spot-read the before/after diffs: options are plausible wrong beliefs (not absurd, not accidentally true) and
-  every replaced option's why names the misconception; the second read caught the ones that were not
-  (26 page-support failures, 12 leftover qualifiers).
+- Rebuilt **all 44 books** twice from the same sources (old `keep_best`, then new) and ran `lesson-audit.mjs`
+  (`--json` both): 1,217 → 768; set comparison: 449 fixed, 0 newly flagged. Then rebuilt all 44 with the new code
+  and re-ran `question-audit`, `option-tone-audit`, `quality-gate` (copied main's baseline temporarily, removed),
+  `pack-counts --check` (same), `checkpoint-match --check` (unchanged), `validate-pack` (All good).
+- Played `science-g10-ch8-l2` at 390×844 (server 8127): **24 steps, 12/12 (100%), celebrated**; recall set is now
+  `fillblank a4, mcq a5, matchpairs a7, truefalse a6, mcq a8, truefalse a9` (2 mcq + 2 tf + 1 fillblank + 1 match;
+  was 3 mcq/1 tf), deep a1.. — 8 of 12 mcq (66.7%, was 9 of 12).
+  With `WRONG="A child has all the basic human features"` on a5: wrong pick → "Not quite" +
+  "Both parents contribute traits; heredity is not one-sided." + the heredity explanation; sheet whole.
+- Looked at `/tmp/teach483/wrong-13.png` (390×844): question, all four options, crossed-out pick and the feedback
+  sheet read cleanly, nothing clipped.
+- `py_compile` clean; the diff is 16 insertions / 5 deletions in `keep_best()` only.
 
 ## For the integrator
 
-- Merge `shift/teach` (`tools/tone-repair.py` + this handoff). The source edits are in the shared
-  `work/social-science-g7/ch*/ship/*.json` and `ch*/deep.json`; publish re-assembles the book. Packs and
-  `public/content/index.json` are build artefacts, reverted, not committed.
-- Check live after publish: `social-science-g7-ch2-l1` a2 options are now `Weather stays the same all year at a
-  place. / Weather can change within a day at the same place. / Weather is the weight of the air above a place. /
-  Weather is the same everywhere in the country.` with the new per-option line; `option-tone-audit.py --book
-  social-science-g7` reads **63** (was 426); `question-audit.py --book social-science-g7` 615 no-reason-given,
-  3 answer-is-longest; 1,425 questions.
-- Register: **#16 stays open** (whole-site class: 4,761 leaks across the other 42 books; social-science-g7 63).
-  Progress recorded on #16; next worst book **social-science-g10** (429 leaks, 36%), then social-science-g8 (301),
-  social-science-g9 (285), class6-sst (279).
+- Merge `shift/teach` (`2ff26c70`: `tools/assemble-pack.py` + this handoff). No source JSON changed; publish
+  re-assembles every book with the new cap and the 768 should appear in the ledger.
+- Check live after publish: `lesson-audit.mjs` whole site reads **768 flags / 597 same-shape** (was 1,172 / 1,011);
+  `science-g10-ch8-l2` recall is a4 fillblank, a5 mcq, a7 matchpairs, a6 truefalse, a8 mcq, a9 truefalse (a2 mcq
+  is trimmed; total 8 of 12 mcq); `social-science-g10` same-shape 49 → ~4 (`lesson-audit --book`).
+- Register: **#483 fixed** (`2ff26c70`, evidence in the register). #16 stays open (next book social-science-g10
+  409 leak), #22 next.
 
 ## What is next
 
-- Run `tools/tone-repair.py <book>` on the next worst books (social-science-g10 429, social-science-g8 301,
-  social-science-g9 285, class6-sst 279, class6-science 194, science-g7 188 …), one book per pass; the same tool
-  retries the 63 left in g7 on a second run. Cost measured this pass: ~$0.15 total for the book (see
-  ~/.cache/llm-usage; reasoning tokens dominate, so keep batches at 5 and workers ≤4; a whole chapter in one call
-  hits the 16k ceiling and returns half a JSON — that is why the tool chunks).
-- **#22** is next in the teach queue (english-g10 51 answer-is-longest-option), then #5/#28/#511.
-- Tool note for the next pass: `BANNED_WHY` rejects `why` lines that say "the text …"; 23 such lines across the
-  22 gate refusals came from that — the model falls back to that wording on history/ civics questions. The rule
-  is right (learning-design rule 2: teach the fact, don't cite the source), but a retry that names the fact
-  directly would clear several of the 63.
+- **#16 next book**: `tools/tone-repair.py social-science-g10` (409 leak, 37% — worst book left), then
+  social-science-g8 287, class6-sst 279, social-science-g9 271. #22 (english-g10 51 answer-is-longest) after.
+- The 74 pool-limited same-shape lessons need one new non-mcq card each at source (a tf/fillblank/matchpairs
+  that the page supports) before the cap can pick them — worth a small item once the bigger classes are down.
+- Exam lessons' same-shape flag (523) belongs to the audit's owner: an -exam is all mcq on purpose.
 
 ## Rules that cost money
 
-- One model call at a time per chapter batch, `--batch 5 --workers 4`; a chapter's 20-odd questions in one call
-  burns 16,000 completion tokens and truncates mid-JSON (measured on ch2, 215 s for half a reply).
-- Play budget: this pass took ~80 min because it ran 19 chapters sequentially; the tool is resumable per chapter.
+- Under ~50 tool calls: this pass came in around 45, most of them one-time measurements; the rebuild loop for
+  all 44 books is ~75 s and deterministic (`SPARKLE_SUBJECT=<key> python3 tools/assemble-pack.py`), so measure
+  the whole catalogue by rebuilding, not by sampling.
+- Old-vs-new comparison needs the same source state: stash the one file, rebuild, audit, pop, rebuild, audit —
+  never compare against the last published pack while other lanes share `work/`.
