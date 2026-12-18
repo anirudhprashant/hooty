@@ -54,7 +54,8 @@ LANES = {
 HOOTY = ("(lower(coalesce(cwd,'')) like '%hooty%' "
          "or lower(coalesce(title,'')) like 'hooty team%' "
          "or lower(coalesce(title,'')) like 'hooty short%') "
-         "and coalesce(billing_base_url,'') not like '%open-design%' ")
+         "and coalesce(billing_base_url,'') not like '%open-design%' "
+         "and coalesce(billing_base_url,'') not like '%freeai.com%' ")
 
 
 def load_config():
