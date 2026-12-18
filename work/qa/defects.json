@@ -10734,9 +10734,18 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-18 03:13",
-   "status": "open",
+   "status": "verified",
    "evidence": "Live build 47b235fb (built 2026-12-17T17:48:33Z), live pack mathematics-g9: prompt 'A bus fare for one passenger is 4x + 3 rupees, where x = 3. If 5 passengers travel, what is the total fare in rupees?' step 1 reads 'The journey length is represented by x, and x is 3.' x is the value inside the fare formula, not a length; the remaining steps correctly compute 4*3+3=15, 5*15=75. Template string lives in work/mathematics-g9/ch02/ship/1.json gen.steps. Repro: live mathematics-g9-ch2-l1, open worked card w2.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-18 05:30",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 397f6556 (built 2026-12-17T23:44:39Z): live pack mathematics-g9-ch2-l1-w2 steps[0] = 'The fare formula is 4x + 3 rupees, and x is 3.' (no journey length); no 'journey length' left on the card"
+    }
+   ],
+   "verified_at": "2026-12-18 05:30",
+   "verify_evidence": "live build 397f6556 (built 2026-12-17T23:44:39Z): live pack mathematics-g9-ch2-l1-w2 steps[0] = 'The fare formula is 4x + 3 rupees, and x is 3.' (no journey length); no 'journey length' left on the card"
   },
   {
    "id": 527,
@@ -10745,9 +10754,18 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-18 03:13",
-   "status": "open",
+   "status": "verified",
    "evidence": "Live build 47b235fb, live pack mathematics-g9: checkpoint prompt 'How can we discover what makes an algebraic expression linear?' reveals answer 'This chapter studies algebraic expressions of a special kind called linear polynomials. Raju’s total is 4x + 5y + 3.' The lesson's concept paragraph does answer it in its last two sentences ('An expression with one variable and its powers is a univariate polynomial. A polynomial of degree 1 is linear.') but the reveal keeps only the head of the paragraph. The tick points do mention 'Degree 1 means linear', so the card is salvageable but the reveal itself does not answer the question. Repro: live mathematics-g9-ch2-l1 step 6, type any text, Show a good answer.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-18 05:30",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 397f6556 (2026-12-17T23:44:39Z): live pack mathematics-g9-ch2-l1-chk answer = 'An algebraic expression is linear when its polynomial has degree 1.'"
+    }
+   ],
+   "verified_at": "2026-12-18 05:30",
+   "verify_evidence": "live build 397f6556 (2026-12-17T23:44:39Z): live pack mathematics-g9-ch2-l1-chk answer = 'An algebraic expression is linear when its polynomial has degree 1.'"
   },
   {
    "id": 528,
