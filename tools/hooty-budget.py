@@ -42,13 +42,13 @@ USD_IN, USD_CACHE, USD_OUT = 0.09, 0.0018, 0.36
 LANES = {
     'bef7b64d4018': 'design',
     '9c70c69f3991': 'teach',
-    'f227a039aaf7': 'critic maths',
+    # 'f227a039aaf7': 'critic maths',   # moved to Muse
     'd5fbe248bac5': 'verify',
     '49f1cfb63689': 'fix',
-    '3253cdd96942': 'critic english',
-    '1ca54ea61826': 'critic hindi',
-    '73d17efb105b': 'critic science',
-    '42b512ee4440': 'critic sst',
+    # '3253cdd96942': 'critic english', # moved to Muse
+    # '1ca54ea61826': 'critic hindi',   # moved to Muse
+    # '73d17efb105b': 'critic science', # moved to Muse
+    # '42b512ee4440': 'critic sst',     # moved to Muse
 }
 
 HOOTY = ("(lower(coalesce(cwd,'')) like '%hooty%' "
