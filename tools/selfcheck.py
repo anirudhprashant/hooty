@@ -42,7 +42,10 @@ LANE_IDS = {
     'repair': '4d1dd81d7117', 'verify': 'd5fbe248bac5', 'fix': '49f1cfb63689',
     'integrator': '5d42a68983a6',
 }
-OPTIONAL_PAUSED = {'repair'}
+OPTIONAL_PAUSED = {
+    'repair',
+    'critic-maths', 'critic-english', 'critic-hindi', 'critic-science', 'critic-sst',  # moved to Muse
+}
 PEAK = ((1, 4), (6, 10))          # UTC hour ranges that bill 2x on weekdays
 
 results = []
