@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch1-l6",
+ "id": "ch1-l6-a2",
+ "fails": [
+  "evidence-only"
+ ],
+ "before": {
+  "prompt": "Which number is the cube root of 8?",
+  "options": [
+   "2",
+   "8",
+   "5",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "The text states that 2 is the cube root of 8."
+ },
+ "after": {
+  "prompt": "A solid cube is built from 8 unit cubes. How many unit cubes sit along each edge?",
+  "options": [
+   "8",
+   "4",
+   "3",
+   "2"
+  ],
+  "answer": 3,
+  "explanation": "There are 2 along each edge, because 2 × 2 × 2 = 8, so 2 is the cube root of 8.",
+  "why": {
+   "8": "8 is the total number of unit cubes, not the number along one edge.",
+   "4": "You halved 8; the edge number must multiply by itself three times to give 8.",
+   "3": "3 is one of the odd addends in 3 + 5, not the cube root of 8."
+  }
+ },
+ "why": "the old feedback only said the text states the answer; the new card makes the child undo the cubing"
+}

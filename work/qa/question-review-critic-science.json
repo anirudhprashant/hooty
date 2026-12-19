@@ -1,75 +1,74 @@
 {
- "science-g7": {
-  "last_reviewed": "2026-12-14",
-  "questions_read": 60,
-  "fixes_written": 60,
-  "fixes_total": 114,
-  "faults_per_100": 61,
-  "note": "live audit 856 cards, 525 fault instances (339 no-reason, 147 no-line-on-wrong-option, 18 permutations, 9 recall-only, 8 feedback-is-not-a-reason, 3 evidence-only, 1 page-order); 60 sampled worst-first across ch1-ch8 plus ch12, all 60 prompts verified identical to the live pack before judging. 60 rewrites in work/qa/question-fixes/science-g7/, all clean on re-run of tools/question-audit.py faults(grade 7). 6 of the 60 asked facts their lesson never gives in the concept, keyPoints or worked steps: mercury (ch4-l1-a9), carbon's roles (ch4-l6-a9), vehicle CO2 (ch5-l6-a6), voice box (ch6-l1-a8), cycle lengths (ch6-l2-a8), pad schemes (ch6-l4-a9); all six rewritten to facts the page does state. All 60 fix files match the current work/science-g7 source on prompt, answer and options, so apply-question-fixes.py will take them.",
-  "live_checked": "2026-12-14: the previous pass's book, science-g10, is live; science-g10-ch1-l1-a2 (sour milk) and science-g10-ch1-l1-a5 (magnesium powder) carry the rewritten prompt, explanation and keyed option in https://hooty.org/content/packs/science-g10/pack.json."
- },
- "science-g8": {
-  "last_reviewed": "2026-12-15",
-  "questions_read": 60,
-  "fixes_written": 60,
-  "fixes_total": 160,
-  "faults_per_100": 51,
-  "note": "live audit 944 cards, 479 fault instances (283 no-reason, 177 no-line-on-wrong-option, 9 feedback-not-reason, 9 permutations, 1 answer-is-the-longest-option); 60 sampled worst-first across ch1-ch13, all 60 prompts verified identical to the live pack and hooty-build source before judging. 60 rewrites in work/qa/question-fixes/science-g8/ (37 normal plus 23 assertion), all clean on re-run of tools/question-audit.py faults(grade 8) except the 23 assertion records' no-line flag, which a one-why assertion source cannot clear. 3 of the 60 asked facts their page never gives (ch11-l5-a9, ch11-l6-a8, ch12-l5-a9) and were rewritten to concept/worked-step facts. Max keyed/other length ratio 1.27; answer slots 15/15/15/15. All 100 earlier g8 fix files match the live pack.",
-  "live_checked": "2026-12-15: the previous pass's book, class6-science, is mostly live; science-ch2-l2-a8 (climber) and science-ch10-l2-a2 (germinated seed) match https://hooty.org/content/packs/class6-science/pack.json, but 10 of its 86 fix files (incl. science-ch9-l3-a7, science-ch10-l1-a2) are absent from the live pack and the build source."
- },
- "science-g9": {
-  "last_reviewed": "2026-12-16",
-  "questions_read": 60,
-  "fixes_written": 60,
-  "fixes_total": 166,
-  "faults_per_100": 48,
-  "note": "live audit 968 cards, 465 fault instances (254 no-reason, 182 no-line-on-wrong-option, 16 permutations, 6 feedback-not-reason, 4 longest-answer, 2 evidence-only, 1 page-order); 60 sampled worst-first across ch7-ch12, all 60 prompts checked identical to the live pack before judging. 60 rewrites in work/qa/question-fixes/science-g9/, all audit-clean on re-run of tools/question-audit.py faults(grade 9) except the 14 assertion records' no-line flag (one-why format cannot clear it); max keyed/other length ratio 1.34 and answer slots 15/15/15/15. 12 of the 60 asked facts their lesson's concept body and worked steps never state (natural abundances ch8-l6-a9, barium sulfate ch9-l1-a8, Lavoisier 1789 ch9-l1-r2, sonic boom ch10-l3-a6, flexible twig ch11-l2-a7, cutting steps ch11-l2-a8, random mixing ch11-l4-a9, Pasteur ch11-l3-r1, hornbill nest ch12-l2-a9, three-kingdom sequence ch12-l2-d3, alpha-particle charge ch8-l3-r2, movable pulley ch7-l6-a8); all rewritten to body/keyPoint facts. All 106 earlier g9 fix files confirmed live.",
-  "live_checked": "2026-12-16: previous pass's book, science-g8, is live; science-g8-ch4-l4-r1 (nichrome wire assertion) and science-g8-ch4-l3-a2 (Earth's magnetic field currents) match https://hooty.org/content/packs/science-g8/pack.json on prompt and explanation."
- },
- "science-g10": {
-  "last_reviewed": "2026-12-17",
-  "questions_read": 60,
-  "fixes_written": 27,
-  "fixes_total": 103,
-  "faults_per_100": 38,
-  "note": "live audit 992 cards, 380 fault instances (253 no-reason, 105 no-line-on-wrong-option, 17 answer-is-the-longest-option, 3 options-are-permutations, 1 feedback-is-not-a-reason, 1 recall-only) = 38.3 per 100; 60 sampled worst-first from the live pack across ch1, ch2, ch4, ch5, ch7-ch13, all 60 prompts verified identical to the live pack and to the work source before judging. 27 rewrites in work/qa/question-fixes/science-g10/ (25 normal plus 2 needs-source: ch9-l6-a9 asks P=1/f which the lesson never defines; ch2-l1-d2 asks litmus colour changes the lesson never states); max keyed/other length ratio 1.26; answer slots 7/6/6/6; all 25 normal rewrites audit-clean on re-run of tools/question-audit.py faults(grade 10), and the 4 assertion rewrites keep only the audit's structural no-line flag. 3 of the 60 already carried earlier fixes (ch11-l2-a5, ch1-l2-a3, ch1-l3-a6). ch2-l1 concept omits the litmus colour rule so a4, d2, d3 and d4 lean on outside knowledge; a4 rewritten to the turmeric worked example, d2 needs-source. ch8-l4 x1 leaned on 'dominant traits' which the lesson text never uses and was rewritten to the F2 new-combinations fact.",
-  "live_checked": "2026-12-17: previous pass's book, the-world-around-us-g3, shipped; the-world-around-us-g3-ch1-l4-d1 (which group is a family), ch2-l1-x2 (Dadiji water bottles) and ch3-l1-d3 (hairpin turn slow down) match https://hooty.org/content/packs/the-world-around-us-g3/pack.json on prompt and explanation. This pass's 27 science-g10 rewrites are not yet live; the teach lane must apply them and the integrator publish."
- },
- "class6-science": {
-  "last_reviewed": "2026-12-18",
-  "questions_read": 60,
-  "fixes_written": 57,
-  "fixes_total": 143,
-  "faults_per_100": 34.6,
-  "note": "live audit 814 cards, 282 fault instances (170 no-reason, 88 no-line-on-wrong-option, 12 feedback-not-reason, 9 permutations, 3 recall-only) = 34.6 per 100; 60 sampled worst-first across ch1, ch2, ch3, ch6, ch10, ch11, ch12; all 60 prompts verified identical to the live pack before judging. 3 sampled cards already carried queued fixes from 2026-12-15 (ch3-l4-a2, ch3-l2-a8, ch6-l1-a9) and were left as written; 57 rewrites written in work/qa/question-fixes/class6-science/, all audit-clean on re-run of tools/question-audit.py faults(grade 6), max option max/min ratio 1.48 (key never longer than the longest other) and answer slots 15/14/14/14. 4 of the 60 asked facts their lesson never states (ch12-l2-a6 sky-mapping app, ch12-l6-a6 why scientists study galaxies, ch12-l6-a9 exoplanets/life, ch2-l5-a6 cold-desert camel in mountains) and were rewritten to concept/keyPoint facts. 2 sampled explanations were a distractor's line in the answer slot (ch12-l3-d1, ch2-l3-d3) and were rewritten. 10 of the 86 earlier class6-science fix files are still absent from the live pack (ch10-l1-a2, ch3-l2-a8, ch3-l4-a2, ch5-l4-a5, ch5-l4-a9, ch6-l1-a9, ch6-l2-a6, ch7-l1-a7, ch9-l1-a8, ch9-l3-a7).",
-  "live_checked": "2026-12-18: previous pass's book, science-g10, is live; 25 of its 27 fix files written 2026-12-17 match https://hooty.org/content/packs/science-g10/pack.json on prompt and explanation (e.g. science-g10-ch12-l6-a9 earth wire, science-g10-ch2-l1-a4 turmeric). The 2 remaining are the needs-source records ch2-l1-d2 and ch9-l6-a9, which carry no after. This pass's 57 class6-science rewrites are not yet live; the teach lane must apply them and the integrator publish."
- },
- "notes": "work/qa/QUESTION-BAR.md exists in this worktree as of 2026-12-13 and was read at the start of the science-g9 pass; the earlier note about it missing from the worktree is resolved. 2026-12-15 class6-science pass: 60 rewrites added, all 26 old files confirmed live; picked class6-science as the science book with the highest live faults per 100 (52.8) and the fewest fixes written. 2026-12-15 science-g8 pass: 60 rewrites added (37 normal + 23 assertion), picking science-g8 as the science book with the highest live faults per 100 (50.7); all 100 earlier g8 fixes confirmed live; class6-science's 60 newest rewrites are 50/60 live with 10 not shipped. 2026-12-16 science-g9 pass: 60 rewrites added, choosing science-g9 as the highest live faults per 100 (48) among science books; 106 earlier g9 fixes confirmed live; science-g8's 12 newest rewrites confirmed live (160/160 match the pack). 2026-12-16 g4 second pass: 60 rewrites added for the-world-around-us-g4, picked as the highest live faults per 100 (47) among science books; previous pass science-g9 shipped 60/60. 2026-12-17 g3 second pass: 60 read, 58 rewritten (2 dragorders for teach lane), choosing the-world-around-us-g3 as the highest live faults per 100 among science books (37.8) with one of the fewest fix counts; previous pass g4 shipped 2/2 checked live. 2026-12-17 science-g10 second pass: 60 read, 27 rewritten (25 normal + 2 needs-source), choosing science-g10 as the highest live faults per 100 (38.3) among the science books with under 100 fixes written (g5 60, g10 76, class6 86); 3 sampled cards already carried earlier fixes and passed; previous pass g3 confirmed live (3/3 checked). 2026-12-18 class6-science second pass: 60 read, 57 rewritten (3 already had queued fixes), choosing class6-science as the highest live faults per 100 (34.6) among the science books with under 100 fixes written (g5 60, class6 86); previous pass science-g10 confirmed live (25/25 applicable); all 57 rewrites audit-clean and locatable against work/science + work/plain.",
- "the-world-around-us-g5": {
-  "last_reviewed": "2026-12-11",
-  "questions_read": 60,
-  "fixes_written": 60,
-  "fixes_total": 60,
-  "faults_per_100": 55,
-  "note": "first pass for this book; 60 sampled worst-first across ch1-ch10, all 60 rewritten in work/qa/question-fixes/the-world-around-us-g5/; two live answer keys contradicted their own explanations and are fixed (ch10-l3-a2, ch4-l2-a8)",
-  "live_checked": "2026-12-11: science-g7 (the book fixed on 2026-12-10) is live; science-g7-ch1-l1-a4 and science-g7-ch10-l4-a9 carry the rewritten prompt, explanation and answer text in https://hooty.org/content/packs/science-g7/pack.json"
- },
- "the-world-around-us-g4": {
-  "last_reviewed": "2026-12-16",
-  "questions_read": 60,
-  "fixes_written": 60,
-  "fixes_total": 145,
-  "faults_per_100": 47,
-  "note": "live audit 685 cards, 323 fault instances (224 no-reason, 80 no-line-on-wrong-option, 7 feedback-is-not-a-reason, 6 options-are-permutations, 4 evidence-only, 1 answer-is-the-longest-option, 1 recall-only) = 47 per 100. 60 sampled worst-first from the live pack across ch1 and ch6-ch10; all 60 prompts verified identical to the live pack before judging. 60 rewrites in work/qa/question-fixes/the-world-around-us-g4/ (all carry a why dict; max answer/other length ratio 1.37; answer slots 15/15/15/15; all clean on re-run of tools/question-audit.py faults(grade 4)). 13 of the 60 leaned on facts their lesson body never states (festivals/Mother Nature, teacher circle, earlier clay tops x2, puddle, Braille, Chandni's Odisha visit, ship of the desert, Odisha dishes, festival chariots, Odisha awards, Sikkim trees, orange morning sky) and all 13 were rewritten to concept/keyPoint/worked-step facts. No needs-source cards. 82 of the 85 earlier g4 fix files match the live pack; 3 orphan files point at ids the pack no longer contains (ch8-l1-a2, ch3-l1-a2, ch1-l5-a2, already noted).",
-  "live_checked": "2026-12-15/16: previous pass's book, science-g9, shipped in full; 60/60 of its newest fix files match https://hooty.org/content/packs/science-g9/pack.json on prompt and explanation, including science-g9-ch12-l4-a6 and science-g9-ch12-l5-a6. This pass's 60 g4 rewrites are not yet live; the teach lane must apply them and the integrator publish. 82 of 85 earlier g4 fix files are live."
- },
- "the-world-around-us-g3": {
-  "last_reviewed": "2026-12-17",
-  "questions_read": 60,
-  "fixes_written": 58,
-  "fixes_total": 133,
-  "faults_per_100": 38,
-  "note": "live audit 784 cards, 296 fault instances (265 no-reason, 8 evidence-only, 6 recall-only, 5 feedback-not-reason, 5 no-line-on-wrong-option, 4 page-order-key-offscreen, 2 permutations, 1 too-long) = 37.8 per 100. 60 sampled worst-first from the live pack across ch1-ch3 plus ch4-l1; all 60 prompts verified identical to the live pack before judging. 58 rewrites in work/qa/question-fixes/the-world-around-us-g3/ (all carry a why dict; max keyed/other length ratio 1.36; answer slots 15/15/14/14; all audit-clean on re-run of tools/question-audit.py faults(grade 3)). 2 sampled dragorders (ch1-l5-a9, ch3-l6-a7) key on book page order and need the teach lane; replacement prompts are in finds. 3 of the 60 leaned on facts their lesson concept body never states (ch3-l1-d3 School Ahead, ch3-l2-d5 Kashmiri dish, ch3-l2-d6 Kashmir tulip festival) and were rewritten to concept-body facts. 75 earlier g3 fix files still match the live pack (checked 2026-12-12).",
-  "live_checked": "2026-12-17: previous pass's book, the-world-around-us-g4, shipped; the-world-around-us-g4-ch1-l5-a6 (Magh Bihu banana leaves) and the-world-around-us-g4-ch1-l4-d3 (ant colony jobs) match https://hooty.org/content/packs/the-world-around-us-g4/pack.json on prompt and explanation. This pass's 58 g3 rewrites are not yet live; the teach lane must apply them and the integrator publish."
- }
+  "science-g7": {
+    "last_reviewed": "2026-12-19",
+    "questions_read": 60,
+    "fixes_written": 34,
+    "fixes_total": 148,
+    "faults_per_100": 32,
+    "note": "live audit 856 cards, 275 fault instances (244 no-reason, 12 permutations, 8 feedback-not-reason, 7 recall-only, 2 evidence-only, 1 page-order, 1 no-line-on-wrong-option) = 32 per 100; picked as oldest review (2026-12-14) among the low-fix science books (114 fixes before this pass, after the-world-around-us-g5 and science-g10) to spread grades. 60 worst sampled, then 34 high-harm non-assertion rewrites across ch2-ch12 in work/qa/question-fixes/science-g7/, all audit-clean on re-run of tools/question-audit.py faults(grade 7), answer slots 9/9/8/8, max answer/other length ratio 1.11. Cards whose lesson body could not support the old claim were rewritten to body facts: ch10-l2-d2 (chlorophyll makes leaves green, unstated) to chlorophyll/starch roles, ch9-l5-a5 (physical/chemical labels, unstated) to breathing/respiration distinction, ch5 vinegar card dropped for ch5-l3-d3 lime water which the body supports. Numeric cards verified by calculation: ch8-l5-d5 12/4=3 hours, ch6-l2-d3 28-day cycle.",
+    "live_checked": "2026-12-19: not re-checked live this pass; previous the-world-around-us-g5 rewrites are local unshipped commits on shift/critic-science."
+  },
+  "science-g8": {
+    "last_reviewed": "2026-12-19",
+    "questions_read": 60,
+    "fixes_written": 33,
+    "fixes_total": 193,
+    "faults_per_100": 38,
+    "note": "live audit 944 cards, 356 fault instances (38 per 100), highest of the science books and oldest review (2026-12-15), picked after science-g7/the-world-around-us-g5 passes to spread grades. 60 worst sampled; 33 high-harm non-assertion rewrites across ch1, ch2, ch4, ch8, ch9, ch13 in work/qa/question-fixes/science-g8/, all audit-clean on re-run of tools/question-audit.py faults(grade 8), answer slots 9/8/8/8, max answer/other length ratio 1.31. Cards whose lesson body could not support the old claim were rewritten to body facts: ch8-l6-a2 (graphene aerogel lightest, unstated) to native minerals, ch2-l2-d3 (vacuole storage, unstated) to cytoplasm versus nucleus, ch4-l4-x1 (nichrome-versus-copper comparison, unstated) to a given-resistance heating prediction. Permutation sets ch4-l4-x1 and ch9-l4-x2 rewritten with distinct outcomes; pressure card ch1-l2-d6 verified by smaller-area counterexample.",
+    "live_checked": "2026-12-19: not re-checked live this pass; previous science-g7/the-world-around-us-g5 rewrites are local unshipped commits on shift/critic-science."
+  },
+  "science-g9": {
+    "last_reviewed": "2026-12-16",
+    "questions_read": 60,
+    "fixes_written": 60,
+    "fixes_total": 166,
+    "faults_per_100": 48,
+    "note": "live audit 968 cards, 465 fault instances (254 no-reason, 182 no-line-on-wrong-option, 16 permutations, 6 feedback-not-reason, 4 longest-answer, 2 evidence-only, 1 page-order); 60 sampled worst-first across ch7-ch12, all 60 prompts checked identical to the live pack before judging. 60 rewrites in work/qa/question-fixes/science-g9/, all audit-clean on re-run of tools/question-audit.py faults(grade 9) except the 14 assertion records' no-line flag (one-why format cannot clear it); max keyed/other length ratio 1.34 and answer slots 15/15/15/15. 12 of the 60 asked facts their lesson's concept body and worked steps never state (natural abundances ch8-l6-a9, barium sulfate ch9-l1-a8, Lavoisier 1789 ch9-l1-r2, sonic boom ch10-l3-a6, flexible twig ch11-l2-a7, cutting steps ch11-l2-a8, random mixing ch11-l4-a9, Pasteur ch11-l3-r1, hornbill nest ch12-l2-a9, three-kingdom sequence ch12-l2-d3, alpha-particle charge ch8-l3-r2, movable pulley ch7-l6-a8); all rewritten to body/keyPoint facts. All 106 earlier g9 fix files confirmed live.",
+    "live_checked": "2026-12-16: previous pass's book, science-g8, is live; science-g8-ch4-l4-r1 (nichrome wire assertion) and science-g8-ch4-l3-a2 (Earth's magnetic field currents) match https://hooty.org/content/packs/science-g8/pack.json on prompt and explanation."
+  },
+  "science-g10": {
+    "last_reviewed": "2026-12-18",
+    "questions_read": 60,
+    "fixes_written": 13,
+    "fixes_total": 110,
+    "faults_per_100": 34,
+    "note": "live audit 992 cards, science-g10 34.8 per 100 faults; 60 sampled; 13 rewrites written in this pass; 25 of previous 27 fixes live on site; new rewrites pending teach lane application and integrator publish"
+  },
+  "class6-science": {
+    "last_reviewed": "2026-12-18",
+    "questions_read": 60,
+    "fixes_written": 57,
+    "fixes_total": 143,
+    "faults_per_100": 34.6,
+    "note": "live audit 814 cards, 282 fault instances (170 no-reason, 88 no-line-on-wrong-option, 12 feedback-not-reason, 9 permutations, 3 recall-only) = 34.6 per 100; 60 sampled worst-first across ch1, ch2, ch3, ch6, ch10, ch11, ch12; all 60 prompts verified identical to the live pack before judging. 3 sampled cards already carried queued fixes from 2026-12-15 (ch3-l4-a2, ch3-l2-a8, ch6-l1-a9) and were left as written; 57 rewrites written in work/qa/question-fixes/class6-science/, all audit-clean on re-run of tools/question-audit.py faults(grade 6), max option max/min ratio 1.48 (key never longer than the longest other) and answer slots 15/14/14/14. 4 of the 60 asked facts their lesson never states (ch12-l2-a6 sky-mapping app, ch12-l6-a6 why scientists study galaxies, ch12-l6-a9 exoplanets/life, ch2-l5-a6 cold-desert camel in mountains) and were rewritten to concept/keyPoint facts. 2 sampled explanations were a distractor's line in the answer slot (ch12-l3-d1, ch2-l3-d3) and were rewritten. 10 of the 86 earlier class6-science fix files are still absent from the live pack (ch10-l1-a2, ch3-l2-a8, ch3-l4-a2, ch5-l4-a5, ch5-l4-a9, ch6-l1-a9, ch6-l2-a6, ch7-l1-a7, ch9-l1-a8, ch9-l3-a7).",
+    "live_checked": "2026-12-18: previous pass's book, science-g10, is live; 25 of its 27 fix files written 2026-12-17 match https://hooty.org/content/packs/science-g10/pack.json on prompt and explanation (e.g. science-g10-ch12-l6-a9 earth wire, science-g10-ch2-l1-a4 turmeric). The 2 remaining are the needs-source records ch2-l1-d2 and ch9-l6-a9, which carry no after. This pass's 57 class6-science rewrites are not yet live; the teach lane must apply them and the integrator publish."
+  },
+  "notes": "work/qa/QUESTION-BAR.md exists in this worktree as of 2026-12-13 and was read at the start of the science-g9 pass; the earlier note about it missing from the worktree is resolved. 2026-12-15 class6-science pass: 60 rewrites added, all 26 old files confirmed live; picked class6-science as the science book with the highest live faults per 100 (52.8) and the fewest fixes written. 2026-12-15 science-g8 pass: 60 rewrites added (37 normal + 23 assertion), picking science-g8 as the science book with the highest live faults per 100 (50.7); all 100 earlier g8 fixes confirmed live; class6-science's 60 newest rewrites are 50/60 live with 10 not shipped. 2026-12-16 science-g9 pass: 60 rewrites added, choosing science-g9 as the highest live faults per 100 (48) among science books; 106 earlier g9 fixes confirmed live; science-g8's 12 newest rewrites confirmed live (160/160 match the pack). 2026-12-16 g4 second pass: 60 rewrites added for the-world-around-us-g4, picked as the highest live faults per 100 (47) among science books; previous pass science-g9 shipped 60/60. 2026-12-17 g3 second pass: 60 read, 58 rewritten (2 dragorders for teach lane), choosing the-world-around-us-g3 as the highest live faults per 100 among science books (37.8) with one of the fewest fix counts; previous pass g4 shipped 2/2 checked live. 2026-12-17 science-g10 second pass: 60 read, 27 rewritten (25 normal + 2 needs-source), choosing science-g10 as the highest live faults per 100 (38.3) among the science books with under 100 fixes written (g5 60, g10 76, class6 86); 3 sampled cards already carried earlier fixes and passed; previous pass g3 confirmed live (3/3 checked). 2026-12-18 class6-science second pass: 60 read, 57 rewritten (3 already had queued fixes), choosing class6-science as the highest live faults per 100 (34.6) among the science books with under 100 fixes written (g5 60, class6 86); previous pass science-g10 confirmed live (25/25 applicable); all 57 rewrites audit-clean and locatable against work/science + work/plain. 2026-12-19 g5 second pass: 60 read, 32 rewritten, choosing the-world-around-us-g5 as fewest fixes (60) at 34 faults per 100; all 32 audit-clean. 2026-12-19 science-g7 pass: 60 read, 34 rewritten, choosing science-g7 as oldest review among low-fix science books at 32 faults per 100; all 34 audit-clean.",
+  "the-world-around-us-g5": {
+    "last_reviewed": "2026-12-19",
+    "questions_read": 60,
+    "fixes_written": 32,
+    "fixes_total": 92,
+    "faults_per_100": 34,
+    "note": "live audit 744 cards, 253 fault instances = 34 per 100; picked as fewest fixes written (60) and oldest review (2026-12-11). 60 sampled worst-first across ch7-ch10 plus ch1-ch2; 32 rewrites in work/qa/question-fixes/the-world-around-us-g5/, all audit-clean on re-run of tools/question-audit.py faults(grade 5), answer slots 8/8/8/8, max option length ratio 1.17. 7 sampled cards asked facts their lesson body never states (ch7-l6-a9 Vaastu, ch8-l2-a6 muslin through a ring, ch8-l3-a9 handloom work, ch8-l4-a7 silk source from next lesson, ch10-l4-a5 black pepper, ch10-l5-a8 cow breed names, ch9-l5-a9 snakes) and were rewritten to concept/keyPoint facts, snakes kept with monsoon-meaning distractors. Merge of origin/shift/critic-science (science-g10 13 rewrites) into shift/critic-science succeeded before this pass.",
+    "live_checked": "2026-12-19: not re-checked live this pass; previous science-g10 fixes were merged from origin/shift/critic-science locally."
+  },
+  "the-world-around-us-g4": {
+    "last_reviewed": "2026-12-16",
+    "questions_read": 60,
+    "fixes_written": 60,
+    "fixes_total": 145,
+    "faults_per_100": 47,
+    "note": "live audit 685 cards, 323 fault instances (224 no-reason, 80 no-line-on-wrong-option, 7 feedback-is-not-a-reason, 6 options-are-permutations, 4 evidence-only, 1 answer-is-the-longest-option, 1 recall-only) = 47 per 100. 60 sampled worst-first from the live pack across ch1 and ch6-ch10; all 60 prompts verified identical to the live pack before judging. 60 rewrites in work/qa/question-fixes/the-world-around-us-g4/ (all carry a why dict; max answer/other length ratio 1.37; answer slots 15/15/15/15; all clean on re-run of tools/question-audit.py faults(grade 4)). 13 of the 60 leaned on facts their lesson body never states (festivals/Mother Nature, teacher circle, earlier clay tops x2, puddle, Braille, Chandni's Odisha visit, ship of the desert, Odisha dishes, festival chariots, Odisha awards, Sikkim trees, orange morning sky) and all 13 were rewritten to concept/keyPoint/worked-step facts. No needs-source cards. 82 of the 85 earlier g4 fix files match the live pack; 3 orphan files point at ids the pack no longer contains (ch8-l1-a2, ch3-l1-a2, ch1-l5-a2, already noted).",
+    "live_checked": "2026-12-15/16: previous pass's book, science-g9, shipped in full; 60/60 of its newest fix files match https://hooty.org/content/packs/science-g9/pack.json on prompt and explanation, including science-g9-ch12-l4-a6 and science-g9-ch12-l5-a6. This pass's 60 g4 rewrites are not yet live; the teach lane must apply them and the integrator publish. 82 of 85 earlier g4 fix files are live."
+  },
+  "the-world-around-us-g3": {
+    "last_reviewed": "2026-12-17",
+    "questions_read": 60,
+    "fixes_written": 58,
+    "fixes_total": 133,
+    "faults_per_100": 38,
+    "note": "live audit 784 cards, 296 fault instances (265 no-reason, 8 evidence-only, 6 recall-only, 5 feedback-not-reason, 5 no-line-on-wrong-option, 4 page-order-key-offscreen, 2 permutations, 1 too-long) = 37.8 per 100. 60 sampled worst-first from the live pack across ch1-ch3 plus ch4-l1; all 60 prompts verified identical to the live pack before judging. 58 rewrites in work/qa/question-fixes/the-world-around-us-g3/ (all carry a why dict; max keyed/other length ratio 1.36; answer slots 15/15/14/14; all audit-clean on re-run of tools/question-audit.py faults(grade 3)). 2 sampled dragorders (ch1-l5-a9, ch3-l6-a7) key on book page order and need the teach lane; replacement prompts are in finds. 3 of the 60 leaned on facts their lesson concept body never states (ch3-l1-d3 School Ahead, ch3-l2-d5 Kashmiri dish, ch3-l2-d6 Kashmir tulip festival) and were rewritten to concept-body facts. 75 earlier g3 fix files still match the live pack (checked 2026-12-12).",
+    "live_checked": "2026-12-17: previous pass's book, the-world-around-us-g4, shipped; the-world-around-us-g4-ch1-l5-a6 (Magh Bihu banana leaves) and the-world-around-us-g4-ch1-l4-d3 (ant colony jobs) match https://hooty.org/content/packs/the-world-around-us-g4/pack.json on prompt and explanation. This pass's 58 g3 rewrites are not yet live; the teach lane must apply them and the integrator publish."
+  }
 }

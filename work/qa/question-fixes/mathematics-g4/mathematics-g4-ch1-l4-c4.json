@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch1-l4",
+ "id": "ch1-l4-c4",
+ "fails": [
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "At a bus stand, there are 4 toy buses, each carrying a number cube where 1 is opposite 6. You circle each cube and count faces 1 and 6; how many such faces are on all the cubes?",
+  "options": [
+   "2",
+   "8",
+   "6",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "Each number cube has one face numbered 1 and one face numbered 6. So each cube contributes 2 faces to the count. 4 x 2 = 8 faces."
+ },
+ "after": {
+  "prompt": "Four number cubes each have face 1 opposite face 6. A child counts only the 1 faces and gets 4. How many faces numbered 1 or 6 are there in total?",
+  "options": [
+   "4 faces",
+   "6 faces",
+   "12 faces",
+   "8 faces"
+  ],
+  "answer": 3,
+  "explanation": "There are 8 such faces because each cube has one face numbered 1 and one numbered 6, so 4 cubes give 4 × 2 = 8 faces.",
+  "why": {
+   "4 faces": "That counts only the faces numbered 1 and forgets the faces numbered 6.",
+   "6 faces": "Six is the number on a face, not the count of faces.",
+   "12 faces": "That counts three faces on every cube, but only two faces are being counted."
+  }
+ },
+ "why": "no wrong-option lines; the rewrite counts both opposite faces on every cube"
+}

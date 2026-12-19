@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch2-l1",
+ "id": "ch2-l1-d3",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Three listed ways make twelve. They are 10 + 2, 15 – 3 and 3 × 4. Which way is missing?",
+  "options": [
+   "3 + 4",
+   "15 + 3",
+   "2 ÷ 24",
+   "24 ÷ 2"
+  ],
+  "answer": 3,
+  "explanation": "This is the listed division expression that makes twelve."
+ },
+ "after": {
+  "prompt": "Three expressions have the value 12: 10 + 2, 15 – 3 and 3 × 4. Which other expression also has the value 12?",
+  "options": [
+   "3 + 4",
+   "24 ÷ 2",
+   "15 + 3",
+   "24 – 10"
+  ],
+  "answer": 1,
+  "explanation": "24 ÷ 2 = 12, so this expression has the same value as 10 + 2, 15 – 3 and 3 × 4.",
+  "why": {
+   "3 + 4": "Adding gives 7, not 12. This swaps the multiplication 3 × 4 for addition.",
+   "15 + 3": "Adding gives 18, not 12. This swaps the subtraction 15 – 3 for addition.",
+   "24 – 10": "Subtracting gives 14, not 12. The number taken away is too small by 2."
+  }
+ },
+ "why": "the old feedback never gave the value; the replacement checks each expression's value, with distractors from swapping the operation"
+}

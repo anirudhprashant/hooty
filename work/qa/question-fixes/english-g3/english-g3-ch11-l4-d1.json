@@ -1,0 +1,37 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch11-l4",
+ "id": "english-g3-ch11-l4-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The teacher reads a list. It has classroom children and children in a city or town. Which choice sorts them correctly?",
+  "options": [
+   "Classroom children go easily; city or town children go in the too-many column.",
+   "Classroom children go in the too-many column; city or town children go easily.",
+   "Both classroom children and city or town children go in the too-many column.",
+   "Both classroom children and city or town children go in the easy column."
+  ],
+  "answer": 0,
+  "explanation": "Classroom children are easy to count, but city or town children are too many."
+ },
+ "after": {
+  "prompt": "A list has classroom children and city children. How should they be sorted?",
+  "options": [
+   "One classroom is easy to count; a city is too many",
+   "A classroom is too many; city children count easily",
+   "Both groups can be counted easily at school",
+   "Neither group can ever be counted fully"
+  ],
+  "answer": 0,
+  "explanation": "Classroom children are easy to count because there are only the children in one room, so city children, who are far too many, go in the other column.",
+  "why": {
+   "A classroom is too many; city children count easily": "This swaps the groups: one classroom can be counted, a whole city cannot.",
+   "Both groups can be counted easily at school": "A city has far too many children to count one by one.",
+   "Neither group can ever be counted fully": "You can count the children in your own classroom easily."
+  }
+ },
+ "why": "permutation options and no causal reason; now asks for the sorting idea with distinct choices"
+}
