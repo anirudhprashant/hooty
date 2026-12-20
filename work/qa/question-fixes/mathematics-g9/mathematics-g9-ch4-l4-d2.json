@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l4",
+ "id": "mathematics-g9-ch4-l4-d2",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A child finds 119² using b = 10. Which working is correct?",
+  "options": [
+   "(119 + 10)(119 – 10) + 10²",
+   "(119 + 10)(119 + 10) + 10²",
+   "(119 – 10)(119 – 10) + 10²",
+   "(119 – 10)(119 + 10) – 10²"
+  ],
+  "answer": 0,
+  "explanation": "The correct working is (119 + 10)(119 – 10) + 10². This is because the difference-of-squares identity gives a² = (a + b)(a – b) + b², so with a = 119 and b = 10 the square is found this way."
+ },
+ "after": {
+  "prompt": "Using a-squared = (a + b)(a - b) + b-squared with a = 119 and b = 10, the value of 119-squared is:",
+  "options": [
+   "13961",
+   "14161",
+   "16741",
+   "11981"
+  ],
+  "answer": 1,
+  "explanation": "(119 + 10)(119 - 10) + 10-squared = 129 x 109 + 100 = 14061 + 100 = 14161, because the difference-of-squares identity needs one factor a + b, one factor a - b, and then b-squared added back.",
+  "why": {
+   "13961": "That subtracts 10-squared at the end; the identity adds b-squared back.",
+   "16741": "That uses (119 + 10) for both factors instead of one sum and one difference.",
+   "11981": "That uses (119 - 10) for both factors instead of one sum and one difference."
+  }
+ },
+ "why": "permutation workings with why lines attached to the wrong options; values expose each sign error"
+}

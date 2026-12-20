@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l4",
+ "id": "mathematics-g9-ch4-l4-d4",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A square has side a + b + c. If b + c is d, which expression gives its square?",
+  "options": [
+   "a² + 2a(b + c) + b² – c²",
+   "a² + 2a(b + c) + b² + c²",
+   "a² + 2a(b + c) + c² – b²",
+   "a² + 2a(b + c) + (b + c)²"
+  ],
+  "answer": 3,
+  "explanation": "The square is a² + 2a(b + c) + (b + c)². This is because replacing b + c by d turns the side into a + d, and its square has a², the doubled product 2ad, and d², with d = b + c."
+ },
+ "after": {
+  "prompt": "A square has side a + b + c, with a = 1, b = 2 and c = 3. Its area is:",
+  "options": [
+   "14 square units",
+   "24 square units",
+   "36 square units",
+   "18 square units"
+  ],
+  "answer": 2,
+  "explanation": "The side is 1 + 2 + 3 = 6, so the area is 36 square units, because joining b + c into one part d gives (a + d)-squared = a-squared + 2a(b + c) + (b + c)-squared, with (b + c)-squared keeping its 2bc term.",
+  "why": {
+   "14 square units": "That adds only a-squared + b-squared + c-squared and misses all the doubled cross terms.",
+   "24 square units": "That squares b + c as b-squared + c-squared, missing the 2bc part of (b + c)-squared.",
+   "18 square units": "That squares a + b and adds c-squared, leaving out the cross terms with c."
+  }
+ },
+ "why": "permutation expansions; numbers show exactly which cross term each wrong expansion drops"
+}

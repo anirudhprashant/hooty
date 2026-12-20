@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l6",
+ "id": "mathematics-g9-ch4-l6-d5",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A garden border uses the fraction (x² – 7x + 12)/(5x² + 5x – 100). What remains after valid cancellation?",
+  "options": [
+   "Keep (x – 3)/(5(x + 5)) after cancelling x – 4.",
+   "Keep (x – 4)/(5(x + 5)) after cancelling x – 3.",
+   "Keep (x – 3)/(5(x – 5)) after cancelling x – 4.",
+   "Keep 5(x – 3)/(x + 5) after cancelling x – 4."
+  ],
+  "answer": 0,
+  "explanation": "The expression keeps (x – 3)/(5(x + 5)) after cancelling x – 4. This is because the numerator becomes (x – 3)(x – 4) and the denominator becomes 5(x – 4)(x + 5), so cancelling the common factor x – 4, which is not equal to zero, leaves those factors."
+ },
+ "after": {
+  "prompt": "After valid cancellation, (x-squared - 7x + 12) / (5x-squared + 5x - 100) becomes:",
+  "options": [
+   "(x - 4) / (5(x + 5))",
+   "(x - 3) / (5(x - 5))",
+   "(x - 3) / (x + 5)",
+   "(x - 3) / (5(x + 5))"
+  ],
+  "answer": 3,
+  "explanation": "The numerator factors as (x - 3)(x - 4) and the denominator as 5(x - 4)(x + 5), so cancelling the common factor x - 4 leaves (x - 3) / (5(x + 5)), because only a factor shared by numerator and denominator may cancel.",
+  "why": {
+   "(x - 4) / (5(x + 5))": "That cancels x - 3, but x - 3 is not a factor of the denominator, so it must stay.",
+   "(x - 3) / (5(x - 5))": "That keeps x - 5 in the denominator; factoring gives 5(x - 4)(x + 5), so x + 5 remains.",
+   "(x - 3) / (x + 5)": "That drops the common factor 5 from the denominator; only the shared x - 4 cancels."
+  }
+ },
+ "why": "permutation options with why lines attached to the wrong cancellations"
+}

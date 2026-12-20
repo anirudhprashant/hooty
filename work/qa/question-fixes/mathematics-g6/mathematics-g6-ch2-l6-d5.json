@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch2-l6",
+ "id": "mathematics-g6-ch2-l6-d5",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A gate opens to a right angle. A camera arm swings past 180° but stops before 360°. Which needs the larger turn?",
+  "options": [
+   "The camera arm, because its reflex angle is over 180°.",
+   "The camera arm, because its right angle is over 180°.",
+   "The gate, because its reflex angle is under 180°.",
+   "The gate, because its right angle is over 180°."
+  ],
+  "answer": 0,
+  "explanation": "The camera arm has a reflex angle over 180°, while the gate has a 90° angle."
+ },
+ "after": {
+  "prompt": "A gate opens to 90 degrees. A camera arm swings to 270 degrees. How much larger is the camera arm's turn?",
+  "options": [
+   "The gate's turn is larger, by 180 degrees.",
+   "The camera arm's turn is larger, by 90 degrees.",
+   "The camera arm's turn is larger, by 180 degrees.",
+   "Both turns are the same size, 270 degrees."
+  ],
+  "answer": 2,
+  "explanation": "The camera arm turned 270 - 90 = 180 degrees more, because its reflex turn of 270 degrees goes 180 degrees past the gate's right angle.",
+  "why": {
+   "The gate's turn is larger, by 180 degrees.": "The gate opened only 90 degrees; the camera arm's 270 degrees is the larger turn.",
+   "The camera arm's turn is larger, by 90 degrees.": "90 is the gate's angle; the difference is 270 - 90 = 180 degrees.",
+   "Both turns are the same size, 270 degrees.": "Only the camera arm reached 270 degrees; the gate stopped at 90 degrees."
+  }
+ },
+ "why": "old card only asked which was larger with permutation options; rewrite makes children compute the 180-degree difference"
+}

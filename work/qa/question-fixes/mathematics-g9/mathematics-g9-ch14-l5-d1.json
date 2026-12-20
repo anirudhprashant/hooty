@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch14-l5",
+ "id": "mathematics-g9-ch14-l5-d1",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A sphere and a hemisphere have the same radius. How does the sphere's surface area compare with the hemisphere's curved area?",
+  "options": [
+   "The sphere and hemisphere have the same curved area.",
+   "The sphere's area is twice the hemisphere's curved area.",
+   "The hemisphere's curved area is twice the sphere's area.",
+   "The sphere's area is four times the hemisphere's curved area."
+  ],
+  "answer": 1,
+  "explanation": "4πr² is twice 2πr², so this is correct."
+ },
+ "after": {
+  "prompt": "A sphere has radius 3 units. Its surface area, 4-pi-r-squared, is:",
+  "options": [
+   "18pi square units",
+   "72pi square units",
+   "36pi square units",
+   "12pi square units"
+  ],
+  "answer": 2,
+  "explanation": "With r = 3, the sphere's surface area is 4 x pi x 3-squared = 36pi square units, because the formula squares the radius before multiplying by 4pi, giving twice the hemisphere's curved area of 18pi.",
+  "why": {
+   "18pi square units": "That is the curved area of a hemisphere of the same radius, half the sphere's area.",
+   "72pi square units": "That doubles the sphere's area, using 8-pi-r-squared instead of 4-pi-r-squared.",
+   "12pi square units": "That is 4-pi-r without squaring the radius; the formula needs r-squared = 9."
+  }
+ },
+ "why": "permutation twice/half statements; a radius makes both areas computable"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch3-l4",
+ "id": "ch3-l4-c4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "In a base-3 cricket score, the landmark place numbered 3 is how many times the value of the landmark place numbered 2?",
+  "options": [
+   "1",
+   "9",
+   "6",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "The two landmark values are 3 to the power 2 and 3 to the power 3. Dividing the larger power by the smaller leaves a power with exponent 3 minus 2. The larger landmark is 3 times the smaller landmark."
+ },
+ "after": {
+  "prompt": "In a base-3 system, landmark place 3 has value 3³ and landmark place 2 has value 3². The larger landmark is how many times the smaller?",
+  "options": [
+   "9 times",
+   "6 times",
+   "3 times",
+   "1 time"
+  ],
+  "answer": 2,
+  "explanation": "The larger landmark is 3 times the smaller, because 3³ ÷ 3² = 3, so one step up in base 3 multiplies the value by 3.",
+  "why": {
+   "9 times": "That is 3², the smaller landmark itself, not how many times bigger the next one is.",
+   "6 times": "You added 3 + 3; moving one place in base 3 multiplies by 3, it does not add.",
+   "1 time": "That would make the two landmarks equal, but each base-3 place is worth more than the last."
+  }
+ },
+ "why": "the old feedback never said why the ratio is the base; the new card shows the division"
+}

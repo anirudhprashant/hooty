@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch9-l1",
+ "id": "mathematics-g9-ch9-l1-c5",
+ "fails": [
+  "very-long-prompt"
+ ],
+ "before": {
+  "prompt": "At a market stall, the rule is “If a toy costs more than 50 rupees, then Meena cannot buy it.” The converse is “If Meena cannot buy it, then it costs more than 50 rupees.” She cannot buy 9 toys: 4 cost more than 50 rupees, while the others cost less because she has already spent money; how many toys are counterexamples to the converse?",
+  "options": [
+   "13",
+   "9",
+   "36",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "Since 4 of the 9 toys cost more than 50 rupees, 9 - 4 = 5 toys fail the converse. The 5 toys cost no more than 50 rupees but are still out of reach. There are 5 counterexamples to the converse."
+ },
+ "after": {
+  "prompt": "Rule: if a toy costs over 50 rupees, Meena cannot buy it. Converse: if she cannot buy it, it costs over 50 rupees. She cannot buy 9 toys, 4 of them over 50 rupees. Counterexamples to the converse:",
+  "options": [
+   "9 toys",
+   "5 toys",
+   "13 toys",
+   "4 toys"
+  ],
+  "answer": 1,
+  "explanation": "Of the 9 toys she cannot buy, 4 cost over 50 rupees, so 9 - 4 = 5 do not, and those 5 are counterexamples because the converse claims every toy she cannot buy costs over 50 rupees.",
+  "why": {
+   "9 toys": "That counts every toy she cannot buy, including the 4 that do cost over 50 rupees.",
+   "13 toys": "That adds 9 and 4 instead of finding how many of the 9 are not over 50 rupees.",
+   "4 toys": "That counts the toys that fit the converse, not the ones that break it."
+  }
+ },
+ "why": "prompt ran past 60 words; the same converse test now fits in four short sentences"
+}

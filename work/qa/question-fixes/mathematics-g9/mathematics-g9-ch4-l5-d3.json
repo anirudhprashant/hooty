@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l5",
+ "id": "mathematics-g9-ch4-l5-d3",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A student is factoring x² + 7x + 12 from a tile model. Which comparisons should they make?",
+  "options": [
+   "Compare a - b with 7 and ab with 12",
+   "Compare a + b with 12 and ab with 7",
+   "Compare a + b with 7 and a - b with 12",
+   "Compare a + b with 7 and ab with 12"
+  ],
+  "answer": 3,
+  "explanation": "When factoring x² + 7x + 12, compare a + b with 7 and ab with 12. This is because multiplying the two factors gives the 7x coefficient from a + b and the constant term 12 from ab."
+ },
+ "after": {
+  "prompt": "To factor x-squared + 7x + 12 as (x + a)(x + b), the pair a and b must satisfy:",
+  "options": [
+   "a + b = 7 and ab = 12",
+   "a + b = 7 and ab = 19",
+   "a + b = 5 and ab = 12",
+   "a + b = 19 and ab = 84"
+  ],
+  "answer": 0,
+  "explanation": "Expanding (x + a)(x + b) gives x-squared + (a + b)x + ab, so a + b must be 7 and ab must be 12, because the x coefficient comes from the sum and the constant term from the product; 3 and 4 fit.",
+  "why": {
+   "a + b = 7 and ab = 19": "That adds 7 and 12 for the product; ab must equal the constant term 12.",
+   "a + b = 5 and ab = 12": "That subtracts 7 from 12 for the sum; a + b must equal the x coefficient 7.",
+   "a + b = 19 and ab = 84": "That adds and multiplies 7 and 12 with each other instead of matching them to a + b and ab."
+  }
+ },
+ "why": "permutation comparisons; wrong pairs now come from adding or subtracting the two target numbers"
+}

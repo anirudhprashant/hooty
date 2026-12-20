@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l2",
+ "id": "mathematics-g6-ch3-l2-a3",
+ "fails": [
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which statement about 200 is correct?",
+  "options": [
+   "It is not a supercell.",
+   "It is larger than 577.",
+   "It is the largest number in a table.",
+   "It is larger than 345."
+  ],
+  "answer": 0,
+  "explanation": "200 is smaller than 577, so it is not a supercell."
+ },
+ "after": {
+  "prompt": "A cell holds 200 and one adjacent cell holds 577. Is 200 a supercell?",
+  "options": [
+   "Yes, because 200 is larger than 577.",
+   "No, because 200 is smaller than 577.",
+   "Yes, because 200 is the largest in the table.",
+   "No, because a corner cell must be checked."
+  ],
+  "answer": 1,
+  "explanation": "200 is not a supercell, because a supercell must be larger than every adjacent cell, and its neighbour 577 is larger than 200.",
+  "why": {
+   "Yes, because 200 is larger than 577.": "Compare the hundreds: 577 is larger than 200, not the other way round.",
+   "Yes, because 200 is the largest in the table.": "A cell with a 577 neighbour cannot be the largest number in the table.",
+   "No, because a corner cell must be checked.": "Corner cells do not count; the side neighbour 577 already settles it."
+  }
+ },
+ "why": "old options claimed 200 beat 577 and 345 with no feedback on wrong picks; rewrite isolates the one comparison that decides it"
+}
