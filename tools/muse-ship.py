@@ -130,6 +130,16 @@ def judge(fix, book, text):
     act = {'type': 'mcq', 'prompt': after.get('prompt', ''), 'options': after.get('options') or [],
            'answer': after.get('answer'), 'explanation': after.get('explanation', ''),
            'why': after.get('why')}
+    kind = 'mcq'
+    if isinstance(after.get('answers'), list):      # fillblank record: answers list, no options
+        kind = 'fillblank'
+        act = {'type': 'fillblank', 'prompt': after.get('prompt', ''),
+               'answers': after.get('answers') or [], 'hint': after.get('hint'),
+               'explanation': after.get('explanation', '')}
+    elif isinstance(after.get('answer'), bool):     # truefalse record: answer true/false, no options
+        kind = 'truefalse'
+        act = {'type': 'truefalse', 'prompt': after.get('prompt', ''),
+               'answer': after.get('answer'), 'explanation': after.get('explanation', '')}
     faults = _QA.faults(act, grade_of(book))
     notes = []
     score = 100 - sum(FAULT_WEIGHT.get(f, 12) for f in faults)
@@ -170,7 +180,7 @@ def judge(fix, book, text):
             notes.append(f'leak:{len(opts[ans]) / max(others):.2f}')
     if prompt.endswith('?'):
         score += 2
-    if '___' in prompt:
+    if kind != 'fillblank' and '___' in prompt:
         score -= 4
         notes.append('fill-blank')
     # grounding: numbers and units the explanation uses must be in the lesson (or the old prompt)

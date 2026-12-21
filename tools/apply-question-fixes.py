@@ -188,6 +188,42 @@ def locate(book, qid, before=None):
     return found
 
 
+def after_kind(after):
+    """Which card shape an `after` block is written for.
+
+    mcq       - after.options (2-4 strings) + after.answer (int index)
+    truefalse - after.answer is JSON true/false, no options
+    fillblank - after.answers (list of accepted strings), blank marked `______` in the prompt,
+                optional after.hint
+    A truefalse pack card carries a real bool and a fillblank card a list, so the shape is read off
+    the record itself and never guessed from the id.
+    """
+    if isinstance(after.get('options'), list):
+        return 'mcq'
+    if isinstance(after.get('answers'), list):
+        return 'fillblank'
+    if isinstance(after.get('answer'), bool):
+        return 'truefalse'
+    return 'mcq'
+
+
+def same_answers(current, wanted):
+    cur = [str(x).strip().casefold() for x in (current or [])]
+    want = [str(x).strip().casefold() for x in (wanted or [])]
+    return bool(want) and sorted(cur) == sorted(want)
+
+
+def answers_same(item, after):
+    """Does the source card already carry the answer the fix asks for, in its own card type?"""
+    kind = after_kind(after)
+    if kind == 'truefalse':
+        return isinstance(item.get('answer'), bool) and item['answer'] == after.get('answer')
+    if kind == 'fillblank':
+        return same_answers(item.get('answers'), after.get('answers'))
+    return (same_options(item, after.get('options') or [])
+            and (item.get('options') or [None])[item.get('answer')] == after['options'][after['answer']])
+
+
 def same_options(item, wanted):
     current = item.get('options') or []
     if len(current) != len(wanted):
@@ -211,6 +247,11 @@ def overlap(item, wanted):
 def matches(item, before):
     if normalise(item.get('prompt')) != normalise(before.get('prompt')):
         return False
+    ctype = item.get('type')
+    if ctype == 'truefalse':
+        return isinstance(before.get('answer'), bool) and item.get('answer') == before.get('answer')
+    if ctype == 'fillblank':
+        return same_answers(item.get('answers'), before.get('answers'))
     wanted = before.get('options') or []
     if len(item.get('options') or []) != len(wanted):
         return False
@@ -226,6 +267,14 @@ def matches(item, before):
 
 
 def already(item, after):
+    kind = after_kind(after)
+    if kind != 'mcq':
+        if (normalise(item.get('prompt')) != normalise(after.get('prompt'))
+                or not answers_same(item, after)):
+            return False
+        if kind == 'fillblank' and after.get('hint') and normalise(item.get('hint')) != normalise(after['hint']):
+            return False
+        return normalise(item.get('explanation')) == normalise(after['explanation'])
     if (normalise(item.get('prompt')) != normalise(after.get('prompt'))
             or not same_options(item, after.get('options') or [])
             or (item.get('options') or [None])[item.get('answer')] != after['options'][after['answer']]):
@@ -258,6 +307,13 @@ def explanation_rewritten(item, record):
     card the fix was written against. The fix is in place; re-writing its shorter line would undo the
     later improvement on every run (#450: 4 fixes re-applied each publish for exactly this)."""
     after, before = record['after'], record.get('before') or {}
+    kind = after_kind(after)
+    if kind != 'mcq':
+        if (normalise(item.get('prompt')) != normalise(after.get('prompt'))
+                or not answers_same(item, after)):
+            return False
+        cur = normalise(item.get('explanation') or '')
+        return cur != normalise(after['explanation']) and cur != normalise(before.get('explanation') or '')
     if (normalise(item.get('prompt')) != normalise(after.get('prompt'))
             or not same_options(item, after.get('options') or [])
             or (item.get('options') or [None])[item.get('answer')] != after['options'][after['answer']]):
@@ -290,6 +346,8 @@ def explanation_in_place(item, after):
     run forever (7 g7 files did exactly this). Same question, same feedback line: nothing left to write.
     """
     why = item.get('why')
+    if after_kind(after) != 'mcq':
+        return normalise(item.get('explanation') or '') == normalise(after['explanation'])
     if isinstance(why, list):
         answer = item.get('answer')
         if not isinstance(answer, int) or not 0 <= answer < len(why):
@@ -302,6 +360,25 @@ def explanation_in_place(item, after):
 
 def write(slot, after):
     item = slot['item']
+    kind = after_kind(after)
+    if kind == 'truefalse':
+        item['prompt'] = after['prompt']
+        item['answer'] = bool(after['answer'])
+        item['explanation'] = after['explanation']
+        item.pop('options', None)
+        item.pop('why', None)
+        json.dump(slot['save'][1], open(slot['save'][0], 'w'), indent=1, ensure_ascii=False)
+        return
+    if kind == 'fillblank':
+        item['prompt'] = after['prompt']
+        item['answers'] = [str(a).strip() for a in after['answers']]
+        if isinstance(after.get('hint'), str) and after['hint'].strip():
+            item['hint'] = after['hint']
+        item['explanation'] = after['explanation']
+        item.pop('options', None)
+        item.pop('why', None)
+        json.dump(slot['save'][1], open(slot['save'][0], 'w'), indent=1, ensure_ascii=False)
+        return
     item['prompt'] = after['prompt']
     item['options'] = list(after['options'])
     item['answer'] = after['answer']
@@ -346,6 +423,8 @@ def write(slot, after):
 
 
 def holds_after(item, after):
+    if after_kind(after) != 'mcq':
+        return normalise(item.get('prompt')) == normalise(after.get('prompt')) and answers_same(item, after)
     return (normalise(item.get('prompt')) == normalise(after.get('prompt'))
             and same_options(item, after.get('options') or [])
             and (item.get('options') or [None])[item.get('answer')] == after['options'][after['answer']])
@@ -389,6 +468,22 @@ def drop_plain(book, prompts):
 
 
 def unfair_after(after):
+    kind = after_kind(after)
+    if kind == 'truefalse':
+        if not isinstance(after.get('answer'), bool):
+            return 'truefalse answer must be JSON true or false'
+        if after.get('options'):
+            return 'truefalse must carry no options'
+        return None
+    if kind == 'fillblank':
+        ans = after.get('answers')
+        if not ans or not all(isinstance(a, str) and a.strip() for a in ans):
+            return 'fillblank needs a non-empty answers list of non-empty strings'
+        if '_' not in (after.get('prompt') or ''):
+            return 'fillblank prompt has no blank (use ______)'
+        if after.get('options'):
+            return 'fillblank must carry no options'
+        return None
     opts = after.get('options') or []
     ans = after.get('answer')
     if not isinstance(ans, int) or not 0 <= ans < len(opts):
@@ -412,6 +507,14 @@ def apply_fix(book, record, dry):
     slots = locate(book, qid, record.get('before'))
     if not slots:
         return 'missing', f'{qid}: no source question with this id in {os.path.relpath(work_dir(book), ROOT)}'
+    kind = after_kind(record['after'])
+    for slot in slots:
+        if slot['kind'] == 'card' and slot['item'].get('type') in ('mcq', 'truefalse', 'fillblank') \
+                and slot['item']['type'] != kind:
+            return 'shapemismatch', (f'{qid}: record is written for {kind} but the card on main is '
+                                     f'{slot["item"]["type"]}')
+        if slot['kind'] != 'card' and kind != 'mcq':
+            return 'shapemismatch', f'{qid}: a {kind} record can only rewrite an in-lesson card'
     # A computed card is rendered from `gen.template` with fresh parameters (d, gaps, ...) filled in, so the
     # options and answer a child sees are regenerated for that instance. Writing the critic's static prompt,
     # options and why over it leaves the old template in place with numbers for one instance: the why keys
@@ -465,7 +568,8 @@ def main():
         parser.error('name one book, or --all')
 
     books = books_with_fixes() if args.all else [args.book]
-    tally = {'applied': 0, 'already': 0, 'missing': 0, 'mismatch': 0, 'needs-source': 0, 'unfair': 0, 'computed': 0}
+    tally = {'applied': 0, 'already': 0, 'missing': 0, 'mismatch': 0, 'needs-source': 0, 'unfair': 0,
+             'computed': 0, 'shapemismatch': 0}
     for book in books:
         records = [json.load(open(path)) for path in sorted(glob.glob(f'{FIXES}/{book}/*.json'))]
         if not records:
@@ -479,8 +583,9 @@ def main():
     print(f'{verb} {tally["applied"]}, already in place {tally["already"]}, '
           f'needs source {tally["needs-source"]}, '
           f'missing {tally["missing"]}, refused {tally["mismatch"]}, unfair {tally["unfair"]}, '
-          f'computed {tally["computed"]}')
-    return 1 if tally['missing'] or tally['mismatch'] or tally['unfair'] else 0
+          f'computed {tally["computed"]}, shape mismatch {tally["shapemismatch"]}')
+    return 1 if (tally['missing'] or tally['mismatch'] or tally['unfair']
+                or tally['shapemismatch']) else 0
 
 
 if __name__ == '__main__':

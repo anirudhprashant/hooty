@@ -70,6 +70,28 @@ def pack_books():
     return {d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d))}
 
 
+def manifest_declared(batch_dir):
+    """How many fix files the manifest says this batch holds, or None when it cannot be read.
+
+    Terry writes manifest.json first and the fix files after it, so a watcher that fires on the
+    manifest can see a batch with one file of twenty. A batch is only complete when every declared
+    file is on disk with the count the manifest gives; a partial one is left for the next pass
+    (the shipper cron runs this every slot) instead of being marked collected with a short count.
+    """
+    path = os.path.join(batch_dir, 'manifest.json')
+    if not os.path.exists(path):
+        return None
+    try:
+        man = json.load(open(path))
+    except Exception:  # noqa: BLE001
+        return None
+    files = man.get('files') or []
+    count = man.get('count')
+    if isinstance(count, int) and count >= 0:
+        return max(count, len(files))
+    return None
+
+
 def batches(books):
     """[(batch_id, [(book, stem, path), ...])] from the mailbox, batch layout or flat fallback."""
     out = []
@@ -136,11 +158,13 @@ def check(rec, book, stem, books):
         after = rec['after']
         if not isinstance(after, dict) or not after.get('prompt'):
             return 'after.prompt missing'
-        opts = after.get('options')
-        if not isinstance(opts, list) or len(opts) < 2 or len({str(o).strip().lower() for o in opts}) < len(opts):
-            return 'after.options missing, short or duplicated'
-        if not isinstance(after.get('answer'), int) or not 0 <= after['answer'] < len(opts):
-            return 'after.answer is not a valid index'
+        bad = APQ.unfair_after(after)
+        if bad:
+            return f'after refused: {bad}'
+        if APQ.after_kind(after) == 'mcq':
+            opts = after.get('options') or []
+            if len({str(o).strip().lower() for o in opts}) < len(opts):
+                return 'after.options duplicated'
         if not str(after.get('explanation') or '').strip():
             return 'after.explanation empty'
     elif not rec.get('needs-source'):
@@ -176,7 +200,19 @@ def main():
 
     books = pack_books()
     state = load_state()
-    pending = [(b, f) for b, f in batches(books) if b not in state]
+    pending = []
+    for b, f in batches(books):
+        declared = manifest_declared(os.path.join(DROP, b))
+        seen = (state.get(b) or {}).get('files', 0)
+        if declared is not None and len(f) < declared:
+            print(f'terry-collect: batch {b} incomplete ({len(f)} of {declared} files on disk), '
+                  'leaving it for the next pass')
+            continue
+        if b in state and declared is not None and seen >= declared:
+            continue
+        if b in state and declared is None and seen >= len(f):
+            continue
+        pending.append((b, f))
     if not pending:
         print('terry-collect: drop is empty')
         return 0
@@ -236,7 +272,8 @@ def main():
             takes.append((rel, batch_id, raw))
             b_take += 1
         done[batch_id] = {'files': b_take + b_same + b_col + b_rej, 'taken': b_take,
-                          'identical': b_same, 'rejected': b_rej}
+                          'identical': b_same, 'rejected': b_rej,
+                          'declared': manifest_declared(bdir)}
 
     if args.dry:
         for rel, batch_id, _r in takes:
