@@ -1,5 +1,5 @@
 {
- "next": 568,
+ "next": 574,
  "items": [
   {
    "id": 1,
@@ -11373,6 +11373,72 @@
    "found_at": "2026-12-21 21:25",
    "status": "open",
    "evidence": "verify-20261221-1900.md item 3 advisory: functional, focal mass weak",
+   "history": []
+  },
+  {
+   "id": 568,
+   "title": "the-world-around-us-g3 ch2-l1 checkpoint reveal answers a different question than the one it asks",
+   "where": "the-world-around-us-g3/the-world-around-us-g3-ch2-l1 step 6 (checkpoint)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-22 03:22",
+   "status": "open",
+   "evidence": "Live build 4f169103, live pack and 22:00 IST pass: Q 'Will Dadiji come along to the mela with everyone?' -> reveal 'The mela has finally come to town...' ; the page's answer is 'Dadiji says her legs hurt, but she agrees after asking about water bottles.' Root cause non-answer across g3/g9-g7/science-g9: tools/checkpoint_text.py _trim picks best by raw word overlap; ask_kind fact never calls _best_idx.",
+   "history": []
+  },
+  {
+   "id": 569,
+   "title": "science-g9 ch2-l1 checkpoint reveal answers a different question than the one it asks",
+   "where": "science-g9/science-g9-ch2-l1 step 7 (checkpoint)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-22 03:22",
+   "status": "open",
+   "evidence": "Live build 4f169103, live pack and 22:00 IST pass: Q 'How can we see the tiny building blocks of life?' -> reveal 'All living organisms are made of cells...' ; the page's own answer is 'Microscopes help us see tiny structures clearly.' Cause: same _trim raw-overlap pick in tools/checkpoint_text.py (ask_kind how).",
+   "history": []
+  },
+  {
+   "id": 570,
+   "title": "hindi-g7 ch2-l1 checkpoint reveal answers a different question than the one it asks",
+   "where": "hindi-g7/hindi-g7-ch2-l1 step 8 (checkpoint)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-22 03:22",
+   "status": "open",
+   "evidence": "Live build 4f169103, live pack and 22:00 IST pass: Q 'क्या हुआ था जब भाइयों ने पिता की सलाह मानी?' -> reveal 'पिता ने भाइयों को बताया कि सोना-चाँदी से बढ़कर तेज़ दिमाग़ है।' ; the page's answer is 'भाइयों ने यह बात मान ली और भोजन के लिए काम करने का निश्चय किया।' Cause: same _trim raw-overlap pick in tools/checkpoint_text.py.",
+   "history": []
+  },
+  {
+   "id": 571,
+   "title": "science-g7 ch1-l4 hook/checkpoint question is not answerable from its page and its reveal answers a different question",
+   "where": "science-g7/science-g7-ch1-l4 step 4 (checkpoint, 4/16) and the same lesson's hook",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-22 03:22",
+   "status": "open",
+   "evidence": "Live 22 Dec 04:00 IST, 390x844: Q 'How do shadows help us understand how living things grow and change over time?' -> reveal 'A wall clock or wristwatch tells us the time and how it passes. Early humans used the Sun’s shadows to tell the time.' The page (concept steps 2-3) talks about food, breathing, growth, clocks/shadows telling time, but never links shadows to understanding growth; the reveal is the page's clock sentence picked by overlap (shadow, time).",
+   "history": []
+  },
+  {
+   "id": 572,
+   "title": "mathematics-g5 ch1-l2 hook/checkpoint asks how commas help and neither page nor reveal says how",
+   "where": "mathematics-g5/mathematics-g5-ch1-l2 step 3 (checkpoint, 3/14) and the same lesson's hook",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-22 03:22",
+   "status": "open",
+   "evidence": "Live 22 Dec 04:00 IST, 390x844: Q 'How can commas make really big numbers easier to read?' -> reveal 'Ten Hundreds make one Thousand. Ten Thousands make Ten Thousand. A comma helps us read large numbers easily.' The page only asserts the comma helps and says 'Numbers beyond 10,000 are written like numbers below 9,999.'; neither answers 'how' (page text itself is the limit).",
+   "history": []
+  },
+  {
+   "id": 573,
+   "title": "science-g7 ch1-l4 'Make a shadow' readout says 4.8x at the closest setting while the drawn shadow is 4.0x (capped at the screen)",
+   "where": "science-g7/science-g7-ch1-l4 explore step 5 (5/16), distance slider = 10",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-22 03:22",
+   "status": "open",
+   "evidence": "Live 22 Dec 04:00 IST, 390x844, moved the slider from 45 to 10: at d=10 say 'The shadow is 4.8 times as tall as the object' but .explore__stage rects are object h=70, shadow h=280 (y=10..290, same as the 280-unit screen) -> 4.0x; at d=15 3.2x drawn 224/70 = 3.2 accurate. The task 'Make the shadow as big as you can' drives the child to that setting.",
    "history": []
   }
  ]
