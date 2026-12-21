@@ -1,5 +1,5 @@
 {
- "next": 564,
+ "next": 565,
  "items": [
   {
    "id": 1,
@@ -418,11 +418,17 @@
      "to": "open",
      "why": "21 Dec teach pass: social-science-g10 leak 433 -> 20 (36% -> 1.8%, 35 -> 2 tone-free) via tools/tone-repair.py three runs (471 questions repaired of 495; retry added for banned-phrasing refusals, 106 of 109 were 'the lesson says'). Whole site 4,790 -> 4,377 (19.6% -> 17.9%). question-audit --book 853 -> 808; lesson-audit --book 72 -> 30 (rebuilt with #483 cap); validate-pack All good; checkpoint-match unchanged. #16 stays open: 4,377 across 41 books, worst social-science-g8 301 (36%). commit 5965ea18",
      "evidence": ""
+    },
+    {
+     "at": "2026-12-21 16:25",
+     "to": "open",
+     "why": "21 Dec 16:25 teach pass: social-science-g8 leak 300 -> 13 (38.3% -> 1.7%, free 26 -> 1, of 783 MCQs) via tone-repair three runs (331 of 347 source questions repaired: 289+35+7, 19 gate-refused, 78 second-read rejected; 299 in pack). Whole site 4,345 -> 4,058 (18.4% -> 17.1%, free 344 -> 319). question-audit --book 504 flat (2 repair-induced permutations reworded back to 0); lesson-audit whole 757 flat; validate-pack All good; 16 source leaks left (ch14 7, ch15 3, ch7 2, ch9 2, ch4 1, ch10 1). commit 7f41d905. #16 stays open: 4,058 across 41 books, next class6-sst 279 (45%), social-science-g9 277 (37%), science-g7 194.",
+     "evidence": ""
     }
    ],
-   "verified_at": "2026-12-21 10:48",
+   "verified_at": "2026-12-21 16:25",
    "verify_evidence": "",
-   "reopened_why": "21 Dec teach pass: social-science-g10 leak 433 -> 20 (36% -> 1.8%, 35 -> 2 tone-free) via tools/tone-repair.py three runs (471 questions repaired of 495; retry added for banned-phrasing refusals, 106 of 109 were 'the lesson says'). Whole site 4,790 -> 4,377 (19.6% -> 17.9%). question-audit --book 853 -> 808; lesson-audit --book 72 -> 30 (rebuilt with #483 cap); validate-pack All good; checkpoint-match unchanged. #16 stays open: 4,377 across 41 books, worst social-science-g8 301 (36%). commit 5965ea18"
+   "reopened_why": "21 Dec 16:25 teach pass: social-science-g8 leak 300 -> 13 (38.3% -> 1.7%, free 26 -> 1, of 783 MCQs) via tone-repair three runs (331 of 347 source questions repaired: 289+35+7, 19 gate-refused, 78 second-read rejected; 299 in pack). Whole site 4,345 -> 4,058 (18.4% -> 17.1%, free 344 -> 319). question-audit --book 504 flat (2 repair-induced permutations reworded back to 0); lesson-audit whole 757 flat; validate-pack All good; 16 source leaks left (ch14 7, ch15 3, ch7 2, ch9 2, ch4 1, ch10 1). commit 7f41d905. #16 stays open: 4,058 across 41 books, next class6-sst 279 (45%), social-science-g9 277 (37%), science-g7 194."
   },
   {
    "id": 17,
@@ -11239,6 +11245,17 @@
    "found_at": "2026-12-21 11:19",
    "status": "open",
    "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 564,
+   "title": "class6-science-ch11-l6 watercycle tasks are off by one: 'Move to the evaporation step' fires at step==2 (condensation), task 2 at 3, task 3 at 4",
+   "where": "class6-science/ch11-l6 explore (work/science/ch11/explore.json; live pack science-ch11-l6)",
+   "kind": "teaching",
+   "found_by": "design",
+   "found_at": "2026-12-21 16:41",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
