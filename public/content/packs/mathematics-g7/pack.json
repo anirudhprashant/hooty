@@ -4665,20 +4665,20 @@
           "deep",
           "equal products"
          ],
-         "prompt": "Roxie changes 116 × 5 into 58 × 10. A friend says the product changes. What should the friend remember?",
+         "prompt": "Roxie rewrites 116 × 5 as 58 × 10, halving one factor and doubling the other. What is the product?",
          "options": [
-          "The shortcut counts only the digits.",
-          "The shortcut makes the product smaller.",
-          "The shortcut keeps the product the same.",
-          "The shortcut makes the product larger."
+          "290",
+          "1,160",
+          "580",
+          "570"
          ],
          "answer": 2,
          "why": {
-          "The shortcut makes the product larger.": "A correct shortcut does not change the product.",
-          "The shortcut makes the product smaller.": "A correct shortcut does not change the product.",
-          "The shortcut counts only the digits.": "It changes the multiplication, not just the digits."
+          "570": "This is 10 less than 580, as if the shortcut removed ten instead of balancing halving with doubling.",
+          "1,160": "This doubles 5 to 10 but forgets to halve 116, so the product doubles.",
+          "290": "This halves 116 to 58 but forgets to double 5, so the product halves."
          },
-         "explanation": "She rewrote the calculation as 58 × 10.",
+         "explanation": "Halving 116 to 58 and doubling 5 to 10 keeps the product the same, because 58 × 10 = 580 and 116 × 5 = 580.",
          "f": [
           "5.1",
           "5.2"
@@ -4704,20 +4704,20 @@
           "deep",
           "apply bound"
          ],
-         "prompt": "A shop has a limit of 10,000. Two 2-digit prices are multiplied. Can the product reach the limit?",
+         "prompt": "A shop multiplies the two largest 2-digit prices, 99 and 99. How far below 10,000 is their product?",
          "options": [
-          "No, because their product is smaller.",
-          "No, because their product has four digits.",
-          "Yes, because 10,000 has five digits.",
-          "Yes, because 10,000 is a round number."
+          "1",
+          "99",
+          "199",
+          "100"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Yes, because 10,000 has five digits.": "Five digits does not mean the product can equal 10,000.",
-          "Yes, because 10,000 is a round number.": "Being a round number does not make it possible.",
-          "No, because their product has four digits.": "Four digits does not follow for every product."
+          "1": "This treats 99 × 99 as 9,999, as if both factors were one below 100 with nothing else lost.",
+          "100": "This uses 99 × 100 = 9,900 and forgets to subtract the extra 99.",
+          "99": "This subtracts only one 99 from 10,000 instead of first finding 99 × 99 = 9,801."
          },
-         "explanation": "Their product is always less than 10,000.",
+         "explanation": "The product is 99 × 99 = 9,801, because 99 × 100 = 9,900 and one 99 must come off, so it sits 199 below 10,000.",
          "f": [
           "5.9"
          ],
@@ -4728,7 +4728,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch1-l5-a1",
-         "focus": 3
+         "focus": -1
         }
        ]
       },
@@ -10102,20 +10102,20 @@
           "deep",
           "identify terms"
          ],
-         "prompt": "A shop has 83 coins and takes away 14. Which parts are terms?",
+         "prompt": "After rewriting 83 − 14 as 83 + (−14), a child adds the two terms. What total does the child get?",
          "options": [
-          "83 minus 14 only",
-          "83 and positive 14",
-          "14 and negative 83",
-          "83 and negative 14"
+          "−97",
+          "−69",
+          "97",
+          "69"
          ],
          "answer": 3,
          "why": {
-          "14 and negative 83": "The changed addition separates 83 and negative 14.",
-          "83 and positive 14": "This forgets that subtracting adds the opposite sign.",
-          "83 minus 14 only": "This puts the opposite sign on the wrong number."
+          "97": "This adds positive 14 instead of the inverse term −14.",
+          "−69": "This gets 69 but flips its sign, as if the larger term were negative.",
+          "−97": "This adds the sizes 83 and 14 and then makes the total negative."
          },
-         "explanation": "The terms are 83 and negative 14. This is because the subtraction is changed into addition, and the inverse of 14 has the opposite sign.",
+         "explanation": "The terms are 83 and −14, because subtracting 14 means adding its inverse, so 83 + (−14) = 69.",
          "f": [
           "4.1",
           "4.2",
@@ -12376,20 +12376,20 @@
           "deep",
           "product split"
          ],
-         "prompt": "A shop buys 97 packs. Each pack costs 25 coins. The shop thinks of 97 as 100 minus 3. Which expression finds the total cost?",
+         "prompt": "A shop buys 97 packs at 25 coins each, thinking of 97 as 100 − 3. What is the total cost in coins?",
          "options": [
-          "97 × 25 + 3 × 25",
-          "100 × 25 – 3 × 25",
-          "100 × 25 + 3 × 25",
-          "100 × (25 + 3)"
+          "2,500",
+          "2,325",
+          "2,575",
+          "2,425"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "100 × 25 + 3 × 25": "This adds the extra part, but 97 needs 3 subtracted.",
-          "97 × 25 + 3 × 25": "This keeps 97 whole, so it does not use the split.",
-          "100 × (25 + 3)": "This adds 3 to each pack, so it groups wrongly."
+          "2,575": "This adds 3 × 25 instead of subtracting it, pricing 103 packs.",
+          "2,500": "This prices 100 packs and forgets to take off the 3 extra packs.",
+          "2,325": "This subtracts 175, which is 7 × 25, instead of 3 × 25 = 75."
          },
-         "explanation": "This is right: 100 minus 3 keeps the split equal to 97.",
+         "explanation": "Because 97 = 100 − 3, the cost is 100 × 25 − 3 × 25 = 2,500 − 75 = 2,425 coins.",
          "f": [
           "6.8",
           "6.10"
@@ -16841,15 +16841,15 @@
           "millimetre"
          ],
          "title": "Find the remaining length",
-         "prompt": "A ribbon is 1 metre long. You cut off 56 millimetres. How many millimetres remain?",
+         "prompt": "A ribbon is 2 metres long. You cut off 56 millimetres. How many millimetres remain?",
          "options": [
-          "100 millimetres",
-          "56 millimetres",
-          "1000 millimetres",
-          "944 millimetres"
+          "1,956 millimetres",
+          "144 millimetres",
+          "944 millimetres",
+          "1,944 millimetres"
          ],
          "answer": 3,
-         "explanation": "Start with 1,000 millimetres. Subtract 56 to get 944.",
+         "explanation": "Two metres is 2,000 millimetres, because each metre is 1,000 millimetres, so 2,000 − 56 = 1,944 millimetres remain.",
          "derived": [
           "1000 − 56 = 944"
          ],
@@ -16864,9 +16864,9 @@
           }
          ],
          "why": {
-          "56 millimetres": "The cut-off piece is the 56 millimetres, but a metre is 1000 millimetres and 944 remain.",
-          "100 millimetres": "A hundred is how many centimetres make a metre; the metre is 1000 millimetres, and 56 cut off leaves 944.",
-          "1000 millimetres": "This counts the entire metre as 1000 millimetres without taking away the 56 millimetres cut off, which leaves 944."
+          "144 millimetres": "This turns 2 metres into 200 and subtracts 56, mixing centimetres with millimetres.",
+          "1,956 millimetres": "This adds 56 to 1,900 instead of subtracting the cut piece from 2,000.",
+          "944 millimetres": "This starts from 1 metre, 1,000 millimetres, instead of the 2-metre ribbon."
          },
          "anchor": "mathematics-g7-ch3-l4-a1",
          "focus": -1
@@ -17677,20 +17677,20 @@
           "deep",
           "order decimals"
          ],
-         "prompt": "Jars have labels 0.2, 0.02, and 0.002. Which shows the greatest amount?",
+         "prompt": "Jars are labelled 0.2, 0.02 and 0.002. How many times greater is the largest amount than the smallest?",
          "options": [
-          "0.002, because its two has the highest place value.",
-          "0.02, because its two has the highest place value.",
-          "0.2, because its two has the highest place value.",
-          "They are equal, because each label ends with two."
+          "2 times",
+          "100 times",
+          "10 times",
+          "1,000 times"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "0.02, because its two has the highest place value.": "This treats the two in 0.02 as larger because it is farther right.",
-          "0.002, because its two has the highest place value.": "This treats the two in 0.002 as larger because it has more zeros.",
-          "They are equal, because each label ends with two.": "This ignores that equal digits can have different place values."
+          "10 times": "This counts only one place-value step, but tenths to thousandths is two steps.",
+          "2 times": "This compares the digit 2 with itself and ignores place value.",
+          "1,000 times": "This counts three steps instead of the two places between tenths and thousandths."
          },
-         "explanation": "The two in 0.2 has the highest place value.",
+         "explanation": "The 2 in 0.2 is in the tenths place and the 2 in 0.002 is in the thousandths place, because each step right divides by ten, so 0.2 is 100 times 0.002.",
          "f": [
           "5.1",
           "5.5",
@@ -17716,7 +17716,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch3-l5-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -19850,38 +19850,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch4-l1-a3",
-         "difficulty": 1,
-         "tags": [
-          "ages",
-          "shabnam",
-          "aftab"
-         ],
-         "prompt": "How do you find Shabnam's age from Aftab's age?",
-         "options": [
-          "Multiply by 3",
-          "Subtract 3",
-          "Divide by 3",
-          "Add 3"
-         ],
-         "answer": 3,
-         "explanation": "Shabnam's age is found by adding 3 to Aftab's age. This is because a + 3 gives Shabnam's age when a is Aftab's age, so adding 3 is the rule.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 81
-          }
-         ],
-         "why": {
-          "Divide by 3": "Dividing Aftab's age treats Shabnam as one-third as old, while a + 3 adds three years to Aftab's age.",
-          "Subtract 3": "Close, except subtracting 3 from Aftab reverses the relation, while a + 3 adds 3 to Aftab's age for Shabnam's.",
-          "Multiply by 3": "Multiplying treats the age link as three times Aftab's age, while Shabnam is three years older, shown by a + 3."
-         },
-         "anchor": "mathematics-g7-ch4-l1-a5",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -20105,6 +20073,45 @@
          ],
          "anchor": "mathematics-g7-ch4-l1-a5",
          "focus": 2
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g7-ch4-l1-a4",
+         "difficulty": 2,
+         "tags": [
+          "ages",
+          "letter-numbers",
+          "s"
+         ],
+         "prompt": "Shabnam's age is s = a + 3, where a is Aftab's age. If a is 23 now, how old will Shabnam be in 5 years?",
+         "options": [
+          "28 years",
+          "26 years",
+          "34 years",
+          "31 years"
+         ],
+         "answer": 3,
+         "explanation": "Shabnam is 23 + 3 = 26 now, because s = a + 3, so in 5 years she will be 26 + 5 = 31 years old.",
+         "derived": [
+          "26 = 23 + 3"
+         ],
+         "src": [
+          {
+           "ch": 4,
+           "p": 81
+          },
+          {
+           "ch": 4,
+           "p": 82
+          }
+         ],
+         "why": {
+          "26 years": "This is her age now; it forgets the extra 5 years.",
+          "28 years": "This adds 5 years to Aftab's 23 but forgets Shabnam is 3 years older.",
+          "34 years": "This adds the 3-year gap twice before adding the 5 years."
+         },
+         "anchor": "mathematics-g7-ch4-l1-a5",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -24041,20 +24048,20 @@
           "deep",
           "repair"
          ],
-         "prompt": "A child claims l + b + l + b can be written as 4l. Which option shows the correct simplification?",
+         "prompt": "A rectangle has length l = 7 cm and breadth b = 4 cm. Using p = 2l + 2b, what is its perimeter?",
          "options": [
-          "2l + 2b",
-          "2l + b",
-          "l + b",
-          "4l + 4b"
+          "28 cm",
+          "22 cm",
+          "18 cm",
+          "11 cm"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "4l + 4b": "This mistake combines all four terms as if they were like terms.",
-          "l + b": "This keeps only one length and one breadth.",
-          "2l + b": "This combines the lengths but forgets the second breadth term."
+          "28 cm": "This is 4l, treating the breadths as if they were lengths too.",
+          "11 cm": "This is l + b, counting only one length and one breadth.",
+          "18 cm": "This is 2l + b, counting both lengths but only one breadth."
          },
-         "explanation": "The two l terms make 2l, and the two b terms make 2b.",
+         "explanation": "Like terms give p = 2l + 2b, because l + b + l + b has two lengths and two breadths, so p = 14 + 8 = 22 cm.",
          "f": [
           "4.1",
           "4.3",
@@ -30092,20 +30099,20 @@
           "deep",
           "calculate"
          ],
-         "prompt": "One angle measures 60 degrees and forms a linear pair. What measure does its partner angle have?",
+         "prompt": "An angle of 75° forms a linear pair with its partner on a straight line. What does the partner measure?",
          "options": [
-          "The partner angle measures 120 degrees.",
-          "The partner angle has no fixed measure.",
-          "The partner angle measures 60 degrees.",
-          "The partner angle matches every crossing angle."
+          "75°",
+          "15°",
+          "105°",
+          "285°"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "The partner angle measures 60 degrees.": "This wrongly treats a linear pair as two equal angles.",
-          "The partner angle has no fixed measure.": "This wrongly thinks a linear pair has no fixed measure.",
-          "The partner angle matches every crossing angle.": "This wrongly applies the partner's measure to every angle."
+          "75°": "This treats the linear pair as two equal angles.",
+          "15°": "This subtracts 75° from 90°, using a right angle instead of a straight line.",
+          "285°": "This subtracts 75° from a full turn, 360°, instead of from 180°."
          },
-         "explanation": "A 60-degree angle has a 120-degree partner in its linear pair.",
+         "explanation": "A linear pair adds to 180° because the two angles make a straight line, so the partner measures 180° − 75° = 105°.",
          "f": [
           "4.12"
          ],
@@ -30116,7 +30123,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch5-l4-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -35106,20 +35113,20 @@
           "deep",
           "use parity"
          ],
-         "prompt": "Two seats in a row have consecutive numbers. What parity has the sum of their numbers?",
+         "prompt": "Two seats in a row are numbered 14 and 15. What is the sum of their numbers, and its parity?",
          "options": [
-          "Odd parity, because one number is even and one is odd.",
-          "Even parity, because the two numbers are next to each other.",
-          "Odd parity, because both numbers belong to one even group.",
-          "Even parity, because one number is even and one is odd."
+          "29, which is even",
+          "28, which is even",
+          "30, which is even",
+          "29, which is odd"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Even parity, because the two numbers are next to each other.": "Being next to each other does not make their sum even.",
-          "Even parity, because one number is even and one is odd.": "One even and one odd actually gives odd parity, not even.",
-          "Odd parity, because both numbers belong to one even group.": "It treats two different numbers as if both were even."
+          "29, which is even": "The sum 29 is right, but 29 cannot be paired completely, so it is odd.",
+          "28, which is even": "This adds 14 + 14, using the first seat number twice.",
+          "30, which is even": "This adds 15 + 15, using the second seat number twice."
          },
-         "explanation": "One is even and one is odd; adding them gives odd parity.",
+         "explanation": "The sum is 14 + 15 = 29, because one seat number is even and the other is odd, so the total is odd.",
          "f": [
           "2.8",
           "2.9",
@@ -35985,20 +35992,20 @@
           "deep",
           "compare grids"
          ],
-         "prompt": "A shop has two trays. One has 3 × 3 spaces. The other has 3 × 4 spaces. Which tray has an odd total?",
+         "prompt": "One tray has 3 × 3 spaces and another has 3 × 4 spaces. How many spaces do they have together, and what parity?",
          "options": [
-          "The 3 × 4 tray, because both dimensions are odd.",
-          "The 3 × 4 tray, because one dimension is even.",
-          "The 3 × 3 tray, because both dimensions are odd.",
-          "The 3 × 3 tray, because one dimension is even."
+          "21 spaces, an odd total",
+          "12 spaces, an even total",
+          "9 spaces, an odd total",
+          "20 spaces, an even total"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The 3 × 4 tray, because one dimension is even.": "The 3 × 4 tray is even because 4 is even.",
-          "The 3 × 3 tray, because one dimension is even.": "It uses 4, but that belongs to the other tray.",
-          "The 3 × 4 tray, because both dimensions are odd.": "It says 3 and 4 are both odd, but 4 is even."
+          "9 spaces, an odd total": "This counts only the 3 × 3 tray and forgets the second tray.",
+          "12 spaces, an even total": "This counts only the 3 × 4 tray and forgets the first tray.",
+          "20 spaces, an even total": "This is one short of 9 + 12, miscounting the combined spaces."
          },
-         "explanation": "Both dimensions of the 3 × 3 tray are odd.",
+         "explanation": "The trays hold 3 × 3 = 9 and 3 × 4 = 12 spaces, because rows times columns gives each total, so together they hold 21 spaces, an odd total.",
          "f": [
           "3.1",
           "3.2",
@@ -36024,7 +36031,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch6-l3-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -41528,20 +41535,20 @@
           "deep",
           "triangle inequality"
          ],
-         "prompt": "Three toy rods measure 10 cm, 15 cm, and 30 cm. Can they form a triangle?",
+         "prompt": "Toy rods measure 10 cm, 15 cm and 30 cm. By how much does the longest rod exceed the sum of the other two?",
          "options": [
-          "Yes, because different lengths can always form a triangle.",
-          "No, because 15 cm is longer than 10 cm + 30 cm.",
-          "No, because 30 cm is longer than 10 cm + 15 cm.",
-          "Yes, because having a longest length makes a triangle."
+          "20 cm",
+          "25 cm",
+          "5 cm",
+          "45 cm"
          ],
          "answer": 2,
          "why": {
-          "No, because 15 cm is longer than 10 cm + 30 cm.": "This wrongly checks 15 cm but ignores the longest length.",
-          "Yes, because different lengths can always form a triangle.": "This mistakes being different for satisfying the triangle inequality.",
-          "Yes, because having a longest length makes a triangle.": "This wrongly thinks a longest length is enough to form a triangle."
+          "25 cm": "This is the sum of the shorter rods, not how far 30 cm passes it.",
+          "20 cm": "This compares 30 cm with 10 cm alone and forgets the 15 cm rod.",
+          "45 cm": "This adds the shorter rods to 30 cm instead of subtracting their sum from it."
          },
-         "explanation": "The smaller sum is below 30 cm, so the triangle inequality fails.",
+         "explanation": "The shorter rods add to 10 + 15 = 25 cm, because both must be compared with the longest, so 30 cm exceeds their sum by 5 cm and no triangle forms.",
          "f": [
           "3.2",
           "3.3",
@@ -44739,20 +44746,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A triangular badge has two equal sides. A child says, “It must be equilateral.” Which reply is best?",
+         "prompt": "A triangular badge has sides 5 cm, 5 cm and 8 cm. What is its perimeter, and what type is it by sides?",
          "options": [
-          "One right angle fits equilateral, because angles decide side lengths.",
-          "Different sides fit scalene, so two equal sides need not match.",
-          "Two equal sides fit isosceles; three equal sides fit equilateral.",
-          "Two equal sides fit equilateral, because matching sides prove all match."
+          "18 cm, equilateral",
+          "13 cm, isosceles",
+          "15 cm, equilateral",
+          "18 cm, isosceles"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Two equal sides fit equilateral, because matching sides prove all match.": "This confuses two equal sides with all three equal sides.",
-          "One right angle fits equilateral, because angles decide side lengths.": "This mixes an angle fact with a side-based classification.",
-          "Different sides fit scalene, so two equal sides need not match.": "This reverses the meanings of equal sides and different sides."
+          "15 cm, equilateral": "This prices all three sides as 5 cm, ignoring the 8 cm side.",
+          "18 cm, equilateral": "The perimeter is right, but equilateral needs all three sides equal, not two.",
+          "13 cm, isosceles": "This adds only 5 + 8, forgetting one of the equal sides."
          },
-         "explanation": "Two equal sides fit isosceles, while three equal sides fit equilateral.",
+         "explanation": "The perimeter is 5 + 5 + 8 = 18 cm, because all three sides are added, and two equal sides make it isosceles rather than equilateral.",
          "f": [
           "6.2",
           "6.3",
@@ -44783,7 +44790,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch7-l6-a1",
-         "focus": 1
+         "focus": 3
         }
        ],
        "topicScene": "media/ch7-l6-fs-qr-dia-cfe2e5.webp",
@@ -47599,20 +47606,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "The tortoise walks at 2/5 kilometre per hour. In 1/4 hour, it walks 2/20 kilometre. How far does it walk in 3/4 hour?",
+         "prompt": "The tortoise walks at 2/5 kilometre per hour for 3/4 hour. How far does it walk, in lowest terms?",
          "options": [
-          "four-twentieths of a kilometre",
-          "two-twentieths of a kilometre",
-          "six-twentieths of a kilometre",
-          "one-twentieth of a kilometre"
+          "3/10 km",
+          "2/15 km",
+          "8/15 km",
+          "5/9 km"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "one-twentieth of a kilometre": "It counts only one quarter-hour instead of three quarter-hours.",
-          "two-twentieths of a kilometre": "It counts two quarter-hours instead of three quarter-hours.",
-          "four-twentieths of a kilometre": "It doubles the distance instead of adding three equal quarter-hour parts."
+          "5/9 km": "This adds the fractions 3/4 and 2/5 instead of multiplying them.",
+          "2/15 km": "This multiplies by 1/3 instead of by the 3/4 hour walked.",
+          "8/15 km": "This flips 3/4 to 4/3 before multiplying, as in division."
          },
-         "explanation": "Three quarter-hours each add two-twentieths, making six-twentieths.",
+         "explanation": "Distance is 3/4 × 2/5 = 6/20 km, because numerators and denominators multiply, and cancelling by 2 gives 3/10 km.",
          "f": [
           "2.7",
           "2.8",
@@ -48293,20 +48300,20 @@
           "deep",
           "correct mistake"
          ],
-         "prompt": "A baker claims 14/15 times 25/42 gives 35/216. What should replace it?",
+         "prompt": "A baker multiplies 14/15 by 25/42. What is the product in lowest terms?",
          "options": [
-          "Use 14/25 from the two numerators.",
-          "Use 35/216 without cancelling.",
-          "Use 5/9 in lowest form.",
-          "Use 15/42 from the two denominators."
+          "5/18",
+          "14/25",
+          "35/216",
+          "5/9"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Use 35/216 without cancelling.": "This is the product of 5/12 and 7/18, not this pair.",
-          "Use 14/25 from the two numerators.": "This pairs the numerators and ignores the denominators.",
-          "Use 15/42 from the two denominators.": "This pairs the denominators and ignores the numerators."
+          "35/216": "This is the product of 5/12 and 7/18, a different pair of fractions.",
+          "14/25": "This pairs the two numerators and ignores both denominators.",
+          "5/18": "This cancels one factor too many, halving the correct product."
          },
-         "explanation": "Cancelling common factors gives 5/9, the product in lowest form.",
+         "explanation": "Cancelling 14 with 42 and 25 with 15 leaves 5/9, because common factors can be divided out before multiplying.",
          "f": [
           "3.5",
           "3.7",
@@ -48327,7 +48334,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch8-l3-a0",
-         "focus": 1
+         "focus": -1
         }
        ]
       },
@@ -53971,20 +53978,20 @@
           "deep",
           "reason"
          ],
-         "prompt": "A craft-stick frame has sides 40 cm, 60 cm, and 80 cm. Must you also measure its angles?",
+         "prompt": "One frame has sides 40 cm, 60 cm and 80 cm. A second has sides 80 cm, 40 cm and 60 cm. What is true?",
          "options": [
-          "Yes, the angles replace the side lengths.",
-          "No, only two side lengths are known.",
-          "No, all three side lengths are already known.",
-          "Yes, the angles must also be measured."
+          "Perimeter 200 cm, angles needed first",
+          "Perimeter 160 cm, congruent by SSS",
+          "Perimeter 180 cm, congruent by SSS",
+          "Perimeter 180 cm, angles needed first"
          ],
          "answer": 2,
          "why": {
-          "Yes, the angles must also be measured.": "This wrongly believes the angles must also be measured.",
-          "No, only two side lengths are known.": "This wrongly claims that only two side lengths were measured.",
-          "Yes, the angles replace the side lengths.": "This wrongly believes angles are needed instead of side lengths."
+          "Perimeter 180 cm, angles needed first": "The perimeter is right, but three matching sides already fix the triangle, so angles are not needed.",
+          "Perimeter 160 cm, congruent by SSS": "This adds the sides wrongly; 40 + 60 + 80 is 180, not 160.",
+          "Perimeter 200 cm, angles needed first": "This over-adds the sides and also asks for angles SSS does not need."
          },
-         "explanation": "All three side lengths are known.",
+         "explanation": "Both perimeters are 40 + 60 + 80 = 180 cm, because the same three lengths are added, and SSS means matching side lengths alone make the triangles congruent.",
          "f": [
           "2.1",
           "2.2"
@@ -54000,7 +54007,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch9-l2-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -55286,20 +55293,20 @@
           "deep",
           "predict size"
          ],
-         "prompt": "A sign maker uses the angles 30°, 70°, and 80°. What can the maker conclude about its size?",
+         "prompt": "A sign maker uses angles 30°, 70° and 80°. What do they add to, and is the sign's size fixed?",
          "options": [
-          "Many triangle sizes can use these angles.",
-          "Two triangle sizes can use these angles.",
-          "These angles cannot make any triangle.",
-          "The sign's size is fixed by these angles."
+          "180°, but the size can vary",
+          "170°, but the size can vary",
+          "190°, so the size is fixed",
+          "180°, so the size is fixed"
          ],
          "answer": 0,
          "why": {
-          "The sign's size is fixed by these angles.": "This confuses fixed angles with a fixed triangle size.",
-          "Two triangle sizes can use these angles.": "This limits the many possible triangles to only two.",
-          "These angles cannot make any triangle.": "This wrongly believes the three angles cannot form a triangle."
+          "180°, so the size is fixed": "The total is right, but fixed angles do not fix side lengths or size.",
+          "170°, but the size can vary": "This adds the angles wrongly; 30 + 70 + 80 is 180.",
+          "190°, so the size is fixed": "This over-adds the angles and treats angles as fixing the size."
          },
-         "explanation": "Many non-congruent triangles can use the same three angles.",
+         "explanation": "The angles add to 30° + 70° + 80° = 180°, because that is the triangle total, but the same angles can be drawn at many sizes, so size is not fixed.",
          "f": [
           "3.1",
           "3.2"
@@ -60912,20 +60919,20 @@
           "deep",
           "combine movements"
          ],
-         "prompt": "One path moves 5 units right, then 7 units left. Which other path ends at the same place?",
+         "prompt": "A path moves 5 units right, then 7 units left from the start. Where does it end?",
          "options": [
-          "5 left, then 7 right",
-          "7 left, then 5 right",
-          "7 right, then 5 left",
-          "5 left, then 7 left"
+          "12 units left",
+          "2 units right",
+          "2 units left",
+          "12 units right"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "5 left, then 7 right": "This path ends 2 units right, not 2 units left.",
-          "7 right, then 5 left": "This path also ends 2 units right, not 2 units left.",
-          "5 left, then 7 left": "Both movements are left, so the final position is not –2."
+          "2 units right": "This gets the distance 2 but flips the direction; the leftward move is larger.",
+          "12 units left": "This adds 5 and 7 as if both moves went left.",
+          "12 units right": "This adds the distances and then chooses the wrong direction as well."
          },
-         "explanation": "Both paths add to –2, because their signed movements match.",
+         "explanation": "Right is positive and left is negative, because signed movements carry direction, so +5 + (−7) = −2, which is 2 units left of the start.",
          "f": [
           "1.6",
           "1.7",
@@ -61827,15 +61834,15 @@
           "subtraction",
           "18"
          ],
-         "prompt": "Which number should you add when you subtract 18 from 7?",
+         "prompt": "Using tokens, a child works out 7 − 18 by adding the additive inverse of 18. What is the result?",
          "options": [
-          "−18",
-          "18",
-          "−7",
-          "0"
+          "−11",
+          "11",
+          "−25",
+          "25"
          ],
          "answer": 0,
-         "explanation": "You should add −18. This is because subtracting 18 means adding its additive inverse, and the additive inverse of 18 is −18.",
+         "explanation": "Subtracting 18 means adding −18, because −18 is the additive inverse of 18, so 7 + (−18) = −11.",
          "src": [
           {
            "ch": 10,
@@ -61847,12 +61854,12 @@
           }
          ],
          "why": {
-          "0": "This treats zero as the opposite of 18, though 18 and −18 are the numbers that add to zero.",
-          "18": "This adds the number being subtracted itself, while subtracting 18 means adding its additive inverse, −18.",
-          "−7": "This takes the opposite of the starting number 7, while subtracting 18 means adding the inverse of 18, −18."
+          "25": "This adds 18 instead of its inverse −18.",
+          "11": "This finds 18 − 7 = 11 but loses the negative sign.",
+          "−25": "This adds the sizes 7 and 18 and makes the total negative."
          },
-         "anchor": "mathematics-g7-ch10-l2-a6",
-         "focus": 0
+         "anchor": "mathematics-g7-ch10-l2-a1",
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -63151,20 +63158,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A negative multiplier of 4 removes 2 negative tokens on each turn. There are 4 turns. What product is shown?",
+         "prompt": "A negative multiplier removes 2 negative tokens on each of 4 turns. What product does (−4) × (−2) give?",
          "options": [
-          "The product is +2.",
-          "The product is +8.",
-          "The product is –8.",
-          "The product is +4."
+          "+2",
+          "+8",
+          "−8",
+          "+6"
          ],
          "answer": 1,
          "why": {
-          "The product is –8.": "It wrongly treats two negative multipliers like one negative multiplier.",
-          "The product is +4.": "It counts one group of 2 instead of four groups.",
-          "The product is +2.": "It counts four groups but only one token in each group."
+          "−8": "This treats two negative signs as giving a negative product.",
+          "+6": "This adds 4 and 2 instead of making four groups of 2.",
+          "+2": "This counts only one turn of removing 2 tokens."
          },
-         "explanation": "Removing 2 negative tokens four times gives a positive result, +8.",
+         "explanation": "Removing 2 negative tokens four times removes 8 negative tokens, because four groups of 2 make 8, so the product is +8.",
          "f": [
           "3.5",
           "3.8",
@@ -66970,20 +66977,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Two ropes are 12 feet and 16 feet long. They are cut into equal pieces with nothing left over. What is the longest piece he can cut?",
+         "prompt": "Ropes of 12 feet and 16 feet are cut into the longest equal pieces with nothing left over. How many pieces are cut in all?",
          "options": [
-          "6 feet",
-          "16 feet",
-          "8 feet",
-          "4 feet"
+          "7 pieces",
+          "8 pieces",
+          "6 pieces",
+          "4 pieces"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "6 feet": "6 fits the 12 feet rope only, so the other rope is left over.",
-          "8 feet": "8 fits the 16 feet rope only, so the first rope is left over.",
-          "16 feet": "16 is a factor of 16 only, and it is far too long for 12."
+          "4 pieces": "This is the length of each piece in feet, not the number of pieces.",
+          "6 pieces": "This counts 3 pieces from each rope, but the 16-foot rope gives 4 pieces.",
+          "8 pieces": "This halves both ropes twice instead of cutting by the 4-foot piece."
          },
-         "explanation": "Right: 4 is a common factor, and it is the greatest one.",
+         "explanation": "The longest piece is the HCF of 12 and 16, which is 4 feet, because 4 is their greatest common factor, so the ropes give 3 + 4 = 7 pieces.",
          "f": [
           "1.7",
           "1.10",
@@ -69879,20 +69886,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "30 and 72 are both even. A child says their HCF is 12. What is the HCF?",
+         "prompt": "The HCF of 30 and 72 is found from prime factors. How many times does that HCF divide into 72?",
          "options": [
-          "6",
-          "30",
-          "3",
-          "12"
+          "5 times",
+          "18 times",
+          "12 times",
+          "6 times"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "12": "12 divides 72 but not 30, so it is not common.",
-          "3": "3 is common but smaller than the true HCF.",
-          "30": "30 does not divide 72, so it is not common."
+          "5 times": "This is 30 ÷ 6, using the smaller number instead of 72.",
+          "6 times": "This repeats the HCF itself instead of dividing 72 by it.",
+          "18 times": "This divides 72 by 4, but 4 is not a factor of 30."
          },
-         "explanation": "6 is the largest common subpart of 30 and 72.",
+         "explanation": "The HCF of 30 and 72 is 6, because 6 is their largest common factor, so it divides into 72 exactly 72 ÷ 6 = 12 times.",
          "f": [
           "4.11",
           "4.12"
@@ -75071,15 +75078,15 @@
           "decimals",
           "products"
          ],
-         "prompt": "What is 2.25 multiplied by 8?",
+         "prompt": "One product is 2.25 × 8 and another is 0.25 × 8. How much larger is the first product than the second?",
          "options": [
           "18",
-          "2.25",
+          "16",
           "2",
-          "0.2"
+          "20"
          ],
-         "answer": 0,
-         "explanation": "Multiplying 2.25 by 8 gives 18.",
+         "answer": 1,
+         "explanation": "The products are 2.25 × 8 = 18 and 0.25 × 8 = 2, because eight lots of each are added, so the first is 18 − 2 = 16 larger.",
          "src": [
           {
            "ch": 12,
@@ -75087,9 +75094,9 @@
           }
          ],
          "why": {
-          "2": "That matches 0.25 × 8, but 2.25 is the larger factor and 2.25 × 8 gives 18.",
-          "0.2": "That is the product of 0.25 × 0.8, not of 2.25 and 8, which comes to 18.",
-          "2.25": "This treats 2.25 as unchanged by multiplying by 8, but the product is 18."
+          "18": "This is the first product itself, not how much larger it is.",
+          "2": "This is the second product itself, not the difference.",
+          "20": "This adds the two products instead of subtracting them."
          },
          "anchor": "mathematics-g7-ch12-l3-a1",
          "focus": -1
@@ -78750,20 +78757,20 @@
           "deep",
           "evaluate"
          ],
-         "prompt": "One extra day every fourth year is claimed to match Earth exactly. Which check shows the flaw?",
+         "prompt": "Four calendar years with one leap day total 1,461 days. Earth takes 1,460.9688 days. By how much does the calendar overshoot?",
          "options": [
-          "Four leap-year periods exactly match Earth's 1,460.9688 days.",
-          "Four leap-year periods exceed Earth's 1,460.9688 days.",
-          "One calendar year exactly matches Earth's 365.2422 days.",
-          "Four leap-year periods fall short of Earth's 1,460.9688 days."
+          "0.0312 days",
+          "1 day",
+          "0.9688 days",
+          "0.2422 days"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Four leap-year periods exactly match Earth's 1,460.9688 days.": "It misses the extra day in the fourth calendar year.",
-          "One calendar year exactly matches Earth's 365.2422 days.": "It compares only one year and misses the four-year extra day.",
-          "Four leap-year periods fall short of Earth's 1,460.9688 days.": "It gets the direction of the four-year difference backwards."
+          "0.9688 days": "This copies the decimal part of Earth's time instead of subtracting.",
+          "1 day": "This counts the whole leap day as overshoot, forgetting most of it was needed.",
+          "0.2422 days": "This is one year's extra part, not the four-year overshoot."
          },
-         "explanation": "Four leap-year periods are longer than Earth's 1,460.9688 days.",
+         "explanation": "The overshoot is 1,461 − 1,460.9688 = 0.0312 days, because the leap rule adds a full day for four lots of 0.2422 extra days.",
          "f": [
           "6.5",
           "6.6",
@@ -78784,7 +78791,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch12-l6-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -82415,20 +82422,20 @@
           "deep",
           "find median"
          ],
-         "prompt": "Poovizhi’s sorted heights are 118, 165, 170, 173 and 175 cm. Which reasoning finds the median?",
+         "prompt": "Sorted heights are 118, 165, 170, 173 and 175 cm. How far above the lowest height is the median?",
          "options": [
-          "170 cm, because it is the third of five values.",
-          "165 cm, because it is the second of five values.",
-          "173 cm, because it is the fourth of five values.",
-          "175 cm, because it is the last of five values."
+          "47 cm",
+          "52 cm",
+          "55 cm",
+          "57 cm"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "165 cm, because it is the second of five values.": "This chooses the second value instead of the middle value.",
-          "173 cm, because it is the fourth of five values.": "This chooses the fourth value instead of the middle value.",
-          "175 cm, because it is the last of five values.": "This chooses the last value instead of the middle value."
+          "47 cm": "This uses 165 cm, the second value, instead of the median 170 cm.",
+          "55 cm": "This uses 173 cm, the fourth value, instead of the median.",
+          "57 cm": "This uses 175 cm, the highest value, instead of the median."
          },
-         "explanation": "The third value is the middle of five sorted heights.",
+         "explanation": "The median is 170 cm, because it is the middle of five sorted values, so it sits 170 − 118 = 52 cm above the lowest height.",
          "f": [
           "3.3",
           "3.4",
@@ -82929,15 +82936,15 @@
           "mean",
           "range"
          ],
-         "prompt": "How does a low outlier affect the mean?",
+         "prompt": "Heights of 170, 173, 175 and a low outlier of 118 cm are averaged. What is the mean height?",
          "options": [
-          "The mean stays equal to the minimum.",
-          "The mean moves towards the lower end.",
-          "The mean stays close to the median.",
-          "The mean moves towards the higher end."
+          "159 cm",
+          "171.5 cm",
+          "170 cm",
+          "161 cm"
          ],
-         "answer": 1,
-         "explanation": "A low outlier pulls the mean towards the lower end.",
+         "answer": 0,
+         "explanation": "The mean is (170 + 173 + 175 + 118) ÷ 4 = 636 ÷ 4 = 159 cm, because the low outlier is included in the total and pulls the mean down.",
          "src": [
           {
            "ch": 13,
@@ -82945,9 +82952,9 @@
           }
          ],
          "why": {
-          "The mean moves towards the higher end.": "A low outlier pulls the mean down, so any shift is towards the lower end.",
-          "The mean stays equal to the minimum.": "A low outlier pulls the mean down, but an average need not become the smallest value.",
-          "The mean stays close to the median.": "Balanced data usually keeps mean near median, yet a low outlier pulls the mean down."
+          "171.5 cm": "This is the median of the four values, not their mean.",
+          "161 cm": "This comes from a total of 644, adding the heights wrongly.",
+          "170 cm": "This ignores the outlier and averages only the three taller heights, roughly."
          },
          "anchor": "mathematics-g7-ch13-l4-a1",
          "focus": 2
@@ -97128,20 +97135,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "In 11y + (–5) = 61, remove (–5). What appears on the other side?",
+         "prompt": "Solve 11y + (−5) = 61 by removing (−5) from both sides and then dividing. What is y?",
          "options": [
-          "Add 61 to the other side.",
-          "Subtract 61 from the other side.",
-          "Subtract 5 from the other side.",
-          "Add 5 to the other side."
+          "61",
+          "6",
+          "11",
+          "5"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Subtract 5 from the other side.": "The learner repeats the same subtraction instead of using the inverse.",
-          "Add 61 to the other side.": "The learner moves the constant 61 instead of removing (–5).",
-          "Subtract 61 from the other side.": "The learner moves the constant 61 with the wrong sign."
+          "5": "This stops at the removed term instead of solving for y.",
+          "11": "This repeats the coefficient of y instead of dividing by it.",
+          "61": "This repeats the right-hand side without undoing either operation."
          },
-         "explanation": "Removing (–5) makes its additive inverse, 5, appear.",
+         "explanation": "Removing (−5) gives 11y = 66, because subtracting (−5) adds 5 to 61, so dividing by 11 gives y = 6, and 11 × 6 − 5 = 61 checks it.",
          "f": [
           "4.3",
           "4.10"
@@ -97156,8 +97163,8 @@
            "p": 173
           }
          ],
-         "anchor": "mathematics-g7-ch15-l4-a1",
-         "focus": 0
+         "anchor": "mathematics-g7-ch15-l4-a7",
+         "focus": -1
         },
         {
          "type": "mcq",

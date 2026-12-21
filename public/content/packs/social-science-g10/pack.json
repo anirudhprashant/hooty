@@ -453,20 +453,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "Meera sorts things into two boxes. Box one: rice, fish, wood. Box two: wind, water, stones. Which rule is she using to sort?",
+         "prompt": "Meera puts rice, fish and wood in one box, and wind, water and stones in another. Her friend says she sorted by who owns each thing. Why is the friend wrong?",
          "options": [
-          "Things we use now and things we save for later.",
-          "Things that come from life and things that do not.",
-          "Things that can finish and things that cannot.",
-          "Things owned by one person and things owned by all."
+          "She sorted by development, because one box is ready to use and the other is still unused.",
+          "She sorted by ownership, because one box belongs to people and the other belongs to nature.",
+          "She sorted by origin, because one box comes from living things and the other does not.",
+          "She sorted by exhaustibility, because one box can be used up and the other cannot."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Things that can finish and things that cannot.": "Confuses origin with exhaustibility; wind and water can also finish in a sense.",
-          "Things owned by one person and things owned by all.": "Confuses origin with ownership; nothing here is about who owns them.",
-          "Things we use now and things we save for later.": "Confuses origin with status of development; nothing here is about saving."
+          "She sorted by ownership, because one box belongs to people and the other belongs to nature.": "Ownership would split things by who they belong to, not by whether they come from living things.",
+          "She sorted by exhaustibility, because one box can be used up and the other cannot.": "Exhaustibility asks whether a resource can run out, which is not the split between these two boxes.",
+          "She sorted by development, because one box is ready to use and the other is still unused.": "Status of development asks how far a resource is developed, not whether it comes from life."
          },
-         "explanation": "Correct: rice, fish and wood are biotic; wind, water and stones are abiotic.",
+         "explanation": "Resources can be sorted by origin, exhaustibility, ownership or status of development, and Meera's boxes split living-origin things from non-living ones, so origin is the basis she used because the split follows where each thing comes from.",
          "f": [
           "1.8"
          ],
@@ -1159,14 +1159,15 @@
           "planning",
           "strategy"
          ],
-         "prompt": "You have one cake and many friends. Why do you cut it carefully instead of grabbing a big piece? Planning resources works the same way. What is planning?",
+         "prompt": "A district is rich in forests but poor in water. Its officers list and map both, build skills and technology, and link their plan to national goals. A student says this is not planning because nothing is banned. What should the class say?",
          "options": [
-          "A way to use all resources before tomorrow",
-          "A rule that stops people from using resources",
-          "A widely accepted strategy for judicious use of resources"
+          "It is planning, because planning guides wise use rather than banning use.",
+          "It is not planning, because planning means stopping people from using resources.",
+          "It is planning, but the district needs to become rich in its resources first.",
+          "It is not planning, because planning means using resources as fast as possible."
          ],
-         "answer": 2,
-         "explanation": "Planning is the accepted way to use resources wisely, just like sharing the cake fairly.",
+         "answer": 0,
+         "explanation": "Planning means listing resources, mapping them, building skills and technology, and linking plans to national goals, so the officers are planning because they are organising wise use of unevenly spread resources.",
          "src": [
           {
            "ch": 1,
@@ -1174,8 +1175,9 @@
           }
          ],
          "why": {
-          "A way to use all resources before tomorrow": "Planning aims to meet today's needs without harming tomorrow, so using everything before tomorrow is its opposite.",
-          "A rule that stops people from using resources": "Planning lists, maps, builds skills, and links plans to national goals; it guides use rather than banning it."
+          "It is not planning, because planning means stopping people from using resources.": "Planning guides use; it does not ban people from using resources altogether.",
+          "It is not planning, because planning means using resources as fast as possible.": "Using everything fast is over-use, which the lesson says harms people and nature.",
+          "It is planning, but the district needs to become rich in its resources first.": "Planning is needed precisely because resources are spread unevenly between regions."
          },
          "anchor": "social-science-g10-ch1-l3-a7",
          "focus": -1
@@ -3962,15 +3964,15 @@
           "producers",
           "dependence"
          ],
-         "prompt": "Why do all other living beings depend on forests?",
+         "prompt": "A student says humans stand outside the web of life and forests matter only as timber. Which reply fits the lesson best?",
          "options": [
-          "Because forests are the whole web",
-          "Because forests are primary producers",
-          "Because forests get their food from animals",
-          "Because humans are the whole web"
+          "Plants form the web by themselves, so animals and humans sit outside it.",
+          "Humans are the whole web, and forests matter when people cut them.",
+          "Humans are part of the web, and forests matter because they are primary producers in it.",
+          "Forests are the whole web, and humans depend on nothing else in nature."
          ],
-         "answer": 1,
-         "explanation": "Correct! As primary producers, forests support every other living being in the web.",
+         "answer": 2,
+         "explanation": "Humans and all living organisms form one complex web, and forests play a key role in that ecological system as primary producers, so other living beings depend on forests because of that producing role.",
          "src": [
           {
            "ch": 2,
@@ -3982,12 +3984,12 @@
           }
          ],
          "why": {
-          "Because humans are the whole web": "Humans are just one part of the web of living things, not the entire web.",
-          "Because forests are the whole web": "Forests are part of the web of life, which is formed by living organisms together.",
-          "Because forests get their food from animals": "Forests are primary producers that make their own food, so other living beings depend on them."
+          "Humans are the whole web, and forests matter when people cut them.": "Humans are only a part of the web, not the whole of it.",
+          "Forests are the whole web, and humans depend on nothing else in nature.": "Forests are primary producers within the web, not the whole web by themselves.",
+          "Plants form the web by themselves, so animals and humans sit outside it.": "The web includes humans and all living organisms, not plants alone."
          },
          "anchor": "social-science-g10-ch2-l1-a1",
-         "focus": 3
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -4476,6 +4478,38 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "social-science-g10-ch2-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "endangered species",
+          "hunting",
+          "trade"
+         ],
+         "prompt": "Hunters are killing a rare species and traders are selling its parts. Conservationists in the 1960s and 1970s ask for a national wildlife protection programme. Which pair of actions matches what that programme aimed to do?",
+         "options": [
+          "Make conservation essential and ask hunters to breed animals.",
+          "Save life support systems and allow hunting of rare species.",
+          "Protect genetic variety and let trade in wild species go on freely.",
+          "Ban hunting and restrict trade in endangered species."
+         ],
+         "answer": 3,
+         "explanation": "The programme aimed to protect endangered species by banning hunting and restricting trade, so those two actions match because they stop both the killing and the selling that put species at risk.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 14
+          }
+         ],
+         "why": {
+          "Make conservation essential and ask hunters to breed animals.": "Fast decline made conservation essential; the programme itself banned hunting and restricted trade.",
+          "Protect genetic variety and let trade in wild species go on freely.": "Protecting genetic variety is a reason for conservation, but the programme also restricted trade.",
+          "Save life support systems and allow hunting of rare species.": "Saving life support systems is a goal of conservation, not a licence to keep hunting rare species."
+         },
+         "anchor": "social-science-g10-ch2-l2-a1",
+         "focus": 3
+        },
+        {
          "type": "matchpairs",
          "id": "social-science-g10-ch2-l2-a5",
          "difficulty": 2,
@@ -4516,36 +4550,6 @@
          ],
          "anchor": "social-science-g10-ch2-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g10-ch2-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "endangered species",
-          "hunting",
-          "trade"
-         ],
-         "prompt": "What did the wildlife protection programme do to save endangered species?",
-         "options": [
-          "It made conservation essential",
-          "Banned hunting and restricted trade",
-          "It helped animals breed well"
-         ],
-         "answer": 1,
-         "explanation": "Correct! Banning hunting and restricting trade helped protect endangered species.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 14
-          }
-         ],
-         "why": {
-          "It helped animals breed well": "Good breeding is tied to genetic variety on the page, not to the protection programme conservationists requested.",
-          "It made conservation essential": "Fast decline made conservation essential, while conservationists asked for the protection programme."
-         },
-         "anchor": "social-science-g10-ch2-l2-a1",
-         "focus": 3
         },
         {
          "type": "truefalse",
@@ -5493,14 +5497,15 @@
           "reserved",
           "conservation"
          ],
-         "prompt": "Why are reserved forests so special?",
+         "prompt": "Three forest patches are described to a class: one is most valuable for conservation, one is kept safe from further loss, and one is other forest and wasteland. A student calls the wasteland patch reserved forest. What is the mistake?",
          "options": [
-          "They are most valuable for conservation",
-          "They are other forests and wastelands",
-          "They are the newest forests in India"
+          "Reserved forest means the newest forest, so none of the three patches qualifies.",
+          "Reserved forest is the patch kept safe from further loss, not the wasteland patch.",
+          "All three patches are reserved forest, because the government manages most forest land.",
+          "Reserved forest is the patch most valuable for conservation, not the wasteland patch."
          ],
-         "answer": 0,
-         "explanation": "Reserved forests are the most valuable ones for conservation of nature.",
+         "answer": 3,
+         "explanation": "Reserved forests are most valuable for conservation, protected forests are kept safe from further loss, and unclassed forests are other forests and wastelands, so the wasteland patch is unclassed because that is the lesson's name for it.",
          "src": [
           {
            "ch": 2,
@@ -5508,11 +5513,12 @@
           }
          ],
          "why": {
-          "They are other forests and wastelands": "The page says unclassed forests are other forests and wastelands; reserved forests are the most valuable for conservation.",
-          "They are the newest forests in India": "The page gives conservation value as the special reason, not the age or newness of a forest."
+          "Reserved forest is the patch kept safe from further loss, not the wasteland patch.": "Kept safe from further loss describes protected forests, which is a separate category.",
+          "Reserved forest means the newest forest, so none of the three patches qualifies.": "The lesson gives conservation value as the mark of reserved forests, not newness.",
+          "All three patches are reserved forest, because the government manages most forest land.": "Government management does not merge the three categories into one."
          },
          "anchor": "social-science-g10-ch2-l4-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -5619,14 +5625,15 @@
           "depletion",
           "permanent"
          ],
-         "prompt": "What does it mean when protected forest land is saved from further depletion?",
+         "prompt": "Officials mark a forest as protected and say it must be saved from further depletion. A villager asks whether this means the land will now be handed to private owners. Which answer is right?",
          "options": [
-          "It will be given to private people to own",
-          "It will not be used up and lost any more",
-          "It will be counted as unclassified forest"
+          "Yes, because protected forest is given to private people to own and manage.",
+          "Yes, because saving land from depletion means selling it before it loses value.",
+          "No, because protected forest is renamed unclassed forest and left as wasteland.",
+          "No, because protected forest is kept safe so it is not used up and lost further."
          ],
-         "answer": 1,
-         "explanation": "Depletion means loss. Protected forests are kept safe so they are not used up further.",
+         "answer": 3,
+         "explanation": "Protected forests are kept safe from further loss, so saving one from depletion means stopping it being used up further, because depletion is loss and protection works against that loss.",
          "src": [
           {
            "ch": 2,
@@ -5634,8 +5641,9 @@
           }
          ],
          "why": {
-          "It will be given to private people to own": "The page says much is government-owned or managed and protected forests are kept safe from loss, not given to private owners.",
-          "It will be counted as unclassified forest": "Protected forests are a separate category kept safe from loss; unclassed forests are the other forests and wastelands."
+          "Yes, because protected forest is given to private people to own and manage.": "Much forest land is owned or managed by the government; protection does not hand it to private owners.",
+          "No, because protected forest is renamed unclassed forest and left as wasteland.": "Unclassed forests are the other forests and wastelands, a separate category from protected forests.",
+          "Yes, because saving land from depletion means selling it before it loses value.": "Selling the land would not save it from being used up and lost."
          },
          "anchor": "social-science-g10-ch2-l4-a1",
          "focus": -1
@@ -8359,15 +8367,15 @@
           "potable water"
          ],
          "title": "The Jal Jeevan Mission",
-         "prompt": "What does Jal Jeevan Mission aim to provide to every rural household?",
+         "prompt": "A rural household still fetches drinking water from far away. A mission promises it safe piped water at home, with a regular supply target per person each day. Which mission is this, and what does potable mean here?",
          "options": [
-          "Power for factories",
-          "Water for cities",
-          "Rainwater for farms",
-          "Potable piped water"
+          "Jal Jeevan Mission, and potable means safe to drink.",
+          "Jal Jeevan Mission, and potable means rainwater kept for farms.",
+          "Atal Jal, and potable means stored for factory use.",
+          "Atal Bhujal Yojana, and potable means water supplied to cities."
          ],
-         "answer": 3,
-         "explanation": "Jal Jeevan Mission aims to provide every rural household with potable piped water.",
+         "answer": 0,
+         "explanation": "Jal Jeevan Mission seeks piped water for rural households and potable means safe to drink, so the promise matches that mission because it is about safe drinking water reaching rural homes.",
          "src": [
           {
            "ch": 3,
@@ -8375,12 +8383,12 @@
           }
          ],
          "why": {
-          "Rainwater for farms": "This focuses on farms, but the page says the mission seeks piped water for rural households.",
-          "Power for factories": "This treats the mission as industrial power supply, but the page ties it to piped water for rural households.",
-          "Water for cities": "This directs the mission to cities, while the page says it seeks piped water for rural households."
+          "Atal Jal, and potable means stored for factory use.": "Atal Jal is about smart water management, not the rural household piped-water promise.",
+          "Jal Jeevan Mission, and potable means rainwater kept for farms.": "Potable means safe to drink, not rainwater stored for farms.",
+          "Atal Bhujal Yojana, and potable means water supplied to cities.": "Atal Bhujal Yojana seeks a shift from consumption to conservation, and potable does not mean city-only water."
          },
          "anchor": "social-science-g10-ch3-l2-a1b",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -11632,15 +11640,15 @@
           "soil-fertility",
           "land"
          ],
-         "prompt": "What makes farmers move to and clear a fresh patch of land?",
+         "prompt": "A family farms a small patch with simple tools. After some seasons the harvests shrink even though their tools still work and people still need food. They clear a fresh patch. Why did they move?",
          "options": [
-          "When raw materials run out",
-          "When simple tools wear out",
-          "When food consumption falls",
-          "When soil fertility falls"
+          "Simple tools had worn out and could not be replaced.",
+          "Soil fertility had fallen on the old patch.",
+          "Raw materials for industries had run out nearby.",
+          "Food consumption in the village had fallen sharply."
          ],
-         "answer": 3,
-         "explanation": "Farmers move to and clear a fresh patch when soil fertility falls.",
+         "answer": 1,
+         "explanation": "Primitive subsistence farming uses small patches and simple tools, and farmers move to a fresh patch when soil fertility falls, so this family moved because the old soil could no longer support good harvests.",
          "src": [
           {
            "ch": 4,
@@ -11648,9 +11656,9 @@
           }
          ],
          "why": {
-          "When food consumption falls": "This ties movement to how much food people eat, while the page ties it to the soil losing fertility.",
-          "When simple tools wear out": "Simple tools are part of primitive farming here, but the page gives falling soil fertility as the reason for moving.",
-          "When raw materials run out": "It links moving to industry's raw materials, but the page says falling soil fertility makes farmers shift."
+          "Raw materials for industries had run out nearby.": "Raw materials for industries are a product of agriculture, not the reason these farmers move.",
+          "Food consumption in the village had fallen sharply.": "People still needing food rules out falling consumption as the cause.",
+          "Simple tools had worn out and could not be replaced.": "Their tools still work, so worn-out tools do not explain the move."
          },
          "anchor": "social-science-g10-ch4-l1-a1",
          "focus": -1
@@ -15242,6 +15250,43 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "social-science-g10-ch5-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "toothpaste",
+          "mica",
+          "cleaning"
+         ],
+         "title": "Toothpaste sparkle",
+         "prompt": "A toothpaste tube lists silica, limestone, fluorite and mica. A student says fluorite must be the ingredient that makes the paste sparkle. Why is she wrong?",
+         "options": [
+          "Silica adds the sparkle, while mica helps clean the teeth.",
+          "Fluorite adds the sparkle, while limestone adds the shine.",
+          "Limestone adds the sparkle, while silica provides fluoride.",
+          "Mica adds the sparkle, while fluorite provides fluoride."
+         ],
+         "answer": 3,
+         "explanation": "Silica and limestone help toothpaste clean teeth, fluorite provides fluoride, and mica adds sparkle, so the sparkle comes from mica because that is the job the lesson gives it.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 42
+          },
+          {
+           "ch": 5,
+           "p": 42
+          }
+         ],
+         "why": {
+          "Silica adds the sparkle, while mica helps clean the teeth.": "Silica helps clean teeth; sparkle is mica's job in the lesson.",
+          "Limestone adds the sparkle, while silica provides fluoride.": "Limestone helps clean teeth and fluorite, not silica, provides fluoride.",
+          "Fluorite adds the sparkle, while limestone adds the shine.": "Fluorite provides fluoride; it is not the sparkle ingredient."
+         },
+         "anchor": "social-science-g10-ch5-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "social-science-g10-ch5-l1-a6",
          "difficulty": 2,
@@ -15332,43 +15377,6 @@
          },
          "anchor": "social-science-g10-ch5-l1-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "social-science-g10-ch5-l1-a8",
-         "difficulty": 3,
-         "tags": [
-          "food",
-          "life processes",
-          "minerals"
-         ],
-         "title": "Minerals and life",
-         "prompt": "Which statement best shows that minerals are part of life?",
-         "options": [
-          "Minerals in food are just flavour components and do not support life processes.",
-          "Life processes need minerals, which come from drinking water rather than food.",
-          "Food contains minerals, and life processes need them",
-          "The minerals used in life processes come from rocks, not from food."
-         ],
-         "answer": 2,
-         "explanation": "Food contains minerals, and life processes need them.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 42
-          },
-          {
-           "ch": 5,
-           "p": 42
-          }
-         ],
-         "why": {
-          "Minerals in food are just flavour components and do not support life processes.": "This treats food minerals as flavour alone, but life processes cannot take place without minerals.",
-          "Life processes need minerals, which come from drinking water rather than food.": "This assumes water is the source, but food also contains the minerals life processes need.",
-          "The minerals used in life processes come from rocks, not from food.": "This looks to rocks for these minerals, but food also contains minerals needed for life processes."
-         },
-         "anchor": "social-science-g10-ch5-l1-a1",
-         "focus": 3
         },
         {
          "type": "dragorder",
@@ -28003,15 +28011,15 @@
           "average income",
           "population"
          ],
-         "prompt": "Why can total income be a poor comparison when populations differ?",
+         "prompt": "Country A has a much larger total income than Country B, but also many more people. A student declares A richer for every person. Why does that conclusion not follow?",
          "options": [
-          "It does not show what an average person may earn.",
-          "It does not show what is fair for everyone.",
-          "It does not show how the comparison criterion was chosen.",
-          "It does not show which national development ideas conflict."
+          "Average income is useless, so total income is the fair comparison.",
+          "Population size does not affect income comparisons between two countries.",
+          "Total income shows fairness, so A's people are equally rich.",
+          "Total income hides what an average person may earn when populations differ."
          ],
-         "answer": 0,
-         "explanation": "Comparing total incomes does not show what an average person may earn.",
+         "answer": 3,
+         "explanation": "Total income is less useful when populations differ, and average or per capita income helps compare what people may earn, so the student's claim fails because a big total spread over many people may leave each person with little.",
          "src": [
           {
            "ch": 8,
@@ -28023,9 +28031,9 @@
           }
          ],
          "why": {
-          "It does not show how the comparison criterion was chosen.": "This treats the issue as choosing a criterion, but the page says differing populations make total income hide what an average person may earn.",
-          "It does not show which national development ideas conflict.": "This looks at which development ideas conflict, but the page says differing populations make total income hide what an average person may earn.",
-          "It does not show what is fair for everyone.": "This asks whether total income is fair for everyone, but the page says differing populations make it hide what an average person may earn."
+          "Total income shows fairness, so A's people are equally rich.": "Total income says nothing about fairness for everyone in the country.",
+          "Average income is useless, so total income is the fair comparison.": "Average income is the tool the lesson gives for comparing what people may earn.",
+          "Population size does not affect income comparisons between two countries.": "Differing populations are exactly why total income misleads here."
          },
          "anchor": "social-science-g10-ch8-l2-a1",
          "focus": -1
@@ -31808,15 +31816,15 @@
           "total production"
          ],
          "title": "Avoiding Repeated Values",
-         "prompt": "Why are intermediate goods not counted separately in total production?",
+         "prompt": "A baker buys flour, uses it up making bread, and sells the bread. An accountant wants to count both the flour and the bread in total production. Why would that be wrong?",
          "options": [
-          "They would remove the value of final goods.",
-          "They would ignore the country's final production.",
-          "They would change the prices of all goods.",
-          "Counting them separately would repeat the same value."
+          "Counting flour would change the price of goods in the country.",
+          "The flour's value would be counted again inside the bread's value.",
+          "The bread is an intermediate good, so the flour should count instead.",
+          "The flour would remove the value of the bread from the total."
          ],
-         "answer": 3,
-         "explanation": "Counting them separately would count the same value many times.",
+         "answer": 1,
+         "explanation": "Intermediate goods are used up while making final goods, and GDP counts final goods and services, so counting the flour separately repeats the same value because that value already sits inside the bread.",
          "src": [
           {
            "ch": 9,
@@ -31828,12 +31836,12 @@
           }
          ],
          "why": {
-          "They would remove the value of final goods.": "Intermediate goods are used up while making final goods, so counting them does not subtract the final value.",
-          "They would change the prices of all goods.": "The page links intermediate goods to being used up in production, not to changing prices across the economy.",
-          "They would ignore the country's final production.": "GDP is defined by final goods and services, so the excluded items are the used-up intermediate ones, not final production."
+          "The flour would remove the value of the bread from the total.": "Counting the flour would add its value twice, not remove the bread's value.",
+          "Counting flour would change the price of goods in the country.": "The problem is double counting, not prices changing across the economy.",
+          "The bread is an intermediate good, so the flour should count instead.": "Bread sold to buyers is the final good; flour used up in making it is intermediate."
          },
          "anchor": "social-science-g10-ch9-l2-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -35635,15 +35643,15 @@
           "cash",
           "banking system"
          ],
-         "prompt": "What can happen during a cheque transaction?",
+         "prompt": "A buyer pays a shopkeeper with a cheque instead of notes. No cash changes hands, yet the shopkeeper accepts it. How can this payment work?",
          "options": [
-          "Cash can be left out",
-          "The bank lends the cheque amount",
-          "Cash is exchanged",
-          "The cheque earns interest"
+          "The shopkeeper waits until the buyer brings cash later.",
+          "The bank pays from its own cash and does not touch the account.",
+          "The cheque tells the buyer's bank to pay the sum from the buyer's account.",
+          "The cheque works when cash is exchanged at the same time."
          ],
-         "answer": 0,
-         "explanation": "A cheque transaction can be completed without exchanging any cash.",
+         "answer": 2,
+         "explanation": "A cheque tells a bank to pay a sum from an account, and cheques can work without exchanging cash, so the payment works because the bank moves the money from the buyer's account.",
          "src": [
           {
            "ch": 10,
@@ -35655,12 +35663,12 @@
           }
          ],
          "why": {
-          "Cash is exchanged": "This assumes a cheque moves cash between people, but a cheque can work with no cash exchanged.",
-          "The cheque earns interest": "A cheque is an instruction to pay from an account; it does not earn interest like a deposit.",
-          "The bank lends the cheque amount": "A cheque tells a bank to pay from an account; it is not a loan from the bank."
+          "The cheque works when cash is exchanged at the same time.": "Cheques can work without exchanging cash, so cash need not change hands.",
+          "The shopkeeper waits until the buyer brings cash later.": "The cheque itself is the payment instruction, not a promise to bring cash later.",
+          "The bank pays from its own cash and does not touch the account.": "The sum is paid from the buyer's account, not from the bank's own money."
          },
          "anchor": "social-science-g10-ch10-l2-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -35745,15 +35753,15 @@
           "borrowers",
           "depositors"
          ],
-         "prompt": "How do banks earn money?",
+         "prompt": "A bank pays depositors one rate of interest and charges borrowers a higher rate. It keeps only a small part of deposits as cash and lends most of them. Where does its earning come from?",
          "options": [
-          "Paying depositors more interest than borrowers pay",
-          "Charging every borrower the same low interest",
-          "Charging borrowers more interest than depositors pay",
-          "Keeping most deposits as idle cash"
+          "Keeping most deposits as idle cash in the bank's vault.",
+          "Charging every borrower the same low rate of interest.",
+          "The gap between the interest borrowers pay and the interest depositors receive.",
+          "Paying depositors more interest than borrowers are charged."
          ],
          "answer": 2,
-         "explanation": "Banks charge borrowers more interest than they pay depositors.",
+         "explanation": "Banks connect depositors with borrowers and earn money from the interest gap, so the earning comes from charging borrowers more than depositors are paid because that difference is what the bank keeps.",
          "src": [
           {
            "ch": 10,
@@ -35765,9 +35773,9 @@
           }
          ],
          "why": {
-          "Paying depositors more interest than borrowers pay": "This reverses the interest gap, since the page says banks earn by taking in more interest from borrowers than they pay depositors.",
-          "Keeping most deposits as idle cash": "This leaves most deposits sitting unused, while the page says banks keep only a small part as cash and lend most deposits.",
-          "Charging every borrower the same low interest": "This assumes a single low borrower rate is the profit source, but the page says banks earn from the gap between borrower and depositor interest."
+          "Keeping most deposits as idle cash in the bank's vault.": "Banks keep only a small part of deposits as cash and lend most of them.",
+          "Paying depositors more interest than borrowers are charged.": "Paying depositors more than borrowers pay would lose money, not earn it.",
+          "Charging every borrower the same low rate of interest.": "One low rate for all borrowers is not the source; the gap between the two rates is."
          },
          "anchor": "social-science-g10-ch10-l2-a1",
          "focus": -1
@@ -46291,15 +46299,15 @@
           "defined territory"
          ],
          "title": "The Meaning of Nation-State",
-         "prompt": "Which description fits a nation-state?",
+         "prompt": "One land is ruled by a dynasty over several national groups. Another has one central power controlling a defined territory. A third people's groups are not yet united. Which one fits a nation-state?",
          "options": [
-          "One dynasty rules separate national groups.",
-          "Several separate rulers share power over the same land.",
-          "A people not yet one nation.",
-          "One central power controls a defined territory."
+          "The land where several rulers share power over the same territory.",
+          "The land ruled by a dynasty over several national groups.",
+          "The land whose people are not yet united as one nation.",
+          "The land with one central power controlling a defined territory."
          ],
          "answer": 3,
-         "explanation": "A nation-state has one central power controlling a defined territory.",
+         "explanation": "A nation-state has one central power controlling a defined territory, and nation-states replaced old multi-national dynastic empires, so the second land fits because it matches both parts of that description.",
          "src": [
           {
            "ch": 13,
@@ -46311,9 +46319,9 @@
           }
          ],
          "why": {
-          "Several separate rulers share power over the same land.": "That describes the old dynastic setup the page says nation-states replaced, not a nation-state.",
-          "A people not yet one nation.": "The page says German peoples were not yet one nation, which is why they were not yet a nation-state.",
-          "One dynasty rules separate national groups.": "That is the old multi-national dynastic empire the page says nation-states replaced."
+          "The land ruled by a dynasty over several national groups.": "A dynasty ruling several national groups is the old empire nation-states replaced.",
+          "The land whose people are not yet united as one nation.": "A people not yet united, like the German peoples in the lesson, is not yet a nation-state.",
+          "The land where several rulers share power over the same territory.": "Several rulers over one territory is not one central power."
          },
          "anchor": "social-science-g10-ch13-l1-a1",
          "focus": 3
@@ -50282,15 +50290,15 @@
           "famines"
          ],
          "title": "Failed Crops",
-         "prompt": "What did failed crops cause in many parts of India?",
+         "prompt": "During the First World War years, prices doubled and many families already struggled to buy food. Then crops failed in many parts of India. What did the failed crops add to this hardship?",
          "options": [
-          "Lower food prices",
-          "Greater tax collection",
-          "Acute food shortages",
-          "Anger at forced recruitment"
+          "Greater tax collection from villages with no harvest.",
+          "Acute food shortages in many parts of India.",
+          "Lower food prices that eased family budgets.",
+          "Anger that came from forced recruitment."
          ],
-         "answer": 2,
-         "explanation": "Failed crops caused acute food shortages in many parts of India.",
+         "answer": 1,
+         "explanation": "Failed crops brought food shortages while prices had doubled between 1913 and 1918, so crop failure deepened hardship because families faced scarce food at doubled prices.",
          "src": [
           {
            "ch": 14,
@@ -50298,12 +50306,12 @@
           }
          ],
          "why": {
-          "Greater tax collection": "This links crop failure to revenue, while the page connects failed crops to food shortages and records higher taxes separately.",
-          "Lower food prices": "Cheaper food is what this assumes, but the page says prices doubled and failed crops caused shortages.",
-          "Anger at forced recruitment": "The page ties anger to forced recruitment, while failed crops brought acute food shortages."
+          "Lower food prices that eased family budgets.": "Prices doubled in this period; failed crops did not make food cheaper.",
+          "Greater tax collection from villages with no harvest.": "Higher taxes financed the war, but failed crops are linked to food shortages.",
+          "Anger that came from forced recruitment.": "Forced recruitment caused anger, but that was a separate hardship from crop failure."
          },
          "anchor": "social-science-g10-ch14-l1-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -54255,15 +54263,15 @@
           "disease",
           "ireland"
          ],
-         "prompt": "What happened to the potato crop in the mid-1840s?",
+         "prompt": "In the mid-1840s a potato crop was struck and ruined, putting food supplies in danger. What ruined the crop?",
          "options": [
-          "Trade enlarged it.",
-          "Disease destroyed it.",
-          "Rain improved it.",
-          "Salt protected it."
+          "Rain improved the potato crop too much.",
+          "Trade enlarged the potato crop beyond use.",
+          "Disease destroyed the potato crop.",
+          "Salt protected the potato crop from harm."
          ],
-         "answer": 1,
-         "explanation": "Poor Irish peasants depended on potatoes. Disease destroyed their crop in the mid-1840s.",
+         "answer": 2,
+         "explanation": "Disease destroyed the potato crop in the mid-1840s, so the danger to food supplies came from that destruction because the crop itself was lost.",
          "src": [
           {
            "ch": 15,
@@ -54275,9 +54283,9 @@
           }
          ],
          "why": {
-          "Trade enlarged it.": "The page says American crops transformed trade and lives, not that trade made the potato crop larger.",
-          "Rain improved it.": "Rain is assumed to help the potato crop, while the page only says American crops transformed trade and lives.",
-          "Salt protected it.": "Salt is treated as protection, but the page says American crops transformed trade and lives, not potato storage."
+          "Trade enlarged the potato crop beyond use.": "American crops transformed trade and lives, but trade did not ruin this crop.",
+          "Rain improved the potato crop too much.": "Rain improving the crop would help food supplies, not endanger them.",
+          "Salt protected the potato crop from harm.": "Salt protecting the crop is the opposite of the crop being destroyed."
          },
          "anchor": "social-science-g10-ch15-l1-a1",
          "focus": 4
@@ -58684,20 +58692,20 @@
           "deep",
           "apply rule"
          ],
-         "prompt": "A town rule lets only old guild members start new businesses. What will likely happen?",
+         "prompt": "Town guilds block new merchants from setting up in town, yet demand for goods keeps growing. Merchants begin supplying money to peasants and artisans in the countryside instead. What is happening?",
          "options": [
-          "Peasants may stop making goods for rural merchants.",
-          "New merchants may move to production in the countryside.",
-          "Common lands may become open fields for peasants.",
-          "New merchants may take over the old town guilds."
+          "Merchants have given up trade, because countryside work needs no money.",
+          "Production has stopped, because goods are made inside towns.",
+          "Production is moving to the countryside, financed by merchants who live in towns.",
+          "Peasants have taken over the town guilds and now rule the towns."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "New merchants may take over the old town guilds.": "Guild restrictions did not let new merchants take over guilds.",
-          "Peasants may stop making goods for rural merchants.": "Blocked merchants may still need rural workers to produce goods.",
-          "Common lands may become open fields for peasants.": "Enclosure removed common lands rather than restoring them."
+          "Production has stopped, because goods are made inside towns.": "Production continued in the countryside; it did not stop when towns were blocked.",
+          "Peasants have taken over the town guilds and now rule the towns.": "Peasants and artisans made the goods; they did not take over the guilds.",
+          "Merchants have given up trade, because countryside work needs no money.": "Merchants supplied the money, so countryside production still depended on their finance."
          },
-         "explanation": "Blocked merchants can finance production in the countryside.",
+         "explanation": "European merchants supplied money to peasants and artisans, and most production was carried out in the countryside even though merchants lived in towns, so blocked merchants shifted production outward because the countryside could make the goods.",
          "f": [
           "1.8",
           "1.9",
@@ -58723,7 +58731,7 @@
           }
          ],
          "anchor": "social-science-g10-ch16-l1-a1",
-         "focus": 4
+         "focus": 3
         },
         {
          "type": "mcq",
@@ -62783,15 +62791,15 @@
           "merchants",
           "students"
          ],
-         "prompt": "Why did merchants and students buy printed copies?",
+         "prompt": "A student can buy a handwritten copy on costly material or a printed copy of the same text for much less. Demand for books is growing faster than copyists can supply. Why do merchants and students choose printed copies?",
          "options": [
-          "They were rare imports",
-          "They were cheaper",
-          "They used costly vellum",
-          "They were handwritten"
+          "Printed copies were handwritten by skilled copyists.",
+          "Printed books were cheaper than handwritten ones.",
+          "Printed copies used costly vellum for their pages.",
+          "Printed copies were rare imports from distant lands."
          ],
          "answer": 1,
-         "explanation": "Merchants and students bought cheaper printed copies.",
+         "explanation": "Printed books were cheaper than handwritten ones and demand grew too quickly for manuscripts, so buyers chose print because it cost less while copyists could not keep up.",
          "src": [
           {
            "ch": 17,
@@ -62803,12 +62811,12 @@
           }
          ],
          "why": {
-          "They were handwritten": "This treats printed copies as handwritten, but the page says printed books were cheaper than handwritten ones.",
-          "They used costly vellum": "The page gives cheapness as the reason, not costly material, because printed books cost less than handwritten ones.",
-          "They were rare imports": "The page connects demand to printed books being cheaper, not to their being rare imports from abroad."
+          "Printed copies were rare imports from distant lands.": "Cheapness, not rarity, is the reason the lesson gives for buying print.",
+          "Printed copies used costly vellum for their pages.": "Costly material belongs to the handwritten copy, not the printed one.",
+          "Printed copies were handwritten by skilled copyists.": "Printed copies are not handwritten; that is the older, costlier kind."
          },
          "anchor": "social-science-g10-ch17-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -66337,15 +66345,15 @@
           "government policies"
          ],
          "title": "Effects of unequal policies",
-         "prompt": "What happened after policies favoured Sinhala applicants for university places and jobs?",
+         "prompt": "After independence, policies favour Sinhala applicants for university places and jobs, and Sinhala is the only official language. Tamil leaders demand regional autonomy and equality in education. What feeling do the policies increase among Tamils?",
          "options": [
-          "Sinhala lost official-language status.",
-          "Tamils felt more alienated.",
-          "Tamils gained regional autonomy.",
-          "All communities felt equal."
+          "Relief, because Sinhala has lost its official-language status.",
+          "Equality, because communities are treated the same way.",
+          "Alienation, because the policies favour one community over another.",
+          "Satisfaction, because regional autonomy has already been granted."
          ],
-         "answer": 1,
-         "explanation": "These policies increased Sri Lankan Tamils’ feeling of alienation.",
+         "answer": 2,
+         "explanation": "Policies favoured Sinhala applicants and increased Tamil alienation, so Tamils felt more alienated because university places, jobs and language status all tilted toward the majority.",
          "src": [
           {
            "ch": 18,
@@ -66357,12 +66365,12 @@
           }
          ],
          "why": {
-          "Tamils gained regional autonomy.": "The page says Tamil leaders demanded regional autonomy, not that they gained it after Sinhala-favouring policies.",
-          "All communities felt equal.": "This assumes the policies made communities equal, but the page says Tamil alienation increased.",
-          "Sinhala lost official-language status.": "The page says Sinhala became the only official language in 1956, so it did not lose that status."
+          "Equality, because communities are treated the same way.": "Favouring one community's applicants is not equal treatment.",
+          "Satisfaction, because regional autonomy has already been granted.": "Tamil leaders demanded autonomy; the lesson does not say it was granted.",
+          "Relief, because Sinhala has lost its official-language status.": "Sinhala became the only official language in 1956; it did not lose that status."
          },
          "anchor": "social-science-g10-ch18-l2-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -66802,15 +66810,15 @@
           "decisions"
          ],
          "title": "A Special Law Decision",
-         "prompt": "A special law has most Dutch speakers' support, but not most French speakers' support. Can it pass?",
+         "prompt": "A special law in Belgium wins support from most Dutch-speaking members but not from most French-speaking members. A student says the larger group's support is enough. Why is the student wrong?",
          "options": [
-          "Yes, central ministers can approve it alone.",
-          "No, both groups must give support.",
-          "Yes, state governments can approve it together.",
-          "Yes, one group's support is enough."
+          "Special laws need support from both linguistic groups, so no group decides alone.",
+          "Central ministers can approve special laws alone when one group agrees.",
+          "One group's support is enough whenever that group is larger.",
+          "State governments can pass special laws on their own."
          ],
-         "answer": 1,
-         "explanation": "Special laws need majorities in both linguistic groups. One group cannot decide alone.",
+         "answer": 0,
+         "explanation": "Special laws need support from both linguistic groups and no group can decide alone, so the law cannot pass on Dutch-speaking support only because French-speaking support is also required.",
          "src": [
           {
            "ch": 18,
@@ -66822,9 +66830,9 @@
           }
          ],
          "why": {
-          "Yes, one group's support is enough.": "Special laws need support from both linguistic groups, so a majority in one group cannot be enough.",
-          "Yes, central ministers can approve it alone.": "The page gives central ministers no power to approve special laws alone; both language groups must support them.",
-          "Yes, state governments can approve it together.": "State governments have many powers, but special laws still need support from both linguistic groups."
+          "Central ministers can approve special laws alone when one group agrees.": "Ministers do not replace the two-group support special laws require.",
+          "State governments can pass special laws on their own.": "State governments hold many powers, but special laws still need both groups.",
+          "One group's support is enough whenever that group is larger.": "Size does not remove the need for both groups to support a special law."
          },
          "anchor": "social-science-g10-ch18-l3-a1",
          "focus": -1
@@ -69098,15 +69106,15 @@
           "state law"
          ],
          "title": "When laws conflict",
-         "prompt": "Union and State laws conflict on a concurrent subject. Which law prevails?",
+         "prompt": "Both the Union and a State make laws on the same concurrent subject, and the two laws conflict. A student says both laws can simply run side by side. What actually happens?",
          "options": [
-          "Both laws",
-          "Neither law",
-          "State law",
-          "Union law"
+          "Both laws apply, and citizens may choose either one.",
+          "The State law prevails because states are closer to people.",
+          "The Union law prevails when the two laws conflict.",
+          "Neither law applies until both governments withdraw them."
          ],
-         "answer": 3,
-         "explanation": "Both levels can make concurrent laws. The Union law prevails when they conflict.",
+         "answer": 2,
+         "explanation": "Both levels can make concurrent laws, but if these conflict the Union law prevails, so the State law gives way in a conflict because the lesson gives the Union law the final word.",
          "src": [
           {
            "ch": 19,
@@ -69118,9 +69126,9 @@
           }
          ],
          "why": {
-          "State law": "This assumes the State law overrides in a conflict, but the page says the Union law prevails.",
-          "Neither law": "This assumes conflict cancels both laws, while the page says the Union law prevails instead.",
-          "Both laws": "This assumes both laws continue side by side, but the page says the Union law prevails when they conflict."
+          "The State law prevails because states are closer to people.": "Closeness to people does not override the rule that Union law prevails.",
+          "Neither law applies until both governments withdraw them.": "Conflict does not cancel both laws; one of them prevails.",
+          "Both laws apply, and citizens may choose either one.": "Citizens do not pick between conflicting laws; the Union law prevails."
          },
          "anchor": "social-science-g10-ch19-l2-a1",
          "focus": 2
@@ -70054,14 +70062,15 @@
           "autonomy"
          ],
          "title": "Same-party rule",
-         "prompt": "What happened when the same party ruled the Centre and states?",
+         "prompt": "For years the same party rules both the Centre and the states. State governments rarely push their own autonomous positions. Later, different parties rule and the Centre sometimes weakens state power. What did same-party rule do?",
          "options": [
-          "English replaced Hindi for official work.",
-          "The states gained more autonomy than before.",
-          "State governments did not use autonomy fully."
+          "The Centre shared power fairly with states.",
+          "English replaced Hindi for all official work.",
+          "States did not use their autonomy fully.",
+          "Regional parties rose and formed coalition governments."
          ],
          "answer": 2,
-         "explanation": "The same party's rule stopped states using their autonomy fully.",
+         "explanation": "When one party ruled Centre and states, states did not use their autonomy fully, so same-party rule softened state independence because the same party held power at both levels.",
          "src": [
           {
            "ch": 19,
@@ -70069,11 +70078,12 @@
           }
          ],
          "why": {
-          "The states gained more autonomy than before.": "When one party ruled the Centre and states, states did not use their autonomy fully.",
-          "English replaced Hindi for official work.": "This treats English as a replacement for Hindi, while English continued with Hindi for official work."
+          "English replaced Hindi for all official work.": "English continued with Hindi for official work; it did not replace it.",
+          "The Centre shared power fairly with states.": "When parties differed, the Centre sometimes weakened state power, so sharing was not always fair.",
+          "Regional parties rose and formed coalition governments.": "Regional parties rose after 1990, a later change than same-party rule."
          },
          "anchor": "social-science-g10-ch19-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -72971,15 +72981,15 @@
           "pay"
          ],
          "title": "Pay for equal work",
-         "prompt": "Which statement best matches what often happens at work?",
+         "prompt": "A woman and a man do the same work, but she is paid less. A student says this is fine because women work fewer hours overall. Which reply fits the lesson?",
          "options": [
-          "Women work fewer hours than men overall.",
-          "Men and women always receive equal pay.",
-          "Women are paid less for the same work.",
-          "Women are paid more for the same work."
+          "Women are paid more for the same work, so she must be mistaken.",
+          "Men and women always receive equal pay, so this case cannot happen.",
+          "Women work fewer hours overall, so lower pay for the same work is fair.",
+          "Equal work should receive equal wages, and women often work longer, often without pay."
          ],
-         "answer": 2,
-         "explanation": "The Equal Remuneration Act, 1976 says equal work should receive equal wages.",
+         "answer": 3,
+         "explanation": "The Equal Remuneration Act, 1976 says equal work should receive equal wages, and women work longer than men, often without pay, so lower pay for the same work breaks that principle because the work, not the worker, sets the wage.",
          "src": [
           {
            "ch": 20,
@@ -72991,12 +73001,12 @@
           }
          ],
          "why": {
-          "Women are paid more for the same work.": "This assumes women get higher pay, but the page notes women often work longer and often without pay.",
-          "Men and women always receive equal pay.": "This assumes pay is always equal, yet the page says women often work without pay.",
-          "Women work fewer hours than men overall.": "This assumes women's total work is less, but the page says women work longer than men."
+          "Women work fewer hours overall, so lower pay for the same work is fair.": "Women work longer than men overall, often without pay, not fewer hours.",
+          "Men and women always receive equal pay, so this case cannot happen.": "The Act states what should happen; it does not prove pay is always equal.",
+          "Women are paid more for the same work, so she must be mistaken.": "Nothing in the lesson says women are paid more for the same work."
          },
          "anchor": "social-science-g10-ch20-l2-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -78222,14 +78232,15 @@
           "seats"
          ],
          "title": "National party seats",
-         "prompt": "A national party must win at least how many Lok Sabha seats?",
+         "prompt": "Party A meets the vote rule and wins three Lok Sabha seats. Party B meets the vote rule and wins four. Party C wins two seats and meets the State vote rule. Which party can be a national party?",
          "options": [
-          "Two",
-          "Four",
-          "Six"
+          "Party B, because national parties need at least four Lok Sabha seats.",
+          "All three, because meeting any vote rule makes a party national.",
+          "Party A, because three Lok Sabha seats are enough for national status.",
+          "Party C, because two seats make a party national across states."
          ],
-         "answer": 1,
-         "explanation": "A national party must meet the vote rule and win at least four Lok Sabha seats.",
+         "answer": 0,
+         "explanation": "National parties meet the vote rule and win at least four Lok Sabha seats, while State parties win at least two seats, so only Party B qualifies because it alone reaches the four-seat mark.",
          "src": [
           {
            "ch": 21,
@@ -78237,8 +78248,9 @@
           }
          ],
          "why": {
-          "Two": "That treats the two-seat State threshold as the national one, but the page sets national parties at four Lok Sabha seats.",
-          "Six": "This raises the national bar beyond the page's four-seat rule, as if more seats were required."
+          "Party A, because three Lok Sabha seats are enough for national status.": "Three seats fall short of the four Lok Sabha seats national parties need.",
+          "Party C, because two seats make a party national across states.": "Two seats is the State party mark, not the national one.",
+          "All three, because meeting any vote rule makes a party national.": "Each level has its own seat rule; meeting one does not grant the other status."
          },
          "anchor": "social-science-g10-ch21-l4-a1",
          "focus": 2

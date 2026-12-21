@@ -283,9 +283,9 @@
           "search"
          ],
          "title": "Madhumati's Worry",
-         "prompt": "Madhumati was worried about the large amount of money Rama Natha spent.",
+         "prompt": "Madhumati worried about the large amount of money Rama Natha spent on his search.",
          "answer": true,
-         "explanation": "She was tired and worried about both his search and the money he spent.",
+         "explanation": "This is true because Madhumati was tired and worried about his search, and she feared the large amount of money he spent would leave him with none.",
          "src": [
           {
            "ch": 1,
@@ -309,12 +309,12 @@
           "object"
          ],
          "title": "The Magic Potion",
-         "prompt": "Rama Natha believed that a magic ______ could turn any object into gold.",
+         "prompt": "Rama Natha believed a magic ______ could turn any object into gold.",
          "answers": [
           "potion"
          ],
          "hint": "He spent all his time learning about it.",
-         "explanation": "Rama Natha believed that this magic potion could turn any object into gold.",
+         "explanation": "The answer is potion because Rama Natha spent his time learning about a magic potion, believing it could turn any object into gold for him.",
          "src": [
           {
            "ch": 1,
@@ -582,18 +582,18 @@
          ],
          "prompt": "Rama Natha gets land after his father dies. What does he do next?",
          "options": [
-          "He leaves the land to a famous sage.",
+          "He farms the land instead of studying the potion.",
           "He studies the potion instead of caring for the land.",
           "He sells the land to buy a magic drink.",
-          "He farms the land instead of studying the potion."
+          "He leaves the land to a famous sage."
          ],
          "answer": 1,
          "why": {
-          "He farms the land instead of studying the potion.": "This reverses the story, because he neglected the land and studied the potion.",
-          "He sells the land to buy a magic drink.": "This mistakes learning about the potion for buying a drink.",
-          "He leaves the land to a famous sage.": "This mistakes following the sage for giving him the land."
+          "He leaves the land to a famous sage.": "He followed the sage later; he did not leave him the land.",
+          "He sells the land to buy a magic drink.": "He learnt about a potion; the story does not say he bought one.",
+          "He farms the land instead of studying the potion.": "This reverses his choice, since he neglected the land for the potion."
          },
-         "explanation": "This follows from his neglect of the land and focus on the potion.",
+         "explanation": "He studies the potion instead of caring for the land because he did not look after the inherited land, and spent his time learning about the magic potion.",
          "f": [
           "1.2",
           "1.3",
@@ -808,7 +808,7 @@
           "five"
          ],
          "hint": "The instructions give the exact amount.",
-         "explanation": "The instruction named five litres as the amount he should bring.",
+         "explanation": "The answer is five because the sage named five litres of dew as the amount Rama Natha should bring him, not a smaller or larger amount.",
          "src": [
           {
            "ch": 1,
@@ -1041,17 +1041,17 @@
          "prompt": "The sage said one drop could change any object. What would happen if it touched a cup?",
          "options": [
           "The cup would turn into gold.",
-          "The cup would fill with water.",
           "The cup would break into pieces.",
+          "The cup would fill with water.",
           "The cup would change its colour."
          ],
          "answer": 0,
          "why": {
-          "The cup would break into pieces.": "This confuses changing an object with breaking it.",
-          "The cup would fill with water.": "This confuses changing an object with filling it.",
-          "The cup would change its colour.": "This confuses changing an object with changing only its colour."
+          "The cup would fill with water.": "Changing an object into gold is not the same as filling it.",
+          "The cup would break into pieces.": "Changing an object into gold is not the same as breaking it.",
+          "The cup would change its colour.": "The claim was a change into gold, not only a colour change."
          },
-         "explanation": "The potion could change any object, including a cup, into gold.",
+         "explanation": "The cup would turn into gold because the sage said one drop could change any object, and a cup is an object, so the same change would apply.",
          "f": [
           "2.8"
          ],
@@ -1316,7 +1316,7 @@
           "crop"
          ],
          "hint": "What did she gather?",
-         "explanation": "Madhumati gathered the banana crop and took it to the market.",
+         "explanation": "The answer is crop because Madhumati gathered the banana crop from the land and took that harvest to the market to sell it there.",
          "src": [
           {
            "ch": 1,
@@ -1912,6 +1912,29 @@
          "focus": 0
         },
         {
+         "type": "fillblank",
+         "id": "english-g6-ch1-l4-a4",
+         "difficulty": 2,
+         "tags": [
+          "life",
+          "wasted-years"
+         ],
+         "prompt": "Rama Natha felt that six valuable years of his ______ had been wasted.",
+         "answers": [
+          "life"
+         ],
+         "hint": "Think about what passes as time goes on.",
+         "explanation": "The answer is life because Rama Natha felt six valuable years of his life had been wasted while he chased the potion instead of using them well.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 5
+          }
+         ],
+         "anchor": "english-g6-ch1-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g6-ch1-l4-a6",
          "difficulty": 2,
@@ -1960,29 +1983,6 @@
          ],
          "anchor": "english-g6-ch1-l4-a1",
          "focus": 2
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g6-ch1-l4-a4",
-         "difficulty": 2,
-         "tags": [
-          "life",
-          "wasted-years"
-         ],
-         "prompt": "Rama Natha felt that six valuable years of his ______ had been wasted.",
-         "answers": [
-          "life"
-         ],
-         "hint": "Think about what passes as time goes on.",
-         "explanation": "Good job! 'Life' is the word the story uses.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 5
-          }
-         ],
-         "anchor": "english-g6-ch1-l4-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -2112,16 +2112,16 @@
          "options": [
           "The family's hard work on land and its fruit sales.",
           "A magic potion hidden carefully inside the family's fruit.",
-          "A trick played by a careless and very angry sage.",
-          "Gold coins gained from the sage's special magic trick."
+          "Gold coins gained from the sage's special magic trick.",
+          "A trick played by a careless and very angry sage."
          ],
          "answer": 0,
          "why": {
-          "A magic potion hidden carefully inside the family's fruit.": "This mistake believes magic made the wealth, but their work did.",
-          "Gold coins gained from the sage's special magic trick.": "This mistake believes magic made coins, but hard work made wealth.",
-          "A trick played by a careless and very angry sage.": "This mistake blames the sage, but the trick taught a lesson."
+          "A magic potion hidden carefully inside the family's fruit.": "No potion was hidden in the fruit; work and sales made the wealth.",
+          "A trick played by a careless and very angry sage.": "The sage's trick taught a lesson; it did not create the wealth.",
+          "Gold coins gained from the sage's special magic trick.": "The coins came from work and sales, not from a magic trick."
          },
-         "explanation": "This is right: the land work and fruit sales created their wealth.",
+         "explanation": "The family's hard work on land and its fruit sales create the wealth because working the land produced fruit, and selling that fruit brought the family its money.",
          "f": [
           "4.8",
           "4.9",
@@ -2666,20 +2666,20 @@
           "deep",
           "infer character"
          ],
-         "prompt": "People often cheat Rama Natha. He still tries to learn about the potion. What does this show?",
+         "prompt": "People cheat Rama Natha, yet he keeps trying to learn about the potion. What does this show about him?",
          "options": [
-          "He wants to forget the potion.",
           "He does not give up easily.",
+          "He wants to forget the potion.",
           "He enjoys watching people fail.",
           "He expects every try to work."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "He wants to forget the potion.": "This mistake confuses continued effort with wanting to forget.",
-          "He enjoys watching people fail.": "This mistake gives him a feeling that the facts do not show.",
-          "He expects every try to work.": "This mistake confuses persistence with expecting every attempt to work."
+          "He wants to forget the potion.": "He kept learning about it, so he had not forgotten it.",
+          "He enjoys watching people fail.": "Nothing shows he enjoyed anyone failing; he was the one cheated.",
+          "He expects every try to work.": "Keeping trying is persistence, not proof he expected every try to work."
          },
-         "explanation": "He kept trying after people cheated him.",
+         "explanation": "He does not give up easily because being cheated did not stop him; he kept trying to learn about the potion instead of leaving the search behind.",
          "f": [
           "5.1",
           "5.2"
@@ -3907,18 +3907,18 @@
          "context": "People cheated Rama Natha; he continued trying to learn about the potion. Madhumati was tired and worried about his behaviour. The sage smiled, muttered something over the water, and returned the bottle. He asked Rama Natha to try it. Rama Natha sprinkled drops on a copper vessel and waited, but it did not turn into gold. Bunty bhaiya was the buyer in the active example; the bunch of bananas was the focus in the passive example. Both examples contained ‘b’.",
          "prompt": "After the copper vessel does not turn into gold, what should Rama Natha do next?",
          "options": [
-          "Ask Madhumati to sprinkle the drops instead.",
-          "Discard the copper vessel without trying again.",
           "Stop all efforts and leave the potion alone.",
-          "Keep making efforts to understand the potion."
+          "Keep making efforts to understand the potion.",
+          "Discard the copper vessel without trying again.",
+          "Ask Madhumati to sprinkle the drops instead."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Stop all efforts and leave the potion alone.": "This wrongly abandons his effort to learn.",
-          "Ask Madhumati to sprinkle the drops instead.": "The case gives Madhumati no such role.",
-          "Discard the copper vessel without trying again.": "This gives up before any new effort is made."
+          "Ask Madhumati to sprinkle the drops instead.": "The case gives Madhumati no such role in trying the drops.",
+          "Discard the copper vessel without trying again.": "Throwing it away would end the effort before he learns more.",
+          "Stop all efforts and leave the potion alone.": "Stopping would abandon the persistence he showed earlier."
          },
-         "explanation": "Continuing to learn matches his earlier persistence.",
+         "explanation": "Keep making efforts to understand the potion is the fitting next step because Rama Natha had continued trying after people cheated him, so one failed vessel would not end his search.",
          "anchor": "english-g6-ch1-l5-read",
          "focus": 3
         },
@@ -6132,18 +6132,18 @@
          ],
          "prompt": "Buntee returns after going away, so the mahout's worry ends. How does the mahout feel?",
          "options": [
-          "He feels bored and lazy again.",
-          "He feels worried and tired again.",
+          "He feels relieved and happy again.",
           "He feels angry and alone again.",
-          "He feels relieved and happy again."
+          "He feels worried and tired again.",
+          "He feels bored and lazy again."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "He feels angry and alone again.": "Anger does not fit the mahout's calm reaction to Buntee's return.",
-          "He feels worried and tired again.": "Worry is the feeling before relief, not after Buntee returns.",
-          "He feels bored and lazy again.": "Boredom does not explain the mahout's strong feeling of relief."
+          "He feels bored and lazy again.": "Boredom does not fit the end of a worry about Buntee.",
+          "He feels worried and tired again.": "Worry was the feeling before Buntee returned, not after.",
+          "He feels angry and alone again.": "Nothing in Buntee's return gives the mahout a reason for anger."
          },
-         "explanation": "Relief fits the mahout's worry ending when Buntee returned.",
+         "explanation": "He feels relieved and happy again because Buntee has returned, and the worry that came from Buntee going away has now ended for the mahout.",
          "f": [
           "3.1",
           "3.5"
@@ -8487,20 +8487,20 @@
           "case"
          ],
          "context": "Mario loved having lots of friends and often boasted that he was friendly with everyone at school. His grandfather offered him a bet involving fruit chaat and said that many schoolmates were only companions or partners. The grandfather gave Mario a special chair, which was invisible and difficult to sit on. Mario asked everyone to form a circle. On his first attempt, he missed the chair and fell. Finally, he tried again and did not fall.",
-         "prompt": "After Mario falls on his first attempt, what should he do next?",
+         "prompt": "After Mario falls on his first attempt on the special chair, what should he do next?",
          "options": [
-          "Ask his friends to lift him above the chair.",
+          "Accuse his grandfather of making the challenge unfair.",
           "Give up the bet and leave the attic.",
-          "Try the special seat once more with careful attention.",
-          "Accuse his grandfather of making the challenge unfair."
+          "Ask his friends to lift him above the chair.",
+          "Try the special seat once more with careful attention."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Give up the bet and leave the attic.": "Giving up would prevent another test.",
-          "Accuse his grandfather of making the challenge unfair.": "Accusing his grandfather would not test his claim.",
-          "Ask his friends to lift him above the chair.": "Being lifted would change the chair challenge."
+          "Ask his friends to lift him above the chair.": "Being lifted would change the chair challenge instead of testing it.",
+          "Give up the bet and leave the attic.": "Giving up would stop him from testing the chair again.",
+          "Accuse his grandfather of making the challenge unfair.": "Accusing his grandfather would not test whether he could sit on it."
          },
-         "explanation": "A second attempt matches what finally happened.",
+         "explanation": "Try the special seat once more with careful attention is right because Mario finally tried again after falling, and that later attempt ended without a fall.",
          "anchor": "english-g6-ch2-l5-read",
          "focus": 1
         },
@@ -10450,20 +10450,20 @@
           "deep",
           "infer feelings"
          ],
-         "prompt": "Kajal made from neem flowers cured Amber’s father. How does Amber likely feel now?",
+         "prompt": "Kajal made from neem flowers cured Amber's father. How does Amber likely feel now?",
          "options": [
-          "Hopeful and excited.",
           "Relieved and grateful.",
+          "Hopeful and excited.",
           "Cross and worried.",
           "Sad and afraid."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Hopeful and excited.": "Excitement does not show the expected feeling after a cure.",
-          "Cross and worried.": "Worry and crossness do not fit a father getting well.",
-          "Sad and afraid.": "Sadness and fear do not fit a father getting well."
+          "Hopeful and excited.": "Hope fits waiting for a cure, but the cure has already worked.",
+          "Cross and worried.": "Crossness and worry do not fit a father who has been cured.",
+          "Sad and afraid.": "Sadness and fear do not fit the good news of a cure."
          },
-         "explanation": "Curing his father makes relief and gratitude likely.",
+         "explanation": "Relieved and grateful fits best because the kajal cured her father, so the worry about his illness can ease and thankfulness can take its place.",
          "f": [
           "3.9"
          ],
@@ -11669,11 +11669,11 @@
          ],
          "answer": 0,
          "why": {
-          "She might receive the same instruction because the tree was already whispering.": "Remaining silent would remove this step.",
-          "She might learn that he was born in a different place.": "His birthplace would not change because of her silence.",
-          "She might learn that his family had not spread beyond India.": "The spread of his family would also not change."
+          "She might receive the same instruction because the tree was already whispering.": "The whispering came first, but the name followed her speaking.",
+          "She might learn that he was born in a different place.": "Her silence would not change where he said he was born.",
+          "She might learn that his family had not spread beyond India.": "Her silence would not change where his family had spread."
          },
-         "explanation": "Neem Baba gave the name only after Amber spoke.",
+         "explanation": "She might not receive his instruction about what to call him because Neem Baba told her that name only after she looked at the tree and spoke to it.",
          "anchor": "english-g6-ch3-l1-read",
          "focus": 0
         },
@@ -15481,18 +15481,18 @@
          ],
          "prompt": "The girl's grandfather had practised yoga since he was 16. What does this show?",
          "options": [
-          "It was only a brief trial last year.",
           "He learned it during just one lesson.",
-          "It had been a long part of his life.",
-          "He stopped it when he turned sixteen."
+          "He stopped it when he turned sixteen.",
+          "It was only a brief trial last year.",
+          "It had been a long part of his life."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "It was only a brief trial last year.": "This mistakes a long practice for a short trial.",
-          "He stopped it when he turned sixteen.": "This reverses the meaning of “since he was 16.”",
-          "He learned it during just one lesson.": "This mistakes continuing practice for one lesson."
+          "It was only a brief trial last year.": "A practice kept up since sixteen is not a brief trial.",
+          "He learned it during just one lesson.": "One lesson cannot explain practising since he was sixteen.",
+          "He stopped it when he turned sixteen.": "Since he was sixteen marks the start, not the stopping point."
          },
-         "explanation": "He continued yoga for many years.",
+         "explanation": "It had been a long part of his life because practising since he was 16 means yoga continued with him over many years, not for one short trial.",
          "f": [
           "6.12"
          ],
@@ -15846,18 +15846,18 @@
          "context": "During the Friday announcement, students learned that chess, kho-kho and badminton were included. The kho-kho teams’ names appeared on the sports notice board, and Xydium Sports Club would sponsor the refreshments. Vani was selected as chess scorekeeper, while Sarita and Nupur would play chess. Two matches were planned for the regular Friday games period, with kho-kho in periods two and three. The speaker would act as referee.",
          "prompt": "Vani cannot attend the regular Friday games period. What should the organizers do about the chess scorekeeping duty?",
          "options": [
-          "Leave the chess match without a scorekeeper.",
-          "Ask Sarita to play and keep score at the same time.",
           "Ask Xydium Sports Club to choose the scorekeeper.",
-          "Appoint a different student as scorekeeper."
+          "Ask Sarita to play and keep score at the same time.",
+          "Appoint a different student as scorekeeper.",
+          "Leave the chess match without a scorekeeper."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Ask Sarita to play and keep score at the same time.": "Sarita and Nupur already have the duty of playing chess.",
-          "Leave the chess match without a scorekeeper.": "The match would lack its assigned scorekeeping arrangement.",
-          "Ask Xydium Sports Club to choose the scorekeeper.": "The sponsor’s role concerns refreshments, not choosing match officials."
+          "Leave the chess match without a scorekeeper.": "That would leave the announced duty undone during the matches.",
+          "Ask Sarita to play and keep score at the same time.": "Sarita already has the duty of playing chess in the period.",
+          "Ask Xydium Sports Club to choose the scorekeeper.": "The club sponsors refreshments, so choosing officials is not its role."
          },
-         "explanation": "A replacement can perform the announced scorekeeping duty.",
+         "explanation": "Appoint a different student as scorekeeper is right because Vani cannot attend, so another student must carry out the announced scorekeeping duty during the chess matches.",
          "anchor": "english-g6-ch4-l3-read",
          "focus": 0
         },
@@ -15986,18 +15986,18 @@
          "context": "After a busy school day, a student often feels restless and finds it difficult to focus while studying. The student begins a yoga routine that includes postures, breathing techniques and meditation. These practices help the student relax, sleep better and concentrate more clearly. The routine also stretches and strengthens the muscles, while improving flexibility, endurance and balance. The student feels healthier and more ready to learn.",
          "prompt": "What would probably happen after the student regularly follows this yoga routine?",
          "options": [
-          "The student would probably become physically tired and lose interest in studying.",
           "The student would be less able to stretch or strengthen the muscles.",
           "The student would likely take longer to fall asleep each night.",
-          "The student would likely find it easier to concentrate."
+          "The student would likely find it easier to concentrate.",
+          "The student would probably become physically tired and lose interest in studying."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The student would probably become physically tired and lose interest in studying.": "Yoga supports well-being rather than causing tiredness.",
-          "The student would be less able to stretch or strengthen the muscles.": "Postures help stretch and strengthen muscles.",
-          "The student would likely take longer to fall asleep each night.": "These practices improve sleep rather than delaying it."
+          "The student would probably become physically tired and lose interest in studying.": "The routine leaves the student healthier and more ready to learn.",
+          "The student would be less able to stretch or strengthen the muscles.": "The postures stretch and strengthen muscles, so ability should improve.",
+          "The student would likely take longer to fall asleep each night.": "The practices help the student sleep better, not fall asleep later."
          },
-         "explanation": "Breathing techniques and meditation improve concentration.",
+         "explanation": "The student would likely find it easier to concentrate because the routine includes breathing techniques and meditation, which help the student relax and concentrate more clearly while studying.",
          "anchor": "english-g6-ch4-l5-read",
          "focus": 2
         },
@@ -18178,20 +18178,20 @@
           "deep",
           "present tense"
          ],
-         "prompt": "A toy maker joins toy pieces with Makku regularly. Which sentence uses the present tense?",
+         "prompt": "Which sentence uses the simple present tense for a toy maker's regular action?",
          "options": [
+          "She will join the toy pieces with Makku.",
           "She has joined the toy pieces with Makku.",
           "She joins the toy pieces with Makku.",
-          "She joined the toy pieces with Makku.",
-          "She will join the toy pieces with Makku."
+          "She joined the toy pieces with Makku."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "She joined the toy pieces with Makku.": "Joined is past tense, so it does not show a regular action.",
-          "She will join the toy pieces with Makku.": "Will join is future tense, so it does not show a regular action.",
-          "She has joined the toy pieces with Makku.": "Has joined uses present perfect instead of the simple present tense."
+          "She has joined the toy pieces with Makku.": "Has joined is present perfect, not the simple present form.",
+          "She joined the toy pieces with Makku.": "Joined is past tense, so it points to a finished action.",
+          "She will join the toy pieces with Makku.": "Will join is future tense, so it points ahead in time."
          },
-         "explanation": "It describes a regular action in the present.",
+         "explanation": "She joins the toy pieces with Makku is right because joins is the simple present form, which suits a regular action that the toy maker does again and again.",
          "f": [
           "3.11",
           "3.7"
@@ -18207,7 +18207,7 @@
           }
          ],
          "anchor": "english-g6-ch5-l3-a1",
-         "focus": 1
+         "focus": 3
         },
         {
          "type": "mcq",
@@ -20049,17 +20049,17 @@
          "prompt": "Ila's embroidery is shown at an exhibition and earns many awards. What do these events show?",
          "options": [
           "People outside her home noticed and praised her work.",
+          "People saw her work but did not enjoy it.",
           "Her work was seen but received no attention.",
-          "Her family ever noticed and praised her work.",
-          "People saw her work but did not enjoy it."
+          "Her family noticed and praised her work."
          ],
          "answer": 0,
          "why": {
-          "Her family ever noticed and praised her work.": "This is wrong because it assumes only her family noticed her work.",
-          "People saw her work but did not enjoy it.": "This is wrong because it mistakes recognition for dislike.",
-          "Her work was seen but received no attention.": "This is wrong because it treats outside interest as no interest."
+          "Her work was seen but received no attention.": "Awards are a form of attention, so this reverses the events.",
+          "Her family noticed and praised her work.": "An exhibition reaches people beyond her family, not only them.",
+          "People saw her work but did not enjoy it.": "Many awards suggest praise, not people failing to enjoy it."
          },
-         "explanation": "The exhibition and awards recognise her art.",
+         "explanation": "People outside her home noticed and praised her work because an exhibition shows embroidery to others, and many awards show that those people valued what she had made.",
          "f": [
           "6.9",
           "6.10"
@@ -20205,18 +20205,18 @@
          "context": "A craftsperson smooths a coconut shell with sandpaper before shaping it into a bowl. A fixed base is added so that the craft remains stable. After all the work is finished, wood polish is used to make the bowl shine. In Kondapalli, a village where people make toys using a 400-year-old art, toy makers join pieces with Makku, a paste of tamarind seeds and sawdust.",
          "prompt": "Why is a fixed base included in the coconut-shell craft?",
          "options": [
-          "It makes the shell rough before shaping.",
-          "It holds the colours together on the toy.",
+          "It gives the outer surface its final shine.",
           "It helps the item remain steady instead of wobbling.",
-          "It gives the outer surface its final shine."
+          "It makes the shell rough before shaping.",
+          "It holds the colours together on the toy."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "It gives the outer surface its final shine.": "Wood polish, not the base, gives it shine.",
-          "It holds the colours together on the toy.": "Makku is used to join toy pieces.",
-          "It makes the shell rough before shaping.": "Sandpaper or a machine makes the shell smooth."
+          "It makes the shell rough before shaping.": "Sandpaper smooths the shell before shaping; the base is for steadiness.",
+          "It holds the colours together on the toy.": "Makku joins toy pieces together; it is not the fixed base.",
+          "It gives the outer surface its final shine.": "Wood polish gives the finished bowl its shine, not the base."
          },
-         "explanation": "The fixed base makes the craft stable.",
+         "explanation": "It helps the item remain steady instead of wobbling because a fixed base is added so that the coconut-shell craft remains stable while it is used or displayed.",
          "anchor": "english-g6-ch5-l3-read",
          "focus": 2
         },

@@ -1822,15 +1822,15 @@
           "comparing numbers",
           "place value"
          ],
-         "prompt": "Which number is smaller: 1,478 or 1,748?",
+         "prompt": "A child compares 1,748 and 1,478. By how much is the larger number greater than the smaller number?",
          "options": [
-          "9,990",
-          "1,478",
-          "1,748",
-          "49,014"
+          "170",
+          "270",
+          "370",
+          "330"
          ],
          "answer": 1,
-         "explanation": "1,478 is smaller because it has fewer hundreds than 1,748.",
+         "explanation": "1,748 − 1,478 = 270, because 1,478 + 270 = 1,748, so the gap between them is 270.",
          "derived": [
           "1,478 < 1,748"
          ],
@@ -1845,9 +1845,9 @@
           }
          ],
          "why": {
-          "1,748": "This treats 1,748 as smaller, but it has 7 hundreds while 1,478 has only 4 hundreds, so 1,478 is smaller.",
-          "9,990": "Choosing 9,990 assumes this is the 49,014 comparison, but the two numbers here are 1,478 and 1,748.",
-          "49,014": "This picks 49,014 from the 9,990 claim, but the numbers being compared here are only 1,478 and 1,748."
+          "370": "That is 100 too many, a hundreds-place slip.",
+          "170": "That is 100 too few, a hundreds-place slip.",
+          "330": "That subtracts each digit separately without regrouping."
          },
          "anchor": "mathematics-g5-ch1-l3-a1",
          "focus": 1
@@ -3975,20 +3975,20 @@
           "deep",
           "word estimate"
          ],
-         "prompt": "A book has around 200 pages. Each page has about 50 words. Which plan estimates the words in the whole book?",
+         "prompt": "A book has about 200 pages with about 50 words on each page. About how many words are in the whole book?",
          "options": [
-          "Use page count as the word total.",
-          "Subtract page count from words per page.",
-          "Add one page's words to page count.",
-          "Multiply pages by words on each page."
+          "1,000 words",
+          "150 words",
+          "10,000 words",
+          "250 words"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Add one page's words to page count.": "Adding one page's words to the page count misses the other pages.",
-          "Subtract page count from words per page.": "Subtracting pages from words per page does not give the total.",
-          "Use page count as the word total.": "The page count tells pages, not the number of words."
+          "250 words": "That adds 200 and 50 instead of multiplying.",
+          "150 words": "That subtracts 50 from 200 instead of multiplying.",
+          "1,000 words": "That drops a zero when multiplying 200 by 50."
          },
-         "explanation": "Multiplying the pages by words per page gives about 10,000 words.",
+         "explanation": "200 × 50 = 10,000, because each of the 200 pages holds about 50 words, so the total is about 10,000 words.",
          "f": [
           "5.2",
           "5.3",
@@ -4795,20 +4795,20 @@
           "deep",
           "reason"
          ],
-         "prompt": "Sixteen horses are rearranged with five on each side. What total will the four side counts show?",
+         "prompt": "Sixteen horses stand with five counted on each of four sides. The side counts add to 20. How many extra counts come from corner horses being counted twice?",
          "options": [
-          "Twenty-two horses",
-          "Twenty horses",
-          "Sixteen horses",
-          "Eighteen horses"
+          "9 extra counts",
+          "4 extra counts",
+          "20 extra counts",
+          "16 extra counts"
          ],
          "answer": 1,
          "why": {
-          "Sixteen horses": "The four shared corners add four extra counts.",
-          "Eighteen horses": "This ignores the extra count from shared corners.",
-          "Twenty-two horses": "This adds too many counts for the four shared corners."
+          "20 extra counts": "That is the whole side-count total, not the extra part.",
+          "16 extra counts": "That is the number of horses, not the extra counts.",
+          "9 extra counts": "That adds 5 and 4 instead of comparing 20 with 16."
          },
-         "explanation": "This adds only two extra counts instead of four.",
+         "explanation": "20 − 16 = 4, because the four side counts total 20 while there are only 16 horses, so 4 counts are repeats.",
          "f": [
           "6.6",
           "6.7"
@@ -7877,20 +7877,20 @@
           "deep",
           "apply comparison"
          ],
-         "prompt": "Sevi ate four sixths of the chikki. Shami ate four fifths of the chikki. Who ate more?",
+         "prompt": "A chikki is cut into 30 equal pieces. Shami eats four fifths and Sevi eats four sixths. How many more pieces does Shami eat?",
          "options": [
-          "The facts cannot compare them.",
-          "Sevi ate more chikki.",
-          "Shami ate more chikki.",
-          "They ate equal amounts."
+          "44 pieces",
+          "4 pieces",
+          "2 pieces",
+          "8 pieces"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Sevi ate more chikki.": "Four sixths is less than four fifths, so Sevi ate less.",
-          "They ate equal amounts.": "Equal numerators do not make the amounts equal.",
-          "The facts cannot compare them.": "The two fractions can be compared directly."
+          "2 pieces": "That halves the real gap between 24 and 20 pieces.",
+          "8 pieces": "That doubles the real gap between 24 and 20 pieces.",
+          "44 pieces": "That adds 24 and 20 instead of finding the difference."
          },
-         "explanation": "Four fifths is greater, and the facts say Shami ate more.",
+         "explanation": "Four fifths of 30 is 24 pieces and four sixths of 30 is 20 pieces, because fifths are larger parts than sixths, so Shami eats 24 − 20 = 4 more pieces.",
          "f": [
           "3.1",
           "3.2",
@@ -8827,20 +8827,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Radhika took six pieces of a half paratha. Two halves make one whole paratha. How many whole parathas do her pieces make?",
+         "prompt": "Radhika has six half-paratha pieces and is given two more halves. How many whole parathas do all her pieces make?",
          "options": [
-          "Five whole parathas",
-          "Two whole parathas",
-          "Three whole parathas",
-          "Four whole parathas"
+          "8 whole parathas",
+          "3 whole parathas",
+          "4 whole parathas",
+          "6 whole parathas"
          ],
          "answer": 2,
          "why": {
-          "Two whole parathas": "This counts only two pairs and leaves two pieces.",
-          "Four whole parathas": "This treats every half piece as a whole paratha.",
-          "Five whole parathas": "This adds one extra pair to the three correct pairs."
+          "3 whole parathas": "That forgets the two extra halves she was given.",
+          "6 whole parathas": "That counts the first six halves as six wholes.",
+          "8 whole parathas": "That counts every half piece as a whole paratha."
          },
-         "explanation": "This uses all six pieces and groups them in pairs.",
+         "explanation": "She has 8 halves because 6 + 2 = 8, and two halves make one whole, so 8 halves make 4 whole parathas.",
          "f": [
           "4.5",
           "4.6",
@@ -16952,20 +16952,20 @@
           "deep",
           "find need"
          ],
-         "prompt": "A train needs 5,000 litres of fuel. It has 150 litres now. What should be added?",
+         "prompt": "A train needs 5,000 litres of fuel and already has 150 litres. How many more litres must be added?",
          "options": [
-          "Add enough fuel to reach 5,000 litres.",
-          "Add fuel until the train has 500 litres.",
-          "Add no fuel, because 150 litres is enough.",
-          "Add 150 litres, because another load is enough."
+          "5,150 litres",
+          "5,000 litres",
+          "1,350 litres",
+          "4,850 litres"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Add 150 litres, because another load is enough.": "Another 150-litre load is still below 5,000 litres.",
-          "Add fuel until the train has 500 litres.": "Five hundred litres is below the train's 5,000-litre need.",
-          "Add no fuel, because 150 litres is enough.": "The train's fuel need is much higher than 150 litres."
+          "5,150 litres": "That adds 150 to 5,000 instead of subtracting.",
+          "5,000 litres": "That is the full need and ignores the fuel already there.",
+          "1,350 litres": "That subtracts 150 from 1,500, a place-value slip."
          },
-         "explanation": "It brings the train up to its stated fuel need.",
+         "explanation": "5,000 − 150 = 4,850, because the 150 litres already in the train count towards the 5,000 litres needed, so 4,850 more litres must be added.",
          "f": [
           "1.7"
          ],
@@ -17753,20 +17753,20 @@
           "deep",
           "find misconception"
          ],
-         "prompt": "A tank had 18 litres before refilling. It had 65 litres after. A child called 65 the amount added. What mistake was made?",
+         "prompt": "A tank held 18 litres before refilling and 65 litres after. How many litres were added?",
          "options": [
-          "The final amount was called the added amount.",
-          "The starting amount was called the added amount.",
-          "The added amount was called the starting amount.",
-          "The checked amount was called the final amount."
+          "83 litres",
+          "47 litres",
+          "65 litres",
+          "18 litres"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "The added amount was called the starting amount.": "This confuses the starting amount with the amount added.",
-          "The starting amount was called the added amount.": "This reverses the meanings of added and starting amounts.",
-          "The checked amount was called the final amount.": "This confuses the check with the final amount."
+          "83 litres": "That adds 18 and 65 instead of finding the increase.",
+          "65 litres": "That is the final amount, not the amount added.",
+          "18 litres": "That is the starting amount, not the amount added."
          },
-         "explanation": "The final amount was called the added amount: the tank had 18 litres before refilling and 65 litres after, while the amount added was 47 litres. This is because addition and subtraction can check each other, so 18 + 47 = 65 shows that 47 litres is what was added to reach the final amount.",
+         "explanation": "65 − 18 = 47, because the tank rose from 18 litres to 65 litres, so 47 litres were added and 18 + 47 = 65 checks it.",
          "f": [
           "2.1",
           "2.2",
@@ -19827,20 +19827,20 @@
           "deep",
           "checking totals"
          ],
-         "prompt": "The ship travels 1,083 km before Cochin. It must travel 1,617 km more to Chennai. Is 2,700 km the total sea route?",
+         "prompt": "A ship sails 1,083 km to Cochin and then 1,617 km more to Chennai. How much longer is the second part than the first?",
          "options": [
-          "Yes, adding the two parts gives the whole route.",
-          "No, the two parts should only be subtracted.",
-          "No, adding both parts gives a route that is too long.",
-          "Yes, the second part should replace the first part."
+          "2,700 km",
+          "1,083 km",
+          "1,617 km",
+          "534 km"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "No, adding both parts gives a route that is too long.": "Adding the two parts correctly finds the whole sea route.",
-          "No, the two parts should only be subtracted.": "Subtracting the second part does not find the whole route.",
-          "Yes, the second part should replace the first part.": "The two parts are added, not replaced, when finding the total."
+          "2,700 km": "That adds the two parts to get the whole route.",
+          "1,617 km": "That is the second part alone, with nothing subtracted.",
+          "1,083 km": "That is the first part alone, with nothing subtracted."
          },
-         "explanation": "Adding 1,083 km and 1,617 km gives 2,700 km.",
+         "explanation": "1,617 − 1,083 = 534, because comparing the two parts means subtracting the shorter from the longer, so the second part is 534 km longer.",
          "f": [
           "4.6",
           "4.7",
@@ -24959,20 +24959,20 @@
           "deep",
           "add lengths"
          ],
-         "prompt": "One rope is 238 cm. Another rope is 138 cm plus 1 m. Which rope is longer?",
+         "prompt": "One rope is 138 cm long with 1 m added to it. How long is the rope in centimetres altogether?",
          "options": [
-          "The two ropes cannot be compared with each other.",
-          "The 238 cm rope is longer than the 138 cm rope.",
-          "Both ropes have exactly the same total length.",
-          "The rope with 138 cm plus 1 m is longer."
+          "338 cm",
+          "238 cm",
+          "139 cm",
+          "138 cm"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The 238 cm rope is longer than the 138 cm rope.": "This forgets the extra 1 m on the second rope.",
-          "The rope with 138 cm plus 1 m is longer.": "This treats 1 m as smaller than 138 cm.",
-          "The two ropes cannot be compared with each other.": "This thinks different unit forms prevent a comparison."
+          "139 cm": "That adds 1 cm instead of changing 1 m into 100 cm.",
+          "138 cm": "That forgets the extra metre completely.",
+          "338 cm": "That adds 200 cm instead of the 100 cm in one metre."
          },
-         "explanation": "Changing 1 m to centimetres makes the total match 238 cm.",
+         "explanation": "1 m is 100 cm because a metre holds one hundred centimetres, so 138 + 100 = 238 cm altogether.",
          "f": [
           "2.6"
          ],
@@ -28460,15 +28460,15 @@
           "inches",
           "centimetres"
          ],
-         "prompt": "A reference is 24 inches tall. What is its height in centimetres?",
+         "prompt": "A ribbon is 36 inches long. Using 12 inches in a foot and 30 cm for each foot, about how long is the ribbon in centimetres?",
          "options": [
-          "1 m",
-          "30 cm",
-          "60 cm",
-          "50 cm"
+          "36 cm",
+          "120 cm",
+          "90 cm",
+          "60 cm"
          ],
          "answer": 2,
-         "explanation": "The reference is 60 cm tall. This is because 24 inches is two 12-inch feet, and each foot equals 30 cm, so two 30 cm lengths make 60 cm.",
+         "explanation": "36 inches make 3 feet because 36 ÷ 12 = 3, and each foot is about 30 cm, so the ribbon is about 3 × 30 = 90 cm.",
          "derived": [
           "24 inches = 12 + 12 inches",
           "60 cm = 30 + 30 cm"
@@ -28484,12 +28484,12 @@
           }
          ],
          "why": {
-          "50 cm": "Treating 24 inches as less than two feet falls short, since 24 inches are exactly two feet of 30 cm each.",
-          "1 m": "Stretching two feet to a full metre ignores that one foot is 30 cm, making two feet 60 cm.",
-          "30 cm": "That is one foot's height, but 24 inches make two feet, so the reference is 60 cm tall."
+          "60 cm": "That is the length for 24 inches, only two feet.",
+          "36 cm": "That copies the inches number without changing units.",
+          "120 cm": "That uses four feet instead of the three feet in 36 inches."
          },
          "anchor": "mathematics-g5-ch5-l6-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "dragorder",
@@ -28538,20 +28538,20 @@
           "deep",
           "divide"
          ],
-         "prompt": "A shirt for a 10-year-old child needs 1 m 80 cm. A tailor has 36 m of cloth. How many shirts can the tailor make?",
+         "prompt": "One shirt needs 1 m 80 cm of cloth. How much cloth do 5 such shirts need?",
          "options": [
-          "1 shirt",
-          "10 shirts",
-          "36 shirts",
-          "20 shirts"
+          "36 m of cloth",
+          "9 m of cloth",
+          "18 m of cloth",
+          "5 m of cloth"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "36 shirts": "This treats 36 m as the number of shirts.",
-          "1 shirt": "This counts one shirt instead of sharing all the cloth.",
-          "10 shirts": "This uses your age instead of the cloth length."
+          "5 m of cloth": "That counts one metre per shirt and drops the 80 cm.",
+          "18 m of cloth": "That doubles the real amount for five shirts.",
+          "36 m of cloth": "That is the tailor's whole roll, not five shirts' worth."
          },
-         "explanation": "The text says 36 m makes 20 such shirts.",
+         "explanation": "Five shirts need 5 × 180 cm = 900 cm because each shirt needs 180 cm, and 900 cm is 9 m, so they need 9 m of cloth.",
          "f": [
           "6.1",
           "6.2"
@@ -32199,20 +32199,20 @@
           "deep",
           "find error"
          ],
-         "prompt": "A child claims that doubling 18 once and adding 18 finds 18 times 5. Which change fixes the claim?",
+         "prompt": "Doubling 18, doubling again and adding 18 gives 18 × 5. Using that result, what is 18 × 6?",
          "options": [
-          "Add 18 twice, then double once.",
-          "Add 18 once, then double again.",
-          "Double 18, double again, then add 18.",
-          "Double 18 once, then double again."
+          "72 in all",
+          "36 in all",
+          "90 in all",
+          "108 in all"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Double 18 once, then double again.": "It makes 36 and 72 but forgets the final 18.",
-          "Add 18 once, then double again.": "It adds 18 before making 72, so the route is wrong.",
-          "Add 18 twice, then double once.": "It makes 72 but forgets the final 18."
+          "90 in all": "That is 18 × 5, forgetting the extra group of 18.",
+          "36 in all": "That only doubles 18 once.",
+          "72 in all": "That doubles twice but forgets to add the extra groups."
          },
-         "explanation": "This makes 36, then 72, and adding 18 gives 90.",
+         "explanation": "18 × 5 = 90, and 18 × 6 has one more group of 18 because six groups are five groups plus one, so it is 90 + 18 = 108.",
          "f": [
           "3.1",
           "3.3",
@@ -32800,20 +32800,20 @@
           "deep",
           "method"
          ],
-         "prompt": "A school has 32 boxes of 8 books in each box. Which split helps find the total?",
+         "prompt": "A school has 32 boxes with 8 books in each box. How many books are there in all?",
          "options": [
-          "(30 × 8) + (2 × 8)",
-          "(3 × 8) + (2 × 8)",
-          "30 + (2 × 8)",
-          "(32 × 2) + 8"
+          "240 books",
+          "40 books",
+          "16 books",
+          "256 books"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "30 + (2 × 8)": "This adds 30 instead of multiplying 30 by 8.",
-          "(32 × 2) + 8": "This changes 32 × 8 into another multiplication and then adds 8.",
-          "(3 × 8) + (2 × 8)": "This splits 32 into 3 and 2 instead of 30 and 2."
+          "240 books": "That works out 30 × 8 and forgets the extra 2 boxes.",
+          "16 books": "That works out 2 × 8 and forgets the 30 boxes.",
+          "40 books": "That adds 32 and 8 instead of multiplying."
          },
-         "explanation": "It splits 32 into 30 and 2 before multiplying by 8.",
+         "explanation": "Splitting 32 into 30 and 2 gives 30 × 8 = 240 and 2 × 8 = 16 because both parts hold 8 books per box, so the total is 240 + 16 = 256 books.",
          "f": [
           "4.11"
          ],
@@ -40123,15 +40123,15 @@
           "edges",
           "vertex"
          ],
-         "prompt": "At each corner of a cube, how many faces and edges meet?",
+         "prompt": "Three faces meet at every corner of a cube. Counting four corners, how many face-meetings are counted in all?",
          "options": [
-          "Two faces and four edges",
-          "Four faces and six edges",
-          "One face and two edges",
-          "Three faces and three edges"
+          "12 face-meetings",
+          "4 face-meetings",
+          "7 face-meetings",
+          "3 face-meetings"
          ],
-         "answer": 3,
-         "explanation": "Three faces meet at every corner of a cube, and three edges too.",
+         "answer": 0,
+         "explanation": "Four corners with 3 faces at each give 4 × 3 = 12 because every corner contributes three face-meetings, so 12 are counted in all.",
          "src": [
           {
            "ch": 7,
@@ -40167,9 +40167,9 @@
           }
          ],
          "why": {
-          "Two faces and four edges": "A cube corner joins three faces, not two.",
-          "Four faces and six edges": "A cube has only six faces in all; a corner joins three.",
-          "One face and two edges": "A single face cannot make a corner."
+          "3 face-meetings": "That counts the faces at just one corner.",
+          "4 face-meetings": "That counts the corners but not the faces at each one.",
+          "7 face-meetings": "That adds 4 corners and 3 faces instead of multiplying."
          },
          "anchor": "mathematics-g5-ch7-l6-a1",
          "focus": 1
@@ -42679,20 +42679,20 @@
           "deep",
           "gram conversion"
          ],
-         "prompt": "At a shop, Anu reads 5,050 grams on a scale. What weight is this in kilograms and grams?",
+         "prompt": "A scale shows 5,050 grams of rice. Another 950 grams are added. What does the scale show now, in grams?",
          "options": [
-          "5 kilograms and 500 grams.",
-          "2 kilograms and 250 grams.",
-          "5 kilograms and 50 grams.",
-          "3 kilograms and 500 grams."
+          "4,100 grams",
+          "5,950 grams",
+          "5,050 grams",
+          "6,000 grams"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "5 kilograms and 500 grams.": "It adds 500 grams instead of 50 grams.",
-          "3 kilograms and 500 grams.": "It uses the weight of 3 kilograms and 500 grams.",
-          "2 kilograms and 250 grams.": "It uses the weight of 2 kilograms and 250 grams."
+          "5,050 grams": "That forgets the 950 grams that were added.",
+          "4,100 grams": "That subtracts 950 instead of adding it.",
+          "5,950 grams": "That adds only 900 grams, dropping the extra 50."
          },
-         "explanation": "It matches the given weight of 5 kilograms and 50 grams.",
+         "explanation": "5,050 + 950 = 6,000 because 50 + 950 makes another 1,000 grams, so the scale shows 6,000 grams.",
          "f": [
           "1.4",
           "1.10"
@@ -42708,7 +42708,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch8-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -43916,15 +43916,15 @@
           "weights"
          ],
          "title": "The king’s donation",
-         "prompt": "The king weighs 80 kg. How much wheat does he donate?",
+         "prompt": "A king weighs 80 kg and donates ten times his weight in wheat. Counting the king himself, how many kilograms do king and wheat make together?",
          "options": [
-          "800 kg",
           "80 kg",
-          "780 kg",
-          "10 kg"
+          "800 kg",
+          "720 kg",
+          "880 kg"
          ],
-         "answer": 0,
-         "explanation": "He donates ten times his weight. So 80 kg × 10 gives 800 kg.",
+         "answer": 3,
+         "explanation": "The wheat weighs 800 kg because 80 × 10 = 800, and adding the king gives 800 + 80 = 880 kg together.",
          "derived": [
           "80 kg × 10 = 800 kg"
          ],
@@ -43943,9 +43943,9 @@
           }
          ],
          "why": {
-          "80 kg": "This treats the donation as equal to the king's weight, but the donation is ten times his weight.",
-          "780 kg": "This subtracts 20 kg from the result, but ten times 80 kg is exactly 800 kg.",
-          "10 kg": "This takes 'ten times' to mean ten kilograms, but the donation is ten times 80 kg."
+          "800 kg": "That is the wheat alone and forgets the king.",
+          "80 kg": "That is the king alone and forgets the wheat.",
+          "720 kg": "That subtracts the king's weight from the wheat."
          },
          "anchor": "mathematics-g5-ch8-l3-a1",
          "focus": -1
@@ -48607,20 +48607,20 @@
           "deep",
           "checking reasoning"
          ],
-         "prompt": "Four teams share 1,992 cards equally. A child uses 2,000 ÷ 4 = 500. What is wrong?",
+         "prompt": "Four teams share 1,992 cards equally. How many cards does each team get?",
          "options": [
-          "No. Dividing 1,992 by 4 gives 498.",
-          "Yes. Rounding to 2,000 keeps the answer.",
-          "Yes. The extra 8 does not change 500.",
-          "No. Splitting 2,000 into parts is not allowed."
+          "500 cards",
+          "1,996 cards",
+          "498 cards",
+          "996 cards"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Yes. The extra 8 does not change 500.": "Changing 1,992 to 2,000 changes the number being divided.",
-          "No. Splitting 2,000 into parts is not allowed.": "Splitting is useful when both parts can be divided.",
-          "Yes. Rounding to 2,000 keeps the answer.": "The answer for 1,992 is 498, not 500."
+          "500 cards": "That shares 2,000 cards, rounding the total up first.",
+          "996 cards": "That shares the cards between two teams, not four.",
+          "1,996 cards": "That adds 4 to the total instead of sharing it."
          },
-         "explanation": "The fact says 1,992 divided by 4 gives 498.",
+         "explanation": "1,992 ÷ 4 = 498 because 4 × 498 = 1,992, so each team gets 498 cards, not the 500 that rounding to 2,000 suggests.",
          "f": [
           "2.5",
           "2.6",
@@ -48641,7 +48641,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch9-l2-a0",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -49533,20 +49533,20 @@
           "deep",
           "estimate"
          ],
-         "prompt": "At the farm, 582 coconuts are shared equally among 6 regular customers. Why does each customer get less than 100?",
+         "prompt": "582 coconuts are shared equally among 6 customers. How many coconuts short of 100 is each customer's share?",
          "options": [
-          "The equal share is 1,117 coconuts.",
-          "The equal share is 535 coconuts.",
-          "The equal share is 582 coconuts.",
-          "The equal share is 97 coconuts."
+          "582 coconuts",
+          "3 coconuts",
+          "100 coconuts",
+          "97 coconuts"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The equal share is 582 coconuts.": "This treats the total sold as one customer's share.",
-          "The equal share is 535 coconuts.": "This uses the coconuts left after selling.",
-          "The equal share is 1,117 coconuts.": "This uses the whole harvest as one customer's share."
+          "97 coconuts": "That is each share itself, not how far it falls short.",
+          "100 coconuts": "That is the round number being compared with.",
+          "582 coconuts": "That is the whole harvest before sharing."
          },
-         "explanation": "Dividing 582 by 6 gives 97, which is less than 100.",
+         "explanation": "Each customer gets 97 coconuts because 582 ÷ 6 = 97, and 100 − 97 = 3, so each share is 3 coconuts short of 100.",
          "f": [
           "3.3",
           "3.4",
@@ -50741,15 +50741,15 @@
           "may",
           "earnings"
          ],
-         "prompt": "They sold 431 kg of coconut husk in May. What did they earn?",
+         "prompt": "Coconut husk sells for ₹23 per kilogram. The farm sells 431 kg in May. How much money does it earn?",
          "options": [
-          "₹23",
-          "₹9913",
-          "₹35",
-          "₹175"
+          "₹8,620",
+          "₹9,913",
+          "₹408",
+          "₹454"
          ],
          "answer": 1,
-         "explanation": "Selling 431 kg of coconut husk earns ₹9913. This is because husk sells for ₹23 per kilogram, so 431 × 23 = 9913.",
+         "explanation": "431 × 23 = 9,913 because 431 × 20 = 8,620 and 431 × 3 = 1,293, and 8,620 + 1,293 = 9,913, so the farm earns ₹9,913.",
          "src": [
           {
            "ch": 9,
@@ -50765,12 +50765,12 @@
           }
          ],
          "why": {
-          "₹175": "That is the price of one litre of oil, while husk sells for ₹23 per kilogram.",
-          "₹35": "That treats each kilogram of husk as earning ₹35, but husk sells for ₹23 a kilogram.",
-          "₹23": "That is the price of one kilogram of husk, not the money earned from the whole sale."
+          "₹454": "That adds 431 and 23 instead of multiplying.",
+          "₹408": "That subtracts 23 from 431 instead of multiplying.",
+          "₹8,620": "That works out 431 × 20 and forgets the extra ₹3 per kilogram."
          },
          "anchor": "mathematics-g5-ch9-l4-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -51122,15 +51122,15 @@
           "distance"
          ],
          "title": "Daily cycling distance",
-         "prompt": "The riders divide 576 km equally across 12 days. How many km do they cover each day?",
+         "prompt": "Riders cover 576 km equally over 12 days. How far do they cover in the first 5 days?",
          "options": [
           "48 km",
+          "240 km",
           "576 km",
-          "12 km",
-          "125 km"
+          "60 km"
          ],
-         "answer": 0,
-         "explanation": "Equal sharing gives 48 km each day, because 576 ÷ 12 = 48.",
+         "answer": 1,
+         "explanation": "They cover 48 km a day because 576 ÷ 12 = 48, so in 5 days they cover 5 × 48 = 240 km.",
          "derived": [
           "576 ÷ 12 = 48"
          ],
@@ -51140,6 +51140,11 @@
            "p": 133
           }
          ],
+         "why": {
+          "48 km": "That is one day's distance, not five days'.",
+          "576 km": "That is the whole twelve days' distance.",
+          "60 km": "That multiplies 12 days by 5 instead of using the daily distance."
+         },
          "anchor": "mathematics-g5-ch9-l5-a1",
          "focus": -1
         },
@@ -63806,20 +63811,20 @@
           "deep",
           "choose operation"
          ],
-         "prompt": "It has 6 rows of 4 patches. Which work finds the count?",
+         "prompt": "A patchwork has 6 rows of 4 patches. One whole row is unpicked. How many patches remain?",
          "options": [
-          "Multiply 6 by 4",
-          "Divide 6 by 4",
-          "Subtract 4 from 6",
-          "Add 6 to 4"
+          "24 patches",
+          "2 patches",
+          "20 patches",
+          "10 patches"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Add 6 to 4": "Adding counts the rows and patches, not every patch.",
-          "Subtract 4 from 6": "Subtracting removes patches instead of counting them all.",
-          "Divide 6 by 4": "Dividing finds a share, not the total patch count."
+          "24 patches": "That is the patchwork before the row was unpicked.",
+          "10 patches": "That adds 6 rows and 4 patches instead of counting patches.",
+          "2 patches": "That subtracts 4 from 6 instead of counting patches."
          },
-         "explanation": "Multiplying counts all 4 patches in each of 6 rows.",
+         "explanation": "Five rows remain because 6 − 1 = 5, and 5 × 4 = 20, so 20 patches remain.",
          "f": [
           "4.7",
           "4.8"
@@ -71316,20 +71321,20 @@
           "deep",
           "check"
          ],
-         "prompt": "A sign says 700 seconds is 5 minutes 20 seconds. What is the flaw?",
+         "prompt": "A timer shows 700 seconds. Written in minutes and seconds, what time is that?",
          "options": [
-          "It used 320 seconds instead of 700 seconds.",
-          "It used 225 seconds instead of 700 seconds.",
-          "It used 248 seconds instead of 700 seconds.",
-          "It used 613 seconds instead of 700 seconds."
+          "5 minutes 20 seconds",
+          "10 minutes 13 seconds",
+          "7 minutes 0 seconds",
+          "11 minutes 40 seconds"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "It used 225 seconds instead of 700 seconds.": "This is the conversion for 225 seconds, not 700 seconds.",
-          "It used 248 seconds instead of 700 seconds.": "This is the conversion for 248 seconds, not 700 seconds.",
-          "It used 613 seconds instead of 700 seconds.": "This is the conversion for 613 seconds, not 700 seconds."
+          "5 minutes 20 seconds": "That is 320 seconds, not 700 seconds.",
+          "10 minutes 13 seconds": "That is 613 seconds, not 700 seconds.",
+          "7 minutes 0 seconds": "That copies the 7 from 700 without grouping sixties."
          },
-         "explanation": "The 5 minutes 20 seconds answer belongs to 320 seconds.",
+         "explanation": "11 minutes hold 660 seconds because 11 × 60 = 660, and 700 − 660 = 40, so 700 seconds is 11 minutes 40 seconds.",
          "f": [
           "5.6",
           "5.7",
@@ -71360,7 +71365,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch12-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
