@@ -280,18 +280,41 @@ def plan_changes():
     return base, changes
 
 
+def disk_bytes(path):
+    """The copy on this box when git does not track it (bulk-sweep and lane output lives untracked)."""
+    full = os.path.join(ROOT, path)
+    if not os.path.isfile(full):
+        return None
+    with open(full, 'rb') as fh:
+        return fh.read()
+
+
 def classify(base, changes):
-    takes, collisions, skipped = [], [], []
+    """Sort every changed path into take / collision / skip, and list box-only files to stage.
+
+    A fix file that exists only as an UNTRACKED file on this box is still the box's copy of that
+    question id: git shows no `main` blob for it, and reading only git made it look absent, so the
+    first ship overwrote 96 of them (2026-12-21) without judging. Any path present on disk counts as
+    main's side; when main's copy wins it is force-added, so it is tracked and cannot be overwritten
+    the same way again.
+    """
+    takes, collisions, skipped, stage_main = [], [], [], []
     for status, path in changes:
         their = blob(REF, path)
         if their is None:
             skipped.append((path, 'deleted on their branch'))
             continue
         mine = blob('main', path)
+        from_disk = False
+        if mine is None:
+            mine = disk_bytes(path)
+            from_disk = mine is not None
         if mine is None:
             takes.append(path)
             continue
         if mine == their:
+            if from_disk:
+                stage_main.append(path)
             continue
         if CRITIC_OWNED.match(path):
             takes.append(path)
@@ -304,12 +327,16 @@ def classify(base, changes):
         # touched it last. Judge both and keep the better; a tie keeps main's copy.
         winner, rec = judge_collision(path, mine, their)
         rec['path'] = path
+        if from_disk:
+            rec['main_copy'] = 'untracked on disk'
         collisions.append(rec)
         if winner == 'muse':
             takes.append(path)
         else:
+            if from_disk:
+                stage_main.append(path)
             skipped.append((path, 'collision: main kept'))
-    return takes, collisions, skipped
+    return takes, collisions, skipped, stage_main
 
 
 def main():
@@ -327,18 +354,19 @@ def main():
             return 0
 
     base, changes = plan_changes()
-    takes, collisions, skipped = classify(base, changes)
+    takes, collisions, skipped, stage_main = classify(base, changes)
     total_fixes = sum(1 for p in takes if p.startswith(FIXES))
     judged = len(collisions)
 
     # Where main is already ahead of a file on their branch, their older copy is ignored silently.
-    if not takes and not collisions:
+    if not takes and not collisions and not stage_main:
         print('muse-ship: nothing new on muse/critics')
         return 0
 
     if args.dry:
         print(json.dumps({'would_take': len(takes), 'fix_files': total_fixes,
-                          'collisions': collisions, 'skipped': skipped}, indent=1))
+                          'collisions': collisions, 'skipped': skipped,
+                          'stage_main_untracked': stage_main}, indent=1))
         return 0
 
     msg_lines = [
@@ -358,6 +386,9 @@ def main():
     git('merge', '--no-ff', '--no-commit', '-s', 'ours', REF)
     for path in takes:
         git('checkout', REF, '--', path)
+    if stage_main:
+        # main's copy won (or already matched): force-add a box-only file so it is tracked from now on
+        git('add', '-f', '--', *stage_main)
     staged = [p for p in git('diff', '--cached', '--name-only').splitlines() if p]
     outside = [p for p in staged if not p.startswith('work/qa/')]
     if outside:
@@ -376,6 +407,7 @@ def main():
     record = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'branch_head': git('rev-parse', REF).strip(),
               'merge_commit': head, 'fix_files': total_fixes, 'taken_total': len(takes),
               'collisions_judged': judged, 'collisions': collisions,
+              'staged_main_untracked': len(stage_main),
               'skipped': [{'path': p, 'why': w} for p, w in skipped],
               'pushed': pushed}
     path = os.path.join(ROOT, DECISIONS)
