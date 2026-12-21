@@ -1,5 +1,5 @@
 {
- "next": 530,
+ "next": 564,
  "items": [
   {
    "id": 1,
@@ -722,7 +722,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 01:48",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "python3 tools/kannada-repair.py --polish found 151 paragraphs carrying band letters inside prose, e.g. work/kannada-g1/kn/ch09.json: 'ನಿತ್ಯದಿ ದುಡಿದು ... ಮಾಡುವೆ ವಂದನೆ ಖಿಃ ಕೇಳಿದ ಪದಗಳು : ಔ ಖಿ ಖಿಔ ಮಾಸ, ಹೊತ್ತು'. ktbs clean_line drops a band run only when it holds an ascii/@ token or the whole line is band, so a Kannada-only slice of the band (ಖಿಔ ಖಿಃ ಓ ಔ ಖಿ) survives. The repair tool now clears it, but a re-cut from work/kn brings it straight back, so the band test belongs in ktbs too.",
    "history": [
     {
@@ -736,10 +736,16 @@
      "to": "fixed",
      "why": "",
      "evidence": "ktbs-book.py drop_inline_band strips 4+ short-token Kannada alphabet bands"
+    },
+    {
+     "at": "2026-12-21 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hooty.org kannada-g3 pack (build 62079bc0, 3 chapters/21 lessons): 0 alphabet-band marks (ಖಿ, ಖಿಃ, ಖಿಔ, 'ಕೇಳಿದ ಪದಗಳು') in any paragraph, 0 damaged entries; played kannada-g3-ch2-l1 at 390x844 — the concept card reads pure Kannada with no chart letters, nothing clipped."
     }
    ],
-   "verified_at": "2026-12-02 00:51",
-   "verify_evidence": "",
+   "verified_at": "2026-12-21 11:18",
+   "verify_evidence": "live hooty.org kannada-g3 pack (build 62079bc0, 3 chapters/21 lessons): 0 alphabet-band marks (ಖಿ, ಖಿಃ, ಖಿಔ, 'ಕೇಳಿದ ಪದಗಳು') in any paragraph, 0 damaged entries; played kannada-g3-ch2-l1 at 390x844 — the concept card reads pure Kannada with no chart letters, nothing clipped.",
    "reopened_why": "2 Dec text-repair pass: still 139-150 cut paragraphs carry 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' after every cut. New measurement: they are all cut from damaged page lines, and cleaning the band at page level is not safe — the same test deletes an initial, 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' became 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' became 'ಶ್ರೀ ಎಂ ಜಂಗಿ', because an initial ending in the i-sign looks exactly like the chart's ಖಿ. So this cannot be fixed in the repair lane; ktbs-book has to drop the band before it cuts a paragraph.",
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
@@ -1364,7 +1370,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:43",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Scan of every paragraph in the four cut Kannada books: 566 words carry consonant+virama+ರ, and most are correct (ಚಿತ್ರ, ಮಂತ್ರಿ, ಪ್ರಶ್ನೆ). The broken ones are the repha: ಅಥ್ರಪೂಣ್ರ where the book means ಅರ್ಥಪೂರ್ಣ, ಸ್ವಾತಂತ್ರ್ಯಪೂವ್ರ where it means ಸ್ವಾತಂತ್ರ್ಯಪೂರ್ವ. This is produced by tools/kannada-text.py, not by the repair rules, so it is in clean text too and a re-cut cannot fix it. Example, live paragraph: 'ಆ) ಅ, ಆ ಮತ್ತು ಇ ಮನೆಗಳಲ್ಲಿರುವ ಪದಗಳನ್ನು ಕ್ರಮವಾಗಿ ಬಳಸಿ ಅಥ್ರಪೂಣ್ರ'.",
    "history": [
     {
@@ -1372,11 +1378,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "kannada-text.py arkavattu sentinel reorders ರ್ before cluster: 8,935 valid rephas, 0 bad rephas across 20 books"
+    },
+    {
+     "at": "2026-12-21 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "live kannada-g3 pack: 0 of the bad repha shapes (ಅಥ್ರ, ಪಾಠಪೂವ್ರ, ಸಾಮಥ್ಯ್ರ, ಐಶ್ವಯ್ರ, ಕಾಯ್ರ); ಅರ್ಥ x125 and ಪ್ರ x190 in correct order in the played lesson (kannada-g3-ch2-l1, 390x844)."
     }
    ],
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
-   "fix_evidence": "kannada-text.py arkavattu sentinel reorders ರ್ before cluster: 8,935 valid rephas, 0 bad rephas across 20 books"
+   "fix_evidence": "kannada-text.py arkavattu sentinel reorders ರ್ before cluster: 8,935 valid rephas, 0 bad rephas across 20 books",
+   "verified_at": "2026-12-21 11:18",
+   "verify_evidence": "live kannada-g3 pack: 0 of the bad repha shapes (ಅಥ್ರ, ಪಾಠಪೂವ್ರ, ಸಾಮಥ್ಯ್ರ, ಐಶ್ವಯ್ರ, ಕಾಯ್ರ); ಅರ್ಥ x125 and ಪ್ರ x190 in correct order in the played lesson (kannada-g3-ch2-l1, 390x844)."
   },
   {
    "id": 50,
@@ -1405,7 +1419,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-11-29 09:43",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "This pass opened with 145 damaged lines. After 'python3 tools/ktbs-book.py --all' (pages untouched) the same report said 207 — the 62-line difference is repairs a previous pass had written into chNN.json, discarded by the re-cut. Repairs survive only until the next cut. Fix: put the mapping in work/qa/kannada-overrides.json so tools/kannada-text.py bakes it into the page, or have the repair write the fixed line back to its page line.",
    "history": [
     {
@@ -1413,11 +1427,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "kannada-repair.py --apply now rewrites the page line it repaired in work/kn/<book>/*.txt, matched by the normalised line, so tools/ktbs-book.py picks the repair up on the next cut. Proved 29 Nov: 57 lines put back, then ktbs-book --all re-cut all 20 books and the report stayed at 150 damaged / 0 re-appliable; kannada-g1 252->284 clean lines, kannada-g3 367->385."
+    },
+    {
+     "at": "2026-12-21 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "kannada-repair --report: 0 damaged lines waiting (was 145 at discovery); the live kannada-g3 pack carries 0 damaged paragraphs after rebuild+publish, so repaired page lines held through the recut."
     }
    ],
    "fixed_at": "2026-11-29 17:45",
    "fix_commit": "c287a52e",
-   "fix_evidence": "kannada-repair.py --apply now rewrites the page line it repaired in work/kn/<book>/*.txt, matched by the normalised line, so tools/ktbs-book.py picks the repair up on the next cut. Proved 29 Nov: 57 lines put back, then ktbs-book --all re-cut all 20 books and the report stayed at 150 damaged / 0 re-appliable; kannada-g1 252->284 clean lines, kannada-g3 367->385."
+   "fix_evidence": "kannada-repair.py --apply now rewrites the page line it repaired in work/kn/<book>/*.txt, matched by the normalised line, so tools/ktbs-book.py picks the repair up on the next cut. Proved 29 Nov: 57 lines put back, then ktbs-book --all re-cut all 20 books and the report stayed at 150 damaged / 0 re-appliable; kannada-g1 252->284 clean lines, kannada-g3 367->385.",
+   "verified_at": "2026-12-21 11:18",
+   "verify_evidence": "kannada-repair --report: 0 damaged lines waiting (was 145 at discovery); the live kannada-g3 pack carries 0 damaged paragraphs after rebuild+publish, so repaired page lines held through the recut."
   },
   {
    "id": 52,
@@ -3818,7 +3840,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-01 13:06",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "1 Dec 12:35 pass, dry run of --polish: 153 paragraphs would change, and the changes are right where they strip ಖಿಃ/ಖಿಔ/ಖಿ, but tidy()'s 'a space in front of a vowel sign is never right' rule closes the space after a standalone chart mark too. Before: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲು ೂ ಕಡೂರು ... ಓ ಔ ಖಿ ಖಿಔ ೃ ಅಭ್ಯಾಸ'. After: 'ಕೂಸು ಗೂಡು ಚೂರು ಜೂಲುೂ ಕಡೂರು ... ಓ ಔೃ ಅಭ್ಯಾಸ'. A mark that is followed by a space is page furniture, not the pre-sign of the next letter, so the space must stand and the mark must be dropped. Do not run --polish until that is fixed. Second reason it does not stick today: polish writes only the cut, and ktbs-book rebuilds the paragraphs from work/kn/*.txt on the next cut, so the band comes straight back (same shape as #71).",
    "history": [
     {
@@ -3826,11 +3848,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "2 Dec text-repair pass: a dry --polish over all 24 lessons produces 0 welded shapes (checked for ಜೂಲುೂ, ಔೃ, ಕೂಸುೂ in every cleaned paragraph) — tidy's bare-mark rule from c108c1a4 holds. polish() also now refuses any clean that would drop a 2+ letter word (keeps_printed), so the weld cannot come back by that route. The reason polish still does not stick on the page is filed separately: cleaning the page lines deletes the initial in 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ'."
+    },
+    {
+     "at": "2026-12-21 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "live kannada-g3 pack: 0 welded shapes (ೂೂ/ೃೃ/ಿಿ each 0); --polish --dry over the cut books reports 0 damaged lines and no weld."
     }
    ],
    "fixed_at": "2026-12-02 00:51",
    "fix_commit": "fc655c25",
-   "fix_evidence": "2 Dec text-repair pass: a dry --polish over all 24 lessons produces 0 welded shapes (checked for ಜೂಲುೂ, ಔೃ, ಕೂಸುೂ in every cleaned paragraph) — tidy's bare-mark rule from c108c1a4 holds. polish() also now refuses any clean that would drop a 2+ letter word (keeps_printed), so the weld cannot come back by that route. The reason polish still does not stick on the page is filed separately: cleaning the page lines deletes the initial in 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ'."
+   "fix_evidence": "2 Dec text-repair pass: a dry --polish over all 24 lessons produces 0 welded shapes (checked for ಜೂಲುೂ, ಔೃ, ಕೂಸುೂ in every cleaned paragraph) — tidy's bare-mark rule from c108c1a4 holds. polish() also now refuses any clean that would drop a 2+ letter word (keeps_printed), so the weld cannot come back by that route. The reason polish still does not stick on the page is filed separately: cleaning the page lines deletes the initial in 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ'.",
+   "verified_at": "2026-12-21 11:18",
+   "verify_evidence": "live kannada-g3 pack: 0 welded shapes (ೂೂ/ೃೃ/ಿಿ each 0); --polish --dry over the cut books reports 0 damaged lines and no weld."
   },
   {
    "id": 165,
@@ -4153,7 +4183,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-02 00:51",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "2 Dec text-repair pass: polish writes the cut only, because ktbs-book joins several printed lines into one paragraph and write_pages matches 0 of 139. Cleaning the page lines instead was tried and reverted the same hour: band_free drops a short-token run when one token carries a chart tell, and an initial like ಜಿ ends in the i-sign exactly as the chart's own ಖಿ does, so 'ಪ್ರೊ. ಜಿ ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' came back as 'ಪ್ರೊ. ಎಸ್ ಮುಡಂಬಡಿತ್ತಾಯ' and 'ಶ್ರೀ ಜಿ ಎಂ ಜಂಗಿ' as 'ಶ್ರೀ ಎಂ ಜಂಗಿ'. The 139 paragraphs carrying 'ಖಿಔ'/'ಖಿಃ'/'ಖಿ' are all cut from damaged page lines, so the fix belongs in ktbs-book: either park those paragraphs with the damaged lines or clean the band before cutting. Pages restored to the 17:47 backup, damage count unchanged at 113.",
    "history": [
     {
@@ -4161,11 +4191,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Duplicate of #26 (filed the same hour, before #26 came up in the list). The finding is merged into #26: page-level band cleaning deletes initials, so ktbs-book must drop the band."
+    },
+    {
+     "at": "2026-12-21 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "duplicate of #26: same live check — live kannada-g3 pack has 0 alphabet-band marks in its paragraphs, 0 damaged."
     }
    ],
    "fixed_at": "2026-12-02 00:51",
    "fix_commit": "fc655c25",
-   "fix_evidence": "Duplicate of #26 (filed the same hour, before #26 came up in the list). The finding is merged into #26: page-level band cleaning deletes initials, so ktbs-book must drop the band."
+   "fix_evidence": "Duplicate of #26 (filed the same hour, before #26 came up in the list). The finding is merged into #26: page-level band cleaning deletes initials, so ktbs-book must drop the band.",
+   "verified_at": "2026-12-21 11:18",
+   "verify_evidence": "duplicate of #26: same live check — live kannada-g3 pack has 0 alphabet-band marks in its paragraphs, 0 damaged."
   },
   {
    "id": 179,
@@ -4671,7 +4709,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-03 02:33",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "1,218 of 1,218 assertion-reason cards site-wide are flagged; in science-g9 92 of the book's 113 permutation faults are this shape. The four lines ('Both A and R are true, and R is the correct explanation of A', etc.) are a fixed answer set, not a puzzle, so the flag measures the template. Fixed this pass with a templated exemption, matching the one the longest-option test already has.",
    "history": [
     {
@@ -4679,11 +4717,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/question-audit.py permutation test now skips templated assertion-reason options; re-ran the audit: site permutations 2,099 -> 881, science-g9 113 -> 21, no question text changed by this fix"
+    },
+    {
+     "at": "2026-12-21 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "question-audit on the live build 62079bc0: assertion-reason card science-g9-ch1-l2-r1 returns faults ['no-line-on-wrong-option'] only, no permutation; site options-are-permutations 235 (was 2,099 at discovery, 881 after the fix)."
     }
    ],
    "fixed_at": "2026-12-03 02:34",
    "fix_commit": "a5fa9d93",
-   "fix_evidence": "tools/question-audit.py permutation test now skips templated assertion-reason options; re-ran the audit: site permutations 2,099 -> 881, science-g9 113 -> 21, no question text changed by this fix"
+   "fix_evidence": "tools/question-audit.py permutation test now skips templated assertion-reason options; re-ran the audit: site permutations 2,099 -> 881, science-g9 113 -> 21, no question text changed by this fix",
+   "verified_at": "2026-12-21 11:18",
+   "verify_evidence": "question-audit on the live build 62079bc0: assertion-reason card science-g9-ch1-l2-r1 returns faults ['no-line-on-wrong-option'] only, no permutation; site options-are-permutations 235 (was 2,099 at discovery, 881 after the fix)."
   },
   {
    "id": 204,
@@ -4692,7 +4738,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-03 02:33",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "science-g9-ch1-l2-r1: the source holds prompt, options and answer identical to the fix, so already() fell through to return True before comparing the string why; the new explanation was never written. Found while rewriting three A-R cards this pass; patched already() to compare a string why. After the patch the same fix applied.",
    "history": [
     {
@@ -4700,11 +4746,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/apply-question-fixes.py already() now compares a string why to after.explanation; science-g9-ch1-l2-r1 applied with the new explanation where before the patch it reported already in place"
+    },
+    {
+     "at": "2026-12-21 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "live science-g9-ch1-l2-r1 explanation is the rewritten 'Both A and R are true, and R is the reason for A: air resistance would complicate the fall, so ignoring it lets the model show gravity's basic effect clearly…' text — the explanation-only fix landed."
     }
    ],
    "fixed_at": "2026-12-03 02:34",
    "fix_commit": "a5fa9d93",
-   "fix_evidence": "tools/apply-question-fixes.py already() now compares a string why to after.explanation; science-g9-ch1-l2-r1 applied with the new explanation where before the patch it reported already in place"
+   "fix_evidence": "tools/apply-question-fixes.py already() now compares a string why to after.explanation; science-g9-ch1-l2-r1 applied with the new explanation where before the patch it reported already in place",
+   "verified_at": "2026-12-21 11:18",
+   "verify_evidence": "live science-g9-ch1-l2-r1 explanation is the rewritten 'Both A and R are true, and R is the reason for A: air resistance would complicate the fall, so ignoring it lets the model show gravity's basic effect clearly…' text — the explanation-only fix landed."
   },
   {
    "id": 205,
@@ -4870,7 +4924,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-03 18:36",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "72 option sets site-wide were flagged only because +, -, x and ÷ were stripped before the bags were compared; adding operators as tokens clears them (site permutations 877 -> 811) with no question text changed. Found while judging ch4-l3-x1, which the flag made look like four copies of one calculation.",
    "history": [
     {
@@ -4878,11 +4932,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/question-audit.py permutation check now tokenises +, -, x, /, = and < > as tokens; site permutations 877 -> 811, mathematics-g3 27 -> 20, no question text changed"
+    },
+    {
+     "at": "2026-12-21 11:18",
+     "to": "verified",
+     "why": "",
+     "evidence": "question-audit on the live build: mathematics-g3-ch4-l3-x1 (54-19=73 / 54-19=34 / 19+54=34 / 19+54=73) faults = ['no-reason-given'] only — operators now tokenised, permutation cleared; site permutations 235."
     }
    ],
    "fixed_at": "2026-12-03 18:36",
    "fix_commit": "1ef91992",
-   "fix_evidence": "tools/question-audit.py permutation check now tokenises +, -, x, /, = and < > as tokens; site permutations 877 -> 811, mathematics-g3 27 -> 20, no question text changed"
+   "fix_evidence": "tools/question-audit.py permutation check now tokenises +, -, x, /, = and < > as tokens; site permutations 877 -> 811, mathematics-g3 27 -> 20, no question text changed",
+   "verified_at": "2026-12-21 11:18",
+   "verify_evidence": "question-audit on the live build: mathematics-g3-ch4-l3-x1 (54-19=73 / 54-19=34 / 19+54=34 / 19+54=73) faults = ['no-reason-given'] only — operators now tokenised, permutation cleared; site permutations 235."
   },
   {
    "id": 217,
@@ -10803,6 +10865,380 @@
    "found_at": "2026-12-18 05:14",
    "status": "open",
    "evidence": "20 fix files applied by integrator, rebuilt pack reads 853 faults (was 905 before the pass); all 20 clean through question-audit faults()",
+   "history": []
+  },
+  {
+   "id": 530,
+   "title": "english-g3 critic pass of 19 Dec: 363 faults over 823 questions (44 per 100; 62 fix files before, 94 after) — 311 no-reason-given, 15 options-are-permutations, 8 too-long-for-the-grade, 8 evidence-only, 7 feedback-is-not-a-reason,",
+   "where": "work/qa/finds-critic-english.md",
+   "kind": "teaching",
+   "found_by": "critic-english",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 531,
+   "title": "english-g7 critic pass of 19 Dec: 157 faults over 366 questions (43 per 100; 60 fix files before, 92 after)",
+   "where": "work/qa/finds-critic-english.md",
+   "kind": "teaching",
+   "found_by": "critic-english",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 532,
+   "title": "english-g4 critic pass of 19 Dec: 345 faults over 802 questions (43 per 100; 84 fix files before, 116 after)",
+   "where": "work/qa/finds-critic-english.md",
+   "kind": "teaching",
+   "found_by": "critic-english",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 533,
+   "title": "english-g5 critic pass of 20 Dec: 314 faults over 705 questions (45 per 100; 88 fix files before, 120 after)",
+   "where": "work/qa/finds-critic-english.md",
+   "kind": "teaching",
+   "found_by": "critic-english",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 534,
+   "title": "english-g9 critic pass of 20 Dec: 282 faults over 632 questions (45 per 100; 128 fix files before, 160 after)",
+   "where": "work/qa/finds-critic-english.md",
+   "kind": "teaching",
+   "found_by": "critic-english",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 535,
+   "title": "english-g3 critic pass of 20 Dec: 363 faults over 823 questions (44 per 100; 94 fix files before, 126 after)",
+   "where": "work/qa/finds-critic-english.md",
+   "kind": "teaching",
+   "found_by": "critic-english",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 536,
+   "title": "english-g7 critic pass of 21 Dec: 157 faults over 366 questions (43 per 100; 92 fix files before, 124 after)",
+   "where": "work/qa/finds-critic-english.md",
+   "kind": "teaching",
+   "found_by": "critic-english",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 537,
+   "title": "mathematics-g9 critic pass of 18 Dec (third): 60 read, 19 rewrites written. mathematics-g9, book-wide faults — 430 of 1,289 cards (33.4 per 100): 245 no-reason-given, 105 no-line-on-wrong-option, ",
+   "where": "work/qa/finds-critic-maths.md",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 538,
+   "title": "mathematics-g8 critic pass of 19 Dec (fourth): 160 read, 33 rewrites written. mathematics-g8, book-wide faults — 404 of 1,262 cards (32.0 per 100): 241 no-reason-given, 106 no-line-on-wrong-option, ",
+   "where": "work/qa/finds-critic-maths.md",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 539,
+   "title": "mathematics-g7 critic pass of 19 Dec (third): 60 read, 32 rewrites written. mathematics-g7, book-wide faults — 359 of 1,312 cards (27.4 per 100). The worst 60 were read and 32 non-assertion cards ",
+   "where": "work/qa/finds-critic-maths.md",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 540,
+   "title": "mathematics-g4 critic pass of 19 Dec (third): 60 read, 32 rewrites written. mathematics-g4, book-wide 1,188 questions, 282 faults (23.7 per 100). The worst 60 opened with four build-only exam copi",
+   "where": "work/qa/finds-critic-maths.md",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 541,
+   "title": "mathematics-g8 critic pass of 20 Dec (fifth): 200 read, 32 rewrites written. mathematics-g8, book-wide 1,262 questions, 404 faults (32.0 per 100). Worst 60 mostly assertion-reason (skipped), sample",
+   "where": "work/qa/finds-critic-maths.md",
+   "kind": "teaching",
+   "found_by": "critic-maths",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 542,
+   "title": "class6-science critic pass of 18 Dec: 60 read, 57 rewritten, measured on the live pack",
+   "where": "work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 543,
+   "title": "the-world-around-us-g5 critic pass of 19 Dec: 60 read, 32 rewritten",
+   "where": "work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 544,
+   "title": "science-g7 critic pass of 19 Dec: 60 read, 34 rewritten",
+   "where": "work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 545,
+   "title": "science-g8 critic pass of 19 Dec: 60 read, 33 rewritten",
+   "where": "work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 546,
+   "title": "science-g10 critic pass of 20 Dec: 60 read, 34 rewritten",
+   "where": "work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 547,
+   "title": "science-g9 critic pass of 20 Dec: 60 read, 32 rewritten",
+   "where": "work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 548,
+   "title": "the-world-around-us-g4 critic pass of 20 Dec: 60 read, 32 rewritten",
+   "where": "work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 549,
+   "title": "the-world-around-us-g3 critic pass of 21 Dec: 60 read, 32 rewritten",
+   "where": "work/qa/finds-critic-science.md",
+   "kind": "teaching",
+   "found_by": "critic-science",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 550,
+   "title": "social-science-g9 critic pass of 19 Dec: 32 rewrites clearing every structural non-r mcq fault class in the book (7 permutation sets, recall-only, feedback-is-not-a-reason, evidence-only, longest-answer, missing why lines): ch1-l5",
+   "where": "work/qa/finds-critic-sst.md",
+   "kind": "teaching",
+   "found_by": "critic-sst",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 551,
+   "title": "social-science-g8 critic pass of 19 Dec: 32 rewrites clearing nearly every structural non-r mcq fault class in the book (permutations, recall-only, feedback-is-not-a-reason, evidence-only, missing why lines): ch1-l4-d2, ch3-l3-d1,",
+   "where": "work/qa/finds-critic-sst.md",
+   "kind": "teaching",
+   "found_by": "critic-sst",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 552,
+   "title": "social-science-g10 critic pass of 19 Dec: 32 rewrites per next_book guidance (51 per 100 on 853 faults, 99 fix files before): 18 structural non-r mcq faults (permutation, feedback-is-not-a-reason, evidence-only, recall-only, longe",
+   "where": "work/qa/finds-critic-sst.md",
+   "kind": "teaching",
+   "found_by": "critic-sst",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 553,
+   "title": "social-science-g7 critic pass of 20 Dec: 32 rewrites per next_book guidance (46 per 100 on 657 faults, 85 fix files before, oldest sample): 32 of the 40 structural non-r mcq faults beyond no-reason-only (permutations, recall-only,",
+   "where": "work/qa/finds-critic-sst.md",
+   "kind": "teaching",
+   "found_by": "critic-sst",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 554,
+   "title": "social-science-g9 critic pass of 20 Dec: 32 rewrites per next_book guidance (53 per 100 on 585 faults, 119 fix files before): 9 supported structural non-r mcq faults (permutations ch9-l1-d2/ch9-l2-d4/ch9-l5-d1/ch9-l5-d2/ch9-l6-d2,",
+   "where": "work/qa/finds-critic-sst.md",
+   "kind": "teaching",
+   "found_by": "critic-sst",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 555,
+   "title": "social-science-g8 critic pass of 20 Dec: 32 rewrites per next_book guidance (52 per 100 on 592 faults, 121 fix files before): the only remaining structural non-r mcq cards are the 4 unsupported ones left last pass (ch7-l1-a7, ch7-",
+   "where": "work/qa/finds-critic-sst.md",
+   "kind": "teaching",
+   "found_by": "critic-sst",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 556,
+   "title": "hindi-g9 critic pass of 18 Dec: 35 rewrites written; 60 of 60 sampled",
+   "where": "work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 557,
+   "title": "hindi-g10 critic pass of 19 Dec: 32 rewrites written; 33 of 60 sampled",
+   "where": "work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 558,
+   "title": "hindi-g1 critic pass of 19 Dec: 32 rewrites written; 32 of 60 sampled",
+   "where": "work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 559,
+   "title": "hindi-g5 critic pass of 19 Dec: 32 rewrites written; 32 of 60 sampled",
+   "where": "work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 560,
+   "title": "hindi-g3 critic pass of 20 Dec: 32 rewrites written; 32 of 60 sampled",
+   "where": "work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 561,
+   "title": "hindi-g6 critic pass of 20 Dec: 32 rewrites written; 32 of 60 sampled",
+   "where": "work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 562,
+   "title": "hindi-g4 critic pass of 20 Dec: 32 rewrites written; 32 of 60 sampled",
+   "where": "work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
+   "history": []
+  },
+  {
+   "id": 563,
+   "title": "hindi-g2 critic pass of 21 Dec: 32 rewrites written; 32 of 60 sampled",
+   "where": "work/qa/finds-critic-hindi.md",
+   "kind": "teaching",
+   "found_by": "critic-hindi",
+   "found_at": "2026-12-21 11:19",
+   "status": "open",
+   "evidence": "critic pass fix batch shipped via muse/critics, applied and published in build 62079bc0 (2026-12-21); re-audit the book next pass.",
    "history": []
   }
  ]
