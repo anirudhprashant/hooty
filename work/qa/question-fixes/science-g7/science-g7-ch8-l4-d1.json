@@ -1,0 +1,42 @@
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch8-l4",
+ "id": "science-g7-ch8-l4-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The Ghatika-yantra divides a day into equal ghatis. An hour has 60 minutes. Which comparison is correct?",
+  "options": [
+   "Both divisions contain 60 hours",
+   "Both divisions contain 60 ghatis",
+   "Both divisions contain 60 seconds",
+   "Both divisions contain 60 equal parts"
+  ],
+  "answer": 3,
+  "explanation": "A day has 60 ghatis and an hour has 60 minutes.",
+  "why": {
+   "Both divisions contain 60 seconds": "This mistake confuses the counted parts with seconds.",
+   "Both divisions contain 60 hours": "This mistake confuses the counted parts with hours.",
+   "Both divisions contain 60 ghatis": "This mistake assigns ghatis to an hour instead of minutes."
+  }
+ },
+ "after": {
+  "prompt": "A day was divided into 60 ghatis, and an hour is divided into 60 minutes. What do these two divisions have in common?",
+  "options": [
+   "Both contain 60 hours, counted in exactly the same way",
+   "Both contain 60 ghatis, counted in exactly the same way",
+   "Both contain 60 equal parts, though the parts differ",
+   "Both contain 60 seconds, counted in exactly the same way"
+  ],
+  "answer": 2,
+  "explanation": "They match in number because a day had 60 equal ghatis and an hour has 60 minutes, so each whole is split into 60 equal parts.",
+  "why": {
+   "Both contain 60 hours, counted in exactly the same way": "The counted parts are ghatis and minutes, not hours.",
+   "Both contain 60 ghatis, counted in exactly the same way": "Only the day was divided into ghatis, not the hour.",
+   "Both contain 60 seconds, counted in exactly the same way": "Seconds divide a minute, not a day or an hour here."
+  }
+ },
+ "why": "Old feedback restated the facts; new card makes the shared sixty-part structure the explicit reasoning."
+}
