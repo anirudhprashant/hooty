@@ -1775,13 +1775,119 @@ export const WIDGETS = {
     // what this control has chosen, in words: a bare index tells a child nothing
     sliderText: (v, key) => ({ step: ['evaporation', 'condensation', 'precipitation', 'collection'] })[key]?.[v[key] - 1] ?? String(v[key]),
     draw(v) {
-      const kids = [R(0, 0, W, H, '#dff3ff', { w: 0 }), R(0, 220, W, 80, C.b, { w: 0 }), s('polygon', { points: '380,220 600,70 600,220', fill: '#7a9e7e', stroke: INK }), CIRC(70, 60, 34, C.y)];
-      const arrows = (x0, y0, y1, c) => [0, 1, 2].map((i) => L(x0 + i * 50, y0, x0 + i * 50, y1, c, 4, { 'stroke-dasharray': '6 6' }));
-      if (v.step === 1) kids.push(...arrows(130, 210, 120, '#4cc9f0'));
-      if (v.step >= 2 && v.step <= 3) kids.push(...[300, 340, 380, 330].map((x, i) => CIRC(x, i === 3 ? 50 : 70, 30, '#fff', { w: 2 })));
-      if (v.step === 3) kids.push(...arrows(305, 105, 190, C.b));
-      if (v.step === 4) kids.push(s('path', { d: 'M 560 110 Q 480 200 340 228', fill: 'none', stroke: '#0077b6', 'stroke-width': 8 }));
-      return { kids, say: ['Evaporation: the Sun heats water and it rises as vapour.', 'Condensation: vapour cools high up and forms clouds.', 'Precipitation: drops grow heavy and fall as rain.', 'Collection: rivers carry the water back to the sea, and it all begins again.'][v.step - 1] };
+      const step = Math.max(1, Math.min(4, v.step | 0));
+      const shoreDown = 'M 338 212 C 330 236 314 262 296 282 C 288 291 279 297 270 300';
+      const shoreUp = 'M 270 300 C 279 297 288 291 296 282 C 314 262 330 236 338 212';
+      const kids = [
+        s('defs', {}, [
+          s('linearGradient', { id: 'wc-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#B7E0FF' }), s('stop', { offset: '55%', 'stop-color': '#E3F3FF' }), s('stop', { offset: '100%', 'stop-color': '#FFF1D2' }),
+          ]),
+          s('radialGradient', { id: 'wc-glow', gradientUnits: 'userSpaceOnUse', cx: '88', cy: '64', r: '128' }, [
+            s('stop', { offset: '0%', 'stop-color': '#FFE089', 'stop-opacity': '0.78' }), s('stop', { offset: '100%', 'stop-color': '#FFE089', 'stop-opacity': '0' }),
+          ]),
+          s('linearGradient', { id: 'wc-sea', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#93CEEF' }), s('stop', { offset: '40%', 'stop-color': '#519FD5' }), s('stop', { offset: '100%', 'stop-color': '#2C6EA1' }),
+          ]),
+          s('linearGradient', { id: 'wc-hill', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#BFDF9C' }), s('stop', { offset: '48%', 'stop-color': '#92C372' }), s('stop', { offset: '100%', 'stop-color': '#6C9B4D' }),
+          ]),
+          s('linearGradient', { id: 'wc-river', x1: '0', y1: '0', x2: '1', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#A6D8F5' }), s('stop', { offset: '100%', 'stop-color': '#4E9BD6' }),
+          ]),
+          s('linearGradient', { id: 'wc-cloud', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#FFFFFF' }), s('stop', { offset: '100%', 'stop-color': '#D6E5F2' }),
+          ]),
+        ]),
+        // ---- sky and sun over the sea
+        R(0, 0, W, H, 'url(#wc-sky)', { w: 0 }),
+        s('circle', { cx: 88, cy: 64, r: 128, fill: 'url(#wc-glow)' }),
+      ];
+      for (let i = 0; i < 12; i++) {
+        const a = rad(i * 30), x0 = 88 + Math.cos(a) * 39, y0 = 64 + Math.sin(a) * 39, x1 = 88 + Math.cos(a) * 50, y1 = 64 + Math.sin(a) * 50;
+        kids.push(L(x0, y0, x1, y1, '#F3B23B', 3, { opacity: '0.9' }));
+      }
+      kids.push(CIRC(88, 64, 28, '#FFC94D', { w: 2.6, s: '#E9A61C' }));
+      kids.push(CIRC(80, 56, 9, 'rgba(255,255,255,0.35)', { w: 0, s: 'none' }));
+      // ---- a distant ridge behind the headland's left shoulder
+      kids.push(s('path', { d: 'M 228 212 C 258 199 292 184 332 179 C 366 175 400 183 434 192 L 434 212 Z', fill: '#C6DDC4', stroke: 'none', opacity: '0.92' }));
+      // ---- the headland: one grassy hill running down to the shore
+      kids.push(s('path', { d: `${shoreUp} C 366 208 388 198 410 190 C 446 172 482 153 520 148 C 548 146 574 152 600 162 L 600 300 Z`, fill: 'url(#wc-hill)', stroke: '#4C7832', 'stroke-width': 2.4 }));
+      const tree = (x, base, sc) => [
+        L(x, base, x, base - 16 * sc, '#7A5632', 3.4 * sc),
+        CIRC(x, base - 25 * sc, 11 * sc, '#5F9747', { w: 2, s: '#3E6A2C' }),
+        CIRC(x - 8 * sc, base - 19 * sc, 7 * sc, '#6EA653', { w: 2, s: '#3E6A2C' }),
+        CIRC(x + 8 * sc, base - 19 * sc, 7 * sc, '#6EA653', { w: 2, s: '#3E6A2C' }),
+      ];
+      kids.push(...tree(556, 152, 1.15), ...tree(509, 152, 0.95));
+      // ---- the beach, then the sea, all meeting on the same shore curve
+      kids.push(s('path', { d: 'M 338 212 C 330 236 314 262 296 282 C 288 291 279 297 270 300 L 285 300 C 294 294 304 288 312 280 C 330 260 346 236 354 212 Z', fill: '#EAD7A1', stroke: 'none' }));
+      kids.push(s('path', { d: 'M 0 212 L 338 212 C 330 236 314 262 296 282 C 288 291 279 297 270 300 L 0 300 Z', fill: 'url(#wc-sea)', stroke: 'none' }));
+      kids.push(s('path', { d: 'M 0 212 C 60 210 120 213 180 212 C 240 211 300 212 338 212', fill: 'none', stroke: '#C7E7F9', 'stroke-width': 2.4, opacity: '0.9' }));
+      kids.push(s('path', { d: shoreDown, fill: 'none', stroke: '#F7EDC8', 'stroke-width': 2.2, opacity: '0.9' }));
+      for (let i = 0; i < 5; i++) kids.push(L(48 - i * 4, 231 + i * 13, 116 - i * 5, 231 + i * 13, 'rgba(255,231,150,0.42)', 3));
+      for (const [wx, wy] of [[30, 258], [140, 240], [80, 275], [200, 268], [250, 245], [190, 290], [120, 290]]) kids.push(s('path', { d: `M ${wx} ${wy} q 10 -5 20 0 q 10 5 20 0`, fill: 'none', stroke: '#9FD2F0', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: '0.6' }));
+      // ---- the river: a bold ribbon from the ridge, widening as it runs back to the sea (collection)
+      if (step === 4) {
+        const rp = [[508, 157, 0.2], [482, 169, 2], [460, 184, 3.4], [453, 203, 4.6], [430, 214, 5.8], [401, 219, 6.9], [376, 229, 8], [359, 243, 9], [336, 247, 10], [310, 254, 10.6]];
+
+        const up = [], dn = [];
+        rp.forEach((p, i) => {
+          const a = rp[Math.max(0, i - 1)], b = rp[Math.min(rp.length - 1, i + 1)];
+          const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+          up.push([p[0] + nx * p[2], p[1] + ny * p[2]]);
+          dn.push([p[0] - nx * p[2], p[1] - ny * p[2]]);
+        });
+        const curve = (pts) => {
+          let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+          for (let i = 1; i < pts.length - 1; i++) {
+            const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+            d += ` Q ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+          }
+          const last = pts[pts.length - 1];
+          return d + ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+        };
+        const lp = rp[rp.length - 1], pv = rp[rp.length - 2], ex = lp[0] - pv[0], ey = lp[1] - pv[1], el = Math.hypot(ex, ey) || 1;
+        const back = curve(dn.slice().reverse()).replace(/^M [^Q]+/, '');
+        const riverD = curve(up) + ` Q ${(lp[0] + (ex / el) * lp[2] * 1.6).toFixed(1)} ${(lp[1] + (ey / el) * lp[2] * 1.6).toFixed(1)} ${dn[dn.length - 1][0].toFixed(1)} ${dn[dn.length - 1][1].toFixed(1)}` + back + ' Z';
+        kids.push(s('path', { d: riverD, fill: 'url(#wc-river)', stroke: 'none' }));
+        kids.push(s('path', { d: curve(rp.slice(2, 8).map((p) => [p[0], p[1]])), fill: 'none', stroke: '#D6F0FF', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: '0.65' }));
+        kids.push(s('path', { d: 'M 322 252.5 C 310 253 300 254 290 258', fill: 'none', stroke: '#DDF2FF', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: '0.7' }));
+      }
+      // ---- the cloud: forms on condensation, holds the rain, and stays after
+      if (step >= 2) {
+        const fill = step === 3 ? '#EAF2FA' : '#FFFFFF';
+        kids.push(s('ellipse', { cx: 420, cy: 100, rx: 58, ry: 6, fill: 'rgba(90,120,150,0.14)' }));
+        kids.push(s('path', { d: 'M 350 96 C 336 96 332 80 346 72 C 350 66 358 64 366 68 C 370 48 390 36 408 42 C 418 26 444 24 456 42 C 470 34 490 42 496 58 C 512 60 518 78 506 90 C 502 95 496 96 490 96 Z', fill, stroke: '#C9DAE8', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+      }
+      // ---- rain falling from the cloud on precipitation
+      const ground = (x) => {
+        const g = [[338, 212], [370, 206], [392, 197], [412, 189], [446, 171], [482, 152], [520, 148], [560, 150], [600, 162]];
+        for (let i = 0; i < g.length - 1; i++) if (x <= g[i + 1][0]) { const u = (x - g[i][0]) / (g[i + 1][0] - g[i][0]); return g[i][1] + u * (g[i + 1][1] - g[i][1]); }
+        return 162;
+      };
+      if (step === 3) {
+        for (let i = 0; i < 12; i++) {
+          const rx = 372 + i * 10.4, gy = ground(rx), top = 96 + (i % 3) * 5;
+          const bot = Math.min(gy - 5, 118 + ((i * 9) % 6) * 12);
+          kids.push(L(rx, top, rx - 4.4, bot, '#2F7FD0', 3, { opacity: i % 3 ? 0.8 : 0.95 }));
+        }
+      }
+      // ---- evaporation: warm vapour curving up off the sea (step 1; fainter on 2)
+      const vapour = (x, y0, y1, lean, op) => {
+        const n = 4, dy = (y0 - y1) / n;
+        let d = `M ${x} ${y0}`;
+        for (let i = 0; i < n; i++) d += ` q ${(i % 2 ? 1 : -1) * (8 + i)} ${-dy / 2} ${lean / n} ${-dy}`;
+        const tx = x + lean, ty = y1;
+        return [
+          s('path', { d, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.4 * op }),
+          s('path', { d, fill: 'none', stroke: '#5FB9EC', 'stroke-width': 3.5, 'stroke-linecap': 'round', opacity: op }),
+          s('path', { d: `M ${tx - 7} ${ty + 10} L ${tx} ${ty} L ${tx + 7} ${ty + 10}`, fill: 'none', stroke: '#5FB9EC', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: op }),
+        ];
+      };
+      if (step === 1) kids.push(...vapour(62, 209, 124, 8, 1), ...vapour(120, 211, 134, 12, 0.95), ...vapour(178, 211, 142, 16, 0.82));
+      if (step === 2) kids.push(...vapour(62, 209, 156, 6, 0.5), ...vapour(120, 211, 160, 8, 0.42));
+      return { kids, say: ['Evaporation: the Sun heats water and it rises as vapour.', 'Condensation: vapour cools high up and forms clouds.', 'Precipitation: drops grow heavy and fall as rain.', 'Collection: rivers carry the water back to the sea, and it all begins again.'][step - 1] };
     },
   },
   energysource: {
