@@ -1,0 +1,37 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch4-l4",
+ "id": "english-g1-ch4-l4-a2",
+ "fails": [
+  "evidence-only",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Where did the fat cat sit?",
+  "options": [
+   "In a hat",
+   "On a mat",
+   "On a lid",
+   "In a box"
+  ],
+  "answer": 1,
+  "explanation": "The story says a fat cat sat on a mat."
+ },
+ "after": {
+  "prompt": "The rat hides in a hat. Where does the fat cat sit?",
+  "options": [
+   "In a box",
+   "In a hat",
+   "On a mat",
+   "On a lid"
+  ],
+  "answer": 2,
+  "explanation": "The cat sits on a mat because the mat is the cat's place, while the hat and box are the rat's hiding places.",
+  "why": {
+   "In a hat": "The rat hides in the hat, not the cat.",
+   "On a lid": "The lid does not open, and the cat is not on it.",
+   "In a box": "The rat hides in the box, not the cat."
+  }
+ },
+ "why": "old feedback was evidence-only and mixed up cat and rat places"
+}
