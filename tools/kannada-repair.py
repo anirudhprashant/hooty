@@ -695,6 +695,11 @@ def accepts(text, trust=False):
     global REFUSAL
     REFUSAL = None
     text = ' '.join(text.split())
+    if not text:
+        # The band stripper can drop every token of a page line (`ಇP`, chart shapes), leaving nothing for
+        # the gates below. `text.split()[0]` then raised IndexError and killed the whole repair run instead
+        # of parking the line, so an empty line is refused like any other unreadable one.
+        return refuse('empty')
     if RESIDUE.search(text):
         return refuse('residue')
     # A standalone `x` between two Kannada words is the book's own opposite mark, not damage; any other
