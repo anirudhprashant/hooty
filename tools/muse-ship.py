@@ -359,7 +359,7 @@ def main():
     # critic merge, so both the shipper crons and the integrator's own call pick them up. The tool
     # checks its own locks and refuses to touch a dirty target, so a held lock just holds the drop.
     tc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/terry-lane-collect.py'),
-                         '--wait', str(max(args.wait, 5))],
+                         '--wait', str(max(args.wait, 5))] + (['--dry'] if args.dry else []),
                         capture_output=True, text=True, cwd=ROOT)
     for line in (tc.stdout or '').splitlines():
         if line.strip() and 'drop is empty' not in line and 'no drop directory' not in line:
