@@ -1,5 +1,5 @@
 {
- "next": 565,
+ "next": 568,
  "items": [
   {
    "id": 1,
@@ -11320,8 +11320,59 @@
    "kind": "teaching",
    "found_by": "design",
    "found_at": "2026-12-21 16:41",
-   "status": "open",
+   "status": "verified",
    "evidence": "",
+   "history": [
+    {
+     "at": "2026-12-21 21:25",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Terry teach drop 2026-12-21-teach-class6-science (work/science/ch11/explore.json): tasks for l6 watercycle now say step 2 forms clouds, step 3 falls as rain, step 4 returns to sea, matching sliderText 1 evaporation / 2 condensation / 3 precipitation / 4 collection"
+    },
+    {
+     "at": "2026-12-21 21:25",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 2026-12-21T15:49:02Z commit 4f169103: played class6-science/science-ch11-l6 at 390x844 - explore card step evaporation shows task 1 'Move to the step where water forms clouds.'; live pack tasks match the slider labels, lesson played cleanly 11/11"
+    }
+   ],
+   "fixed_at": "2026-12-21 21:25",
+   "fix_commit": "4f169103",
+   "fix_evidence": "Terry teach drop 2026-12-21-teach-class6-science (work/science/ch11/explore.json): tasks for l6 watercycle now say step 2 forms clouds, step 3 falls as rain, step 4 returns to sea, matching sliderText 1 evaporation / 2 condensation / 3 precipitation / 4 collection",
+   "verified_at": "2026-12-21 21:25",
+   "verify_evidence": "hooty.org build 2026-12-21T15:49:02Z commit 4f169103: played class6-science/science-ch11-l6 at 390x844 - explore card step evaporation shows task 1 'Move to the step where water forms clouds.'; live pack tasks match the slider labels, lesson played cleanly 11/11"
+  },
+  {
+   "id": 565,
+   "title": "Explore task list scrolls a just-completed row under the panel's top edge, slicing the earned sentence in half (science-g8-ch4-l1 step 8, Light the bulb)",
+   "where": "public/engine/activities/explore.js:134 scrollIntoView({block:'nearest'}); science-g8-ch4-l1 explore (2-task card)",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-21 21:25",
+   "status": "open",
+   "evidence": "verify-20261221-1900.md: .explore__tasks h87 scrollHeight129 scrollTop42, .explore__task.is-done top 563 vs panel top 605, stable at 2.5s; 232 of 683 two-task explore cards have a first-task then > 60 chars",
+   "history": []
+  },
+  {
+   "id": 566,
+   "title": "english-g1 ch1-l1 reads 'Your ears hear any sound.' (literally false, not a Class 1 phrasing) and reuses it in fillblank, truefalse and mcq",
+   "where": "english-g1/english-g1-ch1-l1 concept + fillblank a? + truefalse + mcq",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-21 21:25",
+   "status": "open",
+   "evidence": "verify-20261221-1900.md item 2; 10/10 and 9/9 lessons unaffected, teaching clarity only",
+   "history": []
+  },
+  {
+   "id": 567,
+   "title": "mathematics-g7-ch2-l1 explore 'Stretch the x bars' draws the 3 x-bars and 2 unit squares tiny in a corner of the 172-px stage",
+   "where": "mathematics-g7/mathematics-g7-ch2-l1 explore algebra tiles",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-21 21:25",
+   "status": "open",
+   "evidence": "verify-20261221-1900.md item 3 advisory: functional, focal mass weak",
    "history": []
   }
  ]
