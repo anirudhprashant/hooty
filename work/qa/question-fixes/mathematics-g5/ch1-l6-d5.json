@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch1-l6",
+ "id": "ch1-l6-d5",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Sixteen horses are rearranged with five on each side. What total will the four side counts show?",
+  "options": [
+   "Twenty-two horses",
+   "Twenty horses",
+   "Sixteen horses",
+   "Eighteen horses"
+  ],
+  "answer": 1,
+  "explanation": "This adds only two extra counts instead of four."
+ },
+ "after": {
+  "prompt": "Sixteen horses stand with five counted on each of four sides. The side counts add to 20. How many extra counts come from corner horses being counted twice?",
+  "options": [
+   "20 extra counts",
+   "16 extra counts",
+   "4 extra counts",
+   "9 extra counts"
+  ],
+  "answer": 2,
+  "explanation": "20 − 16 = 4, because the four side counts total 20 while there are only 16 horses, so 4 counts are repeats.",
+  "why": {
+   "20 extra counts": "That is the whole side-count total, not the extra part.",
+   "16 extra counts": "That is the number of horses, not the extra counts.",
+   "9 extra counts": "That adds 5 and 4 instead of comparing 20 with 16."
+  }
+ },
+ "why": "old feedback named the error instead of explaining the double counting"
+}

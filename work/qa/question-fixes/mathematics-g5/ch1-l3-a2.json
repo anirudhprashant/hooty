@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch1-l3",
+ "id": "ch1-l3-a2",
+ "fails": [
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Which number is smaller: 1,478 or 1,748?",
+  "options": [
+   "10,593",
+   "1,478",
+   "1,748",
+   "48,247"
+  ],
+  "answer": 1,
+  "explanation": "1,478 is smaller because it has fewer hundreds than 1,748."
+ },
+ "after": {
+  "prompt": "A child compares 1,748 and 1,478. By how much is the larger number greater than the smaller number?",
+  "options": [
+   "270",
+   "370",
+   "170",
+   "330"
+  ],
+  "answer": 0,
+  "explanation": "1,748 − 1,478 = 270, because 1,478 + 270 = 1,748, so the gap between them is 270.",
+  "why": {
+   "370": "That is 100 too many, a hundreds-place slip.",
+   "170": "That is 100 too few, a hundreds-place slip.",
+   "330": "That subtracts each digit separately without regrouping."
+  }
+ },
+ "why": "old options included two unrelated five-digit numbers a child could ignore"
+}

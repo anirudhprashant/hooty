@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch1-l5",
+ "id": "ch1-l5-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A book has around 200 pages. Each page has about 50 words. Which plan estimates the words in the whole book?",
+  "options": [
+   "Use page count as the word total.",
+   "Subtract page count from words per page.",
+   "Add one page's words to page count.",
+   "Multiply pages by words on each page."
+  ],
+  "answer": 3,
+  "explanation": "Multiplying the pages by words per page gives about 10,000 words."
+ },
+ "after": {
+  "prompt": "A book has about 200 pages with about 50 words on each page. About how many words are in the whole book?",
+  "options": [
+   "250 words",
+   "10,000 words",
+   "150 words",
+   "1,000 words"
+  ],
+  "answer": 1,
+  "explanation": "200 × 50 = 10,000, because each of the 200 pages holds about 50 words, so the total is about 10,000 words.",
+  "why": {
+   "250 words": "That adds 200 and 50 instead of multiplying.",
+   "150 words": "That subtracts 50 from 200 instead of multiplying.",
+   "1,000 words": "That drops a zero when multiplying 200 by 50."
+  }
+ },
+ "why": "old card asked only for the plan and never made the child estimate"
+}
