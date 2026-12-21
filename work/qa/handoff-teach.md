@@ -45,7 +45,8 @@ could hold that the page rules out.
 
 - The MCQ count fell 1,204 → 1,120 because the rebuild ran with the branch's #483 recall cap
   (`keep_best()` type cap), which swaps 84 mcq for 75 true/false + 9 fillblank in recall sets. That is
-  #483, not the repair; the lesson-audit drop 72 → 30 is the same cause.
+  #483, not the repair; the lesson-audit drop 72 → 30 is the same cause. Of the 433 old leaky cards:
+  **389 repaired and still in the pack, 24 trimmed out by that cap, 20 still leak**.
 - 17 accepted `why` lines still say "the chapter says …" (BANNED_WHY covers page/text/book/lesson but
   not chapter; whole corpus 41 of 66,646). Small follow-up: widen BANNED_WHY to `the chapter` and
   rewrite those 17.
