@@ -38,15 +38,15 @@ LANES = {
     'verify':         ('d5fbe248bac5', 16),
     'fix':            ('49f1cfb63689', 16),
     'integrate':      ('5d42a68983a6', 6),
-    'critic-english': ('3253cdd96942', 16),
-    'critic-hindi':   ('1ca54ea61826', 16),
-    'critic-science': ('73d17efb105b', 16),
-    'critic-maths':   ('f227a039aaf7', 10),
-    'critic-sst':     ('42b512ee4440', 16),
+    # 'critic-english': ('3253cdd96942', 16),  # moved to Muse
+    # 'critic-hindi':   ('1ca54ea61826', 16),  # moved to Muse
+    # 'critic-science': ('73d17efb105b', 16),  # moved to Muse
+    # 'critic-maths':   ('f227a039aaf7', 10),  # moved to Muse
+    # 'critic-sst':     ('42b512ee4440', 16),  # moved to Muse
 }
 STALE_HOURS = 14           # floor only: each lane is judged against its own gap + 2h (see `every` above)
 
-BRANCHES = ('design', 'teach', 'fix', 'critic-english', 'critic-hindi', 'critic-science', 'critic-maths', 'critic-sst')
+BRANCHES = ('design', 'teach', 'fix')  # critic-* moved to Muse
 WAITING_LIMIT = 12         # commits a branch may hold before the integrator is clearly not publishing
 
 

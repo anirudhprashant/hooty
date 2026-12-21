@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch6-l4",
+ "id": "ch6-l4-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Sridharacharya wants to calculate 197² quickly. Which expression should he use?",
+  "options": [
+   "200 × 194 + 9",
+   "200 × 200 + 9",
+   "200 + 194 + 9",
+   "200 × 194 − 9"
+  ],
+  "answer": 0,
+  "explanation": "This is the quick expression given by the modified identity."
+ },
+ "after": {
+  "prompt": "Sridharacharya calculates 197² using 200 × 194 + 9. What value does he get?",
+  "options": [
+   "40,009",
+   "38,791",
+   "38,809",
+   "403"
+  ],
+  "answer": 2,
+  "explanation": "He gets 38,809, because 200 × 194 = 38,800 and adding 3² = 9 gives 38,809, which is 197².",
+  "why": {
+   "40,009": "That is 200 × 200 + 9; the identity needs 200 × 194, using 197 − 3, not 200 again.",
+   "38,791": "That subtracts the 9 instead of adding it; the identity is (a + b)(a − b) + b².",
+   "403": "That adds 200 + 194 + 9; the first two numbers must be multiplied, not added."
+  }
+ },
+ "why": "the old feedback just called the expression the given one; the new card checks the value it produces"
+}

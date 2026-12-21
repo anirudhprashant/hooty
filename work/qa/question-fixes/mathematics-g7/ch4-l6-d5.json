@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch4-l6",
+ "id": "ch4-l6-d5",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The matchstick expression is 3 + 2 × (y – 1). A child says it equals 2y + 3. Why is the child wrong?",
+  "options": [
+   "2 × (y – 1) is 2y – 2; adding 3 gives 2y + 1.",
+   "2 × (y – 1) is 2y + 2; adding 3 gives 2y + 5.",
+   "2 × (y – 1) is 2y – 1; adding 3 gives 2y + 2.",
+   "2 × (y – 1) is 2y – 3; adding 3 gives 2y."
+  ],
+  "answer": 0,
+  "explanation": "Doubling y and subtracting 2 gives 2y – 2, then adding 3 gives 2y + 1."
+ },
+ "after": {
+  "prompt": "A matchstick pattern needs 3 + 2 × (y – 1) sticks. For step y = 5, a child uses 2y + 3 and gets 13. How many sticks does step 5 really need?",
+  "options": [
+   "13",
+   "12",
+   "11",
+   "20"
+  ],
+  "answer": 2,
+  "explanation": "For y = 5, the bracket gives 5 – 1 = 4, so the pattern needs 3 + 2 × 4 = 11 sticks, because the doubling applies to the whole bracket.",
+  "why": {
+   "13": "This is the child's answer. Doubling (y – 1) gives 2y – 2, not 2y, so the total is 2y + 1.",
+   "12": "This ignores the brackets and works out 3 + 2 × 5 – 1, but the bracket part must be done first.",
+   "20": "This multiplies (3 + 2) × (5 – 1), pulling the outside 3 into the multiplication."
+  }
+ },
+ "why": "the old options were the same sentence with permuted numbers; the replacement puts in y = 5 so the child's error shows up as a wrong count"
+}

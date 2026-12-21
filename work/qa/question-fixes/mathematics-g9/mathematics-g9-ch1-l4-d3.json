@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch1-l4",
+ "id": "mathematics-g9-ch1-l4-d3",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A park map says P = (x, 0). The claim is that P lies on the y-axis. Why is the claim wrong?",
+  "options": [
+   "A negative y-coordinate puts P on the y-axis.",
+   "A zero x-coordinate puts P on the y-axis.",
+   "A positive x-coordinate puts P on the x-axis.",
+   "A zero y-coordinate puts P on the x-axis."
+  ],
+  "answer": 3,
+  "explanation": "The claim is wrong because the form (x, 0) lies on the x-axis."
+ },
+ "after": {
+  "prompt": "A park map marks P = (5, 0). A child says P lies on the y-axis. Why is that wrong?",
+  "options": [
+   "Its y-coordinate is 0, so it lies on the x-axis.",
+   "Its x-coordinate is 5, so it lies on the y-axis.",
+   "Both coordinates are positive, so it is in Quadrant I.",
+   "Its y-coordinate is 5, so it lies above the origin."
+  ],
+  "answer": 0,
+  "explanation": "Points of the form (x, 0) lie on the x-axis, because the y-coordinate measures distance from the x-axis and that distance is 0 here.",
+  "why": {
+   "Its x-coordinate is 5, so it lies on the y-axis.": "A non-zero x-coordinate moves the point away from the y-axis; the zero y-coordinate puts it on the x-axis.",
+   "Both coordinates are positive, so it is in Quadrant I.": "The y-coordinate 0 is not positive, so the point is on an axis, not in a quadrant.",
+   "Its y-coordinate is 5, so it lies above the origin.": "This reads the coordinates in the wrong order: 5 is the x-coordinate and 0 is the y-coordinate."
+  }
+ },
+ "why": "permutation options swapped x and y in every line; the rewrite fixes one point and names the axis test"
+}

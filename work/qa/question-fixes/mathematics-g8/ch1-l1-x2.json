@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch1-exam",
+ "id": "ch1-l1-x2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "If Person 2 did not toggle any locker, what would happen to locker 2?",
+  "options": [
+   "Locker 2 would be toggled three times, not twice.",
+   "Locker 3 would be toggled once, not twice.",
+   "Locker 5 would be toggled once, not twice.",
+   "Locker 2 would be toggled once, not twice."
+  ],
+  "answer": 3,
+  "explanation": "Without Person 2's toggle, locker 2 receives only one toggle."
+ },
+ "after": {
+  "prompt": "Person 2 never takes a turn, but everyone else does. What happens to locker 2?",
+  "options": [
+   "It ends closed after 2 toggles.",
+   "It stays open after 3 toggles.",
+   "It ends closed after 0 toggles.",
+   "It stays open after 1 toggle."
+  ],
+  "answer": 3,
+  "explanation": "Locker 2 stays open after 1 toggle, because only Person 1 toggles it once Person 2 is missing, and one toggle leaves it open.",
+  "why": {
+   "It ends closed after 2 toggles.": "That is the usual result; without Person 2, one toggle is missing.",
+   "It stays open after 3 toggles.": "Skipping Person 2 removes a toggle; it cannot add one.",
+   "It ends closed after 0 toggles.": "Person 1 still opens locker 2, so it gets 1 toggle."
+  }
+ },
+ "why": "the old options swapped locker numbers; the new card tests the missing toggle and the final state together"
+}

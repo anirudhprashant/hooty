@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch12-l1",
+ "id": "ch12-l1-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A shop tag shows 27.53. Which parts make up this price?",
+  "options": [
+   "2 tens, 7 tenths, 5 ones, and 3 hundredths.",
+   "2 ones, 7 tens, 5 tenths, and 3 hundredths.",
+   "2 tens, 7 ones, 5 tenths, and 3 hundredths.",
+   "2 tens, 7 ones, 5 hundredths, and 3 tenths."
+  ],
+  "answer": 2,
+  "explanation": "This matches the tens, ones, tenths, and hundredths in 27.53."
+ },
+ "after": {
+  "prompt": "A shop tag shows 27.53 rupees. A child says the 5 is worth 5 rupees. What is the 5 really worth?",
+  "options": [
+   "0.5 rupees",
+   "5 rupees",
+   "0.05 rupees",
+   "50 rupees"
+  ],
+  "answer": 0,
+  "explanation": "In 27.53 the digits are 2 tens, 7 ones, 5 tenths and 3 hundredths, so the 5 is worth 0.5 rupees.",
+  "why": {
+   "5 rupees": "This reads the 5 as ones. It sits after the decimal point, in the tenths place.",
+   "0.05 rupees": "This puts the 5 in the hundredths place, but the 3 already sits there.",
+   "50 rupees": "This moves the 5 two places too far left, into the tens place."
+  }
+ },
+ "why": "the old options permuted the place names; the replacement asks for the value of one digit, with place-value slips as distractors"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch8-l5",
+ "id": "mathematics-g9-ch8-l5-d4",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Someone wants the sum from 25 through 58. Which method finds the correct total?",
+  "options": [
+   "Take S₅₈ − S₂₄, which gives 1411.",
+   "Take S₅₈ + S₂₄, which gives 1411.",
+   "Take S₅₈ − S₂₅, which gives 1411.",
+   "Take S₂₄ − S₅₈, which gives 1411."
+  ],
+  "answer": 0,
+  "explanation": "Taking S₅₈ − S₂₄ gives the total for 25 through 58, which is 1411. This is because removing the first 24 terms from the first 58 natural numbers leaves exactly terms 25 through 58."
+ },
+ "after": {
+  "prompt": "S-n means the sum of the first n natural numbers. The sum from 25 through 58 is:",
+  "options": [
+   "2011",
+   "1386",
+   "1411",
+   "1711"
+  ],
+  "answer": 2,
+  "explanation": "S-58 - S-24 = 1711 - 300 = 1411, because removing the first 24 natural numbers from the first 58 leaves exactly the terms from 25 through 58.",
+  "why": {
+   "2011": "That adds S-24 instead of removing the first 24 terms.",
+   "1386": "That removes S-25, which also removes the term 25 that should be included.",
+   "1711": "That is S-58 alone, still including the unwanted first 24 terms."
+  }
+ },
+ "why": "permutation methods all claiming the same total, with why lines attached to the wrong methods"
+}

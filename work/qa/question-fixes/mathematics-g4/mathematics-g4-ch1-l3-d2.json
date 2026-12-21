@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch1-l3",
+ "id": "ch1-l3-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child sorts cards into flat-face and straight-edge groups. Which pair is face-only?",
+  "options": [
+   "6 and 8",
+   "1 and 2",
+   "9 and 12",
+   "8 and 9"
+  ],
+  "answer": 1,
+  "explanation": "Both numbers are flat-face groups, and neither is an edge group."
+ },
+ "after": {
+  "prompt": "Flat-face groups are 1, 2, 4, 5, 6 and 8. Straight-edge groups are 6, 8, 9 and 12. Which pair can only be flat-face groups?",
+  "options": [
+   "6 and 8",
+   "1 and 2",
+   "9 and 12",
+   "8 and 9"
+  ],
+  "answer": 1,
+  "explanation": "1 and 2 can only be flat-face groups because both are in the flat-face list and neither is in the straight-edge list.",
+  "why": {
+   "6 and 8": "Both 6 and 8 are in the straight-edge list too, so they are not face-only.",
+   "9 and 12": "Both 9 and 12 are straight-edge groups, not flat-face groups.",
+   "8 and 9": "Eight is in both lists and 9 is an edge group, so neither is face-only."
+  }
+ },
+ "why": "no-reason face-only pair; the rewrite shows why 6 and 8 fail the only test"
+}

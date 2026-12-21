@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch11-l6",
+ "id": "ch11-l6-a8",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What happens to the HCF when both given numbers are doubled?",
+  "options": [
+   "The HCF also doubles.",
+   "The HCF becomes one given number.",
+   "The HCF stays the same.",
+   "The HCF becomes their product."
+  ],
+  "answer": 0,
+  "explanation": "Doubling both given numbers also doubles their HCF."
+ },
+ "after": {
+  "prompt": "The HCF of 12 and 18 is 6. Both numbers are doubled to 24 and 36. What is the HCF of 24 and 36?",
+  "options": [
+   "6",
+   "24",
+   "12",
+   "18"
+  ],
+  "answer": 2,
+  "explanation": "The HCF also doubles, so the HCF of 24 and 36 is 12, because 12 divides both numbers and no larger number does.",
+  "why": {
+   "6": "This keeps the old HCF. Doubling both numbers also doubles every common factor.",
+   "24": "24 is one of the given numbers, but 24 does not divide 36, so it is not a common factor.",
+   "18": "18 divides 36 but not 24, so it cannot be a common factor of both numbers."
+  }
+ },
+ "why": "the old card asked the doubling rule in the abstract with no per-option feedback; the replacement tests it on 12 and 18 doubled"
+}

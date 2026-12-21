@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch8-l6",
+ "id": "mathematics-g9-ch8-l6-d2",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A toy pattern starts with 6 shapes. Every stage doubles the count. Which formula gives its nth term?",
+  "options": [
+   "tₙ = 6 × 2ⁿ⁻¹",
+   "tₙ = 2ⁿ⁻¹ × 6",
+   "tₙ = 6 × 2ⁿ",
+   "tₙ = 2 × 6ⁿ⁻¹"
+  ],
+  "answer": 0,
+  "explanation": "The formula tₙ = 6 × 2ⁿ⁻¹ gives the nth term, with first term 6 and common ratio 2. This is because a geometric progression multiplies each term by the common ratio, so the term at position n has 6 multiplied by 2 for n − 1 doublings."
+ },
+ "after": {
+  "prompt": "A pattern starts with 6 shapes and doubles every stage. The number of shapes at stage 5 is:",
+  "options": [
+   "96",
+   "192",
+   "48",
+   "30"
+  ],
+  "answer": 0,
+  "explanation": "Stage 5 needs four doublings from the start, so it has 6 x 2 x 2 x 2 x 2 = 96 shapes, because in a geometric progression each term multiplies the previous term by the common ratio 2.",
+  "why": {
+   "192": "That doubles one time too many, giving stage 6 instead of stage 5.",
+   "48": "That doubles one time too few, giving stage 4 instead of stage 5.",
+   "30": "That multiplies the starting 6 by the stage number 5 instead of doubling four times."
+  }
+ },
+ "why": "two options were the same correct formula written in different orders, so both were right"
+}

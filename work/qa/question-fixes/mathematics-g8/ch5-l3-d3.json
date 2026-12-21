@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch5-l3",
+ "id": "ch5-l3-d3",
+ "fails": [
+  "evidence-only"
+ ],
+ "before": {
+  "prompt": "A prize counter has 5k - 2 tokens. Here k is at least 1. What remainder do the tokens leave when divided by 5?",
+  "options": [
+   "Remainder 0",
+   "Remainder 2",
+   "Remainder 5",
+   "Remainder 3"
+  ],
+  "answer": 3,
+  "explanation": "The text says the number can also be written as 5k + 3."
+ },
+ "after": {
+  "prompt": "A prize counter has 5k − 2 tokens, with k = 4. What remainder do the tokens leave when divided by 5?",
+  "options": [
+   "Remainder 3",
+   "Remainder 2",
+   "Remainder 0",
+   "Remainder 5"
+  ],
+  "answer": 0,
+  "explanation": "The remainder is 3, because with k = 4 the counter has 18 tokens and 18 = 3 × 5 + 3, so 3 are left over.",
+  "why": {
+   "Remainder 2": "The −2 is not the remainder; 5k − 2 = 18, and 18 leaves remainder 3 on division by 5.",
+   "Remainder 0": "That would need a multiple of 5, but 18 is 2 below 20, not a multiple of 5.",
+   "Remainder 5": "A remainder on division by 5 must be smaller than 5, so it can never be 5 itself."
+  }
+ },
+ "why": "the old feedback quoted the text; the new card puts a value of k in so the remainder can be checked"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch2-l1",
+ "id": "ch2-l1-c3",
+ "fails": [
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "At a market, there are 5 stacks of laddoos. From the top, each stack shows 6 laddoos, while from the front, each stack shows 5 laddoos. How many more laddoos does the top view show across all the stacks?",
+  "options": [
+   "5",
+   "150",
+   "-5",
+   "55"
+  ],
+  "answer": 0,
+  "explanation": "In one stack, the top view shows 6 laddoos and the front view shows 5 laddoos. One stack shows 6 - 5 = 1 more laddoos from the top. There are 5 stacks, so 5 x 1 = 5 more laddoos altogether."
+ },
+ "after": {
+  "prompt": "There are 5 stacks. Each stack shows 6 laddoos from the top and 5 from the front. How many more does the top view show in total?",
+  "options": [
+   "1 laddoo",
+   "11 laddoos",
+   "5 laddoos",
+   "30 laddoos"
+  ],
+  "answer": 2,
+  "explanation": "The top view shows 5 more laddoos because each stack shows 6 − 5 = 1 more, so 5 stacks show 5 × 1 = 5 more in total.",
+  "why": {
+   "1 laddoo": "That is how many more one stack shows; there are 5 stacks to count.",
+   "11 laddoos": "That adds 6 and 5 for one stack instead of comparing the views.",
+   "30 laddoos": "That is every laddoo the top view shows, not how many more it shows."
+  }
+ },
+ "why": "no wrong-option lines; the rewrite keeps the per-stack difference and the five stacks apart"
+}

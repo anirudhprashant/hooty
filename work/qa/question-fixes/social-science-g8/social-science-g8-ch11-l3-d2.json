@@ -1,0 +1,36 @@
+{
+ "book": "social-science-g8",
+ "lesson": "social-science-g8-ch11-l3",
+ "id": "social-science-g8-ch11-l3-d2",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Case A starts with a legal dispute. Case B comes from a final High Court order. Which pair is correct?",
+  "options": [
+   "A is advisory; B is public interest.",
+   "A is public interest; B is advisory.",
+   "A is an appeal; B is original.",
+   "A is original; B is an appeal."
+  ],
+  "answer": 3,
+  "explanation": "Case A is original and Case B is an appeal. This is because the Supreme Court can hear certain original legal disputes alone and can hear appeals from final High Court orders."
+ },
+ "after": {
+  "prompt": "A case reaches the Supreme Court as an appeal against a final High Court order. What kind of case is it?",
+  "options": [
+   "An original case, heard by no court before this one",
+   "An advisory case, where the Court only gives advice",
+   "An appeal, since a lower court's final order is challenged",
+   "A public interest case about a public issue"
+  ],
+  "answer": 2,
+  "explanation": "It is an appeal because the Supreme Court hears appeals from final High Court orders, so a challenged final order arrives as an appeal, not as a fresh dispute.",
+  "why": {
+   "An original case, heard by no court before this one": "Original disputes start in the Supreme Court itself; this case already passed through a High Court.",
+   "An advisory case, where the Court only gives advice": "Advice cases ask for an opinion, but here a final order is being challenged.",
+   "A public interest case about a public issue": "PIL deals with issues affecting the public, not with one final High Court order."
+  }
+ },
+ "why": "old options permuted original/appeal/advisory labels with mismatched why lines; rewrite tests one distinction"
+}

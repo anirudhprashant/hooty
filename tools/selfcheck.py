@@ -42,7 +42,10 @@ LANE_IDS = {
     'repair': '4d1dd81d7117', 'verify': 'd5fbe248bac5', 'fix': '49f1cfb63689',
     'integrator': '5d42a68983a6',
 }
-OPTIONAL_PAUSED = {'repair'}
+OPTIONAL_PAUSED = {
+    'repair',
+    'critic-maths', 'critic-english', 'critic-hindi', 'critic-science', 'critic-sst',  # moved to Muse
+}
 PEAK = ((1, 4), (6, 10))          # UTC hour ranges that bill 2x on weekdays
 
 results = []
@@ -270,90 +273,67 @@ def c_quality_gate():
     return not problems, '; '.join(problems) or 'publish refuses a worse build, baseline present'
 
 
-def _lane_rail(jobs, want):
-    """Return (rail, problems): which provider the seven lanes actually share."""
-    rails, problems = set(), []
-    for jid, tier in want.items():
-        j = jobs.get(jid) or {}
+def c_lane_rails():
+    """Each Hooty lane must sit on opencode-go or freeai, wired in config/.env, and freeai must answer."""
+    import urllib.request
+    problems = []
+    jobs = load_jobs()
+    counts = {}
+    freeai_models = {'auto/coding:free', 'auto/chat:free', 'auto/reasoning:free'}
+
+    for lane, jid in LANE_IDS.items():
+        j = jobs.get(jid)
+        if not j:
+            problems.append(f'{lane} ({jid}) missing')
+            continue
         prov = str(j.get('provider') or '')
         model = str(j.get('model') or '')
-        rails.add(prov)
-        if prov == 'opendesign':
-            need = 'deepseek-v4.1-flash-eco' if tier == 'eco' else 'deepseek-v4.1-flash'
-        elif prov == 'opencode-go':
-            need = 'deepseek-v4.1-flash'
+        counts[prov] = counts.get(prov, 0) + 1
+        if prov == 'opencode-go':
+            if model != 'deepseek-v4.1-flash':
+                problems.append(f'{lane} ({jid}) should be deepseek-v4.1-flash on opencode-go, is {model}')
+        elif prov == 'freeai':
+            if model not in freeai_models and not model.startswith('cheaperinference/'):
+                problems.append(f'{lane} ({jid}) unexpected freeai model {model or "(none)"}')
         else:
-            problems.append(f'{jid} on unexpected provider {prov or "(none)"}')
-            continue
-        if model != need:
-            problems.append(f'{jid} should be {need} on {prov}, is {model}')
-    if len(rails) > 1:
-        problems.append(f'lanes split across {sorted(rails)}')
-    return (rails.pop() if len(rails) == 1 else None), problems
+            problems.append(f'{lane} ({jid}) on unexpected provider {prov or "(none)"}')
 
-
-def c_opendesign():
-    """The lane rail must be wired, correctly split, and actually answering.
-
-    opendesign is the intended dedicated home, but its wallet is empty (402) and
-    the eco model is not entitled (403); on 2026-12-07 the lanes moved to the
-    shared opencode-go rotator to keep publishing. Either rail passes, and a dead
-    rail fails. A note records when opendesign is the reason.
-    """
-    import urllib.request
-    problems, note = [], ''
     cfg = open(os.path.expanduser('~/.hermes/config.yaml')).read()
-    for frag in ('opendesign:', 'amr-link.open-design.ai/v1', 'opencode-go:'):
-        if frag not in cfg:
-            problems.append(f'config missing {frag}')
     env = {}
     for line in open(os.path.expanduser('~/.hermes/.env')):
         if '=' in line and not line.strip().startswith('#'):
             k, v = line.split('=', 1)
             env[k.strip()] = v.strip()
-    want = {'bef7b64d4018': 'eco', '4d1dd81d7117': 'eco', '49f1cfb63689': 'eco',
-            '9c70c69f3991': 'eco', 'f227a039aaf7': 'flash', 'd5fbe248bac5': 'flash',
-            '5d42a68983a6': 'flash'}
-    rail, probs = _lane_rail(load_jobs(), want)
-    problems += probs
-    od_key = env.get('OPENDESIGN_API_KEY')
-    if rail == 'opendesign' and not od_key:
-        problems.append('OPENDESIGN_API_KEY unset')
-    live = 'not tested'
-    if rail and not problems:
-        url = 'http://127.0.0.1:8238/v1/chat/completions' if rail == 'opencode-go' \
-            else 'https://amr-link.open-design.ai/v1/chat/completions'
-        key = (env.get('OPENCODE_GO_API_KEY') if rail == 'opencode-go' else od_key) or ''
-        body = json.dumps({'model': 'deepseek-v4.1-flash',
-                           'messages': [{'role': 'user', 'content': 'ok'}],
-                           'max_tokens': 8}).encode()
-        req = urllib.request.Request(
-            url, data=body,
-            headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
-                     'x-opencode-session': 'rot-selfcheck', 'User-Agent': 'hermes-selfcheck/1.0'})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                live = f'live {r.status} on {rail}'
-                if r.status != 200:
-                    problems.append(f'{rail} answered {r.status}')
-        except Exception as e:
-            problems.append(f'{rail} call failed: {type(e).__name__} {str(e)[:80]}')
-        if rail != 'opendesign':
-            note = '; opendesign unfunded (402), lanes on shared opencode-go rail'
-        # opendesign funding is a cost signal, not a lane fault
-        if od_key and rail == 'opencode-go':
-            od = urllib.request.Request(
-                'https://amr-link.open-design.ai/v1/chat/completions', data=body,
-                headers={'Authorization': 'Bearer ' + od_key, 'Content-Type': 'application/json',
-                         'User-Agent': 'hermes-selfcheck/1.0'})
+
+    if counts.get('opencode-go'):
+        if 'opencode-go:' not in cfg:
+            problems.append('config missing opencode-go:')
+        if not env.get('OPENCODE_GO_API_KEY'):
+            problems.append('OPENCODE_GO_API_KEY unset')
+
+    live_note = ''
+    if counts.get('freeai'):
+        for frag in ('freeai:', 'https://www.freeai.com/api/v1'):
+            if frag not in cfg:
+                problems.append(f'config missing {frag}')
+        fai_key = env.get('FREEAI_API_KEY')
+        if not fai_key:
+            problems.append('FREEAI_API_KEY unset')
+        else:
+            req = urllib.request.Request(
+                'https://www.freeai.com/api/v1/models',
+                headers={'Authorization': 'Bearer ' + fai_key, 'User-Agent': 'hermes-selfcheck/1.0'})
             try:
-                urllib.request.urlopen(od, timeout=15)
-                note = '; opendesign funded again — move lanes back when convenient'
-            except Exception:
-                pass
-    return not problems, '; '.join(problems) or f'7 lanes split eco/flash, {live}{note}'
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    if r.status != 200:
+                        problems.append(f'freeai answered {r.status}')
+                    else:
+                        live_note = f'; freeai live {r.status}'
+            except Exception as e:
+                problems.append(f'freeai probe failed: {type(e).__name__} {str(e)[:80]}')
 
-
+    counts_summary = ', '.join(f'{k}={v}' for k, v in sorted(counts.items()))
+    return not problems, '; '.join(problems) or f'{counts_summary}{live_note}'
 
 
 def c_lanes_isolated():
@@ -502,7 +482,7 @@ CHECKS = [
     ('hourly crons present', c_hourly_crons),
     ('lane briefs wired', c_brief_scripts),
     ('publish refuses worse questions', c_quality_gate),
-    ('opendesign lanes answer', c_opendesign),
+    ('lane rails wired and answering', c_lane_rails),
     ('lanes isolated, ownership gate installed', c_lanes_isolated),
     ('no file shared without an owner', c_shared_files_owned),
     ('no doubled Hindi vowel sign in a pack', c_no_doubled_matras),

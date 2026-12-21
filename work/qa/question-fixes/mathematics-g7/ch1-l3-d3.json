@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-l3",
+ "id": "ch1-l3-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One box holds one thousand marbles. How many boxes hold one lakh?",
+  "options": [
+   "One box, because one thousand is called one lakh.",
+   "One hundred boxes, because one lakh is one hundred times one thousand.",
+   "One crore boxes, because one crore is one hundred times one lakh.",
+   "One thousand boxes, because each box is counted once."
+  ],
+  "answer": 1,
+  "explanation": "One thousand multiplied by one hundred gives one lakh."
+ },
+ "after": {
+  "prompt": "One box holds one thousand marbles. How many such boxes are needed to hold one lakh marbles?",
+  "options": [
+   "100 boxes",
+   "10 boxes",
+   "1,000 boxes",
+   "10,000 boxes"
+  ],
+  "answer": 0,
+  "explanation": "One lakh is one hundred times one thousand, so 100 boxes of a thousand marbles hold one lakh marbles.",
+  "why": {
+   "10 boxes": "Ten boxes hold ten thousand marbles, which is only a tenth of one lakh.",
+   "1,000 boxes": "A thousand boxes hold ten lakh marbles, ten times too many.",
+   "10,000 boxes": "This is a hundred times too many. One lakh is one hundred times one thousand."
+  }
+ },
+ "why": "the old feedback restated the multiplication; the replacement keeps the boxes but makes each distractor a place-value slip"
+}

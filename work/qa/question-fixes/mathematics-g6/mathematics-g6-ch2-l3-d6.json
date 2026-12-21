@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch2-l3",
+ "id": "mathematics-g6-ch2-l3-d6",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two angle drawings have their vertices on the same point, but one pair of arms does not lie on the other pair. Are the angles equal?",
+  "options": [
+   "No, their matching rays do not overlap.",
+   "Yes, both openings look the same.",
+   "No, equal angles need different rotations.",
+   "Yes, the shared vertex proves equality."
+  ],
+  "answer": 0,
+  "explanation": "Equal angles need matching rays lying exactly on each other, and these arms do not overlap."
+ },
+ "after": {
+  "prompt": "Two angle drawings share the same vertex. When one is placed over the other, their arms do not lie on each other. Are the angles equal?",
+  "options": [
+   "Yes, because a shared vertex alone proves two angles match.",
+   "No, because equal angles need matching rays lying on each other.",
+   "Yes, because both openings look about the same size to me.",
+   "No, because equal angles must be turned in different directions."
+  ],
+  "answer": 1,
+  "explanation": "The angles are not equal, because equal angles have matching corners and arms that overlap exactly when one is placed over the other, and these arms do not.",
+  "why": {
+   "Yes, because a shared vertex alone proves two angles match.": "Sharing a vertex is only half the test; the arms must also lie on each other.",
+   "Yes, because both openings look about the same size to me.": "Looking similar is not proof; superimposing the angles shows the arms miss each other.",
+   "No, because equal angles must be turned in different directions.": "Direction does not matter; equal angles match when their rays overlap, wherever they point."
+  }
+ },
+ "why": "old feedback restated the overlap rule without naming the shared-vertex misconception; rewrite makes superimposition the test"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-l1",
+ "id": "ch1-l1-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "12,78,830 is read as twelve lakh seventy eight thousand eight hundred thirty. Is this number more or less than one lakh?",
+  "options": [
+   "Less, because twelve is smaller than one lakh.",
+   "More, because twelve lakh is greater than one lakh.",
+   "They are the same, because both are written with six digits.",
+   "Less, because seventy-eight thousand is smaller than one lakh."
+  ],
+  "answer": 1,
+  "explanation": "Twelve lakh is twelve times one lakh, and the other groups only add to it."
+ },
+ "after": {
+  "prompt": "The number 12,78,830 is read in groups. What does the first group, 12, stand for in this number?",
+  "options": [
+   "12 thousand",
+   "12 lakh",
+   "12 crore",
+   "12 hundred"
+  ],
+  "answer": 1,
+  "explanation": "The groups are read from the left as twelve lakh, seventy-eight thousand, eight hundred thirty, so the first group stands for 12 lakh, which is already more than one lakh.",
+  "why": {
+   "12 thousand": "The thousands group is 78. The first group sits in the lakh place.",
+   "12 crore": "Crore would need one more group to the left. This number begins at lakh.",
+   "12 hundred": "Hundreds sit inside the last group, 830, not at the front of the number."
+  }
+ },
+ "why": "the old feedback never named the groups; the replacement tests reading the first group in the Indian system"
+}

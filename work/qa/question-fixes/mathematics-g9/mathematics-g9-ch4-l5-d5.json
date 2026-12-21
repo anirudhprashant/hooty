@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l5",
+ "id": "mathematics-g9-ch4-l5-d5",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A cube model has side length a + b. Which expanded expression gives its volume?",
+  "options": [
+   "a³ + 3a²b - 3ab² + b³",
+   "a³ + 3a²b + 3ab² + b³",
+   "a³ + 3a²b + 3ab² - b³",
+   "a³ - 3a²b + 3ab² + b³"
+  ],
+  "answer": 1,
+  "explanation": "The cube model has volume a³ + 3a²b + 3ab² + b³. This is because a cube with side length a + b has volume (a + b)³, and distributivity gives that expansion."
+ },
+ "after": {
+  "prompt": "A cube has side a + b, with a = 2 and b = 1. Its volume is:",
+  "options": [
+   "25 cubic units",
+   "15 cubic units",
+   "27 cubic units",
+   "18 cubic units"
+  ],
+  "answer": 2,
+  "explanation": "The side is 2 + 1 = 3, so the volume is 27 cubic units, because (a + b)-cubed expands by distributivity to a-cubed + 3a-squared b + 3ab-squared + b-cubed, which is 8 + 12 + 6 + 1.",
+  "why": {
+   "25 cubic units": "That subtracts b-cubed in the expansion; every term of (a + b)-cubed is added.",
+   "15 cubic units": "That subtracts the 3ab-squared term; distributivity adds it.",
+   "18 cubic units": "That keeps only the two middle terms and drops a-cubed and b-cubed."
+  }
+ },
+ "why": "sign-permutation expansions with why lines naming the wrong term; values expose each dropped or subtracted term"
+}

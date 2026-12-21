@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-exam",
+ "id": "mathematics-g6-ch3-l6-x1",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A Collatz sequence reaches an even term. What should the student do next?",
+  "options": [
+   "Divide that term by two.",
+   "Leave that term unchanged.",
+   "Multiply that term by 3, then add 1.",
+   "Add 1 to that term."
+  ],
+  "answer": 0,
+  "explanation": "This matches the rule for even terms."
+ },
+ "after": {
+  "prompt": "A Collatz sequence reaches the even number 28. What is the next number in the sequence?",
+  "options": [
+   "85",
+   "28",
+   "14",
+   "29"
+  ],
+  "answer": 2,
+  "explanation": "The next number is 28 / 2 = 14, because the Collatz rule divides even numbers by two.",
+  "why": {
+   "85": "85 comes from 3 x 28 + 1, which is the rule for odd numbers, not even ones.",
+   "28": "The rule always changes the number; an even number is halved, not left alone.",
+   "29": "29 adds 1 to 28; adding 1 belongs to the odd-number rule, after multiplying by 3."
+  }
+ },
+ "why": "old card asked the rule with no number to apply it to; rewrite uses 28 and the odd-rule error 85"
+}

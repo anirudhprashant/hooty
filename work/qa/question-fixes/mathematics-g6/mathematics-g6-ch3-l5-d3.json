@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l5",
+ "id": "mathematics-g6-ch3-l5-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A shop needs 38,800 and 39,800. The boxes show 25,000, 400 and 13,000. Which plan works?",
+  "options": [
+   "Make 38,800 with 25,000, 13,000 and 400 once. Then add 400 many times to 25,000.",
+   "Make 38,800 with 25,000, 13,000 and 400 twice. Then add 400 many times to 25,000.",
+   "Make 38,800 with 25,000, 13,000 and 400 once. Then add 400 many times to 13,000.",
+   "Make 38,800 with 25,000, 13,000 and 400 twice. Then subtract 400 many times from 25,000."
+  ],
+  "answer": 1,
+  "explanation": "The first sum makes 38,800. Repeated 400s raise 25,000 to 39,800."
+ },
+ "after": {
+  "prompt": "Boxes are marked 25,000, 13,000 and 400, and boxes can be used more than once. Which plan makes both 38,800 and 39,800?",
+  "options": [
+   "25,000 + 13,000 + 400 once, then 400s added to 25,000.",
+   "25,000 + 13,000 + 400 twice, then 37 lots of 400 on 25,000.",
+   "25,000 + 13,000 + 400 twice, then 400s taken from 25,000.",
+   "13,000 + 400 once only, then 400s added to 13,000 alone."
+  ],
+  "answer": 1,
+  "explanation": "25,000 + 13,000 + 400 + 400 = 38,800, and 25,000 with 37 lots of 400 added makes 39,800, because each 400 box adds another 400 to the total.",
+  "why": {
+   "25,000 + 13,000 + 400 once, then 400s added to 25,000.": "Using 400 once gives 38,400, which is 400 short of 38,800.",
+   "25,000 + 13,000 + 400 twice, then 400s taken from 25,000.": "Taking 400s away makes 25,000 smaller; 39,800 needs 400s added on.",
+   "13,000 + 400 once only, then 400s added to 13,000 alone.": "13,000 + 400 is only 13,400, far below the 38,800 needed first."
+  }
+ },
+ "why": "old options were permutation plans with vague feedback; rewrite shows the two sums and the 400-short error"
+}

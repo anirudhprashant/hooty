@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch4-l3",
+ "id": "mathematics-g6-ch4-l3-d4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The shortest bar is from 6 to 7 a.m. One unit stands for 100 vehicles. Which value belongs to that bar?",
+  "options": [
+   "About 150 vehicles, showing the minimum traffic.",
+   "About 1200 vehicles, showing the maximum traffic.",
+   "About 150 vehicles, showing the maximum traffic.",
+   "About 1200 vehicles, showing the minimum traffic."
+  ],
+  "answer": 0,
+  "explanation": "The shortest bar shows the minimum traffic, about 150 vehicles."
+ },
+ "after": {
+  "prompt": "On a traffic bar graph, one unit stands for 100 vehicles. The shortest bar, for 6 to 7 a.m., is one and a half units long. What does it show?",
+  "options": [
+   "About 1,200 vehicles, the maximum traffic.",
+   "About 150 vehicles, the maximum traffic.",
+   "About 150 vehicles, the minimum traffic.",
+   "About 1,200 vehicles, the minimum traffic."
+  ],
+  "answer": 2,
+  "explanation": "One and a half units at 100 vehicles per unit is about 150 vehicles, and because it is the shortest bar it shows the minimum traffic.",
+  "why": {
+   "About 1,200 vehicles, the maximum traffic.": "1,200 would need a bar 12 units long; this bar is only one and a half units.",
+   "About 150 vehicles, the maximum traffic.": "150 is right, but the shortest bar shows the minimum, not the maximum.",
+   "About 1,200 vehicles, the minimum traffic.": "The minimum is right, but one and a half units of 100 is 150, not 1,200."
+  }
+ },
+ "why": "old prompt never gave the bar length, so 150 appeared from nowhere; rewrite gives one and a half units to scale"
+}

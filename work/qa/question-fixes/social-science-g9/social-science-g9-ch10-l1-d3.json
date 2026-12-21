@@ -1,0 +1,36 @@
+{
+ "book": "social-science-g9",
+ "lesson": "social-science-g9-ch10-l1",
+ "id": "social-science-g9-ch10-l1-d3",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A map shows one feature with marine life, oil, and gas. Another marks a continent's true edge. Which pair fits?",
+  "options": [
+   "The plain has resources; the trench marks the true edge.",
+   "The shelf has resources; the slope marks the true edge.",
+   "The slope has resources; the shelf marks the true edge.",
+   "The trench has resources; the ridge marks the true edge."
+  ],
+  "answer": 1,
+  "explanation": "Right, because the shelf has those resources, and the slope marks the true edge."
+ },
+ "after": {
+  "prompt": "An oil company and a mapmaker both study one coastline. The company wants the resource-rich part; the mapmaker wants the continent's true edge. Which pairing is right?",
+  "options": [
+   "Shelf for the company, slope for the mapmaker",
+   "Slope for oil, and the shelf as the true edge",
+   "Trench for the company, ridge for the mapmaker",
+   "Plain for the company, trench for the mapmaker"
+  ],
+  "answer": 0,
+  "explanation": "The continental shelf holds marine life, oil and gas, while the continental slope marks the true edge of a continent, so each worker needs a different part.",
+  "why": {
+   "Slope for oil, and the shelf as the true edge": "This swaps the two, because resources sit on the shelf and the true edge is the slope.",
+   "Trench for the company, ridge for the mapmaker": "Trenches are the deepest parts and the ridge is a mountain range, so neither fits either job.",
+   "Plain for the company, trench for the mapmaker": "The abyssal plain is flat deep floor and a trench is a deep cut, not the continent's edge."
+  }
+ },
+ "why": "old options permuted shelf/slope/trench; now two workers with different jobs force the distinction"
+}
