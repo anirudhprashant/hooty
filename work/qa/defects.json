@@ -5130,7 +5130,7 @@
    "kind": "data",
    "found_by": "question-critic",
    "found_at": "2026-12-04 02:32",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "two of 24 fixes refused with 'does not hold the text the critic saw'; the only difference was U+095C against U+0921+U+093C",
    "history": [
     {
@@ -5150,11 +5150,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+    },
+    {
+     "at": "2026-12-21 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "normalise() NFC test: precomposed बड़ा == decomposed बड़ा True; live hindi-g1 pack (build 179fee4c) serves both fixes' after prompts — ch6-l4-a6 'पहले चिड़िया का बच्चा छोटा था। कुछ दिनों में वह बड़ा हो गया। इससे क्या पता चलता है?' and ch6-l4-x2 'हाथी ने बकरी और चिड़िया के बच्चे को बाहर निकाला…' (options later rewritten by critics)"
     }
    ],
    "fixed_at": "2026-12-04 02:34",
    "fix_commit": "07d7b672",
-   "fix_evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24"
+   "fix_evidence": "normalise() now applies NFC, so the precomposed and decomposed forms compare equal; both strings tested True, and the two refused hindi-g1 fixes (ch6-l4-a6, ch6-l4-x2) then applied, 24 of 24",
+   "verified_at": "2026-12-21 17:26",
+   "verify_evidence": "normalise() NFC test: precomposed बड़ा == decomposed बड़ा True; live hindi-g1 pack (build 179fee4c) serves both fixes' after prompts — ch6-l4-a6 'पहले चिड़िया का बच्चा छोटा था। कुछ दिनों में वह बड़ा हो गया। इससे क्या पता चलता है?' and ch6-l4-x2 'हाथी ने बकरी और चिड़िया के बच्चे को बाहर निकाला…' (options later rewritten by critics)"
   },
   {
    "id": 227,
@@ -5163,7 +5171,7 @@
    "kind": "teaching",
    "found_by": "question-critic",
    "found_at": "2026-12-04 02:32",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "the 4 Hindi cards passed the bar in the 4 Dec sample and the audit was still counting them; ORDERED exemption added, site permutations 811 -> 761, order question scores clean, genuine 2x2x7 sets still flagged",
    "history": [
     {
@@ -5183,11 +5191,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
+    },
+    {
+     "at": "2026-12-21 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "live hindi-g1 pack cards ch7-l3-d1/d2/x2 and ch1-l4-x1 audited: only no-reason-given, no options-are-permutations; site-wide permutations 235 (was 811 before the ORDERED exemption)"
     }
    ],
    "fixed_at": "2026-12-04 02:34",
    "fix_commit": "07d7b672",
-   "fix_evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6"
+   "fix_evidence": "ORDERED exemption; an order question scores clean while a 2x2x7 option set still flags options-are-permutations; site-wide 811 -> 761, hindi-g1 11 -> 6",
+   "verified_at": "2026-12-21 17:26",
+   "verify_evidence": "live hindi-g1 pack cards ch7-l3-d1/d2/x2 and ch1-l4-x1 audited: only no-reason-given, no options-are-permutations; site-wide permutations 235 (was 811 before the ORDERED exemption)"
   },
   {
    "id": 228,
@@ -5196,7 +5212,7 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-04 05:18",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5204,11 +5220,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Integrator pass 4 Dec: restored the page's own correct option at its index and moved the padded text into a distractor slot on all 7 cards (english-g6 ch5-l2-a4, hindi-g10 ch2-l1-a8/ch7-l2-a3, hindi-g8 ch4-l4-a2, science-g10 ch1-l5-a7/ch11-l4-a2, mathematics-g6 ch7-l3-a7), and corrected those entries in work/qa/unfair-fixes-lessons.json so a re-apply cannot undo it. Live publish caafc3a1 (built 2026-12-03T23:49:15Z): science-g10 reads 'A white insoluble substance', hindi-g10 offers 'मानवीय मर्यादाओं और आदर्शों के', english-g6 'poured onto a wax figure', hindi-g8 'गंगा के किनारे, पानी के बहुत पास'; all five packs checked by curl."
+    },
+    {
+     "at": "2026-12-21 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "live packs 21 Dec build: english-g6 ch5-l2-a4 keys 'Aipan, because it uses rice-flour paste on geru-red walls'; hindi-g10 ch2-l1-a8 'रामभक्ति का मार्ग'; hindi-g10 ch7-l2-a3 'सड़क, पेड़-पौधे, कवि सम्मेलन'; hindi-g8 ch4-l4-a2 'कृपा राम के घर के ऊपर बने बंगले में' (lesson d2/d3 repeat it); science-g10 ch1-l5-a7 'The two compounds swapped ions and made a solid that does not dissolve'; mathematics-g6 ch7-l3-a7 and science-g10 ch11-l4-a2 no longer in the packs after later rewrites"
     }
    ],
    "fixed_at": "2026-12-04 05:27",
    "fix_commit": "caafc3a1",
-   "fix_evidence": "Integrator pass 4 Dec: restored the page's own correct option at its index and moved the padded text into a distractor slot on all 7 cards (english-g6 ch5-l2-a4, hindi-g10 ch2-l1-a8/ch7-l2-a3, hindi-g8 ch4-l4-a2, science-g10 ch1-l5-a7/ch11-l4-a2, mathematics-g6 ch7-l3-a7), and corrected those entries in work/qa/unfair-fixes-lessons.json so a re-apply cannot undo it. Live publish caafc3a1 (built 2026-12-03T23:49:15Z): science-g10 reads 'A white insoluble substance', hindi-g10 offers 'मानवीय मर्यादाओं और आदर्शों के', english-g6 'poured onto a wax figure', hindi-g8 'गंगा के किनारे, पानी के बहुत पास'; all five packs checked by curl."
+   "fix_evidence": "Integrator pass 4 Dec: restored the page's own correct option at its index and moved the padded text into a distractor slot on all 7 cards (english-g6 ch5-l2-a4, hindi-g10 ch2-l1-a8/ch7-l2-a3, hindi-g8 ch4-l4-a2, science-g10 ch1-l5-a7/ch11-l4-a2, mathematics-g6 ch7-l3-a7), and corrected those entries in work/qa/unfair-fixes-lessons.json so a re-apply cannot undo it. Live publish caafc3a1 (built 2026-12-03T23:49:15Z): science-g10 reads 'A white insoluble substance', hindi-g10 offers 'मानवीय मर्यादाओं और आदर्शों के', english-g6 'poured onto a wax figure', hindi-g8 'गंगा के किनारे, पानी के बहुत पास'; all five packs checked by curl.",
+   "verified_at": "2026-12-21 17:26",
+   "verify_evidence": "live packs 21 Dec build: english-g6 ch5-l2-a4 keys 'Aipan, because it uses rice-flour paste on geru-red walls'; hindi-g10 ch2-l1-a8 'रामभक्ति का मार्ग'; hindi-g10 ch7-l2-a3 'सड़क, पेड़-पौधे, कवि सम्मेलन'; hindi-g8 ch4-l4-a2 'कृपा राम के घर के ऊपर बने बंगले में' (lesson d2/d3 repeat it); science-g10 ch1-l5-a7 'The two compounds swapped ions and made a solid that does not dissolve'; mathematics-g6 ch7-l3-a7 and science-g10 ch11-l4-a2 no longer in the packs after later rewrites"
   },
   {
    "id": 229,
@@ -5217,7 +5241,7 @@
    "kind": "data",
    "found_by": "integrator",
    "found_at": "2026-12-04 05:18",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5225,11 +5249,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1."
+    },
+    {
+     "at": "2026-12-21 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "question-audit compares answer length with max(others); live build 179fee4c audit: answer-is-the-longest-option 127 / 39,461 (3.2 per 1,000) vs 10.9 before; quality-baseline.json recorded at the 11:37Z publish"
     }
    ],
    "fixed_at": "2026-12-04 05:27",
    "fix_commit": "caafc3a1",
-   "fix_evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1."
+   "fix_evidence": "tools/question-audit.py: answer-is-the-longest-option now compares with max(others), not statistics.median(others); comment records the evidence (816 of 1,243 live flags had a distractor longer than the keyed answer, e.g. a 46-char answer beside a 44-char distractor). Measured under the corrected rule: live 427/39,026 (10.9 per 1,000), build 419/39,138 (10.7) — the build is better than live. quality-baseline.json re-measured by publish caafc3a1.",
+   "verified_at": "2026-12-21 17:26",
+   "verify_evidence": "question-audit compares answer length with max(others); live build 179fee4c audit: answer-is-the-longest-option 127 / 39,461 (3.2 per 1,000) vs 10.9 before; quality-baseline.json recorded at the 11:37Z publish"
   },
   {
    "id": 230,
@@ -5260,7 +5292,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-04 16:53",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "205 'Â' plus 258 '¾', 159 '¿', 86 'õ' glyphs appear in the g10 poems and are absent from every other Kannada book. Sample lines: 'ನೆಲಕಿ¾Âವೆನೆಂದು ಬಗೆದಿರೆ' (p089), 'ಸಮರದೊಳೆನಗಜ್ಜ ಪೇ¿Âಮಾವುದು ಕಜ್ಜಂ' (p088), 'ಹುಚ್ಚು ಹುಚ್ಚಾಗಿ ಆಡ¨ೀÉ ಡ' (p085). These are variants of ಳ/ಛ etc. in a differently encoded font run; no mapping is attempted because the same byte does not mean one letter across that subset, and g10 is not cut into lessons yet so the damage is not in the 95-line count.",
    "history": [
     {
@@ -5268,11 +5300,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "kannada-text.py Halegannada mappings (¾->ಱ, ¿->ೞ) + ignoreList kerning spacers"
+    },
+    {
+     "at": "2026-12-21 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "work/kn/kannada-g10 extracted text (192 files, 275,217 chars) carries 0 of the ¾ ¿ Â õ glyphs; Halegannada mappings (¾→ಱ, ¿→ೞ) live in tools/kannada-text.py; g10 not yet cut into lessons"
     }
    ],
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
-   "fix_evidence": "kannada-text.py Halegannada mappings (¾->ಱ, ¿->ೞ) + ignoreList kerning spacers"
+   "fix_evidence": "kannada-text.py Halegannada mappings (¾->ಱ, ¿->ೞ) + ignoreList kerning spacers",
+   "verified_at": "2026-12-21 17:26",
+   "verify_evidence": "work/kn/kannada-g10 extracted text (192 files, 275,217 chars) carries 0 of the ¾ ¿ Â õ glyphs; Halegannada mappings (¾→ಱ, ¿→ೞ) live in tools/kannada-text.py; g10 not yet cut into lessons"
   },
   {
    "id": 233,
@@ -5281,7 +5321,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-04 17:46",
-   "status": "fixed",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -5289,11 +5329,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "the pronoun family is closed: 131 strings rewritten in the seven Class 1-3 books (child-referencing strings 467->336, child+pronoun 192->88); all seven packs validate; the 21 remaining held strings are named in work/qa/person-voice-overrides.json; the other three families are re-scoped as the next item"
+    },
+    {
+     "at": "2026-12-21 17:26",
+     "to": "open",
+     "why": "Regression on the 21 Dec packs: person-voice --check reads 88 strings to rewrite and 5 still mixed (e.g. english-g2 ch13 'This assumes a child has just one language, yet your mother tongue…'; the-world-around-us-g3 ch4 q4 'A child says sugar comes from tree bark. Which plant part should you point to?') — new cards and critic rewrites since 5 Dec re-introduced the class",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-05 02:03",
    "fix_commit": "17aa3d8a",
-   "fix_evidence": "the pronoun family is closed: 131 strings rewritten in the seven Class 1-3 books (child-referencing strings 467->336, child+pronoun 192->88); all seven packs validate; the 21 remaining held strings are named in work/qa/person-voice-overrides.json; the other three families are re-scoped as the next item"
+   "fix_evidence": "the pronoun family is closed: 131 strings rewritten in the seven Class 1-3 books (child-referencing strings 467->336, child+pronoun 192->88); all seven packs validate; the 21 remaining held strings are named in work/qa/person-voice-overrides.json; the other three families are re-scoped as the next item",
+   "verified_at": "2026-12-21 17:26",
+   "verify_evidence": "",
+   "reopened_why": "Regression on the 21 Dec packs: person-voice --check reads 88 strings to rewrite and 5 still mixed (e.g. english-g2 ch13 'This assumes a child has just one language, yet your mother tongue…'; the-world-around-us-g3 ch4 q4 'A child says sugar comes from tree bark. Which plant part should you point to?') — new cards and critic rewrites since 5 Dec re-introduced the class"
   },
   {
    "id": 234,
@@ -5368,7 +5417,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-05 02:03",
-   "status": "fixed",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -5376,11 +5425,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "Reader-avatar cards converted (27 child-referencing strings 336 -> 309): maths-g1 ch1 l5 c4/c8/c9/c10 and maths-g2 ch9 l6 c2 now say 'you' in prompt, hint, steps and gen template, answers/formulas unchanged; maths-g2 ch2 l4 a5 hint no longer says 'your eyes' under a third-person question; english-g3 ch4 l3 a4 explanation no longer answers the poem's child as 'you'. The remaining 309 are cast/quote/picture by design (a story child, a poem's child, 'A child says ... why is this wrong', a picture caption, a definition) - person-voice --reader --dry reads 0 rewritten and --check reads 0, and --check now refuses a card whose prompt is third person while its explanation says 'you' (5 found, all fixed). Packs mathematics-g1/g2 and english-g3 rebuilt, validate-pack All good, lesson-audit 1,429 unchanged, precheck 0."
+    },
+    {
+     "at": "2026-12-21 17:26",
+     "to": "open",
+     "why": "Regression: person-voice --reader --dry now reads 82 strings to rewrite (english-g1 9, english-g2 25, english-g3 12, maths-g1 14, maths-g2 4, maths-g3 1, the-world-around-us-g3 17; e.g. english-g1 ch1 'A child cannot tell what colour the ball is') vs 0 at the 5 Dec fix; new content since re-introduced the family",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-05 17:46",
    "fix_commit": "ef21a920",
-   "fix_evidence": "Reader-avatar cards converted (27 child-referencing strings 336 -> 309): maths-g1 ch1 l5 c4/c8/c9/c10 and maths-g2 ch9 l6 c2 now say 'you' in prompt, hint, steps and gen template, answers/formulas unchanged; maths-g2 ch2 l4 a5 hint no longer says 'your eyes' under a third-person question; english-g3 ch4 l3 a4 explanation no longer answers the poem's child as 'you'. The remaining 309 are cast/quote/picture by design (a story child, a poem's child, 'A child says ... why is this wrong', a picture caption, a definition) - person-voice --reader --dry reads 0 rewritten and --check reads 0, and --check now refuses a card whose prompt is third person while its explanation says 'you' (5 found, all fixed). Packs mathematics-g1/g2 and english-g3 rebuilt, validate-pack All good, lesson-audit 1,429 unchanged, precheck 0."
+   "fix_evidence": "Reader-avatar cards converted (27 child-referencing strings 336 -> 309): maths-g1 ch1 l5 c4/c8/c9/c10 and maths-g2 ch9 l6 c2 now say 'you' in prompt, hint, steps and gen template, answers/formulas unchanged; maths-g2 ch2 l4 a5 hint no longer says 'your eyes' under a third-person question; english-g3 ch4 l3 a4 explanation no longer answers the poem's child as 'you'. The remaining 309 are cast/quote/picture by design (a story child, a poem's child, 'A child says ... why is this wrong', a picture caption, a definition) - person-voice --reader --dry reads 0 rewritten and --check reads 0, and --check now refuses a card whose prompt is third person while its explanation says 'you' (5 found, all fixed). Packs mathematics-g1/g2 and english-g3 rebuilt, validate-pack All good, lesson-audit 1,429 unchanged, precheck 0.",
+   "verified_at": "2026-12-21 17:26",
+   "verify_evidence": "",
+   "reopened_why": "Regression: person-voice --reader --dry now reads 82 strings to rewrite (english-g1 9, english-g2 25, english-g3 12, maths-g1 14, maths-g2 4, maths-g3 1, the-world-around-us-g3 17; e.g. english-g1 ch1 'A child cannot tell what colour the ball is') vs 0 at the 5 Dec fix; new content since re-introduced the family"
   },
   {
    "id": 241,
@@ -5563,7 +5621,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-05 17:46",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -5571,11 +5629,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "english-g3 ch4 l3 a4 ships: rebuilt pack english-g3-ch4-l3 carries a4 as an mcq — 'The poem opens Out in the garden, I like to play. Where do the child's sliding and swinging happen?' (In the garden / Indoors at home / In a classroom; a why on each wrong option; facts 2.1 and 2.11, pp 39-40). The old trueFalse only restated the poem, so the card taught nothing new; the cut that hid it was the deep recall cap, now named on every build. Played at 390: two deliberate wrong picks each showed their own why ('The poem puts the child out in the garden, so the sliding and swinging are not indoors.'), 23 steps, celebrated 11/12. english-g3 now reads 0 lint drops and 0 invalid drops; validate-pack All good; activities 1290 -> 1292, chapters 12 / lessons 92 unchanged."
+    },
+    {
+     "at": "2026-12-21 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "live english-g3 pack ch4-l3 carries a4 as mcq: 'The poem opens Out in the garden, I like to play. Where do the child's sliding and swinging happen?' — present and playable at 390"
     }
    ],
    "fixed_at": "2026-12-06 01:54",
    "fix_commit": "03a139a1",
-   "fix_evidence": "english-g3 ch4 l3 a4 ships: rebuilt pack english-g3-ch4-l3 carries a4 as an mcq — 'The poem opens Out in the garden, I like to play. Where do the child's sliding and swinging happen?' (In the garden / Indoors at home / In a classroom; a why on each wrong option; facts 2.1 and 2.11, pp 39-40). The old trueFalse only restated the poem, so the card taught nothing new; the cut that hid it was the deep recall cap, now named on every build. Played at 390: two deliberate wrong picks each showed their own why ('The poem puts the child out in the garden, so the sliding and swinging are not indoors.'), 23 steps, celebrated 11/12. english-g3 now reads 0 lint drops and 0 invalid drops; validate-pack All good; activities 1290 -> 1292, chapters 12 / lessons 92 unchanged."
+   "fix_evidence": "english-g3 ch4 l3 a4 ships: rebuilt pack english-g3-ch4-l3 carries a4 as an mcq — 'The poem opens Out in the garden, I like to play. Where do the child's sliding and swinging happen?' (In the garden / Indoors at home / In a classroom; a why on each wrong option; facts 2.1 and 2.11, pp 39-40). The old trueFalse only restated the poem, so the card taught nothing new; the cut that hid it was the deep recall cap, now named on every build. Played at 390: two deliberate wrong picks each showed their own why ('The poem puts the child out in the garden, so the sliding and swinging are not indoors.'), 23 steps, celebrated 11/12. english-g3 now reads 0 lint drops and 0 invalid drops; validate-pack All good; activities 1290 -> 1292, chapters 12 / lessons 92 unchanged.",
+   "verified_at": "2026-12-21 17:26",
+   "verify_evidence": "live english-g3 pack ch4-l3 carries a4 as mcq: 'The poem opens Out in the garden, I like to play. Where do the child's sliding and swinging happen?' — present and playable at 390"
   },
   {
    "id": 250,
