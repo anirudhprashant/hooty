@@ -40,6 +40,13 @@ BANNED = re.compile(r'not quite|try again|try it again|incorrect|that is wrong|w
 BANNED_WHY = re.compile(r'\b(the page|the text|the book|the lesson|according to the page)\b', re.I)
 SYSTEM = ('You are an experienced NCERT teacher rewriting wrong options of multiple-choice questions. '
           'You never invent a fact and you never make a wrong option true.')
+RETRY_NOTE = (
+    "\n\nNOTE: your previous answer for these questions was rejected because a `why` line named "
+    "its source (\"the lesson says ...\", \"the text says ...\"). A child should read the fact itself, "
+    "not where it came from. Answer these questions again: in EVERY `why` line do not use the words "
+    "page, text, book, lesson or chapter, and never \"according to\"; state the fact directly, e.g. "
+    "\"People turn materials into resources using technology\", not \"the lesson says people turn ...\"."
+)
 
 FIELDS = ('id', 'prompt', 'options', 'answer', 'flag', 'why')
 
@@ -186,8 +193,9 @@ For each question:
   sweeping qualifiers (all, none, everybody, nobody, impossible, completely, totally, guaranteed).
 - Copy the correct option and its index EXACTLY. Copy every unmarked option EXACTLY as given.
 - For each wrong option write the one-sentence `why` line a child sees after choosing it: what the
-  choice wrongly assumes, and the fact on the chapter pages that settles it. 8 to 26 words, plain
-  English. Never say "the page says", never "not quite" or "try again".
+  choice wrongly assumes, and the fact that settles it. 8 to 26 words, plain English. State the fact
+  itself and NEVER write the words "page", "text", "book", "lesson" or "chapter" in a `why` line (no
+  "the page says", no "according to the page"), and never "not quite" or "try again".
 - For an unmarked wrong option, repeat its existing `why` line word for word.
 - If for a question an absolute really is the point of the question (the chapter's own fact is about
   something being exclusive), return {{"keep": true}} for it instead of rewriting.
@@ -289,8 +297,9 @@ def check(t, got):
         if not line:
             bad.append(f'no why line for "{o[:40]}"')
             continue
-        if BANNED.search(line) or BANNED_WHY.search(line):
-            bad.append(f'banned phrasing in why for "{o[:30]}"')
+        bm = BANNED.search(line) or BANNED_WHY.search(line)
+        if bm:
+            bad.append(f'banned phrasing in why for "{o[:30]}" ({bm.group(0)})')
         if words(line) < 5:
             bad.append(f'why line too short for "{o[:30]}"')
         if words(line) > 36 or len(line) > 240:
@@ -379,6 +388,7 @@ def run_job(ch, chunk_no, targets, args, grade, subject):
         entry['refused'].append({'id': '(chapter)', 'why': [err or 'no reply']})
         return entry
     accepted = []
+    retry_targets = []
     for t in targets:
         got = out.get(t['id'])
         if not isinstance(got, dict):
@@ -390,8 +400,25 @@ def run_job(ch, chunk_no, targets, args, grade, subject):
         bad = check(t, got)
         if bad:
             entry['refused'].append({'id': t['id'], 'why': bad[:4]})
+            # A why line that names its source ("the lesson says ...") is the gate's most common
+            # refusal (106 of 109 on g10's first pass). Ask once more for just those, naming the
+            # offending wording, instead of dropping the question.
+            if all('banned phrasing' in w for w in bad):
+                retry_targets.append(t)
             continue
         accepted.append((t, got))
+    if retry_targets:
+        rp = prompt_for(f'ch{ch}', pages, retry_targets, grade, subject) + RETRY_NOTE
+        rout, _, rerr = ask(rp)
+        if rout:
+            for t in retry_targets:
+                got = rout.get(t['id'])
+                if not isinstance(got, dict) or got.get('keep') is True:
+                    continue
+                if check(t, got):
+                    continue
+                entry['refused'] = [x for x in entry['refused'] if x.get('id') != t['id']]
+                accepted.append((t, got))
     if accepted and args.verify:
         vp = verify_prompt(f'ch{ch}', pages, [{
             'id': t['id'], 'prompt': t['prompt'], 'answer': t['options'][t['answer']],
