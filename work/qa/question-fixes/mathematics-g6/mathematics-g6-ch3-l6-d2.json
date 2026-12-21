@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l6",
+ "id": "mathematics-g6-ch3-l6-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Four Collatz samples reach 1. A child says this proves the conjecture. What is the best reply?",
+  "options": [
+   "The samples prove that every possible Collatz sequence will reach 1.",
+   "The samples show that Collatz never conjectured that sequences reach 1.",
+   "The samples show that other Collatz sequences can never reach 1.",
+   "Samples support it, but whether every sequence reaches 1 remains unknown."
+  ],
+  "answer": 3,
+  "explanation": "The samples support the idea, but the full conjecture remains unknown."
+ },
+ "after": {
+  "prompt": "Four Collatz sample sequences each reach 1. A child says this proves every Collatz sequence reaches 1. What is the best reply?",
+  "options": [
+   "The samples prove every possible sequence reaches 1.",
+   "The samples show no sequence can ever reach 1 again.",
+   "Samples support it, but every sequence is still unknown.",
+   "Collatz never suggested that sequences reach 1 at all."
+  ],
+  "answer": 2,
+  "explanation": "The samples only support the idea, because four sequences reaching 1 cannot prove that every possible starting number reaches 1, and that remains unknown.",
+  "why": {
+   "The samples prove every possible sequence reaches 1.": "Four examples cannot cover every starting number; a proof must work for all of them.",
+   "The samples show no sequence can ever reach 1 again.": "The samples did reach 1, so they show reaching 1 is possible, not impossible.",
+   "Collatz never suggested that sequences reach 1 at all.": "Collatz conjectured exactly that every sequence reaches 1; it is just unproven."
+  }
+ },
+ "why": "old feedback restated that the conjecture is unknown; rewrite separates supporting examples from proof"
+}

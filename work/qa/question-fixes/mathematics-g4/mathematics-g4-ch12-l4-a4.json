@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch12-l4",
+ "id": "ch12-l4-a4",
+ "fails": [
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What does 12:00 AM show on a digital clock?",
+  "options": [
+   "08:00",
+   "20:00",
+   "00:00",
+   "12:00"
+  ],
+  "answer": 2,
+  "explanation": "The digital clock shows 12:00 AM as 00:00 hours."
+ },
+ "after": {
+  "prompt": "A digital clock shows 00:00 at the start of a new day. A child reads it as 12:00 PM. What should the child say?",
+  "options": [
+   "12:00 AM, because the new day starts at midnight.",
+   "12:00 PM, because every 12 means daytime.",
+   "08:00 AM, because morning starts at eight.",
+   "20:00 PM, because night starts at eight."
+  ],
+  "answer": 0,
+  "explanation": "00:00 is 12:00 AM because it is midnight at the start of the new day, so it is not the daytime 12:00 PM.",
+  "why": {
+   "12:00 PM, because every 12 means daytime.": "The 12 at midnight is AM; PM is the 12 in the daytime.",
+   "08:00 AM, because morning starts at eight.": "08:00 is 8 in the morning, eight hours after midnight.",
+   "20:00 PM, because night starts at eight.": "20:00 is 8 at night, not midnight."
+  }
+ },
+ "why": "bare clock recall with no line on wrong options; the rewrite separates midnight AM from daytime PM"
+}

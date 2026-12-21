@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l2",
+ "id": "mathematics-g9-ch2-l2-d2",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A chess player's total cost is 200 + 50m. For m = 4, which expression gives the total?",
+  "options": [
+   "200 + 50(4)",
+   "200(4) + 50",
+   "50(4) + 50",
+   "200 + 4 + 50"
+  ],
+  "answer": 0,
+  "explanation": "For m = 4, the total cost is 200 + 50(4). This is because the cost is 200 + 50m and rises by 50 for each match, so four matches add 50(4) to 200."
+ },
+ "after": {
+  "prompt": "A chess player's total cost is 200 + 50m rupees for m matches. For m = 4, the total in rupees is:",
+  "options": [
+   "250",
+   "400",
+   "850",
+   "254"
+  ],
+  "answer": 1,
+  "explanation": "The cost is 200 + 50m, so for m = 4 it is 200 + 50 x 4 = 200 + 200 = 400 rupees, because the fixed 200 is paid once and each of the 4 matches adds 50.",
+  "why": {
+   "250": "That adds the 50-rupee match charge only once instead of four times.",
+   "850": "That multiplies the fixed 200 by 4; only the 50-per-match part grows with m.",
+   "254": "That adds the match count 4 itself instead of 50 rupees for each match."
+  }
+ },
+ "why": "old options were permutations of the same numbers and the why lines were attached to the wrong options"
+}

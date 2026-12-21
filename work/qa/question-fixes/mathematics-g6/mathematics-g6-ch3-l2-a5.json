@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l2",
+ "id": "mathematics-g6-ch3-l2-a5",
+ "fails": [
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "What does the comparison between 198 and 109 show?",
+  "options": [
+   "109 is larger than 198.",
+   "198 equals 109.",
+   "198 is a supercell.",
+   "198 is smaller than 109."
+  ],
+  "answer": 2,
+  "explanation": "198 is larger than its only adjacent cell, 109, so it is a supercell."
+ },
+ "after": {
+  "prompt": "A cell holds 198 and its only adjacent cell holds 109. Is 198 a supercell?",
+  "options": [
+   "No, because 198 is smaller than 109.",
+   "No, because 198 is equal to 109 here.",
+   "Yes, because 198 is larger than 109.",
+   "Cannot tell, because corners are missing."
+  ],
+  "answer": 2,
+  "explanation": "198 is a supercell, because it is larger than its only adjacent cell, 109, and a supercell only has to beat the cells beside it.",
+  "why": {
+   "No, because 198 is smaller than 109.": "198 has more hundreds than 109, so 198 is the larger number.",
+   "No, because 198 is equal to 109 here.": "198 and 109 differ by 89; they are not equal.",
+   "Cannot tell, because corners are missing.": "Corner cells never count as adjacent, so the one side cell is enough to decide."
+  }
+ },
+ "why": "old feedback restated the comparison; rewrite names the corner-cell worry and the place-value slip"
+}

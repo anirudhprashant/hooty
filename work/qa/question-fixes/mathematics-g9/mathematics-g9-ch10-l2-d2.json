@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch10-l2",
+ "id": "mathematics-g9-ch10-l2-d2",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A small 10% portion joins a large 20% portion. What is nearer?",
+  "options": [
+   "The result lies nearer 10% than 20%.",
+   "The result lies nearer 20% than 10%.",
+   "The result must be exactly 15%.",
+   "The result must be exactly 20%."
+  ],
+  "answer": 1,
+  "explanation": "A small 10% amount and a large 20% amount give a result nearer 20% than 10%. This is because each drink affects the result according to how much it contributes, so the larger amount affects the result more."
+ },
+ "after": {
+  "prompt": "One litre of 10% jaggery lemonade is mixed with three litres of 20% jaggery lemonade. The mixture is:",
+  "options": [
+   "15%",
+   "20%",
+   "12.5%",
+   "17.5%"
+  ],
+  "answer": 3,
+  "explanation": "The mixture holds 0.1 + 0.6 = 0.7 litres of jaggery in 4 litres, which is 17.5%, because each drink affects the result according to how much it contributes, so the larger 20% amount pulls the result nearer 20%.",
+  "why": {
+   "15%": "That is the midway value for equal amounts; here the 20% drink contributes three times as much.",
+   "20%": "That ignores the litre of 10% lemonade diluting the mixture.",
+   "12.5%": "That weights the mixture towards the smaller amount instead of the larger one."
+  }
+ },
+ "why": "permutation nearer-than options with why lines attached to the wrong claims; amounts make the weighting computable"
+}

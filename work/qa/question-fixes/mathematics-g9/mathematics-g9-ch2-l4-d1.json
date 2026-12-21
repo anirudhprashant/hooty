@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l4",
+ "id": "mathematics-g9-ch2-l4-d1",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "The journey cost is C(d) = 100 + 60d. A child says, “The 100 is added for each kilometre.” What is wrong?",
+  "options": [
+   "The 60 is added once, while 100 changes per kilometre.",
+   "Both 100 and 60 are added once after all kilometres.",
+   "The 100 is added per kilometre, while 60 is added once.",
+   "The 100 is added once, while 60 is added per kilometre."
+  ],
+  "answer": 3,
+  "explanation": "In C(d) = 100 + 60d, 60 is added for each kilometre, while 100 is added once. This is because the cost rises by 60 for each extra kilometre, so only the 60d part changes as d changes."
+ },
+ "after": {
+  "prompt": "A journey costs C(d) = 100 + 60d rupees for d kilometres. The cost in rupees for 3 kilometres is:",
+  "options": [
+   "480",
+   "160",
+   "280",
+   "300"
+  ],
+  "answer": 2,
+  "explanation": "C(3) = 100 + 60 x 3 = 100 + 180 = 280 rupees, because the 100 is added once while the 60 is added for each of the 3 kilometres.",
+  "why": {
+   "480": "That charges the fixed 100 for every kilometre as well as the 60 per kilometre.",
+   "160": "That adds the 60-rupee kilometre charge only once instead of three times.",
+   "300": "That is 100 x 3, treating the fixed charge as the per-kilometre rate and dropping the 60d part."
+  }
+ },
+ "why": "permutation options about fixed versus per-kilometre parts; the rewrite makes the child compute both parts"
+}

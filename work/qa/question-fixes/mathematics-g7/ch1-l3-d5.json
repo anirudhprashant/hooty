@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-l3",
+ "id": "ch1-l3-d5",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One pile contains one crore cards. How many piles make one arab?",
+  "options": [
+   "One lakh piles, because one arab is one hundred times one crore.",
+   "One hundred piles, because one arab is one hundred times one crore.",
+   "One pile, because one arab and one crore are the same.",
+   "One crore piles, because one arab is one hundred times one crore."
+  ],
+  "answer": 1,
+  "explanation": "One crore multiplied by one hundred gives one arab."
+ },
+ "after": {
+  "prompt": "One arab is one hundred times one crore. One crore has seven zeroes. How many zeroes does one arab have?",
+  "options": [
+   "7 zeroes",
+   "8 zeroes",
+   "9 zeroes",
+   "10 zeroes"
+  ],
+  "answer": 2,
+  "explanation": "Multiplying by one hundred adds two zeroes, so one arab has 7 + 2 = 9 zeroes, because one arab is one hundred times one crore.",
+  "why": {
+   "7 zeroes": "Seven zeroes give one crore itself. Multiplying by one hundred adds two more zeroes.",
+   "8 zeroes": "This adds only one zero, as if one arab were ten times one crore.",
+   "10 zeroes": "This adds three zeroes, as if one arab were one thousand times one crore."
+  }
+ },
+ "why": "the old options permuted pile counts; the replacement derives the zeroes of one arab from the hundred-times step"
+}

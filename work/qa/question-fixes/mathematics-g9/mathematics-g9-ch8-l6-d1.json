@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch8-l6",
+ "id": "mathematics-g9-ch8-l6-d1",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A sticker sheet starts with 3 stickers. Each round doubles the total. Which list shows the first four rounds?",
+  "options": [
+   "12, 24, 3, 6",
+   "3, 6, 9, 12",
+   "3, 6, 12, 24",
+   "6, 12, 24, 3"
+  ],
+  "answer": 2,
+  "explanation": "The first four rounds are 3, 6, 12, 24. This is because each term doubles, so 3 doubles to 6, then to 12, then to 24."
+ },
+ "after": {
+  "prompt": "A sticker sheet starts with 3 stickers and each round doubles the total. The first four rounds show:",
+  "options": [
+   "3, 6, 9, 12",
+   "3, 6, 12, 20",
+   "6, 12, 24, 48",
+   "3, 6, 12, 24"
+  ],
+  "answer": 3,
+  "explanation": "Each round doubles the total, so the rounds show 3, then 6, then 12, then 24, because doubling means multiplying the previous term by 2 every time.",
+  "why": {
+   "3, 6, 9, 12": "That adds 3 each round instead of doubling.",
+   "3, 6, 12, 20": "That doubles correctly twice, then adds 8 instead of doubling 12 to 24.",
+   "6, 12, 24, 48": "That starts after the first doubling and misses the starting term 3."
+  }
+ },
+ "why": "options were reorderings of the same four numbers"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l5",
+ "id": "mathematics-g9-ch2-l5-d4",
+ "fails": [
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "The telecom equation is y = 20x + 150. Which data-and-bill pair fits it?",
+  "options": [
+   "10 GB used and 350 paid.",
+   "20 GB used and 350 paid.",
+   "20 GB used and 150 paid.",
+   "10 GB used and 550 paid."
+  ],
+  "answer": 0,
+  "explanation": "Substituting 10 gives 350."
+ },
+ "after": {
+  "prompt": "A telecom bill follows y = 20x + 150 rupees, where x is GB used. For 10 GB, the bill is:",
+  "options": [
+   "150 rupees",
+   "550 rupees",
+   "200 rupees",
+   "350 rupees"
+  ],
+  "answer": 3,
+  "explanation": "For x = 10, y = 20 x 10 + 150 = 350 rupees, because the bill is the fixed 150-rupee fee plus 20 rupees for each of the 10 GB.",
+  "why": {
+   "150 rupees": "That is only the fixed fee, with nothing added for the 10 GB used.",
+   "550 rupees": "That is the bill for 20 GB, not 10 GB.",
+   "200 rupees": "That is only the per-GB charge, 20 x 10, with the fixed fee left out."
+  }
+ },
+ "why": "feedback was a bare substitution with no reason given"
+}

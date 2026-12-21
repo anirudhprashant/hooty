@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch13-l4",
+ "id": "mathematics-g9-ch13-l4-d4",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "At the same counter, another group gives 3x + 2y = 700. Written as a2x + b2y + c2 = 0, which coefficient list is correct?",
+  "options": [
+   "a2 = 3, b2 = 2, c2 = -700",
+   "a2 = 2, b2 = 3, c2 = -700",
+   "a2 = 3, b2 = 700, c2 = -2",
+   "a2 = 700, b2 = 2, c2 = -3"
+  ],
+  "answer": 0,
+  "explanation": "Writing 3x + 2y = 700 in the form a2x + b2y + c2 = 0 gives a2 = 3, b2 = 2, and c2 = -700. This is because 3 and 2 are the coefficients of x and y, so the constant 700 moves to the left side as -700."
+ },
+ "after": {
+  "prompt": "At the same counter, 3x + 2y = 700 is written as a2x + b2y + c2 = 0. The value of a2 + b2 + c2 is:",
+  "options": [
+   "705",
+   "-695",
+   "701",
+   "699"
+  ],
+  "answer": 1,
+  "explanation": "Writing 3x + 2y = 700 as a2x + b2y + c2 = 0 gives a2 = 3, b2 = 2 and c2 = -700, so the sum is -695, because the constant 700 changes sign when it moves to the left side.",
+  "why": {
+   "705": "That keeps the constant as +700; moving it to the left side makes c2 = -700.",
+   "701": "That puts 700 as the y coefficient and -2 as the constant, swapping their roles.",
+   "699": "That puts 700 as the x coefficient and -3 as the constant, swapping their roles."
+  }
+ },
+ "why": "coefficient lists were permutations of the same three numbers"
+}

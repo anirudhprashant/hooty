@@ -1,0 +1,36 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch3-l2",
+ "id": "english-g4-ch3-l2-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child looks both ways once and sees no vehicles. What should the child do next?",
+  "options": [
+   "Look right again to check that no vehicles are coming.",
+   "Cross at once because the road looks clear.",
+   "Look only left because the first look covered right.",
+   "Run across before a moving vehicle can appear."
+  ],
+  "answer": 0,
+  "explanation": "Looking right again checks that no vehicles are coming."
+ },
+ "after": {
+  "prompt": "A child looks right and left once and sees no vehicles. What should the child do next?",
+  "options": [
+   "Run across before a vehicle comes.",
+   "Cross at once because it looks clear.",
+   "Look only left one more time.",
+   "Look right again before crossing."
+  ],
+  "answer": 3,
+  "explanation": "The child should look right again because the full check is right, left and right again, which checks that no vehicles are coming.",
+  "why": {
+   "Run across before a vehicle comes.": "Running is unsafe, and the lesson says never run near roads.",
+   "Cross at once because it looks clear.": "One clear look is not the full check, because a vehicle could still come.",
+   "Look only left one more time.": "The checking order is right, left and right again, not left twice."
+  }
+ },
+ "why": "old feedback repeated the action; new one teaches the right-left-right order as the reason"
+}

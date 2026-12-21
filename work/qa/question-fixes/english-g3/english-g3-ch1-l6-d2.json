@@ -1,0 +1,41 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch1-l6",
+ "id": "english-g3-ch1-l6-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The last letter of ox and fox is X. Which word starts with b and ends with X?",
+  "options": [
+   "lamp",
+   "sack",
+   "six",
+   "box"
+  ],
+  "answer": 3,
+  "explanation": "Box starts with b and ends with X.",
+  "why": {
+   "six": "Six starts with s, not b.",
+   "sack": "Sack starts with s and ends with k.",
+   "lamp": "Lamp starts with l and ends with p."
+  }
+ },
+ "after": {
+  "prompt": "Box starts with b. Which word starts with b and ends with X?",
+  "options": [
+   "lamp",
+   "sack",
+   "six",
+   "box"
+  ],
+  "answer": 3,
+  "explanation": "The word is box because it starts with b and its last letter is X, so it fits both clues.",
+  "why": {
+   "lamp": "Lamp starts with l and ends with p, so it fits neither clue.",
+   "sack": "Sack ends with k, so it does not end with X.",
+   "six": "Six ends with X, but it starts with s, not b."
+  }
+ },
+ "why": "old feedback checked only the answer; new why lines check each clue on each wrong pick"
+}

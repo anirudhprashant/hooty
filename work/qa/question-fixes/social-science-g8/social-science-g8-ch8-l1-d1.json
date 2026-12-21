@@ -1,0 +1,36 @@
+{
+ "book": "social-science-g8",
+ "lesson": "social-science-g8-ch8-l1",
+ "id": "social-science-g8-ch8-l1-d1",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A map shows the coast of a country with the correct outline. The country looks too small beside another country. What does this map show?",
+  "options": [
+   "It shows correct country shapes but gives wrong sizes.",
+   "It shows correct country shapes and correct sizes.",
+   "It shows wrong country shapes and wrong sizes.",
+   "It shows wrong country shapes but gives correct sizes."
+  ],
+  "answer": 0,
+  "explanation": "The map has the correct country outline but the country's size is wrong. This is because a map projection shows the round Earth on a flat surface, and every map has some distortion and a compromise between different features."
+ },
+ "after": {
+  "prompt": "A map keeps a country's outline correct, but the country looks far too small beside its neighbour. What has this map done?",
+  "options": [
+   "Kept shapes correct while distorting sizes",
+   "Kept both shapes and sizes perfectly correct",
+   "Distorted both the outline and the size",
+   "Removed distortion by flattening the Earth exactly"
+  ],
+  "answer": 0,
+  "explanation": "The map kept shapes but distorted sizes because a projection shows the round Earth on a flat surface and every map involves a compromise, so saving shape can cost true size.",
+  "why": {
+   "Kept both shapes and sizes perfectly correct": "The country looks too small, so sizes are not correct on this map.",
+   "Distorted both the outline and the size": "The outline is correct here; only the size beside neighbours is wrong.",
+   "Removed distortion by flattening the Earth exactly": "Flattening a round Earth always distorts something; no map removes it all."
+  }
+ },
+ "why": "old options permuted shape/size correctness; rewrite names the trade-off"
+}

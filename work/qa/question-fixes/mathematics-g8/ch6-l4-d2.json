@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch6-l4",
+ "id": "ch6-l4-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two square pictures have sides 65 units and 55 units. Which expression finds the difference of their areas?",
+  "options": [
+   "(65 + 55)(65 − 55)",
+   "(65 − 55)(65 − 55)",
+   "65 × 55",
+   "(65 + 55)(65 + 55)"
+  ],
+  "answer": 0,
+  "explanation": "This matches the difference-of-squares identity for the two areas."
+ },
+ "after": {
+  "prompt": "Two square pictures have sides 65 units and 55 units. What is the difference of their areas?",
+  "options": [
+   "100 square units",
+   "1,200 square units",
+   "3,575 square units",
+   "14,400 square units"
+  ],
+  "answer": 1,
+  "explanation": "The difference is 1,200 square units, because 65² − 55² = (65 + 55)(65 − 55) = 120 × 10 = 1,200.",
+  "why": {
+   "100 square units": "That is (65 − 55)², the square of the side difference, not the difference of the squares.",
+   "3,575 square units": "That is 65 × 55, the product of the sides, not the difference of their areas.",
+   "14,400 square units": "That is (65 + 55)²; the difference of squares is (65 + 55)(65 − 55)."
+  }
+ },
+ "why": "the old card asked only which expression matched; the new one makes each wrong expression give a wrong value"
+}

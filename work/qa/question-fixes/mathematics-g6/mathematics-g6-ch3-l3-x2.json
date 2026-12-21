@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-exam",
+ "id": "mathematics-g6-ch3-l3-x2",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Each number has a digit sum of 14. Which list goes from smallest to largest?",
+  "options": [
+   "248, 356, 653, 815, 833",
+   "248, 653, 356, 815, 833",
+   "248, 356, 815, 653, 833",
+   "248, 356, 653, 833, 815"
+  ],
+  "answer": 0,
+  "explanation": "The list 248, 356, 653, 815 and 833 goes from smallest to largest. This is because the first digit rises from 2 to 3 to 6 to 8, and 815 has 1 where 833 has 3, so each number is larger than the one before."
+ },
+ "after": {
+  "prompt": "The numbers 248, 356, 653, 815 and 833 each have digit sum 14. Which one is the second largest?",
+  "options": [
+   "815",
+   "833",
+   "653",
+   "356"
+  ],
+  "answer": 0,
+  "explanation": "In order they run 248, 356, 653, 815, 833, so 815 is second largest, because only 833 is larger than it.",
+  "why": {
+   "833": "833 is the largest of the five; second largest means one number sits above it.",
+   "653": "653 sits below both 815 and 833, so two numbers are larger than it.",
+   "356": "356 is second smallest here; three of the numbers are larger than it."
+  }
+ },
+ "why": "old options were the same list permuted five ways; rewrite asks for second largest with distinct values"
+}

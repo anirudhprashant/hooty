@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch13-l4",
+ "id": "mathematics-g9-ch13-l4-d3",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "At a ticket counter, one group gives 2x + 3y = 600. Written as a1x + b1y + c1 = 0, which coefficient list is correct?",
+  "options": [
+   "a1 = 600, b1 = 3, c1 = -2",
+   "a1 = 3, b1 = 2, c1 = -600",
+   "a1 = 2, b1 = 3, c1 = -600",
+   "a1 = 2, b1 = 600, c1 = -3"
+  ],
+  "answer": 2,
+  "explanation": "Writing 2x + 3y = 600 in the form a1x + b1y + c1 = 0 gives a1 = 2, b1 = 3, and c1 = -600. This is because 2 and 3 are the coefficients of x and y, so the constant 600 moves to the left side as -600."
+ },
+ "after": {
+  "prompt": "At a ticket counter, 2x + 3y = 600 is written as a1x + b1y + c1 = 0. The value of a1 + b1 + c1 is:",
+  "options": [
+   "-595",
+   "605",
+   "599",
+   "601"
+  ],
+  "answer": 0,
+  "explanation": "Writing 2x + 3y = 600 as a1x + b1y + c1 = 0 gives a1 = 2, b1 = 3 and c1 = -600, so the sum is -595, because the constant 600 changes sign when it moves to the left side.",
+  "why": {
+   "605": "That keeps the constant as +600; moving it to the left side makes c1 = -600.",
+   "599": "That puts 600 as the y coefficient and -3 as the constant, swapping their roles.",
+   "601": "That puts 600 as the x coefficient and -2 as the constant, swapping their roles."
+  }
+ },
+ "why": "coefficient lists were permutations of the same three numbers"
+}

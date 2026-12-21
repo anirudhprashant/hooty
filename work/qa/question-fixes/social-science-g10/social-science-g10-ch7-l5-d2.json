@@ -1,0 +1,36 @@
+{
+ "book": "social-science-g10",
+ "lesson": "social-science-g10-ch7-l5",
+ "id": "social-science-g10-ch7-l5-d2",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "India's postal network sends cards by air between post offices. It sends book packets over land and water. How should the office classify each item?",
+  "options": [
+   "Cards are second-class mail, and book packets are first-class mail.",
+   "Cards are first-class mail, and book packets are second-class mail.",
+   "Cards and book packets are both second-class mail.",
+   "Cards and book packets are both first-class mail."
+  ],
+  "answer": 1,
+  "explanation": "Cards are first-class mail, and book packets are second-class mail. This is because cards and envelopes travel by air as first-class mail, while other postal items travel over land and water as second-class mail."
+ },
+ "after": {
+  "prompt": "A post office sends a card by air and a book packet over land and water. How should it classify the two items?",
+  "options": [
+   "Both items are first-class mail",
+   "Both items are second-class mail",
+   "The card is first-class mail; the packet is second-class",
+   "The card is second-class; the packet is first-class"
+  ],
+  "answer": 2,
+  "explanation": "Cards are first-class mail and book packets are second-class because cards and envelopes travel by air, while other postal items travel over land and water.",
+  "why": {
+   "Both items are first-class mail": "Only cards and envelopes travel by air as first-class mail; other items go over land and water.",
+   "Both items are second-class mail": "The card travels by air, so it is first-class mail rather than second-class.",
+   "The card is second-class; the packet is first-class": "That reverses the routes: air travel marks first-class mail, land and water mark second-class."
+  }
+ },
+ "why": "permutation options; rewrite makes each distractor a distinct route-classification error"
+}

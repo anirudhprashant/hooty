@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch12-exam",
+ "id": "ch12-l5-x2",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "What should the student write when comparing the two divisions of 128?",
+  "options": [
+   "The quotient 32 is above 128, and the quotient 320 is below 128.",
+   "Both quotients are above 128.",
+   "Both quotients are below 128.",
+   "The quotient 32 is below 128, and the quotient 320 is above 128."
+  ],
+  "answer": 3,
+  "explanation": "This correctly compares both quotients with the dividend."
+ },
+ "after": {
+  "prompt": "A student divides 128 by 4 and gets 32, then divides 128 by 0.4. What quotient should the student get this time?",
+  "options": [
+   "32",
+   "320",
+   "12.8",
+   "51.2"
+  ],
+  "answer": 1,
+  "explanation": "128 ÷ 0.4 = 320, because 0.4 × 320 = 128, so dividing by a number smaller than 1 makes the quotient bigger than the dividend.",
+  "why": {
+   "32": "This ignores the decimal point in 0.4. Dividing by a number smaller than 1 gives a quotient larger than 128.",
+   "12.8": "This divides by 10 instead. The divisor is 0.4, not 10.",
+   "51.2": "This multiplies 128 × 0.4. The question asks for division, not multiplication."
+  }
+ },
+ "why": "the old card never stated the two divisions and its options permuted above/below; the replacement gives both divisions and tests the decimal divisor"
+}

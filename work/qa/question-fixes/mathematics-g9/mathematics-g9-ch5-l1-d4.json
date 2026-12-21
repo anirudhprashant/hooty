@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch5-l1",
+ "id": "mathematics-g9-ch5-l1-d4",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A circular sign has a marked centre. One edge point is joined to it. A second segment joins edge points and crosses the centre. How should the two segments be described?",
+  "options": [
+   "The first segment is a radius; the second segment is a chord.",
+   "The first segment is a chord; the second segment is a radius.",
+   "The first segment is a diameter; the second segment is a radius.",
+   "The first segment is a radius; the second segment is a diameter."
+  ],
+  "answer": 3,
+  "explanation": "The first segment is a radius and the second segment is a diameter. This is because the first runs from the centre to a point on the circle, while the second has both ends on the circle and passes through the centre, which means it is a diameter."
+ },
+ "after": {
+  "prompt": "On a circular sign, a segment from the centre to the edge is 6 cm. A segment joining two edge points through the centre measures:",
+  "options": [
+   "12 cm",
+   "6 cm",
+   "18 cm",
+   "9 cm"
+  ],
+  "answer": 0,
+  "explanation": "The centre-to-edge segment is a radius of 6 cm, and the edge-to-edge segment through the centre is a diameter, so it measures 6 + 6 = 12 cm because a diameter is two radii in a straight line.",
+  "why": {
+   "6 cm": "That is the radius again; the segment through the centre is made of two radii.",
+   "18 cm": "That adds three radii; a diameter contains exactly two radii.",
+   "9 cm": "That adds half a radius extra; two radii of 6 cm make 12 cm exactly."
+  }
+ },
+ "why": "permutation radius/diameter statements with a why line that called a wrong option right"
+}

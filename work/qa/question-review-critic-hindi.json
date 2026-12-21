@@ -1,16 +1,17 @@
 {
  "hindi-g1": {
-  "last_reviewed": "2026-12-12",
+  "last_reviewed": "2026-12-19",
   "questions_read": 60,
-  "fixes_written": 56,
-  "note": "second pass; sample 60 across ch1-ch6, ch8, ch11, ch13, ch15, ch18, ch19; 31 rewrites with per-option why; all 31 accepted by apply-question-fixes --dry against hooty-build/work/hindi-g1 sources (0 refused, 0 unfair); every after passes tools/question-audit.py faults with zero flags and answer length <=1.4x longest sibling; ch15-l4-a2 before taken from ch15/ship/4.json because the pack ships that copy"
+  "fixes_written": 87,
+  "needs_source": 0,
+  "note": "third pass; sample = 60 worst-fault cards (15 two-fault cards in ch8-l1, ch9-l6, ch11 exam, ch13-l4/l5, ch14-l2/l4, ch15-l1, ch16 exam, ch19-l1/l3, then ch1-ch3); 32 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags at grade 1 and key length <=1.36x the longest sibling; answer slots 8/8/8/8; before-blocks taken verbatim from public/content/packs/hindi-g1/pack.json; book audit before this pass 40 faults per 100 (404 faults, 1019 questions), chosen as highest faults-per-100 among the books with fewest fixes after hindi-g10's same-day pass"
  },
  "hindi-g2": {
-  "last_reviewed": "2026-12-13",
+  "last_reviewed": "2026-12-21",
   "questions_read": 60,
-  "fixes_written": 71,
+  "fixes_written": 103,
   "needs_source": 1,
-  "note": "second pass; sample = worst 60 faults across ch1-ch5, ch9-ch11, ch13-ch16, ch20-ch22, ch25; 41 rewrites with per-option why; all 41 before-blocks located in hooty-build/work/hindi-g2 and accepted by apply-question-fixes --dry (0 refused, 0 unfair); all 41 afters pass tools/question-audit.py with zero faults and answer length <=1.4x the longest sibling; ch20-l5 left as needs-source because the lesson body repeats one sentence eight times"
+  "note": "third pass; sample = 60 worst-fault cards (16 two-fault cards across ch10-l5/exam, ch11, ch13 exam, ch14, ch17-l3, ch18-l2, ch22/ch25/ch26 exams and ch26-l4, then ch1-ch3 one-fault cards; ch20-l5-a2/a6 skipped again as needs-source and ch2-l4-k6 fillblank left alone); 32 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags at grade 2 and key length <=1.4x the longest sibling; answer slots 8/8/8/8; before-blocks taken verbatim from public/content/packs/hindi-g2/pack.json; book audit before this pass 34 faults per 100 (466 faults, 1387 questions), chosen as fewest fixes already written (71) among the Hindi books. ch1-l2-d2's old key was wrong (five plus ten minutes keyed as six), rebuilt on the body's ten-minutes-to-six scene"
  },
  "hindi-g8": {
   "last_reviewed": "2026-12-16",
@@ -20,11 +21,11 @@
   "note": "second pass; sample = 60 worst-fault cards across ch2-l3/l4, ch4-l1 to l4, ch5-l1/l2/l4, ch6-l1/l2/l4/l5, ch7-l1 to l4, ch8-l1 to l5, ch9-l1; 52 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags (except the expected no-line flag on the two assertion-reason cards) and key length <=1.35x the longest sibling (<=1.5x unfair cut); all 52 before-blocks taken from public/content/packs/hindi-g8/pack.json and accepted by apply-question-fixes --dry against hooty-build/work/hindi-g8 (52 would apply, 0 refused, 0 missing, 0 unfair); eight sampled assertion-reason cards left for their own pass because the assertion source holds a single string why. Previous pass hindi-g5 checked live: ch10-l2-a2 and ch3-l3-d2 both ship the rewritten prompt, explanation and per-option why in https://hooty.org/content/packs/hindi-g5/pack.json"
  },
  "hindi-g10": {
-  "last_reviewed": "2026-12-13",
+  "last_reviewed": "2026-12-19",
   "questions_read": 60,
-  "fixes_written": 57,
+  "fixes_written": 89,
   "needs_source": 0,
-  "note": "second pass; sample 60 across ch2-ch7 (ch2 l2-l6, ch3 l1-l4 + exam, ch4 l1,l3,l5, ch5 l3-l4, ch6 l2-l4, ch7 l2-l3); 26 rewrites with per-option why, including three exam copies shortened below 1.5x (ch3-l1-x2, ch3-l3-x2, ch7-l2-x1); all 26 accepted by apply-question-fixes --dry against hooty-build/work/hindi-g10 sources (0 refused, 0 unnecessary, 0 unfair); every after passes tools/question-audit.py with zero faults and key length <=1.35x the longest sibling; previous pass hindi-g2 checked live, 3 of 3 rewrites present in the pack"
+  "note": "third pass; sample = 60 worst-fault cards across ch2-l4/l5/l6, ch3-l1 to l4 + exam, ch4-l1, ch5-l1/l2/l3, ch6-l1/l2/l3, ch7-l1/l2/l4, ch8-l1 to l4 + exam, ch10-l1 to l4, ch11-l1 to l4 (9 of the 60 are assertion-reason r-cards, deferred); 33 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags at grade 10 and key length <=1.28x the longest sibling; answer slots 9/8/8/8; before-blocks taken verbatim from public/content/packs/hindi-g10/pack.json; book audit before this pass 49 faults per 100 (258 faults, 523 questions), highest of the Hindi books"
  },
  "hindi-g9": {
   "last_reviewed": "2026-12-18",
@@ -34,31 +35,32 @@
   "note": "fourth pass; sample = the 60 worst-fault cards across ch1-l4, ch2-l1/l2/l4, ch3-l1 to l4, ch4-l1/l2/l4, ch5-l2/l6, ch6-l1 to l6, ch7-l1 to l6, ch8-l2/l3, ch9-l1 to l5 (20 of the 60 are assertion-reason r-cards, still deferred); 35 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags and key length <=1.30x the longest sibling (<=1.5x unfair cut); before-blocks taken from public/content/packs/hindi-g9/pack.json; accepted by apply-question-fixes --dry against hooty-build/work/hindi-g9 (35 would apply, 0 refused, 0 missing, 0 unfair; 47 already, 3 needs-source). Worst shapes fixed: ch9-l4-a6 asked about सीता की माता who is nowhere in the lesson, ch4-l1-x2 keyed 63 chars against 40 and was not in the case text, ch6-l5-d1's options were the same two labels swapped, ch5-l2-x1 and ch8-l2-x2 keys trimmed below 1.4x, ch9-l1-a5/a6/a9 rebuilt on the three languages and the other works in the keyPoints. Previous pass hindi-g3 checked live: ch1-l3-a2, ch7-l2-a3 and ch6-l1-a6 all ship the rewritten prompt, options and explanation in https://hooty.org/content/packs/hindi-g3/pack.json"
  },
  "hindi-g6": {
-  "last_reviewed": "2026-12-14",
+  "last_reviewed": "2026-12-20",
   "questions_read": 60,
-  "fixes_written": 57,
-  "note": "third pass; sample = the 60 worst-fault cards across ch1 (l1,l3-l5), ch2 (l1-l4), ch3 (l1-l6), ch4 (l1,l3-l5), ch5 (l1,l2,l4-l6), ch6 (l2-l6), ch7 (l1-l4,l6) plus the ch7-l6 exam case card; 24 new-prompt rewrites and 7 feedback/why fills (7 prompts kept where the card was sound but its feedback or option balance was not), every after passes tools/question-audit.py with zero faults and key length <=1.4x the longest sibling; all 31 before-blocks taken from public/content/packs/hindi-g6/pack.json and accepted by apply-question-fixes --dry against hooty-build/work/hindi-g6 sources (31 would apply, 0 refused, 0 missing, 0 unfair); needs-source not used this pass; previous pass hindi-g4 checked live: ch1-l3-a2 and ch5-l4-x2 both ship the new prompt with the key at index 0"
+  "fixes_written": 89,
+  "needs_source": 0,
+  "note": "fourth pass; sample = 60 worst-fault cards (8 two-fault cards in ch5-l6, ch8-l3, ch8 exam, ch9 exam, ch10 exam, ch11-l1 and ch11 exam, then ch1 and ch10 one-fault cards); 32 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags at grade 6 and key length <=1.33x the longest sibling; answer slots 8/8/8/8; before-blocks taken verbatim from public/content/packs/hindi-g6/pack.json; book audit before this pass 32 faults per 100 (283 faults, 894 questions), chosen as fewest fixes already written (57) among the Hindi books"
  },
  "hindi-g3": {
-  "last_reviewed": "2026-12-17",
+  "last_reviewed": "2026-12-20",
   "questions_read": 60,
-  "fixes_written": 58,
+  "fixes_written": 88,
   "needs_source": 0,
-  "note": "fifth pass; sample = the 60 worst-fault cards across ch1-l2/l3, ch2-l5, ch3-l2/l4/l6, ch4-l3/l4/l5, ch5-l1/l2/l4/l5/l6, ch6-l1/l3/l4/l5/l6, ch7-l2/l3/l5/l6, ch8-l1/l2/l3/l5, ch9-l2/l3/l5/l6, ch10-l1/l2/l3/l5; 17 rewrites with per-option why (11 new prompt/options, 6 kept the subject and rebuilt the reasoning), every after passes tools/question-audit.py faults with zero flags and key length <=1.26x the longest sibling (<=1.5x unfair cut); before-blocks taken from public/content/packs/hindi-g3/pack.json; accepted by apply-question-fixes --dry against hooty-build/work/hindi-g3 (17 applied, 0 refused, 0 missing, 0 unfair); two of the 17 (ch1-l2-a9, ch2-l5-a9) replaced earlier passes' fixes that had shipped a weaker card, their stale before-blocks refreshed from the live pack; previous pass hindi-g7 checked live: ch9-l4-a2 and ch1-l4-a8 both ship the rewritten explanation and option set in https://hooty.org/content/packs/hindi-g7/pack.json"
+  "note": "sixth pass; sample = 60 worst-fault cards (22 two-fault cards across ch4 exam, ch5-l6, ch6-l1/l4/l5/l6 + exam, ch8-l5, ch9-l2/l5 exam, ch10-l1 + exam, ch11-l3/l5 + exam, ch12-l5, ch17-l2, then ch1-ch2 one-fault cards; 15 sampled cards already had fix files and were skipped); 32 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags at grade 3 and key length <=1.30x the longest sibling; answer slots 8/8/8/8; before-blocks taken verbatim from public/content/packs/hindi-g3/pack.json; book audit before this pass 35 faults per 100 (377 faults, 1078 questions), chosen as fewest fixes already written (56) among the Hindi books. ch9-l2-d2/d3/d4 and ch1-l3-d3 rebuilt on body facts because the old keys (जानकी की भावना, अक्षत/गाना, विनम्र) are absent from their lesson bodies"
  },
  "hindi-g4": {
-  "last_reviewed": "2026-12-16",
+  "last_reviewed": "2026-12-20",
   "questions_read": 60,
-  "fixes_written": 29,
+  "fixes_written": 99,
   "needs_source": 1,
-  "note": "fourth pass; sample = the 60 worst-fault cards across ch1 (l2,l4,l5,l6), ch2 (l1,l2,l4,l5), ch3 (l1,l3,l4,l5), ch4 (l1,l3,l5), ch5 (l2,l4,l5,l6), ch6 (l1,l2,l4), ch7-l5, ch8 (l4,l5,l6), ch9 (l1,l2,l4,l5), ch10-l1; 29 rewrites with per-option why plus 1 needs-source (ch1-l6-a8, Sarala Thakral dates absent from the lesson body); every after passes tools/question-audit.py faults with zero flags and key length <=1.29x the longest sibling (<=1.5x unfair cut); all before-blocks taken from public/content/packs/hindi-g4/pack.json; accepted by apply-question-fixes --dry against hooty-build/work/hindi-g4 (29 would apply, 0 missing, 0 unfair; the 2 refused rows are older ch1-l1 files from an earlier pass, not this one); ch3-l3-a7 skipped because main already carries a fix for it (explanation only; prompt and permutations untouched, logged in finds); previous pass hindi-g8 checked live: ch1-l1-a2, ch1-l1-a5, ch1-l1-k1 and ch1-l1-k2 all ship the rewritten prompt, options set, answer, explanation and per-option why in https://hooty.org/content/packs/hindi-g8/pack.json"
+  "note": "fifth pass; sample = 60 worst-fault cards (1 three-fault ch9-l5 card, then two-fault cards across ch1, ch3-ch13; ch1-l6-a8 already had a fix file and was skipped, as were garbled/unsupported ch7-l3-a8, ch9-l2-a5, ch11-l3-a2 and ch3-l5-a9 whose key is absent from the lesson body); 32 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags at grade 4 and key length <=1.33x the longest sibling; answer slots 8/8/8/8; before-blocks taken verbatim from public/content/packs/hindi-g4/pack.json; book audit before this pass 36 faults per 100 (313 faults, 865 questions), chosen as fewest fixes already written (67) among the Hindi books. ch10-l3-a6 rebuilt because मित्र/साथी were near-synonym options; ch6-l6-a8 uses correct अश्वदूत for the body's अश्वदतू"
  },
  "hindi-g5": {
-  "last_reviewed": "2026-12-15",
+  "last_reviewed": "2026-12-19",
   "questions_read": 60,
-  "fixes_written": 53,
+  "fixes_written": 85,
   "needs_source": 0,
-  "note": "second pass; sample = 60 worst-fault cards across ch1-ch11 (ch3 l3-l6 incl exam, ch4 l1-l5, ch5-l4 exam, ch6 l4-l6, ch7 l1-l6, ch8 l1-l4, ch9 l1,l3,l4,l6 + l3 exam, ch10 l1,l2, ch11 l1-l2); 13 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags and key length <=1.27x the longest sibling (<=1.5x unfair cut); before-blocks taken from public/content/packs/hindi-g5/pack.json, accepted by apply-question-fixes --dry against hooty-build/work/hindi-g5 (13 would apply, 0 refused, 0 missing, 0 unfair); worst shapes fixed: definition-recall ch6-l4-a8 and ch7-l4-a2, permutation pairs ch3-l3-d2 and ch4-l1-a5, 90-char exam keys ch5-l4-x1 and ch9-l3-x1, a card whose key is absent from the body ch8-l4-a8; previous pass hindi-g9 checked live: ch2-l1-a2 and ch3-l3-a7 both ship the rewritten prompt and three per-option why lines in https://hooty.org/content/packs/hindi-g9/pack.json"
+  "note": "third pass; sample = 60 worst-fault cards (2 three-fault ch11 cards, 23 two-fault cards across ch1/ch2/ch3 exam, ch4-l4, ch7-l3, ch9-l3/l6, ch10-l3, ch11-l1/l2/l4/l5 + exam, ch12-l2 to l5, then ch1-ch3 one-fault cards); 32 rewrites with per-option why, every after passes tools/question-audit.py faults with zero flags at grade 5 and key length <=1.34x the longest sibling; answer slots 8/8/8/8; before-blocks taken verbatim from public/content/packs/hindi-g5/pack.json; book audit before this pass 32 faults per 100 (258 faults, 795 questions), chosen as fewest fixes already written (53) among the Hindi books. ch1-l4-d2/d3 skipped: the lesson body teaches वक्ष = पेड़ and व्योम = हवा, so a rewrite would cement the error"
  },
  "hindi-g7": {
   "last_reviewed": "2026-12-17",

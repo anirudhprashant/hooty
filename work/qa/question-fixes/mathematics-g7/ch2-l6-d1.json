@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch2-l6",
+ "id": "ch2-l6-d1",
+ "fails": [
+  "no-reason-given",
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A shop has 500 coins. It takes away 250, then gives back 100. Which expression shows the final change?",
+  "options": [
+   "500 + 250 + 100",
+   "500 – 250 + 100",
+   "500 + 250 – 100",
+   "500 – 250 – 100"
+  ],
+  "answer": 1,
+  "explanation": "This is right: 250 becomes negative and 100 becomes positive."
+ },
+ "after": {
+  "prompt": "A shop record is written as 500 – (250 – 100). What is the value of this expression?",
+  "options": [
+   "150",
+   "350",
+   "650",
+   "850"
+  ],
+  "answer": 1,
+  "explanation": "The minus sign before the brackets changes every sign inside, so 500 – (250 – 100) = 500 – 250 + 100 = 350.",
+  "why": {
+   "150": "This removes the brackets as 500 – 250 – 100. The minus before the brackets must change −100 into +100.",
+   "650": "This works out 500 + 250 – 100, keeping 250 positive when the outer minus should make it negative.",
+   "850": "This adds everything, 500 + 250 + 100, and ignores both minus signs."
+  }
+ },
+ "why": "the old story hid the bracket rule and its feedback lines were attached to the wrong options; the replacement shows the bracketed record and tests the sign change"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l3",
+ "id": "mathematics-g6-ch3-l3-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child must find the digit sum of 176. Which working shows the correct method?",
+  "options": [
+   "1 + 6, because the middle digit is left out.",
+   "1 + 7, because the last digit is left out.",
+   "7 + 6, because the first digit is left out.",
+   "1 + 7 + 6, because every digit is added."
+  ],
+  "answer": 3,
+  "explanation": "A digit sum adds every digit."
+ },
+ "after": {
+  "prompt": "A child must find the digit sum of 176. What is the digit sum?",
+  "options": [
+   "14",
+   "8",
+   "7",
+   "13"
+  ],
+  "answer": 0,
+  "explanation": "The digit sum is 1 + 7 + 6 = 14, because a digit sum adds every digit of the number.",
+  "why": {
+   "8": "8 is 1 + 7, which leaves out the last digit, 6.",
+   "7": "7 is 1 + 6, which leaves out the middle digit, 7.",
+   "13": "13 is 7 + 6, which leaves out the first digit, 1."
+  }
+ },
+ "why": "old card asked for the method with permutation options; rewrite asks for the sum and each distractor drops one digit"
+}

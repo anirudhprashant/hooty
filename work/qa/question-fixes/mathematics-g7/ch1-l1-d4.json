@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-l1",
+ "id": "ch1-l1-d4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Kunchikal waterfall drops about 450 metres. The Statue of Unity is about 180 metres tall. How many full Statue heights fit in the drop?",
+  "options": [
+   "Four full heights",
+   "Five full heights",
+   "Two full heights",
+   "Three full heights"
+  ],
+  "answer": 2,
+  "explanation": "Twice 180 fits below 450, but three times 180 does not."
+ },
+ "after": {
+  "prompt": "Kunchikal waterfall drops about 450 metres. The Statue of Unity is about 180 metres tall. Two full statue heights fit in the drop. How much of the drop is left over?",
+  "options": [
+   "270 metres",
+   "180 metres",
+   "90 metres",
+   "630 metres"
+  ],
+  "answer": 2,
+  "explanation": "Two statue heights make 2 × 180 = 360 metres, so 450 − 360 = 90 metres of the drop is left over, because a third height would need 540 metres.",
+  "why": {
+   "270 metres": "This subtracts only one statue height, 450 − 180, but two full heights fit.",
+   "180 metres": "This is one statue height itself, not what remains after two of them.",
+   "630 metres": "This adds 450 + 180 instead of taking the statue heights away from the drop."
+  }
+ },
+ "why": "the old feedback said twice 180 fits without showing the leftover; the replacement asks for the remainder"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch3-l2",
+ "id": "mathematics-g6-ch3-l2-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A larger cell touches a corner cell only. Is it a supercell?",
+  "options": [
+   "No, because a supercell must have a larger corner cell.",
+   "Yes, because cells touching at corners count as adjacent cells.",
+   "We cannot tell, because the corner cell is not adjacent.",
+   "Yes, because a larger corner cell proves the cell is a supercell."
+  ],
+  "answer": 2,
+  "explanation": "Only left, right, top, and bottom cells count as adjacent."
+ },
+ "after": {
+  "prompt": "A cell's corner-touching cell holds a larger number, but you know nothing about its side cells. Is the cell a supercell?",
+  "options": [
+   "Yes, because corner-touching cells count as adjacent.",
+   "No, because a supercell needs a larger corner cell.",
+   "Yes, because a larger corner cell proves it wins.",
+   "Cannot tell, because only side cells count as adjacent."
+  ],
+  "answer": 3,
+  "explanation": "You cannot tell, because adjacent cells are only the ones immediately left, right, top and bottom, so a corner cell gives no information about the side cells.",
+  "why": {
+   "Yes, because corner-touching cells count as adjacent.": "Cells touching at corners are not adjacent; only side neighbours count.",
+   "No, because a supercell needs a larger corner cell.": "A supercell needs to beat its side cells; corner cells play no part at all.",
+   "Yes, because a larger corner cell proves it wins.": "A larger corner cell proves nothing, since corners are not adjacent cells."
+  }
+ },
+ "why": "old feedback stated the adjacency rule without applying it; rewrite makes the missing side-cell information the point"
+}
