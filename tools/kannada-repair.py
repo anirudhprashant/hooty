@@ -532,12 +532,27 @@ def tidy(text):
     # every pair that is not one of these, so this can only finish a word that was stuck, never invent one.
     for (first, second), compound in COMPOUND.items():
         text = text.replace(first + second, compound)
+    # The collapses above can make the pair the earlier collapse was for: the font splits ೋ three ways, and
+    # `ಪೊೀರ್ಚ್ಗೀಸ್` (ಪೋರ್ಚ್ಗೀಸ್) only becomes ೊ + ೀ after ೆ + ೂ has collapsed to ೊ, by which time the
+    # ೊ + ೀ collapse has already run. A letter carries one vowel sign, so the pair left standing is still
+    # the font's halves of ೋ and never two syllables. ೆ + ೈ is the same shape: ೈ is drawn with the ೆ
+    # stroke in front of it, so `ಅರ್ಥೆೈಸುವ` is ಅರ್ಥೈಸುವ and `ದುರ್ದೆೈವ` is ದುರ್ದೈವ (the form the books
+    # print elsewhere); dropping the ೈ instead would leave ಅರ್ಥೆಸುವ, which no book prints.
+    text = re.sub('\u0CCA\u0CC0', '\u0CCB', text)
+    text = text.replace('\u0CC6\u0CC8', '\u0CC8')
     # A dependent vowel sign printed in front of a virama cannot be read: a consonant that carries a sign can
     # never take a virama (the virama removes the vowel), so the sign was drawn before the consonant it
     # belongs to. `ು ್ನ` is the `ನ್ನು` ending, torn at a glyph-run boundary; moving the sign past the virama
     # and onto that consonant is the only reading Kannada has for it. It adds no letter and drops none.
     text = re.sub('([\u0CBE-\u0CCC-\u0CCE-\u0CD6\u0CE2-\u0CE3])\u0CCD([\u0C95-\u0CB9])',
                   lambda m: chr(0x0CCD) + m.group(2) + m.group(1), text)
+    # That swap can also assemble a compound the collapses above never saw: `ಪೆ್ರೂೀತ್ಸಾಹ` is ಪ್ರೋತ್ಸಾಹ,
+    # and only after the ೆ moves past the ರ does it stand as ೆ + ೂ + ೀ on one letter. Run the same
+    # collapses once more on the swapped text; on text already in Unicode order they are no-ops.
+    for (first, second), compound in COMPOUND.items():
+        text = text.replace(first + second, compound)
+    text = re.sub('\u0CCA\u0CC0', '\u0CCB', text)
+    text = text.replace('\u0CC6\u0CC8', '\u0CC8')
     # The font draws a vowel sign before the consonant it belongs to when they are joined: C + u + virama + C
     # means C + virama + C + u in Unicode. The same swap the converter makes inside one word, applied when the
     # PDF split the pair across tokens. font_order() also moves a word-final virama beside its consonant, which
@@ -1785,7 +1800,14 @@ def keeps_printed(text, candidate):
     word. A token of two or more Kannada letters that `debris` does not call furniture is a word the page
     printed, so its absence from the candidate means the clean took text out. The token is looked for as
     printed and after the font's vowel-sign swap, because tidy() rewrites a sign set before its virama
-    (`ತಪು್ಪ` becomes ತಪ್ಪು, which is the repair) and that rewrite is a fix, not a loss.
+    (`ತಪು್ಪ` becomes ತಪ್ಪು, which is the repair) and that rewrite is a fix, not a loss. It is also looked
+    for with its stacked vowel signs collapsed, for the same reason: tidy() collapses them
+    (`ಅರ್ಥೆೈಸುವ` becomes ಅರ್ಥೈಸುವ, `ಪೊೀರ್ಚ್ಗೀಸ್` becomes ಪೋರ್ಚ್ಗೀಸ್), and without this the clean
+    that made the repair was refused for losing the unrepaired spelling, so polish left the stacked
+    sign standing. Only that collapse is allowed here, not tidy() whole: tidy() also moves a word-final
+    virama (`ಆಗಸ್್ಟ` becomes ಆಗಸ್ಟ್), and accepting that form let polish through on paragraphs where
+    the band stripper had also dropped a printed Latin gloss (`(sumer)`, `Poet's Corner`), which is a
+    word lost, not a repair.
     """
     for token in text.split():
         core = token.strip(PUNCT)
@@ -1794,6 +1816,15 @@ def keeps_printed(text, candidate):
         if debris(core):
             continue
         if core in candidate or swap_marks(core).strip(PUNCT) in candidate:
+            continue
+        # The sign can also stand in front of the virama it belongs after (`ಪೆ್ರೂೀತ್ಸಾಹ` is ಪ್ರೋತ್ಸಾಹ):
+        # move it past the consonant first, as tidy() does, then collapse what that assembles.
+        collapsed = re.sub('([\u0CBE-\u0CCC-\u0CCE-\u0CD6\u0CE2-\u0CE3])\u0CCD([\u0C95-\u0CB9])',
+                           lambda m: chr(0x0CCD) + m.group(2) + m.group(1), core)
+        for (first, second), compound in COMPOUND.items():
+            collapsed = collapsed.replace(first + second, compound)
+        collapsed = collapsed.replace('\u0CCA\u0CC0', '\u0CCB').replace('\u0CC6\u0CC8', '\u0CC8')
+        if collapsed != core and collapsed in candidate:
             continue
         return False
     return True
