@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch10-l1",
+ "id": "ch10-l1-d4",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "One path moves 5 units right, then 7 units left. Which other path ends at the same place?",
+  "options": [
+   "5 left, then 7 right",
+   "7 left, then 5 right",
+   "7 right, then 5 left",
+   "5 left, then 7 left"
+  ],
+  "answer": 1,
+  "explanation": "Both paths add to –2, because their signed movements match."
+ },
+ "after": {
+  "prompt": "A path moves 5 units right, then 7 units left from the start. Where does it end?",
+  "options": [
+   "2 units right",
+   "12 units left",
+   "2 units left",
+   "12 units right"
+  ],
+  "answer": 2,
+  "explanation": "Right is positive and left is negative, because signed movements carry direction, so +5 + (−7) = −2, which is 2 units left of the start.",
+  "why": {
+   "2 units right": "This gets the distance 2 but flips the direction; the leftward move is larger.",
+   "12 units left": "This adds 5 and 7 as if both moves went left.",
+   "12 units right": "This adds the distances and then chooses the wrong direction as well."
+  }
+ },
+ "why": "permutation path options replaced by the final signed position"
+}

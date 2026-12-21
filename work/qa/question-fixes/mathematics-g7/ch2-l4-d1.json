@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch2-l4",
+ "id": "ch2-l4-d1",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A shop has 83 coins and takes away 14. Which parts are terms?",
+  "options": [
+   "83 minus 14 only",
+   "83 and positive 14",
+   "14 and negative 83",
+   "83 and negative 14"
+  ],
+  "answer": 3,
+  "explanation": "The terms are 83 and negative 14. This is because the subtraction is changed into addition, and the inverse of 14 has the opposite sign."
+ },
+ "after": {
+  "prompt": "After rewriting 83 − 14 as 83 + (−14), a child adds the two terms. What total does the child get?",
+  "options": [
+   "97",
+   "−69",
+   "69",
+   "−97"
+  ],
+  "answer": 2,
+  "explanation": "The terms are 83 and −14, because subtracting 14 means adding its inverse, so 83 + (−14) = 69.",
+  "why": {
+   "97": "This adds positive 14 instead of the inverse term −14.",
+   "−69": "This gets 69 but flips its sign, as if the larger term were negative.",
+   "−97": "This adds the sizes 83 and 14 and then makes the total negative."
+  }
+ },
+ "why": "permutation options replaced by the signed sum, so the inverse-sign error shows in the value"
+}

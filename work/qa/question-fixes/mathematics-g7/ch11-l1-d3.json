@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch11-l1",
+ "id": "ch11-l1-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two ropes are 12 feet and 16 feet long. They are cut into equal pieces with nothing left over. What is the longest piece he can cut?",
+  "options": [
+   "6 feet",
+   "16 feet",
+   "8 feet",
+   "4 feet"
+  ],
+  "answer": 3,
+  "explanation": "Right: 4 is a common factor, and it is the greatest one."
+ },
+ "after": {
+  "prompt": "Ropes of 12 feet and 16 feet are cut into the longest equal pieces with nothing left over. How many pieces are cut in all?",
+  "options": [
+   "4 pieces",
+   "7 pieces",
+   "6 pieces",
+   "8 pieces"
+  ],
+  "answer": 1,
+  "explanation": "The longest piece is the HCF of 12 and 16, which is 4 feet, because 4 is their greatest common factor, so the ropes give 3 + 4 = 7 pieces.",
+  "why": {
+   "4 pieces": "This is the length of each piece in feet, not the number of pieces.",
+   "6 pieces": "This counts 3 pieces from each rope, but the 16-foot rope gives 4 pieces.",
+   "8 pieces": "This halves both ropes twice instead of cutting by the 4-foot piece."
+  }
+ },
+ "why": "longest-piece recall extended to counting the pieces from both ropes"
+}

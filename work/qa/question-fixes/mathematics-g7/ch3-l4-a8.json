@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch3-l4",
+ "id": "ch3-l4-a8",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A ribbon is 1 metre long. You cut off 56 millimetres. How many millimetres remain?",
+  "options": [
+   "100 millimetres",
+   "56 millimetres",
+   "1000 millimetres",
+   "944 millimetres"
+  ],
+  "answer": 3,
+  "explanation": "Start with 1,000 millimetres. Subtract 56 to get 944."
+ },
+ "after": {
+  "prompt": "A ribbon is 2 metres long. You cut off 56 millimetres. How many millimetres remain?",
+  "options": [
+   "1,944 millimetres",
+   "144 millimetres",
+   "1,956 millimetres",
+   "944 millimetres"
+  ],
+  "answer": 0,
+  "explanation": "Two metres is 2,000 millimetres, because each metre is 1,000 millimetres, so 2,000 − 56 = 1,944 millimetres remain.",
+  "why": {
+   "144 millimetres": "This turns 2 metres into 200 and subtracts 56, mixing centimetres with millimetres.",
+   "1,956 millimetres": "This adds 56 to 1,900 instead of subtracting the cut piece from 2,000.",
+   "944 millimetres": "This starts from 1 metre, 1,000 millimetres, instead of the 2-metre ribbon."
+  }
+ },
+ "why": "same unit conversion with a length that catches the centimetre mix-up and the one-metre slip"
+}

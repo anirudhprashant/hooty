@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-l3",
+ "id": "ch6-l3-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A shop has two trays. One has 3 × 3 spaces. The other has 3 × 4 spaces. Which tray has an odd total?",
+  "options": [
+   "The 3 × 4 tray, because both dimensions are odd.",
+   "The 3 × 4 tray, because one dimension is even.",
+   "The 3 × 3 tray, because both dimensions are odd.",
+   "The 3 × 3 tray, because one dimension is even."
+  ],
+  "answer": 2,
+  "explanation": "Both dimensions of the 3 × 3 tray are odd."
+ },
+ "after": {
+  "prompt": "One tray has 3 × 3 spaces and another has 3 × 4 spaces. How many spaces do they have together, and what parity?",
+  "options": [
+   "9 spaces, an odd total",
+   "12 spaces, an even total",
+   "20 spaces, an even total",
+   "21 spaces, an odd total"
+  ],
+  "answer": 3,
+  "explanation": "The trays hold 3 × 3 = 9 and 3 × 4 = 12 spaces, because rows times columns gives each total, so together they hold 21 spaces, an odd total.",
+  "why": {
+   "9 spaces, an odd total": "This counts only the 3 × 3 tray and forgets the second tray.",
+   "12 spaces, an even total": "This counts only the 3 × 4 tray and forgets the first tray.",
+   "20 spaces, an even total": "This is one short of 9 + 12, miscounting the combined spaces."
+  }
+ },
+ "why": "which-tray card replaced by adding both grid totals before judging parity"
+}

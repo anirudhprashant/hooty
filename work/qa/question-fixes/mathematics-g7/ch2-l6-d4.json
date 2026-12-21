@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch2-l6",
+ "id": "ch2-l6-d4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A shop buys 97 packs. Each pack costs 25 coins. The shop thinks of 97 as 100 minus 3. Which expression finds the total cost?",
+  "options": [
+   "97 × 25 + 3 × 25",
+   "100 × 25 – 3 × 25",
+   "100 × 25 + 3 × 25",
+   "100 × (25 + 3)"
+  ],
+  "answer": 1,
+  "explanation": "This is right: 100 minus 3 keeps the split equal to 97."
+ },
+ "after": {
+  "prompt": "A shop buys 97 packs at 25 coins each, thinking of 97 as 100 − 3. What is the total cost in coins?",
+  "options": [
+   "2,575",
+   "2,500",
+   "2,325",
+   "2,425"
+  ],
+  "answer": 3,
+  "explanation": "Because 97 = 100 − 3, the cost is 100 × 25 − 3 × 25 = 2,500 − 75 = 2,425 coins.",
+  "why": {
+   "2,575": "This adds 3 × 25 instead of subtracting it, pricing 103 packs.",
+   "2,500": "This prices 100 packs and forgets to take off the 3 extra packs.",
+   "2,325": "This subtracts 175, which is 7 × 25, instead of 3 × 25 = 75."
+  }
+ },
+ "why": "expression-naming card turned into the distributed calculation it was pointing at"
+}

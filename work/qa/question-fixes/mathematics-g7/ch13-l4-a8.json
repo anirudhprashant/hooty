@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch13-l4",
+ "id": "ch13-l4-a8",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "How does a low outlier affect the mean?",
+  "options": [
+   "The mean stays equal to the minimum.",
+   "The mean moves towards the lower end.",
+   "The mean stays close to the median.",
+   "The mean moves towards the higher end."
+  ],
+  "answer": 1,
+  "explanation": "A low outlier pulls the mean towards the lower end."
+ },
+ "after": {
+  "prompt": "Heights of 170, 173, 175 and a low outlier of 118 cm are averaged. What is the mean height?",
+  "options": [
+   "171.5 cm",
+   "161 cm",
+   "159 cm",
+   "170 cm"
+  ],
+  "answer": 2,
+  "explanation": "The mean is (170 + 173 + 175 + 118) ÷ 4 = 636 ÷ 4 = 159 cm, because the low outlier is included in the total and pulls the mean down.",
+  "why": {
+   "171.5 cm": "This is the median of the four values, not their mean.",
+   "161 cm": "This comes from a total of 644, adding the heights wrongly.",
+   "170 cm": "This ignores the outlier and averages only the three taller heights, roughly."
+  }
+ },
+ "why": "outlier-effect statement replaced by computing the pulled-down mean"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-l2",
+ "id": "ch6-l2-d4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two seats in a row have consecutive numbers. What parity has the sum of their numbers?",
+  "options": [
+   "Odd parity, because one number is even and one is odd.",
+   "Even parity, because the two numbers are next to each other.",
+   "Odd parity, because both numbers belong to one even group.",
+   "Even parity, because one number is even and one is odd."
+  ],
+  "answer": 0,
+  "explanation": "One is even and one is odd; adding them gives odd parity."
+ },
+ "after": {
+  "prompt": "Two seats in a row are numbered 14 and 15. What is the sum of their numbers, and its parity?",
+  "options": [
+   "29, which is even",
+   "28, which is even",
+   "29, which is odd",
+   "30, which is even"
+  ],
+  "answer": 2,
+  "explanation": "The sum is 14 + 15 = 29, because one seat number is even and the other is odd, so the total is odd.",
+  "why": {
+   "29, which is even": "The sum 29 is right, but 29 cannot be paired completely, so it is odd.",
+   "28, which is even": "This adds 14 + 14, using the first seat number twice.",
+   "30, which is even": "This adds 15 + 15, using the second seat number twice."
+  }
+ },
+ "why": "parity statement card made concrete with seat numbers that must actually be added"
+}

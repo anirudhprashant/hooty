@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch10-l3",
+ "id": "ch10-l3-d4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A negative multiplier of 4 removes 2 negative tokens on each turn. There are 4 turns. What product is shown?",
+  "options": [
+   "The product is +2.",
+   "The product is +8.",
+   "The product is –8.",
+   "The product is +4."
+  ],
+  "answer": 1,
+  "explanation": "Removing 2 negative tokens four times gives a positive result, +8."
+ },
+ "after": {
+  "prompt": "A negative multiplier removes 2 negative tokens on each of 4 turns. What product does (−4) × (−2) give?",
+  "options": [
+   "+8",
+   "−8",
+   "+6",
+   "+2"
+  ],
+  "answer": 0,
+  "explanation": "Removing 2 negative tokens four times removes 8 negative tokens, because four groups of 2 make 8, so the product is +8.",
+  "why": {
+   "−8": "This treats two negative signs as giving a negative product.",
+   "+6": "This adds 4 and 2 instead of making four groups of 2.",
+   "+2": "This counts only one turn of removing 2 tokens."
+  }
+ },
+ "why": "token product card kept but with add-instead-of-multiply and one-turn errors"
+}

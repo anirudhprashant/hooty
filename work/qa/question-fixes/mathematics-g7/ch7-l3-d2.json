@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch7-l3",
+ "id": "ch7-l3-d2",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "Three toy rods measure 10 cm, 15 cm, and 30 cm. Can they form a triangle?",
+  "options": [
+   "Yes, because different lengths can always form a triangle.",
+   "No, because 15 cm is longer than 10 cm + 30 cm.",
+   "No, because 30 cm is longer than 10 cm + 15 cm.",
+   "Yes, because having a longest length makes a triangle."
+  ],
+  "answer": 2,
+  "explanation": "The smaller sum is below 30 cm, so the triangle inequality fails."
+ },
+ "after": {
+  "prompt": "Toy rods measure 10 cm, 15 cm and 30 cm. By how much does the longest rod exceed the sum of the other two?",
+  "options": [
+   "5 cm",
+   "25 cm",
+   "20 cm",
+   "45 cm"
+  ],
+  "answer": 0,
+  "explanation": "The shorter rods add to 10 + 15 = 25 cm, because both must be compared with the longest, so 30 cm exceeds their sum by 5 cm and no triangle forms.",
+  "why": {
+   "25 cm": "This is the sum of the shorter rods, not how far 30 cm passes it.",
+   "20 cm": "This compares 30 cm with 10 cm alone and forgets the 15 cm rod.",
+   "45 cm": "This adds the shorter rods to 30 cm instead of subtracting their sum from it."
+  }
+ },
+ "why": "yes-or-no triangle card replaced by the size of the inequality gap"
+}

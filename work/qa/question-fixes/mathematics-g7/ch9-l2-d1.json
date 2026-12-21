@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch9-l2",
+ "id": "ch9-l2-d1",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A craft-stick frame has sides 40 cm, 60 cm, and 80 cm. Must you also measure its angles?",
+  "options": [
+   "Yes, the angles replace the side lengths.",
+   "No, only two side lengths are known.",
+   "No, all three side lengths are already known.",
+   "Yes, the angles must also be measured."
+  ],
+  "answer": 2,
+  "explanation": "All three side lengths are known."
+ },
+ "after": {
+  "prompt": "One frame has sides 40 cm, 60 cm and 80 cm. A second has sides 80 cm, 40 cm and 60 cm. What is true?",
+  "options": [
+   "Perimeter 180 cm, congruent by SSS",
+   "Perimeter 180 cm, angles needed first",
+   "Perimeter 160 cm, congruent by SSS",
+   "Perimeter 200 cm, angles needed first"
+  ],
+  "answer": 0,
+  "explanation": "Both perimeters are 40 + 60 + 80 = 180 cm, because the same three lengths are added, and SSS means matching side lengths alone make the triangles congruent.",
+  "why": {
+   "Perimeter 180 cm, angles needed first": "The perimeter is right, but three matching sides already fix the triangle, so angles are not needed.",
+   "Perimeter 160 cm, congruent by SSS": "This adds the sides wrongly; 40 + 60 + 80 is 180, not 160.",
+   "Perimeter 200 cm, angles needed first": "This over-adds the sides and also asks for angles SSS does not need."
+  }
+ },
+ "why": "must-you-measure card replaced by a reordered-sides SSS test with the perimeter computed"
+}

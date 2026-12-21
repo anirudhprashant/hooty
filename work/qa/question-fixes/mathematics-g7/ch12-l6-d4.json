@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch12-l6",
+ "id": "ch12-l6-d4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One extra day every fourth year is claimed to match Earth exactly. Which check shows the flaw?",
+  "options": [
+   "Four leap-year periods exactly match Earth's 1,460.9688 days.",
+   "Four leap-year periods exceed Earth's 1,460.9688 days.",
+   "One calendar year exactly matches Earth's 365.2422 days.",
+   "Four leap-year periods fall short of Earth's 1,460.9688 days."
+  ],
+  "answer": 1,
+  "explanation": "Four leap-year periods are longer than Earth's 1,460.9688 days."
+ },
+ "after": {
+  "prompt": "Four calendar years with one leap day total 1,461 days. Earth takes 1,460.9688 days. By how much does the calendar overshoot?",
+  "options": [
+   "0.0312 days",
+   "0.9688 days",
+   "1 day",
+   "0.2422 days"
+  ],
+  "answer": 0,
+  "explanation": "The overshoot is 1,461 − 1,460.9688 = 0.0312 days, because the leap rule adds a full day for four lots of 0.2422 extra days.",
+  "why": {
+   "0.9688 days": "This copies the decimal part of Earth's time instead of subtracting.",
+   "1 day": "This counts the whole leap day as overshoot, forgetting most of it was needed.",
+   "0.2422 days": "This is one year's extra part, not the four-year overshoot."
+  }
+ },
+ "why": "flaw-spotting card replaced by the size of the four-year overshoot"
+}

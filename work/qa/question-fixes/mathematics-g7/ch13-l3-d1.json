@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch13-l3",
+ "id": "ch13-l3-d1",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Poovizhi’s sorted heights are 118, 165, 170, 173 and 175 cm. Which reasoning finds the median?",
+  "options": [
+   "170 cm, because it is the third of five values.",
+   "165 cm, because it is the second of five values.",
+   "173 cm, because it is the fourth of five values.",
+   "175 cm, because it is the last of five values."
+  ],
+  "answer": 0,
+  "explanation": "The third value is the middle of five sorted heights."
+ },
+ "after": {
+  "prompt": "Sorted heights are 118, 165, 170, 173 and 175 cm. How far above the lowest height is the median?",
+  "options": [
+   "47 cm",
+   "52 cm",
+   "55 cm",
+   "57 cm"
+  ],
+  "answer": 1,
+  "explanation": "The median is 170 cm, because it is the middle of five sorted values, so it sits 170 − 118 = 52 cm above the lowest height.",
+  "why": {
+   "47 cm": "This uses 165 cm, the second value, instead of the median 170 cm.",
+   "55 cm": "This uses 173 cm, the fourth value, instead of the median.",
+   "57 cm": "This uses 175 cm, the highest value, instead of the median."
+  }
+ },
+ "why": "median-reasoning card made computational against the outlier height"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch7-l6",
+ "id": "ch7-l6-d5",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A triangular badge has two equal sides. A child says, “It must be equilateral.” Which reply is best?",
+  "options": [
+   "One right angle fits equilateral, because angles decide side lengths.",
+   "Different sides fit scalene, so two equal sides need not match.",
+   "Two equal sides fit isosceles; three equal sides fit equilateral.",
+   "Two equal sides fit equilateral, because matching sides prove all match."
+  ],
+  "answer": 2,
+  "explanation": "Two equal sides fit isosceles, while three equal sides fit equilateral."
+ },
+ "after": {
+  "prompt": "A triangular badge has sides 5 cm, 5 cm and 8 cm. What is its perimeter, and what type is it by sides?",
+  "options": [
+   "15 cm, equilateral",
+   "18 cm, isosceles",
+   "18 cm, equilateral",
+   "13 cm, isosceles"
+  ],
+  "answer": 1,
+  "explanation": "The perimeter is 5 + 5 + 8 = 18 cm, because all three sides are added, and two equal sides make it isosceles rather than equilateral.",
+  "why": {
+   "15 cm, equilateral": "This prices all three sides as 5 cm, ignoring the 8 cm side.",
+   "18 cm, equilateral": "The perimeter is right, but equilateral needs all three sides equal, not two.",
+   "13 cm, isosceles": "This adds only 5 + 8, forgetting one of the equal sides."
+  }
+ },
+ "why": "type-naming card now requires the perimeter and separates two-equal from three-equal"
+}

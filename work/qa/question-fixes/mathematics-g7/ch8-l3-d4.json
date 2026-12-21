@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch8-l3",
+ "id": "ch8-l3-d4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A baker claims 14/15 times 25/42 gives 35/216. What should replace it?",
+  "options": [
+   "Use 14/25 from the two numerators.",
+   "Use 35/216 without cancelling.",
+   "Use 5/9 in lowest form.",
+   "Use 15/42 from the two denominators."
+  ],
+  "answer": 2,
+  "explanation": "Cancelling common factors gives 5/9, the product in lowest form."
+ },
+ "after": {
+  "prompt": "A baker multiplies 14/15 by 25/42. What is the product in lowest terms?",
+  "options": [
+   "35/216",
+   "14/25",
+   "5/18",
+   "5/9"
+  ],
+  "answer": 3,
+  "explanation": "Cancelling 14 with 42 and 25 with 15 leaves 5/9, because common factors can be divided out before multiplying.",
+  "why": {
+   "35/216": "This is the product of 5/12 and 7/18, a different pair of fractions.",
+   "14/25": "This pairs the two numerators and ignores both denominators.",
+   "5/18": "This cancels one factor too many, halving the correct product."
+  }
+ },
+ "why": "claim-checking card kept computational, with the wrong-pair product retained as a distractor"
+}
