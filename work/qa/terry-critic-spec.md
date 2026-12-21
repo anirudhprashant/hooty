@@ -129,12 +129,80 @@ Rules for the fields:
 ```
   These are counted and kept as holds; they are not applied.
 
+### Shapes for `truefalse` and `fillblank` cards (supported since 21 Dec 2026)
+
+`after` carries the card's own shape and there is no `type` key. The shape is read off the fields:
+`options` present -> mcq; `answer` is a JSON boolean -> truefalse; `answers` is a list -> fillblank.
+A record whose shape does not match the card on main is refused (`shape mismatch`), and a
+truefalse/fillblank id must be an in-lesson card (an `a`-number); every `d`/`x`/`r` question is mcq.
+
+**truefalse** - `after.answer` is a real JSON boolean, no `options`, no `why` dict:
+
+```json
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch1-l1",
+ "id": "science-g7-ch1-l1-a5",
+ "fails": ["feedback-is-not-a-reason"],
+ "before": {
+  "prompt": "Science may involve studying the movement of the sun, but not the stars.",
+  "answer": false,
+  "explanation": "Science may involve studying the movement of both the sun and stars."
+ },
+ "after": {
+  "prompt": "Science can study the movement of the sun and the stars, but it cannot study living things.",
+  "answer": false,
+  "explanation": "Science studies the sun, the stars and living things too, so a statement that leaves out living things is false."
+ },
+ "why": "one line: what the old card did wrong and what the new one does"
+}
+```
+
+**fillblank** - `after.answers` is a non-empty list of accepted spellings (first is the model
+answer), the prompt keeps its `______` blank, `hint` optional (omit it and the current hint stays):
+
+```json
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch1-l1",
+ "id": "science-g7-ch1-l1-a8",
+ "fails": ["feedback-restates"],
+ "before": {
+  "prompt": "Learning takes flight when ______ leads the way.",
+  "answers": ["curiosity"],
+  "hint": "Think about asking questions and wanting to discover more.",
+  "explanation": "Curiosity leads the way when learning takes flight."
+ },
+ "after": {
+  "prompt": "Learning takes off when ______ makes you ask questions and look for answers.",
+  "answers": ["curiosity"],
+  "hint": "The wish to find out why things happen.",
+  "explanation": "Curiosity is the wish to ask questions and find out more, and that wish is what makes learning take off."
+ },
+ "why": "one line: what the old card did wrong and what the new one does"
+}
+```
+
+Rules for these two shapes:
+
+- **truefalse**: `answer` must be `true` or `false`, never the string `"true"`. There are no
+  per-option lines; `explanation` is the whole feedback a child gets, so it must give the reason.
+- **fillblank**: the prompt must contain `_`. `answers` holds 1 to 3 accepted spellings; the compare
+  ignores case and surrounding spaces. Do not add `options` or `why` inside `after`.
+- **`before` mirrors the card exactly**: truefalse -> `prompt`, `answer`, `explanation`; fillblank ->
+  `prompt`, `answers`, `hint` (when the card has one), `explanation`.
+- **Audit for these two is the explanation checks only**: `no-feedback`, `feedback-is-not-a-reason`,
+  `recall-only`, `too-long-for-the-grade`, `very-long-prompt`. The option-length and option-tell
+  faults do not apply to them.
+
 ## 3. Gates (what makes a batch acceptable)
 
 Validation, in order: JSON parse, required keys, `id` exists in that book's pack as an `mcq` /
 `truefalse` / `fillblank`, path equals `<book>/<id>.json`, `before` matches the pack (prompt, option
-count, correct option text, at least half the options), no id twice, no id that already has a file on
-main. Then the quality gates:
+count, correct option text, at least half the options; for truefalse the boolean answer, for
+fillblank the `answers` list), no id twice, no id that already has a file on main. Then the quality
+gates (1 and 2's option rules apply to mcq; for truefalse and fillblank the explanation checks are
+the audit):
 
 1. **Audit under the bar.** `tools/question-audit.py` faults: the `after` must have fewer faults than
    `before`, and must not introduce any of: `answer-is-the-longest-option`, `duplicate-options`,
