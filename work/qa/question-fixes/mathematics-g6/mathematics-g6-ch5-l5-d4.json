@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l5",
+ "id": "mathematics-g6-ch5-l5-d4",
+ "fails": [
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A shop has 8536 cards. Can they make full groups of 4?",
+  "options": [
+   "No, because only the last digit matters.",
+   "Yes, because the last digit is 6.",
+   "No, because the last two digits are 6.",
+   "Yes, because the last two digits are 36."
+  ],
+  "answer": 3,
+  "explanation": "36 is divisible by 4.",
+  "why": {
+   "No, because the last two digits are 6.": "This misses the second last digit, 3.",
+   "Yes, because the last digit is 6.": "This uses only the last digit, which cannot prove divisibility by 4.",
+   "No, because only the last digit matters.": "This uses the last-digit rule instead of the last-two-digit rule."
+  }
+ },
+ "after": {
+  "prompt": "A shop has 8536 cards. Can they be packed into full groups of 4 with none left over?",
+  "options": [
+   "No, because the final digit of 8536 is 6, not 4.",
+   "Yes, because 8536 ends in 6, an even final digit.",
+   "No, because the last two digits make only 6 in all.",
+   "Yes, because the last two digits, 36, divide by 4."
+  ],
+  "answer": 3,
+  "explanation": "For divisibility by 4, only the last two digits matter, and 36 is divisible by 4, so 8536 can be packed into full groups of 4.",
+  "why": {
+   "No, because the final digit of 8536 is 6, not 4.": "The test for 4 uses the last two digits, not the final digit alone.",
+   "Yes, because 8536 ends in 6, an even final digit.": "An even final digit tests divisibility by 2; for 4 you must check the last two digits, 36.",
+   "No, because the last two digits make only 6 in all.": "The last two digits are 3 and 6, making 36, and 36 is divisible by 4."
+  }
+ },
+ "why": "old explanation named 36 without the last-two-digits rule; replacement states the rule and catches final-digit shortcuts"
+}

@@ -1,0 +1,41 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l1",
+ "id": "mathematics-g6-ch5-l1-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two treasures are numbered 14 and 36. Their common factors are 1 and 2. Which jump sizes reach both?",
+  "options": [
+   "1 and 2, because they reach both treasures.",
+   "3 and 4, because they reach both treasures.",
+   "2 and 3, because they reach both treasures.",
+   "1 and 3, because they reach both treasures."
+  ],
+  "answer": 0,
+  "explanation": "The common factors are exactly 1 and 2.",
+  "why": {
+   "1 and 3, because they reach both treasures.": "It includes 3, which does not reach both treasures.",
+   "2 and 3, because they reach both treasures.": "It includes 3, which does not reach both treasures.",
+   "3 and 4, because they reach both treasures.": "It includes 3, which does not reach both treasures."
+  }
+ },
+ "after": {
+  "prompt": "Two treasures are numbered 14 and 36. Which jump sizes land exactly on both treasures?",
+  "options": [
+   "1 and 3",
+   "2 and 3",
+   "3 and 4",
+   "1 and 2"
+  ],
+  "answer": 3,
+  "explanation": "Jump sizes that reach both treasures are their common factors, and the common factors of 14 and 36 are 1 and 2, so only jumps of 1 and 2 land on both.",
+  "why": {
+   "1 and 3": "A jump of 3 does not land on 14 or on 36, so 3 is not a common factor.",
+   "2 and 3": "A jump of 2 reaches both, but a jump of 3 reaches neither treasure.",
+   "3 and 4": "Neither 3 nor 4 divides both 14 and 36, so neither jump lands on both."
+  }
+ },
+ "why": "old feedback restated the pair; replacement names common factors as the reason"
+}

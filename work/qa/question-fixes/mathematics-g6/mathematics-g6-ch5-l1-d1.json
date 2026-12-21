@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l1",
+ "id": "mathematics-g6-ch5-l1-d1",
+ "fails": [
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "In the game, “idli” replaces multiples of 3. “Vada” replaces multiples of 5. What happens at 15?",
+  "options": [
+   "Players say “idli-vada”, because 15 is a multiple of both.",
+   "Players say only “idli”, because 15 is a multiple of 3.",
+   "Players say only “vada”, because 15 is a multiple of 5.",
+   "Players say neither, because 15 is not a multiple."
+  ],
+  "answer": 0,
+  "explanation": "Both rules apply, so it gets the joined name.",
+  "why": {
+   "Players say only “idli”, because 15 is a multiple of 3.": "They forget that 15 is also a multiple of 5.",
+   "Players say only “vada”, because 15 is a multiple of 5.": "They forget that 15 is also a multiple of 3.",
+   "Players say neither, because 15 is not a multiple.": "They think a number needs one rule, but 15 fits both."
+  }
+ },
+ "after": {
+  "prompt": "In a game, “idli” replaces multiples of 3 and “vada” replaces multiples of 5. What is said at 15?",
+  "options": [
+   "Only “idli”, since 15 is a multiple of 3 only",
+   "“Idli-vada”, since both rules apply at 15",
+   "Only “vada”, since 15 is a multiple of 5",
+   "Neither word, since 15 fits neither rule"
+  ],
+  "answer": 1,
+  "explanation": "Fifteen is a multiple of both 3 and 5, so both game rules apply at once and the joined name “idli-vada” is said instead of either word alone.",
+  "why": {
+   "Only “idli”, since 15 is a multiple of 3 only": "Fifteen is also a multiple of 5, so the vada rule applies as well.",
+   "Only “vada”, since 15 is a multiple of 5": "Fifteen is also a multiple of 3, so the idli rule applies as well.",
+   "Neither word, since 15 fits neither rule": "Fifteen fits both rules, because both 3 and 5 divide it."
+  }
+ },
+ "why": "correct option was longest; replacement balances option lengths and explains the joined name"
+}

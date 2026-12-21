@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch9-l4",
+ "id": "mathematics-g6-ch9-l4-d1",
+ "fails": [
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A windmill turns by less than 90°. What happens?",
+  "options": [
+   "It overlaps after a half-turn.",
+   "It has no fixed centre of turn.",
+   "It looks different from before.",
+   "It looks exactly the same as before."
+  ],
+  "answer": 2,
+  "explanation": "The windmill does not look the same after less than 90°.",
+  "why": {
+   "It looks exactly the same as before.": "This mistake treats every turn as a 90° symmetry turn.",
+   "It has no fixed centre of turn.": "This mistake thinks a smaller turn removes the fixed point.",
+   "It overlaps after a half-turn.": "This mistake treats a smaller turn as a 180° turn."
+  }
+ },
+ "after": {
+  "prompt": "A paper windmill matches itself after a turn of 90°. What happens after a smaller turn?",
+  "options": [
+   "It looks different from how it looked before.",
+   "It overlaps itself after a half-turn instead.",
+   "It looks exactly the same as it did before.",
+   "It loses its fixed centre of turning at once."
+  ],
+  "answer": 0,
+  "explanation": "The windmill matches itself only after a turn of 90°, so a smaller turn leaves the blades in new positions and it looks different from before.",
+  "why": {
+   "It overlaps itself after a half-turn instead.": "A half-turn is larger than 90°, not the smaller turn asked about.",
+   "It looks exactly the same as it did before.": "That happens at 90°; a smaller turn does not bring the blades back to matching places.",
+   "It loses its fixed centre of turning at once.": "The centre stays fixed during the turn; only the blade positions change."
+  }
+ },
+ "why": "old explanation repeated the result; replacement ties matching to the 90 degree turn"
+}

@@ -1,0 +1,41 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l4",
+ "id": "mathematics-g6-ch5-l4-d1",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two boxes contain 56 marbles and 7 marbles. Are these counts co-prime?",
+  "options": [
+   "Yes, because 2 appears in only one prime factorisation.",
+   "No, because every prime factorisation must contain 2.",
+   "No, because 7 is a common prime factor of both.",
+   "Yes, because 7 appears in only one prime factorisation."
+  ],
+  "answer": 2,
+  "explanation": "7 appears in both prime factorisations.",
+  "why": {
+   "Yes, because 7 appears in only one prime factorisation.": "This mistake thinks appearing once means a factor is not shared.",
+   "Yes, because 2 appears in only one prime factorisation.": "This mistake checks 2 but forgets the shared factor 7.",
+   "No, because every prime factorisation must contain 2.": "This mistake wrongly treats every prime factorisation as containing 2."
+  }
+ },
+ "after": {
+  "prompt": "Two boxes contain 56 marbles and 7 marbles. Are 56 and 7 co-prime numbers?",
+  "options": [
+   "Yes, because 2 appears in only one factorisation.",
+   "No, because 7 is a common prime factor of both.",
+   "Yes, because 7 appears in only one factorisation.",
+   "No, because every factorisation must contain a 2."
+  ],
+  "answer": 1,
+  "explanation": "Co-prime numbers have no common prime factor, but 7 divides both 56 and 7 itself, so 56 and 7 share a prime factor and are not co-prime.",
+  "why": {
+   "Yes, because 2 appears in only one factorisation.": "One unshared prime is not enough; co-prime means no prime factor is shared at all.",
+   "Yes, because 7 appears in only one factorisation.": "Seven appears in both: it is a prime factor of 56 and it is the second number itself.",
+   "No, because every factorisation must contain a 2.": "Not every factorisation contains 2; the shared prime factor here is 7."
+  }
+ },
+ "why": "old explanation said 7 appears in both without the co-prime meaning; replacement states it"
+}

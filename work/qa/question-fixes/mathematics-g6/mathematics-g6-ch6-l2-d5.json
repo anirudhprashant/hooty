@@ -1,0 +1,41 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l2",
+ "id": "mathematics-g6-ch6-l2-d5",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A shape has equal angles but unequal sides. Can it be a regular polygon?",
+  "options": [
+   "No. Regular polygons need equal sides and equal angles.",
+   "Yes. Only one pair of sides must be equal.",
+   "Yes. Equal angles alone make a regular polygon.",
+   "Yes. Unequal sides are allowed in every regular polygon."
+  ],
+  "answer": 0,
+  "explanation": "Regular polygons need both equal sides and equal angles.",
+  "why": {
+   "Yes. Equal angles alone make a regular polygon.": "This wrongly thinks equal angles are enough for regularity.",
+   "Yes. Unequal sides are allowed in every regular polygon.": "This wrongly allows unequal sides in a regular polygon.",
+   "Yes. Only one pair of sides must be equal.": "This wrongly thinks one equal pair is enough for regularity."
+  }
+ },
+ "after": {
+  "prompt": "A polygon has all its angles equal but its sides are not all equal. Can it be a regular polygon?",
+  "options": [
+   "Yes, equal angles alone are enough for regularity.",
+   "Yes, only one pair of sides needs to be equal.",
+   "No, regular polygons need equal sides and angles.",
+   "Yes, unequal sides are allowed in regular shapes."
+  ],
+  "answer": 2,
+  "explanation": "A regular polygon has all sides equal and all angles equal, so a polygon with unequal sides cannot be regular even when its angles are all equal.",
+  "why": {
+   "Yes, equal angles alone are enough for regularity.": "Equal angles are only half the test; the sides must all be equal too.",
+   "Yes, only one pair of sides needs to be equal.": "Every side must match every other side, not just one pair.",
+   "Yes, unequal sides are allowed in regular shapes.": "Unequal sides break the definition of a regular polygon."
+  }
+ },
+ "why": "old feedback repeated the definition; replacement applies both halves of the test to the case"
+}

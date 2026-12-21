@@ -1,0 +1,41 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l4",
+ "id": "mathematics-g6-ch5-l4-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A box has 56 beads. Can all beads be split into equal groups of 7?",
+  "options": [
+   "Yes, because 7 appears in the prime factorisation of 56.",
+   "No, because 7 is smaller than the number 56.",
+   "Yes, because every prime number divides every number.",
+   "No, because 2 appears more than once in the factorisation."
+  ],
+  "answer": 0,
+  "explanation": "7 appears in 56's prime factorisation.",
+  "why": {
+   "No, because 7 is smaller than the number 56.": "This mistake thinks smaller numbers cannot divide larger numbers.",
+   "No, because 2 appears more than once in the factorisation.": "This mistake uses repeated 2s instead of checking for 7.",
+   "Yes, because every prime number divides every number.": "This mistake wrongly says every prime divides every number."
+  }
+ },
+ "after": {
+  "prompt": "A box has 56 beads. Can all the beads be split into equal groups of 7 with none left over?",
+  "options": [
+   "Yes, because 7 is a prime factor of the number 56.",
+   "No, because 7 is much smaller than the number 56.",
+   "Yes, because every prime divides every whole number.",
+   "No, because 2 appears more than once in 56 at all."
+  ],
+  "answer": 0,
+  "explanation": "Seven is one of the prime factors of 56, so 7 divides 56 exactly, which means the 56 beads can be split into equal groups of 7.",
+  "why": {
+   "No, because 7 is much smaller than the number 56.": "A smaller group size can still divide a larger number exactly, as 7 divides 56.",
+   "Yes, because every prime divides every whole number.": "A prime divides only some numbers; here it works because 7 is a factor of 56.",
+   "No, because 2 appears more than once in 56 at all.": "Repeated 2s in the factorisation do not stop 7 from also dividing 56."
+  }
+ },
+ "why": "old feedback repeated the factor fact; replacement links factor to exact division into groups"
+}

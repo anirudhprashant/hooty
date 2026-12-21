@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch8-l1",
+ "id": "mathematics-g6-ch8-l1-d2",
+ "fails": [
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Two circle points are joined. Is the line always a radius?",
+  "options": [
+   "No, the radius must be the whole central line.",
+   "No, a radius must run from the centre to a circle point.",
+   "Yes, any line joining two circle points is a radius.",
+   "Yes, the compass opening itself is the joined radius."
+  ],
+  "answer": 1,
+  "explanation": "A radius runs from the centre to a point on the circle.",
+  "why": {
+   "Yes, any line joining two circle points is a radius.": "You forget that a radius must begin at the centre.",
+   "Yes, the compass opening itself is the joined radius.": "You confuse the compass opening with a line joining points.",
+   "No, the radius must be the whole central line.": "You wrongly assume the central line is the radius."
+  }
+ },
+ "after": {
+  "prompt": "Two points on a circle are joined by a straight line. Is that line always a radius?",
+  "options": [
+   "Yes, any line joining two circle points is a radius.",
+   "No, a radius joins the centre to a circle point.",
+   "Yes, the compass opening itself is the radius.",
+   "No, a radius must be the whole central line."
+  ],
+  "answer": 1,
+  "explanation": "A radius runs from the centre to a point on the circle, so a line joining two points on the circle, with neither end at the centre, is not a radius.",
+  "why": {
+   "Yes, any line joining two circle points is a radius.": "That line joins two points on the circle; a radius must start at the centre.",
+   "Yes, the compass opening itself is the radius.": "The compass opening sets the radius length, but the joined line is still not drawn from the centre.",
+   "No, a radius must be the whole central line.": "The whole central line is made of two radii; one radius goes from centre to circle."
+  }
+ },
+ "why": "old feedback restated the definition; replacement contrasts centre-to-circle with point-to-point"
+}

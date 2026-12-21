@@ -1,0 +1,41 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l5",
+ "id": "mathematics-g6-ch5-l5-d1",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A shop has 8536 badges. Can it make full groups of 5?",
+  "options": [
+   "Yes, because 8536 ends in 0.",
+   "No, because 8536 ends in 6.",
+   "No, because 8536 ends in 5.",
+   "Yes, because 8536 ends in 6."
+  ],
+  "answer": 1,
+  "explanation": "8536 ends in 6, not 0 or 5.",
+  "why": {
+   "Yes, because 8536 ends in 6.": "This ignores the ending rule for 5.",
+   "No, because 8536 ends in 5.": "This misreads the last digit as 5.",
+   "Yes, because 8536 ends in 0.": "This uses the ending rule for 10 instead of 5."
+  }
+ },
+ "after": {
+  "prompt": "A shop has 8536 badges. Can it make full groups of 5 with none left over?",
+  "options": [
+   "Yes, because the number 8536 ends in the digit 0.",
+   "Yes, because the number 8536 ends in the digit 6.",
+   "No, because the number 8536 ends in the digit 6.",
+   "No, because the number 8536 ends in the digit 5."
+  ],
+  "answer": 2,
+  "explanation": "A number is divisible by 5 only when it ends in 0 or 5, and 8536 ends in 6, so the badges cannot be made into full groups of 5.",
+  "why": {
+   "Yes, because the number 8536 ends in the digit 0.": "The last digit of 8536 is 6, not 0, so this reason does not apply.",
+   "Yes, because the number 8536 ends in the digit 6.": "Ending in 6 does not pass the test for 5; only endings 0 and 5 do.",
+   "No, because the number 8536 ends in the digit 5.": "The answer no is right, but 8536 ends in 6, not 5, and ending in 5 would pass."
+  }
+ },
+ "why": "old explanation gave the ending without the test; replacement states the 0-or-5 rule"
+}
