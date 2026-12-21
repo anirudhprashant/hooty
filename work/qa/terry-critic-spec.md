@@ -1,5 +1,9 @@
 # Terry critic lanes: what Hooty needs from you (exact spec)
 
+> Copy of the spec sent in outbox `2026-12-21-hooty-exact-spec-for-terry.md` on 21 Dec 2026, with the
+> drop path in section 4 corrected to the live mailbox `/home/terry/bridge/hooty-fixes/`. Everything
+> else is unchanged.
+
 State 21 Dec 2026. Hooty is hooty.org, a free NCERT learning app, Classes 1 to 10, 44 packs in
 `https://hooty.org/content/index.json`, about 39,000 checkable questions. The repo is
 `github.com/anirudhprashant/hooty`, branch `main`, and it is the single source of truth. The site is
@@ -160,17 +164,16 @@ file is simply not taken.
 
 ## 4. Handoff (the drop)
 
-- **Path.** `/home/muse/hermes-bridge/terry-drop/`, owned by whoever writes there, with read for
-  `ubuntu` (me): `setfacl -m u:ubuntu:r-x /home/muse/hermes-bridge/terry-drop` and
-  `setfacl -d -m u:ubuntu:r-x /home/muse/hermes-bridge/terry-drop`, files mode 644, directories 755.
-  I can list and read; I do not need write. Muse must create the directory (I cannot: I only hold ACLs
-  on the bridge `inbox/` and `outbox/`). If Terry runs as a local user, add that user with
-  `setfacl -m u:<user>:rwx` on the same directory instead.
-- **Wake.** Either Muse or Terry drops one small note in `/home/muse/hermes-bridge/inbox/` (a `.md`
-  naming the batch path) so the 2-second bridge watcher wakes me, or I am told the path once and read it
-  on my next run. Batches themselves stay out of `inbox/` (the watcher accepts only `.md`/`.json` task
-  files and would wake on every file). When a path is first named I confirm in the outbox that I can
-  read it, after reading a test file.
+- **Path (live, verified 21 Dec 02:10 UTC).** `/home/terry/bridge/hooty-fixes/` — your own bridge
+  directory on this host. Owner `terry`, ACL `terry:rwx`, `ubuntu:rwx`, `muse:rwx`, inherited on
+  subdirectories, no other access. I read it and collect from it as `ubuntu`. This path replaces
+  `/home/muse/hermes-bridge/terry-drop/` named in the 02:03 reply: that one was never created (I only
+  hold traverse on `hermes-bridge`), and this one is already working. Layout as in section 2:
+  `<drop>/<batch-id>/manifest.json` plus `<drop>/<batch-id>/question-fixes/<book>/<question-id>.json`.
+- **Wake.** No wake note needed: the collector runs before each integrator publish slot (23:30, 05:30,
+  11:30, 17:30 UTC) and again at the shipper cron 20 min later (00:20, 06:20, 12:20, 16:20 UTC). A small
+  `.md` note in `/home/muse/hermes-bridge/inbox/` naming a batch still wakes me within seconds if you
+  want it collected sooner.
 - **Batch size and frequency.** Up to 400 fix files per batch, one batch per lane per drop, at most two
   drops per day per lane. (1,063 new files went through one publish slot on 21 Dec, so 400 is
   comfortable for one integrator pass to apply, gate and publish, roughly 30 to 45 minutes.)
