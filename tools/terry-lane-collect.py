@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect, gate and merge Terry's design / teach / fix lane drops into main.
+"""Collect, gate and merge Terry's design / teach / fix / text-repair lane drops into main.
 
 A drop is /home/terry/bridge/hooty-lanes/<batch-id>/ with manifest.json, files/<repo-path> and
 notes.md (spec: work/qa/terry-lane-spec.md).  One drop carries full replacement files, so the
@@ -34,7 +34,9 @@ DROP = os.environ.get('TERRY_LANE_DROP') or '/home/terry/bridge/hooty-lanes'
 FORBIDDEN_PREFIXES = ('public/content/', 'public/books/', '.git/', 'work/qa/defects.json',
                       'work/TEAM.md', 'work/PLAYBOOK.md', 'work/qa/QUESTION-BAR.md',
                       'cron-checkpoint-summary.md')
-LANES = ('design', 'teach', 'fix')
+LANES = ('design', 'teach', 'fix', 'text-repair')
+# ownership-gate's owner name differs from the drop lane name for text-repair (space vs hyphen).
+LANE_OWNER = {'design': 'design', 'teach': 'teach', 'fix': 'fix', 'text-repair': 'text repair'}
 MAX_FILES = 12
 MAX_BYTES = 5 * 1024 * 1024
 
@@ -132,7 +134,7 @@ def check_batch(bdir, owner_mod):
             rejected.append({'path': p, 'why': 'forbidden path'})
             continue
         owner = owner_mod.owner_of(p)
-        if owner and owner != lane:
+        if owner and owner != LANE_OWNER.get(lane, lane):
             # one documented exception: the fix lane may repair the single card's source
             if not (lane == 'fix' and p.startswith('work/') and '/ch' in p):
                 rejected.append({'path': p, 'why': f'belongs to {owner}'})
@@ -168,7 +170,7 @@ def append_handoff(meta, bdir, taken_paths, sha, arrive):
     return dest
 
 
-def write_report(batch, taken_paths, rejected, commit, arrive, tree_only=()):
+def write_report(batch, taken_paths, rejected, commit, arrive, tree_only=(), extra=()):
     out = os.path.join(DROP, '_collected', time.strftime('%Y%m%dT%H%M%SZ', time.gmtime()), batch)
     os.makedirs(out, exist_ok=True)
     lines = [f"# terry-lane-collect: {batch}", f"collected {arrive}", ""]
@@ -179,7 +181,29 @@ def write_report(batch, taken_paths, rejected, commit, arrive, tree_only=()):
     for r in rejected:
         lines.append(f"  {r['path']} — {r['why']}")
     lines.append(f"commit: {commit or 'none'}")
+    for line in extra:
+        lines.append(line)
     open(os.path.join(out, 'REPORT.md'), 'w').write("\n".join(lines) + "\n")
+    return out
+
+
+def run_text_repair():
+    """After a text-repair drop is in the tree: re-cut the Kannada books and apply the rules.
+
+    Two scripts, no agent tokens. `ktbs-book --all` re-parses every book into lesson cuts, and
+    `kannada-repair --apply` puts back every line the (possibly new) rules now convert. The cuts
+    land under teach-owned, gitignored `work/<book>/kn/` paths and are never committed here.
+    """
+    out = []
+    for cmd in (['tools/ktbs-book.py', '--all'], ['tools/kannada-repair.py', '--apply']):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, cmd[0])] + cmd[1:],
+                           capture_output=True, text=True, cwd=ROOT)
+        err = (r.stderr or '').strip().splitlines()
+        stdout = (r.stdout or '').strip().splitlines()
+        tail = (stdout[-1] if stdout else (err[-1] if err else ''))[:200]
+        msg = f"{' '.join(cmd)}: rc={r.returncode} — {tail}"
+        say('terry-lane-collect: text-repair ' + msg)
+        out.append('text-repair step: ' + msg)
     return out
 
 
@@ -234,6 +258,7 @@ def main():
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest, 'wb') as fh:
                 fh.write(t['bytes'])
+        extra = run_text_repair() if meta.get('lane') == 'text-repair' else []
         paths = [t['path'] for t in taken]
         # work/ and sources/ are gitignored on purpose (NCERT copyright): a teach or fix drop edits
         # those sources in the tree and there is nothing in git to add for them. Commit only the
@@ -251,7 +276,8 @@ def main():
         else:
             # tree-only batch: the sources live in this tree, not in GitHub
             sha = git('rev-parse', '--short', 'HEAD').stdout.strip()
-        out = write_report(b, paths, rejected, sha, arrive, tree_only=[p for p in paths if p not in tracked])
+        out = write_report(b, paths, rejected, sha, arrive, tree_only=[p for p in paths if p not in tracked],
+                           extra=extra)
         append_handoff(meta, bdir, paths, sha, arrive)
         shutil.move(bdir, os.path.join(args.root, '_collected', sha))
         say(f"terry-lane-collect: {b}: taken {len(paths)}, rejected {len(rejected)}, commit {sha}")
