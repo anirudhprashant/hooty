@@ -33,10 +33,10 @@ VERBOSE = '--verbose' in sys.argv
 # nominal "every twelve hours": design/teach/verify/fix sit 16h apart (00:15 -> 16:15 IST and friends),
 # and a 12 here made a healthy lane trip a 14h slack window once a day, every day.
 LANES = {
-    'design':         ('bef7b64d4018', 16),
-    'teach':          ('9c70c69f3991', 10),
+    # 'design':       ('bef7b64d4018', 16),  # moved to Terry (drops to hooty-lanes, Ella collects)
+    # 'teach':        ('9c70c69f3991', 10),  # moved to Terry
     'verify':         ('d5fbe248bac5', 16),
-    'fix':            ('49f1cfb63689', 16),
+    # 'fix':          ('49f1cfb63689', 16),  # moved to Terry
     'integrate':      ('5d42a68983a6', 6),
     # 'critic-english': ('3253cdd96942', 16),  # moved to Muse
     # 'critic-hindi':   ('1ca54ea61826', 16),  # moved to Muse
@@ -46,7 +46,7 @@ LANES = {
 }
 STALE_HOURS = 14           # floor only: each lane is judged against its own gap + 2h (see `every` above)
 
-BRANCHES = ('design', 'teach', 'fix')  # critic-* moved to Muse
+BRANCHES = ()  # design/teach/fix moved to Terry (drops land on main, no branches); critic-* moved to Muse
 WAITING_LIMIT = 12         # commits a branch may hold before the integrator is clearly not publishing
 
 

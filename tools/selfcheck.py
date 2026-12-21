@@ -45,6 +45,7 @@ LANE_IDS = {
 OPTIONAL_PAUSED = {
     'repair',
     'critic-maths', 'critic-english', 'critic-hindi', 'critic-science', 'critic-sst',  # moved to Muse
+    'design', 'teach', 'fix',  # moved to Terry (drops to hooty-lanes, Ella collects)
 }
 PEAK = ((1, 4), (6, 10))          # UTC hour ranges that bill 2x on weekdays
 
@@ -236,8 +237,8 @@ def c_hourly_crons():
 def c_brief_scripts():
     """Every lane that reads the playbook must get its brief injected by its own job."""
     jobs = load_jobs()
-    want = {'bef7b64d4018': 'design', '9c70c69f3991': 'teach', '49f1cfb63689': 'fix',
-            'd5fbe248bac5': 'verify', '5d42a68983a6': 'integrator'}
+    # design/teach/fix moved to Terry: their drops are collected by tools/terry-lane-collect.py
+    want = {'d5fbe248bac5': 'verify', '5d42a68983a6': 'integrator'}
     problems = []
     for jid, lane in want.items():
         j = jobs.get(jid) or {}

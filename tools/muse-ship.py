@@ -355,6 +355,18 @@ def main():
     ap.add_argument('--wait', type=int, default=0, help='minutes to wait for the locks')
     args = ap.parse_args()
 
+    # Terry's design/teach/fix drops (hooty-lanes) are collected and committed here, before the
+    # critic merge, so both the shipper crons and the integrator's own call pick them up. The tool
+    # checks its own locks and refuses to touch a dirty target, so a held lock just holds the drop.
+    tc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/terry-lane-collect.py'),
+                         '--wait', str(max(args.wait, 5))],
+                        capture_output=True, text=True, cwd=ROOT)
+    for line in (tc.stdout or '').splitlines():
+        if line.strip() and 'drop is empty' not in line and 'no drop directory' not in line:
+            print(line)
+    if tc.returncode != 0 and (tc.stderr or '').strip():
+        print('terry-lane-collect: ' + tc.stderr.strip().splitlines()[-1][:200])
+
     git('fetch', 'origin')
     if not publish_lock_free() or not repo_lock_free():
         if args.wait and wait_for_locks(args.wait):
