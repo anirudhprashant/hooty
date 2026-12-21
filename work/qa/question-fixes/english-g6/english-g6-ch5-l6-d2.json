@@ -1,0 +1,43 @@
+{
+ "book": "english-g6",
+ "lesson": "english-g6-ch5-l6",
+ "id": "english-g6-ch5-l6-d2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Ila's embroidery is shown at an exhibition and earns many awards. What do these events show?",
+  "options": [
+   "People outside her home noticed and praised her work.",
+   "Her work was seen but received no attention.",
+   "Her family ever noticed and praised her work.",
+   "People saw her work but did not enjoy it."
+  ],
+  "answer": 0,
+  "explanation": "The exhibition and awards recognise her art.",
+  "why": {
+   "Her family ever noticed and praised her work.": "This is wrong because it assumes only her family noticed her work.",
+   "People saw her work but did not enjoy it.": "This is wrong because it mistakes recognition for dislike.",
+   "Her work was seen but received no attention.": "This is wrong because it treats outside interest as no interest."
+  }
+ },
+ "after": {
+  "prompt": "Ila's embroidery is shown at an exhibition and earns many awards. What do these events show?",
+  "options": [
+   "People outside her home noticed and praised her work.",
+   "Her work was seen but received no attention.",
+   "Only her family noticed and praised her work.",
+   "People saw her work but did not enjoy it."
+  ],
+  "answer": 0,
+  "explanation": "People outside her home noticed and praised her work because an exhibition shows embroidery to others, and many awards show that those people valued what she had made.",
+  "why": {
+   "Her work was seen but received no attention.": "Awards are a form of attention, so this reverses the events.",
+   "Only her family noticed and praised her work.": "An exhibition reaches people beyond her family, not only them.",
+   "People saw her work but did not enjoy it.": "Many awards suggest praise, not people failing to enjoy it."
+  }
+ },
+ "why": "Old card had a garbled distractor and thin feedback; new card fixes both."
+}
