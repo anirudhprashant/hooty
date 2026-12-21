@@ -4474,14 +4474,11 @@ export const WIDGETS = {
     subject: 'science', about: 'A convex lens with an object in front of it. Parallel rays bend through the focal point, and the object distance sets whether the image is real and inverted or virtual, upright and magnified. For lenses, convex lens, converging lens, principal focus, focal length, real and virtual images, magnifying glass, the power of a lens.',
     sliders: [['u', 'Distance of the object (centimetres)', 6, 60, 1, 30], ['f', 'Focal length of the lens (centimetres)', 5, 20, 1, 10]],
     draw(v) {
-      const axis = 150, lensX = 300, scale = 4, objectH = 6;
+      // An optical bench: a lit candle on a stand, the lens in its holder, and a screen where the
+      // real image lands. The flame tip is the object point the two construction rays start from.
+      const axis = 150, lensX = 300, scale = 4, objectH = 9.5, benchY = 244;
       const objX = lensX - v.u * scale, objY = axis - objectH * scale;
       const farF = lensX + v.f * scale, nearF = lensX - v.f * scale;
-      const kids = [R(0, 0, W, H, '#f7f3ff', { w: 0 }), L(20, axis, 580, axis, '#b8aed0', 3, { 'stroke-dasharray': '10 8' })];
-      kids.push(s('ellipse', { cx: lensX, cy: axis, rx: 13, ry: 88, fill: C.sky, stroke: INK, 'stroke-width': 4, opacity: 0.75 }));
-      kids.push(T(lensX, axis + 112, 'lens', { z: 16, f: '#6b5a8a' }));
-      kids.push(L(objX, axis, objX, objY, C.p, 5), s('polygon', { points: `${objX},${objY - 12} ${objX - 7},${objY + 2} ${objX + 7},${objY + 2}`, fill: C.p }), T(objX, objY - 22, 'object', { z: 16, f: C.p }));
-      for (const fx of [nearF, farF]) kids.push(CIRC(fx, axis, 5, C.g), T(fx, axis + 26, fx < lensX ? 'F' : "F'", { z: 16, f: C.g }));
       const denom = v.u - v.f, parallel = Math.abs(denom) < 1e-9;
       let img = 0, imgX = null, imgY = null, real = false, note = '';
       if (!parallel) {
@@ -4489,25 +4486,136 @@ export const WIDGETS = {
         real = img > 0;
         imgX = lensX + img * scale;
         imgY = axis + ((objectH * img) / v.u) * scale;   // real images sit below the axis
-        const k1 = (axis - objY) / (farF - lensX), k2 = (axis - objY) / (lensX - objX);
-        kids.push(L(objX, objY, lensX, objY, C.o, 3), L(lensX, objY, 580, objY + k1 * (580 - lensX), C.o, 3));
-        kids.push(L(objX, objY, 580, objY + k2 * (580 - objX), C.b, 3));
-        if (imgX > 12 && imgX < 588) {
-          kids.push(L(imgX, axis, imgX, imgY, real ? C.o : C.b, 5, real ? {} : { 'stroke-dasharray': '8 6' }));
-          const dir = real ? -1 : 1;
-          kids.push(s('polygon', { points: `${imgX},${imgY} ${imgX - 7},${imgY + dir * 12} ${imgX + 7},${imgY + dir * 12}`, fill: real ? C.o : C.b }));
-          kids.push(T(imgX + 24, imgY + 8, 'image', { z: 16, a: 'start', f: real ? C.o : C.b }));
-          if (!real) {
-            kids.push(L(lensX, objY, imgX, imgY, C.o, 2, { 'stroke-dasharray': '7 6' }), L(lensX, axis, imgX, imgY, C.b, 2, { 'stroke-dasharray': '7 6' }));
-          }
-        }
         const ratio = Math.abs(img / v.u);
         note = real
           ? `The image is real, inverted and ${ratio > 1.05 ? 'bigger' : ratio < 0.95 ? 'smaller' : 'the same size'}.`
           : `The image is virtual, upright and ${ratio > 1.05 ? 'bigger' : ratio < 0.95 ? 'smaller' : 'the same size'}, on the same side as the object.`;
       }
-      kids.push(T(300, 24, `Object ${v.u} cm from the lens; focal length ${v.f} cm`, { z: 15, w: 600 }));
-      kids.push(T(300, 292, parallel ? 'The rays leave the lens parallel, so no image forms.' : (real ? `Image ${num(img, 1)} cm on the far side: real and inverted.` : `Image appears ${num(-img, 1)} cm on the near side: virtual and upright.`), { z: 15, w: 600, f: real ? C.o : C.b }));
+      // An image further away or taller than the bench is not drawn shrunk to fit: the rays still
+      // head for where it really is, and the read-out gives its distance.
+      const shown = !parallel && imgX > 34 && imgX < 566 && imgY >= 54 && imgY <= 238;
+      const kids = [
+        s('defs', {}, [
+          s('linearGradient', { id: 'lens-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#F3EEFF' }), s('stop', { offset: '100%', 'stop-color': '#E4DAF7' }),
+          ]),
+          s('radialGradient', { id: 'lens-glow', gradientUnits: 'userSpaceOnUse', cx: objX, cy: objY, r: '105' }, [
+            s('stop', { offset: '0%', 'stop-color': '#FFD98A', 'stop-opacity': '0.55' }), s('stop', { offset: '100%', 'stop-color': '#FFD98A', 'stop-opacity': '0' }),
+          ]),
+          s('linearGradient', { id: 'lens-glass', x1: '0', y1: '0', x2: '1', y2: '0' }, [
+            s('stop', { offset: '0%', 'stop-color': '#8FC7F2' }), s('stop', { offset: '45%', 'stop-color': '#D9F0FF' }), s('stop', { offset: '100%', 'stop-color': '#7FB8EA' }),
+          ]),
+          s('clipPath', { id: 'lens-clip' }, [R(0, 44, W, benchY - 44, '#000', { w: 0 })]),
+        ]),
+        R(0, 0, W, H, 'url(#lens-wall)', { w: 0 }),
+        s('circle', { cx: objX, cy: objY, r: 105, fill: 'url(#lens-glow)' }),
+      ];
+      // ---- the bench, with a ruler along its top edge (a tick every 5 cm at this scale)
+      kids.push(R(0, benchY, W, 10, '#C08552', { w: 0 }), R(0, benchY + 10, W, H - benchY - 10, '#96633A', { w: 0 }));
+      kids.push(L(0, benchY, W, benchY, '#7A4E2A', 2.5));
+      for (let x = 60; x <= 540; x += 20) kids.push(L(x, benchY + 2, x, benchY + (x % 100 === 0 ? 9 : 6), 'rgba(255,243,220,0.6)', 2));
+      kids.push(L(18, axis, 582, axis, '#A99BC9', 2.5, { 'stroke-dasharray': '10 8' }));
+      const stand = (x, topY, half) => [
+        s('ellipse', { cx: x, cy: benchY - 2, rx: half + 6, ry: 4, fill: 'rgba(70,45,20,0.25)' }),
+        R(x - 3.5, topY, 7, benchY - 6 - topY, '#5B4A72', { w: 0, r: 3 }),
+        R(x - half, benchY - 8, half * 2, 8, '#5B4A72', { w: 0, r: 4 }),
+      ];
+      // ---- the screen a real image lands on, behind the rays so they can be seen meeting on it
+      if (real && shown) {
+        kids.push(...stand(imgX, 236, 24));
+        kids.push(R(imgX - 28, 58, 56, 182, '#FFFDF6', { w: 3, s: '#8D7FB8', r: 6 }));
+        kids.push(R(imgX - 21, 65, 42, 168, '#F6F1E4', { w: 1.6, s: '#DCD2BC', r: 4 }));
+      }
+      // ---- the two construction rays, with arrowheads so the direction of travel reads
+      const ray = (pts, colour, dash) => {
+        const out = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+          if (!dash) out.push(L(x1, y1, x2, y2, colour, 8, { opacity: 0.22 }));
+          out.push(L(x1, y1, x2, y2, colour, 3.6, dash ? { 'stroke-dasharray': '8 7' } : {}));
+          const len = Math.hypot(x2 - x1, y2 - y1);
+          if (!dash && len > 64) {
+            const mx = x1 + (x2 - x1) * 0.55, my = y1 + (y2 - y1) * 0.55, a = Math.atan2(y2 - y1, x2 - x1);
+            const p = (d, w) => `${(mx + Math.cos(a) * d - Math.sin(a) * w).toFixed(1)},${(my + Math.sin(a) * d + Math.cos(a) * w).toFixed(1)}`;
+            out.push(s('polygon', { points: `${p(9, 0)} ${p(-7, 6)} ${p(-7, -6)}`, fill: colour }));
+          }
+        }
+        return out;
+      };
+      const toEdge = (x, y, dx, dy) => {
+        let t = 1e9;
+        if (dx > 0) t = Math.min(t, (588 - x) / dx); else if (dx < 0) t = Math.min(t, (12 - x) / dx);
+        if (dy > 0) t = Math.min(t, (benchY - 6 - y) / dy); else if (dy < 0) t = Math.min(t, (48 - y) / dy);
+        return [x + dx * t, y + dy * t];
+      };
+      const rays = [];
+      const slopeP = (axis - objY) / (farF - lensX);   // the parallel ray leaves through F'
+      const endP = real && shown ? [imgX, imgY] : toEdge(lensX, objY, 1, slopeP);
+      rays.push(...ray([[objX, objY], [lensX, objY], endP], '#E86A33'));
+      const endC = shown && real ? [imgX, imgY] : toEdge(lensX, axis, lensX - objX, axis - objY);
+      rays.push(...ray([[objX, objY], [lensX, axis], endC], '#2F6FD0'));
+      if (!real && !parallel) {
+        const tip = shown ? [imgX, imgY] : toEdge(lensX, objY, imgX - lensX, imgY - objY);
+        rays.push(...ray([[lensX, objY], tip], '#E86A33', true));
+        rays.push(...ray([[lensX, axis], shown ? [imgX, imgY] : toEdge(lensX, axis, imgX - lensX, imgY - axis)], '#2F6FD0', true));
+      }
+      kids.push(s('g', { 'clip-path': 'url(#lens-clip)' }, rays));
+      // ---- a candle whose flame tip is the object (or image) point, base on the axis
+      const candle = (x, tipY, o = {}) => {
+        const dir = tipY < axis ? -1 : 1, h = Math.abs(tipY - axis);
+        const fh = Math.min(19, h * 0.45), waxH = h - fh, waxW = Math.max(o.wide ? 14 : 9, Math.min(17, h * 0.52));
+        const waxY = dir < 0 ? axis - waxH : axis, flameBase = axis + dir * waxH;
+        const out = [];
+        if (o.glow) out.push(s('circle', { cx: x, cy: tipY - dir * fh * 0.4, r: Math.max(21, fh * 1.6), fill: 'rgba(255,201,77,0.32)' }));
+        out.push(R(x - waxW / 2, waxY, waxW, waxH, o.wax || '#FFF7E8', { w: 2.4, s: o.edge || INK, r: 3, x: o.dash ? { 'stroke-dasharray': '6 5' } : {} }));
+        for (const t of [0.34, 0.67]) out.push(L(x - waxW / 2 + 1.5, waxY + waxH * t, x + waxW / 2 - 1.5, waxY + waxH * t, o.band || '#D98A4A', 2.2, o.dash ? { 'stroke-dasharray': '5 4' } : {}));
+        out.push(L(x, flameBase, x, flameBase + dir * Math.min(6, fh * 0.4), '#4A3626', 2.4));
+        const flame = (w, hh, fill) => s('path', {
+          d: `M ${x} ${tipY} C ${x + w} ${tipY - dir * hh * 0.45}, ${x + w * 0.72} ${flameBase + dir * 1}, ${x} ${flameBase + dir * 1} C ${x - w * 0.72} ${flameBase + dir * 1}, ${x - w} ${tipY - dir * hh * 0.45}, ${x} ${tipY} Z`,
+          fill, stroke: o.dash ? '#2F6FD0' : 'none', 'stroke-width': 1.8, ...(o.dash ? { 'stroke-dasharray': '5 4' } : {}),
+        });
+        out.push(flame(waxW * 0.52, fh, o.flame || '#F09046'), flame(waxW * 0.3, fh * 0.62, o.core || '#FFC94D'));
+        return out;
+      };
+      if (!real && shown) kids.push(...candle(imgX, imgY, { wax: 'rgba(190,220,250,0.55)', edge: '#2F6FD0', band: '#2F6FD0', flame: 'rgba(140,190,245,0.75)', core: 'rgba(210,235,255,0.9)', dash: true }));
+      kids.push(...stand(objX, axis + 6, 20));
+      kids.push(s('ellipse', { cx: objX, cy: axis + 4, rx: 17, ry: 4.5, fill: '#8D7FB8', stroke: INK, 'stroke-width': 1.8 }));
+      kids.push(...candle(objX, objY, { glow: true }));
+      if (real && shown) kids.push(...candle(imgX, imgY, { wax: '#FFE9D2', glow: true, wide: true }));
+      // ---- the lens itself, drawn over the rays so the bend shows through the glass
+      kids.push(...stand(lensX, 226, 26));
+      kids.push(s('path', { d: `M ${lensX} 70 C ${lensX + 24} 108, ${lensX + 24} 192, ${lensX} 230 C ${lensX - 24} 192, ${lensX - 24} 108, ${lensX} 70 Z`, fill: 'url(#lens-glass)', stroke: INK, 'stroke-width': 4, opacity: 0.88 }));
+      kids.push(s('path', { d: `M ${lensX - 9} 92 C ${lensX - 15} 122, ${lensX - 15} 160, ${lensX - 8} 196`, fill: 'none', stroke: 'rgba(255,255,255,0.85)', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+      const label = (x, y, text, colour, anchor = 'middle') => s('text', {
+        x, y, 'text-anchor': anchor, 'font-size': 18, 'font-weight': 700, fill: colour,
+        'font-family': 'sans-serif', stroke: '#F1EAFF', 'stroke-width': 4, 'paint-order': 'stroke',
+      }, text);
+      for (const [fx, name] of [[nearF, 'F'], [farF, "F'"]]) {
+        kids.push(CIRC(fx, axis, 5.5, '#06A77D', { w: 2, s: '#FFFFFF' }));
+        // when the candle stands on F its post would swallow the label, so step it aside
+        kids.push(label(Math.abs(fx - objX) < 18 ? fx - 17 : fx, axis + 31, name, '#04775B'));
+      }
+      kids.push(label(lensX, 60, 'lens', '#5B4A8A'));
+      if (objX > 235) kids.push(label(objX - 16, objY - 12, 'object', '#6D28C9', 'end'));
+      else kids.push(label(Math.max(50, objX), objY - 14, 'object', '#6D28C9'));
+      if (shown) {
+        if (real) kids.push(imgX < 496
+          ? label(imgX + 38, Math.min(236, imgY + 7), 'image', '#B84A12', 'start')
+          : label(imgX - 38, Math.min(236, imgY + 7), 'image', '#B84A12', 'end'));
+        else kids.push(imgX > 96
+          ? label(imgX - 16, Math.max(58, imgY + 7), 'image', '#1D5FBF', 'end')
+          : label(imgX + 16, Math.max(58, imgY + 7), 'image', '#1D5FBF', 'start'));
+      }
+      // ---- read-outs on their own panels, clear of the drawing
+      const panel = (y, text, colour) => {
+        const w = Math.min(560, text.length * 9.9 + 42);
+        return [R(300 - w / 2, y, w, 34, 'rgba(255,253,246,0.95)', { w: 2, s: '#CFC2EA', r: 17 }),
+          T(300, y + 24, text, { z: 18, f: colour })];
+      };
+      kids.push(...panel(8, `Object ${v.u} cm from the lens · focal length ${v.f} cm`, INK));
+      kids.push(...panel(258, parallel ? 'The rays leave parallel, so no image forms.'
+        : real ? `Image ${num(img, 1)} cm on the far side: real, inverted`
+          : `Image ${num(-img, 1)} cm on the near side: virtual, upright`, parallel ? INK : real ? '#B84A12' : '#1D5FBF'));
       return { kids, say: parallel
         ? `The object sits exactly at the focal point, so the rays leave the lens parallel and never meet: no image forms.`
         : `The object is ${v.u} cm from a convex lens of focal length ${v.f} cm. ${note}${real ? ' A screen on the far side would show it.' : ' You see it by looking through the lens, the way a magnifying glass works.'}` };
