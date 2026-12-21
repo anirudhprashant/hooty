@@ -3883,20 +3883,20 @@
           "deep",
           "check axes"
          ],
-         "prompt": "A park map says P = (x, 0). The claim is that P lies on the y-axis. Why is the claim wrong?",
+         "prompt": "A park map marks P = (5, 0). A child says P lies on the y-axis. Why is that wrong?",
          "options": [
-          "A negative y-coordinate puts P on the y-axis.",
-          "A zero x-coordinate puts P on the y-axis.",
-          "A positive x-coordinate puts P on the x-axis.",
-          "A zero y-coordinate puts P on the x-axis."
+          "Its y-coordinate is 5, so it lies above the origin.",
+          "Its x-coordinate is 5, so it lies on the y-axis.",
+          "Both coordinates are positive, so it is in Quadrant I.",
+          "Its y-coordinate is 0, so it lies on the x-axis."
          ],
          "answer": 3,
          "why": {
-          "A zero x-coordinate puts P on the y-axis.": "This mistake swaps the roles of x and y.",
-          "A positive x-coordinate puts P on the x-axis.": "This mistake thinks any x-coordinate means the x-axis.",
-          "A negative y-coordinate puts P on the y-axis.": "This mistake thinks a negative y-coordinate means the y-axis."
+          "Its x-coordinate is 5, so it lies on the y-axis.": "A non-zero x-coordinate moves the point away from the y-axis; the zero y-coordinate puts it on the x-axis.",
+          "Both coordinates are positive, so it is in Quadrant I.": "The y-coordinate 0 is not positive, so the point is on an axis, not in a quadrant.",
+          "Its y-coordinate is 5, so it lies above the origin.": "This reads the coordinates in the wrong order: 5 is the x-coordinate and 0 is the y-coordinate."
          },
-         "explanation": "The claim is wrong because the form (x, 0) lies on the x-axis.",
+         "explanation": "Points of the form (x, 0) lie on the x-axis, because the y-coordinate measures distance from the x-axis and that distance is 0 here.",
          "f": [
           "4.1",
           "4.2",
@@ -8192,6 +8192,40 @@
          "focus": 1
         },
         {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch2-l2-a3",
+         "difficulty": 1,
+         "tags": [
+          "cost",
+          "matches",
+          "constant difference"
+         ],
+         "title": "The cost pattern",
+         "prompt": "A chess player's total cost increases by 50 for each extra match.",
+         "answer": true,
+         "explanation": "Each extra match adds the constant value 50.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 19
+          },
+          {
+           "ch": 2,
+           "p": 19
+          },
+          {
+           "ch": 2,
+           "p": 19
+          },
+          {
+           "ch": 2,
+           "p": 20
+          }
+         ],
+         "anchor": "mathematics-g9-ch2-l2-a7",
+         "focus": -1
+        },
+        {
          "type": "mcq",
          "id": "mathematics-g9-ch2-l2-a5",
          "difficulty": 2,
@@ -8588,47 +8622,6 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g9-ch2-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "function",
-          "input",
-          "output"
-         ],
-         "title": "Understand the function",
-         "prompt": "Which statement about 2x + 3 is correct?",
-         "options": [
-          "Only x = 4 has one value.",
-          "Each x has one matching value.",
-          "Some x values have no matching value.",
-          "Each x has several matching values."
-         ],
-         "answer": 1,
-         "explanation": "Every x has one corresponding value in the expression 2x + 3.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 20
-          },
-          {
-           "ch": 2,
-           "p": 20
-          },
-          {
-           "ch": 2,
-           "p": 20
-          }
-         ],
-         "why": {
-          "Only x = 4 has one value.": "Restricting the pairing to x = 4 confuses one example with the rule: every x gives one value.",
-          "Each x has several matching values.": "This assumes one input can produce several outputs, but 2x + 3 gives a single matching value for each x.",
-          "Some x values have no matching value.": "This supposes the expression leaves some inputs without an output, yet 2x + 3 gives one value for every x."
-         },
-         "anchor": "mathematics-g9-ch2-l2-a7",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g9-ch2-l2-d1",
          "difficulty": 3,
          "tags": [
@@ -8674,20 +8667,20 @@
           "deep",
           "substitute"
          ],
-         "prompt": "A chess player's total cost is 200 + 50m. For m = 4, which expression gives the total?",
+         "prompt": "A chess player's total cost is 200 + 50m rupees for m matches. For m = 4, the total in rupees is:",
          "options": [
-          "200 + 50(4)",
-          "200(4) + 50",
-          "50(4) + 50",
-          "200 + 4 + 50"
+          "850",
+          "254",
+          "250",
+          "400"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "50(4) + 50": "It keeps the base cost and charges 50 for each of 4 matches.",
-          "200 + 4 + 50": "It multiplies the base cost by the number of matches.",
-          "200(4) + 50": "It adds the match count instead of multiplying it by 50."
+          "250": "That adds the 50-rupee match charge only once instead of four times.",
+          "850": "That multiplies the fixed 200 by 4; only the 50-per-match part grows with m.",
+          "254": "That adds the match count 4 itself instead of 50 rupees for each match."
          },
-         "explanation": "For m = 4, the total cost is 200 + 50(4). This is because the cost is 200 + 50m and rises by 50 for each match, so four matches add 50(4) to 200.",
+         "explanation": "The cost is 200 + 50m, so for m = 4 it is 200 + 50 x 4 = 200 + 200 = 400 rupees, because the fixed 200 is paid once and each of the 4 matches adds 50.",
          "f": [
           "2.3",
           "2.4"
@@ -10997,20 +10990,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "The journey cost is C(d) = 100 + 60d. A child says, “The 100 is added for each kilometre.” What is wrong?",
+         "prompt": "A journey costs C(d) = 100 + 60d rupees for d kilometres. The cost in rupees for 3 kilometres is:",
          "options": [
-          "The 60 is added once, while 100 changes per kilometre.",
-          "Both 100 and 60 are added once after all kilometres.",
-          "The 100 is added per kilometre, while 60 is added once.",
-          "The 100 is added once, while 60 is added per kilometre."
+          "280",
+          "480",
+          "300",
+          "160"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Both 100 and 60 are added once after all kilometres.": "C(d) has one fixed 100 and a changing 60d part.",
-          "The 60 is added once, while 100 changes per kilometre.": "It treats both parts as fixed totals.",
-          "The 100 is added per kilometre, while 60 is added once.": "It misreads the fixed and changing parts."
+          "480": "That charges the fixed 100 for every kilometre as well as the 60 per kilometre.",
+          "160": "That adds the 60-rupee kilometre charge only once instead of three times.",
+          "300": "That is 100 x 3, treating the fixed charge as the per-kilometre rate and dropping the 60d part."
          },
-         "explanation": "In C(d) = 100 + 60d, 60 is added for each kilometre, while 100 is added once. This is because the cost rises by 60 for each extra kilometre, so only the 60d part changes as d changes.",
+         "explanation": "C(3) = 100 + 60 x 3 = 100 + 180 = 280 rupees, because the 100 is added once while the 60 is added for each of the 3 kilometres.",
          "f": [
           "4.1",
           "4.2"
@@ -12236,20 +12229,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "The telecom equation is y = 20x + 150. Which data-and-bill pair fits it?",
+         "prompt": "A telecom bill follows y = 20x + 150 rupees, where x is GB used. For 10 GB, the bill is:",
          "options": [
-          "10 GB used and 350 paid.",
-          "20 GB used and 350 paid.",
-          "20 GB used and 150 paid.",
-          "10 GB used and 550 paid."
+          "150 rupees",
+          "350 rupees",
+          "550 rupees",
+          "200 rupees"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "20 GB used and 150 paid.": "Substituting 20 gives 550, not 150.",
-          "10 GB used and 550 paid.": "Substituting 10 gives 350, not 550.",
-          "20 GB used and 350 paid.": "Substituting 20 gives 550, not 350."
+          "150 rupees": "That is only the fixed fee, with nothing added for the 10 GB used.",
+          "550 rupees": "That is the bill for 20 GB, not 10 GB.",
+          "200 rupees": "That is only the per-GB charge, 20 x 10, with the fixed fee left out."
          },
-         "explanation": "Substituting 10 gives 350.",
+         "explanation": "For x = 10, y = 20 x 10 + 150 = 350 rupees, because the bill is the fixed 150-rupee fee plus 20 rupees for each of the 10 GB.",
          "f": [
           "5.7",
           "5.11",
@@ -13454,20 +13447,20 @@
           "deep",
           "find intercept"
          ],
-         "prompt": "A water tank graph follows y = 2x + 1. Where does the line meet the y-axis?",
+         "prompt": "A water tank graph follows y = 2x + 1. At which point does the line meet the y-axis?",
          "options": [
-          "(0, 1)",
-          "(1, 0)",
           "(0, 2)",
-          "(2, 0)"
+          "(1, 3)",
+          "(0, 1)",
+          "(2, 5)"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "(1, 0)": "(1, 0) swaps the x and y values.",
-          "(2, 0)": "(0, 2) uses the slope instead of the intercept.",
-          "(0, 2)": "(2, 0) swaps the slope and intercept."
+          "(0, 2)": "That uses the slope 2 as the intercept; putting x = 0 gives y = 1, not 2.",
+          "(1, 3)": "That point is on the line, but its x-coordinate is 1, so it is not on the y-axis.",
+          "(2, 5)": "That point is also on the line, but meeting the y-axis needs x = 0."
          },
-         "explanation": "The line meets the y-axis at (0, 1). This is because at x = 0, the equation y = 2x + 1 gives y = 1, so the y-intercept is 1.",
+         "explanation": "The line meets the y-axis where x = 0, and y = 2 x 0 + 1 = 1, so the point is (0, 1), because the y-intercept is the value of y when x is zero.",
          "f": [
           "6.1",
           "6.3",
@@ -13488,7 +13481,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch2-l6-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -14570,36 +14563,24 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch3-l1-a2",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch3-l1-a3",
          "difficulty": 1,
          "tags": [
-          "herder",
-          "pebbles",
-          "counting"
+          "lebombo bone",
+          "notches"
          ],
-         "prompt": "How could a herder record cows leaving the settlement?",
-         "options": [
-          "Place one bowl for every cow",
-          "Place one pebble for every cow",
-          "Place one flower for every cow",
-          "Place one leaf for every cow"
-         ],
-         "answer": 1,
-         "explanation": "Each departing cow had one pebble, so the pebbles showed the number of cows.",
+         "prompt": "The Lebombo Bone has 29 notches of different sizes.",
+         "answer": false,
+         "explanation": "Its 29 notches are deliberately carved and of uniform size.",
          "src": [
           {
            "ch": 3,
            "p": 41
           }
          ],
-         "why": {
-          "Place one flower for every cow": "A flower could be matched one-to-one with a cow, but the herder's leaving record used pebbles.",
-          "Place one bowl for every cow": "A bowl is another object to match against a cow, while the leaving record used one pebble per cow.",
-          "Place one leaf for every cow": "A leaf can serve as a one-to-one token, yet the herder placed one pebble for each cow leaving."
-         },
          "anchor": "mathematics-g9-ch3-l1-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "worked",
@@ -16619,6 +16600,29 @@
         },
         {
          "type": "fillblank",
+         "id": "mathematics-g9-ch3-l3-a3",
+         "difficulty": 1,
+         "tags": [
+          "brahmagupta",
+          "zero"
+         ],
+         "prompt": "Brahmagupta defined ______ as the result of subtracting a number from itself.",
+         "answers": [
+          "zero"
+         ],
+         "hint": "Subtract the same number from itself.",
+         "explanation": "A number minus itself gives zero.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 44
+          }
+         ],
+         "anchor": "mathematics-g9-ch3-l3-a1",
+         "focus": 0
+        },
+        {
+         "type": "fillblank",
          "difficulty": 1,
          "tags": [
           "practice",
@@ -16776,49 +16780,6 @@
          ],
          "anchor": "mathematics-g9-ch3-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch3-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "debts",
-          "fortunes"
-         ],
-         "prompt": "Which meaning was given to negative numbers?",
-         "options": [
-          "No change",
-          "Wealth",
-          "Amounts owed",
-          "A number minus itself"
-         ],
-         "answer": 2,
-         "explanation": "Negative numbers were called debts and represented amounts owed.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 45
-          },
-          {
-           "ch": 3,
-           "p": 45
-          },
-          {
-           "ch": 3,
-           "p": 44
-          },
-          {
-           "ch": 3,
-           "p": 44
-          }
-         ],
-         "why": {
-          "Wealth": "Wealth is what a fortune showed; a debt showed an amount owed instead.",
-          "No change": "Leaving a number unchanged comes from adding or subtracting zero, not from the meaning of a negative number.",
-          "A number minus itself": "A number minus itself is how zero was defined, whereas a negative number was called a debt."
-         },
-         "anchor": "mathematics-g9-ch3-l3-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -19607,33 +19568,23 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch3-l6-a2",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch3-l6-a3",
          "difficulty": 1,
          "tags": [
-          "proof by contradiction"
+          "square root two",
+          "irrational numbers"
          ],
-         "title": "The opposite assumption",
-         "prompt": "In proof by contradiction, which result is assumed first?",
-         "options": [
-          "two even numbers",
-          "the exact result",
-          "the opposite result",
-          "a decimal value"
-         ],
-         "answer": 2,
-         "explanation": "Proof by contradiction begins by assuming the opposite of the wanted result.",
+         "title": "Hippasus and square root two",
+         "prompt": "Hippasus gave the first proof of the irrationality of square root two.",
+         "answer": true,
+         "explanation": "Hippasus gave the first proof of the irrationality of square root two.",
          "src": [
           {
            "ch": 3,
-           "p": 54
+           "p": 53
           }
          ],
-         "why": {
-          "the exact result": "This treats the result as the starting assumption, but proof by contradiction starts from its opposite.",
-          "a decimal value": "Taking a decimal value as the opening assumption misses that contradiction proofs begin with the opposite of the result.",
-          "two even numbers": "Both numerator and denominator turning even is where the proof ends, not the assumption it begins with."
-         },
          "anchor": "mathematics-g9-ch3-l6-a1",
          "focus": 0
         },
@@ -19668,38 +19619,6 @@
            "p": 61
           }
          ]
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch3-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "142857",
-          "multiplication"
-         ],
-         "title": "A special multiplication",
-         "prompt": "Which calculation is correct for the block 142857?",
-         "options": [
-          "142857 × 2 = 285714",
-          "142857 ÷ 2 = 285714",
-          "142857 + 2 = 285714",
-          "285714 × 2 = 142857"
-         ],
-         "answer": 0,
-         "explanation": "Doubling 142857 gives 285714, because 2 × 7 = 14, write 4 and carry 1, and the same carrying runs through the digits. Halving would make the number smaller, adding 2 changes only the last digit, and 285714 × 2 is more than 570000, not 142857.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 61
-          }
-         ],
-         "why": {
-          "142857 ÷ 2 = 285714": "Halving a number makes it smaller, so it cannot grow to 285714.",
-          "142857 + 2 = 285714": "Adding 2 changes only the last digit, so the first five digits would stay 14285.",
-          "285714 × 2 = 142857": "Doubling 285714 gives 571428, not 142857."
-         },
-         "anchor": "mathematics-g9-ch3-l6-a1",
-         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -19798,6 +19717,27 @@
          },
          "anchor": "mathematics-g9-ch3-l6-a1",
          "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch3-l6-a7",
+         "difficulty": 2,
+         "tags": [
+          "irrational numbers",
+          "decimals"
+         ],
+         "title": "Irrational decimal patterns",
+         "prompt": "An irrational decimal never ends and never repeats.",
+         "answer": true,
+         "explanation": "An irrational decimal has no end and no repeating pattern.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 61
+          }
+         ],
+         "anchor": "mathematics-g9-ch3-l6-a1",
+         "focus": 3
         },
         {
          "type": "fillblank",
@@ -21290,38 +21230,6 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g9-ch4-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "outer-square",
-          "area",
-          "squares"
-         ],
-         "prompt": "Which area belongs to the outer square?",
-         "options": [
-          "(a + b)²",
-          "a²",
-          "b²",
-          "2ab"
-         ],
-         "answer": 0,
-         "explanation": "The outer square's whole area is (a + b)². This is because it contains squares of areas a² and b² and two rectangles each of area ab, so its total area is a² + 2ab + b², which equals (a + b)².",
-         "src": [
-          {
-           "ch": 4,
-           "p": 69
-          }
-         ],
-         "why": {
-          "2ab": "This counts only the two rectangles' combined area, while the outer square's total area is (a + b)².",
-          "a²": "This treats the a² square as the whole outer square, though that outer area also includes b² and two rectangles of area ab.",
-          "b²": "That picks the b² inner square alone, but the outer square's area is the full (a + b)²."
-         },
-         "anchor": "mathematics-g9-ch4-l1-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g9-ch4-l1-a5",
          "difficulty": 2,
          "tags": [
@@ -21518,6 +21426,26 @@
          ],
          "anchor": "mathematics-g9-ch4-l1-a1",
          "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch4-l1-a7",
+         "difficulty": 3,
+         "tags": [
+          "consecutive-squares",
+          "patterns"
+         ],
+         "prompt": "The smallest and largest consecutive squares are added. Subtracting twice the middle square seems to give 2.",
+         "answer": true,
+         "explanation": "The smallest and largest squares are added before the middle square is doubled. The result seems to be 2.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 68
+          }
+         ],
+         "anchor": "mathematics-g9-ch4-l1-a1",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -22458,79 +22386,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch4-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "identity",
-          "factorisation"
-         ],
-         "prompt": "Which expression matches a² + 2ab + b² when a = x and b = 2?",
-         "options": [
-          "x² + 4x + 4",
-          "x² − 4x + 4",
-          "x² + 2x + 2",
-          "x² + 4x + 2"
-         ],
-         "answer": 0,
-         "explanation": "For a = x and b = 2, the square-of-a-sum identity gives x² + 4x + 4, which is (x + 2)². This is because 2ab becomes 2 × x × 2, so the expression has 4x, and b² becomes 4.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 72
-          }
-         ],
-         "why": {
-          "x² + 4x + 2": "This treats b as adding only 2, but the last term in the identity is b², which is 4.",
-          "x² + 2x + 2": "This takes the middle term as 2x and the last as 2, yet 2ab is 4x and b² is 4.",
-          "x² − 4x + 4": "This uses the minus sign from replacing b by negative b, but here b is positive 2, so 2ab stays +4x."
-         },
-         "anchor": "mathematics-g9-ch4-l3-a1",
-         "focus": 1
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g9-ch4-l3-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "A square garden has side x + 2. How can we factorise its area expression?",
-         "steps": [
-          "Write the side as a + b, with a = x and b = 2.",
-          "Use the square-of-a-sum identity because the side is a sum.",
-          "Match a² + 2ab + b², which gives x² + 4x + 4.",
-          "Square the whole sum to get (x + 2)², so x + 2 is a factor."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "3.1",
-          "3.2",
-          "3.3",
-          "3.4"
-         ],
-         "src": [
-          {
-           "ch": 4,
-           "p": 72
-          },
-          {
-           "ch": 4,
-           "p": 72
-          },
-          {
-           "ch": 4,
-           "p": 72
-          },
-          {
-           "ch": 4,
-           "p": 72
-          }
-         ]
-        },
-        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -22606,6 +22461,48 @@
          ],
          "anchor": "mathematics-g9-ch4-l3-a1",
          "focus": -1
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g9-ch4-l3-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "A square garden has side x + 2. How can we factorise its area expression?",
+         "steps": [
+          "Write the side as a + b, with a = x and b = 2.",
+          "Use the square-of-a-sum identity because the side is a sum.",
+          "Match a² + 2ab + b², which gives x² + 4x + 4.",
+          "Square the whole sum to get (x + 2)², so x + 2 is a factor."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4"
+         ],
+         "src": [
+          {
+           "ch": 4,
+           "p": 72
+          },
+          {
+           "ch": 4,
+           "p": 72
+          },
+          {
+           "ch": 4,
+           "p": 72
+          },
+          {
+           "ch": 4,
+           "p": 72
+          }
+         ]
         },
         {
          "type": "mcq",
@@ -22907,6 +22804,34 @@
          ],
          "anchor": "mathematics-g9-ch4-l3-a1",
          "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch4-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "factorisation",
+          "common-factor"
+         ],
+         "prompt": "The complete factorised form of 50p² + 60pq + 18q² is (5p + 3q)².",
+         "answer": false,
+         "explanation": "Keeping 2 outside the square gives the complete factorised form.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 72
+          },
+          {
+           "ch": 4,
+           "p": 73
+          },
+          {
+           "ch": 4,
+           "p": 73
+          }
+         ],
+         "anchor": "mathematics-g9-ch4-l3-a1",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -24431,20 +24356,20 @@
           "deep",
           "Apply identity"
          ],
-         "prompt": "A child finds 119² using b = 10. Which working is correct?",
+         "prompt": "Using a-squared = (a + b)(a - b) + b-squared with a = 119 and b = 10, the value of 119-squared is:",
          "options": [
-          "(119 + 10)(119 – 10) + 10²",
-          "(119 + 10)(119 + 10) + 10²",
-          "(119 – 10)(119 – 10) + 10²",
-          "(119 – 10)(119 + 10) – 10²"
+          "13961",
+          "11981",
+          "16741",
+          "14161"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "(119 – 10)(119 + 10) – 10²": "This uses a plus sign where the second factor needs a minus.",
-          "(119 – 10)(119 – 10) + 10²": "This changes both factors to differences, but only one must change.",
-          "(119 + 10)(119 + 10) + 10²": "This subtracts 10², while the identity requires adding it."
+          "13961": "That subtracts 10-squared at the end; the identity adds b-squared back.",
+          "16741": "That uses (119 + 10) for both factors instead of one sum and one difference.",
+          "11981": "That uses (119 - 10) for both factors instead of one sum and one difference."
          },
-         "explanation": "The correct working is (119 + 10)(119 – 10) + 10². This is because the difference-of-squares identity gives a² = (a + b)(a – b) + b², so with a = 119 and b = 10 the square is found this way.",
+         "explanation": "(119 + 10)(119 - 10) + 10-squared = 129 x 109 + 100 = 14061 + 100 = 14161, because the difference-of-squares identity needs one factor a + b, one factor a - b, and then b-squared added back.",
          "f": [
           "4.5",
           "4.7",
@@ -24514,20 +24439,20 @@
           "deep",
           "Expand square"
          ],
-         "prompt": "A square has side a + b + c. If b + c is d, which expression gives its square?",
+         "prompt": "A square has side a + b + c, with a = 1, b = 2 and c = 3. Its area is:",
          "options": [
-          "a² + 2a(b + c) + b² – c²",
-          "a² + 2a(b + c) + b² + c²",
-          "a² + 2a(b + c) + c² – b²",
-          "a² + 2a(b + c) + (b + c)²"
+          "18 square units",
+          "24 square units",
+          "14 square units",
+          "36 square units"
          ],
          "answer": 3,
          "why": {
-          "a² + 2a(b + c) + c² – b²": "With d = b + c, this expands to the full three-term square.",
-          "a² + 2a(b + c) + b² + c²": "This treats (b + c)² as b² + c² and misses 2bc.",
-          "a² + 2a(b + c) + b² – c²": "This uses the wrong sign for b² in the squared joined part."
+          "14 square units": "That adds only a-squared + b-squared + c-squared and misses all the doubled cross terms.",
+          "24 square units": "That squares b + c as b-squared + c-squared, missing the 2bc part of (b + c)-squared.",
+          "18 square units": "That squares a + b and adds c-squared, leaving out the cross terms with c."
          },
-         "explanation": "The square is a² + 2a(b + c) + (b + c)². This is because replacing b + c by d turns the side into a + d, and its square has a², the doubled product 2ad, and d², with d = b + c.",
+         "explanation": "The side is 1 + 2 + 3 = 6, so the area is 36 square units, because joining b + c into one part d gives (a + d)-squared = a-squared + 2a(b + c) + (b + c)-squared, with (b + c)-squared keeping its 2bc term.",
          "f": [
           "4.1",
           "4.2",
@@ -24548,7 +24473,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch4-l4-a6",
-         "focus": 2
+         "focus": 1
         }
        ],
        "topicScene": "media/ch4-l4-difference-of-squares-visual-31bc32.webp",
@@ -24785,38 +24710,47 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch4-l5-a2",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch4-l5-a3",
          "difficulty": 1,
          "tags": [
-          "algebra-tiles",
-          "polynomials"
+          "x-tiles",
+          "distributivity"
          ],
-         "title": "Read the tile model",
-         "prompt": "Which expression does the algebra-tile model represent?",
-         "options": [
-          "7x² + x + 12",
-          "x² + 7x + 4",
-          "x² + 12x + 7",
-          "x² + 7x + 12"
-         ],
-         "answer": 3,
-         "explanation": "The algebra-tile model represents x² + 7x + 12. This is because it has one x²-tile, seven x-tiles and twelve unit tiles.",
+         "title": "Split the x-tiles",
+         "prompt": "The term 7x can be split into 3x and 4x.",
+         "answer": true,
+         "explanation": "The term 7x is split as 3x + 4x to form the rectangle.",
          "src": [
-          {
-           "ch": 4,
-           "p": 79
-          },
           {
            "ch": 4,
            "p": 79
           }
          ],
-         "why": {
-          "7x² + x + 12": "That treats the model as seven x²-tiles and one x-tile, but it has one x²-tile and seven x-tiles.",
-          "x² + 7x + 4": "Counting only four unit tiles ignores the twelve unit tiles, which make the constant term 12.",
-          "x² + 12x + 7": "Swapping the counts gives twelve x-tiles and seven units, but the tiles are seven x-tiles and twelve units."
-         },
+         "anchor": "mathematics-g9-ch4-l5-a1",
+         "focus": -1
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g9-ch4-l5-a4",
+         "difficulty": 1,
+         "tags": [
+          "algebra-tiles",
+          "unit-tiles"
+         ],
+         "title": "Count the unit tiles",
+         "prompt": "The algebra-tile model contains one x²-tile, seven x-tiles and ______ unit tiles.",
+         "answers": [
+          "twelve"
+         ],
+         "hint": "Count the small square tiles.",
+         "explanation": "The model contains twelve unit tiles.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 79
+          }
+         ],
          "anchor": "mathematics-g9-ch4-l5-a1",
          "focus": -1
         },
@@ -24895,38 +24829,6 @@
            "p": 79
           }
          ],
-         "anchor": "mathematics-g9-ch4-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch4-l5-a7",
-         "difficulty": 2,
-         "tags": [
-          "factorisation",
-          "negative-numbers"
-         ],
-         "title": "Find a and b",
-         "prompt": "To factor x² – 5x + 6, a student needs two numbers that multiply to 6 and add to –5. Which pair works?",
-         "options": [
-          "–1 and –6",
-          "2 and 3",
-          "–5 and –6",
-          "–2 and –3"
-         ],
-         "answer": 3,
-         "explanation": "The pair must multiply to +6 and add to –5. (–2) × (–3) = 6 and (–2) + (–3) = –5, so x² – 5x + 6 = (x – 2)(x – 3). The pair 2 and 3 adds to +5, and the other pairs do not multiply to 6.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 81
-          }
-         ],
-         "why": {
-          "2 and 3": "This pair multiplies to 6 but adds to +5, so the middle term would be +5x.",
-          "–5 and –6": "This pair multiplies to 30 and adds to –11, so it fits neither number.",
-          "–1 and –6": "This pair multiplies to 6 but adds to –7, not –5."
-         },
          "anchor": "mathematics-g9-ch4-l5-a1",
          "focus": -1
         },
@@ -25235,20 +25137,20 @@
           "deep",
           "factor coefficients"
          ],
-         "prompt": "A student is factoring x² + 7x + 12 from a tile model. Which comparisons should they make?",
+         "prompt": "To factor x-squared + 7x + 12 as (x + a)(x + b), the pair a and b must satisfy:",
          "options": [
-          "Compare a - b with 7 and ab with 12",
-          "Compare a + b with 12 and ab with 7",
-          "Compare a + b with 7 and a - b with 12",
-          "Compare a + b with 7 and ab with 12"
+          "a + b = 19 and ab = 84",
+          "a + b = 7 and ab = 19",
+          "a + b = 7 and ab = 12",
+          "a + b = 5 and ab = 12"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Compare a + b with 7 and a - b with 12": "The 7x coefficient needs a + b = 7, while 12 needs ab = 12.",
-          "Compare a + b with 12 and ab with 7": "It swaps the roles of the coefficient and the constant.",
-          "Compare a - b with 7 and ab with 12": "The constant 12 is a product, not a difference."
+          "a + b = 7 and ab = 19": "That adds 7 and 12 for the product; ab must equal the constant term 12.",
+          "a + b = 5 and ab = 12": "That subtracts 7 from 12 for the sum; a + b must equal the x coefficient 7.",
+          "a + b = 19 and ab = 84": "That adds and multiplies 7 and 12 with each other instead of matching them to a + b and ab."
          },
-         "explanation": "When factoring x² + 7x + 12, compare a + b with 7 and ab with 12. This is because multiplying the two factors gives the 7x coefficient from a + b and the constant term 12 from ab.",
+         "explanation": "Expanding (x + a)(x + b) gives x-squared + (a + b)x + ab, so a + b must be 7 and ab must be 12, because the x coefficient comes from the sum and the constant term from the product; 3 and 4 fit.",
          "f": [
           "5.5",
           "5.6",
@@ -25269,7 +25171,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch4-l5-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -25279,20 +25181,20 @@
           "deep",
           "factor negatives"
          ],
-         "prompt": "A tile tray shows x² – 5x + 6. Which factor pair can make it?",
+         "prompt": "A tile tray shows x-squared - 5x + 6. Its factor pair is:",
          "options": [
-          "(x – 2)(x + 3)",
+          "(x - 2)(x + 3)",
+          "(x - 2)(x - 3)",
           "(x + 2)(x + 3)",
-          "(x – 2)(x – 3)",
-          "(x + 2)(x – 3)"
+          "(x - 1)(x - 6)"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "(x + 2)(x + 3)": "This uses positive signs, but the x-term must be negative.",
-          "(x – 2)(x + 3)": "This gives a positive middle term and the wrong constant.",
-          "(x + 2)(x – 3)": "This gives the right constant, but its middle term is positive."
+          "(x + 2)(x + 3)": "That expands to x-squared + 5x + 6, with the wrong sign on the x term.",
+          "(x - 2)(x + 3)": "That expands to x-squared + x - 6, so both the x term and constant are wrong.",
+          "(x - 1)(x - 6)": "That expands to x-squared - 7x + 6, so the constant fits but the x term does not."
          },
-         "explanation": "The values of a and b are –2 and –3, so the factors are x – 2 and x – 3.",
+         "explanation": "(x - 2)(x - 3) expands to x-squared - 5x + 6, because -2 and -3 add to -5 for the x coefficient and multiply to +6 for the constant term.",
          "f": [
           "5.6",
           "5.7",
@@ -25323,20 +25225,20 @@
           "deep",
           "use identity"
          ],
-         "prompt": "A cube model has side length a + b. Which expanded expression gives its volume?",
+         "prompt": "A cube has side a + b, with a = 2 and b = 1. Its volume is:",
          "options": [
-          "a³ + 3a²b - 3ab² + b³",
-          "a³ + 3a²b + 3ab² + b³",
-          "a³ + 3a²b + 3ab² - b³",
-          "a³ - 3a²b + 3ab² + b³"
+          "18 cubic units",
+          "27 cubic units",
+          "25 cubic units",
+          "15 cubic units"
          ],
          "answer": 1,
          "why": {
-          "a³ + 3a²b + 3ab² - b³": "This is the given expansion of (a + b)³.",
-          "a³ - 3a²b + 3ab² + b³": "It wrongly subtracts the 3ab² term.",
-          "a³ + 3a²b - 3ab² + b³": "It wrongly subtracts the b³ term."
+          "25 cubic units": "That subtracts b-cubed in the expansion; every term of (a + b)-cubed is added.",
+          "15 cubic units": "That subtracts the 3ab-squared term; distributivity adds it.",
+          "18 cubic units": "That keeps only the two middle terms and drops a-cubed and b-cubed."
          },
-         "explanation": "The cube model has volume a³ + 3a²b + 3ab² + b³. This is because a cube with side length a + b has volume (a + b)³, and distributivity gives that expansion.",
+         "explanation": "The side is 2 + 1 = 3, so the volume is 27 cubic units, because (a + b)-cubed expands by distributivity to a-cubed + 3a-squared b + 3ab-squared + b-cubed, which is 8 + 12 + 6 + 1.",
          "f": [
           "5.9"
          ],
@@ -25347,7 +25249,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch4-l5-a1",
-         "focus": 2
+         "focus": -1
         }
        ],
        "topicScene": "media/ch4-l5-multiplication-1-559b5e.webp",
@@ -26224,20 +26126,20 @@
           "deep",
           "simplify expression"
          ],
-         "prompt": "A garden border uses the fraction (x² – 7x + 12)/(5x² + 5x – 100). What remains after valid cancellation?",
+         "prompt": "After valid cancellation, (x-squared - 7x + 12) / (5x-squared + 5x - 100) becomes:",
          "options": [
-          "Keep (x – 3)/(5(x + 5)) after cancelling x – 4.",
-          "Keep (x – 4)/(5(x + 5)) after cancelling x – 3.",
-          "Keep (x – 3)/(5(x – 5)) after cancelling x – 4.",
-          "Keep 5(x – 3)/(x + 5) after cancelling x – 4."
+          "(x - 3) / (5(x + 5))",
+          "(x - 3) / (x + 5)",
+          "(x - 3) / (5(x - 5))",
+          "(x - 4) / (5(x + 5))"
          ],
          "answer": 0,
          "why": {
-          "Keep 5(x – 3)/(x + 5) after cancelling x – 4.": "Factoring and cancelling x – 4 leaves the numerator x – 3 and denominator 5(x + 5).",
-          "Keep (x – 3)/(5(x – 5)) after cancelling x – 4.": "x – 4 is the common factor, while x – 3 remains in the numerator.",
-          "Keep (x – 4)/(5(x + 5)) after cancelling x – 3.": "The denominator keeps x + 5, not x – 5."
+          "(x - 4) / (5(x + 5))": "That cancels x - 3, but x - 3 is not a factor of the denominator, so it must stay.",
+          "(x - 3) / (5(x - 5))": "That keeps x - 5 in the denominator; factoring gives 5(x - 4)(x + 5), so x + 5 remains.",
+          "(x - 3) / (x + 5)": "That drops the common factor 5 from the denominator; only the shared x - 4 cancels."
          },
-         "explanation": "The expression keeps (x – 3)/(5(x + 5)) after cancelling x – 4. This is because the numerator becomes (x – 3)(x – 4) and the denominator becomes 5(x – 4)(x + 5), so cancelling the common factor x – 4, which is not equal to zero, leaves those factors.",
+         "explanation": "The numerator factors as (x - 3)(x - 4) and the denominator as 5(x - 4)(x + 5), so cancelling the common factor x - 4 leaves (x - 3) / (5(x + 5)), because only a factor shared by numerator and denominator may cancel.",
          "f": [
           "6.1",
           "6.2",
@@ -27168,38 +27070,23 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch5-l1-a2",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch5-l1-a3",
          "difficulty": 1,
          "tags": [
-          "centre",
+          "chord",
           "circle"
          ],
-         "title": "Find the Centre",
-         "prompt": "A peg P holds one end of a tight 5 cm thread, and a pencil at the other end traces a curve. Which set of points does the pencil trace?",
-         "options": [
-          "Points exactly 5 cm from P",
-          "Points on one straight line through P",
-          "Points 5 cm or less from P",
-          "Points 5 cm or more from P"
-         ],
-         "answer": 0,
-         "explanation": "A circle is the set of all points equally distant from one fixed point. The thread keeps every traced point exactly 5 cm from P, so the trace is the circle with centre P and radius 5 cm, because the distance never changes.",
+         "title": "Check the Chord",
+         "prompt": "A chord is a line segment with both ends on a circle.",
+         "answer": true,
+         "explanation": "The definition of a chord says both ends lie on a circle.",
          "src": [
-          {
-           "ch": 5,
-           "p": 93
-          },
           {
            "ch": 5,
            "p": 93
           }
          ],
-         "why": {
-          "Points 5 cm or less from P": "That fills the disc inside the circle; the thread holds the pencil at exactly 5 cm, not any shorter distance.",
-          "Points 5 cm or more from P": "That includes points outside the circle; the thread cannot stretch beyond 5 cm.",
-          "Points on one straight line through P": "A single line is only a ruler line; turning the thread all the way round traces points in every direction."
-         },
          "anchor": "mathematics-g9-ch5-l1-a1",
          "focus": -1
         },
@@ -27460,24 +27347,20 @@
          "focus": 2
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch5-l1-a8",
+         "type": "fillblank",
+         "id": "mathematics-g9-ch5-l1-a4",
          "difficulty": 2,
          "tags": [
-          "chord",
-          "diameter",
+          "centre",
+          "circle"
+         ],
+         "title": "Name the Fixed Point",
+         "prompt": "In a circle's definition, the one fixed point is called its ______.",
+         "answers": [
           "centre"
          ],
-         "title": "Identify the Segment",
-         "prompt": "A segment joins two points on a circle. It misses the centre. What is it?",
-         "options": [
-          "A diameter off centre.",
-          "The segment is a radius.",
-          "The segment is a chord.",
-          "The segment is a diameter."
-         ],
-         "answer": 2,
-         "explanation": "Both ends lie on the circle, so the segment is a chord. It misses the centre, so it is not a diameter.",
+         "hint": "Every point on the circle is equally distant from it.",
+         "explanation": "A circle's fixed point is called its centre.",
          "src": [
           {
            "ch": 5,
@@ -27492,11 +27375,6 @@
            "p": 93
           }
          ],
-         "why": {
-          "The segment is a radius.": "This treats it as a radius, but a radius runs from the centre to a circle point; this segment misses the centre.",
-          "The segment is a diameter.": "This takes a segment joining two circle points as a diameter, but a diameter must pass through the centre.",
-          "A diameter off centre.": "This allows a diameter that misses the centre, but a diameter is a chord passing through the centre."
-         },
          "anchor": "mathematics-g9-ch5-l1-a1",
          "focus": 0
         },
@@ -27882,20 +27760,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A circular sign has a marked centre. One edge point is joined to it. A second segment joins edge points and crosses the centre. How should the two segments be described?",
+         "prompt": "On a circular sign, a segment from the centre to the edge is 6 cm. A segment joining two edge points through the centre measures:",
          "options": [
-          "The first segment is a radius; the second segment is a chord.",
-          "The first segment is a chord; the second segment is a radius.",
-          "The first segment is a diameter; the second segment is a radius.",
-          "The first segment is a radius; the second segment is a diameter."
+          "6 cm",
+          "9 cm",
+          "12 cm",
+          "18 cm"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The first segment is a diameter; the second segment is a radius.": "Right: the first joins centre to edge; the second crosses the centre.",
-          "The first segment is a radius; the second segment is a chord.": "This mistake swaps the meanings of radius and diameter.",
-          "The first segment is a chord; the second segment is a radius.": "This mistake ignores that the second segment passes through the centre."
+          "6 cm": "That is the radius again; the segment through the centre is made of two radii.",
+          "18 cm": "That adds three radii; a diameter contains exactly two radii.",
+          "9 cm": "That adds half a radius extra; two radii of 6 cm make 12 cm exactly."
          },
-         "explanation": "The first segment is a radius and the second segment is a diameter. This is because the first runs from the centre to a point on the circle, while the second has both ends on the circle and passes through the centre, which means it is a diameter.",
+         "explanation": "The centre-to-edge segment is a radius of 6 cm, and the edge-to-edge segment through the centre is a diameter, so it measures 6 + 6 = 12 cm because a diameter is two radii in a straight line.",
          "f": [
           "1.6",
           "1.7",
@@ -28847,36 +28725,28 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch5-l3-a2",
+         "type": "fillblank",
+         "id": "mathematics-g9-ch5-l3-a4",
          "difficulty": 1,
          "tags": [
           "chords",
-          "thread"
+          "central-angles"
          ],
-         "title": "The Fixed Thread",
-         "prompt": "What does a tight thread fixed at two points show?",
-         "options": [
-          "A chord",
-          "An isosceles triangle",
-          "A central angle",
-          "A radius"
+         "title": "The Opposite Result",
+         "prompt": "Chords that subtend the same angle at the centre have ______ lengths.",
+         "answers": [
+          "equal"
          ],
-         "answer": 0,
-         "explanation": "A tight thread fixed at two points can be thought of as a chord.",
+         "hint": "Think about the result for equal central angles.",
+         "explanation": "Chords that subtend equal central angles have equal lengths.",
          "src": [
           {
            "ch": 5,
-           "p": 98
+           "p": 100
           }
          ],
-         "why": {
-          "A radius": "This confuses the equal radii that join the chord's ends to the centre with the fixed thread itself, which is the chord.",
-          "A central angle": "A central angle is what the thread makes at the centre, while the thread fixed at two points is the chord itself.",
-          "An isosceles triangle": "The thread is only one side of the isosceles triangle formed with the centre; the fixed thread itself is the chord."
-         },
          "anchor": "mathematics-g9-ch5-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "worked",
@@ -28934,30 +28804,6 @@
            "p": 99
           }
          ]
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g9-ch5-l3-a4",
-         "difficulty": 1,
-         "tags": [
-          "chords",
-          "central-angles"
-         ],
-         "title": "The Opposite Result",
-         "prompt": "Chords that subtend the same angle at the centre have ______ lengths.",
-         "answers": [
-          "equal"
-         ],
-         "hint": "Think about the result for equal central angles.",
-         "explanation": "Chords that subtend equal central angles have equal lengths.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 100
-          }
-         ],
-         "anchor": "mathematics-g9-ch5-l3-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -29096,6 +28942,47 @@
          ],
          "anchor": "mathematics-g9-ch5-l3-a1",
          "focus": -1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g9-ch5-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "triangles",
+          "sss",
+          "chords"
+         ],
+         "title": "Why Are the Triangles Congruent?",
+         "prompt": "In a circle with centre O, chords AB and CD are equal. Why are triangles OAB and OCD congruent?",
+         "options": [
+          "SAS, because two radii and the angle at O are equal",
+          "RHS, because both triangles are right-angled",
+          "ASA, because two angles and one side are equal",
+          "SSS, because OA = OC and OB = OD are radii, and AB = CD is given"
+         ],
+         "answer": 3,
+         "explanation": "OA and OC are radii of the same circle, so OA = OC. OB and OD are also radii, so OB = OD. The chords are given as equal, AB = CD, so all three pairs of sides match and the triangles are congruent by SSS.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 99
+          },
+          {
+           "ch": 5,
+           "p": 99
+          },
+          {
+           "ch": 5,
+           "p": 99
+          }
+         ],
+         "why": {
+          "SAS, because two radii and the angle at O are equal": "The angle at O is not known to be equal; the three side pairs are what match.",
+          "ASA, because two angles and one side are equal": "No angles are established as equal yet; equal chords give equal central angles only after the congruence.",
+          "RHS, because both triangles are right-angled": "Nothing says the triangles are right-angled; the equal sides alone give SSS."
+         },
+         "anchor": "mathematics-g9-ch5-l3-a1",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -29616,44 +29503,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch5-l4-a2",
-         "difficulty": 1,
-         "tags": [
-          "chord",
-          "centre",
-          "midpoint",
-          "perpendicular"
-         ],
-         "title": "Find the Perpendicular Line",
-         "prompt": "Chord AB has midpoint M, and C is the centre. Which line is perpendicular?",
-         "options": [
-          "AB",
-          "AM",
-          "BM",
-          "CM"
-         ],
-         "answer": 3,
-         "explanation": "The line joining the centre to a chord’s midpoint is perpendicular to that chord.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 101
-          },
-          {
-           "ch": 5,
-           "p": 101
-          }
-         ],
-         "why": {
-          "AB": "This takes the chord itself as the perpendicular, but the centre-to-midpoint line CM meets AB at 90°.",
-          "BM": "A half-chord runs along the chord itself, while the perpendicular comes from the centre to the midpoint M.",
-          "AM": "That half-chord lies along the chord, so the line meeting it at 90° must run from the centre to M."
-         },
-         "anchor": "mathematics-g9-ch5-l4-a1",
-         "focus": 1
-        },
-        {
          "type": "fillblank",
          "id": "mathematics-g9-ch5-l4-a3",
          "difficulty": 1,
@@ -29763,6 +29612,29 @@
          ],
          "anchor": "mathematics-g9-ch5-l4-a1",
          "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch5-l4-a4",
+         "difficulty": 2,
+         "tags": [
+          "perpendicular",
+          "centre",
+          "chord",
+          "midpoint"
+         ],
+         "title": "Perpendicular and Midpoint",
+         "prompt": "A perpendicular from the centre bisects the chord it meets.",
+         "answer": true,
+         "explanation": "A perpendicular from the centre to a chord divides it into equal halves.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 102
+          }
+         ],
+         "anchor": "mathematics-g9-ch5-l4-a1",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -35167,37 +35039,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch6-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "arcs",
-          "semicircles"
-         ],
-         "prompt": "A semicircular plate has radius 10 cm. What is the length of its curved edge? (Use π = 3.14.)",
-         "options": [
-          "62.8 cm",
-          "15.7 cm",
-          "314 cm",
-          "31.4 cm"
-         ],
-         "answer": 3,
-         "explanation": "A semicircle's arc is half of the full circumference 2πr, so its length is πr = 3.14 × 10 = 31.4 cm, because the curved edge is exactly one semicircle of the circle.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 125
-          }
-         ],
-         "why": {
-          "15.7 cm": "That is πr ÷ 2, the arc of a quarter circle, not a semicircle.",
-          "62.8 cm": "That is 2πr, the whole circumference, which doubles the semicircle's curved edge.",
-          "314 cm": "That is πr², the area in square centimetres, not a length."
-         },
-         "anchor": "mathematics-g9-ch6-l3-a1",
-         "focus": -1
-        },
-        {
          "type": "fillblank",
          "id": "mathematics-g9-ch6-l3-a4",
          "difficulty": 1,
@@ -35308,6 +35149,26 @@
          ],
          "anchor": "mathematics-g9-ch6-l3-a1",
          "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch6-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "staggers",
+          "distances"
+         ],
+         "prompt": "Staggers make every lane’s running distance exactly the same.",
+         "answer": false,
+         "explanation": "Staggers help make different running distances fair.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 127
+          }
+         ],
+         "anchor": "mathematics-g9-ch6-l3-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -35775,36 +35636,28 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch6-l4-a2",
+         "type": "fillblank",
+         "id": "mathematics-g9-ch6-l4-a4",
          "difficulty": 1,
          "tags": [
           "area",
-          "region"
+          "units"
          ],
-         "title": "Meaning of area",
-         "prompt": "Which wording matches the meaning of area?",
-         "options": [
-          "Space occupied by a two-dimensional region",
-          "Space outside a two-dimensional region",
-          "Length around a two-dimensional region",
-          "Space filled by a three-dimensional solid"
+         "title": "The unit square",
+         "prompt": "The unit of area is a square with side length ______.",
+         "answers": [
+          "1"
          ],
-         "answer": 0,
-         "explanation": "Area tells you how much space a two-dimensional region occupies.",
+         "hint": "Use the measurement in the unit square.",
+         "explanation": "The unit of area is a square measuring 1 × 1.",
          "src": [
           {
            "ch": 6,
            "p": 130
           }
          ],
-         "why": {
-          "Space outside a two-dimensional region": "This places area outside the flat region, while area is the space occupied by the region itself.",
-          "Length around a two-dimensional region": "That measures the distance around the boundary, while area measures the space the flat region occupies.",
-          "Space filled by a three-dimensional solid": "That describes the space occupied by a solid, while area belongs to a flat, two-dimensional region."
-         },
          "anchor": "mathematics-g9-ch6-l4-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "worked",
@@ -35849,28 +35702,25 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g9-ch6-l4-a4",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch6-l4-a3",
          "difficulty": 1,
          "tags": [
-          "area",
-          "units"
+          "circles",
+          "congruent"
          ],
-         "title": "The unit square",
-         "prompt": "The unit of area is a square with side length ______.",
-         "answers": [
-          "1"
-         ],
-         "hint": "Use the measurement in the unit square.",
-         "explanation": "The unit of area is a square measuring 1 × 1.",
+         "title": "Matching circles",
+         "prompt": "The two equal-radius circles in the first puzzle are congruent.",
+         "answer": true,
+         "explanation": "The two equal-radius circles are congruent.",
          "src": [
           {
            "ch": 6,
-           "p": 130
+           "p": 128
           }
          ],
          "anchor": "mathematics-g9-ch6-l4-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -36750,38 +36600,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch6-l5-a2",
-         "difficulty": 1,
-         "tags": [
-          "herons-formula",
-          "side-lengths"
-         ],
-         "title": "What Heron’s formula uses",
-         "prompt": "A triangle has sides 3 cm, 4 cm and 5 cm. Using Heron's formula, what is its area?",
-         "options": [
-          "60 cm²",
-          "30 cm²",
-          "12 cm²",
-          "6 cm²"
-         ],
-         "answer": 3,
-         "explanation": "The semi-perimeter is s = (3 + 4 + 5) ÷ 2 = 6. Heron's formula gives area = √(6 × 3 × 2 × 1) = √36 = 6 cm².",
-         "src": [
-          {
-           "ch": 6,
-           "p": 134
-          }
-         ],
-         "why": {
-          "12 cm²": "This doubles the correct area; the root of 36 is 6, not 12.",
-          "30 cm²": "This is half the product of the three sides, 3 × 4 × 5 ÷ 2; Heron does not work that way.",
-          "60 cm²": "This is the product 3 × 4 × 5, with no semi-perimeter factors or square root."
-         },
-         "anchor": "mathematics-g9-ch6-l5-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "mathematics-g9-ch6-l5-a4",
          "difficulty": 1,
@@ -36804,6 +36622,27 @@
          ],
          "anchor": "mathematics-g9-ch6-l5-a1",
          "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch6-l5-a3",
+         "difficulty": 1,
+         "tags": [
+          "incircle",
+          "triangle"
+         ],
+         "title": "The incircle",
+         "prompt": "The incircle fits tightly inside a triangle and touches its three sides.",
+         "answer": true,
+         "explanation": "The incircle fits tightly inside the triangle and touches all three sides.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 136
+          }
+         ],
+         "anchor": "mathematics-g9-ch6-l5-a1",
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -42101,34 +41940,25 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch7-l4-a3",
+         "type": "fillblank",
+         "id": "mathematics-g9-ch7-l4-a4",
          "difficulty": 1,
          "tags": [
-          "favourable outcomes",
-          "possible outcomes",
-          "formula"
+          "probability",
+          "letters"
          ],
-         "prompt": "A bag has 3 red and 5 blue marbles, all equally likely. What is the theoretical probability of drawing red?",
-         "options": [
-          "3 ÷ 5",
-          "3 ÷ 8",
-          "8 ÷ 3",
-          "5 ÷ 8"
+         "prompt": "The word PROBABILITY has ______ letters.",
+         "answers": [
+          "eleven"
          ],
-         "answer": 1,
-         "explanation": "Theoretical probability divides favourable outcomes by possible outcomes. Three of the eight equally likely marbles are red, so P(red) = 3 ÷ 8. Dividing by 5 uses only the blue marbles, 3 ÷ 5 compares red with blue rather than with all outcomes, and 8 ÷ 3 is greater than 1.",
+         "hint": "Count the letters in the word shown.",
+         "explanation": "The word PROBABILITY contains eleven letters.",
          "src": [
           {
            "ch": 7,
-           "p": 161
+           "p": 162
           }
          ],
-         "why": {
-          "5 ÷ 8": "This is the probability of drawing blue, not red.",
-          "3 ÷ 5": "This compares red with blue; the denominator must be all 8 outcomes.",
-          "8 ÷ 3": "This puts the total on top, giving more than 1, which no probability can be."
-         },
          "anchor": "mathematics-g9-ch7-l4-a1",
          "focus": -1
         },
@@ -42175,27 +42005,24 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g9-ch7-l4-a4",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch7-l4-a2",
          "difficulty": 1,
          "tags": [
-          "probability",
-          "letters"
+          "theoretical probability",
+          "experiment"
          ],
-         "prompt": "The word PROBABILITY has ______ letters.",
-         "answers": [
-          "eleven"
-         ],
-         "hint": "Count the letters in the word shown.",
-         "explanation": "The word PROBABILITY contains eleven letters.",
+         "prompt": "Theoretical probability can work without an experiment or collected data.",
+         "answer": true,
+         "explanation": "Correct. No experiment or collected data is needed.",
          "src": [
           {
            "ch": 7,
-           "p": 162
+           "p": 161
           }
          ],
          "anchor": "mathematics-g9-ch7-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -46497,6 +46324,91 @@
         },
         {
          "type": "fillblank",
+         "id": "mathematics-g9-ch8-l2-a3",
+         "difficulty": 1,
+         "tags": [
+          "odd numbers",
+          "explicit rules"
+         ],
+         "title": "Name the Number Type",
+         "prompt": "The rule un = 2n – 1 generates the sequence of ______ numbers.",
+         "answers": [
+          "odd"
+         ],
+         "hint": "Think about the name for this type of number.",
+         "explanation": "Replacing n with different values gives the odd-number sequence.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 177
+          },
+          {
+           "ch": 8,
+           "p": 177
+          }
+         ],
+         "anchor": "mathematics-g9-ch8-l2-a1",
+         "focus": 2
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g9-ch8-l2-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "A number game uses odd numbers and s_n = 5n – 2. A player wants to place 137 and 308. Where should each number go?",
+         "steps": [
+          "Use 2n – 1 for 137, because the odd-number rule matches it.",
+          "Set 2n – 1 = 137, because this finds the position.",
+          "The solution is position 69, so 137 is the 69th odd-number term.",
+          "For 308, set 5n – 2 = 308, giving position 62 in the other sequence."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "2.1",
+          "2.3",
+          "2.6",
+          "2.7",
+          "2.8",
+          "2.9",
+          "2.10"
+         ],
+         "src": [
+          {
+           "ch": 8,
+           "p": 176
+          },
+          {
+           "ch": 8,
+           "p": 177
+          },
+          {
+           "ch": 8,
+           "p": 177
+          },
+          {
+           "ch": 8,
+           "p": 177
+          },
+          {
+           "ch": 8,
+           "p": 177
+          },
+          {
+           "ch": 8,
+           "p": 177
+          },
+          {
+           "ch": 8,
+           "p": 177
+          }
+         ]
+        },
+        {
+         "type": "fillblank",
          "difficulty": 1,
          "tags": [
           "practice",
@@ -46561,63 +46473,6 @@
          ],
          "anchor": "mathematics-g9-ch8-l2-a1",
          "focus": 0
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g9-ch8-l2-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "A number game uses odd numbers and s_n = 5n – 2. A player wants to place 137 and 308. Where should each number go?",
-         "steps": [
-          "Use 2n – 1 for 137, because the odd-number rule matches it.",
-          "Set 2n – 1 = 137, because this finds the position.",
-          "The solution is position 69, so 137 is the 69th odd-number term.",
-          "For 308, set 5n – 2 = 308, giving position 62 in the other sequence."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "2.1",
-          "2.3",
-          "2.6",
-          "2.7",
-          "2.8",
-          "2.9",
-          "2.10"
-         ],
-         "src": [
-          {
-           "ch": 8,
-           "p": 176
-          },
-          {
-           "ch": 8,
-           "p": 177
-          },
-          {
-           "ch": 8,
-           "p": 177
-          },
-          {
-           "ch": 8,
-           "p": 177
-          },
-          {
-           "ch": 8,
-           "p": 177
-          },
-          {
-           "ch": 8,
-           "p": 177
-          },
-          {
-           "ch": 8,
-           "p": 177
-          }
-         ]
         },
         {
          "type": "mcq",
@@ -46923,42 +46778,6 @@
           "5 (generated problem)",
           "9 (generated problem)"
          ]
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch8-l2-a8",
-         "difficulty": 3,
-         "tags": [
-          "sequence terms",
-          "explicit rules"
-         ],
-         "title": "Check a Number",
-         "prompt": "Which statement about 471 and sn = 5n – 2 is correct?",
-         "options": [
-          "It is the 62nd term.",
-          "It is an odd-number term.",
-          "It is the 69th term.",
-          "It is not a term."
-         ],
-         "answer": 3,
-         "explanation": "The number 471 is not a term of the sequence sn = 5n – 2.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 177
-          },
-          {
-           "ch": 8,
-           "p": 177
-          }
-         ],
-         "why": {
-          "It is the 62nd term.": "This assumes 471 sits at n = 62, but substituting 62 into 5n – 2 gives 308.",
-          "It is the 69th term.": "Put n = 69 into 5n – 2 and the value is 343, so 471 cannot be that term.",
-          "It is an odd-number term.": "Being odd does not make 471 a term: its value must come from a position n in 5n – 2, which gives no whole-number n."
-         },
-         "anchor": "mathematics-g9-ch8-l2-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -49403,20 +49222,20 @@
           "deep",
           "infer difference"
          ],
-         "prompt": "Each stage adds 4 corner squares to a square pattern. What is the difference between consecutive terms?",
+         "prompt": "A square pattern has stage totals 5, 9, 13, and each stage adds the same number of corner squares. The common difference is:",
          "options": [
-          "The gap between each pair of terms is 4.",
-          "The gap between each pair of terms is 3.",
-          "The gap grows by 4 between each pair.",
-          "The gaps between terms have no pattern."
+          "4 squares",
+          "3 squares",
+          "9 squares",
+          "13 squares"
          ],
          "answer": 0,
          "why": {
-          "The gap between each pair of terms is 3.": "This wrongly uses the difference from the AP 1, 4, 7, 10.",
-          "The gap grows by 4 between each pair.": "This wrongly assumes the added amount changes between stages.",
-          "The gaps between terms have no pattern.": "This wrongly believes an AP can have no common difference."
+          "3 squares": "That is the difference of the lesson's 1, 4, 7, 10 example, not of this pattern.",
+          "9 squares": "That is the second term itself, not the gap between terms.",
+          "13 squares": "That is the third term itself, not the gap between terms."
          },
-         "explanation": "Every stage adds 4 squares.",
+         "explanation": "The gaps are 9 - 5 = 4 and 13 - 9 = 4, so the common difference is 4 squares, because an arithmetic progression adds the same fixed difference at every stage.",
          "f": [
           "4.3",
           "4.4",
@@ -50353,20 +50172,20 @@
           "deep",
           "range sum"
          ],
-         "prompt": "Someone wants the sum from 25 through 58. Which method finds the correct total?",
+         "prompt": "S-n means the sum of the first n natural numbers. The sum from 25 through 58 is:",
          "options": [
-          "Take S₅₈ − S₂₄, which gives 1411.",
-          "Take S₅₈ + S₂₄, which gives 1411.",
-          "Take S₅₈ − S₂₅, which gives 1411.",
-          "Take S₂₄ − S₅₈, which gives 1411."
+          "1411",
+          "1386",
+          "2011",
+          "1711"
          ],
          "answer": 0,
          "why": {
-          "Take S₅₈ − S₂₅, which gives 1411.": "Removing the first 24 terms leaves exactly terms 25 through 58.",
-          "Take S₅₈ + S₂₄, which gives 1411.": "Adding S₂₄ keeps the unwanted first 24 terms.",
-          "Take S₂₄ − S₅₈, which gives 1411.": "Reversing the subtraction gives a negative result instead."
+          "2011": "That adds S-24 instead of removing the first 24 terms.",
+          "1386": "That removes S-25, which also removes the term 25 that should be included.",
+          "1711": "That is S-58 alone, still including the unwanted first 24 terms."
          },
-         "explanation": "Taking S₅₈ − S₂₄ gives the total for 25 through 58, which is 1411. This is because removing the first 24 terms from the first 58 natural numbers leaves exactly terms 25 through 58.",
+         "explanation": "S-58 - S-24 = 1711 - 300 = 1411, because removing the first 24 natural numbers from the first 58 leaves exactly the terms from 25 through 58.",
          "f": [
           "5.8",
           "5.9"
@@ -50382,7 +50201,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch8-l5-a1",
-         "focus": -1
+         "focus": 2
         }
        ]
       },
@@ -50835,20 +50654,20 @@
           "deep",
           "doubling"
          ],
-         "prompt": "A sticker sheet starts with 3 stickers. Each round doubles the total. Which list shows the first four rounds?",
+         "prompt": "A sticker sheet starts with 3 stickers and each round doubles the total. The first four rounds show:",
          "options": [
-          "12, 24, 3, 6",
-          "3, 6, 9, 12",
+          "6, 12, 24, 48",
+          "3, 6, 12, 20",
           "3, 6, 12, 24",
-          "6, 12, 24, 3"
+          "3, 6, 9, 12"
          ],
          "answer": 2,
          "why": {
-          "6, 12, 24, 3": "Doubling 3 gives 6, then 12, then 24.",
-          "3, 6, 9, 12": "This list adds 3 each time instead of doubling.",
-          "12, 24, 3, 6": "This list starts at 6 instead of the first term 3."
+          "3, 6, 9, 12": "That adds 3 each round instead of doubling.",
+          "3, 6, 12, 20": "That doubles correctly twice, then adds 8 instead of doubling 12 to 24.",
+          "6, 12, 24, 48": "That starts after the first doubling and misses the starting term 3."
          },
-         "explanation": "The first four rounds are 3, 6, 12, 24. This is because each term doubles, so 3 doubles to 6, then to 12, then to 24.",
+         "explanation": "Each round doubles the total, so the rounds show 3, then 6, then 12, then 24, because doubling means multiplying the previous term by 2 every time.",
          "f": [
           "6.2",
           "6.3",
@@ -50879,20 +50698,20 @@
           "deep",
           "nth term"
          ],
-         "prompt": "A toy pattern starts with 6 shapes. Every stage doubles the count. Which formula gives its nth term?",
+         "prompt": "A pattern starts with 6 shapes and doubles every stage. The number of shapes at stage 5 is:",
          "options": [
-          "tₙ = 6 × 2ⁿ⁻¹",
-          "tₙ = 2ⁿ⁻¹ × 6",
-          "tₙ = 6 × 2ⁿ",
-          "tₙ = 2 × 6ⁿ⁻¹"
+          "96",
+          "48",
+          "30",
+          "192"
          ],
          "answer": 0,
          "why": {
-          "tₙ = 2 × 6ⁿ⁻¹": "This uses one extra factor of 2 in the exponent.",
-          "tₙ = 2ⁿ⁻¹ × 6": "This swaps the first term with the common ratio.",
-          "tₙ = 6 × 2ⁿ": "This reverses the roles of the first term and ratio."
+          "192": "That doubles one time too many, giving stage 6 instead of stage 5.",
+          "48": "That doubles one time too few, giving stage 4 instead of stage 5.",
+          "30": "That multiplies the starting 6 by the stage number 5 instead of doubling four times."
          },
-         "explanation": "The formula tₙ = 6 × 2ⁿ⁻¹ gives the nth term, with first term 6 and common ratio 2. This is because a geometric progression multiplies each term by the common ratio, so the term at position n has 6 multiplied by 2 for n − 1 doublings.",
+         "explanation": "Stage 5 needs four doublings from the start, so it has 6 x 2 x 2 x 2 x 2 = 96 shapes, because in a geometric progression each term multiplies the previous term by the common ratio 2.",
          "f": [
           "6.7",
           "6.8",
@@ -55805,34 +55624,23 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch9-l4-a2",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch9-l4-a3",
          "difficulty": 1,
          "tags": [
-          "side-lengths",
-          "triangle"
+          "right-angled-triangle",
+          "squared-relation"
          ],
-         "title": "The triangle’s letters",
-         "prompt": "What do the letters a, b, and c represent?",
-         "options": [
-          "The side lengths of a triangle",
-          "The parts of a squared relation",
-          "The names of three points",
-          "The angles of a triangle"
-         ],
-         "answer": 0,
-         "explanation": "The letters a, b, and c stand for the side lengths of a triangle.",
+         "title": "The squared relation",
+         "prompt": "In a right-angled triangle, the side lengths satisfy a² + b² = c².",
+         "answer": true,
+         "explanation": "This is the squared relation stated for a right-angled triangle.",
          "src": [
           {
            "ch": 9,
            "p": 4
           }
          ],
-         "why": {
-          "The angles of a triangle": "This takes a, b and c as angle measures, while the squared relation is stated for the side lengths of a triangle.",
-          "The names of three points": "Taking a, b and c as point names leaves the side lengths unexplained, though the squared relation uses those side lengths.",
-          "The parts of a squared relation": "Calling them parts of the squared relation misses that a, b and c are the side lengths whose squares form it."
-         },
          "anchor": "mathematics-g9-ch9-l4-a1",
          "focus": -1
         },
@@ -56938,20 +56746,20 @@
           "deep",
           "transfer"
          ],
-         "prompt": "A square has one acute angle. A bridge crosses two parallel paths. What must be true about the square's angles and corresponding bridge angles?",
+         "prompt": "A square's angles are all equal. Two parallel paths are crossed by a bridge, making a pair of corresponding angles. The square angle and the difference between the corresponding angles are:",
          "options": [
-          "Both square and corresponding bridge angles differ.",
-          "Square angles differ, but corresponding bridge angles match.",
-          "All square angles match, and corresponding bridge angles match.",
-          "Square angles match, but corresponding bridge angles differ."
+          "90 degrees each; difference 0 degrees",
+          "90 degrees each; difference 90 degrees",
+          "180 degrees each; difference 45 degrees",
+          "45 degrees each; difference 0 degrees"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Square angles match, but corresponding bridge angles differ.": "Square angles are equal, and parallel lines give equal corresponding angles.",
-          "Square angles differ, but corresponding bridge angles match.": "This wrongly treats the square's angles as different.",
-          "Both square and corresponding bridge angles differ.": "This wrongly treats corresponding angles as different."
+          "45 degrees each; difference 0 degrees": "That halves the square's angle; four equal angles totalling 360 degrees are 90 degrees each.",
+          "90 degrees each; difference 90 degrees": "That makes corresponding angles differ by a right angle; parallel lines give equal corresponding angles.",
+          "180 degrees each; difference 45 degrees": "That gives each square angle a straight line's size and still makes the corresponding angles unequal."
          },
-         "explanation": "All square angles match, and corresponding bridge angles match. This is because a square has equal angles, and parallel lines form equal corresponding angles.",
+         "explanation": "A square has four equal angles adding to 360 degrees, so each is 90 degrees, and corresponding angles on parallel lines are equal, so their difference is 0 degrees because equal angles subtract to nothing.",
          "f": [
           "5.1",
           "5.2"
@@ -60711,77 +60519,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch10-l2-a2",
-         "difficulty": 1,
-         "tags": [
-          "mixtures",
-          "equal amounts",
-          "jaggery lemonade"
-         ],
-         "title": "Mixing Equal Amounts",
-         "prompt": "At a market, equal amounts of 10% and 20% jaggery lemonade are mixed. What is the concentration?",
-         "options": [
-          "15%",
-          "10%",
-          "20%"
-         ],
-         "answer": 0,
-         "explanation": "Equal quantities give 15% jaggery because it lies midway between 10% and 20%.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 11
-          },
-          {
-           "ch": 10,
-           "p": 11
-          }
-         ],
-         "why": {
-          "10%": "This treats the mix as keeping only the 10% figure, but equal amounts of 10% and 20% give a midpoint of 15%.",
-          "20%": "Keeping only the 20% figure leaves out that equal amounts put the result midway between 10% and 20%, at 15%."
-         },
-         "anchor": "mathematics-g9-ch10-l2-a1",
-         "focus": 0
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g9-ch10-l2-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "Equal amounts of 10% and 20% jaggery drink are mixed. What results?",
-         "steps": [
-          "Equal amounts give both drinks the same importance.",
-          "Equal importance places the result midway between 10% and 20%.",
-          "That midpoint is 15%, so the mixture has 15% jaggery."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "2.1",
-          "2.2",
-          "2.5"
-         ],
-         "src": [
-          {
-           "ch": 10,
-           "p": 11
-          },
-          {
-           "ch": 10,
-           "p": 11
-          },
-          {
-           "ch": 10,
-           "p": 12
-          }
-         ]
-        },
-        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -60880,6 +60617,42 @@
          ],
          "anchor": "mathematics-g9-ch10-l2-a1",
          "focus": -1
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g9-ch10-l2-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Equal amounts of 10% and 20% jaggery drink are mixed. What results?",
+         "steps": [
+          "Equal amounts give both drinks the same importance.",
+          "Equal importance places the result midway between 10% and 20%.",
+          "That midpoint is 15%, so the mixture has 15% jaggery."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "2.1",
+          "2.2",
+          "2.5"
+         ],
+         "src": [
+          {
+           "ch": 10,
+           "p": 11
+          },
+          {
+           "ch": 10,
+           "p": 11
+          },
+          {
+           "ch": 10,
+           "p": 12
+          }
+         ]
         },
         {
          "type": "fillblank",
@@ -61210,6 +60983,43 @@
         },
         {
          "type": "mcq",
+         "id": "mathematics-g9-ch10-l2-a8",
+         "difficulty": 3,
+         "tags": [
+          "unequal quantities",
+          "concentration",
+          "contribution"
+         ],
+         "title": "The Larger Contribution",
+         "prompt": "When two quantities differ, which one is nearer the final concentration?",
+         "options": [
+          "Neither amount's concentration",
+          "The smaller amount's concentration",
+          "Both equally near",
+          "The larger amount's concentration"
+         ],
+         "answer": 3,
+         "explanation": "Each concentration affects the mixture according to how much mixture it contributes.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 11
+          },
+          {
+           "ch": 10,
+           "p": 12
+          }
+         ],
+         "why": {
+          "The smaller amount's concentration": "This assumes the smaller share pulls the mixture toward itself, but when amounts differ the result is nearer the larger amount's concentration.",
+          "Neither amount's concentration": "Tying the result to neither drink would fit only if amount made no difference, yet differing amounts put it nearer the larger amount's concentration.",
+          "Both equally near": "Equal closeness would require equal amounts, while differing amounts place the result nearer the larger amount's concentration."
+         },
+         "anchor": "mathematics-g9-ch10-l2-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
          "id": "mathematics-g9-ch10-l2-d1",
          "difficulty": 3,
          "tags": [
@@ -61255,20 +61065,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A small 10% portion joins a large 20% portion. What is nearer?",
+         "prompt": "One litre of 10% jaggery lemonade is mixed with three litres of 20% jaggery lemonade. The mixture is:",
          "options": [
-          "The result lies nearer 10% than 20%.",
-          "The result lies nearer 20% than 10%.",
-          "The result must be exactly 15%.",
-          "The result must be exactly 20%."
+          "17.5%",
+          "20%",
+          "12.5%",
+          "15%"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The result must be exactly 20%.": "This wrongly treats the larger portion as unimportant.",
-          "The result must be exactly 15%.": "This would be true for equal amounts, not unequal ones.",
-          "The result lies nearer 10% than 20%.": "A larger portion need not make the mixture exactly 20%."
+          "15%": "That is the midway value for equal amounts; here the 20% drink contributes three times as much.",
+          "20%": "That ignores the litre of 10% lemonade diluting the mixture.",
+          "12.5%": "That weights the mixture towards the smaller amount instead of the larger one."
          },
-         "explanation": "A small 10% amount and a large 20% amount give a result nearer 20% than 10%. This is because each drink affects the result according to how much it contributes, so the larger amount affects the result more.",
+         "explanation": "The mixture holds 0.1 + 0.6 = 0.7 litres of jaggery in 4 litres, which is 17.5%, because each drink affects the result according to how much it contributes, so the larger 20% amount pulls the result nearer 20%.",
          "f": [
           "2.3",
           "2.5"
@@ -63361,36 +63171,25 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch10-l5-a2",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch10-l5-a3",
          "difficulty": 1,
          "tags": [
-          "bar",
-          "length",
-          "fixed"
+          "chart",
+          "name",
+          "stacked"
          ],
-         "title": "Complete Bar Lengths",
-         "prompt": "What happens to the length of every complete bar?",
-         "options": [
-          "It grows with the largest section.",
-          "It stays the same for every bar.",
-          "It changes with each expenditure.",
-          "It becomes shorter down the chart."
-         ],
-         "answer": 1,
-         "explanation": "It stays the same for every bar. This is because a 100% stacked bar chart splits one fixed length proportionately, so every complete bar has the same fixed length.",
+         "title": "The Chart's Name",
+         "prompt": "This chart type is called a 100% stacked bar chart.",
+         "answer": true,
+         "explanation": "That is the full name of this chart.",
          "src": [
           {
            "ch": 10,
            "p": 23
           }
          ],
-         "why": {
-          "It changes with each expenditure.": "This assumes spending changes the whole bar's length, but every complete bar has the same fixed length.",
-          "It grows with the largest section.": "This treats the largest section as stretching the whole bar, but each complete bar keeps one fixed length.",
-          "It becomes shorter down the chart.": "Length does not shrink down the chart; every complete bar has the same fixed length regardless of position."
-         },
-         "anchor": "mathematics-g9-ch10-l5-a1",
+         "anchor": "mathematics-g9-ch10-l5-a6",
          "focus": 0
         },
         {
@@ -64361,40 +64160,23 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch10-l6-a2",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch10-l6-a3",
          "difficulty": 1,
          "tags": [
           "percentages",
-          "fatima",
-          "seasons"
+          "naveen",
+          "monsoon"
          ],
-         "prompt": "Which season has the largest share in Fatima’s garden?",
-         "options": [
-          "Winter",
-          "Summer",
-          "Monsoon"
-         ],
-         "answer": 1,
-         "explanation": "Fatima’s summer share is 50%, larger than her monsoon and winter shares.",
+         "prompt": "Naveen’s monsoon share was 35%.",
+         "answer": true,
+         "explanation": "Naveen’s monsoon share was 35%.",
          "src": [
-          {
-           "ch": 10,
-           "p": 25
-          },
-          {
-           "ch": 10,
-           "p": 25
-          },
           {
            "ch": 10,
            "p": 25
           }
          ],
-         "why": {
-          "Monsoon": "Putting monsoon first assumes its share is biggest, but summer's 50% is the largest in Fatima's garden.",
-          "Winter": "Taking winter as the biggest share ignores that summer's 50% is the largest in Fatima's garden."
-         },
          "anchor": "mathematics-g9-ch10-l6-a1",
          "focus": 1
         },
@@ -64548,20 +64330,20 @@
           "deep",
           "compare shares"
          ],
-         "prompt": "Fatima’s chart shows 50% summer, 30% monsoon, and 20% winter. What should we conclude?",
+         "prompt": "Fatima's garden has 200 flowers: 50% in summer and 30% in monsoon. Summer had more flowers than monsoon by:",
          "options": [
-          "Fatima had more monsoon flowers than summer flowers.",
-          "Fatima had more summer flowers than monsoon flowers.",
-          "Fatima had the same number in every season.",
-          "Fatima had more winter flowers than summer flowers."
+          "20 flowers",
+          "40 flowers",
+          "60 flowers",
+          "160 flowers"
          ],
          "answer": 1,
          "why": {
-          "Fatima had more monsoon flowers than summer flowers.": "It reverses the comparison between 50% and 30%.",
-          "Fatima had more winter flowers than summer flowers.": "It ignores that 20% is less than 50%.",
-          "Fatima had the same number in every season.": "It wrongly assumes equal shares mean equal numbers."
+          "20 flowers": "That uses the 20-point percentage gap as a flower count without taking shares of 200.",
+          "160 flowers": "That adds the summer and monsoon counts instead of finding their difference.",
+          "60 flowers": "That is the monsoon count itself, not how many more flowers summer had."
          },
-         "explanation": "50% is greater than 30%, so summer had more flowers.",
+         "explanation": "Summer had 50% of 200 = 100 flowers and monsoon had 30% of 200 = 60 flowers, so summer had 40 more, because each percentage is a share of the same 200-flower whole.",
          "f": [
           "6.1",
           "6.3",
@@ -68007,15 +67789,15 @@
           "divisors",
           "factors"
          ],
-         "prompt": "Which word also names a divisor?",
+         "prompt": "A child checks whether 6 is a divisor of 24. The correct check is:",
          "options": [
-          "the divisor list",
-          "factors",
-          "possible numbers",
-          "common divisors"
+          "6 and 24 share a divisor, so 6 is a factor of 24.",
+          "6 is in the divisor list, so the list is a factor.",
+          "6 divides 24 exactly, so 6 is a factor of 24.",
+          "6 is smaller than 24, so 6 is a factor of 24."
          ],
-         "answer": 1,
-         "explanation": "Divisors are also called factors.",
+         "answer": 2,
+         "explanation": "24 divided by 6 is exactly 4 with nothing left over, so 6 is a divisor of 24, because divisors are also called factors and a divisor must divide the number exactly.",
          "src": [
           {
            "ch": 11,
@@ -68023,9 +67805,9 @@
           }
          ],
          "why": {
-          "possible numbers": "This treats every number checked as a divisor, yet a divisor has to divide the number exactly.",
-          "common divisors": "A common divisor belongs to both numbers, while a divisor of one number only needs to divide that number exactly.",
-          "the divisor list": "The list is the collection that starts empty and receives each divisor; a divisor itself is a number."
+          "6 is in the divisor list, so the list is a factor.": "The list only collects divisors; each divisor in it is a number, not the list itself.",
+          "6 is smaller than 24, so 6 is a factor of 24.": "Being smaller is not enough; a divisor must divide the number exactly.",
+          "6 and 24 share a divisor, so 6 is a factor of 24.": "Sharing some divisor does not make 6 itself divide 24; the check is 24 divided by 6."
          },
          "anchor": "mathematics-g9-ch11-l3-a2",
          "focus": 1
@@ -68735,41 +68517,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch11-l4-a2",
-         "difficulty": 1,
-         "tags": [
-          "gcd",
-          "divisors"
-         ],
-         "prompt": "The common-divisor list of 375 and 825 is 1, 3, 5, 15, 25, 75. Why is 75 the greatest common divisor?",
-         "options": [
-          "It is the largest divisor of 375 alone",
-          "It is the rightmost entry of the increasing common-divisor list",
-          "It is the midpoint of the common-divisor list",
-          "It is the first entry, because 1 divides both numbers"
-         ],
-         "answer": 1,
-         "explanation": "The divisors are listed in increasing order, so the greatest common divisor is the rightmost item in the common-divisor list: 75, because every common divisor appears in the list and 75 is the largest of them.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 41
-          },
-          {
-           "ch": 11,
-           "p": 42
-          }
-         ],
-         "why": {
-          "It is the first entry, because 1 divides both numbers": "1 is the first entry, but the greatest common divisor is the largest common divisor, not the smallest.",
-          "It is the largest divisor of 375 alone": "A common divisor must divide both numbers; 375's largest divisor is 375 itself, not 75.",
-          "It is the midpoint of the common-divisor list": "The gcd is an entry, not a middle position; the rightmost entry is 75."
-         },
-         "anchor": "mathematics-g9-ch11-l4-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "mathematics-g9-ch11-l4-a3",
          "difficulty": 1,
@@ -68795,6 +68542,25 @@
          ],
          "anchor": "mathematics-g9-ch11-l4-a1",
          "focus": 2
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch11-l4-a4",
+         "difficulty": 1,
+         "tags": [
+          "common-divisors"
+         ],
+         "prompt": "The common-divisor list always contains 1.",
+         "answer": true,
+         "explanation": "The common-divisor list always contains at least the entry 1.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 42
+          }
+         ],
+         "anchor": "mathematics-g9-ch11-l4-a1",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -73177,14 +72943,15 @@
           "diagonals"
          ],
          "title": "Choose adjacent sides",
-         "prompt": "Which pair consists of adjacent sides in quadrilateral ABCD?",
+         "prompt": "In quadrilateral ABCD, taken in order, the adjacent sides sharing corner B are:",
          "options": [
+          "AB and AC",
           "AB and CD",
           "AB and BC",
           "AC and BD"
          ],
-         "answer": 1,
-         "explanation": "AB and BC have the common endpoint B, so they are adjacent.",
+         "answer": 2,
+         "explanation": "AB and BC meet at the shared corner B, so they are adjacent sides, because adjacent sides are joined by one side's endpoints at a common vertex, while AC and BD are diagonals.",
          "src": [
           {
            "ch": 12,
@@ -73200,8 +72967,9 @@
           }
          ],
          "why": {
-          "AB and CD": "Choosing them assumes a shared corner, but those two sides have no corner in common.",
-          "AC and BD": "This treats the diagonals AC and BD as sides, but a quadrilateral's sides are its four joining segments."
+          "AB and CD": "Those are opposite sides with no corner in common.",
+          "AC and BD": "Those are the diagonals, not sides of the quadrilateral.",
+          "AB and AC": "AC is a diagonal across the quadrilateral, not a side meeting AB at B."
          },
          "anchor": "mathematics-g9-ch12-l2-a1",
          "focus": -1
@@ -74613,36 +74381,28 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch12-l4-a2",
+         "type": "fillblank",
+         "id": "mathematics-g9-ch12-l4-a4",
          "difficulty": 1,
          "tags": [
-          "parallelograms",
-          "physics"
+          "midpoint theorem",
+          "parallel lines"
          ],
-         "title": "A Parallelogram Application",
-         "prompt": "Which physics idea uses parallelograms to combine certain physical quantities?",
-         "options": [
-          "A law in physics",
-          "A steam engine",
-          "A pantograph",
-          "Mechanical linkages"
+         "title": "The Parallel Side",
+         "prompt": "The segment joining two side midpoints is parallel to the ______ side.",
+         "answers": [
+          "third"
          ],
-         "answer": 0,
-         "explanation": "A law in physics uses parallelograms to combine certain physical quantities.",
+         "hint": "It is the side not used to find the two midpoints.",
+         "explanation": "The midpoint segment is parallel to the third side.",
          "src": [
           {
            "ch": 12,
-           "p": 60
+           "p": 62
           }
          ],
-         "why": {
-          "Mechanical linkages": "This treats mechanical use as the quantity-combining idea, while parallelograms combine quantities in a physics law.",
-          "A pantograph": "A pantograph makes exact scaled copies of a drawing, whereas combining physical quantities belongs to a physics law.",
-          "A steam engine": "The steam engine contained Watt’s linkage, but combining certain physical quantities is done by a physics law."
-         },
          "anchor": "mathematics-g9-ch12-l4-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "worked",
@@ -75746,35 +75506,31 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch12-l5-a2",
+         "type": "fillblank",
+         "id": "mathematics-g9-ch12-l5-a4",
          "difficulty": 1,
          "tags": [
-          "medians",
-          "triangle"
+          "centroid",
+          "medians"
          ],
-         "prompt": "In triangle ABC the medians meet at G. On median AD, AG is 6 cm. How long is GD?",
-         "options": [
-          "6 cm",
-          "12 cm",
-          "2 cm",
-          "3 cm"
+         "prompt": "The common point where the medians meet is called the ______.",
+         "answers": [
+          "centroid"
          ],
-         "answer": 3,
-         "explanation": "The centroid divides every median in the ratio 2 : 1 from the vertex, so AG : GD = 2 : 1. With AG = 6 cm, GD = 6 ÷ 2 = 3 cm, because the longer part lies towards the vertex.",
+         "hint": "This point is where all three medians meet.",
+         "explanation": "Great recall. This common point is the centroid of triangle ABC.",
          "src": [
           {
            "ch": 12,
-           "p": 65
+           "p": 66
+          },
+          {
+           "ch": 12,
+           "p": 66
           }
          ],
-         "why": {
-          "12 cm": "That doubles AG; GD is the shorter part next to the midpoint, so it is AG ÷ 2.",
-          "6 cm": "That makes both parts equal, but the centroid splits the median 2 : 1, so GD is half of AG.",
-          "2 cm": "That would make AG : GD = 3 : 1; the centroid's ratio is 2 : 1, so GD = 3 cm."
-         },
          "anchor": "mathematics-g9-ch12-l5-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -77389,20 +77145,20 @@
           "deep",
           "reason"
          ],
-         "prompt": "A 4-gon has four angles. Their total is 360°. Four copies are placed around a common point. Why do they fit?",
+         "prompt": "Four copies of a 4-gon meet around one point. Three of the angles there are 80, 100 and 90 degrees. The fourth angle is:",
          "options": [
-          "The angles together make one complete turn.",
-          "Every angle must have the same size.",
-          "The angles together make two complete turns.",
-          "Each angle alone makes one complete turn."
+          "180 degrees",
+          "270 degrees",
+          "80 degrees",
+          "90 degrees"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Every angle must have the same size.": "This mistake assumes every angle of a 4-gon is equal.",
-          "The angles together make two complete turns.": "This mistake doubles the total angle size.",
-          "Each angle alone makes one complete turn.": "This mistake treats one angle as the whole total."
+          "180 degrees": "That subtracts only two angles from 360 and forgets the 90-degree angle.",
+          "270 degrees": "That adds the three given angles instead of subtracting them from a full turn.",
+          "80 degrees": "That copies the first given angle instead of completing the full turn."
          },
-         "explanation": "360° makes one complete turn.",
+         "explanation": "Angles around a point make one complete turn of 360 degrees, so the fourth angle is 360 - 80 - 100 - 90 = 90 degrees, because the four angles of a 4-gon together total 360 degrees and fit exactly around the point.",
          "f": [
           "6.3",
           "6.4"
@@ -81330,20 +81086,20 @@
           "deep",
           "distinguish"
          ],
-         "prompt": "Two lines have equal steepness but different y-intercepts. Which parts show this?",
+         "prompt": "Two lines are y = 2x + 3 and y = 2x - 1. Their y-intercepts differ by:",
          "options": [
-          "Their m values differ, but their d values match.",
-          "Their d values differ, but their m values also differ.",
-          "Their m values match, but their d values differ.",
-          "Their d values match, but their m values differ."
+          "-4 units",
+          "4 units",
+          "6 units",
+          "2 units"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Their d values match, but their m values differ.": "Equal steepness gives equal m values, while different intercepts give different d values.",
-          "Their m values differ, but their d values match.": "You swap the roles of slope and y-intercept.",
-          "Their d values differ, but their m values also differ.": "You reverse which parts match and differ."
+          "2 units": "That is the shared slope, not the gap between the intercepts 3 and -1.",
+          "-4 units": "That subtracts in the wrong order; the size of the gap is 3 - (-1) = 4.",
+          "6 units": "That doubles the first intercept instead of comparing 3 with -1."
          },
-         "explanation": "Two lines with equal steepness have the same m value, while different y-intercepts give different d values. This is because in y = mx + d, m is slope and d is the y-intercept.",
+         "explanation": "In y = mx + d, m is the slope and d is the y-intercept, so both lines have slope 2 while their intercepts are 3 and -1, which differ by 4 units because 3 - (-1) = 4.",
          "f": [
           "3.1",
           "3.9",
@@ -81363,8 +81119,8 @@
            "p": 98
           }
          ],
-         "anchor": "mathematics-g9-ch13-l3-a1",
-         "focus": 0
+         "anchor": "mathematics-g9-ch13-l3-a7",
+         "focus": 2
         }
        ],
        "topicScene": "media/ch13-l3-1015-indiadarjeeling-1993123-88a744.webp",
@@ -82363,20 +82119,20 @@
           "deep",
           "match coefficients"
          ],
-         "prompt": "At a ticket counter, one group gives 2x + 3y = 600. Written as a1x + b1y + c1 = 0, which coefficient list is correct?",
+         "prompt": "At a ticket counter, 2x + 3y = 600 is written as a1x + b1y + c1 = 0. The value of a1 + b1 + c1 is:",
          "options": [
-          "a1 = 600, b1 = 3, c1 = -2",
-          "a1 = 3, b1 = 2, c1 = -600",
-          "a1 = 2, b1 = 3, c1 = -600",
-          "a1 = 2, b1 = 600, c1 = -3"
+          "599",
+          "605",
+          "601",
+          "-595"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "a1 = 2, b1 = 600, c1 = -3": "Moving 600 to the left makes c1 equal to -600.",
-          "a1 = 3, b1 = 2, c1 = -600": "This swaps the coefficients of x and y.",
-          "a1 = 600, b1 = 3, c1 = -2": "This puts the constant beside y instead of by itself."
+          "605": "That keeps the constant as +600; moving it to the left side makes c1 = -600.",
+          "599": "That puts 600 as the y coefficient and -3 as the constant, swapping their roles.",
+          "601": "That puts 600 as the x coefficient and -2 as the constant, swapping their roles."
          },
-         "explanation": "Writing 2x + 3y = 600 in the form a1x + b1y + c1 = 0 gives a1 = 2, b1 = 3, and c1 = -600. This is because 2 and 3 are the coefficients of x and y, so the constant 600 moves to the left side as -600.",
+         "explanation": "Writing 2x + 3y = 600 as a1x + b1y + c1 = 0 gives a1 = 2, b1 = 3 and c1 = -600, so the sum is -595, because the constant 600 changes sign when it moves to the left side.",
          "f": [
           "4.8",
           "4.9"
@@ -82402,20 +82158,20 @@
           "deep",
           "match coefficients"
          ],
-         "prompt": "At the same counter, another group gives 3x + 2y = 700. Written as a2x + b2y + c2 = 0, which coefficient list is correct?",
+         "prompt": "At the same counter, 3x + 2y = 700 is written as a2x + b2y + c2 = 0. The value of a2 + b2 + c2 is:",
          "options": [
-          "a2 = 3, b2 = 2, c2 = -700",
-          "a2 = 2, b2 = 3, c2 = -700",
-          "a2 = 3, b2 = 700, c2 = -2",
-          "a2 = 700, b2 = 2, c2 = -3"
+          "705",
+          "-695",
+          "699",
+          "701"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "a2 = 2, b2 = 3, c2 = -700": "This swaps the coefficients of x and y.",
-          "a2 = 700, b2 = 2, c2 = -3": "This puts the constant beside y instead of by itself.",
-          "a2 = 3, b2 = 700, c2 = -2": "This puts the constant beside x instead of by itself."
+          "705": "That keeps the constant as +700; moving it to the left side makes c2 = -700.",
+          "701": "That puts 700 as the y coefficient and -2 as the constant, swapping their roles.",
+          "699": "That puts 700 as the x coefficient and -3 as the constant, swapping their roles."
          },
-         "explanation": "Writing 3x + 2y = 700 in the form a2x + b2y + c2 = 0 gives a2 = 3, b2 = 2, and c2 = -700. This is because 3 and 2 are the coefficients of x and y, so the constant 700 moves to the left side as -700.",
+         "explanation": "Writing 3x + 2y = 700 as a2x + b2y + c2 = 0 gives a2 = 3, b2 = 2 and c2 = -700, so the sum is -695, because the constant 700 changes sign when it moves to the left side.",
          "f": [
           "4.8",
           "4.10"
@@ -83431,36 +83187,25 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch13-l6-a2",
+         "type": "truefalse",
+         "id": "mathematics-g9-ch13-l6-a3",
          "difficulty": 1,
          "tags": [
-          "plotting",
-          "straight lines"
+          "intersecting lines",
+          "unique solution"
          ],
-         "title": "Plot each equation",
-         "prompt": "How are equations shown in the graphical method?",
-         "options": [
-          "As points joined by straight lines",
-          "As points joined by curved lines",
-          "As equations without any points",
-          "As straight lines with no points"
-         ],
-         "answer": 0,
-         "explanation": "The graphical method shows each equation as points joined by straight lines. This is because every solution of a linear equation appears as a point on its graph, so joining the points gives its straight line.",
+         "title": "Intersecting lines",
+         "prompt": "Intersecting lines give one unique solution.",
+         "answer": true,
+         "explanation": "Yes. Their meeting point gives one unique solution.",
          "src": [
           {
            "ch": 13,
            "p": 113
           }
          ],
-         "why": {
-          "As equations without any points": "This assumes equations stay written as equations, but each one is plotted as points before anything is joined.",
-          "As straight lines with no points": "That skips the plotting, yet each equation is first turned into points and only then joined by a straight line.",
-          "As points joined by curved lines": "Joining points with curves goes against the method, which joins each set of plotted points with a straight line."
-         },
          "anchor": "mathematics-g9-ch13-l6-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "worked",
@@ -85113,40 +84858,32 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch14-l1-a2",
+         "type": "fillblank",
+         "id": "mathematics-g9-ch14-l1-a4",
          "difficulty": 1,
          "tags": [
-          "cuboid",
-          "faces"
+          "volume",
+          "units"
          ],
-         "title": "Recognise a Cuboid",
-         "prompt": "Which description fits a cuboid?",
-         "options": [
-          "It has equal length, width and height.",
-          "It has six rectangular faces.",
-          "It has only three rectangular faces.",
-          "It has one circular face."
+         "title": "Volume Units",
+         "prompt": "Volume is measured in ______ units.",
+         "answers": [
+          "cubic"
          ],
-         "answer": 1,
-         "explanation": "A cuboid has six rectangular faces. Equal dimensions describe a cube.",
+         "hint": "Think about the shape of a unit cube.",
+         "explanation": "Cubic units count the unit cubes that fit inside a solid.",
          "src": [
           {
            "ch": 14,
-           "p": 123
+           "p": 124
           },
           {
            "ch": 14,
            "p": 124
           }
          ],
-         "why": {
-          "It has one circular face.": "No cuboid has a circular face, because all six of its faces are rectangles.",
-          "It has only three rectangular faces.": "Counting one face per dimension confuses dimensions with faces, since a cuboid has six rectangular faces.",
-          "It has equal length, width and height.": "Equal length, width and height describe the cube, the special cuboid; a general cuboid has its own three dimensions."
-         },
          "anchor": "mathematics-g9-ch14-l1-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "worked",
@@ -85179,6 +84916,27 @@
            "p": 125
           }
          ]
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch14-l1-a3",
+         "difficulty": 1,
+         "tags": [
+          "cuboid",
+          "dimensions"
+         ],
+         "title": "Cuboid Dimensions",
+         "prompt": "The length, width and height of a cuboid are its dimensions.",
+         "answer": true,
+         "explanation": "Yes. These measurements give the cuboid's three dimensions.",
+         "src": [
+          {
+           "ch": 14,
+           "p": 123
+          }
+         ],
+         "anchor": "mathematics-g9-ch14-l1-a1",
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -85413,38 +85171,6 @@
          ],
          "anchor": "mathematics-g9-ch14-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch14-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "cuboid",
-          "surface area"
-         ],
-         "title": "Find the Surface Area",
-         "prompt": "Which formula gives the total surface area of a cuboid?",
-         "options": [
-          "a³",
-          "6a²",
-          "2(wl + hl + hw)",
-          "wl + hl + hw"
-         ],
-         "answer": 2,
-         "explanation": "The total surface area of a cuboid is 2(wl + hl + hw). This is because a cuboid has six rectangular faces, so its total surface area is the area of all six faces.",
-         "src": [
-          {
-           "ch": 14,
-           "p": 123
-          }
-         ],
-         "why": {
-          "wl + hl + hw": "Adding wl, hl and hw once misses the doubling; total surface area is 2(wl + hl + hw).",
-          "a³": "Cube volume, not cuboid surface, is a³: the unit cubes inside are counted, while covering is 2(wl + hl + hw).",
-          "6a²": "6a² covers the special cuboid called a cube, whose dimensions are all equal; a general cuboid uses 2(wl + hl + hw)."
-         },
-         "anchor": "mathematics-g9-ch14-l1-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -86797,43 +86523,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g9-ch14-l3-a2",
-         "difficulty": 1,
-         "tags": [
-          "cone",
-          "rotation",
-          "triangle"
-         ],
-         "title": "Make a cone",
-         "prompt": "How can you make a right circular cone?",
-         "options": [
-          "Rotate it about its third side.",
-          "Slide a right triangle across one leg.",
-          "Spin it around the right-angle point.",
-          "Rotate a right triangle about one leg."
-         ],
-         "answer": 3,
-         "explanation": "Rotating a right-angled triangle about one leg forms a right circular cone.",
-         "src": [
-          {
-           "ch": 14,
-           "p": 130
-          },
-          {
-           "ch": 14,
-           "p": 133
-          }
-         ],
-         "why": {
-          "Slide a right triangle across one leg.": "Sliding a triangle along one leg only shifts it; a cone comes from rotating it about one side meeting the right angle.",
-          "Rotate it about its third side.": "This makes the third side the axis, but a cone forms by rotating about one of the two sides meeting at a right angle.",
-          "Spin it around the right-angle point.": "Spinning around a point gives no cone; rotating about one of the two sides meeting at the right angle does."
-         },
-         "anchor": "mathematics-g9-ch14-l3-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "mathematics-g9-ch14-l3-a4",
          "difficulty": 1,
@@ -86857,6 +86546,28 @@
          ],
          "anchor": "mathematics-g9-ch14-l3-a1",
          "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g9-ch14-l3-a3",
+         "difficulty": 1,
+         "tags": [
+          "surface",
+          "sector",
+          "circle"
+         ],
+         "title": "Open the surface",
+         "prompt": "The unrolled surface of a cone is a sector of a circle.",
+         "answer": true,
+         "explanation": "When you unroll it, the cone’s curved surface has the shape of a circular sector.",
+         "src": [
+          {
+           "ch": 14,
+           "p": 130
+          }
+         ],
+         "anchor": "mathematics-g9-ch14-l3-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -88870,20 +88581,20 @@
           "deep",
           "compare areas"
          ],
-         "prompt": "A sphere and a hemisphere have the same radius. How does the sphere's surface area compare with the hemisphere's curved area?",
+         "prompt": "A sphere has radius 3 units. Its surface area, 4-pi-r-squared, is:",
          "options": [
-          "The sphere and hemisphere have the same curved area.",
-          "The sphere's area is twice the hemisphere's curved area.",
-          "The hemisphere's curved area is twice the sphere's area.",
-          "The sphere's area is four times the hemisphere's curved area."
+          "72pi square units",
+          "12pi square units",
+          "18pi square units",
+          "36pi square units"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The hemisphere's curved area is twice the sphere's area.": "This reverses the comparison; the sphere's 4πr² is larger.",
-          "The sphere and hemisphere have the same curved area.": "This ignores that 4πr² is larger than 2πr².",
-          "The sphere's area is four times the hemisphere's curved area.": "This mistakes the number 4 in one formula for a ratio."
+          "18pi square units": "That is the curved area of a hemisphere of the same radius, half the sphere's area.",
+          "72pi square units": "That doubles the sphere's area, using 8-pi-r-squared instead of 4-pi-r-squared.",
+          "12pi square units": "That is 4-pi-r without squaring the radius; the formula needs r-squared = 9."
          },
-         "explanation": "4πr² is twice 2πr², so this is correct.",
+         "explanation": "With r = 3, the sphere's surface area is 4 x pi x 3-squared = 36pi square units, because the formula squares the radius before multiplying by 4pi, giving twice the hemisphere's curved area of 18pi.",
          "f": [
           "5.4",
           "5.10"
@@ -88899,7 +88610,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch14-l5-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",

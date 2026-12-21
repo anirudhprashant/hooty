@@ -383,15 +383,15 @@
           "only pair",
           "wonder"
          ],
-         "prompt": "Why is Papa searching everywhere so carefully?",
+         "prompt": "Papa has no spare spectacles. Why does losing this pair stop so much of his day?",
          "options": [
-          "He wants to find his keys",
-          "The spectacles were his only pair",
-          "The spectacles were a gift",
-          "He wants to tidy the room"
+          "He needs them to read, watch TV and cut vegetables",
+          "He needs them to find his keys and bag",
+          "He needs them because they were a gift",
+          "He needs them to tidy every room daily"
          ],
-         "answer": 1,
-         "explanation": "They were his only pair, so he wonders where they can be and keeps searching.",
+         "answer": 0,
+         "explanation": "They were his only pair, and without them Papa cannot read the newspaper, watch TV or cut the vegetables, so one lost pair stops several everyday jobs.",
          "src": [
           {
            "ch": 1,
@@ -402,8 +402,13 @@
            "p": 1
           }
          ],
+         "why": {
+          "He needs them to find his keys and bag": "Keys and a bag are not what he lost.",
+          "He needs them to tidy every room daily": "Tidying is not one of the jobs the poem lists.",
+          "He needs them because they were a gift": "The poem says they were his only pair, not a gift."
+         },
          "anchor": "english-g5-ch1-l1-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -467,20 +472,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "Papa cannot read today's newspaper. Why can he not read it?",
+         "prompt": "Papa holds the newspaper but cannot read it. Which missing thing explains that?",
          "options": [
-          "His closed window stops him from seeing.",
-          "His moved chair stops him from seeing.",
-          "His empty pockets stop him from seeing.",
-          "His lost spectacles stop him from seeing."
+          "His window, which is closed shut",
+          "His pockets, which are now empty",
+          "His chair, which he moved aside",
+          "His spectacles, which he has lost"
          ],
          "answer": 3,
          "why": {
-          "His empty pockets stop him from seeing.": "This mistake links empty pockets to poor eyesight.",
-          "His moved chair stops him from seeing.": "This mistake links a moved chair to poor eyesight.",
-          "His closed window stops him from seeing.": "This mistake links a closed window to poor eyesight."
+          "His chair, which he moved aside": "A chair does not help him see print.",
+          "His pockets, which are now empty": "Empty pockets do not change his eyesight.",
+          "His window, which is closed shut": "A closed window does not stop reading indoors."
          },
-         "explanation": "His lost spectacles stop him seeing the words.",
+         "explanation": "Papa cannot read without his spectacles, because they help him see the words, and he has lost his only pair.",
          "f": [
           "1.2",
           "1.4"
@@ -1143,27 +1148,35 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "english-g5-ch1-l3-a4",
+         "type": "mcq",
+         "id": "english-g5-ch1-l3-a2",
          "difficulty": 1,
          "tags": [
           "papa",
-          "happy"
+          "search"
          ],
-         "prompt": "Without his spectacles, Papa cannot read the ______.",
-         "answers": [
-          "newspaper"
+         "prompt": "Papa looks in his pockets, under his chair and near the window. Why do none of these places help?",
+         "options": [
+          "He searches too quickly to notice anything.",
+          "The spectacles fell behind the chair, out of reach.",
+          "Someone moved the spectacles while he was out.",
+          "The spectacles have been on his head the whole time."
          ],
-         "hint": "It comes every morning and Papa reads it.",
-         "explanation": "The poem says Papa cannot read the newspaper without his spectacles.",
+         "answer": 3,
+         "explanation": "Each place on Papa's list is somewhere a small thing could slip, but nothing is there because the spectacles never left his head. That is the joke of the poem: the search is careful and it still fails.",
          "src": [
           {
            "ch": 1,
            "p": 2
           }
          ],
+         "why": {
+          "The spectacles fell behind the chair, out of reach.": "This assumes the spectacles slipped behind the chair, but they stay on Papa's head the whole time.",
+          "He searches too quickly to notice anything.": "This blames the speed of the search, though the spectacles rest on Papa's head throughout.",
+          "Someone moved the spectacles while he was out.": "A person moving them cannot explain the search, because the spectacles stay on Papa's head the whole time."
+         },
          "anchor": "english-g5-ch1-l3-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -1419,20 +1432,20 @@
           "deep",
           "apply meaning"
          ],
-         "prompt": "A child finds a lost item at home and follows the text's list. What should the child do next?",
+         "prompt": "A friend helps you find your lost bottle. What does thanking the friend show?",
          "options": [
-          "Name who helped and thank that helper.",
-          "Name who helped and keep the helper's secret.",
-          "Name who helped and ask for some money.",
-          "Name who helped and tell the helper to leave."
+          "That the bottle was never lost",
+          "That you want money from them",
+          "That their help mattered to you",
+          "That they should leave at once"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Name who helped and ask for some money.": "This wrongly replaces gratitude with a request for money.",
-          "Name who helped and keep the helper's secret.": "This wrongly replaces gratitude with keeping a secret.",
-          "Name who helped and tell the helper to leave.": "This wrongly replaces gratitude with telling the helper to leave."
+          "That the bottle was never lost": "Thanking does not change that it was lost.",
+          "That you want money from them": "Gratitude is not a request for money.",
+          "That they should leave at once": "Thanking welcomes the helper; it does not send them away."
          },
-         "explanation": "The list asks for gratitude to the helper.",
+         "explanation": "Expressing gratitude shows the helper's help mattered, because thanking someone tells them you noticed and valued what they did.",
          "f": [
           "3.8",
           "3.9"
@@ -1731,15 +1744,15 @@
           "ascending",
           "animals"
          ],
-         "prompt": "Hen, Crow, Sparrow and Eagle are sorted by size in ascending order. Which bird comes last?",
+         "prompt": "Sparrow, Hen, Crow and Eagle go in ascending order. Why does Eagle come last?",
          "options": [
-          "Eagle",
-          "Hen",
-          "Crow",
-          "Sparrow"
+          "Eagle always comes first in a list",
+          "Ascending ends with the biggest one",
+          "Eagle is lightest of the four birds",
+          "Ascending ends with the smallest one"
          ],
-         "answer": 0,
-         "explanation": "The Eagle is the biggest bird, so it comes last in ascending order.",
+         "answer": 1,
+         "explanation": "Ascending order puts the smallest first and the biggest last, so the Eagle comes last because it is the biggest of these birds.",
          "src": [
           {
            "ch": 1,
@@ -1750,6 +1763,11 @@
            "p": 3
           }
          ],
+         "why": {
+          "Ascending ends with the smallest one": "Smallest comes first in ascending order.",
+          "Eagle is lightest of the four birds": "The Eagle is the biggest here, not the lightest.",
+          "Eagle always comes first in a list": "Position depends on size order, not the bird's name."
+         },
          "anchor": "english-g5-ch1-l4-a1",
          "focus": 1
         },
@@ -2094,6 +2112,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch1-l5-a2",
+         "difficulty": 1,
+         "tags": [
+          "spelling",
+          "water"
+         ],
+         "title": "Choose the Correct Spelling",
+         "prompt": "Which spelling is correct?",
+         "options": [
+          "watter",
+          "weter",
+          "watre",
+          "water"
+         ],
+         "answer": 3,
+         "explanation": "Water keeps one t and one e: wa-ter. Doubling the t gives 'watter' and changing the vowel gives 'weter', which is why neither of those matches the lesson's word list.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 5
+          }
+         ],
+         "why": {
+          "watter": "Doubling the middle consonant adds an extra letter; the correct spelling water has just one t.",
+          "weter": "Using an e in the middle ignores the a that belongs in the correct spelling water.",
+          "watre": "Putting the t after the r changes the letter order; the correct spelling water has t before r."
+         },
+         "anchor": "english-g5-ch1-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch1-l5-a4",
          "difficulty": 1,
@@ -2118,23 +2168,17 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch1-l5-a2",
+         "type": "truefalse",
+         "id": "english-g5-ch1-l5-a3",
          "difficulty": 1,
          "tags": [
           "spelling",
           "water"
          ],
-         "title": "Choose the Correct Spelling",
-         "prompt": "Which spelling is correct?",
-         "options": [
-          "watter",
-          "weter",
-          "watre",
-          "water"
-         ],
-         "answer": 3,
-         "explanation": "Water keeps one t and one e: wa-ter. Doubling the t gives 'watter' and changing the vowel gives 'weter', which is why neither of those matches the lesson's word list.",
+         "title": "Check the First Choice",
+         "prompt": "The first spelling choice is watter.",
+         "answer": true,
+         "explanation": "Yes! Watter is the first spelling choice.",
          "src": [
           {
            "ch": 1,
@@ -2143,27 +2187,6 @@
          ],
          "anchor": "english-g5-ch1-l5-a1",
          "focus": -1
-        },
-        {
-         "type": "truefalse",
-         "id": "english-g5-ch1-l5-a7",
-         "difficulty": 2,
-         "tags": [
-          "story",
-          "spectacles"
-         ],
-         "title": "Read the Story Carefully",
-         "prompt": "The story says he could find his spectacles last week.",
-         "answer": false,
-         "explanation": "Good check! The story says he could not find his spectacles last week.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "english-g5-ch1-l5-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -2183,6 +2206,32 @@
          ],
          "answer": 1,
          "explanation": "Around tells you where the search happened, so it is the preposition, because a preposition shows the place or time of the action; searched is the action and house is the place itself.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 6
+          }
+         ],
+         "why": {
+          "searched": "Searched is what Papa did; the preposition here is around.",
+          "house": "House is the place Papa searched; around is the preposition that shows where he looked.",
+          "Papa": "Papa is the person who searched; around is the word that acts as a preposition."
+         },
+         "anchor": "english-g5-ch1-l5-a1",
+         "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g5-ch1-l5-a7",
+         "difficulty": 2,
+         "tags": [
+          "story",
+          "spectacles"
+         ],
+         "title": "Read the Story Carefully",
+         "prompt": "The story says he could find his spectacles last week.",
+         "answer": false,
+         "explanation": "Good check! The story says he could not find his spectacles last week.",
          "src": [
           {
            "ch": 1,
@@ -2234,42 +2283,6 @@
          ],
          "anchor": "english-g5-ch1-l5-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch1-l5-a9",
-         "difficulty": 3,
-         "tags": [
-          "story",
-          "spectacles",
-          "last week"
-         ],
-         "title": "Answer from the Story",
-         "prompt": "Papa keeps his spectacles “at random places”. What problem does that habit cause?",
-         "options": [
-          "He loses his reading book too",
-          "He forgets how to read without them",
-          "He cannot find them when he needs them",
-          "He breaks them while searching"
-         ],
-         "answer": 2,
-         "explanation": "Random places change every day, so Papa has no fixed spot to look in, which means each search starts from nothing, because he cannot remember where he put them down.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 6
-          },
-          {
-           "ch": 1,
-           "p": 6
-          },
-          {
-           "ch": 1,
-           "p": 6
-          }
-         ],
-         "anchor": "english-g5-ch1-l5-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -2430,20 +2443,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "A balloon floats higher than the house. Which word tells where the balloon is?",
+         "prompt": "A balloon floats higher than the house. Why does 'above the house' fit best?",
          "options": [
-          "on the house",
-          "in the house",
-          "above the house",
-          "around the house"
+          "Above means inside something else",
+          "Above means touching the top surface",
+          "Above means on every side of it",
+          "Above means higher than something"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "on the house": "On means touching the top or surface of something.",
-          "in the house": "In means inside something.",
-          "around the house": "Around means on every side of something."
+          "Above means inside something else": "Inside is what 'in' means.",
+          "Above means touching the top surface": "Touching the top is what 'on' means.",
+          "Above means on every side of it": "On every side is what 'around' means."
          },
-         "explanation": "Above means higher than something.",
+         "explanation": "Above means higher than something, so a balloon floating higher than the house is above it, because it is not touching or inside the house.",
          "f": [
           "5.5",
           "5.6",
@@ -2656,23 +2669,28 @@
           "crossword",
           "clues"
          ],
-         "prompt": "One across clue says: Not far, it's............. Which word fits?",
+         "prompt": "In the listening task, teacher reads pair-peer and bed-bad. Which pair should you encircle?",
          "options": [
-          "near",
-          "under",
-          "far",
-          "high"
+          "pair-peer, because the words sound alike",
+          "Both pairs, because both were read aloud",
+          "bed-bad, because the words sound different",
+          "Neither pair, because listening is silent"
          ],
-         "answer": 0,
-         "explanation": "The clue says not far, so near is the word that fits. Well done if you spotted it!",
+         "answer": 2,
+         "explanation": "You encircle pairs in which words sound different, so bed-bad is the pair to mark, because pair-peer sounds alike.",
          "src": [
           {
            "ch": 1,
            "p": 6
           }
          ],
+         "why": {
+          "pair-peer, because the words sound alike": "Alike-sounding pairs are the ones you leave unmarked.",
+          "Both pairs, because both were read aloud": "Being read aloud is not the rule; different sounds are.",
+          "Neither pair, because listening is silent": "Listening carefully is exactly how you spot the difference."
+         },
          "anchor": "english-g5-ch1-l6-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -2804,6 +2822,65 @@
          ],
          "anchor": "english-g5-ch1-l6-a1",
          "focus": 2
+        },
+        {
+         "type": "matchpairs",
+         "id": "english-g5-ch1-l6-a8",
+         "difficulty": 3,
+         "tags": [
+          "crossword",
+          "writing",
+          "puzzle",
+          "riddle"
+         ],
+         "prompt": "Match each task with what you do in it.",
+         "pairs": [
+          [
+           "Crossword",
+           "Use the clues to fill it"
+          ],
+          [
+           "Writing task",
+           "Write the poem as a story"
+          ],
+          [
+           "Matchstick puzzle",
+           "Move 3 matchsticks to make 3 squares"
+          ],
+          [
+           "Red star game",
+           "Touch the star with the tip of your nose"
+          ],
+          [
+           "Riddle",
+           "It goes to the market"
+          ]
+         ],
+         "explanation": "Each task has its own instruction. Remember them and the fun pages become easy.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 6
+          },
+          {
+           "ch": 1,
+           "p": 8
+          },
+          {
+           "ch": 1,
+           "p": 9
+          },
+          {
+           "ch": 1,
+           "p": 9
+          },
+          {
+           "ch": 1,
+           "p": 10
+          }
+         ],
+         "anchor": "english-g5-ch1-l6-a1",
+         "focus": 3
         },
         {
          "type": "mcq",
@@ -3175,22 +3252,22 @@
           "case"
          ],
          "context": "A pupil is helping the father find his spectacles because he could not find them last week. He keeps them at random places, so the pupil turns to the spelling and prepositions lesson. The pupil completes the story with the correct prepositions, then returns to the spelling choices and encircles each word that is written correctly. The search then follows the text's guidance.",
-         "prompt": "The father keeps his spectacles at random places. Which preposition should the pupil use for a general search of the possible places?",
+         "prompt": "Father keeps spectacles at random places. Why search 'around' the house, not one spot?",
          "options": [
-          "above",
-          "around",
-          "among",
-          "after"
+          "Random places are always above doors",
+          "Around means inside one fixed drawer",
+          "Random places mean no single usual spot",
+          "Around means after every other place"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "among": "Among would describe a place inside a group.",
-          "above": "Above describes a higher position.",
-          "after": "After describes something later in sequence."
+          "Around means inside one fixed drawer": "Inside one place is 'in', not 'around'.",
+          "Random places are always above doors": "Random means changing places, not always above.",
+          "Around means after every other place": "After is about sequence, not searching places."
          },
-         "explanation": "Around fits a general search of possible places.",
+         "explanation": "He keeps them at random places, so a general search around the possible places fits, because there is no one usual spot to check.",
          "anchor": "english-g5-ch1-l5-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -3307,7 +3384,7 @@
         ],
         "prompt": "Papa is searching everywhere in the poem. What has he lost?",
         "options": [
-         "His pockets",
+         "His shoes",
          "His chair",
          "His spectacles",
          "His newspaper"
@@ -3328,6 +3405,11 @@
           "p": 1
          }
         ],
+        "why": {
+         "His newspaper": "Papa can't read the newspaper without his spectacles; what he lost is the spectacles themselves.",
+         "His chair": "He searched under his chair, so the chair itself was there; his spectacles are what went missing.",
+         "His shoes": "The pair of shoes only explains what pair means; Papa's only pair that he lost is his spectacles."
+        },
         "anchor": "english-g5-ch1-l1-t1",
         "focus": 3
        },
@@ -3405,6 +3487,11 @@
           "p": 1
          }
         ],
+        "why": {
+         "Under the chair": "Papa looks under the chair, but that is only one place he searches; the spectacles sit on his head.",
+         "Near the window": "Papa searches near the window, yet that search misses them; the spectacles rest on his head the whole time.",
+         "In his pocket": "Papa checks his pockets, but the spectacles are not there; they stay on his head the whole time."
+        },
         "anchor": "english-g5-ch1-l2-t1",
         "focus": 2
        },
@@ -3862,6 +3949,37 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch2-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "mango",
+          "guess"
+         ],
+         "prompt": "What did Gopi think had fallen from the tree?",
+         "options": [
+          "A stick",
+          "A bird",
+          "A mango",
+          "A leaf"
+         ],
+         "answer": 2,
+         "explanation": "Gopi thought that perhaps a mango had fallen from the tree. This is because he heard something fall with a thud in the garden, so a mango could have made that sound.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 11
+          }
+         ],
+         "why": {
+          "A leaf": "A leaf does not fit Gopi's guess; he thought a mango might have dropped from the tree.",
+          "A stick": "When Gopi wondered what had fallen, his guess was a mango from the tree, not a stick.",
+          "A bird": "Gopi never guessed a bird; when he wondered about the thud, he thought a mango had fallen from the tree."
+         },
+         "anchor": "english-g5-ch2-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch2-l1-a6",
          "difficulty": 2,
@@ -3936,29 +4054,42 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch2-l1-a5",
-         "difficulty": 2,
+         "id": "english-g5-ch2-l1-a9",
+         "difficulty": 3,
          "tags": [
-          "mango",
-          "guess"
+          "why",
+          "garden"
          ],
-         "prompt": "What did Gopi think had fallen from the tree?",
+         "prompt": "Gopi hears a rustle, then a thud in the garden. Why does he run out to look?",
          "options": [
-          "A stick",
-          "A bird",
-          "A mango",
-          "A leaf"
+          "He wants to finish his book outside",
+          "He wants to pick mangoes to eat",
+          "He wants to find what fell there",
+          "He wants to play near the fence"
          ],
          "answer": 2,
-         "explanation": "Gopi thought that perhaps a mango had fallen from the tree. This is because he heard something fall with a thud in the garden, so a mango could have made that sound.",
+         "explanation": "Gopi wondered what had fallen with a thud, so he ran into the garden to find out, because the sound needed an explanation.",
          "src": [
+          {
+           "ch": 2,
+           "p": 11
+          },
+          {
+           "ch": 2,
+           "p": 11
+          },
           {
            "ch": 2,
            "p": 11
           }
          ],
+         "why": {
+          "He wants to finish his book outside": "He put his book aside to search.",
+          "He wants to pick mangoes to eat": "He thought a mango might have fallen; eating was not the reason.",
+          "He wants to play near the fence": "He searched near the fence; play came later."
+         },
          "anchor": "english-g5-ch2-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -3986,40 +4117,6 @@
            "ch": 2,
            "p": 11
           },
-          {
-           "ch": 2,
-           "p": 11
-          },
-          {
-           "ch": 2,
-           "p": 11
-          },
-          {
-           "ch": 2,
-           "p": 11
-          }
-         ],
-         "anchor": "english-g5-ch2-l1-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch2-l1-a9",
-         "difficulty": 3,
-         "tags": [
-          "why",
-          "garden"
-         ],
-         "prompt": "Why did Gopi run into the garden?",
-         "options": [
-          "He wanted to finish his book outside",
-          "He wanted to find out what had fallen",
-          "He wanted to pick mangoes from the tree",
-          "He wanted to play near the fence"
-         ],
-         "answer": 1,
-         "explanation": "Gopi wondered what had fallen with a thud, so he ran to look for it.",
-         "src": [
           {
            "ch": 2,
            "p": 11
@@ -4088,20 +4185,20 @@
           "deep",
           "infer event"
          ],
-         "prompt": "Rustling passes, then a thud follows. What does this imply?",
+         "prompt": "First a rustle, then a thud. What do the two sounds together suggest?",
          "options": [
-          "A mango tree bent and then broke apart.",
-          "A moving thing fell and made the thud.",
-          "Gopi dropped his book and then stood up.",
-          "A person ran past and then entered the garden."
+          "Gopi dropped his book, then stood",
+          "A person ran past, then entered",
+          "Something moved, then fell down",
+          "A tree bent, then broke apart"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "A person ran past and then entered the garden.": "This assumes the sound came from a person.",
-          "A mango tree bent and then broke apart.": "This turns the sounds into a broken tree.",
-          "Gopi dropped his book and then stood up.": "This mixes Gopi's later actions with the earlier sounds."
+          "A tree bent, then broke apart": "No tree breaking is described in the story.",
+          "Gopi dropped his book, then stood": "Gopi put his book aside after hearing the sounds.",
+          "A person ran past, then entered": "No person is seen entering the garden."
          },
-         "explanation": "The sounds suggest that something moved and then fell.",
+         "explanation": "A rustle suggests movement and a thud suggests a fall, so together they suggest something moved and then fell, which is why Gopi went to look.",
          "f": [
           "1.3",
           "1.4"
@@ -4503,6 +4600,37 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch2-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "gopi",
+          "wonder"
+         ],
+         "prompt": "After picking up the white ball, Gopi peeped outside the gate. Why did he do that?",
+         "options": [
+          "He wanted a friend to play with",
+          "He was waiting for his mother",
+          "He hoped to spot the ball's owner",
+          "He was looking for his own ball"
+         ],
+         "answer": 2,
+         "explanation": "Gopi had just picked up a ball that was not his, so he looked for someone nearby, because the person who lost it might still be close enough to see.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 12
+          }
+         ],
+         "why": {
+          "He was waiting for his mother": "Her call came just after he peeped outside, with no sign he was waiting for her.",
+          "He wanted a friend to play with": "His peeping followed his wondering whose ball it was, and he saw no one outside.",
+          "He was looking for his own ball": "He had already picked up the white ball and was wondering whose it could be."
+         },
+         "anchor": "english-g5-ch2-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "dragorder",
          "id": "english-g5-ch2-l2-a8",
          "difficulty": 2,
@@ -4595,32 +4723,6 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch2-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "gopi",
-          "wonder"
-         ],
-         "prompt": "After picking up the white ball, Gopi peeped outside the gate. Why did he do that?",
-         "options": [
-          "He wanted a friend to play with",
-          "He was waiting for his mother",
-          "He hoped to spot the ball's owner",
-          "He was looking for his own ball"
-         ],
-         "answer": 2,
-         "explanation": "Gopi had just picked up a ball that was not his, so he looked for someone nearby, because the person who lost it might still be close enough to see.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 12
-          }
-         ],
-         "anchor": "english-g5-ch2-l2-a1",
-         "focus": 0
-        },
-        {
          "type": "truefalse",
          "id": "english-g5-ch2-l2-a7",
          "difficulty": 2,
@@ -4653,15 +4755,15 @@
           "hot",
           "inside"
          ],
-         "prompt": "Why did Gopi's mother tell him to come inside?",
+         "prompt": "Gopi peeps outside the gate and sees no one. Why does that leave a question open?",
          "options": [
-          "Because it was very hot",
-          "Because it was getting dark",
-          "Because the ball was broken",
-          "Because his friends were waiting"
+          "He still does not know whose ball it is",
+          "He now knows the ball is his own",
+          "He knows his mother lost the ball",
+          "He has found the owner at the gate"
          ],
          "answer": 0,
-         "explanation": "Right! His mother said it was very hot, so she told him to come inside.",
+         "explanation": "Gopi wondered whose ball it could be and could see no one outside the gate, so the owner was still unknown, which is why he kept asking later.",
          "src": [
           {
            "ch": 2,
@@ -4672,8 +4774,13 @@
            "p": 12
           }
          ],
+         "why": {
+          "He now knows the ball is his own": "He thought he could not keep it for himself.",
+          "He has found the owner at the gate": "He could see no one outside the gate.",
+          "He knows his mother lost the ball": "His mother only called him; the ball was not hers."
+         },
          "anchor": "english-g5-ch2-l2-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -4781,20 +4888,20 @@
           "deep",
           "word meaning"
          ],
-         "prompt": "“He peeped outside the gate.” What does “peeped” mean here?",
+         "prompt": "'He peeped outside the gate.' Why is 'peeped' different from 'walked out'?",
          "options": [
-          "He opened the gate and walked outside.",
-          "He shouted loudly for someone to come.",
-          "He closed the gate and went inside.",
-          "He looked outside without showing himself."
+          "Peeping is looking without showing yourself",
+          "Peeping is closing the gate behind you",
+          "Peeping is running through the gate fast",
+          "Peeping is shouting for someone to come"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "He opened the gate and walked outside.": "This wrongly treats peeping as opening the gate.",
-          "He shouted loudly for someone to come.": "This wrongly treats peeping as calling loudly for someone.",
-          "He closed the gate and went inside.": "This wrongly treats peeping as closing the gate and leaving."
+          "Peeping is shouting for someone to come": "Shouting is using your voice, not looking.",
+          "Peeping is closing the gate behind you": "Closing a gate is a hand action, not a look.",
+          "Peeping is running through the gate fast": "Running out would show himself fully."
          },
-         "explanation": "Peeping means looking outside carefully without being seen.",
+         "explanation": "Peeping means looking carefully without being seen, so Gopi checked outside the gate without showing himself, because he only wanted to spot the ball's owner.",
          "f": [
           "2.7",
           "2.8"
@@ -4810,7 +4917,7 @@
           }
          ],
          "anchor": "english-g5-ch2-l2-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -5116,6 +5223,38 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch2-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "manoj",
+          "ball",
+          "months"
+         ],
+         "prompt": "Gopi lay on the mat thinking he could not keep the ball. What does that thought show about him?",
+         "options": [
+          "He thinks the ball is useless",
+          "He wants to return it to its owner",
+          "He plans to sell the ball instead",
+          "He is too tired to play today"
+         ],
+         "answer": 1,
+         "explanation": "Deciding he cannot keep it shows Gopi means to give the ball back, because a lost thing belongs to the person who lost it, so he goes to ask his friends about it.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 12
+          }
+         ],
+         "why": {
+          "He is too tired to play today": "This takes the rest on the mat as tiredness, but his thought was about not keeping the ball.",
+          "He plans to sell the ball instead": "Refusing to keep the ball points to giving it back to its owner, not selling it for money.",
+          "He thinks the ball is useless": "He found a ball and chose not to keep it, which is about ownership, not uselessness."
+         },
+         "anchor": "english-g5-ch2-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch2-l3-a5",
          "difficulty": 2,
@@ -5223,33 +5362,6 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch2-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "manoj",
-          "ball",
-          "months"
-         ],
-         "prompt": "Gopi lay on the mat thinking he could not keep the ball. What does that thought show about him?",
-         "options": [
-          "He thinks the ball is useless",
-          "He wants to return it to its owner",
-          "He plans to sell the ball instead",
-          "He is too tired to play today"
-         ],
-         "answer": 1,
-         "explanation": "Deciding he cannot keep it shows Gopi means to give the ball back, because a lost thing belongs to the person who lost it, so he goes to ask his friends about it.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 12
-          }
-         ],
-         "anchor": "english-g5-ch2-l3-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
          "id": "english-g5-ch2-l3-a9",
          "difficulty": 3,
          "tags": [
@@ -5257,15 +5369,15 @@
           "ball",
           "why"
          ],
-         "prompt": "Why did Gopi ask his friends if anyone lost a ball recently?",
+         "prompt": "Gopi asks his hockey friends about a lost ball. Why ask them first?",
          "options": [
-          "He wanted to sell the ball for money",
-          "He wanted to find the ball's real owner",
-          "He wanted to play hockey with it",
-          "He wanted to buy a new ball"
+          "They can sell the ball for him quickly",
+          "They never lose anything at the playground",
+          "They gather to play hockey nearby regularly",
+          "They all want a new ball to keep"
          ],
-         "answer": 1,
-         "explanation": "Gopi asked his friends if anyone lost a ball recently to find the ball's real owner. This is because he thought he cannot keep the ball for himself.",
+         "answer": 2,
+         "explanation": "His friends gathered regularly at the nearby playground to play hockey, so one of them may have lost the ball, which makes them the right people to ask first.",
          "src": [
           {
            "ch": 2,
@@ -5280,8 +5392,13 @@
            "p": 12
           }
          ],
+         "why": {
+          "They can sell the ball for him quickly": "Gopi wanted the owner, not a buyer.",
+          "They all want a new ball to keep": "Wanting a ball does not make someone its owner.",
+          "They never lose anything at the playground": "If nobody lost it there, asking would be pointless."
+         },
          "anchor": "english-g5-ch2-l3-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -5745,7 +5862,7 @@
          ],
          "prompt": "Deepak boasted about a brand-new football. Why did everyone laugh when Gopi showed his ball?",
          "options": [
-          "Ramani said footballs are not real balls",
+          "Deepak's football was the ball Gopi took out",
           "The ball was an old hockey ball, not a football",
           "Deepak had left his own ball at home",
           "Gopi had hidden the football from Deepak"
@@ -5758,6 +5875,11 @@
            "p": 13
           }
          ],
+         "why": {
+          "Deepak had left his own ball at home": "Nothing says Deepak forgot his ball; he boasted about a brand-new football, while Gopi said he had found a hockey ball.",
+          "Gopi had hidden the football from Deepak": "This supposes Gopi kept Deepak's football out of sight, yet Gopi announced he had found a hockey ball before taking it out.",
+          "Deepak's football was the ball Gopi took out": "That treats the ball as Deepak's new football, but Gopi said he had found a hockey ball and then took it out."
+         },
          "anchor": "english-g5-ch2-l4-a1",
          "focus": 2
         },
@@ -5808,20 +5930,20 @@
           "deep",
           "infer feelings"
          ],
-         "prompt": "A boy says, “My father bought me a brand-new football yesterday.” How does he most likely feel?",
+         "prompt": "Deepak boasts about his brand-new football. Why does boasting show pride?",
          "options": [
-          "Happy and proud",
-          "Sad and disappointed",
-          "Angry and cross",
-          "Quiet and worried"
+          "He is sorry the football is brand-new",
+          "He is asking Gopi to return the ball",
+          "He wants everyone to notice his new thing",
+          "He wants to hide the football from friends"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Quiet and worried": "Boasting does not suggest that he is quiet or worried.",
-          "Sad and disappointed": "Boasting does not suggest that he feels sad or disappointed.",
-          "Angry and cross": "Boasting does not suggest that he feels angry or cross."
+          "He wants to hide the football from friends": "Boasting shows off; it does not hide.",
+          "He is sorry the football is brand-new": "Sorry is the opposite of boasting.",
+          "He is asking Gopi to return the ball": "Gopi's found ball was a hockey ball, not Deepak's football."
          },
-         "explanation": "Boasting about his new football suggests happiness and pride.",
+         "explanation": "Boasting means talking proudly about something, so Deepak wants everyone to notice his brand-new football, because he feels happy and proud of it.",
          "f": [
           "4.5"
          ],
@@ -6055,6 +6177,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch2-l5-a2",
+         "difficulty": 1,
+         "tags": [
+          "gopi",
+          "field"
+         ],
+         "prompt": "Who stood at the centre of the field?",
+         "options": [
+          "Gopi",
+          "Deepak",
+          "Manoj",
+          "Jay"
+         ],
+         "answer": 0,
+         "explanation": "Gopi stood at the centre of the field and held the hockey stick.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 13
+          }
+         ],
+         "why": {
+          "Manoj": "This places the goalkeeper at the middle, but Manoj went to the goalpost.",
+          "Jay": "Gopi is the one standing at the centre with his stick and the ball only went to Jay later.",
+          "Deepak": "That treats Deepak as the centre player but Gopi passed the ball to him from the centre."
+         },
+         "anchor": "english-g5-ch2-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch2-l5-a4",
          "difficulty": 1,
@@ -6126,36 +6279,6 @@
          ],
          "anchor": "english-g5-ch2-l5-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch2-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "gopi",
-          "stick"
-         ],
-         "prompt": "Gopi stands at the centre of the field with his stick. Why is the middle a good place for him?",
-         "options": [
-          "He can talk to the goalkeeper easily",
-          "He can stop every shot at the goalpost",
-          "He can rest while the others run",
-          "He can pass to players on every side"
-         ],
-         "answer": 3,
-         "explanation": "From the middle every teammate is within reach, so a pass can go to any side, because the centre is the same distance from all the players around him.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 13
-          },
-          {
-           "ch": 2,
-           "p": 13
-          }
-         ],
-         "anchor": "english-g5-ch2-l5-a1",
-         "focus": -1
         },
         {
          "type": "truefalse",
@@ -6661,6 +6784,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch2-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "ball",
+          "scooter"
+         ],
+         "prompt": "Where did the ball fall?",
+         "options": [
+          "Over the school wall",
+          "Into a puddle by the road",
+          "Into the basket of a scooter",
+          "Into a dustbin near the gate"
+         ],
+         "answer": 2,
+         "explanation": "The ball landed in the basket carried by a passing scooter. This is because Jay hit the ball very hard and it flew past the playground gate, so it fell into that basket.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 14
+          }
+         ],
+         "why": {
+          "Into a dustbin near the gate": "This puts the ball in a bin, but it fell into the basket of a passing scooter.",
+          "Over the school wall": "That treats the shot as clearing a wall, though the ball flew past the playground gate into a scooter basket.",
+          "Into a puddle by the road": "A puddle would mean the ball fell by the road, yet it fell into the basket of a passing scooter."
+         },
+         "anchor": "english-g5-ch2-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch2-l6-a4",
          "difficulty": 1,
@@ -6684,22 +6838,16 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch2-l6-a2",
+         "type": "truefalse",
+         "id": "english-g5-ch2-l6-a3",
          "difficulty": 1,
          "tags": [
-          "ball",
-          "scooter"
+          "jay",
+          "hit"
          ],
-         "prompt": "Where did the ball fall?",
-         "options": [
-          "Over the school wall",
-          "Into a puddle by the road",
-          "Into the basket of a scooter",
-          "Into a dustbin near the gate"
-         ],
-         "answer": 2,
-         "explanation": "The ball landed in the basket carried by a passing scooter. This is because Jay hit the ball very hard and it flew past the playground gate, so it fell into that basket.",
+         "prompt": "Jay hit the ball softly.",
+         "answer": false,
+         "explanation": "Jay hit the ball very hard. That is why it flew past the gate!",
          "src": [
           {
            "ch": 2,
@@ -6707,7 +6855,42 @@
           }
          ],
          "anchor": "english-g5-ch2-l6-a1",
-         "focus": 1
+         "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "english-g5-ch2-l6-a5",
+         "difficulty": 2,
+         "tags": [
+          "children",
+          "gate"
+         ],
+         "prompt": "Why did the children run to the gate?",
+         "options": [
+          "To call their teacher",
+          "To buy something to eat",
+          "To wave at the scooterist",
+          "To get their ball back"
+         ],
+         "answer": 3,
+         "explanation": "Their ball had gone past the gate, so they ran after it.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 14
+          },
+          {
+           "ch": 2,
+           "p": 14
+          }
+         ],
+         "why": {
+          "To wave at the scooterist": "Waving assumes they wanted to greet the rider, but they ran to the gate after their ball.",
+          "To buy something to eat": "Food has no place here: they ran to the gate because their ball had gone past it.",
+          "To call their teacher": "Calling a teacher is not the aim; the children went to the gate where the ball had flown."
+         },
+         "anchor": "english-g5-ch2-l6-a1",
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -6759,36 +6942,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch2-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "children",
-          "gate"
-         ],
-         "prompt": "Why did the children run to the gate?",
-         "options": [
-          "To call their teacher",
-          "To buy something to eat",
-          "To wave at the scooterist",
-          "To get their ball back"
-         ],
-         "answer": 3,
-         "explanation": "Their ball had gone past the gate, so they ran after it.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 14
-          },
-          {
-           "ch": 2,
-           "p": 14
-          }
-         ],
-         "anchor": "english-g5-ch2-l6-a1",
-         "focus": 2
-        },
-        {
          "type": "truefalse",
          "id": "english-g5-ch2-l6-a6",
          "difficulty": 2,
@@ -6799,44 +6952,6 @@
          "answer": false,
          "explanation": "The scooterist was unaware of what had happened. He just drove past.",
          "src": [
-          {
-           "ch": 2,
-           "p": 14
-          },
-          {
-           "ch": 2,
-           "p": 14
-          }
-         ],
-         "anchor": "english-g5-ch2-l6-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch2-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "children",
-          "laughter"
-         ],
-         "prompt": "The ball flew into a passing scooter's basket and vanished. Why did the children laugh instead of getting upset?",
-         "options": [
-          "The accident was so odd that it seemed funny",
-          "They had another ball to play with",
-          "They were tired of playing hockey",
-          "The scooterist soon brought it back"
-         ],
-         "answer": 0,
-         "explanation": "Nobody was at fault and the accident was wildly unlikely, so the children saw the funny side, because a ball landing in a stranger's basket is too strange to be a real loss.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 14
-          },
-          {
-           "ch": 2,
-           "p": 14
-          },
           {
            "ch": 2,
            "p": 14
@@ -7482,6 +7597,11 @@
           "p": 11
          }
         ],
+        "why": {
+         "A hockey ball": "That assumes he knew it was a ball at once, but his first guess was a mango fallen from the tree.",
+         "A bird's nest": "A thud in the garden might suggest a nest, yet Gopi's own first thought was a mango dropping from the tree.",
+         "A dry leaf heap": "He found a heap of dry leaves in the garden, but that was where the ball lay, not what fell with a thud."
+        },
         "anchor": "english-g5-ch2-l1-a1",
         "focus": 1
        },
@@ -7567,6 +7687,11 @@
           "p": 12
          }
         ],
+        "why": {
+         "Hide it under the leaves": "Hiding it would mean keeping it, and Gopi had already decided he could not keep the ball for himself.",
+         "Throw it over the gate": "Putting it outside the gate would abandon a ball he meant to ask his friends about that evening.",
+         "Give it to his mother": "His mother called him inside, but his plan was to ask around for the owner rather than hand the ball over."
+        },
         "anchor": "english-g5-ch2-l3-t1",
         "focus": 1
        },
@@ -7728,6 +7853,11 @@
           "p": 13
          }
         ],
+        "why": {
+         "He wanted to keep the ball": "He had already said he could not keep the ball; his concern was playing the game before dark.",
+         "He wanted to go home": "He had come to the playground to play hockey and urged the others to play before it got dark.",
+         "He wanted to give it to Ramani": "Ramani asked to see the ball, but Gopi's own words were about playing before it got dark."
+        },
         "anchor": "english-g5-ch2-l3-a1",
         "focus": -1
        },
@@ -7766,6 +7896,11 @@
           "p": 14
          }
         ],
+        "why": {
+         "They began to cry": "None of them cried; when the scooter and ball had disappeared, they looked at each other and laughed.",
+         "They ran after the scooter": "They ran to the gate, but the scooter and ball were already gone, so they looked at each other and laughed.",
+         "They went home sadly": "They looked at each other and burst into laughter at the gate, rather than going home sadly."
+        },
         "anchor": "english-g5-ch2-l6-a1",
         "focus": 2
        }
@@ -8004,6 +8139,37 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch3-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "clouds",
+          "prettier"
+         ],
+         "prompt": "The poem says clouds are prettier than boats and ships. Why does the poet think so?",
+         "options": [
+          "Boats and ships are too small to be seen",
+          "Clouds sail on seas, making them prettier",
+          "Clouds are painted in many bright colours",
+          "Clouds are free to drift across the whole sky"
+         ],
+         "answer": 3,
+         "explanation": "The poet lines the clouds up against boats and ships and finds the clouds lovelier, because they sail the open sky with nothing to hold them.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 27
+          }
+         ],
+         "why": {
+          "Clouds are painted in many bright colours": "The clouds are never described as bright colours; they sail across the sky and are called prettier.",
+          "Boats and ships are too small to be seen": "Size is not the point: boats sail on rivers and ships on seas, while clouds sail across the sky.",
+          "Clouds sail on seas, making them prettier": "Clouds sail across the sky, while ships are the ones that sail on seas."
+         },
+         "anchor": "english-g5-ch3-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch3-l1-a6",
          "difficulty": 2,
@@ -8055,32 +8221,6 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch3-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "clouds",
-          "prettier"
-         ],
-         "prompt": "The poem says clouds are prettier than boats and ships. Why does the poet think so?",
-         "options": [
-          "Boats and ships are too small to be seen",
-          "Clouds can carry people from place to place",
-          "Clouds are painted in many bright colours",
-          "Clouds are free to drift across the whole sky"
-         ],
-         "answer": 3,
-         "explanation": "The poet lines the clouds up against boats and ships and finds the clouds lovelier, because they sail the open sky with nothing to hold them.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 27
-          }
-         ],
-         "anchor": "english-g5-ch3-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "truefalse",
          "id": "english-g5-ch3-l1-a7",
          "difficulty": 2,
@@ -8098,6 +8238,41 @@
            "p": 27
           }
          ],
+         "anchor": "english-g5-ch3-l1-a1",
+         "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "english-g5-ch3-l1-a9",
+         "difficulty": 3,
+         "tags": [
+          "bow",
+          "trees"
+         ],
+         "prompt": "The poem calls the rainbow “a bow”. Why is that a good name for it?",
+         "options": [
+          "It curves across the sky like a bent bow",
+          "It is tied like a ribbon in the clouds",
+          "It builds a bridge across a river",
+          "It builds a road along the earth"
+         ],
+         "answer": 0,
+         "explanation": "A bow is a curved weapon, and the rainbow arches from earth to sky in the same curve, which is why the poem borrows the word for it.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 27
+          },
+          {
+           "ch": 3,
+           "p": 27
+          }
+         ],
+         "why": {
+          "It builds a bridge across a river": "The bow builds a road from earth to sky, not a bridge across a river.",
+          "It is tied like a ribbon in the clouds": "The bow is not tied like a ribbon in the clouds; it builds a road from earth to sky.",
+          "It builds a road along the earth": "The bow builds a road from earth up to the sky, not a road along the earth."
+         },
          "anchor": "english-g5-ch3-l1-a1",
          "focus": 1
         },
@@ -8137,36 +8312,6 @@
          ],
          "anchor": "english-g5-ch3-l1-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch3-l1-a9",
-         "difficulty": 3,
-         "tags": [
-          "bow",
-          "trees"
-         ],
-         "prompt": "The poem calls the rainbow “a bow”. Why is that a good name for it?",
-         "options": [
-          "It curves across the sky like a bent bow",
-          "It is tied like a ribbon in the clouds",
-          "It shoots arrows made of light",
-          "It makes a sound as it appears"
-         ],
-         "answer": 0,
-         "explanation": "A bow is a curved weapon, and the rainbow arches from earth to sky in the same curve, which is why the poem borrows the word for it.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 27
-          },
-          {
-           "ch": 3,
-           "p": 27
-          }
-         ],
-         "anchor": "english-g5-ch3-l1-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -8618,6 +8763,41 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch3-l2-a7",
+         "difficulty": 2,
+         "tags": [
+          "comprehension",
+          "these"
+         ],
+         "prompt": "What does the word 'these' do in the poem?",
+         "options": [
+          "It means different things in each stanza",
+          "It means only the trees",
+          "It means the same thing in both stanzas",
+          "It means only the bow"
+         ],
+         "answer": 0,
+         "explanation": "'These' points to different things in stanza one and stanza two. That is why the text asks what it means each time.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 28
+          },
+          {
+           "ch": 3,
+           "p": 28
+          }
+         ],
+         "why": {
+          "It means the same thing in both stanzas": "One fixed meaning for 'these' ignores the need to think what it means in each stanza.",
+          "It means only the bow": "Limiting 'these' to the bow is too narrow, because its meaning changes from stanza to stanza.",
+          "It means only the trees": "Restricting 'these' to the trees is too narrow, since its meaning changes from stanza to stanza."
+         },
+         "anchor": "english-g5-ch3-l2-a1",
+         "focus": 3
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch3-l2-a5",
          "difficulty": 2,
@@ -8678,36 +8858,6 @@
          ],
          "anchor": "english-g5-ch3-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch3-l2-a7",
-         "difficulty": 2,
-         "tags": [
-          "comprehension",
-          "these"
-         ],
-         "prompt": "What does the word 'these' do in the poem?",
-         "options": [
-          "It means different things in each stanza",
-          "It means only the trees",
-          "It means the same thing in both stanzas",
-          "It means only the bow"
-         ],
-         "answer": 0,
-         "explanation": "'These' points to different things in stanza one and stanza two. That is why the text asks what it means each time.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 28
-          },
-          {
-           "ch": 3,
-           "p": 28
-          }
-         ],
-         "anchor": "english-g5-ch3-l2-a1",
-         "focus": 3
         },
         {
          "type": "mcq",
@@ -9060,6 +9210,11 @@
            "p": 30
           }
          ],
+         "why": {
+          "chip": "Calling chip the odd one treats its ending sound as different, yet rhyming words end with the same sound, as ship, chip and trip do.",
+          "trip": "Picking trip as the non-rhyme assumes it ends differently, but rhyming words share their ending sound, and trip matches ship and chip.",
+          "ship": "That choice sets ship apart as having another ending, while rhyming words end with the same sound, like ship, chip and trip."
+         },
          "anchor": "english-g5-ch3-l3-a1",
          "focus": 1
         },
@@ -9421,6 +9576,11 @@
            "p": 31
           }
          ],
+         "why": {
+          "The words of the poem are all wrong": "Flat speaking does not make the words faulty, since the same poem can feel happy, angry, or surprised with a changed voice.",
+          "The poem is too short to read aloud": "This blames the length, but the same poem changes its feeling when spoken in a happy, angry, or surprised voice.",
+          "The child has read it too slowly": "Speed is not the issue here, because the same poem feels different in a happy, angry, or surprised voice."
+         },
          "anchor": "english-g5-ch3-l4-a1",
          "focus": -1
         },
@@ -9594,7 +9754,7 @@
          "options": [
           "Her shop has run out of handkerchiefs",
           "A happy child comes to share some crayons",
-          "A tiny mouse wants to buy a crayon",
+          "A mighty elephant buys crayons for sharing",
           "A mighty elephant wants to buy a handkerchief"
          ],
          "answer": 3,
@@ -9613,6 +9773,11 @@
            "p": 32
           }
          ],
+         "why": {
+          "A mighty elephant buys crayons for sharing": "Crayons and sharing belong to Colours, while Aachoo! follows a mighty elephant with a mighty cold who goes shopping.",
+          "A happy child comes to share some crayons": "That mixes up the two poems: crayons and sharing belong to Colours, and Aachoo! is about a mighty elephant with a cold who shops.",
+          "Her shop has run out of handkerchiefs": "This looks at shop stock, but Aachoo! is about a mighty elephant with a mighty cold who goes shopping."
+         },
          "anchor": "english-g5-ch3-l4-a1",
          "focus": 2
         },
@@ -9980,6 +10145,11 @@
            "p": 36
           }
          ],
+         "why": {
+          "bridge and river": "This assumes bridge joins river, but bridge is shown only as a word that can name and do.",
+          "table and chair": "Table teams with cloth to make tablecloth, so chair is not the partner shown for it.",
+          "note and page": "Note joins book to make notebook, so page is not the partner that teams up with note."
+         },
          "anchor": "english-g5-ch3-l5-a1",
          "focus": 1
         },
@@ -10366,35 +10536,31 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch3-l6-a6",
-         "difficulty": 2,
+         "type": "truefalse",
+         "id": "english-g5-ch3-l6-a3",
+         "difficulty": 1,
          "tags": [
-          "kitchen",
-          "food",
-          "colour",
-          "taste"
+          "vibgyor",
+          "violet",
+          "indigo"
          ],
-         "prompt": "A child spins a colour disc and it looks white. What does this show about white light?",
-         "options": [
-          "Spinning turns every colour into black.",
-          "White light contains just one colour.",
-          "White light contains many colours.",
-          "A colour disc only works in sunlight."
-         ],
-         "answer": 2,
-         "explanation": "When the disc spins the colours blend back into white, so the white disc shows that white light contains many colours.",
+         "prompt": "Violet and indigo come before blue in VIBGYOR.",
+         "answer": true,
+         "explanation": "V comes first, then I. B comes third.",
          "src": [
+          {
+           "ch": 3,
+           "p": 37
+          },
+          {
+           "ch": 3,
+           "p": 37
+          },
           {
            "ch": 3,
            "p": 37
           }
          ],
-         "why": {
-          "White light contains just one colour.": "The disc has many colours and still looks white, so a single colour cannot be the whole answer.",
-          "A colour disc only works in sunlight.": "The disc is about how colours mix, not about when it can be used.",
-          "Spinning turns every colour into black.": "If colours turned black, the spinning disc would not look white."
-         },
          "anchor": "english-g5-ch3-l6-a1",
          "focus": -1
         },
@@ -10515,6 +10681,11 @@
            "p": 40
           }
          ],
+         "why": {
+          "The disc has lost all its colours": "This assumes the disc loses its colours, but its white look shows white light is a mix of many colours.",
+          "Spinning makes the colours disappear": "This assumes spinning removes the colours, but the white look shows white light contains many colours.",
+          "Rain is needed to make colours": "This makes rain necessary for colour, yet a spinning disc shows white light already contains many colours."
+         },
          "anchor": "english-g5-ch3-l6-a1",
          "focus": -1
         },
@@ -10551,6 +10722,11 @@
            "p": 40
           }
          ],
+         "why": {
+          "Blue": "This puts blue just after green, but blue comes before green and yellow follows it.",
+          "Indigo": "This places indigo after green, but indigo is second in VIBGYOR, before blue and green.",
+          "Orange": "This treats orange as the next colour, but yellow follows green and orange comes after yellow."
+         },
          "anchor": "english-g5-ch3-l6-a1",
          "focus": 0
         },
@@ -11205,6 +11381,11 @@
           "p": 27
          }
         ],
+        "why": {
+         "On the seas": "That swaps the two vessels: boats sail on rivers, while ships are the ones that sail on seas.",
+         "Across the sky": "Clouds are what travel across the sky; boats keep to the rivers.",
+         "Over the trees": "Rising above the trees is the bow's work; boats sail along rivers."
+        },
         "anchor": "english-g5-ch3-l1-a1",
         "focus": 0
        },
@@ -11347,6 +11528,11 @@
           "p": 27
          }
         ],
+        "why": {
+         "The boats and ships": "Clouds are the ones called prettier than boats and ships; the bow is prettier than bridges.",
+         "The clouds": "The bow is called prettier than bridges, not clouds, which are compared with boats and ships.",
+         "The trees": "The bow rises higher than the trees, but its beauty is judged against bridges."
+        },
         "anchor": "english-g5-ch3-l2-t1",
         "focus": 1
        },
@@ -11454,7 +11640,7 @@
         "prompt": "In the poem Aachoo!, what did the elephant ask for instead of a handkerchief?",
         "options": [
          "A big towel",
-         "A new trunk",
+         "A shopping bag",
          "A sheet",
          "A blanket"
         ],
@@ -11747,23 +11933,17 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch4-l1-a2",
+         "type": "truefalse",
+         "id": "english-g5-ch4-l1-a3",
          "difficulty": 1,
          "tags": [
-          "cage",
-          "gold",
-          "parrot"
+          "merchant",
+          "village",
+          "quiet"
          ],
-         "prompt": "The merchant feeds the parrot well and keeps it in a cage of gold. Why is the parrot still unhappy?",
-         "options": [
-          "The cage is too small for it to sleep",
-          "It dislikes the food the merchant gives",
-          "It wants open skies and the freedom to fly",
-          "It wants the merchant to tell it stories"
-         ],
-         "answer": 2,
-         "explanation": "A gold cage is still a cage, so the parrot misses the open sky and flying, because food and comfort cannot replace the freedom it was born for.",
+         "prompt": "The merchant lived in a busy city.",
+         "answer": false,
+         "explanation": "Good effort. The merchant lived in a quiet village.",
          "src": [
           {
            "ch": 4,
@@ -11771,7 +11951,7 @@
           }
          ],
          "anchor": "english-g5-ch4-l1-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -11931,6 +12111,11 @@
            "p": 42
           }
          ],
+         "why": {
+          "He would have to sell the gold cage": "Selling the gold cage is beside the point: the merchant would miss the parrot that entertains him with stories and songs.",
+          "The parrot would take his stories away": "The parrot is the storyteller, so letting it go would take away the talkative companion that entertains the merchant.",
+          "He would need to buy another parrot": "Buying another parrot is no answer: the merchant's bond is with this talkative bird that entertains him with stories and songs."
+         },
          "anchor": "english-g5-ch4-l1-a1",
          "focus": 0
         },
@@ -12294,6 +12479,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch4-l2-a3",
+         "difficulty": 1,
+         "tags": [
+          "greetings",
+          "message"
+         ],
+         "title": "The Merchant's Gift",
+         "prompt": "What did the merchant give the parrots?",
+         "options": [
+          "his pet's greetings",
+          "a closed basket",
+          "a broken branch",
+          "a shiny coin"
+         ],
+         "answer": 0,
+         "explanation": "He passed on his pet's greetings, as the text describes.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 42
+          }
+         ],
+         "why": {
+          "a closed basket": "This imagines something carried to the parrots, but the merchant gave them his pet's greetings.",
+          "a broken branch": "A branch would be something handed over, while the merchant gave them his pet's greetings.",
+          "a shiny coin": "The merchant offered his pet's greetings; no coin changed hands."
+         },
+         "anchor": "english-g5-ch4-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch4-l2-a4",
          "difficulty": 1,
@@ -12314,6 +12531,42 @@
            "p": 42
           }
          ],
+         "anchor": "english-g5-ch4-l2-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "english-g5-ch4-l2-a7",
+         "difficulty": 2,
+         "tags": [
+          "pet",
+          "died"
+         ],
+         "title": "At Home",
+         "prompt": "The parrot dropped from its perch and lay still. Why did the merchant think it had died?",
+         "options": [
+          "The cage door was standing open",
+          "It had stopped singing the day before",
+          "It fell exactly as the forest parrot had fallen",
+          "It refused to eat its food that morning"
+         ],
+         "answer": 2,
+         "explanation": "The parrot copied the forest bird's fall so closely that the merchant read it as death, because a bird that drops like a stone and lies still looks dead.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 43
+          },
+          {
+           "ch": 4,
+           "p": 44
+          }
+         ],
+         "why": {
+          "It had stopped singing the day before": "The merchant had no earlier song in mind; his own parrot fell from its perch exactly like the forest parrot.",
+          "The cage door was standing open": "An open door would not decide it; the parrot had just dropped from its perch as the forest parrot did.",
+          "It refused to eat its food that morning": "Refusing food that morning would not explain it; the fall from the perch matched the forest parrot's fall."
+         },
          "anchor": "english-g5-ch4-l2-a1",
          "focus": 0
         },
@@ -12367,37 +12620,6 @@
          ],
          "anchor": "english-g5-ch4-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch4-l2-a7",
-         "difficulty": 2,
-         "tags": [
-          "pet",
-          "died"
-         ],
-         "title": "At Home",
-         "prompt": "The parrot dropped from its perch and lay still. Why did the merchant think it had died?",
-         "options": [
-          "The cage door was standing open",
-          "It had stopped singing the day before",
-          "It fell exactly as the forest parrot had fallen",
-          "It refused to eat its food that morning"
-         ],
-         "answer": 2,
-         "explanation": "The parrot copied the forest bird's fall so closely that the merchant read it as death, because a bird that drops like a stone and lies still looks dead.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 43
-          },
-          {
-           "ch": 4,
-           "p": 44
-          }
-         ],
-         "anchor": "english-g5-ch4-l2-a1",
-         "focus": 0
         },
         {
          "type": "truefalse",
@@ -12455,33 +12677,6 @@
            "ch": 4,
            "p": 44
           },
-          {
-           "ch": 4,
-           "p": 44
-          }
-         ],
-         "anchor": "english-g5-ch4-l2-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch4-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "escape",
-          "friend"
-         ],
-         "title": "How Did It Escape?",
-         "prompt": "The parrot lay still until the merchant opened the cage. Why did it wait?",
-         "options": [
-          "It wanted the merchant to feed it",
-          "It needed the door open to fly free",
-          "It had forgotten how to fly",
-          "It was too weak to stand up"
-         ],
-         "answer": 1,
-         "explanation": "The trick only works if the cage is opened, so the parrot plays dead until the door is free, because its friend had taught it that escape needs an open door.",
-         "src": [
           {
            "ch": 4,
            "p": 44
@@ -12830,6 +13025,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch4-l3-a3",
+         "difficulty": 1,
+         "tags": [
+          "snow",
+          "home"
+         ],
+         "prompt": "What did the writer see around his home?",
+         "options": [
+          "Leaves",
+          "Rain",
+          "Snow",
+          "Smoke"
+         ],
+         "answer": 2,
+         "explanation": "The writer saw snow around his home.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 46
+          }
+         ],
+         "why": {
+          "Leaves": "Leaves suggest autumn, but the walk begins on a winter morning with snow around the home.",
+          "Rain": "Rain would mean wet weather, yet the morning is a winter one with snow around the home.",
+          "Smoke": "Smoke points to a fire, while what the writer sees around the home is snow."
+         },
+         "anchor": "english-g5-ch4-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch4-l3-a4",
          "difficulty": 1,
@@ -12851,6 +13077,42 @@
          ],
          "anchor": "english-g5-ch4-l3-a1",
          "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "english-g5-ch4-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "puppy",
+          "pain",
+          "collapse"
+         ],
+         "prompt": "Why did the writer take the puppy home?",
+         "options": [
+          "It was in pain and about to collapse.",
+          "It was barking near the writer's shop.",
+          "It was walking beside the writer.",
+          "It was hiding under the snow."
+         ],
+         "answer": 0,
+         "explanation": "The writer took the puppy home to get good care. This is because the puppy was in pain and may collapse, so it needed care to remove its pain.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 46
+          },
+          {
+           "ch": 4,
+           "p": 46
+          }
+         ],
+         "why": {
+          "It was hiding under the snow.": "Hiding under snow would keep it out of sight, but the writer notices the injured puppy while walking uphill.",
+          "It was walking beside the writer.": "Walking beside the writer suggests companionship, but the puppy is noticed as injured, in pain and likely to collapse.",
+          "It was barking near the writer's shop.": "Barking would point to noise, but the writer takes the puppy home because it is in pain and may collapse."
+         },
+         "anchor": "english-g5-ch4-l3-a1",
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -12927,37 +13189,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch4-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "puppy",
-          "pain",
-          "collapse"
-         ],
-         "prompt": "Why did the writer take the puppy home?",
-         "options": [
-          "It was in pain and about to collapse.",
-          "It was barking near the writer's shop.",
-          "It was walking beside the writer.",
-          "It was hiding under the snow."
-         ],
-         "answer": 0,
-         "explanation": "The writer took the puppy home to get good care. This is because the puppy was in pain and may collapse, so it needed care to remove its pain.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 46
-          },
-          {
-           "ch": 4,
-           "p": 46
-          }
-         ],
-         "anchor": "english-g5-ch4-l3-a1",
-         "focus": 1
-        },
-        {
          "type": "dragorder",
          "id": "english-g5-ch4-l3-a9",
          "difficulty": 3,
@@ -12995,37 +13226,6 @@
          ],
          "anchor": "english-g5-ch4-l3-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch4-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "collective nouns",
-          "parrots",
-          "flight"
-         ],
-         "prompt": "Which phrase names a group of parrots correctly?",
-         "options": [
-          "a bouquet of parrots",
-          "an army of parrots",
-          "a pack of parrots",
-          "a flight of parrots"
-         ],
-         "answer": 3,
-         "explanation": "The lesson's list gives flight for a group of parrots, because they fly together. A pack goes with wolves, an army with ants or soldiers, and a bouquet with flowers, which is what makes collective nouns worth learning.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 46
-          },
-          {
-           "ch": 4,
-           "p": 46
-          }
-         ],
-         "anchor": "english-g5-ch4-l3-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -13343,6 +13543,39 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch4-l4-a3",
+         "difficulty": 1,
+         "tags": [
+          "present perfect",
+          "grammar",
+          "recent past"
+         ],
+         "title": "Choose the meaning",
+         "prompt": "Which sentence tells about a recent action that still matters now?",
+         "options": [
+          "I finish my homework every day",
+          "I finished my homework yesterday",
+          "I will finish my homework tonight",
+          "I have just finished my homework"
+         ],
+         "answer": 3,
+         "explanation": "“I have just finished” joins have with the past participle to show a recent action whose result still counts, which is the present perfect, because the effect is present even though the action is past.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 47
+          }
+         ],
+         "why": {
+          "I finished my homework yesterday": "Putting the action at yesterday leaves out has or have, which the recent-action pattern needs before the verb.",
+          "I will finish my homework tonight": "The finishing is still to come tonight, while a recent past action uses has or have before the verb.",
+          "I finish my homework every day": "That describes a daily habit, not the has/have pattern for a recent action."
+         },
+         "anchor": "english-g5-ch4-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch4-l4-a4",
          "difficulty": 1,
@@ -13373,34 +13606,6 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch4-l4-a3",
-         "difficulty": 1,
-         "tags": [
-          "present perfect",
-          "grammar",
-          "recent past"
-         ],
-         "title": "Choose the meaning",
-         "prompt": "Which sentence tells about a recent action that still matters now?",
-         "options": [
-          "I finish my homework every day",
-          "I finished my homework yesterday",
-          "I will finish my homework tonight",
-          "I have just finished my homework"
-         ],
-         "answer": 3,
-         "explanation": "“I have just finished” joins have with the past participle to show a recent action whose result still counts, which is the present perfect, because the effect is present even though the action is past.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 47
-          }
-         ],
-         "anchor": "english-g5-ch4-l4-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
          "id": "english-g5-ch4-l4-a6",
          "difficulty": 2,
          "tags": [
@@ -13411,10 +13616,10 @@
          "title": "What do birds have?",
          "prompt": "Birds have feathers and wings. What can a bird do because of them that a fish cannot?",
          "options": [
-          "Breathe under water",
+          "Become endangered",
           "Rise up into the air",
           "Sleep through the winter",
-          "Grow a hard shell"
+          "Have just come"
          ],
          "answer": 1,
          "explanation": "Wings push against air and lift the bird up, while a fish's fins push against water. That is why the fish stays in the water and never rises into the sky.",
@@ -13424,6 +13629,11 @@
            "p": 48
           }
          ],
+         "why": {
+          "Become endangered": "Many bird species have become endangered, but becoming endangered is not something feathers and wings let a bird do.",
+          "Have just come": "Coming recently is what 'have come' shows, not what feathers and wings let a bird do.",
+          "Sleep through the winter": "Sleeping through winter is not what feathers and wings provide; they are bird features, not a winter habit."
+         },
          "anchor": "english-g5-ch4-l4-a1",
          "focus": -1
         },
@@ -13945,7 +14155,7 @@
           "The “oi” vowel sound",
           "The “ee” vowel sound",
           "The “ai” vowel sound",
-          "No sound at all"
+          "A separate “i” vowel sound"
          ],
          "answer": 0,
          "explanation": "Both words carry the “oi” glide in the middle, so the ears hear a match, because that shared sound is what the listening task asks you to catch.",
@@ -13955,6 +14165,11 @@
            "p": 49
           }
          ],
+         "why": {
+          "The “ai” vowel sound": "The “ai” sound is one of the two sounds to distinguish, while coil and coin share the “oi” sound.",
+          "The “ee” vowel sound": "That assumes an “ee” sound, but coil and coin carry the “oi” sound that the words ask you to distinguish.",
+          "A separate “i” vowel sound": "The shared sound is the “oi” being distinguished, not a separate “i” sound standing on its own."
+         },
          "anchor": "english-g5-ch4-l5-a1",
          "focus": -1
         },
@@ -14011,6 +14226,11 @@
            "p": 50
           }
          ],
+         "why": {
+          "The story ends there.": "The escape is not the finish, because the parrot’s story carries on after it.",
+          "The merchant returns.": "That assumes the merchant comes back, while what follows is the parrot’s own continuing story.",
+          "The class repeats words.": "Repeating words belongs to the listening task; after the escape, the parrot’s story continues instead."
+         },
          "anchor": "english-g5-ch4-l5-a1",
          "focus": 3
         },
@@ -14363,6 +14583,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch4-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "bird feeder",
+          "food"
+         ],
+         "prompt": "A bird feeder and a birdhouse both hang in a garden. Which job does the feeder do?",
+         "options": [
+          "It holds seeds and grains out for birds to eat.",
+          "It stores seeds and grains for the family at home.",
+          "It gives birds a safe place to sleep.",
+          "It holds water for birds to bathe in."
+         ],
+         "answer": 0,
+         "explanation": "The lesson says a feeder keeps food for birds and is filled with seeds, grains or nuts, which is why option 2 describes the wrong object: a place to sleep would be a birdhouse, and water for bathing would need a bird bath.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 50
+          }
+         ],
+         "why": {
+          "It gives birds a safe place to sleep.": "Sleep is not the feeder's job; a bird feeder keeps food for birds to eat.",
+          "It holds water for birds to bathe in.": "Water can go into a feeder, but its stated job is keeping food for birds.",
+          "It stores seeds and grains for the family at home.": "A feeder keeps food for birds and goes outside, not a home store of grain for the family."
+         },
+         "anchor": "english-g5-ch4-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "truefalse",
          "id": "english-g5-ch4-l6-a3",
          "difficulty": 1,
@@ -14460,29 +14711,34 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch4-l6-a6",
-         "difficulty": 2,
+         "id": "english-g5-ch4-l6-a8",
+         "difficulty": 3,
          "tags": [
-          "safe places",
-          "food"
+          "bird facts",
+          "activity"
          ],
-         "prompt": "The instructions say to hang the feeder somewhere safe. What makes a place safe for birds?",
+         "prompt": "A child has built a feeder. Which step comes before hanging it outside?",
          "options": [
-          "A spot where the sun never shines at all",
-          "A spot on the ground under a tree",
-          "A spot that cats and other animals cannot reach",
-          "A spot inside the house beside a window"
+          "Watching the birds come to eat",
+          "Filling it with seeds and grains",
+          "Writing down the bird facts",
+          "Choosing two birds to research"
          ],
-         "answer": 2,
-         "explanation": "Birds are small and easily caught, so a feeder out of a cat's reach lets them eat without watching their backs, because food is no use if the bird is hunted while it eats.",
+         "answer": 1,
+         "explanation": "The feeder must be filled before it goes out, because a bird that finds an empty feeder flies off and may not return to it.",
          "src": [
           {
            "ch": 4,
-           "p": 50
+           "p": 52
           }
          ],
+         "why": {
+          "Choosing two birds to research": "Choosing two birds and finding facts comes after a parent places the feeder outside.",
+          "Writing down the bird facts": "Finding facts about two chosen birds comes after a parent places the feeder outside.",
+          "Watching the birds come to eat": "Watching birds eat can only happen after the feeder is filled and placed outside by a parent."
+         },
          "anchor": "english-g5-ch4-l6-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -14519,32 +14775,6 @@
          ],
          "anchor": "english-g5-ch4-l6-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch4-l6-a8",
-         "difficulty": 3,
-         "tags": [
-          "bird facts",
-          "activity"
-         ],
-         "prompt": "A child has built a feeder. Which step comes before hanging it outside?",
-         "options": [
-          "Watching the birds come to eat",
-          "Filling it with seeds and grains",
-          "Writing down the bird facts",
-          "Choosing two birds to research"
-         ],
-         "answer": 1,
-         "explanation": "The feeder must be filled before it goes out, because a bird that finds an empty feeder flies off and may not return to it.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 52
-          }
-         ],
-         "anchor": "english-g5-ch4-l6-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -15116,6 +15346,11 @@
           "p": 41
          }
         ],
+        "why": {
+         "More stories and songs": "This assumes the parrot wanted more storytelling, but it already entertained the merchant and longed for open skies and flying.",
+         "A larger golden cage": "This assumes more gold would satisfy it, while its wish was for open skies, green trees and flying.",
+         "Fresh food and water": "This assumes its food was lacking, but the merchant looked after its needs very well and it wanted open skies and flying."
+        },
         "anchor": "english-g5-ch4-l1-a1",
         "focus": 1
        },
@@ -16310,23 +16545,28 @@
           "hunting",
           "night"
          ],
-         "prompt": "When does a tiger hunt?",
+         "prompt": "A frog sits still in grass and leaves at night. Why does hiding there help it?",
          "options": [
-          "During the day",
-          "Beside a muddy drain",
-          "At night",
-          "In forest ponds"
+          "The leaves cover it, so it is harder to spot",
+          "The leaves help the frog live in a group",
+          "The grass makes the frog hunt silently",
+          "The grass turns the frog into a tadpole"
          ],
-         "answer": 2,
-         "explanation": "A tiger hunts silently at night.",
+         "answer": 0,
+         "explanation": "Grass and leaves help a frog hide from danger, because a tiger hunts silently at night and an unseen frog is harder to catch.",
          "src": [
           {
            "ch": 5,
            "p": 57
           }
          ],
-         "anchor": "english-g5-ch5-l2-a6",
-         "focus": 1
+         "why": {
+          "The grass makes the frog hunt silently": "Hunting silently at night is the tiger's way, not the frog's.",
+          "The grass turns the frog into a tadpole": "A tadpole is a young frog; hiding does not change the frog back.",
+          "The leaves help the frog live in a group": "Living in large groups is what elephants do in this lesson."
+         },
+         "anchor": "english-g5-ch5-l2-a1",
+         "focus": 0
         },
         {
          "type": "truefalse",
@@ -16699,7 +16939,7 @@
           "You run out of breath before the end",
           "The similar sounds crowd together and the tongue slips",
           "The words grow longer as you speed up",
-          "The letters rearrange themselves in your mouth"
+          "New words appear each time you speed up"
          ],
          "answer": 1,
          "explanation": "Tongue twisters repeat the same sounds in a row, so at speed the mouth cannot switch between them in time, which is why you practise slowly first.",
@@ -16709,6 +16949,62 @@
            "p": 58
           }
          ],
+         "why": {
+          "The words grow longer as you speed up": "Speeding up repeats the same twister, so its words stay the same length rather than growing longer.",
+          "New words appear each time you speed up": "This assumes the twister changes, yet a repeat only asks for the same words at a faster pace.",
+          "You run out of breath before the end": "This blames breath, while the activity sets a speaking challenge and counts correct tries."
+         },
+         "anchor": "english-g5-ch5-l3-a1",
+         "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g5-ch5-l3-a3",
+         "difficulty": 1,
+         "tags": [
+          "tongue twisters",
+          "repetition"
+         ],
+         "prompt": "The speaker should become faster with each repetition.",
+         "answer": true,
+         "explanation": "Yes, the speaker should become faster with each repetition.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 58
+          }
+         ],
+         "anchor": "english-g5-ch5-l3-a1",
+         "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "english-g5-ch5-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "turtle",
+          "sentences"
+         ],
+         "prompt": "You say a tongue twister slowly first, then faster each time. Why start slowly?",
+         "options": [
+          "Slow saying means you never repeat it",
+          "Slow saying turns it into a story",
+          "Slow saying lets you skip hard words",
+          "Slow saying makes every word clearer first"
+         ],
+         "answer": 3,
+         "explanation": "You speak slowly first because each word becomes clearer, and then repeating it faster each time builds speed on clear words.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 58
+          }
+         ],
+         "why": {
+          "Slow saying means you never repeat it": "The lesson says to repeat it, becoming faster each time.",
+          "Slow saying turns it into a story": "A tongue twister stays a speaking challenge, not a story.",
+          "Slow saying lets you skip hard words": "Skipping words would not practise the twister at all."
+         },
          "anchor": "english-g5-ch5-l3-a1",
          "focus": 0
         },
@@ -16793,58 +17089,6 @@
          ],
          "anchor": "english-g5-ch5-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch5-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "turtle",
-          "sentences"
-         ],
-         "prompt": "Which sentence matches the turtle?",
-         "options": [
-          "A turtle swims quickly in the ocean.",
-          "A turtle swims slowly in the ocean.",
-          "A turtle flips across fluffy fields.",
-          "A turtle waits silently near the riverbank."
-         ],
-         "answer": 1,
-         "explanation": "The turtle swims slowly in the ocean.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 58
-          }
-         ],
-         "anchor": "english-g5-ch5-l3-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch5-l3-a7",
-         "difficulty": 3,
-         "tags": [
-          "tongue twisters",
-          "speaking"
-         ],
-         "prompt": "You repeat a tongue twister faster and faster. What does the speed make harder?",
-         "options": [
-          "Standing still while you speak",
-          "Speaking loudly enough to be heard",
-          "Remembering how the twister ends",
-          "Saying the tricky sounds clearly"
-         ],
-         "answer": 3,
-         "explanation": "A tongue twister repeats the same difficult sound, which is why the faster you go the harder your mouth finds it to keep those sounds apart. The challenge is in the sounds, not in memory or volume.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 58
-          }
-         ],
-         "anchor": "english-g5-ch5-l3-a1",
-         "focus": 0
         },
         {
          "type": "truefalse",
@@ -17274,36 +17518,25 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch5-l4-a2",
+         "type": "truefalse",
+         "id": "english-g5-ch5-l4-a3",
          "difficulty": 1,
          "tags": [
           "hopper",
-          "rain",
-          "splash"
+          "message",
+          "lily-leaf-pad"
          ],
-         "prompt": "Maya wants her drawing of Hopper to show what Hopper likes. Which picture matches?",
-         "options": [
-          "Hopper sleeps inside a dark stone cave.",
-          "Hopper splashes happily in falling rain.",
-          "Hopper hops across a dry hot rock all day.",
-          "Hopper stays dry under a big leaf in rain."
-         ],
-         "answer": 1,
-         "explanation": "Hopper likes splashing in water when it rains, so a picture of Hopper playing in falling rain matches what Hopper enjoys.",
+         "prompt": "Hopper writes his message from a big lily leaf pad.",
+         "answer": true,
+         "explanation": "Yes. Hopper writes his message from a big lily leaf pad.",
          "src": [
           {
            "ch": 5,
            "p": 61
           }
          ],
-         "why": {
-          "Hopper stays dry under a big leaf in rain.": "Staying dry hides from the rain, but Hopper likes splashing in it.",
-          "Hopper hops across a dry hot rock all day.": "A hot dry rock shows no water or rain, which Hopper does not like to miss.",
-          "Hopper sleeps inside a dark stone cave.": "Sleeping in a cave is not one of the things Hopper likes to do."
-         },
          "anchor": "english-g5-ch5-l4-a7",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -17410,6 +17643,43 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch5-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "frogs",
+          "toads",
+          "skin",
+          "legs"
+         ],
+         "prompt": "You draw a toad beside Hopper the frog. Which pair of details keeps them different?",
+         "options": [
+          "Both animals rough-skinned with short stubby legs",
+          "Frog smooth and moist, toad rough and bumpy",
+          "Both animals smooth-skinned with long hopping legs",
+          "Frog rough-skinned, toad smooth and moist"
+         ],
+         "answer": 1,
+         "explanation": "Frogs have smooth, moist skin and long legs for hopping, while toads have rough, bumpy skin and shorter legs, so the two drawings should not match.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 61
+          },
+          {
+           "ch": 5,
+           "p": 61
+          }
+         ],
+         "why": {
+          "Frog rough-skinned, toad smooth and moist": "This swaps the two animals' skin around.",
+          "Both animals smooth-skinned with long hopping legs": "That gives the toad the frog's skin and legs.",
+          "Both animals rough-skinned with short stubby legs": "That gives the frog the toad's skin and legs."
+         },
+         "anchor": "english-g5-ch5-l4-a7",
+         "focus": 2
+        },
+        {
          "type": "truefalse",
          "id": "english-g5-ch5-l4-a9",
          "difficulty": 3,
@@ -17434,38 +17704,6 @@
          ],
          "anchor": "english-g5-ch5-l4-a7",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch5-l4-a8",
-         "difficulty": 3,
-         "tags": [
-          "frogs",
-          "toads",
-          "skin",
-          "legs"
-         ],
-         "prompt": "Which sentence uses the correct details for both animals?",
-         "options": [
-          "A frog has smooth, moist skin and long legs.",
-          "A toad has rough, bumpy skin and longer legs.",
-          "A frog has rough, bumpy skin and shorter legs.",
-          "A toad has smooth, moist skin and long legs."
-         ],
-         "answer": 0,
-         "explanation": "Frogs have smooth, moist skin and long legs. Toads have rough, bumpy skin and shorter legs.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 61
-          },
-          {
-           "ch": 5,
-           "p": 61
-          }
-         ],
-         "anchor": "english-g5-ch5-l4-a7",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -17781,7 +18019,7 @@
          "options": [
           "Drawing first makes the steps easier to read afterwards.",
           "The steps are only for the teacher to check at the end.",
-          "Reading the steps first matters only for the fish.",
+          "The steps only need to be followed after the duck is finished.",
           "The steps set the order, which is why reading first keeps the drawing tidy."
          ],
          "answer": 3,
@@ -17792,6 +18030,11 @@
            "p": 62
           }
          ],
+         "why": {
+          "The steps are only for the teacher to check at the end.": "Checking at the end treats the steps as a final test, but following them carefully guides each drawing move.",
+          "Drawing first makes the steps easier to read afterwards.": "Doing the drawing first treats the steps as something to read later, while following them carefully directs the drawing from the start.",
+          "The steps only need to be followed after the duck is finished.": "Waiting until the duck is finished puts the steps last, yet the drawing steps must be followed carefully."
+         },
          "anchor": "english-g5-ch5-l5-a1",
          "focus": 1
         },
@@ -17878,15 +18121,15 @@
           "direction"
          ],
          "title": "What Does the Movement Change?",
-         "prompt": "What does moving the three crayons change?",
+         "prompt": "You move three crayons and the fish now faces the other way. What stayed the same?",
          "options": [
-          "The fish’s swimming direction",
-          "The colour of the fish in the picture",
-          "The fish’s size",
-          "The fish’s shape"
+          "The direction the fish swims in",
+          "The number of crayons you moved",
+          "The way the fish is pointing",
+          "The fish's colour, size and shape"
          ],
-         "answer": 0,
-         "explanation": "The movement changes the direction in which the fish swims.",
+         "answer": 3,
+         "explanation": "Moving the three crayons changes only the fish's swimming direction, because the crayons are rearranged around the same fish, so its colour, size and shape stay as they were.",
          "src": [
           {
            "ch": 5,
@@ -17897,6 +18140,11 @@
            "p": 64
           }
          ],
+         "why": {
+          "The direction the fish swims in": "Direction is the one thing the move changes.",
+          "The number of crayons you moved": "You moved three crayons; that count is part of the trick, not what stayed same about the fish.",
+          "The way the fish is pointing": "Pointing the other way is the direction change itself."
+         },
          "anchor": "english-g5-ch5-l5-a1",
          "focus": 2
         },
@@ -17969,7 +18217,7 @@
          "options": [
           "By using sounds",
           "By using bright colours",
-          "By hiding near rocks",
+          "By seeing the riverbed",
           "By making the water move"
          ],
          "answer": 0,
@@ -17984,6 +18232,11 @@
            "p": 64
           }
          ],
+         "why": {
+          "By using bright colours": "Bright colours depend on sight, yet the dolphin cannot see well and finds its way with sounds.",
+          "By making the water move": "Stirring the water may seem like a signal, but the dolphin uses sounds to find its way.",
+          "By seeing the riverbed": "Seeing the riverbed would rely on eyesight, but the dolphin cannot see well and uses sounds."
+         },
          "anchor": "english-g5-ch5-l5-a1",
          "focus": 3
         },
@@ -18387,8 +18640,8 @@
         "options": [
          "In a sandy desert",
          "In a muddy drain",
-         "Inside a paper bag",
-         "Beside a warm fire"
+         "In a pond with rain",
+         "On a lily leaf pad"
         ],
         "answer": 1,
         "explanation": "Your book says a frog can hop about in a muddy drain. Good listening!",
@@ -18398,6 +18651,11 @@
           "p": 55
          }
         ],
+        "why": {
+         "In a sandy desert": "A sandy desert assumes dry sand, while frogs hop about in muddy drains and live in damp places.",
+         "In a pond with rain": "Ponds are where frogs sit and enjoy the rain, while hopping about happens in muddy drains.",
+         "On a lily leaf pad": "The lily leaf pad is where Hopper writes his message, while frog hopping is named for muddy drains."
+        },
         "anchor": "english-g5-ch5-l1-t1",
         "focus": 1
        },
@@ -18543,7 +18801,7 @@
          "Near the riverbank",
          "On a forest branch",
          "Inside a tiger den",
-         "Under a turtle shell"
+         "In a muddy drain"
         ],
         "answer": 0,
         "explanation": "A crocodile waits silently near the riverbank.",
@@ -18619,7 +18877,7 @@
         ],
         "prompt": "Where does Hopper write his message?",
         "options": [
-         "From a tiger shelter",
+         "From a damp place",
          "From a muddy drain",
          "From a forest tree",
          "From a big lily leaf pad"
@@ -18631,7 +18889,12 @@
           "ch": 5,
           "p": 61
          }
-        ]
+        ],
+        "why": {
+         "From a muddy drain": "A muddy drain is where frogs hop about, while Hopper writes his message from a big lily leaf pad.",
+         "From a forest tree": "Forest trees are not where Hopper writes; forests are where elephants live in large groups.",
+         "From a damp place": "Damp places with dew are where a frog may live, while Hopper's message is written from a big lily leaf pad."
+        }
        },
        {
         "type": "mcq",
@@ -18665,6 +18928,11 @@
           "p": 63
          }
         ],
+        "why": {
+         "A tiger": "The drawing task names a duck, while the tiger only appears as an animal that hunts silently at night.",
+         "A fish": "Changing a fish's direction with crayons is a separate task; the thing to draw after the steps is a duck.",
+         "An elephant": "Elephants live in large groups in forests, while the drawing step specifically names a duck."
+        },
         "anchor": "english-g5-ch5-l5-a1",
         "focus": 1
        }
@@ -18840,21 +19108,26 @@
           "floods"
          ],
          "title": "Old Water Structures",
-         "prompt": "What did old water structures do?",
+         "prompt": "A city stores rainwater in an old structure. How does that help when floods come?",
          "options": [
-          "They stored water.",
-          "They kept animals.",
-          "They stored grain.",
-          "They built roads."
+          "Stored water is held back instead of rushing through",
+          "Stored water keeps animals inside the city",
+          "Stored water turns into grain for the city",
+          "Stored water builds new roads by itself"
          ],
          "answer": 0,
-         "explanation": "Old water structures stored water. They also protected cities from floods.",
+         "explanation": "Old water structures stored water and protected cities from floods, because water held in storage is not rushing through the city all at once.",
          "src": [
           {
            "ch": 6,
            "p": 65
           }
          ],
+         "why": {
+          "Stored water turns into grain for the city": "The structures stored water, not grain.",
+          "Stored water builds new roads by itself": "Roads were not what these structures made.",
+          "Stored water keeps animals inside the city": "They provided drinking water and brought people together, not animal pens."
+         },
          "anchor": "english-g5-ch6-l1-a1",
          "focus": 0
         },
@@ -19826,33 +20099,58 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch6-l3-a4",
+         "type": "truefalse",
+         "id": "english-g5-ch6-l3-a3",
          "difficulty": 1,
          "tags": [
-          "apostrophe",
+          "short forms",
           "missing letters"
          ],
-         "title": "The Missing-Letter Spot",
-         "prompt": "“Would not” has a short form. Which spelling is correct?",
-         "options": [
-          "would n’t",
-          "wouldn’t",
-          "would’nt",
-          "wouldnt"
-         ],
-         "answer": 1,
-         "explanation": "In the short form wouldn’t the words squeeze into one word, and the apostrophe takes the place of the missing “o” in not, because wouldn’t means would not.",
+         "title": "Missing Letters",
+         "prompt": "Some letters are left out when short forms are made.",
+         "answer": true,
+         "explanation": "Yes! Short forms leave out some letters.",
          "src": [
           {
            "ch": 6,
            "p": 68
           }
          ],
+         "anchor": "english-g5-ch6-l3-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "english-g5-ch6-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "strong feelings",
+          "exclamatory sentences"
+         ],
+         "title": "A Word with Feeling",
+         "prompt": "“Wouldn't” is a short form. Which two words does it stand for?",
+         "options": [
+          "could not",
+          "will not",
+          "would not",
+          "would no"
+         ],
+         "answer": 2,
+         "explanation": "The apostrophe stands in for the missing “o” in “not”, so wouldn't is would not, because a contraction always drops letters and marks the gap.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 70
+          },
+          {
+           "ch": 6,
+           "p": 70
+          }
+         ],
          "why": {
-          "wouldnt": "This leaves out the apostrophe, so the missing letter is not marked.",
-          "would’nt": "The apostrophe sits before the n here, but it must take the place of the missing o after the n.",
-          "would n’t": "This splits the short form into two words, but a short form is written as one word."
+          "could not": "This swaps could for would; “wouldn’t” stands for “would not”.",
+          "will not": "This puts in will, while the short form is built from would and not.",
+          "would no": "This replaces not with no, but “wouldn’t” means “would not”."
          },
          "anchor": "english-g5-ch6-l3-a1",
          "focus": 0
@@ -19971,37 +20269,6 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch6-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "strong feelings",
-          "exclamatory sentences"
-         ],
-         "title": "A Word with Feeling",
-         "prompt": "“Wouldn't” is a short form. Which two words does it stand for?",
-         "options": [
-          "could not",
-          "will not",
-          "would not",
-          "would no"
-         ],
-         "answer": 2,
-         "explanation": "The apostrophe stands in for the missing “o” in “not”, so wouldn't is would not, because a contraction always drops letters and marks the gap.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 70
-          },
-          {
-           "ch": 6,
-           "p": 70
-          }
-         ],
-         "anchor": "english-g5-ch6-l3-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
          "id": "english-g5-ch6-l3-a9",
          "difficulty": 3,
          "tags": [
@@ -20037,6 +20304,11 @@
            "p": 70
           }
          ],
+         "why": {
+          "The tank is on the roof.": "This gives a plain statement of where the tank is; an exclamatory sentence shows strong emotion and has an exclamation mark.",
+          "Is the tank full?": "This asks a question, while an exclamatory sentence shows strong emotion and ends with an exclamation mark.",
+          "Please fill the tank.": "This makes a request; exclamatory sentences show strong feelings and are spotted by their exclamation mark."
+         },
          "anchor": "english-g5-ch6-l3-a1",
          "focus": 2
         },
@@ -20416,6 +20688,37 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch6-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "rooster",
+          "family words"
+         ],
+         "prompt": "A chick grows up and is female. Which word will name her in the rooster family?",
+         "options": [
+          "cub",
+          "hen",
+          "lioness",
+          "tigress"
+         ],
+         "answer": 1,
+         "explanation": "The rooster family words are rooster, hen and chick, so a grown female is a hen, because chick is only the young one's word.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 71
+          }
+         ],
+         "why": {
+          "lioness": "Lioness is the female word in the lion family.",
+          "tigress": "Tigress is the female word in the tiger family.",
+          "cub": "Cub is the young one's word for lions and tigers."
+         },
+         "anchor": "english-g5-ch6-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch6-l4-a5",
          "difficulty": 2,
@@ -20509,32 +20812,6 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch6-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "rooster",
-          "family words"
-         ],
-         "prompt": "Which set has all three rooster family words?",
-         "options": [
-          "tiger, hen, lioness",
-          "lion, lioness, chick",
-          "rooster, cub, tigress",
-          "rooster, hen, chick"
-         ],
-         "answer": 3,
-         "explanation": "The rooster family words are rooster, hen and chick. You found the whole family set.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 71
-          }
-         ],
-         "anchor": "english-g5-ch6-l4-a1",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
          "id": "english-g5-ch6-l4-a9",
          "difficulty": 3,
          "tags": [
@@ -20561,6 +20838,11 @@
            "p": 72
           }
          ],
+         "why": {
+          "A rooster": "This takes the family’s male word as the female word; rooster is the male, and hen is the female in the rooster family.",
+          "A chick": "This treats the young one’s word as the female word; the rooster family uses chick for the young and hen for the female.",
+          "A lioness": "That borrows the lion family’s female word; the rooster family’s female word is hen, while lioness belongs with lion."
+         },
          "anchor": "english-g5-ch6-l4-a1",
          "focus": 1
         },
@@ -20949,6 +21231,54 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch6-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "home",
+          "water"
+         ],
+         "title": "Life Without Water",
+         "prompt": "Suma turns on the tap and no water comes. Why is her morning suddenly hard?",
+         "options": [
+          "She cannot harvest rainwater at home",
+          "She cannot make posters for school",
+          "She cannot brush, wash or bathe as usual",
+          "She cannot promise to save water"
+         ],
+         "answer": 2,
+         "explanation": "Life was difficult without water for brushing, washing and bathing, because those everyday jobs all need water from the tap.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 74
+          },
+          {
+           "ch": 6,
+           "p": 74
+          },
+          {
+           "ch": 6,
+           "p": 74
+          },
+          {
+           "ch": 6,
+           "p": 75
+          },
+          {
+           "ch": 6,
+           "p": 75
+          }
+         ],
+         "why": {
+          "She cannot make posters for school": "Posters were for Water Conservation Week, not her morning wash.",
+          "She cannot harvest rainwater at home": "Rainwater harvesting was her parents' later plan, not the morning problem.",
+          "She cannot promise to save water": "She could still promise; in fact the dry morning is why she promised."
+         },
+         "anchor": "english-g5-ch6-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch6-l5-a5",
          "difficulty": 2,
@@ -21034,49 +21364,6 @@
          ],
          "anchor": "english-g5-ch6-l5-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch6-l5-a6",
-         "difficulty": 2,
-         "tags": [
-          "home",
-          "water"
-         ],
-         "title": "Life Without Water",
-         "prompt": "What was difficult without water at Suma's home?",
-         "options": [
-          "Poster-making and slogans",
-          "Brushing, washing and bathing",
-          "Rainwater harvesting",
-          "Toilets and drinking water"
-         ],
-         "answer": 1,
-         "explanation": "Suma needed water for brushing, washing and bathing at home.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 74
-          },
-          {
-           "ch": 6,
-           "p": 74
-          },
-          {
-           "ch": 6,
-           "p": 74
-          },
-          {
-           "ch": 6,
-           "p": 75
-          },
-          {
-           "ch": 6,
-           "p": 75
-          }
-         ],
-         "anchor": "english-g5-ch6-l5-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -21472,6 +21759,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch6-l6-a4",
+         "difficulty": 2,
+         "tags": [
+          "poster",
+          "important points"
+         ],
+         "title": "Add Important Points",
+         "prompt": "What should your poster include?",
+         "options": [
+          "A guest list for the awareness programme",
+          "A few points about why tanks are important",
+          "A story about how the photographs were found",
+          "A description of the chart paper used in class"
+         ],
+         "answer": 1,
+         "explanation": "A few points about why tanks are important should be included in the poster. This is because a community awareness campaign uses such points to help people understand why they should preserve and clean old water tanks.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 76
+          }
+         ],
+         "why": {
+          "A story about how the photographs were found": "Relevant photographs are brought in to support the poster, while the required content is a few points explaining why tanks are important.",
+          "A guest list for the awareness programme": "The invitation asks people to join a cleaning drive or awareness programme; a guest list is not among the poster’s required points.",
+          "A description of the chart paper used in class": "A chart is prepared separately for the class, while the poster itself carries points about why water tanks are important."
+         },
+         "anchor": "english-g5-ch6-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch6-l6-a6",
          "difficulty": 2,
@@ -21546,33 +21865,6 @@
          ],
          "anchor": "english-g5-ch6-l6-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch6-l6-a4",
-         "difficulty": 2,
-         "tags": [
-          "poster",
-          "important points"
-         ],
-         "title": "Add Important Points",
-         "prompt": "What should your poster include?",
-         "options": [
-          "A story about a photograph album",
-          "A few points about why tanks are important",
-          "A list of school visiting guests",
-          "A description of the class chart paper"
-         ],
-         "answer": 1,
-         "explanation": "A few points about why tanks are important should be included in the poster. This is because a community awareness campaign uses such points to help people understand why they should preserve and clean old water tanks.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 76
-          }
-         ],
-         "anchor": "english-g5-ch6-l6-a1",
-         "focus": -1
         },
         {
          "type": "truefalse",
@@ -22538,6 +22830,11 @@
           "p": 70
          }
         ],
+        "why": {
+         "The tank is on the roof.": "That states a tank's location, while strong feeling is shown by exclamatory words like Wow and an exclamation mark.",
+         "I made a poster.": "Making a poster is an action; a sentence showing strong feeling uses an exclamatory word such as Wow or Hurrah.",
+         "The water tank is cement.": "This gives what a tank is made of, but strong feeling is signalled by an exclamatory word and an exclamation mark."
+        },
         "anchor": "english-g5-ch6-l3-a1",
         "focus": 2
        },
@@ -22714,6 +23011,11 @@
           "p": 76
          }
         ],
+        "why": {
+         "Water Conservation Week": "Water Conservation Week is the event her school planned, not the topic given for the tank poster.",
+         "Save Every Drop": "This sounds like a water-saving slogan, but the stated campaign topic names our water tanks themselves.",
+         "How Water Tanks Are Cleaned": "Cleaning is only something to find out about; the given topic is the campaign to save our water tanks."
+        },
         "anchor": "english-g5-ch6-l6-t1",
         "focus": 1
        }
@@ -22882,6 +23184,42 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch7-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "small gilli",
+          "sky"
+         ],
+         "title": "The Gilli in the Sky",
+         "prompt": "Which description of the gilli matches the poem?",
+         "options": [
+          "The gilli rests beneath the bright blue sky.",
+          "The gilli hides beneath the bright blue sky.",
+          "The gilli rolls beneath the bright blue sky.",
+          "The gilli flies beneath the bright blue sky."
+         ],
+         "answer": 3,
+         "explanation": "The gilli flies high beneath the bright blue sky. This is because the children swing the stick and hit the small gilli.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 79
+          },
+          {
+           "ch": 7,
+           "p": 79
+          }
+         ],
+         "why": {
+          "The gilli rests beneath the bright blue sky.": "Resting would mean the gilli stays still under the sky, but it flies high beneath that bright blue sky.",
+          "The gilli rolls beneath the bright blue sky.": "This treats the gilli as rolling under the sky, but it flies high beneath the bright blue sky.",
+          "The gilli hides beneath the bright blue sky.": "Hiding would keep the gilli out of sight under the sky, but it flies high beneath the bright blue sky."
+         },
+         "anchor": "english-g5-ch7-l1-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch7-l1-a5",
          "difficulty": 2,
@@ -22961,34 +23299,38 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch7-l1-a6",
-         "difficulty": 2,
+         "id": "english-g5-ch7-l1-a9",
+         "difficulty": 3,
          "tags": [
-          "small gilli",
+          "happiness",
+          "friends",
+          "playground",
+          "sun",
           "sky"
          ],
-         "title": "The Gilli in the Sky",
-         "prompt": "Which description of the gilli matches the poem?",
+         "title": "A Happy Game",
+         "prompt": "The poem calls Gilli Danda a fine game. Which detail best supports that feeling?",
          "options": [
-          "The gilli rests beneath the bright blue sky.",
-          "The gilli hides beneath the bright blue sky.",
-          "The gilli rolls beneath the bright blue sky.",
-          "The gilli flies beneath the bright blue sky."
+          "The gilli flies beneath the bright blue sky",
+          "They laugh and play happily together",
+          "They count to three before swinging",
+          "They play in the golden rays of the sun"
          ],
-         "answer": 3,
-         "explanation": "The gilli flies high beneath the bright blue sky. This is because the children swing the stick and hit the small gilli.",
+         "answer": 1,
+         "explanation": "The children laugh and play happily together, which shows they enjoy the game, because laughter is a sign of the players' feelings, not just the sky or the sun.",
          "src": [
-          {
-           "ch": 7,
-           "p": 79
-          },
           {
            "ch": 7,
            "p": 79
           }
          ],
+         "why": {
+          "They count to three before swinging": "Counting is a rule of the game, not a feeling.",
+          "The gilli flies beneath the bright blue sky": "That describes where the gilli goes, not how children feel.",
+          "They play in the golden rays of the sun": "That describes the sunlight, not the children's enjoyment."
+         },
          "anchor": "english-g5-ch7-l1-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "dragorder",
@@ -23020,36 +23362,6 @@
          ],
          "anchor": "english-g5-ch7-l1-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch7-l1-a9",
-         "difficulty": 3,
-         "tags": [
-          "happiness",
-          "friends",
-          "playground",
-          "sun",
-          "sky"
-         ],
-         "title": "A Happy Game",
-         "prompt": "Which detail best shows that the children enjoy the game?",
-         "options": [
-          "They play in the golden rays of the sun.",
-          "The gilli flies beneath the bright blue sky.",
-          "They count to three before swinging.",
-          "They laugh and play happily together."
-         ],
-         "answer": 3,
-         "explanation": "Their laughter and happy play show that they enjoy Gilli Danda.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 79
-          }
-         ],
-         "anchor": "english-g5-ch7-l1-a1",
-         "focus": 0
         },
         {
          "type": "truefalse",
@@ -23451,6 +23763,42 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch7-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "un-",
+          "prefixes"
+         ],
+         "title": "Choose the meaning",
+         "prompt": "What does the prefix un- mean?",
+         "options": [
+          "beginning",
+          "again",
+          "not",
+          "found"
+         ],
+         "answer": 2,
+         "explanation": "The prefix un- means not.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 81
+          },
+          {
+           "ch": 7,
+           "p": 81
+          }
+         ],
+         "why": {
+          "again": "That treats un- as a repeat signal, but re- means again while un- means not.",
+          "found": "This treats un- as meaning something was located, but un- means not.",
+          "beginning": "That mistakes where a prefix is placed for its meaning; un- means not, though a prefix begins a word."
+         },
+         "anchor": "english-g5-ch7-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch7-l2-a4",
          "difficulty": 1,
@@ -23567,41 +23915,6 @@
          ],
          "anchor": "english-g5-ch7-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch7-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "un-",
-          "uncommon"
-         ],
-         "title": "Find the meaning",
-         "prompt": "Which meaning fits uncommon?",
-         "options": [
-          "not easily found",
-          "easy to find",
-          "easy to touch",
-          "easy to draw"
-         ],
-         "answer": 0,
-         "explanation": "Uncommon means not easily found. This is because the prefix un- is added at the beginning of a word and means not, so the word now says that something is not common.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 81
-          },
-          {
-           "ch": 7,
-           "p": 81
-          },
-          {
-           "ch": 7,
-           "p": 81
-          }
-         ],
-         "anchor": "english-g5-ch7-l2-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -24004,6 +24317,38 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch7-l3-a7",
+         "difficulty": 2,
+         "tags": [
+          "gilli danda",
+          "danda"
+         ],
+         "title": "Choose the correct object",
+         "prompt": "One player holds the long danda and the others watch the sky. Why are they watching?",
+         "options": [
+          "They are waiting to catch the flying gilli",
+          "They are counting the crayons they own",
+          "They are looking for the red handbag",
+          "They are watching the cycle near the gate"
+         ],
+         "answer": 0,
+         "explanation": "One player hits the short gilli with the long danda, so the other players watch to catch the flying gilli, because catching it is their job in the game.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 84
+          }
+         ],
+         "why": {
+          "They are looking for the red handbag": "The handbag belongs to the ownership examples, not the game.",
+          "They are counting the crayons they own": "Crayons belong to the ownership examples too.",
+          "They are watching the cycle near the gate": "The cycle is another ownership example, not part of play."
+         },
+         "anchor": "english-g5-ch7-l3-a6",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch7-l3-a5",
          "difficulty": 2,
@@ -24029,33 +24374,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch7-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "gilli danda",
-          "danda"
-         ],
-         "title": "Choose the correct object",
-         "prompt": "What does the player use to hit the gilli?",
-         "options": [
-          "the danda",
-          "the bowls",
-          "the gilli",
-          "the handbag"
-         ],
-         "answer": 0,
-         "explanation": "One player hits the gilli with the danda.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 84
-          }
-         ],
-         "anchor": "english-g5-ch7-l3-a6",
-         "focus": 1
-        },
-        {
          "type": "truefalse",
          "id": "english-g5-ch7-l3-a4",
          "difficulty": 2,
@@ -24075,6 +24393,39 @@
          ],
          "anchor": "english-g5-ch7-l3-a1",
          "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "english-g5-ch7-l3-a9",
+         "difficulty": 3,
+         "tags": [
+          "possessive pronouns",
+          "ownership",
+          "relationships"
+         ],
+         "title": "Know possessive pronouns",
+         "prompt": "Meera has a new bag. Which sentence uses a possessive pronoun to show the bag is hers?",
+         "options": [
+          "Meera has a bag.",
+          "This is a new bag.",
+          "This new bag is hers.",
+          "She bought the bag today."
+         ],
+         "answer": 2,
+         "explanation": "'Hers' stands in for Meera's name and shows the bag belongs to her, which is why it is the possessive pronoun here. 'She' also points to Meera, but it says nothing about whose bag it is.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 83
+          }
+         ],
+         "why": {
+          "This is a new bag.": "Calling the bag new describes it but does not show ownership, and possessive pronouns are what show ownership.",
+          "Meera has a bag.": "Saying Meera has a bag shows ownership, but it does not use a possessive pronoun to show it.",
+          "She bought the bag today.": "Buying the bag today describes an action, not ownership shown by a possessive pronoun."
+         },
+         "anchor": "english-g5-ch7-l3-a1",
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -24105,34 +24456,6 @@
          ],
          "anchor": "english-g5-ch7-l3-a6",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch7-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "possessive pronouns",
-          "ownership",
-          "relationships"
-         ],
-         "title": "Know possessive pronouns",
-         "prompt": "Meera has a new bag. Which sentence uses a possessive pronoun to show the bag is hers?",
-         "options": [
-          "Meera has a bag.",
-          "This is a new bag.",
-          "This new bag is hers.",
-          "She bought the bag today."
-         ],
-         "answer": 2,
-         "explanation": "'Hers' stands in for Meera's name and shows the bag belongs to her, which is why it is the possessive pronoun here. 'She' also points to Meera, but it says nothing about whose bag it is.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 83
-          }
-         ],
-         "anchor": "english-g5-ch7-l3-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -25093,6 +25416,38 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch7-l5-a9",
+         "difficulty": 3,
+         "tags": [
+          "gilli",
+          "danda",
+          "sturdy"
+         ],
+         "prompt": "Which description fits both the gilli and danda?",
+         "options": [
+          "plain and hard to grip",
+          "rough and hard to handle",
+          "colourful and hard to hold",
+          "sturdy and easy to handle"
+         ],
+         "answer": 3,
+         "explanation": "Both parts should be sturdy and easy to handle. This is because both are made from thick twigs or sticks, and a rough stone is used to smoothen them.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 89
+          }
+         ],
+         "why": {
+          "colourful and hard to hold": "Adding colour does not turn the toy into something hard to hold: both parts must be sturdy and easy to handle.",
+          "plain and hard to grip": "A plain finish is not required, since the gilli can get colour or coloured paper, and both parts must be easy to handle.",
+          "rough and hard to handle": "The rough stone is used to smoothen the sticks, and the gilli is rubbed smooth, with both parts easy to handle."
+         },
+         "anchor": "english-g5-ch7-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "english-g5-ch7-l5-a7",
          "difficulty": 3,
@@ -25152,33 +25507,6 @@
          ],
          "anchor": "english-g5-ch7-l5-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch7-l5-a9",
-         "difficulty": 3,
-         "tags": [
-          "gilli",
-          "danda",
-          "sturdy"
-         ],
-         "prompt": "Which description fits both the gilli and danda?",
-         "options": [
-          "plain and hard to grip",
-          "rough and hard to handle",
-          "colourful and hard to hold",
-          "sturdy and easy to handle"
-         ],
-         "answer": 3,
-         "explanation": "Both parts should be sturdy and easy to handle. This is because both are made from thick twigs or sticks, and a rough stone is used to smoothen them.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 89
-          }
-         ],
-         "anchor": "english-g5-ch7-l5-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -25505,6 +25833,43 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch7-l6-a5",
+         "difficulty": 2,
+         "tags": [
+          "spellathon",
+          "letters",
+          "wheel"
+         ],
+         "title": "Repeated Letters",
+         "prompt": "Why can a letter appear several times in your words?",
+         "options": [
+          "It appears several times in the wheel.",
+          "Every word needs many letters.",
+          "A letter can repeat freely.",
+          "Words must use every letter."
+         ],
+         "answer": 0,
+         "explanation": "A letter can be used many times when it appears several times in the wheel. This is because it cannot be used more often than it appears.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 90
+          },
+          {
+           "ch": 7,
+           "p": 90
+          }
+         ],
+         "why": {
+          "Every word needs many letters.": "Every word needing many letters would not permit repeats; a letter can be used again only as often as it appears in the wheel.",
+          "Words must use every letter.": "Requiring every letter still does not let one letter repeat; repeats happen only as often as that letter appears in the wheel.",
+          "A letter can repeat freely.": "Free repetition ignores the wheel: a letter cannot be used more often than it appears there."
+         },
+         "anchor": "english-g5-ch7-l6-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch7-l6-a6",
          "difficulty": 2,
@@ -25585,24 +25950,28 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch7-l6-a5",
-         "difficulty": 2,
+         "id": "english-g5-ch7-l6-a9",
+         "difficulty": 3,
          "tags": [
           "spellathon",
-          "letters",
+          "letter-count",
           "wheel"
          ],
-         "title": "Repeated Letters",
-         "prompt": "Why can a letter appear several times in your words?",
+         "title": "Follow Every Rule",
+         "prompt": "Which choice follows every spellathon rule?",
          "options": [
-          "It appears several times in the wheel.",
-          "Every word needs many letters.",
-          "The wheel changes after each word.",
-          "Words must use every letter."
+          "Make three-letter words within shown letter counts.",
+          "Make short words without checking letter counts.",
+          "Make two-letter words from shown letters.",
+          "Make words with any allowed letter count."
          ],
          "answer": 0,
-         "explanation": "A letter can be used many times when it appears several times in the wheel. This is because it cannot be used more often than it appears.",
+         "explanation": "The choice makes words of three or more letters, using only letters shown in the wheel. This is because a letter can be used many times but cannot be used more often than it appears, which keeps each letter within its shown count.",
          "src": [
+          {
+           "ch": 7,
+           "p": 90
+          },
           {
            "ch": 7,
            "p": 90
@@ -25612,6 +25981,11 @@
            "p": 90
           }
          ],
+         "why": {
+          "Make short words without checking letter counts.": "Shortness does not remove the letter limit; each letter still cannot appear more often than it does in the wheel.",
+          "Make words with any allowed letter count.": "Any number of letters is too broad, because every word must have three or more letters and respect the wheel's counts.",
+          "Make two-letter words from shown letters.": "Two-letter words fall below the three-letter minimum, even when their letters are shown in the wheel."
+         },
          "anchor": "english-g5-ch7-l6-a1",
          "focus": 2
         },
@@ -25673,42 +26047,6 @@
          ],
          "anchor": "english-g5-ch7-l6-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch7-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "spellathon",
-          "letter-count",
-          "wheel"
-         ],
-         "title": "Follow Every Rule",
-         "prompt": "Which choice follows every spellathon rule?",
-         "options": [
-          "Make three-letter words within shown letter counts.",
-          "Make short words without checking letter counts.",
-          "Make long words using letters outside the wheel.",
-          "Make words with any allowed letter count."
-         ],
-         "answer": 0,
-         "explanation": "The choice makes words of three or more letters, using only letters shown in the wheel. This is because a letter can be used many times but cannot be used more often than it appears, which keeps each letter within its shown count.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 90
-          },
-          {
-           "ch": 7,
-           "p": 90
-          },
-          {
-           "ch": 7,
-           "p": 90
-          }
-         ],
-         "anchor": "english-g5-ch7-l6-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -26269,7 +26607,7 @@
         "title": "Playing Gilli Danda",
         "prompt": "In Gilli Danda, what does one player do?",
         "options": [
-         "One player reads a book.",
+         "One player catches the danda.",
          "One player catches it.",
          "Two players hit together.",
          "One player hits the gilli."
@@ -26290,6 +26628,11 @@
           "p": 84
          }
         ],
+        "why": {
+         "One player catches it.": "This gives the catching role to one player, but the other players try to catch the flying gilli.",
+         "Two players hit together.": "The hitting belongs to one player alone; others only try to catch the flying gilli.",
+         "One player catches the danda.": "The catching applies to the flying gilli, and one player swings the danda to hit it."
+        },
         "anchor": "english-g5-ch7-l3-a6",
         "focus": 1
        },
@@ -26378,6 +26721,11 @@
           "p": 86
          }
         ],
+        "why": {
+         "rose and sadness": "Sadness has a double s, and rose has none, while gilli and millet each contain two l letters.",
+         "book and table": "That pair doubles an o and leaves table without any doubled letter; gilli and millet each have two l letters.",
+         "cycle and gate": "Neither cycle nor gate doubles a letter, while gilli and millet each have two l letters."
+        },
         "anchor": "english-g5-ch7-l4-t1",
         "focus": 3
        },
@@ -26474,6 +26822,11 @@
           "p": 89
          }
         ],
+        "why": {
+         "A game played by children": "This makes the answer a playground game, but the riddle says it describes something belonging to you.",
+         "A tool used for drawing": "Drawing tools have no place here; the riddle asks for something belonging to you.",
+         "Something belonging to a friend": "Friends use the answer more often, but the riddle describes something that belongs to you."
+        },
         "anchor": "english-g5-ch7-l6-a1",
         "focus": 0
        },
@@ -26768,6 +27121,41 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch8-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "well",
+          "neighbour"
+         ],
+         "prompt": "Where did the farmer find the neighbour?",
+         "options": [
+          "At the well",
+          "Inside a field",
+          "Inside the village",
+          "Beside the village"
+         ],
+         "answer": 0,
+         "explanation": "The farmer found the neighbour at the well. This is because the farmer returned to the well for water, and the neighbour stopped him there.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 92
+          },
+          {
+           "ch": 8,
+           "p": 92
+          }
+         ],
+         "why": {
+          "Inside a field": "The farmer returned for water at the well, and the neighbour stopped him there rather than inside a field.",
+          "Inside the village": "The farmer lived in the village, but the neighbour stopped him at the well when he returned for water.",
+          "Beside the village": "The neighbour stopped him at the well beside the new field, not out beside the village."
+         },
+         "anchor": "english-g5-ch8-l1-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch8-l1-a5",
          "difficulty": 2,
@@ -26821,36 +27209,6 @@
          ],
          "anchor": "english-g5-ch8-l1-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch8-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "well",
-          "neighbour"
-         ],
-         "prompt": "Where did the farmer find the neighbour?",
-         "options": [
-          "At the well",
-          "Inside a field",
-          "Inside the village",
-          "Beside the village"
-         ],
-         "answer": 0,
-         "explanation": "The farmer found the neighbour at the well. This is because the farmer returned to the well for water, and the neighbour stopped him there.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 92
-          },
-          {
-           "ch": 8,
-           "p": 92
-          }
-         ],
-         "anchor": "english-g5-ch8-l1-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -27365,6 +27723,46 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch8-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "farmer",
+          "chief",
+          "problem"
+         ],
+         "prompt": "What did the farmer do before the Panchayat meeting?",
+         "options": [
+          "He paid a fine.",
+          "He chose a meeting day.",
+          "He asked the neighbour for water.",
+          "He went to the village chief."
+         ],
+         "answer": 3,
+         "explanation": "Before the Panchayat meeting, the farmer took his problem to the village chief. This is because he did not know what to do, so he went to the chief for a fair decision.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 92
+          },
+          {
+           "ch": 8,
+           "p": 92
+          },
+          {
+           "ch": 8,
+           "p": 92
+          }
+         ],
+         "why": {
+          "He asked the neighbour for water.": "This assumes the farmer went straight to his neighbour, but he took his problem to the village chief.",
+          "He paid a fine.": "Paying a fine assumes a penalty had already been ordered, yet the farmer was still explaining his problem to the chief.",
+          "He chose a meeting day.": "Choosing the meeting day was the chief’s work; the farmer’s first step was to bring his problem to him."
+         },
+         "anchor": "english-g5-ch8-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch8-l2-a4",
          "difficulty": 1,
@@ -27446,37 +27844,6 @@
          ],
          "anchor": "english-g5-ch8-l2-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch8-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "neighbour",
-          "water",
-          "villagers"
-         ],
-         "prompt": "What happened after the neighbour repeated his claim about the water?",
-         "options": [
-          "The farmer paid the fine.",
-          "The villagers tried to reason with him.",
-          "The chief chose another day.",
-          "The Panchayat sold the well."
-         ],
-         "answer": 1,
-         "explanation": "The villagers tried to reason with the neighbour, but he refused to change his mind.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 93
-          },
-          {
-           "ch": 8,
-           "p": 93
-          }
-         ],
-         "anchor": "english-g5-ch8-l2-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -28081,6 +28448,11 @@
            "p": 94
           }
          ],
+         "why": {
+          "shouted with joy": "A joyful shout assumes gladness, while worried means feeling very upset.",
+          "met under the banyan tree": "That treats the meeting as a group judgment, but judgment means a decision made by a group.",
+          "went to the village chief": "A village chief suggests one leader deciding, but judgment means a decision made by a group."
+         },
          "anchor": "english-g5-ch8-l3-a1",
          "focus": -1
         },
@@ -28543,15 +28915,15 @@
           "incident",
           "previous week"
          ],
-         "prompt": "Which sentence matches the suggested letter?",
+         "prompt": "You write the letter as the farmer. Why must it mention the Panchayat's decision?",
          "options": [
-          "It happened before the previous week.",
-          "Nothing happened the previous week.",
-          "Something happened the previous week.",
-          "It happened after the previous week."
+          "The letter lists endings for the whole class",
+          "The letter shares what happened and what was decided",
+          "The letter explains the suffix 'less' to readers",
+          "The letter guesses an ending with a small group"
          ],
-         "answer": 2,
-         "explanation": "The suggested letter says that something happened the previous week.",
+         "answer": 1,
+         "explanation": "The farmer's letter is about the incident and the Panchayat's decision, because a letter sharing the decision must tell readers both what happened and how it was settled.",
          "src": [
           {
            "ch": 8,
@@ -28562,8 +28934,13 @@
            "p": 100
           }
          ],
+         "why": {
+          "The letter guesses an ending with a small group": "Guessing endings is the speaking task in small groups.",
+          "The letter explains the suffix 'less' to readers": "'Less' is a word-building point, not the letter's job.",
+          "The letter lists endings for the whole class": "Sharing group endings aloud is the speaking task."
+         },
          "anchor": "english-g5-ch8-l4-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -29014,7 +29391,7 @@
           "A different ocean",
           "A mountain peak",
           "The same ocean",
-          "A hidden valley"
+          "A small village"
          ],
          "answer": 2,
          "explanation": "Ramakrishna said every path would lead to the same ocean. This is because he compared all religions to rivers with different paths, so the different paths all led to one ocean.",
@@ -29028,6 +29405,11 @@
            "p": 101
           }
          ],
+         "why": {
+          "A mountain peak": "This imagines paths rising to a summit, but Ramakrishna said they all led to the same ocean.",
+          "A different ocean": "This treats each path as ending somewhere separate, while Ramakrishna said every path reached the same ocean.",
+          "A small village": "That confuses the village where Ramakrishna lived with where the paths led, which was the same ocean."
+         },
          "anchor": "english-g5-ch8-l5-a1",
          "focus": 0
         },
@@ -29110,15 +29492,15 @@
           "wisdom",
           "world"
          ],
-         "prompt": "What did Naren do with the wisdom he learned?",
+         "prompt": "Ramakrishna compared religions to rivers reaching one ocean. What did that teach Naren?",
          "options": [
-          "He spread it to the world",
-          "He left it beside the ocean",
-          "He gave it only to his village",
-          "He kept it only for himself"
+          "Every river must flow through one village",
+          "Only one path can reach the ocean",
+          "Different paths can lead to the same God",
+          "A teacher should keep wisdom to himself"
          ],
-         "answer": 0,
-         "explanation": "Naren later grew up and spread his teacher’s wisdom to the world.",
+         "answer": 2,
+         "explanation": "Every path led to the same ocean, so different religions could reach the same God, which is why Naren later spread his teacher's wisdom to the world.",
          "src": [
           {
            "ch": 8,
@@ -29129,8 +29511,13 @@
            "p": 101
           }
          ],
+         "why": {
+          "Every river must flow through one village": "The rivers were a comparison, not a map of villages.",
+          "A teacher should keep wisdom to himself": "Naren did the opposite and spread the wisdom.",
+          "Only one path can reach the ocean": "The teaching was that different paths reach the same ocean."
+         },
          "anchor": "english-g5-ch8-l5-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -29400,6 +29787,37 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch8-l6-a6",
+         "difficulty": 2,
+         "tags": [
+          "medicine",
+          "juice"
+         ],
+         "prompt": "What may sick people be given to drink?",
+         "options": [
+          "Tea water",
+          "Salt water",
+          "Rice water",
+          "Neem juice"
+         ],
+         "answer": 3,
+         "explanation": "Sick people may drink neem juice. This is because almost every part of a neem tree is used as medicine, which means it can be used to help sick people.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 103
+          }
+         ],
+         "why": {
+          "Salt water": "Sick people may drink neem juice; salt water is not among the remedies neem parts provide.",
+          "Tea water": "Tea water is a different drink from the neem juice that sick people may drink.",
+          "Rice water": "Rice is stored grain that dry neem leaves protect, so it is not the drink for sick people."
+         },
+         "anchor": "english-g5-ch8-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch8-l6-a5",
          "difficulty": 2,
@@ -29472,32 +29890,6 @@
          ],
          "anchor": "english-g5-ch8-l6-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch8-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "medicine",
-          "juice"
-         ],
-         "prompt": "What may sick people be given to drink?",
-         "options": [
-          "Tea water",
-          "Salt water",
-          "Rice water",
-          "Neem juice"
-         ],
-         "answer": 3,
-         "explanation": "Sick people may drink neem juice. This is because almost every part of a neem tree is used as medicine, which means it can be used to help sick people.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 103
-          }
-         ],
-         "anchor": "english-g5-ch8-l6-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -30002,20 +30394,20 @@
           "case"
          ],
          "context": "During the text, the children prepare to guess what will happen next. They sit in small groups, talk about how the story might continue, and decide together what the ending should be. One child from each group then shares the group’s ending with the whole class. In another activity, the children imagine that they are the farmer and write a letter about what happened and the Panchayat’s decision.",
-         "prompt": "If the children are writing as the farmer, which choice correctly describes what their letter should cover?",
+         "prompt": "Your group invented an ending, but now you write as the farmer. What belongs in the letter?",
          "options": [
-          "A guess about what might happen next.",
-          "The rule for adding the suffix ‘less’.",
-          "The ending invented by the small group.",
-          "The event that occurred and what the Panchayat decided."
+          "The rule for adding the suffix 'less'",
+          "The ending one student narrated aloud",
+          "The incident and the Panchayat's decision",
+          "The guess your group made about next"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "A guess about what might happen next.": "Guessing what happens next belongs to the speaking task.",
-          "The rule for adding the suffix ‘less’.": "The suffix ‘less’ is a word-building point, not the letter’s subject.",
-          "The ending invented by the small group.": "The group’s invented ending belongs to the speaking task."
+          "The guess your group made about next": "Guessing what happens next is the speaking task.",
+          "The rule for adding the suffix 'less'": "The suffix is a word point, not the letter's subject.",
+          "The ending one student narrated aloud": "Narrating the group ending is also the speaking task."
          },
-         "explanation": "The letter must cover both the incident and the decision.",
+         "explanation": "Writing as the farmer means covering the incident and the Panchayat's decision, because the invented ending belongs to the speaking task, not the letter.",
          "anchor": "english-g5-ch8-l4-t1",
          "focus": 0
         },
@@ -30196,8 +30588,8 @@
         "options": [
          "another field",
          "a second well",
-         "a village chief",
-         "a banyan tree"
+         "a second field",
+         "the neighbour's field"
         ],
         "answer": 0,
         "explanation": "The farmer bought another field after he had become successful.",
@@ -30211,6 +30603,11 @@
           "p": 91
          }
         ],
+        "why": {
+         "a second well": "That idea gives him two wells, but he buys the one well beside the new field from his neighbour.",
+         "a second field": "The farmer already owned two fields before he prospered, and then he bought one more.",
+         "the neighbour's field": "The neighbour sold the farmer a well beside the new field, and his field is never purchased."
+        },
         "anchor": "english-g5-ch8-l1-a1",
         "focus": 0
        },
@@ -30911,7 +31308,7 @@
          "options": [
           "To keep his clothes clean",
           "To dig in a garden",
-          "To walk to school",
+          "To avoid the hot sun",
           "To sell bangles"
          ],
          "answer": 1,
@@ -30922,6 +31319,11 @@
            "p": 106
           }
          ],
+         "why": {
+          "To sell bangles": "Selling bangles belongs to the hawker in the road; the speaker watches the gardener digging with his spade.",
+          "To keep his clothes clean": "This seeks spotless clothing, yet the gardener gets dusty and his clothes dirty with dust.",
+          "To avoid the hot sun": "Avoiding heat clashes with the gardener digging while the sun bakes him."
+         },
          "anchor": "english-g5-ch9-l1-a1",
          "focus": 2
         },
@@ -31413,6 +31815,39 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch9-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "street-lamp",
+          "giant",
+          "eye"
+         ],
+         "title": "The Street-Lamp",
+         "prompt": "The speaker calls the street-lamp a giant with one red eye. Why does that fit a lamp?",
+         "options": [
+          "It stands tall in the dark with one glowing light",
+          "It goes to bed when the speaker does",
+          "It chases shadows with its long arms",
+          "It walks the lane swinging a lantern"
+         ],
+         "answer": 0,
+         "explanation": "A street-lamp stands tall over the dark lane with one glowing light, so it looks like a giant with one red eye, because the single light becomes the giant's eye.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 107
+          }
+         ],
+         "why": {
+          "It walks the lane swinging a lantern": "Walking with a lantern is the watchman, not the lamp.",
+          "It chases shadows with its long arms": "Chasing shadows is what the speaker imagines the watchman doing.",
+          "It goes to bed when the speaker does": "The watchman never goes to bed, and a lamp does not sleep either."
+         },
+         "anchor": "english-g5-ch9-l2-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch9-l2-a6",
          "difficulty": 2,
@@ -31490,31 +31925,36 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch9-l2-a5",
-         "difficulty": 2,
+         "id": "english-g5-ch9-l2-a8",
+         "difficulty": 3,
          "tags": [
-          "street-lamp",
-          "giant",
-          "eye"
+          "wish",
+          "streets",
+          "watchman"
          ],
-         "title": "The Street-Lamp",
-         "prompt": "What does the street-lamp look like?",
+         "title": "The Speaker's Wish",
+         "prompt": "What does the speaker wish to do?",
          "options": [
-          "A giant with one red eye",
-          "A tall man with a dark eye",
-          "A small bird with red wings",
-          "A giant with two blue eyes"
+          "Walk the streets at night",
+          "Stay indoors all night",
+          "Read poems by lamp",
+          "Watch the lane from bed"
          ],
          "answer": 0,
-         "explanation": "The speaker says the street-lamp is like a giant with one red eye.",
+         "explanation": "The speaker wishes to walk the streets at night. This is because he sees the watchman never go to bed and imagines chasing shadows with a lantern.",
          "src": [
           {
            "ch": 9,
            "p": 107
           }
          ],
+         "why": {
+          "Watch the lane from bed": "This keeps him in bed watching, but he wishes to walk the streets all night with a lantern.",
+          "Read poems by lamp": "This turns the lamp into a reading light, but he wishes to walk the streets all night.",
+          "Stay indoors all night": "That keeps him inside, but he wishes to walk the streets all night and chase shadows with a lantern."
+         },
          "anchor": "english-g5-ch9-l2-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "dragorder",
@@ -31555,34 +31995,6 @@
          ],
          "anchor": "english-g5-ch9-l2-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch9-l2-a8",
-         "difficulty": 3,
-         "tags": [
-          "wish",
-          "streets",
-          "watchman"
-         ],
-         "title": "The Speaker's Wish",
-         "prompt": "What does the speaker wish to do?",
-         "options": [
-          "Walk the streets at night",
-          "Stay indoors all night",
-          "Read poems by lamp",
-          "Watch the lane from bed"
-         ],
-         "answer": 0,
-         "explanation": "The speaker wishes to walk the streets at night. This is because he sees the watchman never go to bed and imagines chasing shadows with a lantern.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 107
-          }
-         ],
-         "anchor": "english-g5-ch9-l2-a1",
-         "focus": 2
         },
         {
          "type": "truefalse",
@@ -32001,6 +32413,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch9-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "gong",
+          "objects"
+         ],
+         "title": "Find the Gong",
+         "prompt": "Which object is a metal disc that makes a loud sound?",
+         "options": [
+          "Lantern",
+          "Gong",
+          "Hammer",
+          "Spade"
+         ],
+         "answer": 1,
+         "explanation": "The text describes a gong as a metal disc that makes a loud sound.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 109
+          }
+         ],
+         "why": {
+          "Lantern": "A lantern is not the metal disc; the gong is the metal disc that makes a loud sound.",
+          "Spade": "A spade is a gardening tool, so it cannot be the metal disc that makes a loud sound.",
+          "Hammer": "A hammer is only named among the objects you meet; the metal disc that makes a loud sound is the gong."
+         },
+         "anchor": "english-g5-ch9-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch9-l3-a4",
          "difficulty": 1,
@@ -32100,37 +32544,6 @@
          ],
          "anchor": "english-g5-ch9-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch9-l3-a7",
-         "difficulty": 2,
-         "tags": [
-          "school",
-          "mistake"
-         ],
-         "title": "Correct the Mistake",
-         "prompt": "One practice sentence says the speaker goes “for school”. What is the mistake?",
-         "options": [
-          "Change “for school” to “at school”.",
-          "Change “for school” to “to school”.",
-          "Change “for school” to “near school”.",
-          "Change “for school” to “from school”."
-         ],
-         "answer": 1,
-         "explanation": "The speaker walks to school along a lane, so the correct phrase is “to school”.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 105
-          },
-          {
-           "ch": 9,
-           "p": 109
-          }
-         ],
-         "anchor": "english-g5-ch9-l3-a1",
-         "focus": 2
         },
         {
          "type": "dragorder",
@@ -33216,15 +33629,15 @@
           "writing"
          ],
          "title": "The Right Length",
-         "prompt": "What should each family-member description contain?",
+         "prompt": "Your description of your aunt's work is only 20 words. Why is it not finished yet?",
          "options": [
-          "only a job dialogue",
-          "only a short title",
-          "only a list of names",
-          "50 to 60 written words"
+          "Each description must be a job dialogue",
+          "Each description should list names only",
+          "Each description should be 50 to 60 words",
+          "Each description needs only a short title"
          ],
-         "answer": 3,
-         "explanation": "Each family-member description should contain 50 to 60 words.",
+         "answer": 2,
+         "explanation": "Each family-member description should contain 50 to 60 words, so 20 words is too short, because the task asks for a fuller account of the work.",
          "src": [
           {
            "ch": 9,
@@ -33235,6 +33648,11 @@
            "p": 114
           }
          ],
+         "why": {
+          "Each description needs only a short title": "A title alone would not describe the work.",
+          "Each description should list names only": "Names alone say nothing about the job.",
+          "Each description must be a job dialogue": "The task asks for a written description, not a dialogue."
+         },
          "anchor": "english-g5-ch9-l5-a1",
          "focus": 1
         },
@@ -33555,15 +33973,15 @@
           "firefighters",
           "fire engine"
          ],
-         "prompt": "Who drives the fire engine?",
+         "prompt": "A Job Mix-Up puts a chef beside a fire engine. Why is that picture strange?",
          "options": [
-          "A beekeeper",
-          "A chef",
-          "Firefighters",
-          "A photographer"
+          "Neither job is shown in the Explore list",
+          "Firefighters cook meals; chefs drive engines",
+          "Both jobs are done in a kitchen daily",
+          "Chefs cook meals; firefighters drive fire engines"
          ],
-         "answer": 2,
-         "explanation": "Firefighters drive the fire engine. A chef cooks delicious meals instead.",
+         "answer": 3,
+         "explanation": "A chef cooks delicious meals and firefighters drive the fire engine, so the picture joins two different jobs, which is what makes it a mix-up.",
          "src": [
           {
            "ch": 9,
@@ -33578,6 +33996,11 @@
            "p": 115
           }
          ],
+         "why": {
+          "Firefighters cook meals; chefs drive engines": "This swaps the two jobs around.",
+          "Both jobs are done in a kitchen daily": "A fire engine does not belong in a kitchen.",
+          "Neither job is shown in the Explore list": "Chef is in the Explore list of vocations."
+         },
          "anchor": "english-g5-ch9-l6-a7",
          "focus": -1
         },
@@ -33727,20 +34150,20 @@
           "deep",
           "infer mix-up"
          ],
-         "prompt": "A Job Mix-Up shows a chef beside a fire engine. What is the mix-up?",
+         "prompt": "You spot the chef by the fire engine. What should your two sentences explain?",
          "options": [
-          "Neither person is doing a shown job.",
-          "Both people are taking the same job.",
-          "The firefighter is taking the chef's job.",
-          "The chef is taking the firefighter's job."
+          "The strange part and which job belongs where",
+          "A new vocation you would never choose",
+          "Why one job is better than the other",
+          "Only the colours you see in the picture"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The firefighter is taking the chef's job.": "This reverses the two jobs because firefighters drive fire engines.",
-          "Both people are taking the same job.": "This mistakes two different jobs for one shared job.",
-          "Neither person is doing a shown job.": "This misses that a chef is one of the shown vocations."
+          "Only the colours you see in the picture": "Colours do not explain the mix-up.",
+          "Why one job is better than the other": "Every kind of work is equal in value in this lesson.",
+          "A new vocation you would never choose": "Choosing a vocation is the Explore part, not the mix-up sentences."
          },
-         "explanation": "A chef cooks meals, not fire engines.",
+         "explanation": "Each Job Mix-Up shows something unusual, so your two sentences should name the strange part and say which job belongs where, because spotting and explaining is the task.",
          "f": [
           "6.1",
           "6.4",
@@ -33771,7 +34194,7 @@
           }
          ],
          "anchor": "english-g5-ch9-l6-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -34144,20 +34567,20 @@
           "case"
          ],
          "context": "During a “Let Us Write” lesson, a Class 5 learner plans three family-member descriptions, each of 50 to 60 words. The task asks about the difficult or boring part of each vocation, although the child sees only the fun part. The learner will also consider the vocations of A.P.J. Abdul Kalam, M. Visvesvaraya, M.S. Subbulakshmi and Salim Ali. The class will discuss “vocation,” “work,” paid household work and gender roles before sharing write-ups.",
-         "prompt": "After the write-ups are finished, what should the class do next?",
+         "prompt": "Write-ups are done. Why should the class share and discuss them together?",
          "options": [
-          "Listen to classmates’ paragraphs and discuss what each writer learned about work.",
-          "Keep the paragraphs unread and avoid a class discussion.",
-          "Discuss only the family members whose jobs seem easiest.",
-          "Replace each paragraph with a list of the fun parts."
+          "Hearing others shows more about work",
+          "Sharing keeps every paragraph unread",
+          "Discussion picks the easiest jobs only",
+          "Sharing replaces paragraphs with fun parts"
          ],
          "answer": 0,
          "why": {
-          "Keep the paragraphs unread and avoid a class discussion.": "Keeping them private would prevent the planned sharing.",
-          "Discuss only the family members whose jobs seem easiest.": "Choosing only easier jobs would leave out important learners and ideas.",
-          "Replace each paragraph with a list of the fun parts.": "A list of fun parts would not include the required thoughts in paragraph form."
+          "Sharing keeps every paragraph unread": "Sharing means the paragraphs are heard, not kept unread.",
+          "Discussion picks the easiest jobs only": "The discussion is about work, including difficult or boring parts.",
+          "Sharing replaces paragraphs with fun parts": "The fun part alone is incomplete; difficult parts matter too."
          },
-         "explanation": "Learners are expected to share their write-ups with the class.",
+         "explanation": "Learners share their write-ups with the class, because hearing classmates' paragraphs and discussing what each writer learned shows more about work than one paragraph alone.",
          "anchor": "english-g5-ch9-l5-t1",
          "focus": -1
         },
@@ -34250,7 +34673,7 @@
         ],
         "prompt": "Which statement about the hawker's daily work is correct?",
         "options": [
-         "No morning meeting with the gong",
+         "A fixed route along the road",
          "No fixed place or homecoming time",
          "A fixed place for every afternoon",
          "A fixed homecoming time each night"
@@ -34271,6 +34694,11 @@
           "p": 105
          }
         ],
+        "why": {
+         "A fixed place for every afternoon": "This assumes a regular afternoon spot, but the hawker has no particular place to go.",
+         "A fixed homecoming time each night": "This treats his return as scheduled, yet the hawker has no fixed time to come home.",
+         "A fixed route along the road": "A set route would need a particular destination, but the hawker has no particular place to go."
+        },
         "anchor": "english-g5-ch9-l1-t1",
         "focus": 0
        },
@@ -34424,8 +34852,8 @@
         "prompt": "What does the speaker imagine the watchman doing?",
         "options": [
          "Using a spade in the garden",
-         "Driving a fire engine",
-         "Cooking meals for the lane",
+         "Walking beside his shadow",
+         "Guarding the red-eyed giant",
          "Chasing shadows with his lantern"
         ],
         "answer": 3,
@@ -34448,6 +34876,11 @@
           "p": 115
          }
         ],
+        "why": {
+         "Guarding the red-eyed giant": "The red-eyed giant is only how the street-lamp looks; the speaker imagines the watchman chasing shadows.",
+         "Walking beside his shadow": "That is what the speaker sees from his window, before imagining the watchman chasing shadows.",
+         "Using a spade in the garden": "The spade belongs to the gardener digging after school, not to the night watchman."
+        },
         "anchor": "english-g5-ch9-l2-a1",
         "focus": 2
        },
@@ -34736,6 +35169,39 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch10-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "workshop",
+          "glass",
+          "sound"
+         ],
+         "title": "A Sound in the Workshop",
+         "prompt": "Which sound filled the air in Ravi's workshop?",
+         "options": [
+          "Rain on the roof",
+          "Glass clinking together",
+          "Cart wheels passing",
+          "People singing loudly"
+         ],
+         "answer": 1,
+         "explanation": "The air in Ravi's workshop was filled with glass clinking together. This is because Ravi worked with glass as a skilled artisan, and his workshop was always active.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 119
+          }
+         ],
+         "why": {
+          "Cart wheels passing": "Cart wheels passing would bring a street sound, but the active workshop is filled with clinking glass and gentle conversation.",
+          "Rain on the roof": "Rain on the roof would be a weather sound; the workshop instead has the clinking of glass and gentle conversation.",
+          "People singing loudly": "This assumes the workshop voices are loud singing, while its conversation is gentle and clinking glass is the sound."
+         },
+         "anchor": "english-g5-ch10-l1-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch10-l1-a5",
          "difficulty": 2,
@@ -34822,31 +35288,37 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch10-l1-a6",
-         "difficulty": 2,
+         "id": "english-g5-ch10-l1-a8",
+         "difficulty": 3,
          "tags": [
-          "workshop",
-          "glass",
-          "sound"
+          "bangles",
+          "culture",
+          "artisans",
+          "skill"
          ],
-         "title": "A Sound in the Workshop",
-         "prompt": "Which sound filled the air in Ravi's workshop?",
+         "title": "What the Bangles Show",
+         "prompt": "What did Ravi's beautiful bangles show?",
          "options": [
-          "Rain on the roof",
-          "Glass clinking together",
-          "Cart wheels passing",
-          "People singing loudly"
+          "Firozabad's culture and artisan skill",
+          "Only Ravi's own skill",
+          "Ravi's family's long tradition",
+          "How busy Firozabad district is"
          ],
-         "answer": 1,
-         "explanation": "The air in Ravi's workshop was filled with glass clinking together. This is because Ravi worked with glass as a skilled artisan, and his workshop was always active.",
+         "answer": 0,
+         "explanation": "Ravi's bangles showed the town's culture and the skill of its artisans. This is because Ravi was a skilled glass artisan, his family had made beautiful bangles for a very long time, and each bangle was art.",
          "src": [
           {
            "ch": 10,
            "p": 119
           }
          ],
+         "why": {
+          "Ravi's family's long tradition": "The family's long bangle-making history is real, yet the bangles showed Firozabad's culture and its artisans' skill.",
+          "How busy Firozabad district is": "Busy district life is a town fact, but the bangles displayed the town's culture and the skill of its artisans.",
+          "Only Ravi's own skill": "Ravi was skilled, yet the bangles showed the skill of Firozabad's artisans as a group, along with the town's culture."
+         },
          "anchor": "english-g5-ch10-l1-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -34880,35 +35352,6 @@
            "ch": 10,
            "p": 119
           },
-          {
-           "ch": 10,
-           "p": 119
-          }
-         ],
-         "anchor": "english-g5-ch10-l1-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch10-l1-a8",
-         "difficulty": 3,
-         "tags": [
-          "bangles",
-          "culture",
-          "artisans",
-          "skill"
-         ],
-         "title": "What the Bangles Show",
-         "prompt": "What did Ravi's beautiful bangles show?",
-         "options": [
-          "Firozabad's culture and artisan skill",
-          "The workers' meal times",
-          "The town's train routes",
-          "The town's weather and seasons"
-         ],
-         "answer": 0,
-         "explanation": "Ravi's bangles showed the town's culture and the skill of its artisans. This is because Ravi was a skilled glass artisan, his family had made beautiful bangles for a very long time, and each bangle was art.",
-         "src": [
           {
            "ch": 10,
            "p": 119
@@ -35391,6 +35834,39 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch10-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "glass",
+          "furnace",
+          "heating"
+         ],
+         "title": "Heating the Glass",
+         "prompt": "Where did Ravi and his team heat the glass?",
+         "options": [
+          "On a stove",
+          "In a furnace",
+          "In a pot",
+          "In a mould"
+         ],
+         "answer": 1,
+         "explanation": "Ravi and his team heated the glass in a furnace.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 120
+          }
+         ],
+         "why": {
+          "In a pot": "This treats the pot as the heating vessel, but Ravi and his team heated the glass in a furnace.",
+          "On a stove": "Ravi's team heated the glass in a furnace, then shaped the hot glass, rather than heating it on a stove.",
+          "In a mould": "Instead of a mould, Ravi and his team carefully shaped the hot glass into bangles themselves."
+         },
+         "anchor": "english-g5-ch10-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch10-l2-a4",
          "difficulty": 1,
@@ -35413,6 +35889,43 @@
          ],
          "anchor": "english-g5-ch10-l2-a1",
          "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "english-g5-ch10-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "demand",
+          "diwali",
+          "bangles"
+         ],
+         "title": "A Busy Festival",
+         "prompt": "Ravi cools the bangles after decorating them. Why does this step matter?",
+         "options": [
+          "Cooling makes the colours brighter",
+          "Cooling sets the shape so the bangle lasts",
+          "Cooling wipes the design away",
+          "Cooling keeps the glass soft to bend"
+         ],
+         "answer": 1,
+         "explanation": "Hot glass is soft, so it holds its shape only once it cools, which is why the bangles come out beautiful and long-lasting.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 120
+          },
+          {
+           "ch": 10,
+           "p": 120
+          }
+         ],
+         "why": {
+          "Cooling makes the colours brighter": "Colours and designs were added before cooling, and the finished bangles were beautiful and long-lasting.",
+          "Cooling keeps the glass soft to bend": "The glass was hot when shaped, and cooling came after the colours and designs were added.",
+          "Cooling wipes the design away": "The decorated bangles were cooled, and every bangle was beautiful and long-lasting."
+         },
+         "anchor": "english-g5-ch10-l2-a1",
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -35467,38 +35980,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "english-g5-ch10-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "demand",
-          "diwali",
-          "bangles"
-         ],
-         "title": "A Busy Festival",
-         "prompt": "Ravi cools the bangles after decorating them. Why does this step matter?",
-         "options": [
-          "Cooling makes the colours brighter",
-          "Cooling sets the shape so the bangle lasts",
-          "Cooling wipes the design away",
-          "Cooling keeps the glass soft to bend"
-         ],
-         "answer": 1,
-         "explanation": "Hot glass is soft, so it holds its shape only once it cools, which is why the bangles come out beautiful and long-lasting.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 120
-          },
-          {
-           "ch": 10,
-           "p": 120
-          }
-         ],
-         "anchor": "english-g5-ch10-l2-a1",
-         "focus": -1
-        },
-        {
          "type": "dragorder",
          "id": "english-g5-ch10-l2-a7",
          "difficulty": 3,
@@ -35526,38 +36007,6 @@
            "ch": 10,
            "p": 120
           },
-          {
-           "ch": 10,
-           "p": 120
-          },
-          {
-           "ch": 10,
-           "p": 120
-          }
-         ],
-         "anchor": "english-g5-ch10-l2-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch10-l2-a8",
-         "difficulty": 3,
-         "tags": [
-          "artisans",
-          "demand",
-          "diwali"
-         ],
-         "title": "Working Hard",
-         "prompt": "Why did the artisans work around the clock?",
-         "options": [
-          "To count colours",
-          "To meet the demand",
-          "To decorate walls",
-          "To repair tools"
-         ],
-         "answer": 1,
-         "explanation": "The artisans worked around the clock because demand had increased.",
-         "src": [
           {
            "ch": 10,
            "p": 120
@@ -35957,6 +36406,38 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch10-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "ravi",
+          "design",
+          "beauty"
+         ],
+         "prompt": "Ravi hesitated, then saw beauty in Ananya's designs. What had she mixed together?",
+         "options": [
+          "Geometric shapes and plain glass",
+          "Floral patterns and school lessons",
+          "Traditional and modern bangle designs",
+          "Modern designs and old bangles only"
+         ],
+         "answer": 2,
+         "explanation": "Ananya combined traditional and modern bangle designs, adding floral patterns and geometric shapes, so Ravi saw beauty in old and new brought together.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 121
+          }
+         ],
+         "why": {
+          "Floral patterns and school lessons": "She had finished school; lessons were not part of the designs.",
+          "Geometric shapes and plain glass": "Geometric shapes were added, but plain glass was not the mix.",
+          "Modern designs and old bangles only": "She mixed traditional designs with modern ones, not just old bangles."
+         },
+         "anchor": "english-g5-ch10-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g5-ch10-l3-a5",
          "difficulty": 2,
@@ -36009,28 +36490,38 @@
         },
         {
          "type": "mcq",
-         "id": "english-g5-ch10-l3-a6",
-         "difficulty": 2,
+         "id": "english-g5-ch10-l3-a9",
+         "difficulty": 3,
          "tags": [
-          "ravi",
-          "design",
-          "beauty"
+          "demand",
+          "artisans",
+          "work",
+          "community"
          ],
-         "prompt": "Why did Ravi change his mind about Ananya’s designs?",
+         "prompt": "More people wanted the bangles, so artisans got more work. Why does demand do that?",
          "options": [
-          "Women wore bangles",
-          "He saw the beauty",
-          "He finished school",
-          "Demand increased"
+          "More demand finishes school for artisans",
+          "More styles hide the artisans' work",
+          "More orders mean more bangles to make",
+          "More buyers wear bangles to community events"
          ],
-         "answer": 1,
-         "explanation": "Ravi was first hesitant, but soon saw the beauty in Ananya’s designs.",
+         "answer": 2,
+         "explanation": "Increased demand created more work for local artisans, because more people wanting bangles means more bangles must be made.",
          "src": [
           {
            "ch": 10,
            "p": 121
+          },
+          {
+           "ch": 10,
+           "p": 122
           }
          ],
+         "why": {
+          "More demand finishes school for artisans": "Finishing school was Ananya's step, not the artisans'.",
+          "More buyers wear bangles to community events": "Wearing bangles shows success, but orders are what create work.",
+          "More styles hide the artisans' work": "The styles showed the artisans' work to more buyers."
+         },
          "anchor": "english-g5-ch10-l3-a1",
          "focus": -1
         },
@@ -36057,38 +36548,6 @@
            "ch": 10,
            "p": 121
           },
-          {
-           "ch": 10,
-           "p": 121
-          },
-          {
-           "ch": 10,
-           "p": 122
-          }
-         ],
-         "anchor": "english-g5-ch10-l3-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch10-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "demand",
-          "artisans",
-          "work",
-          "community"
-         ],
-         "prompt": "How did increased demand help local artisans?",
-         "options": [
-          "It created more work",
-          "Ananya finished school",
-          "Women wore the bangles",
-          "It showed both styles"
-         ],
-         "answer": 0,
-         "explanation": "Increased demand created more work for local artisans.",
-         "src": [
           {
            "ch": 10,
            "p": 121
@@ -36420,6 +36879,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g5-ch10-l4-a2",
+         "difficulty": 1,
+         "tags": [
+          "glass",
+          "furnace",
+          "bangles"
+         ],
+         "prompt": "What did Ravi's team heat in the furnace?",
+         "options": [
+          "glass",
+          "writing",
+          "bangles",
+          "artisans"
+         ],
+         "answer": 0,
+         "explanation": "Ravi's team heated glass in a furnace, so glass is what they heated.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 120
+          }
+         ],
+         "why": {
+          "bangles": "The glass is what went into the furnace, and the bangles are what that heated glass was made into.",
+          "artisans": "Heating in the furnace was done to glass, while local artisans simply got more work from the new collection.",
+          "writing": "The furnace work was heating glass, while writing is where capital letters, full stops and commas are needed."
+         },
+         "anchor": "english-g5-ch10-l4-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "english-g5-ch10-l4-a4",
          "difficulty": 1,
@@ -36442,33 +36933,6 @@
          ],
          "anchor": "english-g5-ch10-l4-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g5-ch10-l4-a2",
-         "difficulty": 1,
-         "tags": [
-          "glass",
-          "furnace",
-          "bangles"
-         ],
-         "prompt": "What did Ravi's team heat in the furnace?",
-         "options": [
-          "glass",
-          "cinema",
-          "portrait",
-          "factory"
-         ],
-         "answer": 0,
-         "explanation": "Ravi's team heated glass in a furnace, so glass is what they heated.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 120
-          }
-         ],
-         "anchor": "english-g5-ch10-l4-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -38322,6 +38786,11 @@
           "p": 119
          }
         ],
+        "why": {
+         "wooden toy making": "That treats Firozabad as a woodworking town, but it is known for glassware and bangles.",
+         "silk cloth weaving": "Weaving silk is a separate craft; Firozabad's long tradition is in glassware and bangles.",
+         "metal pot making": "Metal pots suggest another trade, while Firozabad's artisans are known for glass bangles."
+        },
         "anchor": "english-g5-ch10-l6-a1",
         "focus": 1
        },
@@ -38442,9 +38911,9 @@
         "prompt": "What did Ananya add to traditional bangle designs?",
         "options": [
          "plain borders",
-         "large bells",
+         "no modern style",
          "modern elements",
-         "wooden handles"
+         "no floral work"
         ],
         "answer": 2,
         "explanation": "Ananya wanted modern elements in traditional designs. She also used floral patterns and geometric shapes.",
@@ -38466,6 +38935,11 @@
           "p": 121
          }
         ],
+        "why": {
+         "plain borders": "Simple edging is what that assumes, but her additions were floral patterns and geometric shapes.",
+         "no modern style": "Ananya combined traditional with modern designs, so modern style was part of her additions.",
+         "no floral work": "Floral patterns were among her additions, along with geometric shapes, so floral work was there."
+        },
         "anchor": "english-g5-ch10-l3-a1",
         "focus": 1
        },
@@ -38616,7 +39090,7 @@
          "It stays still.",
          "It increases.",
          "It decreases.",
-         "It ends completely."
+         "It falls on Diwali."
         ],
         "answer": 1,
         "explanation": "Demand rose during the festival of lights. The artisans worked around the clock to meet it.",

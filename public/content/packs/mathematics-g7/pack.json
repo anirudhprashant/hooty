@@ -693,20 +693,20 @@
           "deep",
           "number sense"
          ],
-         "prompt": "Earlier, the country had about one lakh rice varieties. A seed bank now has about one hundred. Which count is larger, and why?",
+         "prompt": "Earlier there were about one lakh rice varieties. A seed bank now holds about one hundred. About how many times bigger was the earlier count?",
          "options": [
-          "One hundred, because one lakh means only one hundred.",
-          "One lakh, because it is one thousand groups of one hundred.",
-          "One hundred, because ten hundreds make a lakh.",
-          "They are equal, because both are counts of rice varieties."
+          "100 times",
+          "1,000 times",
+          "10 times",
+          "10,000 times"
          ],
          "answer": 1,
          "why": {
-          "One hundred, because one lakh means only one hundred.": "One lakh means one hundred thousand, not one hundred.",
-          "One hundred, because ten hundreds make a lakh.": "Ten hundreds make one thousand; a lakh needs one thousand hundreds.",
-          "They are equal, because both are counts of rice varieties.": "Both count varieties, but one lakh is about one thousand times the bank's count."
+          "100 times": "This is ten times too small. One lakh is 1,00,000, and 1,00,000 ÷ 100 = 1,000.",
+          "10 times": "Ten hundreds make only one thousand, which is far below one lakh.",
+          "10,000 times": "This is ten times too big. It would need an earlier count of ten lakh."
          },
-         "explanation": "One lakh has one thousand hundreds, while the bank has about one.",
+         "explanation": "One lakh is 1,00,000, so it is 1,00,000 ÷ 100 = 1,000 times the seed bank's hundred varieties.",
          "f": [
           "1.3",
           "1.6"
@@ -732,20 +732,20 @@
           "deep",
           "place value"
          ],
-         "prompt": "12,78,830 is read as twelve lakh seventy eight thousand eight hundred thirty. Is this number more or less than one lakh?",
+         "prompt": "The number 12,78,830 is read in groups. What does the first group, 12, stand for in this number?",
          "options": [
-          "Less, because twelve is smaller than one lakh.",
-          "More, because twelve lakh is greater than one lakh.",
-          "They are the same, because both are written with six digits.",
-          "Less, because seventy-eight thousand is smaller than one lakh."
+          "12 lakh",
+          "12 thousand",
+          "12 hundred",
+          "12 crore"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Less, because twelve is smaller than one lakh.": "The first group is twelve lakh, not twelve: the whole group is read together.",
-          "Less, because seventy-eight thousand is smaller than one lakh.": "The groups are read together, and twelve lakh is already greater than one lakh.",
-          "They are the same, because both are written with six digits.": "One lakh has six digits, but 12,78,830 has seven, so the two numbers are not the same."
+          "12 thousand": "The thousands group is 78. The first group sits in the lakh place.",
+          "12 crore": "Crore would need one more group to the left. This number begins at lakh.",
+          "12 hundred": "Hundreds sit inside the last group, 830, not at the front of the number."
          },
-         "explanation": "Twelve lakh is twelve times one lakh, and the other groups only add to it.",
+         "explanation": "The groups are read from the left as twelve lakh, seventy-eight thousand, eight hundred thirty, so the first group stands for 12 lakh, which is already more than one lakh.",
          "f": [
           "1.11",
           "1.12"
@@ -810,20 +810,20 @@
           "deep",
           "estimation"
          ],
-         "prompt": "Kunchikal waterfall drops about 450 metres. The Statue of Unity is about 180 metres tall. How many full Statue heights fit in the drop?",
+         "prompt": "Kunchikal waterfall drops about 450 metres. The Statue of Unity is about 180 metres tall. Two full statue heights fit in the drop. How much of the drop is left over?",
          "options": [
-          "Four full heights",
-          "Five full heights",
-          "Two full heights",
-          "Three full heights"
+          "90 metres",
+          "630 metres",
+          "270 metres",
+          "180 metres"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Three full heights": "Three times 180 is above the waterfall's 450-metre drop.",
-          "Four full heights": "Four times 180 is also above the waterfall's 450-metre drop.",
-          "Five full heights": "Five times 180 is far above the waterfall's 450-metre drop."
+          "270 metres": "This subtracts only one statue height, 450 − 180, but two full heights fit.",
+          "180 metres": "This is one statue height itself, not what remains after two of them.",
+          "630 metres": "This adds 450 + 180 instead of taking the statue heights away from the drop."
          },
-         "explanation": "Twice 180 fits below 450, but three times 180 does not.",
+         "explanation": "Two statue heights make 2 × 180 = 360 metres, so 450 − 360 = 90 metres of the drop is left over, because a third height would need 540 metres.",
          "f": [
           "1.9",
           "1.10"
@@ -849,20 +849,20 @@
           "deep",
           "reasoning"
          ],
-         "prompt": "Eshwarappa buys seeds at Chintamani market. Farmers used to preserve different varieties. Only a handful remain now. What is wrong with saying preservation no longer matters?",
+         "prompt": "Only about 100 of about one lakh rice varieties are held in a seed bank. A child says saving seeds no longer matters. Which reply is best?",
          "options": [
-          "Market visits make seed preservation unnecessary for farmers.",
-          "Fewer varieties mean farmers can stop preserving their seeds.",
-          "A handful of varieties means every rice variety has disappeared.",
-          "Seed preservation and collection still matter for rice varieties."
+          "Saving matters, because the saved varieties could still be lost",
+          "Saving matters only when every variety has already vanished",
+          "The bank proves all one lakh varieties are safely stored now",
+          "Saving no longer matters, because markets sell every variety"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Fewer varieties mean farmers can stop preserving their seeds.": "Fewer varieties can still be lost, so farmers still need preservation.",
-          "A handful of varieties means every rice variety has disappeared.": "This mistakes a handful for no varieties at all.",
-          "Market visits make seed preservation unnecessary for farmers.": "Market visits do not remove the need to preserve seeds."
+          "Saving no longer matters, because markets sell every variety": "Markets do not hold every variety. Only about 100 are in the bank, so the rest can vanish.",
+          "Saving matters only when every variety has already vanished": "Once a variety has vanished it cannot be saved, so waiting defeats the purpose.",
+          "The bank proves all one lakh varieties are safely stored now": "The bank holds about 100 varieties, not one lakh, so most are not stored at all."
          },
-         "explanation": "The seed bank collected varieties, while farmers used to preserve seeds.",
+         "explanation": "Saving still matters, because the roughly 100 saved varieties could themselves be lost, so preservation and collection protect what remains.",
          "f": [
           "1.1",
           "1.2",
@@ -893,7 +893,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch1-l1-a5",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -1083,36 +1083,28 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch1-l2-a2",
+         "type": "fillblank",
+         "id": "mathematics-g7-ch1-l2-a4",
          "difficulty": 1,
          "tags": [
-          "buttons",
-          "tens"
+          "different ways",
+          "chitti"
          ],
-         "title": "The Tens Button",
-         "prompt": "Which button does the Tedious Tens calculator have?",
-         "options": [
-          "Only a +10 button",
-          "Only a +100 button",
-          "Only a +1 button",
-          "Only a +1000 button"
+         "title": "Different Ways",
+         "prompt": "Creative Chitti can make a number in ______ different ways.",
+         "answers": [
+          "several"
          ],
-         "answer": 0,
-         "explanation": "The Tedious Tens has only a +10 button, so every press adds 10.",
+         "hint": "Choose the word from the text.",
+         "explanation": "Creative Chitti can make a number in several different ways.",
          "src": [
           {
            "ch": 1,
-           "p": 5
+           "p": 6
           }
          ],
-         "why": {
-          "Only a +100 button": "This treats +100 as the tens machine's button, but the Tedious Tens adds 10 with one press, and +100 belongs to Handy Hundreds.",
-          "Only a +1000 button": "A single press of 1000 belongs to Thoughtful Thousands, while the Tedious Tens adds 10 with every press.",
-          "Only a +1 button": "A +1 button belongs to Systematic Sippy's range, while the Tedious Tens adds 10 with each press."
-         },
          "anchor": "mathematics-g7-ch1-l2-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "worked",
@@ -3121,20 +3113,20 @@
           "deep",
           "apply ratio"
          ],
-         "prompt": "One box holds one thousand marbles. How many boxes hold one lakh?",
+         "prompt": "One box holds one thousand marbles. How many such boxes are needed to hold one lakh marbles?",
          "options": [
-          "One box, because one thousand is called one lakh.",
-          "One hundred boxes, because one lakh is one hundred times one thousand.",
-          "One crore boxes, because one crore is one hundred times one lakh.",
-          "One thousand boxes, because each box is counted once."
+          "10,000 boxes",
+          "100 boxes",
+          "10 boxes",
+          "1,000 boxes"
          ],
          "answer": 1,
          "why": {
-          "One crore boxes, because one crore is one hundred times one lakh.": "This confuses one lakh with one crore.",
-          "One thousand boxes, because each box is counted once.": "This counts each box but ignores the one hundred groups.",
-          "One box, because one thousand is called one lakh.": "This changes one thousand into one lakh without multiplying."
+          "10 boxes": "Ten boxes hold ten thousand marbles, which is only a tenth of one lakh.",
+          "1,000 boxes": "A thousand boxes hold ten lakh marbles, ten times too many.",
+          "10,000 boxes": "This is a hundred times too many. One lakh is one hundred times one thousand."
          },
-         "explanation": "One thousand multiplied by one hundred gives one lakh.",
+         "explanation": "One lakh is one hundred times one thousand, so 100 boxes of a thousand marbles hold one lakh marbles.",
          "f": [
           "3.1",
           "3.3",
@@ -3155,7 +3147,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch1-l3-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -3165,20 +3157,20 @@
           "deep",
           "apply ratio"
          ],
-         "prompt": "One bag holds one lakh marbles. How many bags hold one crore?",
+         "prompt": "One lakh is written 1,00,000 with five zeroes. How many zeroes does one crore have when written in full?",
          "options": [
-          "One hundred bags, because one crore is one hundred times one lakh.",
-          "One bag, because one crore and one lakh are the same.",
-          "One lakh bags, because one crore is one hundred times one lakh.",
-          "One thousand bags, because one crore is one thousand times one lakh."
+          "5 zeroes",
+          "8 zeroes",
+          "7 zeroes",
+          "6 zeroes"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "One lakh bags, because one crore is one hundred times one lakh.": "This uses one lakh instead of one hundred.",
-          "One thousand bags, because one crore is one thousand times one lakh.": "This confuses one hundred with one thousand.",
-          "One bag, because one crore and one lakh are the same.": "This treats two different values as equal."
+          "5 zeroes": "Five zeroes give one lakh. One crore is one hundred times bigger, so it needs two more zeroes.",
+          "6 zeroes": "Six zeroes give ten lakh, which is still below one crore.",
+          "8 zeroes": "Eight zeroes give ten crore, ten times more than one crore."
          },
-         "explanation": "One lakh multiplied by one hundred gives one crore.",
+         "explanation": "One crore is one hundred times one lakh, so it has two more zeroes than one lakh's five, giving 7 zeroes in 1,00,00,000.",
          "f": [
           "3.4"
          ],
@@ -3189,7 +3181,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch1-l3-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -3199,20 +3191,20 @@
           "deep",
           "apply ratio"
          ],
-         "prompt": "One pile contains one crore cards. How many piles make one arab?",
+         "prompt": "One arab is one hundred times one crore. One crore has seven zeroes. How many zeroes does one arab have?",
          "options": [
-          "One lakh piles, because one arab is one hundred times one crore.",
-          "One hundred piles, because one arab is one hundred times one crore.",
-          "One pile, because one arab and one crore are the same.",
-          "One crore piles, because one arab is one hundred times one crore."
+          "8 zeroes",
+          "7 zeroes",
+          "10 zeroes",
+          "9 zeroes"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "One lakh piles, because one arab is one hundred times one crore.": "This uses one lakh instead of one hundred.",
-          "One crore piles, because one arab is one hundred times one crore.": "This keeps the value one crore instead of multiplying it.",
-          "One pile, because one arab and one crore are the same.": "This treats two different values as equal."
+          "7 zeroes": "Seven zeroes give one crore itself. Multiplying by one hundred adds two more zeroes.",
+          "8 zeroes": "This adds only one zero, as if one arab were ten times one crore.",
+          "10 zeroes": "This adds three zeroes, as if one arab were one thousand times one crore."
          },
-         "explanation": "One crore multiplied by one hundred gives one arab.",
+         "explanation": "Multiplying by one hundred adds two zeroes, so one arab has 7 + 2 = 9 zeroes, because one arab is one hundred times one crore.",
          "f": [
           "3.5"
          ],
@@ -3907,20 +3899,20 @@
           "deep",
           "choose approximation"
          ],
-         "prompt": "Chintamani had exactly 76,068 people in 2011. A guide wants a quick size estimate. Which statement is best?",
+         "prompt": "Chintamani had exactly 76,068 people in 2011. A guide writes about 75,000. By how much does the guide's figure fall short of the exact count?",
          "options": [
-          "About 75,000 gives a useful idea of the size.",
-          "The exact count is needed for every daily task.",
-          "About 75,000 must always replace the exact population.",
-          "Rounded figures are always smaller than the exact count."
+          "68",
+          "1,680",
+          "10,680",
+          "1,068"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "The exact count is needed for every daily task.": "This assumes exact numbers are always needed, but sometimes they are not.",
-          "About 75,000 must always replace the exact population.": "This mistakes a useful approximation for a replacement that must always be used.",
-          "Rounded figures are always smaller than the exact count.": "This wrongly treats all rounding as rounding down."
+          "68": "This compares 76,068 with 76,000, the nearest thousand, not with the guide's 75,000.",
+          "1,680": "This swaps the middle digits of the difference. The subtraction gives 1,068.",
+          "10,680": "This is ten times too big, a place-value slip in the subtraction."
          },
-         "explanation": "About 75,000 gives a useful idea of the town's size.",
+         "explanation": "76,068 − 75,000 = 1,068, so the guide's rounded figure falls short by 1,068 people, because rounding down gives a smaller number.",
          "f": [
           "4.1",
           "4.2",
@@ -3951,7 +3943,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch1-l4-a1",
-         "focus": -1
+         "focus": 0
         }
        ],
        "topicScene": "media/ch1-l4-indian-school-children-at-hn-5c6b11.webp",
@@ -7122,20 +7114,20 @@
           "deep",
           "complete"
          ],
-         "prompt": "Three listed ways make twelve. They are 10 + 2, 15 – 3 and 3 × 4. Which way is missing?",
+         "prompt": "Three expressions have the value 12: 10 + 2, 15 – 3 and 3 × 4. Which other expression also has the value 12?",
          "options": [
-          "3 + 4",
+          "24 – 10",
           "15 + 3",
-          "2 ÷ 24",
-          "24 ÷ 2"
+          "24 ÷ 2",
+          "3 + 4"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "2 ÷ 24": "Dividing two by twenty-four does not make twelve.",
-          "15 + 3": "Adding fifteen and three does not make twelve.",
-          "3 + 4": "Adding three and four does not make twelve."
+          "3 + 4": "Adding gives 7, not 12. This swaps the multiplication 3 × 4 for addition.",
+          "15 + 3": "Adding gives 18, not 12. This swaps the subtraction 15 – 3 for addition.",
+          "24 – 10": "Subtracting gives 14, not 12. The number taken away is too small by 2."
          },
-         "explanation": "This is the listed division expression that makes twelve.",
+         "explanation": "24 ÷ 2 = 12, so this expression has the same value as 10 + 2, 15 – 3 and 3 × 4.",
          "f": [
           "1.8",
           "1.9"
@@ -7151,7 +7143,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch2-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -7989,20 +7981,20 @@
           "deep",
           "expression model"
          ],
-         "prompt": "A bag holds Raja's 113 marbles. Raja loses 25 from it. Which expression shows the marbles left?",
+         "prompt": "Raja starts with 113 marbles and loses 25 of them. How many marbles does he have left?",
          "options": [
-          "113 + 25",
-          "25 – 113",
-          "113 – 25",
-          "113 – 113"
+          "93",
+          "88",
+          "98",
+          "78"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "113 + 25": "Adding counts marbles that were lost.",
-          "25 – 113": "It subtracts the original amount from the lost amount.",
-          "113 – 113": "It ignores the 25 marbles that were lost."
+          "98": "This takes away only 15. Losing 25 means subtracting 25, and 113 – 25 = 88.",
+          "93": "This subtracts 20 and forgets the extra 5 in 25, so it stops one step early.",
+          "78": "This subtracts 35 instead of 25, taking away 10 marbles too many."
          },
-         "explanation": "Taking away 25 from 113 means subtracting 25.",
+         "explanation": "Losing marbles means subtracting, so 113 – 25 = 88 marbles are left.",
          "f": [
           "2.10"
          ],
@@ -9036,33 +9028,25 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch2-l4-a5",
+         "type": "fillblank",
+         "id": "mathematics-g7-ch2-l4-a4",
          "difficulty": 1,
          "tags": [
-          "terms",
-          "multiplication"
+          "inverse",
+          "sign"
          ],
-         "prompt": "Which kind of part is one term?",
-         "options": [
-          "The inverse of any number",
-          "Multiplication parts without plus signs",
-          "Subtraction parts kept unchanged",
-          "Any part without a plus sign"
+         "prompt": "The inverse of a number has the ______ sign.",
+         "answers": [
+          "opposite"
          ],
-         "answer": 1,
-         "explanation": "A multiplication part without a plus sign stays as one term.",
+         "hint": "Think about the sign of the number.",
+         "explanation": "An inverse changes a number's sign to the opposite sign.",
          "src": [
           {
            "ch": 2,
            "p": 28
           }
          ],
-         "why": {
-          "Subtraction parts kept unchanged": "Keeping subtraction pieces as they are ignores the step of changing every subtraction into addition when identifying terms.",
-          "Any part without a plus sign": "Calling every part lacking a plus sign a term broadens the rule, since one term is a multiplication part without one.",
-          "The inverse of any number": "An inverse only has the opposite sign of its number; it is not what the rule calls one term."
-         },
          "anchor": "mathematics-g7-ch2-l4-a1",
          "focus": 0
         },
@@ -9104,33 +9088,23 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch2-l4-a2",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch2-l4-a3",
          "difficulty": 1,
          "tags": [
           "terms",
-          "expressions"
+          "subtraction",
+          "addition"
          ],
-         "prompt": "What are terms?",
-         "options": [
-          "Steps for adding terms",
-          "An expression's separate parts",
-          "Only the multiplication parts",
-          "Numbers with the same sign"
-         ],
-         "answer": 1,
-         "explanation": "Plus signs show where an expression's parts begin and end.",
+         "prompt": "All subtractions become additions when identifying terms.",
+         "answer": true,
+         "explanation": "Identifying terms changes every subtraction into addition.",
          "src": [
           {
            "ch": 2,
            "p": 28
           }
          ],
-         "why": {
-          "Only the multiplication parts": "Treating terms as only the multiplication pieces ignores the other parts separated by plus signs.",
-          "Numbers with the same sign": "Assuming terms must share one sign clashes with subtraction changing to addition, which lets opposite-signed inverses be terms.",
-          "Steps for adding terms": "Terms are the separate parts of an expression split by plus signs, not the steps for adding them."
-         },
          "anchor": "mathematics-g7-ch2-l4-a1",
          "focus": 0
         },
@@ -10389,35 +10363,24 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch2-l5-a2",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch2-l5-a3",
          "difficulty": 1,
          "tags": [
-          "terms",
+          "dosas",
           "expressions"
          ],
-         "prompt": "Ruby writes 6 × 5 + 3. Which statement about her expression is true?",
-         "options": [
-          "It has three terms: 6, 5 and 3.",
-          "It means 6 × (5 + 3), which is 48.",
-          "It has one term, because the multiplication is done first.",
-          "It has two terms, 6 × 5 and 3, and means 3 more than 6 × 5."
-         ],
-         "answer": 3,
-         "explanation": "Terms are the parts joined by + or −. So 6 × 5 is one term and 3 is the other. The value is 30 + 3 = 33, which is 3 more than 6 × 5.",
+         "prompt": "The cost of four dosas at 23 rupees each is written as 4 + 23.",
+         "answer": false,
+         "explanation": "The cost is written as 4 × 23, not 4 + 23.",
          "src": [
           {
            "ch": 2,
-           "p": 28
+           "p": 32
           }
          ],
-         "why": {
-          "It has one term, because the multiplication is done first.": "Doing multiplication first does not merge the terms. The + sign still separates 6 × 5 from 3, so there are two terms.",
-          "It means 6 × (5 + 3), which is 48.": "Moving the 3 inside the multiplication changes the value. 6 × 5 + 3 = 33, not 48.",
-          "It has three terms: 6, 5 and 3.": "6 and 5 are multiplied, not added, so they form one term, 6 × 5. The 3 is the second term."
-         },
          "anchor": "mathematics-g7-ch2-l5-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "worked",
@@ -12296,20 +12259,20 @@
           "deep",
           "sign change"
          ],
-         "prompt": "A shop has 500 coins. It takes away 250, then gives back 100. Which expression shows the final change?",
+         "prompt": "A shop record is written as 500 – (250 – 100). What is the value of this expression?",
          "options": [
-          "500 + 250 + 100",
-          "500 – 250 + 100",
-          "500 + 250 – 100",
-          "500 – 250 – 100"
+          "650",
+          "150",
+          "350",
+          "850"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "500 + 250 – 100": "This keeps 250 positive, so it misses one sign change.",
-          "500 + 250 + 100": "This makes both terms positive, so it loses the outer minus.",
-          "500 – 250 – 100": "This makes 100 negative, so it changes the wrong inner sign."
+          "150": "This removes the brackets as 500 – 250 – 100. The minus before the brackets must change −100 into +100.",
+          "650": "This works out 500 + 250 – 100, keeping 250 positive when the outer minus should make it negative.",
+          "850": "This adds everything, 500 + 250 + 100, and ignores both minus signs."
          },
-         "explanation": "This is right: 250 becomes negative and 100 becomes positive.",
+         "explanation": "The minus sign before the brackets changes every sign inside, so 500 – (250 – 100) = 500 – 250 + 100 = 350.",
          "f": [
           "6.1",
           "6.4"
@@ -16474,6 +16437,38 @@
         },
         {
          "type": "fillblank",
+         "id": "mathematics-g7-ch3-l4-a4",
+         "difficulty": 2,
+         "tags": [
+          "length",
+          "centimetre",
+          "millimetre"
+         ],
+         "title": "Change centimetres into millimetres",
+         "prompt": "A length of 5.6 centimetres equals ______ millimetres.",
+         "answers": [
+          "56"
+         ],
+         "hint": "Use the rule for changing centimetres into millimetres.",
+         "explanation": "Multiply 5.6 by 10 to get 56.",
+         "derived": [
+          "5.6 × 10 = 56"
+         ],
+         "src": [
+          {
+           "ch": 3,
+           "p": 64
+          },
+          {
+           "ch": 3,
+           "p": 65
+          }
+         ],
+         "anchor": "mathematics-g7-ch3-l4-a1",
+         "focus": 0
+        },
+        {
+         "type": "fillblank",
          "difficulty": 2,
          "tags": [
           "practice",
@@ -16875,37 +16870,6 @@
          },
          "anchor": "mathematics-g7-ch3-l4-a1",
          "focus": -1
-        },
-        {
-         "type": "dragorder",
-         "id": "mathematics-g7-ch3-l4-a7",
-         "difficulty": 3,
-         "tags": [
-          "length",
-          "millimetre",
-          "centimetre",
-          "metre"
-         ],
-         "title": "Order the length units",
-         "prompt": "Put these length units from smallest to largest.",
-         "items": [
-          "millimetre",
-          "centimetre",
-          "metre"
-         ],
-         "explanation": "Ten millimetres make one centimetre. One metre is longer than one centimetre.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 64
-          },
-          {
-           "ch": 3,
-           "p": 65
-          }
-         ],
-         "anchor": "mathematics-g7-ch3-l4-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -19866,6 +19830,26 @@
          ]
         },
         {
+         "type": "truefalse",
+         "id": "mathematics-g7-ch4-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "algebraic-expressions",
+          "a-plus-3"
+         ],
+         "prompt": "The expression a + 3 is an algebraic expression.",
+         "answer": true,
+         "explanation": "It uses a letter and a number to show a relationship.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 82
+          }
+         ],
+         "anchor": "mathematics-g7-ch4-l1-a1",
+         "focus": 1
+        },
+        {
          "type": "mcq",
          "id": "mathematics-g7-ch4-l1-a3",
          "difficulty": 1,
@@ -20121,45 +20105,6 @@
          ],
          "anchor": "mathematics-g7-ch4-l1-a5",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g7-ch4-l1-a4",
-         "difficulty": 2,
-         "tags": [
-          "ages",
-          "letter-numbers",
-          "s"
-         ],
-         "prompt": "What is the value of s when a is 23?",
-         "options": [
-          "20",
-          "26",
-          "29",
-          "23"
-         ],
-         "answer": 1,
-         "explanation": "When a is 23, s is 26 years. This is because a + 3 gives Shabnam's age, so 23 + 3 equals 26.",
-         "derived": [
-          "26 = 23 + 3"
-         ],
-         "src": [
-          {
-           "ch": 4,
-           "p": 81
-          },
-          {
-           "ch": 4,
-           "p": 82
-          }
-         ],
-         "why": {
-          "20": "Taking 20 subtracts 3 from Aftab's 23, but a + 3 adds 3 to give Shabnam's age of 26.",
-          "23": "Equal ages would make s the same as a, but Shabnam is Aftab's age plus 3, so 23 gives 26.",
-          "29": "Adding 6 overshoots, because a + 3 adds only 3 to Aftab's 23 and gives 26."
-         },
-         "anchor": "mathematics-g7-ch4-l1-a5",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -24976,41 +24921,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch4-l6-a2",
-         "difficulty": 1,
-         "tags": [
-          "calendar",
-          "diagonals"
-         ],
-         "prompt": "Which number is diagonally opposite 12?",
-         "options": [
-          "20",
-          "13",
-          "7",
-          "19"
-         ],
-         "answer": 0,
-         "explanation": "The marked diagonal pairs 12 with 20. This confirms the opposite number.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 98
-          },
-          {
-           "ch": 4,
-           "p": 99
-          }
-         ],
-         "why": {
-          "13": "This treats the number beside 12 as its diagonal partner, but the slanting diagonal through 12 ends at 20.",
-          "19": "This adds 7 as if the opposite date lay directly below, but diagonal opposites are 8 more, so 12 pairs with 20.",
-          "7": "This takes the 7-jump itself as the opposite date, but the 7 applies to the number below, while 12's diagonal partner is 20."
-         },
-         "anchor": "mathematics-g7-ch4-l6-a1",
-         "focus": -1
-        },
-        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -25662,6 +25572,40 @@
         },
         {
          "type": "fillblank",
+         "id": "mathematics-g7-ch4-l6-a8",
+         "difficulty": 3,
+         "tags": [
+          "matchsticks",
+          "formula"
+         ],
+         "prompt": "At Step 3, the count is 3 + 2 × (3 – 1) = ______.",
+         "answers": [
+          "7"
+         ],
+         "hint": "Work through the matchstick formula.",
+         "explanation": "Multiplying 2 by 2 gives 4. Adding 3 gives 7 matchsticks.",
+         "derived": [
+          "3 + 2 × (3 – 1) = 7"
+         ],
+         "src": [
+          {
+           "ch": 4,
+           "p": 100
+          },
+          {
+           "ch": 4,
+           "p": 101
+          },
+          {
+           "ch": 4,
+           "p": 101
+          }
+         ],
+         "anchor": "mathematics-g7-ch4-l6-a1",
+         "focus": 1
+        },
+        {
+         "type": "fillblank",
          "difficulty": 3,
          "tags": [
           "practice",
@@ -25886,20 +25830,20 @@
           "deep",
           "expand brackets"
          ],
-         "prompt": "The matchstick expression is 3 + 2 × (y – 1). A child says it equals 2y + 3. Why is the child wrong?",
+         "prompt": "A matchstick pattern needs 3 + 2 × (y – 1) sticks. For step y = 5, a child uses 2y + 3 and gets 13. How many sticks does step 5 really need?",
          "options": [
-          "2 × (y – 1) is 2y – 2; adding 3 gives 2y + 1.",
-          "2 × (y – 1) is 2y + 2; adding 3 gives 2y + 5.",
-          "2 × (y – 1) is 2y – 1; adding 3 gives 2y + 2.",
-          "2 × (y – 1) is 2y – 3; adding 3 gives 2y."
+          "13",
+          "12",
+          "20",
+          "11"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "2 × (y – 1) is 2y + 2; adding 3 gives 2y + 5.": "This turns y – 1 into y + 1 inside the brackets.",
-          "2 × (y – 1) is 2y – 3; adding 3 gives 2y.": "This moves the outside 3 into the brackets.",
-          "2 × (y – 1) is 2y – 1; adding 3 gives 2y + 2.": "This leaves out the subtraction of 2 from the doubled part."
+          "13": "This is the child's answer. Doubling (y – 1) gives 2y – 2, not 2y, so the total is 2y + 1.",
+          "12": "This ignores the brackets and works out 3 + 2 × 5 – 1, but the bracket part must be done first.",
+          "20": "This multiplies (3 + 2) × (5 – 1), pulling the outside 3 into the multiplication."
          },
-         "explanation": "Doubling y and subtracting 2 gives 2y – 2, then adding 3 gives 2y + 1.",
+         "explanation": "For y = 5, the bracket gives 5 – 1 = 4, so the pattern needs 3 + 2 × 4 = 11 sticks, because the doubling applies to the whole bracket.",
          "f": [
           "6.10",
           "6.11"
@@ -34155,42 +34099,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch6-l2-a3",
-         "difficulty": 1,
-         "tags": [
-          "even",
-          "odd",
-          "pairs"
-         ],
-         "prompt": "Which number can be arranged in pairs without leftovers?",
-         "options": [
-          "2",
-          "3",
-          "1",
-          "5"
-         ],
-         "answer": 0,
-         "explanation": "2 is even, so it can be arranged in pairs without leftovers.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 129
-          },
-          {
-           "ch": 6,
-           "p": 129
-          }
-         ],
-         "why": {
-          "3": "Picking 3 assumes it can split into complete pairs, but an odd number is one more than a collection of pairs.",
-          "5": "An amount of five cannot be fully paired off, because odd numbers always leave one more than the pairs.",
-          "1": "A single item may look like half a pair, yet an odd number cannot be arranged completely in pairs."
-         },
-         "anchor": "mathematics-g7-ch6-l2-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -34969,6 +34877,27 @@
          "focus": -1
         },
         {
+         "type": "truefalse",
+         "id": "mathematics-g7-ch6-l2-a9",
+         "difficulty": 3,
+         "tags": [
+          "odd",
+          "sum",
+          "even"
+         ],
+         "prompt": "Adding any 5 odd numbers can give an even number.",
+         "answer": false,
+         "explanation": "False. Adding any 5 odd numbers can never give an even number.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 130
+          }
+         ],
+         "anchor": "mathematics-g7-ch6-l2-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "difficulty": 3,
          "tags": [
@@ -35527,6 +35456,26 @@
          ]
         },
         {
+         "type": "truefalse",
+         "id": "mathematics-g7-ch6-l3-a3",
+         "difficulty": 1,
+         "tags": [
+          "grids",
+          "even"
+         ],
+         "prompt": "A 3 × 4 grid has 12 small squares, so its parity is even.",
+         "answer": true,
+         "explanation": "The 3 × 4 grid has 12 small squares, so its parity is even.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 130
+          }
+         ],
+         "anchor": "mathematics-g7-ch6-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -35921,37 +35870,6 @@
            "ch": 6,
            "p": 133
           },
-          {
-           "ch": 6,
-           "p": 133
-          }
-         ],
-         "anchor": "mathematics-g7-ch6-l3-a1",
-         "focus": 2
-        },
-        {
-         "type": "dragorder",
-         "id": "mathematics-g7-ch6-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "even numbers",
-          "formula"
-         ],
-         "prompt": "Put these even numbers from smallest to largest.",
-         "items": [
-          "2",
-          "4",
-          "6",
-          "8"
-         ],
-         "derived": [
-          "2 = 2 × 1",
-          "4 = 2 × 2",
-          "6 = 2 × 3",
-          "8 = 2 × 4"
-         ],
-         "explanation": "Using 2n gives 2, 4, 6 and 8 in order.",
-         "src": [
           {
            "ch": 6,
            "p": 133
@@ -37220,15 +37138,15 @@
           "syllables",
           "beats"
          ],
-         "prompt": "A rhythm has 5 beats. Which group fills it exactly?",
+         "prompt": "A short syllable lasts 1 beat and a long syllable lasts 2 beats. Which group fills a rhythm of exactly 5 beats?",
          "options": [
-          "two short and one long",
-          "three short syllables",
           "three long syllables",
-          "one short and two long"
+          "two short and two long",
+          "one short and two long",
+          "four short syllables"
          ],
-         "answer": 3,
-         "explanation": "One short beat plus two long beats gives 1 + 2 + 2 = 5 beats.",
+         "answer": 2,
+         "explanation": "One short and two long syllables give 1 + 2 + 2 = 5 beats, so the group fills the rhythm exactly.",
          "derived": [
           "one short and two long = 1 + 2 + 2 = 5 beats"
          ],
@@ -37251,9 +37169,9 @@
           }
          ],
          "why": {
-          "two short and one long": "This adds one beat twice and a long at two, reaching only four beats where five are needed.",
-          "three short syllables": "Counting three single beats gives three in total, leaving two short of the five-beat rhythm required.",
-          "three long syllables": "Each long syllable lasts two beats, so three of them stretch to six beats, one past the five available."
+          "four short syllables": "Four short syllables give 4 × 1 = 4 beats, one beat short of the rhythm.",
+          "three long syllables": "Three long syllables give 3 × 2 = 6 beats, one beat too many.",
+          "two short and two long": "This gives 2 + 2 + 2 = 6 beats, because each long syllable counts twice."
          },
          "anchor": "mathematics-g7-ch6-l5-a1",
          "focus": 1
@@ -39008,39 +38926,24 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch7-l1-a4",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch7-l1-a6",
          "difficulty": 2,
          "tags": [
-          "angles",
+          "vertices",
           "triangle"
          ],
-         "prompt": "Which angle is formed where sides AB and BC meet?",
-         "options": [
-          "The angle at A",
-          "The angle at the midpoint of AC",
-          "The angle at C",
-          "The angle at B"
-         ],
-         "answer": 3,
-         "explanation": "Sides AB and BC share corner B, so the angle between them is at B. It can also be written as angle ABC or CBA.",
+         "prompt": "The vertices of triangle ABC must always be written as ABC.",
+         "answer": false,
+         "explanation": "No. A triangle's vertices may be written in any order.",
          "src": [
-          {
-           "ch": 7,
-           "p": 146
-          },
           {
            "ch": 7,
            "p": 146
           }
          ],
-         "why": {
-          "The angle at A": "Corner A is where sides AB and CA meet, not AB and BC.",
-          "The angle at C": "Corner C is where sides BC and CA meet, not AB and BC.",
-          "The angle at the midpoint of AC": "AC is a side, not a corner; an angle is formed at a vertex."
-         },
          "anchor": "mathematics-g7-ch7-l1-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -43159,38 +43062,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch7-l5-a2",
-         "difficulty": 1,
-         "tags": [
-          "exterior-angle",
-          "sides"
-         ],
-         "title": "Find the Exterior Angle",
-         "prompt": "Which choice describes an exterior angle?",
-         "options": [
-          "Between a vertex and its opposite side",
-          "Between two perpendicular sides",
-          "Between an extended side and another side",
-          "Between a base and its height"
-         ],
-         "answer": 2,
-         "explanation": "An exterior angle forms when a side is extended and joined to another side.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 167
-          }
-         ],
-         "why": {
-          "Between a vertex and its opposite side": "That is the altitude idea: a perpendicular from a vertex to the opposite side; an exterior angle needs an extended side joined to another side.",
-          "Between a base and its height": "The height depends on the chosen base, while an exterior angle forms from an extended side joined to another side.",
-          "Between two perpendicular sides": "Two perpendicular sides cross at a right angle, which marks a perpendicular; an exterior angle joins an extended side to another side."
-         },
-         "anchor": "mathematics-g7-ch7-l5-a1",
-         "focus": 0
-        },
-        {
          "type": "matchpairs",
          "id": "mathematics-g7-ch7-l5-a6",
          "difficulty": 2,
@@ -43276,6 +43147,30 @@
          },
          "anchor": "mathematics-g7-ch7-l5-a1",
          "focus": 1
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g7-ch7-l5-a4",
+         "difficulty": 2,
+         "tags": [
+          "exterior-angle",
+          "degrees"
+         ],
+         "title": "Measure the Exterior Angle",
+         "prompt": "In the text's example, exterior angle ACD measures ______.",
+         "answers": [
+          "110°"
+         ],
+         "hint": "Use the exterior angle shown in your book.",
+         "explanation": "The example gives exterior angle ACD as 110°.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 167
+          }
+         ],
+         "anchor": "mathematics-g7-ch7-l5-a1",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -54398,40 +54293,32 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch9-l3-a2",
+         "type": "fillblank",
+         "id": "mathematics-g7-ch9-l3-a4",
          "difficulty": 1,
          "tags": [
-          "angles",
-          "triangles",
-          "size"
+          "sas",
+          "sides",
+          "angles"
          ],
-         "prompt": "What happens when 30°, 70°, and 80° are used?",
-         "options": [
-          "The size is fixed.",
-          "The size is not fixed.",
-          "One size is possible.",
-          "Every size is possible."
+         "prompt": "SAS means Side ______ Side.",
+         "answers": [
+          "Angle"
          ],
-         "answer": 1,
-         "explanation": "When 30°, 70°, and 80° are used, the triangle's size is not fixed. This is because many different triangles can be drawn with those same three angles.",
+         "hint": "This part sits between the two sides.",
+         "explanation": "SAS means Side Angle Side. It uses two sides and their included angle.",
          "src": [
           {
            "ch": 9,
-           "p": 9
+           "p": 10
           },
           {
            "ch": 9,
-           "p": 9
+           "p": 10
           }
          ],
-         "why": {
-          "The size is fixed.": "The three angles can draw many triangles of different sizes, so fixing the size misses that variation.",
-          "One size is possible.": "Many different sizes are possible with these angles, which rules out that only one size exists.",
-          "Every size is possible.": "The angles give many triangles of different sizes, which is weaker than saying every size is possible."
-         },
          "anchor": "mathematics-g7-ch9-l3-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -58018,34 +57905,23 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch9-l6-a3",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch9-l6-a2",
          "difficulty": 1,
          "tags": [
-          "triangles",
-          "congruence"
+          "congruence",
+          "figures"
          ],
-         "title": "Find the Congruent Pair",
-         "prompt": "Which pair shows congruent triangles?",
-         "options": [
-          "Same-shape triangles with different sizes",
-          "Different-shape triangles with different sizes",
-          "Different-shape triangles with equal size",
-          "Same-shape triangles with equal size"
-         ],
-         "answer": 3,
-         "explanation": "Congruent triangles have the same shape and size.",
+         "title": "Same Shape and Size",
+         "prompt": "Figures with the same shape and size are congruent.",
+         "answer": true,
+         "explanation": "Congruent figures have the same shape and size.",
          "src": [
           {
            "ch": 9,
            "p": 2
           }
          ],
-         "why": {
-          "Different-shape triangles with equal size": "This assumes equal size alone gives congruence, but congruent figures must have the same shape and size.",
-          "Same-shape triangles with different sizes": "This treats matching shape as enough, while congruent figures must match in both shape and size.",
-          "Different-shape triangles with different sizes": "Matching neither shape nor size cannot make figures congruent, because congruence requires the same shape and size."
-         },
          "anchor": "mathematics-g7-ch9-l6-a1",
          "focus": 0
         },
@@ -60904,20 +60780,20 @@
           "deep",
           "solve integers"
          ],
-         "prompt": "Two number cards have a sum of 25 and a difference of 11. Which pair is correct?",
+         "prompt": "Two number cards have a sum of 25 and a difference of 11, found by subtracting the second from the first. Which pair fits both?",
          "options": [
           "18 and 7",
-          "7 and 18",
-          "18 and 18",
-          "7 and 7"
+          "17 and 8",
+          "18 and 11",
+          "19 and 6"
          ],
          "answer": 0,
          "why": {
-          "7 and 18": "The order is wrong because 7 minus 18 gives –11.",
-          "7 and 7": "Both numbers are 7, so their sum is not 25.",
-          "18 and 18": "Both numbers are 18, so their difference is not 11."
+          "17 and 8": "The sum is 25, but 17 – 8 = 9, not 11. Both conditions must hold together.",
+          "19 and 6": "The sum is 25, but 19 – 6 = 13, not 11. The pair is spread too far apart.",
+          "18 and 11": "The difference is 7 and the sum is 29. This uses the difference 11 as one of the cards."
          },
-         "explanation": "18 plus 7 is 25, and 18 minus 7 is 11.",
+         "explanation": "18 + 7 = 25 and 18 – 7 = 11, so this pair fits both conditions, because trying pairs means checking the sum and the difference.",
          "f": [
           "1.1",
           "1.2",
@@ -60948,20 +60824,20 @@
           "deep",
           "swap numbers"
          ],
-         "prompt": "Swapping gives Rakesh’s second puzzle: 7 first and 18 second. What was the first pair?",
+         "prompt": "Rakesh swaps his two number cards. The second puzzle reads 7 first and 18 second. What was the first puzzle?",
          "options": [
-          "18 and 18",
-          "18 and 7",
-          "7 and 18",
-          "7 and 7"
+          "18 first, 11 second",
+          "11 first, 14 second",
+          "18 first, 18 second",
+          "18 first, 7 second"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "7 and 18": "Swapping puts 18 first, not 7.",
-          "7 and 7": "Swapping does not make both numbers 7.",
-          "18 and 18": "Swapping does not make both numbers 18."
+          "18 first, 18 second": "This repeats the 18 card. Swapping reorders the two cards; it does not copy one of them.",
+          "11 first, 14 second": "These add to 25, but they are not Rakesh's cards. Swapping only reorders 7 and 18.",
+          "18 first, 11 second": "This keeps 18 first but replaces 7 with the difference 11, which was never a card."
          },
-         "explanation": "Swapping puts 18 first and 7 second.",
+         "explanation": "Swapping 7 first and 18 second puts 18 first and 7 second, so the first puzzle was 18 and 7.",
          "f": [
           "1.3",
           "1.4"
@@ -63589,33 +63465,26 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch10-l4-a2",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch10-l4-a3",
          "difficulty": 1,
          "tags": [
-          "patterns",
-          "positive multiplicand"
+          "swapping",
+          "multiplication"
          ],
-         "prompt": "What happens when the multiplicand is positive and the multiplier is lowered by 1?",
-         "options": [
-          "The product rises by the multiplicand.",
-          "The product changes its sign.",
-          "The product stays unchanged.",
-          "The product lowers by the multiplicand."
-         ],
-         "answer": 3,
-         "explanation": "Lowering the multiplier by 1 lowers the product by the multiplicand.",
+         "prompt": "Swapping the multiplier and multiplicand changes the product.",
+         "answer": false,
+         "explanation": "Swapping the multiplier and multiplicand gives the same product.",
          "src": [
           {
            "ch": 10,
-           "p": 32
+           "p": 34
+          },
+          {
+           "ch": 10,
+           "p": 35
           }
          ],
-         "why": {
-          "The product rises by the multiplicand.": "Lowering the multiplier by one takes one positive multiplicand away from the product; it never adds one.",
-          "The product stays unchanged.": "Treating the multiplier as having no effect misses that each step down by one subtracts a positive multiplicand.",
-          "The product changes its sign.": "One step down does not flip the product's sign; with a positive multiplicand it only reduces the product by that multiplicand."
-         },
          "anchor": "mathematics-g7-ch10-l4-a1",
          "focus": 0
         },
@@ -64509,6 +64378,28 @@
          ]
         },
         {
+         "type": "truefalse",
+         "id": "mathematics-g7-ch10-l5-a3",
+         "difficulty": 1,
+         "tags": [
+          "fortune",
+          "debt",
+          "negative numbers"
+         ],
+         "title": "Check the Rule",
+         "prompt": "Brahmagupta used debt for positive values.",
+         "answer": false,
+         "explanation": "He used debt for negative values and fortune for positive values.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 35
+          }
+         ],
+         "anchor": "mathematics-g7-ch10-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -65017,57 +64908,26 @@
         },
         {
          "type": "mcq",
-         "id": "mathematics-g7-ch10-l5-a7",
-         "difficulty": 3,
-         "tags": [
-          "elevator",
-          "multiplication",
-          "negative numbers"
-         ],
-         "title": "How Far Below Ground?",
-         "prompt": "An elevator descends at 3 metres per minute for 60 minutes. How far below ground does it reach?",
-         "options": [
-          "45 metres",
-          "15 metres",
-          "120 metres",
-          "180 metres"
-         ],
-         "answer": 3,
-         "explanation": "3 × 60 = 180, so the elevator reaches 180 metres below ground.",
-         "derived": [
-          "180 metres = 3 metres per minute × 60 minutes"
-         ],
-         "src": [
-          {
-           "ch": 10,
-           "p": 37
-          }
-         ],
-         "anchor": "mathematics-g7-ch10-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
          "id": "mathematics-g7-ch10-l5-d1",
          "difficulty": 3,
          "tags": [
           "deep",
           "apply rate"
          ],
-         "prompt": "An elevator descends at 3 metres per minute for 60 minutes. It reaches 180 metres below ground. Which calculation shows its downward distance?",
+         "prompt": "An elevator descends 3 metres every minute for 60 minutes. Taking downward movement as negative, where is it compared with the start?",
          "options": [
-          "60 divided by 3 equals 180 metres.",
-          "180 divided by 60 equals 3 metres.",
-          "180 minus 60 equals 3 metres.",
-          "3 times 60 equals 180 metres."
+          "−20 metres",
+          "−63 metres",
+          "−180 metres",
+          "180 metres"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "60 divided by 3 equals 180 metres.": "This divides time by rate instead of multiplying rate by time.",
-          "180 divided by 60 equals 3 metres.": "This finds the rate rather than the total downward distance.",
-          "180 minus 60 equals 3 metres.": "This subtracts time from distance instead of finding total distance."
+          "180 metres": "The distance is right but the sign is wrong, because downward movement is negative.",
+          "−20 metres": "This divides 60 by 3. The total descent needs rate multiplied by time, not divided.",
+          "−63 metres": "This adds 3 and 60. Sixty minutes at 3 metres each minute is 60 lots of 3."
          },
-         "explanation": "Multiplying the descent rate by the time gives 180 metres.",
+         "explanation": "The elevator descends 3 × 60 = 180 metres, and downward movement is negative, so its position is −180 metres.",
          "f": [
           "5.6",
           "5.7"
@@ -65959,21 +65819,21 @@
           "case"
          ],
          "context": "Rakesh is solving a movement puzzle on a number line. His first puzzle gives two numbers whose sum is 25 and difference is 11. He checks pairs until he finds them. He then swaps the two numbers for his second puzzle, which starts with 7 and 18. In another part, he moves 5 units right and then 7 units left, recording the direction as a signed movement. His final position is –2.",
-         "prompt": "In Rakesh’s first puzzle, which pair gives a sum of 25 and a difference of 11 when the difference is found by subtracting the second number from the first?",
+         "prompt": "In Rakesh's puzzle the two cards add to 25 and differ by 11. A child guesses the first card is 11. What is the first card really?",
          "options": [
-          "Use 18 first and 7 second.",
-          "Use 7 for both numbers.",
-          "Use 7 first and 18 second.",
-          "Use 18 for both numbers."
+          "18",
+          "25",
+          "11",
+          "7"
          ],
          "answer": 0,
          "why": {
-          "Use 7 first and 18 second.": "The order is reversed, so the difference has the wrong sign.",
-          "Use 18 for both numbers.": "Using 18 twice does not give the required sum.",
-          "Use 7 for both numbers.": "Using 7 twice does not give the required sum."
+          "11": "11 is the difference between the cards, not the first card itself.",
+          "7": "7 is the second card, because 18 – 7 = 11. The first card is the larger one.",
+          "25": "25 is the sum of both cards together, not one card on its own."
          },
-         "explanation": "Taking 18 minus 7 gives 11, and their sum is 25.",
-         "anchor": "mathematics-g7-ch10-l1-t1",
+         "explanation": "The first card is 18, because 18 + 7 = 25 and 18 – 7 = 11, so the larger card comes first.",
+         "anchor": "mathematics-g7-ch10-l1-a1",
          "focus": -1
         },
         {
@@ -66282,20 +66142,20 @@
           "case"
          ],
          "context": "At a school activity, a learner checked signed integer cards with classmates. One learner took a negative card and divided it by a positive card. The divisor was then replaced with a negative card. Another learner compared grouped and reordered multiplications, including a product made by multiplying –1 three times. A third learner asked whether a distributive rule worked for a negative integer. Meanwhile, Machine 1 received integer cards quietly, and the class had to explain its sequence.",
-         "prompt": "When the divisor is changed from positive to negative while the negative numerator stays the same, what happens to the quotient’s sign?",
+         "prompt": "A child works out −20 ÷ 4 = −5, then changes the divisor to −4. What is −20 ÷ (−4)?",
          "options": [
-          "It changes from positive to negative.",
-          "It changes from negative to positive.",
-          "It stays negative because the numerator is negative.",
-          "It stays negative because the divisor is negative."
+          "5",
+          "−5",
+          "80",
+          "−80"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "It changes from positive to negative.": "Dividing a negative by a negative gives the quotient of the positive values.",
-          "It stays negative because the numerator is negative.": "A negative numerator does not keep the result negative when the divisor is also negative.",
-          "It stays negative because the divisor is negative.": "With both integers negative, the result comes from the positive values."
+          "−5": "This keeps the old sign. When both numbers are negative, the quotient is positive.",
+          "80": "This multiplies 20 × 4 instead of dividing. Division asks how many lots of 4 make 20.",
+          "−80": "This multiplies and keeps a negative sign, so both the operation and the sign are wrong."
          },
-         "explanation": "Dividing a negative by a positive gives a negative quotient.",
+         "explanation": "−20 ÷ (−4) = 5, because the quotient of two negative numbers is positive and 20 ÷ 4 = 5.",
          "anchor": "mathematics-g7-ch10-l6-a1",
          "focus": -1
         },
@@ -70236,39 +70096,18 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch11-l5-a2",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch11-l5-a3",
          "difficulty": 1,
          "tags": [
           "toran",
-          "multiples",
-          "length"
+          "shortest length"
          ],
-         "title": "Choose the shared length",
-         "prompt": "Which toran length can both Anshu and Guna stitch?",
-         "options": [
-          "12 cm",
-          "24 cm",
-          "18 cm",
-          "30 cm"
-         ],
-         "answer": 1,
-         "explanation": "24 cm is a multiple of both 6 and 8. The other choices miss one strip length.",
-         "derived": [
-          "12 = 6 × 2",
-          "18 = 6 × 3",
-          "24 = 6 × 4 = 8 × 3",
-          "30 = 6 × 5"
-         ],
+         "title": "Is this true?",
+         "prompt": "The shortest toran that both children can stitch is 24 cm long.",
+         "answer": true,
+         "explanation": "Yes. Their strips measure 6 cm and 8 cm, and 24 cm is their shortest shared length.",
          "src": [
-          {
-           "ch": 11,
-           "p": 55
-          },
-          {
-           "ch": 11,
-           "p": 55
-          },
           {
            "ch": 11,
            "p": 55
@@ -70282,11 +70121,6 @@
            "p": 55
           }
          ],
-         "why": {
-          "12 cm": "This fits Anshu's multiples of 6, but Guna's lengths are multiples of 8 cm and this is not.",
-          "18 cm": "This is another multiple of 6, which suits Anshu, while Guna's torans must be multiples of 8 cm.",
-          "30 cm": "Five 6-cm lengths give this number for Anshu, but Guna's lengths must be multiples of 8 cm."
-         },
          "anchor": "mathematics-g7-ch11-l5-a1",
          "focus": 1
         },
@@ -71493,33 +71327,22 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch11-l6-a3",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch11-l6-a2",
          "difficulty": 1,
          "tags": [
           "hcf",
           "factors"
          ],
-         "prompt": "Which number is the HCF of 6 and 18?",
-         "options": [
-          "3",
-          "9",
-          "18",
-          "6"
-         ],
-         "answer": 3,
-         "explanation": "The HCF of 6 and 18 is 6, one of the given numbers. This is because 6 factors 18, so 18 is a multiple of 6 and the HCF is 6.",
+         "prompt": "The HCF of 6 and 18 is 18.",
+         "answer": false,
+         "explanation": "The HCF of 6 and 18 is 6.",
          "src": [
           {
            "ch": 11,
            "p": 58
           }
          ],
-         "why": {
-          "18": "Taking the larger number as the HCF ignores that 6 factors 18, so the HCF is one given number, namely 6.",
-          "3": "Stopping at a common factor treats 3 as the HCF, but 6 factors 18, so the HCF is 6.",
-          "9": "Choosing 9 because it divides 18 ignores that 9 does not divide 6, so it is no common factor."
-         },
          "anchor": "mathematics-g7-ch11-l6-a1",
          "focus": 0
         },
@@ -71623,6 +71446,37 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g7-ch11-l6-a8",
+         "difficulty": 3,
+         "tags": [
+          "hcf",
+          "patterns"
+         ],
+         "prompt": "The HCF of 12 and 18 is 6. Both numbers are doubled to 24 and 36. What is the HCF of 24 and 36?",
+         "options": [
+          "6",
+          "12",
+          "24",
+          "18"
+         ],
+         "answer": 1,
+         "explanation": "The HCF also doubles, so the HCF of 24 and 36 is 12, because 12 divides both numbers and no larger number does.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 60
+          }
+         ],
+         "why": {
+          "6": "This keeps the old HCF. Doubling both numbers also doubles every common factor.",
+          "24": "24 is one of the given numbers, but 24 does not divide 36, so it is not a common factor.",
+          "18": "18 divides 36 but not 24, so it cannot be a common factor of both numbers."
+         },
+         "anchor": "mathematics-g7-ch11-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "dragorder",
          "id": "mathematics-g7-ch11-l6-a7",
          "difficulty": 3,
@@ -71646,32 +71500,6 @@
           {
            "ch": 11,
            "p": 58
-          }
-         ],
-         "anchor": "mathematics-g7-ch11-l6-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g7-ch11-l6-a8",
-         "difficulty": 3,
-         "tags": [
-          "hcf",
-          "patterns"
-         ],
-         "prompt": "What happens to the HCF when both given numbers are doubled?",
-         "options": [
-          "The HCF also doubles.",
-          "The HCF becomes one given number.",
-          "The HCF stays the same.",
-          "The HCF becomes their product."
-         ],
-         "answer": 0,
-         "explanation": "Doubling both given numbers also doubles their HCF.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 60
           }
          ],
          "anchor": "mathematics-g7-ch11-l6-a1",
@@ -72281,20 +72109,20 @@
           "case"
          ],
          "context": "Anshu uses cloth strips 6 cm long, while Guna uses strips 8 cm long. Their torans must therefore use lengths that are multiples of 6 or 8. The shortest toran that both can stitch is 24 cm. At the sweet shop, Kabamai gets free sweets every Monday and next receives them after 70 days. The shop's rule and the toran-making task both use the idea of a lowest common multiple.",
-         "prompt": "If both makers want to stitch a toran using whole strips, which length should they choose?",
+         "prompt": "Anshu cuts strips of 6 cm and Guna cuts strips of 8 cm. They want a toran length that whole strips of both kinds can make, as short as possible. Which length should they choose?",
          "options": [
-          "8 cm",
-          "6 cm",
-          "twenty-four centimetres",
-          "70 cm"
+          "14 cm",
+          "48 cm",
+          "12 cm",
+          "24 cm"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "6 cm": "6 cm works only for Anshu's strips, not Guna's.",
-          "8 cm": "8 cm works only for Guna's strips, not Anshu's.",
-          "70 cm": "70 cm is the LCM of 14 and 35, not the shared toran length for 6 cm and 8 cm."
+          "12 cm": "12 is a multiple of 6 but not of 8, so Guna's strips cannot make it exactly.",
+          "48 cm": "48 works for both, but it is not the shortest. A shorter common multiple exists.",
+          "14 cm": "This adds 6 + 8. A shared length must be a multiple of both, not their sum."
          },
-         "explanation": "24 cm is the lowest common multiple of 6 cm and 8 cm.",
+         "explanation": "24 cm is the lowest common multiple of 6 cm and 8 cm, so both makers can build it from whole strips with none left over.",
          "anchor": "mathematics-g7-ch11-l5-a8",
          "focus": 2
         },
@@ -73684,20 +73512,20 @@
           "deep",
           "place value"
          ],
-         "prompt": "A shop tag shows 27.53. Which parts make up this price?",
+         "prompt": "A shop tag shows 27.53 rupees. A child says the 5 is worth 5 rupees. What is the 5 really worth?",
          "options": [
-          "2 tens, 7 tenths, 5 ones, and 3 hundredths.",
-          "2 ones, 7 tens, 5 tenths, and 3 hundredths.",
-          "2 tens, 7 ones, 5 tenths, and 3 hundredths.",
-          "2 tens, 7 ones, 5 hundredths, and 3 tenths."
+          "50 rupees",
+          "0.05 rupees",
+          "0.5 rupees",
+          "5 rupees"
          ],
          "answer": 2,
          "why": {
-          "2 tens, 7 ones, 5 hundredths, and 3 tenths.": "This swaps tenths and hundredths, so the smaller places are confused.",
-          "2 ones, 7 tens, 5 tenths, and 3 hundredths.": "This swaps tens and ones, so the larger places are confused.",
-          "2 tens, 7 tenths, 5 ones, and 3 hundredths.": "This swaps ones and tenths, so two different places are confused."
+          "5 rupees": "This reads the 5 as ones. It sits after the decimal point, in the tenths place.",
+          "0.05 rupees": "This puts the 5 in the hundredths place, but the 3 already sits there.",
+          "50 rupees": "This moves the 5 two places too far left, into the tens place."
          },
-         "explanation": "This matches the tens, ones, tenths, and hundredths in 27.53.",
+         "explanation": "In 27.53 the digits are 2 tens, 7 ones, 5 tenths and 3 hundredths, so the 5 is worth 0.5 rupees.",
          "f": [
           "1.1",
           "1.2"
@@ -73712,8 +73540,8 @@
            "p": 67
           }
          ],
-         "anchor": "mathematics-g7-ch12-l1-a1",
-         "focus": 1
+         "anchor": "mathematics-g7-ch12-l1-a5",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -79236,20 +79064,20 @@
           "case"
          ],
          "context": "A student divides 10 by 3 and watches its decimal continue without an end. A division by 7 shows remainders beginning 1, 3, 2 and 6, while the quotient's digits repeat in a cycle. Another card says multiplying 142857 by each number from 1 to 6 produces cyclic arrangements of its digits. It also says Emil Artin conjectured infinitely many cyclic numbers, although this remains unsolved. A final task compares dividing 128 by 4 with dividing 128 by 0.4.",
-         "prompt": "What should the student write when comparing the two divisions of 128?",
+         "prompt": "A student divides 128 by 4 and gets 32, then divides 128 by 0.4. What quotient should the student get this time?",
          "options": [
-          "The quotient 32 is above 128, and the quotient 320 is below 128.",
-          "Both quotients are above 128.",
-          "Both quotients are below 128.",
-          "The quotient 32 is below 128, and the quotient 320 is above 128."
+          "320",
+          "51.2",
+          "12.8",
+          "32"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The quotient 32 is above 128, and the quotient 320 is below 128.": "The directions of the two comparisons are reversed.",
-          "Both quotients are below 128.": "The quotient 320 is greater than 128.",
-          "Both quotients are above 128.": "The quotient 32 is less than 128."
+          "32": "This ignores the decimal point in 0.4. Dividing by a number smaller than 1 gives a quotient larger than 128.",
+          "12.8": "This divides by 10 instead. The divisor is 0.4, not 10.",
+          "51.2": "This multiplies 128 × 0.4. The question asks for division, not multiplication."
          },
-         "explanation": "This correctly compares both quotients with the dividend.",
+         "explanation": "128 ÷ 0.4 = 320, because 0.4 × 320 = 128, so dividing by a number smaller than 1 makes the quotient bigger than the dividend.",
          "anchor": "mathematics-g7-ch12-l5-a5",
          "focus": 0
         },
@@ -79811,6 +79639,27 @@
          ]
         },
         {
+         "type": "truefalse",
+         "id": "mathematics-g7-ch13-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "statistical-thinking",
+          "patterns",
+          "guesses"
+         ],
+         "prompt": "Statistical thinking helps us make guesses from patterns in information.",
+         "answer": true,
+         "explanation": "Patterns give clues for making guesses, but such guesses may sometimes be wrong.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 97
+          }
+         ],
+         "anchor": "mathematics-g7-ch13-l1-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g7-ch13-l1-a5",
          "difficulty": 2,
@@ -79884,33 +79733,6 @@
          ],
          "anchor": "mathematics-g7-ch13-l1-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g7-ch13-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "height",
-          "patterns",
-          "guesses"
-         ],
-         "prompt": "Why might a guess about people's height be wrong?",
-         "options": [
-          "Because collecting height data cannot answer a statistical question.",
-          "Because every height follows one exact pattern.",
-          "Because five-foot-tall men and six-foot-tall women are rare.",
-          "Because guesses from patterns are always wrong."
-         ],
-         "answer": 2,
-         "explanation": "Rare heights may not fit the usual pattern, so a height guess may be wrong.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 97
-          }
-         ],
-         "anchor": "mathematics-g7-ch13-l1-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -80991,6 +80813,43 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g7-ch13-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "average",
+          "runs",
+          "comparison"
+         ],
+         "title": "The higher average",
+         "prompt": "In the second series Yashasvi scored 72 runs in 3 matches and Shubman scored 63 runs in 3 matches. Whose average was higher, and what was it?",
+         "options": [
+          "Shubman, 63 runs",
+          "Yashasvi, 72 runs",
+          "Shubman, 21 runs",
+          "Yashasvi, 24 runs"
+         ],
+         "answer": 3,
+         "explanation": "Yashasvi's average is 72 ÷ 3 = 24 runs and Shubman's is 63 ÷ 3 = 21 runs, so Yashasvi's average was higher.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 99
+          },
+          {
+           "ch": 13,
+           "p": 99
+          }
+         ],
+         "why": {
+          "Shubman, 21 runs": "Shubman's average is 21, which is lower than Yashasvi's 24.",
+          "Yashasvi, 72 runs": "72 is Yashasvi's total, not his average. The total must be divided by the 3 matches.",
+          "Shubman, 63 runs": "63 is Shubman's total, and it is also the smaller total, so both parts go wrong."
+         },
+         "anchor": "mathematics-g7-ch13-l2-a1",
+         "focus": -1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g7-ch13-l2-a4",
          "difficulty": 2,
@@ -81013,38 +80872,6 @@
          ],
          "anchor": "mathematics-g7-ch13-l2-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g7-ch13-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "average",
-          "runs",
-          "comparison"
-         ],
-         "title": "The higher average",
-         "prompt": "Whose average was higher in the second series?",
-         "options": [
-          "Neither was stated",
-          "Yashasvi",
-          "Shubman",
-          "Both were same"
-         ],
-         "answer": 1,
-         "explanation": "Yashasvi's average was 24 runs per match in the second series.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 99
-          },
-          {
-           "ch": 13,
-           "p": 99
-          }
-         ],
-         "anchor": "mathematics-g7-ch13-l2-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -83016,35 +82843,24 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch13-l4-a3",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch13-l4-a2",
          "difficulty": 1,
          "tags": [
-          "height",
           "minimum",
-          "girls"
+          "maximum",
+          "extremes"
          ],
-         "prompt": "What was the girls’ minimum height?",
-         "options": [
-          "136–156 cm",
-          "Boys’ minimum",
-          "136 cm",
-          "156 cm"
-         ],
-         "answer": 2,
-         "explanation": "The girls’ heights ranged from 136 cm, so 136 cm was the minimum.",
+         "prompt": "The minimum and maximum are the two extremes of data.",
+         "answer": true,
+         "explanation": "The minimum and maximum are the two extreme values in data.",
          "src": [
           {
            "ch": 13,
-           "p": 110
+           "p": 109
           }
          ],
-         "why": {
-          "156 cm": "156 cm is the largest girl’s height, the top of their range, while the minimum is the 136 cm low end.",
-          "Boys’ minimum": "That takes the boys’ smallest height for the girls’, whose own heights start at 136 cm.",
-          "136–156 cm": "That is the whole span of the girls’ heights, from 136 cm up to 156 cm, not the minimum."
-         },
-         "anchor": "mathematics-g7-ch13-l4-a6",
+         "anchor": "mathematics-g7-ch13-l4-a1",
          "focus": 0
         },
         {
@@ -85008,23 +84824,48 @@
           "claims",
           "data"
          ],
-         "prompt": "What can data from one or two schools prove about all children?",
+         "prompt": "A survey measures the heights of children in one school and finds an average. A child claims this average is the height of every child in the country. What is wrong with the claim?",
          "options": [
-          "It reveals all children's heights",
-          "It cannot prove a general claim",
-          "It can prove a general claim",
-          "Averages cover every child"
+          "It describes that school, not every child",
+          "It proves the height of every child",
+          "It makes the average exact for all",
+          "It removes the need for more data"
          ],
-         "answer": 1,
-         "explanation": "Data from only one or two schools cannot prove a claim about all children.",
+         "answer": 0,
+         "explanation": "Data from one school describes that school, because children elsewhere were not measured, so it cannot prove a claim about all children.",
          "src": [
           {
            "ch": 13,
            "p": 126
           }
          ],
+         "why": {
+          "It proves the height of every child": "One school's children cannot stand for every child, because other schools may differ.",
+          "It makes the average exact for all": "An average balances high and low values in the group measured; it is not exact for everyone.",
+          "It removes the need for more data": "More schools would give a fairer picture, so the claim needs more data, not less."
+         },
          "anchor": "mathematics-g7-ch13-l6-a1",
          "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g7-ch13-l6-a3",
+         "difficulty": 1,
+         "tags": [
+          "data",
+          "stories"
+         ],
+         "prompt": "Well-presented data can tell interesting stories.",
+         "answer": true,
+         "explanation": "Yes. Well-organised and well-presented data can tell interesting stories.",
+         "src": [
+          {
+           "ch": 13,
+           "p": 125
+          }
+         ],
+         "anchor": "mathematics-g7-ch13-l6-a1",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -85381,30 +85222,6 @@
          },
          "anchor": "mathematics-g7-ch13-l6-a1",
          "focus": 1
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g7-ch13-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "heights",
-          "vertical line",
-          "cm"
-         ],
-         "prompt": "A vertical line started at ______ cm.",
-         "answers": [
-          "145"
-         ],
-         "hint": "Use the height given in the text.",
-         "explanation": "Starting at 145 cm gave a closer view of the heights.",
-         "src": [
-          {
-           "ch": 13,
-           "p": 128
-          }
-         ],
-         "anchor": "mathematics-g7-ch13-l6-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -87917,39 +87734,24 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g7-ch14-l2-a2",
+         "type": "truefalse",
+         "id": "mathematics-g7-ch14-l2-a3",
          "difficulty": 1,
          "tags": [
-          "perpendicular bisector",
-          "equal distance"
+          "folded rope",
+          "midpoint"
          ],
-         "prompt": "What do two equal-distance points above and below XY determine?",
-         "options": [
-          "the midpoint of XY",
-          "a circle through X",
-          "a parallel line",
-          "the perpendicular bisector"
-         ],
-         "answer": 3,
-         "explanation": "These equal-distance points are A and B. Their line is the perpendicular bisector.",
+         "prompt": "A folded rope can find the midpoint but cannot mark it.",
+         "answer": false,
+         "explanation": "A folded rope can find and mark its midpoint. This useful method works beautifully.",
          "src": [
           {
            "ch": 14,
-           "p": 139
-          },
-          {
-           "ch": 14,
-           "p": 140
+           "p": 142
           }
          ],
-         "why": {
-          "a parallel line": "This assumes joining the two arc points gives a line running alongside XY, but the join is perpendicular to XY.",
-          "a circle through X": "Mistaking the arc pairs for a circle through X ignores that the arcs meet at A and B and their join is the perpendicular bisector.",
-          "the midpoint of XY": "The midpoint is only one point on XY; joining the two arc meetings above and below fixes the whole perpendicular bisector."
-         },
-         "anchor": "mathematics-g7-ch14-l2-a1",
-         "focus": 1
+         "anchor": "mathematics-g7-ch14-l2-a7",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -91096,15 +90898,15 @@
           "equal sides",
           "equal angles"
          ],
-         "prompt": "Which pair belongs to a regular polygon?",
+         "prompt": "Four quadrilaterals are measured. A child wants the regular one, with equal sides and equal angles. Which measurements show it?",
          "options": [
-          "Equal sides and unequal angles",
-          "Unequal sides and unequal angles",
-          "Equal sides and equal angles",
-          "Unequal sides and equal angles"
+          "Sides 4, 4, 4, 4 cm; angles all 90°",
+          "Sides 3, 5, 7, 9 cm; angles 70°, 90°, 100°, 100°",
+          "Sides 5, 5, 5, 5 cm; angles 80° and 100°",
+          "Sides 4, 6, 4, 6 cm; angles all 90°"
          ],
-         "answer": 2,
-         "explanation": "A regular polygon has equal sides and equal angles.",
+         "answer": 0,
+         "explanation": "A regular polygon needs equal sides and equal angles, so the quadrilateral with four 4 cm sides and four 90° angles is the regular one.",
          "src": [
           {
            "ch": 14,
@@ -91112,9 +90914,9 @@
           }
          ],
          "why": {
-          "Equal sides and unequal angles": "Matching side lengths alone do not make a regular polygon, since its angles must be equal as well.",
-          "Unequal sides and equal angles": "Equal angles by themselves do not settle it; a regular polygon also has sides equal in length.",
-          "Unequal sides and unequal angles": "Regularity requires both conditions at once: equal sides and equal angles, so unequal measures on either count rule it out."
+          "Sides 4, 6, 4, 6 cm; angles all 90°": "The angles match, but the sides alternate 4 cm and 6 cm, so the sides are not all equal.",
+          "Sides 5, 5, 5, 5 cm; angles 80° and 100°": "The sides match, but 80° and 100° are different angles, so the angles are not all equal.",
+          "Sides 3, 5, 7, 9 cm; angles 70°, 90°, 100°, 100°": "Neither the side lengths nor the angles are all equal here."
          },
          "anchor": "mathematics-g7-ch14-l5-a1",
          "focus": 0
@@ -92124,23 +91926,28 @@
           "tiles",
           "rotation"
          ],
-         "prompt": "Which statement about a 2 × 1 tile is correct?",
+         "prompt": "A 2 × 1 tile must cover a gap that is 1 unit wide and 2 units tall. The tile is lying sideways. What should be done with it?",
          "options": [
-          "It must be a regular hexagon.",
-          "It may be rotated.",
-          "It must always point sideways.",
-          "It must stay in one position."
+          "Stretch the tile until it fills the gap",
+          "Turn it so its long side stands upright",
+          "Cut the tile into two square pieces",
+          "Leave it lying sideways across the gap"
          ],
          "answer": 1,
-         "explanation": "A 2 × 1 tile may be rotated before it is used.",
+         "explanation": "A 2 × 1 tile may be rotated, so turning it upright makes it 1 unit wide and 2 units tall, exactly the size of the gap.",
          "src": [
           {
            "ch": 14,
            "p": 157
           }
          ],
+         "why": {
+          "Leave it lying sideways across the gap": "Sideways, the tile is 2 units wide and cannot fit a gap only 1 unit wide.",
+          "Cut the tile into two square pieces": "Cutting is not needed, because the whole tile already matches the gap when turned.",
+          "Stretch the tile until it fills the gap": "A tile keeps its size. Turning it, not stretching it, makes it fit."
+         },
          "anchor": "mathematics-g7-ch14-l6-a1",
-         "focus": 3
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -93147,20 +92954,20 @@
           "case"
          ],
          "context": "A class is preparing a display about tiling. One panel shows a square divided into seven tangram pieces and says that tangram puzzles began in China. Another uses black-and-white tiles on a checkerboard pattern. A student wants to cover a 5 × 7 grid with 2 × 1 tile, while another suggests checking whether the checkerboard region has equal black and white tiles. An illustration shows regular hexagons covering the plane and a wasp nest with hexagonal cells.",
-         "prompt": "The illustrator arranges regular hexagons to cover the entire plane. Which result agrees with the tiling rule?",
+         "prompt": "Regular hexagons are arranged to tile a floor with no gaps and no overlaps. Each interior angle is 120°. How many hexagons meet at each corner point?",
          "options": [
-          "Each part of the plane belongs to a hexagon, with neither empty spaces nor overlapping interiors.",
-          "The hexagons leave both empty spaces and overlapping areas.",
-          "The hexagons leave small empty spaces between neighbouring shapes.",
-          "The hexagons cover every part but overlap where neighbours meet."
+          "6",
+          "2",
+          "4",
+          "3"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "The hexagons leave small empty spaces between neighbouring shapes.": "Empty spaces would be gaps, which are not allowed in a tiling.",
-          "The hexagons cover every part but overlap where neighbours meet.": "Overlapping interiors are not allowed in a tiling.",
-          "The hexagons leave both empty spaces and overlapping areas.": "A tiling cannot contain either gaps or overlaps."
+          "6": "Six is the number of sides. Six angles of 120° would make 720°, far more than a full turn.",
+          "4": "Four angles of 120° make 480°, which overlaps past the 360° around a point.",
+          "2": "Two angles of 120° make only 240°, leaving a 120° gap at the point."
          },
-         "explanation": "Regular hexagons can tile the entire plane.",
+         "explanation": "Three hexagons meet at each point, because 3 × 120° = 360°, so the angles fill the full turn with no gap and no overlap.",
          "anchor": "mathematics-g7-ch14-l6-a1",
          "focus": -1
         },
@@ -99766,20 +99573,20 @@
           "case"
          ],
          "context": "At a fair, Madhubanti has ₹450 for snacks costing ₹25 each. She plans to include 5 family members and 13 friends. A tile display labels Step k with 3k + 1 tile. Jahnavi and Sunita’s savings are 4000 + 650m and 5050 + 500m; equality is 4000 + 650m = 5050 + 500m and holds after 7 months. Ramesh and Suresh have marbles with x + y = 60 and x = y + 30. Equation attempts are shown.",
-         "prompt": "After Jahnavi and Sunita have equal savings at 7 months, suppose one more month passes. Will their savings remain equal?",
+         "prompt": "Jahnavi saves ₹650 more each month and Sunita saves ₹500 more each month. Their savings are equal at 7 months. One month later, who is ahead and by how much?",
          "options": [
-          "Yes; their amounts are equal at 7 months, so later amounts will also be equal.",
-          "No; Jahnavi’s monthly increase is 650, while Sunita’s is 500.",
-          "Yes; using the same m means their savings always increase equally.",
-          "No; Sunita’s monthly increase is 650, while Jahnavi’s is 500."
+          "Still exactly equal",
+          "Sunita ahead by ₹150",
+          "Jahnavi ahead by ₹150",
+          "Jahnavi ahead by ₹1,150"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Yes; their amounts are equal at 7 months, so later amounts will also be equal.": "Equal amounts at 7 months do not remain equal when the increases are different.",
-          "No; Sunita’s monthly increase is 650, while Jahnavi’s is 500.": "The monthly increases have been attached to the wrong people.",
-          "Yes; using the same m means their savings always increase equally.": "Using the same number of months does not make the expressions grow at the same rate."
+          "Sunita ahead by ₹150": "The gap of ₹150 is right, but Jahnavi's monthly increase is the larger one.",
+          "Still exactly equal": "Equal at 7 months does not stay equal, because the monthly increases differ.",
+          "Jahnavi ahead by ₹1,150": "This adds 650 + 500. The gap grows by the difference between the increases, not their sum."
          },
-         "explanation": "The coefficients 650 and 500 show that their savings increase by different amounts.",
+         "explanation": "Jahnavi gains ₹650 while Sunita gains ₹500, so after one more month Jahnavi is ahead by 650 − 500 = ₹150.",
          "anchor": "mathematics-g7-ch15-l5-t1",
          "focus": -1
         },

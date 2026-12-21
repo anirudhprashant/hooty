@@ -6055,6 +6055,11 @@
           "p": 1
          }
         ],
+        "why": {
+         "Find patterns only": "Spotting patterns alone leaves out the question of why those patterns exist.",
+         "Explain patterns only": "Mathematics pairs explaining patterns with finding them, so explanation alone leaves out the search.",
+         "Solve puzzles only": "Puzzles are not the whole scope: mathematics finds and explains patterns across nature, cooking, games and technology."
+        },
         "anchor": "mathematics-g6-ch1-l1-read",
         "focus": 2
        },
@@ -6202,6 +6207,11 @@
           "p": 5
          }
         ],
+        "why": {
+         "16": "Sixteen assumes two shapes can share it, but thirty-six dots form both a triangle and a square.",
+         "25": "Choosing twenty-five assumes it forms both shapes, while thirty-six dots form a triangle and a square.",
+         "64": "Sixty-four would have to form both shapes, but thirty-six dots make both a triangle and a square."
+        },
         "anchor": "mathematics-g6-ch1-l2-read",
         "focus": 2
        },
@@ -6551,34 +6561,26 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g6-ch2-l1-a2",
+         "type": "fillblank",
+         "id": "mathematics-g6-ch2-l1-a4",
          "difficulty": 1,
          "tags": [
           "point",
-          "exact place"
+          "capital letter"
          ],
-         "title": "Find the exact place",
-         "prompt": "A map marks a lamp post with a dot labelled L. What does the dot represent?",
-         "options": [
-          "A ray, which starts at L and goes on",
-          "A point, which marks one exact place",
-          "A line, which goes on forever both ways",
-          "A line segment, which joins two places"
+         "title": "Name a point",
+         "prompt": "We can name a point with one ______ letter.",
+         "answers": [
+          "capital"
          ],
-         "answer": 1,
-         "explanation": "A dot marks an exact place, and in geometry that is a point; points have no length, breadth or height, so they mark only one place.",
+         "hint": "It is the large kind of letter.",
+         "explanation": "We use one capital letter to name a point. You have it!",
          "src": [
           {
            "ch": 2,
            "p": 13
           }
          ],
-         "why": {
-          "A line segment, which joins two places": "A segment joins two points; here the dot is a single place.",
-          "A ray, which starts at L and goes on": "A ray is a path starting at a point; the dot itself is just the point.",
-          "A line, which goes on forever both ways": "A line goes on forever; the dot only locates the lamp post."
-         },
          "anchor": "mathematics-g6-ch2-l1-a1",
          "focus": -1
         },
@@ -6630,28 +6632,31 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g6-ch2-l1-a4",
+         "type": "truefalse",
+         "id": "mathematics-g6-ch2-l1-a3",
          "difficulty": 1,
          "tags": [
           "point",
-          "capital letter"
+          "length",
+          "breadth",
+          "height"
          ],
-         "title": "Name a point",
-         "prompt": "We can name a point with one ______ letter.",
-         "answers": [
-          "capital"
-         ],
-         "hint": "It is the large kind of letter.",
-         "explanation": "We use one capital letter to name a point. You have it!",
+         "title": "Check a point",
+         "prompt": "A point has length, breadth and height.",
+         "answer": false,
+         "explanation": "A point marks a place only. It has no length, breadth or height. Good check!",
          "src": [
+          {
+           "ch": 2,
+           "p": 13
+          },
           {
            "ch": 2,
            "p": 13
           }
          ],
          "anchor": "mathematics-g6-ch2-l1-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -8309,6 +8314,11 @@
            "p": 18
           }
          ],
+         "why": {
+          "3": "Subtracting 4 from 7 gives the gap between the turns, not the 7-turn angle that is greater.",
+          "4": "Choosing 4 uses the smaller turn; more turning makes the greater angle, which is 7.",
+          "11": "Adding 4 and 7 counts both doors' turns, but the greater angle is the larger single turn, 7."
+         },
          "anchor": "mathematics-g6-ch2-l2-a1",
          "focus": -1
         },
@@ -10019,20 +10029,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "Two angle drawings have their vertices on the same point, but one pair of arms does not lie on the other pair. Are the angles equal?",
+         "prompt": "Two angle drawings share the same vertex. When one is placed over the other, their arms do not lie on each other. Are the angles equal?",
          "options": [
-          "No, their matching rays do not overlap.",
-          "Yes, both openings look the same.",
-          "No, equal angles need different rotations.",
-          "Yes, the shared vertex proves equality."
+          "Yes, because a shared vertex alone proves two angles match.",
+          "Yes, because both openings look about the same size to me.",
+          "No, because equal angles must be turned in different directions.",
+          "No, because equal angles need matching rays lying on each other."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Yes, the shared vertex proves equality.": "A shared vertex alone is not enough because the matching rays must also overlap.",
-          "Yes, both openings look the same.": "Looking the same does not show that the matching rays overlap exactly.",
-          "No, equal angles need different rotations.": "Equal angles need equal amounts of rotation, not different amounts."
+          "Yes, because a shared vertex alone proves two angles match.": "Sharing a vertex is only half the test; the arms must also lie on each other.",
+          "Yes, because both openings look about the same size to me.": "Looking similar is not proof; superimposing the angles shows the arms miss each other.",
+          "No, because equal angles must be turned in different directions.": "Direction does not matter; equal angles match when their rays overlap, wherever they point."
          },
-         "explanation": "Equal angles need matching rays lying exactly on each other, and these arms do not overlap.",
+         "explanation": "The angles are not equal, because equal angles have matching corners and arms that overlap exactly when one is placed over the other, and these arms do not.",
          "f": [
           "3.3",
           "3.5",
@@ -11336,21 +11346,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Riya draws two lines. They meet like the letter L. What is true about the lines?",
+         "prompt": "Riya draws two lines that meet like the letter L, making half of a straight angle. What is true about the lines?",
          "options": [
-          "They meet at a straight angle.",
-          "The lines are perpendicular lines.",
-          "They meet at an acute angle.",
-          "They meet at an obtuse angle."
+          "They meet at an obtuse angle above 90 degrees.",
+          "They meet at a straight angle of 180 degrees.",
+          "They meet at an acute angle below 90 degrees.",
+          "They are perpendicular, meeting at a right angle."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The lines are perpendicular lines.": "",
-          "They meet at an acute angle.": "This mistake thinks the L opening is smaller than a right angle.",
-          "They meet at an obtuse angle.": "This mistake thinks the L opening is wider than a right angle.",
-          "They meet at a straight angle.": "This mistake thinks the two lines make one straight line."
+          "They meet at a straight angle of 180 degrees.": "180 degrees is the whole straight angle; the L shape is only half of it, 90 degrees.",
+          "They meet at an acute angle below 90 degrees.": "An acute angle is sharper than the L corner; this corner is exactly 90 degrees.",
+          "They meet at an obtuse angle above 90 degrees.": "An obtuse angle opens wider than the L corner; this corner stops at 90 degrees."
          },
-         "explanation": "Perpendicular is correct. Lines that meet at a right angle are perpendicular lines.",
+         "explanation": "Half of a straight angle is 180 / 2 = 90 degrees, so the lines meet at a right angle, and lines meeting at right angles are perpendicular.",
          "f": [
           "4.6",
           "4.7",
@@ -11767,6 +11776,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch2-l5-a2",
+         "difficulty": 1,
+         "tags": [
+          "protractor",
+          "angles"
+         ],
+         "prompt": "A child wants to measure a 70-degree angle. Which choice will actually give the measure?",
+         "options": [
+          "A ruler, to measure the arm lengths in centimetres.",
+          "The vertex alone, to name the corner point of the angle.",
+          "A protractor, to read the one-degree parts inside it.",
+          "An angle bisector, to split the angle into two halves."
+         ],
+         "answer": 2,
+         "explanation": "A protractor measures angles, because its centre sits on the vertex, one arm passes through zero, and the other arm shows how many one-degree parts the angle contains.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 34
+          }
+         ],
+         "why": {
+          "A ruler, to measure the arm lengths in centimetres.": "A ruler measures lengths of the arms, not how wide the angle opens.",
+          "An angle bisector, to split the angle into two halves.": "A bisector halves an angle; it does not read its size in degrees.",
+          "The vertex alone, to name the corner point of the angle.": "The vertex is just the corner point; naming it gives no degree measure."
+         },
+         "anchor": "mathematics-g6-ch2-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "truefalse",
          "id": "mathematics-g6-ch2-l5-a3",
          "difficulty": 1,
@@ -11781,32 +11821,6 @@
           {
            "ch": 2,
            "p": 33
-          }
-         ],
-         "anchor": "mathematics-g6-ch2-l5-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch2-l5-a2",
-         "difficulty": 1,
-         "tags": [
-          "protractor",
-          "angles"
-         ],
-         "prompt": "Which tool is used for measuring angles?",
-         "options": [
-          "A protractor",
-          "A one-degree part",
-          "An angle bisector",
-          "A vertex"
-         ],
-         "answer": 0,
-         "explanation": "A protractor is the tool for measuring angles. This is because you place its centre on the angle's vertex, make one arm pass through the zero mark, and read the other arm through the required number of degrees.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 34
           }
          ],
          "anchor": "mathematics-g6-ch2-l5-a1",
@@ -13105,27 +13119,36 @@
          "focus": 2
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g6-ch2-l6-a4",
+         "type": "mcq",
+         "id": "mathematics-g6-ch2-l6-a5",
          "difficulty": 2,
          "tags": [
-          "straight angle",
-          "degrees"
+          "obtuse",
+          "right angle",
+          "straight angle"
          ],
-         "prompt": "A straight angle measures ______.",
-         "answers": [
-          "180°"
+         "prompt": "Which statement describes an obtuse angle?",
+         "options": [
+          "It is greater than a straight angle and smaller than a full turn",
+          "It is greater than a right angle and less than a straight angle.",
+          "It is equal to a straight angle.",
+          "It is smaller than a right angle."
          ],
-         "hint": "Look for the measure of a straight angle.",
-         "explanation": "A straight angle measures 180°.",
+         "answer": 1,
+         "explanation": "An obtuse angle is greater than a right angle and less than a straight angle.",
          "src": [
           {
            "ch": 2,
-           "p": 50
+           "p": 51
           }
          ],
+         "why": {
+          "It is smaller than a right angle.": "Being smaller than a right angle makes it acute, while an obtuse angle is greater than a right angle and less than a straight angle.",
+          "It is greater than a straight angle and smaller than a full turn": "Passing a straight angle puts it among reflex angles; an obtuse angle stays greater than a right angle and less than a straight angle.",
+          "It is equal to a straight angle.": "Equalling a straight angle means 180°, whereas an obtuse angle is less than a straight angle."
+         },
          "anchor": "mathematics-g6-ch2-l6-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -13693,21 +13716,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A toy car's steering wheel turns less than a right angle. What kind of angle is this?",
+         "prompt": "A toy car's steering wheel turns 35 degrees. What kind of angle is this turn?",
          "options": [
-          "It is right, because it is less than 90°.",
-          "It is reflex, because it is less than 90°.",
-          "It is obtuse, because it is less than 90°.",
-          "It is acute, because it is less than 90°."
+          "Acute, because 35 degrees is less than 90 degrees.",
+          "Reflex, because 35 degrees goes past a straight angle.",
+          "Obtuse, because 35 degrees is wider than a right angle.",
+          "Right, because 35 degrees is exactly a quarter turn."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "It is acute, because it is less than 90°.": "",
-          "It is obtuse, because it is less than 90°.": "This mistake treats an angle below 90° as obtuse, but obtuse angles are above 90°.",
-          "It is right, because it is less than 90°.": "This mistake treats every smaller angle as a right angle, but right angles measure exactly 90°.",
-          "It is reflex, because it is less than 90°.": "This mistake treats an angle below 90° as reflex, but reflex angles are above 180°."
+          "Right, because 35 degrees is exactly a quarter turn.": "A right angle is exactly 90 degrees; 35 degrees falls well short of it.",
+          "Obtuse, because 35 degrees is wider than a right angle.": "Obtuse angles are over 90 degrees; 35 degrees is under 90 degrees.",
+          "Reflex, because 35 degrees goes past a straight angle.": "Reflex angles pass 180 degrees; 35 degrees is a small, sharp turn."
          },
-         "explanation": "This is right. An acute angle is smaller than a right angle. A right angle is 90°.",
+         "explanation": "The turn is acute, because an acute angle is smaller than a right angle, and 35 degrees is less than 90 degrees.",
          "f": [
           "6.1",
           "6.7"
@@ -13733,21 +13755,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A robot arm turns past a straight angle (180°) but stops before 360°. What does that tell us?",
+         "prompt": "A robot arm turns 270 degrees from where it started. What kind of angle has it made?",
          "options": [
-          "The angle is reflex, because it is more than 180° and less than 360°.",
-          "The angle is right, because it is more than 180° and less than 360°.",
-          "The angle is acute, because it is more than 180° and less than 360°.",
-          "The angle is obtuse, because it is more than 180° and less than 360°."
+          "An acute angle, sharper than a right angle.",
+          "A straight angle, exactly half a full turn.",
+          "An obtuse angle, between 90 and 180 degrees.",
+          "A reflex angle, between 180 and 360 degrees."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "The angle is reflex, because it is more than 180° and less than 360°.": "",
-          "The angle is acute, because it is more than 180° and less than 360°.": "This is wrong. An acute angle is less than 90°.",
-          "The angle is right, because it is more than 180° and less than 360°.": "This is wrong. A right angle is exactly 90°.",
-          "The angle is obtuse, because it is more than 180° and less than 360°.": "This is wrong. An obtuse angle is less than 180°."
+          "An acute angle, sharper than a right angle.": "Acute angles are under 90 degrees; 270 degrees is far past that.",
+          "An obtuse angle, between 90 and 180 degrees.": "Obtuse angles stop before 180 degrees; 270 degrees goes beyond a straight angle.",
+          "A straight angle, exactly half a full turn.": "A straight angle is exactly 180 degrees; the arm turned 90 degrees further."
          },
-         "explanation": "This is right. The angle is more than 180° and less than 360°.",
+         "explanation": "The arm made a reflex angle, because 270 degrees is more than a straight angle of 180 degrees and less than a full turn of 360 degrees.",
          "f": [
           "6.4",
           "6.5",
@@ -13778,20 +13799,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A child says, “Every angle bigger than a right angle is obtuse.” What is the best reply?",
+         "prompt": "A child says, 'Every angle bigger than a right angle is obtuse.' Which example shows the child is wrong?",
          "options": [
-          "No; a reflex angle can also be bigger than a right angle.",
-          "No; a right angle is already below 180°.",
-          "Yes; every angle bigger than 90° must be below 180°.",
-          "Yes; every angle bigger than 90° must equal 180°."
+          "A 270-degree reflex angle, bigger than 90 degrees.",
+          "A 45-degree acute angle, smaller than 90 degrees.",
+          "A 90-degree right angle, equal to a right angle.",
+          "A 120-degree obtuse angle, bigger than 90 degrees."
          ],
          "answer": 0,
          "why": {
-          "Yes; every angle bigger than 90° must be below 180°.": "This mistake forgets that some angles above 90° are greater than 180°.",
-          "No; a right angle is already below 180°.": "This mistake argues with a 90° angle, which does not test an angle bigger than 90°.",
-          "Yes; every angle bigger than 90° must equal 180°.": "This mistake thinks angles above 90° must equal 180°, confusing a boundary with a whole range."
+          "A 90-degree right angle, equal to a right angle.": "90 degrees is not bigger than a right angle, so it cannot test the claim.",
+          "A 45-degree acute angle, smaller than 90 degrees.": "45 degrees is smaller than a right angle, so the claim never applied to it.",
+          "A 120-degree obtuse angle, bigger than 90 degrees.": "120 degrees fits the child's claim; a counterexample must break it, like 270 degrees."
          },
-         "explanation": "A reflex angle is greater than a straight angle and so is greater than 90°.",
+         "explanation": "A 270-degree angle is bigger than a right angle but is reflex, not obtuse, because obtuse angles stay below 180 degrees while reflex angles go beyond it.",
          "f": [
           "6.1",
           "6.2",
@@ -13832,20 +13853,20 @@
           "deep",
           "correct claim"
          ],
-         "prompt": "A folded sheet makes exactly 180°. A child calls it obtuse because it is bigger than 90°. What is the best correction?",
+         "prompt": "A folded sheet opens to exactly 180 degrees. A child calls it obtuse because it is bigger than 90 degrees. What is the best correction?",
          "options": [
-          "Obtuse angles are below 90°, so this is an acute angle.",
-          "Obtuse angles are below 180°, so this is a straight angle.",
-          "Obtuse angles can equal 180°, so the child is correct.",
-          "Obtuse angles are above 180°, so this is a reflex angle."
+          "Obtuse angles can equal 180 degrees, so it is obtuse.",
+          "Obtuse angles are below 90 degrees, so it is acute.",
+          "It is a straight angle, because obtuse stops below 180.",
+          "It is a reflex angle, because obtuse starts above 180."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Obtuse angles can equal 180°, so the child is correct.": "This mistake puts the straight boundary inside the obtuse range.",
-          "Obtuse angles are below 90°, so this is an acute angle.": "This mistake makes obtuse angles smaller than right angles.",
-          "Obtuse angles are above 180°, so this is a reflex angle.": "This mistake puts an angle exactly at 180° above the straight boundary."
+          "Obtuse angles are below 90 degrees, so it is acute.": "Angles below 90 degrees are acute, but obtuse angles sit between 90 and 180 degrees.",
+          "Obtuse angles can equal 180 degrees, so it is obtuse.": "180 degrees is the boundary itself, a straight angle, not an obtuse one.",
+          "It is a reflex angle, because obtuse starts above 180.": "Reflex angles are above 180 degrees; this opening stops exactly at 180 degrees."
          },
-         "explanation": "An obtuse angle is less than 180°, while a straight angle measures 180°.",
+         "explanation": "It is a straight angle, because an obtuse angle is greater than 90 degrees but smaller than 180 degrees, and this opening is exactly 180 degrees.",
          "f": [
           "6.2",
           "6.3",
@@ -13876,20 +13897,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "A gate opens to a right angle. A camera arm swings past 180° but stops before 360°. Which needs the larger turn?",
+         "prompt": "A gate opens to 90 degrees. A camera arm swings to 270 degrees. How much larger is the camera arm's turn?",
          "options": [
-          "The camera arm, because its reflex angle is over 180°.",
-          "The camera arm, because its right angle is over 180°.",
-          "The gate, because its reflex angle is under 180°.",
-          "The gate, because its right angle is over 180°."
+          "The gate's turn is larger, by 180 degrees.",
+          "Both turns are the same size, 270 degrees.",
+          "The camera arm's turn is larger, by 180 degrees.",
+          "The camera arm's turn is larger, by 90 degrees."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "The gate, because its right angle is over 180°.": "This mistake says a right angle is over 180°, but a right angle measures 90°.",
-          "The gate, because its reflex angle is under 180°.": "This mistake says a reflex angle is under 180°, but reflex angles are over 180°.",
-          "The camera arm, because its right angle is over 180°.": "This mistake calls the camera arm's angle right and says it is over 180°."
+          "The gate's turn is larger, by 180 degrees.": "The gate opened only 90 degrees; the camera arm's 270 degrees is the larger turn.",
+          "The camera arm's turn is larger, by 90 degrees.": "90 is the gate's angle; the difference is 270 - 90 = 180 degrees.",
+          "Both turns are the same size, 270 degrees.": "Only the camera arm reached 270 degrees; the gate stopped at 90 degrees."
          },
-         "explanation": "The camera arm has a reflex angle over 180°, while the gate has a 90° angle.",
+         "explanation": "The camera arm turned 270 - 90 = 180 degrees more, because its reflex turn of 270 degrees goes 180 degrees past the gate's right angle.",
          "f": [
           "6.4",
           "6.5",
@@ -13910,7 +13931,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch2-l6-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -13920,20 +13941,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "A student says a 90° angle is right and a smaller angle is acute. Which everyday example fits both claims?",
+         "prompt": "A door opens to 90 degrees and a book opens to 50 degrees. Which pair of names fits the two openings?",
          "options": [
-          "A door opens at 90°, and a book opens over 180°.",
-          "A door opens at 90°, and a book opens at 180°.",
-          "A door opens at 90°, and a book opens less than 90°.",
-          "A door opens at 90°, and a book opens more than 90°."
+          "Door right angle; the book is acute.",
+          "Door right angle, book obtuse angle.",
+          "Both names swapped: door acute, book right.",
+          "Door straight angle, book acute angle."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "A door opens at 90°, and a book opens more than 90°.": "This mistake does not show an acute angle, because an angle above 90° is not acute.",
-          "A door opens at 90°, and a book opens at 180°.": "This mistake uses 180°, which makes a straight angle rather than an acute angle.",
-          "A door opens at 90°, and a book opens over 180°.": "This mistake uses an angle over 180°, which makes a reflex angle rather than an acute angle."
+          "Both names swapped: door acute, book right.": "The names are swapped: 90 degrees is right and 50 degrees is acute.",
+          "Door straight angle, book acute angle.": "A straight angle is 180 degrees; the door opened only 90 degrees.",
+          "Door right angle, book obtuse angle.": "The book opened 50 degrees, below 90, so it is acute, not obtuse."
          },
-         "explanation": "90° is a right angle, while an angle below 90° is acute.",
+         "explanation": "The door is a right angle because it measures exactly 90 degrees, and the book is acute because 50 degrees is smaller than 90 degrees.",
          "f": [
           "6.1",
           "6.6",
@@ -13999,23 +14020,22 @@
           "case"
          ],
          "context": "A student needs the shortest path joining point A and point B. The student draws the path as line segment AB. The student also draws a line through point A and point B, because the line has no end and continues in both directions. The student draws a ray starting at point B. Its initial point is point B, and point C is another point on it.",
-         "prompt": "A line segment AB goes from point A to point B. Ravi wants the line to go past both A and B. What should he do?",
+         "prompt": "A line segment AB goes from point A to point B. Ravi wants a line that continues past both A and B. What should he draw?",
          "options": [
-          "Put point C between point A and point B.",
-          "Make segment AB longer past point A only.",
-          "Make segment AB longer past both A and B.",
-          "Draw a ray from A that goes through B."
+          "Draw a ray from A through B, stopping at A.",
+          "Put point C between point A and point B on it.",
+          "Extend the segment past both A and B without end.",
+          "Extend the segment past point A only, then stop."
          ],
          "answer": 2,
          "why": {
-          "Make segment AB longer past both A and B.": "",
-          "Make segment AB longer past point A only.": "A ray goes on from its start point only.",
-          "Draw a ray from A that goes through B.": "This makes it longer on one side only.",
-          "Put point C between point A and point B.": "Adding a point does not make the segment longer."
+          "Put point C between point A and point B on it.": "Point C inside the segment adds a point but extends nothing past A or B.",
+          "Extend the segment past point A only, then stop.": "Extending past A only leaves the B side stopping, so it is not a full line.",
+          "Draw a ray from A through B, stopping at A.": "A ray starts at A and goes one way only; a line continues past both ends."
          },
-         "explanation": "This makes the segment longer on both sides.",
-         "anchor": "mathematics-g6-ch2-l1-t1",
-         "focus": 2
+         "explanation": "He should extend the segment past both ends, because a line continues without end in both directions, while a segment stops at A and B.",
+         "anchor": "mathematics-g6-ch2-l1-read",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -14026,21 +14046,20 @@
           "case"
          ],
          "context": "A student needs the shortest path joining point A and point B. The student draws the path as line segment AB. The student also draws a line through point A and point B, because the line has no end and continues in both directions. The student draws a ray starting at point B. Its initial point is point B, and point C is another point on it.",
-         "prompt": "A ray starts at point A instead of point B. Point C is still on the ray. What is point A called?",
+         "prompt": "A ray starts at point A and passes through point C. What is point A called?",
          "options": [
+          "An end point of a segment.",
           "The initial point of the ray.",
-          "Another point on the ray.",
-          "A point that fixes the line.",
-          "An end point of line segment AB."
+          "A point that fixes a whole line.",
+          "Another point lying on the ray."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "The initial point of the ray.": "",
-          "Another point on the ray.": "Point C is the other point named with the ray.",
-          "An end point of line segment AB.": "Point A belongs to the ray, not the segment.",
-          "A point that fixes the line.": "This is about two points and a line."
+          "An end point of a segment.": "Segments have two end points; a ray has one starting point and no end.",
+          "Another point lying on the ray.": "That describes point C; A is special because the ray starts there.",
+          "A point that fixes a whole line.": "Two points fix a line; A alone is where this ray begins."
          },
-         "explanation": "The point where a ray starts is its initial point.",
+         "explanation": "Point A is the initial point, because a ray starts at its initial point and continues through points like C in one direction.",
          "anchor": "mathematics-g6-ch2-l1-read",
          "focus": 3
         },
@@ -14237,21 +14256,20 @@
           "case"
          ],
          "context": "A carpenter draws a straight angle and adds a ray inside it. The ray divides the angle into two matching parts. The carpenter folds a sheet so its two edges meet at equal angles, then checks the crossing lines. The crossing lines are perpendicular, and the opening has the shape of the letter L.",
-         "prompt": "Two lines cross. They are changed so they meet at an acute angle (less than 90 degrees). Which conclusion is right?",
+         "prompt": "Two lines cross and meet at a 60-degree angle. Which conclusion is right?",
          "options": [
-          "The lines would become straight angles.",
-          "The lines would not meet at right angles.",
-          "The lines would meet at right angles, because acute means sharp.",
-          "The lines would still meet at right angles, because they cross."
+          "The lines are not perpendicular, since 60 is not 90.",
+          "The lines form a straight angle where they cross.",
+          "The lines are perpendicular because acute means sharp.",
+          "The lines are perpendicular because they cross each other."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The lines would not meet at right angles.": "",
-          "The lines would still meet at right angles, because they cross.": "Crossing does not make lines meet at right angles.",
-          "The lines would become straight angles.": "The lines still meet; they do not become straight angles.",
-          "The lines would meet at right angles, because acute means sharp.": "Acute means sharp, not a right angle."
+          "The lines form a straight angle where they cross.": "A straight angle is 180 degrees; these lines meet at 60 degrees.",
+          "The lines are perpendicular because they cross each other.": "Crossing alone is not enough; perpendicular lines must meet at 90 degrees.",
+          "The lines are perpendicular because acute means sharp.": "Acute means sharp and under 90 degrees, which is exactly why they are not perpendicular."
          },
-         "explanation": "Perpendicular lines must make right angles (90 degrees).",
+         "explanation": "The lines are not perpendicular, because perpendicular lines meet at right angles of 90 degrees, and 60 degrees is an acute angle.",
          "anchor": "mathematics-g6-ch2-l4-read",
          "focus": 1
         },
@@ -14300,23 +14318,22 @@
           "case"
          ],
          "context": "A carpenter makes three wooden frames for a classroom display. The first frame meets in a corner measuring exactly 90°. The second corner measures more than 90° but less than 180°. The third turns farther around, to a measurement greater than 180° but less than 360°. The carpenter measures all three corners in degrees and labels each one.",
-         "prompt": "A carpenter changes the first corner. The new corner is bigger than 90° and smaller than 180°. Which type of angle is it?",
+         "prompt": "A carpenter makes a corner of 120 degrees. Which type of angle is this corner?",
          "options": [
-          "Acute angle",
-          "Right angle",
-          "Obtuse angle",
-          "Reflex angle"
+          "Acute angle, below 90 degrees.",
+          "Right angle, exactly 90 degrees.",
+          "Reflex angle, above 180 degrees.",
+          "Obtuse angle, between 90 and 180."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Acute angle": "An acute angle is smaller than 90°.",
-          "Right angle": "A right angle measures exactly 90°.",
-          "Obtuse angle": "",
-          "Reflex angle": "A reflex angle is bigger than 180°."
+          "Acute angle, below 90 degrees.": "Acute angles stay below 90 degrees; 120 degrees has passed a right angle.",
+          "Right angle, exactly 90 degrees.": "A right angle is exactly 90 degrees; this corner opened 30 degrees more.",
+          "Reflex angle, above 180 degrees.": "Reflex angles pass 180 degrees; 120 degrees stops well before that."
          },
-         "explanation": "An obtuse angle is bigger than 90° and smaller than 180°.",
-         "anchor": "mathematics-g6-ch2-l2-read",
-         "focus": 3
+         "explanation": "The corner is obtuse, because an obtuse angle is bigger than a right angle of 90 degrees and smaller than a straight angle of 180 degrees, and 120 degrees lies between them.",
+         "anchor": "mathematics-g6-ch2-l5-read",
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -14327,21 +14344,20 @@
           "case"
          ],
          "context": "A carpenter makes three wooden frames for a classroom display. The first frame meets in a corner measuring exactly 90°. The second corner measures more than 90° but less than 180°. The third turns farther around, to a measurement greater than 180° but less than 360°. The carpenter measures all three corners in degrees and labels each one.",
-         "prompt": "The third corner gets bigger, but stays under 360°. What type of angle should it still be?",
+         "prompt": "A corner measures 300 degrees and then grows to 330 degrees. What type of angle is it at both sizes?",
          "options": [
-          "Reflex angle",
-          "Straight angle",
-          "Acute angle",
-          "Obtuse angle"
+          "Acute angle, below 90 degrees.",
+          "Straight angle, exactly 180 degrees.",
+          "Obtuse angle, below 180 degrees.",
+          "Reflex angle, above 180 degrees."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Obtuse angle": "An obtuse angle is less than 180°.",
-          "Straight angle": "A straight angle is exactly 180°.",
-          "Reflex angle": "",
-          "Acute angle": "An acute angle is less than 90°."
+          "Straight angle, exactly 180 degrees.": "A straight angle is exactly 180 degrees; 300 degrees is far beyond it.",
+          "Acute angle, below 90 degrees.": "Acute angles are under 90 degrees; this corner is over 180 degrees.",
+          "Obtuse angle, below 180 degrees.": "Obtuse angles stop below 180 degrees; 300 degrees has passed a straight angle."
          },
-         "explanation": "The third corner stays bigger than 180° and less than 360°.",
+         "explanation": "It stays reflex, because both 300 and 330 degrees are more than 180 degrees and less than a full turn of 360 degrees.",
          "anchor": "mathematics-g6-ch2-l6-a1",
          "focus": -1
         },
@@ -14398,6 +14414,11 @@
           "p": 13
          }
         ],
+        "why": {
+         "A line segment": "A segment joins two end points by the shortest path, so its job is connecting places rather than marking one exact place.",
+         "A ray": "A ray is named using an initial point and another point on it, so the exact places are the points, not the ray.",
+         "An angle": "An angle forms where two rays share a starting point, but that point marks the exact place, not the angle."
+        },
         "anchor": "mathematics-g6-ch2-l1-read",
         "focus": 0
        },
@@ -14930,20 +14951,22 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g6-ch3-l1-a4",
+         "type": "mcq",
+         "id": "mathematics-g6-ch3-l1-a2",
          "difficulty": 1,
          "tags": [
           "taller neighbours",
           "numbers"
          ],
-         "title": "No Taller Neighbours",
-         "prompt": "A child says ______ when no neighbour is taller.",
-         "answers": [
+         "title": "One Taller Neighbour",
+         "prompt": "A child has two neighbours. One neighbour is taller than the child. The other is not. How many taller neighbours does the child have?",
+         "options": [
+          "2",
+          "1",
           "0"
          ],
-         "hint": "Think of the number for none.",
-         "explanation": "Neither neighbour is taller. So your number is 0.",
+         "answer": 1,
+         "explanation": "Only one neighbour is taller. So the answer is 1.",
          "src": [
           {
            "ch": 3,
@@ -14954,6 +14977,10 @@
            "p": 56
           }
          ],
+         "why": {
+          "0": "This treats both neighbours as no taller, but one taller neighbour is already given.",
+          "2": "Two needs both neighbours taller, but the other neighbour here is not taller."
+         },
          "anchor": "mathematics-g6-ch3-l1-a1",
          "focus": 0
         },
@@ -15741,22 +15768,27 @@
           "comparison"
          ],
          "title": "Choose the Correct Statement",
-         "prompt": "Which statement about 200 is correct?",
+         "prompt": "A cell holds 200 and one adjacent cell holds 577. Is 200 a supercell?",
          "options": [
-          "It is not a supercell.",
-          "It is larger than 577.",
-          "It is the largest number in a table.",
-          "It is larger than 345."
+          "Yes, because 200 is larger than 577.",
+          "No, because 200 is smaller than 577.",
+          "No, because a corner cell must be checked.",
+          "Yes, because 200 is the largest in the table."
          ],
-         "answer": 0,
-         "explanation": "200 is smaller than 577, so it is not a supercell.",
+         "answer": 1,
+         "explanation": "200 is not a supercell, because a supercell must be larger than every adjacent cell, and its neighbour 577 is larger than 200.",
          "src": [
           {
            "ch": 3,
            "p": 57
           }
          ],
-         "anchor": "mathematics-g6-ch3-l2-a6",
+         "why": {
+          "Yes, because 200 is larger than 577.": "Compare the hundreds: 577 is larger than 200, not the other way round.",
+          "Yes, because 200 is the largest in the table.": "A cell with a 577 neighbour cannot be the largest number in the table.",
+          "No, because a corner cell must be checked.": "Corner cells do not count; the side neighbour 577 already settles it."
+         },
+         "anchor": "mathematics-g6-ch3-l2-a1",
          "focus": 0
         },
         {
@@ -15792,23 +15824,28 @@
           "adjacent cells"
          ],
          "title": "Check the Neighbour",
-         "prompt": "What does the comparison between 198 and 109 show?",
+         "prompt": "A cell holds 198 and its only adjacent cell holds 109. Is 198 a supercell?",
          "options": [
-          "109 is larger than 198.",
-          "198 equals 109.",
-          "198 is a supercell.",
-          "198 is smaller than 109."
+          "No, because 198 is smaller than 109.",
+          "No, because 198 is equal to 109 here.",
+          "Yes, because 198 is larger than 109.",
+          "Cannot tell, because corners are missing."
          ],
          "answer": 2,
-         "explanation": "198 is larger than its only adjacent cell, 109, so it is a supercell.",
+         "explanation": "198 is a supercell, because it is larger than its only adjacent cell, 109, and a supercell only has to beat the cells beside it.",
          "src": [
           {
            "ch": 3,
            "p": 57
           }
          ],
-         "anchor": "mathematics-g6-ch3-l2-a6",
-         "focus": -1
+         "why": {
+          "No, because 198 is smaller than 109.": "198 has more hundreds than 109, so 198 is the larger number.",
+          "No, because 198 is equal to 109 here.": "198 and 109 differ by 89; they are not equal.",
+          "Cannot tell, because corners are missing.": "Corner cells never count as adjacent, so the one side cell is enough to decide."
+         },
+         "anchor": "mathematics-g6-ch3-l2-a1",
+         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -16254,20 +16291,20 @@
           "deep",
           "check neighbours"
          ],
-         "prompt": "A larger cell touches a corner cell only. Is it a supercell?",
+         "prompt": "A cell's corner-touching cell holds a larger number, but you know nothing about its side cells. Is the cell a supercell?",
          "options": [
-          "No, because a supercell must have a larger corner cell.",
-          "Yes, because cells touching at corners count as adjacent cells.",
-          "We cannot tell, because the corner cell is not adjacent.",
-          "Yes, because a larger corner cell proves the cell is a supercell."
+          "Yes, because a larger corner cell proves it wins.",
+          "Cannot tell, because only side cells count as adjacent.",
+          "Yes, because corner-touching cells count as adjacent.",
+          "No, because a supercell needs a larger corner cell."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Yes, because a larger corner cell proves the cell is a supercell.": "This mistake treats a corner cell as an adjacent cell.",
-          "No, because a supercell must have a larger corner cell.": "This mistake reverses the rule and asks for a larger neighbour.",
-          "Yes, because cells touching at corners count as adjacent cells.": "This mistake wrongly counts corner-touching cells as adjacent."
+          "Yes, because corner-touching cells count as adjacent.": "Cells touching at corners are not adjacent; only side neighbours count.",
+          "No, because a supercell needs a larger corner cell.": "A supercell needs to beat its side cells; corner cells play no part at all.",
+          "Yes, because a larger corner cell proves it wins.": "A larger corner cell proves nothing, since corners are not adjacent cells."
          },
-         "explanation": "Only left, right, top, and bottom cells count as adjacent.",
+         "explanation": "You cannot tell, because adjacent cells are only the ones immediately left, right, top and bottom, so a corner cell gives no information about the side cells.",
          "f": [
           "2.1",
           "2.5"
@@ -16283,7 +16320,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch3-l2-a1",
-         "focus": 0
+         "focus": -1
         }
        ]
       },
@@ -17063,20 +17100,20 @@
           "deep",
           "calculate"
          ],
-         "prompt": "A child must find the digit sum of 176. Which working shows the correct method?",
+         "prompt": "A child must find the digit sum of 176. What is the digit sum?",
          "options": [
-          "1 + 6, because the middle digit is left out.",
-          "1 + 7, because the last digit is left out.",
-          "7 + 6, because the first digit is left out.",
-          "1 + 7 + 6, because every digit is added."
+          "7",
+          "8",
+          "13",
+          "14"
          ],
          "answer": 3,
          "why": {
-          "1 + 7, because the last digit is left out.": "This wrongly leaves out the last digit of 176.",
-          "1 + 6, because the middle digit is left out.": "This wrongly leaves out the middle digit of 176.",
-          "7 + 6, because the first digit is left out.": "This wrongly leaves out the first digit of 176."
+          "8": "8 is 1 + 7, which leaves out the last digit, 6.",
+          "7": "7 is 1 + 6, which leaves out the middle digit, 7.",
+          "13": "13 is 7 + 6, which leaves out the first digit, 1."
          },
-         "explanation": "A digit sum adds every digit.",
+         "explanation": "The digit sum is 1 + 7 + 6 = 14, because a digit sum adds every digit of the number.",
          "f": [
           "3.5"
          ],
@@ -17087,7 +17124,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch3-l3-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -17849,20 +17886,20 @@
           "deep",
           "plan sum"
          ],
-         "prompt": "A shop needs 38,800 and 39,800. The boxes show 25,000, 400 and 13,000. Which plan works?",
+         "prompt": "Boxes are marked 25,000, 13,000 and 400, and boxes can be used more than once. Which plan makes both 38,800 and 39,800?",
          "options": [
-          "Make 38,800 with 25,000, 13,000 and 400 once. Then add 400 many times to 25,000.",
-          "Make 38,800 with 25,000, 13,000 and 400 twice. Then add 400 many times to 25,000.",
-          "Make 38,800 with 25,000, 13,000 and 400 once. Then add 400 many times to 13,000.",
-          "Make 38,800 with 25,000, 13,000 and 400 twice. Then subtract 400 many times from 25,000."
+          "25,000 + 13,000 + 400 twice, then 37 lots of 400 on 25,000.",
+          "25,000 + 13,000 + 400 once, then 400s added to 25,000.",
+          "25,000 + 13,000 + 400 twice, then 400s taken from 25,000.",
+          "13,000 + 400 once only, then 400s added to 13,000 alone."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Make 38,800 with 25,000, 13,000 and 400 once. Then add 400 many times to 25,000.": "One 400 leaves the first total too small.",
-          "Make 38,800 with 25,000, 13,000 and 400 once. Then add 400 many times to 13,000.": "One 400 leaves the first total too small.",
-          "Make 38,800 with 25,000, 13,000 and 400 twice. Then subtract 400 many times from 25,000.": "Subtracting 400 from 25,000 moves away from 39,800."
+          "25,000 + 13,000 + 400 once, then 400s added to 25,000.": "Using 400 once gives 38,400, which is 400 short of 38,800.",
+          "25,000 + 13,000 + 400 twice, then 400s taken from 25,000.": "Taking 400s away makes 25,000 smaller; 39,800 needs 400s added on.",
+          "13,000 + 400 once only, then 400s added to 13,000 alone.": "13,000 + 400 is only 13,400, far below the 38,800 needed first."
          },
-         "explanation": "The first sum makes 38,800. Repeated 400s raise 25,000 to 39,800.",
+         "explanation": "25,000 + 13,000 + 400 + 400 = 38,800, and 25,000 with 37 lots of 400 added makes 39,800, because each 400 box adds another 400 to the total.",
          "f": [
           "5.7",
           "5.8",
@@ -18999,20 +19036,20 @@
           "deep",
           "evaluate"
          ],
-         "prompt": "Four Collatz samples reach 1. A child says this proves the conjecture. What is the best reply?",
+         "prompt": "Four Collatz sample sequences each reach 1. A child says this proves every Collatz sequence reaches 1. What is the best reply?",
          "options": [
-          "The samples prove that every possible Collatz sequence will reach 1.",
-          "The samples show that Collatz never conjectured that sequences reach 1.",
-          "The samples show that other Collatz sequences can never reach 1.",
-          "Samples support it, but whether every sequence reaches 1 remains unknown."
+          "The samples show no sequence can ever reach 1 again.",
+          "Collatz never suggested that sequences reach 1 at all.",
+          "Samples support it, but every sequence is still unknown.",
+          "The samples prove every possible sequence reaches 1."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The samples prove that every possible Collatz sequence will reach 1.": "Four samples cannot prove a claim about every possible sequence.",
-          "The samples show that other Collatz sequences can never reach 1.": "This wrongly says other sequences cannot reach 1, although samples do.",
-          "The samples show that Collatz never conjectured that sequences reach 1.": "This wrongly denies the conjecture Collatz actually made."
+          "The samples prove every possible sequence reaches 1.": "Four examples cannot cover every starting number; a proof must work for all of them.",
+          "The samples show no sequence can ever reach 1 again.": "The samples did reach 1, so they show reaching 1 is possible, not impossible.",
+          "Collatz never suggested that sequences reach 1 at all.": "Collatz conjectured exactly that every sequence reaches 1; it is just unproven."
          },
-         "explanation": "The samples support the idea, but the full conjecture remains unknown.",
+         "explanation": "The samples only support the idea, because four sequences reaching 1 cannot prove that every possible starting number reaches 1, and that remains unknown.",
          "f": [
           "6.4",
           "6.5",
@@ -19043,21 +19080,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "Paromita says her class has about 100 children. Her friend says there are exactly 100 children. What is the mistake?",
+         "prompt": "Paromita says her class has about 100 children. Her friend says that means exactly 100 children. What is the mistake?",
          "options": [
-          "About 100 cannot describe how many children are in a class.",
-          "The number 100 must be exact because someone estimated it.",
-          "Only number patterns can tell us about a class size.",
-          "An estimate gives a rough count. It is not an exact count."
+          "Only number patterns can describe a class size.",
+          "An estimate must be exact once someone says it.",
+          "About 100 is a rough count, not an exact count.",
+          "About 100 cannot describe a class of children."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "An estimate gives a rough count. It is not an exact count.": "",
-          "The number 100 must be exact because someone estimated it.": "This wrongly treats an estimate as an exact count.",
-          "About 100 cannot describe how many children are in a class.": "The estimate does give a useful idea of the class size.",
-          "Only number patterns can tell us about a class size.": "Numbers can support estimation even without an exact count."
+          "About 100 cannot describe a class of children.": "Estimates describe class sizes well when a rough count is enough.",
+          "An estimate must be exact once someone says it.": "Saying an estimate does not make it exact; 'about' keeps it rough.",
+          "Only number patterns can describe a class size.": "Estimates, not just patterns, are a way numbers describe real groups."
          },
-         "explanation": "An estimate is useful when we do not need an exact count.",
+         "explanation": "An estimate gives a rough count, because 'about 100' is useful when the exact number of children is not needed, so it does not claim exactly 100.",
          "f": [
           "6.7",
           "6.8",
@@ -19379,20 +19415,20 @@
           "case"
          ],
          "context": "A class is preparing a number-line activity in which eleven numbers must be placed in their correct positions. Students begin at 1, 2, 3 and continue onwards, so the nine one-digit numbers come first. They then find digit sums for 68, 176 and 545 and discover that all three sums are the same. Finally, they use 248, 653, 356, 815 and 833 to explore numbers with digit sum 14 and try making such numbers increasingly large.",
-         "prompt": "Each number has a digit sum of 14. Which list goes from smallest to largest?",
+         "prompt": "The numbers 248, 356, 653, 815 and 833 each have digit sum 14. Which one is the second largest?",
          "options": [
-          "248, 356, 653, 815, 833",
-          "248, 653, 356, 815, 833",
-          "248, 356, 815, 653, 833",
-          "248, 356, 653, 833, 815"
+          "815",
+          "833",
+          "356",
+          "653"
          ],
          "answer": 0,
          "why": {
-          "248, 653, 356, 815, 833": "653 is incorrectly placed before 356.",
-          "248, 356, 653, 833, 815": "815 is incorrectly placed before 653.",
-          "248, 356, 815, 653, 833": "833 is incorrectly placed before 815."
+          "833": "833 is the largest of the five; second largest means one number sits above it.",
+          "653": "653 sits below both 815 and 833, so two numbers are larger than it.",
+          "356": "356 is second smallest here; three of the numbers are larger than it."
          },
-         "explanation": "The list 248, 356, 653, 815 and 833 goes from smallest to largest. This is because the first digit rises from 2 to 3 to 6 to 8, and 815 has 1 where 833 has 3, so each number is larger than the one before.",
+         "explanation": "In order they run 248, 356, 653, 815, 833, so 815 is second largest, because only 833 is larger than it.",
          "anchor": "mathematics-g6-ch3-l3-read",
          "focus": 4
         },
@@ -19423,20 +19459,20 @@
           "case"
          ],
          "context": "Manish is comparing his birthday date, 20/12/2012, with Meghana’s birthday date, 11/02/2011, while thinking about clock patterns and calendars. A usual 12-hour clock can show times with matching digit patterns. Last year’s calendar was different from this year’s calendar. A calendar can repeat after six years when only one leap year is included, but after five years when two leap years are included. Manish also checks which thousands can be made in the mental-maths activity.",
-         "prompt": "What changes if the calendar comparison includes two leap years instead of one?",
+         "prompt": "A calendar with one leap year repeats after six years. With two leap years it repeats after five years. How does the second repeat compare?",
          "options": [
-          "It would repeat two years later.",
-          "It would repeat one year later.",
-          "It would repeat one year sooner.",
-          "It would repeat at the same time."
+          "It repeats at exactly the same time.",
+          "It repeats one year sooner than the first.",
+          "It repeats two years later than the first.",
+          "It repeats six years sooner than the first."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "It would repeat one year later.": "One leap year gives a six-year repeat period.",
-          "It would repeat two years later.": "The number of leap years is mistaken for added time.",
-          "It would repeat at the same time.": "The different repeat periods are treated as unchanged."
+          "It repeats two years later than the first.": "Five years is shorter than six, so the repeat comes sooner, not later.",
+          "It repeats at exactly the same time.": "Six years and five years are different waits; the second is one year less.",
+          "It repeats six years sooner than the first.": "The gap between six and five years is one year, not six years."
          },
-         "explanation": "Two leap years give a five-year repeat period.",
+         "explanation": "Five years is 6 - 1 = 1 year sooner than six years, because the two-leap-year calendar comes back into step one year earlier.",
          "anchor": "mathematics-g6-ch3-l5-a0",
          "focus": 1
         },
@@ -19467,20 +19503,20 @@
           "case"
          ],
          "context": "During a mathematics activity, Paromita looked at a number-pattern display. One row showed eight 32s. The class also tried Collatz sequences and learned how even and odd terms change. Later, the students played two number games: one used additions of 1, 2, or 3, while the other allowed additions from 1 to 10. Paromita estimated that about 100 children were in the class because an exact count was not needed.",
-         "prompt": "A Collatz sequence reaches an even term. What should the student do next?",
+         "prompt": "A Collatz sequence reaches the even number 28. What is the next number in the sequence?",
          "options": [
-          "Divide that term by two.",
-          "Leave that term unchanged.",
-          "Multiply that term by 3, then add 1.",
-          "Add 1 to that term."
+          "85",
+          "29",
+          "28",
+          "14"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Multiply that term by 3, then add 1.": "That is the rule for an odd term.",
-          "Add 1 to that term.": "The even-number rule does not use addition.",
-          "Leave that term unchanged.": "Each Collatz step changes the current term."
+          "85": "85 comes from 3 x 28 + 1, which is the rule for odd numbers, not even ones.",
+          "28": "The rule always changes the number; an even number is halved, not left alone.",
+          "29": "29 adds 1 to 28; adding 1 belongs to the odd-number rule, after multiplying by 3."
          },
-         "explanation": "This matches the rule for even terms.",
+         "explanation": "The next number is 28 / 2 = 14, because the Collatz rule divides even numbers by two.",
          "anchor": "mathematics-g6-ch3-l6-read",
          "focus": 3
         },
@@ -19564,6 +19600,11 @@
           "p": 56
          }
         ],
+        "why": {
+         "2": "Saying 2 assumes both neighbours are taller, yet this child has only one taller neighbour.",
+         "0": "Zero assumes neither neighbour is taller, while one neighbour of this child is taller.",
+         "3": "Three would require three taller neighbours, but each child in the line has at most two neighbours."
+        },
         "anchor": "mathematics-g6-ch3-l1-read",
         "focus": 0
        },
@@ -19616,6 +19657,11 @@
           "p": 58
          }
         ],
+        "why": {
+         "200": "Being above a single 109 also makes 200 a supercell, so that rule cannot separate it from 198.",
+         "626": "The number 626 also exceeds a single adjacent 109, so the supercell rule fits it as well as 198.",
+         "577": "A single adjacent 109 is smaller than 577 too, so the supercell rule does not rule out that choice."
+        },
         "anchor": "mathematics-g6-ch3-l2-read",
         "focus": 1
        },
@@ -19704,7 +19750,7 @@
         "prompt": "Which number can be made using 25,000, 400 and 13,000?",
         "options": [
          "13,000",
-         "1,000",
+         "38,000",
          "38,800",
          "25,000"
         ],
@@ -19716,6 +19762,11 @@
           "p": 65
          }
         ],
+        "why": {
+         "25,000": "Taking 25,000 alone leaves out both 400 and 13,000, which the combination must use.",
+         "13,000": "Keeping only 13,000 omits 25,000 and 400 from the combination.",
+         "38,000": "38,000 accounts for 25,000 and 13,000 only, leaving the separate 400 unused."
+        },
         "anchor": "mathematics-g6-ch3-l5-t1",
         "focus": 1
        },
@@ -20519,20 +20570,20 @@
           "deep",
           "organise data"
          ],
-         "prompt": "A class writes each classmate’s favourite colour in a list. How can the class show how often each colour occurs?",
+         "prompt": "Favourite colours are listed as red, blue, red, green, red, blue. In a frequency table, what frequency goes beside red?",
          "options": [
-          "Make a frequency table with each colour and its count.",
-          "Make a list with each classmate and no colours.",
-          "Write every colour with exactly the same count.",
-          "Remove every colour that appears more than once."
+          "2",
+          "6",
+          "1",
+          "3"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Make a list with each classmate and no colours.": "This records people instead of grouping the colour data.",
-          "Write every colour with exactly the same count.": "It ignores the different numbers of children choosing each colour.",
-          "Remove every colour that appears more than once.": "Removing repeated colours destroys information instead of counting it."
+          "2": "2 is how often blue appears; count the reds in the list instead.",
+          "6": "6 is the total number of children, not how many chose red.",
+          "1": "1 is how often green appears; red appears three times."
          },
-         "explanation": "A frequency table shows each colour and how often it occurs.",
+         "explanation": "Red appears 3 times in the list, because a frequency table shows how often each colour occurs, and counting the reds gives three.",
          "f": [
           "1.1",
           "1.2",
@@ -20553,7 +20604,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch4-l1-a8",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -20788,6 +20839,42 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch4-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "pictograph",
+          "data",
+          "pictures"
+         ],
+         "prompt": "What is a pictograph?",
+         "options": [
+          "A drawing of a story scene",
+          "A written list of many long numbers",
+          "A table with only written words",
+          "A visual way to show data"
+         ],
+         "answer": 3,
+         "explanation": "A pictograph is a visual way to show data. This is because it uses pictures of objects instead of written numbers, which means the pictures show the data.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 79
+          },
+          {
+           "ch": 4,
+           "p": 80
+          }
+         ],
+         "why": {
+          "A table with only written words": "This assumes data must be laid out in words, but a pictograph shows it visually with object images instead of written numbers.",
+          "A written list of many long numbers": "This treats data as rows of written numerals, yet a pictograph uses object images rather than written numbers.",
+          "A drawing of a story scene": "A story scene is not data; a pictograph is a visual way to show data."
+         },
+         "anchor": "mathematics-g6-ch4-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g6-ch4-l2-a5",
          "difficulty": 2,
@@ -20860,33 +20947,6 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g6-ch4-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "pictograph",
-          "questions",
-          "pictures"
-         ],
-         "prompt": "Why can a pictograph help you answer questions quickly?",
-         "options": [
-          "Long numbers must be read.",
-          "All data must be written again.",
-          "Pictures show data at a glance.",
-          "The key must be hidden away."
-         ],
-         "answer": 2,
-         "explanation": "Pictures show the data at a glance. This is because a pictograph uses pictures instead of written numbers, so you can answer questions with a quick glance.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 80
-          }
-         ],
-         "anchor": "mathematics-g6-ch4-l2-a1",
-         "focus": 0
-        },
-        {
          "type": "truefalse",
          "id": "mathematics-g6-ch4-l2-a7",
          "difficulty": 2,
@@ -20916,6 +20976,47 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch4-l2-a9",
+         "difficulty": 3,
+         "tags": [
+          "pictograph",
+          "key",
+          "scale",
+          "objects"
+         ],
+         "prompt": "A pictograph uses one picture of an object for many objects. What must the pictograph include?",
+         "options": [
+          "A scale or key",
+          "A table of all numbers",
+          "One image for every object",
+          "Written numbers beside each image"
+         ],
+         "answer": 0,
+         "explanation": "A pictograph that uses one picture for many objects must include a scale or key. This is because the key explains what each picture represents, so the scale gives the value of the picture.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 83
+          },
+          {
+           "ch": 4,
+           "p": 106
+          },
+          {
+           "ch": 4,
+           "p": 83
+          }
+         ],
+         "why": {
+          "One image for every object": "That assumes each object needs its own image, but one image can stand for one unit or several units when a key explains it.",
+          "Written numbers beside each image": "A pictograph uses object images instead of written numbers, so the needed guide is a key explaining what each image means.",
+          "A table of all numbers": "That treats the data as written figures, yet a pictograph shows data visually and needs a key to explain its object images."
+         },
+         "anchor": "mathematics-g6-ch4-l2-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g6-ch4-l2-a8",
          "difficulty": 3,
@@ -20943,42 +21044,6 @@
          ],
          "anchor": "mathematics-g6-ch4-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch4-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "pictograph",
-          "key",
-          "scale",
-          "objects"
-         ],
-         "prompt": "A pictograph uses one picture of an object for many objects. What must the pictograph include?",
-         "options": [
-          "A scale or key",
-          "A long written story",
-          "A hidden picture",
-          "A list of page numbers"
-         ],
-         "answer": 0,
-         "explanation": "A pictograph that uses one picture for many objects must include a scale or key. This is because the key explains what each picture represents, so the scale gives the value of the picture.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 83
-          },
-          {
-           "ch": 4,
-           "p": 106
-          },
-          {
-           "ch": 4,
-           "p": 83
-          }
-         ],
-         "anchor": "mathematics-g6-ch4-l2-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -21022,20 +21087,20 @@
           "deep",
           "Scale diagnosis"
          ],
-         "prompt": "A chart shows animal pictures. Its key does not explain what one picture means. What can you not know?",
+         "prompt": "A pictograph row shows 3 animal pictures, but the key does not say what one picture stands for. What can you not work out?",
          "options": [
-          "The value of each picture.",
-          "The categories shown.",
-          "The presence of pictures.",
-          "The kind of pictures used."
+          "Which animal categories are shown.",
+          "What kind of pictures were drawn.",
+          "Whether any pictures are present.",
+          "How many animals the row represents."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "The kind of pictures used.": "The kind of picture is still visible, so it can be known.",
-          "The categories shown.": "The categories remain visible even without the scale.",
-          "The presence of pictures.": "The pictures remain visible even without the scale."
+          "Which animal categories are shown.": "The pictures themselves show the categories, key or no key.",
+          "What kind of pictures were drawn.": "You can see the kind of picture; the missing key hides its value, not its look.",
+          "Whether any pictures are present.": "The 3 pictures are right there; what is missing is what each one is worth."
          },
-         "explanation": "The missing scale leaves the value of each picture unknown.",
+         "explanation": "You cannot work out how many animals the row represents, because without the scale you do not know whether each picture stands for one animal or many.",
          "f": [
           "2.7",
           "2.9"
@@ -21051,7 +21116,7 @@
           }
          ],
          "anchor": "mathematics-g6-ch4-l2-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -21613,25 +21678,37 @@
          "focus": -1
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g6-ch4-l3-a6",
+         "type": "mcq",
+         "id": "mathematics-g6-ch4-l3-a7",
          "difficulty": 2,
          "tags": [
-          "longest bar",
-          "maximum traffic"
+          "delhi traffic",
+          "scale",
+          "vehicles"
          ],
-         "title": "The longest bar",
-         "prompt": "The longest bar shows the minimum traffic.",
-         "answer": false,
-         "explanation": "The longest bar shows maximum traffic, from 7 to 8 a.m.",
+         "title": "Read the scale",
+         "prompt": "In the Delhi traffic graph, one unit of length stands for how many vehicles?",
+         "options": [
+          "100 vehicles",
+          "1200 vehicles",
+          "150 vehicles",
+          "About 50 vehicles"
+         ],
+         "answer": 0,
+         "explanation": "One unit of length stands for 100 vehicles in the Delhi traffic graph.",
          "src": [
           {
            "ch": 4,
            "p": 87
           }
          ],
+         "why": {
+          "150 vehicles": "This treats one unit as 150 vehicles, but one unit of length stands for 100 vehicles.",
+          "1200 vehicles": "Twelve hundred vehicles per unit would clash with the scale: one unit of length stands for 100 vehicles.",
+          "About 50 vehicles": "Halving the scale gives about 50 vehicles per unit, yet one unit of length stands for 100 vehicles."
+         },
          "anchor": "mathematics-g6-ch4-l3-a1",
-         "focus": 3
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -22089,20 +22166,20 @@
           "deep",
           "read value"
          ],
-         "prompt": "The shortest bar is from 6 to 7 a.m. One unit stands for 100 vehicles. Which value belongs to that bar?",
+         "prompt": "On a traffic bar graph, one unit stands for 100 vehicles. The shortest bar, for 6 to 7 a.m., is one and a half units long. What does it show?",
          "options": [
-          "About 150 vehicles, showing the minimum traffic.",
-          "About 1200 vehicles, showing the maximum traffic.",
-          "About 150 vehicles, showing the maximum traffic.",
-          "About 1200 vehicles, showing the minimum traffic."
+          "About 1,200 vehicles, the maximum traffic.",
+          "About 1,200 vehicles, the minimum traffic.",
+          "About 150 vehicles, the minimum traffic.",
+          "About 150 vehicles, the maximum traffic."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "About 1200 vehicles, showing the minimum traffic.": "The 1200 vehicles belong to the maximum period.",
-          "About 150 vehicles, showing the maximum traffic.": "The maximum label is wrong because this is the shortest bar.",
-          "About 1200 vehicles, showing the maximum traffic.": "The 1200 vehicles and maximum label both belong elsewhere."
+          "About 1,200 vehicles, the maximum traffic.": "1,200 would need a bar 12 units long; this bar is only one and a half units.",
+          "About 150 vehicles, the maximum traffic.": "150 is right, but the shortest bar shows the minimum, not the maximum.",
+          "About 1,200 vehicles, the minimum traffic.": "The minimum is right, but one and a half units of 100 is 150, not 1,200."
          },
-         "explanation": "The shortest bar shows the minimum traffic, about 150 vehicles.",
+         "explanation": "One and a half units at 100 vehicles per unit is about 150 vehicles, and because it is the shortest bar it shows the minimum traffic.",
          "f": [
           "3.7",
           "3.9",
@@ -22391,7 +22468,7 @@
          "options": [
           "The horizontal line",
           "The vertical line",
-          "The gap between bars",
+          "Above each bar",
           "The sweet names"
          ],
          "answer": 1,
@@ -22402,6 +22479,11 @@
            "p": 89
           }
          ],
+         "why": {
+          "Above each bar": "Placing frequencies over the bars is not the rule; frequencies are written along the vertical line.",
+          "The horizontal line": "The horizontal line carries the sweet names with equal spacing, while frequencies belong on the vertical line.",
+          "The sweet names": "Sweet names are labels along the horizontal line; they are not the frequencies, which go on the vertical line."
+         },
          "anchor": "mathematics-g6-ch4-l4-a1",
          "focus": 1
         },
@@ -22966,20 +23048,20 @@
           "deep",
           "use scale"
          ],
-         "prompt": "One unit means one student. How high must the jalebi bar be?",
+         "prompt": "Six students chose jalebi. On the bar graph, one unit of height stands for one student. How high must the jalebi bar be?",
          "options": [
-          "One unit high.",
-          "Ten units high.",
-          "Six units high.",
-          "Zero units high."
+          "10 units high",
+          "5 units high",
+          "1 unit high",
+          "6 units high"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "One unit high.": "This confuses one student's unit with the bar's height.",
-          "Ten units high.": "Ten runs is for Smriti's match scores, not the sweets table.",
-          "Zero units high.": "Zero units cannot give the required jalebi height."
+          "1 unit high": "1 unit is the scale for one student; six students need six of those units.",
+          "10 units high": "10 units would fit a scale of ten per unit; here one unit is one student.",
+          "5 units high": "5 is one short; count the six students again and give each a unit."
          },
-         "explanation": "The jalebi bar must have a height of six units.",
+         "explanation": "The bar must be 6 x 1 = 6 units high, because each unit stands for one student and six students chose jalebi.",
          "f": [
           "4.4",
           "4.5",
@@ -23347,6 +23429,10 @@
            "p": 101
           }
          ],
+         "why": {
+          "Drawing each value as a horizontal box": "Making every value a horizontal box helps comparisons, but the scale is what sets how large a graph is.",
+          "Using a large table of numbers": "A big table of numbers makes mountain heights harder to compare, while a suitable scale is what controls graph size."
+         },
          "anchor": "mathematics-g6-ch4-l5-a1",
          "focus": 1
         },
@@ -24539,41 +24625,6 @@
       "estimatedMinutes": 4,
       "activities": [
        {
-        "type": "mcq",
-        "id": "mathematics-g6-ch4-boss-a1",
-        "difficulty": 2,
-        "tags": [
-         "pictograph",
-         "key"
-        ],
-        "title": "Read the pictograph key",
-        "prompt": "What does the key in a pictograph show?",
-        "options": [
-         "How often each sweet is liked",
-         "The names of classmates",
-         "What each symbol or picture means",
-         "The order of shoe sizes"
-        ],
-        "answer": 2,
-        "explanation": "Yes. The key tells you what each symbol or picture means.",
-        "src": [
-         {
-          "ch": 4,
-          "p": 106
-         },
-         {
-          "ch": 4,
-          "p": 83
-         },
-         {
-          "ch": 4,
-          "p": 83
-         }
-        ],
-        "anchor": "mathematics-g6-ch4-l2-read",
-        "focus": 2
-       },
-       {
         "type": "truefalse",
         "id": "mathematics-g6-ch4-boss-a2",
         "difficulty": 2,
@@ -24752,6 +24803,11 @@
           "p": 87
          }
         ],
+        "why": {
+         "Smriti’s match scores": "This assigns a morning traffic peak to Smriti’s scores, but those bars count runs, with one unit standing for ten runs.",
+         "The sweets table": "This reads the morning rush into the sweets chart, but its bars count students, with the jalebi bar six units high.",
+         "The shoe-size data": "This treats ordered shoe sizes as a traffic graph, but ordering them from smallest to largest only helps count how often each size occurs."
+        },
         "anchor": "mathematics-g6-ch4-l3-read",
         "focus": 2
        },
@@ -25097,18 +25153,21 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "mathematics-g6-ch5-l1-a4",
+         "type": "mcq",
+         "id": "mathematics-g6-ch5-l1-a2",
          "difficulty": 1,
          "tags": [
           "idli-vada",
           "common multiples"
          ],
-         "prompt": "The first number called “idli-vada” is ______.",
-         "answers": [
-          "15"
+         "prompt": "Which number gets the name “idli-vada” first?",
+         "options": [
+          "3",
+          "15",
+          "14",
+          "5"
          ],
-         "hint": "Look for the first multiple of both 3 and 5.",
+         "answer": 1,
          "explanation": "15 is the first number that is a multiple of both 3 and 5.",
          "src": [
           {
@@ -25120,6 +25179,11 @@
            "p": 107
           }
          ],
+         "why": {
+          "3": "This treats the first idli call as the double name, but a number must be a multiple of both 3 and 5.",
+          "5": "This takes the first vada call for the shared name, yet a common multiple must be a multiple of 3 as well as 5.",
+          "14": "This borrows the 14 used to show common factors of 14 and 36, while the first shared multiple of 3 and 5 is 15."
+         },
          "anchor": "mathematics-g6-ch5-l1-a1",
          "focus": -1
         },
@@ -26946,6 +27010,45 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch5-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "co-prime",
+          "common factors"
+         ],
+         "prompt": "Why are 15 and 39 not co-prime?",
+         "options": [
+          "3 divides both numbers.",
+          "No factor is shared.",
+          "1 divides both numbers.",
+          "The first common multiple is the product."
+         ],
+         "answer": 0,
+         "explanation": "The number 3 divides both 15 and 39. This is because 3 is a common factor other than 1, which means the pair is not co-prime.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 116
+          },
+          {
+           "ch": 5,
+           "p": 116
+          },
+          {
+           "ch": 5,
+           "p": 116
+          }
+         ],
+         "why": {
+          "1 divides both numbers.": "Sharing 1 is allowed; this pair fails the safe test because 3 divides both numbers.",
+          "No factor is shared.": "Having no shared factor would make the pair co-prime, yet 3 divides both numbers.",
+          "The first common multiple is the product.": "A first common multiple equal to the product can occur, but this pair fails because 3 divides both numbers."
+         },
+         "anchor": "mathematics-g6-ch5-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g6-ch5-l3-a5",
          "difficulty": 2,
@@ -27035,40 +27138,6 @@
          ],
          "anchor": "mathematics-g6-ch5-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch5-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "co-prime",
-          "common factors"
-         ],
-         "prompt": "Why are 15 and 39 not co-prime?",
-         "options": [
-          "3 divides both numbers.",
-          "No factor is shared.",
-          "The product is smaller.",
-          "The first common multiple is the product."
-         ],
-         "answer": 0,
-         "explanation": "The number 3 divides both 15 and 39. This is because 3 is a common factor other than 1, which means the pair is not co-prime.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 116
-          },
-          {
-           "ch": 5,
-           "p": 116
-          },
-          {
-           "ch": 5,
-           "p": 116
-          }
-         ],
-         "anchor": "mathematics-g6-ch5-l3-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -28983,36 +29052,6 @@
          "focus": -1
         },
         {
-         "type": "dragorder",
-         "id": "mathematics-g6-ch5-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "divisibility",
-          "last three digits",
-          "8"
-         ],
-         "title": "Check divisibility by 8",
-         "prompt": "Put the steps for checking divisibility by 8 in order.",
-         "items": [
-          "Look at the last three digits.",
-          "Check if they make a multiple of 8.",
-          "Decide if the whole number is divisible by 8."
-         ],
-         "explanation": "Perfect! The last three digits must make a multiple of 8.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 125
-          },
-          {
-           "ch": 5,
-           "p": 138
-          }
-         ],
-         "anchor": "mathematics-g6-ch5-l5-a1",
-         "focus": 2
-        },
-        {
          "type": "mcq",
          "id": "mathematics-g6-ch5-l5-d1",
          "difficulty": 3,
@@ -29659,10 +29698,14 @@
           "5",
           "9",
           "45",
-          "14"
+          "25"
          ],
          "answer": 1,
-         "why": {},
+         "why": {
+          "25": "This puts 25 forward from the multiple-of-5 clue, but the box holds only 9 and 5, and 9 is the square.",
+          "45": "The product of 9 and 5 is 45, but the square among the box's numbers is 9.",
+          "5": "This credits 5 with being the square, but among 9 and 5 the square is 9."
+         },
          "id": "mathematics-g6-ch5-l6-c4",
          "src": [
           {
@@ -30744,6 +30787,11 @@
           "p": 109
          }
         ],
+        "why": {
+         "1 is prime.": "Counting 1 as prime treats it as having two factors, but 1 is neither prime nor composite.",
+         "7 is composite.": "This assumes 7 has more than two factors, yet 7 appears among the first prime numbers.",
+         "2 is composite.": "Calling 2 composite gives it more than two factors, but 2 is prime, with exactly two factors: 1 and itself."
+        },
         "anchor": "mathematics-g6-ch5-l2-read",
         "focus": 2
        },
@@ -30956,6 +31004,10 @@
           "p": 116
          }
         ],
+        "why": {
+         "14 and 36": "Treating 14 and 36 as co-prime ignores their common factors, which are 1 and 2.",
+         "15 and 39": "Choosing 15 and 39 assumes no shared factor, but 3 divides both, so they are not co-prime."
+        },
         "anchor": "mathematics-g6-ch5-l2-read",
         "focus": 4
        },
@@ -30995,8 +31047,8 @@
         "prompt": "Which fact explains why 2024 is a leap year?",
         "options": [
          "2024 is divisible by 10.",
-         "2024 ends with 0.",
-         "2024 ends with 5.",
+         "Leap years end in 0.",
+         "2024 is divisible by 5.",
          "February has 29 days."
         ],
         "answer": 3,
@@ -31019,6 +31071,11 @@
           "p": 125
          }
         ],
+        "why": {
+         "2024 is divisible by 5.": "This assumes divisibility by 5 makes a leap year, but a multiple of 5 ends in 0 or 5 while 2024 ends in 4.",
+         "Leap years end in 0.": "Treating a final 0 as the leap-year test fails because 2024 is a leap year and ends in 4.",
+         "2024 is divisible by 10.": "Assuming divisibility by 10 explains the leap year, 2024 would have to end in 0 rather than 4."
+        },
         "anchor": "mathematics-g6-ch5-l5-read",
         "focus": 4
        },
@@ -31789,6 +31846,11 @@
            "p": 131
           }
          ],
+         "why": {
+          "150 m": "Half the round is two sides together, not one side; four equal sides make the 300 m round.",
+          "300 m": "The 300 m is the whole distance around all four equal sides, while one side is a quarter of that round.",
+          "900 m": "Multiplying the round by three gives three rounds, while one side is one quarter of the square's perimeter."
+         },
          "anchor": "mathematics-g6-ch6-l1-a1",
          "focus": 1
         },
@@ -32127,73 +32189,6 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g6-ch6-l2-a3",
-         "difficulty": 1,
-         "tags": [
-          "regular-polygons",
-          "sides",
-          "angles"
-         ],
-         "prompt": "A regular polygon can have sides of different lengths.",
-         "answer": false,
-         "explanation": "All sides of a regular polygon are equal. You have spotted the key idea.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 135
-          }
-         ],
-         "anchor": "mathematics-g6-ch6-l2-a1",
-         "focus": 1
-        },
-        {
-         "type": "worked",
-         "id": "mathematics-g6-ch6-l2-t1",
-         "difficulty": 1,
-         "tags": [
-          "deep",
-          "think"
-         ],
-         "kicker": "Let us think it through",
-         "prompt": "Can we compare Akshi's and Toshi's distances from their round counts?",
-         "steps": [
-          "Akshi's five rounds cover 1100 m, because each round covers 220 m.",
-          "Toshi's seven rounds cover 1260 m, because each round covers 180 m.",
-          "1260 m is greater than 1100 m, so Toshi runs farther."
-         ],
-         "explanation": "Think it through with Hooty.",
-         "f": [
-          "2.1",
-          "2.3",
-          "2.4",
-          "2.5",
-          "2.6"
-         ],
-         "src": [
-          {
-           "ch": 6,
-           "p": 133
-          },
-          {
-           "ch": 6,
-           "p": 152
-          },
-          {
-           "ch": 6,
-           "p": 152
-          },
-          {
-           "ch": 6,
-           "p": 152
-          },
-          {
-           "ch": 6,
-           "p": 152
-          }
-         ]
-        },
-        {
          "type": "fillblank",
          "difficulty": 1,
          "tags": [
@@ -32259,6 +32254,52 @@
          ],
          "anchor": "mathematics-g6-ch6-l2-a1",
          "focus": 0
+        },
+        {
+         "type": "worked",
+         "id": "mathematics-g6-ch6-l2-t1",
+         "difficulty": 1,
+         "tags": [
+          "deep",
+          "think"
+         ],
+         "kicker": "Let us think it through",
+         "prompt": "Can we compare Akshi's and Toshi's distances from their round counts?",
+         "steps": [
+          "Akshi's five rounds cover 1100 m, because each round covers 220 m.",
+          "Toshi's seven rounds cover 1260 m, because each round covers 180 m.",
+          "1260 m is greater than 1100 m, so Toshi runs farther."
+         ],
+         "explanation": "Think it through with Hooty.",
+         "f": [
+          "2.1",
+          "2.3",
+          "2.4",
+          "2.5",
+          "2.6"
+         ],
+         "src": [
+          {
+           "ch": 6,
+           "p": 133
+          },
+          {
+           "ch": 6,
+           "p": 152
+          },
+          {
+           "ch": 6,
+           "p": 152
+          },
+          {
+           "ch": 6,
+           "p": 152
+          },
+          {
+           "ch": 6,
+           "p": 152
+          }
+         ]
         },
         {
          "type": "mcq",
@@ -32484,6 +32525,30 @@
          ],
          "anchor": "mathematics-g6-ch6-l2-a1",
          "focus": 0
+        },
+        {
+         "type": "fillblank",
+         "id": "mathematics-g6-ch6-l2-a4",
+         "difficulty": 2,
+         "tags": [
+          "equilateral-triangle",
+          "perimeter",
+          "sides"
+         ],
+         "prompt": "The perimeter of an equilateral triangle is ______ times one side length.",
+         "answers": [
+          "three"
+         ],
+         "hint": "Think about the triangle’s three sides.",
+         "explanation": "An equilateral triangle has three equal sides, so its perimeter is three times one side length.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 135
+          }
+         ],
+         "anchor": "mathematics-g6-ch6-l2-a1",
+         "focus": 2
         },
         {
          "type": "fillblank",
@@ -33642,26 +33707,37 @@
          "focus": 1
         },
         {
-         "type": "truefalse",
-         "id": "mathematics-g6-ch6-l3-a7",
+         "type": "mcq",
+         "id": "mathematics-g6-ch6-l3-a6",
          "difficulty": 2,
          "tags": [
-          "perimeter",
           "area",
-          "closed-figures"
+          "land",
+          "flower-beds"
          ],
-         "title": "The same perimeter",
-         "prompt": "Two closed figures can have the same perimeter but different areas.",
-         "answer": true,
-         "explanation": "Yes. Sharing a perimeter does not mean that two figures share an area.",
+         "title": "The remaining land",
+         "prompt": "What is the area of the land remaining around the flower beds?",
+         "options": [
+          "16 square metres",
+          "56 square metres",
+          "120 square metres",
+          "64 square metres"
+         ],
+         "answer": 1,
+         "explanation": "The remaining part of the land has an area of 56 square metres.",
          "src": [
           {
            "ch": 6,
-           "p": 150
+           "p": 138
           }
          ],
+         "why": {
+          "64 square metres": "64 square metres is the area covered by the four flower beds, not the land remaining around them.",
+          "120 square metres": "The whole land has 120 square metres; taking away the 64 square metres of flower beds leaves 56.",
+          "16 square metres": "This treats the flower beds' total as if divided into four equal parts, while subtracting 64 from 120 leaves 56 square metres."
+         },
          "anchor": "mathematics-g6-ch6-l3-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -35606,6 +35682,38 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g6-ch6-l5-a7",
+         "difficulty": 2,
+         "tags": [
+          "area",
+          "triangle",
+          "rectangle"
+         ],
+         "prompt": "Which statement gives the area of triangle ABE?",
+         "options": [
+          "The full area of rectangle AFED",
+          "The sum of the areas of rectangles AFED and BFEC",
+          "Half the sum of the areas of rectangles AFED and BFEC",
+          "The full area of rectangle BFEC"
+         ],
+         "answer": 2,
+         "explanation": "Triangle ABE has half the sum of the two rectangle areas.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 144
+          }
+         ],
+         "why": {
+          "The full area of rectangle AFED": "Giving ABE all of AFED alone overlooks that ABE is half the sum of AFED and BFEC.",
+          "The full area of rectangle BFEC": "Choosing BFEC by itself treats one rectangle as the whole, while ABE is half the sum of AFED and BFEC.",
+          "The sum of the areas of rectangles AFED and BFEC": "This counts both rectangles in full; triangle ABE is half the sum of their areas."
+         },
+         "anchor": "mathematics-g6-ch6-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "mathematics-g6-ch6-l5-a5",
          "difficulty": 2,
@@ -35627,27 +35735,6 @@
          ],
          "anchor": "mathematics-g6-ch6-l5-a1",
          "focus": 2
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g6-ch6-l5-a6",
-         "difficulty": 2,
-         "tags": [
-          "area",
-          "triangle",
-          "colour"
-         ],
-         "prompt": "The red triangle and the blue triangle have different areas.",
-         "answer": false,
-         "explanation": "The red and blue triangles have the same area.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 143
-          }
-         ],
-         "anchor": "mathematics-g6-ch6-l5-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -38184,6 +38271,11 @@
           "p": 133
          }
         ],
+        "why": {
+         "70 m": "Counting only part of the trip gives 70 m, yet one complete round around the outer track covers 220 m.",
+         "300 m": "Adding extra distance beyond one round is unnecessary, because the outer track measures 220 m in a single round.",
+         "900 m": "Covering the distance more than once would exceed a single round, and one full trip around this track is 220 m."
+        },
         "anchor": "mathematics-g6-ch6-l2-read",
         "focus": 0
        },
@@ -38400,7 +38492,7 @@
         "prompt": "A square on graph paper has exactly half inside the region. How should it be counted?",
         "options": [
          "As half a square unit",
-         "It should be counted twice",
+         "Only above half a square",
          "It should be ignored",
          "As one square unit"
         ],
@@ -38420,6 +38512,11 @@
           "p": 140
          }
         ],
+        "why": {
+         "It should be ignored": "Leaving out a half-covered square drops it, yet a square exactly half inside counts as one square unit.",
+         "As half a square unit": "Halving the count for a half-covered square is unnecessary, since one with exactly half inside counts as one square unit.",
+         "Only above half a square": "Waiting for more than half ignores the special case: a square with exactly half inside also counts as one square unit."
+        },
         "anchor": "mathematics-g6-ch6-l4-t1",
         "focus": 2
        }
@@ -41359,34 +41456,24 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g6-ch7-l3-a2",
+         "type": "truefalse",
+         "id": "mathematics-g6-ch7-l3-a3",
          "difficulty": 1,
          "tags": [
-          "fractions",
-          "number-line"
+          "unit",
+          "distance"
          ],
-         "prompt": "Which statement is true?",
-         "options": [
-          "Fractions can be marked as lengths on a number line.",
-          "Equal fractions always have different lengths.",
-          "Only whole units can be shown on a number line.",
-          "Fraction lengths must be marked outside 0 and 1."
-         ],
-         "answer": 0,
-         "explanation": "Lengths equal to fractions can be marked on a number line. This is because one unit can be divided into equal parts, and each marked part shows a fraction length.",
+         "prompt": "The distance between 0 and 1 is one unit long.",
+         "answer": true,
+         "explanation": "Yes! The distance from 0 to 1 represents one whole unit.",
          "src": [
-          {
-           "ch": 7,
-           "p": 159
-          },
           {
            "ch": 7,
            "p": 159
           }
          ],
-         "anchor": "mathematics-g6-ch7-l3-a8",
-         "focus": 2
+         "anchor": "mathematics-g6-ch7-l3-a1",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -45448,6 +45535,11 @@
           "p": 152
          }
         ],
+        "why": {
+         "one half": "This assumes two children are splitting the roti; five children make smaller equal shares than a half.",
+         "one quarter": "A quarter is what four children receive; sharing among five makes each share smaller than a quarter.",
+         "one ninth": "Dividing into nine equal parts gives a smaller share; five children divide the roti into five equal parts."
+        },
         "anchor": "mathematics-g6-ch7-l1-t1",
         "focus": 0
        },
@@ -45585,6 +45677,11 @@
           "p": 182
          }
         ],
+        "why": {
+         "bhinna": "Bhinna is the general Sanskrit name for a fraction, meaning broken, rather than the name for three quarters.",
+         "bhaga": "Bhaga means a part or piece, a general word rather than a name for three quarters.",
+         "an sha": "An sha means a part or piece; it labels an unspecified piece instead of the three-quarter share."
+        },
         "anchor": "mathematics-g6-ch7-l1-read",
         "focus": 4
        },
@@ -45619,6 +45716,11 @@
           "p": 167
          }
         ],
+        "why": {
+         "one fifth": "One fifth splits the whole into five equal parts; one half is equivalent to two of four quarters.",
+         "one ninth": "Nine equal parts make a smaller share than one half; two quarters show the share equal to one half.",
+         "one quarter": "One quarter is a single share from four equal parts, while two quarters together equal one half."
+        },
         "anchor": "mathematics-g6-ch7-l5-read",
         "focus": 1
        },
@@ -45932,7 +46034,7 @@
           "A straight line",
           "A circle",
           "A half circle",
-          "A central line"
+          "A line from P"
          ],
          "answer": 1,
          "explanation": "A compass with its point fixed and only its pencil moving makes a circle. This is because every point on that curve stays 4 cm from the fixed centre P, which means the curve is a circle.",
@@ -45942,6 +46044,11 @@
            "p": 189
           }
          ],
+         "why": {
+          "A straight line": "This assumes the pencil traces a straight path, but a compass swings a curve around its fixed point.",
+          "A half circle": "Stopping halfway leaves half a circle; moving the pencil all the way with the point fixed draws the full circle.",
+          "A line from P": "Tracing outward from P would give a line, yet the moving pencil stays 4 cm from P all around."
+         },
          "anchor": "mathematics-g6-ch8-l1-a1",
          "focus": -1
         },
@@ -46221,42 +46328,6 @@
          ],
          "anchor": "mathematics-g6-ch8-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g6-ch8-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "points",
-          "circle",
-          "distance"
-         ],
-         "title": "Points Around P",
-         "prompt": "Why are all the points 4 cm from P on one circle?",
-         "options": [
-          "They all have different distances from P.",
-          "Their middle line has a fixed length.",
-          "They all lie on one straight line.",
-          "They all have the same distance from P."
-         ],
-         "answer": 3,
-         "explanation": "All these points are 4 cm from P. So they make one circle.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 188
-          },
-          {
-           "ch": 8,
-           "p": 188
-          },
-          {
-           "ch": 8,
-           "p": 191
-          }
-         ],
-         "anchor": "mathematics-g6-ch8-l1-a1",
-         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -48313,6 +48384,11 @@
            "p": 196
           }
          ],
+         "why": {
+          "S": "This puts the second perpendicular at the point already marked on the one through P; the other perpendicular goes through Q.",
+          "R": "This treats R as a point a perpendicular is drawn through, but the perpendiculars named here go through P and through Q only.",
+          "P": "A perpendicular through P is already used to place S, so the other one is drawn through Q."
+         },
          "anchor": "mathematics-g6-ch8-l3-a1",
          "focus": 1
         },
@@ -51369,7 +51445,7 @@
           "A compass",
           "Trial and error only",
           "Only one circle",
-          "A house border line"
+          "A straight line only"
          ],
          "answer": 0,
          "explanation": "A compass makes the construction easier. This is because a circle drawn with a compass has every point the same distance from its centre, so it finds the point 5 cm from B and C without trial and error.",
@@ -51383,6 +51459,11 @@
            "p": 212
           }
          ],
+         "why": {
+          "A straight line only": "Treating a straight line as enough ignores that the point is where the two 5 cm circles intersect.",
+          "Only one circle": "One circle marks points 5 cm from one centre only, while A must be 5 cm from both B and C.",
+          "Trial and error only": "Guessing distances by trial and error misses that intersecting the two 5 cm circles fixes point A exactly."
+         },
          "anchor": "mathematics-g6-ch8-l6-a1",
          "focus": -1
         },
@@ -52141,7 +52222,7 @@
         ],
         "prompt": "What happens when a square is rotated?",
         "options": [
-         "It changes into a circle",
+         "Its sides bend into curves",
          "Its side lengths and angles stay the same",
          "Its side lengths become unequal",
          "Its angles become smaller"
@@ -52158,6 +52239,11 @@
           "p": 194
          }
         ],
+        "why": {
+         "Its sides bend into curves": "A square keeps its straight sides; rotating it changes neither side lengths nor angles.",
+         "Its side lengths become unequal": "This assumes the turn alters side length, yet rotating leaves a square's equal sides unchanged.",
+         "Its angles become smaller": "This assumes turning shrinks the corners, but every 90° angle keeps its size."
+        },
         "anchor": "mathematics-g6-ch8-l2-t1",
         "focus": 1
        },
@@ -52189,6 +52275,11 @@
           "p": 197
          }
         ],
+        "why": {
+         "Only at A": "Point X can move along AD, so fixing it at A leaves out every other position on that side.",
+         "Only at D": "Fixing X at D leaves out the other positions it can take along AD.",
+         "Along BC": "The moving point X travels along AD, while BC is a different side of the rectangle."
+        },
         "anchor": "mathematics-g6-ch8-l4-read",
         "focus": 0
        },
@@ -52666,41 +52757,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "mathematics-g6-ch9-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "patterns",
-          "repeated-parts"
-         ],
-         "prompt": "A flower has five matching petals arranged in the same pattern around its centre. A child says this is not symmetry because the petals are separate parts. What is the best correction?",
-         "options": [
-          "The flower has symmetry only if it is a circle.",
-          "The petals repeat in a definite pattern, so the flower has symmetry.",
-          "The flower has symmetry only if all its parts are different.",
-          "The flower has no symmetry because its petals are separate parts."
-         ],
-         "answer": 1,
-         "explanation": "Symmetry means parts of a figure repeat in a definite pattern. The five matching petals repeat around the centre, so the flower is symmetrical because separate parts can still repeat in a pattern.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 217
-          },
-          {
-           "ch": 9,
-           "p": 218
-          }
-         ],
-         "why": {
-          "The flower has symmetry only if all its parts are different.": "Symmetry needs repeated parts, not all-different parts.",
-          "The flower has symmetry only if it is a circle.": "Many shapes besides a circle have symmetry; matching petals around a centre are enough.",
-          "The flower has no symmetry because its petals are separate parts.": "Separate parts can repeat; their matching arrangement is what gives the symmetry."
-         },
-         "anchor": "mathematics-g6-ch9-l1-a1",
-         "focus": 0
-        },
-        {
          "type": "fillblank",
          "id": "mathematics-g6-ch9-l1-a4",
          "difficulty": 1,
@@ -52721,6 +52777,26 @@
           }
          ],
          "anchor": "mathematics-g6-ch9-l1-a1",
+         "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "mathematics-g6-ch9-l1-a3",
+         "difficulty": 1,
+         "tags": [
+          "rangoli",
+          "petals"
+         ],
+         "prompt": "The red petals of the rangoli return after a turn.",
+         "answer": true,
+         "explanation": "The red petals come back onto themselves after a turn.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 218
+          }
+         ],
+         "anchor": "mathematics-g6-ch9-l1-a7",
          "focus": 0
         },
         {

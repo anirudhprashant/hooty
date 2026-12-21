@@ -144,15 +144,15 @@
           "uses"
          ],
          "title": "Why do we need freshwater?",
-         "prompt": "Why do we need freshwater every day?",
+         "prompt": "Asha is thirsty beside the sea, and a farmer needs water for crops. Both of them need freshwater every day because ____.",
          "options": [
-          "For drinking and growing crops",
-          "For making the sea salty",
-          "For filling the oceans",
-          "For drying seawater"
+          "Freshwater makes the sea salty for fish to live in",
+          "Freshwater fills the oceans so ships can sail on them",
+          "Living beings need freshwater to drink and grow crops",
+          "Freshwater dries seawater so salt can be collected"
          ],
-         "answer": 0,
-         "explanation": "We need freshwater every day for drinking and growing crops. This is because all living beings need freshwater to live, and we drink it and grow our crops with it.",
+         "answer": 2,
+         "explanation": "They need freshwater because all living beings need freshwater to live; we drink it, cook with it and grow our crops with it. Sea water is salty, so it cannot be drinking water.",
          "src": [
           {
            "ch": 1,
@@ -163,6 +163,11 @@
            "p": 4
           }
          ],
+         "why": {
+          "Freshwater makes the sea salty for fish to live in": "Freshwater is not salty; most water on Earth is salty already.",
+          "Freshwater fills the oceans so ships can sail on them": "Oceans are salty water; freshwater is the tiny usable part.",
+          "Freshwater dries seawater so salt can be collected": "Drying seawater makes salt, but that is not why we need freshwater daily."
+         },
          "anchor": "the-world-around-us-g5-ch1-l1-a1",
          "focus": 2
         },
@@ -670,43 +675,6 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch1-l2-a3",
-         "difficulty": 1,
-         "tags": [
-          "forms",
-          "solid",
-          "vapour"
-         ],
-         "title": "Ice and Steam",
-         "prompt": "A glass of water is left in the freezer overnight. In the morning it is hard. What happened to the water?",
-         "options": [
-          "The liquid water froze into solid ice.",
-          "The solid ice melted into liquid water.",
-          "The vapour froze straight into ice.",
-          "The liquid water turned into vapour."
-         ],
-         "answer": 0,
-         "explanation": "In the freezer the water loses heat and freezes, changing from liquid water into solid ice. The lesson says water wears three costumes, and solid is the ice costume. That is why losing heat in the freezer turned the liquid into solid ice.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 5
-          },
-          {
-           "ch": 1,
-           "p": 5
-          }
-         ],
-         "why": {
-          "The solid ice melted into liquid water.": "Melting is the other way round: solid ice becomes liquid when it warms up, not when it freezes.",
-          "The liquid water turned into vapour.": "Vapour is water in gas form; freezing makes ice, which is solid.",
-          "The vapour froze straight into ice.": "There was no vapour in the glass to begin with; the water started as a liquid."
-         },
-         "anchor": "the-world-around-us-g5-ch1-l2-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
          "id": "the-world-around-us-g5-ch1-l2-a2",
          "difficulty": 1,
          "tags": [
@@ -714,15 +682,41 @@
           "liquid"
          ],
          "title": "Which Form is Rain?",
-         "prompt": "Rain is falling outside your window. Which form of water is rain?",
+         "prompt": "Rain falls outside the window and flows down the glass. Ice sits hard in a bowl, and steam floats up. Rain is water in its ____ form.",
          "options": [
-          "It is not water",
-          "Liquid",
-          "Solid",
-          "Vapour"
+          "Liquid form, because liquid water flows like falling rain",
+          "Vapour form, because liquid water flows like falling rain",
+          "Frozen form, because liquid water flows like falling rain",
+          "Solid form, because liquid water flows like falling rain"
          ],
-         "answer": 1,
-         "explanation": "Rain is liquid water that flows. This is because liquid water flows, which is what falling rain does as droplets come down.",
+         "answer": 0,
+         "explanation": "Rain is liquid water, because as a liquid water flows, like rain; as a solid it is hard, like ice, and as vapour it floats in the air, like steam. Flowing down the glass is the clue.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 5
+          }
+         ],
+         "why": {
+          "Solid form, because liquid water flows like falling rain": "Solid water is hard like ice; rain flows, so it is liquid.",
+          "Vapour form, because liquid water flows like falling rain": "Vapour floats like steam; rain falls as liquid drops.",
+          "Frozen form, because liquid water flows like falling rain": "Frozen water is ice; rain is liquid, not frozen."
+         },
+         "anchor": "the-world-around-us-g5-ch1-l2-a1",
+         "focus": 1
+        },
+        {
+         "type": "truefalse",
+         "id": "the-world-around-us-g5-ch1-l2-a4",
+         "difficulty": 1,
+         "tags": [
+          "forms",
+          "vapour"
+         ],
+         "title": "True or False: Steam",
+         "prompt": "Steam is a vapour form of water.",
+         "answer": true,
+         "explanation": "Yes! Steam floats in the air as vapour.",
          "src": [
           {
            "ch": 1,
@@ -2265,6 +2259,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch1-l5-a2",
+         "difficulty": 1,
+         "tags": [
+          "rivers",
+          "mountains"
+         ],
+         "prompt": "A river is born high in the mountains and then flows down to the plains. Why does it flow downwards?",
+         "options": [
+          "The Sun pushes the water downhill as it heats it",
+          "Water always moves from higher ground to lower ground",
+          "The sea pulls the water towards it from far away",
+          "Mountains are colder, so the water wants to leave"
+         ],
+         "answer": 1,
+         "explanation": "Water follows the shape of the land: it runs from high ground down to low ground and stops where the land holds it, which is why a river born in the mountains ends up far below them. The sea does not pull a river across a whole plain, heat from the Sun lifts water into vapour instead of pushing it downhill, and cold does not make water travel. The slope is the reason.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 10
+          }
+         ],
+         "why": {
+          "The sea pulls the water towards it from far away": "This treats the sea as the pull, but the river starts high in the mountains and flows down across the land.",
+          "The Sun pushes the water downhill as it heats it": "Sun heat is not what sends water down; the river starts high in the mountains and flows down across the land.",
+          "Mountains are colder, so the water wants to leave": "Cold mountains are where the river starts, not why it moves; the water begins high in the mountains and flows down across the land."
+         },
+         "anchor": "the-world-around-us-g5-ch1-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch1-l5-a4",
          "difficulty": 1,
@@ -2431,37 +2456,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch1-l5-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch1-l5-a9",
-         "difficulty": 3,
-         "tags": [
-          "hiware-bazar",
-          "rainwater",
-          "community"
-         ],
-         "prompt": "Hiware Bazar in Maharashtra is a water-positive village. How did local people help make this happen?",
-         "options": [
-          "They stored rainwater and managed their watershed",
-          "They waited for the government to dig a long canal",
-          "They moved the whole village up into the hills",
-          "They stopped using water for farming and drinking"
-         ],
-         "answer": 0,
-         "explanation": "The villagers made Hiware Bazar water-positive because they worked on their own land: they harvested rainwater and managed the watershed, so rain soaked into the ground instead of running off. Moving a village does not make water, and giving up water is not the same as saving it. Waiting for a canal puts the work in someone else's hands, which is why it cannot be what the local people did.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 11
-          },
-          {
-           "ch": 1,
-           "p": 11
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch1-l5-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -3588,6 +3582,11 @@
           "p": 4
          }
         ],
+        "why": {
+         "Salty seawater": "This treats salty sea water as usable, but the water living beings can use and need is freshwater.",
+         "Steam from clouds": "Steam is vapour floating in the air, while clouds form as tiny cooled droplets; living beings need freshwater to drink and cook with.",
+         "Ice from mountains": "Ice is water's hard solid costume, while living beings need freshwater, which rivers, ponds and lakes give us."
+        },
         "anchor": "the-world-around-us-g5-ch1-l1-a1",
         "focus": 2
        },
@@ -3773,6 +3772,11 @@
           "p": 9
          }
         ],
+        "why": {
+         "It all flows into the sea": "Some rain soaks into the soil and sinks through layers of soil and rocks, so it does not all flow into the sea.",
+         "It turns into steam at once": "Rainwater soaks into the soil and sinks through layers of soil and rocks; turning into vapour needs the Sun's heat.",
+         "It freezes into ice": "Freezing into ice is a separate costume water can wear, while rainwater soaks into the soil and sinks through layers of soil and rocks."
+        },
         "anchor": "the-world-around-us-g5-ch1-l4-t1",
         "focus": 1
        },
@@ -4164,28 +4168,6 @@
          ]
         },
         {
-         "type": "fillblank",
-         "id": "the-world-around-us-g5-ch2-l1-a4",
-         "difficulty": 1,
-         "tags": [
-          "tributaries"
-         ],
-         "prompt": "Small streams that join a big river are called ______.",
-         "answers": [
-          "tributaries"
-         ],
-         "hint": "It starts with the letter t.",
-         "explanation": "Tributaries are the small streams that join a big river on its way.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 21
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch2-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "mcq",
          "id": "the-world-around-us-g5-ch2-l1-a2",
          "difficulty": 1,
@@ -4208,8 +4190,35 @@
            "p": 21
           }
          ],
+         "why": {
+          "At the Bay of Bengal, where the river meets the sea": "This treats the sea as the starting point, but the Godavari joins the Bay of Bengal at the end of its 1,465-kilometre journey.",
+          "In a big city in Maharashtra": "Being in Maharashtra is not enough: the river starts high in the Western Ghats at Trimbakeshwar, not in a city.",
+          "At the far edge of a thick forest": "The river passes through forests on its way, but its starting point is Trimbakeshwar in the Western Ghats."
+         },
          "anchor": "the-world-around-us-g5-ch2-l1-a1",
          "focus": 0
+        },
+        {
+         "type": "fillblank",
+         "id": "the-world-around-us-g5-ch2-l1-a4",
+         "difficulty": 1,
+         "tags": [
+          "tributaries"
+         ],
+         "prompt": "Small streams that join a big river are called ______.",
+         "answers": [
+          "tributaries"
+         ],
+         "hint": "It starts with the letter t.",
+         "explanation": "Tributaries are the small streams that join a big river on its way.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 21
+          }
+         ],
+         "anchor": "the-world-around-us-g5-ch2-l1-a1",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -4637,6 +4646,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch2-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "perennial",
+          "seasonal"
+         ],
+         "prompt": "The Godavari flows all year round. What kind of river is it?",
+         "options": [
+          "A perennial river",
+          "A rainy river",
+          "A small river",
+          "A seasonal river"
+         ],
+         "answer": 0,
+         "explanation": "A river that flows all year is called perennial. Well done!",
+         "src": [
+          {
+           "ch": 2,
+           "p": 23
+          }
+         ],
+         "why": {
+          "A seasonal river": "This assumes the flow depends on rain, but the Godavari flows all year.",
+          "A rainy river": "A rain-fed label would fit a seasonal river, yet the Godavari flows all year.",
+          "A small river": "The Godavari is described as a great river, so smallness does not fit."
+         },
+         "anchor": "the-world-around-us-g5-ch2-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch2-l2-a4",
          "difficulty": 1,
@@ -4657,6 +4697,37 @@
          ],
          "anchor": "the-world-around-us-g5-ch2-l2-a1",
          "focus": 2
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch2-l2-a6",
+         "difficulty": 2,
+         "tags": [
+          "dakshina ganga",
+          "sacred"
+         ],
+         "prompt": "People call the Godavari 'Dakshina Ganga'. The name fits the river because Dakshina means south and the river ____.",
+         "options": [
+          "Flows through southern India and is held sacred there",
+          "Is the longest river in the whole world by far today",
+          "Begins in snowy mountains far in the north of India",
+          "Flows only during the rains and dries up every summer"
+         ],
+         "answer": 0,
+         "explanation": "The name fits because the Godavari flows through southern India and is sacred, so people honour it like the Ganga. It flows all year, so it is a perennial river, not a seasonal one.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 23
+          }
+         ],
+         "why": {
+          "Begins in snowy mountains far in the north of India": "The Godavari is a river of southern India, not snowy northern mountains.",
+          "Flows only during the rains and dries up every summer": "It flows all year; seasonal rivers flow only when rain falls.",
+          "Is the longest river in the whole world by far today": "Sacred and southern are the reasons for the name, not world length."
+         },
+         "anchor": "the-world-around-us-g5-ch2-l2-a1",
+         "focus": 3
         },
         {
          "type": "matchpairs",
@@ -4708,32 +4779,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch2-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch2-l2-a6",
-         "difficulty": 2,
-         "tags": [
-          "dakshina ganga",
-          "sacred"
-         ],
-         "prompt": "Why is the Godavari called Dakshina Ganga?",
-         "options": [
-          "It begins in the snowy mountains",
-          "It flows only during the rains",
-          "It flows through southern India and is sacred",
-          "It is the longest river in the world"
-         ],
-         "answer": 2,
-         "explanation": "Dakshina means south. The river is sacred, so people honour it like the Ganga.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 23
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch2-l2-a1",
-         "focus": 3
         },
         {
          "type": "truefalse",
@@ -4801,37 +4846,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch2-l2-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch2-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "wildlife",
-          "freshwater",
-          "sandalwood"
-         ],
-         "prompt": "The Godavari passes through rich forests. Which of these lives there?",
-         "options": [
-          "The polar bear of the Arctic ice",
-          "The camel of the Thar Desert",
-          "The snow leopard of the cold Himalayas",
-          "The Indian golden gecko"
-         ],
-         "answer": 3,
-         "explanation": "The Godavari's forests are home to the tiger, the barking deer and the Indian golden gecko. The other three cannot live there because each needs a very different place: the camel a hot desert, the polar bear Arctic ice, and the snow leopard cold mountains. A forest along a river has none of those.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 23
-          },
-          {
-           "ch": 2,
-           "p": 23
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch2-l2-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -5211,6 +5225,10 @@
            "p": 24
           }
          ],
+         "why": {
+          "Because rivers were quiet at night": "This treats a quiet night as the reason for building homes, but people settled near rivers for the water they give.",
+          "Because rivers had no animals": "That assumes no animals made rivers safe, but homes were built near rivers for water to drink, cook and wash with."
+         },
          "anchor": "the-world-around-us-g5-ch2-l3-a1",
          "focus": 0
         },
@@ -5311,8 +5329,8 @@
          ],
          "prompt": "Meena lives near the Godavari. Her family grows food, and a nearby factory makes things. How does the river support them both?",
          "options": [
-          "It stops all rain from falling",
-          "It gives them free toys every day",
+          "It gives water to factories but not to fields",
+          "It gives water only for drinking and cooking",
           "It gives water for the fields and the factory"
          ],
          "answer": 2,
@@ -5331,6 +5349,10 @@
            "p": 24
           }
          ],
+         "why": {
+          "It gives water only for drinking and cooking": "This limits the river to drinking and cooking, yet its water also helps fields grow food and factories make things.",
+          "It gives water to factories but not to fields": "Factories do use the river, but fields also receive its water to grow food, so it supports both."
+         },
          "anchor": "the-world-around-us-g5-ch2-l3-a1",
          "focus": -1
         },
@@ -5892,6 +5914,40 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch2-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "dams",
+          "homes",
+          "sacrifice"
+         ],
+         "prompt": "When a dam is built, what hard thing happens to many families?",
+         "options": [
+          "They receive free electricity forever",
+          "They get a new school nearby",
+          "They must leave their homes and shift elsewhere"
+         ],
+         "answer": 2,
+         "explanation": "Dams flood land where people lived, so many families have to shift elsewhere. It is a real sacrifice.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 26
+          },
+          {
+           "ch": 2,
+           "p": 26
+          }
+         ],
+         "why": {
+          "They get a new school nearby": "A new school is not what the flooding brings; people and animals lose the land where they once lived.",
+          "They receive free electricity forever": "Stored water can make electricity, but flooding the land where families lived forces them to leave, not receive free power forever."
+         },
+         "anchor": "the-world-around-us-g5-ch2-l4-a5",
+         "focus": 1
+        },
+        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch2-l4-a9",
          "difficulty": 3,
@@ -5924,36 +5980,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch2-l4-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch2-l4-a8",
-         "difficulty": 3,
-         "tags": [
-          "dams",
-          "homes",
-          "sacrifice"
-         ],
-         "prompt": "When a dam is built, what hard thing happens to many families?",
-         "options": [
-          "They receive free electricity forever",
-          "They get a new school nearby",
-          "They must leave their homes and shift elsewhere"
-         ],
-         "answer": 2,
-         "explanation": "Dams flood land where people lived, so many families have to shift elsewhere. It is a real sacrifice.",
-         "src": [
-          {
-           "ch": 2,
-           "p": 26
-          },
-          {
-           "ch": 2,
-           "p": 26
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch2-l4-a5",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -6319,10 +6345,10 @@
          ],
          "prompt": "What pollutes a river when many people and factories live near its banks?",
          "options": [
-          "Fresh water from the hills",
+          "Factories living near the banks",
           "Fish, turtles and birds",
           "Waste, plastic and dirty water",
-          "Clean rain and fresh air"
+          "Chemicals hiding in clean-looking water"
          ],
          "answer": 2,
          "explanation": "Waste, plastic and dirty water pollute a river when people and factories live near its banks. This is because their waste flows into the water, so it may not smell or look clean.",
@@ -6332,6 +6358,11 @@
            "p": 27
           }
          ],
+         "why": {
+          "Fish, turtles and birds": "That treats the river's animals as the pollution, yet they are the ones with nowhere else to go and slowly disappear.",
+          "Chemicals hiding in clean-looking water": "Harmful chemicals can hide in river water, while what flows in from people and factories is their waste, plastic and dirty water.",
+          "Factories living near the banks": "Factories being near the banks does not pollute by itself; their waste, plastic and dirty water are what flow into the river."
+         },
          "anchor": "the-world-around-us-g5-ch2-l5-a1",
          "focus": 0
         },
@@ -6396,9 +6427,9 @@
          ],
          "prompt": "How do fertilisers from farms hurt a river?",
          "options": [
-          "They dry up the water in the riverbed",
+          "They hurt only fish, not other living beings",
           "They feed water plants, which then choke the river",
-          "They make the water flow much faster downstream",
+          "They harm only when the river looks dirty",
           "They poison the water, so fish die straight away"
          ],
          "answer": 1,
@@ -6417,6 +6448,11 @@
            "p": 30
           }
          ],
+         "why": {
+          "They poison the water, so fish die straight away": "The pollution makes fish, turtles and birds slowly begin to disappear, so the harm is gradual rather than instant death.",
+          "They harm only when the river looks dirty": "Harmful things can hide even in clean-looking water, so a river that looks clean can still carry danger.",
+          "They hurt only fish, not other living beings": "Fish, turtles and birds all have nowhere else to go, so harm to the river's water reaches more than fish alone."
+         },
          "anchor": "the-world-around-us-g5-ch2-l5-a7",
          "focus": 1
         },
@@ -6786,7 +6822,7 @@
           "It becomes slower, shallower and smaller",
           "It stops flowing completely",
           "It becomes faster, deeper and bigger",
-          "It becomes salty and warm"
+          "It flows gently, helping life grow"
          ],
          "answer": 2,
          "explanation": "Too much rain makes the river expand, so it grows faster, deeper and bigger.",
@@ -6796,6 +6832,11 @@
            "p": 31
           }
          ],
+         "why": {
+          "It becomes slower, shallower and smaller": "Slower and shallower would mean less water, but too much rain makes the river faster, deeper and bigger.",
+          "It stops flowing completely": "A river stops flowing when it runs dry, while too much rain makes it expand and overflow its banks.",
+          "It flows gently, helping life grow": "Gentle flow that helps life grow is for most times; too much rain makes the river expand and overflow."
+         },
          "anchor": "the-world-around-us-g5-ch2-l6-a1",
          "focus": 1
         },
@@ -6835,8 +6876,8 @@
          "options": [
           "To stay safe from the expanding waters",
           "To find more rain for their fields",
-          "To make the river flow gently again",
-          "To help the soil soak up water"
+          "To find water once the river dries",
+          "To make the river flow gently again"
          ],
          "answer": 0,
          "explanation": "Expanding waters flood houses, fields and roads, so people and animals move away to stay safe.",
@@ -7571,6 +7612,11 @@
           "p": 21
          }
         ],
+        "why": {
+         "At the Bay of Bengal": "The Bay of Bengal is where the Godavari ends, but its journey starts high in the Western Ghats at Trimbakeshwar.",
+         "At the Coringa Mangrove Forests": "The Godavari starts high in the Western Ghats at Trimbakeshwar in Maharashtra, so Coringa is not its starting point.",
+         "On Majuli island in Assam": "The Godavari begins at Trimbakeshwar in Maharashtra, so its start is not Majuli island in Assam."
+        },
         "anchor": "the-world-around-us-g5-ch2-l1-a1",
         "focus": 0
        },
@@ -7702,6 +7748,11 @@
           "p": 23
          }
         ],
+        "why": {
+         "Because it is the longest river in India": "Length is not why the Godavari is called Dakshina Ganga; it earns that name by flowing through the south and being sacred.",
+         "Because it flows only during Godavari Pushkaram": "The Godavari flows all year as a perennial river, and its southern, sacred course gives it the name Dakshina Ganga.",
+         "Because it begins near the Bay of Bengal": "The Godavari begins at Trimbakeshwar in Maharashtra and ends at the Bay of Bengal; its southern, sacred course gives the name."
+        },
         "anchor": "the-world-around-us-g5-ch2-l2-a1",
         "focus": 3
        },
@@ -7766,7 +7817,7 @@
         ],
         "prompt": "What happens when fertilisers from fields get washed into a river?",
         "options": [
-         "They make the river flow backwards",
+         "They help fish, turtles and birds live there",
          "They have no effect on life in the river",
          "They make the river cleaner and fresher",
          "They make plants and other organisms grow very fast"
@@ -7791,6 +7842,11 @@
           "p": 30
          }
         ],
+        "why": {
+         "They make the river cleaner and fresher": "That assumes washed-in chemicals make the water fresher, yet harmful things hiding in rivers hurt living beings.",
+         "They have no effect on life in the river": "It treats the chemicals as harmless, but harmful things in river water hurt living beings.",
+         "They help fish, turtles and birds live there": "This assumes field chemicals help river animals, but harmful things in the water hurt living beings."
+        },
         "anchor": "the-world-around-us-g5-ch2-l1-a7",
         "focus": 1
        },
@@ -8527,6 +8583,35 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch3-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "fridge",
+          "temperature"
+         ],
+         "prompt": "Mum puts milk in the fridge so it does not spoil. How does the fridge help?",
+         "options": [
+          "It keeps air away from the milk.",
+          "It removes all the moisture from milk.",
+          "It makes the temperature too cold for microbes."
+         ],
+         "answer": 2,
+         "explanation": "Correct! The fridge makes it too cold for microbes to grow, so the milk lasts longer.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 45
+          }
+         ],
+         "why": {
+          "It keeps air away from the milk.": "Air is one of the three things microbes need, but a fridge does not cover the milk; it makes the milk too cold for them.",
+          "It removes all the moisture from milk.": "Moisture is still in the milk; a fridge stops microbes by making the temperature too cold, not by drying the milk out."
+         },
+         "anchor": "the-world-around-us-g5-ch3-l2-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch3-l2-a6",
          "difficulty": 2,
@@ -8598,31 +8683,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch3-l2-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch3-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "fridge",
-          "temperature"
-         ],
-         "prompt": "Mum puts milk in the fridge so it does not spoil. How does the fridge help?",
-         "options": [
-          "It adds salt to the milk.",
-          "It removes all the moisture from milk.",
-          "It makes the temperature too cold for microbes."
-         ],
-         "answer": 2,
-         "explanation": "Correct! The fridge makes it too cold for microbes to grow, so the milk lasts longer.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 45
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch3-l2-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -9953,6 +10013,40 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch3-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "chewing",
+          "saliva",
+          "digestion"
+         ],
+         "prompt": "Why should you chew each piece of food until it is soft and mushy?",
+         "options": [
+          "It helps your mouth make saliva to digest food",
+          "It helps you finish eating faster",
+          "It makes food taste sweeter"
+         ],
+         "answer": 0,
+         "explanation": "Chewing each piece until it is soft and mushy releases saliva, which helps digest your food. This is because saliva helps digest your food when you chew well.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 50
+          },
+          {
+           "ch": 3,
+           "p": 51
+          }
+         ],
+         "why": {
+          "It helps you finish eating faster": "Finishing quickly goes against eating slowly, while chewing well releases saliva that helps digest food.",
+          "It makes food taste sweeter": "Sweetness is the aim here, but chewing well releases saliva, which helps digest your food."
+         },
+         "anchor": "the-world-around-us-g5-ch3-l5-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch3-l5-a5",
          "difficulty": 2,
@@ -9999,36 +10093,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch3-l5-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch3-l5-a6",
-         "difficulty": 2,
-         "tags": [
-          "chewing",
-          "saliva",
-          "digestion"
-         ],
-         "prompt": "Why should you chew each piece of food until it is soft and mushy?",
-         "options": [
-          "It helps your mouth make saliva to digest food",
-          "It helps you finish eating faster",
-          "It makes food taste sweeter"
-         ],
-         "answer": 0,
-         "explanation": "Chewing each piece until it is soft and mushy releases saliva, which helps digest your food. This is because saliva helps digest your food when you chew well.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 50
-          },
-          {
-           "ch": 3,
-           "p": 51
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch3-l5-a1",
-         "focus": 0
         },
         {
          "type": "truefalse",
@@ -10616,6 +10680,41 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch3-l6-a9",
+         "difficulty": 3,
+         "tags": [
+          "good microbes",
+          "digestion"
+         ],
+         "prompt": "You have eaten your lunch. What do the good microbes do next to help you?",
+         "options": [
+          "They help you chew the food",
+          "They help you digest the food",
+          "They store your lunch",
+          "They spoil the food in your plate"
+         ],
+         "answer": 1,
+         "explanation": "Good microbes help us digest our food, so chew well and thank them!",
+         "src": [
+          {
+           "ch": 3,
+           "p": 53
+          },
+          {
+           "ch": 3,
+           "p": 53
+          }
+         ],
+         "why": {
+          "They spoil the food in your plate": "Spoiling food is what some microbes do, while good microbes help digest the food you eat.",
+          "They help you chew the food": "Chewing well is something you do yourself; the good microbes then help digest the food.",
+          "They store your lunch": "Storing food properly is for before eating; after lunch good microbes help digest it."
+         },
+         "anchor": "the-world-around-us-g5-ch3-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch3-l6-a8",
          "difficulty": 3,
@@ -10651,36 +10750,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch3-l6-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch3-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "good microbes",
-          "digestion"
-         ],
-         "prompt": "You have eaten your lunch. What do the good microbes do next to help you?",
-         "options": [
-          "They turn the food into pakhala",
-          "They help you digest the food",
-          "They close your notebook",
-          "They spoil the food in your plate"
-         ],
-         "answer": 1,
-         "explanation": "Good microbes help us digest our food, so chew well and thank them!",
-         "src": [
-          {
-           "ch": 3,
-           "p": 53
-          },
-          {
-           "ch": 3,
-           "p": 53
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch3-l6-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -11278,7 +11347,7 @@
         "options": [
          "The Sun dried it up",
          "Cold air froze it",
-         "Sugar melted into it",
+         "Good microbes helped it",
          "Microbes grew on it"
         ],
         "answer": 3,
@@ -11297,6 +11366,11 @@
           "p": 41
          }
         ],
+        "why": {
+         "The Sun dried it up": "Drying takes away moisture to stop microbes, yet the coloured patches and foul smell show that microbes had changed the uttapam.",
+         "Good microbes helped it": "Good microbes help make curd and digest food, but coloured patches and a foul smell mean mould and other microbes spoiled the uttapam.",
+         "Cold air froze it": "Freezing would keep microbes from growing, but coloured patches and a foul smell show they had already changed the uttapam."
+        },
         "anchor": "the-world-around-us-g5-ch3-l1-t1",
         "focus": 3
        },
@@ -11405,8 +11479,8 @@
         "options": [
          "Moisture, air and the right temperature",
          "Oil, water and bright sunlight",
-         "Ice, fire and a lot of salt",
-         "Salt, sugar and pepper"
+         "Moisture, air and food",
+         "Curd, air and warmth"
         ],
         "answer": 0,
         "explanation": "Microbes need moisture, air and the right temperature. Remove any one of these and you can stop them.",
@@ -11420,6 +11494,11 @@
           "p": 43
          }
         ],
+        "why": {
+         "Curd, air and warmth": "Curd already contains microbes, while the needs for growth are moisture, air and the right temperature.",
+         "Oil, water and bright sunlight": "Oil keeps pickle safe by covering it, and microbes need moisture, air and the right temperature rather than bright sunlight.",
+         "Moisture, air and food": "Microbes grow on food, but food is where they grow, not one of their three needs: moisture, air and the right temperature."
+        },
         "anchor": "the-world-around-us-g5-ch3-l2-a1",
         "focus": 1
        },
@@ -11526,9 +11605,9 @@
         ],
         "prompt": "Aditya Anna had an upset stomach after eating food at a fair. What can help him feel better?",
         "options": [
-         "Eating more fair food",
-         "Drinking very cold water",
-         "Skipping all meals for a week",
+         "Idli batter with microbes",
+         "Oil-covered pickle",
+         "Food sealed in airtight cans",
          "Curd or buttermilk"
         ],
         "answer": 3,
@@ -11547,6 +11626,11 @@
           "p": 48
          }
         ],
+        "why": {
+         "Idli batter with microbes": "Microbes in the air help idli batter rise, while curd's microbes join the good microbes in your stomach and help digestion.",
+         "Food sealed in airtight cans": "Sealed cans keep microbes out, but curd brings good microbes that join those in your stomach and help digestion.",
+         "Oil-covered pickle": "Oil covers pickle so microbes cannot spoil it, while curd supplies good microbes that help digestion."
+        },
         "anchor": "the-world-around-us-g5-ch3-l3-a1",
         "focus": 3
        },
@@ -11732,6 +11816,35 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch4-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "mohit",
+          "happy place"
+         ],
+         "prompt": "Why does Mohit love school?",
+         "options": [
+          "Because he meets friends and learns new things",
+          "Because he wants to plant more trees",
+          "Because he wants to save water at school"
+         ],
+         "answer": 0,
+         "explanation": "Mohit loves school because he meets friends, plays games and learns new things there. This is because doing these things makes school his happy place, where he feels safe and cared for.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 55
+          }
+         ],
+         "why": {
+          "Because he wants to save water at school": "Saving water belongs to Aasha's idea of a green school, not to Mohit's reasons for loving school.",
+          "Because he wants to plant more trees": "Planting more trees is part of Aasha's green-school aim, while Mohit's reason is meeting friends and learning new things."
+         },
+         "anchor": "the-world-around-us-g5-ch4-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch4-l1-a4",
          "difficulty": 1,
@@ -11850,27 +11963,6 @@
          ],
          "hint": "It is something every child should have.",
          "explanation": "Every child has the right to a clean and safe place to study.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 56
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch4-l1-a1",
-         "focus": -1
-        },
-        {
-         "type": "truefalse",
-         "id": "the-world-around-us-g5-ch4-l1-a7",
-         "difficulty": 2,
-         "tags": [
-          "swachh vidyalaya",
-          "toilets",
-          "water"
-         ],
-         "prompt": "Swachh Bharat Swachh Vidyalaya includes clean toilets and safe drinking water.",
-         "answer": true,
-         "explanation": "Right! It also includes proper waste management and hygiene.",
          "src": [
           {
            "ch": 4,
@@ -13729,21 +13821,16 @@
          "focus": 1
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch4-l5-a2",
+         "type": "truefalse",
+         "id": "the-world-around-us-g5-ch4-l5-a3",
          "difficulty": 1,
          "tags": [
           "trees",
-          "shade"
+          "homes"
          ],
-         "prompt": "It is a hot sunny day. You sit under a big tree and feel cooler. Why?",
-         "options": [
-          "The tree makes cold water",
-          "The tree gives shade and keeps surroundings cool",
-          "The tree blows cool wind from its leaves"
-         ],
-         "answer": 1,
-         "explanation": "Sitting under a big tree on a hot sunny day makes you feel cooler. This is because trees give us cool shade, so the place around them stays cool.",
+         "prompt": "Trees are home to many living beings.",
+         "answer": true,
+         "explanation": "Yes! Birds, insects and many other living beings live in trees.",
          "src": [
           {
            "ch": 4,
@@ -13751,7 +13838,7 @@
           }
          ],
          "anchor": "the-world-around-us-g5-ch4-l5-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -15119,8 +15206,8 @@
         "options": [
          "He meets friends, plays games and learns new things",
          "He does not have to study at home",
-         "He can sleep during his classes",
-         "He gets to stay away from his family all day"
+         "He enjoys measuring dripping water",
+         "He likes watching lights and fans"
         ],
         "answer": 0,
         "explanation": "Mohit loves school because he meets friends, plays games and learns new things. That is why he calls it his happy place!",
@@ -15134,6 +15221,11 @@
           "p": 55
          }
         ],
+        "why": {
+         "He likes watching lights and fans": "Watching lights and fans is something a School Explorer Team can do, while Mohit loves school for friends, games and learning.",
+         "He does not have to study at home": "Avoiding home study is not the reason given; Mohit loves school because he meets friends, plays games and learns new things.",
+         "He enjoys measuring dripping water": "Measuring dripping water shows how a small leak adds up, but Mohit loves school for friends, games and new learning."
+        },
         "anchor": "the-world-around-us-g5-ch4-l1-a1",
         "focus": 0
        },
@@ -15265,6 +15357,11 @@
           "p": 59
          }
         ],
+        "why": {
+         "Dry waste": "Dry waste is its own sorting group, while wet waste is the kind the green box holds.",
+         "Items for the recycler": "Recycler items are not one of the two sorting groups; waste is separated into dry and wet, with wet waste going in the green box.",
+         "Old newspapers": "Old newspapers are paper, which is sorted as dry waste, while the green box takes wet waste."
+        },
         "anchor": "the-world-around-us-g5-ch4-l3-a1",
         "focus": 2
        },
@@ -15371,9 +15468,9 @@
         "prompt": "Your class wants to attract more birds and butterflies to school. What could you try to create?",
         "options": [
          "A butterfly garden",
-         "A new canteen",
-         "A bigger gate",
-         "A car park"
+         "A gate signboard",
+         "A litter team",
+         "A traffic team"
         ],
         "answer": 0,
         "explanation": "You can find names of trees and plants that attract birds and butterflies, then create a butterfly garden.",
@@ -15387,6 +15484,11 @@
           "p": 66
          }
         ],
+        "why": {
+         "A traffic team": "A traffic team watches traffic at the gate; attracting birds and butterflies calls for finding plants and making a butterfly garden.",
+         "A gate signboard": "A signboard at the gate gives drivers, parents and students a clear message; a butterfly garden is what attracts birds and butterflies.",
+         "A litter team": "A team that watches litter is one School Explorer job; attracting birds and butterflies needs plants that attract them and a butterfly garden."
+        },
         "anchor": "the-world-around-us-g5-ch4-l5-a7",
         "focus": 1
        },
@@ -16186,6 +16288,11 @@
            "p": 78
           }
          ],
+         "why": {
+          "Mumbai": "That assumes the Republic Day parade happens in Mumbai, while New Delhi hosts the grand parade.",
+          "Chennai": "Choosing Chennai puts the celebration there, but Republic Day's grand parade is held in New Delhi.",
+          "Kolkata": "Placing the Republic Day celebration in Kolkata clashes with the grand parade being held in New Delhi."
+         },
          "anchor": "the-world-around-us-g5-ch5-l2-a1",
          "focus": 2
         },
@@ -16333,8 +16440,8 @@
          "options": [
           "It would not run smoothly",
           "It would run faster than ever",
-          "It would win more prizes",
-          "It would need more parades"
+          "It would make no difference",
+          "It would still follow the Constitution"
          ],
          "answer": 0,
          "explanation": "A country needs rules to run smoothly. That is why we made our Constitution.",
@@ -16695,6 +16802,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch5-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "gandhi",
+          "note"
+         ],
+         "prompt": "Whose image do you see on a currency note?",
+         "options": [
+          "Mahatma Gandhi",
+          "An ashram helper",
+          "A rule keeper",
+          "A Swachh worker"
+         ],
+         "answer": 0,
+         "explanation": "Well done! Mahatma Gandhi's image is printed on the currency note.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 81
+          }
+         ],
+         "why": {
+          "A Swachh worker": "Swachh Bharat’s spectacles stand for clean surroundings, yet the note carries Mahatma Gandhi’s image twice.",
+          "An ashram helper": "Ashram cleanliness rules are real, but the currency note’s two images are both of Mahatma Gandhi.",
+          "A rule keeper": "Strict cleanliness rules existed in the ashram, but the note’s two images are of Mahatma Gandhi."
+         },
+         "anchor": "the-world-around-us-g5-ch5-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch5-l3-a4",
          "difficulty": 1,
@@ -16718,24 +16856,40 @@
          "focus": 0
         },
         {
-         "type": "truefalse",
-         "id": "the-world-around-us-g5-ch5-l3-a3",
-         "difficulty": 1,
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch5-l3-a5",
+         "difficulty": 2,
          "tags": [
           "gandhi",
+          "light",
           "note"
          ],
-         "prompt": "There is only one image of Gandhi ji on each note.",
-         "answer": false,
-         "explanation": "Actually, there are two images of Gandhi ji on each note. Keep looking closely!",
+         "prompt": "What do you see when you hold the note up to the light?",
+         "options": [
+          "A map of India",
+          "A smaller image of Gandhi ji",
+          "The tiny round spectacles",
+          "A bigger image of Gandhi ji"
+         ],
+         "answer": 1,
+         "explanation": "When you hold the note up to the light, a smaller image of Gandhi ji appears. This is because each note has two images of Gandhi ji, and holding the note up to the light shows the smaller one.",
          "src": [
+          {
+           "ch": 5,
+           "p": 81
+          },
           {
            "ch": 5,
            "p": 81
           }
          ],
+         "why": {
+          "The tiny round spectacles": "The spectacles are a symbol of Swachh Bharat Abhiyan, while holding the note to light reveals a smaller Gandhi image.",
+          "A map of India": "A map is not what the light shows; holding the note up reveals a smaller image of Gandhi ji.",
+          "A bigger image of Gandhi ji": "Holding the note to light brings out a smaller Gandhi image, rather than an enlarged one."
+         },
          "anchor": "the-world-around-us-g5-ch5-l3-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -16787,37 +16941,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch5-l3-a7",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch5-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "gandhi",
-          "light",
-          "note"
-         ],
-         "prompt": "What do you see when you hold the note up to the light?",
-         "options": [
-          "A map of India",
-          "A smaller image of Gandhi ji",
-          "A picture of a river",
-          "A bigger image of Gandhi ji"
-         ],
-         "answer": 1,
-         "explanation": "When you hold the note up to the light, a smaller image of Gandhi ji appears. This is because each note has two images of Gandhi ji, and holding the note up to the light shows the smaller one.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 81
-          },
-          {
-           "ch": 5,
-           "p": 81
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch5-l3-a1",
-         "focus": 2
         },
         {
          "type": "dragorder",
@@ -17733,34 +17856,24 @@
          "focus": 2
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch5-l5-a2",
+         "type": "truefalse",
+         "id": "the-world-around-us-g5-ch5-l5-a3",
          "difficulty": 1,
          "tags": [
-          "languages"
+          "languages",
+          "stories"
          ],
-         "prompt": "About how many languages are spoken across our country?",
-         "options": [
-          "About a hundred",
-          "About fifty",
-          "More than a thousand",
-          "About ten"
-         ],
-         "answer": 2,
-         "explanation": "The lesson says people speak more than a thousand languages across India, and each language has its own history, songs and stories. That is why the answer is more than a thousand.",
+         "prompt": "Each language has its own history, songs and stories.",
+         "answer": true,
+         "explanation": "Yes! Every language is rich with its own history, songs and stories.",
          "src": [
           {
            "ch": 5,
            "p": 84
           }
          ],
-         "why": {
-          "About ten": "Ten is far too few; the lesson says more than a thousand languages are spoken.",
-          "About a hundred": "A hundred is much smaller than the lesson's figure of more than a thousand.",
-          "About fifty": "Fifty is far fewer than the thousand-plus languages the lesson describes."
-         },
          "anchor": "the-world-around-us-g5-ch5-l5-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -17828,6 +17941,35 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch5-l5-a8",
+         "difficulty": 3,
+         "tags": [
+          "languages",
+          "technology"
+         ],
+         "prompt": "You meet someone who speaks a language you do not know. How can a mobile application help you?",
+         "options": [
+          "It can teach you to sing songs",
+          "It can tell you what food to eat",
+          "It can translate one language to another"
+         ],
+         "answer": 2,
+         "explanation": "Great thinking! Some apps can translate one language to another, so you can talk to more people.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 85
+          }
+         ],
+         "why": {
+          "It can teach you to sing songs": "Learning a song gives you that language's songs and stories, but it does not turn the words they speak into words you know.",
+          "It can tell you what food to eat": "Knowing which food is special to an area says nothing about understanding a language you do not know."
+         },
+         "anchor": "the-world-around-us-g5-ch5-l5-a7",
+         "focus": -1
+        },
+        {
          "type": "truefalse",
          "id": "the-world-around-us-g5-ch5-l5-a9",
          "difficulty": 3,
@@ -17850,31 +17992,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch5-l5-a7",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch5-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "languages",
-          "technology"
-         ],
-         "prompt": "You meet someone who speaks a language you do not know. How can a mobile application help you?",
-         "options": [
-          "It can teach you to sing songs",
-          "It can tell you what food to eat",
-          "It can translate one language to another"
-         ],
-         "answer": 2,
-         "explanation": "Great thinking! Some apps can translate one language to another, so you can talk to more people.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 85
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch5-l5-a7",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -19009,7 +19126,7 @@
         "prompt": "Why do we celebrate Republic Day on 26 January every year?",
         "options": [
          "Because the National Flag was first made on that day",
-         "Because schools close for winter on that day",
+         "Because the Constitution was written on that day",
          "Because India became independent on that day",
          "Because we started following the Constitution on that day in 1950"
         ],
@@ -19025,6 +19142,11 @@
           "p": 79
          }
         ],
+        "why": {
+         "Because India became independent on that day": "That treats independence as happening on 26 January, but India actually became independent on 15 August 1947.",
+         "Because the National Flag was first made on that day": "That links the date to the flag being made, yet 26 January 1950 is when India decided to follow the Constitution.",
+         "Because the Constitution was written on that day": "26 January is celebrated because India decided to follow the Constitution in 1950, not because the Constitution was written that day."
+        },
         "anchor": "the-world-around-us-g5-ch5-l2-a1",
         "focus": 2
        },
@@ -19193,6 +19315,11 @@
           "p": 81
          }
         ],
+        "why": {
+         "The note changes its colour": "That expects the light to change the note's colour, while it makes a smaller image of Gandhi ji appear.",
+         "The spectacles on the note disappear": "That expects the spectacles to vanish in the light, but they remain a symbol on the note.",
+         "The raised prints become flat": "That imagines raised printing going flat, but the light reveals a smaller image of Gandhi ji instead."
+        },
         "anchor": "the-world-around-us-g5-ch5-l3-t1",
         "focus": 3
        },
@@ -19301,10 +19428,10 @@
         ],
         "prompt": "Why does diversity make our country stronger?",
         "options": [
-         "Because it stops modern changes from happening",
+         "Because variety makes all groups the same",
          "Because it makes us more self-sufficient",
          "Because everyone in India speaks the same language",
-         "Because it means we never need rules"
+         "Because diversity keeps different groups apart"
         ],
         "answer": 1,
         "explanation": "Our many languages, foods, clothes and traditions make India stronger and more self-sufficient. Different threads are woven into one vibrant fabric.",
@@ -19318,6 +19445,11 @@
           "p": 90
          }
         ],
+        "why": {
+         "Because everyone in India speaks the same language": "That assumes one common language across India, but people there speak more than a thousand languages.",
+         "Because diversity keeps different groups apart": "That assumes variety keeps groups apart, but Indians of many languages and religions live together and support each other.",
+         "Because variety makes all groups the same": "That treats variety as making everyone alike, but people still speak many languages, follow many religions and wear many kinds of clothing."
+        },
         "anchor": "the-world-around-us-g5-ch5-l5-a1",
         "focus": 3
        }
@@ -19595,6 +19727,43 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch6-l1-a7",
+         "difficulty": 2,
+         "tags": [
+          "vacation",
+          "family"
+         ],
+         "prompt": "Why did Shanti's parents say her wish might come true?",
+         "options": [
+          "They planned a trip to a few different places",
+          "They wanted to visit only Indira Point",
+          "She finished all her holiday homework"
+         ],
+         "answer": 0,
+         "explanation": "Yes! Her parents planned a trip, so she could see more of her country.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 94
+          },
+          {
+           "ch": 6,
+           "p": 94
+          },
+          {
+           "ch": 6,
+           "p": 94
+          }
+         ],
+         "why": {
+          "She finished all her holiday homework": "That assumes finishing homework earned the trip, while the parents said her wish might come true as they planned a trip to a few different places.",
+          "They wanted to visit only Indira Point": "That assumes one destination was enough, but the parents planned a trip to a few different places."
+         },
+         "anchor": "the-world-around-us-g5-ch6-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch6-l1-a5",
          "difficulty": 2,
@@ -19655,39 +19824,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch6-l1-k1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch6-l1-a7",
-         "difficulty": 2,
-         "tags": [
-          "vacation",
-          "family"
-         ],
-         "prompt": "Why did Shanti's parents say her wish might come true?",
-         "options": [
-          "They planned a trip to a few different places",
-          "Her school took the class on a picnic",
-          "She finished all her holiday homework"
-         ],
-         "answer": 0,
-         "explanation": "Yes! Her parents planned a trip, so she could see more of her country.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 94
-          },
-          {
-           "ch": 6,
-           "p": 94
-          },
-          {
-           "ch": 6,
-           "p": 94
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch6-l1-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -20465,6 +20601,10 @@
            "ch": 6
           }
          ],
+         "why": {
+          "They are far from all towns.": "Being far from towns is not what makes these forests precious; their trees and animals live nowhere else in the world.",
+          "They are dark and very cold.": "Darkness and cold do not make these forests special; trees growing nowhere else and Andaman birds living only here do."
+         },
          "anchor": "the-world-around-us-g5-ch6-l2-k1",
          "focus": 0
         },
@@ -20744,6 +20884,11 @@
            "p": 98
           }
          ],
+         "why": {
+          "The island is too far away": "Distance is not the reason: the island's people do not want visitors, so no one may go there.",
+          "There are no boats available": "Boat availability is not the reason: the island's people do not want visitors, so no one may go there.",
+          "The island has no fresh water": "The ban comes from the island's people not wanting visitors, not from a shortage of fresh water."
+         },
          "anchor": "the-world-around-us-g5-ch6-l3-a1",
          "focus": 2
         },
@@ -21616,24 +21761,33 @@
          "focus": 1
         },
         {
-         "type": "truefalse",
-         "id": "the-world-around-us-g5-ch6-l5-a4",
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch6-l5-a3",
          "difficulty": 1,
          "tags": [
-          "bhut jolokia",
-          "ghost pepper"
+          "sikkim",
+          "seven sisters"
          ],
-         "prompt": "Bhut Jolokia, the ghost pepper, is one of the hottest chillies in the world.",
-         "answer": true,
-         "explanation": "True! The ghost pepper is famous for being very, very hot.",
+         "prompt": "Which states together make up Northeast India?",
+         "options": [
+          "Sikkim and the Seven Sisters",
+          "Only the Seven Sisters",
+          "Only Sikkim"
+         ],
+         "answer": 0,
+         "explanation": "Yes! Sikkim plus the Seven Sisters makes all of Northeast India.",
          "src": [
           {
            "ch": 6,
-           "p": 103
+           "p": 101
           }
          ],
-         "anchor": "the-world-around-us-g5-ch6-l5-a6",
-         "focus": -1
+         "why": {
+          "Only the Seven Sisters": "Counting just the Seven Sisters leaves out Sikkim, and the Northeast has both Sikkim and those seven states.",
+          "Only Sikkim": "Keeping only Sikkim drops the seven states called the Seven Sisters, which also belong to the Northeast."
+         },
+         "anchor": "the-world-around-us-g5-ch6-l5-a1",
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -22012,8 +22166,44 @@
            "p": 105
           }
          ],
+         "why": {
+          "It is the hottest place in India in summer": "This takes hotspot to mean heat, but the word names hills where many plants and animals live nowhere else.",
+          "It has the tallest mountains in the country": "Tall mountains are not the point; these are forested hills that are a hotspot for plants and animals found nowhere else.",
+          "It is the only group of hills in the south": "Being the only hills in the south is not the reason; the hills are special for plants and animals found nowhere else."
+         },
          "anchor": "the-world-around-us-g5-ch6-l6-a1",
          "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch6-l6-a7",
+         "difficulty": 2,
+         "tags": [
+          "rivers",
+          "water"
+         ],
+         "prompt": "Why are the Western Ghats hills special for water?",
+         "options": [
+          "Several rivers of India begin there",
+          "No rain ever falls there",
+          "A hotspot for unique animals",
+          "Forested hills in the west"
+         ],
+         "answer": 0,
+         "explanation": "Several rivers of India begin from these hills, so they give water to many places.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 106
+          }
+         ],
+         "why": {
+          "A hotspot for unique animals": "The nature hotspot is explained by plants and animals found nowhere else, which is not a water point.",
+          "No rain ever falls there": "A wonderful rainforest lies deep in Kerala, so the idea that no rain ever falls in these hills is ruled out.",
+          "Forested hills in the west": "The long forested chain in the west tells how the hills look, not why they are special for water."
+         },
+         "anchor": "the-world-around-us-g5-ch6-l6-a1",
+         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -22083,32 +22273,6 @@
           {
            "ch": 6,
            "p": 105
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch6-l6-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch6-l6-a7",
-         "difficulty": 2,
-         "tags": [
-          "rivers",
-          "water"
-         ],
-         "prompt": "Why are the Western Ghats hills special for water?",
-         "options": [
-          "Several rivers of India begin there",
-          "No rain ever falls there",
-          "They are made of salt",
-          "They are flat like a plate"
-         ],
-         "answer": 0,
-         "explanation": "Several rivers of India begin from these hills, so they give water to many places.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 106
           }
          ],
          "anchor": "the-world-around-us-g5-ch6-l6-a1",
@@ -22852,6 +23016,11 @@
           "p": 95
          }
         ],
+        "why": {
+         "Sri Vijaya Puram": "Sri Vijaya Puram is where the family set off in the Andaman and Nicobar Islands, while the southernmost tip is Indira Point.",
+         "Kolkata": "Kolkata is neither the starting place nor the tip: the trip begins at Sri Vijaya Puram, and Indira Point is the southernmost point.",
+         "Silent Valley": "Silent Valley is a rainforest deep in Kerala, far from the southernmost tip named Indira Point."
+        },
         "anchor": "the-world-around-us-g5-ch6-l1-a1",
         "focus": 0
        },
@@ -22981,7 +23150,7 @@
         "options": [
          "Masks keep the muddy water away",
          "Tigers may get confused by masks",
-         "Masks help people walk on soft soil"
+         "Masks help trees breathe in mud"
         ],
         "answer": 1,
         "explanation": "Tigers may get confused by masks. It is a clever way for people and tigers to stay out of each other's way.",
@@ -23058,6 +23227,10 @@
           "p": 100
          }
         ],
+        "why": {
+         "They hold fresh rainwater for dry days": "Mangrove roots help trees breathe in wet, salty mud rather than storing fresh rainwater for dry days.",
+         "They make the salty land turn sweet": "Mangrove roots help trees breathe in salty mud and hold the soil against waves; they do not turn the land sweet."
+        },
         "anchor": "the-world-around-us-g5-ch6-l4-a1",
         "focus": 2
        },
@@ -23392,6 +23565,36 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "energy"
+         ],
+         "prompt": "A bulb glows, a drum sounds and a ball rolls across the floor. The helper behind all three is called ____.",
+         "options": [
+          "Rainbow, which can light, sound and move things",
+          "Energy, which can light, sound and move things",
+          "Silence, which can light, sound and move things",
+          "Shadow, which can light, sound and move things"
+         ],
+         "answer": 1,
+         "explanation": "The helper is energy, because energy makes things move, light up, produce sound, do work and change temperature. One helper can do all three jobs, so a word for only light or only sound cannot fit.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 115
+          }
+         ],
+         "why": {
+          "Shadow, which can light, sound and move things": "A shadow is a dark shape; it cannot make a drum sound or a ball roll.",
+          "Rainbow, which can light, sound and move things": "A rainbow is colours in the sky; it cannot move a ball or make a sound.",
+          "Silence, which can light, sound and move things": "Silence means no sound, so it cannot be behind a sounding drum."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l1-a1",
+         "focus": 2
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch7-l1-a4",
          "difficulty": 1,
@@ -23417,27 +23620,33 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l1-a2",
-         "difficulty": 1,
+         "id": "the-world-around-us-g5-ch7-l1-a6",
+         "difficulty": 2,
          "tags": [
-          "energy"
+          "nature",
+          "flying snake",
+          "movement"
          ],
-         "prompt": "Something makes things move, light up and make sounds. What do we call it?",
+         "prompt": "How does the Flying Snake glide through the air?",
          "options": [
-          "Rainbow",
-          "Energy",
-          "Shadow"
+          "By flattening its body",
+          "By making sounds",
+          "By getting warmer"
          ],
-         "answer": 1,
-         "explanation": "Well done! Energy is the name we give to whatever makes all these things happen.",
+         "answer": 0,
+         "explanation": "Correct! The Flying Snake flattens its body to glide through the air.",
          "src": [
           {
            "ch": 7,
            "p": 115
           }
          ],
-         "anchor": "the-world-around-us-g5-ch7-l1-a1",
-         "focus": 2
+         "why": {
+          "By getting warmer": "This treats a rise in temperature as the way it glides, but the Flying Snake glides by flattening its body.",
+          "By making sounds": "Sound does not explain how the snake stays in the air; it glides by flattening its body."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l1-a8",
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -23478,32 +23687,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch7-l1-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "nature",
-          "flying snake",
-          "movement"
-         ],
-         "prompt": "How does the Flying Snake glide through the air?",
-         "options": [
-          "By flattening its body",
-          "By spinning its tail",
-          "By flapping its ears"
-         ],
-         "answer": 0,
-         "explanation": "Correct! The Flying Snake flattens its body to glide through the air.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 115
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l1-a8",
-         "focus": -1
         },
         {
          "type": "truefalse",
@@ -23876,6 +24059,42 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l2-a2",
+         "difficulty": 1,
+         "tags": [
+          "balloon",
+          "air",
+          "movement"
+         ],
+         "prompt": "You release the mouth of a blown-up balloon. What pushes the balloon forward?",
+         "options": [
+          "The air rushing out",
+          "The stretched rubber",
+          "The wind outside",
+          "Your hand letting go"
+         ],
+         "answer": 0,
+         "explanation": "When air rushes out, it pushes the balloon forward. Well spotted!",
+         "src": [
+          {
+           "ch": 7,
+           "p": 116
+          },
+          {
+           "ch": 7,
+           "p": 116
+          }
+         ],
+         "why": {
+          "Your hand letting go": "Releasing the balloon with your hand is only the start; the rushing air is what pushes it forward.",
+          "The stretched rubber": "The balloon's stretched rubber is not the push; the rushing air is what moves the balloon forward.",
+          "The wind outside": "The push comes from air rushing out of the balloon, not from wind outside it."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch7-l2-a4",
          "difficulty": 1,
@@ -23902,6 +24121,42 @@
          ],
          "anchor": "the-world-around-us-g5-ch7-l2-a1",
          "focus": 2
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "sound",
+          "rubber band",
+          "energy"
+         ],
+         "prompt": "Ravi plucks a rubber band and hears a twang while it shakes. The energy he hears is best called ____.",
+         "options": [
+          "Heat energy, because the vibrating band makes a sound",
+          "Air energy, because the vibrating band makes a sound",
+          "Light energy, because the vibrating band makes a sound",
+          "Sound energy, because the vibrating band makes a sound"
+         ],
+         "answer": 3,
+         "explanation": "It is sound energy, because plucking makes the rubber band vibrate, and that vibration produces the sound Ravi hears. The shaking is the clue, not light or warmth.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 117
+          },
+          {
+           "ch": 7,
+           "p": 117
+          }
+         ],
+         "why": {
+          "Light energy, because the vibrating band makes a sound": "Light energy would glow or shine; a twanging band is heard, not seen glowing.",
+          "Heat energy, because the vibrating band makes a sound": "Heat energy would warm something; the band is making a sound, not heat.",
+          "Air energy, because the vibrating band makes a sound": "Moving air can push a balloon, but the heard twang is sound energy."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l2-a1",
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -24001,68 +24256,6 @@
          "answer": false,
          "explanation": "The cattle stay on the ground floor, and the family lives above them.",
          "src": [
-          {
-           "ch": 7,
-           "p": 118
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l2-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "sound",
-          "rubber band",
-          "energy"
-         ],
-         "prompt": "A plucked rubber band vibrates and makes a sound. What is this kind of energy called?",
-         "options": [
-          "Sound energy",
-          "Light energy",
-          "Heat energy",
-          "Air energy"
-         ],
-         "answer": 0,
-         "explanation": "The shaking rubber band produces sound energy. You remembered it!",
-         "src": [
-          {
-           "ch": 7,
-           "p": 117
-          },
-          {
-           "ch": 7,
-           "p": 117
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l2-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "heat",
-          "cattle",
-          "winter"
-         ],
-         "prompt": "Why do families in cold hilly places keep cattle on the ground floor?",
-         "options": [
-          "The cattle like to climb stairs",
-          "It makes the house look bigger",
-          "Heat from the animals warms the rooms above",
-          "The cattle can watch the door at night"
-         ],
-         "answer": 2,
-         "explanation": "Heat from the animals keeps the family rooms warm in winter, with no extra firewood or electricity. A clever idea!",
-         "src": [
-          {
-           "ch": 7,
-           "p": 118
-          },
           {
            "ch": 7,
            "p": 118
@@ -24405,6 +24598,39 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l3-a2",
+         "difficulty": 1,
+         "tags": [
+          "energy",
+          "food"
+         ],
+         "prompt": "What gives you the energy you need to move and play?",
+         "options": [
+          "Food",
+          "Gas",
+          "Fuel"
+         ],
+         "answer": 0,
+         "explanation": "Food gives us the energy we need. That is why eating makes you feel active.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 118
+          },
+          {
+           "ch": 7,
+           "p": 118
+          }
+         ],
+         "why": {
+          "Fuel": "Fuel is what cars and scooters need; the energy to move and play comes from food.",
+          "Gas": "Cooking gas is a fuel as well, but food is what gives you the energy to move and play."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l3-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch7-l3-a4",
          "difficulty": 1,
@@ -24426,6 +24652,35 @@
          ],
          "anchor": "the-world-around-us-g5-ch7-l3-a1",
          "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "fuel",
+          "vehicles"
+         ],
+         "prompt": "Petrol and diesel are sources of energy for vehicles. They are like ______ for vehicles.",
+         "options": [
+          "Food",
+          "Air",
+          "Water"
+         ],
+         "answer": 0,
+         "explanation": "Petrol and diesel are sources of energy for vehicles, so they are like food for vehicles. This is because food gives living things the energy they need, while cars and scooters need fuel such as petrol and diesel to move.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 119
+          }
+         ],
+         "why": {
+          "Air": "Vehicles need fuel like petrol and diesel, not air; food is what supplies people and animals with energy.",
+          "Water": "Water is not the fuel cars and scooters need; petrol and diesel are, while food gives people and animals energy."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l3-a1",
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -24494,31 +24749,6 @@
          "focus": -1
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "fuel",
-          "vehicles"
-         ],
-         "prompt": "Petrol and diesel are sources of energy for vehicles. They are like ______ for vehicles.",
-         "options": [
-          "Food",
-          "Air",
-          "Water"
-         ],
-         "answer": 0,
-         "explanation": "Petrol and diesel are sources of energy for vehicles, so they are like food for vehicles. This is because food gives living things the energy they need, while cars and scooters need fuel such as petrol and diesel to move.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 119
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l3-a1",
-         "focus": 1
-        },
-        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch7-l3-a8",
          "difficulty": 3,
@@ -24546,36 +24776,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch7-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l3-a9",
-         "difficulty": 3,
-         "tags": [
-          "pollution",
-          "wood",
-          "coal"
-         ],
-         "prompt": "In some places, people burn wood or coal to cook food. What does burning them create?",
-         "options": [
-          "Clean fresh air",
-          "Smoke and pollution",
-          "Cool rain"
-         ],
-         "answer": 1,
-         "explanation": "Burning wood or coal creates smoke and pollution, so it is not kind to the air around us.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 120
-          },
-          {
-           "ch": 7,
-           "p": 120
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l3-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -24922,6 +25122,35 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l4-a2",
+         "difficulty": 1,
+         "tags": [
+          "electricity",
+          "home"
+         ],
+         "prompt": "Why do things at home need electricity?",
+         "options": [
+          "So that they can work",
+          "To give only light",
+          "To keep the home safe"
+         ],
+         "answer": 0,
+         "explanation": "Things at home need electricity so that they can work. This is because electricity can make things move, make sound, give light and give heat.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 121
+          }
+         ],
+         "why": {
+          "To give only light": "Light is only one of the jobs electricity does; it also makes things move, makes sound and gives heat.",
+          "To keep the home safe": "Electricity can be dangerous and hurt people; it must be used carefully, not relied on to keep a home safe."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch7-l4-a4",
          "difficulty": 1,
@@ -24943,31 +25172,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch7-l4-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l4-a2",
-         "difficulty": 1,
-         "tags": [
-          "electricity",
-          "home"
-         ],
-         "prompt": "Why do things at home need electricity?",
-         "options": [
-          "So that they can work",
-          "To make windows small",
-          "To make the walls thick"
-         ],
-         "answer": 0,
-         "explanation": "Things at home need electricity so that they can work. This is because electricity can make things move, make sound, give light and give heat.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 121
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l4-a1",
-         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -25044,6 +25248,36 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l4-a8",
+         "difficulty": 3,
+         "tags": [
+          "safety",
+          "poles",
+          "adults"
+         ],
+         "prompt": "You see a fallen electric pole on the road. What should you do?",
+         "options": [
+          "Go closer to look at it",
+          "Stay away and tell an adult",
+          "Play near it with friends"
+         ],
+         "answer": 1,
+         "explanation": "You should stay away from a fallen pole and tell an adult. This is because electricity can hurt you if you are not careful.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 122
+          }
+         ],
+         "why": {
+          "Play near it with friends": "A fallen pole is dangerous, so playing around it is not safe; stay away and tell an adult.",
+          "Go closer to look at it": "Inspecting a fallen pole more closely can hurt you, so keep your distance and tell an adult."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l4-a7",
+         "focus": 1
+        },
+        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch7-l4-a9",
          "difficulty": 3,
@@ -25064,32 +25298,6 @@
            "ch": 7,
            "p": 122
           },
-          {
-           "ch": 7,
-           "p": 122
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l4-a7",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l4-a8",
-         "difficulty": 3,
-         "tags": [
-          "safety",
-          "poles",
-          "adults"
-         ],
-         "prompt": "You see a fallen electric pole on the road. What should you do?",
-         "options": [
-          "Go closer to look at it",
-          "Stay away and tell an adult",
-          "Play near it with friends"
-         ],
-         "answer": 1,
-         "explanation": "You should stay away from a fallen pole and tell an adult. This is because electricity can hurt you if you are not careful.",
-         "src": [
           {
            "ch": 7,
            "p": 122
@@ -25466,22 +25674,33 @@
          ]
         },
         {
-         "type": "truefalse",
-         "id": "the-world-around-us-g5-ch7-l5-a3",
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l5-a4",
          "difficulty": 1,
          "tags": [
-          "windmill",
+          "solar panel",
           "electricity"
          ],
-         "prompt": "Windmills spin with the wind to make electricity.",
-         "answer": true,
-         "explanation": "Yes! Moving wind makes the windmill spin, and this makes electricity.",
+         "prompt": "What do solar panels do?",
+         "options": [
+          "They grind grains in hilly areas",
+          "They catch wind to make power",
+          "They spin with the wind",
+          "They capture sunlight and turn it into electricity"
+         ],
+         "answer": 3,
+         "explanation": "Great thinking! Solar panels capture sunlight and turn it into electricity.",
          "src": [
           {
            "ch": 7,
            "p": 126
           }
          ],
+         "why": {
+          "They catch wind to make power": "Windmills spin with the wind to make electricity, while solar panels catch sunlight and turn it into electricity.",
+          "They spin with the wind": "Spinning with the wind is what windmills do; solar panels catch sunlight and turn it into electricity.",
+          "They grind grains in hilly areas": "Solar panels catch sunlight and turn it into electricity; grinding grain is not their job."
+         },
          "anchor": "the-world-around-us-g5-ch7-l5-a1",
          "focus": 1
         },
@@ -25582,6 +25801,45 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l5-a8",
+         "difficulty": 3,
+         "tags": [
+          "clean energy",
+          "pollution"
+         ],
+         "prompt": "Why is clean energy from the Sun, wind and water better for us than burning coal?",
+         "options": [
+          "It can only be used at night",
+          "It makes smoke but no waste",
+          "It makes no smoke but leaves waste",
+          "It is from natural sources and makes no smoke or waste"
+         ],
+         "answer": 3,
+         "explanation": "Right! Clean energy comes from nature and does not pollute, so it is kinder to our health and our world.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 126
+          },
+          {
+           "ch": 7,
+           "p": 126
+          },
+          {
+           "ch": 7,
+           "p": 123
+          }
+         ],
+         "why": {
+          "It makes smoke but no waste": "Smoke is not produced by clean energy, which makes no smoke or waste.",
+          "It can only be used at night": "Solar panels catch sunlight and turn it into electricity, so their power comes from sunlight, not night.",
+          "It makes no smoke but leaves waste": "Clean energy from the Sun, wind and water leaves no waste behind."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch7-l5-a9",
          "difficulty": 3,
@@ -25605,40 +25863,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch7-l5-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "clean energy",
-          "pollution"
-         ],
-         "prompt": "Why is clean energy from the Sun, wind and water better for us than burning coal?",
-         "options": [
-          "It can only be used at night",
-          "It makes more smoke than coal",
-          "It needs harmful gases to work at night",
-          "It is from natural sources and makes no smoke or waste"
-         ],
-         "answer": 3,
-         "explanation": "Right! Clean energy comes from nature and does not pollute, so it is kinder to our health and our world.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 126
-          },
-          {
-           "ch": 7,
-           "p": 126
-          },
-          {
-           "ch": 7,
-           "p": 123
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l5-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -25899,6 +26123,36 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "food",
+          "movement",
+          "animals"
+         ],
+         "prompt": "What do humans and animals use to move?",
+         "options": [
+          "Water from rivers",
+          "Food they eat",
+          "Batteries they carry"
+         ],
+         "answer": 1,
+         "explanation": "Humans and animals use the food they eat to move. This is because food gives people and animals the energy they need to run and be active.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 129
+          }
+         ],
+         "why": {
+          "Batteries they carry": "Batteries do hold energy ready to use, but humans and animals move on the food they eat.",
+          "Water from rivers": "Clean energy comes from water, wind and the Sun, but moving humans and animals use the food they eat."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l6-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch7-l6-a4",
          "difficulty": 1,
@@ -25946,32 +26200,6 @@
          "focus": -1
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l6-a2",
-         "difficulty": 1,
-         "tags": [
-          "food",
-          "movement",
-          "animals"
-         ],
-         "prompt": "What do humans and animals use to move?",
-         "options": [
-          "Water from rivers",
-          "Food they eat",
-          "Batteries they carry"
-         ],
-         "answer": 1,
-         "explanation": "Humans and animals use the food they eat to move. This is because food gives people and animals the energy they need to run and be active.",
-         "src": [
-          {
-           "ch": 7,
-           "p": 129
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l6-a1",
-         "focus": 2
-        },
-        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch7-l6-a6",
          "difficulty": 2,
@@ -26015,6 +26243,38 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch7-l6-a9",
+         "difficulty": 3,
+         "tags": [
+          "vaastu shastra",
+          "buildings",
+          "nature"
+         ],
+         "prompt": "A family wants energy that is clean and kind to nature, and does not want to waste it. Which plan fits the lesson best?",
+         "options": [
+          "Use only batteries, and throw them away when empty",
+          "Keep every light on, so energy is never wasted",
+          "Use Sun, wind and water energy, and save it wisely",
+          "Burn more fuel every day, and waste it freely"
+         ],
+         "answer": 2,
+         "explanation": "The plan fits because the Sun, wind and water give clean energy, and energy should be used and saved wisely so it is there when we need it. Wasting energy is the opposite of saving it.",
+         "src": [
+          {
+           "ch": 7,
+           "p": 129
+          }
+         ],
+         "why": {
+          "Burn more fuel every day, and waste it freely": "Burning more fuel and wasting it goes against saving energy wisely.",
+          "Use only batteries, and throw them away when empty": "Batteries store energy, but throwing them away wastes that stored energy.",
+          "Keep every light on, so energy is never wasted": "Leaving lights on uses energy up; it does not save it for later."
+         },
+         "anchor": "the-world-around-us-g5-ch7-l6-a5",
+         "focus": 0
+        },
+        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch7-l6-a8",
          "difficulty": 3,
@@ -26046,32 +26306,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch7-l6-a1",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch7-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "vaastu shastra",
-          "buildings",
-          "nature"
-         ],
-         "prompt": "What does Vaastu Shastra help people do?",
-         "options": [
-          "Plan buildings in harmony with nature",
-          "Store energy inside batteries",
-          "Give food to animals"
-         ],
-         "answer": 0,
-         "explanation": "Vaastu Shastra helps plan buildings so they fit well with nature. Lovely work!",
-         "src": [
-          {
-           "ch": 7,
-           "p": 129
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch7-l6-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -26709,9 +26943,9 @@
         ],
         "prompt": "A balloon zooms across the room when you let it go. What makes it move?",
         "options": [
-         "The rubber gets heavier",
-         "The balloon shrinks and lifts",
-         "The Sun pulls it forward",
+         "The balloon saves energy for later",
+         "Warm air inside makes it rise",
+         "Sunlight gives the balloon energy",
          "The air rushing out pushes it"
         ],
         "answer": 3,
@@ -26722,6 +26956,11 @@
           "p": 116
          }
         ],
+        "why": {
+         "The balloon saves energy for later": "A balloon moves because rushing air pushes it, not because it stored energy for later.",
+         "Sunlight gives the balloon energy": "Sunlight gives heat energy, while the balloon moves because rushing air pushes it forward.",
+         "Warm air inside makes it rise": "Warm air does not send the balloon across the room; rushing air pushes the balloon forward."
+        },
         "anchor": "the-world-around-us-g5-ch7-l2-t1",
         "focus": 3
        },
@@ -26846,6 +27085,11 @@
           "p": 122
          }
         ],
+        "why": {
+         "Move it with a stick": "A stick gives no safety from a broken wire, so stay clear and let an adult know.",
+         "Hold it carefully with cloth": "Cloth will not protect against a broken wire; keep away from it and tell an adult.",
+         "Step over it quickly": "Stepping past quickly still brings you close to a broken wire, so stay away and tell an adult."
+        },
         "anchor": "the-world-around-us-g5-ch7-l4-a7",
         "focus": 1
        },
@@ -26941,7 +27185,7 @@
         "options": [
          "An LED bulb that uses less electricity",
          "A bulb that is switched on all day",
-         "A bulb that uses more electricity",
+         "A bulb that gives out extra heat",
          "A bulb that gives less light"
         ],
         "answer": 0,
@@ -26956,6 +27200,11 @@
           "p": 122
          }
         ],
+        "why": {
+         "A bulb that gives out extra heat": "Extra heat is energy being used up too, and saving energy means avoiding that waste.",
+         "A bulb that gives less light": "A dimmer bulb cuts the light too, while the family wants the same light for less electricity.",
+         "A bulb that is switched on all day": "Leaving a bulb on all day wastes energy, while saving energy means using only what is needed."
+        },
         "anchor": "the-world-around-us-g5-ch7-l4-t1",
         "focus": 2
        },
@@ -27184,6 +27433,37 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch8-l1-a6",
+         "difficulty": 2,
+         "tags": [
+          "nest",
+          "shape"
+         ],
+         "prompt": "A baya weaver weaves grass strands over and under each other. The finished hanging nest is shaped like ____.",
+         "options": [
+          "A flat mat, because the woven strands form a hanging pocket",
+          "An open cup, because the woven strands form a hanging pocket",
+          "A round ball, because the woven strands form a hanging pocket",
+          "A pouch, because the woven strands form a hanging pocket"
+         ],
+         "answer": 3,
+         "explanation": "The nest is pouch-shaped, because the bird weaves grass strands over and under until the hanging nest takes a pouch shape. It hangs from a branch, so it is not a flat mat on the ground.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 132
+          }
+         ],
+         "why": {
+          "A flat mat, because the woven strands form a hanging pocket": "A flat mat lies flat; this nest hangs and forms a pocket shape.",
+          "A round ball, because the woven strands form a hanging pocket": "A ball is round all over; the hanging nest is shaped like a pouch.",
+          "An open cup, because the woven strands form a hanging pocket": "An open cup faces up; the weaver's nest hangs like a pouch."
+         },
+         "anchor": "the-world-around-us-g5-ch8-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch8-l1-a7",
          "difficulty": 2,
@@ -27285,32 +27565,6 @@
            "ch": 8,
            "p": 132
           },
-          {
-           "ch": 8,
-           "p": 132
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch8-l1-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch8-l1-a6",
-         "difficulty": 2,
-         "tags": [
-          "nest",
-          "shape"
-         ],
-         "prompt": "What shape is the weaverbird's nest?",
-         "options": [
-          "Like a pouch",
-          "Like a ball",
-          "Like a cup",
-          "Like a box"
-         ],
-         "answer": 0,
-         "explanation": "The nest is shaped like a pouch. A cosy hanging home!",
-         "src": [
           {
            "ch": 8,
            "p": 132
@@ -27774,10 +28028,10 @@
          ],
          "prompt": "How fine was Indian muslin? Choose the true sentence.",
          "options": [
-          "A whole mat could pass through a ring.",
-          "A whole tree could pass through a ring.",
+          "Muslin's threads were never crossed.",
+          "Muslin was not made by joining threads.",
           "A whole saree could pass through a ring.",
-          "A whole basket could pass through a ring."
+          "Muslin had only vertical threads."
          ],
          "answer": 2,
          "explanation": "Amazing! Muslin was so fine that a whole saree could slip through a ring.",
@@ -27789,6 +28043,42 @@
          ],
          "anchor": "the-world-around-us-g5-ch8-l2-a1",
          "focus": -1
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch8-l2-a9",
+         "difficulty": 3,
+         "tags": [
+          "weaving",
+          "threads",
+          "fabric"
+         ],
+         "prompt": "What happens if the threads are NOT crossed over and under each other?",
+         "options": [
+          "Only vertical threads are needed for cloth.",
+          "The fabric will not hold together as one piece.",
+          "All the threads will lie in one direction.",
+          "The two sets will still hold as one cloth."
+         ],
+         "answer": 1,
+         "explanation": "The fabric will not hold together as one piece. This is because crossing strips or threads over and under each other is what makes one unified fabric.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 132
+          },
+          {
+           "ch": 8,
+           "p": 132
+          }
+         ],
+         "why": {
+          "The two sets will still hold as one cloth.": "Two sets of threads only make one fabric because they cross over and under each other.",
+          "Only vertical threads are needed for cloth.": "Cloth needs both sets: one runs up and down, and the other goes side to side.",
+          "All the threads will lie in one direction.": "Weaving places one set up and down and the other side to side, so two directions are always used."
+         },
+         "anchor": "the-world-around-us-g5-ch8-l2-a1",
+         "focus": 1
         },
         {
          "type": "dragorder",
@@ -27816,37 +28106,6 @@
            "ch": 8,
            "p": 132
           },
-          {
-           "ch": 8,
-           "p": 132
-          },
-          {
-           "ch": 8,
-           "p": 132
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch8-l2-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch8-l2-a9",
-         "difficulty": 3,
-         "tags": [
-          "weaving",
-          "threads",
-          "fabric"
-         ],
-         "prompt": "What happens if the threads are NOT crossed over and under each other?",
-         "options": [
-          "The threads will change into natural materials.",
-          "The fabric will not hold together as one piece.",
-          "The threads will turn vertical by themselves.",
-          "The fabric will become a basket instead."
-         ],
-         "answer": 1,
-         "explanation": "The fabric will not hold together as one piece. This is because crossing strips or threads over and under each other is what makes one unified fabric.",
-         "src": [
           {
            "ch": 8,
            "p": 132
@@ -28364,6 +28623,11 @@
            "p": 134
           }
          ],
+         "why": {
+          "Kanjeevaram": "Choosing Kanjeevaram treats it as Kashmir's style, yet it is listed as just another regional pattern.",
+          "Ikat": "That places Ikat in Kashmir, while the regional list gives it no such location.",
+          "None of these": "There is a named regional tradition to choose: Pashmina stands among India's handloom styles."
+         },
          "anchor": "the-world-around-us-g5-ch8-l3-a1",
          "focus": 3
         },
@@ -28434,15 +28698,15 @@
           "skills",
           "work"
          ],
-         "prompt": "Why do handloom traditions matter to India today?",
+         "prompt": "A shop shows a Kanjeevaram saree, a Pashmina shawl and an Ikat cloth. Why do the three look so different from each other?",
          "options": [
-          "They are all exactly the same",
-          "They give work and keep old skills alive",
-          "They came from other countries",
-          "They are only used in museums"
+          "Weavers forget the old patterns and guess new ones daily",
+          "Each region copies one pattern and one weaving technique",
+          "Each region has its own patterns and weaving techniques",
+          "Machines in cities change the patterns every single day"
          ],
-         "answer": 1,
-         "explanation": "Weaving provides work to many families and keeps traditional skills and designs alive.",
+         "answer": 2,
+         "explanation": "They look different because each region of India has its own special patterns and techniques, like Kanjeevaram, Pashmina and Ikat. Handloom traditions are not all the same; that variety is the point.",
          "src": [
           {
            "ch": 8,
@@ -28453,6 +28717,11 @@
            "p": 135
           }
          ],
+         "why": {
+          "Each region copies one pattern and one weaving technique": "If every region copied one pattern, the three cloths would look alike.",
+          "Machines in cities change the patterns every single day": "These are handloom traditions made by hand on a loom, not city machines.",
+          "Weavers forget the old patterns and guess new ones daily": "The patterns are passed-down techniques, not daily guesses."
+         },
          "anchor": "the-world-around-us-g5-ch8-l3-a1",
          "focus": 3
         },
@@ -28685,21 +28954,26 @@
           "yarn"
          ],
          "title": "What is spinning?",
-         "prompt": "Twisting cotton fibres together to make thread or yarn is called ______. Which word fits?",
+         "prompt": "Anu has soft cotton fibres, thin like hairs. She twists many fibres together until they hold tight. Anu has just done ____.",
          "options": [
-          "Dyeing",
-          "Spinning",
-          "Knitting",
-          "Weaving"
+          "Stitching, because twisting fibres together makes thread",
+          "Weaving, because twisting fibres together makes thread",
+          "Dyeing, because twisting fibres together makes thread",
+          "Spinning, because twisting fibres together makes thread"
          ],
-         "answer": 1,
-         "explanation": "Twisting fibres into thread is called spinning. Weaving comes later, when threads make cloth.",
+         "answer": 3,
+         "explanation": "Anu has done spinning, because spinning means twisting many fibres together to make a strong thread or yarn. Weaving comes later, when threads are crossed to form cloth.",
          "src": [
           {
            "ch": 8,
            "p": 136
           }
          ],
+         "why": {
+          "Weaving, because twisting fibres together makes thread": "Weaving crosses threads to make cloth; Anu is still making the thread.",
+          "Dyeing, because twisting fibres together makes thread": "Dyeing colours fibres or cloth; twisting them together is spinning.",
+          "Stitching, because twisting fibres together makes thread": "Stitching joins cloth with needle and thread; no cloth exists yet here."
+         },
          "anchor": "the-world-around-us-g5-ch8-l4-a1",
          "focus": 1
         },
@@ -28808,15 +29082,15 @@
           "fibre"
          ],
          "title": "Where does silk come from?",
-         "prompt": "Silk is a fibre too, but not from cotton. Where does silk come from?",
+         "prompt": "Gandhi ji taught people to spin their own thread and weave their own cloth. Why did he want people to do this?",
          "options": [
-          "The leaves of the cotton plant",
-          "The wool of a mountain goat",
-          "The roots of a banyan tree",
-          "The cocoon of the silk moth"
+          "So people could make what they need themselves",
+          "So people could stop wearing cloth made by hand",
+          "So people could sell thread only to big city factories",
+          "So people could buy more cloth from far away shops"
          ],
-         "answer": 3,
-         "explanation": "Silk comes from the cocoon of a small insect called the silk moth. Cotton is not the only source of fibres!",
+         "answer": 0,
+         "explanation": "He wanted people to become self-sufficient, because making their own cloth meant they could make what they need themselves. That cloth, khadi, became a symbol of the freedom struggle.",
          "src": [
           {
            "ch": 8,
@@ -28831,8 +29105,13 @@
            "p": 136
           }
          ],
+         "why": {
+          "So people could buy more cloth from far away shops": "Buying from far away is the opposite of making what you need yourself.",
+          "So people could stop wearing cloth made by hand": "Hand-made cloth was the goal, not something to stop wearing.",
+          "So people could sell thread only to big city factories": "The lesson is about self-sufficiency, not selling thread to factories."
+         },
          "anchor": "the-world-around-us-g5-ch8-l4-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -29157,6 +29436,37 @@
          "focus": 3
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch8-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "silk",
+          "caterpillar"
+         ],
+         "prompt": "Tiny caterpillars hatch from silk moth eggs. They must eat and grow big before spinning cocoons. Their food is ____.",
+         "options": [
+          "Cocoon pieces, because caterpillars eat them to grow",
+          "Jute leaves, because caterpillars eat them to grow",
+          "Mulberry leaves, because caterpillars eat them to grow",
+          "Silk thread, because caterpillars eat them to grow"
+         ],
+         "answer": 2,
+         "explanation": "The caterpillars eat mulberry leaves, because that is the food that lets them grow big before they spin cocoons around themselves. The cocoon comes after the eating and growing, not before.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 143
+          }
+         ],
+         "why": {
+          "Cocoon pieces, because caterpillars eat them to grow": "Cocoons are spun after growing big; caterpillars do not eat them first.",
+          "Silk thread, because caterpillars eat them to grow": "Silk thread comes from the cocoon later; it is not caterpillar food.",
+          "Jute leaves, because caterpillars eat them to grow": "The lesson names mulberry leaves as the caterpillars' food, not jute."
+         },
+         "anchor": "the-world-around-us-g5-ch8-l5-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch8-l5-a4",
          "difficulty": 2,
@@ -29228,29 +29538,35 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch8-l5-a6",
-         "difficulty": 2,
+         "id": "the-world-around-us-g5-ch8-l5-a9",
+         "difficulty": 3,
          "tags": [
-          "silk",
-          "caterpillar"
+          "fibres",
+          "natural",
+          "synthetic"
          ],
-         "prompt": "What do the tiny caterpillars eat to grow big?",
+         "prompt": "Riya's school bag has a jute part and a synthetic part. What does this show?",
          "options": [
-          "Jute leaves",
-          "Cocoon pieces",
-          "Mulberry leaves",
-          "Silk thread"
+          "Jute is a synthetic fibre",
+          "We use things made from both kinds of fibres",
+          "Synthetic fibres come from plants",
+          "Jute comes from silkworms"
          ],
-         "answer": 2,
-         "explanation": "The caterpillars eat mulberry leaves and grow big.",
+         "answer": 1,
+         "explanation": "A bag with a jute part and a synthetic part shows that we use things made from both kinds of fibres. This is because jute comes from plants, while synthetic fibres are made by humans using artificial materials.",
          "src": [
           {
            "ch": 8,
-           "p": 143
+           "p": 137
           }
          ],
+         "why": {
+          "Jute comes from silkworms": "Silkworms are the source of silk, whereas jute comes from plants.",
+          "Jute is a synthetic fibre": "Calling jute synthetic ignores that it comes from plants, while synthetic fibres are made by humans from artificial materials.",
+          "Synthetic fibres come from plants": "Plants supply jute, but synthetic fibres are made by humans from artificial materials."
+         },
          "anchor": "the-world-around-us-g5-ch8-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -29301,33 +29617,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch8-l5-a1",
          "focus": 3
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch8-l5-a9",
-         "difficulty": 3,
-         "tags": [
-          "fibres",
-          "natural",
-          "synthetic"
-         ],
-         "prompt": "Riya's school bag has a jute part and a synthetic part. What does this show?",
-         "options": [
-          "Bags are never made from natural fibres",
-          "We use things made from both kinds of fibres",
-          "Only synthetic fibres are useful",
-          "Jute comes from silkworms"
-         ],
-         "answer": 1,
-         "explanation": "A bag with a jute part and a synthetic part shows that we use things made from both kinds of fibres. This is because jute comes from plants, while synthetic fibres are made by humans using artificial materials.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 137
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch8-l5-a1",
-         "focus": 2
         },
         {
          "type": "mcq",
@@ -29651,6 +29940,41 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch8-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "tailorbird",
+          "nest"
+         ],
+         "prompt": "A tailorbird sews leaves together to make its nest, but it has no shop-bought thread. What does it use as thread?",
+         "options": [
+          "Plant fibres or spider silk pulled through the leaves",
+          "Cotton thread dropped by people walking under the tree",
+          "Wool pulled from a goat standing near the nest tree",
+          "Long green leaves rolled up and pushed through holes"
+         ],
+         "answer": 0,
+         "explanation": "The tailorbird uses plant fibres or spider silk as thread, because it is a tiny green bird that stitches its own nest with what nature gives it. It pushes the thread through leaves with its beak.",
+         "src": [
+          {
+           "ch": 8,
+           "p": 138
+          },
+          {
+           "ch": 8,
+           "p": 138
+          }
+         ],
+         "why": {
+          "Wool pulled from a goat standing near the nest tree": "The bird does not collect wool from goats; it uses plant fibres or spider silk.",
+          "Long green leaves rolled up and pushed through holes": "Leaves are what get stitched together; they are not the thread.",
+          "Cotton thread dropped by people walking under the tree": "The bird finds its thread in nature, not from dropped cotton thread."
+         },
+         "anchor": "the-world-around-us-g5-ch8-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch8-l6-a4",
          "difficulty": 1,
@@ -29675,32 +29999,37 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch8-l6-a2",
-         "difficulty": 1,
+         "id": "the-world-around-us-g5-ch8-l6-a6",
+         "difficulty": 2,
          "tags": [
-          "tailorbird",
-          "nest"
+          "running-stitch"
          ],
-         "prompt": "The tailorbird stitches its nest. What does it use as thread?",
+         "prompt": "You are learning the running stitch with a needle and thread. To make this stitch, your needle should move ____.",
          "options": [
-          "Wool from a goat",
-          "Plant fibres or spider silk",
-          "Long green leaves only"
+          "Round and round in a circle along the edge of cloth",
+          "Side to side in a zigzag across the middle of cloth",
+          "Up, down, up, down in a straight line along the cloth",
+          "In and out of the same hole again and again quickly"
          ],
-         "answer": 1,
-         "explanation": "The tailorbird is a tiny green bird that uses plant fibres or spider silk as its thread.",
+         "answer": 2,
+         "explanation": "The running stitch goes up, down, up, down in a straight line, because that simple in-and-out movement is what joins the cloth in a line. Circles and zigzags are different stitch shapes.",
          "src": [
           {
            "ch": 8,
-           "p": 138
+           "p": 140
           },
           {
            "ch": 8,
-           "p": 138
+           "p": 140
           }
          ],
+         "why": {
+          "Round and round in a circle along the edge of cloth": "Going round in a circle is not the straight running stitch.",
+          "Side to side in a zigzag across the middle of cloth": "A zigzag moves side to side; the running stitch runs in a line.",
+          "In and out of the same hole again and again quickly": "Using the same hole joins nothing; the needle must move along."
+         },
          "anchor": "the-world-around-us-g5-ch8-l6-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -29752,34 +30081,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch8-l6-a5",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch8-l6-a6",
-         "difficulty": 2,
-         "tags": [
-          "running-stitch"
-         ],
-         "prompt": "You are learning the running stitch. How does the needle move?",
-         "options": [
-          "Round and round in a circle",
-          "Side to side in a zigzag",
-          "Up, down, up, down in a straight line"
-         ],
-         "answer": 2,
-         "explanation": "The running stitch is made by going up, down, up, down in a straight line.",
-         "src": [
-          {
-           "ch": 8,
-           "p": 140
-          },
-          {
-           "ch": 8,
-           "p": 140
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch8-l6-a1",
-         "focus": 2
         },
         {
          "type": "dragorder",
@@ -30078,20 +30379,20 @@
           "case"
          ],
          "context": "Meera's grandmother weaves cloth by hand on a loom, just as people in India have done for thousands of years. She makes Kanjeevaram cloth with special patterns found only in her family's village. Last year, a machine in the city made similar cloth faster and cheaper, and fewer customers came to buy grandmother's fabric.",
-         "prompt": "Why can grandmother make patterns that the city machine cannot copy exactly?",
+         "prompt": "Grandmother weaves a pattern on her loom that a city machine cannot copy exactly. The best reason is that ____.",
          "options": [
-          "Because her family uses unique techniques passed down through tradition",
-          "Because she weaves only at night",
-          "Because her loom is newer than the city machine",
-          "Because the machine cannot hold any thread"
+          "She weaves her cloth only late at night in the dark",
+          "Her loom is much newer than the machine in the city",
+          "Her family uses unique techniques passed down over years",
+          "The city machine cannot hold any thread at all today"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Because her loom is newer than the city machine": "Wrong: the loom is an old hand tool, not newer than a machine",
-          "Because she weaves only at night": "Wrong: the time of day she weaves does not matter",
-          "Because the machine cannot hold any thread": "Wrong: a machine can hold thread; the difference is the special technique"
+          "She weaves her cloth only late at night in the dark": "Weaving at night does not make a pattern impossible to copy.",
+          "Her loom is much newer than the machine in the city": "Handloom means made by hand on a loom; newness is not the reason.",
+          "The city machine cannot hold any thread at all today": "Machines do hold thread; the difference is the unique technique."
          },
-         "explanation": "Correct: unique techniques and patterns are part of handloom traditions",
+         "explanation": "The machine cannot copy it exactly because handloom traditions carry unique techniques and patterns passed down in families and regions. A machine copying shapes still misses the family's own way of weaving.",
          "anchor": "the-world-around-us-g5-ch8-l3-a1",
          "focus": -1
         },
@@ -30597,6 +30898,10 @@
           "p": 137
          }
         ],
+        "why": {
+         "Smallest producer": "Smallest producer would mean India grows less jute than every other country, while it grows more jute than any other.",
+         "Second largest producer": "Being second largest means one country grows more jute than India, but India grows more jute than any other country."
+        },
         "anchor": "the-world-around-us-g5-ch8-l5-a1",
         "focus": 3
        },
@@ -30678,6 +30983,10 @@
           "p": 141
          }
         ],
+        "why": {
+         "Round and round in a circle": "A running stitch does not travel around in a circle; the needle goes up, down, up, down in a straight line.",
+         "Side to side across the fabric": "Moving side to side across the cloth is not the running stitch, which goes up, down, up, down in a straight line."
+        },
         "anchor": "the-world-around-us-g5-ch8-l6-a1",
         "focus": 2
        },
@@ -30886,6 +31195,41 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch9-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "change",
+          "time"
+         ],
+         "prompt": "Saba meets Aparna after two years and hardly knows her. Aparna is taller and her hair is short. This shows a change that ____.",
+         "options": [
+          "Never happens, because growing taller happens slowly over time",
+          "Takes years, because growing taller happens slowly over time",
+          "Takes minutes, because growing taller happens slowly over time",
+          "Happens daily, because growing taller happens slowly over time"
+         ],
+         "answer": 1,
+         "explanation": "This change takes years, because some changes, like growing taller, happen slowly over years, while others, like the sky changing colour, happen in minutes. Two years apart is the clue.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 148
+          },
+          {
+           "ch": 9,
+           "p": 148
+          }
+         ],
+         "why": {
+          "Takes minutes, because growing taller happens slowly over time": "Minutes is too fast for growing taller; that is a sky-colour change.",
+          "Happens daily, because growing taller happens slowly over time": "Day turning to night is daily; growing taller takes years.",
+          "Never happens, because growing taller happens slowly over time": "Aparna clearly did change; Saba could see she was taller."
+         },
+         "anchor": "the-world-around-us-g5-ch9-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch9-l1-a6",
          "difficulty": 2,
@@ -30955,36 +31299,6 @@
          "focus": -1
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch9-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "change",
-          "time"
-         ],
-         "prompt": "Some changes take years. What kind of change is this?",
-         "options": [
-          "Flowers bloom in the morning",
-          "The sun appears to set",
-          "You grow taller each year",
-          "The sky changes colour"
-         ],
-         "answer": 2,
-         "explanation": "Growing taller happens slowly, over years. The other changes happen much faster.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 148
-          },
-          {
-           "ch": 9,
-           "p": 148
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch9-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch9-l1-a8",
          "difficulty": 3,
@@ -31021,7 +31335,7 @@
          ],
          "prompt": "Saba and Aparna talked about their old classroom, favourite games and new trees. What does this show about their school?",
          "options": [
-          "They had never studied there",
+          "Only the games had changed",
           "The school had closed down",
           "Many things there had changed",
           "Nothing there had changed"
@@ -31453,6 +31767,72 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch9-l2-a8",
+         "difficulty": 2,
+         "tags": [
+          "night",
+          "light"
+         ],
+         "prompt": "A place on the globe has no torchlight falling on it. Is it day or night there, and why?",
+         "options": [
+          "Night, because no light falls there",
+          "Day, because the globe is turning",
+          "Night, because the torch has moved away",
+          "Day, because the globe is bright"
+         ],
+         "answer": 0,
+         "explanation": "A place with no light falling on it has night. This is because that side of the Earth is away from the Sun, so it cannot see the Sun.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 150
+          },
+          {
+           "ch": 9,
+           "p": 150
+          }
+         ],
+         "why": {
+          "Day, because the globe is turning": "Turning alone does not decide day or night; night is when no light reaches the place.",
+          "Day, because the globe is bright": "A bright globe cannot make a place day when no light falls on it; that place is in night.",
+          "Night, because the torch has moved away": "Night comes from the Earth turning away, not from the torch moving away."
+         },
+         "anchor": "the-world-around-us-g5-ch9-l2-a1",
+         "focus": -1
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch9-l2-a5",
+         "difficulty": 2,
+         "tags": [
+          "night",
+          "sun"
+         ],
+         "prompt": "In the game, when do the children say 'night'?",
+         "options": [
+          "When the Earth stands still",
+          "When the Sun starts moving",
+          "When the Earth sees the Sun",
+          "When the Earth stops seeing the Sun"
+         ],
+         "answer": 3,
+         "explanation": "The children say night when the Earth stops seeing the Sun. This is because the Earth turns slowly away from the Sun, so it cannot see the Sun.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 150
+          }
+         ],
+         "why": {
+          "When the Earth sees the Sun": "Facing the Sun is what makes day, so night comes when the Earth turns away and cannot see it.",
+          "When the Earth stands still": "Staying in one spot is not what makes night; the Earth still turns there and night comes when it faces away.",
+          "When the Sun starts moving": "The Sun stands still at the centre; night comes from the Earth turning away, not from any movement of the Sun."
+         },
+         "anchor": "the-world-around-us-g5-ch9-l2-a1",
+         "focus": 3
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch9-l2-a6",
          "difficulty": 2,
@@ -31504,36 +31884,6 @@
          "focus": 2
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch9-l2-a8",
-         "difficulty": 2,
-         "tags": [
-          "night",
-          "light"
-         ],
-         "prompt": "A place on the globe has no torchlight falling on it. Is it day or night there, and why?",
-         "options": [
-          "Night, because no light falls there",
-          "Day, because the globe is turning",
-          "Night, because the torch has moved away",
-          "Day, because the globe is bright"
-         ],
-         "answer": 0,
-         "explanation": "A place with no light falling on it has night. This is because that side of the Earth is away from the Sun, so it cannot see the Sun.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 150
-          },
-          {
-           "ch": 9,
-           "p": 150
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch9-l2-a1",
-         "focus": -1
-        },
-        {
          "type": "truefalse",
          "id": "the-world-around-us-g5-ch9-l2-a7",
          "difficulty": 2,
@@ -31552,32 +31902,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch9-l2-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch9-l2-a5",
-         "difficulty": 2,
-         "tags": [
-          "night",
-          "sun"
-         ],
-         "prompt": "In the game, when do the children say 'night'?",
-         "options": [
-          "When the Earth stands still",
-          "When the Sun starts moving",
-          "When the Earth sees the Sun",
-          "When the Earth stops seeing the Sun"
-         ],
-         "answer": 3,
-         "explanation": "The children say night when the Earth stops seeing the Sun. This is because the Earth turns slowly away from the Sun, so it cannot see the Sun.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 150
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch9-l2-a1",
-         "focus": 3
         },
         {
          "type": "dragorder",
@@ -32040,6 +32364,42 @@
          "focus": 1
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch9-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "seas",
+          "oceans",
+          "compare"
+         ],
+         "prompt": "Ravi points at a globe and says a sea and an ocean are the same size. The globe itself shows he is wrong, because ____.",
+         "options": [
+          "Seas are usually smaller and partly enclosed by land",
+          "Oceans are usually smaller and partly enclosed by land",
+          "Seas and oceans cover no part of the Earth's surface",
+          "Land masses cover three-fourths of the Earth's surface"
+         ],
+         "answer": 0,
+         "explanation": "Ravi is wrong because seas are usually smaller than oceans and partly enclosed by land, while oceans are vast and open. On the globe, blue seas and oceans cover about three-fourths of the Earth.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 151
+          },
+          {
+           "ch": 9,
+           "p": 151
+          }
+         ],
+         "why": {
+          "Oceans are usually smaller and partly enclosed by land": "It is seas that are smaller and enclosed, not oceans.",
+          "Seas and oceans cover no part of the Earth's surface": "Blue parts are seas and oceans, and they cover most of the globe.",
+          "Land masses cover three-fourths of the Earth's surface": "Water covers about three-fourths; land masses are the remaining part."
+         },
+         "anchor": "the-world-around-us-g5-ch9-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch9-l3-a5",
          "difficulty": 2,
@@ -32089,37 +32449,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch9-l3-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch9-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "seas",
-          "oceans",
-          "compare"
-         ],
-         "prompt": "Ravi says a sea and an ocean are the same size. What does the text tell you?",
-         "options": [
-          "Seas and oceans are always the same size",
-          "Globes do not show seas or oceans",
-          "Seas are usually smaller than oceans",
-          "Oceans are usually smaller than seas"
-         ],
-         "answer": 2,
-         "explanation": "Seas are usually smaller than oceans, which means they are not the same size. This is because seas are partly enclosed by land, while oceans are vast and open water bodies.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 151
-          },
-          {
-           "ch": 9,
-           "p": 151
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch9-l3-a1",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -32552,6 +32881,37 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch9-l4-a5",
+         "difficulty": 2,
+         "tags": [
+          "themes",
+          "water"
+         ],
+         "prompt": "Which of these is one of the themes on the seasons' chart?",
+         "options": [
+          "Patterns of change",
+          "Journal notes",
+          "Time periods",
+          "Water and water bodies"
+         ],
+         "answer": 3,
+         "explanation": "Correct! Water and water bodies is one of the themes listed in the rows.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 152
+          }
+         ],
+         "why": {
+          "Time periods": "Those mark the columns of time periods, while themes like water and water bodies run along the rows.",
+          "Journal notes": "This treats what students wrote in their journals as a theme, though journals are where observations are shared before charting.",
+          "Patterns of change": "Seeing patterns of change is the purpose of the chart, while a theme names a row such as water and water bodies."
+         },
+         "anchor": "the-world-around-us-g5-ch9-l4-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch9-l4-a6",
          "difficulty": 2,
@@ -32628,32 +32988,6 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch9-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "themes",
-          "water"
-         ],
-         "prompt": "Which of these is one of the themes on the seasons' chart?",
-         "options": [
-          "Types of school bags",
-          "Names of colours",
-          "Famous cricket players",
-          "Water and water bodies"
-         ],
-         "answer": 3,
-         "explanation": "Correct! Water and water bodies is one of the themes listed in the rows.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 152
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch9-l4-a1",
-         "focus": 1
-        },
-        {
-         "type": "mcq",
          "id": "the-world-around-us-g5-ch9-l4-a9",
          "difficulty": 3,
          "tags": [
@@ -32662,10 +32996,10 @@
          ],
          "prompt": "Why do children observe nature and make a seasons' chart like this?",
          "options": [
-          "To make the journals look pretty",
-          "To keep the classroom walls busy",
+          "To compare different time periods",
+          "To fill boxes with observations",
           "To understand patterns of change",
-          "To have a test every single day"
+          "To share journal observations"
          ],
          "answer": 2,
          "explanation": "Children observe nature and make a seasons' chart to understand patterns of change. This is because sharing observations on the big chart helps the class see patterns of change in nature.",
@@ -32683,6 +33017,11 @@
            "p": 152
           }
          ],
+         "why": {
+          "To share journal observations": "Sharing journal observations is one step: students discuss and write main observations so the chart can reveal patterns of change.",
+          "To fill boxes with observations": "Filling boxes with observations is part of building the chart; the aim is seeing patterns of change across time periods and themes.",
+          "To compare different time periods": "Comparing time periods uses the columns, but the chart is made to help everyone see patterns of change."
+         },
          "anchor": "the-world-around-us-g5-ch9-l4-a1",
          "focus": -1
         },
@@ -32777,20 +33116,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A student says: 'We can skip the chart and just keep our journals shut in our bags.' What is the flaw in this claim?",
+         "prompt": "A student says, 'Skip the chart; keep our journals shut in our bags.' The flaw in this claim is that ____.",
          "options": [
-          "Shut journals cannot be shared, so the class cannot see patterns together",
-          "Journals in bags get lost more easily than charts",
-          "The chart is only for the teacher, not for students",
-          "The chart is bigger, so it needs less writing"
+          "The chart is only for the teacher and never for students",
+          "Journals in bags always get lost before the chart day",
+          "A bigger chart always needs much less writing from us",
+          "Shut journals cannot be shared to see patterns together"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Journals in bags get lost more easily than charts": "Losing journals is a worry, but it is not the main flaw in the claim.",
-          "The chart is bigger, so it needs less writing": "Size is not the reason; the chart's job is bringing observations together.",
-          "The chart is only for the teacher, not for students": "Students ask for and write observations, so the chart is for everyone."
+          "Journals in bags always get lost before the chart day": "Losing journals is possible, but it is not why the chart matters.",
+          "The chart is only for the teacher and never for students": "Everyone shares and discusses; the chart is for the whole class.",
+          "A bigger chart always needs much less writing from us": "Size is not the point; sharing observations is the point."
          },
-         "explanation": "Right. The chart brings everyone's learning together to see patterns of change.",
+         "explanation": "The flaw is that shut journals cannot be shared, because the chart brings everyone's observations together so the class can discuss them and see patterns of change. One journal alone cannot show the whole year.",
          "f": [
           "4.3",
           "4.4",
@@ -33009,21 +33348,16 @@
          "focus": -1
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch9-l5-a2",
+         "type": "truefalse",
+         "id": "the-world-around-us-g5-ch9-l5-a3",
          "difficulty": 1,
          "tags": [
-          "seasons",
-          "pattern"
+          "nature",
+          "change"
          ],
-         "prompt": "The repeating pattern of change in nature is called what?",
-         "options": [
-          "Seasons",
-          "Monsoon",
-          "Desert"
-         ],
-         "answer": 0,
-         "explanation": "Seasons are the yearly pattern in which the weather warms up, gets hot and then rains. This is because these changes follow a pattern that repeats every year.",
+         "prompt": "Nature changes slowly over the year.",
+         "answer": true,
+         "explanation": "Yes! Nature changes slowly, not all at once.",
          "src": [
           {
            "ch": 9,
@@ -33031,7 +33365,38 @@
           }
          ],
          "anchor": "the-world-around-us-g5-ch9-l5-a1",
-         "focus": 1
+         "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch9-l5-a5",
+         "difficulty": 2,
+         "tags": [
+          "weather",
+          "pattern"
+         ],
+         "prompt": "Grandmother feels the days warming, then very hot, and says rain will come soon. She is right because nature ____.",
+         "options": [
+          "Warms up, gets hot, then rains, in a repeating pattern",
+          "Gets hot, then cools down, in a repeating pattern",
+          "Rains first, then warms up, in a repeating pattern",
+          "Stays the same all year, in a repeating pattern"
+         ],
+         "answer": 0,
+         "explanation": "Grandmother is right because the weather warms up, then gets hot, and then it rains, and this pattern of seasons repeats every year. She has seen the order many times.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 155
+          }
+         ],
+         "why": {
+          "Rains first, then warms up, in a repeating pattern": "Rain comes after the hot days in this pattern, not before warming.",
+          "Gets hot, then cools down, in a repeating pattern": "Cooling down is not the next step; rain follows the hot days.",
+          "Stays the same all year, in a repeating pattern": "Nature changes slowly through the year; it does not stay the same."
+         },
+         "anchor": "the-world-around-us-g5-ch9-l5-a1",
+         "focus": -1
         },
         {
          "type": "dragorder",
@@ -33080,51 +33445,32 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch9-l5-a5",
-         "difficulty": 2,
-         "tags": [
-          "weather",
-          "pattern"
-         ],
-         "prompt": "Which shows the correct order of how the weather changes?",
-         "options": [
-          "Rains, then gets hot, then warms up",
-          "Hot, then warms up, then rains",
-          "Warms up, then gets hot, then rains"
-         ],
-         "answer": 2,
-         "explanation": "The weather warms up first, then gets hot, and then it rains. This is because nature changes slowly over the year and follows a pattern that repeats every year.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 155
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch9-l5-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
          "id": "the-world-around-us-g5-ch9-l5-a9",
          "difficulty": 3,
          "tags": [
           "monsoon",
           "snakes"
          ],
-         "prompt": "Why do snakes come out of their burrows during monsoon?",
+         "prompt": "After heavy monsoon rain, snakes are seen out in the open near their burrows. The most likely reason is that ____.",
          "options": [
-          "Their burrows get flooded",
-          "They want to find the sun",
-          "They come out to celebrate"
+          "They left to celebrate the rain with other animals",
+          "Rain water flooded their burrows, so they came out",
+          "Cold winter winds froze their burrows, so they came out",
+          "Hot sunshine dried their burrows, so they came out"
          ],
-         "answer": 0,
-         "explanation": "Yes! Flooded burrows make snakes come out during monsoon.",
+         "answer": 1,
+         "explanation": "The snakes came out because heavy rain flooded their burrows, so the dry underground home was no longer dry. Monsoon means lots of rain, not sunshine or winter cold.",
          "src": [
           {
            "ch": 9,
            "p": 156
           }
          ],
+         "why": {
+          "Hot sunshine dried their burrows, so they came out": "Monsoon brings rain, not drying sunshine.",
+          "Cold winter winds froze their burrows, so they came out": "Winter cold is a different season from the rainy monsoon.",
+          "They left to celebrate the rain with other animals": "Celebrating is a human idea; flooded burrows explain the snakes."
+         },
          "anchor": "the-world-around-us-g5-ch9-l5-a1",
          "focus": -1
         },
@@ -33395,6 +33741,26 @@
          "focus": 2
         },
         {
+         "type": "truefalse",
+         "id": "the-world-around-us-g5-ch9-l6-a3",
+         "difficulty": 1,
+         "tags": [
+          "diwali",
+          "autumn"
+         ],
+         "prompt": "Diwali is celebrated in autumn, after crops are harvested.",
+         "answer": true,
+         "explanation": "Yes! Diwali comes in autumn, after the crops have been harvested.",
+         "src": [
+          {
+           "ch": 9,
+           "p": 158
+          }
+         ],
+         "anchor": "the-world-around-us-g5-ch9-l6-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch9-l6-a6",
          "difficulty": 2,
@@ -33436,36 +33802,6 @@
          "focus": 2
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch9-l6-a5",
-         "difficulty": 2,
-         "tags": [
-          "crops",
-          "rainy",
-          "water"
-         ],
-         "prompt": "Some crops are planted in the rainy season. Why?",
-         "options": [
-          "They need less light to grow.",
-          "They need more water to grow.",
-          "They need cooler nights to grow."
-         ],
-         "answer": 1,
-         "explanation": "These crops need more water, so the rainy season suits them best.",
-         "src": [
-          {
-           "ch": 9,
-           "p": 157
-          },
-          {
-           "ch": 9,
-           "p": 157
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch9-l6-a1",
-         "focus": 1
-        },
-        {
          "type": "truefalse",
          "id": "the-world-around-us-g5-ch9-l6-a7",
          "difficulty": 2,
@@ -33502,14 +33838,15 @@
           "crops",
           "seasons"
          ],
-         "prompt": "Why do farmers grow different crops in different seasons?",
+         "prompt": "A farmer grows one crop in winter and a different crop when the rains come. He changes crops because ____.",
          "options": [
-          "Because farmers like to keep changing crops.",
-          "Because markets close in some seasons.",
-          "Because each crop grows best in its own season."
+          "Markets close in some seasons of the year for farmers",
+          "Seeds grow equally well in every season of the year",
+          "Each crop grows best in its own season of the year",
+          "Farmers simply like changing crops every few months"
          ],
          "answer": 2,
-         "explanation": "Each crop has its own season. Some like winter, some like summer heat, some need rain.",
+         "explanation": "He changes crops because each crop grows best in its own season; some like winter, some like summer heat and some need rain. Seeds that need lots of water must wait for the rains.",
          "src": [
           {
            "ch": 9,
@@ -33528,6 +33865,11 @@
            "p": 157
           }
          ],
+         "why": {
+          "Markets close in some seasons of the year for farmers": "Markets are not the reason; the crop's own season is.",
+          "Farmers simply like changing crops every few months": "Liking change does not help a crop grow; the season does.",
+          "Seeds grow equally well in every season of the year": "If seeds grew equally well always, changing crops would not matter."
+         },
          "anchor": "the-world-around-us-g5-ch9-l6-a1",
          "focus": 1
         },
@@ -33557,6 +33899,10 @@
            "p": 159
           }
          ],
+         "why": {
+          "They only change the temperature.": "This narrows seasons to temperature changes, but seasons shape everything around us.",
+          "They happen only in some places.": "This limits seasons to certain places, while seasons shape everything around us."
+         },
          "anchor": "the-world-around-us-g5-ch9-l6-a1",
          "focus": 0
         },
@@ -34167,7 +34513,7 @@
         "prompt": "A torch shines on a globe. The side of the globe facing the torch shows day. What does the dark side show?",
         "options": [
          "Morning",
-         "Rain",
+         "Day",
          "Night",
          "Evening"
         ],
@@ -34183,6 +34529,11 @@
           "p": 150
          }
         ],
+        "why": {
+         "Morning": "This treats the dark side as morning, yet once Earth turns away and cannot see the Sun, it is night.",
+         "Evening": "An evening still has the Sun in view, while the side turned away from it is in night.",
+         "Day": "Calling the dark side day assumes Earth still faces the Sun, but turning away and not seeing it makes night."
+        },
         "anchor": "the-world-around-us-g5-ch9-l2-a1",
         "focus": 2
        },
@@ -34470,7 +34821,7 @@
         "options": [
          "Because those crops grow best in winter",
          "Because those crops need more water to grow",
-         "Because those crops do not need any water",
+         "Because every crop grows best in the rains",
          "Because those crops grow best in summer heat"
         ],
         "answer": 1,
@@ -34489,6 +34840,11 @@
           "p": 157
          }
         ],
+        "why": {
+         "Because those crops grow best in winter": "Winter would be a different season from the warming and hot spell; the rains come after that heat in the repeating year.",
+         "Because those crops grow best in summer heat": "Hot weather comes before the rains, so summer heat is not the rainy season itself.",
+         "Because every crop grows best in the rains": "Saying every crop likes the rains ignores that farmers grow different crops in different seasons."
+        },
         "anchor": "the-world-around-us-g5-ch9-l6-a1",
         "focus": 1
        }
@@ -34673,6 +35029,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch10-l1-a2",
+         "difficulty": 1,
+         "tags": [
+          "earth",
+          "space"
+         ],
+         "prompt": "An astronaut looks back at Earth from high up in space. Compared with how it feels on the ground, Earth looks ____.",
+         "options": [
+          "Flat, because it is seen from very far away in space",
+          "Tiny, because it is seen from very far away in space",
+          "Square, because it is seen from very far away in space",
+          "Huge, because it is seen from very far away in space"
+         ],
+         "answer": 1,
+         "explanation": "Earth looks tiny because it is seen from high up in space, very far away, so only broad shapes of land and sea can be seen. From that distance your city or village is too small to spot.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 162
+          }
+         ],
+         "why": {
+          "Huge, because it is seen from very far away in space": "Far away things look smaller, not huge.",
+          "Flat, because it is seen from very far away in space": "Earth is a round blue ball from space, not flat like a plate.",
+          "Square, because it is seen from very far away in space": "The photo from space shows a round ball, not a square."
+         },
+         "anchor": "the-world-around-us-g5-ch10-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch10-l1-a4",
          "difficulty": 1,
@@ -34701,29 +35088,38 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l1-a2",
-         "difficulty": 1,
+         "id": "the-world-around-us-g5-ch10-l1-a7",
+         "difficulty": 2,
          "tags": [
-          "earth",
-          "space"
+          "space",
+          "earth"
          ],
-         "prompt": "You are high up in space and you look at the Earth. How does it look?",
+         "prompt": "From space, small details like your city or village cannot be seen. So what CAN you see from there?",
          "options": [
-          "Flat like a plate",
-          "Tiny",
-          "Covered with clouds only",
-          "Very big and shiny"
+          "Broad shapes of land masses and the sea",
+          "The border lines between countries",
+          "Your own city or village",
+          "The separate states and countries"
          ],
-         "answer": 1,
-         "explanation": "From high up in space, the Earth looks tiny. Well done!",
+         "answer": 0,
+         "explanation": "From space we only see broad shapes of land masses and the sea on our blue planet.",
          "src": [
+          {
+           "ch": 10,
+           "p": 162
+          },
           {
            "ch": 10,
            "p": 162
           }
          ],
+         "why": {
+          "The border lines between countries": "This assumes border lines are visible, yet from outside no border can be seen.",
+          "Your own city or village": "This assumes close-up details stay visible, but a city or village cannot be seen from high in space.",
+          "The separate states and countries": "The Earth looks completely one, so separate states and countries do not stand out from space."
+         },
          "anchor": "the-world-around-us-g5-ch10-l1-a1",
-         "focus": 0
+         "focus": 2
         },
         {
          "type": "matchpairs",
@@ -34773,36 +35169,6 @@
           }
          ],
          "anchor": "the-world-around-us-g5-ch10-l1-a5",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l1-a7",
-         "difficulty": 2,
-         "tags": [
-          "space",
-          "earth"
-         ],
-         "prompt": "From space, small details like your city or village cannot be seen. So what CAN you see from there?",
-         "options": [
-          "Broad shapes of land masses and the sea",
-          "The names of countries written on the ground",
-          "People walking in the market",
-          "The lights inside your house"
-         ],
-         "answer": 0,
-         "explanation": "From space we only see broad shapes of land masses and the sea on our blue planet.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 162
-          },
-          {
-           "ch": 10,
-           "p": 162
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch10-l1-a1",
          "focus": 2
         },
         {
@@ -35310,30 +35676,63 @@
          "focus": 2
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l2-a2",
+         "type": "truefalse",
+         "id": "the-world-around-us-g5-ch10-l2-a3",
          "difficulty": 1,
          "tags": [
-          "earth",
-          "borders"
+          "nature",
+          "boundaries"
          ],
-         "prompt": "You are far above the Earth, looking down like a bird. What do you see?",
-         "options": [
-          "Thick walls between every country",
-          "Bright painted lines on the ground",
-          "No borders or lines between countries",
-          "Big signboards naming each country"
-         ],
-         "answer": 2,
-         "explanation": "From far above the Earth, you see no borders or lines between countries. This is because nature has no boundaries, so air, water, clouds, seeds and animals move freely across the world.",
+         "prompt": "Nature has strong boundaries that stop clouds and seeds from crossing them.",
+         "answer": false,
+         "explanation": "Nature has no boundaries. Clouds and seeds travel freely wherever wind and water take them.",
          "src": [
+          {
+           "ch": 10,
+           "p": 163
+          },
           {
            "ch": 10,
            "p": 163
           }
          ],
          "anchor": "the-world-around-us-g5-ch10-l2-a1",
-         "focus": 0
+         "focus": 2
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch10-l2-a7",
+         "difficulty": 2,
+         "tags": [
+          "connected",
+          "sharing"
+         ],
+         "prompt": "Your clothes, food and toys may come from different parts of the world. This shows people are connected because they ____.",
+         "options": [
+          "All speak exactly the same language in every country",
+          "Share ideas, food, music, stories and inventions widely",
+          "All live together inside one single country on Earth",
+          "Send letters to each other carried only by the clouds"
+         ],
+         "answer": 1,
+         "explanation": "People are connected because they share ideas, food, music, stories and inventions across the world, through nature, trade and travel. They do not all speak one language or live in one country.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 163
+          },
+          {
+           "ch": 10,
+           "p": 163
+          }
+         ],
+         "why": {
+          "All speak exactly the same language in every country": "People speak many languages; sharing still connects them.",
+          "All live together inside one single country on Earth": "People live in many countries, yet things travel between them.",
+          "Send letters to each other carried only by the clouds": "Clouds drift freely, but letters are not carried by clouds."
+         },
+         "anchor": "the-world-around-us-g5-ch10-l2-a5",
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -35408,36 +35807,6 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l2-a7",
-         "difficulty": 2,
-         "tags": [
-          "connected",
-          "sharing"
-         ],
-         "prompt": "Why do people around the world feel connected to each other?",
-         "options": [
-          "Because they share ideas, food and music",
-          "Because clouds carry their letters",
-          "Because they all speak the same language",
-          "Because they all live in the same country"
-         ],
-         "answer": 0,
-         "explanation": "Yes! Ideas, food, music, stories and inventions are shared, and that connects people.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 163
-          },
-          {
-           "ch": 10,
-           "p": 163
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch10-l2-a5",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
          "id": "the-world-around-us-g5-ch10-l2-a9",
          "difficulty": 3,
          "tags": [
@@ -35449,8 +35818,8 @@
          "options": [
           "Each country should guard only its own air",
           "Care for our planet together",
-          "Wait for someone else to fix things",
-          "Build higher walls around each country"
+          "Leave care of the planet to nature alone",
+          "Let one country care for Earth for everyone"
          ],
          "answer": 1,
          "explanation": "Well thought out! Everything is linked, so we care for our planet together.",
@@ -35464,6 +35833,11 @@
            "p": 163
           }
          ],
+         "why": {
+          "Each country should guard only its own air": "Guarding only one country's air ignores that air moves freely and the planet is cared for together.",
+          "Leave care of the planet to nature alone": "Leaving care to nature alone misses that people everywhere look after Earth together as one big family.",
+          "Let one country care for Earth for everyone": "One country caring for Earth for everyone misses that the shared home is looked after together as one family."
+         },
          "anchor": "the-world-around-us-g5-ch10-l2-a5",
          "focus": 2
         },
@@ -35915,6 +36289,42 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch10-l3-a6",
+         "difficulty": 2,
+         "tags": [
+          "birds",
+          "farmers",
+          "nature"
+         ],
+         "prompt": "Pink and black rosy starlings land on a farmer's crop in winter. He should not chase them away, because they ____.",
+         "options": [
+          "Build strong nests that shade and protect his crops",
+          "Carry water from far away to pour on his crops",
+          "Eat locusts and grasshoppers that harm his crops",
+          "Eat the ripe grain before pests can reach his crops"
+         ],
+         "answer": 2,
+         "explanation": "He should let them stay because rosy starlings eat locusts and grasshoppers, which are pests on crops, so the birds help the farmer. Chasing them away would help the pests instead.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 164
+          },
+          {
+           "ch": 10,
+           "p": 164
+          }
+         ],
+         "why": {
+          "Carry water from far away to pour on his crops": "The birds do not carry water to fields.",
+          "Build strong nests that shade and protect his crops": "Nests do not protect crops; eating pests is the help.",
+          "Eat the ripe grain before pests can reach his crops": "They eat the pests, not the farmer's grain."
+         },
+         "anchor": "the-world-around-us-g5-ch10-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "the-world-around-us-g5-ch10-l3-a5",
          "difficulty": 2,
@@ -35962,36 +36372,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch10-l3-a7",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l3-a6",
-         "difficulty": 2,
-         "tags": [
-          "birds",
-          "farmers",
-          "nature"
-         ],
-         "prompt": "Why are rosy starlings good news for farmers?",
-         "options": [
-          "They carry water to the fields",
-          "They build nests that protect crops",
-          "They eat locusts and grasshoppers that harm crops"
-         ],
-         "answer": 2,
-         "explanation": "Right! By eating pests on crops, these birds help farmers.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 164
-          },
-          {
-           "ch": 10,
-           "p": 164
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch10-l3-a1",
-         "focus": 1
         },
         {
          "type": "dragorder",
@@ -36382,6 +36762,37 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch10-l4-a2",
+         "difficulty": 1,
+         "tags": [
+          "chilli",
+          "south-america"
+         ],
+         "prompt": "Long ago, where were chilli plants found?",
+         "options": [
+          "Only in South America",
+          "Only in India",
+          "Only in Africa",
+          "Only in Portugal"
+         ],
+         "answer": 0,
+         "explanation": "Long ago, chilli plants grew only in South America. This is because they grew there before travellers from Portugal carried them to India about 400 to 500 years ago.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 167
+          }
+         ],
+         "why": {
+          "Only in Africa": "That places chillies in the wrong continent; long ago their plants grew only in South America.",
+          "Only in India": "Chillies reached India later, when Portuguese travellers carried the plants from South America.",
+          "Only in Portugal": "Portugal is where the travellers came from, while the chilli plants themselves grew in South America."
+         },
+         "anchor": "the-world-around-us-g5-ch10-l4-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "the-world-around-us-g5-ch10-l4-a4",
          "difficulty": 1,
@@ -36407,27 +36818,33 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l4-a2",
-         "difficulty": 1,
+         "id": "the-world-around-us-g5-ch10-l4-a5",
+         "difficulty": 2,
          "tags": [
-          "chilli",
-          "south-america"
+          "spice",
+          "black-pepper",
+          "chilli"
          ],
-         "prompt": "Long ago, where were chilli plants found?",
+         "prompt": "Meera says chilli must be an Indian plant because Indian food is so spicy. Her friend should correct her by saying ____.",
          "options": [
-          "Only in South America",
-          "Only in India",
-          "Only in Africa",
-          "Only in Portugal"
+          "India is where chillies first grew, long before ships sailed",
+          "Chillies grew everywhere and never travelled at all",
+          "Chillies grew in Portugal and reached India last year",
+          "Chillies grew in South America and reached India later"
          ],
-         "answer": 0,
-         "explanation": "Long ago, chilli plants grew only in South America. This is because they grew there before travellers from Portugal carried them to India about 400 to 500 years ago.",
+         "answer": 3,
+         "explanation": "The friend is right to correct her because chilli plants grew only in South America long ago, and travellers from Portugal carried them to India 400 to 500 years ago. India loved chillies so much that food without them feels strange now.",
          "src": [
           {
            "ch": 10,
            "p": 167
           }
          ],
+         "why": {
+          "India is where chillies first grew, long before ships sailed": "The journey went the other way: South America to India.",
+          "Chillies grew in Portugal and reached India last year": "Portugal carried the chillies; they first grew in South America.",
+          "Chillies grew everywhere and never travelled at all": "Chillies did travel, which is how they reached Indian kitchens."
+         },
          "anchor": "the-world-around-us-g5-ch10-l4-a1",
          "focus": 0
         },
@@ -36481,33 +36898,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch10-l4-a6",
          "focus": 1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l4-a5",
-         "difficulty": 2,
-         "tags": [
-          "spice",
-          "black-pepper",
-          "chilli"
-         ],
-         "prompt": "Before chillies arrived in India, which spice did people use to make food tasty?",
-         "options": [
-          "Black pepper",
-          "Salt from the sea",
-          "Jaggery",
-          "Sugar"
-         ],
-         "answer": 0,
-         "explanation": "Black pepper was the spice people used before chillies reached India.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 167
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch10-l4-a1",
-         "focus": 2
         },
         {
          "type": "dragorder",
@@ -36907,15 +37297,15 @@
           "marigold",
           "mexico"
          ],
-         "prompt": "Where does the marigold flower come from?",
+         "prompt": "Marigolds are seen in temples, homes, weddings and Diwali all over India. Still, the flower first grew in ____.",
          "options": [
-          "Mexico",
-          "Brazil",
-          "India",
-          "Portugal"
+          "Brazil, because it travelled across the world to India",
+          "Mexico, because it travelled across the world to India",
+          "India, because it travelled across the world to India",
+          "Portugal, because it travelled across the world to India"
          ],
-         "answer": 0,
-         "explanation": "The marigold is from Mexico. Later it travelled all the way to India.",
+         "answer": 1,
+         "explanation": "The marigold first grew in Mexico, because seeing it everywhere in India today only shows people love using it now. Long ago it travelled across the world and reached India, where its colours meant warmth and celebration.",
          "src": [
           {
            "ch": 10,
@@ -36926,8 +37316,13 @@
            "p": 170
           }
          ],
+         "why": {
+          "India, because it travelled across the world to India": "Being loved in India now does not mean it started in India.",
+          "Brazil, because it travelled across the world to India": "Brazil is where Indian cows went; marigolds came from Mexico.",
+          "Portugal, because it travelled across the world to India": "Portugal carried chillies and cows; marigolds came from Mexico."
+         },
          "anchor": "the-world-around-us-g5-ch10-l5-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -37022,6 +37417,43 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch10-l5-a8",
+         "difficulty": 3,
+         "tags": [
+          "cows",
+          "breeds",
+          "brazil",
+          "milk"
+         ],
+         "prompt": "Portuguese traders took Indian cows to Brazil long ago. Today those cows matter to Brazil because they ____.",
+         "options": [
+          "Are kept only for stamps and coins and give no milk",
+          "Grew in number and now give Brazil most of its milk",
+          "Were sent back to India and give India most of its milk",
+          "Stayed very few and give Brazil almost none of its milk"
+         ],
+         "answer": 1,
+         "explanation": "They matter because the Indian cows settled in Brazil, grew in number over time, and now give Brazil most of its milk. Three Indian breeds give more than three-fourths of it.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 171
+          },
+          {
+           "ch": 10,
+           "p": 171
+          }
+         ],
+         "why": {
+          "Stayed very few and give Brazil almost none of its milk": "Their numbers grew, not stayed very few.",
+          "Were sent back to India and give India most of its milk": "The cows stayed in Brazil; they were not sent back.",
+          "Are kept only for stamps and coins and give no milk": "They give most of Brazil's milk, not none at all."
+         },
+         "anchor": "the-world-around-us-g5-ch10-l5-a1",
+         "focus": 2
+        },
+        {
          "type": "dragorder",
          "id": "the-world-around-us-g5-ch10-l5-a9",
          "difficulty": 3,
@@ -37059,38 +37491,6 @@
          ],
          "anchor": "the-world-around-us-g5-ch10-l5-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "cows",
-          "breeds",
-          "brazil",
-          "milk"
-         ],
-         "prompt": "More than three-fourths of Brazil's milk comes from three Indian cow breeds. Which three?",
-         "options": [
-          "Ongole, Red Sindhi and Gir",
-          "Kankrej, Ongole and Hallikar",
-          "Gir, Sahiwal and Tharparkar",
-          "Gir, Kankrej and Ongole"
-         ],
-         "answer": 3,
-         "explanation": "The three breeds are Gir, Kankrej and Ongole. They give Brazil most of its milk.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 171
-          },
-          {
-           "ch": 10,
-           "p": 171
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch10-l5-a1",
-         "focus": 3
         },
         {
          "type": "mcq",
@@ -37481,33 +37881,55 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l6-a2",
+         "type": "truefalse",
+         "id": "the-world-around-us-g5-ch10-l6-a3",
          "difficulty": 1,
          "tags": [
-          "vasudhaiva kutumbakam",
-          "family"
+          "earth",
+          "life"
          ],
-         "prompt": "What does the saying 'Vasudhaiva Kutumbakam' mean?",
-         "options": [
-          "The world is one family",
-          "Games have one winner",
-          "Rivers all flow one way",
-          "The sky is one roof"
-         ],
-         "answer": 0,
-         "explanation": "'Vasudhaiva Kutumbakam' means the world is one family. This is because all people, animals, plants and ideas travel, mix and grow together in Earth's living web of life.",
+         "prompt": "Earth is the only planet we know that has life.",
+         "answer": true,
+         "explanation": "Yes! That is why caring for Earth matters so much.",
          "src": [
           {
            "ch": 10,
-           "p": 173
-          },
-          {
-           "ch": 10,
-           "p": 173
+           "p": 174
           }
          ],
          "anchor": "the-world-around-us-g5-ch10-l6-a1",
+         "focus": 0
+        },
+        {
+         "type": "mcq",
+         "id": "the-world-around-us-g5-ch10-l6-a7",
+         "difficulty": 2,
+         "tags": [
+          "respect",
+          "care",
+          "love"
+         ],
+         "prompt": "When we see the world as one family, what do we learn to live with?",
+         "options": [
+          "Respect only for people",
+          "Travel and mixing together",
+          "Care only for family",
+          "Respect, care and love"
+         ],
+         "answer": 3,
+         "explanation": "When we see the world as one family, we learn to live with respect, care and love. This is because all people, animals, trees, rivers, air and sky belong to Earth's family and share the same home.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 174
+          }
+         ],
+         "why": {
+          "Travel and mixing together": "Travel and mixing describe what people, animals, plants and ideas do, while the one-family view teaches respect, care and love.",
+          "Care only for family": "Earth's family includes all people, animals, trees, rivers, air and sky, so care is not only for one's own family.",
+          "Respect only for people": "Respect, care and love belong across Earth's family, which includes animals, trees, rivers, air and sky as well as people."
+         },
+         "anchor": "the-world-around-us-g5-ch10-l6-a6",
          "focus": 2
         },
         {
@@ -37567,33 +37989,6 @@
         },
         {
          "type": "mcq",
-         "id": "the-world-around-us-g5-ch10-l6-a7",
-         "difficulty": 2,
-         "tags": [
-          "respect",
-          "care",
-          "love"
-         ],
-         "prompt": "When we see the world as one family, what do we learn to live with?",
-         "options": [
-          "Maps, clocks and rules",
-          "Speed, power and prizes",
-          "Money, gold and silver",
-          "Respect, care and love"
-         ],
-         "answer": 3,
-         "explanation": "When we see the world as one family, we learn to live with respect, care and love. This is because all people, animals, trees, rivers, air and sky belong to Earth's family and share the same home.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 174
-          }
-         ],
-         "anchor": "the-world-around-us-g5-ch10-l6-a6",
-         "focus": 2
-        },
-        {
-         "type": "mcq",
          "id": "the-world-around-us-g5-ch10-l6-a9",
          "difficulty": 3,
          "tags": [
@@ -37605,7 +38000,7 @@
          "options": [
           "Each other, all of us",
           "Only her own family",
-          "Nobody else at all",
+          "Only animals and birds",
           "Only the tree she waters"
          ],
          "answer": 0,
@@ -37620,6 +38015,11 @@
            "p": 174
           }
          ],
+         "why": {
+          "Only the tree she waters": "Watering the tree is one act of care within a family that also includes people, animals, rivers, air and sky.",
+          "Only her own family": "The Earth family reaches past one household to all people, animals, trees, rivers, air and sky.",
+          "Only animals and birds": "Animals and birds share Earth's family with people, trees, rivers, air and sky, so care reaches beyond them."
+         },
          "anchor": "the-world-around-us-g5-ch10-l6-a6",
          "focus": -1
         },
@@ -38254,20 +38654,20 @@
           "case"
          ],
          "context": "Meera helps her grandmother string bright orange and yellow marigolds for Diwali. She notices the same flowers at the temple, at a neighbour's wedding, and in market stalls everywhere. Her cousin Joao lives in Brazil. He tells her that most of his country's milk comes from cows whose ancestors came from India, and that these cows appear on Brazilian stamps and coins. Meera wonders how the two countries share so much.",
-         "prompt": "Joao's teacher asks the class why Brazil's milk depends so much on three Indian cow breeds. What should Joao say?",
+         "prompt": "Joao's teacher asks why Brazil's milk depends so much on Indian cow breeds. Joao should say it is because ____.",
          "options": [
-          "Because the cows were brought to Brazil only a few years ago.",
-          "Because Brazil has no other cows besides these three breeds.",
-          "Because the pictures on stamps and coins make people buy more milk.",
-          "Because the Indian cows settled well in Brazil, gave plenty of milk, and their numbers grew over time."
+          "Pictures on stamps and coins make people buy more milk daily",
+          "The cows arrived in Brazil only a few years ago from India",
+          "Brazil has no other cows at all besides these Indian breeds",
+          "The cows settled well, gave plenty of milk, and grew in number"
          ],
          "answer": 3,
          "why": {
-          "Because Brazil has no other cows besides these three breeds.": "Wrong: Brazil has other cows; the point is that these three breeds give most of the milk.",
-          "Because the pictures on stamps and coins make people buy more milk.": "Wrong: stamps and coins honour the cows; they do not cause the milk supply.",
-          "Because the cows were brought to Brazil only a few years ago.": "Wrong: the cows were taken to Brazil long ago, not recently."
+          "The cows arrived in Brazil only a few years ago from India": "They were taken long ago, not a few years ago.",
+          "Brazil has no other cows at all besides these Indian breeds": "Brazil has other cows; these breeds give most of the milk.",
+          "Pictures on stamps and coins make people buy more milk daily": "Stamps do not make cows give milk; settling and growing did."
          },
-         "explanation": "Correct: the cows were strong, gave good milk, did not mind the weather, and grew in number over time.",
+         "explanation": "Joao should say the Indian cows settled well in Brazil, gave plenty of milk and grew in number over time, because that is how three breeds came to give most of Brazil's milk. They did not arrive only a few years ago.",
          "anchor": "the-world-around-us-g5-ch10-l5-a1",
          "focus": -1
         }
@@ -38290,7 +38690,7 @@
         ],
         "prompt": "Astronauts look at the Earth from space. What does our planet look like to them?",
         "options": [
-         "Flat like a plate",
+         "Dotted with cities and villages",
          "Hidden behind thick clouds",
          "Covered in border lines",
          "Tiny, with broad shapes of land and sea"
@@ -38307,6 +38707,11 @@
           "p": 162
          }
         ],
+        "why": {
+         "Covered in border lines": "Country borders would have to show from orbit, but no border at all can be seen from outside.",
+         "Dotted with cities and villages": "Cities and villages cannot be seen from space; only broad shapes of land and sea appear there.",
+         "Hidden behind thick clouds": "The blue planet shows broad shapes of land and sea from space, so thick clouds do not hide it."
+        },
         "anchor": "the-world-around-us-g5-ch10-l1-a1",
         "focus": 2
        },
@@ -38425,8 +38830,8 @@
         "prompt": "Rosy starlings visit India every winter. How do they help farmers?",
         "options": [
          "By carrying seeds on their feathers",
-         "By singing to the crops",
-         "By bringing rain with them",
+         "By flying in big groups",
+         "By arriving every winter",
          "By eating locusts and grasshoppers"
         ],
         "answer": 3,
@@ -38445,6 +38850,11 @@
           "p": 164
          }
         ],
+        "why": {
+         "By carrying seeds on their feathers": "The help to farmers comes from eating locusts and grasshoppers, rather than from seeds carried on feathers.",
+         "By flying in big groups": "Flying in big groups is how rosy starlings travel, while their help to farmers comes from eating locusts and grasshoppers.",
+         "By arriving every winter": "Coming every winter is when rosy starlings reach India; their help to farmers comes from eating locusts and grasshoppers."
+        },
         "anchor": "the-world-around-us-g5-ch10-l3-a1",
         "focus": 0
        },
@@ -38579,6 +38989,11 @@
           "p": 174
          }
         ],
+        "why": {
+         "The world is a market": "Trade and travel connect people across the world, but the ancient saying means the world is one family, not a market.",
+         "The world is a school": "The saying means all people belong to the world as one family, rather than forming a school.",
+         "The world is a race": "All people, animals, plants, rivers, air and sky belong to Earth's family, rather than competing in a race."
+        },
         "anchor": "the-world-around-us-g5-ch10-l6-a1",
         "focus": 2
        },

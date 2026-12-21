@@ -210,37 +210,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g7-ch1-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "family",
-          "village"
-         ],
-         "prompt": "Which words tell you that Jahnavi lives near the sea?",
-         "options": [
-          "worked on the farm",
-          "bright and hopeful",
-          "a coastal village",
-          "three brothers"
-         ],
-         "answer": 2,
-         "explanation": "Coastal means beside the sea, so 'a coastal village' tells us where Jahnavi lives. Brothers, farm work and being hopeful tell us about her family and character, not about the sea.",
-         "src": [
-          {
-           "ch": 1,
-           "p": 1
-          }
-         ],
-         "why": {
-          "three brothers": "This tells us about her family, not about the sea.",
-          "worked on the farm": "This tells us what her parents do, not where her village lies.",
-          "bright and hopeful": "This describes her character, not her home."
-         },
-         "anchor": "english-g7-ch1-l1-a1",
-         "focus": 2
-        },
-        {
          "type": "fillblank",
          "id": "english-g7-ch1-l1-a4",
          "difficulty": 1,
@@ -259,6 +228,26 @@
            "ch": 1,
            "p": 3
           },
+          {
+           "ch": 1,
+           "p": 3
+          }
+         ],
+         "anchor": "english-g7-ch1-l1-a1",
+         "focus": 0
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g7-ch1-l1-a3",
+         "difficulty": 1,
+         "tags": [
+          "dream",
+          "school"
+         ],
+         "prompt": "Jahnavi dreamed of going to school.",
+         "answer": true,
+         "explanation": "Her dream was to go to school. She hoped to learn there.",
+         "src": [
           {
            "ch": 1,
            "p": 3
@@ -477,20 +466,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "The River says it must hurry towards the sea. The moon always travels towards the sea. What can we work out from this?",
+         "prompt": "The River hurries towards the sea, and the moon also travels towards the sea. What do they share?",
          "options": [
-          "They turn around before reaching sea.",
-          "They always travel towards different places.",
-          "They move towards the same place.",
-          "They move with the very same speed."
+          "They move towards the same place",
+          "They travel towards different places",
+          "They move at exactly the same speed",
+          "They turn back before reaching the sea"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "They move with the very same speed.": "This mistake confuses a shared place with a shared speed.",
-          "They turn around before reaching sea.": "This mistake contradicts their stated movement towards the sea.",
-          "They always travel towards different places.": "This mistake ignores that both travel towards the sea."
+          "They move at exactly the same speed": "Sharing a direction does not mean sharing a speed.",
+          "They turn back before reaching the sea": "Both travel towards the sea, not away from it.",
+          "They travel towards different places": "Both are headed for the sea, so the place is the same."
          },
-         "explanation": "Both the River and the moon travel towards the sea.",
+         "explanation": "Because both the River and the moon travel towards the sea, they share a destination, so we cannot claim they share a speed.",
          "f": [
           "1.10",
           "1.11"
@@ -555,20 +544,20 @@
           "deep",
           "infer situation"
          ],
-         "prompt": "Jahnavi's parents work on the farm. Her mother says she is too small for school and might go later. What can we work out?",
+         "prompt": "Jahnavi dreams of school, but her mother says she is too small and might go later. What is the mother's position?",
          "options": [
-          "Her mother thinks school is completely wrong.",
-          "Her school dream is strong but delayed.",
-          "Her school dream is weak and fading.",
-          "Her parents already sent her to school."
+          "School can wait until Jahnavi is older",
+          "School is wrong for girls altogether",
+          "School should begin for her today",
+          "School matters less than farm work"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Her school dream is weak and fading.": "This mistake treats a delay as proof that her dream is fading.",
-          "Her parents already sent her to school.": "This mistake confuses speaking about school with attending it.",
-          "Her mother thinks school is completely wrong.": "This mistake turns her mother's worry about age into rejection of school."
+          "School is wrong for girls altogether": "Saying 'later' is a delay, not a ban on girls' schooling.",
+          "School should begin for her today": "Her mother says she is too small, so not today.",
+          "School matters less than farm work": "The reason given is her age, not the farm work."
          },
-         "explanation": "Jahnavi strongly wants school, but her mother delays her.",
+         "explanation": "Because her mother says Jahnavi is too small and might go later, she is delaying school, so the dream is postponed rather than refused.",
          "f": [
           "1.1",
           "1.3",
@@ -809,36 +798,24 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g7-ch1-l2-a2",
+         "type": "truefalse",
+         "id": "english-g7-ch1-l2-a3",
          "difficulty": 1,
          "tags": [
           "river",
-          "school"
+          "girls"
          ],
-         "title": "The River’s Advice",
-         "prompt": "The River tells Jahnavi to slip into the school and listen. Why does it give her this advice?",
-         "options": [
-          "So she can learn by listening without being seen.",
-          "So she can keep her feet dry on the way.",
-          "So she can find her brothers in the school.",
-          "So she can meet the children before class."
-         ],
-         "answer": 0,
-         "explanation": "The River wants Jahnavi to learn, so it tells her to slip in and listen quietly. Its remark about wet feet was about going by the river, not a reason to enter the school, and the lesson does not say she went to meet the children or her brothers.",
+         "prompt": "The River said little girls could do as much as little boys.",
+         "answer": true,
+         "explanation": "The River said that little girls could do as much as little boys.",
          "src": [
           {
            "ch": 1,
            "p": 4
           }
          ],
-         "why": {
-          "So she can keep her feet dry on the way.": "The wet feet came from going by the river, not from entering the school.",
-          "So she can meet the children before class.": "She feared the children; meeting them was not the aim.",
-          "So she can find her brothers in the school.": "The lesson does not say her brothers were at the school."
-         },
          "anchor": "english-g7-ch1-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -1029,20 +1006,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "The River tells Jahnavi to slip into the school and listen. What good might come from listening?",
+         "prompt": "The River advises Jahnavi to slip into school and listen rather than demand a place. What might listening win her?",
          "options": [
-          "She may learn how the river makes boats.",
-          "She may find the school beside a ship.",
-          "She may hear children telling her to leave.",
-          "The teacher may let Jahnavi stay in school."
+          "The children may ask her to leave",
+          "The River may carry her to a ship",
+          "The school may move beside the river",
+          "The teacher may let her stay and learn"
          ],
          "answer": 3,
          "why": {
-          "She may learn how the river makes boats.": "This wrongly thinks the river makes boats.",
-          "She may find the school beside a ship.": "This wrongly puts a ship beside the school.",
-          "She may hear children telling her to leave.": "This wrongly thinks listening will lead to being sent away."
+          "The children may ask her to leave": "Listening quietly is meant to win a place, not expulsion.",
+          "The River may carry her to a ship": "The ship is Chandu's promise, not the River's advice.",
+          "The school may move beside the river": "The school stays where it is; Jahnavi goes to it."
          },
-         "explanation": "The River hopes the teacher may let her stay.",
+         "explanation": "Because slipping in to listen shows Jahnavi's eagerness without forcing the issue, the teacher may let her stay, so listening is her way into school.",
          "f": [
           "2.4",
           "2.5"
@@ -1068,20 +1045,20 @@
           "deep",
           "word context"
          ],
-         "prompt": "Chandu says he can take Jahnavi to see a ship. A child sees one on the water. What is the child seeing?",
+         "prompt": "The River warns Jahnavi her feet would get wet, then advises her to slip into school and listen. What does its advice do?",
          "options": [
-          "A small animal that lives close to water.",
-          "A school building beside the river.",
-          "A lizard that is hiding near a boat.",
-          "A boat that is much larger than usual."
+          "Tells her to stay away from school",
+          "Promises the teacher will accept her",
+          "Says girls should learn less than boys",
+          "Helps with her journey and with starting school"
          ],
          "answer": 3,
          "why": {
-          "A small animal that lives close to water.": "This mistakes a large boat for a small animal.",
-          "A school building beside the river.": "This mistakes a boat on the water for a school building.",
-          "A lizard that is hiding near a boat.": "This mistakes a large boat for a hiding lizard."
+          "Tells her to stay away from school": "It advises her to slip into school, not stay away.",
+          "Promises the teacher will accept her": "The teacher still had to talk with her father.",
+          "Says girls should learn less than boys": "It said girls could do as much as boys."
          },
-         "explanation": "The story describes ships as very large boats.",
+         "explanation": "The River helps in two ways, because it warns her about wet feet and also encourages her to slip into school and listen.",
          "f": [
           "2.8",
           "2.9"
@@ -1097,7 +1074,7 @@
           }
          ],
          "anchor": "english-g7-ch1-l2-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -1107,20 +1084,20 @@
           "deep",
           "infer purpose"
          ],
-         "prompt": "Jahnavi is not afraid of a lizard or snake. Why does the River point this out?",
+         "prompt": "Jahnavi fears the school children, yet she is not afraid of a lizard or snake. Why does the River remind her of that?",
          "options": [
-          "The River wants her to try school despite fear.",
-          "The River wants her to fear every river animal.",
-          "The River wants her to avoid all children.",
-          "The River wants her to stay beside the river."
+          "To warn her about animals near school",
+          "To show she already has courage she can use",
+          "To make her avoid the other children",
+          "To keep her beside the river instead"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "The River wants her to fear every river animal.": "This wrongly turns the comparison into advice to fear animals.",
-          "The River wants her to avoid all children.": "This wrongly treats the comparison as advice to avoid children.",
-          "The River wants her to stay beside the river.": "This wrongly assumes the River wants Jahnavi to stay there."
+          "To warn her about animals near school": "The River is encouraging her, not warning her off.",
+          "To make her avoid the other children": "She must face the children to enter school.",
+          "To keep her beside the river instead": "The River wants her to try school, not stay away."
          },
-         "explanation": "It helps Jahnavi face her school fear.",
+         "explanation": "Because Jahnavi already faces a lizard and snake without fear, she has courage she can use at school, so the River points to strength she already has.",
          "f": [
           "2.6",
           "2.7",
@@ -1141,7 +1118,7 @@
           }
          ],
          "anchor": "english-g7-ch1-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -1151,20 +1128,20 @@
           "deep",
           "infer action"
          ],
-         "prompt": "The teacher promises to discuss Jahnavi's schooling with her father. What does this suggest will happen?",
+         "prompt": "The teacher promises to discuss Jahnavi's schooling with her father, rather than deciding alone. What will the discussion do?",
          "options": [
-          "The teacher will let her stay without asking.",
-          "The teacher will ask the river to choose for her.",
-          "The teacher will hear her father's wishes about school.",
-          "The teacher will send her away without any discussion."
+          "Ask the River to choose for Jahnavi",
+          "Send Jahnavi away before anyone talks",
+          "Let Jahnavi stay without anyone being asked",
+          "Hear her father's wishes about her schooling"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "The teacher will send her away without any discussion.": "This wrongly treats the promise as an immediate rejection.",
-          "The teacher will let her stay without asking.": "This wrongly assumes the teacher will not discuss it with her father.",
-          "The teacher will ask the river to choose for her.": "This wrongly assumes the river will make the choice."
+          "Let Jahnavi stay without anyone being asked": "A discussion means someone is asked, not bypassed.",
+          "Ask the River to choose for Jahnavi": "The River encouraged her; it does not choose for her.",
+          "Send Jahnavi away before anyone talks": "A promised discussion is not an immediate rejection."
          },
-         "explanation": "Discussing schooling includes hearing her father's wishes.",
+         "explanation": "Discussing her schooling with her father means hearing his wishes, because the teacher has not decided alone.",
          "f": [
           "2.11"
          ],
@@ -1185,20 +1162,20 @@
           "deep",
           "infer idea"
          ],
-         "prompt": "The River says little girls can do as much as little boys. Jahnavi's mother supports girls' education. What shared idea do they support?",
+         "prompt": "The River says little girls can do as much as little boys. Which school idea follows from that?",
          "options": [
-          "Girls should learn only beside boys.",
-          "Girls can learn and go to school.",
-          "Girls should stop going to school.",
-          "School belongs only to little boys."
+          "Girls should wait until boys finish school",
+          "Girls should learn only beside the river",
+          "Girls belong in school just as boys do",
+          "Girls can learn but should not read"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Girls should learn only beside boys.": "This wrongly limits girls' learning to boys.",
-          "Girls should stop going to school.": "This wrongly turns support for girls into a demand to stop learning.",
-          "School belongs only to little boys.": "This wrongly claims that only boys belong at school."
+          "Girls should learn only beside the river": "Learning belongs in school, not only by the river.",
+          "Girls should wait until boys finish school": "Doing as much as boys means not waiting behind them.",
+          "Girls can learn but should not read": "Jahnavi dreams of learning to read, so reading is included."
          },
-         "explanation": "Both ideas support girls learning at school.",
+         "explanation": "Because little girls can do as much as little boys, girls belong in school just as boys do, so schooling is not only for boys.",
          "f": [
           "2.3",
           "2.12"
@@ -1645,20 +1622,20 @@
           "deep",
           "infer lesson"
          ],
-         "prompt": "The spider kept climbing after it fell. What did King Bruce learn from this?",
+         "prompt": "King Bruce has failed many times and feels like giving up, then watches the spider climb again. What lesson does he take?",
          "options": [
-          "That only spiders can succeed",
-          "That he should try again",
-          "That spiders are royal rulers",
-          "That he should remove his crown"
+          "He should give up his great deed",
+          "He should make another attempt himself",
+          "Only spiders can succeed after falling",
+          "A crown alone will bring him success"
          ],
          "answer": 1,
          "why": {
-          "That spiders are royal rulers": "This wrongly treats the spider as a royal ruler.",
-          "That he should remove his crown": "This wrongly makes his crown part of his decision.",
-          "That only spiders can succeed": "This wrongly limits success to spiders, while King Bruce succeeded."
+          "Only spiders can succeed after falling": "The spider is an example for Bruce, not a limit on him.",
+          "A crown alone will bring him success": "His crown did not make his earlier attempts succeed.",
+          "He should give up his great deed": "The spider's example pushes him away from giving up."
          },
-         "explanation": "The spider's example encouraged him to try again.",
+         "explanation": "Because the spider kept climbing after falling, Bruce takes hope from its example, so he decides to try again himself.",
          "f": [
           "3.7",
           "3.11",
@@ -1679,7 +1656,7 @@
           }
          ],
          "anchor": "english-g7-ch1-l3-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -1689,20 +1666,20 @@
           "deep",
           "infer character"
          ],
-         "prompt": "The spider often fell but tried again. It made nine attempts and one more. What kind of creature does this show?",
+         "prompt": "The spider falls again and again, yet keeps climbing. Which word pair fits it best?",
          "options": [
-          "A weak and careless creature",
-          "A brave and determined creature",
-          "A selfish and proud creature",
-          "A lonely and frightened creature"
+          "Brave and determined",
+          "Selfish and proud",
+          "Lonely and frightened",
+          "Weak and careless"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "A weak and careless creature": "This mistakes falling for weakness, but the spider tried again.",
-          "A lonely and frightened creature": "This confuses trying again with loneliness or fear.",
-          "A selfish and proud creature": "This confuses its effort to reach home with selfishness or pride."
+          "Weak and careless": "A careless creature would not keep trying after falling.",
+          "Selfish and proud": "Nothing shows the spider thinking only of itself.",
+          "Lonely and frightened": "Fright would stop the climbing, not continue it."
          },
-         "explanation": "Repeated tries after falling show bravery and determination.",
+         "explanation": "Because the spider made attempt after attempt despite falling, it shows bravery and determination, so weak or frightened do not fit.",
          "f": [
           "3.7",
           "3.8",
@@ -1728,7 +1705,7 @@
           }
          ],
          "anchor": "english-g7-ch1-l3-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -1738,20 +1715,20 @@
           "deep",
           "apply lesson"
          ],
-         "prompt": "The spider fell and tried again. A child falls while learning to ride. What should the child do next?",
+         "prompt": "King Bruce felt like giving up, but the spider's brave example gave him hope. A child falls while learning to ride. What fits the spider's lesson?",
          "options": [
-          "Give up riding after this fall",
           "Blame the bicycle for the fall",
-          "Stop riding for the whole day",
-          "Try again with a brave heart"
+          "Get up and try riding again",
+          "Give up riding after one fall",
+          "Wait until riding feels easy"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Stop riding for the whole day": "This mistakes one fall for a reason to stop trying.",
-          "Give up riding after this fall": "This repeats the wrong idea that failure should end the effort.",
-          "Blame the bicycle for the fall": "This wrongly treats the fall as someone else's fault."
+          "Give up riding after one fall": "One fall is where the lesson starts, not where effort ends.",
+          "Blame the bicycle for the fall": "Blaming the bicycle does not get the child riding again.",
+          "Wait until riding feels easy": "Waiting for ease avoids the brave try the spider showed."
          },
-         "explanation": "The spider's example shows the value of trying again.",
+         "explanation": "Trying again fits, because the spider's brave example gave King Bruce hope after he felt like giving up.",
          "f": [
           "3.7",
           "3.11",
@@ -1772,7 +1749,7 @@
           }
          ],
          "anchor": "english-g7-ch1-l3-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -2249,20 +2226,20 @@
           "deep",
           "identify metaphor"
          ],
-         "prompt": "A poem says, ‘The ant’s courage was a flame.’ The ant’s courage and a flame are unlike things. What does the line do?",
+         "prompt": "'The ant's courage was a flame' uses no 'like' or 'as'. Why is it still a comparison?",
          "options": [
-          "It tells a short story.",
-          "It makes an implied comparison.",
-          "It makes a plain explanation.",
-          "It joins two separate ideas."
+          "It joins two ideas with a joining word",
+          "It tells the ant's story in order",
+          "It links unlike things directly, as a metaphor",
+          "It explains courage in plain words only"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "It makes a plain explanation.": "This mistake treats a metaphor as a literal explanation.",
-          "It tells a short story.": "This mistake confuses a metaphor with a narrative style.",
-          "It joins two separate ideas.": "This mistake confuses a metaphor with a transition word."
+          "It tells the ant's story in order": "Telling events in order is narrative, not comparison.",
+          "It joins two ideas with a joining word": "No joining word does the comparing here.",
+          "It explains courage in plain words only": "Calling courage a flame is an image, not plain explanation."
          },
-         "explanation": "It compares unlike things without using like or as.",
+         "explanation": "Because a metaphor compares unlike things without needing 'like' or 'as', courage can be called a flame directly, so the comparison still works.",
          "f": [
           "4.2",
           "4.3"
@@ -2288,20 +2265,20 @@
           "deep",
           "recognize metaphor"
          ],
-         "prompt": "A poem says, ‘Her hope burned inside her.’ No word like or as appears. What can the poem still do?",
+         "prompt": "A poem says, ‘Her hope burned inside her,’ with no ‘like’ or ‘as’. How does the line work?",
          "options": [
-          "It can explain two plain facts.",
-          "It can tell a longer story.",
-          "It can join two ideas.",
-          "It can compare unlike things."
+          "It tells the story in time order",
+          "It lists sounds the hope makes",
+          "It compares hope to a fire directly",
+          "It compares hope using ‘like’ or ‘as’"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "It can explain two plain facts.": "This mistake treats a metaphor as a plain explanation.",
-          "It can tell a longer story.": "This mistake confuses comparison with telling a story.",
-          "It can join two ideas.": "This mistake thinks transitions are needed for comparisons."
+          "It compares hope using ‘like’ or ‘as’": "No ‘like’ or ‘as’ appears, so that comparison shape is absent.",
+          "It tells the story in time order": "Telling a story in order is narrative style, not this line.",
+          "It lists sounds the hope makes": "Burning is a comparison here, not a list of sounds."
          },
-         "explanation": "The poem can still compare unlike things.",
+         "explanation": "It is a metaphor, because it compares unlike things, hope and fire, without needing ‘like’ or ‘as’.",
          "f": [
           "4.2",
           "4.3"
@@ -2327,20 +2304,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "The ant and her friends pull at a crumb. They lift it by working together. What does their success teach?",
+         "prompt": "One ant cannot lift the crumb, but the ant and her friends lift it together. What does that show?",
          "options": [
-          "Teamwork can help them succeed.",
-          "The bird must help every ant.",
-          "The crumb can pull them upward.",
-          "One ant can lift any crumb."
+          "The bird must lift every crumb for ants",
+          "Working together can do what one cannot",
+          "A crumb grows lighter when pulled upward",
+          "One ant can lift any crumb alone"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "The crumb can pull them upward.": "This mistake treats the crumb as an active helper.",
-          "The bird must help every ant.": "This mistake adds the bird to the ant’s helping team.",
-          "One ant can lift any crumb.": "This mistake forgets that the friends shared the work."
+          "The bird must lift every crumb for ants": "The ants lift it themselves by working together.",
+          "A crumb grows lighter when pulled upward": "The crumb's weight does not change; the help does.",
+          "One ant can lift any crumb alone": "The story shows the opposite: she needed her friends."
          },
-         "explanation": "Working together helps the ant and her friends lift the crumb.",
+         "explanation": "Because the ant and her friends lift together what one ant cannot, teamwork adds strength, so success comes from working together.",
          "f": [
           "4.10",
           "4.11"
@@ -2761,20 +2738,20 @@
           "deep",
           "infer feeling"
          ],
-         "prompt": "Helen wanted to see those who supported her. What did this show?",
+         "prompt": "Helen wishes to see the people who supported her during her three days of sight. What does that wish show?",
          "options": [
-          "She wanted them to stop helping her.",
-          "She did not value the people who helped her.",
-          "She cared about the people who helped her.",
-          "She wanted to avoid the people who helped her."
+          "She wished to avoid the people near her",
+          "She valued the people who had helped her",
+          "She cared only about museums and cities",
+          "She wanted them to stop helping her"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "She wanted to avoid the people who helped her.": "This mistake thinks her wish meant she wanted to avoid them.",
-          "She wanted them to stop helping her.": "This mistake thinks she wanted their support to end.",
-          "She did not value the people who helped her.": "This mistake thinks wanting to see them showed she did not value them."
+          "She wanted them to stop helping her": "Wanting to see them shows gratitude, not rejection.",
+          "She wished to avoid the people near her": "She wishes to see them, not avoid them.",
+          "She cared only about museums and cities": "Her supporters are among the sights she chooses."
          },
-         "explanation": "She wanted to see the people who supported her.",
+         "explanation": "Because Helen chooses her supporters among the things she wishes to see, she values the people who helped her, so gratitude guides the wish.",
          "f": [
           "5.6"
          ],
@@ -2785,7 +2762,7 @@
           }
          ],
          "anchor": "english-g7-ch1-l5-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -2795,20 +2772,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "She wanted to see human progress in museums. What did she hope?",
+         "prompt": "Helen wants to see human progress in museums. What is she hoping to find there?",
          "options": [
-          "That museums should remain empty.",
-          "That people had stopped moving forward.",
-          "That progress did not matter to people.",
-          "That people had made great advances."
+          "Signs that people have moved forward",
+          "People who have stopped advancing",
+          "Empty rooms with nothing to see",
+          "Proof that progress does not matter"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "That museums should remain empty.": "This mistake sees a museum visit as wanting no museum displays.",
-          "That progress did not matter to people.": "This mistake thinks human progress meant progress did not matter.",
-          "That people had stopped moving forward.": "This mistake reverses the meaning of human progress."
+          "Empty rooms with nothing to see": "Progress would fill museums, not empty them.",
+          "Proof that progress does not matter": "She wants to see progress because it matters to her.",
+          "People who have stopped advancing": "Progress means advancing, not stopping."
          },
-         "explanation": "Human progress means people had moved forward.",
+         "explanation": "Because human progress means people have moved forward, museums would show signs of that advance, so Helen hopes to see how far people have come.",
          "f": [
           "5.8"
          ],
@@ -3430,21 +3407,21 @@
           "case"
          ],
          "context": "Jahnavi was afraid that the schoolchildren would frighten her and chase her away. The River advised her to slip inside and listen, and it hoped the teacher might let her stay. Since little girls could do as much as little boys, Jahnavi gathered courage and entered the school. The teacher promised to discuss Jahnavi’s schooling with her father, and Jahnavi’s mother supported girls’ education.",
-         "prompt": "Why was Jahnavi able to try entering the school despite her fear?",
+         "prompt": "Jahnavi feared the children, but the River said little girls could do as much as little boys. How did those words help her?",
          "options": [
-          "Jahnavi knew that her father had already agreed to her schooling.",
-          "Her mother’s support convinced her that the children could not frighten her.",
-          "The River reminded her that girls were as capable as boys and that she did not fear a lizard or a snake.",
-          "Chandu’s promise to show her a ship made the school seem less frightening."
+          "They made the teacher decide without talking",
+          "They removed every child from the school",
+          "They gave her courage to go to school",
+          "They promised her father had agreed already"
          ],
          "answer": 2,
          "why": {
-          "Chandu’s promise to show her a ship made the school seem less frightening.": "The ship had no connection to entering the school.",
-          "Jahnavi knew that her father had already agreed to her schooling.": "The teacher still had to discuss Jahnavi’s schooling with her father.",
-          "Her mother’s support convinced her that the children could not frighten her.": "Her mother’s support did not remove Jahnavi’s fear of the children."
+          "They promised her father had agreed already": "Her father had not agreed; the teacher still had to discuss it.",
+          "They made the teacher decide without talking": "The teacher promised a discussion, not a decision without talking.",
+          "They removed every child from the school": "The children were still there; her courage changed, not the school."
          },
-         "explanation": "The River gave Jahnavi confidence about her abilities and her courage.",
-         "anchor": "english-g7-ch1-l2-a1",
+         "explanation": "The words gave her courage, because they told her girls could do as much as boys even though she feared the children.",
+         "anchor": "english-g7-ch1-l2-t1",
          "focus": 2
         },
         {
@@ -3718,20 +3695,22 @@
           "case"
          ],
          "context": "At break, the class visits the library. The librarian shows them a book of raised dots: the code Louis Braille built over nine years after an accident left him blind when he was very young. One student reads the bumps with her fingers. Another uses a laptop whose screen reader speaks the text aloud, so she finds her topic alone. A poster quotes Helen: sight is the most delightful of all the senses.",
-         "prompt": "A student reads the poster and asks, 'If sight is the most delightful sense, why did Helen ask people to touch objects as if their sense of touch might soon fail?' Which answer fits Helen's words best?",
+         "prompt": "Helen asked people to touch objects as if touch might soon fail. Why touch now, rather than wait?",
          "options": [
-          "Because she wanted them to give up using their eyes.",
-          "Because she wanted them to notice and value touch while they still had it.",
-          "Because she was sure their sense of touch would fail one day.",
-          "Because she thought touch was more delightful than sight."
+          "Because she was sure touch would fail one day",
+          "Because touch is better than sight always",
+          "Because she wanted them to stop seeing things",
+          "Because they should value touch while they have it"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Because she thought touch was more delightful than sight.": "That contradicts her belief that sight is the most delightful sense.",
-          "Because she wanted them to give up using their eyes.": "She never asked anyone to stop seeing; she asked them to touch.",
-          "Because she was sure their sense of touch would fail one day.": "'Might' means it could happen; she did not say it certainly would."
+          "Because touch is better than sight always": "Valuing touch now does not rank it above sight always.",
+          "Because she was sure touch would fail one day": "‘Might’ means it could fail, not that she was sure it would.",
+          "Because she wanted them to stop seeing things": "She asked them to touch, not to stop seeing."
          },
-         "explanation": "Correct — the point is to value the sense now, not later."
+         "explanation": "She wanted them to value touch now, because touch might soon fail and waiting could lose the chance.",
+         "anchor": "english-g7-ch1-l6-a1",
+         "focus": -1
         },
         {
          "type": "explain",
@@ -3771,7 +3750,7 @@
         "prompt": "What was Jahnavi's dream?",
         "options": [
          "To work on the farm",
-         "To look after Appu",
+         "To see the sea",
          "To sail on a ship",
          "To go to school"
         ],
@@ -3791,6 +3770,11 @@
           "p": 3
          }
         ],
+        "why": {
+         "To work on the farm": "Farm work belonged to her parents, while her own dream was going to school and learning to read.",
+         "To sail on a ship": "The coastal village and river’s rush to the sea suggest water, but her dream was going to school and learning to read.",
+         "To see the sea": "The River was hurrying towards the sea, but Jahnavi’s own dream was going to school and learning to read."
+        },
         "anchor": "english-g7-ch1-l1-a1",
         "focus": 0
        },
@@ -3964,6 +3948,11 @@
           "p": 20
          }
         ],
+        "why": {
+         "A direct comparison using the word ‘like’": "A metaphor compares unlike things without needing ‘like’, ‘as’ or ‘as...as’, so the word ‘like’ is unnecessary.",
+         "A list of events in chronological order": "The poem tells its story in narrative style, but a metaphor is the comparison of unlike things without ‘like’ or ‘as’.",
+         "A short summary of the poem's main idea": "A metaphor strengthens the poem's message, but it is a comparison of unlike things without ‘like’ or ‘as’, not a summary."
+        },
         "anchor": "english-g7-ch1-l4-a1",
         "focus": 2
        },
@@ -4081,9 +4070,9 @@
         ],
         "prompt": "What helps visually impaired people use computers?",
         "options": [
-         "A strong bird's nest",
+         "A Braille screen",
          "A screen reader",
-         "A ship's large deck",
+         "A touch alphabet",
          "A raised-dot alphabet"
         ],
         "answer": 1,
@@ -4102,6 +4091,11 @@
           "p": 42
          }
         ],
+        "why": {
+         "A raised-dot alphabet": "Raised dots make Braille letters for touch, while a screen reader reads the words shown on a screen.",
+         "A Braille screen": "Braille letters are felt as raised dots; the tool that reads words shown on a screen is a screen reader.",
+         "A touch alphabet": "Touch helps Helen Keller feel objects, while Braille uses raised dots for letters and a screen reader reads words on a screen."
+        },
         "anchor": "english-g7-ch1-l6-a1",
         "focus": 1
        }
@@ -4615,20 +4609,20 @@
           "deep",
           "infer"
          ],
-         "prompt": "Dogs use their noses to ask questions. What is a dog trying to do?",
+         "prompt": "Dogs use their noses to ask questions. A dog sniffs at a visitor. What is it most likely doing?",
          "options": [
-          "It is trying to get information from you.",
-          "It is trying to break through your gate.",
-          "It is trying to tell you its own name.",
-          "It is trying to find where food is kept."
+          "Telling the visitor its own name",
+          "Showing where its food is kept",
+          "Speaking in people's words",
+          "Trying to learn about the visitor"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "It is trying to tell you its own name.": "This mistake mixes asking a question with giving information.",
-          "It is trying to find where food is kept.": "This mistake treats smelling with asking where food is kept.",
-          "It is trying to break through your gate.": "This mistake treats asking with trying to break something."
+          "Telling the visitor its own name": "Asking a question is getting information, not giving a name.",
+          "Speaking in people's words": "Dogs communicate through body parts, not people's words.",
+          "Showing where its food is kept": "Showing food is giving information, not asking with its nose."
          },
-         "explanation": "Asking a question means trying to get information.",
+         "explanation": "Sniffing is its way of asking, because dogs use their noses to ask questions and get information.",
          "f": [
           "1.6"
          ],
@@ -4649,20 +4643,20 @@
           "deep",
           "infer"
          ],
-         "prompt": "The plough horse tells Dolittle he needs spectacles for one blind eye. Why does the horse need them?",
+         "prompt": "The plough horse asks for spectacles for one blind eye. What problem is he reporting?",
          "options": [
-          "He cannot smell food under his own feet.",
-          "He cannot walk through the stable door well.",
-          "He cannot see clearly with that one eye.",
-          "He cannot hear sounds very near his ears."
+          "He cannot hear sounds near his ears",
+          "He cannot walk through the stable door",
+          "He cannot smell food near his feet",
+          "He cannot see clearly with that eye"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "He cannot hear sounds very near his ears.": "This mistake mixes seeing with hearing.",
-          "He cannot smell food under his own feet.": "This mistake mixes seeing with smelling.",
-          "He cannot walk through the stable door well.": "This mistake mixes seeing with walking."
+          "He cannot smell food near his feet": "Smell is the dog's sense in this lesson, not the horse's problem.",
+          "He cannot hear sounds near his ears": "Spectacles help eyes, not ears.",
+          "He cannot walk through the stable door": "His complaint is about his eye, not walking."
          },
-         "explanation": "The horse says the problem is in one eye.",
+         "explanation": "Because spectacles are worn to help the eyes, asking for them for one blind eye means he cannot see clearly with it, so the problem is sight.",
          "f": [
           "1.9"
          ],
@@ -4683,20 +4677,20 @@
           "deep",
           "infer"
          ],
-         "prompt": "Doctor Dolittle makes separate doors for different kinds of animals. He becomes famous among animals all over the world. Why are these doors useful?",
+         "prompt": "Dolittle makes separate doors for different kinds of animals. Why is one shared door not enough?",
          "options": [
-          "Different animals must all use one front door.",
-          "People can enter through doors meant for animals.",
-          "Animals can stop visiting him through every door.",
-          "Different animals can enter through doors for their kind."
+          "People need doors meant for animals",
+          "Different animals need doors suited to their kind",
+          "Animals should stop visiting the doctor",
+          "All animals must use one front door"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Different animals must all use one front door.": "This mistake thinks separate doors force animals to share.",
-          "People can enter through doors meant for animals.": "This mistake forgets that the doors are for animals.",
-          "Animals can stop visiting him through every door.": "This mistake ignores that the doors help animals visit."
+          "All animals must use one front door": "Separate doors mean animals do not share one door.",
+          "People need doors meant for animals": "The doors are for animals visiting the doctor.",
+          "Animals should stop visiting the doctor": "The doors welcome animals; they do not turn them away."
          },
-         "explanation": "Separate doors suit the different kinds of animals.",
+         "explanation": "Because different kinds of animals come to Dolittle, separate doors suit each kind, so one shared door would not serve them all.",
          "f": [
           "1.10",
           "1.11"
@@ -4722,20 +4716,20 @@
           "deep",
           "infer"
          ],
-         "prompt": "The Cat’s-food-Man says Dolittle knows animals better than local vets. Dolittle gives up being a people’s doctor. What does this suggest about his work?",
+         "prompt": "Dolittle learns animal language well enough to speak with animals, then gives up being a people's doctor. What does this show?",
          "options": [
-          "He chooses to work mainly with animals.",
-          "He chooses to work with people and animals.",
-          "He chooses to follow the local vets.",
-          "He chooses to leave animals behind him."
+          "He wants to stop working with animals",
+          "He cannot understand animals at all",
+          "He chooses animal work as his main work",
+          "He will follow other doctors' orders"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "He chooses to leave animals behind him.": "This mistake thinks changing work means abandoning animals.",
-          "He chooses to work with people and animals.": "This mistake ignores that he gives up people’s doctoring.",
-          "He chooses to follow the local vets.": "This mistake confuses animal knowledge with obeying local vets."
+          "He wants to stop working with animals": "Giving up people's doctoring points towards animals, not away.",
+          "He will follow other doctors' orders": "Nothing says other doctors give him orders.",
+          "He cannot understand animals at all": "He learns animal language well enough to speak with animals."
          },
-         "explanation": "Giving up people’s doctoring shows he chooses animal work.",
+         "explanation": "He chooses animals, because he gives up people's doctoring after learning to speak with animals himself.",
          "f": [
           "1.1",
           "1.8"
@@ -4750,8 +4744,8 @@
            "p": 46
           }
          ],
-         "anchor": "english-g7-ch2-l1-a6",
-         "focus": 3
+         "anchor": "english-g7-ch2-l1-a1",
+         "focus": 2
         }
        ],
        "topicScene": "media/ch2-l1-the-speaking-parrots-plate-4-6ed28e.webp",
@@ -4980,36 +4974,36 @@
         },
         {
          "type": "mcq",
-         "id": "english-g7-ch2-l2-a2",
-         "difficulty": 1,
+         "id": "english-g7-ch2-l2-a6",
+         "difficulty": 2,
          "tags": [
-          "doctor dolittle",
-          "animals",
-          "treatment"
+          "ayurveda",
+          "india",
+          "medical system"
          ],
-         "title": "Dolittle's Busy Garden",
-         "prompt": "Why do sick animals come to Doctor Dolittle's garden?",
+         "title": "Ayurveda",
+         "prompt": "Which statement about Ayurveda is true?",
          "options": [
-          "They are hiding from their owners.",
-          "They can tell him where they hurt and how they feel.",
-          "They want to learn to speak like parrots.",
-          "They come to eat the flowers he grows."
+          "Ayurveda is India's oldest existing medical system.",
+          "Ayurveda is India's newest existing medical system.",
+          "Ayurveda is India's largest existing medical centre.",
+          "Ayurveda is India's oldest existing medical centre."
          ],
-         "answer": 1,
-         "explanation": "The sick animals come because they can tell Doctor Dolittle where their pain is and how they feel, and he treats them. Nothing says they eat his flowers, learn parrot speech or hide from owners.",
+         "answer": 0,
+         "explanation": "Ayurveda is described as India's oldest existing medical system.",
          "src": [
           {
            "ch": 2,
-           "p": 48
+           "p": 58
           }
          ],
          "why": {
-          "They come to eat the flowers he grows.": "The lesson says they come for treatment, not for food.",
-          "They want to learn to speak like parrots.": "Polynesia teaches Dolittle bird words; the sick animals come for care.",
-          "They are hiding from their owners.": "The lesson gives treatment as the reason, not hiding."
+          "Ayurveda is India's newest existing medical system.": "This puts Ayurveda at the newest end, but it is India's oldest medical system.",
+          "Ayurveda is India's oldest existing medical centre.": "That makes Ayurveda a place, yet it is identified as India's oldest medical system.",
+          "Ayurveda is India's largest existing medical centre.": "Size and a centre are the ideas here, while Ayurveda is India's oldest medical system."
          },
          "anchor": "english-g7-ch2-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "matchpairs",
@@ -5167,20 +5161,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "Doctor Dolittle’s garden is nearly always crowded with animals seeking treatment. Sick animals show the doctor where pain is and how they feel. What can he learn?",
+         "prompt": "Sick animals show Dolittle where it hurts and how they feel. What can he work out from that?",
          "options": [
-          "What food the animal wants to eat",
-          "How long the animal will stay there",
-          "Where the animal hurts and how the animal feels",
-          "Which garden bed the animal likes best"
+          "Where the pain is and how they feel",
+          "Which garden bed they like the best",
+          "What food they want to eat next",
+          "How long they will stay in the garden"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Which garden bed the animal likes best": "Likes a garden bed is not mentioned in the facts.",
-          "How long the animal will stay there": "Time at the clinic is not what the animal shows.",
-          "What food the animal wants to eat": "Food choices are not mentioned in the facts."
+          "What food they want to eat next": "Showing pain tells him about illness, not appetite.",
+          "How long they will stay in the garden": "Pain signals do not tell him the length of stay.",
+          "Which garden bed they like the best": "The animals show pain, not garden preferences."
          },
-         "explanation": "The animal shows the location of pain and how it feels.",
+         "explanation": "Because sick animals show where the pain is and how they feel, Dolittle can learn what is wrong, so he can treat them.",
          "f": [
           "2.1",
           "2.2"
@@ -5250,20 +5244,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "Ayurveda is described as the oldest existing medical system in India. Animals received good medicinal care in ancient India. What connection does the text suggest?",
+         "prompt": "Ayurveda is India's oldest medical system, and animals got good medicinal care in ancient India. What connection does that suggest?",
          "options": [
-          "Ancient India had medicine but no animal care.",
-          "Animal care began only after Ayurveda had ended.",
-          "Animal care was part of India's old medical tradition.",
-          "Animal care was outside India's medical tradition."
+          "Animal care stood outside India's medical tradition",
+          "Animal care began after Ayurveda had ended",
+          "Animal care belonged to India's old medical tradition",
+          "Ancient India had medicine but no animal care"
          ],
          "answer": 2,
          "why": {
-          "Animal care began only after Ayurveda had ended.": "The text joins these ideas instead of separating them.",
-          "Animal care was outside India's medical tradition.": "The ancient date makes a later start impossible.",
-          "Ancient India had medicine but no animal care.": "The facts mention animal care, so denying it is wrong."
+          "Animal care began after Ayurveda had ended": "Both belong to ancient India, so care did not wait for an ending.",
+          "Ancient India had medicine but no animal care": "The lesson says animals received good medicinal care.",
+          "Animal care stood outside India's medical tradition": "Care given alongside the oldest system suggests it belonged within it."
          },
-         "explanation": "The facts place ancient animal care beside Indian medicine.",
+         "explanation": "Because Ayurveda is India's oldest medical system and animals received good care in ancient India, animal care belonged to that old tradition, so the two facts connect.",
          "f": [
           "2.9",
           "2.10"
@@ -5747,20 +5741,20 @@
           "deep",
           "infer motive"
          ],
-         "prompt": "The funny man gives the poet a currant bun instead of a rose. Why might he do this?",
+         "prompt": "The funny man meets the poet politely, then gives him a currant bun instead of a rose. Why is the swap funny?",
          "options": [
-          "To make the poet feel that he is unwelcome.",
-          "To turn the currant bun into a real rose.",
-          "To show that the poet has forgotten him.",
-          "To make the meeting playful and surprising."
+          "The bun slowly turns into a real rose",
+          "The poet has forgotten the funny man",
+          "The man wants the poet to feel unwelcome",
+          "A polite meeting takes a playful, surprising turn"
          ],
          "answer": 3,
          "why": {
-          "To make the poet feel that he is unwelcome.": "This treats his politeness as a wish for rejection.",
-          "To turn the currant bun into a real rose.": "This imagines a physical change that the poem does not show.",
-          "To show that the poet has forgotten him.": "This misunderstands his playful meeting as forgetfulness."
+          "The bun slowly turns into a real rose": "No bun turns into a rose in the poem.",
+          "The poet has forgotten the funny man": "Nothing shows the poet has forgotten him.",
+          "The man wants the poet to feel unwelcome": "He meets the poet politely, not to make him unwelcome."
          },
-         "explanation": "His unusual actions are humorous and playful.",
+         "explanation": "The swap is playful, because a polite meeting suddenly gives a bun where a rose was expected, so the surprise makes it humorous.",
          "f": [
           "3.3",
           "3.4",
@@ -5791,20 +5785,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "The man wears a shoe on his head and hats on his feet. What does this suggest?",
+         "prompt": "The funny man wears a shoe on his head and hats on his feet. Why does the poem present this as funny rather than sad?",
          "options": [
-          "He is angry with everyone he meets.",
-          "He is getting ready to work.",
-          "His actions are playful and humorous.",
-          "He is preparing to go to sleep."
+          "He is preparing himself to go to sleep",
+          "His mixed-up clothes are playful and humorous",
+          "He is angry with everyone he meets",
+          "He is getting ready for serious work"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "He is getting ready to work.": "This mistakes his strange clothes for ordinary work clothes.",
-          "He is preparing to go to sleep.": "This treats his odd actions as a normal bedtime routine.",
-          "He is angry with everyone he meets.": "This sees anger where the poem shows playful behaviour."
+          "He is angry with everyone he meets": "He meets the poet politely, not angrily.",
+          "He is getting ready for serious work": "A shoe on the head is not serious work dress.",
+          "He is preparing himself to go to sleep": "Hats on feet are a joke, not bedtime clothes."
          },
-         "explanation": "The shoe and hats are unusual and presented as funny.",
+         "explanation": "Because the poem presents his unusual actions as humorous and playful, the mixed-up clothes are a joke, so we laugh rather than feel sad.",
          "f": [
           "3.1",
           "3.2",
@@ -5835,20 +5829,20 @@
           "deep",
           "infer effect"
          ],
-         "prompt": "The funny man holds the bun close to the poet’s nose. Why does the poet stagger backwards against a wall?",
+         "prompt": "The funny man holds the currant bun close to the poet's nose, and the poet staggers back to a wall. What caused the stagger?",
          "options": [
-          "The funny man stops singing.",
-          "The close bun surprises the poet.",
-          "The poet wants new shoes.",
-          "The currant bun becomes a rose."
+          "The bun pushed close surprised the poet",
+          "The man stopped singing to the poet",
+          "The currant bun turned into a rose",
+          "The poet wanted new shoes at once"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The currant bun becomes a rose.": "This mistakes a currant bun for a rose.",
-          "The funny man stops singing.": "He is still singing, so this does not explain his movement.",
-          "The poet wants new shoes.": "This pulls in the shoe detail, which does not explain the bun."
+          "The man stopped singing to the poet": "The singing begins after the stagger, not before it.",
+          "The poet wanted new shoes at once": "Shoes are the funny man's joke, not the poet's wish.",
+          "The currant bun turned into a rose": "The bun stays a bun; it was given instead of a rose."
          },
-         "explanation": "The bun is held very close, and he moves back.",
+         "explanation": "Because the bun was held very close to his nose, the poet was surprised and staggered back, so the closeness caused the movement.",
          "f": [
           "3.4",
           "3.5",
@@ -6121,21 +6115,26 @@
           "meanings"
          ],
          "title": "Changing Meanings",
-         "prompt": "What can happen when one verb joins different prepositions or adverbs?",
+         "prompt": "A verb joins a preposition and the pair means something the verb alone does not. What should you do when you meet it?",
          "options": [
-          "It can lose its action",
-          "Its meaning can change",
-          "It can become a rhyme",
-          "It can become a poem"
+          "Read each word as a separate action",
+          "Read the pair together as one unit",
+          "Read it as a rhyme in a verse",
+          "Read only the verb and skip the rest"
          ],
          "answer": 1,
-         "explanation": "The same verb can have different meanings with different prepositions or adverbs.",
+         "explanation": "Because the verb and its preposition or adverb work as one unit, you must read them together, so the meaning can differ from the separate words.",
          "src": [
           {
            "ch": 2,
            "p": 63
           }
          ],
+         "why": {
+          "Read only the verb and skip the rest": "Skipping the little word loses the pair's real meaning.",
+          "Read each word as a separate action": "The two parts work together, not as two actions.",
+          "Read it as a rhyme in a verse": "A phrasal verb is about meaning, not rhyme."
+         },
          "anchor": "english-g7-ch2-l4-a1",
          "focus": 0
         },
@@ -6663,20 +6662,20 @@
           "deep",
           "explain humor"
          ],
-         "prompt": "The play is humorous when Mary forgets her advice. Why?",
+         "prompt": "Mary is told kindness is the best way to say the right thing, then forgets her mother's advice when guests arrive. Why is that humorous?",
          "options": [
-          "It shows that a forgotten lesson can create humor.",
-          "It shows that guests always forget important advice.",
-          "It shows that mothers should never give advice.",
-          "It shows that untidy rooms always make people laugh."
+          "Guests always forget important advice",
+          "Mothers should never give advice",
+          "Untidy rooms always make people laugh",
+          "The forgotten lesson sets up her mistakes"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "It shows that guests always forget important advice.": "This wrongly says that the guests forget the advice, not Mary.",
-          "It shows that mothers should never give advice.": "This wrongly treats the mistake as a reason to avoid advice.",
-          "It shows that untidy rooms always make people laugh.": "This wrongly says that untidy rooms cause the humor."
+          "Guests always forget important advice": "It is Mary who forgets, not the guests.",
+          "Mothers should never give advice": "The advice was good; forgetting it causes the trouble.",
+          "Untidy rooms always make people laugh": "The humour comes from her words, not the room."
          },
-         "explanation": "The humor comes from forgetting the mother's advice.",
+         "explanation": "Because Mary forgets the kindness advice just before the guests arrive, her mistakes follow from the forgotten lesson, so the forgetting sets up the humour.",
          "f": [
           "5.1"
          ],
@@ -6697,20 +6696,20 @@
           "deep",
           "infer relationship"
          ],
-         "prompt": "Mrs. Harding is Mr. Harding's wife. Mrs. Lee is his sister. How are they related?",
+         "prompt": "Mrs Shaw says kindness is the best way to say the right thing, and tells Mary to restart a conversation. A guest goes quiet. What should Mary do?",
          "options": [
-          "They are strangers who meet at the same party.",
-          "They are family through Mr. and Mrs. Harding.",
-          "They are both married to the same man.",
-          "They are neighbors because they share a front gate."
+          "Restart the talk kindly with the guest",
+          "Wait silently until the guest leaves",
+          "Tell the guest the room is tidy now",
+          "Ask the guest to leave a little sooner"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "They are strangers who meet at the same party.": "This wrongly ignores the family connection that Mrs. Lee has.",
-          "They are neighbors because they share a front gate.": "This wrongly turns a family connection into a neighbor connection.",
-          "They are both married to the same man.": "This wrongly makes Mrs. Lee another wife of Mr. Harding."
+          "Wait silently until the guest leaves": "Silence lets the conversation die instead of restarting it.",
+          "Ask the guest to leave a little sooner": "Mrs Shaw told her to ask guests to stay longer, not leave sooner.",
+          "Tell the guest the room is tidy now": "A tidy room does not restart a quiet conversation."
          },
-         "explanation": "Mrs. Lee is Mr. Harding's sister.",
+         "explanation": "Restarting kindly fits Mrs Shaw's advice, because kindness is the best way to say the right thing.",
          "f": [
           "5.4",
           "5.5"
@@ -7002,6 +7001,37 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g7-ch2-l6-a5",
+         "difficulty": 2,
+         "tags": [
+          "mary",
+          "mrs-cotter"
+         ],
+         "prompt": "Mary criticises Mrs. Cotter for staying in bed and calling a doctor. Why is this unkind rather than helpful?",
+         "options": [
+          "It praises her for resting and seeking care",
+          "It blames her for resting and seeking care",
+          "It asks her about the train routine",
+          "It thanks her for visiting the house"
+         ],
+         "answer": 1,
+         "explanation": "Because staying in bed and calling a doctor are ways of seeking care, blaming Mrs. Cotter for them is unkind, so Mary is saying the wrong thing.",
+         "src": [
+          {
+           "ch": 2,
+           "p": 76
+          }
+         ],
+         "why": {
+          "It praises her for resting and seeking care": "Mary criticises her, so she is blaming, not praising.",
+          "It asks her about the train routine": "The train routine is Mr. Best's topic, not Mrs. Cotter's.",
+          "It thanks her for visiting the house": "Mary does not thank her; she finds fault with her."
+         },
+         "anchor": "english-g7-ch2-l6-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g7-ch2-l6-a6",
          "difficulty": 2,
@@ -7081,29 +7111,35 @@
         },
         {
          "type": "mcq",
-         "id": "english-g7-ch2-l6-a5",
-         "difficulty": 2,
+         "id": "english-g7-ch2-l6-a9",
+         "difficulty": 3,
          "tags": [
           "mary",
-          "mrs-cotter"
+          "guests",
+          "goodbye"
          ],
-         "prompt": "What does Mary wrongly criticise Mrs. Cotter for?",
+         "prompt": "Mary should ask guests to stay longer, but her farewell says the opposite. What has gone wrong?",
          "options": [
-          "staying in bed and calling a doctor",
-          "using a train and meeting a banker",
-          "praising her children and meeting Mr. Best",
-          "visiting Mrs. Grantley and praising a dog"
+          "Her words repeat Mr. Best's train times",
+          "Her words praise Mrs. Grantley's talking",
+          "Her words ask the doctor to visit",
+          "Her words send the message she did not mean"
          ],
-         "answer": 0,
-         "explanation": "Mary criticises Mrs. Cotter for staying in bed and calling the doctor.",
+         "answer": 3,
+         "explanation": "Because 'say' focuses on the message, a farewell that says the opposite sends the wrong message, so the guests hear the reverse of what Mary should say.",
          "src": [
           {
            "ch": 2,
-           "p": 76
+           "p": 77
           }
          ],
-         "anchor": "english-g7-ch2-l6-a1b",
-         "focus": -1
+         "why": {
+          "Her words repeat Mr. Best's train times": "The farewell is wrong because its message is reversed.",
+          "Her words praise Mrs. Grantley's talking": "Mary called Mrs. Grantley talkative; that is a different mistake.",
+          "Her words ask the doctor to visit": "The doctor belongs to Mrs. Cotter's criticism, not the farewell."
+         },
+         "anchor": "english-g7-ch2-l6-a1",
+         "focus": 0
         },
         {
          "type": "dragorder",
@@ -7130,33 +7166,6 @@
            "ch": 2,
            "p": 76
           },
-          {
-           "ch": 2,
-           "p": 77
-          }
-         ],
-         "anchor": "english-g7-ch2-l6-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g7-ch2-l6-a9",
-         "difficulty": 3,
-         "tags": [
-          "mary",
-          "guests",
-          "goodbye"
-         ],
-         "prompt": "Why is Mary's goodbye at the end wrong?",
-         "options": [
-          "It says the opposite of the right words.",
-          "It repeats Mr. Best's train routine again.",
-          "It changes “say” into “tell” at once.",
-          "It praises Mrs. Grantley's talking loudly."
-         ],
-         "answer": 0,
-         "explanation": "In the story, Mary says the opposite of what she should say.",
-         "src": [
           {
            "ch": 2,
            "p": 77
@@ -7314,20 +7323,20 @@
           "deep",
           "apply meaning"
          ],
-         "prompt": "Mary calls the dog dirty and unwanted. At leaving, she says the opposite of what she should say. What should Mary think about first?",
+         "prompt": "Mary calls a dog dirty and unwanted, then says the wrong farewell. ‘Say’ focuses on the message. What must Mary check first?",
          "options": [
-          "She should think about the message each listener receives.",
-          "She should think about the rise and fall of tone.",
-          "She should think about the word endings added to roots.",
-          "She should think about the train routine before speaking."
+          "The rise and fall of her pitch",
+          "The message her listeners receive",
+          "The endings added to root words",
+          "The train routine Mr Best follows"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "She should think about the word endings added to roots.": "Suffixes change word endings, not the meaning of Mary’s judgement.",
-          "She should think about the rise and fall of tone.": "Intonation changes pitch, but Mary’s problem is her message.",
-          "She should think about the train routine before speaking.": "Mr. Best’s train routine does not guide the dog or goodbye message."
+          "The rise and fall of her pitch": "Rise and fall of pitch is intonation, not the message itself.",
+          "The endings added to root words": "Endings added to roots are suffixes, a different language point.",
+          "The train routine Mr Best follows": "Mr Best's routine does not guide what Mary says."
          },
-         "explanation": "“Say” focuses on the message, and the listener must receive it correctly.",
+         "explanation": "She must check the message, because ‘say’ focuses on the message and her unkind words and wrong farewell sent the wrong one.",
          "f": [
           "6.5",
           "6.6",
@@ -7347,8 +7356,8 @@
            "p": 81
           }
          ],
-         "anchor": "english-g7-ch2-l6-a1",
-         "focus": 0
+         "anchor": "english-g7-ch2-l6-a1b",
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -7486,21 +7495,21 @@
           "case"
          ],
          "context": "A child finds a stray animal near 12, Rose Lane, Woodstock, where an animal clinic announcement is displayed. You consider giving the animal meals and water or taking it to a shelter. You also read about Doctor Dolittle, whose garden attracts many creatures seeking treatment, and learns how animals can show where pain is and how they feel. In language, you note “cat’s-food-man,” “bird language,” and “flowerpots,” then use “has” or “have” with a past participle.",
-         "prompt": "After finding the stray animal, what should the child do?",
+         "prompt": "Strays may need food, water, or an animal shelter. A child finds a stray with no home. What help fits best?",
          "options": [
-          "Take the animal to an animal shelter, but give it no food or water before leaving.",
-          "Provide food and water, and arrange for the animal to go to an animal shelter.",
-          "Give the animal food and water, then take it to the clinic even if it has no illness.",
-          "Provide only food and water, because taking the animal to a shelter would not help."
+          "A clinic visit, even though it is well",
+          "Food and water, but never a shelter",
+          "Food and water, and a shelter arranged",
+          "A shelter, but no food or water first"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Provide only food and water, because taking the animal to a shelter would not help.": "This wrongly dismisses the shelter suggestion.",
-          "Take the animal to an animal shelter, but give it no food or water before leaving.": "This wrongly leaves out the need for food and water.",
-          "Give the animal food and water, then take it to the clinic even if it has no illness.": "This confuses the animal clinic with the suggested shelter arrangement."
+          "Food and water, but never a shelter": "A stray with no home may need a shelter as well.",
+          "A shelter, but no food or water first": "It may need food and water before a shelter is arranged.",
+          "A clinic visit, even though it is well": "A well stray needs food, water and shelter, not a clinic visit."
          },
-         "explanation": "Both caring for the animal and finding it a shelter are suggested actions.",
-         "anchor": "english-g7-ch2-l2-t1",
+         "explanation": "Both kinds of help fit, because strays may need food and water now and an animal shelter for a home.",
+         "anchor": "english-g7-ch2-l2-a1",
          "focus": -1
         },
         {
@@ -7693,6 +7702,11 @@
           "p": 46
          }
         ],
+        "why": {
+         "Using their tails": "A tail doing the asking is the idea here, but dogs use their noses to ask questions.",
+         "Using their paws": "Giving the paws that job clashes with dogs using their noses to ask questions.",
+         "Using their mouths": "That treats the mouth as the question tool, yet dogs use their noses to ask questions."
+        },
         "anchor": "english-g7-ch2-l1-a6",
         "focus": 0
        },
@@ -7815,6 +7829,11 @@
           "p": 67
          }
         ],
+        "why": {
+         "ABABB": "This pattern pairs the second and fourth lines in rhyme, but the limericks follow AABBA.",
+         "ABCBA": "The middle line would stand alone in rhyme, whereas the limericks follow AABBA.",
+         "AAAAA": "That makes all five lines rhyme together, while the limericks follow AABBA."
+        },
         "anchor": "english-g7-ch2-l4-a1",
         "focus": 1
        },
@@ -7853,7 +7872,7 @@
         "options": [
          "“Say” focuses on the person; “tell” focuses on the message.",
          "“Say” focuses on the message; “tell” focuses on the person.",
-         "“Say” focuses on the past; “tell” focuses on the future.",
+         "“Say” and “tell” both focus on the message.",
          "“Say” and “tell” both focus only on the listener."
         ],
         "answer": 1,
@@ -7864,6 +7883,11 @@
           "p": 81
          }
         ],
+        "why": {
+         "“Say” focuses on the person; “tell” focuses on the message.": "Reversing the two roles ignores that “say” focuses on the message and “tell” focuses on the receiver.",
+         "“Say” and “tell” both focus only on the listener.": "Making the receiver central for both verbs clashes with “say” focusing on the message and “tell” on the receiver.",
+         "“Say” and “tell” both focus on the message.": "Giving both verbs the same target misses that “tell” focuses on the receiver."
+        },
         "anchor": "english-g7-ch2-l6-a1b",
         "focus": 1
        }
@@ -8143,15 +8167,15 @@
           "theft"
          ],
          "title": "What Did Anand Decide?",
-         "prompt": "What did Anand decide that the colony needed?",
+         "prompt": "Many thefts had taken place in the colony. Why did Anand decide it needed a burglar alarm, rather than a brighter light?",
          "options": [
-          "a taller gate for the colony",
-          "a burglar alarm",
-          "a new bicycle for the colony",
-          "a brighter light for the colony"
+          "An alarm would make every invention work well",
+          "A brighter light would warn everyone by itself",
+          "An alarm could warn people about thieves",
+          "An alarm would finish Anand's scheme by itself"
          ],
-         "answer": 1,
-         "explanation": "Many thefts had taken place, so Anand decided the colony needed a burglar alarm.",
+         "answer": 2,
+         "explanation": "An alarm fits the thefts, because warning people when a thief comes answers the colony's problem, so a light alone would not.",
          "src": [
           {
            "ch": 3,
@@ -8162,6 +8186,11 @@
            "p": 92
           }
          ],
+         "why": {
+          "A brighter light would warn everyone by itself": "A light can show a thief but does not warn everyone by itself.",
+          "An alarm would make every invention work well": "His inventions usually do not work as intended.",
+          "An alarm would finish Anand's scheme by itself": "A scheme is his plan; the alarm does not finish it alone."
+         },
          "anchor": "english-g7-ch3-l1-a1",
          "focus": 0
         },
@@ -8198,6 +8227,38 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "english-g7-ch3-l1-a8",
+         "difficulty": 3,
+         "tags": [
+          "papa",
+          "door"
+         ],
+         "title": "Why Was Papa Soaked?",
+         "prompt": "Anand enjoys tinkering, but his inventions usually do not work as intended. What should Anita expect from his alarm?",
+         "options": [
+          "It will plan the whole scheme itself",
+          "It may not work the way he intends",
+          "It will stop him enjoying gadgets",
+          "It will surely work exactly as planned"
+         ],
+         "answer": 1,
+         "explanation": "She should expect problems, because Anand's inventions usually do not work as intended even though he enjoys tinkering.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 93
+          }
+         ],
+         "why": {
+          "It will surely work exactly as planned": "Usually not working as intended rules out surely working.",
+          "It will stop him enjoying gadgets": "Tinkering is what he enjoys; a faulty alarm does not end that.",
+          "It will plan the whole scheme itself": "A scheme is Anand's plan, not something the alarm makes."
+         },
+         "anchor": "english-g7-ch3-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "english-g7-ch3-l1-a9",
          "difficulty": 3,
@@ -8223,33 +8284,6 @@
            "ch": 3,
            "p": 92
           },
-          {
-           "ch": 3,
-           "p": 93
-          }
-         ],
-         "anchor": "english-g7-ch3-l1-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g7-ch3-l1-a8",
-         "difficulty": 3,
-         "tags": [
-          "papa",
-          "door"
-         ],
-         "title": "Why Was Papa Soaked?",
-         "prompt": "Why was Papa soaked?",
-         "options": [
-          "because Ma went to the market that day",
-          "because he opened the door as loudly as he could",
-          "because he forgot to return home from the office",
-          "because he always opened the door softly"
-         ],
-         "answer": 3,
-         "explanation": "Papa was soaked because he always opened the door softly.",
-         "src": [
           {
            "ch": 3,
            "p": 93
@@ -9286,6 +9320,44 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "english-g7-ch3-l3-a8",
+         "difficulty": 3,
+         "tags": [
+          "ma",
+          "papa",
+          "invention",
+          "request"
+         ],
+         "title": "Ma’s Request",
+         "prompt": "Papa refuses Anand, but Ma asks to see the invention. What does Ma's request show?",
+         "options": [
+          "She has already decided to use it herself",
+          "She wants to judge the machine for herself",
+          "She thinks the control panel is broken",
+          "She wants Papa to dismantle it at once"
+         ],
+         "answer": 1,
+         "explanation": "Because Ma asks to see the invention even after Papa said no, she wants to judge it for herself, so her request is a check rather than a refusal.",
+         "src": [
+          {
+           "ch": 3,
+           "p": 94
+          },
+          {
+           "ch": 3,
+           "p": 94
+          }
+         ],
+         "why": {
+          "She has already decided to use it herself": "Asking to see it is not the same as deciding to use it.",
+          "She wants Papa to dismantle it at once": "Ma asks to look, not to have it taken apart.",
+          "She thinks the control panel is broken": "Nothing says the panel is broken; she wants to see the invention."
+         },
+         "anchor": "english-g7-ch3-l3-a1",
+         "focus": -1
+        },
+        {
          "type": "dragorder",
          "id": "english-g7-ch3-l3-a7",
          "difficulty": 3,
@@ -9344,39 +9416,6 @@
         },
         {
          "type": "mcq",
-         "id": "english-g7-ch3-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "ma",
-          "papa",
-          "invention",
-          "request"
-         ],
-         "title": "Ma’s Request",
-         "prompt": "What did Ma ask to see after Papa said no?",
-         "options": [
-          "Papa’s tool box.",
-          "The control panel wires.",
-          "Anand’s invention.",
-          "The oven and mixer."
-         ],
-         "answer": 2,
-         "explanation": "Ma asked to see Anand’s invention even though Papa said no.",
-         "src": [
-          {
-           "ch": 3,
-           "p": 94
-          },
-          {
-           "ch": 3,
-           "p": 94
-          }
-         ],
-         "anchor": "english-g7-ch3-l3-a1",
-         "focus": -1
-        },
-        {
-         "type": "mcq",
          "id": "english-g7-ch3-l3-d1",
          "difficulty": 3,
          "tags": [
@@ -9417,20 +9456,20 @@
           "deep",
           "infer reason"
          ],
-         "prompt": "Anand takes gadgets apart to collect parts. Ma keeps a careful watch on her oven and mixer. Why?",
+         "prompt": "Anand took gadgets apart and collected parts, then built a control panel. Why collect the parts?",
          "options": [
-          "She knows Anand might take their parts.",
-          "She thinks the oven and mixer are new.",
-          "She wants the kitchen to stay very clean.",
-          "She plans to use them for her own work."
+          "To keep his room neat and empty",
+          "To use the parts in his invention",
+          "To repair every gadget he opened",
+          "To hide the parts from his parents"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "She wants the kitchen to stay very clean.": "This mistake confuses careful watching with cleaning.",
-          "She thinks the oven and mixer are new.": "This mistake assumes Ma is checking how new they are.",
-          "She plans to use them for her own work.": "This mistake assumes Ma only wants them for her work."
+          "To keep his room neat and empty": "His room became a network of parts, not neat and empty.",
+          "To repair every gadget he opened": "He took gadgets apart for parts, not to repair each one.",
+          "To hide the parts from his parents": "Nothing says he hid the parts from his parents."
          },
-         "explanation": "Anand takes gadgets apart to collect parts.",
+         "explanation": "Collecting parts helped him build, because he took gadgets apart for parts and his room filled with wires, springs, levers and bulbs.",
          "f": [
           "3.2",
           "3.3"
@@ -9446,7 +9485,7 @@
           }
          ],
          "anchor": "english-g7-ch3-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -9456,20 +9495,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "Anand hammers, saws and clatters inside his room. What does the loud noise suggest?",
+         "prompt": "Anand made a loud noise, and his room became a network of wires, springs, levers and bulbs. What was he doing?",
          "options": [
-          "He is cleaning the oven and mixer.",
-          "He is busy making his invention.",
-          "He is playing a noisy game with friends.",
-          "He is looking for his father’s hidden key."
+          "Busily building his time machine",
+          "Cleaning gadgets in the kitchen",
+          "Playing a noisy game with friends",
+          "Searching quietly for a hidden key"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "He is playing a noisy game with friends.": "This mistake reads the work sounds as play.",
-          "He is looking for his father’s hidden key.": "This mistake connects every loud sound with the key.",
-          "He is cleaning the oven and mixer.": "This mistake thinks the sounds come from kitchen work."
+          "Cleaning gadgets in the kitchen": "The wires and bulbs were in his room, not kitchen cleaning.",
+          "Playing a noisy game with friends": "No friends or game are mentioned in the body.",
+          "Searching quietly for a hidden key": "A loud noise is not a quiet search for a key."
          },
-         "explanation": "The sounds fit invention work.",
+         "explanation": "He was building, because the loud noise came with wires, springs, levers, bulbs and a control panel for the machine.",
          "f": [
           "3.3",
           "3.4",
@@ -10436,15 +10475,15 @@
           "machine"
          ],
          "title": "Anand’s Belief",
-         "prompt": "What did Anand continue to believe?",
+         "prompt": "Boppa is missing, his green scarf is by the switches, and nobody can find him. Why does Anand think the machine worked?",
          "options": [
-          "That Boppa was still inside",
-          "That the machine was unsafe",
-          "That the scarf was missing",
-          "That his time machine had worked"
+          "He reads Boppa's disappearance as the machine working",
+          "He found Boppa hiding inside the house",
+          "He heard Papa praise the machine as safe",
+          "He saw Boppa return safely through the door"
          ],
-         "answer": 3,
-         "explanation": "Anand kept believing that his time machine had worked. Papa thought it was unsafe.",
+         "answer": 0,
+         "explanation": "Because Boppa vanished and only his scarf was found near the switches, Anand reads the disappearance as proof, so he keeps believing the time machine worked.",
          "src": [
           {
            "ch": 3,
@@ -10455,8 +10494,13 @@
            "p": 98
           }
          ],
+         "why": {
+          "He saw Boppa return safely through the door": "Boppa was never seen again, so he did not return.",
+          "He found Boppa hiding inside the house": "The house was searched and Boppa was not found.",
+          "He heard Papa praise the machine as safe": "Papa thought the machine was unsafe, not safe."
+         },
          "anchor": "english-g7-ch3-l5-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -10522,20 +10566,20 @@
           "deep",
           "infer purpose"
          ],
-         "prompt": "The neighbours check every way out after Boppa vanishes. What are they trying to work out?",
+         "prompt": "Boppa vanished, and the neighbours checked how he could leave before searching the whole house. What were they testing?",
          "options": [
-          "Why the house needed more lights.",
-          "Why Anand wanted a time machine.",
-          "How Boppa could have left the house.",
-          "Why the neighbours needed green scarves."
+          "Whether Boppa had left his green scarf",
+          "Whether the house needed brighter lights",
+          "Whether any way out explained his vanishing",
+          "Whether Anand wanted a time machine"
          ],
          "answer": 2,
          "why": {
-          "Why Anand wanted a time machine.": "This mistake thinks they are checking Anand’s wish for a machine.",
-          "Why the neighbours needed green scarves.": "This mistake confuses Boppa’s search with a need for scarves.",
-          "Why the house needed more lights.": "This mistake treats their search as a lighting problem."
+          "Whether the house needed brighter lights": "They turned the lights on; brightness was not the question.",
+          "Whether Anand wanted a time machine": "Anand's wish for a machine does not explain Boppa leaving.",
+          "Whether Boppa had left his green scarf": "The green scarf was already found near the switches."
          },
-         "explanation": "Checking the ways out helps them understand how Boppa left.",
+         "explanation": "Checking ways out tested how he left, because they then searched everywhere inside and still could not find him.",
          "f": [
           "5.4",
           "5.7"
@@ -11020,20 +11064,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "After a game, a child said, 'We are not sitting ducks now.' The team will defend itself. What does the idiom mean?",
+         "prompt": "A team says, ‘We are not sitting ducks now,’ and plans to defend itself. What does the idiom mean here?",
          "options": [
-          "The game has already ended.",
-          "The ducks are sitting beside us.",
-          "We are planning to leave now.",
-          "We are ready to defend ourselves."
+          "The team is planning to leave now",
+          "The team is ready to defend itself",
+          "The game has already ended for them",
+          "Ducks are sitting beside the team"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The ducks are sitting beside us.": "This mistake uses the literal meaning of the words.",
-          "We are planning to leave now.": "This mistake treats the idiom as a plan to leave.",
-          "The game has already ended.": "This mistake reads the game result into the idiom."
+          "Ducks are sitting beside the team": "That reads the idiom literally, word by word.",
+          "The game has already ended for them": "Planning to defend itself is the opposite of the game ending.",
+          "The team is planning to leave now": "Leaving is not defending; the team plans to stand its ground."
          },
-         "explanation": "Right: the literal meaning is not the intended meaning.",
+         "explanation": "It means they will defend themselves, because an idiom's meaning differs from the literal meanings of its words, so no real ducks are meant.",
          "f": [
           "6.5"
          ],
@@ -11532,7 +11576,7 @@
         "options": [
          "Papa wanted Anand to stop tinkering.",
          "The family had watched a time-machine film.",
-         "Anita wanted more time for her novel.",
+         "He wanted to test a time machine.",
          "A large number of thefts had taken place."
         ],
         "answer": 3,
@@ -11563,6 +11607,11 @@
           "p": 94
          }
         ],
+        "why": {
+         "He wanted to test a time machine.": "The time-machine idea came only after the family watched a film; Anand built the burglar alarm after many thefts.",
+         "Papa wanted Anand to stop tinkering.": "The alarm was Anand's answer to many thefts; Papa's refusal is mentioned later, when the time machine was ready.",
+         "The family had watched a time-machine film.": "Watching that film led Anand to make a time machine; he decided on a burglar alarm after many thefts."
+        },
         "anchor": "english-g7-ch3-l1-a1",
         "focus": 0
        },
@@ -11789,7 +11838,7 @@
         "options": [
          "He made a promise and avoided new experiments.",
          "He watched a film and built a control panel.",
-         "He hid the toolbox key and searched the house.",
+         "He let Papa dismantle the time machine.",
          "He tinkered with gadgets and took them apart."
         ],
         "answer": 3,
@@ -11832,6 +11881,11 @@
           "p": 99
          }
         ],
+        "why": {
+         "He let Papa dismantle the time machine.": "Papa, not Anand, thought the machine unsafe and had it dismantled, while Anand still believed the time machine had worked.",
+         "He watched a film and built a control panel.": "Building a control panel was part of the machine; watching a film only gave the idea, whereas tinkering and taking gadgets apart showed new ideas.",
+         "He made a promise and avoided new experiments.": "Making a promise to wait does not mean avoiding new experiments; Anand took gadgets apart and built a time machine."
+        },
         "anchor": "english-g7-ch3-l1-a1",
         "focus": -1
        }
@@ -12098,21 +12152,26 @@
           "village",
           "tunnel"
          ],
-         "prompt": "How did Suraj reach the tunnel exit?",
+         "prompt": "Suraj left his cycle at a village, then reached the tunnel exit. How did he get there?",
          "options": [
-          "He rode there by train",
-          "He was carried there",
-          "He walked there",
-          "He cycled there"
+          "He was carried to the exit",
+          "He rode his cycle to the exit",
+          "He walked to the tunnel exit",
+          "He caught the midday train there"
          ],
          "answer": 2,
-         "explanation": "Suraj walked there. This is because he left his cycle at a village, so he walked to the tunnel exit.",
+         "explanation": "He walked, because he had left his cycle at a village and was not catching a train.",
          "src": [
           {
            "ch": 4,
            "p": 140
           }
          ],
+         "why": {
+          "He rode his cycle to the exit": "His cycle stayed at the village, so he did not ride it.",
+          "He caught the midday train there": "He was not at a station and was not catching a train.",
+          "He was carried to the exit": "Nothing says anyone carried him to the exit."
+         },
          "anchor": "english-g7-ch4-l1-a1",
          "focus": -1
         },
@@ -12804,20 +12863,20 @@
           "deep",
           "word meaning"
          ],
-         "prompt": "A lizard scuttled between the railway lines. What does “scuttled” suggest about its movement?",
+         "prompt": "A lizard scuttled between the railway lines in the dark tunnel. What does ‘scuttled’ suggest?",
          "options": [
-          "It moved quickly and lightly between the lines.",
-          "It moved high above the railway lines.",
-          "It stayed still between the lines.",
-          "It moved slowly and carefully between the lines."
+          "It stayed completely still there",
+          "It moved quickly and lightly along",
+          "It flew high above the lines",
+          "It moved slowly and carefully along"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "It moved slowly and carefully between the lines.": "Scuttled is wrongly understood as slow, careful movement.",
-          "It stayed still between the lines.": "Staying still ignores the movement shown by the word.",
-          "It moved high above the railway lines.": "Above the lines changes the place given in the sentence."
+          "It stayed completely still there": "Scuttling is movement, not staying still.",
+          "It moved slowly and carefully along": "Slow and careful is the opposite of scuttling.",
+          "It flew high above the lines": "The lizard was between the lines, not flying above them."
          },
-         "explanation": "Scuttled suggests quick, light movement between the lines.",
+         "explanation": "‘Scuttled’ suggests quick, light movement, because the lizard hurried between the lines rather than staying still.",
          "f": [
           "2.6"
          ],
@@ -13102,6 +13161,38 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "english-g7-ch4-l3-a5",
+         "difficulty": 2,
+         "tags": [
+          "suraj",
+          "train",
+          "tunnel"
+         ],
+         "prompt": "Suraj is inspecting the tunnel when the watchman meets him. What was his plan for the visit?",
+         "options": [
+          "Watch the train, then walk through the tunnel",
+          "Walk to the village, then inspect the hill",
+          "Meet the train driver inside the hut",
+          "Watch the leopard, then climb the hill"
+         ],
+         "answer": 0,
+         "explanation": "Because Suraj came to watch the train and then walk through the tunnel, inspecting the tunnel fits his plan, so the leopard on the hill was a surprise, not the purpose.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 143
+          }
+         ],
+         "why": {
+          "Watch the leopard, then climb the hill": "The leopard is what he thought he saw, not his plan.",
+          "Meet the train driver inside the hut": "Suraj wanted to watch the train, not meet its driver.",
+          "Walk to the village, then inspect the hill": "His walk was through the tunnel, not to the village."
+         },
+         "anchor": "english-g7-ch4-l3-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "english-g7-ch4-l3-a6",
          "difficulty": 2,
@@ -13168,33 +13259,6 @@
          ],
          "anchor": "english-g7-ch4-l3-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "english-g7-ch4-l3-a5",
-         "difficulty": 2,
-         "tags": [
-          "suraj",
-          "train",
-          "tunnel"
-         ],
-         "prompt": "What did Suraj want to do?",
-         "options": [
-          "Watch the leopard and inspect the hill",
-          "Inspect the tunnel and meet the train",
-          "Walk through the jungle and watch the train",
-          "Watch the train and walk through the tunnel"
-         ],
-         "answer": 3,
-         "explanation": "Suraj wanted to watch the train and then walk through the tunnel.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 143
-          }
-         ],
-         "anchor": "english-g7-ch4-l3-a1",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -13352,20 +13416,20 @@
           "deep",
           "make prediction"
          ],
-         "prompt": "The watchman says his leopard comes to the range for a few days each month. What can Suraj expect?",
+         "prompt": "Suraj thought he saw an animal on the hill, and the watchman called it ‘his leopard’. What does ‘his’ suggest?",
          "options": [
-          "The leopard may return in another month.",
-          "The leopard may stay there all year.",
-          "The leopard may never return again.",
-          "The leopard may follow every train."
+          "The watchman knew the leopard well",
+          "The leopard belonged to the Government",
+          "The leopard was the watchman's pet at home",
+          "Suraj had brought the leopard with him"
          ],
          "answer": 0,
          "why": {
-          "The leopard may never return again.": "This mistake ignores the regular monthly visits.",
-          "The leopard may stay there all year.": "Staying for only a few days does not mean staying all year.",
-          "The leopard may follow every train.": "Nothing connects the leopard's visits with following trains."
+          "The leopard was the watchman's pet at home": "Knowing a wild leopard well does not make it a pet at home.",
+          "The leopard belonged to the Government": "The tunnel was lent to the Government, not the leopard.",
+          "Suraj had brought the leopard with him": "Suraj only thought he saw it; he did not bring it."
          },
-         "explanation": "A monthly visit means the leopard may come back the next month.",
+         "explanation": "‘His’ suggests familiarity, because the watchman knew the animal Suraj had only thought he saw on the hill.",
          "f": [
           "3.6",
           "3.7"
@@ -13381,7 +13445,7 @@
           }
          ],
          "anchor": "english-g7-ch4-l3-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -13767,6 +13831,38 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "english-g7-ch4-l4-a7",
+         "difficulty": 3,
+         "tags": [
+          "watchman",
+          "footfall",
+          "rustling leaves"
+         ],
+         "prompt": "Birds fall silent at twilight, then the watchman stops during his inspection. What made him stop?",
+         "options": [
+          "A footfall and rustling leaves nearby",
+          "The calls of birds and a nightjar",
+          "The light of his own oil lamp",
+          "The scent of mango blossoms nearby"
+         ],
+         "answer": 0,
+         "explanation": "Because a footfall and rustling leaves suggest something moving nearby, the watchman stops to listen, so those sounds, not the evening scents, halt him.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 146
+          }
+         ],
+         "why": {
+          "The scent of mango blossoms nearby": "The blossom scent was in the air earlier; it did not stop him.",
+          "The calls of birds and a nightjar": "The birds had fallen silent, so calls did not stop him.",
+          "The light of his own oil lamp": "His lamp helped him inspect; it did not make him stop."
+         },
+         "anchor": "english-g7-ch4-l4-a6",
+         "focus": 1
+        },
+        {
          "type": "dragorder",
          "id": "english-g7-ch4-l4-a8",
          "difficulty": 3,
@@ -13805,33 +13901,6 @@
          ],
          "anchor": "english-g7-ch4-l4-a6",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g7-ch4-l4-a7",
-         "difficulty": 3,
-         "tags": [
-          "watchman",
-          "footfall",
-          "rustling leaves"
-         ],
-         "prompt": "Why did the watchman stop?",
-         "options": [
-          "He smelled mango blossom scent.",
-          "He heard birds and nightjar calls.",
-          "He watched twilight fading.",
-          "He heard a footfall and rustling."
-         ],
-         "answer": 3,
-         "explanation": "The watchman stopped after hearing a footfall and rustling leaves.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 146
-          }
-         ],
-         "anchor": "english-g7-ch4-l4-a6",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -14007,20 +14076,20 @@
           "deep",
           "infer feeling"
          ],
-         "prompt": "A sawing sound made both men think a leopard was inside. How did this affect their feelings?",
+         "prompt": "A sawing sound made Suraj and Sunder Singh think a leopard was inside the tunnel. How did it change the evening?",
          "options": [
-          "It made them relaxed and carefree.",
-          "It made them forget the sounds.",
-          "It made them alert and cautious.",
-          "It made them return to the tea."
+          "It made them alert and cautious at once",
+          "It made them return to drinking tea",
+          "It made them relaxed and carefree again",
+          "It made them forget the forest sounds"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "It made them relaxed and carefree.": "They had shared tea, but the possible leopard changed the mood.",
-          "It made them return to the tea.": "They thought the sawing sound came from making tea.",
-          "It made them forget the sounds.": "A worrying sound would not make them forget it."
+          "It made them relaxed and carefree again": "A possible leopard inside ends relaxation, not restores it.",
+          "It made them forget the forest sounds": "The worrying sound made them listen harder, not forget sounds.",
+          "It made them return to drinking tea": "Tea belonged to the quiet part before the sawing sound."
          },
-         "explanation": "Thinking a leopard was inside made them alert and cautious.",
+         "explanation": "It made them alert, because thinking a leopard was inside turned a quiet tea-time evening into a possible danger.",
          "f": [
           "4.5",
           "4.10"
@@ -14201,6 +14270,27 @@
          ]
         },
         {
+         "type": "truefalse",
+         "id": "english-g7-ch4-l5-a3",
+         "difficulty": 1,
+         "tags": [
+          "suraj",
+          "throat"
+         ],
+         "title": "Suraj's Dry Throat",
+         "prompt": "Suraj could shout as soon as he followed Sunder Singh.",
+         "answer": false,
+         "explanation": "Suraj followed him, but his dry throat stopped him shouting.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 147
+          }
+         ],
+         "anchor": "english-g7-ch4-l5-a1",
+         "focus": 1
+        },
+        {
          "type": "mcq",
          "id": "english-g7-ch4-l5-a6",
          "difficulty": 2,
@@ -14313,22 +14403,22 @@
         },
         {
          "type": "mcq",
-         "id": "english-g7-ch4-l5-a9",
+         "id": "english-g7-ch4-l5-a8",
          "difficulty": 3,
          "tags": [
-          "voices",
-          "darkness"
+          "tunnel",
+          "leopard"
          ],
-         "title": "The Moment of Disappearance",
-         "prompt": "Suraj's dry throat stopped him shouting at first, yet the leopard turned and disappeared. What had changed?",
+         "title": "Checking the Tunnel",
+         "prompt": "The leopard has vanished into darkness after the shouting. Why walk the whole tunnel instead of turning back?",
          "options": [
-          "The lamp had gone out inside the tunnel.",
-          "The night mail had entered the tunnel behind them.",
-          "Both men were shouting together by that point.",
-          "The leopard had already fed and was growing sleepy."
+          "To watch the rails humming in the dark",
+          "To be sure the leopard had really gone",
+          "To look for the train inside the tunnel",
+          "To hear their voices ring once more"
          ],
-         "answer": 2,
-         "explanation": "Because Suraj and Sunder Singh finally shouted together and their voices rang through the tunnel, the noise drove the leopard off. The lamp stayed lit, and no train came through while they were inside.",
+         "answer": 1,
+         "explanation": "Because the leopard disappeared into darkness where it could still be hiding, walking the whole tunnel checks every part, so they can be sure it has gone.",
          "src": [
           {
            "ch": 4,
@@ -14340,12 +14430,12 @@
           }
          ],
          "why": {
-          "The lamp had gone out inside the tunnel.": "Sunder Singh carries the lamp throughout, and the tunnel is lit by it.",
-          "The night mail had entered the tunnel behind them.": "The train comes a week later; while they are in the tunnel there is none.",
-          "The leopard had already fed and was growing sleepy.": "It bares its teeth and snarls, so it is not sleepy."
+          "To watch the rails humming in the dark": "The walk was a safety check, not sightseeing.",
+          "To hear their voices ring once more": "Their shouting already rang through the tunnel.",
+          "To look for the train inside the tunnel": "No train was in the tunnel; the leopard was."
          },
          "anchor": "english-g7-ch4-l5-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "dragorder",
@@ -14390,37 +14480,6 @@
          ],
          "anchor": "english-g7-ch4-l5-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g7-ch4-l5-a8",
-         "difficulty": 3,
-         "tags": [
-          "tunnel",
-          "leopard"
-         ],
-         "title": "Checking the Tunnel",
-         "prompt": "Why did they walk the whole tunnel after the leopard disappeared?",
-         "options": [
-          "To confirm the leopard had gone.",
-          "To watch the rails stop humming.",
-          "To hear Suraj shout once more.",
-          "To view the train from the rails."
-         ],
-         "answer": 0,
-         "explanation": "They walked the whole tunnel to make sure the leopard had gone.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 147
-          },
-          {
-           "ch": 4,
-           "p": 147
-          }
-         ],
-         "anchor": "english-g7-ch4-l5-a1",
-         "focus": -1
         },
         {
          "type": "mcq",
@@ -14932,20 +14991,20 @@
           "deep",
           "word meaning"
          ],
-         "prompt": "His father wrote in a notebook while doing his accounts. What does the word “while” show about his actions?",
+         "prompt": "‘His father wrote in a notebook while doing his accounts.’ What does ‘while’ tell us?",
          "options": [
-          "The writing happens before the accounts begin.",
-          "They happen at the same time.",
-          "The notebook and accounts are far apart.",
-          "The writing happens after the accounts."
+          "The writing and accounts happened together",
+          "The writing happened before the accounts",
+          "The notebook was far from the accounts",
+          "The writing happened after the accounts"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The writing happens after the accounts.": "This mistakes “while” for a later action.",
-          "The writing happens before the accounts begin.": "This mistakes “while” for an earlier action.",
-          "The notebook and accounts are far apart.": "This wrongly treats “while” as showing distance."
+          "The writing happened before the accounts": "‘While’ does not put the writing before the accounts.",
+          "The writing happened after the accounts": "‘While’ does not put the writing after the accounts.",
+          "The notebook was far from the accounts": "‘While’ shows time together, not distance apart."
          },
-         "explanation": "Both actions happen together.",
+         "explanation": "‘While’ shows the actions happened together, because it links writing in the notebook with doing the accounts at the same time.",
          "f": [
           "6.2"
          ],
@@ -15151,20 +15210,20 @@
           "case"
          ],
          "context": "It was almost noon, and the jungle was still. Suraj waited near the cutting for the midday train, though he was not catching it. He left his cycle at a village and walked to the tunnel exit. He heard its shrill whistle, but the train was hidden beyond the hill. A sound like distant thunder came from the tunnel. The steam engine shot out like a colourful dragon. Suraj stepped back from its hot steam as smoke drifted above trees.",
-         "prompt": "Why could Suraj not see the train when he first heard the whistle?",
+         "prompt": "Suraj heard a shrill whistle, then a sound like distant thunder, before the engine came out. What did the sounds tell him?",
          "options": [
-          "The train was still inside the tunnel, where no one could see it.",
-          "The hill hid the approaching engine from Suraj’s view.",
-          "The trees were blocking every view of the line.",
-          "The whistle was so faint that it could only be mistaken for another sound."
+          "He was standing at a station platform",
+          "The train had already left the tunnel",
+          "The train was coming towards the exit",
+          "The jungle would stay silent all noon"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The whistle was so faint that it could only be mistaken for another sound.": "A shrill whistle was clearly audible.",
-          "The train was still inside the tunnel, where no one could see it.": "The train was approaching the tunnel, not waiting inside it.",
-          "The trees were blocking every view of the line.": "The trees were above the smoke, not blocking the whole view."
+          "The train had already left the tunnel": "The engine came out after the sounds, not before them.",
+          "The jungle would stay silent all noon": "A shrill whistle breaks the still jungle silence.",
+          "He was standing at a station platform": "He was not at a station and was not catching a train."
          },
-         "explanation": "The train was approaching from the hill’s other side.",
+         "explanation": "The sounds warned him first, because he heard the whistle and thunder-like sound before the steam engine came out.",
          "anchor": "english-g7-ch4-l1-a1",
          "focus": 2
         },
@@ -15542,6 +15601,11 @@
           "p": 140
          }
         ],
+        "why": {
+         "Behind the tall trees": "He stood near the cutting and stepped back from the engine's hot steam, so tall trees were not hiding it.",
+         "Inside the dark tunnel": "The tunnel's complete darkness came twenty yards in during Suraj's later walk; the midday engine had already come out.",
+         "Far beyond the station": "Suraj was not at a station and was not catching a train; he waited near the cutting and walked to the tunnel exit."
+        },
         "anchor": "english-g7-ch4-l3-t1",
         "focus": 3
        },
@@ -15582,9 +15646,9 @@
         "prompt": "What was the watchman's duty at the tunnel?",
         "options": [
          "Inspect the tunnel and clear obstacles",
-         "Drive trains through the jungle",
+         "Stop the trains with his flag",
          "Watch the village from his hut",
-         "Cook meals and water the garden"
+         "Guard the leopard on the hill"
         ],
         "answer": 0,
         "explanation": "His duty was to inspect the tunnel and clear it of obstacles.",
@@ -15594,6 +15658,11 @@
           "p": 142
          }
         ],
+        "why": {
+         "Guard the leopard on the hill": "He calls the animal his leopard, but his work is inspecting the tunnel and clearing obstacles, using a red flag to warn drivers.",
+         "Stop the trains with his flag": "The red flag is only to warn the driver of danger; his duty is inspecting the tunnel and clearing obstacles.",
+         "Watch the village from his hut": "He leaves his hut with a lamp to inspect the tunnel, and his red flag warns the driver of danger."
+        },
         "anchor": "english-g7-ch4-l2-a1",
         "focus": 2
        },
@@ -15686,7 +15755,7 @@
          "Drank tea beside the open window",
          "Lit his lamp and inspected the tunnel",
          "Walked through the tunnel alone",
-         "Boiled water and watered the garden"
+         "Waited for the birds to return"
         ],
         "answer": 1,
         "explanation": "Sunder Singh lit his oil lamp and went to inspect the tunnel.",
@@ -15700,6 +15769,11 @@
           "p": 146
          }
         ],
+        "why": {
+         "Waited for the birds to return": "At twilight the birds had just fallen silent; Sunder lit his oil lamp and went to inspect the tunnel.",
+         "Walked through the tunnel alone": "He did enter the tunnel with his lamp, but Suraj followed him, so he was not alone.",
+         "Drank tea beside the open window": "They drank tea before twilight, and the open window belongs to Suraj on the night mail a week later."
+        },
         "anchor": "english-g7-ch4-l4-a6",
         "focus": 0
        },
@@ -15824,6 +15898,11 @@
           "p": 147
          }
         ],
+        "why": {
+         "They waited beside the rails": "Staying beside the rails would not check the tunnel; they walked its whole length to make sure the leopard had gone.",
+         "They returned to the hut": "The hut was for tea before twilight; after the leopard fled, they walked the whole tunnel to check it.",
+         "They boarded the night mail": "The night mail came about a week later, when Suraj travelled with his father; that night they walked the whole tunnel."
+        },
         "anchor": "english-g7-ch4-l5-a1",
         "focus": 0
        }
@@ -16037,41 +16116,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g7-ch5-l1-a2",
-         "difficulty": 1,
-         "tags": [
-          "memorial",
-          "tribute"
-         ],
-         "prompt": "Each tablet at the National War Memorial carries a soldier's name. Why are the names there?",
-         "options": [
-          "To show which soldiers are still alive.",
-          "To list the visitors to the memorial.",
-          "To mark the acres of the garden.",
-          "To honour the soldiers who fought for India."
-         ],
-         "answer": 3,
-         "explanation": "The tablets carry a soldier's name so the memorial can honour the soldiers who fought for India, because the memorial pays tribute to some of the bravest Indians. A memorial does not list living soldiers, visitors or garden acres.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 181
-          },
-          {
-           "ch": 5,
-           "p": 181
-          }
-         ],
-         "why": {
-          "To show which soldiers are still alive.": "The tablet honours a soldier's name; it does not say whether the soldier lives.",
-          "To list the visitors to the memorial.": "Visitors are not soldiers, and their names are not on the tablets.",
-          "To mark the acres of the garden.": "The acres measure the ground; the tablets mark people."
-         },
-         "anchor": "english-g7-ch5-l1-a1",
-         "focus": 1
-        },
-        {
          "type": "fillblank",
          "id": "english-g7-ch5-l1-a4",
          "difficulty": 1,
@@ -16170,6 +16214,42 @@
         },
         {
          "type": "mcq",
+         "id": "english-g7-ch5-l1-a7",
+         "difficulty": 3,
+         "tags": [
+          "tablets",
+          "names",
+          "soldiers"
+         ],
+         "prompt": "The memorial's tablets carry the names of soldiers who fought for India. Why put names on tablets?",
+         "options": [
+          "So the memorial looks larger to visitors",
+          "So every soldier is shown with a medal",
+          "So each soldier is remembered by name",
+          "So visitors can count India's borders"
+         ],
+         "answer": 2,
+         "explanation": "Names make remembrance personal, because the memorial pays tribute to brave Indians and remembers the heavy cost of freedom, so each name matters.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 181
+          },
+          {
+           "ch": 5,
+           "p": 181
+          }
+         ],
+         "why": {
+          "So visitors can count India's borders": "Borders are what wars protected, not what tablets count.",
+          "So the memorial looks larger to visitors": "Size is not the point; remembering soldiers is.",
+          "So every soldier is shown with a medal": "A name on a tablet does not show a medal for every soldier."
+         },
+         "anchor": "english-g7-ch5-l1-a1",
+         "focus": 1
+        },
+        {
+         "type": "mcq",
          "id": "english-g7-ch5-l1-a9",
          "difficulty": 3,
          "tags": [
@@ -16201,35 +16281,24 @@
          "focus": 0
         },
         {
-         "type": "mcq",
-         "id": "english-g7-ch5-l1-a7",
+         "type": "truefalse",
+         "id": "english-g7-ch5-l1-a8",
          "difficulty": 3,
          "tags": [
-          "tablets",
-          "names",
-          "soldiers"
+          "freedom",
+          "sacrifices"
          ],
-         "prompt": "Which statement about the memorial's tablets is correct?",
-         "options": [
-          "They carry soldiers' names",
-          "They show India's borders",
-          "They name India's cities",
-          "They list the wars' weapons"
-         ],
-         "answer": 0,
-         "explanation": "The tablets carry the names of soldiers who fought for India. This is because the memorial pays tribute to some of the bravest Indians and remembers the heavy cost of winning freedom.",
+         "prompt": "The memorial shows that freedom and security depend on the sacrifices of brave service members.",
+         "answer": true,
+         "explanation": "Yes, our freedom and security depend on the sacrifices of brave service members.",
          "src": [
-          {
-           "ch": 5,
-           "p": 181
-          },
           {
            "ch": 5,
            "p": 181
           }
          ],
          "anchor": "english-g7-ch5-l1-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -16722,6 +16791,39 @@
          "focus": 0
         },
         {
+         "type": "mcq",
+         "id": "english-g7-ch5-l2-a7",
+         "difficulty": 2,
+         "tags": [
+          "grenade",
+          "loophole",
+          "crawled"
+         ],
+         "title": "Why Did Ekka Crawl Forward?",
+         "prompt": "Ekka faces a fortified bunker with a machine gun firing from it. Why does he crawl forward towards it?",
+         "options": [
+          "To reach the loophole and throw a grenade in",
+          "To carry his comrades back towards safety",
+          "To repair the enemy machine gun inside",
+          "To ask the enemy for a truce at once"
+         ],
+         "answer": 0,
+         "explanation": "Because the grenade had to go through the bunker's loophole to silence the machine gun, Ekka crawled forward to reach it, so the crawl was part of the attack.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 182
+          }
+         ],
+         "why": {
+          "To carry his comrades back towards safety": "He crawled towards the bunker, not back with comrades.",
+          "To repair the enemy machine gun inside": "He meant to silence the gun, not repair it.",
+          "To ask the enemy for a truce at once": "Ekka was attacking the position, not asking for a truce."
+         },
+         "anchor": "english-g7-ch5-l2-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "english-g7-ch5-l2-a5",
          "difficulty": 2,
@@ -16820,34 +16922,6 @@
         },
         {
          "type": "mcq",
-         "id": "english-g7-ch5-l2-a7",
-         "difficulty": 2,
-         "tags": [
-          "grenade",
-          "loophole",
-          "crawled"
-         ],
-         "title": "Why Did Ekka Crawl Forward?",
-         "prompt": "Why did Ekka crawl forward?",
-         "options": [
-          "To throw a grenade through the loophole.",
-          "To carry his comrades towards safety.",
-          "To repair the enemy machine gun.",
-          "To ask the enemy for a truce."
-         ],
-         "answer": 0,
-         "explanation": "Ekka crawled forward and threw a grenade through the bunker’s loophole.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 182
-          }
-         ],
-         "anchor": "english-g7-ch5-l2-a1",
-         "focus": 0
-        },
-        {
-         "type": "mcq",
          "id": "english-g7-ch5-l2-a8",
          "difficulty": 3,
          "tags": [
@@ -16856,21 +16930,26 @@
           "comrades"
          ],
          "title": "Why Was Ekka’s Courage Extraordinary?",
-         "prompt": "Why was Ekka’s continued fighting especially remarkable?",
+         "prompt": "Ekka is badly wounded, yet the objective is still not captured. What makes his fighting remarkable?",
          "options": [
-          "He continued fighting after being badly wounded.",
-          "He stopped beside comrades after heavy shelling.",
-          "He entered the bunker without any weapon.",
-          "He fought only after the objective was captured."
+          "He stopped fighting as soon as he was wounded",
+          "He entered the bunker without any weapon",
+          "He waited until the objective was captured",
+          "He kept fighting beside his comrades while wounded"
          ],
-         "answer": 0,
-         "explanation": "He was badly wounded, yet he continued fighting beside his comrades.",
+         "answer": 3,
+         "explanation": "Because Ekka was badly wounded and still kept fighting beside his comrades, his courage went beyond duty, so the wound makes the continued fighting remarkable.",
          "src": [
           {
            "ch": 5,
            "p": 182
           }
          ],
+         "why": {
+          "He stopped fighting as soon as he was wounded": "He did the opposite: he kept fighting after being wounded.",
+          "He entered the bunker without any weapon": "His courage was fighting on wounded, not being unarmed.",
+          "He waited until the objective was captured": "He died after the objective was captured; he fought before that."
+         },
          "anchor": "english-g7-ch5-l2-a1",
          "focus": 2
         },
@@ -16952,20 +17031,20 @@
           "deep",
           "infer motive"
          ],
-         "prompt": "The enemy bunker had a machine gun causing heavy casualties. Ekka saw this. What was his likely reason for charging?",
+         "prompt": "Troops faced heavy shelling and small-arms fire, and Ekka charged a bunker and silenced a machine gun. Why charge it?",
          "options": [
-          "He thought the machine gun had already stopped firing.",
-          "He wanted to stop the machine gun from harming more troops.",
-          "He wanted to capture the strongest gun for himself.",
-          "He needed more bullets before he could attack."
+          "To show he needed no comrades nearby",
+          "To capture the gun for himself alone",
+          "To stop the gun firing on his troops",
+          "To wait until the firing had ended"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "He wanted to capture the strongest gun for himself.": "This mistake assumes greed was stronger than his concern for comrades.",
-          "He needed more bullets before he could attack.": "This mistake assumes he needed ammunition before acting.",
-          "He thought the machine gun had already stopped firing.": "This mistake assumes he had not noticed the firing."
+          "To capture the gun for himself alone": "Silencing the gun helped his comrades, not himself alone.",
+          "To wait until the firing had ended": "He charged during the fire, not after it ended.",
+          "To show he needed no comrades nearby": "He kept fighting beside his comrades, not apart from them."
          },
-         "explanation": "The gun was causing casualties and Ekka silenced it.",
+         "explanation": "Charging helped his troops, because silencing the machine gun stopped one source of the heavy fire they faced.",
          "f": [
           "2.4",
           "2.5",
@@ -17330,42 +17409,6 @@
          ]
         },
         {
-         "type": "mcq",
-         "id": "english-g7-ch5-l3-a3",
-         "difficulty": 1,
-         "tags": [
-          "amar chakra",
-          "immortality"
-         ],
-         "title": "Choose the Circle’s Name",
-         "prompt": "Which pairing of Chakra and meaning is correct?",
-         "options": [
-          "Amar Chakra: sacrifice",
-          "Raksha Chakra: immortality",
-          "Tyag Chakra: protection",
-          "Veerta Chakra: brave battle actions"
-         ],
-         "answer": 3,
-         "explanation": "Veerta Chakra has six bronze murals of brave battle actions. Amar means immortality, Tyag means sacrifice and Raksha means protection, so the other three pairings are swapped.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 184
-          },
-          {
-           "ch": 5,
-           "p": 184
-          }
-         ],
-         "why": {
-          "Amar Chakra: sacrifice": "Amar means immortality, not sacrifice; Tyag is the one that means sacrifice.",
-          "Tyag Chakra: protection": "Tyag means sacrifice, not protection; Raksha is protection.",
-          "Raksha Chakra: immortality": "Raksha means protection, while immortality belongs to Amar."
-         },
-         "anchor": "english-g7-ch5-l3-a7",
-         "focus": -1
-        },
-        {
          "type": "truefalse",
          "id": "english-g7-ch5-l3-a2",
          "difficulty": 1,
@@ -17380,6 +17423,66 @@
          ],
          "anchor": "english-g7-ch5-l3-a7",
          "focus": -1
+        },
+        {
+         "type": "truefalse",
+         "id": "english-g7-ch5-l3-a4",
+         "difficulty": 1,
+         "prompt": "The Veerta Chakra contains six bronze murals showing brave battle actions.",
+         "answer": true,
+         "explanation": "Correct. These six murals show brave battle actions.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 184
+          }
+         ],
+         "anchor": "english-g7-ch5-l3-a7",
+         "focus": -1
+        },
+        {
+         "type": "mcq",
+         "id": "english-g7-ch5-l3-a8",
+         "difficulty": 2,
+         "tags": [
+          "acharya",
+          "difficult task"
+         ],
+         "title": "Acharya’s Task",
+         "prompt": "The memorial carries symbols of protection and sacrifice, but Acharya was given a soldier's task. What was he asked to do?",
+         "options": [
+          "Make the murals of the Veerta Chakra",
+          "Guard the trees of the Raksha Chakra",
+          "Light the flame of the Amar Chakra",
+          "Capture a heavily fortified position"
+         ],
+         "answer": 3,
+         "explanation": "Because Acharya's difficult task was to capture a heavily fortified position, the memorial symbols honour such actions, so they are not the task itself.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 183
+          },
+          {
+           "ch": 5,
+           "p": 184
+          },
+          {
+           "ch": 5,
+           "p": 185
+          },
+          {
+           "ch": 5,
+           "p": 186
+          }
+         ],
+         "why": {
+          "Guard the trees of the Raksha Chakra": "The trees symbolise protection; they were not Acharya's task.",
+          "Light the flame of the Amar Chakra": "The Amar Chakra is a memorial symbol, not his orders.",
+          "Make the murals of the Veerta Chakra": "The murals show brave actions; Acharya had to perform one."
+         },
+         "anchor": "english-g7-ch5-l3-a7",
+         "focus": 1
         },
         {
          "type": "matchpairs",
@@ -17452,45 +17555,6 @@
          ],
          "anchor": "english-g7-ch5-l3-a1",
          "focus": 0
-        },
-        {
-         "type": "mcq",
-         "id": "english-g7-ch5-l3-a8",
-         "difficulty": 2,
-         "tags": [
-          "acharya",
-          "difficult task"
-         ],
-         "title": "Acharya’s Task",
-         "prompt": "What task was Acharya given?",
-         "options": [
-          "protect trees in Raksha Chakra",
-          "capture a heavily fortified place",
-          "light the original memorial flame",
-          "make six bronze battle murals"
-         ],
-         "answer": 1,
-         "explanation": "Yes! Acharya was asked to capture a heavily fortified position.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 183
-          },
-          {
-           "ch": 5,
-           "p": 184
-          },
-          {
-           "ch": 5,
-           "p": 185
-          },
-          {
-           "ch": 5,
-           "p": 186
-          }
-         ],
-         "anchor": "english-g7-ch5-l3-a7",
-         "focus": 1
         },
         {
          "type": "mcq",
@@ -17596,20 +17660,20 @@
           "deep",
           "infer purpose"
          ],
-         "prompt": "Each tree in the Raksha Chakra represents a soldier who protects the nation. Why are so many trees shown?",
+         "prompt": "Each tree in the Raksha Chakra represents a soldier who protects the nation. Why show so many trees?",
          "options": [
-          "To hide the names of all the soldiers.",
-          "To remember the soldiers who protect the nation.",
-          "To show how the soldiers built the memorial.",
-          "To show where each of the soldiers lived."
+          "To remember the many protecting soldiers",
+          "To hide the names of the soldiers",
+          "To show where each soldier lived",
+          "To show how the memorial was built"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "To show how the soldiers built the memorial.": "The trees are wrongly treated as symbols of building work.",
-          "To hide the names of all the soldiers.": "The trees are wrongly treated as hiding soldiers' identities.",
-          "To show where each of the soldiers lived.": "The trees are wrongly treated as maps of soldiers' homes."
+          "To hide the names of the soldiers": "Trees represent soldiers; they do not hide their names.",
+          "To show where each soldier lived": "A tree stands for a soldier, not for where he lived.",
+          "To show how the memorial was built": "The trees are symbols of protection, not building records."
          },
-         "explanation": "Each tree represents a soldier who protects the nation.",
+         "explanation": "Many trees remember many soldiers, because each tree represents a soldier who protects the nation, so together they show protection by many.",
          "f": [
           "3.6",
           "3.7"
@@ -17895,23 +17959,28 @@
           "armed forces",
           "service"
          ],
-         "prompt": "What does Ananda now want to do?",
+         "prompt": "Ananda believes people should honour valiant soldiers at war memorials. What does he now want to do himself?",
          "options": [
-          "Build a memorial app",
-          "Join the Armed Forces",
-          "Start collecting stamps",
-          "Teach a poem"
+          "Build an app instead of serving the country",
+          "Teach a poem instead of honouring soldiers",
+          "Collect stamps instead of visiting memorials",
+          "Join the Armed Forces and serve his country"
          ],
-         "answer": 1,
-         "explanation": "Ananda wants to join the Armed Forces. This is because the Armed Forces are people serving their country, so joining them lets Ananda serve his country.",
+         "answer": 3,
+         "explanation": "He wants to serve himself, because the Armed Forces are people serving their country and he believes valiant soldiers should be honoured.",
          "src": [
           {
            "ch": 5,
            "p": 188
           }
          ],
+         "why": {
+          "Collect stamps instead of visiting memorials": "Collecting stamps is philately, his hobby, not his wish here.",
+          "Build an app instead of serving the country": "An app is not the service he wants to join.",
+          "Teach a poem instead of honouring soldiers": "A poem reminded him of soldiers; he does not want to teach it."
+         },
          "anchor": "english-g7-ch5-l4-a1",
-         "focus": 0
+         "focus": 1
         },
         {
          "type": "truefalse",
@@ -17967,15 +18036,15 @@
           "poem",
           "pushp ki abhilasha"
          ],
-         "prompt": "What did the flowers at the war memorial remind Ananda of?",
+         "prompt": "Ananda sees flowers at a war memorial and thinks of something he has read. What do the flowers remind him of?",
          "options": [
-          "The Maha Vir Chakra",
-          "Pushp ki Abhilasha",
-          "The memorial app",
-          "The Kargil War"
+          "The Kargil War battle account",
+          "The memorial visitor app guide",
+          "The poem Pushp ki Abhilasha",
+          "The Maha Vir Chakra award"
          ],
-         "answer": 1,
-         "explanation": "Excellent! The flowers reminded Ananda of Pushp ki Abhilasha.",
+         "answer": 2,
+         "explanation": "Because the flowers reminded Ananda of Pushp ki Abhilasha, the link is flower to poem, so the award and the war belong to Captain Anuj Nayyar's part of the lesson.",
          "src": [
           {
            "ch": 5,
@@ -17990,8 +18059,13 @@
            "p": 190
           }
          ],
+         "why": {
+          "The Maha Vir Chakra award": "That award went to Captain Anuj Nayyar for courage.",
+          "The Kargil War battle account": "The Kargil War is linked to the award, not the flowers.",
+          "The memorial visitor app guide": "An app would not be what flowers remind him of."
+         },
          "anchor": "english-g7-ch5-l4-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -18373,39 +18447,6 @@
          "focus": -1
         },
         {
-         "type": "mcq",
-         "id": "english-g7-ch5-l5-a6",
-         "difficulty": 2,
-         "tags": [
-          "soldiers",
-          "air",
-          "surveillance"
-         ],
-         "title": "Guarding the Air",
-         "prompt": "The poet lists open lands, mountains, valleys, deserts, marshes, seas and air. What does the length of that list show?",
-         "options": [
-          "Their work stops whenever the weather turns bad.",
-          "They are posted only along the country's coastline.",
-          "They serve only in the mountains and the deserts.",
-          "Their watch has no single place and no off season."
-         ],
-         "answer": 3,
-         "explanation": "Because the list runs from deserts to marshes to seas to air, it shows the soldiers' duty has no single place and does not pause for weather. A list that long would be pointless if one kind of ground were all that mattered.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 200
-          }
-         ],
-         "why": {
-          "They serve only in the mountains and the deserts.": "Mountains and deserts are two items on a list of seven places.",
-          "Their work stops whenever the weather turns bad.": "The poem says they guard through every kind of weather.",
-          "They are posted only along the country's coastline.": "The sea is one item, and the list runs well inland and into the air."
-         },
-         "anchor": "english-g7-ch5-l5-a1",
-         "focus": 1
-        },
-        {
          "type": "matchpairs",
          "id": "english-g7-ch5-l5-a5",
          "difficulty": 2,
@@ -18458,6 +18499,39 @@
         },
         {
          "type": "mcq",
+         "id": "english-g7-ch5-l5-a6",
+         "difficulty": 2,
+         "tags": [
+          "soldiers",
+          "air",
+          "surveillance"
+         ],
+         "title": "Guarding the Air",
+         "prompt": "The poet lists open lands, mountains, valleys, deserts, marshes, seas and air. What does the length of that list show?",
+         "options": [
+          "Their work stops whenever the weather turns bad.",
+          "They are posted only along the country's coastline.",
+          "They serve only in the mountains and the deserts.",
+          "Their watch has no single place and no off season."
+         ],
+         "answer": 3,
+         "explanation": "Because the list runs from deserts to marshes to seas to air, it shows the soldiers' duty has no single place and does not pause for weather. A list that long would be pointless if one kind of ground were all that mattered.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 200
+          }
+         ],
+         "why": {
+          "They serve only in the mountains and the deserts.": "Mountains and deserts are two items on a list of seven places.",
+          "Their work stops whenever the weather turns bad.": "The poem says they guard through every kind of weather.",
+          "They are posted only along the country's coastline.": "The sea is one item, and the list runs well inland and into the air."
+         },
+         "anchor": "english-g7-ch5-l5-a1",
+         "focus": 1
+        },
+        {
+         "type": "mcq",
          "id": "english-g7-ch5-l5-a9",
          "difficulty": 3,
          "tags": [
@@ -18466,21 +18540,26 @@
           "blessings"
          ],
          "title": "The Poem’s Ending",
-         "prompt": "How does the poem end?",
+         "prompt": "The poem praises soldiers who guard through night and weather. How does it close that praise?",
          "options": [
-          "With orders and warnings",
-          "With prayers and blessings",
-          "With markets and shops",
-          "With questions and doubts"
+          "With orders and warnings for them",
+          "With prayers and blessings for them",
+          "With markets and shops near them",
+          "With questions and doubts about them"
          ],
          "answer": 1,
-         "explanation": "The poem ends with prayers and blessings for the soldiers.",
+         "explanation": "Because the poem is a tribute to soldiers who give their youth to the nation, it ends with prayers and blessings, so the close matches the praise.",
          "src": [
           {
            "ch": 5,
            "p": 200
           }
          ],
+         "why": {
+          "With orders and warnings for them": "Orders would command soldiers; the poem instead blesses them.",
+          "With questions and doubts about them": "The poem is sure of their worth, so it does not doubt them.",
+          "With markets and shops near them": "Markets have nothing to do with this tribute."
+         },
          "anchor": "english-g7-ch5-l5-a1",
          "focus": 2
         },
@@ -18494,21 +18573,26 @@
           "nation"
          ],
          "title": "The Soldiers’ Sacrifice",
-         "prompt": "What do the soldiers give to the nation?",
+         "prompt": "Soldiers keep guarding when everyone else sleeps, through every kind of weather. What do they give the nation?",
          "options": [
-          "They keep their youth for themselves.",
-          "They give their youth to the nation.",
-          "They spend their youth in markets.",
-          "They use their youth to build homes."
+          "Their youth only near their homes",
+          "Their youth only when weather is fine",
+          "The prime of their youth in service",
+          "Their youth to markets and shops"
          ],
-         "answer": 1,
-         "explanation": "Soldiers give the prime of their youth to the nation. This is because they keep guarding when everyone else sleeps, through every kind of weather, and their duty covers lonely open lands, mountains, valleys, deserts, marshes, seas and air.",
+         "answer": 2,
+         "explanation": "They give the prime of their youth, because they keep guarding through every kind of weather while everyone else sleeps.",
          "src": [
           {
            "ch": 5,
            "p": 200
           }
          ],
+         "why": {
+          "Their youth only when weather is fine": "Guarding through every weather rules out fine weather only.",
+          "Their youth only near their homes": "Their duty covers lonely lands, seas and air, not only home.",
+          "Their youth to markets and shops": "Markets and shops are not where their guarding duty lies."
+         },
          "anchor": "english-g7-ch5-l5-a1",
          "focus": -1
         },
@@ -18522,21 +18606,26 @@
           "respect"
          ],
          "title": "The Wind Chimes",
-         "prompt": "What do the wind chimes show, according to the poet?",
+         "prompt": "Wind chimes move and sound at the memorial. What feeling does the poet read into them?",
          "options": [
+          "Pity for the soldiers",
           "Doubt about the soldiers",
           "Fear of the soldiers",
-          "Respect for the soldiers",
-          "Pity for the soldiers"
+          "Respect for the soldiers"
          ],
-         "answer": 2,
-         "explanation": "The poet believes the wind chimes show respect for the soldiers.",
+         "answer": 3,
+         "explanation": "Because the poem praises soldiers as great sons of the land, the wind chimes show respect, so their sound is read as honour, not doubt or pity.",
          "src": [
           {
            "ch": 5,
            "p": 200
           }
          ],
+         "why": {
+          "Doubt about the soldiers": "A tribute poem does not doubt the soldiers it praises.",
+          "Fear of the soldiers": "The poet honours the soldiers rather than fearing them.",
+          "Pity for the soldiers": "The poem praises their service, so respect fits better than pity."
+         },
          "anchor": "english-g7-ch5-l5-a1",
          "focus": -1
         },
@@ -18807,6 +18896,38 @@
          ]
         },
         {
+         "type": "mcq",
+         "id": "english-g7-ch5-l6-a2",
+         "difficulty": 1,
+         "tags": [
+          "rani abbakka",
+          "ullal",
+          "portugal"
+         ],
+         "prompt": "What did Rani Abbakka declare about Ullal?",
+         "options": [
+          "A trading base",
+          "A Portuguese colony",
+          "A British territory",
+          "An independent country"
+         ],
+         "answer": 3,
+         "explanation": "She declared that Ullal was an independent sovereign country.",
+         "src": [
+          {
+           "ch": 5,
+           "p": 214
+          }
+         ],
+         "why": {
+          "A Portuguese colony": "That makes Ullal subject to Portugal, yet Abbakka declared it an independent sovereign country and refused to pay tribute.",
+          "A trading base": "Treating this as a commercial matter misses that she declared Ullal an independent sovereign country when Portugal captured it.",
+          "A British territory": "That transfers Gaidinliu's British enemy to Ullal, where Abbakka was resisting Portugal after it captured the town."
+         },
+         "anchor": "english-g7-ch5-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "fillblank",
          "id": "english-g7-ch5-l6-a4",
          "difficulty": 1,
@@ -19003,27 +19124,6 @@
          "focus": -1
         },
         {
-         "type": "truefalse",
-         "id": "english-g7-ch5-l6-a7",
-         "difficulty": 3,
-         "tags": [
-          "rani gaidinliu",
-          "heraka",
-          "naga self-rule"
-         ],
-         "prompt": "Gaidinliu joined the Heraka movement for British rule.",
-         "answer": false,
-         "explanation": "She joined the Heraka movement for Naga self-rule, not British rule.",
-         "src": [
-          {
-           "ch": 5,
-           "p": 225
-          }
-         ],
-         "anchor": "english-g7-ch5-l6-a1",
-         "focus": 2
-        },
-        {
          "type": "mcq",
          "id": "english-g7-ch5-l6-d1",
          "difficulty": 3,
@@ -19075,20 +19175,20 @@
           "deep",
           "infer motive"
          ],
-         "prompt": "Ullal faces Portuguese control. Abbakka joins forces with the Zamorin of Kozhikode. Why is this wise?",
+         "prompt": "Abbakka refused tribute to Portugal and joined the Zamorin of Kozhikode. Why join another ruler?",
          "options": [
-          "The alliance forces Portugal to end its Arabian trade.",
-          "The alliance gives her another ruler's support against Portugal.",
-          "The alliance makes Ullal become part of Kozhikode itself.",
-          "The alliance means she no longer needs to protect Ullal."
+          "To stop protecting Ullal from Portugal",
+          "To make Ullal part of Kozhikode itself",
+          "To gain support against Portuguese control",
+          "To end her profitable trade with Arabia"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The alliance makes Ullal become part of Kozhikode itself.": "This mistake confuses joining forces with losing Ullal's independence.",
-          "The alliance means she no longer needs to protect Ullal.": "This mistake thinks an ally makes protection unnecessary.",
-          "The alliance forces Portugal to end its Arabian trade.": "This mistake connects the alliance to Arabia's trade without evidence."
+          "To make Ullal part of Kozhikode itself": "Joining forces with an ally does not hand Ullal to Kozhikode.",
+          "To end her profitable trade with Arabia": "Her profitable Arabia trade continued alongside resistance.",
+          "To stop protecting Ullal from Portugal": "An ally helps her protect Ullal; it does not end protection."
          },
-         "explanation": "Joining the Zamorin gives Abbakka another ruler's support.",
+         "explanation": "Joining gave her support, because she was resisting Portugal's capture of Ullal and refused to pay tribute, so an ally strengthened her stand.",
          "f": [
           "6.1",
           "6.4"
@@ -19104,7 +19204,7 @@
           }
          ],
          "anchor": "english-g7-ch5-l6-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -19246,20 +19346,20 @@
           "deep",
           "word context"
          ],
-         "prompt": "Abbakka calls Ullal an independent sovereign country. She refuses tribute to Portugal. What must 'sovereign' mean here?",
+         "prompt": "Abbakka declared Ullal an independent sovereign country and refused tribute to Portugal. What must ‘sovereign’ mean?",
          "options": [
-          "Ullal has its own authority and is not ruled by Portugal.",
-          "Ullal belongs to the Zamorin but may choose its own trade.",
-          "Ullal may reject tribute but must follow all outside rules.",
-          "Ullal must obey Portugal but may keep its own trade."
+          "Ullal must obey Portugal but trade freely",
+          "Ullal may refuse tribute but follow Portugal",
+          "Ullal has its own authority, not Portugal's",
+          "Ullal belongs to the Zamorin of Kozhikode"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Ullal must obey Portugal but may keep its own trade.": "This mistake separates trade freedom from political freedom.",
-          "Ullal belongs to the Zamorin but may choose its own trade.": "This mistake confuses an ally with the ruler of Ullal.",
-          "Ullal may reject tribute but must follow all outside rules.": "This mistake allows refusing tribute while denying real independence."
+          "Ullal must obey Portugal but trade freely": "Obeying Portugal is the opposite of declaring independence.",
+          "Ullal belongs to the Zamorin of Kozhikode": "The Zamorin was her ally, not Ullal's ruler.",
+          "Ullal may refuse tribute but follow Portugal": "Following Portugal would deny the independence she declared."
          },
-         "explanation": "Calling Ullal sovereign and refusing tribute show its own authority.",
+         "explanation": "Sovereign means Ullal ruled itself, because Abbakka declared it independent and refused tribute, so Portugal did not govern it.",
          "f": [
           "6.2",
           "6.3",
@@ -19613,20 +19713,20 @@
           "case"
          ],
          "context": "At night, while everyone else in a border village is asleep, soldiers keep watching over the country’s border. A young visitor sees them moving across lonely open land during heavy rain and learns that their duty takes them to mountains, valleys, deserts, marshes, seas, and the air. The visitor also hears wind chimes and wonders whether even they are showing respect for the soldiers.",
-         "prompt": "Heavy rain begins while the soldiers are moving across the lonely open land. What would the visitor expect them to do?",
+         "prompt": "Heavy rain begins while soldiers guard lonely open land. The poem says they guard through every kind of weather. What should visitors expect?",
          "options": [
-          "Continue guarding without giving up their duty",
-          "Leave the open land until the rain stops",
-          "Guard only when the weather improves",
-          "Move to the mountains and stop guarding"
+          "They will leave until the rain stops",
+          "They will guard only in fine weather",
+          "They will move home until it clears",
+          "They will keep guarding in the rain"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Leave the open land until the rain stops": "The rain does not make them abandon their post.",
-          "Move to the mountains and stop guarding": "Moving to the mountains does not mean stopping their duty.",
-          "Guard only when the weather improves": "Their duty continues whatever the weather."
+          "They will leave until the rain stops": "Leaving until rain stops breaks guarding through every weather.",
+          "They will guard only in fine weather": "Fine weather only contradicts every kind of weather.",
+          "They will move home until it clears": "Moving home would abandon the lonely open land they guard."
          },
-         "explanation": "Every kind of weather does not end their duty.",
+         "explanation": "They keep guarding, because their duty continues through every kind of weather, so rain does not end it.",
          "anchor": "english-g7-ch5-l5-t1",
          "focus": -1
         },
@@ -19762,6 +19862,11 @@
           "p": 181
          }
         ],
+        "why": {
+         "It protects fields near India Gate.": "This treats the memorial as a guard for farmland, though its purpose is paying tribute to brave Indians and remembering freedom's cost.",
+         "It gathers soldiers from different states.": "A memorial listing names on tablets does not gather troops; it honours soldiers who fought for India.",
+         "It shows the history of trade.": "That confuses the memorial with a trade display, while its tablets honour soldiers and recall the cost of freedom."
+        },
         "anchor": "english-g7-ch5-l4-a1",
         "focus": 1
        },
@@ -19943,6 +20048,11 @@
           "p": 182
          }
         ],
+        "why": {
+         "He left the eastern front.": "Leaving the front contradicts his charge on a fortified bunker at Gangasagar on the eastern front.",
+         "He hid behind the comrades.": "Taking cover behind his comrades clashes with his fighting beside them even after being badly wounded.",
+         "He asked for more troops.": "Ekka charged the bunker himself and silenced the machine gun, so his response was action, not a call for reinforcements."
+        },
         "anchor": "english-g7-ch5-l2-a1",
         "focus": 0
        },
