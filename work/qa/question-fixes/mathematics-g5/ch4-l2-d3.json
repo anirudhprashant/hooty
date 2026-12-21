@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch4-l2",
+ "id": "ch4-l2-d3",
+ "fails": [
+  "options-are-permutations"
+ ],
+ "before": {
+  "prompt": "A tank had 18 litres before refilling. It had 65 litres after. A child called 65 the amount added. What mistake was made?",
+  "options": [
+   "The final amount was called the added amount.",
+   "The starting amount was called the added amount.",
+   "The added amount was called the starting amount.",
+   "The checked amount was called the final amount."
+  ],
+  "answer": 0,
+  "explanation": "The final amount was called the added amount: the tank had 18 litres before refilling and 65 litres after, while the amount added was 47 litres. This is because addition and subtraction can check each other, so 18 + 47 = 65 shows that 47 litres is what was added to reach the final amount."
+ },
+ "after": {
+  "prompt": "A tank held 18 litres before refilling and 65 litres after. How many litres were added?",
+  "options": [
+   "83 litres",
+   "65 litres",
+   "47 litres",
+   "18 litres"
+  ],
+  "answer": 2,
+  "explanation": "65 − 18 = 47, because the tank rose from 18 litres to 65 litres, so 47 litres were added and 18 + 47 = 65 checks it.",
+  "why": {
+   "83 litres": "That adds 18 and 65 instead of finding the increase.",
+   "65 litres": "That is the final amount, not the amount added.",
+   "18 litres": "That is the starting amount, not the amount added."
+  }
+ },
+ "why": "old card asked about the mistake without making the child compute the added amount"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch4-l1",
+ "id": "ch4-l1-d4",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A train needs 5,000 litres of fuel. It has 150 litres now. What should be added?",
+  "options": [
+   "Add enough fuel to reach 5,000 litres.",
+   "Add fuel until the train has 500 litres.",
+   "Add no fuel, because 150 litres is enough.",
+   "Add 150 litres, because another load is enough."
+  ],
+  "answer": 0,
+  "explanation": "It brings the train up to its stated fuel need."
+ },
+ "after": {
+  "prompt": "A train needs 5,000 litres of fuel and already has 150 litres. How many more litres must be added?",
+  "options": [
+   "5,150 litres",
+   "4,850 litres",
+   "5,000 litres",
+   "1,350 litres"
+  ],
+  "answer": 1,
+  "explanation": "5,000 − 150 = 4,850, because the 150 litres already in the train count towards the 5,000 litres needed, so 4,850 more litres must be added.",
+  "why": {
+   "5,150 litres": "That adds 150 to 5,000 instead of subtracting.",
+   "5,000 litres": "That is the full need and ignores the fuel already there.",
+   "1,350 litres": "That subtracts 150 from 1,500, a place-value slip."
+  }
+ },
+ "why": "old options never asked for the actual amount to add"
+}

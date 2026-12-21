@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch6-l4",
+ "id": "ch6-l4-d1",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A school has 32 boxes of 8 books in each box. Which split helps find the total?",
+  "options": [
+   "(30 × 8) + (2 × 8)",
+   "(3 × 8) + (2 × 8)",
+   "30 + (2 × 8)",
+   "(32 × 2) + 8"
+  ],
+  "answer": 0,
+  "explanation": "It splits 32 into 30 and 2 before multiplying by 8."
+ },
+ "after": {
+  "prompt": "A school has 32 boxes with 8 books in each box. How many books are there in all?",
+  "options": [
+   "240 books",
+   "16 books",
+   "256 books",
+   "40 books"
+  ],
+  "answer": 2,
+  "explanation": "Splitting 32 into 30 and 2 gives 30 × 8 = 240 and 2 × 8 = 16 because both parts hold 8 books per box, so the total is 240 + 16 = 256 books.",
+  "why": {
+   "240 books": "That works out 30 × 8 and forgets the extra 2 boxes.",
+   "16 books": "That works out 2 × 8 and forgets the 30 boxes.",
+   "40 books": "That adds 32 and 8 instead of multiplying."
+  }
+ },
+ "why": "old card asked for the split but never the total"
+}

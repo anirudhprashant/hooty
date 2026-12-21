@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch8-l3",
+ "id": "ch8-l3-a8",
+ "fails": [
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "The king weighs 80 kg. How much wheat does he donate?",
+  "options": [
+   "800 kg",
+   "80 kg",
+   "780 kg",
+   "10 kg"
+  ],
+  "answer": 0,
+  "explanation": "He donates ten times his weight. So 80 kg × 10 gives 800 kg."
+ },
+ "after": {
+  "prompt": "A king weighs 80 kg and donates ten times his weight in wheat. Counting the king himself, how many kilograms do king and wheat make together?",
+  "options": [
+   "800 kg",
+   "80 kg",
+   "720 kg",
+   "880 kg"
+  ],
+  "answer": 3,
+  "explanation": "The wheat weighs 800 kg because 80 × 10 = 800, and adding the king gives 800 + 80 = 880 kg together.",
+  "why": {
+   "800 kg": "That is the wheat alone and forgets the king.",
+   "80 kg": "That is the king alone and forgets the wheat.",
+   "720 kg": "That subtracts the king's weight from the wheat."
+  }
+ },
+ "why": "old card only multiplied the king's weight by ten"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-l5",
+ "id": "ch1-l5-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Roxie changes 116 × 5 into 58 × 10. A friend says the product changes. What should the friend remember?",
+  "options": [
+   "The shortcut counts only the digits.",
+   "The shortcut makes the product smaller.",
+   "The shortcut keeps the product the same.",
+   "The shortcut makes the product larger."
+  ],
+  "answer": 2,
+  "explanation": "She rewrote the calculation as 58 × 10."
+ },
+ "after": {
+  "prompt": "Roxie rewrites 116 × 5 as 58 × 10, halving one factor and doubling the other. What is the product?",
+  "options": [
+   "580",
+   "570",
+   "1,160",
+   "290"
+  ],
+  "answer": 0,
+  "explanation": "Halving 116 to 58 and doubling 5 to 10 keeps the product the same, because 58 × 10 = 580 and 116 × 5 = 580.",
+  "why": {
+   "570": "This is 10 less than 580, as if the shortcut removed ten instead of balancing halving with doubling.",
+   "1,160": "This doubles 5 to 10 but forgets to halve 116, so the product doubles.",
+   "290": "This halves 116 to 58 but forgets to double 5, so the product halves."
+  }
+ },
+ "why": "old card asked only whether the product changed; replacement makes the child compute it and catches halving or doubling alone"
+}

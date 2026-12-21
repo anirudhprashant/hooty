@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch4-l4",
+ "id": "ch4-l4-d2",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The ship travels 1,083 km before Cochin. It must travel 1,617 km more to Chennai. Is 2,700 km the total sea route?",
+  "options": [
+   "Yes, adding the two parts gives the whole route.",
+   "No, the two parts should only be subtracted.",
+   "No, adding both parts gives a route that is too long.",
+   "Yes, the second part should replace the first part."
+  ],
+  "answer": 0,
+  "explanation": "Adding 1,083 km and 1,617 km gives 2,700 km."
+ },
+ "after": {
+  "prompt": "A ship sails 1,083 km to Cochin and then 1,617 km more to Chennai. How much longer is the second part than the first?",
+  "options": [
+   "2,700 km",
+   "1,617 km",
+   "1,083 km",
+   "534 km"
+  ],
+  "answer": 3,
+  "explanation": "1,617 − 1,083 = 534, because comparing the two parts means subtracting the shorter from the longer, so the second part is 534 km longer.",
+  "why": {
+   "2,700 km": "That adds the two parts to get the whole route.",
+   "1,617 km": "That is the second part alone, with nothing subtracted.",
+   "1,083 km": "That is the first part alone, with nothing subtracted."
+  }
+ },
+ "why": "old card only checked that the parts add to the total"
+}

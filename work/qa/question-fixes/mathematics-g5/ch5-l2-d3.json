@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch5-l2",
+ "id": "ch5-l2-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One rope is 238 cm. Another rope is 138 cm plus 1 m. Which rope is longer?",
+  "options": [
+   "The two ropes cannot be compared with each other.",
+   "The 238 cm rope is longer than the 138 cm rope.",
+   "Both ropes have exactly the same total length.",
+   "The rope with 138 cm plus 1 m is longer."
+  ],
+  "answer": 2,
+  "explanation": "Changing 1 m to centimetres makes the total match 238 cm."
+ },
+ "after": {
+  "prompt": "One rope is 138 cm long with 1 m added to it. How long is the rope in centimetres altogether?",
+  "options": [
+   "139 cm",
+   "238 cm",
+   "138 cm",
+   "338 cm"
+  ],
+  "answer": 1,
+  "explanation": "1 m is 100 cm because a metre holds one hundred centimetres, so 138 + 100 = 238 cm altogether.",
+  "why": {
+   "139 cm": "That adds 1 cm instead of changing 1 m into 100 cm.",
+   "138 cm": "That forgets the extra metre completely.",
+   "338 cm": "That adds 200 cm instead of the 100 cm in one metre."
+  }
+ },
+ "why": "old card hid the unit change inside a comparison"
+}

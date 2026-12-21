@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-l5",
+ "id": "ch1-l5-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A shop has a limit of 10,000. Two 2-digit prices are multiplied. Can the product reach the limit?",
+  "options": [
+   "No, because their product is smaller.",
+   "No, because their product has four digits.",
+   "Yes, because 10,000 has five digits.",
+   "Yes, because 10,000 is a round number."
+  ],
+  "answer": 0,
+  "explanation": "Their product is always less than 10,000."
+ },
+ "after": {
+  "prompt": "A shop multiplies the two largest 2-digit prices, 99 and 99. How far below 10,000 is their product?",
+  "options": [
+   "1",
+   "199",
+   "100",
+   "99"
+  ],
+  "answer": 1,
+  "explanation": "The product is 99 × 99 = 9,801, because 99 × 100 = 9,900 and one 99 must come off, so it sits 199 below 10,000.",
+  "why": {
+   "1": "This treats 99 × 99 as 9,999, as if both factors were one below 100 with nothing else lost.",
+   "100": "This uses 99 × 100 = 9,900 and forgets to subtract the extra 99.",
+   "99": "This subtracts only one 99 from 10,000 instead of first finding 99 × 99 = 9,801."
+  }
+ },
+ "why": "old card could be answered by guessing yes or no; replacement forces the largest-case calculation"
+}

@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch5-l6",
+ "id": "ch5-l6-d1",
+ "fails": [
+  "evidence-only"
+ ],
+ "before": {
+  "prompt": "A shirt for a 10-year-old child needs 1 m 80 cm. A tailor has 36 m of cloth. How many shirts can the tailor make?",
+  "options": [
+   "1 shirt",
+   "10 shirts",
+   "36 shirts",
+   "20 shirts"
+  ],
+  "answer": 3,
+  "explanation": "The text says 36 m makes 20 such shirts."
+ },
+ "after": {
+  "prompt": "One shirt needs 1 m 80 cm of cloth. How much cloth do 5 such shirts need?",
+  "options": [
+   "5 m of cloth",
+   "18 m of cloth",
+   "36 m of cloth",
+   "9 m of cloth"
+  ],
+  "answer": 3,
+  "explanation": "Five shirts need 5 × 180 cm = 900 cm because each shirt needs 180 cm, and 900 cm is 9 m, so they need 9 m of cloth.",
+  "why": {
+   "5 m of cloth": "That counts one metre per shirt and drops the 80 cm.",
+   "18 m of cloth": "That doubles the real amount for five shirts.",
+   "36 m of cloth": "That is the tailor's whole roll, not five shirts' worth."
+  }
+ },
+ "why": "old feedback just quoted the text instead of showing the working"
+}

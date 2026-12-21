@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch9-l2",
+ "id": "ch9-l2-d1",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Four teams share 1,992 cards equally. A child uses 2,000 ÷ 4 = 500. What is wrong?",
+  "options": [
+   "No. Dividing 1,992 by 4 gives 498.",
+   "Yes. Rounding to 2,000 keeps the answer.",
+   "Yes. The extra 8 does not change 500.",
+   "No. Splitting 2,000 into parts is not allowed."
+  ],
+  "answer": 0,
+  "explanation": "The fact says 1,992 divided by 4 gives 498."
+ },
+ "after": {
+  "prompt": "Four teams share 1,992 cards equally. How many cards does each team get?",
+  "options": [
+   "500 cards",
+   "498 cards",
+   "996 cards",
+   "1,996 cards"
+  ],
+  "answer": 1,
+  "explanation": "1,992 ÷ 4 = 498 because 4 × 498 = 1,992, so each team gets 498 cards, not the 500 that rounding to 2,000 suggests.",
+  "why": {
+   "500 cards": "That shares 2,000 cards, rounding the total up first.",
+   "996 cards": "That shares the cards between two teams, not four.",
+   "1,996 cards": "That adds 4 to the total instead of sharing it."
+  }
+ },
+ "why": "old card named the rounding mistake without asking for the exact share"
+}

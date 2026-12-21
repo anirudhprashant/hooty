@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch12-l5",
+ "id": "ch12-l5-d3",
+ "fails": [
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A sign says 700 seconds is 5 minutes 20 seconds. What is the flaw?",
+  "options": [
+   "It used 320 seconds instead of 700 seconds.",
+   "It used 225 seconds instead of 700 seconds.",
+   "It used 248 seconds instead of 700 seconds.",
+   "It used 613 seconds instead of 700 seconds."
+  ],
+  "answer": 0,
+  "explanation": "The 5 minutes 20 seconds answer belongs to 320 seconds."
+ },
+ "after": {
+  "prompt": "A timer shows 700 seconds. Written in minutes and seconds, what time is that?",
+  "options": [
+   "5 minutes 20 seconds",
+   "10 minutes 13 seconds",
+   "7 minutes 0 seconds",
+   "11 minutes 40 seconds"
+  ],
+  "answer": 3,
+  "explanation": "11 minutes hold 660 seconds because 11 × 60 = 660, and 700 − 660 = 40, so 700 seconds is 11 minutes 40 seconds.",
+  "why": {
+   "5 minutes 20 seconds": "That is 320 seconds, not 700 seconds.",
+   "10 minutes 13 seconds": "That is 613 seconds, not 700 seconds.",
+   "7 minutes 0 seconds": "That copies the 7 from 700 without grouping sixties."
+  }
+ },
+ "why": "old card asked about the flaw in a wrong conversion instead of making the right one"
+}

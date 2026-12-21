@@ -1,0 +1,36 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "ch9-l4",
+ "id": "ch9-l4-a9",
+ "fails": [
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "They sold 431 kg of coconut husk in May. What did they earn?",
+  "options": [
+   "₹23",
+   "₹9913",
+   "₹35",
+   "₹175"
+  ],
+  "answer": 1,
+  "explanation": "Selling 431 kg of coconut husk earns ₹9913. This is because husk sells for ₹23 per kilogram, so 431 × 23 = 9913."
+ },
+ "after": {
+  "prompt": "Coconut husk sells for ₹23 per kilogram. The farm sells 431 kg in May. How much money does it earn?",
+  "options": [
+   "₹9,913",
+   "₹454",
+   "₹408",
+   "₹8,620"
+  ],
+  "answer": 0,
+  "explanation": "431 × 23 = 9,913 because 431 × 20 = 8,620 and 431 × 3 = 1,293, and 8,620 + 1,293 = 9,913, so the farm earns ₹9,913.",
+  "why": {
+   "₹454": "That adds 431 and 23 instead of multiplying.",
+   "₹408": "That subtracts 23 from 431 instead of multiplying.",
+   "₹8,620": "That works out 431 × 20 and forgets the extra ₹3 per kilogram."
+  }
+ },
+ "why": "old card asked for the earnings with no working in the feedback"
+}
