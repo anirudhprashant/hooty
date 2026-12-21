@@ -94,3 +94,15 @@ child could hold that the page rules out.
 - `--workers 4 --batch 5`; a whole chapter in one call burns the 16k ceiling and truncates mid-JSON.
 - After each pass, rebuild and run `option-tone-audit` before deciding whether a further pass is worth
   it: pass 2 caught 35 of 58, pass 3 only 7 of 23 (diminishing returns).
+
+## Terry drop 2026-12-21-teach-class6-science - 2026-12-21T15:31:46Z (tree only: work/ is gitignored; no commit)
+files: work/science/ch11/explore.json
+# teach pilot — 2026-12-21-teach-class6-science (defect 564)
+
+- Changed: `work/science/ch11/explore.json`, lesson 6 (`science-ch11-l6-play`, watercycle) only; one file.
+- Before: task 1 said "Move to the evaporation step" but fired at `step == 2` (condensation); task 2 said clouds at `step == 3` (precipitation); task 3 at `step == 4` claimed rain and return together.
+- After: `when` values unchanged (2/3/4, the slider starts at step 1 evaporation); wording now matches the step shown — 2: water forms clouds, 3: water falls as rain, 4: water returns to the sea.
+- Measured: engine `sliderText` maps step 1-4 to evaporation/condensation/precipitation/collection (`public/engine/core/explorables.js` watercycle, slider 1-4 default 1); all three tasks now name the state their `when` selects.
+- Cross-checked live pack: `science-ch8-l2-play` and `science-ch8-l5-play` already use step==2 clouds / step==3 rain / step==4 sea; this card now follows the same pattern.
+- Looked at: no screenshot — text-only task wording, no visual change; the card drawing is untouched.
+- Left: defect 564 stays open until Ella verifies on the live site after publish; teach queue head #16 (class6-sst tone leaks) untouched by this pilot.
