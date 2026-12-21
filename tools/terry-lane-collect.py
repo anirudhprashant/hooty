@@ -168,13 +168,13 @@ def append_handoff(meta, bdir, taken_paths, sha, arrive):
     return dest
 
 
-def write_report(batch, taken_paths, rejected, commit, arrive):
+def write_report(batch, taken_paths, rejected, commit, arrive, tree_only=()):
     out = os.path.join(DROP, '_collected', time.strftime('%Y%m%dT%H%M%SZ', time.gmtime()), batch)
     os.makedirs(out, exist_ok=True)
     lines = [f"# terry-lane-collect: {batch}", f"collected {arrive}", ""]
     lines.append(f"taken: {len(taken_paths)}")
     for p in taken_paths:
-        lines.append(f"  {p}")
+        lines.append(f"  {p}" + ("  (tree only: gitignored, not committed)" if p in tree_only else ""))
     lines.append(f"rejected: {len(rejected)}")
     for r in rejected:
         lines.append(f"  {r['path']} — {r['why']}")
@@ -235,14 +235,23 @@ def main():
             with open(dest, 'wb') as fh:
                 fh.write(t['bytes'])
         paths = [t['path'] for t in taken]
-        git(*(['add'] + paths))
-        msg = f"Terry drop {b}" + (f" (lane {meta.get('lane')})" if meta.get('lane') else "")
-        git('commit', '-o', '-m', msg, '--', *paths)
-        sha = git('rev-parse', '--short', 'HEAD').stdout.strip()
-        push = git('push', 'origin', 'main', check=False)
-        if push.returncode != 0:
-            say('terry-lane-collect: pushed? ' + push.stderr.strip()[:160])
-        out = write_report(b, paths, rejected, sha, arrive)
+        # work/ and sources/ are gitignored on purpose (NCERT copyright): a teach or fix drop edits
+        # those sources in the tree and there is nothing in git to add for them. Commit only the
+        # tracked paths; `git add` on an ignored path raises and used to lose the whole batch
+        # (seen 21 Dec: work/science/ch11/explore.json written, add failed, retry then saw drift).
+        tracked = [p for p in paths if git('check-ignore', '-q', '--', p, check=False).returncode != 0]
+        if tracked:
+            git(*(['add'] + tracked))
+            msg = f"Terry drop {b}" + (f" (lane {meta.get('lane')})" if meta.get('lane') else "")
+            git('commit', '-o', '-m', msg, '--', *tracked)
+            sha = git('rev-parse', '--short', 'HEAD').stdout.strip()
+            push = git('push', 'origin', 'main', check=False)
+            if push.returncode != 0:
+                say('terry-lane-collect: pushed? ' + push.stderr.strip()[:160])
+        else:
+            # tree-only batch: the sources live in this tree, not in GitHub
+            sha = git('rev-parse', '--short', 'HEAD').stdout.strip()
+        out = write_report(b, paths, rejected, sha, arrive, tree_only=[p for p in paths if p not in tracked])
         append_handoff(meta, bdir, paths, sha, arrive)
         shutil.move(bdir, os.path.join(args.root, '_collected', sha))
         say(f"terry-lane-collect: {b}: taken {len(paths)}, rejected {len(rejected)}, commit {sha}")
