@@ -1,0 +1,42 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch9-l5",
+ "id": "science-g8-ch9-l5-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child is using a balance to measure an object. The balance shows a non-zero reading before the object is added. What should the child do first?",
+  "options": [
+   "Add the object and keep the old reading.",
+   "Measure the object's volume before resetting.",
+   "Use the reset button to bring the reading to zero.",
+   "Change the unit used for the balance reading."
+  ],
+  "answer": 2,
+  "explanation": "The reset button brings the balance reading to zero.",
+  "why": {
+   "Add the object and keep the old reading.": "The old reading would remain in the measured result.",
+   "Measure the object's volume before resetting.": "Measuring volume does not bring the balance reading to zero.",
+   "Change the unit used for the balance reading.": "Changing the unit leaves the non-zero reading unchanged."
+  }
+ },
+ "after": {
+  "prompt": "A balance shows a non-zero reading before an object is placed on it. What should be done first so the mass reading is trustworthy?",
+  "options": [
+   "Add the object and subtract nothing from that reading",
+   "Press reset so the reading returns to zero first",
+   "Change the unit and keep the non-zero reading shown",
+   "Measure the volume before touching the balance controls"
+  ],
+  "answer": 1,
+  "explanation": "Press reset so the reading returns to zero first, because the tare or reset button returns the balance to zero, so the next reading shows only the object's mass and not the earlier non-zero value.",
+  "why": {
+   "Add the object and subtract nothing from that reading": "This keeps the earlier non-zero reading inside the result, so the mass would be wrong.",
+   "Change the unit and keep the non-zero reading shown": "Changing the unit only renames the reading; it does not remove the non-zero value.",
+   "Measure the volume before touching the balance controls": "Volume tells the space occupied, but it does not return the balance reading to zero."
+  }
+ },
+ "why": "Old explanation only restated the reset step and the correct option was the longest; new card gives the reason and balances option lengths."
+}

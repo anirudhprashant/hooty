@@ -1,0 +1,42 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch8-l1",
+ "id": "science-g8-ch8-l1-d5",
+ "fails": [
+  "answer-is-the-longest-option",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Brass mixes copper and zinc very uniformly. A child calls it non-uniform because they differ. Is the child right?",
+  "options": [
+   "The claim is wrong because brass components cannot be seen separately.",
+   "The claim is right because brass contains two different components.",
+   "The claim is wrong because brass components react chemically.",
+   "The claim is right because copper and zinc are different substances."
+  ],
+  "answer": 0,
+  "explanation": "This is right: uniform brass components cannot be seen separately.",
+  "why": {
+   "The claim is right because copper and zinc are different substances.": "This wrongly thinks different substances must make a non-uniform mixture.",
+   "The claim is wrong because brass components react chemically.": "This wrongly claims that mixture components react chemically.",
+   "The claim is right because brass contains two different components.": "This wrongly assumes that two components must make a non-uniform mixture."
+  }
+ },
+ "after": {
+  "prompt": "A child says brass must be non-uniform because copper and zinc are different substances. Which reply is correct?",
+  "options": [
+   "It is uniform, because its components cannot be seen separately",
+   "It is non-uniform, because it contains two different components",
+   "It is uniform, because copper and zinc react chemically together",
+   "It is non-uniform, because different substances always stay visible"
+  ],
+  "answer": 0,
+  "explanation": "It is uniform, because its components cannot be seen separately: a uniform mixture hides its components from view, and brass is an alloy whose copper and zinc are mixed very uniformly.",
+  "why": {
+   "It is non-uniform, because it contains two different components": "Having two components does not make a mixture non-uniform; what matters is whether they can be seen separately.",
+   "It is uniform, because copper and zinc react chemically together": "Mixture components do not react chemically; brass is uniform because its components cannot be seen separately.",
+   "It is non-uniform, because different substances always stay visible": "Different substances can mix so uniformly that their components cannot be seen separately, as in brass."
+  }
+ },
+ "why": "Old feedback was ambiguous and gave no reason; new card states the uniform-mixture test and why each wrong reply fails."
+}

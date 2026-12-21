@@ -1,0 +1,42 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch7-l3",
+ "id": "science-g8-ch7-l3-d4",
+ "fails": [
+  "answer-is-the-longest-option",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child says a container's shape changes the amount of water. Which test is fair?",
+  "options": [
+   "Fill one container and leave another empty.",
+   "Use two different amounts in one container.",
+   "Pour 200 mL into two differently shaped containers.",
+   "Pour water into a container with a hole."
+  ],
+  "answer": 2,
+  "explanation": "Changing shape should not change volume.",
+  "why": {
+   "Use two different amounts in one container.": "This mistake changes the amount instead of changing only shape.",
+   "Fill one container and leave another empty.": "This mistake changes the amount instead of changing only shape.",
+   "Pour water into a container with a hole.": "This mistake changes the container condition, so it is not a fair test."
+  }
+ },
+ "after": {
+  "prompt": "A child claims changing a container's shape changes the amount of water. Which test checks this fairly?",
+  "options": [
+   "Fill one container fully and leave the other completely empty at the start",
+   "Pour equal volumes into two differently shaped containers",
+   "Use two different volumes of water in a single container",
+   "Pour water into a container that has a hole in its side"
+  ],
+  "answer": 1,
+  "explanation": "Pour equal volumes into two differently shaped containers, because a liquid has a definite volume even though it takes the shape of its container, so only the shape should change.",
+  "why": {
+   "Fill one container fully and leave the other completely empty at the start": "This changes the amount of water, not only the container shape, so the test is unfair.",
+   "Use two different volumes of water in a single container": "This changes the volume itself instead of testing whether shape changes the amount.",
+   "Pour water into a container that has a hole in its side": "A leaking container loses water, so any change would come from the hole, not the shape."
+  }
+ },
+ "why": "Old feedback asserted the result with no reason; new card uses definite volume versus container shape to justify the fair test."
+}
