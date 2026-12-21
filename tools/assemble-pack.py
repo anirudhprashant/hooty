@@ -228,17 +228,26 @@ def card_value(a):
 
 
 def keep_best(recall, cap=6):
-    """Keep the lesson's own idea first, then the cards that teach most.
+    """Keep the lesson's own idea first, then the cards that teach most, in a mixed set.
 
-    Value decides; a type the set does not have yet gets a half-point nudge, so a mixed practice set wins a
-    tie without a strong card ever losing to a weak one for its shape. True/false is the one hard limit
-    (two), because past two a set is half guessable.
+    Value decides within a type, and a type the set does not have yet gets a half-point nudge, but no
+    type may take more than two of the six recall slots while another kind is still in the pool.
+    True/false is a hard limit of two, because past two a set is half guessable, and the same ceiling
+    now covers every type: after the distractor-why sweep filled mcq `why` lines (each fully explained
+    mcq is worth 2.0 more than a bare one) value alone ranked mcq above every true/false and the cap
+    filled the set with mcq until the lesson's practice set was 8 of 11 mcq — defect #483, and
+    learning-design rule 5 (a practice set of one shape is a design fault). A type ceiling is only
+    skipped when nothing else is left to fill a slot, so the set still reaches six.
     """
     idea = sorted((a for a in recall if 'concept-practice' in (a.get('tags') or [])),
                   key=lambda a: a.get('difficulty', 2))[:4]
     idea_ids = {id(a) for a in idea}
     ranked = sorted((a for a in recall if id(a) not in idea_ids and not unfair(a) and not _is_broken(a)),
                     key=lambda a: (-card_value(a)[0], a.get('difficulty', 2)))
+    # A cap of six asks for three kinds: two slots each is the mixed set rule 5 describes. With the
+    # deep reasoning block (5-6 mcq, not cap-controlled) in front of it, three mcq of six put the
+    # lesson's whole set at 73-75% one shape; two keeps it under the audit's 70% line.
+    type_cap = max(2, cap // 3)
     # The lint below drops a card whose prompt repeats one already on the lesson, so choosing a duplicate
     # would waste a slot and leave the lesson a card short (seen in five class6-sst lessons).
     def prompt_key(a): return re.sub(r'\W+', ' ', (a.get('prompt') or '').lower()).strip()
@@ -249,6 +258,8 @@ def keep_best(recall, cap=6):
     remaining = list(ranked)
     while remaining and len(kept) < cap:
         pool = [i for i in range(len(remaining)) if prompt_key(remaining[i]) not in kept_keys] or list(range(len(remaining)))
+        roomy = [i for i in pool if types.get(remaining[i].get('type'), 0) < type_cap]
+        if roomy: pool = roomy
         best_i = max(pool, key=lambda i: (card_value(remaining[i])[0] + (0.5 if remaining[i].get('type') not in types else 0.0), remaining[i].get('difficulty', 2)))
         a = remaining.pop(best_i)
         t = a.get('type')
