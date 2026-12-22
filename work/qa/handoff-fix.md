@@ -86,3 +86,18 @@ No other activity changed (JSON diff: only ch1-l4-a6; activity count unchanged);
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #568-#570, #572 (same checkpoint family, other lessons), #573/#565/#567 design, #566 english-g1.
 
+
+## Terry drop 2026-12-22-fix-the-world-around-us-g3 - 2026-12-22T12:20:27Z (commit 626b39e9)
+files: work/the-world-around-us-g3/ch02/ship/1.json
+# Fix #568 — the-world-around-us-g3 ch2-l1 checkpoint now answers its question
+Changed one card only: `ch2-l1-a1` ("Getting Ready for the Mela") in `work/the-world-around-us-g3/ch02/ship/1.json`.
+Before: hook/checkpoint asked "Will Dadiji come along to the mela with everyone?"
+Before reveal (live pack, measured): "The mela has finally come to town. Nita and Radha are getting ready to visit it, and everyone feels excited."
+That opener never says whether Dadiji comes; the answering sentence sat last in the same paragraph.
+After: the card's last sentence reads "Dadiji says her legs hurt, but she agrees to come along to the mela with everyone after asking about water bottles."
+Measured with the repo's own `checkpoint_text.choose()` on the lesson activities and reading.json hook:
+before answer matched the live pack exactly; after answer is the new 115-character sentence (word overlap 5 with the hook, next-best sentence 2).
+No other activity changed (JSON diff: only ch2-l1-a1; activity count unchanged at 7); no fact beyond the page's own invite/agree sentences.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #569, #570, #572 (same checkpoint family, other lessons), #573/#565/#567 design, #566 english-g1.
+
