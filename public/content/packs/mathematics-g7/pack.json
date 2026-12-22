@@ -5580,22 +5580,22 @@
           "case"
          ],
          "context": "During a mathematics lesson, Roxie is showing Estu how shortcuts can reveal interesting digit patterns in products. She changes 116 × 5 into 58 × 10, while Estu uses another shortcut for 824 × 25. Their class then investigates digit counts for products of two 2-digit numbers, two 3-digit numbers, and a 4-digit number with a 2-digit number.",
-         "prompt": "While checking products of two 2-digit numbers, what should Roxie and Estu record?",
+         "prompt": "Roxie multiplies two 2-digit numbers. Which digit counts can the product have?",
          "options": [
-          "The product can have only 4 digits.",
-          "The product must have at least 5 digits.",
-          "The product must have either 3 or 4 digits.",
-          "The product can have only 3 digits."
+          "At least 5 digits every time",
+          "Either 3 or 4 digits",
+          "Only 3 digits, never any more",
+          "Only 4 digits, never any fewer"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The product must have at least 5 digits.": "Five digits would exceed the possible maximum.",
-          "The product can have only 3 digits.": "The product may also have 4 digits.",
-          "The product can have only 4 digits.": "The product may also have 3 digits."
+          "Only 3 digits, never any more": "Larger two-digit numbers can push the product into four digits.",
+          "Only 4 digits, never any fewer": "Smaller two-digit numbers can give a product with only three digits.",
+          "At least 5 digits every time": "Two-digit numbers are too small for their product to reach five digits."
          },
-         "explanation": "This is the stated rule for two 2-digit numbers.",
+         "explanation": "The product can have either 3 or 4 digits, because the smallest two-digit numbers give a three-digit product and the largest give a four-digit product.",
          "anchor": "mathematics-g7-ch1-l5-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -8684,18 +8684,18 @@
          ],
          "prompt": "At a school fair, a bill shows 30 + 5 × 4. Which operation comes first?",
          "options": [
-          "Multiply 5 and 4 first.",
-          "Add 30 and 5 first.",
-          "Add 5 and 4 first.",
-          "Multiply 30 and 4 first."
+          "Add 30 and 5 before anything else",
+          "Multiply 5 and 4 first",
+          "Add 5 and 4 before anything else",
+          "Multiply 30 and 4 first"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Add 30 and 5 first.": "This mistakes the first written sign for the first step.",
-          "Add 5 and 4 first.": "This changes a multiplication into an addition.",
-          "Multiply 30 and 4 first.": "This performs the outside multiplication before the inner product."
+          "Add 30 and 5 before anything else": "This adds before finishing the multiplication term.",
+          "Add 5 and 4 before anything else": "The sign between 5 and 4 is multiplication, not addition.",
+          "Multiply 30 and 4 first": "30 is a separate term; it is not part of 5 × 4."
          },
-         "explanation": "This follows the required multiplication-before-addition order.",
+         "explanation": "Multiply 5 and 4 first, because 5 × 4 is one multiplication term in 30 + 5 × 4, and that term must be worked out before adding 30.",
          "f": [
           "3.2",
           "3.6"
@@ -16445,12 +16445,12 @@
           "millimetre"
          ],
          "title": "Change centimetres into millimetres",
-         "prompt": "A length of 5.6 centimetres equals ______ millimetres.",
+         "prompt": "A length of 5.6 centimetres equals ______ millimetres, because each centimetre contains ten millimetres.",
          "answers": [
           "56"
          ],
-         "hint": "Use the rule for changing centimetres into millimetres.",
-         "explanation": "Multiply 5.6 by 10 to get 56.",
+         "hint": "Multiply the number of centimetres by ten.",
+         "explanation": "The length is 56 millimetres, because each centimetre is ten millimetres, so 5.6 centimetres is 5.6 × 10 = 56 millimetres.",
          "derived": [
           "5.6 × 10 = 56"
          ],
@@ -17589,20 +17589,20 @@
           "deep",
           "compare decimals"
          ],
-         "prompt": "Price cards show 1.4 and 1.01. Which number is greater?",
+         "prompt": "Price cards show 1.4 and 1.01. Which number is greater, and why?",
          "options": [
-          "They are equal, because both begin with the digit one.",
-          "1.4, because its tenths digit is larger.",
-          "1.01, because it has more digits after the point.",
-          "1.01, because its hundredths digit is larger."
+          "1.01, because its hundredths digit is larger",
+          "1.01, because it has more decimal digits",
+          "1.4, because its tenths digit is larger",
+          "They are equal, because both start with 1"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "1.01, because its hundredths digit is larger.": "This checks a later place before the first different place.",
-          "1.01, because it has more digits after the point.": "This mistakes having more digits for having a greater value.",
-          "They are equal, because both begin with the digit one.": "This mistakes matching first digits for equal values."
+          "1.01, because it has more decimal digits": "More decimal digits does not mean a larger number.",
+          "They are equal, because both start with 1": "The tenths digits differ, so the numbers are not equal.",
+          "1.01, because its hundredths digit is larger": "Tenths are compared before hundredths, so hundredths cannot decide here."
          },
-         "explanation": "4 is larger than 0 in the tenths place.",
+         "explanation": "1.4 is greater because we compare tenths first: 1.4 has 4 tenths while 1.01 has 0 tenths, so the hundredths digit cannot change the result.",
          "f": [
           "5.1",
           "5.6",
@@ -22039,20 +22039,20 @@
           "deep",
           "order"
          ],
-         "prompt": "A term with a multiplication sign must become a number before adding. A child writes 23 + 3 × 23 in a maths game. Which step comes first?",
+         "prompt": "A child writes 23 + 3 × 23 in a maths game. Which step must come first?",
          "options": [
-          "Group 23 with 3",
-          "Multiply 3 and 23",
-          "Swap 23 and 3",
-          "Add 23 and 3"
+          "Group 23 with 3 first of all",
+          "Add 23 and 3 together first",
+          "Multiply 3 and 23 first",
+          "Swap 23 and 3 around first"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Add 23 and 3": "It adds before finishing the multiplication term.",
-          "Swap 23 and 3": "It thinks swapping changes the operation needed.",
-          "Group 23 with 3": "It thinks grouping replaces doing the multiplication."
+          "Add 23 and 3 together first": "This adds before finishing the multiplication term.",
+          "Swap 23 and 3 around first": "Swapping terms does not do the multiplication that must come first.",
+          "Group 23 with 3 first of all": "Grouping alone does not turn the multiplication term into a number."
          },
-         "explanation": "The multiplication term must become a number before either term is added.",
+         "explanation": "Multiply 3 and 23 first, because the multiplication term 3 × 23 must become a single number before it can be added to 23.",
          "f": [
           "2.6"
          ],
@@ -22073,20 +22073,20 @@
           "deep",
           "simplify"
          ],
-         "prompt": "Brackets can have a negative sign outside them. A child writes −(23 + 3). Which expression removes the brackets appropriately?",
+         "prompt": "A child writes −(23 + 3). Which expression correctly removes the brackets?",
          "options": [
-          "23 + 3",
           "−23 − 3",
-          "23 − 3",
-          "−23 + 3"
+          "23 + 3, with both signs unchanged",
+          "23 − 3, changing only the second sign",
+          "−23 + 3, changing only the first sign"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "23 − 3": "It applies the negative sign to only the first term.",
-          "−23 + 3": "It changes the sign of only the second term.",
-          "23 + 3": "It removes the negative sign as well as the brackets."
+          "23 + 3, with both signs unchanged": "This ignores the negative sign outside the brackets.",
+          "23 − 3, changing only the second sign": "Both signs inside must change, not only the second.",
+          "−23 + 3, changing only the first sign": "Both signs inside must change, not only the first."
          },
-         "explanation": "The outside negative sign applies to both terms inside the brackets.",
+         "explanation": "The expression becomes −23 − 3, because the negative sign outside the brackets changes the sign of both 23 and 3 inside the brackets.",
          "f": [
           "2.4",
           "2.5",
@@ -29710,12 +29710,12 @@
           "linear pair",
           "angles"
          ],
-         "prompt": "If one angle is 60 degrees, its linear pair is ______ degrees.",
+         "prompt": "Two angles form a linear pair and one angle is 60 degrees. The other angle is ______ degrees.",
          "answers": [
           "120"
          ],
-         "hint": "Use the linear pair example in the text.",
-         "explanation": "The angle in this linear pair measures 120 degrees.",
+         "hint": "Angles in a linear pair add to 180 degrees.",
+         "explanation": "The other angle is 120 degrees, because angles in a linear pair add to 180 degrees, and 180 − 60 = 120.",
          "src": [
           {
            "ch": 5,
@@ -32587,20 +32587,20 @@
           "case"
          ],
          "context": "An artist is planning a drawing with two guide lines, l and m, that cross each other. The artist also uses a pair of guide lines that stay apart on the same plane for shading. Later, line segments FG and FH meet at endpoint F, and the angle between them measures 115.3 degrees. The artist checks how the crossing lines, the shading lines, and the joined segments relate before making the drawing.",
-         "prompt": "At the intersection of lines l and m, all four angles are equal. Which conclusion is correct?",
+         "prompt": "Lines l and m cross, and all four angles at the crossing are equal. Which conclusion is correct?",
          "options": [
-          "The two angles on one side measure 90 degrees.",
-          "Every one of the four angles measures 90 degrees.",
-          "One of the four angles measures 90 degrees.",
-          "The four angles alternate between 90 and 115.3 degrees."
+          "The angles alternate between 90 and 115.3 degrees",
+          "Only one angle measures 90 degrees",
+          "Every angle measures 90 degrees",
+          "Only two angles measure 90 degrees each"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The two angles on one side measure 90 degrees.": "The condition applies to all four angles, not just two.",
-          "One of the four angles measures 90 degrees.": "The condition applies to every angle, not only one.",
-          "The four angles alternate between 90 and 115.3 degrees.": "All four equal angles are 90 degrees; 115.3 degrees belongs to FG and FH."
+          "Only one angle measures 90 degrees": "All four angles are equal, so one right angle means all are right angles.",
+          "The angles alternate between 90 and 115.3 degrees": "Equal angles cannot alternate between two different measures.",
+          "Only two angles measure 90 degrees each": "All four angles are equal, not just two of them."
          },
-         "explanation": "Four equal angles at an intersection must each be right angles.",
+         "explanation": "Every angle measures 90 degrees, because four equal angles around the crossing must each be a right angle, so lines l and m are perpendicular.",
          "anchor": "mathematics-g7-ch5-l2-a5",
          "focus": -1
         },
@@ -37951,20 +37951,20 @@
           "case"
          ],
          "context": "A class is preparing two grid displays: one has a 3 × 3 layout and the other a 3 × 4 layout. Students must explain why the numbers of small squares have different parity. They also study 3n + 4, which can have either odd or even parity, and the text examples 100p and 48w – 2. They compare these with 6k + 2 and use 2n and 2n – 1 to label the 100th even and odd numbers.",
-         "prompt": "If the class changes the first display from a 3 × 3 grid to a 3 × 4 grid, what will happen?",
+         "prompt": "A display changes from a 3 × 3 grid to a 3 × 4 grid. What happens to its squares?",
          "options": [
-          "It will have odd parity, with 9 small squares.",
-          "It will have odd parity, with 12 small squares.",
-          "It will have even parity, with 9 small squares.",
-          "It will have even parity, with 12 small squares."
+          "It has even parity, with 9 small squares",
+          "It has odd parity, with 12 small squares in total",
+          "It has even parity, with 12 small squares",
+          "It has odd parity, with 9 small squares"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "It will have even parity, with 9 small squares.": "The new grid has 12 small squares, not 9.",
-          "It will have odd parity, with 12 small squares.": "One dimension is 4, which is even, so the grid has even parity.",
-          "It will have odd parity, with 9 small squares.": "The new count is 12, and one even dimension makes the grid even."
+          "It has odd parity, with 9 small squares": "That describes the old 3 × 3 grid, not the new grid.",
+          "It has odd parity, with 12 small squares in total": "12 squares is correct, but 12 is even, not odd.",
+          "It has even parity, with 9 small squares": "9 is the old count, and 9 is odd, not even."
          },
-         "explanation": "A 3 × 4 grid has 12 small squares, and 12 is even.",
+         "explanation": "The new grid has even parity with 12 small squares, because 3 × 4 = 12 and 12 is an even number, unlike the 9 squares before.",
          "anchor": "mathematics-g7-ch6-l3-a1",
          "focus": -1
         },
@@ -63065,20 +63065,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "One game adds 2 positive tokens on each of 4 turns. Another game removes 2 positive tokens on each of 4 turns. Which game shows –8?",
+         "prompt": "One game adds 2 positive tokens on each of 4 turns. Another removes 2 positive tokens on each of 4 turns. Which game shows –8?",
          "options": [
-          "The adding game shows –8.",
-          "Only the removing game shows –8.",
-          "Neither of the games shows –8.",
-          "Both games separately show –8."
+          "Neither game at any point",
+          "The adding game, on every turn",
+          "Only the removing game",
+          "Both games, separately each time"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The adding game shows –8.": "Adding 2 positive tokens four times makes 8 positive tokens.",
-          "Both games separately show –8.": "The two games use opposite signs, so they give opposite results.",
-          "Neither of the games shows –8.": "Both games give results, but one is positive and one is negative."
+          "The adding game, on every turn": "Adding positive tokens makes a positive total, not –8.",
+          "Neither game at any point": "One game does reach –8, so this misses the removing game.",
+          "Both games, separately each time": "The games move in opposite directions, so they cannot both show –8."
          },
-         "explanation": "Removing 2 positive tokens four times leaves 8 negative tokens.",
+         "explanation": "Only the removing game shows –8, because removing 2 positive tokens on each of 4 turns leaves 8 negative tokens, while adding them gives positive tokens.",
          "f": [
           "3.4",
           "3.5",
@@ -65331,9 +65331,9 @@
           "quotient"
          ],
          "title": "Check the quotient",
-         "prompt": "Dividing a negative integer by a positive integer gives a positive quotient.",
-         "answer": false,
-         "explanation": "The quotient is negative when a negative integer is divided by a positive integer.",
+         "prompt": "Dividing a negative integer by a positive integer gives a negative quotient.",
+         "answer": true,
+         "explanation": "This is true because a negative integer divided by a positive integer has opposite signs, so the quotient must carry a negative sign.",
          "src": [
           {
            "ch": 10,
@@ -66767,12 +66767,12 @@
           "factors"
          ],
          "title": "Find the HCF",
-         "prompt": "The HCF of 12 and 16 is ______.",
+         "prompt": "The common factors of 12 and 16 are 1, 2 and ______, and the largest one is the HCF.",
          "answers": [
           "4"
          ],
-         "hint": "Find the greatest common factor.",
-         "explanation": "The greatest common factor of 12 and 16 is 4.",
+         "hint": "List the factors that divide both 12 and 16.",
+         "explanation": "The missing common factor is 4, because 4 divides both 12 and 16 and it is larger than the other common factors 1 and 2.",
          "src": [
           {
            "ch": 11,
@@ -66788,7 +66788,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch11-l1-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "truefalse",
@@ -69034,20 +69034,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "Leo writes 105 = 7 × 3 × 5. Mia says the order must be 3 × 5 × 7. Who is right?",
+         "prompt": "Leo writes 105 = 7 × 3 × 5. Mia writes 105 = 3 × 5 × 7. Who is right?",
          "options": [
-          "Mia is right, because 3 must come first.",
-          "Both are right, because order does not change the product.",
-          "Neither is right, because 105 has more factors.",
-          "Leo is right, because 7 is the biggest factor."
+          "Leo only, because 7 is biggest",
+          "Mia only, because 3 must come first",
+          "Both, because order keeps the product",
+          "Neither, because 105 has more prime factors"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Mia is right, because 3 must come first.": "There is no rule that the smallest prime must come first.",
-          "Leo is right, because 7 is the biggest factor.": "The size of a factor does not decide which order is allowed.",
-          "Neither is right, because 105 has more factors.": "Both orders use the same prime factors, so both are correct."
+          "Mia only, because 3 must come first": "Prime factors do not have to be written smallest first.",
+          "Leo only, because 7 is biggest": "Prime factors do not have to be written biggest first.",
+          "Neither, because 105 has more prime factors": "Both lists already multiply to 105, so no factor is missing."
          },
-         "explanation": "Right. Reordering factors does not change their product.",
+         "explanation": "Both are right, because 7 × 3 × 5 and 3 × 5 × 7 use the same prime factors, and changing their order does not change the product 105.",
          "f": [
           "3.6",
           "3.10"
@@ -69107,20 +69107,20 @@
           "deep",
           "spot the flaw"
          ],
-         "prompt": "Ana splits 90 into 9 × 10 and stops. She says she has finished. What is her mistake?",
+         "prompt": "Ana splits 90 into 9 × 10 and stops, saying she has finished. What is her mistake?",
          "options": [
-          "9 and 10 are not prime, so she must keep going.",
-          "She should have started with the number 1.",
-          "She must add the factors instead of multiplying.",
-          "90 cannot be split into 9 × 10 at all."
+          "9 and 10 are not prime yet",
+          "She must add the factors instead",
+          "90 cannot be split that way at all",
+          "She should have started with 1"
          ],
          "answer": 0,
          "why": {
-          "90 cannot be split into 9 × 10 at all.": "9 × 10 does give 90, so the split itself is fine.",
-          "She should have started with the number 1.": "1 is not prime, so starting with 1 helps nothing.",
-          "She must add the factors instead of multiplying.": "Factorisation is about multiplying, not adding."
+          "She should have started with 1": "Starting with 1 does not help split 90 into prime factors.",
+          "She must add the factors instead": "Prime factorisation writes 90 as a product, not as a sum.",
+          "90 cannot be split that way at all": "9 × 10 does equal 90; the split is just unfinished."
          },
-         "explanation": "Right. A composite is factorised until at least one factor is prime.",
+         "explanation": "Her mistake is stopping too soon, because 9 and 10 are both composite, so each must be split further until every factor of 90 is prime.",
          "f": [
           "3.8",
           "3.4"
@@ -69444,12 +69444,12 @@
           "225"
          ],
          "title": "Complete the Factorisation",
-         "prompt": "The prime factorisation of 225 is 5 × 5 × ______ × 3.",
+         "prompt": "The prime factorisation of 225 is 5 × 5 × ______ × 3, where every factor is prime.",
          "answers": [
           "3"
          ],
-         "hint": "Look at the final two prime parts.",
-         "explanation": "This completes the listed prime factorisation.",
+         "hint": "Work out what is left after dividing 225 by 5, 5 and 3.",
+         "explanation": "The missing prime factor is 3, because 5 × 5 × 3 × 3 = 225, so the factorisation uses only prime factors and gives the starting number.",
          "src": [
           {
            "ch": 11,
@@ -71095,20 +71095,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "One strip is 14 cm long. Another strip is 35 cm long. What is their shortest common toran length?",
+         "prompt": "One strip is 14 cm long and another is 35 cm long. What is their shortest common toran length?",
          "options": [
-          "70 cm, because it is their lowest common multiple.",
-          "6 cm, because it is the shorter strip length.",
-          "14 cm, because it is a multiple of 14.",
-          "35 cm, because it is a multiple of 35."
+          "14 cm, the shorter strip alone",
+          "49 cm, the two strip lengths added together",
+          "35 cm, the longer strip alone",
+          "70 cm, a multiple of both strips"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "14 cm, because it is a multiple of 14.": "A multiple of 14 alone may not be a multiple of 35.",
-          "35 cm, because it is a multiple of 35.": "A multiple of 35 alone may not be a multiple of 14.",
-          "6 cm, because it is the shorter strip length.": "Six is not a multiple of either given length."
+          "35 cm, the longer strip alone": "35 is a multiple of 35, but it is not a multiple of 14.",
+          "14 cm, the shorter strip alone": "14 is a multiple of 14, but it is not a multiple of 35.",
+          "49 cm, the two strip lengths added together": "Adding the lengths does not give a multiple of either strip."
          },
-         "explanation": "It is the lowest common multiple of 14 and 35.",
+         "explanation": "The shortest common length is 70 cm, because 70 is a multiple of both 14 and 35 and no smaller positive length is a multiple of both.",
          "f": [
           "5.3",
           "5.4",
@@ -71341,9 +71341,9 @@
           "hcf",
           "factors"
          ],
-         "prompt": "The HCF of 6 and 18 is 18.",
+         "prompt": "The HCF of 6 and 18 is 18, because 18 is the larger number.",
          "answer": false,
-         "explanation": "The HCF of 6 and 18 is 6.",
+         "explanation": "This is false because a common factor must divide both numbers: 6 divides both 6 and 18, while 18 does not divide 6, so the HCF is 6.",
          "src": [
           {
            "ch": 11,
@@ -76455,7 +76455,7 @@
          "title": "Move the Decimal Point",
          "prompt": "Dividing by 100 moves the decimal point two places to the right.",
          "answer": false,
-         "explanation": "Dividing by 100 moves the decimal point two places left, not right.",
+         "explanation": "This is false because dividing by 100 makes the number smaller, so the decimal point moves two places to the left, not to the right.",
          "src": [
           {
            "ch": 12,
@@ -82551,18 +82551,18 @@
          ],
          "prompt": "A club records an even number of member heights. How should their median height be found?",
          "options": [
-          "Choose the lowest number after sorting the heights.",
-          "Choose the highest number after sorting the heights.",
-          "Average the two middle numbers after sorting the heights.",
-          "Add all the heights and divide by their number."
+          "Choose the highest height after sorting",
+          "Add all the heights and divide by their number",
+          "Choose the lowest height after sorting",
+          "Average the two middle heights after sorting"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Choose the lowest number after sorting the heights.": "This chooses an end value instead of using the middle.",
-          "Choose the highest number after sorting the heights.": "This chooses an end value instead of using the middle.",
-          "Add all the heights and divide by their number.": "This finds the average instead of the median."
+          "Choose the lowest height after sorting": "The lowest height is an extreme value, not the middle.",
+          "Choose the highest height after sorting": "The highest height is an extreme value, not the middle.",
+          "Add all the heights and divide by their number": "That finds the mean, not the median."
          },
-         "explanation": "With an even number of values, the two middle numbers are averaged.",
+         "explanation": "Average the two middle heights after sorting, because an even number of values has no single middle value, so the median lies halfway between the two middle heights.",
          "f": [
           "3.3",
           "3.7"
@@ -91392,20 +91392,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "Six equilateral triangles meet at the centre of a shape. Why do they fit without a gap?",
+         "prompt": "Six equilateral triangles meet at one centre point. Why do they fit without a gap?",
          "options": [
-          "The six 60° angles add to just 60°.",
-          "The six 60° angles add to 120°.",
-          "The six 60° angles add to 360°.",
-          "The six 60° angles add to half a turn."
+          "Their centre angles add to half a turn",
+          "Their centre angles add to 360°",
+          "Their centre angles add to 120°",
+          "Their centre angles add to just 60°"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The six 60° angles add to 120°.": "This mistakes the hexagon's interior angle for the total.",
-          "The six 60° angles add to half a turn.": "Half a turn is too small, so the shape would not close.",
-          "The six 60° angles add to just 60°.": "This is far too small, so the shape would not close."
+          "Their centre angles add to 120°": "That counts only two of the six centre angles.",
+          "Their centre angles add to just 60°": "That counts only one triangle's centre angle.",
+          "Their centre angles add to half a turn": "Six centre angles go all the way round, not halfway round."
          },
-         "explanation": "Together they make one full turn around the centre.",
+         "explanation": "They fit without a gap because each equilateral triangle gives a 60° angle at the centre, and six lots of 60° add to 360°, one full turn.",
          "f": [
           "5.3",
           "5.6",
