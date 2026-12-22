@@ -5272,20 +5272,100 @@ export const WIDGETS = {
     subject: 'science', about: 'A block pressing on sand. The same push spread over a wide area hardly sinks, but squeezed into a small area it sinks deep. Pressure is force divided by area, in newtons per square centimetre. For pressure, force per unit area, thrust, why a nail or a knife cuts, snowshoes, liquid pressure growing with depth, atmospheric pressure.',
     sliders: [['force', 'Your push (newtons)', 20, 200, 20, 100], ['area', 'Area it presses on (square cm)', 1, 20, 1, 5]],
     draw(v) {
-      const press = v.force / v.area, floor = 214, sink = Math.min(34, press / 7);
-      const w = 26 + Math.sqrt(v.area) * 24, h = 46, x = 300 - w / 2, yTop = floor - h + sink;
-      const arrow = (cx, top, len, colour, word) => [L(cx, top - len, cx, top - 6, colour, 6), s('polygon', { points: `${cx - 9},${top - len + 12} ${cx + 9},${top - len + 12} ${cx},${top - 2}`, fill: colour }), T(cx, top - len - 8, word, { z: 16, f: colour })];
+      // A heavy iron weight on a wooden board over sand. The board's width is the
+      // contact area (one tick per cm² along its underside), the arrow and the
+      // weight carry the force, and how deep the board sinks into the sand —
+      // dent, corner mounds and kicked-up grains — is the pressure made visible.
+      const press = v.force / v.area, surface = 214;
+      const sink = 34 * (1 - Math.exp(-press / 55));
+      const bw = 70 + Math.sqrt(v.area) * 30, bx = 300 - bw / 2, boardH = 15;
+      const boardY = surface - boardH + sink, boardBot = boardY + boardH;
+      const wx = 252, wy = boardY - 60;
       const kids = [
-        R(0, floor, W, 90, '#f4e6c8', { w: 0 }),
-        L(0, floor, W, floor, '#8a6d3b', 3),
-        R(x, yTop, w, h, C.o, { r: 7, w: 3 }),
-        T(300, yTop + h / 2 + 6, `${v.force} N`, { z: 18, f: '#fff', w: 700 }),
-        ...arrow(300, yTop, 26 + v.force / 8, C.p, `${v.force} N`),
-        T(300, 40, press >= 60 ? 'It presses hard, so it sinks deep' : press >= 15 ? 'It presses firmly and sinks a little' : 'It is spread out, so it hardly sinks', { z: 22, f: press >= 60 ? '#058a68' : press >= 15 ? '#c2510e' : '#6b5a8a' }),
-        T(300, 70, `Pressure = ${v.force} N ÷ ${v.area} cm² = ${num(press, 1)} N per cm²`, { z: 16, w: 600 }),
-        T(300, 286, v.area >= 10 ? `The same ${v.force} N over ${v.area} cm² is only ${num(press, 1)} N per cm²: a wide area shares the push.` : `The same ${v.force} N in ${v.area} cm² is ${num(press, 1)} N per cm²: a small area presses harder.`, { z: 15, w: 600, f: '#6b5a8a' }),
-        T(x + w / 2, floor + 22, `${v.area} cm² touching the sand`, { z: 14, f: '#6b5a8a' }),
+        s('defs', {}, [
+          s('linearGradient', { id: 'pressure-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#DFF1FE' }), s('stop', { offset: '100%', 'stop-color': '#FFF7E8' }),
+          ]),
+          s('linearGradient', { id: 'pressure-sand', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#F6E3B8' }), s('stop', { offset: '100%', 'stop-color': '#EBCB8F' }),
+          ]),
+          s('linearGradient', { id: 'pressure-iron', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#57407F' }), s('stop', { offset: '100%', 'stop-color': '#3B2A63' }),
+          ]),
+          s('linearGradient', { id: 'pressure-wood', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#E8A15C' }), s('stop', { offset: '100%', 'stop-color': '#C97A35' }),
+          ]),
+        ]),
+        R(0, 0, W, H, 'url(#pressure-sky)', { w: 0 }),
       ];
+      // sun and a small cloud, clear of the centred read-outs
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        kids.push(L(54 + Math.cos(a) * 30, 54 + Math.sin(a) * 30, 54 + Math.cos(a) * 38, 54 + Math.sin(a) * 38, '#F5A623', 4));
+      }
+      kids.push(CIRC(54, 54, 24, '#FFC94D', { w: 3 }));
+      kids.push(s('ellipse', { cx: 528, cy: 54, rx: 42, ry: 15, fill: '#FFFFFF', opacity: 0.92 }));
+      kids.push(s('ellipse', { cx: 506, cy: 46, rx: 24, ry: 13, fill: '#FFFFFF', opacity: 0.92 }));
+      // low grassy dune behind, then the sand with a dent where the board presses
+      kids.push(s('path', { d: `M 0 ${surface} Q 90 186 190 204 Q 300 220 410 204 Q 510 186 600 ${surface} Z`, fill: '#CDE3B4' }));
+      for (const gx of [36, 64, 536, 564]) {
+        kids.push(s('path', { d: `M ${gx} 208 q -4 -16 -10 -22 M ${gx} 208 q 0 -18 3 -26 M ${gx} 208 q 5 -15 12 -20`, fill: 'none', stroke: '#77A259', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+      }
+      kids.push(s('path', {
+        d: `M 0 ${surface} L ${bx - 48} ${surface} Q ${bx - 16} ${surface + 2} ${bx} ${boardBot - 3} L ${bx + bw} ${boardBot - 3} Q ${bx + bw + 16} ${surface + 2} ${bx + bw + 48} ${surface} L 600 ${surface} L 600 300 L 0 300 Z`,
+        fill: 'url(#pressure-sand)',
+      }));
+      kids.push(L(0, surface, bx - 48, surface, '#C89B5A', 3), L(bx + bw + 48, surface, 600, surface, '#C89B5A', 3));
+      for (let i = 0; i < 46; i++) {
+        const sx = 8 + ((i * 137) % 584), sy = 224 + ((i * 53) % 66);
+        if (sx > 92 && sx < 508 && sy > 248) continue;
+        if (sx > bx - 6 && sx < bx + bw + 6 && sy < boardBot + 6) continue;
+        kids.push(CIRC(sx, sy, 2, '#C89B5A', { w: 0, x: { opacity: 0.5 } }));
+      }
+      // shadow and compression arcs under the board, deeper with pressure
+      kids.push(s('ellipse', { cx: 300, cy: boardBot + 10, rx: bw / 2 + 8, ry: 5, fill: '#2a1a4a', opacity: 0.10 }));
+      for (let k = 0; k < 3; k++) {
+        const aw = bw * (0.44 + k * 0.14), ay = boardBot + 10 + k * 7;
+        if (ay > 248) break;
+        kids.push(s('path', { d: `M ${300 - aw / 2} ${ay} Q 300 ${ay + 9} ${300 + aw / 2} ${ay}`, fill: 'none', stroke: '#B9834A', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.42 - k * 0.12 }));
+      }
+      // the board: width is the area, one tick per square centimetre underneath
+      kids.push(R(bx, boardY, bw, boardH, 'url(#pressure-wood)', { r: 5, w: 3 }));
+      kids.push(s('path', { d: `M ${bx + 10} ${boardY + 5} q ${bw / 4} -3 ${bw / 2} 0 q ${bw / 4} 3 ${bw / 2 - 10} 0`, fill: 'none', stroke: '#9A5A24', 'stroke-width': 2, opacity: 0.45 }));
+      kids.push(R(bx + 4, boardBot - 5, bw - 8, 5, '#FFC94D', { w: 0 }));
+      for (let i = 1; i < v.area; i++) {
+        const tx = bx + (bw * i) / v.area;
+        kids.push(L(tx, boardBot - 5, tx, boardBot, INK, 2, { opacity: 0.55 }));
+      }
+      // the iron weight, labelled with the force it pushes with
+      kids.push(R(wx + 40, wy - 2, 16, 16, '#3B2A63', { r: 4, w: 2 }));
+      kids.push(s('ellipse', { cx: 300, cy: wy - 4, rx: 21, ry: 8, fill: '#57407F', stroke: INK, 'stroke-width': 3 }));
+      kids.push(s('path', {
+        d: `M ${wx + 18} ${wy + 14} L ${wx + 78} ${wy + 14} L ${wx + 96} ${wy + 60} L ${wx} ${wy + 60} Z`,
+        fill: 'url(#pressure-iron)', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round',
+      }));
+      kids.push(s('path', { d: `M ${wx + 18} ${wy + 14} L ${wx + 34} ${wy + 14} L ${wx + 24} ${wy + 60} L ${wx} ${wy + 60} Z`, fill: '#FFFFFF', opacity: 0.14 }));
+      kids.push(L(wx + 8, wy + 52, wx + 88, wy + 52, '#C9BEE8', 3, { opacity: 0.5 }));
+      kids.push(T(300, wy + 44, `${v.force} N`, { z: 20, f: '#FFFFFF' }));
+      // the push: one arrow over the handle, longer and thicker with more force
+      const tipY = wy - 20, len = 20 + v.force / 7, topY = tipY - len;
+      const shaft = 3 + v.force / 36, head = 12 + v.force / 24;
+      kids.push(s('polygon', {
+        points: `${300 - shaft},${topY} ${300 + shaft},${topY} ${300 + shaft},${tipY - 15} ${300 + head},${tipY - 15} 300,${tipY} ${300 - head},${tipY - 15} ${300 - shaft},${tipY - 15}`,
+        fill: C.p, stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round',
+      }));
+      // sand mounded at the board's corners and grains kicked up when it sinks deep
+      kids.push(s('ellipse', { cx: bx - 6, cy: boardBot - 1, rx: 19, ry: 4 + sink * 0.10, fill: '#EBCB8F' }));
+      kids.push(s('ellipse', { cx: bx + bw + 6, cy: boardBot - 1, rx: 19, ry: 4 + sink * 0.10, fill: '#EBCB8F' }));
+      const grains = Math.min(8, Math.floor(press / 14));
+      for (let i = 0; i < grains; i++) {
+        kids.push(CIRC(bx - 14 - i * 9 - (i % 3) * 4, surface - 6 - ((i * 41) % 23), 2.6, '#D9A85C', { w: 0 }));
+        kids.push(CIRC(bx + bw + 18 + i * 7 + (i % 2) * 6, surface - 9 - ((i * 31) % 19), 2.6, '#D9A85C', { w: 0 }));
+      }
+      kids.push(T(300, 34, press >= 60 ? 'It presses hard, so it sinks deep' : press >= 15 ? 'It presses firmly and sinks a little' : 'It is spread out, so it hardly sinks', { z: 22 }));
+      kids.push(T(300, 62, `Pressure = ${v.force} N ÷ ${v.area} cm² = ${num(press, 1)} N per cm²`, { z: 18, w: 600, f: C.p }));
+      kids.push(R(96, 254, 408, 34, '#FFFFFF', { r: 17, w: 2, s: '#D8C9AE' }));
+      kids.push(T(300, 277, `${v.area} cm² touching the sand${v.area >= 10 ? ' · shares the push' : v.area <= 3 ? ' · presses hard' : ' · presses firmly'}`, { z: 18 }));
       const say = press >= 60
         ? `You are pushing with ${v.force} newtons on ${v.area} square centimetres, so the pressure is ${num(press, 1)} newtons per square centimetre. A small area makes the same push press much harder, which is why a nail goes in and a flat hand does not.`
         : press >= 15
