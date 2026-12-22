@@ -1,0 +1,42 @@
+{
+ "book": "social-science-g8",
+ "lesson": "social-science-g8-ch15-l5",
+ "id": "social-science-g8-ch15-l5-a5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "recall-only",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Who translated the Mahābhārata into Bengali?",
+  "options": [
+   "Narayana Pandita",
+   "Madhava",
+   "Kavindra Paramesvara"
+  ],
+  "answer": 2,
+  "explanation": "Kavindra Paramesvara translated the Mahābhārata into Bengali.",
+  "why": {
+   "Narayana Pandita": "That swaps the two roles: the page says Kavindra Paramesvara translated the Mahābhārata, while Narayana Pandita wrote Gaṇitakaumudī.",
+   "Madhava": "This takes the calculus scholar for the translator, while the page names Kavindra Paramesvara for the Bengali Mahābhārata."
+  }
+ },
+ "after": {
+  "prompt": "One scholar translated the Mahābhārata into Bengali. Who was it?",
+  "options": [
+   "Madhava, the scholar who advanced calculus",
+   "Kavindra Paramesvara, the translator",
+   "Narayana Pandita, a maths writer",
+   "Amir Khusro, a Sufi poet-singer"
+  ],
+  "answer": 1,
+  "explanation": "Kavindra Paramesvara translated the Mahābhārata into Bengali, while Madhava advanced calculus and Narayana Pandita wrote on mathematics, so their roles should not be swapped.",
+  "why": {
+   "Madhava, the scholar who advanced calculus": "Madhava's work in the lesson is calculus, not translating the Mahābhārata into Bengali.",
+   "Narayana Pandita, a maths writer": "Narayana Pandita wrote Gaṇitakaumudī, a mathematics work, rather than the Bengali translation.",
+   "Amir Khusro, a Sufi poet-singer": "Amir Khusro belongs to music and poetry in the lesson, not to this translation."
+  }
+ },
+ "why": "Old feedback only repeated the name; new options force the child to separate three scholars' different works."
+}
