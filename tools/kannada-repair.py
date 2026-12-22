@@ -502,7 +502,12 @@ def tidy(text):
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
     # which put `ಕುಳಿತಿತು.್ತ` in prose (it is ಕುಳಿತಿತ್ತು); dropping the dot lets swap_marks() put the pair back.
-    text = text.replace('.\u0CCD', '\u0CCD')
+    # A comma tight against a virama is the same artifact and can never be punctuation either: a list comma
+    # stands after a whole conjunct (`ಕ್,ಚ್`), never between a consonant and the virama that joins it to the
+    # next one. The cuts print `ಮೊಟೆ,್ಟ` in the line that already prints `ಮೊಟ್ಟೆಯಿಡು`, `ಕಟಿ,್ಟ` beside
+    # `ಕಟ್ಟಿ`, `ತೂಳ,್ವ` in a list of `ತಾಳ್ವ`-forms and `ಬೀರಬಲ,್ಲ` for ಬೀರಬಲ್ಲ; dropping the comma lets
+    # swap_marks() put each pair back, and no letter is added or dropped.
+    text = re.sub(r'[.,](?=\u0CCD)', '', text)
     # The same dot before a vowel sign is the same artifact: a dependent vowel sign hangs off the letter before
     # it, so a sentence break can never sit between a letter and its sign. The font prints `ಪೊದರ` as `ಪೆ.Çದರ`
     # and `ಆಚರಣೆ` as `ಆಚ gu .É`, where the dot arrives on its own after the sign's letter; `ಆಚರಣೆ` stayed
