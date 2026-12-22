@@ -106,3 +106,17 @@ files: work/science/ch11/explore.json
 - Cross-checked live pack: `science-ch8-l2-play` and `science-ch8-l5-play` already use step==2 clouds / step==3 rain / step==4 sea; this card now follows the same pattern.
 - Looked at: no screenshot — text-only task wording, no visual change; the card drawing is untouched.
 - Left: defect 564 stays open until Ella verifies on the live site after publish; teach queue head #16 (class6-sst tone leaks) untouched by this pilot.
+
+## Terry drop 2026-12-22-teach-class6-sst - 2026-12-21T23:30:57Z (commit f23073f5)
+files: work/sst6/ch14/ship/1.json, work/sst6/ch14/ship/2.json, work/sst6/ch14/ship/4.json, work/sst6/ch14/ship/5.json, work/sst6/ch14/deep.json
+# teach — 2026-12-22-teach-class6-sst (#16 tone leak, ch14 only)
+- Queue head #16 (class6-sst next book, 279 leaks in PLAYBOOK; live pack scan today: 288/659 MCQs, ch14: 12). One pass = one chapter: ch14, the smallest leaking chapter that still ships (ch01 is hand-assembled).
+- Changed 5 files: work/sst6/ch14/ship/1.json, ship/2.json, ship/4.json, ship/5.json, deep.json. 14 questions repaired (4 ship + 10 deep incl. 2 extras); answers, prompts and option counts unchanged.
+- Before: distractors carried only/every/must/without while the key had none, e.g. ch14-l4-a2 "Only milking their cows / Only selling… / Only building a factory" and deep 3.1 "only selling/repairing/power work is a service".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Collecting milk for middlemen to process", "The stall, because selling is a service" (leaves out the other two services); why lines rewritten to match the new option text.
+- Also fixed two why lines in touched deep questions that described the wrong option (3.0 fruit-vendor, 4.2 stop-making-products).
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch14 ship+deep sources: 14 leaking MCQs of 46 before, 0 after. JSON parses; no duplicate options; no key longest-by-far; ship why keys = distractor set.
+- Looked at: lesson concept text for ch14 l1–l5 (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01–ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27 worst); next teach pass can take another chapter the same way.
+

@@ -80,7 +80,7 @@ CHOICE = re.compile(r'\b(if you (chose|picked|pick)|you picked|you chose|wrong (
 BAD = re.compile(r'correct answer|the right option|option [abcd]\b|as an ai|note:|explanation:|'
                  r'the page (says|tells|shows)|the book (says|tells)|according to the (page|text|book)|'
                  r'the (passage|text) (says|tells)', re.I)
-DISTINCT = re.compile(r'[A-Za-z\u0900-\u097F]{5,}')
+DISTINCT = re.compile(r'[A-Za-z\u0900-\u097F\u0C80-\u0CFF]{5,}')
 # The assembler copies a lesson's top questions into its -exam lesson under a fresh "-qN" id
 # (assemble-pack.py: copy['id'] = f"{lesson['id']}-q{n}"). A fix keyed to that copy can never be
 # applied (apply-question-fixes matches ids in the chapter sources, where the question keeps its
@@ -158,13 +158,13 @@ def needs_reason(activity):
     elif isinstance(whys, list) and isinstance(answer, int) and 0 <= answer < len(whys):
         chosen = str(whys[answer] or '')
     seen = (explanation + ' ' + chosen).strip()
-    if not seen or words(explanation) < 6:
+    if not seen:
         return False
     return not REASON.search(seen)
 
 
 def prompt_for(book_title, grade, language, lesson_title, page, batch):
-    lang = 'Hindi' if language == 'hi' else 'English'
+    lang = 'Hindi' if language == 'hi' else ('Kannada' if language == 'kn' else 'English')
     listing = json.dumps([{'id': q['id'], 'question': q['prompt'], 'options': q['options'],
                            'answer': q['options'][q['answer']], 'explanation': q['explanation']}
                           for q in batch], ensure_ascii=False, indent=1)

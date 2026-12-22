@@ -71,3 +71,18 @@ coverage 39261 vs 39279 and no-reason-given 263.2 / evidence-only 7.8 per 1,000,
 the run ended `failed` at 23:15 without publishing. Wrote `work/qa/PUBLISH_NOW` in the build tree
 with the reason. **Not live yet** — `#526`/`#527` are on main (`4ff14da7` → `5a7598f8`), waiting for
 the next publish pass (integrator scheduled 05:00 IST / 23:30 UTC).
+
+## Terry drop 2026-12-22-fix-science-g7 - 2026-12-21T23:30:57Z (commit f23073f5)
+files: work/science-g7/ch01/ship/4.json
+# Fix #571 — science-g7 ch1-l4 checkpoint now answers its question
+Changed one card only: `ch1-l4-a6` ("Time and Change") in `work/science-g7/ch01/ship/4.json`.
+Before: hook/checkpoint asked "How do shadows help us understand how living things grow and change over time?"
+Before reveal (live pack, measured): "A wall clock or wristwatch tells us the time and how it passes. Early humans used the Sun’s shadows to tell the time."
+The page never linked shadows to growth, and could imply shadows cause growth.
+After: a6 body ends "Shadows do not make living things grow; they mark time passing, and living things grow and change over time."
+Measured with the repo's own `checkpoint_text.choose()` on the lesson's concept cards and reading.json hook:
+before answer matched the live pack exactly; after answer is the new 108-character sentence (overlap 6 with the hook).
+No other activity changed (JSON diff: only ch1-l4-a6; activity count unchanged); no fact beyond the page's own time/growth sentences.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #568-#570, #572 (same checkpoint family, other lessons), #573/#565/#567 design, #566 english-g1.
+
