@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch3-l5",
+ "id": "mathematics-g7-ch3-l5-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Price cards show 1.4 and 1.01. Which number is greater?",
+  "options": [
+   "They are equal, because both begin with the digit one.",
+   "1.4, because its tenths digit is larger.",
+   "1.01, because it has more digits after the point.",
+   "1.01, because its hundredths digit is larger."
+  ],
+  "answer": 1,
+  "explanation": "4 is larger than 0 in the tenths place.",
+  "why": {
+   "1.01, because its hundredths digit is larger.": "This checks a later place before the first different place.",
+   "1.01, because it has more digits after the point.": "This mistakes having more digits for having a greater value.",
+   "They are equal, because both begin with the digit one.": "This mistakes matching first digits for equal values."
+  }
+ },
+ "after": {
+  "prompt": "Price cards show 1.4 and 1.01. Which number is greater, and why?",
+  "options": [
+   "1.01, because it has more decimal digits",
+   "They are equal, because both start with 1",
+   "1.4, because its tenths digit is larger",
+   "1.01, because its hundredths digit is larger"
+  ],
+  "answer": 2,
+  "explanation": "1.4 is greater because we compare tenths first: 1.4 has 4 tenths while 1.01 has 0 tenths, so the hundredths digit cannot change the result.",
+  "why": {
+   "1.01, because it has more decimal digits": "More decimal digits does not mean a larger number.",
+   "They are equal, because both start with 1": "The tenths digits differ, so the numbers are not equal.",
+   "1.01, because its hundredths digit is larger": "Tenths are compared before hundredths, so hundredths cannot decide here."
+  }
+ },
+ "why": "old feedback was too short to teach place comparison; new feedback compares tenths before hundredths"
+}

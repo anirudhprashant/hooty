@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch10-l3",
+ "id": "mathematics-g7-ch10-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "One game adds 2 positive tokens on each of 4 turns. Another game removes 2 positive tokens on each of 4 turns. Which game shows –8?",
+  "options": [
+   "The adding game shows –8.",
+   "Only the removing game shows –8.",
+   "Neither of the games shows –8.",
+   "Both games separately show –8."
+  ],
+  "answer": 1,
+  "explanation": "Removing 2 positive tokens four times leaves 8 negative tokens.",
+  "why": {
+   "The adding game shows –8.": "Adding 2 positive tokens four times makes 8 positive tokens.",
+   "Both games separately show –8.": "The two games use opposite signs, so they give opposite results.",
+   "Neither of the games shows –8.": "Both games give results, but one is positive and one is negative."
+  }
+ },
+ "after": {
+  "prompt": "One game adds 2 positive tokens on each of 4 turns. Another removes 2 positive tokens on each of 4 turns. Which game shows –8?",
+  "options": [
+   "The adding game, on every turn",
+   "Neither game at any point",
+   "Both games, separately each time",
+   "Only the removing game"
+  ],
+  "answer": 3,
+  "explanation": "Only the removing game shows –8, because removing 2 positive tokens on each of 4 turns leaves 8 negative tokens, while adding them gives positive tokens.",
+  "why": {
+   "The adding game, on every turn": "Adding positive tokens makes a positive total, not –8.",
+   "Neither game at any point": "One game does reach –8, so this misses the removing game.",
+   "Both games, separately each time": "The games move in opposite directions, so they cannot both show –8."
+  }
+ },
+ "why": "old feedback stated the result without contrasting the two games; new feedback explains the sign from removing positives"
+}

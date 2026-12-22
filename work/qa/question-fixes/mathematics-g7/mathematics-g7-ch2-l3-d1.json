@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch2-l3",
+ "id": "mathematics-g7-ch2-l3-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "At a school fair, a bill shows 30 + 5 × 4. Which operation comes first?",
+  "options": [
+   "Multiply 5 and 4 first.",
+   "Add 30 and 5 first.",
+   "Add 5 and 4 first.",
+   "Multiply 30 and 4 first."
+  ],
+  "answer": 0,
+  "explanation": "This follows the required multiplication-before-addition order.",
+  "why": {
+   "Add 30 and 5 first.": "This mistakes the first written sign for the first step.",
+   "Add 5 and 4 first.": "This changes a multiplication into an addition.",
+   "Multiply 30 and 4 first.": "This performs the outside multiplication before the inner product."
+  }
+ },
+ "after": {
+  "prompt": "At a school fair, a bill shows 30 + 5 × 4. Which operation comes first?",
+  "options": [
+   "Add 30 and 5 before anything else",
+   "Multiply 5 and 4 first",
+   "Add 5 and 4 before anything else",
+   "Multiply 30 and 4 first"
+  ],
+  "answer": 1,
+  "explanation": "Multiply 5 and 4 first, because 5 × 4 is one multiplication term in 30 + 5 × 4, and that term must be worked out before adding 30.",
+  "why": {
+   "Add 30 and 5 before anything else": "This adds before finishing the multiplication term.",
+   "Add 5 and 4 before anything else": "The sign between 5 and 4 is multiplication, not addition.",
+   "Multiply 30 and 4 first": "30 is a separate term; it is not part of 5 × 4."
+  }
+ },
+ "why": "old feedback named the order without identifying the term; new feedback shows 5 times 4 as one term"
+}

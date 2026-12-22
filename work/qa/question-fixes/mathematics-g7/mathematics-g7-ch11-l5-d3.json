@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch11-l5",
+ "id": "mathematics-g7-ch11-l5-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "One strip is 14 cm long. Another strip is 35 cm long. What is their shortest common toran length?",
+  "options": [
+   "70 cm, because it is their lowest common multiple.",
+   "6 cm, because it is the shorter strip length.",
+   "14 cm, because it is a multiple of 14.",
+   "35 cm, because it is a multiple of 35."
+  ],
+  "answer": 0,
+  "explanation": "It is the lowest common multiple of 14 and 35.",
+  "why": {
+   "14 cm, because it is a multiple of 14.": "A multiple of 14 alone may not be a multiple of 35.",
+   "35 cm, because it is a multiple of 35.": "A multiple of 35 alone may not be a multiple of 14.",
+   "6 cm, because it is the shorter strip length.": "Six is not a multiple of either given length."
+  }
+ },
+ "after": {
+  "prompt": "One strip is 14 cm long and another is 35 cm long. What is their shortest common toran length?",
+  "options": [
+   "35 cm, the longer strip alone",
+   "70 cm, a multiple of both strips",
+   "14 cm, the shorter strip alone",
+   "49 cm, the two strip lengths added together"
+  ],
+  "answer": 1,
+  "explanation": "The shortest common length is 70 cm, because 70 is a multiple of both 14 and 35 and no smaller positive length is a multiple of both.",
+  "why": {
+   "35 cm, the longer strip alone": "35 is a multiple of 35, but it is not a multiple of 14.",
+   "14 cm, the shorter strip alone": "14 is a multiple of 14, but it is not a multiple of 35.",
+   "49 cm, the two strip lengths added together": "Adding the lengths does not give a multiple of either strip."
+  }
+ },
+ "why": "old options gave away reasoning in the choices and feedback restated LCM; new card requires checking multiples of both"
+}

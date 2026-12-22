@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch5-exam",
+ "id": "mathematics-g7-ch5-l2-x1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "At the intersection of lines l and m, all four angles are equal. Which conclusion is correct?",
+  "options": [
+   "The two angles on one side measure 90 degrees.",
+   "Every one of the four angles measures 90 degrees.",
+   "One of the four angles measures 90 degrees.",
+   "The four angles alternate between 90 and 115.3 degrees."
+  ],
+  "answer": 1,
+  "explanation": "Four equal angles at an intersection must each be right angles.",
+  "why": {
+   "The two angles on one side measure 90 degrees.": "The condition applies to all four angles, not just two.",
+   "One of the four angles measures 90 degrees.": "The condition applies to every angle, not only one.",
+   "The four angles alternate between 90 and 115.3 degrees.": "All four equal angles are 90 degrees; 115.3 degrees belongs to FG and FH."
+  }
+ },
+ "after": {
+  "prompt": "Lines l and m cross, and all four angles at the crossing are equal. Which conclusion is correct?",
+  "options": [
+   "Only one angle measures 90 degrees",
+   "The angles alternate between 90 and 115.3 degrees",
+   "Every angle measures 90 degrees",
+   "Only two angles measure 90 degrees each"
+  ],
+  "answer": 2,
+  "explanation": "Every angle measures 90 degrees, because four equal angles around the crossing must each be a right angle, so lines l and m are perpendicular.",
+  "why": {
+   "Only one angle measures 90 degrees": "All four angles are equal, so one right angle means all are right angles.",
+   "The angles alternate between 90 and 115.3 degrees": "Equal angles cannot alternate between two different measures.",
+   "Only two angles measure 90 degrees each": "All four angles are equal, not just two of them."
+  }
+ },
+ "why": "old feedback asserted right angles without using equality; new feedback links equal angles to perpendicular lines"
+}

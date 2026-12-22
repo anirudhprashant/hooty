@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch14-l5",
+ "id": "mathematics-g7-ch14-l5-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Six equilateral triangles meet at the centre of a shape. Why do they fit without a gap?",
+  "options": [
+   "The six 60° angles add to just 60°.",
+   "The six 60° angles add to 120°.",
+   "The six 60° angles add to 360°.",
+   "The six 60° angles add to half a turn."
+  ],
+  "answer": 2,
+  "explanation": "Together they make one full turn around the centre.",
+  "why": {
+   "The six 60° angles add to 120°.": "This mistakes the hexagon's interior angle for the total.",
+   "The six 60° angles add to half a turn.": "Half a turn is too small, so the shape would not close.",
+   "The six 60° angles add to just 60°.": "This is far too small, so the shape would not close."
+  }
+ },
+ "after": {
+  "prompt": "Six equilateral triangles meet at one centre point. Why do they fit without a gap?",
+  "options": [
+   "Their centre angles add to 120°",
+   "Their centre angles add to 360°",
+   "Their centre angles add to just 60°",
+   "Their centre angles add to half a turn"
+  ],
+  "answer": 1,
+  "explanation": "They fit without a gap because each equilateral triangle gives a 60° angle at the centre, and six lots of 60° add to 360°, one full turn.",
+  "why": {
+   "Their centre angles add to 120°": "That counts only two of the six centre angles.",
+   "Their centre angles add to just 60°": "That counts only one triangle's centre angle.",
+   "Their centre angles add to half a turn": "Six centre angles go all the way round, not halfway round."
+  }
+ },
+ "why": "old feedback said full turn without the calculation; new feedback adds the six 60 degree angles"
+}

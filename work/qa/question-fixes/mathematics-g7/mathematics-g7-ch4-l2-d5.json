@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch4-l2",
+ "id": "mathematics-g7-ch4-l2-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Brackets can have a negative sign outside them. A child writes −(23 + 3). Which expression removes the brackets appropriately?",
+  "options": [
+   "23 + 3",
+   "−23 − 3",
+   "23 − 3",
+   "−23 + 3"
+  ],
+  "answer": 1,
+  "explanation": "The outside negative sign applies to both terms inside the brackets.",
+  "why": {
+   "23 − 3": "It applies the negative sign to only the first term.",
+   "−23 + 3": "It changes the sign of only the second term.",
+   "23 + 3": "It removes the negative sign as well as the brackets."
+  }
+ },
+ "after": {
+  "prompt": "A child writes −(23 + 3). Which expression correctly removes the brackets?",
+  "options": [
+   "23 + 3, with both signs unchanged",
+   "23 − 3, changing only the second sign",
+   "−23 + 3, changing only the first sign",
+   "−23 − 3"
+  ],
+  "answer": 3,
+  "explanation": "The expression becomes −23 − 3, because the negative sign outside the brackets changes the sign of both 23 and 3 inside the brackets.",
+  "why": {
+   "23 + 3, with both signs unchanged": "This ignores the negative sign outside the brackets.",
+   "23 − 3, changing only the second sign": "Both signs inside must change, not only the second.",
+   "−23 + 3, changing only the first sign": "Both signs inside must change, not only the first."
+  }
+ },
+ "why": "old options were bare expressions with restating feedback; new distractors name the sign mistakes"
+}

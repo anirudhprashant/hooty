@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch13-l3",
+ "id": "mathematics-g7-ch13-l3-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A club records an even number of member heights. How should their median height be found?",
+  "options": [
+   "Choose the lowest number after sorting the heights.",
+   "Choose the highest number after sorting the heights.",
+   "Average the two middle numbers after sorting the heights.",
+   "Add all the heights and divide by their number."
+  ],
+  "answer": 2,
+  "explanation": "With an even number of values, the two middle numbers are averaged.",
+  "why": {
+   "Choose the lowest number after sorting the heights.": "This chooses an end value instead of using the middle.",
+   "Choose the highest number after sorting the heights.": "This chooses an end value instead of using the middle.",
+   "Add all the heights and divide by their number.": "This finds the average instead of the median."
+  }
+ },
+ "after": {
+  "prompt": "A club records an even number of member heights. How should their median height be found?",
+  "options": [
+   "Choose the lowest height after sorting",
+   "Choose the highest height after sorting",
+   "Add all the heights and divide by their number",
+   "Average the two middle heights after sorting"
+  ],
+  "answer": 3,
+  "explanation": "Average the two middle heights after sorting, because an even number of values has no single middle value, so the median lies halfway between the two middle heights.",
+  "why": {
+   "Choose the lowest height after sorting": "The lowest height is an extreme value, not the middle.",
+   "Choose the highest height after sorting": "The highest height is an extreme value, not the middle.",
+   "Add all the heights and divide by their number": "That finds the mean, not the median."
+  }
+ },
+ "why": "old feedback restated the method; new feedback explains why an even count needs two middle values"
+}

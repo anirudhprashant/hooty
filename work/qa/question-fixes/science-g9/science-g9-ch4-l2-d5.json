@@ -1,0 +1,42 @@
+{
+ "book": "science-g9",
+ "lesson": "science-g9-ch4-l2",
+ "id": "science-g9-ch4-l2-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The gap between the start and end is 160 m. The whole path is 40 m. Can this happen?",
+  "options": [
+   "No, because displacement must always be zero.",
+   "Yes, because the straight gap is always longer.",
+   "Yes, because both values use the same unit.",
+   "No, displacement magnitude cannot exceed total distance."
+  ],
+  "answer": 3,
+  "explanation": "Displacement magnitude cannot be greater than total distance.",
+  "why": {
+   "Yes, because the straight gap is always longer.": "This wrongly assumes the straight gap can exceed the path.",
+   "Yes, because both values use the same unit.": "This confuses equal units with equal magnitudes.",
+   "No, because displacement must always be zero.": "This wrongly believes displacement can exceed the whole path."
+  }
+ },
+ "after": {
+  "prompt": "The gap between the start and end is 160 m. The whole path is 40 m. Can this happen?",
+  "options": [
+   "Yes, because the straight gap is always longer.",
+   "No, because displacement must always be zero.",
+   "No, displacement magnitude cannot exceed total distance.",
+   "Yes, because both values use the same unit."
+  ],
+  "answer": 2,
+  "explanation": "No, displacement magnitude cannot exceed total distance because displacement is the straight gap from start to finish, so it cannot be 160 m when the whole path is 40 m.",
+  "why": {
+   "Yes, because the straight gap is always longer.": "The straight gap is the shortest link, not the longest.",
+   "No, because displacement must always be zero.": "Displacement is zero only when start and finish coincide.",
+   "Yes, because both values use the same unit.": "Sharing a unit does not make an impossible pair possible."
+  }
+ },
+ "why": "Old explanation stated the rule only; new one applies it to the numbers."
+}

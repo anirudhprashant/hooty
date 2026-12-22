@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch4-l2",
+ "id": "mathematics-g7-ch4-l2-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A term with a multiplication sign must become a number before adding. A child writes 23 + 3 × 23 in a maths game. Which step comes first?",
+  "options": [
+   "Group 23 with 3",
+   "Multiply 3 and 23",
+   "Swap 23 and 3",
+   "Add 23 and 3"
+  ],
+  "answer": 1,
+  "explanation": "The multiplication term must become a number before either term is added.",
+  "why": {
+   "Add 23 and 3": "It adds before finishing the multiplication term.",
+   "Swap 23 and 3": "It thinks swapping changes the operation needed.",
+   "Group 23 with 3": "It thinks grouping replaces doing the multiplication."
+  }
+ },
+ "after": {
+  "prompt": "A child writes 23 + 3 × 23 in a maths game. Which step must come first?",
+  "options": [
+   "Add 23 and 3 together first",
+   "Swap 23 and 3 around first",
+   "Multiply 3 and 23 first",
+   "Group 23 with 3 first of all"
+  ],
+  "answer": 2,
+  "explanation": "Multiply 3 and 23 first, because the multiplication term 3 × 23 must become a single number before it can be added to 23.",
+  "why": {
+   "Add 23 and 3 together first": "This adds before finishing the multiplication term.",
+   "Swap 23 and 3 around first": "Swapping terms does not do the multiplication that must come first.",
+   "Group 23 with 3 first of all": "Grouping alone does not turn the multiplication term into a number."
+  }
+ },
+ "why": "old prompt gave away the rule and feedback repeated it; new card tests applying multiplication before addition"
+}

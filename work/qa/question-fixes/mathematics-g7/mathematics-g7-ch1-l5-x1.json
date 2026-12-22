@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch1-exam",
+ "id": "mathematics-g7-ch1-l5-x1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "While checking products of two 2-digit numbers, what should Roxie and Estu record?",
+  "options": [
+   "The product can have only 4 digits.",
+   "The product must have at least 5 digits.",
+   "The product must have either 3 or 4 digits.",
+   "The product can have only 3 digits."
+  ],
+  "answer": 2,
+  "explanation": "This is the stated rule for two 2-digit numbers.",
+  "why": {
+   "The product must have at least 5 digits.": "Five digits would exceed the possible maximum.",
+   "The product can have only 3 digits.": "The product may also have 4 digits.",
+   "The product can have only 4 digits.": "The product may also have 3 digits."
+  }
+ },
+ "after": {
+  "prompt": "Roxie multiplies two 2-digit numbers. Which digit counts can the product have?",
+  "options": [
+   "Only 3 digits, never any more",
+   "Either 3 or 4 digits",
+   "Only 4 digits, never any fewer",
+   "At least 5 digits every time"
+  ],
+  "answer": 1,
+  "explanation": "The product can have either 3 or 4 digits, because the smallest two-digit numbers give a three-digit product and the largest give a four-digit product.",
+  "why": {
+   "Only 3 digits, never any more": "Larger two-digit numbers can push the product into four digits.",
+   "Only 4 digits, never any fewer": "Smaller two-digit numbers can give a product with only three digits.",
+   "At least 5 digits every time": "Two-digit numbers are too small for their product to reach five digits."
+  }
+ },
+ "why": "old feedback only called it a stated rule; new card makes the child use the smallest and largest cases"
+}

@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch11-l3",
+ "id": "mathematics-g7-ch11-l3-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Ana splits 90 into 9 × 10 and stops. She says she has finished. What is her mistake?",
+  "options": [
+   "9 and 10 are not prime, so she must keep going.",
+   "She should have started with the number 1.",
+   "She must add the factors instead of multiplying.",
+   "90 cannot be split into 9 × 10 at all."
+  ],
+  "answer": 0,
+  "explanation": "Right. A composite is factorised until at least one factor is prime.",
+  "why": {
+   "90 cannot be split into 9 × 10 at all.": "9 × 10 does give 90, so the split itself is fine.",
+   "She should have started with the number 1.": "1 is not prime, so starting with 1 helps nothing.",
+   "She must add the factors instead of multiplying.": "Factorisation is about multiplying, not adding."
+  }
+ },
+ "after": {
+  "prompt": "Ana splits 90 into 9 × 10 and stops, saying she has finished. What is her mistake?",
+  "options": [
+   "9 and 10 are not prime yet",
+   "She should have started with 1",
+   "She must add the factors instead",
+   "90 cannot be split that way at all"
+  ],
+  "answer": 0,
+  "explanation": "Her mistake is stopping too soon, because 9 and 10 are both composite, so each must be split further until every factor of 90 is prime.",
+  "why": {
+   "She should have started with 1": "Starting with 1 does not help split 90 into prime factors.",
+   "She must add the factors instead": "Prime factorisation writes 90 as a product, not as a sum.",
+   "90 cannot be split that way at all": "9 × 10 does equal 90; the split is just unfinished."
+  }
+ },
+ "why": "old feedback wrongly said factorise until at least one factor is prime; new feedback requires every factor prime"
+}

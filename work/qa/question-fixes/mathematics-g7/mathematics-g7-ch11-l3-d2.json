@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch11-l3",
+ "id": "mathematics-g7-ch11-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Leo writes 105 = 7 × 3 × 5. Mia says the order must be 3 × 5 × 7. Who is right?",
+  "options": [
+   "Mia is right, because 3 must come first.",
+   "Both are right, because order does not change the product.",
+   "Neither is right, because 105 has more factors.",
+   "Leo is right, because 7 is the biggest factor."
+  ],
+  "answer": 1,
+  "explanation": "Right. Reordering factors does not change their product.",
+  "why": {
+   "Mia is right, because 3 must come first.": "There is no rule that the smallest prime must come first.",
+   "Leo is right, because 7 is the biggest factor.": "The size of a factor does not decide which order is allowed.",
+   "Neither is right, because 105 has more factors.": "Both orders use the same prime factors, so both are correct."
+  }
+ },
+ "after": {
+  "prompt": "Leo writes 105 = 7 × 3 × 5. Mia writes 105 = 3 × 5 × 7. Who is right?",
+  "options": [
+   "Mia only, because 3 must come first",
+   "Leo only, because 7 is biggest",
+   "Neither, because 105 has more prime factors",
+   "Both, because order keeps the product"
+  ],
+  "answer": 3,
+  "explanation": "Both are right, because 7 × 3 × 5 and 3 × 5 × 7 use the same prime factors, and changing their order does not change the product 105.",
+  "why": {
+   "Mia only, because 3 must come first": "Prime factors do not have to be written smallest first.",
+   "Leo only, because 7 is biggest": "Prime factors do not have to be written biggest first.",
+   "Neither, because 105 has more prime factors": "Both lists already multiply to 105, so no factor is missing."
+  }
+ },
+ "why": "old feedback was a bare assertion; new feedback shows both use the same prime factors"
+}
