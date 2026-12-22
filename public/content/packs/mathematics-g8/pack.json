@@ -1017,9 +1017,9 @@
           "perfect squares",
           "number endings"
          ],
-         "prompt": "Perfect squares can end in 2, 3, 7 or 8.",
+         "prompt": "A perfect square can end with the digit 2, 3, 7 or 8.",
          "answer": false,
-         "explanation": "Perfect squares do not end in 2, 3, 7 or 8.",
+         "explanation": "This is false because perfect squares can end only in 0, 1, 4, 5, 6 or 9, so a number ending in 2, 3, 7 or 8 cannot be a perfect square.",
          "src": [
           {
            "ch": 1,
@@ -2022,12 +2022,12 @@
           "36th odd number"
          ],
          "title": "Find the Odd Number",
-         "prompt": "The 36th odd number is ______.",
+         "prompt": "Counting odd numbers in order, the 36th odd number is ______.",
          "answers": [
           "71"
          ],
-         "hint": "Use the odd-number rule.",
-         "explanation": "Your book states that the 36th odd number is 71.",
+         "hint": "Double the position, then subtract one.",
+         "explanation": "The answer is 71 because the odd numbers follow the pattern of doubling the position and subtracting one, and doubling 36 and subtracting one gives 71.",
          "src": [
           {
            "ch": 1,
@@ -3562,12 +3562,12 @@
           "unit cubes",
           "edge length"
          ],
-         "prompt": "A cube with edge length 4 contains ______ unit cubes.",
+         "prompt": "A cube whose edge length is 4 is built from ______ unit cubes.",
          "answers": [
           "64"
          ],
-         "hint": "Think about the number given in the text.",
-         "explanation": "A cube with edge length 4 contains 64 unit cubes.",
+         "hint": "Multiply the edge length by itself three times.",
+         "explanation": "The answer is 64 because a cube with edge length 4 holds 4 × 4 × 4 unit cubes, and multiplying those three equal edges together gives 64 unit cubes.",
          "src": [
           {
            "ch": 1,
@@ -3584,9 +3584,9 @@
          "tags": [
           "perfect cubes"
          ],
-         "prompt": "9 is a perfect cube.",
+         "prompt": "The number 9 is a perfect cube.",
          "answer": false,
-         "explanation": "The text says that 9 is not a perfect cube.",
+         "explanation": "This is false because two cubed is eight and three cubed is twenty-seven, so the perfect cubes jump past 9 and no whole number multiplied by itself three times gives 9.",
          "src": [
           {
            "ch": 1,
@@ -8197,9 +8197,9 @@
           "lock"
          ],
          "title": "Two-Digit Lock",
-         "prompt": "A two-digit lock has 1000 possible combinations.",
+         "prompt": "A lock with two digit wheels has 1000 possible combinations.",
          "answer": false,
-         "explanation": "A two-digit lock has 100 possible combinations.",
+         "explanation": "This is false because each of the two digit wheels has ten choices, so the combinations number ten times ten, which is 100 possible combinations, not 1000.",
          "src": [
           {
            "ch": 2,
@@ -13718,20 +13718,20 @@
           "deep",
           "find limit"
          ],
-         "prompt": "A child wants a different letter for every object in a group of more than 26. Can this method count them all?",
+         "prompt": "A group has more than 26 objects, and each object must get a different letter. Can letters alone label them all?",
          "options": [
-          "Yes, because new letters can be added for extra objects.",
-          "Yes, because letters can represent numbers for any quantity.",
-          "No, because each letter can be used for only one object.",
-          "No, because a letter sequence cannot count more than 26 objects."
+          "No, because one letter must be shared by every object in the group.",
+          "Yes, because letters can stand for numbers of any size in algebra work.",
+          "No, because the letter sequence runs out after 26 objects.",
+          "Yes, because extra letters can simply be invented for the remaining objects."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Yes, because letters can represent numbers for any quantity.": "Letters can represent numbers, but the sequence still has its limit.",
-          "No, because each letter can be used for only one object.": "The limit concerns how many objects can be counted.",
-          "Yes, because new letters can be added for extra objects.": "Adding new letters does not fit the given sequence of letters."
+          "Yes, because extra letters can simply be invented for the remaining objects.": "Inventing new symbols changes the letter sequence you were given.",
+          "Yes, because letters can stand for numbers of any size in algebra work.": "Standing for a number is different from labelling each object once.",
+          "No, because one letter must be shared by every object in the group.": "Each object needs its own letter, so sharing is not the plan."
          },
-         "explanation": "A sequence of letters cannot count more than 26 objects.",
+         "explanation": "No, because a sequence of letters has only 26 different letters to use, so once each letter is used once there is no different letter left for the next object.",
          "f": [
           "2.5"
          ],
@@ -14850,20 +14850,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "Roman numerals use I for 1, V for 5, and X for 10. A new basic symbol is added for 50. What is the new number called?",
+         "prompt": "Roman numerals use I for 1, V for 5 and X for 10. A new basic symbol is introduced for 50. What is 50 called here?",
          "options": [
-          "The new number is an older number.",
-          "The new number is a landmark number.",
-          "The new number is a counting pair.",
-          "The new number is a tally mark."
+          "A tally mark recording one object",
+          "An older number from an earlier system",
+          "A counting pair from tally counting",
+          "A landmark number in the system"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The new number is a tally mark.": "A tally mark records an object, not a new Roman symbol.",
-          "The new number is a counting pair.": "A counting pair comes from counting in 2s, not a new symbol.",
-          "The new number is an older number.": "Being older does not make a number a landmark number."
+          "An older number from an earlier system": "Age does not decide this name; the new basic symbol does.",
+          "A counting pair from tally counting": "Counting pairs come from counting in twos, not new symbols.",
+          "A tally mark recording one object": "A tally mark records an object; it is not a basic symbol."
          },
-         "explanation": "A number with a new basic symbol is a landmark number.",
+         "explanation": "It is a landmark number because a landmark number is a number that gets a new basic symbol, and here the new symbol stands for 50 in the Roman system.",
          "f": [
           "3.8",
           "3.9"
@@ -19855,9 +19855,9 @@
           "angle-sum",
           "quadrilateral"
          ],
-         "prompt": "The angles of every quadrilateral add up to 360°.",
+         "prompt": "The four angles of any quadrilateral add up to 360°.",
          "answer": true,
-         "explanation": "Every quadrilateral has a total angle sum of 360°.",
+         "explanation": "This is true because one diagonal splits a quadrilateral into two triangles, and since each triangle's angles add up to 180°, the four angles together add up to 360°.",
          "src": [
           {
            "ch": 4,
@@ -19911,8 +19911,8 @@
          "answers": [
           "360"
          ],
-         "hint": "Use the total angle sum of a quadrilateral.",
-         "explanation": "The four angles together make 360°.",
+         "hint": "Split the quadrilateral into two triangles with a diagonal.",
+         "explanation": "The answer is 360 because a diagonal splits the quadrilateral into two triangles, and since each triangle contributes 180°, the four angles add up to 360° altogether.",
          "src": [
           {
            "ch": 4,
@@ -20325,20 +20325,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Someone draws one diagonal inside a four-corner sign. Which method finds the sign's four angles?",
+         "prompt": "One diagonal is drawn inside a four-corner sign, splitting it into two triangles. How are the sign's four angles found?",
          "options": [
-          "Group the six triangle angles into four corner groups.",
-          "Use one triangle and ignore the other triangle.",
-          "Keep the six triangle angles as six sign corners.",
-          "Add the diagonal itself as another sign corner."
+          "Group the six triangle angles into four corners.",
+          "Keep all six triangle angles as six separate sign corners.",
+          "Use only one triangle and ignore the other triangle completely.",
+          "Count the diagonal itself as an extra corner of the sign."
          ],
          "answer": 0,
          "why": {
-          "Keep the six triangle angles as six sign corners.": "This treats triangle angles as if they were all quadrilateral corners.",
-          "Use one triangle and ignore the other triangle.": "This ignores one of the triangles made by the diagonal.",
-          "Add the diagonal itself as another sign corner.": "This treats the diagonal as if it were a corner angle."
+          "Use only one triangle and ignore the other triangle completely.": "Ignoring one triangle leaves out angles that form the corners.",
+          "Keep all six triangle angles as six separate sign corners.": "The sign has four corners, so some angles must join together.",
+          "Count the diagonal itself as an extra corner of the sign.": "The diagonal is a side inside the sign, not a corner angle."
          },
-         "explanation": "The six angles can be rearranged into four groups.",
+         "explanation": "Group the six triangle angles into four corner groups, because the diagonal splits the quadrilateral into two triangles and some triangle angles join together at the sign's corners.",
          "f": [
           "2.2",
           "2.5",
@@ -20359,7 +20359,7 @@
           }
          ],
          "anchor": "mathematics-g8-ch4-l2-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -33123,20 +33123,20 @@
           "deep",
           "like terms"
          ],
-         "prompt": "A learner writes ab + ab + an + mn. Which terms are like terms?",
+         "prompt": "In the expression ab + ab + an + mn, which pair of terms are like terms?",
          "options": [
-          "The second and third terms",
-          "The first and fourth terms",
-          "The first and third terms",
-          "The first and second terms"
+          "The first and second terms",
+          "The first and third terms in the expression",
+          "The first and fourth terms in the expression",
+          "The second and third terms in the expression"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The first and third terms": "It treats one shared letter as matching letter-numbers.",
-          "The first and fourth terms": "They have no matching letter-numbers.",
-          "The second and third terms": "It mistakes one shared letter for matching letter-numbers."
+          "The second and third terms in the expression": "ab and an share only one letter, so they are not alike.",
+          "The first and fourth terms in the expression": "ab and mn have no matching letter-numbers at all.",
+          "The first and third terms in the expression": "Sharing the letter a is not enough; both letters must match."
          },
-         "explanation": "Both have the same letter-numbers.",
+         "explanation": "The first and second terms are like terms because both are ab, so they have exactly the same letter-numbers, unlike an and mn which use different letters.",
          "f": [
           "2.9"
          ],
@@ -35016,20 +35016,20 @@
           "deep",
           "compare lines"
          ],
-         "prompt": "A class board shows two lines. (–q + 2)² = q² – 4q + 4. –3p(–5p + 2q) = p – 2q. Which change is needed?",
+         "prompt": "Two lines are on the board: (–q + 2)² = q² – 4q + 4 and –3p(–5p + 2q) = p – 2q. Which line needs changing?",
          "options": [
-          "Change both lines.",
-          "Change neither line.",
-          "Change only the first line.",
-          "Change only the second line."
+          "Only the first line written on the board.",
+          "Only the second line.",
+          "Neither of the lines written on the board.",
+          "Both of the lines written on the board."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Change only the first line.": "The second line is still wrong, so one change is not enough.",
-          "Change both lines.": "The first line is right, so changing both adds an error.",
-          "Change neither line.": "The second line is wrong, so leaving both leaves an error."
+          "Both of the lines written on the board.": "The first line is correct, so changing it would add an error.",
+          "Neither of the lines written on the board.": "The second line is wrong, so leaving both keeps the error.",
+          "Only the first line written on the board.": "The first line is right; the mistake is in the second line."
          },
-         "explanation": "The first line is right; the second should be 15p² – 6pq.",
+         "explanation": "Only the second line needs changing, because –3p multiplied by –5p gives 15p² and –3p multiplied by 2q gives –6pq, while the first line expands correctly.",
          "f": [
           "5.4",
           "5.6"
@@ -35441,6 +35441,50 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g8-ch6-l6-a4",
+         "difficulty": 2,
+         "tags": [
+          "different-methods",
+          "simplification"
+         ],
+         "title": "Compare the Methods",
+         "prompt": "Three methods count the same circles: (k + 1)² – 1, k² + 2k and k × (k + 1) + k. What happens when each is simplified?",
+         "options": [
+          "Method 3 counts extra circles that the others miss.",
+          "Only Method 2 still uses the letter k after simplifying.",
+          "All three give the same answer.",
+          "Each method gives a different circle count in the end."
+         ],
+         "answer": 2,
+         "explanation": "All three give the same answer because each method describes the same number of circles, so correct simplification of the three expressions must lead to one shared result.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 151
+          },
+          {
+           "ch": 6,
+           "p": 152
+          },
+          {
+           "ch": 6,
+           "p": 151
+          },
+          {
+           "ch": 6,
+           "p": 152
+          }
+         ],
+         "why": {
+          "Method 3 counts extra circles that the others miss.": "Method 3 simplifies to the same count, so nothing extra is counted.",
+          "Each method gives a different circle count in the end.": "Different-looking methods can still simplify to the same count.",
+          "Only Method 2 still uses the letter k after simplifying.": "The letter k appears in all three methods, not just Method 2."
+         },
+         "anchor": "mathematics-g8-ch6-l6-a1",
+         "focus": 0
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g8-ch6-l6-a5",
          "difficulty": 2,
@@ -35499,50 +35543,6 @@
          ],
          "anchor": "mathematics-g8-ch6-l6-a1",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g8-ch6-l6-a4",
-         "difficulty": 2,
-         "tags": [
-          "different-methods",
-          "simplification"
-         ],
-         "title": "Compare the Methods",
-         "prompt": "Which statement about the three circle methods is correct?",
-         "options": [
-          "They give the same answer when simplified.",
-          "Method 3 counts extra circles.",
-          "They describe different circle counts.",
-          "Only Method 2 uses the letter k."
-         ],
-         "answer": 0,
-         "explanation": "Correct simplification makes all three methods give the same answer.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 151
-          },
-          {
-           "ch": 6,
-           "p": 152
-          },
-          {
-           "ch": 6,
-           "p": 151
-          },
-          {
-           "ch": 6,
-           "p": 152
-          }
-         ],
-         "why": {
-          "They describe different circle counts.": "Counting these as different circle totals overlooks that all three methods simplify to the same answer.",
-          "Only Method 2 uses the letter k.": "The letter k appears in all three methods, so limiting it to Method 2 misses the other two.",
-          "Method 3 counts extra circles.": "Close, except Method 3 simplifies to the same circle count as the other two methods."
-         },
-         "anchor": "mathematics-g8-ch6-l6-a1",
-         "focus": 0
         },
         {
          "type": "fillblank",
@@ -37964,20 +37964,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "One tiger picture has half the original height. Its width is not half. How will the tiger appear?",
+         "prompt": "A tiger picture is resized so its height becomes half the original, but its width does not become half. How does it look?",
          "options": [
-          "It will appear compressed because the two sides changed equally.",
-          "It will look similar because the height stayed the same.",
-          "It will look similar because the width stayed the same.",
-          "It will appear elongated because the two sides changed differently."
+          "Similar, because the height of the picture stayed exactly the same.",
+          "Similar, because the width of the picture stayed exactly the same.",
+          "Elongated, because the sides changed differently.",
+          "Compressed, because both sides changed by exactly the same factor."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "It will appear compressed because the two sides changed equally.": "This mistake treats unequal width and height changes as equal.",
-          "It will look similar because the height stayed the same.": "This mistake says the height stayed the same, but it was halved.",
-          "It will look similar because the width stayed the same.": "This mistake says the width stayed the same, but it did not."
+          "Compressed, because both sides changed by exactly the same factor.": "The sides did not change equally; only the height became half.",
+          "Similar, because the height of the picture stayed exactly the same.": "The height did not stay the same; it became half the original.",
+          "Similar, because the width of the picture stayed exactly the same.": "Similarity needs both sides changed by the same factor."
          },
-         "explanation": "Unequal changes make the tiger appear elongated.",
+         "explanation": "The tiger looks elongated because its height and width were changed by different factors, so the picture is stretched out of its original shape instead of staying similar.",
          "f": [
           "1.3",
           "1.9",
@@ -39331,12 +39331,13 @@
           "factors",
           "change"
          ],
-         "prompt": "The factor of change from 6 to 18 is ______.",
+         "prompt": "The factor of change that takes 6 to 18 is ______.",
          "answers": [
-          "3"
+          "3",
+          "three"
          ],
-         "hint": "Divide 18 by 6.",
-         "explanation": "Divide 18 by 6. The result is 3.",
+         "hint": "Divide the new value by the starting value.",
+         "explanation": "The answer is 3 because a factor of change is found by dividing the new value by the starting value, and 18 divided by 6 gives a factor of 3.",
          "derived": [
           "Factor of change = 18 / 6 = 3"
          ],
@@ -39347,7 +39348,7 @@
           }
          ],
          "anchor": "mathematics-g8-ch7-l3-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "worked",
@@ -48011,20 +48012,20 @@
           "deep",
           "compare prices"
          ],
-         "prompt": "A lunch box has a marked price. The shop then gives a discount. How do these prices compare?",
+         "prompt": "A lunch box has a marked price, and the shop then gives a discount on it. How does the marked price compare with the selling price?",
          "options": [
-          "Marked price equals the selling price.",
-          "Marked price is higher than the selling price.",
-          "Marked price changes after the discount.",
-          "Marked price is lower than the selling price."
+          "The marked price itself changes once the discount is given.",
+          "The marked price equals the selling price after the discount.",
+          "The marked price is lower than the selling price after discount.",
+          "The marked price is higher than the selling price."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Marked price is lower than the selling price.": "This mistakes a discount for an increase in the price.",
-          "Marked price equals the selling price.": "This wrongly assumes that giving a discount changes nothing.",
-          "Marked price changes after the discount.": "This wrongly believes a discount changes the original quoted price."
+          "The marked price equals the selling price after the discount.": "A discount lowers the amount paid, so the prices are not equal.",
+          "The marked price itself changes once the discount is given.": "The quoted marked price stays; the amount paid is reduced.",
+          "The marked price is lower than the selling price after discount.": "That reverses a discount, which makes the buyer pay less."
          },
-         "explanation": "The quoted marked price is higher before the discount is given.",
+         "explanation": "The marked price is higher than the selling price because the marked price is the price first quoted by the shopkeeper, and the discount then reduces what the buyer actually pays.",
          "f": [
           "5.1",
           "5.2",
@@ -48955,20 +48956,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Interest is added back each year. What happens to the final amount?",
+         "prompt": "Each year, the interest on a fixed deposit is added back into the deposit. What happens to the final amount?",
          "options": [
-          "The final amount stays the same.",
-          "The final amount becomes empty.",
-          "The final amount becomes smaller.",
-          "The final amount becomes greater."
+          "The final amount becomes smaller than it was before.",
+          "The final amount becomes greater.",
+          "The final amount becomes empty after the interest is added.",
+          "The final amount stays exactly the same as before."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The final amount becomes smaller.": "This reverses the effect of adding interest back.",
-          "The final amount stays the same.": "This assumes added interest does not change the amount.",
-          "The final amount becomes empty.": "This thinks adding interest removes the deposit."
+          "The final amount stays exactly the same as before.": "Added interest increases the deposit, so the amount cannot stay fixed.",
+          "The final amount becomes empty after the interest is added.": "Adding interest puts money in; it does not empty the deposit.",
+          "The final amount becomes smaller than it was before.": "That reverses compounding, which grows the amount each year."
          },
-         "explanation": "Compounding makes the final amount greater.",
+         "explanation": "The final amount becomes greater because adding each year's interest back into the deposit is compounding, so later interest is earned on a larger amount than before.",
          "f": [
           "6.5",
           "6.6"
@@ -54783,20 +54784,20 @@
           "deep",
           "solve"
          ],
-         "prompt": "A lotus problem gives 3² + x² = (x + 1)². What value must x have?",
+         "prompt": "A lotus problem gives the equation 3² + x² = (x + 1)². What value must x have?",
          "options": [
-          "x must equal 1.",
-          "x must equal 3.",
-          "x must equal 5.",
-          "x must equal 4."
+          "x must equal 1, matching the added part.",
+          "x must equal 3, matching the first side.",
+          "x must equal 4.",
+          "x must equal 5, matching the whole stem."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "x must equal 1.": "Wrong: this uses the + 1 as x.",
-          "x must equal 3.": "Wrong: this reads 2x + 1 as 3x.",
-          "x must equal 5.": "Wrong: this confuses x with the total stem length."
+          "x must equal 1, matching the added part.": "The added part is not x; expand the bracket first.",
+          "x must equal 3, matching the first side.": "The first side is squared, so x is not simply that number.",
+          "x must equal 5, matching the whole stem.": "That is the full length once x is found, not x itself."
          },
-         "explanation": "Right: 9 = 2x + 1 gives x = 4.",
+         "explanation": "x must equal 4 because expanding the right side gives x² + 2x + 1, so cancelling x² leaves 9 = 2x + 1, which gives 2x = 8 and then x = 4.",
          "f": [
           "6.5",
           "6.6"
@@ -59128,20 +59129,20 @@
           "deep",
           "calculate"
          ],
-         "prompt": "Viswanath's ratio is 8 : 4 : 2 : 1. What is the ratio when all four parts are halved?",
+         "prompt": "Viswanath's spice ratio is 8 : 4 : 2 : 1. Every term is halved. What is the new ratio?",
          "options": [
-          "8 : 2 : 1 : 0.5",
           "4 : 2 : 1 : 0.5",
-          "4 : 4 : 2 : 1",
-          "4 : 2 : 1 : 1"
+          "8 : 2 : 1 : 0.5, with the first term unchanged",
+          "4 : 4 : 2 : 1, with only the first term halved",
+          "4 : 2 : 1 : 1, with the last term unchanged"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "8 : 2 : 1 : 0.5": "Coriander stayed unchanged while the other terms were halved.",
-          "4 : 4 : 2 : 1": "Only coriander was halved, so the other terms stayed too large.",
-          "4 : 2 : 1 : 1": "Only fenugreek stayed unchanged, so the common factor was broken."
+          "8 : 2 : 1 : 0.5, with the first term unchanged": "The first term must be halved too, from 8 to 4.",
+          "4 : 4 : 2 : 1, with only the first term halved": "Every term is halved, not only the first one.",
+          "4 : 2 : 1 : 1, with the last term unchanged": "The last term halves from 1 to 0.5 as well."
          },
-         "explanation": "Halving 8, 4, 2, and 1 gives exactly these four terms.",
+         "explanation": "The new ratio is 4 : 2 : 1 : 0.5 because halving every term means 8 becomes 4, 4 becomes 2, 2 becomes 1 and 1 becomes 0.5, keeping the same proportion.",
          "f": [
           "3.3",
           "3.5",
@@ -59162,7 +59163,7 @@
           }
          ],
          "anchor": "mathematics-g8-ch10-l3-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -59255,20 +59256,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "In the purple-paint example, 5 parts of white paint is 10 litres, so 1 part is 2 litres. Why is 5 parts means 5 litres wrong?",
+         "prompt": "In the purple-paint example, 5 parts of white paint make 10 litres. Why is saying 5 parts means 5 litres wrong?",
          "options": [
-          "Each part is 10 litres, so 5 parts make 5 litres.",
+          "Each part is 5 litres, so the five parts make 5 litres in total.",
+          "Each part is 10 litres, so the five parts make 5 litres in total.",
           "Each part is 2 litres, so 5 parts make 10 litres.",
-          "Each part is 5 litres, so 5 parts make 5 litres.",
-          "Each part is 1 litre, so 5 parts make 5 litres."
+          "Each part is 1 litre, so the five parts make 5 litres in total."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Each part is 5 litres, so 5 parts make 5 litres.": "It confuses the number of parts with the litres in one part.",
-          "Each part is 10 litres, so 5 parts make 5 litres.": "It confuses the whole amount with the amount in one part.",
-          "Each part is 1 litre, so 5 parts make 5 litres.": "It uses 1 litre for each part, but each part is 2 litres."
+          "Each part is 10 litres, so the five parts make 5 litres in total.": "That uses the whole amount as the size of one part.",
+          "Each part is 5 litres, so the five parts make 5 litres in total.": "That confuses the number of parts with litres per part.",
+          "Each part is 1 litre, so the five parts make 5 litres in total.": "One part is 2 litres here, since 10 litres split into 5 parts."
          },
-         "explanation": "It correctly uses 2 litres for each of the 5 parts.",
+         "explanation": "Each part is 2 litres because 10 litres shared equally among 5 parts gives 2 litres per part, so 5 parts make 10 litres altogether, not 5 litres.",
          "f": [
           "3.11"
          ],
