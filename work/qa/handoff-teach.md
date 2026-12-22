@@ -120,3 +120,17 @@ files: work/sst6/ch14/ship/1.json, work/sst6/ch14/ship/2.json, work/sst6/ch14/sh
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01–ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27 worst); next teach pass can take another chapter the same way.
 
+
+## Terry drop 2026-12-22-teach-class6-sst-2 - 2026-12-22T05:36:52Z (commit 418194ed)
+files: work/sst6/ch06/ship/2.json, work/sst6/ch06/ship/5.json, work/sst6/ch06/deep.json
+# teach — 2026-12-22-teach-class6-sst-2 (#16 tone leak, ch06 only)
+- Queue head #16 (class6-sst); live pack scan today: 267/622 MCQs leak, ch14 now 0 after the 01:45 drop, ch06 next smallest shipping chapter at 12/44 (ch01 is hand-assembled).
+- Changed 3 files: work/sst6/ch06/ship/2.json, ship/5.json, deep.json. 12 questions repaired (2 ship + 10 deep incl. 4 case extras); answers, prompts, key text and option counts unchanged.
+- Before: distractors carried only/every/without while the key had none, e.g. ch6-l5-a2 "Rivers were used only for fishing / only for boats" and deep 5 "traders used land and rivers only".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Rivers gave people fish, and the soil stayed poor", "Harappan traders used land and river routes, leaving the sea unused"; why lines rewritten to match.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch06 ship+deep sources: 12 leaking MCQs of 50 before, 0 after.
+- Also measured: JSON parses; no duplicate options; no key longest-by-far; ship why keys = distractor set; prompts/answers/key text byte-identical to source.
+- Looked at: lesson concept text for ch06 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01-ch05 and ch07-ch13 of class6-sst still leak (live ch09 34, ch10 27, ch13 26 worst); next teach pass can take another chapter the same way.
+
