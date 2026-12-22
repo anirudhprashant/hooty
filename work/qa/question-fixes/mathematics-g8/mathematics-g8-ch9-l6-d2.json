@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch9-l6",
+ "id": "mathematics-g8-ch9-l6-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A lotus problem gives 3² + x² = (x + 1)². What value must x have?",
+  "options": [
+   "x must equal 1.",
+   "x must equal 3.",
+   "x must equal 5.",
+   "x must equal 4."
+  ],
+  "answer": 3,
+  "explanation": "Right: 9 = 2x + 1 gives x = 4.",
+  "why": {
+   "x must equal 1.": "Wrong: this uses the + 1 as x.",
+   "x must equal 3.": "Wrong: this reads 2x + 1 as 3x.",
+   "x must equal 5.": "Wrong: this confuses x with the total stem length."
+  }
+ },
+ "after": {
+  "prompt": "A lotus problem gives the equation 3² + x² = (x + 1)². What value must x have?",
+  "options": [
+   "x must equal 1, matching the added part.",
+   "x must equal 3, matching the first side.",
+   "x must equal 5, matching the whole stem.",
+   "x must equal 4."
+  ],
+  "answer": 3,
+  "explanation": "x must equal 4 because expanding the right side gives x² + 2x + 1, so cancelling x² leaves 9 = 2x + 1, which gives 2x = 8 and then x = 4.",
+  "why": {
+   "x must equal 1, matching the added part.": "The added part is not x; expand the bracket first.",
+   "x must equal 3, matching the first side.": "The first side is squared, so x is not simply that number.",
+   "x must equal 5, matching the whole stem.": "That is the full length once x is found, not x itself."
+  }
+ },
+ "why": "Old feedback skipped the expansion; new card shows each algebra step."
+}

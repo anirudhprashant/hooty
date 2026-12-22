@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch10-l3",
+ "id": "mathematics-g8-ch10-l3-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "In the purple-paint example, 5 parts of white paint is 10 litres, so 1 part is 2 litres. Why is 5 parts means 5 litres wrong?",
+  "options": [
+   "Each part is 10 litres, so 5 parts make 5 litres.",
+   "Each part is 2 litres, so 5 parts make 10 litres.",
+   "Each part is 5 litres, so 5 parts make 5 litres.",
+   "Each part is 1 litre, so 5 parts make 5 litres."
+  ],
+  "answer": 1,
+  "explanation": "It correctly uses 2 litres for each of the 5 parts.",
+  "why": {
+   "Each part is 5 litres, so 5 parts make 5 litres.": "It confuses the number of parts with the litres in one part.",
+   "Each part is 10 litres, so 5 parts make 5 litres.": "It confuses the whole amount with the amount in one part.",
+   "Each part is 1 litre, so 5 parts make 5 litres.": "It uses 1 litre for each part, but each part is 2 litres."
+  }
+ },
+ "after": {
+  "prompt": "In the purple-paint example, 5 parts of white paint make 10 litres. Why is saying 5 parts means 5 litres wrong?",
+  "options": [
+   "Each part is 10 litres, so the five parts make 5 litres in total.",
+   "Each part is 2 litres, so 5 parts make 10 litres.",
+   "Each part is 5 litres, so the five parts make 5 litres in total.",
+   "Each part is 1 litre, so the five parts make 5 litres in total."
+  ],
+  "answer": 1,
+  "explanation": "Each part is 2 litres because 10 litres shared equally among 5 parts gives 2 litres per part, so 5 parts make 10 litres altogether, not 5 litres.",
+  "why": {
+   "Each part is 10 litres, so the five parts make 5 litres in total.": "That uses the whole amount as the size of one part.",
+   "Each part is 5 litres, so the five parts make 5 litres in total.": "That confuses the number of parts with litres per part.",
+   "Each part is 1 litre, so the five parts make 5 litres in total.": "One part is 2 litres here, since 10 litres split into 5 parts."
+  }
+ },
+ "why": "Old feedback did not show the division; new card derives litres per part."
+}

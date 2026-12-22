@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch8-l6",
+ "id": "mathematics-g8-ch8-l6-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Interest is added back each year. What happens to the final amount?",
+  "options": [
+   "The final amount stays the same.",
+   "The final amount becomes empty.",
+   "The final amount becomes smaller.",
+   "The final amount becomes greater."
+  ],
+  "answer": 3,
+  "explanation": "Compounding makes the final amount greater.",
+  "why": {
+   "The final amount becomes smaller.": "This reverses the effect of adding interest back.",
+   "The final amount stays the same.": "This assumes added interest does not change the amount.",
+   "The final amount becomes empty.": "This thinks adding interest removes the deposit."
+  }
+ },
+ "after": {
+  "prompt": "Each year, the interest on a fixed deposit is added back into the deposit. What happens to the final amount?",
+  "options": [
+   "The final amount stays exactly the same as before.",
+   "The final amount becomes empty after the interest is added.",
+   "The final amount becomes smaller than it was before.",
+   "The final amount becomes greater."
+  ],
+  "answer": 3,
+  "explanation": "The final amount becomes greater because adding each year's interest back into the deposit is compounding, so later interest is earned on a larger amount than before.",
+  "why": {
+   "The final amount stays exactly the same as before.": "Added interest increases the deposit, so the amount cannot stay fixed.",
+   "The final amount becomes empty after the interest is added.": "Adding interest puts money in; it does not empty the deposit.",
+   "The final amount becomes smaller than it was before.": "That reverses compounding, which grows the amount each year."
+  }
+ },
+ "why": "Old feedback named compounding without explaining it; new card shows why the amount grows."
+}

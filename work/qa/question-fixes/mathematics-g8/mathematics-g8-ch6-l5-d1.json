@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch6-l5",
+ "id": "mathematics-g8-ch6-l5-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A class board shows two lines. (–q + 2)² = q² – 4q + 4. –3p(–5p + 2q) = p – 2q. Which change is needed?",
+  "options": [
+   "Change both lines.",
+   "Change neither line.",
+   "Change only the first line.",
+   "Change only the second line."
+  ],
+  "answer": 3,
+  "explanation": "The first line is right; the second should be 15p² – 6pq.",
+  "why": {
+   "Change only the first line.": "The second line is still wrong, so one change is not enough.",
+   "Change both lines.": "The first line is right, so changing both adds an error.",
+   "Change neither line.": "The second line is wrong, so leaving both leaves an error."
+  }
+ },
+ "after": {
+  "prompt": "Two lines are on the board: (–q + 2)² = q² – 4q + 4 and –3p(–5p + 2q) = p – 2q. Which line needs changing?",
+  "options": [
+   "Both of the lines written on the board.",
+   "Neither of the lines written on the board.",
+   "Only the first line written on the board.",
+   "Only the second line."
+  ],
+  "answer": 3,
+  "explanation": "Only the second line needs changing, because –3p multiplied by –5p gives 15p² and –3p multiplied by 2q gives –6pq, while the first line expands correctly.",
+  "why": {
+   "Both of the lines written on the board.": "The first line is correct, so changing it would add an error.",
+   "Neither of the lines written on the board.": "The second line is wrong, so leaving both keeps the error.",
+   "Only the first line written on the board.": "The first line is right; the mistake is in the second line."
+  }
+ },
+ "why": "Old feedback stated the correction without working; new card shows both multiplications."
+}

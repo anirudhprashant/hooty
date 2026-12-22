@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch10-l3",
+ "id": "mathematics-g8-ch10-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Viswanath's ratio is 8 : 4 : 2 : 1. What is the ratio when all four parts are halved?",
+  "options": [
+   "8 : 2 : 1 : 0.5",
+   "4 : 2 : 1 : 0.5",
+   "4 : 4 : 2 : 1",
+   "4 : 2 : 1 : 1"
+  ],
+  "answer": 1,
+  "explanation": "Halving 8, 4, 2, and 1 gives exactly these four terms.",
+  "why": {
+   "8 : 2 : 1 : 0.5": "Coriander stayed unchanged while the other terms were halved.",
+   "4 : 4 : 2 : 1": "Only coriander was halved, so the other terms stayed too large.",
+   "4 : 2 : 1 : 1": "Only fenugreek stayed unchanged, so the common factor was broken."
+  }
+ },
+ "after": {
+  "prompt": "Viswanath's spice ratio is 8 : 4 : 2 : 1. Every term is halved. What is the new ratio?",
+  "options": [
+   "8 : 2 : 1 : 0.5, with the first term unchanged",
+   "4 : 2 : 1 : 0.5",
+   "4 : 4 : 2 : 1, with only the first term halved",
+   "4 : 2 : 1 : 1, with the last term unchanged"
+  ],
+  "answer": 1,
+  "explanation": "The new ratio is 4 : 2 : 1 : 0.5 because halving every term means 8 becomes 4, 4 becomes 2, 2 becomes 1 and 1 becomes 0.5, keeping the same proportion.",
+  "why": {
+   "8 : 2 : 1 : 0.5, with the first term unchanged": "The first term must be halved too, from 8 to 4.",
+   "4 : 4 : 2 : 1, with only the first term halved": "Every term is halved, not only the first one.",
+   "4 : 2 : 1 : 1, with the last term unchanged": "The last term halves from 1 to 0.5 as well."
+  }
+ },
+ "why": "Old feedback asserted the result; new card halves each term in turn."
+}

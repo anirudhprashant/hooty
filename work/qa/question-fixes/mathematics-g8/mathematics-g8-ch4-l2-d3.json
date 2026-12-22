@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch4-l2",
+ "id": "mathematics-g8-ch4-l2-d3",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Someone draws one diagonal inside a four-corner sign. Which method finds the sign's four angles?",
+  "options": [
+   "Group the six triangle angles into four corner groups.",
+   "Use one triangle and ignore the other triangle.",
+   "Keep the six triangle angles as six sign corners.",
+   "Add the diagonal itself as another sign corner."
+  ],
+  "answer": 0,
+  "explanation": "The six angles can be rearranged into four groups.",
+  "why": {
+   "Keep the six triangle angles as six sign corners.": "This treats triangle angles as if they were all quadrilateral corners.",
+   "Use one triangle and ignore the other triangle.": "This ignores one of the triangles made by the diagonal.",
+   "Add the diagonal itself as another sign corner.": "This treats the diagonal as if it were a corner angle."
+  }
+ },
+ "after": {
+  "prompt": "One diagonal is drawn inside a four-corner sign, splitting it into two triangles. How are the sign's four angles found?",
+  "options": [
+   "Group the six triangle angles into four corners.",
+   "Use only one triangle and ignore the other triangle completely.",
+   "Keep all six triangle angles as six separate sign corners.",
+   "Count the diagonal itself as an extra corner of the sign."
+  ],
+  "answer": 0,
+  "explanation": "Group the six triangle angles into four corner groups, because the diagonal splits the quadrilateral into two triangles and some triangle angles join together at the sign's corners.",
+  "why": {
+   "Use only one triangle and ignore the other triangle completely.": "Ignoring one triangle leaves out angles that form the corners.",
+   "Keep all six triangle angles as six separate sign corners.": "The sign has four corners, so some angles must join together.",
+   "Count the diagonal itself as an extra corner of the sign.": "The diagonal is a side inside the sign, not a corner angle."
+  }
+ },
+ "why": "Old feedback gave no reason; new card explains how six triangle angles form four corners."
+}

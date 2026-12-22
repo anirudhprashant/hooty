@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch7-l1",
+ "id": "mathematics-g8-ch7-l1-d2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One tiger picture has half the original height. Its width is not half. How will the tiger appear?",
+  "options": [
+   "It will appear compressed because the two sides changed equally.",
+   "It will look similar because the height stayed the same.",
+   "It will look similar because the width stayed the same.",
+   "It will appear elongated because the two sides changed differently."
+  ],
+  "answer": 3,
+  "explanation": "Unequal changes make the tiger appear elongated.",
+  "why": {
+   "It will appear compressed because the two sides changed equally.": "This mistake treats unequal width and height changes as equal.",
+   "It will look similar because the height stayed the same.": "This mistake says the height stayed the same, but it was halved.",
+   "It will look similar because the width stayed the same.": "This mistake says the width stayed the same, but it did not."
+  }
+ },
+ "after": {
+  "prompt": "A tiger picture is resized so its height becomes half the original, but its width does not become half. How does it look?",
+  "options": [
+   "Compressed, because both sides changed by exactly the same factor.",
+   "Similar, because the height of the picture stayed exactly the same.",
+   "Similar, because the width of the picture stayed exactly the same.",
+   "Elongated, because the sides changed differently."
+  ],
+  "answer": 3,
+  "explanation": "The tiger looks elongated because its height and width were changed by different factors, so the picture is stretched out of its original shape instead of staying similar.",
+  "why": {
+   "Compressed, because both sides changed by exactly the same factor.": "The sides did not change equally; only the height became half.",
+   "Similar, because the height of the picture stayed exactly the same.": "The height did not stay the same; it became half the original.",
+   "Similar, because the width of the picture stayed exactly the same.": "Similarity needs both sides changed by the same factor."
+  }
+ },
+ "why": "Old feedback restated the result; new card gives the unequal-factor reason."
+}
