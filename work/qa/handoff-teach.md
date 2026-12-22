@@ -134,3 +134,17 @@ files: work/sst6/ch06/ship/2.json, work/sst6/ch06/ship/5.json, work/sst6/ch06/de
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01-ch05 and ch07-ch13 of class6-sst still leak (live ch09 34, ch10 27, ch13 26 worst); next teach pass can take another chapter the same way.
 
+
+## Terry drop 2026-12-22-teach-class6-sst-3 - 2026-12-22T11:31:16Z (commit a9f7c5c4)
+files: work/sst6/ch02/ship/1.json, work/sst6/ch02/ship/3.json, work/sst6/ch02/ship/4.json, work/sst6/ch02/deep.json
+# teach — 2026-12-22-teach-class6-sst-3 (#16 tone leak, ch02 only)
+- Queue head #16 (class6-sst); live pack scan today: 264/659 MCQs leak, ch14 and ch06 now 0 after today's drops, ch02 next (16 live, tied smallest with ch05; ch01 is hand-assembled). One pass = one chapter.
+- Changed 4 files: work/sst6/ch02/ship/1.json, ship/3.json, ship/4.json, deep.json. 16 questions repaired (4 ship + 12 deep incl. 5 case extras); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/never while the key had none, e.g. "The Northern Hemisphere contains only oceans and no continents", "Always as one continent / Always as two continents".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "The Northern Hemisphere is covered by oceans, with continents in the south", "Usually as one continent, Eurasia" / "Split into two by all counting methods"; why lines rewritten to match the new option text.
+- Also fixed misaligned why lines in touched deep questions (1-case q0 brown/blue, 6 q3 blame/wait, 6 q3 clean-while-dumping) that described a different option.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch02 ship+deep sources: 16 leaking MCQs of 50 before, 0 after. JSON parses; no duplicate options; no key longest-by-far among touched questions except pre-existing deep 5-case; ship why keys = distractor set.
+- Looked at: lesson concept text for ch02 l1–l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01, ch03–ch05 and ch07–ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27 worst; ch05 next smallest at 16); next teach pass can take another chapter the same way.
+
