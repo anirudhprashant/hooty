@@ -4424,11 +4424,60 @@ export const WIDGETS = {
     subject: 'science', about: 'A speaker making a sound wave. More vibrations each second make a higher pitch, and a taller wave means a louder sound. For sound, pitch, loudness, frequency, amplitude, vibration, hearing.',
     sliders: [['freq', 'Vibrations each second (frequency)', 100, 800, 10, 300], ['amp', 'Height of the wave (loudness)', 1, 10, 1, 2]], animated: true,
     draw(v, p, t = 0) {
-      const cy = 154, phase = t * Math.min(v.freq, 800) * 1.1, cycles = v.freq / 45, pts = [];
-      for (let x = 0; x <= 600; x += 4) pts.push(`${x === 0 ? 'M' : 'L'} ${x} ${cy - v.amp * 8 * Math.sin((x / 600) * cycles * 2 * Math.PI + phase)}`);
-      const kids = [R(0, 0, W, H, '#f4f0ff', { w: 0 }), L(30, cy, 570, cy, '#c9c4d6', 2), s('path', { d: pts.join(' '), fill: 'none', stroke: C.p, 'stroke-width': 4 }), CIRC(52, cy, 17, C.o, { w: 3 }), T(52, cy + 52, 'speaker', { z: 16 }), T(300, 34, v.freq >= 600 ? 'a high, shrill note' : v.freq <= 200 ? 'a low, deep note' : 'a middling note', { z: 22 }), T(300, 62, `${v.freq} vibrations each second`, { z: 16, w: 600 })];
-      const tall = v.amp >= 7, soft = v.amp <= 3;
-      kids.push(T(300, 292, tall ? 'tall wave: loud sound' : soft ? 'short wave: soft sound' : 'medium wave: medium loudness', { z: 15, f: C.b, w: 600 }));
+      // A speaker on the left, its wave travelling through the air to an ear on the right.
+      // The cone pulses in time with the wave it launches: more vibrations each second pack
+      // the crests closer together (higher pitch), a bigger swing makes the wave taller (louder).
+      const cy = 164, x0 = 128, x1 = 514, phase = t * Math.min(v.freq, 800) * 1.1, cycles = v.freq / 45;
+      const swing = Math.sin(phase), tall = v.amp >= 7, soft = v.amp <= 3;
+      const waveY = (x) => cy - v.amp * 6.6 * Math.sin(((x - x0) / (x1 - x0)) * cycles * 2 * Math.PI + phase);
+      const pts = [];
+      for (let x = x0; x <= x1; x += 2) pts.push(`${x === x0 ? 'M' : 'L'} ${x} ${waveY(x).toFixed(1)}`);
+      const kids = [
+        s('defs', {}, [
+          s('linearGradient', { id: 'sound-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            s('stop', { offset: '0%', 'stop-color': '#F6F1FF' }), s('stop', { offset: '100%', 'stop-color': '#E7DEF9' }),
+          ]),
+          s('linearGradient', { id: 'sound-wave', x1: '0', y1: '0', x2: '1', y2: '0' }, [
+            s('stop', { offset: '0%', 'stop-color': '#8338ec' }), s('stop', { offset: '100%', 'stop-color': '#3a86ff' }),
+          ]),
+          s('radialGradient', { id: 'sound-cone', cx: '0.5', cy: '0.5', r: '0.5' }, [
+            s('stop', { offset: '0%', 'stop-color': '#ffb703' }), s('stop', { offset: '70%', 'stop-color': '#ff7a59' }), s('stop', { offset: '100%', 'stop-color': '#e85d3d' }),
+          ]),
+        ]),
+        R(0, 0, W, H, 'url(#sound-wall)', { w: 0 }),
+        R(0, 240, W, 60, '#EFE6D8', { w: 0 }), L(0, 240, W, 240, '#D8C9AE', 3),
+      ];
+      // the wave itself: a soft filled ribbon under a bold line, from cone to ear
+      kids.push(L(x0, cy, x1, cy, '#C9C4D6', 2, { 'stroke-dasharray': '7 7' }));
+      kids.push(s('path', { d: `${pts.join(' ')} L ${x1} ${cy} L ${x0} ${cy} Z`, fill: '#8338ec', opacity: 0.13 }));
+      kids.push(s('path', { d: pts.join(' '), fill: 'none', stroke: 'url(#sound-wave)', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.22 }));
+      kids.push(s('path', { d: pts.join(' '), fill: 'none', stroke: 'url(#sound-wave)', 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
+      // speaker cabinet on the floor, woofer cone pulsing with the wave
+      const coneShift = swing * Math.min(3, v.amp * 0.4);
+      kids.push(s('ellipse', { cx: 78, cy: 244, rx: 58, ry: 7, fill: '#2a1a4a', opacity: 0.16 }));
+      kids.push(R(30, 92, 96, 148, '#3B2A63', { r: 12, w: 3 }), R(39, 101, 78, 130, '#4A367A', { r: 9, w: 0 }));
+      for (const [sx, sy] of [[46, 108], [110, 108], [46, 224], [110, 224]]) kids.push(CIRC(sx, sy, 3.5, '#C9BEE8', { w: 0 }));
+      kids.push(CIRC(78, 122, 17, '#2A1A4A', { w: 3 }), CIRC(78 + coneShift * 0.6, 122, 9 + swing * v.amp * 0.18, '#3a86ff', { w: 2 }), CIRC(78 + coneShift * 0.6, 122, 3.5, '#BDE0FE', { w: 0 }));
+      kids.push(CIRC(78, cy + 22, 40, '#2A1A4A', { w: 3 }), CIRC(78 + coneShift, cy + 22, 31, 'url(#sound-cone)', { w: 2 }), CIRC(78 + coneShift, cy + 22, 13 + swing * v.amp * 0.35, '#FFD166', { w: 2 }));
+      // vibration marks leaving the cabinet, wider and darker the louder it plays
+      for (const dir of [1]) for (let k = 0; k < 2; k++) {
+        const mx = 78 + dir * (56 + k * 11 + v.amp * 0.7);
+        kids.push(s('path', { d: `M ${mx} ${cy - 26 - k * 12} Q ${mx + dir * 9} ${cy + 6} ${mx} ${cy + 38 + k * 12}`, fill: 'none', stroke: '#8338ec', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.25 + 0.07 * v.amp - k * 0.18 }));
+      }
+      // the ear the sound reaches, with two arriving arcs sized by loudness
+      for (let k = 0; k < 2; k++) {
+        const ax = 516 + k * 12;
+        kids.push(s('path', { d: `M ${ax} ${cy - 20 - k * 10} Q ${ax + 11} ${cy} ${ax} ${cy + 20 + k * 10}`, fill: 'none', stroke: '#ff7a59', 'stroke-width': 4.5, 'stroke-linecap': 'round', opacity: 0.3 + 0.07 * v.amp - k * 0.2 }));
+      }
+      kids.push(s('path', { d: 'M 556 110 C 582 110 594 134 590 160 C 587 182 576 194 572 208 C 568 225 550 230 542 217 C 535 206 541 193 537 175 C 532 151 535 110 556 110 Z', fill: '#F2C49B', stroke: INK, 'stroke-width': 3 }));
+      kids.push(s('path', { d: 'M 558 130 C 572 134 577 150 568 164 C 561 175 550 176 547 167', fill: 'none', stroke: '#B5651D', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      kids.push(s('path', { d: 'M 552 158 C 560 160 562 170 556 177', fill: 'none', stroke: '#B5651D', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      kids.push(T(322, 36, v.freq >= 600 ? 'a high, shrill note' : v.freq <= 200 ? 'a low, deep note' : 'a middling note', { z: 22 }));
+      kids.push(T(322, 64, `${v.freq} vibrations each second`, { z: 18, w: 600 }));
+      kids.push(R(162, 254, 320, 34, '#FFFFFF', { r: 17, w: 2, s: '#C9BEE8' }));
+      kids.push(T(322, 278, tall ? 'tall wave: loud sound' : soft ? 'short wave: soft sound' : 'medium wave: medium loudness', { z: 18, f: C.b, w: 700 }));
+      kids.push(T(78, 278, 'speaker', { z: 18 }));
+      kids.push(T(560, 278, 'ear', { z: 18 }));
       return { kids, say: `The speaker vibrates ${v.freq} times each second, which we hear as ${v.freq >= 600 ? 'a high pitch' : v.freq <= 200 ? 'a low pitch' : 'a middling pitch'}. ${tall ? 'The wave is tall, so the sound is loud.' : soft ? 'The wave is short, so the sound is soft.' : 'The wave is medium height, so the sound is medium loud.'} Bigger amplitude means more energy.` };
     },
   },
