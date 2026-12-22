@@ -1,5 +1,5 @@
 {
- "next": 574,
+ "next": 577,
  "items": [
   {
    "id": 1,
@@ -11415,9 +11415,27 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-22 03:22",
-   "status": "open",
+   "status": "verified",
    "evidence": "Live 22 Dec 04:00 IST, 390x844: Q 'How do shadows help us understand how living things grow and change over time?' -> reveal 'A wall clock or wristwatch tells us the time and how it passes. Early humans used the Sun’s shadows to tell the time.' The page (concept steps 2-3) talks about food, breathing, growth, clocks/shadows telling time, but never links shadows to understanding growth; the reveal is the page's clock sentence picked by overlap (shadow, time).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-22 11:24",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Terry drop 2026-12-22-fix-science-g7 changed work/science-g7/ch01/ship/4.json: checkpoint answer now 'Shadows do not make living things grow; they mark time passing, and living things grow and change over time.'"
+    },
+    {
+     "at": "2026-12-22 11:24",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 2026-12-22T05:43:11Z (390b820a), 390x844: live science-g7 pack science-g7-ch1-l4 checkpoint answer reads 'Shadows do not make living things grow; they mark time passing, and living things grow and change over time.'; lesson plays 21 steps 8/8 celebrated"
+    }
+   ],
+   "fixed_at": "2026-12-22 11:24",
+   "fix_commit": "ff67e71e",
+   "fix_evidence": "Terry drop 2026-12-22-fix-science-g7 changed work/science-g7/ch01/ship/4.json: checkpoint answer now 'Shadows do not make living things grow; they mark time passing, and living things grow and change over time.'",
+   "verified_at": "2026-12-22 11:24",
+   "verify_evidence": "Live build 2026-12-22T05:43:11Z (390b820a), 390x844: live science-g7 pack science-g7-ch1-l4 checkpoint answer reads 'Shadows do not make living things grow; they mark time passing, and living things grow and change over time.'; lesson plays 21 steps 8/8 celebrated"
   },
   {
    "id": 572,
@@ -11439,6 +11457,39 @@
    "found_at": "2026-12-22 03:22",
    "status": "open",
    "evidence": "Live 22 Dec 04:00 IST, 390x844, moved the slider from 45 to 10: at d=10 say 'The shadow is 4.8 times as tall as the object' but .explore__stage rects are object h=70, shadow h=280 (y=10..290, same as the 280-unit screen) -> 4.0x; at d=15 3.2x drawn 224/70 = 3.2 accurate. The task 'Make the shadow as big as you can' drives the child to that setting.",
+   "history": []
+  },
+  {
+   "id": 574,
+   "title": "The audio-sync timer's --no-build publish skips the text, pack-counts and quality gates and still rewrites their baselines",
+   "where": "work/qa/sync-audio2.sh -> python3 tools/publish.py --no-build --no-audio; gates sit under if --no-build not in args (tools/publish.py ~line 390), baselines update after upload unconditionally (~line 428)",
+   "kind": "service",
+   "found_by": "integrator",
+   "found_at": "2026-12-22 11:25",
+   "status": "open",
+   "evidence": "21 Dec 23:55 IST hooty-audio-sync ran publish.py --no-build --no-audio right after a quality-gate refusal and uploaded the refused public/ tree live; its post-upload block then rewrote the text-gate, pack-counts and quality baselines from that refused build. Want: a --no-build publish must keep refusing a tree that fails any gate, or at least never update the baselines.",
+   "history": []
+  },
+  {
+   "id": 575,
+   "title": "Kannada chapter builds arrive with restating feedback: ch10 (61 questions) adds 57 faults",
+   "where": "kannada-g3 ch10 (bulk-sweep-runner kannada phase -> new-chapter.py), build 390b820a",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-22 11:25",
+   "status": "open",
+   "evidence": "question-audit on ch10's 61 new questions: 31 no-reason-given, 11 feedback-is-not-a-reason, 11 no-line-on-wrong-option, 3 answer-is-the-longest-option, 1 feedback-ignores-the-answer (57 faults); e.g. kannada-g3-ch10-l1-a6 explanation 'ಎಲ್ಲರೂ ಆಹಾರ ಕೊಟ್ಟರೆ ಪ್ರಾಣಿಗಳ ಆರೋಗ್ಯ ಕೆಡಬಹುದು.' just restates the correct sentence. kannada-g3 faults 401 -> 467 (+66), pushing whole-site q_faults 12,137 -> 12,156 (+19) after the 80 critic rewrites gave -48.",
+   "history": []
+  },
+  {
+   "id": 576,
+   "title": "class6-sst ch6-l5-d4 rewrite is four token-permuted options, adding one permutation fault",
+   "where": "work/sst6/ch06/deep.json ch6-l5-d4 (Terry teach drop 2026-12-22-teach-class6-sst-2, published 390b820a)",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-22 11:25",
+   "status": "open",
+   "evidence": "question-audit options-are-permutations +1 on class6-sst (349 -> 350). Options: 'Harappan traders used land, rivers and the sea.' / 'Harappan traders used land and river routes, leaving the sea unused.' / 'Harappan traders used the sea and land, leaving river routes unused.' / 'Harappan traders used boats but no other routes.' Same tokens reordered in A-C; a child can pick by shape.",
    "history": []
   }
  ]
