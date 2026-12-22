@@ -101,3 +101,20 @@ No other activity changed (JSON diff: only ch2-l1-a1; activity count unchanged a
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #569, #570, #572 (same checkpoint family, other lessons), #573/#565/#567 design, #566 english-g1.
 
+
+## Terry drop 2026-12-22-fix-mathematics-g6 - 2026-12-22T15:31:25Z (commit 15bc738e)
+files: work/mathematics-g6/ch01/reading.json, work/mathematics-g6/ch01/ship/2.json
+# Fix #578 — mathematics-g6 ch1-l2 no longer teaches counting numbers begin with 0
+Changed one lesson only (`ch1-l2`, "1.2 Patterns in Numbers"), the three places the defect names, in two files.
+Passage (`work/mathematics-g6/ch01/reading.json`, lesson 2): "The counting numbers begin with 0 and continue in order."
+→ "The counting numbers begin with 1 and continue in order; whole numbers begin with 0."
+Concept card `ch1-l2-a1` (`work/mathematics-g6/ch01/ship/2.json`): body "Counting numbers start with 0…"
+→ "Counting numbers start with 1 and continue in order; whole numbers start with 0."; key point corrected the same way.
+Measured: false "counting numbers begin/start with 0" claims in the two files: 3 before, 0 after.
+Checkpoint re-measured with the repo's own `checkpoint_text.choose()` (passage + concept cards, lesson hook):
+before points included "The counting numbers begin with 0 and continue in order." (matches live pack);
+after points are ['The even-number sequence begins 2, 4, 6, 8 and continues with larger even numbers.', 'You now see many patterns, and number theory helps you study them.']; the answer sentence is unchanged.
+JSON diff scope: reading.json only lesson '2' differs; ship/2.json only `ch1-l2-a1` differs, activity count unchanged.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #579 (same lesson's checkpoint reveal states no rule), #580, #572, #569, #570, #566, design #573/#565/#567.
+
