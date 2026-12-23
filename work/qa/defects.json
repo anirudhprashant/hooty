@@ -8377,7 +8377,7 @@
    "kind": "data",
    "found_by": "critic",
    "found_at": "2026-12-12 20:51",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8385,11 +8385,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Added !work/qa/QUESTION-BAR.md exception to .gitignore and tracked work/qa/QUESTION-BAR.md on main"
+    },
+    {
+     "at": "2026-12-23 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "main e0d15541: git ls-files lists work/qa/QUESTION-BAR.md (4,229 bytes tracked on main) and .gitignore carries the !work/qa/QUESTION-BAR.md exception"
     }
    ],
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
-   "fix_evidence": "Added !work/qa/QUESTION-BAR.md exception to .gitignore and tracked work/qa/QUESTION-BAR.md on main"
+   "fix_evidence": "Added !work/qa/QUESTION-BAR.md exception to .gitignore and tracked work/qa/QUESTION-BAR.md on main",
+   "verified_at": "2026-12-23 17:26",
+   "verify_evidence": "main e0d15541: git ls-files lists work/qa/QUESTION-BAR.md (4,229 bytes tracked on main) and .gitignore carries the !work/qa/QUESTION-BAR.md exception"
   },
   {
    "id": 397,
@@ -8617,7 +8625,7 @@
    "kind": "teaching",
    "found_by": "teach",
    "found_at": "2026-12-13 16:09",
-   "status": "fixed",
+   "status": "open",
    "evidence": "",
    "history": [
     {
@@ -8625,11 +8633,20 @@
      "to": "fixed",
      "why": "",
      "evidence": "Stripped all 14 remaining pre-#407 circular \"This is because ...\" tails from work/*/ch*/ship/*.json and deep.json"
+    },
+    {
+     "at": "2026-12-23 17:26",
+     "to": "open",
+     "why": "live build e0d15541 still carries the circular tail on 13 of the 14 cards: science-ch6-l1-d4 explanation reads '...for early pottery found at Mehrgarh. This is because Mehrgarh is in Baluchistan, where early pottery was found.'; source work/science/ch06/deep.json still holds the same sentence",
+     "evidence": ""
     }
    ],
    "fixed_at": "2026-12-13 23:02",
    "fix_commit": "f66e719f",
-   "fix_evidence": "Stripped all 14 remaining pre-#407 circular \"This is because ...\" tails from work/*/ch*/ship/*.json and deep.json"
+   "fix_evidence": "Stripped all 14 remaining pre-#407 circular \"This is because ...\" tails from work/*/ch*/ship/*.json and deep.json",
+   "verified_at": "2026-12-23 17:26",
+   "verify_evidence": "",
+   "reopened_why": "live build e0d15541 still carries the circular tail on 13 of the 14 cards: science-ch6-l1-d4 explanation reads '...for early pottery found at Mehrgarh. This is because Mehrgarh is in Baluchistan, where early pottery was found.'; source work/science/ch06/deep.json still holds the same sentence"
   },
   {
    "id": 410,
@@ -8718,7 +8735,7 @@
    "kind": "text",
    "found_by": "teach",
    "found_at": "2026-12-14 02:13",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8726,11 +8743,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Title repaired to 'Child sex ratio' in lessons/built/ship 2.json; distractor reads 'The child sex ratio proves that more girls are leaving school.' with the why 'fell because of sex-selective abortion, not because girls left school'; rebuilt pack has no 'You sex' (22 chapters/153 lessons); played social-science-g10-ch20-exam at 390x844, option whole (wrong-9.png) and the wrong pick shows the new reason (wrong-10.png)"
+    },
+    {
+     "at": "2026-12-23 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build e0d15541 social-science-g10 pack: 0 'You sex' strings; ch20-l2-a8 title 'Child sex ratio'; ch20-l2-x3 option D 'Leaving school, so fewer reach higher studies' with its why line 'The lesson links leaving school to unequal spending, not to the sex ratio as proof.'"
     }
    ],
    "fixed_at": "2026-12-14 02:14",
    "fix_commit": "a841130cf",
-   "fix_evidence": "Title repaired to 'Child sex ratio' in lessons/built/ship 2.json; distractor reads 'The child sex ratio proves that more girls are leaving school.' with the why 'fell because of sex-selective abortion, not because girls left school'; rebuilt pack has no 'You sex' (22 chapters/153 lessons); played social-science-g10-ch20-exam at 390x844, option whole (wrong-9.png) and the wrong pick shows the new reason (wrong-10.png)"
+   "fix_evidence": "Title repaired to 'Child sex ratio' in lessons/built/ship 2.json; distractor reads 'The child sex ratio proves that more girls are leaving school.' with the why 'fell because of sex-selective abortion, not because girls left school'; rebuilt pack has no 'You sex' (22 chapters/153 lessons); played social-science-g10-ch20-exam at 390x844, option whole (wrong-9.png) and the wrong pick shows the new reason (wrong-10.png)",
+   "verified_at": "2026-12-23 17:26",
+   "verify_evidence": "live build e0d15541 social-science-g10 pack: 0 'You sex' strings; ch20-l2-a8 title 'Child sex ratio'; ch20-l2-x3 option D 'Leaving school, so fewer reach higher studies' with its why line 'The lesson links leaving school to unequal spending, not to the sex ratio as proof.'"
   },
   {
    "id": 415,
@@ -8899,7 +8924,7 @@
    "kind": "design",
    "found_by": "integrator",
    "found_at": "2026-12-14 18:17",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "Live build fb5694d3: l4 and l5 carry media/ch1-l1-painted-tin-trumpet because the fallback shares the chapter's first picture; #415's fix moved the wrong-picture problem from all seven lessons to the two with no picture of their own",
    "history": [
     {
@@ -8907,11 +8932,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Rule changed in tools/assemble-pack.py + tools/apply-images-direct.py: no implicit borrow; explicit 'none' and 'share': true supported (tested both, then restored). Rebuilt kannada-g3 ch1: l4 (Ramanna) and l5 (vowels) have no topicScene, l1/l2 keep their own; hook renders clean at 390x844."
+    },
+    {
+     "at": "2026-12-23 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build e0d15541 kannada-g3 pack: ch1-l4 and ch1-l5 have no topicScene field; l1 keeps media/ch1-l1-painted-tin-trumpet-637291.webp and l2 keeps ch1-l2-mavaturu-kere-lake-27de96.webp; assembler no longer borrows (share/None rule in tools/assemble-pack.py)"
     }
    ],
    "fixed_at": "2026-12-15 09:58",
    "fix_commit": "67c6b9cc",
-   "fix_evidence": "Rule changed in tools/assemble-pack.py + tools/apply-images-direct.py: no implicit borrow; explicit 'none' and 'share': true supported (tested both, then restored). Rebuilt kannada-g3 ch1: l4 (Ramanna) and l5 (vowels) have no topicScene, l1/l2 keep their own; hook renders clean at 390x844."
+   "fix_evidence": "Rule changed in tools/assemble-pack.py + tools/apply-images-direct.py: no implicit borrow; explicit 'none' and 'share': true supported (tested both, then restored). Rebuilt kannada-g3 ch1: l4 (Ramanna) and l5 (vowels) have no topicScene, l1/l2 keep their own; hook renders clean at 390x844.",
+   "verified_at": "2026-12-23 17:26",
+   "verify_evidence": "live build e0d15541 kannada-g3 pack: ch1-l4 and ch1-l5 have no topicScene field; l1 keeps media/ch1-l1-painted-tin-trumpet-637291.webp and l2 keeps ch1-l2-mavaturu-kere-lake-27de96.webp; assembler no longer borrows (share/None rule in tools/assemble-pack.py)"
   },
   {
    "id": 424,
@@ -8920,7 +8953,7 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-14 19:21",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "",
    "history": [
     {
@@ -8928,11 +8961,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "Measured over 44 packs / 4,180 lessons: 1,288 borrowed topicScenes drop (679 lessons + 529 exam lessons + 80 boss entries), 2,892 keep their own; matches #424's 679 non-exam. java-g3 rebuilt + played (26 steps, 12/12) with no scene."
+    },
+    {
+     "at": "2026-12-23 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build e0d15541, 3,755 lessons: 2,912 carry a topicScene; science-g9-ch8-l3 'Rutherford and the Gold Foil Experiment' has no topicScene (was media/ch8-l1 illustration with Acharya Kanada caption); assembler only shares when images.json sets share:true"
     }
    ],
    "fixed_at": "2026-12-15 09:58",
    "fix_commit": "67c6b9cc",
-   "fix_evidence": "Measured over 44 packs / 4,180 lessons: 1,288 borrowed topicScenes drop (679 lessons + 529 exam lessons + 80 boss entries), 2,892 keep their own; matches #424's 679 non-exam. java-g3 rebuilt + played (26 steps, 12/12) with no scene."
+   "fix_evidence": "Measured over 44 packs / 4,180 lessons: 1,288 borrowed topicScenes drop (679 lessons + 529 exam lessons + 80 boss entries), 2,892 keep their own; matches #424's 679 non-exam. java-g3 rebuilt + played (26 steps, 12/12) with no scene.",
+   "verified_at": "2026-12-23 17:26",
+   "verify_evidence": "live build e0d15541, 3,755 lessons: 2,912 carry a topicScene; science-g9-ch8-l3 'Rutherford and the Gold Foil Experiment' has no topicScene (was media/ch8-l1 illustration with Acharya Kanada caption); assembler only shares when images.json sets share:true"
   },
   {
    "id": 425,
@@ -9010,7 +9051,7 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-14 21:04",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "apply --all: refused 11 total, these 4 named in finds-critic-sst; re-anchor to current source before writing further g10 fixes",
    "history": [
     {
@@ -9018,11 +9059,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "SST critic 17 Dec pass retired the four orphan fix files (ch2-l1-a9, ch3-l2-a4, ch5-l4-a2, ch6-l3-a6); none remain in work/qa/question-fixes/social-science-g10, apply --dry reports 0 refused for the book"
+    },
+    {
+     "at": "2026-12-23 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "main e0d15541: 4 orphan files ch2-l1-a9, ch3-l2-a4, ch5-l4-a2, ch6-l3-a6 absent from work/qa/question-fixes/social-science-g10; apply-question-fixes --dry social-science-g10: would apply 0, already in place 402, needs source 0, refused 0"
     }
    ],
    "fixed_at": "2026-12-17 05:11",
    "fix_commit": "4cb2f1cd",
-   "fix_evidence": "SST critic 17 Dec pass retired the four orphan fix files (ch2-l1-a9, ch3-l2-a4, ch5-l4-a2, ch6-l3-a6); none remain in work/qa/question-fixes/social-science-g10, apply --dry reports 0 refused for the book"
+   "fix_evidence": "SST critic 17 Dec pass retired the four orphan fix files (ch2-l1-a9, ch3-l2-a4, ch5-l4-a2, ch6-l3-a6); none remain in work/qa/question-fixes/social-science-g10, apply --dry reports 0 refused for the book",
+   "verified_at": "2026-12-23 17:26",
+   "verify_evidence": "main e0d15541: 4 orphan files ch2-l1-a9, ch3-l2-a4, ch5-l4-a2, ch6-l3-a6 absent from work/qa/question-fixes/social-science-g10; apply-question-fixes --dry social-science-g10: would apply 0, already in place 402, needs source 0, refused 0"
   },
   {
    "id": 429,
@@ -10154,7 +10203,7 @@
    "kind": "text",
    "found_by": "text-repair",
    "found_at": "2026-12-16 16:53",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "16 Dec 16:35 pass, tools/kannada-repair.py --report '15 more lines are filed as clean but still print a font key': key_damage() flags any Latin letter inside a Kannada word, and 13 of the 15 are the schoolbook's pluta/elongation mark, set in Latin type on purpose. PDF font spans: g6 p1-01.pdf p19 'ss' in Vrinda next to the Nudi text; g8 p1-01.pdf p23 TimesNewRomanPSMT 's' and '‘s’' in the sentence that defines it — ‘s’ ಪ್ಲುತಸ್ವರದ ಸಂಕೇತವಾಗಿದೆ; g5 p2-01.pdf p32 'ss' BookmanOldStyle; sl-g10 p2-01.pdf p35-36 's' MinionPro-Regular; g9 p2-01.pdf p18 'CzÀs' is the Nudi01k s glyph in the play's dialogue. Nothing to repair and nothing may be deleted. Two lines are really corrupt and stay waiting: 'vೀಗಿನ' (sl-g6 ch13: base key v = ತ gives ತೀಗಿನ, not in the 68k corpus) and 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' (g8 glossary, Nudi01kBold sÁå¸À, glyph s unknown). Suggestion: key_damage()/report() can exempt s/ss that is not the second half of an aspirate key (q/z/¥/¨ + s), or report those separately, so the next pass does not chase 13 non-defects.",
    "history": [
     {
@@ -10162,11 +10211,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "17 Dec 16:35 text-repair pass: both unexplained lines repaired, not guessed. (1) kannada-sl-g6 ch13 p033 'ಏ.. ಇಬ್ರಾಹಿಂ ಆ vೀಗಿನ ಕಂಬ ಏಕದಂ' -> '...ತೀಗಿನ...': the PDF glyph run is vÂÃ = ತ + ಿ + ೀ (Nudi spells ತಿ as w and Â is the i-sign as in tÂ = ಣಿ), so the letter the font prints is ತ, the long ೀ stays as printed; override vೀಗಿನ -> ತೀಗಿನ in work/qa/kannada-overrides.json, applied to the page with --fixups. (2) kannada-g8 ch04 p080 glossary 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' -> '...ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.' (one line): the PDF span after the printed full stop is Nudi01kBold in colour 0xffffff (invisible white text), read off the page image; the repair drops it (WHITE_JUNK) and joins the two-word tail onto the glossary line above it in cut and page, so the next cut keeps it. --report: 3 damaged, 0 keyed (was 3 damaged + 2 keyed); ktbs-book --book kannada-g8 and --book kannada-sl-g6 recut keep both lines. The other 13 key_damage lines were the book's own pluta s and are no longer flagged as keyed."
+    },
+    {
+     "at": "2026-12-23 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "source-level (books not live yet): tools/kannada-repair.py --report prints 0 damaged lines waiting, no key_damage hits (was 3 damaged + 2 keyed); work/kannada-sl-g6/kn/ch13.json carries ತೀಗಿನ and work/kannada-g8/kn/ch04.json carries '...ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.'; live carries kannada-g1/g3 only"
     }
    ],
    "fixed_at": "2026-12-17 17:06",
    "fix_commit": "344adf65",
-   "fix_evidence": "17 Dec 16:35 text-repair pass: both unexplained lines repaired, not guessed. (1) kannada-sl-g6 ch13 p033 'ಏ.. ಇಬ್ರಾಹಿಂ ಆ vೀಗಿನ ಕಂಬ ಏಕದಂ' -> '...ತೀಗಿನ...': the PDF glyph run is vÂÃ = ತ + ಿ + ೀ (Nudi spells ತಿ as w and Â is the i-sign as in tÂ = ಣಿ), so the letter the font prints is ತ, the long ೀ stays as printed; override vೀಗಿನ -> ತೀಗಿನ in work/qa/kannada-overrides.json, applied to the page with --fixups. (2) kannada-g8 ch04 p080 glossary 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' -> '...ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.' (one line): the PDF span after the printed full stop is Nudi01kBold in colour 0xffffff (invisible white text), read off the page image; the repair drops it (WHITE_JUNK) and joins the two-word tail onto the glossary line above it in cut and page, so the next cut keeps it. --report: 3 damaged, 0 keyed (was 3 damaged + 2 keyed); ktbs-book --book kannada-g8 and --book kannada-sl-g6 recut keep both lines. The other 13 key_damage lines were the book's own pluta s and are no longer flagged as keyed."
+   "fix_evidence": "17 Dec 16:35 text-repair pass: both unexplained lines repaired, not guessed. (1) kannada-sl-g6 ch13 p033 'ಏ.. ಇಬ್ರಾಹಿಂ ಆ vೀಗಿನ ಕಂಬ ಏಕದಂ' -> '...ತೀಗಿನ...': the PDF glyph run is vÂÃ = ತ + ಿ + ೀ (Nudi spells ತಿ as w and Â is the i-sign as in tÂ = ಣಿ), so the letter the font prints is ತ, the long ೀ stays as printed; override vೀಗಿನ -> ತೀಗಿನ in work/qa/kannada-overrides.json, applied to the page with --fixups. (2) kannada-g8 ch04 p080 glossary 'ಸಾಧನ-ಸಹಾಯ.sಾ್ಯಸ' -> '...ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.' (one line): the PDF span after the printed full stop is Nudi01kBold in colour 0xffffff (invisible white text), read off the page image; the repair drops it (WHITE_JUNK) and joins the two-word tail onto the glossary line above it in cut and page, so the next cut keeps it. --report: 3 damaged, 0 keyed (was 3 damaged + 2 keyed); ktbs-book --book kannada-g8 and --book kannada-sl-g6 recut keep both lines. The other 13 key_damage lines were the book's own pluta s and are no longer flagged as keyed.",
+   "verified_at": "2026-12-23 17:26",
+   "verify_evidence": "source-level (books not live yet): tools/kannada-repair.py --report prints 0 damaged lines waiting, no key_damage hits (was 3 damaged + 2 keyed); work/kannada-sl-g6/kn/ch13.json carries ತೀಗಿನ and work/kannada-g8/kn/ch04.json carries '...ಸಂಪನ್ನ-ಗುಣಶಾಲಿ; ಸಾಧನ-ಸಹಾಯ.'; live carries kannada-g1/g3 only"
   },
   {
    "id": 483,
@@ -10175,7 +10232,7 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-16 17:22",
-   "status": "fixed",
+   "status": "verified",
    "evidence": "ledger 16 Dec 11:42Z: same-shape 866 -> 881; science-g10 gained 14 flags (ch1-l5, ch10-l1, ch10-l6, ch11-l2, ch12-l4, ch12-l5, ch12-l6, ch13-l5...), hindi-g2 gained 1 (ch6-l2); distractor-why filled 538 why lines / 111 swaps on 10:41-10:50Z and keep_best's value now ranks those mcq above truefalse/fillblank",
    "history": [
     {
@@ -10183,11 +10240,19 @@
      "to": "fixed",
      "why": "",
      "evidence": "tools/assemble-pack.py keep_best(): type_cap = max(2, cap//3) so no type holds more than 2 of the 6 recall slots while another kind is in the pool (falls back only when the pool has nothing else). Rebuilt all 44 books from the same sources: whole-site lesson-audit 1,217 -> 768 flags, same-shape 1,064 -> 597 (non-exam 539 -> 74), 449 lessons fixed, 0 new flags; question faults 14,110 -> 13,435; tone leaks 4,812 -> 4,665; 3,632 lessons, validate-pack All good, quality gate clean."
+    },
+    {
+     "at": "2026-12-23 17:26",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build e0d15541 lesson-audit: same-shape-practice 613 site-wide (1,064 at discovery); the 15 named lessons are not same-shape flagged (science-g10 ch10-l1/ch12-l4/ch12-l5 only long-prompt, rest unflagged); remaining science-g10/hindi-g2 same-shape rows are all -exam tests; tools/assemble-pack.py keep_best type_cap max(2, cap//3) in source"
     }
    ],
    "fixed_at": "2026-12-18 10:08",
    "fix_commit": "2ff26c70",
-   "fix_evidence": "tools/assemble-pack.py keep_best(): type_cap = max(2, cap//3) so no type holds more than 2 of the 6 recall slots while another kind is in the pool (falls back only when the pool has nothing else). Rebuilt all 44 books from the same sources: whole-site lesson-audit 1,217 -> 768 flags, same-shape 1,064 -> 597 (non-exam 539 -> 74), 449 lessons fixed, 0 new flags; question faults 14,110 -> 13,435; tone leaks 4,812 -> 4,665; 3,632 lessons, validate-pack All good, quality gate clean."
+   "fix_evidence": "tools/assemble-pack.py keep_best(): type_cap = max(2, cap//3) so no type holds more than 2 of the 6 recall slots while another kind is in the pool (falls back only when the pool has nothing else). Rebuilt all 44 books from the same sources: whole-site lesson-audit 1,217 -> 768 flags, same-shape 1,064 -> 597 (non-exam 539 -> 74), 449 lessons fixed, 0 new flags; question faults 14,110 -> 13,435; tone leaks 4,812 -> 4,665; 3,632 lessons, validate-pack All good, quality gate clean.",
+   "verified_at": "2026-12-23 17:26",
+   "verify_evidence": "live build e0d15541 lesson-audit: same-shape-practice 613 site-wide (1,064 at discovery); the 15 named lessons are not same-shape flagged (science-g10 ch10-l1/ch12-l4/ch12-l5 only long-prompt, rest unflagged); remaining science-g10/hindi-g2 same-shape rows are all -exam tests; tools/assemble-pack.py keep_best type_cap max(2, cap//3) in source"
   },
   {
    "id": 484,
