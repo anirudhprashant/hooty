@@ -177,3 +177,18 @@ files: work/sst6/ch04/deep.json, work/sst6/ch04/ship/2.json, work/sst6/ch04/ship
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01, ch03, ch07-ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27 worst; ch03/ch07 next smallest at 21); next teach pass can take another chapter the same way.
 
+
+## Terry drop 2026-12-23-teach-class6-sst-3 - 2026-12-23T11:31:26Z (commit 2a8b03b1)
+files: work/sst6/ch03/deep.json, work/sst6/ch03/ship/1.json, work/sst6/ch03/ship/3.json, work/sst6/ch03/ship/4.json, work/sst6/ch03/ship/6.json
+# teach — 2026-12-23-teach-class6-sst-3 (#16 tone leak, ch03 only)
+- Queue head #16 (class6-sst); live pack scan today: 216 leaking MCQs book-wide, ch02/ch06/ch14 at 0, ch04 at 3, ch05 at 1, ch03 next at 21/56 (ch01 hand-assembled, 5). One pass = one chapter.
+- Changed 5 files: work/sst6/ch03/deep.json, ship/1.json, ship/3.json, ship/4.json, ship/6.json. 21 questions repaired (14 deep incl. 2 case extras, 7 ship); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "People can adapt only to the plain", "The Ganga is the only river on the map", "Plateaus never have soil, because they are made of rock".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "People adapted to the plain, leaving the other two empty", "The Ganga flows into these smaller rivers", "Plateaus have bare rock instead of soil"; why lines rewritten to match the new option text.
+- Also realigned swapped why lines in deep lesson 1 q2 (plateau-height why sat on the below-hills option).
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch03 ship+deep sources: 21 leaking MCQs of 56 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.31; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch03 l1-l6 and the deep case passage (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01, ch07-ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27 worst; ch07 next smallest at 21); next teach pass can take another chapter the same way.
+
