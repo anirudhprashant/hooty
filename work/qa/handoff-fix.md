@@ -158,3 +158,19 @@ JSON diff scope: only lesson "3" differs, only task 2's `when`; task count stays
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #586 (mathematics-g4 checkpoint), #587 (kannada-g1 feedback), #579, #572, #569, #570, #580, #566, #581, #583, design #573/#565/#567.
 
+
+## Terry drop 2026-12-23-fix-science-g7 - 2026-12-23T15:31:12Z (commit ce7b8d3e)
+files: work/science-g7/ch02/deep.json
+# Fix #588 — science-g7 ch2-l1 deep cards no longer ask a child to taste or touch a substance
+Changed one lesson only: questions 3 and 4 (live `science-g7-ch2-l1-d3`/`-d4`) in `work/science-g7/ch02/deep.json`, lesson "1"; no other lesson or question differs.
+Before: d3 asked "A child touches a basic substance. What feeling is most likely?" (answer: slippery, with a "taste sour" distractor); d4 asked "An unknown liquid tastes sour. What should most likely happen to blue litmus?" — reasoning from tasting/touching an unknown.
+After d3: "Baking soda solution is in Group B. What should red litmus paper do in it?" — answer "The paper should turn blue." (facts 1.6, 1.9; skill apply kept).
+After d4: "Amla juice is in Group A. What should blue litmus paper do in it?" — answer "The paper should probably turn red." (facts 1.5, 1.8; skill predict kept).
+Each distractor's `why` now names its own mistake (the old d3 rough/sour reasons were also swapped); answer positions unchanged (d3 index 0, d4 index 2).
+Measured: unsafe phrases in lesson 1 questions — "tastes sour", "touches a basic", "taste sour", "feel slippery", "unknown liquid", "child touches" — 6 hits before across d3/d4, 0 after.
+Live pack re-measured: `science-g7-ch2-l1-d3`/`-d4` still carry the taste/touch prompts exactly as filed; #588 is open and ranked 1 in verify-2026-12-23-1900.md.
+JSON diff scope: only lesson "1" questions[2] and questions[3] differ; question count stays 4, lessons 2-6 byte-identical in content.
+Left as the book's own description, not a prompt: concept `ch2-l1-a1c` still says "Sour things tend to be acidic; bases feel slippery." (facts 1.11/1.12) — no card now asks a child to do either.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding), #590 (hindi-g8 wordlab), #586, #587, #579, #572, #569, #570, #580, #566, #581, #583, design #573/#565/#567.
+
