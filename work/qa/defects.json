@@ -1,5 +1,5 @@
 {
- "next": 591,
+ "next": 593,
  "items": [
   {
    "id": 1,
@@ -11786,9 +11786,18 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-23 03:42",
-   "status": "open",
+   "status": "verified",
    "evidence": "live pack 0cff3f8b + live explorables.js line here=(Onam && m===9): month 9 say \"September: Onam is celebrated. The harvest festival of Kerala, in the monsoon months.\" while task 2 stays explore__task is-now done:false; August ticks and its done text says \"in the monsoon months of August and September\"",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-23 22:11",
+     "to": "verified",
+     "why": "",
+     "evidence": "hooty.org build 153d15f8 (15:39Z 23 Dec): task 2 when is 'month == 8 or month == 9'; live play at 390: month 3 ticks task 1, then month 9 shows 'September: Onam is celebrated' and ticks task 2"
+    }
+   ],
+   "verified_at": "2026-12-23 22:11",
+   "verify_evidence": "hooty.org build 153d15f8 (15:39Z 23 Dec): task 2 when is 'month == 8 or month == 9'; live play at 390: month 3 ticks task 1, then month 9 shows 'September: Onam is celebrated' and ticks task 2"
   },
   {
    "id": 586,
@@ -11859,6 +11868,28 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-23 19:16",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 591,
+   "title": "science-g8 ch6-l1 checkpoint answers 'what happens to water pressure as a pipe gets deeper' with the area-pressure definition, and the taller-column fact is taught nowhere though d3/d4 test it",
+   "where": "science-g8/science-g8-ch6-l1 step 6 checkpoint (and concept a1; book fact 1.10, taller water column -> more pressure at the bottom)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-23 22:11",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 592,
+   "title": "Pressure explore readout says 'on 1 square centimetres' / 'over 1 square centimetres' when the area slider is 1",
+   "where": "science-g8/science-g8-ch6-l1 explore step 8, area=1; public/engine/core/explorables.js:5403,5406",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-23 22:11",
    "status": "open",
    "evidence": "",
    "history": []
