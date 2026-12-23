@@ -162,3 +162,18 @@ files: work/sst6/ch05/deep.json, work/sst6/ch05/ship/1.json, work/sst6/ch05/ship
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01, ch03–ch04 and ch07–ch13 of class6-sst still leak (live ch09 34, ch10 27, ch13 26 worst; ch01 next smallest at 5, hand-assembled); next teach pass can take another chapter the same way.
 
+
+## Terry drop 2026-12-23-teach-class6-sst-2 - 2026-12-23T05:38:18Z (commit f9e80fd1)
+files: work/sst6/ch04/deep.json, work/sst6/ch04/ship/2.json, work/sst6/ch04/ship/4.json
+# teach — 2026-12-23-teach-class6-sst-2 (#16 tone leak, ch04 only)
+- Queue head #16 (class6-sst); live pack scan today: 233 leaking MCQs, ch02/ch06/ch14 at 0, ch05 at 1, ch04 next smallest shipping chapter at 20/43 live (ch01 hand-assembled, 5). One pass = one chapter.
+- Changed 3 files: work/sst6/ch04/deep.json, ship/2.json, ship/4.json. 20 questions repaired (17 deep incl. 8 case extras, 3 ship); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Use only the photograph because pictures give every detail", "All societies used only the Gregorian calendar", "Add the dates only".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Use the photograph and skip the diary, since pictures show the celebration", "Cultures shared a single measuring system for time", "Add the dates, then add one"; why lines rewritten to match the new option text.
+- Also realigned misaligned why lines in touched deep questions (family celebration, dug-up place, historian/experts, missing piece, cave paintings) that described a different option, and removed a "the chapter says" why.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch04 ship+deep sources: 20 leaking MCQs of 45 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.07; ship why keys = distractor set; prompts/answers/key text identical for all 45 questions.
+- Looked at: lesson concept text for ch04 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01, ch03, ch07-ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27 worst; ch03/ch07 next smallest at 21); next teach pass can take another chapter the same way.
+
