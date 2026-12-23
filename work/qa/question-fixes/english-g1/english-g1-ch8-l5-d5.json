@@ -1,0 +1,45 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch8-l5",
+ "id": "english-g1-ch8-l5-d5",
+ "fails": [
+  "very-long-prompt",
+  "too-long-for-the-grade",
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A story says, 'The child puts the dhoti-kurta card in the box.' The box says CLOTHES WORDS. The box already has a salwar suit card. Why does the child put the dhoti-kurta card there?",
+  "options": [
+   "Dhoti-kurta is a food word, so it fits.",
+   "Dhoti-kurta is a number word, so it fits.",
+   "Dhoti-kurta is a clothes word, so it fits.",
+   "Dhoti-kurta is a color word, so it fits."
+  ],
+  "answer": 2,
+  "explanation": "Right: dhoti-kurta is a clothes word for the box.",
+  "why": {
+   "Dhoti-kurta is a food word, so it fits.": "Wrong: dhoti-kurta is a clothes word, not a food word.",
+   "Dhoti-kurta is a color word, so it fits.": "Wrong: dhoti-kurta is a clothes word, not a color word.",
+   "Dhoti-kurta is a number word, so it fits.": "Wrong: dhoti-kurta is a clothes word, not a number word."
+  }
+ },
+ "after": {
+  "prompt": "The box says CLOTHES WORDS. Why does the dhoti-kurta card go in?",
+  "options": [
+   "It is a food word for the box.",
+   "It is a number word for the box.",
+   "It is a clothes word here.",
+   "It is a colour word for the box."
+  ],
+  "answer": 2,
+  "explanation": "Dhoti-kurta goes in because it is a clothes word like salwar suit, so it belongs with the other clothes words.",
+  "why": {
+   "It is a food word for the box.": "Dhoti-kurta is something to wear, not something to eat.",
+   "It is a number word for the box.": "Dhoti-kurta names clothes, not a number.",
+   "It is a colour word for the box.": "Dhoti-kurta names clothes, not a colour."
+  }
+ },
+ "why": "old prompt was far too long for grade 1 and feedback only restated the category"
+}

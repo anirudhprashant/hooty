@@ -1,0 +1,43 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch6-l3",
+ "id": "english-g1-ch6-l3-a9",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which sentence is true about the market?",
+  "options": [
+   "People buy flowers and toys there.",
+   "People buy only toys there.",
+   "People buy only vegetables.",
+   "People buy only fruits."
+  ],
+  "answer": 0,
+  "explanation": "People buy flowers and toys there.",
+  "why": {
+   "People buy only fruits.": "This says fruit is the only thing bought, but people buy vegetables, flowers and toys too.",
+   "People buy only vegetables.": "This narrows the market to vegetables alone, while people also buy fruits, flowers and toys.",
+   "People buy only toys there.": "That treats toys as the only goods on sale, but vegetables, fruits and flowers are bought as well."
+  }
+ },
+ "after": {
+  "prompt": "What is true about the market?",
+  "options": [
+   "People buy flowers and toys.",
+   "People buy only toys there.",
+   "People buy only vegetables there.",
+   "People buy only fruits there."
+  ],
+  "answer": 0,
+  "explanation": "People buy flowers and toys there because the market also has vegetables and fruits, so toys are not the only things.",
+  "why": {
+   "People buy only toys there.": "People also buy vegetables, fruits and flowers there.",
+   "People buy only vegetables there.": "People also buy fruits, flowers and toys there.",
+   "People buy only fruits there.": "People also buy vegetables, flowers and toys there."
+  }
+ },
+ "why": "old feedback was the correct sentence repeated with no reason"
+}

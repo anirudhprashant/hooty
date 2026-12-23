@@ -1,0 +1,43 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch6-l5",
+ "id": "english-g1-ch6-l5-d2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Mini and Father go home. Mini holds a basket of flowers. Father holds a bag of fruits. Why does Father hold the fruit bag?",
+  "options": [
+   "Mini does not want any fruit.",
+   "Father likes to hold flowers.",
+   "The fruit bag is empty.",
+   "Mini already holds the flower basket."
+  ],
+  "answer": 3,
+  "explanation": "Mini's hands are full with her flower basket.",
+  "why": {
+   "Mini does not want any fruit.": "The facts do not say Mini does not want fruit.",
+   "Father likes to hold flowers.": "Mini holds the flowers, not Father.",
+   "The fruit bag is empty.": "Father has a bag of fruits, so it is not empty."
+  }
+ },
+ "after": {
+  "prompt": "Mini holds the flower basket. Why does Father hold the fruit bag?",
+  "options": [
+   "Mini does not want any fruit.",
+   "Father likes holding flowers more.",
+   "The fruit bag is quite empty.",
+   "Mini already holds flowers."
+  ],
+  "answer": 3,
+  "explanation": "Father holds the fruit bag because Mini already holds the basket of flowers, so she cannot carry both things.",
+  "why": {
+   "Mini does not want any fruit.": "Nothing says Mini does not want fruit.",
+   "Father likes holding flowers more.": "Mini holds the flowers, not Father.",
+   "The fruit bag is quite empty.": "Father has a bag of fruits, so it is not empty."
+  }
+ },
+ "why": "old correct option was the longest and feedback did not name Father or the bag"
+}

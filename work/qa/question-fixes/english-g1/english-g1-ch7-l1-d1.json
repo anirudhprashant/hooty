@@ -1,0 +1,43 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch7-l1",
+ "id": "english-g1-ch7-l1-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "You have poori and aloo sabzi in the lunch box. You put them together. Why do you do this?",
+  "options": [
+   "Poori is eaten with aloo sabzi.",
+   "Poori is eaten with roti.",
+   "Poori is eaten with chutney.",
+   "Poori is eaten with fruits."
+  ],
+  "answer": 0,
+  "explanation": "Right: poori is eaten with aloo sabzi.",
+  "why": {
+   "Poori is eaten with chutney.": "Wrong: chutney is for idli, not poori.",
+   "Poori is eaten with fruits.": "Wrong: you mixed up fruits and aloo sabzi.",
+   "Poori is eaten with roti.": "Wrong: roti goes with sabzi, not poori."
+  }
+ },
+ "after": {
+  "prompt": "You have poori and aloo sabzi. Why put them together?",
+  "options": [
+   "Poori goes with aloo sabzi.",
+   "Poori goes with hot roti pieces.",
+   "Poori goes with idli chutney.",
+   "Poori goes with sweet fruit pieces."
+  ],
+  "answer": 0,
+  "explanation": "Poori goes with aloo sabzi because that is the pair in the lunch box, so they are eaten together.",
+  "why": {
+   "Poori goes with hot roti pieces.": "Roti goes with sabzi; poori is paired with aloo sabzi.",
+   "Poori goes with idli chutney.": "Chutney goes with idli, not with poori.",
+   "Poori goes with sweet fruit pieces.": "Fruits are another child's lunch, not poori's pair."
+  }
+ },
+ "why": "old correct option was the longest and feedback only restated the pairing"
+}
