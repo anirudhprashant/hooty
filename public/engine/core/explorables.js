@@ -1737,30 +1737,63 @@ export const WIDGETS = {
       const e = (day / 29.5) * 360;                 // how far the Moon has gone round since the new Moon
       const k = (1 - Math.cos(rad(e))) / 2;         // the part of the face we see that is lit
       const waning = e > 180;
-      const cx = 306, cy = 172, orbit = 104, sx = 44, sy = 172;
+      const cx = 306, cy = 172, orbit = 104, sx = 58, sy = 172;
       const mx = cx - orbit * Math.cos(rad(e));     // at the new Moon the Moon sits between Earth and Sun, on the left
       const my = cy + orbit * Math.sin(rad(e));
-      const kids = [R(0, 0, W, H, '#12123a', { w: 0 })];
-      kids.push(CIRC(sx, sy, 44, C.y, { s: C.y }), T(sx, sy + 60, 'Sun', { z: 14, f: '#ffe9a8' }));
-      kids.push(s('circle', { cx, cy, r: orbit, fill: 'none', stroke: '#8f9bd6', 'stroke-width': 2, 'stroke-dasharray': '6 8' }));
-      kids.push(CIRC(cx, cy, 33, C.b, { s: '#dbe9ff' }), T(cx, cy + 50, 'Earth', { z: 14, f: '#cfe0ff' }));
-      kids.push(CIRC(mx, my, 14, '#4b4b66', { s: '#fff', w: 1.5 }));
-      kids.push(...clipTo(`mpMoon${Math.round(mx)}_${Math.round(my)}`, mx - 14, my - 14, 14, 28, [CIRC(mx, my, 14, '#f5f1e6', { s: 'none', w: 0 })]));
-      // the same Moon as a child sees it from Earth
-      const ix = 514, iy = 96, ir = 52, litSide = waning ? -1 : 1;
-      kids.push(T(ix, iy + ir + 20, 'seen from Earth', { z: 16, f: '#cfd6ff', w: 600 }));
-      kids.push(CIRC(ix, iy, ir, '#232347', { s: '#cfd6ff', w: 2 }));
-      kids.push(...clipTo(`mpLit${day}`, litSide < 0 ? ix - ir : ix, iy - ir, ir, 2 * ir, [CIRC(ix, iy, ir, '#f5f1e6', { s: 'none', w: 0 })]));
+      const label = (x, y, str, z, f) => s('text', { x, y, 'text-anchor': 'middle', 'font-size': z, 'font-weight': 800, fill: f, 'font-family': 'sans-serif', stroke: '#12123a', 'stroke-width': 4.5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, str);
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'mp-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#1B1B4D' }), s('stop', { offset: '100%', 'stop-color': '#0D0D2E' })]),
+        s('radialGradient', { id: 'mp-sun', cx: '42%', cy: '40%', r: '75%' }, [s('stop', { offset: '0%', 'stop-color': '#FFF3C4' }), s('stop', { offset: '55%', 'stop-color': '#FFC94D' }), s('stop', { offset: '100%', 'stop-color': '#F39C2C' })]),
+        s('radialGradient', { id: 'mp-sunglow', gradientUnits: 'userSpaceOnUse', cx: sx, cy: sy, r: '150' }, [s('stop', { offset: '0%', 'stop-color': '#FFD166', 'stop-opacity': '0.5' }), s('stop', { offset: '100%', 'stop-color': '#FFD166', 'stop-opacity': '0' })]),
+        s('radialGradient', { id: 'mp-earth', cx: '36%', cy: '34%', r: '80%' }, [s('stop', { offset: '0%', 'stop-color': '#7FC4F2' }), s('stop', { offset: '60%', 'stop-color': '#3A86FF' }), s('stop', { offset: '100%', 'stop-color': '#1D4E9E' })]),
+        s('radialGradient', { id: 'mp-moon', cx: '38%', cy: '36%', r: '80%' }, [s('stop', { offset: '0%', 'stop-color': '#FFFDF4' }), s('stop', { offset: '70%', 'stop-color': '#F5F1E6' }), s('stop', { offset: '100%', 'stop-color': '#D9D2BC' })]),
+        s('clipPath', { id: 'mp-earth-clip' }, [CIRC(cx, cy, 33, '#fff')]),
+      ]), R(0, 0, W, H, 'url(#mp-sky)', { w: 0 })];
+      // a starfield that stays put while the Moon moves, so the motion is the Moon's alone
+      const rnd = seeded(29);
+      for (let i = 0; i < 70; i++) kids.push(CIRC(8 + rnd() * 584, 8 + rnd() * 284, 0.8 + rnd() * 1.5, '#FFFFFF', { w: 0, x: { opacity: (0.25 + rnd() * 0.65).toFixed(2) } }));
+      kids.push(s('circle', { cx: sx, cy: sy, r: 150, fill: 'url(#mp-sunglow)' }));
+      // sunlight travelling right, past the Moon to the Earth: the half that faces it is always the lit half
+      for (const dy of [-58, 0, 58]) kids.push(s('path', { d: `M ${sx + 44} ${sy + dy} L 424 ${sy + dy * 0.72}`, stroke: '#FFD166', 'stroke-width': dy ? 2.4 : 3.2, 'stroke-linecap': 'round', opacity: 0.38, 'stroke-dasharray': '16 11', fill: 'none' }));
+      // the Sun, with rays, clear of the card's edge
+      for (let i = 0; i < 12; i++) {
+        const a = rad(i * 30);
+        kids.push(L(sx + Math.cos(a) * 43, sy + Math.sin(a) * 43, sx + Math.cos(a) * 54, sy + Math.sin(a) * 54, '#F3B23B', 3.4, { opacity: '0.9' }));
+      }
+      kids.push(CIRC(sx, sy, 38, 'url(#mp-sun)', { w: 2.6, s: '#E9A61C' }), label(sx, sy + 74, 'Sun', 18, '#FFE9A8'));
+      kids.push(s('circle', { cx, cy, r: orbit, fill: 'none', stroke: '#8F9BD6', 'stroke-width': 2, 'stroke-dasharray': '6 8', opacity: 0.85 }));
+      // the Earth: blue seas, green land, and its night side turned away from the Sun
+      kids.push(s('g', { 'clip-path': 'url(#mp-earth-clip)' }, [
+        CIRC(cx, cy, 33, 'url(#mp-earth)', { w: 0 }),
+        s('path', { d: `M ${cx - 26} ${cy - 14} q 10 -12 24 -8 q 12 3 8 13 q -3 9 -14 8 q -4 10 -13 7 q -10 -3 -8 -12 q 1 -5 3 -8 Z`, fill: '#57B26A' }),
+        s('path', { d: `M ${cx + 8} ${cy + 10} q 14 -4 20 6 q 5 10 -6 15 q -12 5 -19 -4 q -6 -9 5 -17 Z`, fill: '#4AA35E' }),
+        s('path', { d: `M ${cx - 30} ${cy + 18} q 9 -6 16 0 q 6 6 -2 11 q -10 5 -16 -2 q -4 -5 2 -9 Z`, fill: '#6CBE7C' }),
+        R(cx, cy - 33, 33, 66, 'rgba(8,10,44,0.42)', { w: 0 }),
+        s('path', { d: `M ${cx - 33} ${cy - 8} q 16 -7 33 -5 M ${cx - 30} ${cy + 24} q 18 6 36 2`, stroke: 'rgba(255,255,255,0.65)', 'stroke-width': 3.4, 'stroke-linecap': 'round', fill: 'none' }),
+      ]));
+      kids.push(CIRC(cx, cy, 33, 'none', { s: '#BFE0FF', w: 2.2 }), label(cx, cy + 54, 'Earth', 18, '#CFE0FF'));
+      // the Moon on its orbit, its sunward half lit wherever it stands
+      kids.push(s('circle', { cx: mx, cy: my, r: 21, fill: 'rgba(245,241,230,0.14)' }));
+      kids.push(CIRC(mx, my, 15, '#3A3A5E', { s: '#E8E4D8', w: 1.6 }));
+      kids.push(...clipTo(`mpMoon${Math.round(mx)}_${Math.round(my)}`, mx - 15, my - 15, 15, 30, [CIRC(mx, my, 15, 'url(#mp-moon)', { s: 'none', w: 0 }), CIRC(mx - 7, my - 4, 3.4, '#D9D2BC', { w: 0 }), CIRC(mx - 4, my + 7, 2.4, '#D9D2BC', { w: 0 })]));
+      // the same Moon as a child sees it from Earth, craters and all, inside a soft halo
+      const ix = 508, iy = 94, ir = 50, litSide = waning ? -1 : 1;
+      const craters = [[-18, -14, 8], [12, -24, 6], [20, 10, 9], [-8, 20, 6.5], [2, -2, 5], [-28, 8, 5.5]].map(([dx, dy, r]) => CIRC(ix + dx, iy + dy, r, '#DDD5BE', { w: 0, x: { opacity: 0.85 } }));
+      kids.push(s('circle', { cx: ix, cy: iy, r: ir + 13, fill: 'rgba(245,241,230,0.10)' }));
+      kids.push(CIRC(ix, iy, ir, '#232347', { s: '#CFD6FF', w: 2 }));
+      kids.push(...clipTo(`mpLit${day}`, litSide < 0 ? ix - ir : ix, iy - ir, ir, 2 * ir, [CIRC(ix, iy, ir, 'url(#mp-moon)', { s: 'none', w: 0 }), ...craters]));
       if (k > 0.5) {
-        kids.push(...clipTo(`mpBulge${day}`, litSide < 0 ? ix : ix - ir, iy - ir, ir, 2 * ir, [s('ellipse', { cx: ix, cy: iy, rx: (2 * k - 1) * ir, ry: ir, fill: '#f5f1e6' })]));
+        kids.push(...clipTo(`mpBulge${day}`, litSide < 0 ? ix : ix - ir, iy - ir, ir, 2 * ir, [s('ellipse', { cx: ix, cy: iy, rx: (2 * k - 1) * ir, ry: ir, fill: 'url(#mp-moon)' }), s('clipPath', { id: `mpBulgeClip${day}` }, [s('ellipse', { cx: ix, cy: iy, rx: (2 * k - 1) * ir, ry: ir })]), s('g', { 'clip-path': `url(#mpBulgeClip${day})` }, craters)]));
       } else if (k < 0.5) {
         kids.push(...clipTo(`mpDark${day}`, litSide < 0 ? ix - ir : ix, iy - ir, ir, 2 * ir, [s('ellipse', { cx: ix, cy: iy, rx: (1 - 2 * k) * ir, ry: ir, fill: '#232347' })]));
       }
+      kids.push(CIRC(ix, iy, ir, 'none', { s: '#CFD6FF', w: 2 }));
+      kids.push(label(ix, iy + ir + 24, 'seen from Earth', 17, '#CFD6FF'));
       const pct = Math.round(k * 100);
       const name = e < 11.25 ? 'new Moon' : e < 78.75 ? 'waxing crescent' : e < 101.25 ? 'first quarter' : e < 168.75 ? 'waxing gibbous' : e < 191.25 ? 'full Moon' : e < 258.75 ? 'waning gibbous' : e < 281.25 ? 'last quarter' : e < 348.75 ? 'waning crescent' : 'new Moon';
       const local = e < 11.25 || e > 348.75 ? 'Amavasya' : e < 168.75 ? 'Shukla Paksha, the growing half' : e < 191.25 ? 'Purnima' : e < 348.75 ? 'Krishna Paksha, the shrinking half' : 'Amavasya';
-      kids.push(T(300, 26, `Day ${day} after the new Moon: ${name}`, { z: 19, f: '#f4f2ff' }));
-      kids.push(T(300, 292, pct === 0 ? 'None of the face we see is lit.' : pct === 100 ? 'The whole face we see is lit.' : `${pct}% of the face we see is lit, on the ${waning ? 'left' : 'right'}.`, { z: 15, w: 600, f: '#cfd6ff' }));
+      kids.push(label(300, 28, `Day ${day} after the new Moon: ${name}`, 20, '#F4F2FF'));
+      kids.push(label(300, 290, pct === 0 ? 'None of the face we see is lit.' : pct === 100 ? 'The whole face we see is lit.' : `${pct}% of the face we see is lit, on the ${waning ? 'left' : 'right'}.`, 17, '#CFD6FF'));
       const say = day === 0
         ? 'This is the new Moon: the lit half faces away from us, so we cannot see the Moon at all. This day is called Amavasya.'
         : day === 15
