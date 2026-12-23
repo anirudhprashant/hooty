@@ -562,6 +562,18 @@ def tidy(text):
     # means C + virama + C + u in Unicode. The same swap the converter makes inside one word, applied when the
     # PDF split the pair across tokens. font_order() also moves a word-final virama beside its consonant, which
     # is the same class of fix (see DOUBLE_VIRAMA below).
+    # A doubled virama mid-word is the font's one stroke printed twice (see DOUBLE_VIRAMA), and where the
+    # second consonant already carries a vowel sign the extra stroke cannot belong after it — a virama
+    # removes the vowel a sign writes, so `ಆಕ್್ಸೈಡ್` can only be ಆಕ್ಸೈಡ್, in the line that prints
+    # `ಸಲ್ಫೈಡ್ಗಳು` beside it. The same holds where the second consonant is already joined onward by its
+    # own virama: moving the stroke after it would only double it again, so `ಟ್ವೆಲ್್ಫ್ತ` (ಶೇಕ್ಸ್ಪೀಯರ್
+    # “ಟ್ವೆಲ್್ಫ್ತ ನೈಟ್”, Twelfth Night) can only be ಟ್ವೆಲ್ಫ್ತ. ರ as the second consonant is left out of
+    # both, as in DOUBLE_VIRAMA: there the stroke may be a reph belonging before the first consonant
+    # (`ವಡ್್ರ್ಸವರ್ತ್` is ವರ್ಡ್ಸವರ್ತ್), and only the word says which, so those stay word overrides.
+    text = re.sub('([\u0C95-\u0CB9])\u0CCD\u0CCD([\u0C95-\u0CAF\u0CB1-\u0CB9][\u0CBE-\u0CCC\u0CCE-\u0CD6])',
+                  lambda m: m.group(1) + '\u0CCD' + m.group(2), text)
+    text = re.sub('([\u0C95-\u0CB9])\u0CCD\u0CCD([\u0C95-\u0CAF\u0CB1-\u0CB9]\u0CCD[\u0C95-\u0CB9])',
+                  lambda m: m.group(1) + '\u0CCD' + m.group(2), text)
     return font_order(text)
 
 
