@@ -1,5 +1,5 @@
 {
- "next": 587,
+ "next": 588,
  "items": [
   {
    "id": 1,
@@ -11652,9 +11652,27 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-22 22:12",
-   "status": "open",
+   "status": "verified",
    "evidence": "Live 0cff3f8b: explore opens at pick=1 (calcium oxide + water, say 'Two substances join into one product: a combination reaction') with task 1 'Show two substances joining into one product.' unticked; the pager's next button goes to pick=2 (decomposition), previous reaches the tick at pick=0 (magnesium + oxygen).",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-23 11:45",
+     "to": "fixed",
+     "why": "",
+     "evidence": "Science-g10 ch1-l3 explore tasks reordered to match paging from pick=1: decomposition (pick==2), displacement (pick==3), combination (pick==0); wording/when unchanged (fix handoff 2026-12-22-fix-science-g10)"
+    },
+    {
+     "at": "2026-12-23 11:45",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 2026-12-23T06:06:19Z c1c6a0bd: live science-g10 pack lesson science-g10-ch1-l3 explore tasks read decomposition when pick==2, displacement pick==3, combination pick==0; play/clear order follows opening state"
+    }
+   ],
+   "fixed_at": "2026-12-23 11:45",
+   "fix_commit": "60ef93aa",
+   "fix_evidence": "Science-g10 ch1-l3 explore tasks reordered to match paging from pick=1: decomposition (pick==2), displacement (pick==3), combination (pick==0); wording/when unchanged (fix handoff 2026-12-22-fix-science-g10)",
+   "verified_at": "2026-12-23 11:45",
+   "verify_evidence": "Live build 2026-12-23T06:06:19Z c1c6a0bd: live science-g10 pack lesson science-g10-ch1-l3 explore tasks read decomposition when pick==2, displacement pick==3, combination pick==0; play/clear order follows opening state"
   },
   {
    "id": 583,
@@ -11674,9 +11692,27 @@
    "kind": "teaching",
    "found_by": "verify",
    "found_at": "2026-12-23 03:42",
-   "status": "open",
+   "status": "verified",
    "evidence": "live pack 0cff3f8b: lesson title \"मल्हार का जीवन और करियर\", hook \"क्या तुम जानना चाहोगे कि मल्हार ने अपनी सफलता का रास्ता कैसे बनाया?\", 11 mentions; chapter is NCERT Class 6 Hindi (मल्हार) ch2 \"गोल\", memoir of Major Dhyan Chand, and \"मल्हार\" is only the book name printed in the page footer of fhml102; no card names ध्यानचंद",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-23 11:45",
+     "to": "fixed",
+     "why": "",
+     "evidence": "hindi-g6 ch2-l2 renamed across six sources: title, hook, passage, concept, checkpoint, a5/a6/a8/a9 now ध्यानचंद; 30 मल्हार mentions in sources -> 0 (fix handoff 2026-12-23-fix-hindi-g6)"
+    },
+    {
+     "at": "2026-12-23 11:45",
+     "to": "verified",
+     "why": "",
+     "evidence": "Live build 2026-12-23T06:06:19Z c1c6a0bd: live hindi-g6 pack lesson hindi-g6-ch2-l2 title 'ध्यानचंद का जीवन और करियर', 13× ध्यानचंद, 0× मल्हार"
+    }
+   ],
+   "fixed_at": "2026-12-23 11:45",
+   "fix_commit": "1ef9e229",
+   "fix_evidence": "hindi-g6 ch2-l2 renamed across six sources: title, hook, passage, concept, checkpoint, a5/a6/a8/a9 now ध्यानचंद; 30 मल्हार mentions in sources -> 0 (fix handoff 2026-12-23-fix-hindi-g6)",
+   "verified_at": "2026-12-23 11:45",
+   "verify_evidence": "Live build 2026-12-23T06:06:19Z c1c6a0bd: live hindi-g6 pack lesson hindi-g6-ch2-l2 title 'ध्यानचंद का जीवन और करियर', 13× ध्यानचंद, 0× मल्हार"
   },
   {
    "id": 585,
@@ -11698,6 +11734,17 @@
    "found_at": "2026-12-23 03:42",
    "status": "open",
    "evidence": "live pack 0cff3f8b: Q \"What might we create by folding flat paper into magical shapes?\" reveal \"When Diksha folds open and flattens a box, the unfolded form is called its net. A net is the box's open, flat shape.\"; the same concept body has \"Nets at the end of the book help us make models... prisms and pyramids... a sphere-like shape with paper strips.\"",
+   "history": []
+  },
+  {
+   "id": 587,
+   "title": "Kannada g1's first two chapters arrive with restating feedback: 138 questions add 122 faults; 31 explanation fixes bring it under the gate, 88 faults remain",
+   "where": "work/kannada-g1 ch01-ch02 (14 lessons, 138 questions, live pack kannada-g1)",
+   "kind": "teaching",
+   "found_by": "integrator",
+   "found_at": "2026-12-23 11:45",
+   "status": "open",
+   "evidence": "First publish refused: no-reason-given 229.1 vs 228.4, feedback-is-not-a-reason 10.3 vs 9.7 per 1,000. Fixed 31 at source (16 bulk + 15 FIR-targeted) then gate passed at 40,334 questions; live still 49 no-reason-given, 8 feedback-is-not-a-reason, 30 no-line-on-wrong-option, 3 answer-is-the-longest-option, 1 evidence-only.",
    "history": []
   }
  ]
