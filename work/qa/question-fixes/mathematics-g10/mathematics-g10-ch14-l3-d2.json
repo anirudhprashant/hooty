@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch14-l3",
+ "id": "mathematics-g10-ch14-l3-d2",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A bag holds one ball of each of three colours. One ball is taken out. What can we say about the results?",
+  "options": [
+   "There are three possible outcomes, but one colour is more likely.",
+   "There are three possible outcomes, but none is equally likely.",
+   "There is one possible outcome because only one ball is taken.",
+   "There are three equally likely outcomes, one for each colour."
+  ],
+  "answer": 3,
+  "explanation": "The three colours are equally likely.",
+  "why": {
+   "There are three possible outcomes, but one colour is more likely.": "This mistake ignores the equal chance of each colour.",
+   "There is one possible outcome because only one ball is taken.": "This mistake confuses taking one ball with having one result.",
+   "There are three possible outcomes, but none is equally likely.": "This mistake ignores the equal chance of each colour."
+  }
+ },
+ "after": {
+  "prompt": "A bag holds one ball of each of three colours, and one ball is taken out. What can we say about the results?",
+  "options": [
+   "There are three possible outcomes, but one colour is more likely than others.",
+   "There are three possible outcomes, but none of them is equally likely.",
+   "There is one possible outcome because only one ball is taken out.",
+   "There are three equally likely outcomes, one for each colour."
+  ],
+  "answer": 3,
+  "explanation": "There are three equally likely outcomes, one for each colour. Because the bag holds one ball of each colour and each ball is equally likely to be taken.",
+  "why": {
+   "There are three possible outcomes, but one colour is more likely than others.": "With one ball of each colour, no colour is more likely.",
+   "There are three possible outcomes, but none of them is equally likely.": "Each colour appears once, so the three outcomes are equally likely.",
+   "There is one possible outcome because only one ball is taken out.": "Taking one ball still leaves three possible colours it could be."
+  }
+ },
+ "why": "Old feedback restated equal likelihood without tying it to one ball per colour."
+}

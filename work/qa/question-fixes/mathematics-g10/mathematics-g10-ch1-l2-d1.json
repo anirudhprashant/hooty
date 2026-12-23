@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch1-l2",
+ "id": "mathematics-g10-ch1-l2-d1",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "32760 has prime powers 2, 3, 5, 7 and 13. What does rearranging these prime factors mean?",
+  "options": [
+   "They show different prime factorisations, because each order is new.",
+   "They show different numbers, because changing order changes the product.",
+   "They show the same prime factorisation, because order does not matter.",
+   "One student has missed some prime factors from 32760."
+  ],
+  "answer": 2,
+  "explanation": "Prime factorisation is unique apart from order.",
+  "why": {
+   "They show different prime factorisations, because each order is new.": "This mistake confuses rearranging factors with making a new factorisation.",
+   "They show different numbers, because changing order changes the product.": "This mistake confuses changing the order with changing the product.",
+   "One student has missed some prime factors from 32760.": "This mistake treats the same primes in another order as missing factors."
+  }
+ },
+ "after": {
+  "prompt": "32760 is written with prime factors 2, 3, 5, 7 and 13, and then they are rearranged. What does rearranging them show?",
+  "options": [
+   "They show different prime factorisations, because each new order counts separately.",
+   "They show different numbers, because changing the order changes the product itself.",
+   "They show the same prime factorisation, because order does not matter.",
+   "One student has missed some of the prime factors from 32760 altogether."
+  ],
+  "answer": 2,
+  "explanation": "They show the same prime factorisation, because order does not matter. Since the prime factorisation of a number is unique except for the order of its factors.",
+  "why": {
+   "They show different prime factorisations, because each new order counts separately.": "Rearranging the same primes does not create a new factorisation.",
+   "They show different numbers, because changing the order changes the product itself.": "Changing the order of factors does not change their product.",
+   "One student has missed some of the prime factors from 32760 altogether.": "The same primes are present; only their order has changed."
+  }
+ },
+ "why": "Old feedback quoted uniqueness without connecting it to the rearranged factors."
+}

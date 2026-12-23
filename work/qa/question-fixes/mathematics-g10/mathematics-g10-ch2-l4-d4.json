@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch2-l4",
+ "id": "mathematics-g10-ch2-l4-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A game gives a quadratic zeroes -2, 0 and 2. What does the degree limit show?",
+  "options": [
+   "Three different zeroes are impossible for a quadratic.",
+   "Three different zeroes are required for a quadratic.",
+   "Three different zeroes are possible for a cubic.",
+   "Three different zeroes are possible for a quadratic."
+  ],
+  "answer": 0,
+  "explanation": "A degree-2 polynomial has at most two zeroes.",
+  "why": {
+   "Three different zeroes are possible for a quadratic.": "It confuses the quadratic's degree limit with the cubic's.",
+   "Three different zeroes are possible for a cubic.": "It confuses the quadratic case with the cubic case.",
+   "Three different zeroes are required for a quadratic.": "It thinks every quadratic must have three different zeroes."
+  }
+ },
+ "after": {
+  "prompt": "A game gives a quadratic the zeroes -2, 0 and 2. What does the degree limit show about this?",
+  "options": [
+   "Three different zeroes are impossible for a quadratic.",
+   "Three different zeroes are required for a quadratic polynomial.",
+   "Three different zeroes are possible for a cubic polynomial.",
+   "Three different zeroes are possible for a quadratic polynomial."
+  ],
+  "answer": 0,
+  "explanation": "Three different zeroes are impossible for a quadratic. Because a polynomial of degree n has at most n zeroes, so a quadratic can have at most two zeroes.",
+  "why": {
+   "Three different zeroes are required for a quadratic polynomial.": "A quadratic may have two, one repeated, or no zeroes at all.",
+   "Three different zeroes are possible for a cubic polynomial.": "That is true for a cubic, but the game gave a quadratic.",
+   "Three different zeroes are possible for a quadratic polynomial.": "This ignores the degree limit of at most two zeroes."
+  }
+ },
+ "why": "Old feedback restated the limit and the correct option was the longest."
+}

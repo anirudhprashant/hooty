@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch5-l1",
+ "id": "mathematics-g10-ch5-l1-d3",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "At a bank, the savings amounts are ₹10,000, ₹12,500, ₹15,625 and ₹19,531.25. The rule says the amount becomes five times itself every three years. Does the list follow that rule?",
+  "options": [
+   "The rule and the listed amounts do not match.",
+   "The rule and the listed amounts match exactly.",
+   "The first two amounts prove every later amount.",
+   "The 12-year amount follows the five-times rule."
+  ],
+  "answer": 0,
+  "explanation": "Correct: ₹12,500 is not five times ₹10,000.",
+  "why": {
+   "The rule and the listed amounts match exactly.": "Wrong: it overlooks the mismatch between the rule and amounts.",
+   "The first two amounts prove every later amount.": "Wrong: two amounts cannot prove every later amount.",
+   "The 12-year amount follows the five-times rule.": "Wrong: even the first change does not multiply by five."
+  }
+ },
+ "after": {
+  "prompt": "At a bank, the savings amounts are ₹10,000, ₹12,500, ₹15,625 and ₹19,531.25. The rule says the amount becomes five times itself every three years. Does the list follow that rule?",
+  "options": [
+   "The rule and the listed amounts do not match.",
+   "The rule and the listed amounts match exactly at every step.",
+   "The first two amounts prove every later amount in the list.",
+   "The 12-year amount follows the five-times rule as stated."
+  ],
+  "answer": 0,
+  "explanation": "The rule and the listed amounts do not match. Because five times ₹10,000 is not ₹12,500, so the very first change already breaks the five-times rule.",
+  "why": {
+   "The rule and the listed amounts match exactly at every step.": "The first change is not five times, so they cannot match exactly.",
+   "The first two amounts prove every later amount in the list.": "Two amounts cannot prove a rule that the first change already breaks.",
+   "The 12-year amount follows the five-times rule as stated.": "The rule fails at the first change, before any later amount."
+  }
+ },
+ "why": "Old feedback gave the mismatch without stating the conclusion it supports."
+}

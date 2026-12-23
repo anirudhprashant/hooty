@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch13-l6",
+ "id": "mathematics-g10-ch13-l6-d2",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A club wants a typical member’s amount. One member gives a huge amount. Which measure fits best?",
+  "options": [
+   "The modal amount",
+   "The arithmetic mean",
+   "The popular amount",
+   "The median amount"
+  ],
+  "answer": 3,
+  "explanation": "The median is suitable when extremes exist.",
+  "why": {
+   "The arithmetic mean": "The huge amount can move the mean away from a typical amount.",
+   "The modal amount": "This fits popularity, but the club needs a typical amount.",
+   "The popular amount": "Popularity is not what the club asked the measure to show."
+  }
+ },
+ "after": {
+  "prompt": "A club wants a typical member's amount, but one member gives a huge amount. Which measure fits best?",
+  "options": [
+   "The modal amount given by most members",
+   "The arithmetic mean of all the amounts",
+   "The most popular amount in the club",
+   "The median amount"
+  ],
+  "answer": 3,
+  "explanation": "The median amount fits best, because extreme values can change the mean, so the median is more suitable when a typical value is needed.",
+  "why": {
+   "The modal amount given by most members": "The mode shows the most frequent amount, not a typical middle amount.",
+   "The arithmetic mean of all the amounts": "The huge amount pulls the mean away from a typical value.",
+   "The most popular amount in the club": "Popularity is the mode's job, not the typical-value job here."
+  }
+ },
+ "why": "Old feedback asserted the median without the extreme-value reason."
+}

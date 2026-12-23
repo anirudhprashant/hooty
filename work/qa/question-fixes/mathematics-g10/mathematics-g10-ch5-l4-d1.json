@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch5-l4",
+ "id": "mathematics-g10-ch5-l4-d1",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "The game scores are 3, 4, 5, 6, 7 and so on. What is the score in the sixth round?",
+  "options": [
+   "5 points",
+   "7 points",
+   "8 points",
+   "6 points"
+  ],
+  "answer": 2,
+  "explanation": "Seven points is only the fifth score.",
+  "why": {
+   "5 points": "Eight points is right because the sixth score follows 7.",
+   "6 points": "Five points is only the third score.",
+   "7 points": "Six points is only the fourth score."
+  }
+ },
+ "after": {
+  "prompt": "The game scores are 3, 4, 5, 6, 7 and so on, rising by the same amount each round. What is the score in the sixth round?",
+  "options": [
+   "5 points",
+   "7 points",
+   "8 points",
+   "6 points"
+  ],
+  "answer": 2,
+  "explanation": "The sixth score is 8 points, because the scores rise by one each round: 3, 4, 5, 6, 7 and then 8 in the sixth round.",
+  "why": {
+   "5 points": "5 points is only the third score in the sequence.",
+   "7 points": "7 points is only the fifth score, one round too early.",
+   "6 points": "6 points is only the fourth score in the sequence."
+  }
+ },
+ "why": "Old feedback never named 8 points and its wrong-option lines were mismatched."
+}

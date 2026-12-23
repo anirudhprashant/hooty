@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l5",
+ "id": "mathematics-g10-ch4-l5-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A school puzzle uses a quadratic equation. Its discriminant is greater than zero. How many real roots can it have?",
+  "options": [
+   "It has two equal real roots.",
+   "It has two distinct real roots.",
+   "It has exactly one real root.",
+   "It has no real roots."
+  ],
+  "answer": 1,
+  "explanation": "Greater than zero gives two distinct real roots.",
+  "why": {
+   "It has two equal real roots.": "You used the equal-roots rule, but the discriminant is greater than zero.",
+   "It has no real roots.": "You used the less-than-zero rule, but the discriminant is greater than zero.",
+   "It has exactly one real root.": "You counted two distinct roots as one root."
+  }
+ },
+ "after": {
+  "prompt": "A school puzzle uses a quadratic equation whose discriminant is greater than zero. How many real roots does it have?",
+  "options": [
+   "It has two equal real roots instead.",
+   "It has two distinct real roots.",
+   "It has exactly one real root only.",
+   "It has no real roots at all here."
+  ],
+  "answer": 1,
+  "explanation": "It has two distinct real roots. Because a discriminant greater than zero gives two distinct real roots, while a discriminant of zero would give equal roots.",
+  "why": {
+   "It has two equal real roots instead.": "Equal roots need a discriminant of exactly zero, not above zero.",
+   "It has exactly one real root only.": "Two distinct roots are two roots, not a single root.",
+   "It has no real roots at all here.": "No real roots need a discriminant below zero, not above it."
+  }
+ },
+ "why": "Old feedback restated the rule without contrasting the zero case."
+}

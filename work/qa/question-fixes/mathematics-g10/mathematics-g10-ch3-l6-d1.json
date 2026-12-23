@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch3-l6",
+ "id": "mathematics-g10-ch3-l6-d1",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Two railway lines cross at one station. Their graph is a pair of linear equations. What is the solution, and what kind of pair is it?",
+  "options": [
+   "One solution on each line; the pair is dependent and inconsistent.",
+   "One solution at the crossing point; the pair is consistent.",
+   "Many solutions because every crossing point counts; the pair is dependent.",
+   "No solutions because the two lines are separate; the pair is inconsistent."
+  ],
+  "answer": 1,
+  "explanation": "The crossing gives one unique solution.",
+  "why": {
+   "No solutions because the two lines are separate; the pair is inconsistent.": "This mistake treats crossing lines as parallel lines without a common point.",
+   "Many solutions because every crossing point counts; the pair is dependent.": "This mistake treats one crossing as if it contained many solutions.",
+   "One solution on each line; the pair is dependent and inconsistent.": "This mistake creates two solutions and wrongly calls the pair dependent."
+  }
+ },
+ "after": {
+  "prompt": "Two railway lines cross at one station, and their graph is a pair of linear equations. What is the solution, and what kind of pair is it?",
+  "options": [
+   "One solution on each line; the pair is dependent and inconsistent.",
+   "One solution at the crossing point; the pair is consistent.",
+   "Many solutions because every crossing point counts; the pair is dependent.",
+   "No solutions because the two lines are separate; the pair is inconsistent."
+  ],
+  "answer": 1,
+  "explanation": "One solution at the crossing point; the pair is consistent. Because intersecting lines meet once and give one unique solution that satisfies both equations.",
+  "why": {
+   "One solution on each line; the pair is dependent and inconsistent.": "The crossing point is one shared solution, not one solution per line.",
+   "Many solutions because every crossing point counts; the pair is dependent.": "Intersecting lines cross once, so they do not give many solutions.",
+   "No solutions because the two lines are separate; the pair is inconsistent.": "Crossing lines share a point, unlike parallel lines with no solution."
+  }
+ },
+ "why": "Old feedback gave the count only, without naming consistency or the reason."
+}

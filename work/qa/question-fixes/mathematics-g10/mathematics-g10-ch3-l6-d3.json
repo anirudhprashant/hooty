@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch3-l6",
+ "id": "mathematics-g10-ch3-l6-d3",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Two fences run beside each other and never meet. Their graph is a pair of linear equations. What happens when we solve the pair?",
+  "options": [
+   "One solution, because the parallel pair is consistent.",
+   "Many solutions, because the parallel pair is dependent.",
+   "No solution, because the parallel pair is inconsistent.",
+   "One solution on each line, because the pair is dependent."
+  ],
+  "answer": 2,
+  "explanation": "Parallel lines have no common solution.",
+  "why": {
+   "One solution, because the parallel pair is consistent.": "This mistake treats parallel lines as intersecting lines with one solution.",
+   "Many solutions, because the parallel pair is dependent.": "This mistake treats parallel lines as coincident lines with many solutions.",
+   "One solution on each line, because the pair is dependent.": "This mistake gives each parallel line a separate solution and calls it dependent."
+  }
+ },
+ "after": {
+  "prompt": "Two fences run beside each other and never meet, and their graph is a pair of linear equations. What happens when we solve the pair?",
+  "options": [
+   "One solution, because the parallel pair is consistent and meets once.",
+   "Many solutions, because the parallel pair is dependent and overlaps.",
+   "No solution, because the parallel pair is inconsistent.",
+   "One solution on each line, because the pair is dependent in parts."
+  ],
+  "answer": 2,
+  "explanation": "No solution, because the parallel pair is inconsistent. Parallel lines never meet, so there is no common point that can satisfy both equations at once.",
+  "why": {
+   "One solution, because the parallel pair is consistent and meets once.": "Parallel lines never meet, so they cannot give one common solution.",
+   "Many solutions, because the parallel pair is dependent and overlaps.": "Many solutions come from coincident lines, not from parallel lines.",
+   "One solution on each line, because the pair is dependent in parts.": "A solution must satisfy both equations, not just one line each."
+  }
+ },
+ "why": "Old feedback restated the result without the never-meet reason."
+}

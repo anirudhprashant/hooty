@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch13-l6",
+ "id": "mathematics-g10-ch13-l6-d4",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Using 3Median = Mode + 2Mean, which expression gives the median?",
+  "options": [
+   "Divide Mode plus 2Mean by 3",
+   "Subtract Mode and 2Mean from 3Median",
+   "Add 3Median, Mode, and 2Mean",
+   "Divide Mode plus Mean by 2"
+  ],
+  "answer": 0,
+  "explanation": "It isolates Median in the relationship.",
+  "why": {
+   "Add 3Median, Mode, and 2Mean": "This adds terms without isolating Median.",
+   "Divide Mode plus Mean by 2": "This wrongly drops the coefficient 2 from Mean.",
+   "Subtract Mode and 2Mean from 3Median": "This wrongly subtracts 2Mean instead of adding it."
+  }
+ },
+ "after": {
+  "prompt": "The relationship is 3Median = Mode + 2Mean. Which expression gives the median on its own?",
+  "options": [
+   "Divide Mode plus 2Mean by 3",
+   "Subtract Mode and 2Mean from 3Median",
+   "Add 3Median, Mode, and 2Mean together",
+   "Divide Mode plus Mean by 2 instead"
+  ],
+  "answer": 0,
+  "explanation": "Divide Mode plus 2Mean by 3, because dividing both sides of 3Median = Mode + 2Mean by 3 leaves Median alone on the left-hand side.",
+  "why": {
+   "Subtract Mode and 2Mean from 3Median": "Subtracting terms does not undo the multiplication by 3.",
+   "Add 3Median, Mode, and 2Mean together": "Adding everything together never isolates Median on one side.",
+   "Divide Mode plus Mean by 2 instead": "This drops the coefficient 2 on Mean and divides by the wrong number."
+  }
+ },
+ "why": "Old feedback said only that Median is isolated, without showing the division step."
+}

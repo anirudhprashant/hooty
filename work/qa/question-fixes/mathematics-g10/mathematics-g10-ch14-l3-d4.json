@@ -1,0 +1,44 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch14-l3",
+ "id": "mathematics-g10-ch14-l3-d4",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A child rolls a die. A prize is given for a number less than or equal to 4. Which choice explains this event?",
+  "options": [
+   "It has two favourable outcomes, so it is not elementary.",
+   "It has four favourable outcomes, so it is not elementary.",
+   "It has four favourable outcomes, so it is elementary.",
+   "It has two favourable outcomes, so it is elementary."
+  ],
+  "answer": 1,
+  "explanation": "The event has four favourable outcomes.",
+  "why": {
+   "It has two favourable outcomes, so it is not elementary.": "This mistake uses the count for the other die event.",
+   "It has four favourable outcomes, so it is elementary.": "This mistake forgets that four outcomes are not elementary.",
+   "It has two favourable outcomes, so it is elementary.": "This mistake uses the wrong count and definition."
+  }
+ },
+ "after": {
+  "prompt": "A prize is given when a die shows a number less than or equal to 4. Which choice explains this event correctly?",
+  "options": [
+   "It has two favourable outcomes, so it is not elementary at all.",
+   "It has four favourable outcomes, so it is not elementary.",
+   "It has four favourable outcomes, so it is elementary after all.",
+   "It has two favourable outcomes, so it is elementary after all."
+  ],
+  "answer": 1,
+  "explanation": "It has four favourable outcomes, so it is not elementary. Because an elementary event has only one outcome and this event matches four different die results.",
+  "why": {
+   "It has two favourable outcomes, so it is not elementary at all.": "Two is the count for greater than 4, not for less than or equal to 4.",
+   "It has four favourable outcomes, so it is elementary after all.": "Four outcomes cannot be elementary, since elementary means one outcome.",
+   "It has two favourable outcomes, so it is elementary after all.": "This uses the wrong count and the wrong meaning of elementary."
+  }
+ },
+ "why": "Old feedback only restated the count; new card explains why four outcomes are not elementary."
+}

@@ -1,0 +1,44 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch1-l2",
+ "id": "mathematics-g10-ch1-l2-d3",
+ "fails": [
+  "no-reason-given",
+  "feedback-is-not-a-reason",
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Prime factors may be repeated. Combining them in different ways gives infinitely many numbers. A game keeps adding prime factors. What can it keep making?",
+  "options": [
+   "It can make only finitely many different numbers.",
+   "It must make the same number on every turn.",
+   "It can keep making infinitely many different numbers.",
+   "It can make only one different number."
+  ],
+  "answer": 2,
+  "explanation": "Combining primes differently gives infinitely many numbers.",
+  "why": {
+   "It can make only one different number.": "This mistake assumes that only one number can result.",
+   "It can make only finitely many different numbers.": "This mistake assumes the possible numbers are few, not infinite.",
+   "It must make the same number on every turn.": "This mistake assumes every new combination gives the same number."
+  }
+ },
+ "after": {
+  "prompt": "Prime factors may repeat, and combining them in different ways gives new numbers. What can a game that keeps adding prime factors keep making?",
+  "options": [
+   "It can make only finitely many different numbers in total.",
+   "It must make exactly the same number on every single turn.",
+   "It can keep making infinitely many different numbers.",
+   "It can make only one different number however long it runs."
+  ],
+  "answer": 2,
+  "explanation": "It can keep making infinitely many different numbers. Because prime factors may repeat and combining primes in different ways can produce infinitely many numbers.",
+  "why": {
+   "It can make only finitely many different numbers in total.": "This treats the possible combinations as if they soon run out.",
+   "It must make exactly the same number on every single turn.": "Adding a prime factor changes the product, so the number changes.",
+   "It can make only one different number however long it runs.": "Different combinations of primes give different numbers, not just one."
+  }
+ },
+ "why": "Old feedback restated the answer without a reason and the correct option was the longest."
+}
