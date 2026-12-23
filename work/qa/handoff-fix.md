@@ -144,3 +144,17 @@ Hindi checks: `hindi-scan.py` over a simulated fixed pack (live pack, name swapp
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #585 (twu-g3 Onam task), #586 (mathematics-g4 checkpoint), #579, #572, #569, #570, #580, #566, #581, #583, design #573/#565/#567.
 
+
+## Terry drop 2026-12-23-fix-the-world-around-us-g3 - 2026-12-23T12:20:29Z (commit abb09a25)
+files: work/the-world-around-us-g3/ch03/explore.json
+# Fix #585 — the-world-around-us-g3 ch3-l3 Onam task now ticks in September too
+Changed one card only: lesson "3" in `work/the-world-around-us-g3/ch03/explore.json` ("Festivals through the year", widget `festivals`); no other lesson entry differs.
+Before: task 2 "Find the month of Onam." had `when: month == 8`, but the widget draws Onam at month 8 and again at month 9 (`explorables.js`: `f.month === m || (f.name === 'Onam' && m === 9)`), so September said "September: Onam is celebrated." while the task stayed unticked.
+After: task 2 is `when: month == 8 or month == 9` — the same two months the card shows Onam, and the months its own done text already names ("in the monsoon months of August and September"). No say/then/takeaway wording changed.
+Measured with the repo's own `evaluate()` from `public/engine/core/gen.js` over months 1-12: before, task 2 ticks at month 8 only while the widget shows Onam at 8 and 9; after, it ticks at 8 and 9, matching the widget exactly.
+Played the task sequence the way `explore.js` check() does (first undone task only): months 3,9,12 went done/open/open before and done/done/done after; months 3,8,12 still complete done/done/done.
+Live pack re-measured: `the-world-around-us-g3-ch3-l3-play` still carries `month == 8` for task 2, so the defect is live as filed; #585 is open and ranked 2 in verify-2026-12-23-0300.md, behind #584 (now verified).
+JSON diff scope: only lesson "3" differs, only task 2's `when`; task count stays 3.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #586 (mathematics-g4 checkpoint), #587 (kannada-g1 feedback), #579, #572, #569, #570, #580, #566, #581, #583, design #573/#565/#567.
+
