@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch10-l1",
+ "id": "mathematics-g9-ch10-l1-d1",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two teams have p and q players. Their average scores are a and b. Which method gives the weighted average?",
+  "options": [
+   "Combine a and b, then divide by p + q",
+   "Combine a and b, then divide by 2",
+   "Combine pa and qb, then divide by 2",
+   "Combine pa and qb, then divide by p + q"
+  ],
+  "answer": 3,
+  "explanation": "This gives each collection the weight of its size.",
+  "why": {
+   "Combine a and b, then divide by 2": "This treats collections of different sizes as equal.",
+   "Combine a and b, then divide by p + q": "This adds averages without counting each collection correctly.",
+   "Combine pa and qb, then divide by 2": "This divides all scores by the wrong total."
+  }
+ },
+ "after": {
+  "prompt": "Two teams have p and q players, with average scores a and b. Which method gives the combined average?",
+  "options": [
+   "Combine a and b, then divide by p + q",
+   "Combine pa and qb, then divide by 2",
+   "Combine a and b, then divide by 2",
+   "Combine pa and qb, then divide by p + q"
+  ],
+  "answer": 3,
+  "explanation": "Combine pa and qb, then divide by p + q, because pa and qb recover each team's total score, and dividing by p + q shares that total among all players.",
+  "why": {
+   "Combine a and b, then divide by p + q": "Adding averages does not recover the teams' total scores.",
+   "Combine pa and qb, then divide by 2": "The total must be shared among all players, not two teams.",
+   "Combine a and b, then divide by 2": "That treats both teams as the same size."
+  }
+ },
+ "why": "old feedback did not name the method; new feedback explains totals first, then sharing among all players"
+}

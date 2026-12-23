@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch13-l6",
+ "id": "mathematics-g9-ch13-l6-d2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two equation graphs are parallel and never meet. How many solutions does the pair have?",
+  "options": [
+   "Infinitely many solutions",
+   "No solution exists",
+   "Two separate solutions",
+   "One unique solution"
+  ],
+  "answer": 1,
+  "explanation": "It confuses parallel lines with crossing lines.",
+  "why": {
+   "One unique solution": "Parallel lines give no solution.",
+   "Infinitely many solutions": "It confuses parallel lines with coincident lines.",
+   "Two separate solutions": "It mistakes the gap between lines for a crossing."
+  }
+ },
+ "after": {
+  "prompt": "The graphs of two equations are parallel lines that never meet. How many solutions does the pair have?",
+  "options": [
+   "One unique solution",
+   "Two separate solutions",
+   "Infinitely many solutions",
+   "No solution exists"
+  ],
+  "answer": 3,
+  "explanation": "No solution exists because a solution would be a point lying on both graphs, and parallel lines that never meet have no point in common at all.",
+  "why": {
+   "One unique solution": "One solution needs the graphs to cross once.",
+   "Two separate solutions": "Two lines cannot cross at two separate points here.",
+   "Infinitely many solutions": "That needs the graphs to be the same line."
+  }
+ },
+ "why": "old explanation described a wrong option; new feedback links solutions to points common to both graphs"
+}

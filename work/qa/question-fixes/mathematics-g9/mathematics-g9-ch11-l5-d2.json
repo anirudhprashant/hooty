@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch11-l5",
+ "id": "mathematics-g9-ch11-l5-d2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A reduction produces (m, 0). What should the algorithm do next?",
+  "options": [
+   "Stop the process and return 0.",
+   "Stop the process and return n.",
+   "Stop the process and return m.",
+   "Continue the process and reduce again."
+  ],
+  "answer": 2,
+  "explanation": "This uses the rule that gcd(m, 0) is m.",
+  "why": {
+   "Stop the process and return 0.": "This mistakes zero for the gcd when m is present.",
+   "Continue the process and reduce again.": "The algorithm should stop when it reaches gcd(m, 0).",
+   "Stop the process and return n.": "This forgets that the gcd of m and 0 is m."
+  }
+ },
+ "after": {
+  "prompt": "A gcd reduction step produces the pair (m, 0). What should the algorithm do next?",
+  "options": [
+   "Continue the process and reduce the pair again",
+   "Stop the process and return the value m",
+   "Stop the process and return the value 0",
+   "Stop the process and return the value n"
+  ],
+  "answer": 1,
+  "explanation": "Stop the process and return the value m, because gcd(m, 0) is m itself: every divisor of m also divides zero, and m is the greatest such divisor.",
+  "why": {
+   "Continue the process and reduce the pair again": "The pair has already reached the stopping form.",
+   "Stop the process and return the value 0": "Zero is the second entry, not the greatest common divisor.",
+   "Stop the process and return the value n": "n no longer appears in the reduced pair."
+  }
+ },
+ "why": "old feedback quoted the rule without a reason; new feedback explains why m is the greatest common divisor"
+}

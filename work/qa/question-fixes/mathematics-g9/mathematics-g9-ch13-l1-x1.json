@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch13-exam",
+ "id": "mathematics-g9-ch13-l1-x1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "If the buyer sets y to zero because no bananas are bought, which simplified equation describes the mango cost?",
+  "options": [
+   "60x = 0",
+   "60x + 50y = 280",
+   "60x = 280",
+   "50y = 280"
+  ],
+  "answer": 2,
+  "explanation": "The mango cost remains 60x.",
+  "why": {
+   "50y = 280": "The expression 50y refers to bananas, not mangoes.",
+   "60x = 0": "Setting the mango cost to zero does not give the stated total.",
+   "60x + 50y = 280": "This equation is not simplified to an equation in x alone."
+  }
+ },
+ "after": {
+  "prompt": "Mangoes cost 60x and bananas cost 50y, with total 280. If no bananas are bought, so y is zero, which equation remains?",
+  "options": [
+   "60x = 0",
+   "50y = 280",
+   "60x = 280",
+   "60x + 50y = 280"
+  ],
+  "answer": 2,
+  "explanation": "60x = 280 remains because setting y to zero makes the banana term 50y equal to zero, leaving only the mango cost 60x equal to the total 280.",
+  "why": {
+   "60x = 0": "The mango cost must still equal the whole total.",
+   "50y = 280": "That keeps bananas and drops the mangoes instead.",
+   "60x + 50y = 280": "That is the original equation before substituting zero."
+  }
+ },
+ "why": "old feedback only said the mango cost remains; new feedback shows the substitution that removes the banana term"
+}

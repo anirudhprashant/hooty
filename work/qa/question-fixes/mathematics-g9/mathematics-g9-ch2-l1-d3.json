@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l1",
+ "id": "mathematics-g9-ch2-l1-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A rectangular school sign has length x cm and width (10 – x) cm. Why is its area not linear?",
+  "options": [
+   "Its area expression contains one separate term.",
+   "Its area expression contains the square of x.",
+   "Its area expression contains two separate variables.",
+   "Its area expression contains a constant greater than ten."
+  ],
+  "answer": 1,
+  "explanation": "Correct: x² makes the degree greater than 1.",
+  "why": {
+   "Its area expression contains two separate variables.": "It confuses one variable with degree 1.",
+   "Its area expression contains one separate term.": "It thinks one term means degree 1.",
+   "Its area expression contains a constant greater than ten.": "It focuses on the number 10 instead of the degree."
+  }
+ },
+ "after": {
+  "prompt": "A rectangular sign has length x cm and width (10 – x) cm. Why is its area expression not linear?",
+  "options": [
+   "It contains the square of x after multiplying",
+   "It contains two separate variables after multiplying",
+   "It contains a constant greater than ten after multiplying",
+   "It contains only one separate term after multiplying"
+  ],
+  "answer": 0,
+  "explanation": "It contains the square of x after multiplying, because x multiplied by (10 – x) produces an x² term, and a squared term makes the degree greater than one.",
+  "why": {
+   "It contains two separate variables after multiplying": "Both factors use the same variable, x.",
+   "It contains a constant greater than ten after multiplying": "The constant does not decide whether an expression is linear.",
+   "It contains only one separate term after multiplying": "The number of terms does not decide the degree."
+  }
+ },
+ "why": "old feedback was a fragment; new card shows the multiplication that creates the squared term"
+}

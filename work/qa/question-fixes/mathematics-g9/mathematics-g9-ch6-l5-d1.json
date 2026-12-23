@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch6-l5",
+ "id": "mathematics-g9-ch6-l5-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A triangle has sides 3, 4, and 5 units. Its semi-perimeter is 6. What comes next?",
+  "options": [
+   "Write 6 as the final area without multiplying.",
+   "Measure the circumcircle and use its radius.",
+   "Multiply the four terms involving the semi-perimeter and sides.",
+   "Measure the incircle and use its radius."
+  ],
+  "answer": 2,
+  "explanation": "Heron’s formula multiplies four terms involving the semi-perimeter and sides.",
+  "why": {
+   "Measure the incircle and use its radius.": "This wrongly assumes the incircle is needed, but Heron uses the sides.",
+   "Measure the circumcircle and use its radius.": "This wrongly uses a circumcircle’s vertices instead of the side lengths.",
+   "Write 6 as the final area without multiplying.": "This confuses the semi-perimeter with the result of the full calculation."
+  }
+ },
+ "after": {
+  "prompt": "A triangle has sides 3, 4 and 5 units, so its semi-perimeter is 6. What is the next step in Heron's formula?",
+  "options": [
+   "Measure the incircle and use its radius in the calculation",
+   "Multiply the four terms built from the semi-perimeter and sides",
+   "Write 6 as the final area and stop the calculation there",
+   "Measure the circumcircle and use its radius in the calculation"
+  ],
+  "answer": 1,
+  "explanation": "Multiply the four terms built from the semi-perimeter and sides, because Heron's formula uses the semi-perimeter 6 together with each side length, not a circle radius or the semi-perimeter alone.",
+  "why": {
+   "Measure the incircle and use its radius in the calculation": "Heron's formula needs the side lengths, not the incircle radius.",
+   "Write 6 as the final area and stop the calculation there": "6 is only the semi-perimeter, so stopping there skips the formula.",
+   "Measure the circumcircle and use its radius in the calculation": "Heron's formula needs the side lengths, not the circumcircle radius."
+  }
+ },
+ "why": "old explanation restated the correct option and it was the longest; new card balances options and explains why the semi-perimeter alone is not the area"
+}

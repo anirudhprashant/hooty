@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch6-l2",
+ "id": "mathematics-g9-ch6-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Lambert proved that pi is irrational. A student says this means every fraction is equally far from pi. What is the best correction?",
+  "options": [
+   "A repeating fraction can be exactly equal to pi.",
+   "Every fraction is equally close to pi.",
+   "No fraction is exactly pi, though some may be close.",
+   "The closest fraction becomes exactly equal to pi."
+  ],
+  "answer": 2,
+  "explanation": "Pi cannot equal a ratio of two integers.",
+  "why": {
+   "Every fraction is equally close to pi.": "This mistakes irrationality for a claim about equal closeness.",
+   "A repeating fraction can be exactly equal to pi.": "This wrongly assumes that repeating digits make a fraction equal pi.",
+   "The closest fraction becomes exactly equal to pi.": "This wrongly treats the closest fraction as exactly equal to pi."
+  }
+ },
+ "after": {
+  "prompt": "Pi is irrational. A student says every fraction is equally far from pi. What is the best correction?",
+  "options": [
+   "Every fraction is equally close to pi in value",
+   "No fraction equals pi, though some are close",
+   "The closest fraction becomes exactly equal to pi",
+   "A repeating fraction can be exactly equal to pi"
+  ],
+  "answer": 1,
+  "explanation": "No fraction equals pi, though some are close, because irrational means pi cannot be written exactly as a ratio of integers, while fractions can still approach its value closely.",
+  "why": {
+   "Every fraction is equally close to pi in value": "Irrationality says nothing about fractions being equally close.",
+   "The closest fraction becomes exactly equal to pi": "Approaching pi closely never makes a fraction equal to it.",
+   "A repeating fraction can be exactly equal to pi": "A repeating decimal is rational, so it cannot equal pi."
+  }
+ },
+ "why": "old feedback defined irrationality without answering the claim; new feedback separates exact equality from closeness"
+}

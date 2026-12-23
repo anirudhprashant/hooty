@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l6",
+ "id": "mathematics-g9-ch2-l6-d3",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A path follows y = 2x, and another follows y = x. Which path is steeper?",
+  "options": [
+   "The path y = x is steeper.",
+   "Neither path has any steepness.",
+   "Both paths have the same steepness.",
+   "The path y = 2x is steeper."
+  ],
+  "answer": 3,
+  "explanation": "Its slope is 2, which is greater than 1.",
+  "why": {
+   "The path y = x is steeper.": "Its slope is 1, so it is not steeper.",
+   "Both paths have the same steepness.": "The slopes are 2 and 1, so they are not equal.",
+   "Neither path has any steepness.": "This wrongly treats a sloped line as having no slope."
+  }
+ },
+ "after": {
+  "prompt": "One path follows y = 2x and another follows y = x. Which path is steeper?",
+  "options": [
+   "Both paths have exactly the same steepness",
+   "The path y = x is the steeper path",
+   "Neither path has any steepness at all",
+   "The path y = 2x is the steeper path"
+  ],
+  "answer": 3,
+  "explanation": "The path y = 2x is the steeper path because its y-value grows twice as fast as x increases, whereas y = x grows only at the same rate as x.",
+  "why": {
+   "Both paths have exactly the same steepness": "Their growth rates differ, so their steepness differs.",
+   "The path y = x is the steeper path": "That path grows more slowly as x increases.",
+   "Neither path has any steepness at all": "Both paths rise as x increases, so both have steepness."
+  }
+ },
+ "why": "old feedback did not name the path; new feedback compares how fast each y-value grows"
+}

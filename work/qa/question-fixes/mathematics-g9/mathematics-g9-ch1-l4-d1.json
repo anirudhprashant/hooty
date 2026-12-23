@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch1-l4",
+ "id": "mathematics-g9-ch1-l4-d1",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A game token has a positive x-coordinate and a negative y-coordinate. Which quadrant contains it?",
+  "options": [
+   "Quadrant IV, because the signs are positive, negative.",
+   "Quadrant I, because the signs are positive, positive.",
+   "Quadrant III, because the signs are negative, negative.",
+   "Quadrant II, because the signs are negative, positive."
+  ],
+  "answer": 0,
+  "explanation": "This mistake gives the y-coordinate the wrong sign.",
+  "why": {
+   "Quadrant I, because the signs are positive, positive.": "Quadrant IV has positive x and negative y.",
+   "Quadrant II, because the signs are negative, positive.": "This mistake gives the x-coordinate the wrong sign.",
+   "Quadrant III, because the signs are negative, negative.": "This mistake makes both coordinates negative."
+  }
+ },
+ "after": {
+  "prompt": "A game token has a positive x-coordinate and a negative y-coordinate. Which quadrant contains it?",
+  "options": [
+   "Quadrant I, with signs positive and positive",
+   "Quadrant II, with signs negative and positive",
+   "Quadrant III, with signs negative and negative",
+   "Quadrant IV, with signs positive and negative"
+  ],
+  "answer": 3,
+  "explanation": "Quadrant IV, with signs positive and negative, is correct because that quadrant is where x is positive while y is negative, matching the token's two coordinate signs exactly.",
+  "why": {
+   "Quadrant I, with signs positive and positive": "Quadrant I needs a positive y-coordinate, not a negative one.",
+   "Quadrant II, with signs negative and positive": "Quadrant II reverses both of the token's signs.",
+   "Quadrant III, with signs negative and negative": "Quadrant III needs a negative x-coordinate, not a positive one."
+  }
+ },
+ "why": "old explanation described a wrong option instead of the answer; new feedback matches each sign to Quadrant IV"
+}

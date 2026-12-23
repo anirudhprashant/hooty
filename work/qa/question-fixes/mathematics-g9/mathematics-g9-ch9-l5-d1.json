@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch9-l5",
+ "id": "mathematics-g9-ch9-l5-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "All n bottles fill cases of 60. Which pair of smaller cases must also work?",
+  "options": [
+   "5 bottles and 6 bottles",
+   "5 bottles and 12 bottles",
+   "6 bottles and 12 bottles",
+   "4 bottles and 6 bottles"
+  ],
+  "answer": 1,
+  "explanation": "Divisibility by 60 guarantees divisibility by both 5 and 12.",
+  "why": {
+   "4 bottles and 6 bottles": "This mixes the divisibility rule for 24 with the rule for 60.",
+   "5 bottles and 6 bottles": "Divisibility by 60 alone does not guarantee divisibility by 6.",
+   "6 bottles and 12 bottles": "Divisibility by 12 is guaranteed, but divisibility by 6 is not."
+  }
+ },
+ "after": {
+  "prompt": "All n bottles fill cases of 60 exactly. Which pair of smaller case sizes must also work?",
+  "options": [
+   "7 bottles and 12 bottles",
+   "5 bottles and 12 bottles",
+   "8 bottles and 12 bottles",
+   "5 bottles and 9 bottles"
+  ],
+  "answer": 1,
+  "explanation": "5 bottles and 12 bottles must also work because 60 is divisible by both 5 and 12, so any number divisible by 60 is divisible by each of them.",
+  "why": {
+   "7 bottles and 12 bottles": "60 is not divisible by 7, so that size is not guaranteed.",
+   "8 bottles and 12 bottles": "60 is not divisible by 8, so that size is not guaranteed.",
+   "5 bottles and 9 bottles": "60 is not divisible by 9, so that size is not guaranteed."
+  }
+ },
+ "why": "old card had several correct pairs and wrong why lines claiming 60 does not guarantee 6; new distractors use non-divisors of 60 so only one pair works"
+}

@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch7-l2",
+ "id": "mathematics-g9-ch7-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A die has possible faces 1, 2, 3, 4, 5 and 6. What cannot the child know before the next roll?",
+  "options": [
+   "Which face will show on the next roll.",
+   "Whether a die can be rolled.",
+   "How many sides the die has.",
+   "Which faces the die can show."
+  ],
+  "answer": 0,
+  "explanation": "Randomness means the exact next face cannot be predicted.",
+  "why": {
+   "Which faces the die can show.": "The possible faces are already known, so this is not missing.",
+   "How many sides the die has.": "The listed faces show how many sides the die has.",
+   "Whether a die can be rolled.": "Knowing the die can be rolled does not identify the next face."
+  }
+ },
+ "after": {
+  "prompt": "A die can show faces 1, 2, 3, 4, 5 and 6. Before the next roll, what can the child not know?",
+  "options": [
+   "How many sides the die has in total",
+   "Which faces the die is able to show",
+   "Which face will show on the next roll",
+   "Whether the die is able to be rolled"
+  ],
+  "answer": 2,
+  "explanation": "Which face will show on the next roll cannot be known, because the roll is random: knowing every possible face still does not tell you which one will actually occur.",
+  "why": {
+   "How many sides the die has in total": "The listed faces already tell you how many sides there are.",
+   "Which faces the die is able to show": "The possible faces are given, so they are already known.",
+   "Whether the die is able to be rolled": "That tells you nothing about which face will appear."
+  }
+ },
+ "why": "old feedback was a short restatement and correct option was longest; new card separates known outcomes from the unknown result"
+}

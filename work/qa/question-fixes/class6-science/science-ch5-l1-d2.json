@@ -1,0 +1,42 @@
+{
+ "book": "class6-science",
+ "lesson": "science-ch5-l1",
+ "id": "science-ch5-l1-d2",
+ "fails": [
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "Two friends say, 'A handspan is a standard unit to measure a table.' What mistake are they making?",
+  "options": [
+   "They ignore that people's handspans can be different sizes.",
+   "They think the number of handspans never changes.",
+   "They think a length does not need a unit.",
+   "They think a table cannot be measured with handspans."
+  ],
+  "answer": 0,
+  "explanation": "Their mistake is ignoring that handspans differ between people.",
+  "why": {
+   "They think a table cannot be measured with handspans.": "A table can be measured with handspans. So this is wrong.",
+   "They think the number of handspans never changes.": "The number of handspans can change if people's handspans differ.",
+   "They think a length does not need a unit.": "A length needs a unit and a number.",
+   "They ignore that people's handspans can be different sizes.": ""
+  }
+ },
+ "after": {
+  "prompt": "Five friends measure one table in handspans and get different numbers. Why is a handspan not a standard unit?",
+  "options": [
+   "A table is too long to measure with handspans.",
+   "Length can be measured without any unit at all.",
+   "People's handspans differ, so measurements differ too.",
+   "Handspans always give everyone the same number."
+  ],
+  "answer": 2,
+  "explanation": "People's handspans differ, so the same table needs different numbers of handspans; a standard unit should give everyone the same measurement for the same length.",
+  "why": {
+   "A table is too long to measure with handspans.": "A table can be measured in handspans; sizes differ.",
+   "Length can be measured without any unit at all.": "A measured length needs both a number and a unit.",
+   "Handspans always give everyone the same number.": "Different handspan sizes give different numbers for one table."
+  }
+ },
+ "why": "Old feedback skipped the standard-unit test; new card contrasts differing handspans with that test."
+}

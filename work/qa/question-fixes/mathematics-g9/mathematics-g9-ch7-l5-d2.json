@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch7-l5",
+ "id": "mathematics-g9-ch7-l5-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two coins are tossed. Which set shows exactly one head?",
+  "options": [
+   "{HH, HT}",
+   "{HH, TH}",
+   "{HT, TH}",
+   "{HH, TT}"
+  ],
+  "answer": 2,
+  "explanation": "The results HT and TH each have exactly one head.",
+  "why": {
+   "{HH, HT}": "You forget that TH also has exactly one head.",
+   "{HH, TH}": "You forget that HT also has exactly one head.",
+   "{HH, TT}": "You think two results without one head can form the event."
+  }
+ },
+ "after": {
+  "prompt": "Two coins are tossed. Which set contains every outcome with exactly one head, and no others?",
+  "options": [
+   "{HH, HT}",
+   "{HH, TH}",
+   "{HH, TT}",
+   "{HT, TH}"
+  ],
+  "answer": 3,
+  "explanation": "{HT, TH} is correct because HT and TH each show exactly one head, while HH shows two heads and TT shows none, so neither belongs in this set.",
+  "why": {
+   "{HH, HT}": "HH has two heads, and TH is missing.",
+   "{HH, TH}": "HH has two heads, and HT is missing.",
+   "{HH, TT}": "Neither outcome here has exactly one head."
+  }
+ },
+ "why": "old feedback restated the set; new feedback also excludes HH and TT explicitly"
+}

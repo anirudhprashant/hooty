@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch4-l3",
+ "id": "mathematics-g9-ch4-l3-d1",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A square tile has side x + 2. Which expression shows its area?",
+  "options": [
+   "x² + 4x + 2",
+   "x² + 4x + 4",
+   "x² − 4x + 4",
+   "x² + 2x + 4"
+  ],
+  "answer": 1,
+  "explanation": "The identity gives a² + 2ab + b², which is this expression.",
+  "why": {
+   "x² + 2x + 4": "This gives x² + 2x + 4, not the square-of-a-sum.",
+   "x² − 4x + 4": "The square-of-a-sum has a positive middle term.",
+   "x² + 4x + 2": "The last term must be b², so it equals 4."
+  }
+ },
+ "after": {
+  "prompt": "A square tile has side length x + 2. Which expression gives its area?",
+  "options": [
+   "x² + 2x + 4",
+   "x² − 4x + 4",
+   "x² + 4x + 4",
+   "x² + 4x + 2"
+  ],
+  "answer": 2,
+  "explanation": "x² + 4x + 4 gives the area because squaring x + 2 means multiplying it by itself, which produces x², then two lots of 2x, then 4.",
+  "why": {
+   "x² + 2x + 4": "The middle term should come from two lots of 2x.",
+   "x² − 4x + 4": "Squaring a sum gives a positive middle term here.",
+   "x² + 4x + 2": "The last term should be 2 squared, which is 4."
+  }
+ },
+ "why": "old feedback quoted the identity without applying it; new feedback expands the square step by step"
+}
