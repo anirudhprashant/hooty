@@ -498,6 +498,12 @@ def tidy(text):
       list item; that is punctuation and becomes a real bullet.
     """
     text = text.replace('\u00ad', '-').replace('·', '\u2022')
+    # Two private-use glyphs stand at the head of a paragraph in kannada-g6 (U+F048 before `ವಚನಗಳು :`,
+    # U+F06C before `ಇಲ್ಲಿ ದೇಶೀಯ ಮತ್ತು ಅನ್ಯದೇಶೀಯ ಪದಗಳನ್ನು`): they are the symbol font's list bullets,
+    # the same mark the book prints as `•` at 161 other list heads and that the middle dot above already
+    # becomes. A private-use codepoint has no Kannada reading and can never be a letter, so each becomes
+    # the real bullet; no other private-use glyph occurs in the twenty books' cuts.
+    text = text.replace('\uf048', '\u2022').replace('\uf06c', '\u2022')
     text = text.replace('À', '')
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
