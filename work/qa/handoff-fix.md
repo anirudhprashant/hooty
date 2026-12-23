@@ -174,3 +174,29 @@ Left as the book's own description, not a prompt: concept `ch2-l1-a1c` still say
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #589 (mathematics-g6 small-turns padding), #590 (hindi-g8 wordlab), #586, #587, #579, #572, #569, #570, #580, #566, #581, #583, design #573/#565/#567.
 
+
+## Terry drop 2026-12-23-fix-science-g8 - 2026-12-23T23:30:53Z (commit 835c212b)
+files: work/science-g8/ch06/ship/1.json
+# Fix #591 — science-g8 ch6-l1 checkpoint now answers its deeper-pipe hook
+Changed one card only: `ch6-l1-a1` ("Understanding Pressure") in `work/science-g8/ch06/ship/1.json`; no other activity differs, count stays 9.
+Before: hook/checkpoint asked "What happens to water pressure as a pipe gets deeper?" and revealed "Pressure is the force acting on each unit of surface area. A small area gives higher pressure. A larger area lowers it."
+The taller-column fact (book fact 1.10, p.84) was taught nowhere on the card, though deep d3/d4 test it.
+After: a1 body ends "As a pipe gets deeper, the taller water column above produces more water pressure at the bottom.", with a matching key point and p.84 source.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before answer matched the live pack exactly; after answer is the new 96-character sentence (hook overlap 5, next-best old sentence 1), points now include the taller-column line.
+Live pack re-measured: `science-g8-ch6-l1-chk` still carries the area-pressure reveal, so the defect is live as filed; #591 is open and ranked 1 in verify-2026-12-23-2200.md.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #592 (pressure explore "1 square centimetres", engine text — design lane), #589, #590, #586, #579, #572, #569, #570, #580, #566, #581, #583, design #565/#567/#573.
+
+
+## Terry drop 2026-12-24-fix-mathematics-g9 - 2026-12-23T23:30:56Z (commit c8d05a2d)
+files: work/mathematics-g9/ch01/deep.json
+# Fix #593 — mathematics-g9 ch1-l3 d2 feedback no longer says "Right:" to a wrong pick
+Changed one card only: lesson "3" question 2 (`mathematics-g9-ch1-l3-d2`) in `work/mathematics-g9/ch01/deep.json`; no other question, option, answer or lesson differs.
+Before: the wrong option "Yes, because the x-axis has no vertical distance." had why "Right: points on the x-axis have different x-coordinates." — it praised the pick, then contradicted it.
+After: that why reads "This confuses no vertical distance with the same x-coordinate: on the x-axis y stays 0, but x changes from point to point."
+Measured across the whole deep.json: whys starting "Right:" attached to a non-answer option went 1 before (this one, lesson 3 q2 option 3) to 0 after; the three genuine "Right:" whys sit on answer options and are untouched.
+Live pack re-measured: `mathematics-g9-ch1-l3-d2` still keys "No, because the x-coordinate changes along the x-axis." and still shows the "Right:" why for the "Yes..." option, so the defect is live as filed; #593 is open and ranked 1 in verify-2026-12-24-0300.md.
+JSON diff scope: only lesson "3" questions[1] differs, only why[2] within it; question count and answer index (0 in source) unchanged.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #594 (science-g9 fair-test key), #591/#592 (science-g8; #591 drop already in hooty-lanes), #579, #572, #569, #570, #580, #566, #581, #583, #586, #589, #590, design #565/#567/#573.
+
