@@ -148,3 +148,17 @@ files: work/sst6/ch02/ship/1.json, work/sst6/ch02/ship/3.json, work/sst6/ch02/sh
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01, ch03–ch05 and ch07–ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27 worst; ch05 next smallest at 16); next teach pass can take another chapter the same way.
 
+
+## Terry drop 2026-12-23-teach-class6-sst - 2026-12-22T23:31:18Z (commit 1ef9e229)
+files: work/sst6/ch05/deep.json, work/sst6/ch05/ship/1.json, work/sst6/ch05/ship/3.json, work/sst6/ch05/ship/4.json, work/sst6/ch05/ship/6.json, work/sst6/ch05/ship/boss.json
+# teach — 2026-12-23-teach-class6-sst (#16 tone leak, ch05 only)
+- Queue head #16 (class6-sst); live pack scan today: 239/622 MCQs leak, ch02/ch06/ch14 now 0, ch05 next smallest (15/36 live). One pass = one chapter.
+- Changed 6 files: work/sst6/ch05/deep.json, ship/1.json, ship/3.json, ship/4.json, ship/6.json, ship/boss.json. 17 questions repaired (11 deep incl. 3 case extras, 6 ship); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Only old texts", "It lists only one region in all India", "Bharata always meant the whole region".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Old texts, inscriptions and maps showing modern India's borders", "It lists regional names from a single part of India", "Bharata meant the whole region from the start"; why lines rewritten to match the new option text.
+- Also fixed misaligned why lines in touched deep questions (Mahābhārata regions, Haryana/Assam, Reena case, Bhārata north/south, Xuanzang) that described a different option.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch05 ship+deep sources: 17 leaking MCQs of 40 before, 0 after. JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.28; ship why keys = distractor set.
+- Looked at: lesson concept text for ch05 l1–l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01, ch03–ch04 and ch07–ch13 of class6-sst still leak (live ch09 34, ch10 27, ch13 26 worst; ch01 next smallest at 5, hand-assembled); next teach pass can take another chapter the same way.
+

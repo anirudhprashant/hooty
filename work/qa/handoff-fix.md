@@ -118,3 +118,29 @@ JSON diff scope: reading.json only lesson '2' differs; ship/2.json only `ch1-l2-
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #579 (same lesson's checkpoint reveal states no rule), #580, #572, #569, #570, #566, design #573/#565/#567.
 
+
+## Terry drop 2026-12-22-fix-science-g10 - 2026-12-22T23:31:15Z (commit 60ef93aa)
+files: work/science-g10/ch01/explore.json
+# Fix #582 — science-g10 ch1-l3 explore tasks now follow the paging order
+Changed one card only: lesson "3" in `work/science-g10/ch01/explore.json` ("Watch the atoms rearrange"); no other lesson entry differs.
+Before: tasks were combination (`pick == 0`), decomposition (`pick == 2`), displacement (`pick == 3`), but the reaction widget opens at `pick = 1` (calcium oxide + water, also a combination), so task 1 asked for what was already shown and stayed unticked; paging next moved away from it.
+After: the same three task objects, reordered decomposition (`pick == 2`), displacement (`pick == 3`), combination (`pick == 0`) — the order a child pages through from the opening card. No wording, `when`, or `then` text changed; task count unchanged at 3.
+Measured by simulating explore.js task logic (start `pick = 1`, `check()` on move only, first undone task only): before, next/next/prev/prev ticked 0/3; after, next/next/prev/prev/prev ticks 1/3 at pick 2, 2/3 at pick 3, 3/3 at pick 0.
+Root cause left for design: `public/engine/core/explorables.js` starts reaction at pick 1 and `explore.js` never runs `check()` on open, so any task matching the opening state cannot tick until the child moves away and back.
+Same auto task set sits in lessons 1, 4 and 5 of this chapter (not named by #582, untouched here); they have the same opening mismatch.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #583 (same lesson's checkpoint reveal), #579, #572, #569, #570, #566, design #573/#565/#567.
+
+
+## Terry drop 2026-12-23-fix-hindi-g6 - 2026-12-22T23:31:17Z (commit 1ef9e229)
+files: work/hindi-g6/ch02/facts_raw.json, work/hindi-g6/ch02/facts.json, work/hindi-g6/ch02/draft/l2.json, work/hindi-g6/ch02/lessons/2.json, work/hindi-g6/ch02/reading.json, work/hindi-g6/ch02/ship/2.json
+# Fix #584 — hindi-g6 ch2-l2 now names ध्यानचंद, not मल्हार
+Changed one lesson only (`ch2-l2`, "गोल" memoir lesson) across its six source files: `facts_raw.json`, `facts.json`, `draft/l2.json`, `lessons/2.json`, `reading.json` (lesson "2" only), `ship/2.json`.
+Before: title "मल्हार का जीवन और करियर", hook "क्या तुम जानना चाहोगे कि मल्हार ने अपनी सफलता का रास्ता कैसे बनाया?", passage "मल्हार की यात्रा", concept tag/title, checkpoint and cards a2/a5/a6/a8/a9 all called the player मल्हार — the book's name from the page footer; ध्यानचंद appeared only in the statue image alt/caption.
+After: every one of those mentions reads ध्यानचंद ("ध्यानचंद का जीवन और करियर", "ध्यानचंद की यात्रा", "सन् 1936 में ध्यानचंद को किस टीम का कप्तान बनाया गया?"); no other wording, answer, or activity changed.
+Measured: live pack lesson `hindi-g6-ch2-l2` carries 11× मल्हार and 2× ध्यानचंद (image alt/caption only); the six edited sources had 30 मल्हार mentions between them (1+1+8+8+3+9) and now have 0, each replaced by ध्यानचंद.
+JSON diff scope: reading.json only key "2" differs; facts.json only lesson l2; facts_raw.json only lessons[1] with glossary identical; ship/draft/lessons activity count stays 9, differing ids a1, a2, a5, a6, a8, a9 plus the lesson title.
+Hindi checks: `hindi-scan.py` over a simulated fixed pack (live pack, name swapped inside this lesson only) prints "nothing to fix, total: 0 lessons" (rc 0). `text-gate.py --self-test` fails rc 1 on the unmodified main copies too (word matcher leaves दसूरी/दनिया unchanged) — pre-existing, untouched by this pass; the gate itself was not edited.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #585 (twu-g3 Onam task), #586 (mathematics-g4 checkpoint), #579, #572, #569, #570, #580, #566, #581, #583, design #573/#565/#567.
+
