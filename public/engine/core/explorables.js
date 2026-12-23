@@ -2035,18 +2035,60 @@ export const WIDGETS = {
     sliders: [['ph', 'pH of the solution', 0, 14, 1, 5]],
     draw(v) {
       const cols = ['#d00000', '#e63946', '#f4511e', '#fb8c00', '#fdd835', '#d4e157', '#9ccc65', '#43a047', '#26a69a', '#29b6f6', '#1e88e5', '#3949ab', '#5e35b1', '#8e24aa', '#6a1b9a'];
-      const ph = v.ph, x0 = 30, seg = 36, y0 = 110, hh = 58, px = x0 + (ph + 0.5) * seg, kids = [];
-      for (let i = 0; i <= 14; i++) {
-        kids.push(R(x0 + i * seg, y0, seg, hh, cols[i], { w: 1, s: '#fff' }));
-        kids.push(T(x0 + (i + 0.5) * seg, y0 + hh + 22, i, { z: 16, w: 600 }));
-      }
-      kids.push(s('polygon', { points: `${px},${y0 - 4} ${px - 12},${y0 - 26} ${px + 12},${y0 - 26}`, fill: INK }));
-      kids.push(T(px, y0 - 36, `pH ${ph}`, { z: 22 }));
-      kids.push(T(x0 + 2.6 * seg, y0 + hh + 52, 'more acidic', { z: 14, w: 600, f: '#b23a48' }));
-      kids.push(T(x0 + 7.5 * seg, y0 + hh + 52, 'neutral', { z: 14, w: 600, f: '#2f7d32' }));
-      kids.push(T(x0 + 12.4 * seg, y0 + hh + 52, 'more basic', { z: 14, w: 600, f: '#5e35b1' }));
+      const ph = Math.max(0, Math.min(14, v.ph | 0)), x0 = 30, seg = 36, px = x0 + (ph + 0.5) * seg, kids = [];
       const name = ph === 7 ? 'neutral' : ph < 7 ? (ph <= 2 ? 'a strong acid' : 'a weak acid') : (ph >= 12 ? 'a strong base' : 'a weak base');
+      const label = name.replace(/^a /, '');
       const litmus = ph < 7 ? 'Blue litmus paper turns red.' : ph > 7 ? 'Red litmus paper turns blue.' : 'Neither litmus paper changes colour.';
+      const litmusShort = ph < 7 ? 'Blue litmus turns red' : ph > 7 ? 'Red litmus turns blue' : 'Litmus does not change';
+      // A lab bench: tiled wall, a wooden rack of fifteen test tubes holding the universal
+      // indicator colours, and a dropper adding indicator to the tube the slider has chosen.
+      // That tube stands taller than its neighbours, so the eye lands on the pH being read.
+      kids.push(s('defs', {}, [
+        s('linearGradient', { id: 'ph-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF8E8' }), s('stop', { offset: '100%', 'stop-color': '#F7E8C8' })]),
+        s('linearGradient', { id: 'ph-bench', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#E9C48C' }), s('stop', { offset: '100%', 'stop-color': '#D9A866' })]),
+        s('linearGradient', { id: 'ph-rack', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#C98F52' }), s('stop', { offset: '100%', 'stop-color': '#A96F38' })]),
+      ]));
+      kids.push(R(0, 0, W, 256, 'url(#ph-wall)', { w: 0 }));
+      for (let tx = 75; tx < W; tx += 75) kids.push(L(tx, 0, tx, 256, '#D9BE8C', 1.4, { opacity: 0.28 }));
+      for (const ty of [86, 172]) kids.push(L(0, ty, W, ty, '#D9BE8C', 1.4, { opacity: 0.28 }));
+      kids.push(s('polygon', { points: '0,0 210,0 90,256 0,256', fill: '#FFFFFF', opacity: 0.16 }));
+      kids.push(R(0, 256, W, 44, 'url(#ph-bench)', { w: 0 }));
+      kids.push(L(0, 256, W, 256, '#B9834A', 2.4));
+      for (const gy of [270, 292]) kids.push(s('path', { d: `M 8 ${gy} q 140 -3 292 0 t 292 0`, fill: 'none', stroke: '#B9834A', 'stroke-width': 1.4, opacity: 0.22 }));
+      // The read-out gets its own panel on the wall, clear of the tubes.
+      kids.push(R(148, 14, 304, 78, 'rgba(255,255,255,0.94)', { w: 2.4, s: '#E3DCCB', r: 16 }));
+      kids.push(CIRC(176, 42, 11, cols[ph], { w: 2.4 }));
+      kids.push(T(196, 55, `pH ${ph}`, { z: 36, a: 'start' }));
+      kids.push(T(438, 52, label, { z: 20, a: 'end', f: ph < 7 ? '#B23A48' : ph > 7 ? '#5E35B1' : '#2F7D32' }));
+      kids.push(T(300, 80, litmusShort, { z: 18, w: 600, f: '#5A4A6A' }));
+      // Glow behind the chosen tube, then every tube in the rack.
+      kids.push(s('ellipse', { cx: px, cy: 206, rx: 31, ry: 60, fill: cols[ph], opacity: 0.2 }));
+      for (let i = 0; i <= 14; i++) {
+        const cx = x0 + (i + 0.5) * seg, sel = i === ph;
+        const top = sel ? 158 : 176, liq = sel ? 174 : 190, tw = 13;
+        kids.push(s('path', { d: `M ${cx - tw + 3} ${liq} q 6.5 -4 13 0 t 13 0 L ${cx + tw - 3} 243 Q ${cx + tw - 3} 253 ${cx} 253 Q ${cx - tw + 3} 253 ${cx - tw + 3} ${liq} Z`, fill: cols[i] }));
+        kids.push(s('path', { d: `M ${cx - tw} ${top} L ${cx - tw} 240 Q ${cx - tw} 256 ${cx} 256 Q ${cx + tw} 256 ${cx + tw} 240 L ${cx + tw} ${top}`, fill: 'rgba(255,255,255,0.22)', stroke: INK, 'stroke-width': sel ? 3.4 : 2, 'stroke-linecap': 'round' }));
+        kids.push(L(cx - 7, top + 12, cx - 7, 218, '#FFFFFF', 3, { opacity: 0.55 }));
+        kids.push(s('ellipse', { cx, cy: top, rx: 15, ry: 4.2, fill: 'rgba(255,255,255,0.65)', stroke: INK, 'stroke-width': sel ? 2.6 : 1.8 }));
+        if (sel) for (const [bx, by, br] of [[-5, 192, 3.4], [4, 204, 2.6], [-2, 215, 2.1], [6, 186, 1.9]])
+          kids.push(s('circle', { cx: cx + bx, cy: by, r: br, fill: '#FFFFFF', opacity: 0.75 }));
+      }
+      // The dropper that put the indicator in, hovering over the chosen tube.
+      kids.push(s('ellipse', { cx: px, cy: 104, rx: 11, ry: 13, fill: '#B23A48', stroke: INK, 'stroke-width': 2.2 }));
+      kids.push(R(px - 5, 114, 10, 24, 'rgba(255,255,255,0.6)', { w: 2, s: INK }));
+      kids.push(s('path', { d: `M ${px - 5} 138 L ${px + 5} 138 L ${px} 148 Z`, fill: 'rgba(255,255,255,0.6)', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      kids.push(s('circle', { cx: px, cy: 153, r: 4.4, fill: cols[ph], stroke: INK, 'stroke-width': 1.4 }));
+      // The rack's front bar carries the numbers, like labels glued under each tube.
+      kids.push(s('ellipse', { cx: 300, cy: 260, rx: 282, ry: 7, fill: '#7A4A1E', opacity: 0.16 }));
+      kids.push(R(22, 224, 556, 34, 'url(#ph-rack)', { w: 2.4, s: '#8A5A2B', r: 9 }));
+      for (let i = 0; i <= 14; i++) {
+        const cx = x0 + (i + 0.5) * seg;
+        if (i === ph) kids.push(R(cx - 16, 228, 32, 26, cols[i], { w: 2, s: INK, r: 13 }));
+        kids.push(T(cx, 247, i, { z: 18, f: i === ph ? ([4, 5, 6, 9].includes(i) ? INK : '#FFFFFF') : '#FFF6E3' }));
+      }
+      kids.push(T(x0 + 2.6 * seg, 286, 'more acidic', { z: 18, w: 700, f: '#8E2434' }));
+      kids.push(T(x0 + 7.5 * seg, 286, 'neutral', { z: 18, w: 700, f: '#256B2A' }));
+      kids.push(T(x0 + 12.4 * seg, 286, 'more basic', { z: 18, w: 700, f: '#4527A0' }));
       return { kids, say: `pH ${ph} is ${name}. ${litmus} ${ph === 7 ? 'A neutral solution, like pure water, has pH 7.' : ph < 7 ? 'Below 7 the solution is acidic.' : 'Above 7 the solution is basic.'}` };
     },
   },
