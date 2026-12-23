@@ -1447,20 +1447,20 @@
           "deep",
           "apply uniqueness"
          ],
-         "prompt": "32760 has prime powers 2, 3, 5, 7 and 13. What does rearranging these prime factors mean?",
+         "prompt": "32760 is written with prime factors 2, 3, 5, 7 and 13, and then they are rearranged. What does rearranging them show?",
          "options": [
-          "They show different prime factorisations, because each order is new.",
-          "They show different numbers, because changing order changes the product.",
+          "They show different prime factorisations, because each new order counts separately.",
+          "They show different numbers, because changing the order changes the product itself.",
           "They show the same prime factorisation, because order does not matter.",
-          "One student has missed some prime factors from 32760."
+          "One student has missed some of the prime factors from 32760 altogether."
          ],
          "answer": 2,
          "why": {
-          "They show different prime factorisations, because each order is new.": "This mistake confuses rearranging factors with making a new factorisation.",
-          "They show different numbers, because changing order changes the product.": "This mistake confuses changing the order with changing the product.",
-          "One student has missed some prime factors from 32760.": "This mistake treats the same primes in another order as missing factors."
+          "They show different prime factorisations, because each new order counts separately.": "Rearranging the same primes does not create a new factorisation.",
+          "They show different numbers, because changing the order changes the product itself.": "Changing the order of factors does not change their product.",
+          "One student has missed some of the prime factors from 32760 altogether.": "The same primes are present; only their order has changed."
          },
-         "explanation": "Prime factorisation is unique apart from order.",
+         "explanation": "They show the same prime factorisation, because order does not matter. Since the prime factorisation of a number is unique except for the order of its factors.",
          "f": [
           "2.6",
           "2.10"
@@ -1525,20 +1525,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Prime factors may be repeated. Combining them in different ways gives infinitely many numbers. A game keeps adding prime factors. What can it keep making?",
+         "prompt": "Prime factors may repeat, and combining them in different ways gives new numbers. What can a game that keeps adding prime factors keep making?",
          "options": [
-          "It can make only finitely many different numbers.",
-          "It must make the same number on every turn.",
           "It can keep making infinitely many different numbers.",
-          "It can make only one different number."
+          "It can make only one different number however long it runs.",
+          "It must make exactly the same number on every single turn.",
+          "It can make only finitely many different numbers in total."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "It can make only one different number.": "This mistake assumes that only one number can result.",
-          "It can make only finitely many different numbers.": "This mistake assumes the possible numbers are few, not infinite.",
-          "It must make the same number on every turn.": "This mistake assumes every new combination gives the same number."
+          "It can make only finitely many different numbers in total.": "This treats the possible combinations as if they soon run out.",
+          "It must make exactly the same number on every single turn.": "Adding a prime factor changes the product, so the number changes.",
+          "It can make only one different number however long it runs.": "Different combinations of primes give different numbers, not just one."
          },
-         "explanation": "Combining primes differently gives infinitely many numbers.",
+         "explanation": "It can keep making infinitely many different numbers. Because prime factors may repeat and combining primes in different ways can produce infinitely many numbers.",
          "f": [
           "2.2",
           "2.3"
@@ -1554,7 +1554,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch1-l2-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -4519,9 +4519,9 @@
           "irrational",
           "quotient"
          ],
-         "prompt": "The quotient of a non-zero rational number and an irrational number is rational.",
+         "prompt": "Dividing a non-zero rational number by an irrational number gives a rational number.",
          "answer": false,
-         "explanation": "Good try! The quotient is irrational, not rational.",
+         "explanation": "This is false, because an irrational number stays irrational when it is divided by a non-zero rational number, so the quotient cannot be rational.",
          "src": [
           {
            "ch": 1,
@@ -5842,8 +5842,8 @@
          "answers": [
           "quadratic"
          ],
-         "hint": "Its highest power is y2.",
-         "explanation": "A degree-two polynomial is called a quadratic polynomial.",
+         "hint": "Look at the highest power of y.",
+         "explanation": "It is a quadratic polynomial, because its highest power is y2, and a degree-two polynomial is called quadratic rather than linear or cubic.",
          "src": [
           {
            "ch": 2,
@@ -9465,20 +9465,20 @@
           "deep",
           "use degree limit"
          ],
-         "prompt": "A game gives a quadratic zeroes -2, 0 and 2. What does the degree limit show?",
+         "prompt": "A game gives a quadratic the zeroes -2, 0 and 2. What does the degree limit show about this?",
          "options": [
-          "Three different zeroes are impossible for a quadratic.",
-          "Three different zeroes are required for a quadratic.",
-          "Three different zeroes are possible for a cubic.",
-          "Three different zeroes are possible for a quadratic."
+          "Three different zeroes are required for a quadratic polynomial.",
+          "Three different zeroes are possible for a quadratic polynomial.",
+          "Three different zeroes are possible for a cubic polynomial.",
+          "Three different zeroes are impossible for a quadratic."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Three different zeroes are possible for a quadratic.": "It confuses the quadratic's degree limit with the cubic's.",
-          "Three different zeroes are possible for a cubic.": "It confuses the quadratic case with the cubic case.",
-          "Three different zeroes are required for a quadratic.": "It thinks every quadratic must have three different zeroes."
+          "Three different zeroes are required for a quadratic polynomial.": "A quadratic may have two, one repeated, or no zeroes at all.",
+          "Three different zeroes are possible for a cubic polynomial.": "That is true for a cubic, but the game gave a quadratic.",
+          "Three different zeroes are possible for a quadratic polynomial.": "This ignores the degree limit of at most two zeroes."
          },
-         "explanation": "A degree-2 polynomial has at most two zeroes.",
+         "explanation": "Three different zeroes are impossible for a quadratic. Because a polynomial of degree n has at most n zeroes, so a quadratic can have at most two zeroes.",
          "f": [
           "4.8",
           "4.10"
@@ -16176,20 +16176,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Two railway lines cross at one station. Their graph is a pair of linear equations. What is the solution, and what kind of pair is it?",
+         "prompt": "Two railway lines cross at one station, and their graph is a pair of linear equations. What is the solution, and what kind of pair is it?",
          "options": [
+          "No solutions because the two lines are separate; the pair is inconsistent.",
           "One solution on each line; the pair is dependent and inconsistent.",
-          "One solution at the crossing point; the pair is consistent.",
           "Many solutions because every crossing point counts; the pair is dependent.",
-          "No solutions because the two lines are separate; the pair is inconsistent."
+          "One solution at the crossing point; the pair is consistent."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "No solutions because the two lines are separate; the pair is inconsistent.": "This mistake treats crossing lines as parallel lines without a common point.",
-          "Many solutions because every crossing point counts; the pair is dependent.": "This mistake treats one crossing as if it contained many solutions.",
-          "One solution on each line; the pair is dependent and inconsistent.": "This mistake creates two solutions and wrongly calls the pair dependent."
+          "One solution on each line; the pair is dependent and inconsistent.": "The crossing point is one shared solution, not one solution per line.",
+          "Many solutions because every crossing point counts; the pair is dependent.": "Intersecting lines cross once, so they do not give many solutions.",
+          "No solutions because the two lines are separate; the pair is inconsistent.": "Crossing lines share a point, unlike parallel lines with no solution."
          },
-         "explanation": "The crossing gives one unique solution.",
+         "explanation": "One solution at the crossing point; the pair is consistent. Because intersecting lines meet once and give one unique solution that satisfies both equations.",
          "f": [
           "6.1",
           "6.2",
@@ -16269,20 +16269,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Two fences run beside each other and never meet. Their graph is a pair of linear equations. What happens when we solve the pair?",
+         "prompt": "Two fences run beside each other and never meet, and their graph is a pair of linear equations. What happens when we solve the pair?",
          "options": [
-          "One solution, because the parallel pair is consistent.",
-          "Many solutions, because the parallel pair is dependent.",
+          "Many solutions, because the parallel pair is dependent and overlaps.",
           "No solution, because the parallel pair is inconsistent.",
-          "One solution on each line, because the pair is dependent."
+          "One solution, because the parallel pair is consistent and meets once.",
+          "One solution on each line, because the pair is dependent in parts."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "One solution, because the parallel pair is consistent.": "This mistake treats parallel lines as intersecting lines with one solution.",
-          "Many solutions, because the parallel pair is dependent.": "This mistake treats parallel lines as coincident lines with many solutions.",
-          "One solution on each line, because the pair is dependent.": "This mistake gives each parallel line a separate solution and calls it dependent."
+          "One solution, because the parallel pair is consistent and meets once.": "Parallel lines never meet, so they cannot give one common solution.",
+          "Many solutions, because the parallel pair is dependent and overlaps.": "Many solutions come from coincident lines, not from parallel lines.",
+          "One solution on each line, because the pair is dependent in parts.": "A solution must satisfy both equations, not just one line each."
          },
-         "explanation": "Parallel lines have no common solution.",
+         "explanation": "No solution, because the parallel pair is inconsistent. Parallel lines never meet, so there is no common point that can satisfy both equations at once.",
          "f": [
           "6.1",
           "6.7",
@@ -16313,20 +16313,20 @@
           "deep",
           "choose method"
          ],
-         "prompt": "Two equations contain x and y. We want one variable to disappear first. Which method should we use, and why?",
+         "prompt": "Two equations contain x and y, and we want one variable to disappear first. Which method should we use?",
          "options": [
-          "Draw the two lines and find where they cross.",
+          "Check every point on one line against the other line.",
           "Replace one variable with an expression from the other equation.",
-          "Check every point on one line for another line.",
-          "Combine the equations to remove one variable first."
+          "Use elimination, combining the equations to remove one variable.",
+          "Draw the two lines and find where they cross each other."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Replace one variable with an expression from the other equation.": "This is substitution because it replaces one variable with an expression.",
-          "Draw the two lines and find where they cross.": "This finds a crossing but does not remove a variable first.",
-          "Check every point on one line for another line.": "This checks points but does not remove a variable first."
+          "Draw the two lines and find where they cross each other.": "That is the graphical method; it does not remove a variable first.",
+          "Replace one variable with an expression from the other equation.": "That describes substitution, not a method that removes a variable first.",
+          "Check every point on one line against the other line.": "Checking points does not remove either variable from the equations."
          },
-         "explanation": "Elimination removes one variable first.",
+         "explanation": "Use elimination, combining the equations to remove one variable. Because elimination removes one variable first, while substitution replaces a variable with an expression instead.",
          "f": [
           "6.1",
           "6.10"
@@ -20156,10 +20156,11 @@
          ],
          "prompt": "The discriminant of 2x² – 4x + 3 = 0 is ______.",
          "answers": [
-          "–8"
+          "–8",
+          "-8"
          ],
          "hint": "Use a = 2, b = –4 and c = 3.",
-         "explanation": "For this equation, b² – 4ac equals –8.",
+         "explanation": "The discriminant is –8, because b² – 4ac with a = 2, b = –4 and c = 3 gives 16 – 24, which equals –8.",
          "src": [
           {
            "ch": 4,
@@ -20313,20 +20314,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A school puzzle uses a quadratic equation. Its discriminant is greater than zero. How many real roots can it have?",
+         "prompt": "A school puzzle uses a quadratic equation whose discriminant is greater than zero. How many real roots does it have?",
          "options": [
-          "It has two equal real roots.",
           "It has two distinct real roots.",
-          "It has exactly one real root.",
-          "It has no real roots."
+          "It has two equal real roots instead.",
+          "It has no real roots at all here.",
+          "It has exactly one real root only."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "It has two equal real roots.": "You used the equal-roots rule, but the discriminant is greater than zero.",
-          "It has no real roots.": "You used the less-than-zero rule, but the discriminant is greater than zero.",
-          "It has exactly one real root.": "You counted two distinct roots as one root."
+          "It has two equal real roots instead.": "Equal roots need a discriminant of exactly zero, not above zero.",
+          "It has exactly one real root only.": "Two distinct roots are two roots, not a single root.",
+          "It has no real roots at all here.": "No real roots need a discriminant below zero, not above it."
          },
-         "explanation": "Greater than zero gives two distinct real roots.",
+         "explanation": "It has two distinct real roots. Because a discriminant greater than zero gives two distinct real roots, while a discriminant of zero would give equal roots.",
          "f": [
           "5.2",
           "5.3",
@@ -23248,17 +23249,17 @@
          "prompt": "At a bank, the savings amounts are ₹10,000, ₹12,500, ₹15,625 and ₹19,531.25. The rule says the amount becomes five times itself every three years. Does the list follow that rule?",
          "options": [
           "The rule and the listed amounts do not match.",
-          "The rule and the listed amounts match exactly.",
-          "The first two amounts prove every later amount.",
-          "The 12-year amount follows the five-times rule."
+          "The rule and the listed amounts match exactly at every step.",
+          "The first two amounts prove every later amount in the list.",
+          "The 12-year amount follows the five-times rule as stated."
          ],
          "answer": 0,
          "why": {
-          "The rule and the listed amounts match exactly.": "Wrong: it overlooks the mismatch between the rule and amounts.",
-          "The first two amounts prove every later amount.": "Wrong: two amounts cannot prove every later amount.",
-          "The 12-year amount follows the five-times rule.": "Wrong: even the first change does not multiply by five."
+          "The rule and the listed amounts match exactly at every step.": "The first change is not five times, so they cannot match exactly.",
+          "The first two amounts prove every later amount in the list.": "Two amounts cannot prove a rule that the first change already breaks.",
+          "The 12-year amount follows the five-times rule as stated.": "The rule fails at the first change, before any later amount."
          },
-         "explanation": "Correct: ₹12,500 is not five times ₹10,000.",
+         "explanation": "The rule and the listed amounts do not match. Because five times ₹10,000 is not ₹12,500, so the very first change already breaks the five-times rule.",
          "f": [
           "1.7",
           "1.8"
@@ -26488,20 +26489,20 @@
           "deep",
           "find term"
          ],
-         "prompt": "The game scores are 3, 4, 5, 6, 7 and so on. What is the score in the sixth round?",
+         "prompt": "The game scores are 3, 4, 5, 6, 7 and so on, rising by the same amount each round. What is the score in the sixth round?",
          "options": [
           "5 points",
-          "7 points",
           "8 points",
-          "6 points"
+          "6 points",
+          "7 points"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "5 points": "Eight points is right because the sixth score follows 7.",
-          "6 points": "Five points is only the third score.",
-          "7 points": "Six points is only the fourth score."
+          "5 points": "5 points is only the third score in the sequence.",
+          "7 points": "7 points is only the fifth score, one round too early.",
+          "6 points": "6 points is only the fourth score in the sequence."
          },
-         "explanation": "Seven points is only the fifth score.",
+         "explanation": "The sixth score is 8 points, because the scores rise by one each round: 3, 4, 5, 6, 7 and then 8 in the sixth round.",
          "f": [
           "4.4",
           "4.11"
@@ -31804,20 +31805,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "A polygon and its shadow are compared. Which checks show similarity?",
+         "prompt": "A polygon and its shadow are compared. Which pair of checks shows that they are similar?",
          "options": [
-          "Different corresponding angles and unrelated side ratios.",
-          "Equal corresponding angles and proportional corresponding sides.",
-          "Equal corresponding angles but different side ratios.",
-          "Matching names and different corresponding sizes."
+          "Equal corresponding angles but clearly different corresponding side ratios.",
+          "Different corresponding angles and completely unrelated side ratios.",
+          "Matching names and different corresponding sizes in the shadow.",
+          "Equal corresponding angles and proportional corresponding sides."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Matching names and different corresponding sizes.": "Names do not show equal angles or proportional sides.",
-          "Different corresponding angles and unrelated side ratios.": "Different angles and unrelated sides fail both similarity conditions.",
-          "Equal corresponding angles but different side ratios.": "Equal angles alone do not give the required side ratio."
+          "Different corresponding angles and completely unrelated side ratios.": "Both checks fail: angles differ and sides share no ratio.",
+          "Equal corresponding angles but clearly different corresponding side ratios.": "Equal angles alone are not enough without proportional sides.",
+          "Matching names and different corresponding sizes in the shadow.": "Names prove nothing; angles and side ratios are the checks."
          },
-         "explanation": "Both conditions match the facts for similar polygons.",
+         "explanation": "Equal corresponding angles and proportional corresponding sides. Because similar polygons have equal corresponding angles and their corresponding sides stay in the same ratio.",
          "f": [
           "2.1",
           "2.2",
@@ -33990,9 +33991,9 @@
           "notation",
           "vertices"
          ],
-         "prompt": "Similarity notation can use any matching of vertices.",
+         "prompt": "Similarity notation can match the vertices in any order at all.",
          "answer": false,
-         "explanation": "Similarity notation must show the correct correspondence of vertices.",
+         "explanation": "This is false, because similarity notation must show the correct correspondence of vertices, so matching them in any order would name the wrong corresponding parts.",
          "src": [
           {
            "ch": 6,
@@ -63499,17 +63500,17 @@
           "circle area"
          ],
          "title": "Whole-circle areas",
-         "prompt": "The major and minor segments together have the area of the whole circle.",
+         "prompt": "The major segment and the minor segment together fill the whole circle.",
          "answer": true,
-         "explanation": "The two segments share the whole circle's area.",
+         "explanation": "This is true, because the major and minor segments together fill the whole circle, so their areas add up to the area of the whole circle.",
          "src": [
           {
            "ch": 11,
            "p": 156
           }
          ],
-         "anchor": "mathematics-g10-ch11-l4-a1",
-         "focus": 2
+         "anchor": "mathematics-g10-ch11-l4-a6",
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -76544,20 +76545,20 @@
           "deep",
           "choose"
          ],
-         "prompt": "A club wants a typical member’s amount. One member gives a huge amount. Which measure fits best?",
+         "prompt": "A club wants a typical member's amount, but one member gives a huge amount. Which measure fits best?",
          "options": [
-          "The modal amount",
-          "The arithmetic mean",
-          "The popular amount",
-          "The median amount"
+          "The most popular amount in the club",
+          "The modal amount given by most members",
+          "The median amount",
+          "The arithmetic mean of all the amounts"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The arithmetic mean": "The huge amount can move the mean away from a typical amount.",
-          "The modal amount": "This fits popularity, but the club needs a typical amount.",
-          "The popular amount": "Popularity is not what the club asked the measure to show."
+          "The modal amount given by most members": "The mode shows the most frequent amount, not a typical middle amount.",
+          "The arithmetic mean of all the amounts": "The huge amount pulls the mean away from a typical value.",
+          "The most popular amount in the club": "Popularity is the mode's job, not the typical-value job here."
          },
-         "explanation": "The median is suitable when extremes exist.",
+         "explanation": "The median amount fits best, because extreme values can change the mean, so the median is more suitable when a typical value is needed.",
          "f": [
           "6.7",
           "6.8",
@@ -76632,20 +76633,20 @@
           "deep",
           "calculate"
          ],
-         "prompt": "Using 3Median = Mode + 2Mean, which expression gives the median?",
+         "prompt": "The relationship is 3Median = Mode + 2Mean. Which expression gives the median on its own?",
          "options": [
           "Divide Mode plus 2Mean by 3",
+          "Divide Mode plus Mean by 2 instead",
           "Subtract Mode and 2Mean from 3Median",
-          "Add 3Median, Mode, and 2Mean",
-          "Divide Mode plus Mean by 2"
+          "Add 3Median, Mode, and 2Mean together"
          ],
          "answer": 0,
          "why": {
-          "Add 3Median, Mode, and 2Mean": "This adds terms without isolating Median.",
-          "Divide Mode plus Mean by 2": "This wrongly drops the coefficient 2 from Mean.",
-          "Subtract Mode and 2Mean from 3Median": "This wrongly subtracts 2Mean instead of adding it."
+          "Subtract Mode and 2Mean from 3Median": "Subtracting terms does not undo the multiplication by 3.",
+          "Add 3Median, Mode, and 2Mean together": "Adding everything together never isolates Median on one side.",
+          "Divide Mode plus Mean by 2 instead": "This drops the coefficient 2 on Mean and divides by the wrong number."
          },
-         "explanation": "It isolates Median in the relationship.",
+         "explanation": "Divide Mode plus 2Mean by 3, because dividing both sides of 3Median = Mode + 2Mean by 3 leaves Median alone on the left-hand side.",
          "f": [
           "6.12"
          ],
@@ -79868,20 +79869,20 @@
           "deep",
           "Predict outcomes"
          ],
-         "prompt": "A bag holds one ball of each of three colours. One ball is taken out. What can we say about the results?",
+         "prompt": "A bag holds one ball of each of three colours, and one ball is taken out. What can we say about the results?",
          "options": [
-          "There are three possible outcomes, but one colour is more likely.",
-          "There are three possible outcomes, but none is equally likely.",
-          "There is one possible outcome because only one ball is taken.",
-          "There are three equally likely outcomes, one for each colour."
+          "There are three possible outcomes, but none of them is equally likely.",
+          "There are three equally likely outcomes, one for each colour.",
+          "There is one possible outcome because only one ball is taken out.",
+          "There are three possible outcomes, but one colour is more likely than others."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "There are three possible outcomes, but one colour is more likely.": "This mistake ignores the equal chance of each colour.",
-          "There is one possible outcome because only one ball is taken.": "This mistake confuses taking one ball with having one result.",
-          "There are three possible outcomes, but none is equally likely.": "This mistake ignores the equal chance of each colour."
+          "There are three possible outcomes, but one colour is more likely than others.": "With one ball of each colour, no colour is more likely.",
+          "There are three possible outcomes, but none of them is equally likely.": "Each colour appears once, so the three outcomes are equally likely.",
+          "There is one possible outcome because only one ball is taken out.": "Taking one ball still leaves three possible colours it could be."
          },
-         "explanation": "The three colours are equally likely.",
+         "explanation": "There are three equally likely outcomes, one for each colour. Because the bag holds one ball of each colour and each ball is equally likely to be taken.",
          "f": [
           "3.4",
           "3.5"
@@ -79946,20 +79947,20 @@
           "deep",
           "Check reasoning"
          ],
-         "prompt": "A child rolls a die. A prize is given for a number less than or equal to 4. Which choice explains this event?",
+         "prompt": "A prize is given when a die shows a number less than or equal to 4. Which choice explains this event correctly?",
          "options": [
-          "It has two favourable outcomes, so it is not elementary.",
           "It has four favourable outcomes, so it is not elementary.",
-          "It has four favourable outcomes, so it is elementary.",
-          "It has two favourable outcomes, so it is elementary."
+          "It has two favourable outcomes, so it is not elementary at all.",
+          "It has four favourable outcomes, so it is elementary after all.",
+          "It has two favourable outcomes, so it is elementary after all."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "It has two favourable outcomes, so it is not elementary.": "This mistake uses the count for the other die event.",
-          "It has four favourable outcomes, so it is elementary.": "This mistake forgets that four outcomes are not elementary.",
-          "It has two favourable outcomes, so it is elementary.": "This mistake uses the wrong count and definition."
+          "It has two favourable outcomes, so it is not elementary at all.": "Two is the count for greater than 4, not for less than or equal to 4.",
+          "It has four favourable outcomes, so it is elementary after all.": "Four outcomes cannot be elementary, since elementary means one outcome.",
+          "It has two favourable outcomes, so it is elementary after all.": "This uses the wrong count and the wrong meaning of elementary."
          },
-         "explanation": "The event has four favourable outcomes.",
+         "explanation": "It has four favourable outcomes, so it is not elementary. Because an elementary event has only one outcome and this event matches four different die results.",
          "f": [
           "3.10",
           "3.11"
@@ -81129,10 +81130,11 @@
          ],
          "prompt": "Tossing two coins gives ______ possible outcomes.",
          "answers": [
-          "4"
+          "4",
+          "four"
          ],
          "hint": "Count the listed pairs of heads and tails.",
-         "explanation": "The outcomes are head-head, head-tail, tail-head and tail-tail.",
+         "explanation": "There are 4 possible outcomes, because two coins can land as head-head, head-tail, tail-head or tail-tail, and those are four different pairs.",
          "src": [
           {
            "ch": 14,
