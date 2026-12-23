@@ -1,0 +1,42 @@
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch3-l3",
+ "id": "science-g7-ch3-l3-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "LED A has its short wire attached to the negative terminal. LED B has its long wire attached there. Which LED is correct?",
+  "options": [
+   "LED B is connected correctly.",
+   "Neither LED is connected correctly.",
+   "Both LEDs are connected correctly.",
+   "LED A is connected correctly."
+  ],
+  "answer": 3,
+  "explanation": "An LED's negative terminal is attached to its shorter wire.",
+  "why": {
+   "Both LEDs are connected correctly.": "Only LED A follows the shorter-wire rule for the negative terminal.",
+   "LED B is connected correctly.": "The negative terminal uses the shorter wire, not the longer one.",
+   "Neither LED is connected correctly.": "LED A follows the rule, so this claim is wrong."
+  }
+ },
+ "after": {
+  "prompt": "LED A has its short wire at the negative terminal. LED B has its long wire there. Which is correct?",
+  "options": [
+   "Both LEDs are connected correctly here.",
+   "Neither LED is connected correctly here.",
+   "LED A is connected correctly here.",
+   "LED B is connected correctly here."
+  ],
+  "answer": 2,
+  "explanation": "LED A is correct because an LED's negative terminal joins its shorter wire, while LED B wrongly uses the longer wire there.",
+  "why": {
+   "Both LEDs are connected correctly here.": "Only the LED using its shorter wire at the negative terminal is correct.",
+   "Neither LED is connected correctly here.": "LED A follows the shorter-wire rule, so one of them is correct.",
+   "LED B is connected correctly here.": "LED B uses the longer wire, but the negative terminal needs the shorter one."
+  }
+ },
+ "why": "Old feedback restated the rule; new explanation applies it to both LEDs."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch3-l2",
+ "id": "science-g7-ch3-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A working torch gets another cell. What energy change should be expected?",
+  "options": [
+   "The new cell will have two positive terminals after joining.",
+   "The torch will stop working because more cells were joined.",
+   "The torch must lose energy because one more cell was joined.",
+   "The torch can work for longer or receive more energy."
+  ],
+  "answer": 3,
+  "explanation": "Joining more cells provides energy for longer or gives more energy.",
+  "why": {
+   "The torch must lose energy because one more cell was joined.": "This mistake thinks joining cells reduces the energy available.",
+   "The torch will stop working because more cells were joined.": "This mistake thinks joined cells cannot provide energy to a circuit.",
+   "The new cell will have two positive terminals after joining.": "This mistake forgets that every cell has only one positive terminal."
+  }
+ },
+ "after": {
+  "prompt": "A working torch is fitted with an extra cell joined correctly. What should be expected?",
+  "options": [
+   "The torch can work longer or get more energy.",
+   "The torch must stop because cells were joined.",
+   "The new cell gains two positive terminals now.",
+   "The torch must lose energy from joining cells."
+  ],
+  "answer": 0,
+  "explanation": "Joining more cells can provide energy for longer or give more energy, so the torch may work longer or receive more energy.",
+  "why": {
+   "The torch must stop because cells were joined.": "Joined cells still supply energy; joining them does not stop the circuit.",
+   "The new cell gains two positive terminals now.": "Each cell keeps one positive and one negative terminal after joining.",
+   "The torch must lose energy from joining cells.": "Joining cells adds energy rather than taking energy away."
+  }
+ },
+ "why": "Old explanation was a bare restatement; new options are balanced and feedback gives the reason."
+}

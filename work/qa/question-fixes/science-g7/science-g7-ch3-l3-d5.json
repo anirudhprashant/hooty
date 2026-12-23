@@ -1,0 +1,42 @@
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch3-l3",
+ "id": "science-g7-ch3-l3-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child claims every torch lamp has a thin filament that glows. Which lamp shows the claim is wrong?",
+  "options": [
+   "A torch lamp with a glowing thin wire.",
+   "An old torchlight with an incandescent lamp.",
+   "A torch lamp made with an LED.",
+   "A torch lamp held by two thick wires."
+  ],
+  "answer": 2,
+  "explanation": "LEDs have no filaments, so this lamp breaks the claim.",
+  "why": {
+   "A torch lamp with a glowing thin wire.": "A glowing thin wire is a filament, so it supports the claim.",
+   "An old torchlight with an incandescent lamp.": "An incandescent lamp does have a filament, so it supports the claim.",
+   "A torch lamp held by two thick wires.": "Two thick wires support a filament in an incandescent lamp."
+  }
+ },
+ "after": {
+  "prompt": "A child claims every torch lamp has a thin glowing filament. Which lamp proves the claim wrong?",
+  "options": [
+   "An old torchlight with an incandescent lamp.",
+   "A torch lamp made with an LED inside it.",
+   "A torch lamp with a glowing thin wire.",
+   "A lamp held up by two thick wires."
+  ],
+  "answer": 1,
+  "explanation": "An LED torch lamp proves the claim wrong because LEDs have no filaments, even though incandescent lamps glow through a thin filament wire.",
+  "why": {
+   "An old torchlight with an incandescent lamp.": "An incandescent lamp has a filament, so it supports the claim.",
+   "A torch lamp with a glowing thin wire.": "A glowing thin wire is a filament, so it supports the claim.",
+   "A lamp held up by two thick wires.": "Thick wires support a filament in an incandescent lamp."
+  }
+ },
+ "why": "Old explanation was terse; new feedback contrasts LED and incandescent lamps."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch3-l5",
+ "id": "science-g7-ch3-l5-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "An LED triangle points backwards. How should a child fix it?",
+  "options": [
+   "Point the triangle in the direction of current flow.",
+   "Replace the triangle with a gap from an OFF switch.",
+   "Replace the triangle with the cell's long positive line.",
+   "Point the triangle against the direction of current flow."
+  ],
+  "answer": 0,
+  "explanation": "The triangle points in the direction of current flow.",
+  "why": {
+   "Point the triangle against the direction of current flow.": "This reverses the meaning of the triangle's pointing direction.",
+   "Replace the triangle with the cell's long positive line.": "This confuses the LED triangle with the cell's terminal symbol.",
+   "Replace the triangle with a gap from an OFF switch.": "This confuses the LED triangle with the OFF switch symbol."
+  }
+ },
+ "after": {
+  "prompt": "In a circuit diagram, an LED triangle points backwards. How should it be drawn?",
+  "options": [
+   "Pointing against the direction of current flow.",
+   "Pointing along the direction of current flow.",
+   "Replaced by the cell's long positive line.",
+   "Replaced by a gap like an OFF switch."
+  ],
+  "answer": 1,
+  "explanation": "The LED triangle should point along the direction of current flow, because that is what the triangle in its symbol shows.",
+  "why": {
+   "Pointing against the direction of current flow.": "That reverses the meaning of the triangle in the LED symbol.",
+   "Replaced by the cell's long positive line.": "The long line belongs to a cell symbol, not an LED.",
+   "Replaced by a gap like an OFF switch.": "A gap belongs to an OFF switch, not an LED symbol."
+  }
+ },
+ "why": "Old feedback restated the symbol rule; new version separates LED, cell and switch symbols."
+}

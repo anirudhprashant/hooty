@@ -1,0 +1,42 @@
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch3-l5",
+ "id": "science-g7-ch3-l5-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A working circuit has an OFF switch. What happens to the lamp?",
+  "options": [
+   "The lamp stays on because the circuit remains closed.",
+   "The lamp flashes because current passes through the gap.",
+   "The lamp stays dim because some current still passes.",
+   "The lamp goes off because a gap stops current."
+  ],
+  "answer": 3,
+  "explanation": "OFF leaves a gap that prevents current.",
+  "why": {
+   "The lamp stays on because the circuit remains closed.": "This mistakes OFF for ON, which has a closed circuit.",
+   "The lamp flashes because current passes through the gap.": "This mistakes a gap for a path that lets current through.",
+   "The lamp stays dim because some current still passes.": "This wrongly assumes some current can pass through a gap."
+  }
+ },
+ "after": {
+  "prompt": "A lamp circuit is switched OFF. What happens to the lamp, and why?",
+  "options": [
+   "It stays on because the circuit stays closed.",
+   "It flashes because current jumps the gap.",
+   "It stays dim because some current passes.",
+   "It goes off because a gap stops current."
+  ],
+  "answer": 3,
+  "explanation": "The lamp goes off because an OFF switch leaves a gap in the circuit, so current cannot flow through the lamp.",
+  "why": {
+   "It stays on because the circuit stays closed.": "OFF leaves a gap; ON is the position that closes the circuit.",
+   "It flashes because current jumps the gap.": "A gap stops current rather than letting it jump across.",
+   "It stays dim because some current passes.": "The gap stops the current, so the lamp does not stay dim."
+  }
+ },
+ "why": "Old explanation was a fragment; new feedback gives the full gap-and-current reason."
+}
