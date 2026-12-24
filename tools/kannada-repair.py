@@ -1804,6 +1804,9 @@ def report(slug=None):
     print(f'why they wait ({len(corpus())} words in the corpus):')
     for kind, count in why.most_common():
         print(f'  {count:4} {kind}')
+    if why.get('ok'):
+        print(f'  {why["ok"]} read clean already: --apply puts them back, and ktbs-book re-parks them on every '
+              f'cut because its own line test refuses them (defect #514)')
     if unproven:
         print('  the words no book prints, most common first (a glyph override cannot make these read):')
         for detail, count in unproven.most_common(8):
@@ -2023,7 +2026,7 @@ def write_pages(fixes):
     wanted = {}
     for book, text, candidate in fixes:
         wanted.setdefault(book, {})[' '.join(text.split())] = candidate
-    written = 0
+    written = present = 0
     for book, table in wanted.items():
         for page in sorted(glob.glob(f'{ROOT}/work/kn/{book}/*.txt')):
             with open(page, encoding='utf-8') as handle:
@@ -2036,11 +2039,16 @@ def write_pages(fixes):
                     changed = True
                     written += 1
                 else:
+                    if key in table:
+                        # The page already prints exactly the line the repair accepted. Nothing to write,
+                        # but it is not a missing page either: ktbs-book parked it for its own line test
+                        # (defect #514), so the next cut will park it again whatever this lane writes.
+                        present += 1
                     out.append(line)
             if changed:
                 with open(page, 'w', encoding='utf-8') as handle:
                     handle.write('\n'.join(out) + '\n')
-    return written
+    return written, present
 
 
 def apply(slug=None, dry=False):
@@ -2166,10 +2174,13 @@ def apply(slug=None, dry=False):
             lesson['dropped_lines'] = len(keep)
             json.dump(lesson, open(path, 'w'), ensure_ascii=False, indent=1)
     if fixes and not dry:
-        written = write_pages(fixes)
+        written, present = write_pages(fixes)
         print(f'{written} of them written back into the page text, so the next cut keeps them')
-        if written != len(fixes):
-            print(f'  {len(fixes) - written} had no page line left to match: they live in the cut only')
+        if present:
+            print(f'  {present} were already on the page unchanged: the cut parked them for the line test in '
+                  f'ktbs-book, not for a glyph the repair rewrites (defect #514)')
+        if written + present != len(fixes):
+            print(f'  {len(fixes) - written - present} had no page line left to match: they live in the cut only')
     print(f'{repaired} lines put back, {remaining} still damaged'
           + (f', {keyed_left} clean-labelled lines still carry a font key' if keyed_left else ''))
     return remaining + keyed_left
