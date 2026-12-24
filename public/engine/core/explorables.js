@@ -5441,11 +5441,13 @@ export const WIDGETS = {
       kids.push(T(300, 62, `Pressure = ${v.force} N ÷ ${v.area} cm² = ${num(press, 1)} N per cm²`, { z: 18, w: 600, f: C.p }));
       kids.push(R(96, 254, 408, 34, '#FFFFFF', { r: 17, w: 2, s: '#D8C9AE' }));
       kids.push(T(300, 277, `${v.area} cm² touching the sand${v.area >= 10 ? ' · shares the push' : v.area <= 3 ? ' · presses hard' : ' · presses firmly'}`, { z: 18 }));
+      const areaWords = `${v.area} square centimetre${v.area === 1 ? '' : 's'}`;
+      const pressWords = `${num(press, 1)} newton${press === 1 ? '' : 's'} per square centimetre`;
       const say = press >= 60
-        ? `You are pushing with ${v.force} newtons on ${v.area} square centimetres, so the pressure is ${num(press, 1)} newtons per square centimetre. A small area makes the same push press much harder, which is why a nail goes in and a flat hand does not.`
+        ? `You are pushing with ${v.force} newtons on ${areaWords}, so the pressure is ${pressWords}. A small area makes the same push press much harder, which is why a nail goes in and a flat hand does not.`
         : press >= 15
-          ? `The pressure is ${v.force} divided by ${v.area}, about ${num(press, 1)} newtons per square centimetre. It sinks a little, and the sand holds it up.`
-          : `The same ${v.force} newtons is spread over ${v.area} square centimetres, so the pressure is only ${num(press, 1)} newtons per square centimetre. A wide area shares the push out, so it hardly sinks.`;
+          ? `The pressure is ${v.force} divided by ${v.area}, about ${pressWords}. It sinks a little, and the sand holds it up.`
+          : `The same ${v.force} newtons is spread over ${areaWords}, so the pressure is only ${pressWords}. A wide area shares the push out, so it hardly sinks.`;
       return { kids, say };
     },
   },
