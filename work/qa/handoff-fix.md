@@ -230,3 +230,32 @@ Facts 1.3/1.4 (yeast one cell; humans millions) unchanged and still cited; no ne
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #579, #572, #569, #570, #580, #566, #581, #583, #586, #589, #590, design #565/#567/#573/#592.
 
+
+## Terry drop 2026-12-24-fix-kannada-g2 - 2026-12-24T23:31:06Z (commit 1143639e)
+files: work/kannada-g2/ch04/ship/1.json
+# Fix #597 — kannada-g2 ch4-l1 checkpoint now answers how Bengaluru was born
+Changed one card only: restored concept `ch4-l1-a1` at the front of `work/kannada-g2/ch04/ship/1.json` (present in `draft/l1.json`, missing from ship, so the assembler rebuilt an a0 from facts 1.1-1.5); the other 8 activities are unchanged.
+Before: hook "ಬೆಂಗಳೂರು ನಗರ ಹೇಗೆ ಹುಟ್ಟಿತು ಎಂದು ತಿಳಿಯೋಣವೇ?" revealed "ಬೆಂಗಳೂರು ಈಗ ಕರ್ನಾಟಕದ ರಾಜಧಾನಿಯಾಗಿದೆ." with village key points — no forest birth, no dream.
+After: a1 body leads "ಬೆಂಗಳೂರು ನಗರ ಎರಡು ಹಳ್ಳಿಗಳ ನಡುವಿದ್ದ ಕಾಡಿನಲ್ಲಿ ಹುಟ್ಟಿತು." then the goddess dream repeated, ministers/elders calling it a good dream, and Kempegowda deciding to build; key points lead with the same three beats.
+Measured with the repo's own `checkpoint_text.choose()` (hook from reading.json): before, on the facts-rebuilt a0, answer matched the live pack exactly; after, on a1, answer is the birth sentence and points cover dream + decision.
+Live pack re-measured: `kannada-g2-ch4-l1-chk` still reveals the capital sentence and a0 is facts 1.1-1.3/1.4-1.5, so the defect is live as filed; #597 open, ranked 1 in verify-2026-12-24-2200.md.
+Facts 1.3-1.6 and 1.8-1.11 (forest, two villages, dream, decision) unchanged and still cited p.36; no new fact, number or unit added; no Latin-1 residue in the new text.
+JSON diff scope: activities 8 -> 9, only the inserted a1 differs; old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #595, #569, #583, #586, #581, #579, #572, #570, #589, #590, #587, #566, #580, #600, #601, design #598/#599.
+
+
+## Terry drop 2026-12-25-fix-hindi-g2 - 2026-12-24T23:31:08Z (commit b0cb904e)
+files: work/hindi-g2/ch01/ship/1.json
+# Fix #603 — hindi-g2 ch1-l1 checkpoint now says why Grandma is happy
+Changed one card only: `ch1-l1-a7` ("घर की बातें और खेल") in `work/hindi-g2/ch01/ship/1.json`; no other activity differs, count stays 9.
+Before: hook asked "दादी को नीमा आने पर क्यों खुशी होती है?" and revealed "दादी भी नीमा से खबू बातें करती हैं। दादी नीमा के आने का इतज़ार करती हैं। शाम को नीमा खेलने जाती है।" — never why.
+After: a7's waiting sentence is now "नीमा के आने पर दादी को खुशी होती है, क्योंकि उस समय घर पर सिर्फ़ दादी होती हैं और नीमा खाना खाते-खाते स्कूल की बातें सुनाती है।" and key point 2 states the same alone-at-home reason.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before answer matched the live pack exactly (99 chars, hook overlap 3); after answer is the new 127-character sentence (overlap 4, all hook content words), points now carry the reason.
+Live pack re-measured: `hindi-g2-ch1-l1-chk` still carries the old reveal, so the defect is live as filed; #603 open, ranked 1 in verify-2026-12-25-0300.md, ahead of #597 (drop already in hooty-lanes from the 22:45 pass).
+Facts 1.2/1.8 (घर पर सिर्फ़ दादी; खाना खाते-खाते स्कूल की बातें, p.2–3) unchanged and still cited; no new fact, number or unit added.
+Hindi checks: `hindi-scan.py --book hindi-g2` over a simulated fixed pack (live pack, a7 body/keyPoints and chk answer/points swapped in this lesson only) prints "nothing to fix, total: 0 lessons" (rc 0). `text-gate.py --self-test` fails rc 1 on the unmodified main tool copies too (word matcher leaves दसूरी/दनिया unchanged) — pre-existing, untouched by this pass; the gate itself was not edited.
+JSON diff scope: only activities[6] body and keyPoints[1] differ; that key point no longer carries one "खबू" (#604), which otherwise remains in the a7 body and elsewhere, unclaimed here.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #597 (drop pending), #595, #569, #598/#599 (design hook pictures), #583, #586, #581, #579, #572, #570, #589, #604, #605, #606, #590, #601, #600, #587, #566, #580, #607.
+

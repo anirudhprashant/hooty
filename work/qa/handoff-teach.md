@@ -237,3 +237,18 @@ files: work/plain/class6-sst.json, work/sst6/ch08/deep.json, work/sst6/ch08/ship
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01 and ch09-ch11, ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27, ch13 27; ch12 has 2 left from work/plain); next teach pass can take ch11 or ch13 the same way.
 
+
+## Terry drop 2026-12-25-teach-class6-sst - 2026-12-24T23:31:08Z (commit 83eec59e)
+files: work/plain/class6-sst.json, work/sst6/ch11/deep.json, work/sst6/ch11/ship/1.json, work/sst6/ch11/ship/6.json, work/sst6/ch11/ship/boss.json
+# teach — 2026-12-25-teach-class6-sst (#16 tone leak, ch11 only)
+- Queue head #16 (class6-sst); live pack scan today: 129 leaking MCQs book-wide, ch11 next smallest remaining chapter at 24/47 live (ch01 hand-assembled, 5). One pass = one chapter.
+- Changed 5 files: work/sst6/ch11/deep.json, ship/1.json, ship/6.json, ship/boss.json, work/plain/class6-sst.json. 28 questions repaired (20 deep incl. 6 case extras, 7 ship, 1 plain override card ch11-l2-a8); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without while the key had none, e.g. "They matter only when villages become towns", "It is a council that only keeps records", plain "Secretaries leave meetings without being called".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "They matter when villages grow into towns", "It is a council that keeps records", "Secretaries stop calling meetings"; why lines rewritten to match the new option text.
+- Also realigned misaligned why lines in touched deep questions (water case, Patwari case, Tarangfal, Hiware Bazar drought, State A/B, Samiti plans) that described a different option.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch11 ship+deep sources: 27 leaking MCQs of 52 before, 0 after; live ch11 reads 24 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio 1.31; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical; plain file has exactly one card changed.
+- Looked at: lesson concept text for ch11 l1–l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01 and ch09, ch10, ch13 of class6-sst still leak (live ch09 34, ch10 27, ch13 26; ch12 has 2 left from work/plain, ch03/ch04/ch05 a few); next teach pass can take ch13 the same way.
+
