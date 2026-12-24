@@ -207,3 +207,18 @@ files: work/sst6/ch07/deep.json, work/sst6/ch07/ship/1.json, work/sst6/ch07/ship
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01 and ch08-ch13 of class6-sst still leak (live ch09 34, ch10 27, ch13 26 worst; ch12 next smallest at 22); next teach pass can take another chapter the same way.
 
+
+## Terry drop 2026-12-24-teach-class6-sst-2 - 2026-12-24T05:30:47Z (commit c9edb221)
+files: work/sst6/ch12/deep.json, work/sst6/ch12/ship/1.json, work/sst6/ch12/ship/4.json, work/sst6/ch12/ship/6.json, work/sst6/ch12/ship/boss.json
+# teach — 2026-12-24-teach-class6-sst-2 (#16 tone leak, ch12 only)
+- Queue head #16 (class6-sst); live pack scan today: 175 leaking MCQs book-wide, ch12 next smallest leaking chapter at 22/51 live (ch01 hand-assembled, 5). One pass = one chapter.
+- Changed 5 files: work/sst6/ch12/deep.json, ship/1.json, ship/4.json, ship/6.json, ship/boss.json. 23 questions repaired (7 ship, 12 deep, 4 case extras); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without while the key had none, e.g. "Only rural areas need complex governance", "Every State must use exactly the same method", "They only came because they knew every person inside".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Rural areas need more complex governance than urban areas", "States use exactly the same method for ward work", "They came because they knew the people inside the house"; why lines rewritten to match.
+- Also realigned swapped why lines in deep 1-case q0 (Union Government / information-after-decisions) and positional why lines in deep 1 q0.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch12 ship+deep+case sources: 23 leaking MCQs of 57 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.30; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch12 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01, ch08-ch11 and ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27, ch13 27, ch08 26); next teach pass can take ch08 the same way.
+
