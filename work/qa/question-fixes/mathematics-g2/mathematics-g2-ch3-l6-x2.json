@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch3-exam",
+ "id": "mathematics-g2-ch3-l6-x2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "After throwing two dice, what should the pupil do according to the Bingo rule?",
+  "options": [
+   "Find their sum and cross a matching grid number.",
+   "Fill the grid again before finding the sum.",
+   "Cross any grid number without checking the sum.",
+   "Cross the two dice without finding their sum."
+  ],
+  "answer": 0,
+  "explanation": "The dice sum determines which number is crossed.",
+  "why": {
+   "Cross the two dice without finding their sum.": "The rule requires finding the sum first.",
+   "Cross any grid number without checking the sum.": "The crossed number must match the sum.",
+   "Fill the grid again before finding the sum.": "The grid is already filled with numbers from 2 to 12."
+  }
+ },
+ "after": {
+  "prompt": "In Bingo, you throw two dice. What do you do next?",
+  "options": [
+   "Cross any number on the grid.",
+   "Fill the whole grid once more.",
+   "Find the sum, cross that number.",
+   "Cross both dice numbers separately."
+  ],
+  "answer": 2,
+  "explanation": "Find the sum, cross that number is right because the Bingo rule uses the total of the two dice, so only the matching grid number is crossed.",
+  "why": {
+   "Cross any number on the grid.": "The crossed number must match the dice total, not any number.",
+   "Fill the whole grid once more.": "The grid is already filled before the dice are thrown.",
+   "Cross both dice numbers separately.": "Bingo uses the sum, not each dice number on its own."
+  }
+ },
+ "why": "Old correct option was longest and feedback gave no reason; new card explains the sum rule."
+}

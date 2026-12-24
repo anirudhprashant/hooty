@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch2-l4",
+ "id": "mathematics-g2-ch2-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "The one-corner objects were named first. The no-corner objects were named next. Which group should be named last?",
+  "options": [
+   "The objects with most edges.",
+   "The objects with three corners.",
+   "The objects with one corner.",
+   "The objects with no corners."
+  ],
+  "answer": 1,
+  "explanation": "The three-corner group is the remaining group that must be named.",
+  "why": {
+   "The objects with one corner.": "The one-corner group was already named.",
+   "The objects with no corners.": "The no-corner group was already named.",
+   "The objects with most edges.": "Objects with most edges are not a required naming group."
+  }
+ },
+ "after": {
+  "prompt": "One-corner and no-corner groups are named. Which group is left?",
+  "options": [
+   "Objects with one corner again.",
+   "Objects with three corners next.",
+   "Objects with no corners again.",
+   "Objects with most edges instead."
+  ],
+  "answer": 1,
+  "explanation": "Objects with three corners next is right because one-corner and no-corner objects are already named, so the three-corner group is the one still left to name.",
+  "why": {
+   "Objects with one corner again.": "That group was named first, so it is not left.",
+   "Objects with no corners again.": "That group was named next, so it is not left.",
+   "Objects with most edges instead.": "The groups are sorted by corners, not by most edges."
+  }
+ },
+ "why": "Old correct option was longest and feedback gave no reason; new card explains elimination of the named groups."
+}

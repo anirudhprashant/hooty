@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch8-l3",
+ "id": "mathematics-g2-ch8-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A tailor needs four buttons for each shirt. There are seven shirts. How many buttons are needed?",
+  "options": [
+   "Thirty-two buttons in all",
+   "Twenty-four buttons in all",
+   "Twenty-eight buttons in all",
+   "Eleven buttons in all"
+  ],
+  "answer": 2,
+  "explanation": "Four buttons on each of seven shirts make twenty-eight.",
+  "why": {
+   "Eleven buttons in all": "This mistake adds seven shirts and four buttons.",
+   "Twenty-four buttons in all": "This mistake leaves one shirt out of the multiplication.",
+   "Thirty-two buttons in all": "This mistake adds one extra group of four."
+  }
+ },
+ "after": {
+  "prompt": "A tailor needs four buttons for each of seven shirts. How many buttons?",
+  "options": [
+   "Twenty-four buttons in all here.",
+   "Twenty-eight buttons in all.",
+   "Thirty-two buttons in all here.",
+   "Eleven buttons in all today."
+  ],
+  "answer": 1,
+  "explanation": "Twenty-eight buttons in all is right because four buttons repeated for seven shirts adds up to twenty-eight buttons, not twenty-four or thirty-two.",
+  "why": {
+   "Twenty-four buttons in all here.": "That would be four buttons for six shirts, not seven.",
+   "Thirty-two buttons in all here.": "That would be four buttons for eight shirts, not seven.",
+   "Eleven buttons in all today.": "Adding four and seven does not count buttons per shirt."
+  }
+ },
+ "why": "Old correct option was longest and feedback restated the product; new card shows the repeated-groups reason."
+}

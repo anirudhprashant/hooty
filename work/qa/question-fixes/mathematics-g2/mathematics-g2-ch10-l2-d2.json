@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch10-l2",
+ "id": "mathematics-g2-ch10-l2-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "You say every note has the number 500 written on it. Which reply fixes this mistake?",
+  "options": [
+   "Every note has no number but has border lines.",
+   "Old coins all have a value of 500 rupees.",
+   "Some notes have values of 100, 200 or 500 rupees.",
+   "Every note has a value of 500 rupees."
+  ],
+  "answer": 2,
+  "explanation": "The common notes include 100, 200 and 500-rupee notes.",
+  "why": {
+   "Every note has a value of 500 rupees.": "This mistake ignores the 100 and 200-rupee notes.",
+   "Every note has no number but has border lines.": "This mistake denies that notes have values and numbers.",
+   "Old coins all have a value of 500 rupees.": "This mistake mixes old coins with 500-rupee notes."
+  }
+ },
+ "after": {
+  "prompt": "Which reply about notes is correct?",
+  "options": [
+   "Every note is worth 500 rupees.",
+   "Some notes are 100, 200 or 500.",
+   "Old coins are worth 500 rupees.",
+   "Notes have no numbers on them."
+  ],
+  "answer": 1,
+  "explanation": "Some notes are 100, 200 or 500 is right because notes come in different values, so not every note has 500 written on it.",
+  "why": {
+   "Every note is worth 500 rupees.": "That is the mistake being fixed; values differ.",
+   "Old coins are worth 500 rupees.": "The question is about notes, not old coins.",
+   "Notes have no numbers on them.": "Notes do show their value as a number."
+  }
+ },
+ "why": "Old correct option was longest and feedback listed values without a reason; new card explains differing values."
+}

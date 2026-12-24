@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch2-l3",
+ "id": "mathematics-g2-ch2-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "You write “cube” on a row and leave the rest empty. A cube has 6 faces, 12 edges and 8 corners. What is wrong?",
+  "options": [
+   "The row leaves out the shape name",
+   "The row leaves out the table columns",
+   "The row leaves out every solid shape",
+   "The row leaves out faces, edges, and corners"
+  ],
+  "answer": 3,
+  "explanation": "The shape name does not fill the faces, edges and corners; a cube has 6 faces, 12 edges and 8 corners.",
+  "why": {
+   "The row leaves out the shape name": "The row already includes the shape name.",
+   "The row leaves out every solid shape": "The other shapes are not part of this row.",
+   "The row leaves out the table columns": "The row's blank cells are not table columns."
+  }
+ },
+ "after": {
+  "prompt": "A cube row has only the word cube. What is missing?",
+  "options": [
+   "The shape name is missing here.",
+   "Every solid shape is missing here completely.",
+   "Faces, edges and corners are missing.",
+   "The table columns are missing here."
+  ],
+  "answer": 2,
+  "explanation": "Faces, edges and corners are missing is right because a cube has 6 faces, 12 edges and 8 corners, so those counts still need to be written in the row.",
+  "why": {
+   "The shape name is missing here.": "The word cube is already written, so the name is present.",
+   "Every solid shape is missing here completely.": "Only this cube row is being filled, not every solid shape.",
+   "The table columns are missing here.": "The columns are there; their entries for the cube are empty."
+  }
+ },
+ "why": "Old feedback listed counts without naming the answer as a reason; new card names what is missing and why it matters."
+}

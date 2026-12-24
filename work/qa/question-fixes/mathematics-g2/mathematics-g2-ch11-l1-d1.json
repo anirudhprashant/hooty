@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch11-l1",
+ "id": "mathematics-g2-ch11-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "At a colour vote, one comparison is clear. Yellow has more children than one colour. Can the most liked blank be filled yet?",
+  "options": [
+   "Yes, because yellow comes first in the table.",
+   "No, because every colour still needs comparing.",
+   "Yes, because yellow beats one other colour.",
+   "No, because one more colour is missing."
+  ],
+  "answer": 1,
+  "explanation": "It shows yellow is above one colour, not every colour.",
+  "why": {
+   "Yes, because yellow beats one other colour.": "You think beating one colour proves being highest.",
+   "Yes, because yellow comes first in the table.": "You mistake table order for number of children.",
+   "No, because one more colour is missing.": "You think the table needs another colour row."
+  }
+ },
+ "after": {
+  "prompt": "Yellow beats one colour in a vote. Is yellow most liked yet?",
+  "options": [
+   "Yes, yellow comes first here.",
+   "Yes, yellow beats one colour in the table.",
+   "No, compare yellow with every colour.",
+   "No, one colour is missing here."
+  ],
+  "answer": 2,
+  "explanation": "No, compare yellow with every colour is right because beating one colour does not show yellow has more children than all the other colours.",
+  "why": {
+   "Yes, yellow comes first here.": "Coming first in a table does not mean most liked.",
+   "Yes, yellow beats one colour in the table.": "Beating one colour leaves the other colours unchecked.",
+   "No, one colour is missing here.": "No colour is missing; comparisons are still unfinished."
+  }
+ },
+ "why": "Old correct option was longest and feedback gave no reason; new card explains most liked needs every comparison."
+}

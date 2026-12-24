@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch7-l2",
+ "id": "mathematics-g2-ch7-l2-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "You make only the longest path. Why is the work incomplete?",
+  "options": [
+   "The longest path between A and B is not needed.",
+   "The shortest path between A and B is also needed.",
+   "The hand must be traced before paths are made.",
+   "Blocks must be stacked before paths are made."
+  ],
+  "answer": 1,
+  "explanation": "The work also needs the shortest path between A and B.",
+  "why": {
+   "The longest path between A and B is not needed.": "This wrongly says the longest path is not needed.",
+   "The hand must be traced before paths are made.": "Tracing a hand is a separate measuring activity.",
+   "Blocks must be stacked before paths are made.": "Stacking blocks is a separate height activity."
+  }
+ },
+ "after": {
+  "prompt": "You made only the longest path from A to B. What else is needed?",
+  "options": [
+   "The shortest path from A to B.",
+   "A traced hand beside the path.",
+   "A stack of blocks on the path.",
+   "The longest path drawn once more."
+  ],
+  "answer": 0,
+  "explanation": "The shortest path from A to B is right because the work asks for both paths, so making only the longest one leaves the shortest one still to do.",
+  "why": {
+   "A traced hand beside the path.": "Tracing a hand is not one of the two paths asked for.",
+   "A stack of blocks on the path.": "Stacking blocks does not make the missing shortest path.",
+   "The longest path drawn once more.": "Drawing the longest again still leaves the shortest missing."
+  }
+ },
+ "why": "Old feedback restated the missing path without a reason; new card explains both paths are required."
+}

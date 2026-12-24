@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch10-l1",
+ "id": "mathematics-g2-ch10-l1-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "The friend adds 48 rupees and 2 rupees. What does this sum check?",
+  "options": [
+   "All 2 rupees were left at the fair.",
+   "All 20 rupees were spent on candies.",
+   "All 50 rupees are accounted for together.",
+   "All 48 rupees were spent at the fair."
+  ],
+  "answer": 2,
+  "explanation": "Adding 48 rupees and 2 rupees gives the full 50 rupees.",
+  "why": {
+   "All 48 rupees were spent at the fair.": "The 48 includes the 8 rupees left, so it was not all spent.",
+   "All 2 rupees were left at the fair.": "The 2 rupees was spent on candies, not left.",
+   "All 20 rupees were spent on candies.": "Snacks took 20 rupees, while candies took 2 rupees."
+  }
+ },
+ "after": {
+  "prompt": "A friend adds 48 rupees and 2 rupees. What does that check?",
+  "options": [
+   "All 20 rupees were spent.",
+   "All 50 rupees are counted.",
+   "All 48 rupees were spent.",
+   "All 2 rupees were left over."
+  ],
+  "answer": 1,
+  "explanation": "All 50 rupees are counted is right because 48 rupees and 2 rupees together make 50 rupees, so the full amount is accounted for.",
+  "why": {
+   "All 20 rupees were spent.": "The sum is about 50 rupees, not 20 rupees spent.",
+   "All 48 rupees were spent.": "Adding the 2 rupees shows 48 was not all spent.",
+   "All 2 rupees were left over.": "The 2 rupees are added in, not left out."
+  }
+ },
+ "why": "Old correct option was longest and feedback restated the sum; new card explains accounting for the full amount."
+}

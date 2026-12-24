@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch4-l2",
+ "id": "mathematics-g2-ch4-l2-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "You say torch position never matters. What thinking is missing?",
+  "options": [
+   "Name nearby objects that have the same trace.",
+   "Discuss shadows only at one time of day.",
+   "Compare shadow sizes at different torch positions.",
+   "Draw the leaf shape after tracing around it."
+  ],
+  "answer": 2,
+  "explanation": "This checks whether changing torch position changes shadow size.",
+  "why": {
+   "Draw the leaf shape after tracing around it.": "This confuses shadow-size testing with the tracing activity.",
+   "Name nearby objects that have the same trace.": "This confuses shadow-size testing with finding matching traces.",
+   "Discuss shadows only at one time of day.": "This uses different times but ignores the changed torch position."
+  }
+ },
+ "after": {
+  "prompt": "Why check a shadow with the torch in different places?",
+  "options": [
+   "To compare shadow sizes each time.",
+   "To name objects near the shadow.",
+   "To draw leaves carefully around the shadow.",
+   "To talk about shadows once only."
+  ],
+  "answer": 0,
+  "explanation": "To compare shadow sizes each time is right because moving the torch may change the shadow size, so comparing places shows whether position matters.",
+  "why": {
+   "To name objects near the shadow.": "Naming nearby objects does not test whether position changes size.",
+   "To draw leaves carefully around the shadow.": "Tracing a leaf does not compare shadows from different places.",
+   "To talk about shadows once only.": "One talk cannot show how size changes with position."
+  }
+ },
+ "why": "Old feedback described the check without a reason; new card says what the comparison proves."
+}
