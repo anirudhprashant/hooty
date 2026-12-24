@@ -222,3 +222,18 @@ files: work/sst6/ch12/deep.json, work/sst6/ch12/ship/1.json, work/sst6/ch12/ship
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01, ch08-ch11 and ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27, ch13 27, ch08 26); next teach pass can take ch08 the same way.
 
+
+## Terry drop 2026-12-24-teach-class6-sst-3 - 2026-12-24T11:31:14Z (commit ff9adc8a)
+files: work/plain/class6-sst.json, work/sst6/ch08/deep.json, work/sst6/ch08/ship/1.json, work/sst6/ch08/ship/2.json, work/sst6/ch08/ship/3.json, work/sst6/ch08/ship/4.json, work/sst6/ch08/ship/5.json, work/sst6/ch08/ship/boss.json
+# teach — 2026-12-24-teach-class6-sst-3 (#16 tone leak, ch08 only)
+- Queue head #16 (class6-sst); live pack scan today: 155 leaking MCQs book-wide, ch08 next at 26 live (ch01 hand-assembled, 5). One pass = one chapter; scan included work/plain/class6-sst.json as the PLAYBOOK note directs.
+- Changed 8 files: work/sst6/ch08/deep.json, ship/1.json, ship/2.json, ship/3.json, ship/4.json, ship/5.json, ship/boss.json, work/plain/class6-sst.json. 30 questions repaired (19 deep incl. 7 case extras, 10 ship, 1 plain override card); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Every place in India has the same food, dress and language", "Only whole grains in every dish", plain "Hearing only one language".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Places in India share the same food, dress and language", "Whole grains as the base of dishes", "Hearing a language you already know"; why lines rewritten to match the new option text.
+- Also realigned misaligned why lines in touched deep questions (2 q0 new-ingredient/region, 2 case q2 shared-ingredients) that described a different option.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch08 ship+deep sources: 29 leaking MCQs of 43 before, 0 after; live ch8 reads 26 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio 1.55 (pre-existing ch8-l5-a9, unchanged); ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical; plain file has exactly one card changed.
+- Looked at: lesson concept text for ch08 l1-l5 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01 and ch09-ch11, ch13 of class6-sst still leak (live ch09 34, ch10 29, ch11 27, ch13 27; ch12 has 2 left from work/plain); next teach pass can take ch11 or ch13 the same way.
+
