@@ -1,0 +1,43 @@
+{
+ "book": "english-g2",
+ "lesson": "english-g2-ch13-l1",
+ "id": "english-g2-ch13-l1-d4",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Badal studies at Santiniketan. He likes painting and music. What might he choose after class?",
+  "options": [
+   "Learning only painting and refusing music.",
+   "Sitting quietly and using neither activity.",
+   "Speaking Bengali and making no artwork.",
+   "Painting a picture while listening to music."
+  ],
+  "answer": 3,
+  "explanation": "This wrongly says he enjoys neither activity.",
+  "why": {
+   "Speaking Bengali and making no artwork.": "Both painting and music are things he likes.",
+   "Learning only painting and refusing music.": "This wrongly treats his language as an art he must avoid.",
+   "Sitting quietly and using neither activity.": "This wrongly removes music from the activities he likes."
+  }
+ },
+ "after": {
+  "prompt": "Badal likes painting and music. What might he choose after class?",
+  "options": [
+   "Painting only, and refusing all music",
+   "Sitting quietly, using neither activity",
+   "Speaking Bengali, and making no artwork",
+   "Painting a picture with music playing"
+  ],
+  "answer": 3,
+  "explanation": "Badal might paint a picture while listening to music because he likes painting and he likes music, so this choice lets him enjoy both things he likes after class.",
+  "why": {
+   "Painting only, and refusing all music": "Refusing music drops something Badal likes, so it does not fit him.",
+   "Sitting quietly, using neither activity": "Using neither activity ignores both painting and music, which Badal likes.",
+   "Speaking Bengali, and making no artwork": "Speaking Bengali says nothing about his likes, and making no artwork drops painting."
+  }
+ },
+ "why": "Old feedback described a wrong option instead of the answer; new card ties both likes to the choice."
+}

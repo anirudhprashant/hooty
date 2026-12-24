@@ -1,0 +1,43 @@
+{
+ "book": "english-g2",
+ "lesson": "english-g2-ch1-l5",
+ "id": "english-g2-ch1-l5-d3",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Bags rest on the bicycle's back. Which part holds them?",
+  "options": [
+   "the bicycle carrier",
+   "the bicycle wheel",
+   "the bicycle pedal",
+   "the bicycle seat"
+  ],
+  "answer": 0,
+  "explanation": "You confuse the rolling part with the bag-holding part.",
+  "why": {
+   "the bicycle seat": "The carrier is the part that holds the bags.",
+   "the bicycle pedal": "You confuse the sitting part with the bag-holding part.",
+   "the bicycle wheel": "You confuse the foot part with the bag-holding part."
+  }
+ },
+ "after": {
+  "prompt": "Bags rest at the back of the bicycle. Which part holds them?",
+  "options": [
+   "the carrier",
+   "the turning wheel",
+   "the foot pedal",
+   "the sitting seat"
+  ],
+  "answer": 0,
+  "explanation": "The carrier holds the bags because carrying things is the carrier's job, while the wheel rolls, the pedal is pushed by a foot, and the seat is for sitting.",
+  "why": {
+   "the turning wheel": "The wheel rolls as the bicycle moves, so it does not hold the bags.",
+   "the foot pedal": "A foot pushes the pedal, so the pedal is not for holding bags.",
+   "the sitting seat": "The rider sits on the seat, so bags rest on the carrier instead."
+  }
+ },
+ "why": "Old feedback never named the carrier and spoke to the wrong choice; new card names the part and separates it from the others."
+}
