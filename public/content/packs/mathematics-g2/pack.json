@@ -6948,21 +6948,21 @@
           "case"
          ],
          "context": "At the seashore, Surbhi has collected some seashells. She wants to help her mother make bracelets and necklaces. Her mother has made groups of shells for necklaces, and each shell necklace uses ten shells. Surbhi counts the shells one by one and also counts them in groups. Nearby balloons are shown in groups, while bananas are shown in bunches. The tongue twister says that she sells seashells at the seashore.",
-         "prompt": "Surbhi is ready to help make the necklaces. What should she do next?",
+         "prompt": "Surbhi helps make necklaces from shell groups. What should she check first?",
          "options": [
-          "Count the groups of shells but forget how many shells belong in a necklace.",
-          "Count the shell groups and check that every necklace is made from ten shells.",
-          "Count only the loose shells and ignore the groups her mother prepared.",
-          "Count the balloon groups instead of the shell groups."
+          "Count loose shells only, skip groups.",
+          "Count balloons in their groups nearby.",
+          "Count shell groups, ten shells each.",
+          "Count bananas in bunches nearby instead."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Count only the loose shells and ignore the groups her mother prepared.": "Counting one by one is valid, but ignoring the groups does not use the available organization.",
-          "Count the groups of shells but forget how many shells belong in a necklace.": "Grouping alone is not enough because each necklace must still use ten shells.",
-          "Count the balloon groups instead of the shell groups.": "Balloons are grouped, but Surbhi needs to organize seashells for necklaces."
+          "Count balloons in their groups nearby.": "Balloons are grouped nearby, but Surbhi is making shell necklaces.",
+          "Count loose shells only, skip groups.": "Loose shells matter, but skipping the prepared groups wastes their organisation.",
+          "Count bananas in bunches nearby instead.": "Bananas are in bunches, but they are not used for the necklaces."
          },
-         "explanation": "This uses both the prepared shell groups and the ten-shell necklace rule.",
-         "anchor": "mathematics-g2-ch1-l1-t1",
+         "explanation": "Count shell groups, ten shells each is right because each necklace uses ten shells, so checking the groups shows whether every necklace has the right number of shells.",
+         "anchor": "mathematics-g2-ch1-l1-a1",
          "focus": -1
         },
         {
@@ -7114,20 +7114,20 @@
           "case"
          ],
          "context": "Rajma and chana are set out as units for a group game. A group of six sits together, and one member is chosen as the banker. Everyone rolls two dice and takes units from the bank. Players exchange ten units for a ten strip, then collect ten strips of ten to complete the 100 units grid. One possible arrangement uses seven yellow ten strips and three red ten strips.",
-         "prompt": "In a group of six, what should happen after one member becomes the banker?",
+         "prompt": "A banker is chosen in the group game. What happens next?",
          "options": [
-          "The banker should roll two dice.",
-          "The banker should roll just one die.",
-          "No team member should roll any dice.",
-          "Each team member should roll two dice."
+          "Everyone rolls just one die each.",
+          "Each team member rolls two dice.",
+          "No team member rolls any dice.",
+          "Only the banker rolls two dice today."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The banker should roll two dice.": "The banker is also a team member, so the banker rolls two dice too.",
-          "The banker should roll just one die.": "The game says that each team member rolls two dice.",
-          "No team member should roll any dice.": "The game requires each team member to roll two dice."
+          "Only the banker rolls two dice today.": "The banker is one member; everyone rolls, not the banker alone.",
+          "Everyone rolls just one die each.": "The game uses two dice for each member, not one die.",
+          "No team member rolls any dice.": "Rolling dice is how members take units from the bank."
          },
-         "explanation": "Every member of the team rolls two dice.",
+         "explanation": "Each team member rolls two dice is right because everyone in the game rolls two dice and takes units from the bank, not only the banker.",
          "anchor": "mathematics-g2-ch1-l3-a1",
          "focus": -1
         },
@@ -7158,20 +7158,20 @@
           "case"
          ],
          "context": "At a shop, two baskets of oranges are waiting to be compared. One basket contains 43 oranges and the other contains 47 oranges. You notice that both numbers have four tens. You also see that 43 has three ones, while 47 has seven ones. You say the groups must be equal because their tens match. You want to check this idea.",
-         "prompt": "What should you do to check which basket has more oranges?",
+         "prompt": "Two baskets hold oranges. How can you check which has more?",
          "options": [
-          "Choose a basket by appearance without counting the objects.",
-          "Make another estimate and do not count the objects.",
-          "Count the oranges in each basket, then compare the two totals.",
-          "Compare only the tens and stop after finding them equal."
+          "Make a new guess without counting oranges today.",
+          "Count oranges in each basket, then compare.",
+          "Guess from how full each basket looks.",
+          "Count only the tens in each basket."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Compare only the tens and stop after finding them equal.": "The tens match, so comparing only them cannot show the difference.",
-          "Make another estimate and do not count the objects.": "Another estimate does not check the first estimate.",
-          "Choose a basket by appearance without counting the objects.": "Appearance alone does not show how many oranges are in each basket."
+          "Guess from how full each basket looks.": "Looks can mislead; counting gives the real totals to compare.",
+          "Count only the tens in each basket.": "Matching tens still leaves the ones to check before deciding.",
+          "Make a new guess without counting oranges today.": "Another guess does not check the idea against the oranges."
          },
-         "explanation": "Correct: counting checks the estimate with the actual objects.",
+         "explanation": "Count oranges in each basket, then compare is right because counting gives the total in each basket, so the two totals can be compared fairly instead of guessed.",
          "anchor": "mathematics-g2-ch1-l5-a1",
          "focus": -1
         },
@@ -10483,20 +10483,20 @@
           "deep",
           "detect"
          ],
-         "prompt": "You write “cube” on a row and leave the rest empty. A cube has 6 faces, 12 edges and 8 corners. What is wrong?",
+         "prompt": "A cube row has only the word cube. What is missing?",
          "options": [
-          "The row leaves out the shape name",
-          "The row leaves out the table columns",
-          "The row leaves out every solid shape",
-          "The row leaves out faces, edges, and corners"
+          "Every solid shape is missing here completely.",
+          "The table columns are missing here.",
+          "Faces, edges and corners are missing.",
+          "The shape name is missing here."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "The row leaves out the shape name": "The row already includes the shape name.",
-          "The row leaves out every solid shape": "The other shapes are not part of this row.",
-          "The row leaves out the table columns": "The row's blank cells are not table columns."
+          "The shape name is missing here.": "The word cube is already written, so the name is present.",
+          "Every solid shape is missing here completely.": "Only this cube row is being filled, not every solid shape.",
+          "The table columns are missing here.": "The columns are there; their entries for the cube are empty."
          },
-         "explanation": "The shape name does not fill the faces, edges and corners; a cube has 6 faces, 12 edges and 8 corners.",
+         "explanation": "Faces, edges and corners are missing is right because a cube has 6 faces, 12 edges and 8 corners, so those counts still need to be written in the row.",
          "f": [
           "3.2",
           "3.3",
@@ -11733,20 +11733,20 @@
           "deep",
           "sequence"
          ],
-         "prompt": "The one-corner objects were named first. The no-corner objects were named next. Which group should be named last?",
+         "prompt": "One-corner and no-corner groups are named. Which group is left?",
          "options": [
-          "The objects with most edges.",
-          "The objects with three corners.",
-          "The objects with one corner.",
-          "The objects with no corners."
+          "Objects with most edges instead.",
+          "Objects with one corner again.",
+          "Objects with three corners next.",
+          "Objects with no corners again."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The objects with one corner.": "The one-corner group was already named.",
-          "The objects with no corners.": "The no-corner group was already named.",
-          "The objects with most edges.": "Objects with most edges are not a required naming group."
+          "Objects with one corner again.": "That group was named first, so it is not left.",
+          "Objects with no corners again.": "That group was named next, so it is not left.",
+          "Objects with most edges instead.": "The groups are sorted by corners, not by most edges."
          },
-         "explanation": "The three-corner group is the remaining group that must be named.",
+         "explanation": "Objects with three corners next is right because one-corner and no-corner objects are already named, so the three-corner group is the one still left to name.",
          "f": [
           "4.7",
           "4.8",
@@ -13243,20 +13243,20 @@
           "case"
          ],
          "context": "A learner is helping with solid objects at home. A cube, a cuboid, a cone, a cylinder, and a sphere are on a table. The learner looks closely at each one and uses another table to record what each object looks like. The headings are corners, edges, and faces. Before writing, the learner checks the headings so each observation is placed under the right one.",
-         "prompt": "Why did the learner check the table's headings before writing?",
+         "prompt": "Why check table headings before writing about a solid?",
          "options": [
-          "The headings change whenever the object changes.",
-          "The table separates those observations into different columns.",
-          "The object names should take the place of all three headings.",
-          "The table puts all observations into one shared column."
+          "Object names replace all the table headings.",
+          "Headings change for every object.",
+          "All notes go in one column.",
+          "Headings separate faces, edges, corners."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The table puts all observations into one shared column.": "That would mix up the separate columns.",
-          "The headings change whenever the object changes.": "The headings stay the same for each object.",
-          "The object names should take the place of all three headings.": "The columns are for observations, not names."
+          "Headings change for every object.": "Headings stay the same while objects change rows.",
+          "Object names replace all the table headings.": "Names go in rows; headings label the columns.",
+          "All notes go in one column.": "Faces, edges and corners each have a column."
          },
-         "explanation": "Faces, edges, and corners each have their own column.",
+         "explanation": "Headings separate faces, edges, corners is right because each observation belongs in its own column, so checking first keeps faces, edges and corners apart.",
          "anchor": "mathematics-g2-ch2-l1-a1",
          "focus": -1
         },
@@ -13313,20 +13313,20 @@
           "case"
          ],
          "context": "For Project Work, we take a cardboard sheet and try to make an object with four faces. We also try to make an object with one face. As we make and discuss these objects, we find examples with different numbers of corners. Some have one corner, some have two, and some have three, while others have no corners. We can make the objects using clay or dough.",
-         "prompt": "What should we do after making and discussing the cardboard objects?",
+         "prompt": "After making cardboard objects, what should you explore next?",
          "options": [
-          "Look only for objects with corners and ignore objects with no corners.",
-          "Find more objects and check whether each has one, two, three, or no corners.",
-          "Stop discussing corners after making the first object.",
-          "Make every new object look exactly like the object already made."
+          "The same cardboard object again and again.",
+          "Only objects that have corners.",
+          "Objects with no corners only.",
+          "More objects, counting their corners."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Look only for objects with corners and ignore objects with no corners.": "Objects with no corners are also part of the discussion.",
-          "Make every new object look exactly like the object already made.": "New objects do not all need to look the same.",
-          "Stop discussing corners after making the first object.": "The corner discussion continues with more examples."
+          "Only objects that have corners.": "Objects with no corners are part of the exploration too.",
+          "The same cardboard object again and again.": "Repeating one object does not show different numbers of corners.",
+          "Objects with no corners only.": "Cornered objects must be checked as well as no-corner ones."
          },
-         "explanation": "The project involves finding and discussing different numbers of corners.",
+         "explanation": "More objects, counting their corners is right because finding different objects lets you check whether each has one, two, three or no corners.",
          "anchor": "mathematics-g2-ch2-l5-t1",
          "focus": 3
         },
@@ -19487,20 +19487,20 @@
           "case"
          ],
          "context": "A chart activity and Bingo game are being prepared. Numbers on the chart will be shaded to show a pattern. The green sequence begins 1, 12, and 23. A number window places 28 at the centre so pupils can find the number below, to the right, and to the left. A 3 × 4 Bingo grid will use numbers from 2 to 12. Numbers may be repeated. Pupils throw two dice, find their sum, and cross that number on the grid.",
-         "prompt": "After throwing two dice, what should the pupil do according to the Bingo rule?",
+         "prompt": "In Bingo, you throw two dice. What do you do next?",
          "options": [
-          "Find their sum and cross a matching grid number.",
-          "Fill the grid again before finding the sum.",
-          "Cross any grid number without checking the sum.",
-          "Cross the two dice without finding their sum."
+          "Cross any number on the grid.",
+          "Cross both dice numbers separately.",
+          "Find the sum, cross that number.",
+          "Fill the whole grid once more."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Cross the two dice without finding their sum.": "The rule requires finding the sum first.",
-          "Cross any grid number without checking the sum.": "The crossed number must match the sum.",
-          "Fill the grid again before finding the sum.": "The grid is already filled with numbers from 2 to 12."
+          "Cross any number on the grid.": "The crossed number must match the dice total, not any number.",
+          "Fill the whole grid once more.": "The grid is already filled before the dice are thrown.",
+          "Cross both dice numbers separately.": "Bingo uses the sum, not each dice number on its own."
          },
-         "explanation": "The dice sum determines which number is crossed.",
+         "explanation": "Find the sum, cross that number is right because the Bingo rule uses the total of the two dice, so only the matching grid number is crossed.",
          "anchor": "mathematics-g2-ch3-l6-t1",
          "focus": 3
         },
@@ -21702,20 +21702,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "You say torch position never matters. What thinking is missing?",
+         "prompt": "Why check a shadow with the torch in different places?",
          "options": [
-          "Name nearby objects that have the same trace.",
-          "Discuss shadows only at one time of day.",
-          "Compare shadow sizes at different torch positions.",
-          "Draw the leaf shape after tracing around it."
+          "To draw leaves carefully around the shadow.",
+          "To talk about shadows once only.",
+          "To compare shadow sizes each time.",
+          "To name objects near the shadow."
          ],
          "answer": 2,
          "why": {
-          "Draw the leaf shape after tracing around it.": "This confuses shadow-size testing with the tracing activity.",
-          "Name nearby objects that have the same trace.": "This confuses shadow-size testing with finding matching traces.",
-          "Discuss shadows only at one time of day.": "This uses different times but ignores the changed torch position."
+          "To name objects near the shadow.": "Naming nearby objects does not test whether position changes size.",
+          "To draw leaves carefully around the shadow.": "Tracing a leaf does not compare shadows from different places.",
+          "To talk about shadows once only.": "One talk cannot show how size changes with position."
          },
-         "explanation": "This checks whether changing torch position changes shadow size.",
+         "explanation": "To compare shadow sizes each time is right because moving the torch may change the shadow size, so comparing places shows whether position matters.",
          "f": [
           "2.3",
           "2.6"
@@ -21731,7 +21731,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch4-l2-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -29057,20 +29057,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "A missing line goes from side to side without leaning. What kind of line should fill the gap?",
+         "prompt": "A line goes from side to side without leaning. Which line is it?",
          "options": [
-          "A curved line.",
+          "A vertical line here.",
+          "A curved line here.",
           "A horizontal line.",
-          "A slanting line.",
-          "A vertical line."
+          "A slanting line here."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "A vertical line.": "A vertical line goes up and down.",
-          "A slanting line.": "A slanting line leans to one side.",
-          "A curved line.": "A curved line bends as it goes."
+          "A curved line here.": "A curved line bends; this line goes straight across.",
+          "A slanting line here.": "A slanting line leans; this line does not lean.",
+          "A vertical line here.": "A vertical line stands up, not side to side."
          },
-         "explanation": "A horizontal line goes from side to side.",
+         "explanation": "A horizontal line is right because that is the name for a line going from side to side without leaning, as the question describes it.",
          "f": [
           "2.8",
           "2.9"
@@ -41981,20 +41981,20 @@
           "deep",
           "compare paths"
          ],
-         "prompt": "You make only the longest path. Why is the work incomplete?",
+         "prompt": "You made only the longest path from A to B. What else is needed?",
          "options": [
-          "The longest path between A and B is not needed.",
-          "The shortest path between A and B is also needed.",
-          "The hand must be traced before paths are made.",
-          "Blocks must be stacked before paths are made."
+          "A traced hand beside the path.",
+          "The shortest path from A to B.",
+          "A stack of blocks on the path.",
+          "The longest path drawn once more."
          ],
          "answer": 1,
          "why": {
-          "The longest path between A and B is not needed.": "This wrongly says the longest path is not needed.",
-          "The hand must be traced before paths are made.": "Tracing a hand is a separate measuring activity.",
-          "Blocks must be stacked before paths are made.": "Stacking blocks is a separate height activity."
+          "A traced hand beside the path.": "Tracing a hand is not one of the two paths asked for.",
+          "A stack of blocks on the path.": "Stacking blocks does not make the missing shortest path.",
+          "The longest path drawn once more.": "Drawing the longest again still leaves the shortest missing."
          },
-         "explanation": "The work also needs the shortest path between A and B.",
+         "explanation": "The shortest path from A to B is right because the work asks for both paths, so making only the longest one leaves the shortest one still to do.",
          "f": [
           "2.6",
           "2.7"
@@ -44089,20 +44089,20 @@
           "deep",
           "estimating"
          ],
-         "prompt": "You want to estimate a bag's weight. What should you compare?",
+         "prompt": "How can you estimate how heavy a bag is?",
          "options": [
-          "Compare the bag's colour with nearby objects.",
-          "Count the objects inside the bag instead.",
-          "Compare the bag with other objects of known weight.",
-          "Choose an object that looks bright in colour."
+          "Compare it with known-weight objects.",
+          "Count the things inside the bag.",
+          "Compare its colour with nearby things.",
+          "Choose the brightest object nearby."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Count the objects inside the bag instead.": "Counting objects measures how many there are, not weight.",
-          "Compare the bag's colour with nearby objects.": "Colour does not show how heavy the bag is.",
-          "Choose an object that looks bright in colour.": "Bright colour does not show how heavy an object is."
+          "Compare its colour with nearby things.": "Colour does not tell you how heavy something is.",
+          "Count the things inside the bag.": "Counting things does not give their total weight.",
+          "Choose the brightest object nearby.": "Brightness does not help judge heaviness at all."
          },
-         "explanation": "Comparing known objects helps you estimate the weight.",
+         "explanation": "Compare it with known-weight objects is right because known weights give a measure to judge against, so the weight of the bag can be estimated fairly.",
          "f": [
           "4.11",
           "4.12"
@@ -49703,20 +49703,20 @@
           "deep",
           "multiplication"
          ],
-         "prompt": "A tailor needs four buttons for each shirt. There are seven shirts. How many buttons are needed?",
+         "prompt": "A tailor needs four buttons for each of seven shirts. How many buttons?",
          "options": [
-          "Thirty-two buttons in all",
-          "Twenty-four buttons in all",
-          "Twenty-eight buttons in all",
-          "Eleven buttons in all"
+          "Eleven buttons in all today.",
+          "Twenty-eight buttons in all.",
+          "Thirty-two buttons in all here.",
+          "Twenty-four buttons in all here."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Eleven buttons in all": "This mistake adds seven shirts and four buttons.",
-          "Twenty-four buttons in all": "This mistake leaves one shirt out of the multiplication.",
-          "Thirty-two buttons in all": "This mistake adds one extra group of four."
+          "Twenty-four buttons in all here.": "That would be four buttons for six shirts, not seven.",
+          "Thirty-two buttons in all here.": "That would be four buttons for eight shirts, not seven.",
+          "Eleven buttons in all today.": "Adding four and seven does not count buttons per shirt."
          },
-         "explanation": "Four buttons on each of seven shirts make twenty-eight.",
+         "explanation": "Twenty-eight buttons in all is right because four buttons repeated for seven shirts adds up to twenty-eight buttons, not twenty-four or thirty-two.",
          "f": [
           "3.8",
           "3.9"
@@ -53387,22 +53387,22 @@
           "case"
          ],
          "context": "For the art project, twelve bindis are on two ice cream cones. Pooja has two plates with different numbers of laddoos. She must divide the laddoos equally among three plates, and the children can draw and colour them. The game uses gulab jamuns. First, one is given to each child one by one. Then each child gets three. Later, four are given to each child and divided equally; children then have two each. The second child wants four.",
-         "prompt": "Pooja notices that her two plates have different numbers of laddoos. What should she do before the laddoos are shared among three plates?",
+         "prompt": "Pooja shares laddoos equally on three plates. What must she do?",
          "options": [
-          "Let the children colour the laddoos without making equal shares.",
-          "Put all the laddoos on one plate and leave another plate empty.",
-          "Use only two plates and give one plate to each child.",
-          "Move laddoos between the plates so all three plates have the same number."
+          "Colour laddoos without sharing them.",
+          "Move laddoos so plates match.",
+          "Use two plates for sharing.",
+          "Put all laddoos on one plate."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Put all the laddoos on one plate and leave another plate empty.": "This leaves one of the three plates without laddoos.",
-          "Use only two plates and give one plate to each child.": "This does not share among all three plates.",
-          "Let the children colour the laddoos without making equal shares.": "Colouring the laddoos does not divide them equally."
+          "Put all laddoos on one plate.": "One full plate and empty plates is not equal sharing.",
+          "Use two plates for sharing.": "The laddoos are shared among three plates, not two.",
+          "Colour laddoos without sharing them.": "Colouring does not make the three shares equal."
          },
-         "explanation": "Equal sharing requires the same number on each plate.",
+         "explanation": "Move laddoos so plates match is right because equal sharing means each of the three plates must end with the same number of laddoos.",
          "anchor": "mathematics-g2-ch8-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "explain",
@@ -59730,22 +59730,22 @@
           "case"
          ],
          "context": "Gargi’s day chart has spaces beside the activities she does. Gargi wakes up at 6 o’clock, draws water during her day, plays with her friends, and goes to school. While practising clock times, Gargi sees 3, 11, 4 and 9 o’clock. She thinks about what would happen if one of the chart times changed.",
-         "prompt": "Which hand should Gargi use to read the hour of the day?",
+         "prompt": "Which clock hand tells the hour?",
          "options": [
-          "Use the shorter hand",
-          "Use neither hand",
-          "Use the longer hand",
-          "Use either hand"
+          "The longer hand tells it clearly.",
+          "Neither hand tells it now.",
+          "The shorter hand tells it.",
+          "Either hand tells it well."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Use the longer hand": "The longer hand is called the minute hand.",
-          "Use either hand": "The two hands have different names and uses.",
-          "Use neither hand": "One hand must be used to read the hour."
+          "The longer hand tells it clearly.": "The longer hand is not the hour hand.",
+          "Either hand tells it well.": "Only one hand is the hour hand, not either.",
+          "Neither hand tells it now.": "One hand does tell the hour: the shorter one."
          },
-         "explanation": "The shorter hand is called the hour hand.",
-         "anchor": "mathematics-g2-ch9-l5-t1",
-         "focus": -1
+         "explanation": "The shorter hand tells it is right because the shorter hand is the hour hand, so Gargi should read the hour from that hand.",
+         "anchor": "mathematics-g2-ch9-l5-w2",
+         "focus": 0
         },
         {
          "type": "explain",
@@ -61139,20 +61139,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "The friend adds 48 rupees and 2 rupees. What does this sum check?",
+         "prompt": "A friend adds 48 rupees and 2 rupees. What does that check?",
          "options": [
-          "All 2 rupees were left at the fair.",
-          "All 20 rupees were spent on candies.",
-          "All 50 rupees are accounted for together.",
-          "All 48 rupees were spent at the fair."
+          "All 48 rupees were spent.",
+          "All 2 rupees were left over.",
+          "All 20 rupees were spent.",
+          "All 50 rupees are counted."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "All 48 rupees were spent at the fair.": "The 48 includes the 8 rupees left, so it was not all spent.",
-          "All 2 rupees were left at the fair.": "The 2 rupees was spent on candies, not left.",
-          "All 20 rupees were spent on candies.": "Snacks took 20 rupees, while candies took 2 rupees."
+          "All 20 rupees were spent.": "The sum is about 50 rupees, not 20 rupees spent.",
+          "All 48 rupees were spent.": "Adding the 2 rupees shows 48 was not all spent.",
+          "All 2 rupees were left over.": "The 2 rupees are added in, not left out."
          },
-         "explanation": "Adding 48 rupees and 2 rupees gives the full 50 rupees.",
+         "explanation": "All 50 rupees are counted is right because 48 rupees and 2 rupees together make 50 rupees, so the full amount is accounted for.",
          "f": [
           "1.5",
           "1.8",
@@ -62640,20 +62640,20 @@
           "deep",
           "note values"
          ],
-         "prompt": "You say every note has the number 500 written on it. Which reply fixes this mistake?",
+         "prompt": "Which reply about notes is correct?",
          "options": [
-          "Every note has no number but has border lines.",
-          "Old coins all have a value of 500 rupees.",
-          "Some notes have values of 100, 200 or 500 rupees.",
-          "Every note has a value of 500 rupees."
+          "Old coins are worth 500 rupees.",
+          "Notes have no numbers on them.",
+          "Every note is worth 500 rupees.",
+          "Some notes are 100, 200 or 500."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Every note has a value of 500 rupees.": "This mistake ignores the 100 and 200-rupee notes.",
-          "Every note has no number but has border lines.": "This mistake denies that notes have values and numbers.",
-          "Old coins all have a value of 500 rupees.": "This mistake mixes old coins with 500-rupee notes."
+          "Every note is worth 500 rupees.": "That is the mistake being fixed; values differ.",
+          "Old coins are worth 500 rupees.": "The question is about notes, not old coins.",
+          "Notes have no numbers on them.": "Notes do show their value as a number."
          },
-         "explanation": "The common notes include 100, 200 and 500-rupee notes.",
+         "explanation": "Some notes are 100, 200 or 500 is right because notes come in different values, so not every note has 500 written on it.",
          "f": [
           "2.4",
           "2.5",
@@ -63728,20 +63728,20 @@
           "deep",
           "spot flaw"
          ],
-         "prompt": "Matru says he will pop three red balloons. What is wrong with that?",
+         "prompt": "Matru pops three balloons. What rule must he follow?",
          "options": [
-          "Red balloons never have money on them.",
-          "He must pop four balloons, not three.",
-          "The three balloons must be different colours.",
-          "He should pop the smallest money numbers."
+          "Pop three red balloons only.",
+          "Pop the smallest money numbers instead today.",
+          "Pop three differently coloured balloons.",
+          "Pop four balloons in the game."
          ],
          "answer": 2,
          "why": {
-          "Red balloons never have money on them.": "Any colour can have money; the problem is that all three are the same.",
-          "He must pop four balloons, not three.": "With three chances he pops three balloons, not four.",
-          "He should pop the smallest money numbers.": "Small numbers win less, so this would make it worse."
+          "Pop three red balloons only.": "Three red balloons are the same colour, which breaks the rule.",
+          "Pop the smallest money numbers instead today.": "The rule is about colours, not smallest money numbers.",
+          "Pop four balloons in the game.": "Matru may pop three balloons, not four."
          },
-         "explanation": "Right, the three balloons must be differently coloured.",
+         "explanation": "Pop three differently coloured balloons is right because the three balloons must be different colours, so choosing three red ones breaks the rule.",
          "f": [
           "3.5",
           "3.2"
@@ -63757,7 +63757,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch10-l3-a1",
-         "focus": 1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -68512,20 +68512,20 @@
           "deep",
           "evaluate claim"
          ],
-         "prompt": "At a colour vote, one comparison is clear. Yellow has more children than one colour. Can the most liked blank be filled yet?",
+         "prompt": "Yellow beats one colour in a vote. Is yellow most liked yet?",
          "options": [
-          "Yes, because yellow comes first in the table.",
-          "No, because every colour still needs comparing.",
-          "Yes, because yellow beats one other colour.",
-          "No, because one more colour is missing."
+          "No, compare yellow with every colour.",
+          "Yes, yellow comes first here.",
+          "Yes, yellow beats one colour in the table.",
+          "No, one colour is missing here."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Yes, because yellow beats one other colour.": "You think beating one colour proves being highest.",
-          "Yes, because yellow comes first in the table.": "You mistake table order for number of children.",
-          "No, because one more colour is missing.": "You think the table needs another colour row."
+          "Yes, yellow comes first here.": "Coming first in a table does not mean most liked.",
+          "Yes, yellow beats one colour in the table.": "Beating one colour leaves the other colours unchecked.",
+          "No, one colour is missing here.": "No colour is missing; comparisons are still unfinished."
          },
-         "explanation": "It shows yellow is above one colour, not every colour.",
+         "explanation": "No, compare yellow with every colour is right because beating one colour does not show yellow has more children than all the other colours.",
          "f": [
           "1.2",
           "1.4",
@@ -68551,7 +68551,7 @@
           }
          ],
          "anchor": "mathematics-g2-ch11-l1-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -74758,22 +74758,22 @@
           "case"
          ],
          "context": "For the “Games We Play” activity, the class completed a table with game and student-count headings. The chart gives the number of students for Gilli-danda, Kabaddi, Pithu, football and cricket. Children use the completed table to draw faces and find the most and least liked games. Pithu is liked more than another listed game, and another listed game is liked more than football.",
-         "prompt": "Why does the completed table help the children complete the task?",
+         "prompt": "Why does a completed games table help the class?",
          "options": [
-          "It shows which game each child personally prefers.",
-          "It makes every game have the same number of students.",
-          "It tells the children which games they have already drawn.",
-          "It gives a student count for every game, so the counts can be compared."
+          "It gives counts to compare games.",
+          "It lists games already drawn here.",
+          "It makes all games equally liked.",
+          "It shows each child's own game."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "It tells the children which games they have already drawn.": "The table does not list completed drawings.",
-          "It makes every game have the same number of students.": "Different games can have different numbers of students.",
-          "It shows which game each child personally prefers.": "Personal preferences do not replace the chart."
+          "It shows each child's own game.": "The table gives counts per game, not each child's choice.",
+          "It makes all games equally liked.": "Counts can differ; the table does not equalise them.",
+          "It lists games already drawn here.": "The table records counts, not finished drawings."
          },
-         "explanation": "A count for each game allows the children to compare popularity.",
-         "anchor": "mathematics-g2-ch11-l4-t1",
-         "focus": 1
+         "explanation": "It gives counts to compare games is right because a student count for every game lets the class compare which games are liked most and least.",
+         "anchor": "mathematics-g2-ch11-l4-w2",
+         "focus": 0
         },
         {
          "type": "mcq",
