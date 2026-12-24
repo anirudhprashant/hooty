@@ -2533,11 +2533,58 @@ export const WIDGETS = {
     subject: 'maths', about: 'An arithmetic progression drawn as bars: first term a, common difference d, and how many terms. Shows each term, the nth term a + (n - 1)d and the sum of the terms. For arithmetic progressions, sequences and series, nth term, sum of n terms.',
     sliders: [['a', 'First term (a)', -5, 10, 1, 2], ['d', 'Difference (d)', -3, 5, 1, 3], ['n', 'Number of terms (n)', 1, 10, 1, 5]],
     draw(v) {
-      const { a, d, n } = v, terms = Array.from({ length: n }, (_, i) => a + i * d), big = Math.max(1, ...terms.map(Math.abs)), k = 105 / big, y0 = 170, bw = Math.min(44, 520 / n - 8), x0 = (600 - n * (bw + 8)) / 2;
-      const kids = [L(20, y0, 580, y0, INK, 3)];
-      terms.forEach((t, i) => { const x = x0 + i * (bw + 8), h = t * k; kids.push(R(x, h >= 0 ? y0 - h : y0, bw, Math.abs(h), t >= 0 ? C.b : C.o, { w: 2.5, r: 4 }), T(x + bw / 2, h >= 0 ? y0 - h - 8 : y0 - h + 20, t, { z: 15 })); });
-      const sum = (n / 2) * (2 * a + (n - 1) * d), last = a + (n - 1) * d;
-      return { kids, say: `Terms: ${terms.join(', ')}. Each term ${d === 0 ? 'stays the same' : `${d > 0 ? 'adds' : 'takes away'} ${Math.abs(d)}`}. The ${n}th term = ${a} + (${n} − 1) × ${d} = ${last}. Sum of the ${n} terms = ${n}/2 × (${a} + ${last}) = ${num(sum)}.` };
+      const { a, d, n } = v, terms = Array.from({ length: n }, (_, i) => a + i * d);
+      const vmax = Math.max(0, ...terms), vmin = Math.min(0, ...terms), last = terms[n - 1];
+      const ord = (m) => `${m}${m === 1 ? 'st' : m === 2 ? 'nd' : m === 3 ? 'rd' : 'th'}`;
+      // A staircase of stone steps on a grassy bank: each term is a step, and every
+      // step up (or down, into the earth for a negative term) is the same difference.
+      // The ground line is zero, so a term below it is drawn under the bank.
+      const y0 = vmin === 0 ? 252 : vmax === 0 ? 118 : 190;
+      const k = Math.min(vmax ? (y0 - 136) / vmax : 99, vmin ? (252 - y0) / -vmin : 99, 34);
+      const slot = Math.min(96, 548 / n), bw = Math.min(58, slot - 14), x0 = (600 - n * slot) / 2;
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'ap-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#CDEBFF' }), s('stop', { offset: '100%', 'stop-color': '#FFF3D6' })]),
+        s('linearGradient', { id: 'ap-stone', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#E8DCC4' }), s('stop', { offset: '100%', 'stop-color': '#C4A87E' })]),
+        s('linearGradient', { id: 'ap-earth', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#D9A866' }), s('stop', { offset: '100%', 'stop-color': '#A96F38' })]),
+      ])];
+      kids.push(R(0, 0, W, y0, 'url(#ap-sky)', { w: 0 }));
+      for (const [cx, cy] of [[52, 42], [548, 36]]) {
+        kids.push(s('ellipse', { cx, cy, rx: 34, ry: 15, fill: '#FFFFFF', opacity: 0.85 }));
+        kids.push(s('ellipse', { cx: cx + 22, cy: cy + 6, rx: 26, ry: 12, fill: '#FFFFFF', opacity: 0.85 }));
+      }
+      if (y0 > 170) {
+        kids.push(s('path', { d: `M 0 ${y0} Q 120 ${y0 - 52} 270 ${y0} Z`, fill: '#A9CD8B', opacity: 0.55 }));
+        kids.push(s('path', { d: `M 330 ${y0} Q 470 ${y0 - 44} 600 ${y0} Z`, fill: '#A9CD8B', opacity: 0.4 }));
+      }
+      kids.push(R(0, y0, W, H - y0, 'url(#ap-earth)', { w: 0 }));
+      kids.push(R(0, y0, W, 11, '#77A259', { w: 0 }));
+      kids.push(L(0, y0, W, y0, '#4E7A3A', 2.6));
+      for (let gy = y0 + 34; gy < H - 8; gy += 30)
+        kids.push(s('path', { d: `M 8 ${gy} q 140 -3 292 0 t 292 0`, fill: 'none', stroke: '#7A4A1E', 'stroke-width': 1.4, opacity: 0.22 }));
+      if (n <= 5 && y0 > 170) for (const tx of [32, 568]) {
+        kids.push(R(tx - 4, y0 - 34, 8, 34, '#8A5A2B', { w: 2, r: 3 }));
+        kids.push(CIRC(tx, y0 - 52, 21, '#77A259', { w: 2.4 }), CIRC(tx - 15, y0 - 38, 14, '#A9CD8B', { w: 2.2 }), CIRC(tx + 15, y0 - 38, 14, '#A9CD8B', { w: 2.2 }));
+      }
+      terms.forEach((t, i) => {
+        const cx = x0 + (i + 0.5) * slot, x = cx - bw / 2;
+        const h = t === 0 ? 12 : Math.max(12, Math.abs(t) * k);
+        const top = t >= 0 ? y0 - h : y0, bottom = t >= 0 ? y0 : y0 + h;
+        if (t >= 0) kids.push(s('ellipse', { cx, cy: y0 + 7, rx: bw / 2 + 7, ry: 5, fill: '#7A4A1E', opacity: 0.18 }));
+        kids.push(R(x, top, bw, h, t >= 0 ? 'url(#ap-stone)' : '#B9834A', { w: 2.4, r: 9 }));
+        for (let ly = top + 26; ly < bottom - 12; ly += 26) kids.push(L(x + 7, ly, x + bw - 7, ly, '#8A6A42', 1.6, { opacity: 0.35 }));
+        // A grassy cap on a step above ground; a term under the bank gets a dark cap at its foot.
+        if (t >= 0) kids.push(R(x - 4, top - 7, bw + 8, 15, '#77A259', { w: 2.4, r: 7 }));
+        else kids.push(R(x - 4, bottom - 8, bw + 8, 15, '#7A4A1E', { w: 2.4, r: 7 }));
+        const label = String(t), pw = 18 + label.length * 12, cy = t >= 0 ? top - 30 : bottom + 30;
+        kids.push(R(cx - pw / 2, cy - 15, pw, 30, 'rgba(255,255,255,0.95)', { w: 2.2, r: 15 }));
+        kids.push(T(cx, cy + 7, label, { z: 20 }));
+      });
+      // The read-out gets its own panel: the term being asked for, big, and the rule under it.
+      kids.push(R(150, 12, 300, 74, 'rgba(255,255,255,0.94)', { w: 2.4, s: '#E3DCCB', r: 16 }));
+      kids.push(T(300, 48, `${ord(n)} term = ${last}`, { z: 30 }));
+      kids.push(T(300, 74, `a = ${a}  ·  ${d === 0 ? 'same every step' : `${signed(d)} each step`}`, { z: 19, w: 600, f: '#5A4A6A' }));
+      const sum = (n / 2) * (2 * a + (n - 1) * d), par = (m) => (m < 0 ? `(${m})` : `${m}`);
+      return { kids, say: `Terms: ${terms.join(', ')}. Each term ${d === 0 ? 'stays the same' : `${d > 0 ? 'adds' : 'takes away'} ${Math.abs(d)}`}. The ${ord(n)} term = ${a} + (${n} − 1) × ${par(d)} = ${last}. Sum of the ${n} term${n === 1 ? '' : 's'} = ${n}/2 × (${a} + ${par(last)}) = ${num(sum)}.` };
     },
   },
   triarea: {

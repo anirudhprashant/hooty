@@ -13,7 +13,9 @@ export const widgetsLoaded = () => !!loaded;
 // `soundtravel` opens with air in the jar, because the hook asks "could you hear a bell if all the air
 // disappeared?" and the chapter's stock cover is a flute (defect #383). Air at 60% keeps the answer out
 // of the picture: the bell, jar, pump and ear are all there, and the child has to decide what happens next.
-export const HOOK_ART = { position: { place: 2 }, soundtravel: { air: 60 } };
+// `ap` opens on the staircase 2, 5, 8, 11, 14, because the arithmetic progressions lesson opened on a
+// park tunnel photograph illustrating one-point perspective, which the lesson never mentions (defect #598).
+export const HOOK_ART = { position: { place: 2 }, soundtravel: { air: 60 }, ap: { a: 2, d: 3, n: 5 } };
 
 export function loadWidgets() {
   if (loaded) return Promise.resolve(loaded);
