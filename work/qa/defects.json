@@ -1,5 +1,5 @@
 {
- "next": 603,
+ "next": 608,
  "items": [
   {
    "id": 1,
@@ -11633,9 +11633,18 @@
    "kind": "teaching",
    "found_by": "integrator",
    "found_at": "2026-12-22 11:25",
-   "status": "open",
+   "status": "verified",
    "evidence": "question-audit options-are-permutations +1 on class6-sst (349 -> 350). Options: 'Harappan traders used land, rivers and the sea.' / 'Harappan traders used land and river routes, leaving the sea unused.' / 'Harappan traders used the sea and land, leaving river routes unused.' / 'Harappan traders used boats but no other routes.' Same tokens reordered in A-C; a child can pick by shape.",
-   "history": []
+   "history": [
+    {
+     "at": "2026-12-25 03:14",
+     "to": "verified",
+     "why": "",
+     "evidence": "live build 2026-12-24T17:49:15Z (commit 2510da38): class6-sst ch6-l5-d4 now reads 'A record shows a huge Lothal dockyard... What do these sources show?' with four distinct options, key 'Harappan traders used land, rivers and the sea.' and full why lines"
+    }
+   ],
+   "verified_at": "2026-12-25 03:14",
+   "verify_evidence": "live build 2026-12-24T17:49:15Z (commit 2510da38): class6-sst ch6-l5-d4 now reads 'A record shows a huge Lothal dockyard... What do these sources show?' with four distinct options, key 'Harappan traders used land, rivers and the sea.' and full why lines"
   },
   {
    "id": 577,
@@ -12074,6 +12083,61 @@
    "found_at": "2026-12-25 00:41",
    "status": "open",
    "evidence": "25 Dec 00:35 pass: after ktbs-book --all and repair --apply (cut at 0 damaged), a page scan of every line not present in any cut paragraph or damaged list found 2 real-damage lesson lines that are absent from the site text altogether: '3.\\t ಆಸg\\tೆ\\t' (g2 p041 l25, word-exercise list with ಪ್ರೀತಿ / ಸಂತೋಷ / ಕಾಪಾಡು; g=ರ so letters read ಆಸರೆ, but 1 WORD token so clean_line refuses <3 and lessons_of only parks a refused line when the raw line has >=3, so it is dropped silently) and 'ಹೊಡೆದ ರhೂರಿಗೆ |' (sl-g7 p056 l46, the poem's refrain stanza after 'ಶ್ರಾವಣಾ ಬಂತು ಊರಿಗೆ | ಕೇರಿ ಕೇರಿಗೆ |'; 2 WORD tokens, h is not a Nudi table key the context proves, so the reading is uncertain: ಹೊರರೂರಿಗೆ / ಹಾರೂರಿಗೆ both possible). Neither can be repaired from this lane: an override would fix the page but the line would still be dropped by the cut, and the sl-g7 h cannot be proved. Fix belongs in ktbs-book: park every line it refuses in damaged regardless of WORD count (same root as #481/#514), then the g2 line can be read as ಆಸರೆ and the sl-g7 poem line can wait for proof.",
+   "history": []
+  },
+  {
+   "id": 603,
+   "title": "hindi-g2 ch1-l1 checkpoint asks why Grandma is happy and the reveal never says why",
+   "where": "hindi-g2/hindi-g2-ch1-l1 step 11 (explain checkpoint)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-25 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 604,
+   "title": "hindi-g2 prints 'खबू' (non-word) for 'खूब' in 12 places (ch1-l1, ch1 exam, ch13-l1)",
+   "where": "hindi-g2/hindi-g2-ch1-l1 concept, reveal and questions; ch1 exam; ch13-l1; work/hindi-g2/ch01/ship/1.json",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-25 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 605,
+   "title": "hindi-g2 ch1-l1 wordlab defines समय as 'नीमा और दादी के खेल के समय की बात होती है।' and quotes a sentence not in the lesson",
+   "where": "hindi-g2/hindi-g2-ch1-l1 explore step 13 (wordlab, word 'समय'); work/hindi-g2/ch01/glossary.json",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-25 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 606,
+   "title": "hindi-g2 ch1-l1 match card asks what Grandma rubs on her knees ('तेल') though no card in the lesson mentions oil",
+   "where": "hindi-g2/hindi-g2-ch1-l1 step 22 (matchpairs 'दादी घुटनों में क्या मलती हैं?')",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-25 03:14",
+   "status": "open",
+   "evidence": "",
+   "history": []
+  },
+  {
+   "id": 607,
+   "title": "microscope readout says bacteria are 'in pairs or chains' at 295x while rods are drawn only singly until zoom > 70",
+   "where": "public/engine/core/explorables.js microscope draw (if (zoom > 70)) on science-g9-ch2-l1 explore step 9",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-25 03:14",
+   "status": "open",
+   "evidence": "",
    "history": []
   }
  ]
