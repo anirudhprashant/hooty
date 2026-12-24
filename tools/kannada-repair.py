@@ -504,6 +504,12 @@ def tidy(text):
     # becomes. A private-use codepoint has no Kannada reading and can never be a letter, so each becomes
     # the real bullet; no other private-use glyph occurs in the twenty books' cuts.
     text = text.replace('\uf048', '\u2022').replace('\uf06c', '\u2022')
+    # U+2030 is the symbol font's laghu mark, not a per-mille sign: kannada-g10 prints `ಲಘುವನ್ನು ‘‰’`
+    # and kannada-g7 `ಲಘು(‰)ವಿಗೆ ಒಂದು` where kannada-g7 and kannada-g8 print the same sentence with the
+    # mark as `‘U’` (`ಲಘುವನ್ನು ‘U’ ಎಂತಲೂ ಗುರುವನ್ನು`), and no book prints a per-mille quantity. The
+    # U-shaped mark is what the other books already show, so it becomes that letter; these are its only
+    # two occurrences in the twenty books' cuts.
+    text = text.replace('\u2030', 'U')
     text = text.replace('À', '')
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
