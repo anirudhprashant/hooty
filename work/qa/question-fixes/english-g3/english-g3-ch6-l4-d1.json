@@ -1,0 +1,42 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch6-l4",
+ "id": "english-g3-ch6-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "You smile in a park. How do you feel?",
+  "options": [
+   "She feels tired and wants to go home.",
+   "She feels happy and is enjoying the park.",
+   "She feels lonely and needs a friend.",
+   "She feels bored and wants to leave."
+  ],
+  "answer": 1,
+  "explanation": "The happy and enjoying clues show fun.",
+  "why": {
+   "She feels tired and wants to go home.": "This mistakes smiling for tiredness.",
+   "She feels bored and wants to leave.": "This mistakes playing for boredom.",
+   "She feels lonely and needs a friend.": "This assumes you have no company."
+  }
+ },
+ "after": {
+  "prompt": "You smile in a park. How do you feel?",
+  "options": [
+   "You feel tired and want to go home.",
+   "You feel lonely and need a friend.",
+   "You feel happy and enjoy the park.",
+   "You feel bored and want to leave."
+  ],
+  "answer": 2,
+  "explanation": "You feel happy because smiling is a sign of enjoying yourself, so the smile in the park points to happiness rather than tiredness, loneliness or boredom.",
+  "why": {
+   "You feel tired and want to go home.": "Tiredness does not match the smile in the prompt.",
+   "You feel lonely and need a friend.": "Nothing in the line says you have no company.",
+   "You feel bored and want to leave.": "Boredom does not match smiling in the park."
+  }
+ },
+ "why": "Old options switched from you to she and feedback gave no reason; both are fixed."
+}
