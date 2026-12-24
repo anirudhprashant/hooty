@@ -1,0 +1,43 @@
+{
+ "book": "science-g9",
+ "lesson": "science-g9-ch12-l5",
+ "id": "science-g9-ch12-l5-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A young animal has a notochord, but its adult form does not. Can it be a protochordate?",
+  "options": [
+   "No, because only adults can have one.",
+   "No, because it lacks one now.",
+   "Yes, because it had one earlier.",
+   "Yes, but only if it still has one."
+  ],
+  "answer": 2,
+  "explanation": "Protochordates possess a notochord at least once during life.",
+  "why": {
+   "No, because it lacks one now.": "This mistake thinks a notochord must remain in the adult form.",
+   "No, because only adults can have one.": "This mistake assumes only adult animals can have a notochord.",
+   "Yes, but only if it still has one.": "This mistake thinks the notochord must stay throughout life."
+  }
+ },
+ "after": {
+  "prompt": "A young animal has a notochord, but its adult form does not. Can it be a protochordate?",
+  "options": [
+   "No, because only adult animals can have a notochord.",
+   "No, because the adult animal lacks a notochord now.",
+   "Yes, because it had a notochord when it was young.",
+   "Yes, but only if the adult still has a notochord."
+  ],
+  "answer": 2,
+  "explanation": "Yes, it can be a protochordate because it had a notochord when young, so having one at some stage of life is enough even if the adult lacks it.",
+  "why": {
+   "No, because only adult animals can have a notochord.": "The young animal already has one, so age alone does not rule it out.",
+   "No, because the adult animal lacks a notochord now.": "Losing it as an adult does not erase having had it earlier.",
+   "Yes, but only if the adult still has a notochord.": "The adult does not need to keep it for the animal to count."
+  }
+ },
+ "why": "Old feedback restated the rule briefly; new feedback applies it to the young-versus-adult case in the prompt."
+}
