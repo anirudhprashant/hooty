@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch4-l3",
+ "id": "mathematics-g1-ch4-l3-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A string has nine beads. One more is added. How many beads now?",
+  "options": [
+   "Ten beads are on it.",
+   "Nine beads are on it.",
+   "Nine more beads are on it.",
+   "One bead is on it."
+  ],
+  "answer": 0,
+  "explanation": "Nine and one more make ten.",
+  "why": {
+   "Nine beads are on it.": "This mistake leaves the added bead out.",
+   "One bead is on it.": "This mistake keeps only the added bead.",
+   "Nine more beads are on it.": "This mistake adds nine beads again."
+  }
+ },
+ "after": {
+  "prompt": "A string has nine beads. One more is added. How many beads now?",
+  "options": [
+   "Nine beads",
+   "One bead",
+   "Ten beads",
+   "Nine more beads"
+  ],
+  "answer": 2,
+  "explanation": "Ten beads are on the string because nine beads and one more bead make ten, so counting on one from nine reaches ten beads in all.",
+  "why": {
+   "Nine beads": "This leaves out the bead that was added.",
+   "One bead": "This counts only the added bead, not the nine already there.",
+   "Nine more beads": "Only one bead was added, not nine more."
+  }
+ },
+ "why": "Old feedback restated the sum; new feedback shows counting on one from nine."
+}

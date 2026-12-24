@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch3-l1",
+ "id": "mathematics-g1-ch3-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A squirrel eats a mango. One bird joins. How many eat together?",
+  "options": [
+   "One eats the mango alone.",
+   "Four eat the mango together.",
+   "Three eat the mango together.",
+   "Two eat the mango together."
+  ],
+  "answer": 3,
+  "explanation": "One bird joins the squirrel.",
+  "why": {
+   "One eats the mango alone.": "This forgets the bird that joined.",
+   "Three eat the mango together.": "This adds one bird before it joins.",
+   "Four eat the mango together.": "This adds two birds before they join."
+  }
+ },
+ "after": {
+  "prompt": "A squirrel eats a mango. One bird joins. How many eat together?",
+  "options": [
+   "One eats alone",
+   "Three eat together",
+   "Two eat together",
+   "Four eat together"
+  ],
+  "answer": 2,
+  "explanation": "Two eat together because the squirrel was already eating and one bird joined it, so counting the squirrel and the bird gives two eaters in all.",
+  "why": {
+   "One eats alone": "This forgets the bird that joined the squirrel.",
+   "Three eat together": "Only one bird joined, so three counts one too many.",
+   "Four eat together": "Only one bird joined, so four counts two too many."
+  }
+ },
+ "why": "Old feedback never named the total or the counting step; new feedback counts squirrel plus bird."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch3-l3",
+ "id": "mathematics-g1-ch3-l3-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Four children each need a different object. Four objects are ready. Which tick fits?",
+  "options": [
+   "The material is more.",
+   "The material is less.",
+   "The material is unclear.",
+   "The material is equal."
+  ],
+  "answer": 3,
+  "explanation": "The objects and the children need match.",
+  "why": {
+   "The material is more.": "This says there are extra objects, but the amounts match.",
+   "The material is less.": "This says objects are missing, but the amounts match.",
+   "The material is unclear.": "This wrongly assumes the amounts cannot be compared."
+  }
+ },
+ "after": {
+  "prompt": "Four children each need one object. Four objects are ready. Which tick fits?",
+  "options": [
+   "The material is more.",
+   "The material is equal.",
+   "The material is less.",
+   "The material is unclear."
+  ],
+  "answer": 1,
+  "explanation": "The material is equal because four children need four objects and four objects are ready, so there are no objects left over and none are missing.",
+  "why": {
+   "The material is more.": "More would mean extra objects, but the amounts match exactly.",
+   "The material is less.": "Less would mean objects are missing, but four are ready.",
+   "The material is unclear.": "Both amounts are known and match, so it can be compared."
+  }
+ },
+ "why": "Old feedback was ungrammatical and gave no matching reason; new feedback matches need against ready objects."
+}

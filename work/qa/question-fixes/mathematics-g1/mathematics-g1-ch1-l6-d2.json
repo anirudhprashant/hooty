@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch1-l6",
+ "id": "mathematics-g1-ch1-l6-d2",
+ "fails": [
+  "options-are-permutations",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two objects can be put on the bottom rack. One object can be put on the top rack. Where should the two objects go?",
+  "options": [
+   "On the bottom rack, because one can go there.",
+   "On the bottom rack, because two can go there.",
+   "On the top rack, because one can go there.",
+   "On the top rack, because two can go there."
+  ],
+  "answer": 1,
+  "explanation": "The bottom rack can hold two objects.",
+  "why": {
+   "On the top rack, because one can go there.": "This mistake uses the top rack rule for two objects.",
+   "On the bottom rack, because one can go there.": "This mistake uses the one-object rule for the bottom rack.",
+   "On the top rack, because two can go there.": "This mistake uses the wrong rack for two objects."
+  }
+ },
+ "after": {
+  "prompt": "Two objects must go together. Which rack can hold them?",
+  "options": [
+   "The top rack",
+   "Both racks at once",
+   "The bottom rack",
+   "No rack at all"
+  ],
+  "answer": 2,
+  "explanation": "The bottom rack can hold them because two objects can be put on the bottom rack, while the top rack can hold only one object at a time.",
+  "why": {
+   "The top rack": "The top rack holds one object, so it cannot hold two together.",
+   "Both racks at once": "The two objects must go together on one rack, not split up.",
+   "No rack at all": "The bottom rack has room for two, so a rack does fit."
+  }
+ },
+ "why": "Old options were rack-and-number permutations with restating feedback; new options are plain choices with a reason."
+}

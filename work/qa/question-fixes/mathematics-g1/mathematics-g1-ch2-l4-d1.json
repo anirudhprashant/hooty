@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch2-l4",
+ "id": "mathematics-g1-ch2-l4-d1",
+ "fails": [
+  "options-are-permutations",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A coin rolls on a flat table. What letter should you use?",
+  "options": [
+   "It gets an R because it rolls.",
+   "It gets an R because it slides.",
+   "It gets an S because it slides.",
+   "It gets an S because it rolls."
+  ],
+  "answer": 0,
+  "explanation": "Rolling objects get an R.",
+  "why": {
+   "It gets an S because it rolls.": "This swaps R and S by confusing the movement.",
+   "It gets an R because it slides.": "This uses R, but the coin actually rolls.",
+   "It gets an S because it slides.": "This thinks the movement was sliding, not rolling."
+  }
+ },
+ "after": {
+  "prompt": "A coin rolls on a flat table. Which letter fits it?",
+  "options": [
+   "S",
+   "Both R and S",
+   "Neither letter",
+   "R"
+  ],
+  "answer": 3,
+  "explanation": "The letter R fits because the coin rolls, and rolling objects get R, while S is used for objects that slide instead of rolling across the table.",
+  "why": {
+   "S": "S is for sliding, but this coin is rolling.",
+   "Both R and S": "Only rolling is seen here, so only R is needed.",
+   "Neither letter": "Rolling has its own letter, R, so a letter does fit."
+  }
+ },
+ "why": "Old options permuted R/S with roll/slide and feedback restated the rule; new card separates the letters and gives the reason."
+}

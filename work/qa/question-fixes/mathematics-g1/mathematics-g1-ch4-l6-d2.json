@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch4-l6",
+ "id": "mathematics-g1-ch4-l6-d2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The cards show 20, 15, 11, and 10. Which number is smallest?",
+  "options": [
+   "The number 11",
+   "The number 15",
+   "The number 10",
+   "The number 20"
+  ],
+  "answer": 2,
+  "explanation": "It thinks 11 is smaller than 10.",
+  "why": {
+   "The number 20": "It is right because 10 is smaller than 11, 15, and 20.",
+   "The number 15": "It chooses the first card without comparing all numbers.",
+   "The number 11": "It chooses the middle card because 15 is between 11 and 20."
+  }
+ },
+ "after": {
+  "prompt": "The cards show 20, 15, 11 and 10. Which number is smallest?",
+  "options": [
+   "11",
+   "15",
+   "20",
+   "10"
+  ],
+  "answer": 3,
+  "explanation": "The number 10 is smallest because 10 comes before 11 when counting, and it is also less than 15 and less than 20 on the cards.",
+  "why": {
+   "11": "11 is one more than 10, so 10 is smaller.",
+   "15": "15 is greater than 10, so it is not the smallest.",
+   "20": "20 is the greatest card here, not the smallest."
+  }
+ },
+ "why": "Old feedback described a wrong pick instead of teaching the comparison; new feedback compares 10 with each card."
+}

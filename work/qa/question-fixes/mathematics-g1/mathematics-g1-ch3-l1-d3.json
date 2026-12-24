@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch3-l1",
+ "id": "mathematics-g1-ch3-l1-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Seven birds and animals eat a mango. One more bird joins. How many eat?",
+  "options": [
+   "Six eat the mango together.",
+   "Seven eat the mango together.",
+   "Nine eat the mango together.",
+   "Eight eat the mango together."
+  ],
+  "answer": 3,
+  "explanation": "One more bird makes eight.",
+  "why": {
+   "Six eat the mango together.": "This subtracts two birds from seven.",
+   "Seven eat the mango together.": "This forgets the bird that joined.",
+   "Nine eat the mango together.": "This adds one bird too many."
+  }
+ },
+ "after": {
+  "prompt": "Seven birds and animals eat a mango. One more joins. How many eat?",
+  "options": [
+   "Six eat together",
+   "Seven eat together",
+   "Nine eat together",
+   "Eight eat together"
+  ],
+  "answer": 3,
+  "explanation": "Eight eat together because seven were already eating and one more bird joined them, so the count grows by one from seven to eight eaters.",
+  "why": {
+   "Six eat together": "Joining makes the group bigger, not smaller than seven.",
+   "Seven eat together": "This forgets the one bird that joined.",
+   "Nine eat together": "One joining bird makes eight, so nine is one too many."
+  }
+ },
+ "why": "Old feedback stated the result without the count-on step; new feedback shows seven growing by one."
+}

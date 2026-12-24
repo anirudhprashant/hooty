@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch4-l2",
+ "id": "mathematics-g1-ch4-l2-d2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Children use concrete objects to show zero. Gola has four buttons. What should they do?",
+  "options": [
+   "Put four more buttons where children can see them.",
+   "Leave one button where children can see it.",
+   "Remove one button and leave the other three.",
+   "Put all four buttons away, leaving none."
+  ],
+  "answer": 3,
+  "explanation": "No buttons remain to show.",
+  "why": {
+   "Leave one button where children can see it.": "Leaving one button shows one, not zero.",
+   "Remove one button and leave the other three.": "Removing one button still leaves three buttons.",
+   "Put four more buttons where children can see them.": "Adding more buttons does not show zero."
+  }
+ },
+ "after": {
+  "prompt": "Gola has four buttons. How can we show zero buttons?",
+  "options": [
+   "Leave one button out",
+   "Add four more buttons",
+   "Put all four away",
+   "Remove only one button"
+  ],
+  "answer": 2,
+  "explanation": "Put all four away because zero means no buttons are left to see, so every button must be removed before the empty place can show zero.",
+  "why": {
+   "Leave one button out": "One button left shows one, not zero.",
+   "Add four more buttons": "Adding buttons makes more to see, not none.",
+   "Remove only one button": "Removing one still leaves buttons to see."
+  }
+ },
+ "why": "Old feedback did not name the action; new feedback ties zero to nothing left to see."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch5-l1",
+ "id": "mathematics-g1-ch5-l1-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Four pencils lie on a table. Three more pencils are added. Which count shows the whole group?",
+  "options": [
+   "Eight pencils sit on the table now.",
+   "Three pencils sit on the table now.",
+   "Four pencils sit on the table now.",
+   "Seven pencils sit on the table now."
+  ],
+  "answer": 3,
+  "explanation": "Four and three make seven pencils altogether.",
+  "why": {
+   "Four pencils sit on the table now.": "This counts only the pencils already on the table.",
+   "Three pencils sit on the table now.": "This counts only the pencils that were added.",
+   "Eight pencils sit on the table now.": "This doubles four instead of adding three."
+  }
+ },
+ "after": {
+  "prompt": "Four pencils lie on a table. Three more are added. How many now?",
+  "options": [
+   "Three pencils",
+   "Four pencils",
+   "Seven pencils",
+   "Eight pencils"
+  ],
+  "answer": 2,
+  "explanation": "Seven pencils are on the table because four pencils and three more pencils join into one group, and counting the whole group gives seven pencils altogether.",
+  "why": {
+   "Three pencils": "This counts only the pencils that were added.",
+   "Four pencils": "This counts only the pencils already on the table.",
+   "Eight pencils": "Four and three make seven, so eight is one too many."
+  }
+ },
+ "why": "Old feedback restated the sum; new feedback shows the two groups joining and being counted."
+}
