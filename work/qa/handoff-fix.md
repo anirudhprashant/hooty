@@ -200,3 +200,33 @@ JSON diff scope: only lesson "3" questions[1] differs, only why[2] within it; qu
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #594 (science-g9 fair-test key), #591/#592 (science-g8; #591 drop already in hooty-lanes), #579, #572, #569, #570, #580, #566, #581, #583, #586, #589, #590, design #565/#567/#573.
 
+
+## Terry drop 2026-12-24-fix-hindi-g10 - 2026-12-24T15:30:59Z (commit a5e31442)
+files: work/hindi-g10/ch03/ship/1.json
+# Fix #596 — hindi-g10 ch3-l1 checkpoint now answers its yes/no hook
+Changed one card only: `ch3-l1-a1` ("जयशंकर प्रसाद: एक परिचय") in `work/hindi-g10/ch03/ship/1.json`; no other activity differs, count stays 9.
+Before: hook asked "क्या आठवीं तक पढ़े एक बच्चे ने इतिहास बदल सकता है?" and revealed birth/schooling: "जयशंकर प्रसाद का जन्म सन् 1889 में वाराणसी में हुआ था। वे काशी के क्वींस कॉलेज में पढ़ने गए, पर आठवीं के बाद आगे नहीं पढ़ पाए।"
+After: a1 body carries "हाँ, आठवीं तक पढ़ा बच्चा इतिहास बदल सकता है: प्रसाद ने घर पर संस्कृत, हिंदी और फारसी पढ़ी, छायावाद के प्रमुख कवि बने और कामायनी श्रेष्ठतम काव्य-कृति मानी जाती है।" and key point 1 is now "छायावाद के प्रमुख कवि बने" (was the birth point).
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before answer matched the live pack exactly; after answer is the new 162-character sentence (hook overlap 3, next-best old sentence 1), points now lead with the प्रमुख कवि line.
+Live pack re-measured: `hindi-g10-ch3-l1-chk` still carries the birth/schooling reveal, so the defect is live as filed; #596 open, ranked 3 in verify-2026-12-24-1900.md behind #594 (drop already in hooty-lanes from the 17:45 pass) and #598 (design-kind hook picture, left for design).
+Facts 1.3/1.4/1.5/1.8 (आठवीं से आगे नहीं; घर पर संस्कृत/हिंदी/फारसी; छायावाद के प्रमुख कवि; कामायनी श्रेष्ठतम) unchanged and still cited p.17; no new fact, number or unit added.
+Hindi checks: `hindi-scan.py --book hindi-g10` over a simulated fixed pack (live pack, a1 body/keyPoints and chk answer/points swapped in this lesson only) prints "nothing to fix, total: 0 lessons" (rc 0). `text-gate.py --self-test` fails rc 1 on the unmodified main tool copies too (word matcher leaves दसूरी/दनिया unchanged) — pre-existing, untouched by this pass; the gate itself was not edited.
+JSON diff scope: only activities[0] body and keyPoints[0] differ.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #598/#599 (design hook pictures), #597, #595, #579, #572, #569, #570, #580, #566, #581, #583, #586, #589, #590, #587.
+
+
+## Terry drop 2026-12-24-fix-science-g9 - 2026-12-24T15:30:59Z (commit a5e31442)
+files: work/science-g9/ch02/deep.json
+# Fix #594 — science-g9 ch2-l1 d1 fair test now keys the controlled comparison
+Changed one card only: lesson "1" question 1 (`science-g9-ch2-l1-d1`) in `work/science-g9/ch02/deep.json`; no other question or lesson differs.
+Before: "What should a student compare to test how yeast and humans differ?" keyed "One yeast cell and millions of human cells."
+Before, the controlled option "One yeast cell and one human cell." was marked wrong with "This wrongly assumes that humans have only one cell." — it says no such thing.
+After: prompt asks "For a fair test of how a yeast cell and a human cell differ, what should a student compare?" and keys one cell against one cell (answer 0 -> 1).
+After whys: the millions option now fails for changing two things at once (kind and number of cells); the keyed why says one-against-one keeps the number the same.
+Measured: misreading why count 1 before, 0 after; JSON diff scope only lesson "1" questions[0] prompt/answer/why[0..2]; question counts unchanged (lesson 1 stays 4).
+Live pack re-measured: `science-g9-ch2-l1-d1` still keys the millions option with the misreading why, so the defect is live as filed; #594 open, ranked 2 in verify-2026-12-24-0300.md behind #593 (now verified).
+Facts 1.3/1.4 (yeast one cell; humans millions) unchanged and still cited; no new fact, number or unit added.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #579, #572, #569, #570, #580, #566, #581, #583, #586, #589, #590, design #565/#567/#573/#592.
+
