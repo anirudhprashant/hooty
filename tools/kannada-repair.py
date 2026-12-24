@@ -520,6 +520,15 @@ def tidy(text):
     # `ಕಟ್ಟಿ`, `ತೂಳ,್ವ` in a list of `ತಾಳ್ವ`-forms and `ಬೀರಬಲ,್ಲ` for ಬೀರಬಲ್ಲ; dropping the comma lets
     # swap_marks() put each pair back, and no letter is added or dropped.
     text = re.sub(r'[.,](?=\u0CCD)', '', text)
+    # An exclamation tight against a virama is the same misplacement, but it is real punctuation, so it
+    # moves instead of dropping: the virama joins the consonant before it to the one after it, so no
+    # sentence break sits inside that conjunct, and where the conjunct ends the word the `!` can only
+    # belong after it. The cuts print `ಇಲಾ!್ಲ` in the line that already prints `ಇಲ್ಲಾ!` next to it, and
+    # `ನುಡಿವುದಲ!್ಲ` quoting the same chapter's `ನುಡಿವುದಲ್ಲ!`; a vowel sign in front of the `!` belongs
+    # to the consonant after the virama, as in swap_marks(). A conjunct that does not end the word is
+    # left alone: there the `!` could belong further on, and only the word says where.
+    text = re.sub(r'([\u0C95-\u0CB9])([\u0CBE-\u0CCC\u0CCE-\u0CD6])?!\u0CCD([\u0C95-\u0CB9])(?=[^\u0C80-\u0CFF]|$)',
+                  lambda m: m.group(1) + '\u0CCD' + m.group(3) + (m.group(2) or '') + '!', text)
     # The same dot before a vowel sign is the same artifact: a dependent vowel sign hangs off the letter before
     # it, so a sentence break can never sit between a letter and its sign. The font prints `ಪೊದರ` as `ಪೆ.Çದರ`
     # and `ಆಚರಣೆ` as `ಆಚ gu .É`, where the dot arrives on its own after the sign's letter; `ಆಚರಣೆ` stayed
