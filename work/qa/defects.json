@@ -1,5 +1,5 @@
 {
- "next": 602,
+ "next": 603,
  "items": [
   {
    "id": 1,
@@ -12063,6 +12063,17 @@
    "found_at": "2026-12-24 22:26",
    "status": "open",
    "evidence": "live build 7e8fab6d: prompt 'अपने शब्दों में: कवि और कविता से परिचय' reveals 'इस कविता का मुख्य भाव देश के प्रति प्रेम है। कविता में ‘हम’ शब्द देश के समस्त नागरिकों के लिए आया है।'; गयाप्रसाद शुक्ल appears only in the tick points.",
+   "history": []
+  },
+  {
+   "id": 602,
+   "title": "Two damaged Kannada lesson lines vanish at the cut: under 3 WORD tokens so clean_line drops them and the damaged recorder never parks them",
+   "where": "work/kn/kannada-g2/p2-01-p041.txt line 25 (lesson 15 ಸಹಬಾಳ್ವೆ); work/kn/kannada-sl-g7/p1-01-p056.txt line 46 (lesson 8 ಶ್ರಾವಣ ಬಂತು ಕಾಡಿಗೆ); work/kannada-g2/kn/ch15.json and work/kannada-sl-g7/kn/ch08.json paragraphs[]/damaged[]",
+   "kind": "text",
+   "found_by": "text-repair",
+   "found_at": "2026-12-25 00:41",
+   "status": "open",
+   "evidence": "25 Dec 00:35 pass: after ktbs-book --all and repair --apply (cut at 0 damaged), a page scan of every line not present in any cut paragraph or damaged list found 2 real-damage lesson lines that are absent from the site text altogether: '3.\\t ಆಸg\\tೆ\\t' (g2 p041 l25, word-exercise list with ಪ್ರೀತಿ / ಸಂತೋಷ / ಕಾಪಾಡು; g=ರ so letters read ಆಸರೆ, but 1 WORD token so clean_line refuses <3 and lessons_of only parks a refused line when the raw line has >=3, so it is dropped silently) and 'ಹೊಡೆದ ರhೂರಿಗೆ |' (sl-g7 p056 l46, the poem's refrain stanza after 'ಶ್ರಾವಣಾ ಬಂತು ಊರಿಗೆ | ಕೇರಿ ಕೇರಿಗೆ |'; 2 WORD tokens, h is not a Nudi table key the context proves, so the reading is uncertain: ಹೊರರೂರಿಗೆ / ಹಾರೂರಿಗೆ both possible). Neither can be repaired from this lane: an override would fix the page but the line would still be dropped by the cut, and the sl-g7 h cannot be proved. Fix belongs in ktbs-book: park every line it refuses in damaged regardless of WORD count (same root as #481/#514), then the g2 line can be read as ಆಸರೆ and the sl-g7 poem line can wait for proof.",
    "history": []
   }
  ]
