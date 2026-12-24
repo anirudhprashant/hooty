@@ -1,0 +1,43 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch4-l2",
+ "id": "science-g8-ch4-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A coil carries current. Paper clips cling to it. The current stops. What happens to the clips?",
+  "options": [
+   "The clips remain on the coil.",
+   "The clips fall away from the coil.",
+   "The clips become strong magnets.",
+   "The clips move toward the battery."
+  ],
+  "answer": 1,
+  "explanation": "This wrongly assumes stopping current changes nothing.",
+  "why": {
+   "The clips remain on the coil.": "The clips no longer cling when the current stops.",
+   "The clips become strong magnets.": "This wrongly treats paper clips as electromagnets.",
+   "The clips move toward the battery.": "This wrongly assumes the battery attracts the clips."
+  }
+ },
+ "after": {
+  "prompt": "Iron paper clips cling to a coil while current flows through it. The switch is opened and the current stops. What happens to the clips?",
+  "options": [
+   "The clips remain clinging to the coil.",
+   "The clips become strong magnets themselves.",
+   "The clips fall away from the coil.",
+   "The clips move towards the battery."
+  ],
+  "answer": 2,
+  "explanation": "The clips fall away because the coil acts like a magnet only while current flows through it. When the current stops, the coil no longer holds the iron clips, so they let go and drop.",
+  "why": {
+   "The clips remain clinging to the coil.": "That would happen only if the current kept flowing and the coil stayed magnetic.",
+   "The clips become strong magnets themselves.": "The clips are held by the coil; they do not become electromagnets themselves.",
+   "The clips move towards the battery.": "The battery supplies the current; it does not pull the clips towards itself."
+  }
+ },
+ "why": "Old feedback never named the answer or gave a reason; new card explains the coil is magnetic only while current flows."
+}

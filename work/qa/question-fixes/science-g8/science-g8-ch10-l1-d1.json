@@ -1,0 +1,42 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch10-l1",
+ "id": "science-g8-ch10-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A maker has curved glass and wants a concave mirror. Which coating plan works?",
+  "options": [
+   "Polish the curved surface without coating.",
+   "Coat the outer curved surface.",
+   "Grind and polish a flat sheet.",
+   "Coat the inner curved surface."
+  ],
+  "answer": 1,
+  "explanation": "This coating produces a concave mirror.",
+  "why": {
+   "Coat the inner curved surface.": "This coating produces a convex mirror instead.",
+   "Grind and polish a flat sheet.": "This shapes glass but does not choose the coated curved surface.",
+   "Polish the curved surface without coating.": "Polishing without coating misses the step that makes the mirror."
+  }
+ },
+ "after": {
+  "prompt": "A maker coats one surface of a curved glass shell to make a concave mirror. Which surface should be coated?",
+  "options": [
+   "The inner curved surface of the shell.",
+   "A flat sheet ground and polished smooth.",
+   "The outer curved surface of the shell.",
+   "No surface; polishing alone is enough here."
+  ],
+  "answer": 2,
+  "explanation": "The outer curved surface should be coated because coating that surface produces a concave mirror, whose reflecting surface curves inwards. Coating the inner curved surface instead produces a convex mirror, so the choice of surface decides the mirror type.",
+  "why": {
+   "The inner curved surface of the shell.": "Coating the inner surface produces a convex mirror, not a concave one.",
+   "A flat sheet ground and polished smooth.": "A flat sheet has no inward curve, so it cannot make a concave mirror.",
+   "No surface; polishing alone is enough here.": "Polishing shapes the glass, but the coating makes the reflecting surface."
+  }
+ },
+ "why": "Old feedback never said which coating or why; new card contrasts outer and inner coating."
+}

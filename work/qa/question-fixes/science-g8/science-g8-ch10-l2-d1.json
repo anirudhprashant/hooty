@@ -1,0 +1,42 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch10-l2",
+ "id": "science-g8-ch10-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A tooth is close to a concave mirror. What image appears?",
+  "options": [
+   "An erect, enlarged image.",
+   "An inverted, smaller image.",
+   "An inverted, enlarged image.",
+   "An erect, smaller image."
+  ],
+  "answer": 0,
+  "explanation": "A close object gives an erect, enlarged image.",
+  "why": {
+   "An inverted, enlarged image.": "This mistake uses the farther-away rule while the tooth is close.",
+   "An erect, smaller image.": "This mistake thinks a concave image is always smaller.",
+   "An inverted, smaller image.": "This mistake mixes the inverted and smaller results from moving away."
+  }
+ },
+ "after": {
+  "prompt": "A dentist holds a concave mirror close to a tooth. What image of the tooth appears?",
+  "options": [
+   "An inverted, smaller image.",
+   "An erect, enlarged image.",
+   "An inverted, enlarged image.",
+   "An erect, smaller image."
+  ],
+  "answer": 1,
+  "explanation": "An erect, enlarged image appears because a concave mirror gives an upright, enlarged image when the object is close to it. The image becomes smaller and inverted only as the object moves farther away from the mirror.",
+  "why": {
+   "An inverted, smaller image.": "Inverted and smaller comes from moving the object farther away, not close.",
+   "An inverted, enlarged image.": "Enlarged is right for a close object, but the image stays erect, not inverted.",
+   "An erect, smaller image.": "Erect and smaller is the convex mirror result, not a close concave image."
+  }
+ },
+ "why": "Old feedback was a bare label; new card explains closeness gives the erect, enlarged image."
+}
