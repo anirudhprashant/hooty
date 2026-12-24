@@ -3725,7 +3725,7 @@
          ],
          "prompt": "Suwali puts the chalk pieces with the leaves.",
          "answer": false,
-         "explanation": "The leaves and chalk pieces are in different groups.",
+         "explanation": "This is false because Suwali keeps leaves, chalk pieces and pebbles in different groups, since sorting puts similar objects together and keeps different kinds apart.",
          "src": [
           {
            "ch": 1,
@@ -3747,12 +3747,13 @@
           "groups",
           "objects"
          ],
-         "prompt": "Suwali and Rohit are making ______ of objects.",
+         "prompt": "Suwali and Rohit put similar objects together in ______.",
          "answers": [
-          "groups"
+          "groups",
+          "group"
          ],
-         "hint": "They put similar objects together.",
-         "explanation": "Great! They make groups of objects.",
+         "hint": "Think of bunches of similar things.",
+         "explanation": "The word is groups because Suwali and Rohit are sorting objects, and sorting means putting similar objects together so each bunch holds one kind of object.",
          "src": [
           {
            "ch": 1,
@@ -4426,20 +4427,20 @@
           "deep",
           "explain sorting"
          ],
-         "prompt": "Rohit puts all beads together. He puts all seeds in another group. Why did he sort them?",
+         "prompt": "Rohit puts beads in one group and seeds in another. Why?",
          "options": [
-          "Each group has objects of many different kinds.",
-          "The groups are made to mix objects of every kind.",
-          "Each group has objects of the same kind.",
-          "The groups are made to give each object a new kind."
+          "Each group holds one kind",
+          "Each group changes the kind",
+          "Each group mixes all kinds",
+          "Each group hides the kind"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Each group has objects of many different kinds.": "This mistake mixes different kinds inside one group.",
-          "The groups are made to mix objects of every kind.": "This mistake thinks sorting means mixing every kind together.",
-          "The groups are made to give each object a new kind.": "This mistake thinks sorting changes what kind an object is."
+          "Each group mixes all kinds": "Sorting separates kinds instead of mixing them in one group.",
+          "Each group changes the kind": "Sorting moves objects; it does not change what kind they are.",
+          "Each group hides the kind": "The groups show the kinds clearly instead of hiding them."
          },
-         "explanation": "Sorting puts the same kind together.",
+         "explanation": "Each group holds one kind because sorting puts similar objects together, so all the beads stay in one group and all the seeds stay in another group.",
          "f": [
           "6.5"
          ],
@@ -4460,20 +4461,20 @@
           "deep",
           "predict place"
          ],
-         "prompt": "Two objects can be put on the bottom rack. One object can be put on the top rack. Where should the two objects go?",
+         "prompt": "Two objects must go together. Which rack can hold them?",
          "options": [
-          "On the bottom rack, because one can go there.",
-          "On the bottom rack, because two can go there.",
-          "On the top rack, because one can go there.",
-          "On the top rack, because two can go there."
+          "The bottom rack",
+          "The top rack",
+          "Both racks at once",
+          "No rack at all"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "On the top rack, because one can go there.": "This mistake uses the top rack rule for two objects.",
-          "On the bottom rack, because one can go there.": "This mistake uses the one-object rule for the bottom rack.",
-          "On the top rack, because two can go there.": "This mistake uses the wrong rack for two objects."
+          "The top rack": "The top rack holds one object, so it cannot hold two together.",
+          "Both racks at once": "The two objects must go together on one rack, not split up.",
+          "No rack at all": "The bottom rack has room for two, so a rack does fit."
          },
-         "explanation": "The bottom rack can hold two objects.",
+         "explanation": "The bottom rack can hold them because two objects can be put on the bottom rack, while the top rack can hold only one object at a time.",
          "f": [
           "6.11",
           "6.12"
@@ -4695,20 +4696,20 @@
           "case"
          ],
          "context": "At school, children gathered for a National celebration. The class discussed when, where and why the National Flag should be hoisted. One group had not made its tiranga yet. They made their own tirangas, then sang the National Anthem while standing and facing the tiranga. The children also shared their feelings about National celebrations.",
-         "prompt": "Before the class discussion is finished, one group has decided only where to raise the flag. What should the group do?",
+         "prompt": "A group has chosen only where to raise the flag. What is still missing?",
          "options": [
-          "Discuss only the reason, because the place is already decided.",
-          "Keep the plan as it is, because one detail is enough.",
-          "Add the missing time and reason, and check that all three points have been talked about.",
-          "Discuss only the time, because the place is already decided."
+          "The place and the reason",
+          "Nothing is missing now",
+          "The place and the time",
+          "The time and the reason"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Discuss only the time, because the place is already decided.": "The place is settled, but the time and reason still need discussion.",
-          "Discuss only the reason, because the place is already decided.": "The place is settled, but the time and reason still need discussion.",
-          "Keep the plan as it is, because one detail is enough.": "All three details are asked for, so one detail is not enough."
+          "The place and the time": "The place is already chosen, so this repeats it and misses the reason.",
+          "The place and the reason": "The place is already chosen, so this repeats it and misses the time.",
+          "Nothing is missing now": "Only the place is chosen, so the time and reason are still missing."
          },
-         "explanation": "The discussion is meant to cover the time, place and reason together.",
+         "explanation": "The place is already chosen, so the group still needs the time and the reason because the discussion must cover all three points together before it is finished.",
          "anchor": "mathematics-g1-ch1-l3-a1",
          "focus": -1
         },
@@ -10497,20 +10498,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A coin rolls on a flat table. What letter should you use?",
+         "prompt": "A coin rolls on a flat table. Which letter fits it?",
          "options": [
-          "It gets an R because it rolls.",
-          "It gets an R because it slides.",
-          "It gets an S because it slides.",
-          "It gets an S because it rolls."
+          "S",
+          "Neither letter",
+          "R",
+          "Both R and S"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "It gets an S because it rolls.": "This swaps R and S by confusing the movement.",
-          "It gets an R because it slides.": "This uses R, but the coin actually rolls.",
-          "It gets an S because it slides.": "This thinks the movement was sliding, not rolling."
+          "S": "S is for sliding, but this coin is rolling.",
+          "Both R and S": "Only rolling is seen here, so only R is needed.",
+          "Neither letter": "Rolling has its own letter, R, so a letter does fit."
          },
-         "explanation": "Rolling objects get an R.",
+         "explanation": "The letter R fits because the coin rolls, and rolling objects get R, while S is used for objects that slide instead of rolling across the table.",
          "f": [
           "4.4",
           "4.8"
@@ -11857,20 +11858,20 @@
           "case"
          ],
          "context": "While playing carrom, the children noticed that the striker, also called a gotti, rolled instead of sliding toward a corner. They collected objects from their surroundings and placed them on a flat surface to see how each one moved. An object rolled during checking and slid during another check, so the children had to decide whether it could do both. They also thought about how an object’s features might affect the way it moved.",
-         "prompt": "A collected object can roll and slide. How should the children classify it?",
+         "prompt": "An object can roll and slide. How should we mark it?",
          "options": [
           "Neither R nor S",
+          "Only R",
           "Both R and S",
-          "S only",
-          "R only"
+          "Only S"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "R only": "R only leaves out sliding.",
-          "S only": "S only leaves out rolling.",
-          "Neither R nor S": "Neither ignores the movements observed."
+          "Only R": "R alone leaves out the sliding movement.",
+          "Only S": "S alone leaves out the rolling movement.",
+          "Neither R nor S": "Both movements were seen, so neither would ignore them."
          },
-         "explanation": "It showed both rolling and sliding.",
+         "explanation": "Mark it both R and S because the object showed two movements: it can roll, which earns R, and it can also slide, which earns S.",
          "anchor": "mathematics-g1-ch2-l4-a1",
          "focus": -1
         },
@@ -12745,18 +12746,18 @@
          ],
          "prompt": "A squirrel eats a mango. One bird joins. How many eat together?",
          "options": [
-          "One eats the mango alone.",
-          "Four eat the mango together.",
-          "Three eat the mango together.",
-          "Two eat the mango together."
+          "Three eat together",
+          "Four eat together",
+          "Two eat together",
+          "One eats alone"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "One eats the mango alone.": "This forgets the bird that joined.",
-          "Three eat the mango together.": "This adds one bird before it joins.",
-          "Four eat the mango together.": "This adds two birds before they join."
+          "One eats alone": "This forgets the bird that joined the squirrel.",
+          "Three eat together": "Only one bird joined, so three counts one too many.",
+          "Four eat together": "Only one bird joined, so four counts two too many."
          },
-         "explanation": "One bird joins the squirrel.",
+         "explanation": "Two eat together because the squirrel was already eating and one bird joined it, so counting the squirrel and the bird gives two eaters in all.",
          "f": [
           "1.1",
           "1.2"
@@ -12821,20 +12822,20 @@
           "deep",
           "predicting"
          ],
-         "prompt": "Seven birds and animals eat a mango. One more bird joins. How many eat?",
+         "prompt": "Seven birds and animals eat a mango. One more joins. How many eat?",
          "options": [
-          "Six eat the mango together.",
-          "Seven eat the mango together.",
-          "Nine eat the mango together.",
-          "Eight eat the mango together."
+          "Seven eat together",
+          "Nine eat together",
+          "Eight eat together",
+          "Six eat together"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Six eat the mango together.": "This subtracts two birds from seven.",
-          "Seven eat the mango together.": "This forgets the bird that joined.",
-          "Nine eat the mango together.": "This adds one bird too many."
+          "Six eat together": "Joining makes the group bigger, not smaller than seven.",
+          "Seven eat together": "This forgets the one bird that joined.",
+          "Nine eat together": "One joining bird makes eight, so nine is one too many."
          },
-         "explanation": "One more bird makes eight.",
+         "explanation": "Eight eat together because seven were already eating and one more bird joined them, so the count grows by one from seven to eight eaters.",
          "f": [
           "1.8",
           "1.9"
@@ -15000,20 +15001,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "Four children each need a different object. Four objects are ready. Which tick fits?",
+         "prompt": "Four children each need one object. Four objects are ready. Which tick fits?",
          "options": [
-          "The material is more.",
+          "The material is equal.",
           "The material is less.",
           "The material is unclear.",
-          "The material is equal."
+          "The material is more."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The material is more.": "This says there are extra objects, but the amounts match.",
-          "The material is less.": "This says objects are missing, but the amounts match.",
-          "The material is unclear.": "This wrongly assumes the amounts cannot be compared."
+          "The material is more.": "More would mean extra objects, but the amounts match exactly.",
+          "The material is less.": "Less would mean objects are missing, but four are ready.",
+          "The material is unclear.": "Both amounts are known and match, so it can be compared."
          },
-         "explanation": "The objects and the children need match.",
+         "explanation": "The material is equal because four children need four objects and four objects are ready, so there are no objects left over and none are missing.",
          "f": [
           "3.2",
           "3.4"
@@ -15029,7 +15030,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch3-l3-a1",
-         "focus": 0
+         "focus": -1
         }
        ],
        "topicScene": "media/ch3-l3-finger-counting-to-5-from-th-90b380.webp",
@@ -16509,9 +16510,9 @@
           "path",
           "lines"
          ],
-         "prompt": "The lines in our path may cross each other.",
+         "prompt": "The lines in our number path may cross each other.",
          "answer": false,
-         "explanation": "No. The lines in our path must not cross each other.",
+         "explanation": "This is false because the lines in the path must not cross each other, so the path stays clear and the numbers can be followed in order.",
          "src": [
           {
            "ch": 3,
@@ -19752,20 +19753,20 @@
           "deep",
           "represent"
          ],
-         "prompt": "Children use concrete objects to show zero. Gola has four buttons. What should they do?",
+         "prompt": "Gola has four buttons. How can we show zero buttons?",
          "options": [
-          "Put four more buttons where children can see them.",
-          "Leave one button where children can see it.",
-          "Remove one button and leave the other three.",
-          "Put all four buttons away, leaving none."
+          "Remove only one button",
+          "Add four more buttons",
+          "Put all four away",
+          "Leave one button out"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Leave one button where children can see it.": "Leaving one button shows one, not zero.",
-          "Remove one button and leave the other three.": "Removing one button still leaves three buttons.",
-          "Put four more buttons where children can see them.": "Adding more buttons does not show zero."
+          "Leave one button out": "One button left shows one, not zero.",
+          "Add four more buttons": "Adding buttons makes more to see, not none.",
+          "Remove only one button": "Removing one still leaves buttons to see."
          },
-         "explanation": "No buttons remain to show.",
+         "explanation": "Put all four away because zero means no buttons are left to see, so every button must be removed before the empty place can show zero.",
          "f": [
           "2.7",
           "2.9"
@@ -20044,10 +20045,11 @@
          ],
          "prompt": "Nine and ______ make 10.",
          "answers": [
-          "one"
+          "one",
+          "1"
          ],
-         "hint": "Think about what comes after nine.",
-         "explanation": "Nine and one more make 10.",
+         "hint": "Count on one from nine.",
+         "explanation": "The missing number is one because counting on one from nine reaches ten, so nine beads and one more bead make a full string of ten.",
          "src": [
           {
            "ch": 4,
@@ -20540,18 +20542,18 @@
          ],
          "prompt": "A string has nine beads. One more is added. How many beads now?",
          "options": [
-          "Ten beads are on it.",
-          "Nine beads are on it.",
-          "Nine more beads are on it.",
-          "One bead is on it."
+          "One bead",
+          "Nine beads",
+          "Nine more beads",
+          "Ten beads"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Nine beads are on it.": "This mistake leaves the added bead out.",
-          "One bead is on it.": "This mistake keeps only the added bead.",
-          "Nine more beads are on it.": "This mistake adds nine beads again."
+          "Nine beads": "This leaves out the bead that was added.",
+          "One bead": "This counts only the added bead, not the nine already there.",
+          "Nine more beads": "Only one bead was added, not nine more."
          },
-         "explanation": "Nine and one more make ten.",
+         "explanation": "Ten beads are on the string because nine beads and one more bead make ten, so counting on one from nine reaches ten beads in all.",
          "f": [
           "3.6",
           "3.9"
@@ -21617,7 +21619,7 @@
          ],
          "prompt": "In the pairs 1 and 9, 2 and 8, 3 and 7, 4 and 6 and 5 and 5, every pair makes five.",
          "answer": false,
-         "explanation": "Good try! Every one of those pairs makes ten, not five.",
+         "explanation": "This is false because every pair makes ten, not five: 1 and 9 make ten, and 5 and 5 also make ten when the two parts are joined.",
          "src": [
           {
            "ch": 4,
@@ -21907,20 +21909,20 @@
           "deep",
           "correct"
          ],
-         "prompt": "Children write their finger pairs in a table. One row makes five. What should they change?",
+         "prompt": "A finger-pair row makes five. What should the children change?",
          "options": [
-          "Change the parts so they make ten.",
-          "Change one part so it is copied.",
-          "Change the parts so they make five.",
-          "Change the parts so they make three."
+          "Change it to make five",
+          "Change it to make three",
+          "Change it to make ten",
+          "Copy one part twice"
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Change the parts so they make five.": "That row still makes five, not ten.",
-          "Change the parts so they make three.": "That row still makes three, not ten.",
-          "Change one part so it is copied.": "Copying a part does not make the pair ten."
+          "Change it to make five": "It already makes five, so nothing would be fixed.",
+          "Copy one part twice": "Copying a part does not promise the pair makes ten.",
+          "Change it to make three": "Three is even further from the pairs of ten."
          },
-         "explanation": "The table is for number pairs of ten.",
+         "explanation": "Change it to make ten because the table is for finger pairs that make ten, so a row making only five does not belong in that table yet.",
          "f": [
           "4.7",
           "4.8"
@@ -24003,20 +24005,20 @@
           "deep",
           "finding smallest"
          ],
-         "prompt": "The cards show 20, 15, 11, and 10. Which number is smallest?",
+         "prompt": "The cards show 20, 15, 11 and 10. Which number is smallest?",
          "options": [
-          "The number 11",
-          "The number 15",
-          "The number 10",
-          "The number 20"
+          "20",
+          "15",
+          "10",
+          "11"
          ],
          "answer": 2,
          "why": {
-          "The number 20": "It is right because 10 is smaller than 11, 15, and 20.",
-          "The number 15": "It chooses the first card without comparing all numbers.",
-          "The number 11": "It chooses the middle card because 15 is between 11 and 20."
+          "11": "11 is one more than 10, so 10 is smaller.",
+          "15": "15 is greater than 10, so it is not the smallest.",
+          "20": "20 is the greatest card here, not the smallest."
          },
-         "explanation": "It thinks 11 is smaller than 10.",
+         "explanation": "The number 10 is smallest because 10 comes before 11 when counting, and it is also less than 15 and less than 20 on the cards.",
          "f": [
           "6.3"
          ],
@@ -26070,20 +26072,20 @@
           "deep",
           "add objects"
          ],
-         "prompt": "Four pencils lie on a table. Three more pencils are added. Which count shows the whole group?",
+         "prompt": "Four pencils lie on a table. Three more are added. How many now?",
          "options": [
-          "Eight pencils sit on the table now.",
-          "Three pencils sit on the table now.",
-          "Four pencils sit on the table now.",
-          "Seven pencils sit on the table now."
+          "Eight pencils",
+          "Seven pencils",
+          "Four pencils",
+          "Three pencils"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Four pencils sit on the table now.": "This counts only the pencils already on the table.",
-          "Three pencils sit on the table now.": "This counts only the pencils that were added.",
-          "Eight pencils sit on the table now.": "This doubles four instead of adding three."
+          "Three pencils": "This counts only the pencils that were added.",
+          "Four pencils": "This counts only the pencils already on the table.",
+          "Eight pencils": "Four and three make seven, so eight is one too many."
          },
-         "explanation": "Four and three make seven pencils altogether.",
+         "explanation": "Seven pencils are on the table because four pencils and three more pencils join into one group, and counting the whole group gives seven pencils altogether.",
          "f": [
           "1.7",
           "1.9",
@@ -26747,7 +26749,7 @@
          ],
          "prompt": "In the dice game, the children find out who scores fewer.",
          "answer": false,
-         "explanation": "They find out who scores more, not fewer.",
+         "explanation": "This is false because the children count the dots on both dice and find out who scores more, so the bigger total is the one they compare.",
          "src": [
           {
            "ch": 5,
@@ -27382,10 +27384,11 @@
          ],
          "prompt": "The second bead sum is four plus two. The total is ______.",
          "answers": [
-          "6"
+          "6",
+          "six"
          ],
-         "hint": "Add four and two.",
-         "explanation": "Four and two make six. You found the total.",
+         "hint": "Join four beads and two beads, then count.",
+         "explanation": "The total is 6 because four beads joined with two more beads make a group of six, so counting all the beads together gives six in all.",
          "derived": [
           "second bead total = 4 + 2 = 6"
          ],
@@ -35837,8 +35840,8 @@
          "answers": [
           "12"
          ],
-         "hint": "Take away 4 from 16.",
-         "explanation": "You have 12 left. Well done!",
+         "hint": "Count back four from 16.",
+         "explanation": "The answer is 12 because taking away 4 from 16 leaves 12, so counting back four steps from 16 lands on 12 with nothing else removed.",
          "derived": [
           "12 = 16 - 4"
          ],
