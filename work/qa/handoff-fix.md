@@ -259,3 +259,18 @@ JSON diff scope: only activities[6] body and keyPoints[1] differ; that key point
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #597 (drop pending), #595, #569, #598/#599 (design hook pictures), #583, #586, #581, #579, #572, #570, #589, #604, #605, #606, #590, #601, #600, #587, #566, #580, #607.
 
+
+## Terry drop 2026-12-25-fix-mathematics-g10 - 2026-12-25T12:20:14Z (commit 9b18dec8)
+files: work/mathematics-g10/ch05/ship/3.json
+# Fix #595 — mathematics-g10 ch5-l3 checkpoint now gives both finite and infinite halves
+Changed one card only: `ch5-l3-a1` ("Meet Arithmetic Progressions") in `work/mathematics-g10/ch05/ship/3.json`; no other activity differs, count stays 17.
+Before: hook asked "What makes an AP finite or able to continue without a last term?" and revealed "The first term is called a. A finite AP has a limited number of terms and a last term."
+After: a1 body is two paragraphs, split before "A finite AP has…"; every sentence, its wording and order are unchanged (word sequence identical).
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before answer matched the live pack exactly (86 chars); after answer is "A finite AP has a limited number of terms and a last term. An infinite AP continues without a last term." (104 chars).
+Points are unchanged: finite last term, infinite no last term, find d by subtracting a term from the next term.
+Live pack re-measured: `mathematics-g10-ch5-l3-chk` still carries the first-term reveal, so the defect is live as filed; #595 is open and ranked 3 in verify-2026-12-25-0300.md, behind #603/#597 (both verified).
+Facts 3.6-3.9 (limited terms, last term, continues without a last term, p.52) unchanged and still cited; no new fact, number or unit added.
+JSON diff scope: only activities[0] body differs; old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #569, #583, #586, #581, #579, #572, #570, #589, #604, #605, #606, #590, #601, #600, #587, #566, #580, #607.
+
