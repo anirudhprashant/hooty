@@ -2155,18 +2155,18 @@
          ],
          "prompt": "Esha enjoys an elephant ride. How does she likely feel?",
          "options": [
+          "very upset",
           "pleased",
-          "upset",
-          "angry",
-          "afraid"
+          "quite angry",
+          "very afraid"
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "angry": "Angry suggests dislike, not enjoyment.",
-          "upset": "Upset suggests a bad feeling, not enjoyment.",
-          "afraid": "Afraid is possible, but the line points to enjoyment."
+          "very upset": "Upset is a bad feeling, but Esha is enjoying the ride.",
+          "quite angry": "Angry means she dislikes something, but she enjoys the ride.",
+          "very afraid": "Afraid would fit fear, but the line points to enjoyment."
          },
-         "explanation": "Enjoying the ride supports feeling pleased.",
+         "explanation": "Esha feels pleased because the line says she enjoys the ride, and enjoying something means it makes her happy, not upset, angry or afraid.",
          "f": [
           "4.9"
          ],
@@ -9906,20 +9906,20 @@
           "deep",
           "add action"
          ],
-         "prompt": "The friends can make wonders together. A reader says these words aloud. What should the reader add?",
+         "prompt": "The friends can make wonders together. What action should a reader add?",
          "options": [
-          "An action that shows the friends fighting again.",
-          "An action that shows the friends doing nothing.",
-          "An action that shows the friends working together.",
-          "An action that shows one friend working alone."
+          "Friends working together as a team.",
+          "One friend working all alone.",
+          "Friends fighting with each other again.",
+          "Friends sitting and doing nothing."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "An action that shows one friend working alone.": "This shows one friend alone, not friends working together.",
-          "An action that shows the friends doing nothing.": "This does not show the teamwork in the spoken idea.",
-          "An action that shows the friends fighting again.": "This shows fighting, not the teamwork in the spoken idea."
+          "Friends fighting with each other again.": "Fighting is the old problem, not making wonders together.",
+          "Friends sitting and doing nothing.": "Doing nothing cannot show how wonders are made.",
+          "One friend working all alone.": "One friend alone misses the word together."
          },
-         "explanation": "The action should show their teamwork.",
+         "explanation": "The reader should show friends working together because the words say they make wonders together, so the action must match teamwork, not fighting or working alone.",
          "f": [
           "3.10",
           "3.12"
@@ -10760,7 +10760,7 @@
          "title": "Draw with Friends",
          "prompt": "You should draw pictures using the four friends.",
          "answer": true,
-         "explanation": "Yes. Draw pictures using the four friends.",
+         "explanation": "This is true because the drawing task asks you to use the four friends in your pictures, so drawing them is part of finishing the page.",
          "src": [
           {
            "ch": 3,
@@ -11262,7 +11262,7 @@
           "jump"
          ],
          "hint": "Think of a monkey's movement.",
-         "explanation": "Monkeys jump and swing.",
+         "explanation": "Jump fits because the rhyme pairs two monkey actions, jumping and swinging, so the missing action word is jump.",
          "src": [
           {
            "ch": 3,
@@ -12642,6 +12642,30 @@
          "focus": -1
         },
         {
+         "type": "fillblank",
+         "id": "english-g3-ch4-l1-a4",
+         "difficulty": 2,
+         "tags": [
+          "girl",
+          "hopscotch",
+          "game"
+         ],
+         "prompt": "A girl is playing ______.",
+         "answers": [
+          "hopscotch"
+         ],
+         "hint": "Find the girl who is playing a game.",
+         "explanation": "Hopscotch fits because that is the game the girl is playing in the picture, while other children play different games nearby.",
+         "src": [
+          {
+           "ch": 4,
+           "p": 38
+          }
+         ],
+         "anchor": "english-g3-ch4-l1-a1",
+         "focus": 0
+        },
+        {
          "type": "dragorder",
          "id": "english-g3-ch4-l1-a5",
          "difficulty": 2,
@@ -12680,30 +12704,6 @@
          ],
          "anchor": "english-g3-ch4-l1-a1",
          "focus": -1
-        },
-        {
-         "type": "fillblank",
-         "id": "english-g3-ch4-l1-a4",
-         "difficulty": 2,
-         "tags": [
-          "girl",
-          "hopscotch",
-          "game"
-         ],
-         "prompt": "A girl is playing ______.",
-         "answers": [
-          "hopscotch"
-         ],
-         "hint": "Find the girl who is playing a game.",
-         "explanation": "A girl is playing hopscotch.",
-         "src": [
-          {
-           "ch": 4,
-           "p": 38
-          }
-         ],
-         "anchor": "english-g3-ch4-l1-a1",
-         "focus": 0
         },
         {
          "type": "mcq",
@@ -12761,7 +12761,7 @@
          ],
          "prompt": "Every child is playing a game.",
          "answer": false,
-         "explanation": "Some children are not playing games.",
+         "explanation": "This is false because some children in the picture are not playing games, so it is not true that every child is playing one.",
          "src": [
           {
            "ch": 4,
@@ -13394,10 +13394,10 @@
          "title": "Fly the kite",
          "prompt": "You tug and pull the kite. You also ______ the kite.",
          "answers": [
-          "flies"
+          "fly"
          ],
          "hint": "Choose the action that makes the kite fly.",
-         "explanation": "You did well! You fly the kite.",
+         "explanation": "Fly fits because the sentence begins with you, and we say you fly, so flies would be the wrong form after you here.",
          "src": [
           {
            "ch": 4,
@@ -13623,20 +13623,20 @@
           "deep",
           "understand"
          ],
-         "prompt": "You jump and sways. What do these actions show?",
+         "prompt": "You jump and sway. What do these actions show?",
          "options": [
-          "You are holding the ball closely.",
-          "You are standing very still.",
+          "You are holding the ball very closely.",
           "You are moving in different ways.",
-          "You are pulling the kite down."
+          "You are standing completely still.",
+          "You are pulling the kite right down."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "You are standing very still.": "Jumping and swaying show that you are moving.",
-          "You are holding the ball closely.": "Holding the ball does not match jumping and swaying.",
-          "You are pulling the kite down.": "Pulling the kite does not match jumping and swaying."
+          "You are standing completely still.": "Standing still is the opposite of jumping and swaying.",
+          "You are holding the ball very closely.": "Holding a ball is not what jump and sway describe.",
+          "You are pulling the kite right down.": "Pulling a kite is a different action from these two."
          },
-         "explanation": "Jumping and swaying are two different movements.",
+         "explanation": "Jumping and swaying show movement because both actions move your body, and they move it in different ways, so you are not standing still.",
          "f": [
           "2.10"
          ],
@@ -14530,7 +14530,7 @@
           "and"
          ],
          "hint": "This word links two words.",
-         "explanation": "You use “and” to combine two words.",
+         "explanation": "And fits because it is the joining word in this lesson, and it links two action words together in one line.",
          "src": [
           {
            "ch": 4,
@@ -21257,7 +21257,7 @@
          "title": "Rani’s Play",
          "prompt": "Rani likes playing inside.",
          "answer": false,
-         "explanation": "Rani likes playing outside, not inside.",
+         "explanation": "This is false because Rani likes playing outside, so saying she likes playing inside turns her choice into its opposite.",
          "src": [
           {
            "ch": 6,
@@ -21278,10 +21278,11 @@
          "title": "Durga’s Age",
          "prompt": "Durga is ______ years old.",
          "answers": [
-          "five"
+          "five",
+          "5"
          ],
          "hint": "This word tells her age.",
-         "explanation": "That Durga is five years old.",
+         "explanation": "Five fits because the lesson tells us Durga's age, and five is the number word that completes how many years old she is.",
          "src": [
           {
            "ch": 6,
@@ -22031,18 +22032,18 @@
          ],
          "prompt": "You smile in a park. How do you feel?",
          "options": [
-          "She feels tired and wants to go home.",
-          "She feels happy and is enjoying the park.",
-          "She feels lonely and needs a friend.",
-          "She feels bored and wants to leave."
+          "You feel lonely and need a friend.",
+          "You feel tired and want to go home.",
+          "You feel bored and want to leave.",
+          "You feel happy and enjoy the park."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "She feels tired and wants to go home.": "This mistakes smiling for tiredness.",
-          "She feels bored and wants to leave.": "This mistakes playing for boredom.",
-          "She feels lonely and needs a friend.": "This assumes you have no company."
+          "You feel tired and want to go home.": "Tiredness does not match the smile in the prompt.",
+          "You feel lonely and need a friend.": "Nothing in the line says you have no company.",
+          "You feel bored and want to leave.": "Boredom does not match smiling in the park."
          },
-         "explanation": "The happy and enjoying clues show fun.",
+         "explanation": "You feel happy because smiling is a sign of enjoying yourself, so the smile in the park points to happiness rather than tiredness, loneliness or boredom.",
          "f": [
           "4.4",
           "4.5",
@@ -25284,10 +25285,11 @@
          ],
          "prompt": "Sankranti is also called the ______ Festival.",
          "answers": [
-          "Harvest"
+          "Harvest",
+          "harvest"
          ],
          "hint": "This festival thanks the Sun God for a good harvest.",
-         "explanation": "Sankranti is also called the Harvest Festival.",
+         "explanation": "Harvest fits because Sankranti thanks the Sun God for a good harvest, so the festival is also called the Harvest Festival.",
          "src": [
           {
            "ch": 7,
@@ -27582,13 +27584,13 @@
          ],
          "prompt": "How did the wise farmer reply?",
          "options": [
+          "With a soft song",
+          "With a loud shout",
           "With a smile",
-          "With a song",
-          "With silence",
-          "With a shout"
+          "With complete silence"
          ],
-         "answer": 0,
-         "explanation": "The wise farmer replied with a smile.",
+         "answer": 2,
+         "explanation": "The farmer replied with a smile because he thanked God and said God is great, so his reply was kind and calm, not a song, silence or shout.",
          "src": [
           {
            "ch": 8,
@@ -27596,9 +27598,9 @@
           }
          ],
          "why": {
-          "With a shout": "A loud reply is ruled out because he thanked God, said God is great, and answered with a smile.",
-          "With a song": "That assumes he sang his reply, while he actually spoke of God being great and smiled.",
-          "With silence": "Calling his reply wordless ignores that he thanked God, said God is great, and gave a smile."
+          "With a soft song": "He spoke his thanks; he did not sing his reply.",
+          "With complete silence": "He was not silent, because he thanked God aloud.",
+          "With a loud shout": "A shout is loud, but his reply was calm and smiling."
          },
          "anchor": "english-g3-ch8-l2-a1",
          "focus": 0
@@ -27990,13 +27992,13 @@
          ],
          "prompt": "Which word has the opposite meaning of heavy?",
          "options": [
-          "long",
-          "soft",
+          "softer",
           "light",
-          "slow"
+          "longer",
+          "slower"
          ],
-         "answer": 2,
-         "explanation": "Heavy and light have opposite meanings.",
+         "answer": 1,
+         "explanation": "Light is the opposite of heavy because both words tell us about weight, so they sit at the two ends of the same idea.",
          "src": [
           {
            "ch": 8,
@@ -28004,9 +28006,9 @@
           }
          ],
          "why": {
-          "soft": "Softness describes texture, not weight, while heavy and light are one opposite pair.",
-          "long": "Length describes distance, while heavy pairs with light as opposites.",
-          "slow": "Speed is unrelated to weight here; heavy and light are the opposite pair."
+          "longer": "Longer tells about length, not about weight.",
+          "softer": "Softer tells how something feels, not its weight.",
+          "slower": "Slower tells about speed, not about weight."
          },
          "anchor": "english-g3-ch8-l3-a1",
          "focus": 0
@@ -28797,20 +28799,20 @@
           "deep",
           "grammar"
          ],
-         "prompt": "The text shows animals in the jungle. Which pair fits: “___ animals in the jungle”?",
+         "prompt": "Which word fits: “There ___ animals in the jungle”?",
          "options": [
-          "be; many animals",
-          "are; many animals",
-          "am; many animals",
-          "is; one animal"
+          "were",
+          "was",
+          "are",
+          "is"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "is; one animal": "This wrongly treats the plural word “animals” as one animal.",
-          "am; many animals": "This uses the form for “I,” not for animals.",
-          "be; many animals": "This uses the bare form instead of “is” or “are.”"
+          "is": "Is fits one animal, but animals means more than one.",
+          "was": "Was is for one animal in the past, not animals now.",
+          "were": "Were is for the past, but this sentence is about now."
          },
-         "explanation": "“animals” names more than one animal.",
+         "explanation": "Are fits because animals means more than one animal, and we use are with words that name more than one thing, not is, was or were.",
          "f": [
           "4.1",
           "4.2"
@@ -32990,7 +32992,7 @@
          "title": "Madhu's Wish",
          "prompt": "Madhu wanted to eat everything.",
          "answer": true,
-         "explanation": "Yes, Madhu wanted to eat everything.",
+         "explanation": "This is true because Madhu wanted to eat everything himself, which is why sharing his food with the old man was a hard choice for him.",
          "src": [
           {
            "ch": 9,
@@ -33064,13 +33066,13 @@
          "title": "Prerna's Action",
          "prompt": "What does Prerna always do?",
          "options": [
-          "shares food with everyone",
-          "always lies in bed",
-          "never says good morning",
-          "wishes everyone good morning"
+          "Keeps quiet and says nothing.",
+          "Lies in bed late every morning.",
+          "Wishes everyone a good morning.",
+          "Shares food with everyone she meets."
          ],
-         "answer": 3,
-         "explanation": "Prerna always wishes everyone good morning.",
+         "answer": 2,
+         "explanation": "Prerna wishes everyone good morning because that is her habit in the lesson, while sharing food belongs to Madhu and lying in bed belongs to Advait.",
          "src": [
           {
            "ch": 9,
@@ -33078,9 +33080,9 @@
           }
          ],
          "why": {
-          "always lies in bed": "Lying in bed is what Advait does, while Prerna wishes everyone good morning.",
-          "never says good morning": "That reverses Prerna's habit: she wishes everyone good morning.",
-          "shares food with everyone": "Sharing food belongs to Madhu, who shares his food with the old man."
+          "Shares food with everyone she meets.": "Sharing food is what Madhu does, not Prerna.",
+          "Lies in bed late every morning.": "Lying in bed is what Advait does, not Prerna.",
+          "Keeps quiet and says nothing.": "Prerna speaks, because she wishes everyone good morning."
          },
          "anchor": "english-g3-ch9-l4-a1",
          "focus": -1
@@ -37591,7 +37593,7 @@
          ],
          "prompt": "The word stars begins with the sound st.",
          "answer": true,
-         "explanation": "Yes, stars begins with the sound st.",
+         "explanation": "This is true because stars starts with the letters s and t together, and those two letters make the st sound at the start.",
          "src": [
           {
            "ch": 10,
@@ -40759,7 +40761,7 @@
          ],
          "prompt": "The speaker visited Chandigarh this year.",
          "answer": false,
-         "explanation": "The speaker visited Chandigarh last year.",
+         "explanation": "This is false because the speaker visited Chandigarh last year, so the place is right but the time in the sentence is wrong.",
          "src": [
           {
            "ch": 11,
@@ -44184,7 +44186,7 @@
           "July"
          ],
          "hint": "This month came before August.",
-         "explanation": "India launched Chandrayaan on 14 July 2023.",
+         "explanation": "July fits because the lesson gives the launch date as 14 July 2023, so July is the month that completes the date.",
          "src": [
           {
            "ch": 12,
