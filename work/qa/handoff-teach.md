@@ -267,3 +267,18 @@ files: work/sst6/ch13/deep.json, work/sst6/ch13/ship/2.json, work/sst6/ch13/ship
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01, ch09 and ch10 of class6-sst still leak (live ch09 34, ch10 29; ch11/ch12 have 2 each left, ch03/ch04/ch05 a few); next teach pass can take ch10 the same way.
 
+
+## Terry drop 2026-12-25-teach-class6-sst-3 - 2026-12-25T11:34:04Z (commit e2f95208)
+files: work/sst6/ch10/deep.json, work/sst6/ch10/ship/1.json, work/sst6/ch10/ship/3.json, work/sst6/ch10/ship/4.json, work/sst6/ch10/ship/5.json, work/sst6/ch10/ship/boss.json
+# teach — 2026-12-25-teach-class6-sst-3 (#16 tone leak, ch10 only)
+- Queue head #16 (class6-sst; ch13 done last pass); live pack scan today: 78 leaking MCQs book-wide, ch10 next remaining chapter at 29/54 live (ch01 hand-assembled, 5). One pass = one chapter.
+- Changed 6 files: work/sst6/ch10/deep.json, ship/1.json, ship/3.json, ship/4.json, ship/5.json, ship/boss.json. 29 questions repaired (22 deep incl. 4 case extras, 7 ship); prompts, answers, key text and option counts unchanged. work/plain/class6-sst.json scanned: no ch10 MCQ override, not in drop.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Obey only laws", "Only making punishment rules", "Because only elected representatives vote in elections."
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Obey laws made for roads", "Making punishment rules for offenders", "Because elected representatives cast the votes in elections."; why lines rewritten to match.
+- Also realigned misaligned why lines in touched deep questions (citizens' say, cybercrime court, colony levels, Governor/President, Kalam example) that described a different option.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch10 ship+deep sources: 29 leaking MCQs of 58 before, 0 after; live ch10 reads 29/54 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.32; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch10 l1–l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01 and ch09 of class6-sst still leak (live ch09 34, ch01 5; ch03/ch04/ch05/ch11/ch12/ch13 a few each); next teach pass can take ch09 the same way.
+
