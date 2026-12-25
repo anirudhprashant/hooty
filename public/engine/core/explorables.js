@@ -661,12 +661,18 @@ export const WIDGETS = {
           [548, 170, '#d9a441'], [110, 232, '#3a86ff'], [404, 232, '#7b3fa0']];
         for (const [dx, dy, col] of specks) field.push(CIRC(sx(dx), dy, 2.4, col, { w: 0 }));
       }
-      // bacteria: tiny rods, in pairs and short chains
-      for (const [bx, by] of [[64, 104], [76, 146], [68, 188], [128, 116], [140, 158], [132, 200]]) {
+      // bacteria: tiny rods, some single and some joined end to end in a pair or a short chain, at every
+      // magnification where the read-out says so (a pair used to appear only past zoom 70, overlapping its
+      // neighbour, and no chain was ever drawn). Each cluster is centred on its anchor so a chain grows
+      // both ways instead of running off the field.
+      for (const [bx, by, cells] of [[100, 104, 3], [72, 146, 2], [168, 146, 1], [40, 188, 1], [140, 188, 2]]) {
         const x = sx(bx);
         if (big) {
-          field.push(R(x - scale * 0.9, by - scale * 0.35, scale * 1.8, scale * 0.7, '#7b3fa0', { w: 1.5, r: scale * 0.35 }));
-          if (zoom > 70) field.push(R(x + scale * 0.9, by - scale * 0.35, scale * 1.8, scale * 0.7, '#9a5cbd', { w: 1.5, r: scale * 0.35 }));
+          const len = scale * 1.35, hgt = scale * 0.55, gap = 4;
+          const x0 = x - (cells * len + (cells - 1) * gap) / 2;
+          for (let i = 0; i < cells; i++) {
+            field.push(R(x0 + i * (len + gap), by - hgt / 2, len, hgt, i % 2 ? '#9a5cbd' : '#7b3fa0', { w: 1.5, r: hgt / 2 }));
+          }
         } else field.push(CIRC(x, by, 2.2, '#7b3fa0'));
       }
       // yeast: round cells, one with a bud
