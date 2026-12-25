@@ -1,5 +1,5 @@
 {
- "next": 611,
+ "next": 618,
  "items": [
   {
    "id": 1,
@@ -12234,6 +12234,83 @@
    "found_at": "2026-12-25 17:22",
    "status": "open",
    "evidence": "",
+   "history": []
+  },
+  {
+   "id": 611,
+   "title": "hindi-g3 ch2-l1 checkpoint asks why the ant works so hard and the reveal is circular (she is hardworking, so she keeps working)",
+   "where": "hindi-g3/hindi-g3-ch2-l1 step 8 (explain checkpoint)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-25 19:13",
+   "status": "open",
+   "evidence": "Live pack build 2c4d6a6f: prompt 'हमारी चींटी इतनी मेहनत क्यों करती है?' reveals 'चींटी बहुत मेहनती है। वह हर समय चलती रहती है और मेहनत का गाना गाती है। उसका गाना बताता है कि वह हमेशा काम करती रहती है।' — never says why. Repro: open the lesson, step 8, write anything, reveal.",
+   "history": []
+  },
+  {
+   "id": 612,
+   "title": "mathematics-g5 ch11-l1 checkpoint asks how to find lace for the quilt border and the reveal only restates the story, never perimeter or adding the sides",
+   "where": "mathematics-g5/mathematics-g5-ch11-l1 step 6 (explain checkpoint)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-25 19:13",
+   "status": "open",
+   "evidence": "Live pack build 2c4d6a6f: prompt 'How can we find just the right amount of lace for a quilt border?' reveals 'She wants to decorate it with lace. The lace must cover the entire border, and she has chosen two laces in different colours.' The lesson's own concept says 'Perimeter means the length of a shape's border.' Repro: open the lesson, step 6, write anything, reveal.",
+   "history": []
+  },
+  {
+   "id": 613,
+   "title": "science-g7 ch7-l1 checkpoint is the section title 'In your own words: Heat Around Us' not the lesson's hook question",
+   "where": "science-g7/science-g7-ch7-l1 step 6 (explain checkpoint)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-25 19:13",
+   "status": "open",
+   "evidence": "Live pack build 2c4d6a6f: prompt 'In your own words: Heat Around Us', and the reveal only the two opening facts 'The Sun is the main source of heat and light for us on Earth. Kerala is nearer the equator than Sikkim.' The hook question is 'Why can two places feel so different in the same winter?' Repro: open step 6, reveal.",
+   "history": []
+  },
+  {
+   "id": 614,
+   "title": "hindi-g3 prints 'कै सी' for 'कैसी' and 'दाना चनु' (not standard 'चुन') across ch2 lessons",
+   "where": "hindi-g3/hindi-g3-ch2-l1 step 10 (wordlab, word कलाकार) and ch2-l2/ch2-l3; work/hindi-g3/ch02",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-25 19:13",
+   "status": "open",
+   "evidence": "Live pack build 2c4d6a6f: wordlab sentence reads 'सचमुच कै सी कलाकार है'; 'दाना चनु' appears 15 times in ch2 (l1 2, l2 1, l3 12 incl. wordlab word and sentence). Repro: open ch2-l1 step 10, page to the fourth word कलाकार.",
+   "history": []
+  },
+  {
+   "id": 615,
+   "title": "hindi-g3 ch2 prints 'खबू' (non-word) for 'खूब' in 10 places",
+   "where": "hindi-g3/hindi-g3-ch2-l3 and ch2-exam; chapter summary; work/hindi-g3/ch02",
+   "kind": "text",
+   "found_by": "verify",
+   "found_at": "2026-12-25 19:13",
+   "status": "open",
+   "evidence": "Live pack build 2c4d6a6f: खबू 7 in ch2-l3 (a1, t1, a2, a5, a6...) and 2 in ch2-exam (x1, x2) and 1 in the ch2 summary; same typo family as #604 in hindi-g2. Repro: open ch2-l3 concept or grep the live pack for खबू.",
+   "history": []
+  },
+  {
+   "id": 616,
+   "title": "hindi-g3 ch2-l1 wordlab defines मेहनत with itself ('किसी काम को लगातार मेहनत से करना') and quotes 'मेहनती' for the noun",
+   "where": "hindi-g3/hindi-g3-ch2-l1 step 10 (wordlab, word मेहनत)",
+   "kind": "teaching",
+   "found_by": "verify",
+   "found_at": "2026-12-25 19:13",
+   "status": "open",
+   "evidence": "Live pack build 2c4d6a6f: key meaning for मेहनत is 'किसी काम को लगातार मेहनत से करना।' and the displayed sentence is 'चींटी बहुत मेहनती है' — the word मेहनत does not appear. Repro: open step 10, tap meaning 1.",
+   "history": []
+  },
+  {
+   "id": 617,
+   "title": "mathematics-g5 ch11-l1 rectangle explore draws the grid tiny at the top of a tall cream stage, leaving about 40% empty below",
+   "where": "mathematics-g5/mathematics-g5-ch11-l1 step 12 (explore, rectangle widget)",
+   "kind": "design",
+   "found_by": "verify",
+   "found_at": "2026-12-25 19:13",
+   "status": "open",
+   "evidence": "Live build 2c4d6a6f at 390x844: 6x3 grid (34-unit cells) sits y143-214 in a stage y136-331; at 9x1 the strip is ~34 units tall in the same stage. Readout and Next fine (Next 711 px). Repro: open step 12 at 390.",
    "history": []
   }
  ]
