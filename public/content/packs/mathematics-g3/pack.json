@@ -1073,20 +1073,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A family makes marks for cows leaving. It forgets to cross out returning cows. What will the wall show?",
+         "prompt": "Marks are made for leaving cows, but returning cows are not crossed out. What remains?",
          "options": [
-          "Marks for cows that never left will remain.",
-          "Many marks will remain after all the cows return.",
-          "Every mark will be crossed out after the cows return.",
-          "No marks will remain after all the cows return."
+          "Every mark is crossed out on return.",
+          "Marks for cows that never left remain.",
+          "No marks remain after cows return.",
+          "Many marks remain after cows return."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "No marks will remain after all the cows return.": "It assumes returning cows cross out their own marks.",
-          "Marks for cows that never left will remain.": "It forgets that every leaving cow was given a mark.",
-          "Every mark will be crossed out after the cows return.": "It assumes a return crosses out a mark without being told."
+          "Marks for cows that never left remain.": "Leaving cows were marked, so their marks are the ones left uncrossed.",
+          "Every mark is crossed out on return.": "A return does not cross out a mark by itself; someone must strike it out.",
+          "No marks remain after cows return.": "That would happen only if every returning cow had its mark crossed out."
          },
-         "explanation": "Cows that returned did not have their marks crossed out.",
+         "explanation": "Many marks remain after cows return because a mark is crossed out only when someone strikes it out, so forgetting that step leaves the leaving marks still showing on the wall.",
          "f": [
           "1.6",
           "1.7",
@@ -2269,20 +2269,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "The animals choose a first captain. Which name should they choose?",
+         "prompt": "The first captain must have the longest name. Which animal should be chosen?",
          "options": [
-          "Tiger, because it has the most letters.",
-          "Snake, because it has the most letters.",
-          "Monkey, because it has the most letters.",
-          "Elephant, because it has the most letters."
+          "Monkey",
+          "Elephant",
+          "Snake",
+          "Tiger"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Monkey, because it has the most letters.": "Monkey is long, but it does not have the most letters.",
-          "Tiger, because it has the most letters.": "Tiger is not the longest animal name in the list.",
-          "Snake, because it has the most letters.": "Snake is not the longest animal name in the list."
+          "Tiger": "Tiger is shorter than Elephant, so it is not the longest name here.",
+          "Snake": "Snake is shorter than Elephant, so it is not the longest name here.",
+          "Monkey": "Monkey is long, but Elephant is longer, so Monkey is not longest."
          },
-         "explanation": "Elephant has the longest name and the most letters.",
+         "explanation": "Elephant should be chosen because its name is longer than Tiger, Snake and Monkey, so it is the longest name and fits the rule for the first captain.",
          "f": [
           "2.6",
           "2.8"
@@ -2308,20 +2308,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "The animals choose a second captain. Which name should they choose?",
+         "prompt": "The second captain must have the shortest name. Which animal should be chosen?",
          "options": [
-          "Goat, because it has the fewest letters.",
-          "Dog, because it has the fewest letters.",
-          "Ox, because it has the fewest letters.",
-          "Rat, because it has the fewest letters."
+          "Rat",
+          "Ox",
+          "Goat",
+          "Dog"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Rat, because it has the fewest letters.": "Rat is short, but it does not have the fewest letters.",
-          "Dog, because it has the fewest letters.": "Dog is short, but it does not have the fewest letters.",
-          "Goat, because it has the fewest letters.": "Goat is short, but it does not have the fewest letters."
+          "Goat": "Goat is longer than Ox, so it is not the shortest name here.",
+          "Dog": "Dog is short, but Ox is shorter, so Dog is not shortest.",
+          "Rat": "Rat is short, but Ox is shorter, so Rat is not shortest."
          },
-         "explanation": "Ox has the shortest name and the fewest letters.",
+         "explanation": "Ox should be chosen because its name is shorter than Goat, Dog and Rat, so it is the shortest name and fits the rule for the second captain.",
          "f": [
           "2.7",
           "2.8"
@@ -2599,12 +2599,12 @@
           "letters"
          ],
          "title": "Letters in a Number Name",
-         "prompt": "The number name of 43 has ______ letters.",
+         "prompt": "The written name of 43 has ______ letters in it.",
          "answers": [
           "10"
          ],
          "hint": "Think about the written number name.",
-         "explanation": "The number name of 43 has 10 letters.",
+         "explanation": "It has 10 letters because forty-three is the written name of 43, so counting every letter in forty and three together gives 10 letters in total.",
          "src": [
           {
            "ch": 1,
@@ -2612,7 +2612,7 @@
           }
          ],
          "anchor": "mathematics-g3-ch1-l3-a1",
-         "focus": 2
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -2820,20 +2820,20 @@
           "deep",
           "check ending letters"
          ],
-         "prompt": "Jojo is checking which names end with the same letter as his. What should he compare?",
+         "prompt": "Jojo wants names ending with the same letter as his. What should he compare?",
          "options": [
-          "The number of letters in every name",
+          "The number of letters in names",
           "The first letter of every name",
-          "The number cards under every name",
+          "The number cards under names",
           "The last letter of every name"
          ],
          "answer": 3,
          "why": {
-          "The number of letters in every name": "Name length does not show which names share an ending.",
-          "The first letter of every name": "This confuses starting letters with ending letters.",
-          "The number cards under every name": "Number cards cannot show the ending letter of a name."
+          "The number of letters in names": "Counting letters shows length, not which letter a name ends with.",
+          "The first letter of every name": "First letters show how names start, not how they end.",
+          "The number cards under names": "Number cards do not show the ending letter of a name."
          },
-         "explanation": "Matching last letters finds names with the same ending letter.",
+         "explanation": "He should compare the last letter of every name because the ending letter of a name is its last letter, so matching last letters finds names ending like Jojo.",
          "f": [
           "3.8"
          ],
@@ -5170,20 +5170,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "Teji sorts cards by eating. Jojo sorts them by electricity. Why can the groups differ?",
+         "prompt": "Teji sorts by eating and Jojo by electricity. Why can their groups differ?",
          "options": [
-          "The sorting rules look at different properties.",
-          "The same card can belong in either group.",
-          "The two groups must always contain equal cards.",
-          "All household objects must use electricity."
+          "Their rules look at different properties.",
+          "The same card fits either group always.",
+          "All household objects need electricity.",
+          "Both groups must contain equal cards."
          ],
          "answer": 0,
          "why": {
-          "The same card can belong in either group.": "This ignores that the two rules use different properties.",
-          "All household objects must use electricity.": "This assumes every object needs electricity.",
-          "The two groups must always contain equal cards.": "This confuses equal group sizes with correct sorting."
+          "The same card fits either group always.": "A card is placed by the rule being used, not by fitting everywhere.",
+          "Both groups must contain equal cards.": "Correct sorting does not need the two groups to be equal.",
+          "All household objects need electricity.": "Some household objects do not need electricity, so this rule is wrong."
          },
-         "explanation": "Eating and electricity are different sorting properties.",
+         "explanation": "Their rules look at different properties because eating and needing electricity are not the same thing, so the same cards can be split into different groups by each rule.",
          "f": [
           "5.3",
           "5.4",
@@ -9568,20 +9568,20 @@
           "deep",
           "spatial reasoning"
          ],
-         "prompt": "One shape is on top of an orange cylinder. It is also under a pink cone. Where is that shape?",
+         "prompt": "A shape sits on an orange cylinder and under a pink cone. Where is it?",
          "options": [
-          "Between the orange cylinder and pink cone.",
-          "Under the cylinder and cone.",
+          "Between the cylinder and the cone.",
           "On top of the cylinder and cone.",
-          "Beside the cylinder and cone."
+          "Under both the cylinder and cone.",
+          "Beside both the cylinder and cone."
          ],
          "answer": 0,
          "why": {
-          "On top of the cylinder and cone.": "This mistake puts the shape above both shapes.",
-          "Under the cylinder and cone.": "This mistake puts the shape below both shapes.",
-          "Beside the cylinder and cone.": "This mistake puts the shape beside the shapes."
+          "Under both the cylinder and cone.": "It is under the cone, but it sits on the cylinder, not under it.",
+          "On top of the cylinder and cone.": "It is on the cylinder, but it is under the cone, not on it.",
+          "Beside both the cylinder and cone.": "Beside means at the side, but this shape is above one and below the other."
          },
-         "explanation": "The shape is above the cylinder and below the cone.",
+         "explanation": "It is between the cylinder and the cone because it sits on top of the cylinder and under the cone, so it lies in the space separating those two shapes.",
          "f": [
           "2.5",
           "2.6"
@@ -12006,7 +12006,7 @@
           "deep",
           "compare"
          ],
-         "prompt": "Cylinders fill the fullest basket. Every other shape group is smaller. Which shape is found most often?",
+         "prompt": "Cylinders fill the fullest basket. Other shape groups are smaller. Which shape is found most?",
          "options": [
           "the cylinders",
           "the spheres",
@@ -12015,11 +12015,11 @@
          ],
          "answer": 0,
          "why": {
-          "the spheres": "This mistake counts the smaller sphere group as the largest.",
-          "the cubes": "This mistake counts the smaller cube group as the largest.",
-          "the cones": "This mistake counts the smaller cone group as the largest."
+          "the spheres": "The sphere group is smaller than the cylinder basket, so spheres are not most.",
+          "the cubes": "The cube group is smaller than the cylinder basket, so cubes are not most.",
+          "the cones": "The cone group is smaller than the cylinder basket, so cones are not most."
          },
-         "explanation": "The fullest basket has the most cylinders.",
+         "explanation": "The cylinders are found most because they fill the fullest basket while every other shape group is smaller, so no other shape here has a larger group than cylinders.",
          "f": [
           "4.2",
           "4.3"
@@ -12035,7 +12035,7 @@
           }
          ],
          "anchor": "mathematics-g3-ch2-l4-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -12084,20 +12084,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "A cylinder is turned sideways on the desk. The task marks every cylinder. What should you do?",
+         "prompt": "A cylinder lies sideways. The task marks every cylinder. What should you do?",
          "options": [
-          "draw a circle around it",
-          "write its name beside it",
           "put a cross against it",
-          "draw a box around it"
+          "draw a box around it",
+          "draw a circle around it",
+          "write its name beside it"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "draw a box around it": "Boxes are for cuboids, so this mixes up the marking rules.",
-          "draw a circle around it": "Circles are not the rule, so this invents another mark.",
-          "write its name beside it": "Sharing names is not marking, so this confuses the task."
+          "draw a circle around it": "A circle is a different mark from the cross this task asks for.",
+          "write its name beside it": "Writing a name does not mark it in the way the task asks.",
+          "draw a box around it": "A box is a different mark from the cross this task asks for."
          },
-         "explanation": "Turning a cylinder does not stop it being a cylinder.",
+         "explanation": "Put a cross against it because turning a cylinder sideways does not stop it being a cylinder, so it still counts in a task that marks every cylinder with a cross.",
          "f": [
           "4.6",
           "4.11"
@@ -15408,9 +15408,9 @@
           "one hundred",
           "counting"
          ],
-         "prompt": "One more than 99 is 100.",
+         "prompt": "Counting one step after 99 reaches 100.",
          "answer": true,
-         "explanation": "One more than 99 is 100.",
+         "explanation": "This is true because one more than 99 means adding one to 99, so the next number you reach is 100, which makes one hundred altogether.",
          "src": [
           {
            "ch": 3,
@@ -15418,7 +15418,7 @@
           }
          ],
          "anchor": "mathematics-g3-ch3-l2-a7",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -16010,20 +16010,20 @@
           "deep",
           "combine groups"
          ],
-         "prompt": "Ten bundles each hold ten sticks. What can you make?",
+         "prompt": "Ten bundles each hold ten sticks. What can you join them to make?",
          "options": [
+          "Ten bundles of 100 sticks.",
           "One packet of 100 bindis.",
           "One bundle of 10 sticks.",
-          "Ten bundles of 100 sticks.",
           "One bundle of 100 sticks."
          ],
          "answer": 3,
          "why": {
-          "One bundle of 10 sticks.": "This keeps the size of one small bundle.",
-          "Ten bundles of 100 sticks.": "This makes ten large bundles instead of one.",
-          "One packet of 100 bindis.": "This changes the sticks into bindis."
+          "One packet of 100 bindis.": "The objects are sticks, so joining them cannot make bindis.",
+          "One bundle of 10 sticks.": "That is only one small bundle, not all ten bundles joined.",
+          "Ten bundles of 100 sticks.": "Joining ten small bundles makes one large bundle, not ten large ones."
          },
-         "explanation": "Ten bundles of ten sticks can make one bundle of 100.",
+         "explanation": "One bundle of 100 sticks can be made because ten bundles of ten sticks join together, so all the sticks form a single larger bundle with one hundred sticks in total.",
          "f": [
           "2.3",
           "2.9",
@@ -19397,20 +19397,20 @@
           "deep",
           "count on"
          ],
-         "prompt": "A counter jumps 20 from 125. Which number comes next?",
+         "prompt": "A counter at 125 jumps forward 20. Which number does it reach?",
          "options": [
-          "160 is reached",
-          "170 is reached",
           "125 stays the same",
-          "145 is reached"
+          "145 is reached",
+          "160 is reached",
+          "170 is reached"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "125 stays the same": "125 is the starting number, so it is not the next landing.",
-          "160 is reached": "160 is 35 more than 125, so it needs more than one jump.",
-          "170 is reached": "170 is 45 more than 125, so it needs more than one jump."
+          "160 is reached": "160 is further than one jump of 20 from 125.",
+          "170 is reached": "170 is further than one jump of 20 from 125.",
+          "125 stays the same": "125 is the starting number, so a forward jump must leave it."
          },
-         "explanation": "One jump of 20 adds 20, and 125 plus 20 is 145.",
+         "explanation": "145 is reached because one jump of 20 adds 20 to 125, so counting forward from 125 by that jump lands on 145 as the next number.",
          "f": [
           "5.2",
           "5.9"
@@ -25972,20 +25972,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "One bundle has 80 sticks. Another bundle has 20 sticks. Chirag says they make less than 100. What is the best reply?",
+         "prompt": "One bundle has 80 sticks and another has 20. Chirag says they make less than 100. Why is he wrong?",
          "options": [
-          "The bundles make exactly 80 together.",
-          "The bundles make more than 100 together.",
           "The bundles make exactly 100 together.",
+          "The bundles make more than 100 together.",
+          "The bundles make exactly 80 together.",
           "The bundles make exactly 20 together."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The bundles make more than 100 together.": "This treats the sum as more than the exact total.",
-          "The bundles make exactly 80 together.": "This counts only the first bundle and ignores the second.",
-          "The bundles make exactly 20 together.": "This counts only the second bundle and ignores the first."
+          "The bundles make exactly 80 together.": "That counts only the first bundle and leaves out the second bundle.",
+          "The bundles make more than 100 together.": "Adding 80 and 20 reaches 100 exactly, not more than 100.",
+          "The bundles make exactly 20 together.": "That counts only the second bundle and leaves out the first bundle."
          },
-         "explanation": "Adding 80 and 20 makes exactly 100.",
+         "explanation": "The bundles make exactly 100 together because 80 sticks and 20 sticks add up to 100, so their total is not less than 100 as Chirag said.",
          "f": [
           "5.11"
          ],
@@ -26456,12 +26456,12 @@
           "addition"
          ],
          "title": "Vadas on the Next Day",
-         "prompt": "Rama sold 39 vadas on the first day and 12 more the next day. She sold ______ vadas the next day.",
+         "prompt": "Rama sold 39 vadas first and 12 more next day. She sold ______ vadas next day.",
          "answers": [
           "51"
          ],
          "hint": "Add 39 and 12.",
-         "explanation": "39 + 12 = 51 vadas.",
+         "explanation": "She sold 51 vadas because 12 more than 39 means adding 39 and 12, so the next day total is 51 vadas altogether.",
          "derived": [
           "51 vadas = 39 + 12"
          ],
@@ -30120,20 +30120,20 @@
           "deep",
           "check construction"
          ],
-         "prompt": "A square can be made with four sticks. You choose four sticks. What should you check?",
+         "prompt": "You choose four sticks to make a square. What must you check about them?",
          "options": [
-          "Check that only two are equal, because opposite sides can match.",
-          "Check that all four are equal, because every square side is equal.",
-          "Check that all four differ, because different sides make a square.",
-          "Check that three are equal, because three matching sides make a square."
+          "All four sticks are equal in length.",
+          "Only two sticks are equal in length.",
+          "All four sticks differ in length.",
+          "Three sticks are equal in length."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Check that only two are equal, because opposite sides can match.": "This wrongly uses the rectangle rule instead of the square rule.",
-          "Check that all four differ, because different sides make a square.": "This wrongly believes a square must have four different sides.",
-          "Check that three are equal, because three matching sides make a square.": "This wrongly believes three equal sides are enough for a square."
+          "Only two sticks are equal in length.": "Two equal sides can suit a rectangle, but a square needs all sides equal.",
+          "All four sticks differ in length.": "Different side lengths would not make the four equal sides of a square.",
+          "Three sticks are equal in length.": "Three equal sticks still leave one side different, so it is not a square."
          },
-         "explanation": "All four sides of a square must be equal.",
+         "explanation": "All four sticks must be equal in length because a square has four equal sides, so every stick forming a side must match the others in length.",
          "f": [
           "3.5",
           "3.6"
@@ -32164,9 +32164,9 @@
           "triangle",
           "straight edges"
          ],
-         "prompt": "A triangle has straight edges.",
+         "prompt": "Every edge of a triangle is straight.",
          "answer": true,
-         "explanation": "Yes! A triangle has straight edges.",
+         "explanation": "This is true because squares and triangles have straight edges, so a triangle is made with straight sides rather than curved lines around its shape.",
          "src": [
           {
            "ch": 5,
@@ -36552,7 +36552,7 @@
           "deep",
           "count"
          ],
-         "prompt": "A number line shows 370, 380, 387 and 390. How many marked numbers lie between 380 and 390?",
+         "prompt": "Marked numbers are 370, 380, 387 and 390. How many lie between 380 and 390?",
          "options": [
           "One marked number.",
           "Two marked numbers.",
@@ -36561,11 +36561,11 @@
          ],
          "answer": 0,
          "why": {
-          "Two marked numbers.": "This counts 390 as inside, but it is the end.",
-          "Three marked numbers.": "This counts an end mark as inside.",
-          "Four marked numbers.": "This counts every mark, including both ends."
+          "Two marked numbers.": "That counts an end number as well as 387, but ends are not between.",
+          "Three marked numbers.": "That counts end numbers too, but only 387 lies strictly between them.",
+          "Four marked numbers.": "That counts every mark, including 370 and both end numbers."
          },
-         "explanation": "Only 387 lies between 380 and 390.",
+         "explanation": "One marked number lies between 380 and 390 because only 387 is greater than 380 and smaller than 390, so the end numbers themselves do not count as between.",
          "f": [
           "4.3"
          ],
@@ -36935,9 +36935,9 @@
           "house numbers",
           "floors"
          ],
-         "prompt": "One floor above 201 is 201.",
+         "prompt": "The house one floor above 201 is also numbered 201.",
          "answer": false,
-         "explanation": "One floor above 201 is 211, not 201.",
+         "explanation": "This is false because one floor above 201 is 211, so moving up one floor changes the house number instead of leaving it as 201.",
          "src": [
           {
            "ch": 6,
@@ -37726,12 +37726,12 @@
           "laddoos",
           "more than"
          ],
-         "prompt": "487 is ______ than 423.",
+         "prompt": "487 laddoos is ______ than 423 laddoos.",
          "answers": [
           "more"
          ],
-         "hint": "Compare the two amounts of laddoos.",
-         "explanation": "487 laddoos is more than 423 laddoos.",
+         "hint": "Compare 487 with 423.",
+         "explanation": "487 is more than 423 because comparing the numbers shows 487 is the greater amount, so more is the word that completes the sentence correctly.",
          "src": [
           {
            "ch": 6,
@@ -38560,20 +38560,20 @@
           "deep",
           "choose sign"
          ],
-         "prompt": "One tray has 321 laddoos. Another tray has 231 laddoos. Which sign belongs between them?",
+         "prompt": "One tray has 321 laddoos and another has 231. Which sign belongs between 321 and 231?",
          "options": [
-          "Use the less-than sign (<).",
           "Use no sign at all.",
+          "Use the greater-than sign (>).",
           "Use the equal sign (=).",
-          "Use the greater-than sign (>)."
+          "Use the less-than sign (<)."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Use the less-than sign (<).": "This mistake reverses the correct comparison.",
-          "Use the equal sign (=).": "This mistake treats different numbers as equal.",
-          "Use no sign at all.": "This mistake forgets that a comparison needs a sign."
+          "Use the less-than sign (<).": "Less-than would say 321 is smaller, but 321 is bigger than 231.",
+          "Use no sign at all.": "A comparison needs a sign to show which number is bigger.",
+          "Use the equal sign (=).": "Equal would say both trays match, but 321 and 231 differ."
          },
-         "explanation": "321 is more than 231.",
+         "explanation": "Use the greater-than sign (>) because 321 laddoos is more than 231 laddoos, so the sign must show that the first number is the bigger one here.",
          "f": [
           "6.7",
           "6.8"
@@ -56248,12 +56248,12 @@
           "100-slips",
           "10-slips"
          ],
-         "prompt": "Four 100-slips and two 10-slips make ______.",
+         "prompt": "Four 100-slips and two 10-slips together make ______.",
          "answers": [
           "420"
          ],
          "hint": "Start with four hundreds, then add two tens.",
-         "explanation": "Four hundreds and two tens make 420.",
+         "explanation": "They make 420 because four 100-slips give four hundreds and two 10-slips give two tens, so together they show four hundreds and two tens.",
          "derived": [
           "420 = 4 × 100 + 2 × 10"
          ],
