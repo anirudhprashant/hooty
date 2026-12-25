@@ -518,6 +518,20 @@ def tidy(text):
     # closing ’’. So each backtick becomes ‘; a double run becomes ‘‘ and the triple nested run ‘‘‘ by the
     # same per-character map, and no letter is touched.
     text = text.replace('`', '\u2018')
+    # An ascii apostrophe is the same quotation mark in its other dress, and its place says which end it
+    # is: all 115 in the twenty books' cuts stand against Kannada text, never inside a Latin word, so no
+    # possessive is touched. Seven open a quotation -- after a space or a bracket, before a Kannada
+    # letter (`'ಪೋಲಿಯೋ'`, `('ಬಾರ್ಬರಾ'`, and one doubled `''ಇಲ್ಲ` for speech) -- and the other 108 close
+    # one, after a Kannada letter or sentence punctuation (`‘ನನ್ನ ದೇವರು'`, `ತಂದದ್ದು?'`, `ಬಾ''` closing
+    # the `“` the sentence opened with). The marks the books themselves print are ‘ (3,324 times, ‘‘
+    # 136) and ’ (3,308, ’’ 164, and ’ before a Kannada suffix 161 times, as in `‘ಗುಣಿತಾಕ್ಷರ'ಗಳು`);
+    # kannada-g6 prints `‘ಇ-ಮೇಲ್’` seven times beside the one `'ಇ-ಮೇಲ್’`. So an opening apostrophe
+    # becomes ‘ and a closing one ’, each doubled run by the same per-character map; a context-free
+    # override cannot say this, which is why the rule lives here and only the six opening forms are
+    # word overrides in work/qa/kannada-overrides.json.
+    text = re.sub(r"(^|[\s(])''(?=[\u0C80-\u0CFF])", r'\1‘‘', text)
+    text = re.sub(r"(^|[\s(])'(?=[\u0C80-\u0CFF])", r'\1‘', text)
+    text = re.sub(r"(?<=[\u0C80-\u0CFF?!.'\u2019])'", '’', text)
     text = text.replace('À', '')
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
