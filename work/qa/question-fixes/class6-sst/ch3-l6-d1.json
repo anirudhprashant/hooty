@@ -1,0 +1,43 @@
+{
+ "book": "class6-sst",
+ "lesson": "ch3-l6",
+ "id": "ch3-l6-d1",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "very-long-prompt"
+ ],
+ "before": {
+  "prompt": "A map shows three deserts. The Sahara is in Africa. The Thar is in India. The Gobi is in Asia. The Sahara and Thar are hot. The Gobi is cold. Which desert fits a cold-desert study trip?",
+  "options": [
+   "Thar Desert in India.",
+   "No desert shown on this map.",
+   "Sahara Desert in Africa.",
+   "Gobi Desert in Asia."
+  ],
+  "answer": 3,
+  "explanation": "This matches the map and the cold-desert clue.",
+  "why": {
+   "Sahara Desert in Africa.": "This mistake treats a hot desert as cold.",
+   "Thar Desert in India.": "This mistake also treats a hot desert as cold.",
+   "No desert shown on this map.": "This mistake ignores the map’s desert clues."
+  }
+ },
+ "after": {
+  "prompt": "A class wants to study a cold desert. The Sahara and Thar are hot, but the Gobi is cold. Which desert should they choose?",
+  "options": [
+   "The Thar Desert in India",
+   "The Sahara Desert in Africa",
+   "The Gobi Desert in Asia",
+   "No desert on the map"
+  ],
+  "answer": 2,
+  "explanation": "The Gobi Desert in Asia is the right choice because the lesson calls the Gobi a cold desert, while the Sahara and the Thar are both hot deserts.",
+  "why": {
+   "The Thar Desert in India": "The Thar is a hot desert, so it does not fit a cold-desert study.",
+   "The Sahara Desert in Africa": "The Sahara is also a hot desert, not a cold one.",
+   "No desert on the map": "One desert does fit, because the Gobi is cold."
+  }
+ },
+ "why": "Old feedback named no desert and gave no reason; new prompt is shorter and explanation contrasts cold Gobi with hot Sahara and Thar."
+}
