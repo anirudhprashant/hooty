@@ -1,0 +1,43 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch11-l6",
+ "id": "english-g4-ch11-l6-a2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which object has the body-part name hands?",
+  "options": [
+   "a bottle",
+   "a clock",
+   "a table",
+   "a mountain"
+  ],
+  "answer": 1,
+  "explanation": "The hands of a clock are named after body parts.",
+  "why": {
+   "a table": "Choosing a table assumes its body-part name is hands, but a table has legs and a clock has hands.",
+   "a bottle": "Choosing a bottle assumes hands are its body-part name, but a bottle has a neck and a clock has hands.",
+   "a mountain": "That treats a mountain as having hands, but a mountain has a foot and the clock has hands."
+  }
+ },
+ "after": {
+  "prompt": "A table has legs and a bottle has a neck. Which object has the body-part name hands?",
+  "options": [
+   "a bottle",
+   "a clock",
+   "a table",
+   "a mountain"
+  ],
+  "answer": 1,
+  "explanation": "A clock has hands because body-part names can describe objects, so legs belong to a table, a neck to a bottle, and hands to a clock.",
+  "why": {
+   "a bottle": "A bottle has a neck, not hands.",
+   "a table": "A table has legs, not hands.",
+   "a mountain": "A mountain has a foot, not hands."
+  }
+ },
+ "why": "Old feedback restated the pairing; new card gives the pattern first and explains each body-part name."
+}
