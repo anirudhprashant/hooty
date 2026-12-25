@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch2-l4",
+ "id": "mathematics-g3-ch2-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Cylinders fill the fullest basket. Every other shape group is smaller. Which shape is found most often?",
+  "options": [
+   "the cylinders",
+   "the spheres",
+   "the cubes",
+   "the cones"
+  ],
+  "answer": 0,
+  "explanation": "The fullest basket has the most cylinders.",
+  "why": {
+   "the spheres": "This mistake counts the smaller sphere group as the largest.",
+   "the cubes": "This mistake counts the smaller cube group as the largest.",
+   "the cones": "This mistake counts the smaller cone group as the largest."
+  }
+ },
+ "after": {
+  "prompt": "Cylinders fill the fullest basket. Other shape groups are smaller. Which shape is found most?",
+  "options": [
+   "the cylinders",
+   "the spheres",
+   "the cubes",
+   "the cones"
+  ],
+  "answer": 0,
+  "explanation": "The cylinders are found most because they fill the fullest basket while every other shape group is smaller, so no other shape here has a larger group than cylinders.",
+  "why": {
+   "the spheres": "The sphere group is smaller than the cylinder basket, so spheres are not most.",
+   "the cubes": "The cube group is smaller than the cylinder basket, so cubes are not most.",
+   "the cones": "The cone group is smaller than the cylinder basket, so cones are not most."
+  }
+ },
+ "why": "Old feedback restated fullest without comparing groups; new card explains most from the comparison."
+}

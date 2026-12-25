@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch1-l3",
+ "id": "mathematics-g3-ch1-l3-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Jojo is checking which names end with the same letter as his. What should he compare?",
+  "options": [
+   "The number of letters in every name",
+   "The first letter of every name",
+   "The number cards under every name",
+   "The last letter of every name"
+  ],
+  "answer": 3,
+  "explanation": "Matching last letters finds names with the same ending letter.",
+  "why": {
+   "The number of letters in every name": "Name length does not show which names share an ending.",
+   "The first letter of every name": "This confuses starting letters with ending letters.",
+   "The number cards under every name": "Number cards cannot show the ending letter of a name."
+  }
+ },
+ "after": {
+  "prompt": "Jojo wants names ending with the same letter as his. What should he compare?",
+  "options": [
+   "The number of letters in names",
+   "The first letter of every name",
+   "The number cards under names",
+   "The last letter of every name"
+  ],
+  "answer": 3,
+  "explanation": "He should compare the last letter of every name because the ending letter of a name is its last letter, so matching last letters finds names ending like Jojo.",
+  "why": {
+   "The number of letters in names": "Counting letters shows length, not which letter a name ends with.",
+   "The first letter of every name": "First letters show how names start, not how they end.",
+   "The number cards under names": "Number cards do not show the ending letter of a name."
+  }
+ },
+ "why": "Old feedback restated the match without naming ending as last; new card gives that reason."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch5-l3",
+ "id": "mathematics-g3-ch5-l3-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A square can be made with four sticks. You choose four sticks. What should you check?",
+  "options": [
+   "Check that only two are equal, because opposite sides can match.",
+   "Check that all four are equal, because every square side is equal.",
+   "Check that all four differ, because different sides make a square.",
+   "Check that three are equal, because three matching sides make a square."
+  ],
+  "answer": 1,
+  "explanation": "All four sides of a square must be equal.",
+  "why": {
+   "Check that only two are equal, because opposite sides can match.": "This wrongly uses the rectangle rule instead of the square rule.",
+   "Check that all four differ, because different sides make a square.": "This wrongly believes a square must have four different sides.",
+   "Check that three are equal, because three matching sides make a square.": "This wrongly believes three equal sides are enough for a square."
+  }
+ },
+ "after": {
+  "prompt": "You choose four sticks to make a square. What must you check about them?",
+  "options": [
+   "Only two sticks are equal in length.",
+   "All four sticks are equal in length.",
+   "All four sticks differ in length.",
+   "Three sticks are equal in length."
+  ],
+  "answer": 1,
+  "explanation": "All four sticks must be equal in length because a square has four equal sides, so every stick forming a side must match the others in length.",
+  "why": {
+   "Only two sticks are equal in length.": "Two equal sides can suit a rectangle, but a square needs all sides equal.",
+   "All four sticks differ in length.": "Different side lengths would not make the four equal sides of a square.",
+   "Three sticks are equal in length.": "Three equal sticks still leave one side different, so it is not a square."
+  }
+ },
+ "why": "Old feedback restated equal sides; new card links each stick to a side of the square."
+}

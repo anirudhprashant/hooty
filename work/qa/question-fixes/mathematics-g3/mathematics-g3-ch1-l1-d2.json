@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch1-l1",
+ "id": "mathematics-g3-ch1-l1-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A family makes marks for cows leaving. It forgets to cross out returning cows. What will the wall show?",
+  "options": [
+   "Marks for cows that never left will remain.",
+   "Many marks will remain after all the cows return.",
+   "Every mark will be crossed out after the cows return.",
+   "No marks will remain after all the cows return."
+  ],
+  "answer": 1,
+  "explanation": "Cows that returned did not have their marks crossed out.",
+  "why": {
+   "No marks will remain after all the cows return.": "It assumes returning cows cross out their own marks.",
+   "Marks for cows that never left will remain.": "It forgets that every leaving cow was given a mark.",
+   "Every mark will be crossed out after the cows return.": "It assumes a return crosses out a mark without being told."
+  }
+ },
+ "after": {
+  "prompt": "Marks are made for leaving cows, but returning cows are not crossed out. What remains?",
+  "options": [
+   "Marks for cows that never left remain.",
+   "Many marks remain after cows return.",
+   "Every mark is crossed out on return.",
+   "No marks remain after cows return."
+  ],
+  "answer": 1,
+  "explanation": "Many marks remain after cows return because a mark is crossed out only when someone strikes it out, so forgetting that step leaves the leaving marks still showing on the wall.",
+  "why": {
+   "Marks for cows that never left remain.": "Leaving cows were marked, so their marks are the ones left uncrossed.",
+   "Every mark is crossed out on return.": "A return does not cross out a mark by itself; someone must strike it out.",
+   "No marks remain after cows return.": "That would happen only if every returning cow had its mark crossed out."
+  }
+ },
+ "why": "Old feedback restated the mistake without saying why marks remain; new card explains the striking-out step."
+}

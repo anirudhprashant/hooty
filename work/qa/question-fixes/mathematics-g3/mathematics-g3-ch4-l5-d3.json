@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch4-l5",
+ "id": "mathematics-g3-ch4-l5-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One bundle has 80 sticks. Another bundle has 20 sticks. Chirag says they make less than 100. What is the best reply?",
+  "options": [
+   "The bundles make exactly 80 together.",
+   "The bundles make more than 100 together.",
+   "The bundles make exactly 100 together.",
+   "The bundles make exactly 20 together."
+  ],
+  "answer": 2,
+  "explanation": "Adding 80 and 20 makes exactly 100.",
+  "why": {
+   "The bundles make more than 100 together.": "This treats the sum as more than the exact total.",
+   "The bundles make exactly 80 together.": "This counts only the first bundle and ignores the second.",
+   "The bundles make exactly 20 together.": "This counts only the second bundle and ignores the first."
+  }
+ },
+ "after": {
+  "prompt": "One bundle has 80 sticks and another has 20. Chirag says they make less than 100. Why is he wrong?",
+  "options": [
+   "The bundles make exactly 80 together.",
+   "The bundles make more than 100 together.",
+   "The bundles make exactly 100 together.",
+   "The bundles make exactly 20 together."
+  ],
+  "answer": 2,
+  "explanation": "The bundles make exactly 100 together because 80 sticks and 20 sticks add up to 100, so their total is not less than 100 as Chirag said.",
+  "why": {
+   "The bundles make exactly 80 together.": "That counts only the first bundle and leaves out the second bundle.",
+   "The bundles make more than 100 together.": "Adding 80 and 20 reaches 100 exactly, not more than 100.",
+   "The bundles make exactly 20 together.": "That counts only the second bundle and leaves out the first bundle."
+  }
+ },
+ "why": "Old feedback restated the sum; new card uses it to show why less than 100 is wrong."
+}

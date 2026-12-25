@@ -1,0 +1,41 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch3-l5",
+ "id": "mathematics-g3-ch3-l5-d2",
+ "fails": [
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "A counter jumps 20 from 125. Which number comes next?",
+  "options": [
+   "160 is reached",
+   "170 is reached",
+   "125 stays the same",
+   "145 is reached"
+  ],
+  "answer": 3,
+  "explanation": "One jump of 20 adds 20, and 125 plus 20 is 145.",
+  "why": {
+   "125 stays the same": "125 is the starting number, so it is not the next landing.",
+   "160 is reached": "160 is 35 more than 125, so it needs more than one jump.",
+   "170 is reached": "170 is 45 more than 125, so it needs more than one jump."
+  }
+ },
+ "after": {
+  "prompt": "A counter at 125 jumps forward 20. Which number does it reach?",
+  "options": [
+   "160 is reached",
+   "170 is reached",
+   "125 stays the same",
+   "145 is reached"
+  ],
+  "answer": 3,
+  "explanation": "145 is reached because one jump of 20 adds 20 to 125, so counting forward from 125 by that jump lands on 145 as the next number.",
+  "why": {
+   "160 is reached": "160 is further than one jump of 20 from 125.",
+   "170 is reached": "170 is further than one jump of 20 from 125.",
+   "125 stays the same": "125 is the starting number, so a forward jump must leave it."
+  }
+ },
+ "why": "Old feedback gave the sum briefly; new card explains one forward jump from the start."
+}

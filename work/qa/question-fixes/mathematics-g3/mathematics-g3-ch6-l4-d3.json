@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch6-l4",
+ "id": "mathematics-g3-ch6-l4-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A number line shows 370, 380, 387 and 390. How many marked numbers lie between 380 and 390?",
+  "options": [
+   "One marked number.",
+   "Two marked numbers.",
+   "Three marked numbers.",
+   "Four marked numbers."
+  ],
+  "answer": 0,
+  "explanation": "Only 387 lies between 380 and 390.",
+  "why": {
+   "Two marked numbers.": "This counts 390 as inside, but it is the end.",
+   "Three marked numbers.": "This counts an end mark as inside.",
+   "Four marked numbers.": "This counts every mark, including both ends."
+  }
+ },
+ "after": {
+  "prompt": "Marked numbers are 370, 380, 387 and 390. How many lie between 380 and 390?",
+  "options": [
+   "One marked number.",
+   "Two marked numbers.",
+   "Three marked numbers.",
+   "Four marked numbers."
+  ],
+  "answer": 0,
+  "explanation": "One marked number lies between 380 and 390 because only 387 is greater than 380 and smaller than 390, so the end numbers themselves do not count as between.",
+  "why": {
+   "Two marked numbers.": "That counts an end number as well as 387, but ends are not between.",
+   "Three marked numbers.": "That counts end numbers too, but only 387 lies strictly between them.",
+   "Four marked numbers.": "That counts every mark, including 370 and both end numbers."
+  }
+ },
+ "why": "Old feedback named 387 without explaining ends; new card explains why ends do not count."
+}

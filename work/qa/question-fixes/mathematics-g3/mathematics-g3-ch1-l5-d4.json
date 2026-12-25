@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch1-l5",
+ "id": "mathematics-g3-ch1-l5-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Teji sorts cards by eating. Jojo sorts them by electricity. Why can the groups differ?",
+  "options": [
+   "The sorting rules look at different properties.",
+   "The same card can belong in either group.",
+   "The two groups must always contain equal cards.",
+   "All household objects must use electricity."
+  ],
+  "answer": 0,
+  "explanation": "Eating and electricity are different sorting properties.",
+  "why": {
+   "The same card can belong in either group.": "This ignores that the two rules use different properties.",
+   "All household objects must use electricity.": "This assumes every object needs electricity.",
+   "The two groups must always contain equal cards.": "This confuses equal group sizes with correct sorting."
+  }
+ },
+ "after": {
+  "prompt": "Teji sorts by eating and Jojo by electricity. Why can their groups differ?",
+  "options": [
+   "Their rules look at different properties.",
+   "The same card fits either group always.",
+   "Both groups must contain equal cards.",
+   "All household objects need electricity."
+  ],
+  "answer": 0,
+  "explanation": "Their rules look at different properties because eating and needing electricity are not the same thing, so the same cards can be split into different groups by each rule.",
+  "why": {
+   "The same card fits either group always.": "A card is placed by the rule being used, not by fitting everywhere.",
+   "Both groups must contain equal cards.": "Correct sorting does not need the two groups to be equal.",
+   "All household objects need electricity.": "Some household objects do not need electricity, so this rule is wrong."
+  }
+ },
+ "why": "Old feedback named the properties without explaining the split; new card says why groups can differ."
+}

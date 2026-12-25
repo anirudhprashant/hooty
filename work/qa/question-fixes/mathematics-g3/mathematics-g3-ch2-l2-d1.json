@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch2-l2",
+ "id": "mathematics-g3-ch2-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One shape is on top of an orange cylinder. It is also under a pink cone. Where is that shape?",
+  "options": [
+   "Between the orange cylinder and pink cone.",
+   "Under the cylinder and cone.",
+   "On top of the cylinder and cone.",
+   "Beside the cylinder and cone."
+  ],
+  "answer": 0,
+  "explanation": "The shape is above the cylinder and below the cone.",
+  "why": {
+   "On top of the cylinder and cone.": "This mistake puts the shape above both shapes.",
+   "Under the cylinder and cone.": "This mistake puts the shape below both shapes.",
+   "Beside the cylinder and cone.": "This mistake puts the shape beside the shapes."
+  }
+ },
+ "after": {
+  "prompt": "A shape sits on an orange cylinder and under a pink cone. Where is it?",
+  "options": [
+   "Between the cylinder and the cone.",
+   "Under both the cylinder and cone.",
+   "On top of the cylinder and cone.",
+   "Beside both the cylinder and cone."
+  ],
+  "answer": 0,
+  "explanation": "It is between the cylinder and the cone because it sits on top of the cylinder and under the cone, so it lies in the space separating those two shapes.",
+  "why": {
+   "Under both the cylinder and cone.": "It is under the cone, but it sits on the cylinder, not under it.",
+   "On top of the cylinder and cone.": "It is on the cylinder, but it is under the cone, not on it.",
+   "Beside both the cylinder and cone.": "Beside means at the side, but this shape is above one and below the other."
+  }
+ },
+ "why": "Old feedback repeated positions without naming between; new card explains between from both positions."
+}
