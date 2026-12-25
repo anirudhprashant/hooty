@@ -1,0 +1,42 @@
+{
+ "book": "english-g5",
+ "lesson": "english-g5-ch9-l3",
+ "id": "english-g5-ch9-l3-d4",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "This case can hold a candle or light. Which matching word fits?",
+  "options": [
+   "a lantern",
+   "a gong",
+   "a giant",
+   "a spade"
+  ],
+  "answer": 0,
+  "explanation": "Choosing a giant confuses a creature with a light holder.",
+  "why": {
+   "a gong": "Choosing a lantern is right because it holds a candle or light.",
+   "a spade": "Choosing a gong confuses a sound maker with a light holder.",
+   "a giant": "Choosing a spade confuses a garden tool with a light holder."
+  }
+ },
+ "after": {
+  "prompt": "This case can hold a candle or light. Which matching word fits?",
+  "options": [
+   "a gong",
+   "a giant",
+   "a lantern",
+   "a spade"
+  ],
+  "answer": 2,
+  "explanation": "A lantern fits because it is a case that can hold a candle or light, so it matches the clue, while a gong makes sound, a spade is for gardening and a giant is a creature.",
+  "why": {
+   "a gong": "A gong is a metal disc that makes a loud sound.",
+   "a giant": "A giant is an imaginary creature, not a light holder.",
+   "a spade": "A spade is a gardening tool, not a light holder."
+  }
+ },
+ "why": "Old feedback and wrong-option lines were shifted to the wrong options; new card gives each option its own correct line."
+}

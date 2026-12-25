@@ -1,0 +1,42 @@
+{
+ "book": "english-g5",
+ "lesson": "english-g5-ch7-l4",
+ "id": "english-g5-ch7-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A child finds a hard word. What should the child do first?",
+  "options": [
+   "Skip the word and keep reading.",
+   "Look up its meaning in a dictionary.",
+   "Copy the word into a sentence.",
+   "Guess the meaning and move on."
+  ],
+  "answer": 1,
+  "explanation": "Dictionaries show word meanings.",
+  "why": {
+   "Copy the word into a sentence.": "This mistakes copying for finding the meaning.",
+   "Guess the meaning and move on.": "This misses using a dictionary to find the meaning.",
+   "Skip the word and keep reading.": "This misses checking the meaning in a dictionary."
+  }
+ },
+ "after": {
+  "prompt": "A child finds a hard word. What should the child do first?",
+  "options": [
+   "Skip the word and keep reading.",
+   "Copy the word into a sentence.",
+   "Look up its meaning in a dictionary.",
+   "Guess the meaning and move on."
+  ],
+  "answer": 2,
+  "explanation": "The child should look up its meaning in a dictionary first because dictionaries show word meanings, so the child can understand the hard word before using it in a sentence.",
+  "why": {
+   "Skip the word and keep reading.": "Skipping leaves the meaning unknown.",
+   "Copy the word into a sentence.": "Using it comes after finding its meaning.",
+   "Guess the meaning and move on.": "Guessing may give the wrong meaning."
+  }
+ },
+ "why": "Old feedback named dictionaries but not the action; new card orders meaning before sentence use."
+}
