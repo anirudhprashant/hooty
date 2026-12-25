@@ -510,6 +510,14 @@ def tidy(text):
     # U-shaped mark is what the other books already show, so it becomes that letter; these are its only
     # two occurrences in the twenty books' cuts.
     text = text.replace('\u2030', 'U')
+    # A backtick is never a letter, and no Kannada book prints one as punctuation: all 284 in the twenty
+    # books' cuts stand at the head of a quotation (201 single runs, 40 double, 1 triple nested; every run
+    # before a Kannada letter, a ‘ or the guru mark __), and the quotation closes with ’, ’’ or two ascii
+    # apostrophes. The opening quote the books themselves print is ‘ (3,040 times, ‘‘ for a double quote):
+    # kannada-g10 sets `ವೂಲವರ್ಥ’ in the same sentence as ‘ಸ್ಟೇಷನರಿ’, and ``ಸಾಮಾಜಿಕ ಕಾನೂನುಗಳ ಹರಿಕಾರ.’’
+    # closing ’’. So each backtick becomes ‘; a double run becomes ‘‘ and the triple nested run ‘‘‘ by the
+    # same per-character map, and no letter is touched.
+    text = text.replace('`', '\u2018')
     text = text.replace('À', '')
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
