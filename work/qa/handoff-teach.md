@@ -252,3 +252,18 @@ files: work/plain/class6-sst.json, work/sst6/ch11/deep.json, work/sst6/ch11/ship
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — ch01 and ch09, ch10, ch13 of class6-sst still leak (live ch09 34, ch10 27, ch13 26; ch12 has 2 left from work/plain, ch03/ch04/ch05 a few); next teach pass can take ch13 the same way.
 
+
+## Terry drop 2026-12-25-teach-class6-sst-2 - 2026-12-25T05:31:03Z (commit 0f284608)
+files: work/sst6/ch13/deep.json, work/sst6/ch13/ship/2.json, work/sst6/ch13/ship/3.json, work/sst6/ch13/ship/4.json, work/sst6/ch13/ship/5.json, work/sst6/ch13/ship/6.json, work/sst6/ch13/ship/boss.json
+# teach — 2026-12-25-teach-class6-sst-2 (#16 tone leak, ch13 only)
+- Queue head #16 (class6-sst; ch11 done last pass); live pack scan today: 104 leaking MCQs book-wide, ch13 next smallest remaining chapter at 27/55 live (ch01 hand-assembled, 5). One pass = one chapter.
+- Changed 7 files: work/sst6/ch13/deep.json, ship/2.json, ship/3.json, ship/4.json, ship/5.json, ship/6.json, ship/boss.json. 28 questions repaired (21 deep incl. 5 case extras, 7 ship); prompts, answers, key text and option counts unchanged. work/plain/class6-sst.json scanned: 0 leaking cards, not in drop.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Money must change hands for this to be an exchange", "They always involve a fee", "Only children" / "Only city officials".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Cash payment is what makes this an exchange", "They involve a fee for advice", "Children" / "City officials"; why lines rewritten to match the new option text.
+- Also realigned misaligned why lines in touched deep questions (Geeta salary, fee case, Rohan, Anu/Geeta, highway, Rajesh value, langar/prasād, road sweeping) that described a different option; one true-statement distractor (gurudwaras serve food to visitors) made clearly wrong as a paid service.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch13 ship+deep sources: 28 leaking MCQs of 59 before, 0 after; live ch13 reads 27 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.29; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch13 l1–l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — ch01, ch09 and ch10 of class6-sst still leak (live ch09 34, ch10 29; ch11/ch12 have 2 each left, ch03/ch04/ch05 a few); next teach pass can take ch10 the same way.
+
