@@ -274,3 +274,19 @@ JSON diff scope: only activities[0] body differs; old file re-dump is byte-ident
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #569, #583, #586, #581, #579, #572, #570, #589, #604, #605, #606, #590, #601, #600, #587, #566, #580, #607.
 
+
+## Terry drop 2026-12-25-fix-hindi-g3 - 2026-12-25T15:37:33Z (commit ff062d3c)
+files: work/hindi-g3/ch02/ship/1.json
+# Fix #611 — hindi-g3 ch2-l1 checkpoint now says why the ant works so hard
+Changed one card only: `ch2-l1-a1` ("मेहनती चींटी") in `work/hindi-g3/ch02/ship/1.json`; no other activity differs, count stays 8.
+Before: hook asked "हमारी चींटी इतनी मेहनत क्यों करती है?" and revealed "चींटी बहुत मेहनती है। वह हर समय चलती रहती है और मेहनत का गाना गाती है। उसका गाना बताता है कि वह हमेशा काम करती रहती है।" — circular, never why.
+After: a1's third sentence is now "चींटी इतनी मेहनत इसलिए करती है, क्योंकि वह दाने इकट्ठा करके ले जाती है और अपने घर को सावधानी से सुंदर बनाती है।"
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before answer matched the live pack exactly (119 chars); after answer is the new 111-character sentence (hook overlap 4).
+Points unchanged and now support the answer: grains gathered, home made beautiful (plus always working, work song).
+Live pack re-measured: `hindi-g3-ch2-l1-chk` still carries the circular reveal, so the defect is live as filed; #611 is open and ranked 1 in verify-2026-12-25-1900.md.
+Facts 1.5/1.6/1.8/1.9 (gathers grains, carries them away, makes home beautiful with great care, p.9) unchanged and still cited; no new fact, number or unit added.
+Hindi checks: `hindi-scan.py --book hindi-g3` over a simulated fixed pack (live pack, a1 body and chk answer swapped in this lesson only) prints "nothing to fix, total: 0 lessons" (rc 0). `text-gate.py --self-test` fails rc 1 on the unmodified main tool copies too (word matcher leaves दसूरी/दनिया unchanged) — pre-existing, untouched by this pass; the gate itself was not edited.
+JSON diff scope: only activities[0] body differs; old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #612, #613, #614, #615, #616, #617, #569, #583, #586, #581, #579, #572, #570, #590, #601, #600, #587, #566, #580, #604, #605, #606, #607.
+
