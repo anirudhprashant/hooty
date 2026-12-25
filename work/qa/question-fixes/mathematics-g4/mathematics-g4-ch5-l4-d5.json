@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch5-l4",
+ "id": "mathematics-g4-ch5-l4-d5",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A stall has seven equal bunches. One type gets one bunch, and another gets two. What fraction do they get together?",
+  "options": [
+   "two-sevenths",
+   "five-sevenths",
+   "one-seventh",
+   "three-sevenths"
+  ],
+  "answer": 3,
+  "explanation": "Three bunches out of seven equal bunches make three-sevenths.",
+  "why": {
+   "one-seventh": "This counts only the one-bunch type.",
+   "two-sevenths": "This counts only the two-bunch type.",
+   "five-sevenths": "This adds too many parts and ignores the seven equal parts."
+  }
+ },
+ "after": {
+  "prompt": "Seven equal bunches are shared. One type gets one bunch and another gets two. What fraction is that together?",
+  "options": [
+   "two-sevenths of the whole stall",
+   "five-sevenths of the whole stall",
+   "one-seventh of the whole stall",
+   "three-sevenths together"
+  ],
+  "answer": 3,
+  "explanation": "Together they get three-sevenths because one bunch and two bunches make three of the seven equal bunches, so the whole is split into seven parts.",
+  "why": {
+   "two-sevenths of the whole stall": "This counts only the type that gets two bunches, not both types together.",
+   "five-sevenths of the whole stall": "This adds too many parts; one and two bunches make three parts, not five.",
+   "one-seventh of the whole stall": "This counts only the type that gets one bunch, not both types together."
+  }
+ },
+ "why": "Old correct option was the longest tell and feedback restated; new card adds the parts over seven equal parts."
+}

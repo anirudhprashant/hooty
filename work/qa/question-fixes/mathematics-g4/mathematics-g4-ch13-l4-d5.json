@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch13-l4",
+ "id": "mathematics-g4-ch13-l4-d5",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "At the fair, ten boxes hold one hundred badges each. One more box holds one hundred badges. How many badges are there?",
+  "options": [
+   "Exactly one thousand one hundred toy badges",
+   "Exactly two thousand toy badges",
+   "Exactly one hundred toy badges",
+   "Exactly one thousand toy badges"
+  ],
+  "answer": 0,
+  "explanation": "Eleven times one hundred equals one thousand one hundred.",
+  "why": {
+   "Exactly one hundred toy badges": "This counts only one hundred badges.",
+   "Exactly one thousand toy badges": "This counts the ten boxes but forgets the extra box.",
+   "Exactly two thousand toy badges": "This uses twenty groups instead of eleven."
+  }
+ },
+ "after": {
+  "prompt": "Ten boxes hold one hundred badges each, and one more box holds one hundred. How many badges in all?",
+  "options": [
+   "Exactly one thousand badges in the boxes",
+   "One thousand one hundred badges in all",
+   "Exactly two thousand badges in the boxes",
+   "Only one hundred badges in all the boxes"
+  ],
+  "answer": 1,
+  "explanation": "There are one thousand one hundred badges because ten boxes of one hundred make one thousand, and the extra box adds one more hundred.",
+  "why": {
+   "Exactly one thousand badges in the boxes": "This counts the ten boxes but forgets the one extra box.",
+   "Exactly two thousand badges in the boxes": "This doubles the count; there are eleven boxes, not twenty.",
+   "Only one hundred badges in all the boxes": "This counts just one box instead of all eleven boxes."
+  }
+ },
+ "why": "Old feedback restated the product; new card builds one thousand plus the extra hundred."
+}

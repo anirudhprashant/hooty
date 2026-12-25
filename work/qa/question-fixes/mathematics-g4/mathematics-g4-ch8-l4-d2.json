@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch8-l4",
+ "id": "mathematics-g4-ch8-l4-d2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Each 100 millilitre bottle holds one-tenth of a litre. Will the water from four bottles fit in a 500 millilitre bottle?",
+  "options": [
+   "No, because each bottle holds half a litre.",
+   "Yes, because one-tenth is more than one-quarter.",
+   "No, because four bottles hold exactly 500 millilitres.",
+   "Yes, because four bottles hold less than 500 millilitres."
+  ],
+  "answer": 3,
+  "explanation": "Four one-tenths are less than the half held by 500 millilitres.",
+  "why": {
+   "No, because four bottles hold exactly 500 millilitres.": "Four 100 millilitre bottles do not hold 500 millilitres.",
+   "No, because each bottle holds half a litre.": "A 100 millilitre bottle holds one-tenth, not half.",
+   "Yes, because one-tenth is more than one-quarter.": "One-tenth is less than one-quarter, not more."
+  }
+ },
+ "after": {
+  "prompt": "Four 100 millilitre bottles are poured together. Will their water fit in a 500 millilitre bottle?",
+  "options": [
+   "No, because four bottles hold exactly 500 millilitres here.",
+   "No, because each small bottle holds half a litre of water.",
+   "Yes, because one-tenth is more than one-quarter of a litre.",
+   "Yes, because four bottles hold less than 500 millilitres."
+  ],
+  "answer": 3,
+  "explanation": "Yes, it will fit because four 100 millilitre bottles hold 400 millilitres in total, which is less than the 500 millilitres the larger bottle can hold.",
+  "why": {
+   "No, because four bottles hold exactly 500 millilitres here.": "Four lots of 100 millilitres make 400 millilitres, not exactly 500 millilitres.",
+   "No, because each small bottle holds half a litre of water.": "A 100 millilitre bottle holds one-tenth of a litre, not half a litre.",
+   "Yes, because one-tenth is more than one-quarter of a litre.": "One-tenth is less than one-quarter, so this reason points the wrong way."
+  }
+ },
+ "why": "Old feedback compared tenths and half without the total; new card totals 400 millilitres against 500."
+}

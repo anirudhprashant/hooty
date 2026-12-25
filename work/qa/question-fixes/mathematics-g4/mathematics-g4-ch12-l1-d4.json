@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch12-l1",
+ "id": "mathematics-g4-ch12-l1-d4",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "February 2024 has 29 days. February 2025 has 28 days. Parv's birthday is on 29 February. Can his birthday happen in both Februaries?",
+  "options": [
+   "Only February 2024 can have the birthday.",
+   "Neither February can have the birthday.",
+   "Both Februaries can have the birthday.",
+   "February 2025 can have the birthday."
+  ],
+  "answer": 0,
+  "explanation": "February 2024 has 29 days, but February 2025 has only 28.",
+  "why": {
+   "February 2025 can have the birthday.": "February 2025 has 28 days, so it cannot have a 29 February birthday.",
+   "Both Februaries can have the birthday.": "This overlooks that February 2025 has only 28 days.",
+   "Neither February can have the birthday.": "This overlooks that February 2024 has 29 days."
+  }
+ },
+ "after": {
+  "prompt": "Parv's birthday is 29 February. February 2024 has 29 days and February 2025 has 28 days. In which year can it happen?",
+  "options": [
+   "Only in February 2025, which has that date.",
+   "In both February 2024 and February 2025.",
+   "Only in February 2024, which has the date.",
+   "In neither February 2024 nor February 2025."
+  ],
+  "answer": 2,
+  "explanation": "Only February 2024 works because it has 29 days, so 29 February exists there, while February 2025 stops at 28 days and has no such date.",
+  "why": {
+   "Only in February 2025, which has that date.": "February 2025 has only 28 days, so it has no 29 February.",
+   "In both February 2024 and February 2025.": "This overlooks that February 2025 stops at 28 days.",
+   "In neither February 2024 nor February 2025.": "This overlooks that February 2024 does have 29 days."
+  }
+ },
+ "why": "Old feedback restated the day counts; new card links the birthday date to the days that exist."
+}

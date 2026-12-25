@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch10-l1",
+ "id": "mathematics-g4-ch10-l1-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "In NIM Game, the total is 8. It is your turn. What should you do?",
+  "options": [
+   "Add 2 and give the next turn away.",
+   "Add 1 and let the other player win.",
+   "Add 2 and reach the target right now.",
+   "Add 1 and wait for the next turn."
+  ],
+  "answer": 2,
+  "explanation": "Adding 1 does not reach 10 and passes your turn.",
+  "why": {
+   "Add 1 and wait for the next turn.": "This reaches 10 immediately, so you win.",
+   "Add 2 and give the next turn away.": "Reaching 10 ends the game, so there is no next turn.",
+   "Add 1 and let the other player win.": "Adding 1 lets the other player add 2 and win."
+  }
+ },
+ "after": {
+  "prompt": "In NIM, the total is 8 and it is your turn. Which move wins at once?",
+  "options": [
+   "Add 1 and leave the target for the next player.",
+   "Add 2 and give away the next turn to them.",
+   "Add 2 to reach the target of 10 now.",
+   "Add 1 and wait for another turn to come."
+  ],
+  "answer": 2,
+  "explanation": "Add 2 because 8 and 2 more reach the target of 10, and the first player to reach 10 wins the NIM game at once.",
+  "why": {
+   "Add 1 and leave the target for the next player.": "Adding 1 makes 9, so the next player can add 1 and reach 10.",
+   "Add 2 and give away the next turn to them.": "Adding 2 reaches 10 and ends the game, so there is no next turn.",
+   "Add 1 and wait for another turn to come.": "Adding 1 makes 9 and lets the next player reach 10 before you."
+  }
+ },
+ "why": "Old feedback only discussed adding 1 and its why lines were mismatched; new card shows 8 plus 2 reaching 10."
+}

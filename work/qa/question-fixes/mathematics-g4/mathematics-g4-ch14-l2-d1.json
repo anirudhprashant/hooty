@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch14-l2",
+ "id": "mathematics-g4-ch14-l2-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "In a class activity, the favourite-subject table shows eight for Mathematics. It shows six for Languages and seven for Arts. It also shows nine for Physical Education. Which subject has the most children?",
+  "options": [
+   "Physical Education, because nine children chose it.",
+   "Languages, because six children chose it.",
+   "Mathematics, because eight children chose it.",
+   "Arts, because seven children chose it."
+  ],
+  "answer": 0,
+  "explanation": "Nine is the largest count.",
+  "why": {
+   "Mathematics, because eight children chose it.": "This mistake thinks eight is larger than nine.",
+   "Arts, because seven children chose it.": "This mistake forgets that seven is below nine.",
+   "Languages, because six children chose it.": "This mistake chooses the smallest count instead of the largest."
+  }
+ },
+ "after": {
+  "prompt": "Mathematics has eight children, Languages six, Arts seven and Physical Education nine. Which subject has the most?",
+  "options": [
+   "Mathematics, with eight children choosing it today now.",
+   "Languages, with six children choosing it today now.",
+   "Arts, with seven children choosing it today now.",
+   "Physical Education, with nine children choosing it."
+  ],
+  "answer": 3,
+  "explanation": "Physical Education has the most because nine children chose it, which is more than eight, seven or six children for the other subjects listed.",
+  "why": {
+   "Mathematics, with eight children choosing it today now.": "Eight is close, but it is still less than the nine for Physical Education.",
+   "Languages, with six children choosing it today now.": "Six is the smallest count here, not the largest count.",
+   "Arts, with seven children choosing it today now.": "Seven is less than nine, so Arts does not have the most."
+  }
+ },
+ "why": "Old feedback named only the count, not the subject; new card compares all four counts."
+}

@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch2-l4",
+ "id": "mathematics-g4-ch2-l4-d4",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The first path goes two steps up, then two right. The second path goes two right, then two up. Do both reach the same square?",
+  "options": [
+   "Yes, because changing the order keeps the same destination.",
+   "Yes, because only the first path stays on the grid.",
+   "No, because each turn moves Mini to a new square.",
+   "No, because moving up first changes the destination."
+  ],
+  "answer": 0,
+  "explanation": "It is right: both paths finish with two right and two up.",
+  "why": {
+   "Yes, because only the first path stays on the grid.": "You believe one path leaves the four-by-four grid.",
+   "No, because moving up first changes the destination.": "You think the order of grid moves changes the endpoint.",
+   "No, because each turn moves Mini to a new square.": "You think turning makes Mini stop at another destination."
+  }
+ },
+ "after": {
+  "prompt": "One path goes two steps up, then two right. Another goes two right, then two up. Where do they end?",
+  "options": [
+   "At different squares, because turning changes the final square.",
+   "At the same square, with two up and two right in total.",
+   "At different squares, because moving up first goes farther.",
+   "At the same square, because only one path stays on the grid."
+  ],
+  "answer": 1,
+  "explanation": "Both end at the same square because each path moves two steps up and two steps right in total, so changing the order does not change the destination.",
+  "why": {
+   "At different squares, because turning changes the final square.": "Turning changes the route, but both routes still move the same totals.",
+   "At different squares, because moving up first goes farther.": "Moving up first does not add extra steps; both paths move two up.",
+   "At the same square, because only one path stays on the grid.": "Both paths stay on the grid; the totals are what make them match."
+  }
+ },
+ "why": "Old feedback was a short restatement; new card explains that equal totals give the same destination."
+}

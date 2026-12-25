@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch8-l3",
+ "id": "mathematics-g4-ch8-l3-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A 10-kilogram bag has 1-kilogram packets. Which calculation gives the packet count?",
+  "options": [
+   "1 subtracted from 10, because one packet is removed.",
+   "10 divided by 1, because each packet weighs 1 kilogram.",
+   "1 divided by 10, because the bag weighs 10 kilograms.",
+   "10 added to 1, because packet weights are joined."
+  ],
+  "answer": 1,
+  "explanation": "Dividing 10 kilograms by 1 kilogram gives 10 packets.",
+  "why": {
+   "1 divided by 10, because the bag weighs 10 kilograms.": "This reverses the two weights, so it does not count the packets.",
+   "10 added to 1, because packet weights are joined.": "This adds the weights, but the packets must match the total weight.",
+   "1 subtracted from 10, because one packet is removed.": "This subtracts one packet instead of finding how many packets match."
+  }
+ },
+ "after": {
+  "prompt": "A bag weighs 10 kilograms and is filled with 1-kilogram packets. How is the packet count found?",
+  "options": [
+   "Divide 1 by 10, reversing the bag and packet weights here.",
+   "Divide 10 by 1, matching packets to the total weight.",
+   "Add 10 and 1, joining the bag and packet weights.",
+   "Subtract 1 from 10, removing one packet weight."
+  ],
+  "answer": 1,
+  "explanation": "Divide 10 by 1 because each packet weighs 1 kilogram, so the number of packets must match the 10 kilograms in the whole bag, giving 10 packets.",
+  "why": {
+   "Divide 1 by 10, reversing the bag and packet weights here.": "This reverses the weights, so it cannot count how many packets fill the bag.",
+   "Add 10 and 1, joining the bag and packet weights.": "Adding weights does not split the bag into equal 1-kilogram packets.",
+   "Subtract 1 from 10, removing one packet weight.": "Removing one packet does not count all the packets in the bag."
+  }
+ },
+ "why": "Old feedback restated the division; new card explains matching equal packets to the total weight."
+}

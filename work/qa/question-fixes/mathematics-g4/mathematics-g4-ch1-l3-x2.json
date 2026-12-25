@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch1-exam",
+ "id": "mathematics-g4-ch1-l3-x2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The guide wants to check the relationship between faces, corners and edges for every shape. Which calculation should be used?",
+  "options": [
+   "Subtract corners and edges from faces.",
+   "Add faces and corners, then subtract edges.",
+   "Add faces, corners and edges together.",
+   "Add edges to corners, then subtract faces."
+  ],
+  "answer": 1,
+  "explanation": "This adds edges instead of subtracting them.",
+  "why": {
+   "Add faces, corners and edges together.": "This performs the required F+V–E calculation.",
+   "Subtract corners and edges from faces.": "This performs F–V–E instead of F+V–E.",
+   "Add edges to corners, then subtract faces.": "This reverses the calculation by subtracting faces."
+  }
+ },
+ "after": {
+  "prompt": "For each shape, which calculation checks how faces, corners and edges are related?",
+  "options": [
+   "Add faces, corners and edges all together now.",
+   "Add faces and corners, then subtract edges.",
+   "Subtract the faces and corners from the edges.",
+   "Subtract the corners and edges from the faces."
+  ],
+  "answer": 1,
+  "explanation": "Add faces and corners, then subtract edges, because that is the relationship being checked for every shape, while adding edges or subtracting faces changes the calculation.",
+  "why": {
+   "Add faces, corners and edges all together now.": "This adds the edges instead of subtracting them from faces and corners.",
+   "Subtract the faces and corners from the edges.": "This starts from the edges, so it does not check the same relationship.",
+   "Subtract the corners and edges from the faces.": "This subtracts the corners too, instead of adding them to the faces."
+  }
+ },
+ "why": "Old feedback described a wrong option and never named the right calculation; new card names it and explains why."
+}
