@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch7-l6",
+ "id": "science-g10-ch7-l6-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A shop sells condoms, oral pills, and copper-T. A couple wants to avoid pregnancy. They ask which choice is a method of contraception. What should they pick?",
+  "options": [
+   "Any of the three, because all prevent pregnancy",
+   "None of them, because nothing can prevent pregnancy",
+   "Condoms, because other methods do not exist",
+   "The copper-T, because pills do not work"
+  ],
+  "answer": 0,
+  "explanation": "Right: condoms, oral pills, and copper-T are all listed contraception methods.",
+  "why": {
+   "The copper-T, because pills do not work": "Wrong: oral pills are also a working contraception method.",
+   "Condoms, because other methods do not exist": "Wrong: pills and copper-T do exist as contraception methods too.",
+   "None of them, because nothing can prevent pregnancy": "Wrong: contraception is possible; several methods are available."
+  }
+ },
+ "after": {
+  "prompt": "A shop sells condoms, oral pills, and copper-T. A couple wants to avoid pregnancy and asks which choice is a method of contraception. What should they be told?",
+  "options": [
+   "Any of the three, because all prevent pregnancy",
+   "None of them, because nothing can prevent pregnancy",
+   "Condoms only, because other methods do not exist",
+   "The copper-T only, because pills do not work"
+  ],
+  "answer": 0,
+  "explanation": "Any of the three, because condoms, oral pills and copper-T are all methods of contraception, so each listed choice can help avoid pregnancy.",
+  "why": {
+   "None of them, because nothing can prevent pregnancy": "Contraception is possible; several methods are available to couples.",
+   "Condoms only, because other methods do not exist": "Oral pills and copper-T also exist as contraception methods.",
+   "The copper-T only, because pills do not work": "Oral pills are also a working contraception method, not only copper-T."
+  }
+ },
+ "why": "Old feedback listed methods without answering the couple's question; new feedback says any of the three and why."
+}

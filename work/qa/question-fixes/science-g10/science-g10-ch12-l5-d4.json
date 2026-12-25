@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch12-l5",
+ "id": "science-g10-ch12-l5-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Use Fleming's left-hand rule for a wire. Your first finger points to the right. That shows the magnetic field. Your second finger points towards you. That shows the current. Which way does your thumb point, showing the force?",
+  "options": [
+   "Along the wire, towards you",
+   "Into the page, away from you",
+   "Downwards, towards the floor",
+   "Upwards, towards the ceiling"
+  ],
+  "answer": 3,
+  "explanation": "Right: with first finger field and second finger current, the thumb gives the force.",
+  "why": {
+   "Downwards, towards the floor": "Mixed up the fingers, or used the wrong hand for the rule.",
+   "Into the page, away from you": "Confused this case with the force on an electron going into the page.",
+   "Along the wire, towards you": "Thinks the force acts along the same line as the current."
+  }
+ },
+ "after": {
+  "prompt": "Using Fleming's left-hand rule, your first finger (field) points right and your second finger (current) points towards you. Which way does your thumb, showing the force, point?",
+  "options": [
+   "Along the wire, towards you",
+   "Into the page, away from you",
+   "Downwards, towards the floor",
+   "Upwards, towards the ceiling"
+  ],
+  "answer": 3,
+  "explanation": "Upwards, towards the ceiling, because with the first finger pointing right for the field and the second towards you for the current, the thumb points up for the force.",
+  "why": {
+   "Along the wire, towards you": "That is the current direction, not the force direction given by the thumb.",
+   "Into the page, away from you": "That reverses the thumb direction for this field and current arrangement.",
+   "Downwards, towards the floor": "That is opposite to the thumb direction when the fingers are placed as described."
+  }
+ },
+ "why": "Old feedback never named the upward direction; new prompt is shorter and feedback applies the three fingers to this case."
+}

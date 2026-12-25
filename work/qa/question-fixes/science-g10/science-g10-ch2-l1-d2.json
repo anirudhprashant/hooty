@@ -3,8 +3,9 @@
  "lesson": "science-g10-ch2-l1",
  "id": "science-g10-ch2-l1-d2",
  "fails": [
-  "unanswerable-from-lesson",
-  "no-reason-given"
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
  ],
  "before": {
   "prompt": "Sara puts a drop of sour lemon juice on blue litmus paper. What will she see?",
@@ -15,10 +16,28 @@
    "The paper turns yellow."
   ],
   "answer": 1,
-  "explanation": "Right: lemon juice is sour, and acids turn blue litmus red."
+  "explanation": "Right: lemon juice is sour, and acids turn blue litmus red.",
+  "why": {
+   "The paper turns blue.": "Blue litmus stays blue in a neutral or basic liquid, and lemon juice is an acid.",
+   "The paper turns yellow.": "Yellow is not a litmus colour; litmus gives red in acid and blue in base.",
+   "The paper stays the same.": "A sour liquid does act on blue litmus: it turns it red."
+  }
  },
- "after": null,
- "needs-source": "The card asks what sour lemon juice does to blue litmus, but the ch2-l1 concept body only says an indicator changes colour to show acid or base; it never states that acids turn blue litmus red (or that bases turn red litmus blue). a4, d2, d3 and d4 all lean on that unstated rule. Add the litmus colour rule to the ch2-l1 concept before a fair card can be written.",
- "why": "the lesson never gives litmus's colour changes, so the answer can only come from outside the page",
- "note": "This card is left in place until the lesson carries the fact."
+ "after": {
+  "prompt": "Sara puts a drop of sour lemon juice on blue litmus paper. What will she see?",
+  "options": [
+   "The paper turns blue.",
+   "The paper turns red.",
+   "The paper stays the same.",
+   "The paper turns yellow."
+  ],
+  "answer": 1,
+  "explanation": "The paper turns red because lemon juice is sour and acidic, so it acts on blue litmus the way acids do and changes its colour to red.",
+  "why": {
+   "The paper turns blue.": "It starts blue; an acid changes blue litmus to red instead.",
+   "The paper stays the same.": "A sour, acidic liquid does act on blue litmus paper.",
+   "The paper turns yellow.": "Litmus gives red in acid and blue in base, not yellow."
+  }
+ },
+ "why": "Old feedback was eleven words and did not name the colour seen; new feedback names red and gives the acid reason."
 }

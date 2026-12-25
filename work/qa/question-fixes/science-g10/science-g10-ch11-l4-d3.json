@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch11-l4",
+ "id": "science-g10-ch11-l4-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A student wants to test only how length changes resistance. She has wires of many sizes. Which wire pair should she use for a fair test?",
+  "options": [
+   "Different lengths and different materials, same area",
+   "Different materials and different areas, same length",
+   "Same material, but one thin and one thick wire",
+   "Same material and same area, but different lengths"
+  ],
+  "answer": 3,
+  "explanation": "Correct. Changing only the length means any change in resistance comes from length alone.",
+  "why": {
+   "Different materials and different areas, same length": "Two things change at once, so she cannot tell what caused the result.",
+   "Same material, but one thin and one thick wire": "Area changes here, so the test does not check length alone.",
+   "Different lengths and different materials, same area": "Material changes too, so the result mixes two causes."
+  }
+ },
+ "after": {
+  "prompt": "A student wants to test only how length changes resistance, using wires of many sizes. Which wire pair should she use for a fair test?",
+  "options": [
+   "Different lengths and different materials, same area",
+   "Different materials and different areas, same length",
+   "Same material, but one thin and one thick wire",
+   "Same material and same area, but different lengths"
+  ],
+  "answer": 3,
+  "explanation": "Same material and same area, but different lengths, because changing only the length means any change in resistance she measures comes from length alone.",
+  "why": {
+   "Different lengths and different materials, same area": "Material changes too, so the result mixes two possible causes.",
+   "Different materials and different areas, same length": "Length stays the same while two other things change at once.",
+   "Same material, but one thin and one thick wire": "Area changes here, so the test does not check length alone."
+  }
+ },
+ "why": "Old feedback gave the principle without naming the fair pair; new feedback names same material and area, different lengths."
+}
