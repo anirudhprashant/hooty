@@ -1,0 +1,42 @@
+{
+ "book": "hindi-g3",
+ "lesson": "hindi-g3-ch7-l2",
+ "id": "hindi-g3-ch7-l2-a6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "रूपम अपने मित्रों के साथ कौन-कौन से खेल खेलता है?",
+  "options": [
+   "खो-खो, पिट्ठू, क्रिकेट, फुटबॉल",
+   "पिट्ठू, हाँडी, गोलू, कबडी",
+   "कबडी, ताश, बैडमिंटन, गोलू",
+   "खो-खो, कबडी, ताश, बैडमिंटन"
+  ],
+  "answer": 0,
+  "explanation": "सही! रूपम और उसके मित्र खो-खो, पिट्ठू, क्रिकेट और फुटबॉल खेलते हैं।",
+  "why": {
+   "खो-खो, कबडी, ताश, बैडमिंटन": "Including ताश and बैडमिंटन assumes those were played, while the health point is that play is needed.",
+   "पिट्ठू, हाँडी, गोलू, कबडी": "Adding हाँडी and गोलू assumes they belong to रूपम's play, but play is simply said to be necessary alongside studies.",
+   "कबडी, ताश, बैडमिंटन, गोलू": "Listing ताश and बैडमिंटन assumes they were played, while the stated need is just that play is necessary for health."
+  }
+ },
+ "after": {
+  "prompt": "रूपम मित्रों के साथ कौन-से खेल खेलता है?",
+  "options": [
+   "खो-खो, पिट्ठू, क्रिकेट, फुटबॉल",
+   "पिट्ठू, हाँडी, गोलू, कबड्डी खेल",
+   "कबड्डी, ताश, बैडमिंटन, गोलू खेल",
+   "खो-खो, कबड्डी, ताश, बैडमिंटन खेल"
+  ],
+  "answer": 0,
+  "explanation": "रूपम खो-खो, पिट्ठू, क्रिकेट और फुटबॉल खेलता है, क्योंकि पाठ में उसके मित्रों के साथ यही चार खेल बताए गए हैं, इसलिए दूसरे नाम वाले समूह सही नहीं हैं।",
+  "why": {
+   "पिट्ठू, हाँडी, गोलू, कबड्डी खेल": "हाँडी और गोलू रूपम के बताए खेलों में नहीं हैं।",
+   "कबड्डी, ताश, बैडमिंटन, गोलू खेल": "ताश और गोलू रूपम के बताए खेलों में नहीं हैं।",
+   "खो-खो, कबड्डी, ताश, बैडमिंटन खेल": "कबड्डी और ताश रूपम के बताए खेलों में नहीं हैं।"
+  }
+ },
+ "why": "Old feedback only praised and listed games; new feedback ties the four games to the letter."
+}
