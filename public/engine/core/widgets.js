@@ -17,6 +17,16 @@ export const widgetsLoaded = () => !!loaded;
 // park tunnel photograph illustrating one-point perspective, which the lesson never mentions (defect #598).
 export const HOOK_ART = { position: { place: 2 }, soundtravel: { air: 60 }, ap: { a: 2, d: 3, n: 5 } };
 
+// The same judgement for one lesson only, when the widget is shared by lessons whose own pictures are
+// truer. `circuit` serves nine lessons (a metal spoon, a nail magnet, a fridge), so it cannot join
+// HOOK_ART above; but science-g7-ch3-l2 ("How does a tiny cell make your torch shine?") opened on a
+// numbered dry-cell cutaway with no key, under a caption calling it labelled (defect #599). That lesson
+// opens on its own circuit instead: one cell, one bulb, switch closed and the bulb lit. The numbered
+// topicScene, its caption and its alt are then unused on the hook and can be dropped teach-side later.
+export const HOOK_ART_LESSONS = {
+  'science-g7-ch3-l2': { widget: 'circuit', values: { closed: 1, cells: 1, bulbs: 1 } },
+};
+
 export function loadWidgets() {
   if (loaded) return Promise.resolve(loaded);
   if (!pending) {

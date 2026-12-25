@@ -19,7 +19,7 @@ import { icon } from './core/icons.js';
 import { bookWord } from './core/bookwords.js';
 import { saveBook, getBook, deleteBook, listBooks } from './core/mybooks.js';
 import { buildMatcher, annotate, openTermCard, markKeys, plain } from './core/glossary.js';
-import { loadWidgets, widgetsLoaded, HOOK_ART } from './core/widgets.js';
+import { loadWidgets, widgetsLoaded, HOOK_ART, HOOK_ART_LESSONS } from './core/widgets.js';
 import { hookScene } from './core/hookscene.js';
 
 const app = document.getElementById('app');
@@ -1140,7 +1140,10 @@ function screenLesson() {
   // A lesson whose question is about its own simulation opens on that drawing: the chapter photo is a cover shared by
   // every lesson under it, and when it shows something the question never mentions the opening screen argues with
   // itself. `HOOK_ART` names the widgets whose card is the truer picture and the values to open it on.
-  const simAct = (lesson.activities || []).find((a) => a.type === 'explore' && HOOK_ART[a.widget]);
+  const lessonArt = HOOK_ART_LESSONS[lesson.id];
+  const simAct = lessonArt
+    ? (lesson.activities || []).find((a) => a.type === 'explore' && a.widget === lessonArt.widget)
+    : (lesson.activities || []).find((a) => a.type === 'explore' && HOOK_ART[a.widget]);
   if (simAct) {
     const holder = el('div', { class: 'lesson__scene-sim', 'aria-hidden': 'true' });
     side.append(el('figure', { class: 'lesson__scene lesson__scene--sim' }, [holder]));
@@ -1150,7 +1153,7 @@ function screenLesson() {
       const params = { ...(w.params || {}), ...(simAct.params || {}) };
       const sl = kit.slidersOf(simAct.widget, params);
       const v = Object.fromEntries(sl.map(([key, , , , , start]) => [key, start]));
-      Object.assign(v, HOOK_ART[simAct.widget]);
+      Object.assign(v, lessonArt ? lessonArt.values : HOOK_ART[simAct.widget]);
       const out = w.draw(v, params, 0, sl, new Set());
       const art = kit.s('svg', { viewBox: `0 0 ${kit.W} ${kit.H}`, class: 'lesson__scene-sim-svg', role: 'img', 'aria-label': out.say || lesson.title || '' });
       art.replaceChildren(...out.kids.filter(Boolean));
