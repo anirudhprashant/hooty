@@ -290,3 +290,34 @@ JSON diff scope: only activities[0] body differs; old file re-dump is byte-ident
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #612, #613, #614, #615, #616, #617, #569, #583, #586, #581, #579, #572, #570, #590, #601, #600, #587, #566, #580, #604, #605, #606, #607.
 
+
+## Terry drop 2026-12-25-fix-class6-science - 2026-12-25T23:30:31Z (commit 1363ef87)
+files: work/science/ch04/ship/2.json
+# Fix #618 — class6-science ch4-l2 checkpoint now says each broken piece keeps both poles
+Changed one card only: `ch4-l2-a1` ("Meet the Magnet's Poles") in `work/science/ch04/ship/2.json`; no other activity differs, count stays 9.
+Before: hook asked "What happens if you break a magnet into tiny pieces?" and revealed "The other is the South pole. Iron filings are tiny pieces of iron. Most iron filings stick near the ends of the magnet."
+After: a1's second paragraph reads "If you break a magnet into tiny pieces, each piece is still a magnet. Each piece has a North pole and a South pole. So, one pole alone cannot exist."
+The ship body now carries the live plain-English wording verbatim for its first paragraph, because the plain override in `work/plain/class6-science.json` is keyed by the old body and would otherwise stop applying; plain.apply changed 5 cards before, 4 after (a1 no longer rewritten, wording already plain).
+Measured with the repo's own `plain.apply()` then `checkpoint_text.choose()` on the ship activities and reading.json hook: before answer matched the live pack exactly (119 chars); after answer is the two break sentences (115 chars, hook overlap 4, next-best sentence 2).
+Live pack re-measured: `science-ch4-l2-chk` still carries the South-pole/iron-filings reveal, so the defect is live as filed; #618 open, ranked 1 in verify-2026-12-25-2200.md.
+Facts 2.5-2.8 (smaller pieces are magnets with North and South poles; poles in pairs; single pole cannot exist, p.65) unchanged and still cited; no new fact, number or unit added.
+JSON diff scope: only activities[0] body differs; old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #619, #620, #612, #613, #614, #615, #616, #617, #601, #600, #605, #606, #607, #604, #590, #569, #583, #586, #579, #572, #570, #581, #589, #587, #566, #580.
+
+
+## Terry drop 2026-12-26-fix-mathematics-g7 - 2026-12-25T23:30:33Z (commit b7f0f60c)
+files: work/mathematics-g7/ch03/ship/1.json, work/mathematics-g7/ch03/ship/boss.json, work/mathematics-g7/ch03/deep.json, work/mathematics-g7/ch03/facts.json
+# Fix #621 — mathematics-g7 ch3-l1 lengths now read as whole units and one-tenths, not '2 7 cm'
+Changed one lesson only (`ch3-l1`, "Smaller Units and Tenths") across its four source files: `ship/1.json` (a1/a4/a6/a8), `ship/boss.json` (a3), `deep.json` (lesson 1, question 1), `facts.json` (facts 1.4/1.5/1.7).
+Before: "A length of 2 7 cm is two and seven-tenth centimetres", match pairs "2 7 cm"/"3 2 cm"/"3 4 units", options and why keys in the same broken form, deep d1 "A blue pin is 2 7 centimetres long", boss "A length of 2 7 cm is two and seven-______ centimetres".
+After: "A length of 2 and 7 one-tenths cm is two and seven-tenths centimetres", "3 and 2 one-tenths cm", "3 and 4 one-tenths units" everywhere, with "seven-tenths/two-tenths" grammar fixed; no answer, option order, or value changed.
+Wording, not decimal points: the boss card is titled "Read the fraction" (tags: fractions) and the decimal point is only taught in ch3-l3 ("What does one little dot tell us"), so "2.7 cm" in l1 would use notation the child has not met; "6 and 3 one-tenths" is the lesson's own existing form (a8).
+Measured: broken lengths in the four files went 22 before (ship/1 14, boss 1, deep 2, facts 5, per-file counts) to 0 after; zero digit-space-digit matches remain in any file.
+Measured with the repo's own `checkpoint_text.choose()` on ship/1 activities and the reading.json hook: before answer matched the live pack exactly; after answer reads "A length of 3 and 2 one-tenths cm is three and two-tenths centimetres. Smaller units help us make more exact measurements."
+Live pack re-measured: `mathematics-g7` pack still carries "2 7" x4, "3 2" x4, "3 4 units" x1, so the defect is live as filed; #621 is open and ranked 1 in verify-2026-12-26-0300.md.
+JSON diff scope: ship/1 only a1/a4/a6/a8 (19 activities, count unchanged), boss only a3, deep only lesson 1 question 1, facts only 1.4/1.5/1.7; every why key still matches its option; all four files parse.
+Facts 1.4/1.5/1.7 (p.47-48) keep their values and page cites; no new fact, number or unit added.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #622 (same lesson's explore task wording), #623 (design hook photo), #624, #625, #619, #620, #612-#617, #601, #600, #605-#607, #604, #590, #569, #583, #586, #581, #579, #572, #570, #589, #587, #566, #580.
+
