@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch4-l3",
+ "id": "mathematics-g6-ch4-l3-a7",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "In the Delhi traffic graph, one unit of length stands for how many vehicles?",
+  "options": [
+   "100 vehicles",
+   "1200 vehicles",
+   "150 vehicles",
+   "About 50 vehicles"
+  ],
+  "answer": 0,
+  "explanation": "One unit of length stands for 100 vehicles in the Delhi traffic graph.",
+  "why": {
+   "150 vehicles": "This treats one unit as 150 vehicles, but one unit of length stands for 100 vehicles.",
+   "1200 vehicles": "Twelve hundred vehicles per unit would clash with the scale: one unit of length stands for 100 vehicles.",
+   "About 50 vehicles": "Halving the scale gives about 50 vehicles per unit, yet one unit of length stands for 100 vehicles."
+  }
+ },
+ "after": {
+  "prompt": "On the Delhi traffic graph, what does one unit of length stand for?",
+  "options": [
+   "150 vehicles on the graph",
+   "100 vehicles on the graph",
+   "1200 vehicles on the graph",
+   "About 50 vehicles on the graph"
+  ],
+  "answer": 1,
+  "explanation": "One unit stands for 100 vehicles because that is the scale chosen for the Delhi traffic graph, so each unit of length must be read as 100 vehicles.",
+  "why": {
+   "150 vehicles on the graph": "That reads the scale as 150, but the graph uses 100 vehicles for one unit.",
+   "1200 vehicles on the graph": "That is far larger than the scale, which is 100 vehicles for one unit.",
+   "About 50 vehicles on the graph": "That halves the scale, but one unit stands for 100 vehicles, not about 50."
+  }
+ },
+ "why": "Old feedback only restated the scale; new card names the scale as the reason."
+}

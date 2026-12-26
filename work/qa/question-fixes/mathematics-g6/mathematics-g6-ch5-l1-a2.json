@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l1",
+ "id": "mathematics-g6-ch5-l1-a2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which number gets the name “idli-vada” first?",
+  "options": [
+   "3",
+   "15",
+   "14",
+   "5"
+  ],
+  "answer": 1,
+  "explanation": "15 is the first number that is a multiple of both 3 and 5.",
+  "why": {
+   "3": "This treats the first idli call as the double name, but a number must be a multiple of both 3 and 5.",
+   "5": "This takes the first vada call for the shared name, yet a common multiple must be a multiple of 3 as well as 5.",
+   "14": "This borrows the 14 used to show common factors of 14 and 36, while the first shared multiple of 3 and 5 is 15."
+  }
+ },
+ "after": {
+  "prompt": "In the idli-vada game, which number is the first to get both names together?",
+  "options": [
+   "3",
+   "5",
+   "14",
+   "15"
+  ],
+  "answer": 3,
+  "explanation": "The first shared name is 15 because 15 is a multiple of both 3 and 5, and no smaller counting number is a multiple of both of them.",
+  "why": {
+   "3": "3 is a multiple of 3 only, so it gets only one name, not both names.",
+   "5": "5 is a multiple of 5 only, so it gets only one name, not both names.",
+   "14": "14 is not a multiple of 3 or of 5, so it gets neither of the two names."
+  }
+ },
+ "why": "Old feedback restated the answer; new card checks both multiples and smallest."
+}

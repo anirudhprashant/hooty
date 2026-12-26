@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch9-l3",
+ "id": "mathematics-g6-ch9-l3-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A child claims that folding paper does not require matching parts. Why is this claim wrong?",
+  "options": [
+   "A fold always moves only one half of the paper",
+   "Paper can match even without any folded edge",
+   "A line of symmetry makes folded parts overlap completely",
+   "Matching parts are needed only for painted paper"
+  ],
+  "answer": 2,
+  "explanation": "A line of symmetry makes the two parts overlap completely.",
+  "why": {
+   "A fold always moves only one half of the paper": "This mistake thinks a fold acts on only one half.",
+   "Matching parts are needed only for painted paper": "This mistake thinks symmetry matters only when paper has paint.",
+   "Paper can match even without any folded edge": "This mistake thinks matching parts can exist without a fold."
+  }
+ },
+ "after": {
+  "prompt": "A child says folding paper for symmetry does not need matching parts. Why is that wrong?",
+  "options": [
+   "A fold moves only one half of the paper.",
+   "Folded parts must overlap to match.",
+   "Paper matches even without any folded edge at all.",
+   "Matching matters only for painted paper."
+  ],
+  "answer": 1,
+  "explanation": "Matching parts are needed because a line of symmetry makes the two folded parts overlap completely, so parts that do not match cannot lie exactly on each other.",
+  "why": {
+   "A fold moves only one half of the paper.": "Moving one half is how folding works; it does not remove the need to match.",
+   "Paper matches even without any folded edge at all.": "Without a fold line there is no line of symmetry to test the matching parts.",
+   "Matching matters only for painted paper.": "Symmetry is about shape, so matching matters whether the paper is painted or not."
+  }
+ },
+ "why": "Old feedback restated the rule; new card explains overlap as the test."
+}

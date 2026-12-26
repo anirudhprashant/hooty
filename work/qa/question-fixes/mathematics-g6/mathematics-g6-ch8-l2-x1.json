@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch8-l2",
+ "id": "mathematics-g6-ch8-l2-x1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The student begins at A and names the corners while following the boundary of the rectangle. Which list gives a valid name?",
+  "options": [
+   "ABDC",
+   "ACBD",
+   "ABCD",
+   "ADCA"
+  ],
+  "answer": 2,
+  "explanation": "ABCD follows the corners around the rectangle.",
+  "why": {
+   "ABDC": "ABDC changes the order and does not follow the boundary.",
+   "ACBD": "ACBD changes the order and does not follow the boundary.",
+   "ADCA": "ADCA repeats A instead of continuing around the rectangle."
+  }
+ },
+ "after": {
+  "prompt": "Corners A, B, C and D go in order round a rectangle. Starting at A, which list follows the boundary?",
+  "options": [
+   "ABDC",
+   "ACBD",
+   "ABCD",
+   "ADCA"
+  ],
+  "answer": 2,
+  "explanation": "ABCD follows the boundary because the corners come in the order A, B, C and then D round the rectangle, so the list must keep that same order.",
+  "why": {
+   "ABDC": "ABDC swaps the last two corners, so it jumps across instead of following the boundary.",
+   "ACBD": "ACBD jumps from A to C, which crosses the rectangle instead of following its edge.",
+   "ADCA": "ADCA repeats A and misses B, so it does not name every corner once in order."
+  }
+ },
+ "why": "Old feedback only named the list; new card explains keeping corner order."
+}

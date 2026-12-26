@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l3",
+ "id": "mathematics-g6-ch6-l3-x1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "After the carpet is placed, what is the area of the floor that remains uncovered?",
+  "options": [
+   "64 square metres",
+   "9 square metres",
+   "20 square metres",
+   "11 square metres"
+  ],
+  "answer": 3,
+  "explanation": "Subtracting 9 square metres from 20 square metres leaves 11 square metres.",
+  "why": {
+   "9 square metres": "9 square metres is the carpet’s area, not the uncovered area.",
+   "20 square metres": "20 square metres is the area of the whole floor.",
+   "64 square metres": "64 square metres is the combined area of the four flower beds."
+  }
+ },
+ "after": {
+  "prompt": "A floor of 20 square metres has a carpet of 9 square metres on it. How much floor is uncovered?",
+  "options": [
+   "9 square metres",
+   "20 square metres",
+   "11 square metres",
+   "29 square metres"
+  ],
+  "answer": 2,
+  "explanation": "The uncovered floor is 11 square metres because the whole floor is 20 square metres and the carpet covers 9 square metres, so 20 take away 9 leaves 11.",
+  "why": {
+   "9 square metres": "That is the area covered by the carpet, not the floor left uncovered.",
+   "20 square metres": "That is the area of the whole floor before the carpet is taken away.",
+   "29 square metres": "That adds the two areas, but uncovered floor needs subtraction, not addition."
+  }
+ },
+ "why": "Old feedback gave the subtraction without saying why; new card explains part and whole."
+}

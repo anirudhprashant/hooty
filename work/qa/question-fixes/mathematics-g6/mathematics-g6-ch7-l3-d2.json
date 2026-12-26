@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch7-l3",
+ "id": "mathematics-g6-ch7-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "The distance from 0 to 1 is one unit. It is divided into two equal parts. Which point marks one half?",
+  "options": [
+   "the point exactly at 0",
+   "any point between 0 and 1",
+   "the point exactly at 1",
+   "the middle point between 0 and 1"
+  ],
+  "answer": 3,
+  "explanation": "The middle point comes after one of two equal halves.",
+  "why": {
+   "the point exactly at 0": "Zero is the starting point, not one half.",
+   "the point exactly at 1": "One is the whole unit, not one half.",
+   "any point between 0 and 1": "A point in between need not be exactly halfway."
+  }
+ },
+ "after": {
+  "prompt": "The distance from 0 to 1 is one unit, split into two equal parts. Which point marks one half?",
+  "options": [
+   "the point exactly at 0",
+   "the middle point",
+   "the point exactly at 1",
+   "any point inside the unit"
+  ],
+  "answer": 1,
+  "explanation": "The middle point marks one half because the unit from 0 to 1 is split into two equal parts, so the point after the first equal part is halfway.",
+  "why": {
+   "the point exactly at 0": "Zero is the start of the unit, so no part of the unit has been covered yet.",
+   "the point exactly at 1": "One is the end of the whole unit, so the whole unit has been covered.",
+   "any point inside the unit": "A point inside need not be halfway; one half must be exactly in the middle."
+  }
+ },
+ "why": "Old feedback was terse; new card explains equal parts and the halfway point."
+}
