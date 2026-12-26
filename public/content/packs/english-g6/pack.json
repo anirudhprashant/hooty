@@ -2788,20 +2788,20 @@
           "deep",
           "identify focus"
          ],
-         "prompt": "Bunty bhaiya buys a bunch of bananas. The same action is shown passively. What is the focus now?",
+         "prompt": "Bunty bhaiya buys a bunch of bananas. When the sentence is made passive, what becomes the focus?",
          "options": [
-          "The bunch of bananas, the passive focus.",
-          "Bunty bhaiya, the active sentence focus.",
-          "Bunty bhaiya, the passive focus.",
-          "The bunch of bananas, the active focus."
+          "The bunch of bananas, now in focus",
+          "Bunty bhaiya, still in focus",
+          "Bunty bhaiya, now hidden away",
+          "The bunch of bananas, hidden away"
          ],
          "answer": 0,
          "why": {
-          "Bunty bhaiya, the active sentence focus.": "This mistake keeps the buyer as the passive focus.",
-          "The bunch of bananas, the active focus.": "This mistake reverses the active and passive focus.",
-          "Bunty bhaiya, the passive focus.": "This mistake reverses the buyer and the passive focus."
+          "Bunty bhaiya, still in focus": "Bunty bhaiya is the buyer in the active sentence, not the passive focus.",
+          "The bunch of bananas, hidden away": "The bananas move into focus in the passive sentence; they are not hidden.",
+          "Bunty bhaiya, now hidden away": "The buyer matters less, but the focus is the bananas, not Bunty bhaiya."
          },
-         "explanation": "The passive sentence focuses on the bananas.",
+         "explanation": "The bunch of bananas is the focus because a passive sentence puts what is bought first, so the buyer matters less here.",
          "f": [
           "5.9",
           "5.10"
@@ -3442,20 +3442,20 @@
           "deep",
           "infer need"
          ],
-         "prompt": "A hungry little boy met Madhumati. What need did he likely have?",
+         "prompt": "Madhumati meets a hungry little boy on her way home. What does he most likely need?",
          "options": [
-          "He needed some shoes.",
-          "He needed a bigger bag.",
-          "He needed to sell bananas.",
-          "He needed some food."
+          "He needs some food to eat.",
+          "He needs a bigger bag to carry.",
+          "He needs bananas to sell on.",
+          "He needs some shoes to wear."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "He needed some shoes.": "This connects hunger with shoes instead of food.",
-          "He needed a bigger bag.": "This connects hunger with bags, but hunger does not suggest that.",
-          "He needed to sell bananas.": "This connects hunger with selling, but hunger does not suggest work."
+          "He needs some shoes to wear.": "Hunger points to eating, not to shoes for his feet.",
+          "He needs a bigger bag to carry.": "Hunger does not suggest he needs a bigger bag.",
+          "He needs bananas to sell on.": "Hunger suggests eating food, not selling bananas."
          },
-         "explanation": "A hungry boy is likely to need food.",
+         "explanation": "He most likely needs some food because hunger is the body's sign that it needs eating, so food fits the clue best.",
          "f": [
           "6.6"
          ],
@@ -4742,18 +4742,18 @@
          ],
          "prompt": "The king orders the mahout to care for Gajaraj well. How does this show the king's feelings?",
          "options": [
-          "The king dislikes caring for Gajaraj.",
-          "The king wants a different elephant.",
+          "The king dislikes caring for him.",
           "The king is fond of Gajaraj.",
-          "The king is afraid of Gajaraj."
+          "The king is afraid of Gajaraj.",
+          "The king wants another elephant."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "The king is afraid of Gajaraj.": "This mistakes fear for the king's fondness.",
-          "The king wants a different elephant.": "This wrongly assumes that the king wants another elephant.",
-          "The king dislikes caring for Gajaraj.": "This wrongly treats an order for care as dislike."
+          "The king is afraid of Gajaraj.": "Ordering good care shows fondness, not fear of Gajaraj.",
+          "The king wants another elephant.": "Caring well for Gajaraj does not mean wanting a different elephant.",
+          "The king dislikes caring for him.": "An order to care well is the opposite of dislike."
          },
-         "explanation": "The king is fond of Gajaraj.",
+         "explanation": "The king is fond of Gajaraj because he orders the mahout to care for him well, so his order shows affection, not fear.",
          "f": [
           "1.2",
           "1.3"
@@ -6706,18 +6706,18 @@
          ],
          "prompt": "A girl feels blessed when she has special friends. How does she feel about them?",
          "options": [
+          "She feels bored by their friendship now.",
+          "She feels angry about their friendship.",
           "She feels worried about their friendship.",
-          "She feels bored by their friendship.",
-          "She feels thankful for their friendship.",
-          "She feels angry about their friendship."
+          "She feels thankful for their friendship."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "She feels worried about their friendship.": "This is wrong because she feels thankful, not worried.",
-          "She feels bored by their friendship.": "This is wrong because she values these friendships, not feels bored.",
-          "She feels angry about their friendship.": "This is wrong because she feels blessed, not angry."
+          "She feels worried about their friendship.": "Feeling blessed shows gratitude, not worry about the friendship.",
+          "She feels bored by their friendship now.": "She values these special friends, so boredom does not fit.",
+          "She feels angry about their friendship.": "Feeling blessed is a happy feeling, not anger."
          },
-         "explanation": "She feels blessed with special friends.",
+         "explanation": "She feels thankful because feeling blessed by special friends means she values them, so gratitude fits better than worry, boredom or anger.",
          "f": [
           "4.2"
          ],
@@ -6862,18 +6862,18 @@
          ],
          "prompt": "A girl does not want to judge her friends from far away. How does she want to know them?",
          "options": [
-          "She wants to get close and understand them fully.",
+          "She wants to get close and understand them.",
           "She wants to care only for perfect friends.",
-          "She wants to watch them without joining them.",
-          "She wants to judge them before helping them."
+          "She wants to watch them from far away.",
+          "She wants to judge them before helping."
          ],
          "answer": 0,
          "why": {
-          "She wants to watch them without joining them.": "This is wrong because she does not want to stay far away.",
-          "She wants to judge them before helping them.": "This is wrong because she wants to understand, not judge first.",
-          "She wants to care only for perfect friends.": "This is wrong because she wants to love friends as they are."
+          "She wants to watch them from far away.": "She does not want to stay far away from her friends.",
+          "She wants to judge them before helping.": "She wants to understand them, not judge them first.",
+          "She wants to care only for perfect friends.": "She wants to love her friends as they are, not only perfect ones."
          },
-         "explanation": "She wants close, caring understanding of friendship.",
+         "explanation": "She wants to get close and understand them because she refuses to judge from far away, so closeness helps her know them fully.",
          "f": [
           "4.8",
           "4.9"
@@ -7908,9 +7908,9 @@
           "word-building"
          ],
          "title": "Position of a Suffix",
-         "prompt": "A suffix comes before a root word.",
+         "prompt": "A suffix comes before a root word, not after it.",
          "answer": false,
-         "explanation": "A suffix comes after a root word.",
+         "explanation": "This is false because a suffix comes after a root word, so putting it before the root reverses where it belongs.",
          "src": [
           {
            "ch": 2,
@@ -8055,20 +8055,20 @@
           "deep",
           "use adjectives"
          ],
-         "prompt": "Monika guides Manu, introduces her to others, and shares her notes. Which word best describes her quality as a friend?",
+         "prompt": "Monika guides Manu, introduces her to others, and shares her notes. Which words best describe her as a friend?",
          "options": [
-          "careless and selfish",
-          "supportive and helpful",
-          "quiet and unkind",
-          "angry and demanding"
+          "quiet and unkind towards her",
+          "careless and selfish with her",
+          "angry and demanding of her",
+          "supportive and helpful to her"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "careless and selfish": "This mistake ignores Monika's guiding and sharing.",
-          "angry and demanding": "This mistake sees guidance as demanding and sharing as selfish.",
-          "quiet and unkind": "This mistake thinks being present means being unhelpful."
+          "careless and selfish with her": "Guiding Manu and sharing notes is caring, not careless or selfish.",
+          "quiet and unkind towards her": "Introducing Manu to others and sharing notes is kind, not unkind.",
+          "angry and demanding of her": "Her guidance and sharing show support, not anger or demands."
          },
-         "explanation": "Guiding and sharing notes show helpful support.",
+         "explanation": "Monika is supportive and helpful because she guides Manu, introduces her to others and shares her notes, so her actions give real support.",
          "f": [
           "6.8",
           "6.9",
@@ -10535,18 +10535,18 @@
          ],
          "prompt": "Medicine made from neem bark cured Amber. You want to make some too. Who should guide you?",
          "options": [
-          "A person who has never tried it.",
-          "Any child who feels brave.",
-          "You alone, without help.",
-          "A trained and experienced person."
+          "You alone, without any guidance",
+          "Any child who feels very brave",
+          "A trained and experienced person",
+          "A person who has never tried it"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Any child who feels brave.": "This mistakes willingness for the training and experience needed.",
-          "A person who has never tried it.": "This wrongly chooses someone without the needed experience.",
-          "You alone, without help.": "This ignores the rule that trained people must guide remedies."
+          "A person who has never tried it": "Someone without experience cannot guide a remedy safely.",
+          "Any child who feels very brave": "Bravery is not the same as training and experience.",
+          "You alone, without any guidance": "Making a remedy alone ignores the need for trained guidance."
          },
-         "explanation": "These remedies need trained and experienced guidance.",
+         "explanation": "A trained and experienced person should guide you because neem remedies need proper knowledge, so bravery or trying alone is not enough.",
          "f": [
           "3.8",
           "3.10"
@@ -11470,20 +11470,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "A maker chooses neem wood for furniture. Termites do not eat neem-wood furniture. What does this choice promise?",
+         "prompt": "A maker chooses neem wood for a chair and table. Why is this wood a good choice?",
          "options": [
-          "The termites will make more of it.",
-          "The termites will change its colour.",
-          "The termites will not eat it.",
-          "The termites will eat it slowly."
+          "Termites will change neem wood's colour.",
+          "Termites will make more neem-wood furniture.",
+          "Termites do not eat neem-wood furniture.",
+          "Termites will slowly eat neem-wood furniture."
          ],
          "answer": 2,
          "why": {
-          "The termites will eat it slowly.": "This wrongly assumes termites will still eat the furniture.",
-          "The termites will make more of it.": "This wrongly imagines termites can make more furniture.",
-          "The termites will change its colour.": "This wrongly imagines termites will change its colour."
+          "Termites will slowly eat neem-wood furniture.": "The lesson says termites do not eat neem-wood furniture at all.",
+          "Termites will change neem wood's colour.": "Nothing in the lesson says termites change the wood's colour.",
+          "Termites will make more neem-wood furniture.": "Termites do not make furniture; the maker does."
          },
-         "explanation": "Termites do not eat neem-wood furniture.",
+         "explanation": "Neem wood is a good choice because termites do not eat neem-wood furniture, so the chair and table stay safer from them.",
          "f": [
           "5.5",
           "5.6"
@@ -11511,18 +11511,18 @@
          ],
          "prompt": "Neem purifies the air. In a room, what does “purifies” mean here?",
          "options": [
-          "makes the air dirtier",
-          "makes the air colder",
-          "makes the air cleaner",
-          "makes the air louder"
+          "makes the air cleaner to breathe",
+          "makes the air colder to breathe",
+          "makes the air dirtier to breathe",
+          "makes the air louder to hear"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "makes the air dirtier": "Dirtier is the opposite of purifying.",
-          "makes the air colder": "Purifying does not mean making the air colder.",
-          "makes the air louder": "Purifying does not mean making the air louder."
+          "makes the air dirtier to breathe": "Dirtier is the opposite of purifying the air.",
+          "makes the air colder to breathe": "Purifying is about cleanliness, not about temperature.",
+          "makes the air louder to hear": "Purifying is about cleanliness, not about sound."
          },
-         "explanation": "Purifying means making something cleaner.",
+         "explanation": "Purifies means makes the air cleaner because to purify something is to make it clean, so cleaner fits the word best here.",
          "f": [
           "5.7"
          ],
@@ -13282,12 +13282,12 @@
           "enjoyment"
          ],
          "title": "What Surya Enjoyed",
-         "prompt": "Surya enjoyed playing ______.",
+         "prompt": "Surya enjoyed playing ______, and he kept smiling while he played it.",
          "answers": [
           "basketball"
          ],
-         "hint": "This is the game Surya played the next day.",
-         "explanation": "Surya enjoyed playing basketball.",
+         "hint": "The game Surya played again the next day.",
+         "explanation": "The answer is basketball because Surya enjoyed playing basketball and kept smiling, so enjoying the game mattered more than scoring.",
          "src": [
           {
            "ch": 4,
@@ -14333,15 +14333,15 @@
           "game"
          ],
          "title": "An Indigenous Game",
-         "prompt": "Which game is described as indigenous?",
+         "prompt": "Children play beside a creek in the evening. Which game in the lesson is native to its region?",
          "options": [
-          "Ball",
-          "Evening race",
-          "The creek game",
-          "Kho-kho"
+          "Evening ball, played in a field",
+          "Creek race, run in the evening",
+          "Kho-kho, played beside the creek",
+          "Ball, played beside the creek"
          ],
-         "answer": 3,
-         "explanation": "Kho-kho is described as an indigenous game.",
+         "answer": 2,
+         "explanation": "Kho-kho is the indigenous game because indigenous games are native to a region, so the creek and evening only tell where and when they played.",
          "src": [
           {
            "ch": 4,
@@ -14349,12 +14349,12 @@
           }
          ],
          "why": {
-          "Evening race": "Running fast was part of the ball game they played, not a separate evening race.",
-          "Ball": "The children played ball beside the creek, which shows their pastime, not that ball is the indigenous game.",
-          "The creek game": "The creek was only the place where they played ball, not the name of an indigenous game."
+          "Ball, played beside the creek": "Ball describes what they played with, not the indigenous game's name.",
+          "Creek race, run in the evening": "The creek is the place they played, not the name of a game.",
+          "Evening ball, played in a field": "Evening and field tell when and where, not the indigenous game."
          },
          "anchor": "english-g6-ch4-l4-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "matchpairs",
@@ -14458,18 +14458,18 @@
          ],
          "prompt": "The children ran very fast. They cannot catch their breath. How might they feel?",
          "options": [
-          "Very happy because their running is now over.",
-          "Very tired because they could not catch their breath.",
-          "Very calm because the game is still continuing.",
-          "Very excited because the cold grass feels warm."
+          "Very calm, since the game is still going on.",
+          "Very tired, since they cannot catch their breath.",
+          "Very happy, since their running is now over.",
+          "Very excited, since the cold grass feels warm."
          ],
          "answer": 1,
          "why": {
-          "Very happy because their running is now over.": "This mistakes the end of play for a sure feeling of happiness.",
-          "Very calm because the game is still continuing.": "This mistakes the ending of the game for continuing play.",
-          "Very excited because the cold grass feels warm.": "This reverses the clue that the grass is cold."
+          "Very calm, since the game is still going on.": "Being out of breath after fast running does not suggest calm.",
+          "Very happy, since their running is now over.": "The clue is breathlessness, which points to tiredness, not sure happiness.",
+          "Very excited, since the cold grass feels warm.": "The grass is cold in the lesson, so this reverses the clue."
          },
-         "explanation": "Breathlessness after fast running makes tiredness likely.",
+         "explanation": "They are likely very tired because running very fast left them unable to catch their breath, so breathlessness points to tiredness here.",
          "f": [
           "4.3",
           "4.4",
@@ -14812,9 +14812,9 @@
           "endurance",
           "balance"
          ],
-         "prompt": "Yoga postures improve flexibility, endurance and balance.",
-         "answer": true,
-         "explanation": "Correct! Postures improve flexibility, endurance and balance.",
+         "prompt": "Yoga postures can improve flexibility, endurance and balance, but they do not stretch muscles.",
+         "answer": false,
+         "explanation": "This is false because yoga postures stretch and strengthen muscles while improving flexibility, endurance and balance, so saying they do not stretch is wrong.",
          "src": [
           {
            "ch": 4,
@@ -15037,18 +15037,18 @@
          ],
          "prompt": "A child breathes and meditates. Afterwards, the child says, “My head feels quiet.” What does this show about yoga?",
          "options": [
-          "Yoga can stretch the muscles.",
+          "Yoga can improve your sleep.",
+          "Yoga can quiet the mind.",
           "Yoga can join people to nature.",
-          "Yoga can improve sleep.",
-          "Yoga can quiet the mind."
+          "Yoga can stretch the muscles."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Yoga can stretch the muscles.": "This confuses quiet thoughts with stretching muscles.",
-          "Yoga can join people to nature.": "This confuses mental calm with harmony with nature.",
-          "Yoga can improve sleep.": "This confuses quieting thoughts with improving sleep."
+          "Yoga can stretch the muscles.": "A quiet head points to a calm mind, not stretched muscles.",
+          "Yoga can improve your sleep.": "Feeling quiet after meditating is about calm thoughts, not sleep.",
+          "Yoga can join people to nature.": "The clue is a quiet head, not harmony with nature."
          },
-         "explanation": "Yoga can quiet the mind.",
+         "explanation": "Yoga can quiet the mind because breathing and meditating left the child's head feeling quiet, so the clue points to mental calm.",
          "f": [
           "5.8",
           "5.12"
@@ -15076,18 +15076,18 @@
          ],
          "prompt": "A yoga class asks children to respect nature. Why does this activity fit yoga?",
          "options": [
+          "It explains yoga's popularity worldwide.",
+          "It mainly stretches the muscles.",
           "It mainly quiets the mind.",
-          "It mainly stretches and strengthens muscles.",
-          "It supports harmony with nature.",
-          "It explains yoga’s worldwide popularity."
+          "It supports harmony with nature."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "It mainly stretches and strengthens muscles.": "This mistakes one part of yoga for its whole purpose.",
-          "It mainly quiets the mind.": "This confuses nature harmony with quieting thoughts.",
-          "It explains yoga’s worldwide popularity.": "This confuses nature harmony with the reason for popularity."
+          "It mainly quiets the mind.": "Quieting the mind is another part of yoga, not the nature link.",
+          "It mainly stretches the muscles.": "Stretching is what postures do, not why respecting nature fits.",
+          "It explains yoga's popularity worldwide.": "Popularity does not explain the link between yoga and nature."
          },
-         "explanation": "Yoga supports harmony between humans and nature.",
+         "explanation": "Respecting nature fits yoga because yoga supports harmony between humans and nature, so the activity matches that part of yoga, not just postures.",
          "f": [
           "5.5"
          ],
@@ -15565,17 +15565,17 @@
          "prompt": "The UN General Assembly had 193 members when it accepted the proposal. The proposal named 21st June as International Yoga Day. What does this suggest?",
          "options": [
           "Yoga was meant only for one country.",
-          "Many countries wanted a shared day for yoga.",
+          "Many countries wanted a shared yoga day.",
           "Different countries wanted different yoga days.",
-          "One country wanted a day for yoga."
+          "One country wanted its own yoga day."
          ],
          "answer": 1,
          "why": {
-          "One country wanted a day for yoga.": "This ignores the fact that the proposal had 193 members.",
-          "Different countries wanted different yoga days.": "This confuses an international day with different national days.",
-          "Yoga was meant only for one country.": "This mistakes a worldwide proposal for one country’s plan."
+          "One country wanted its own yoga day.": "An international day accepted by the Assembly is not one country's own day.",
+          "Different countries wanted different yoga days.": "One shared date was named, not different days for each country.",
+          "Yoga was meant only for one country.": "Calling it International Yoga Day shows it was not for one country."
          },
-         "explanation": "Many members supported an international yoga day.",
+         "explanation": "Many countries wanted a shared yoga day because the UN General Assembly accepted the proposal, so International Yoga Day was meant for the world.",
          "f": [
           "6.10",
           "6.11"
@@ -17536,18 +17536,18 @@
          ],
          "prompt": "Aakansha draws Aipan during family functions and festivals. Why might she do this?",
          "options": [
-          "to carry on a family cultural tradition",
-          "to show that Aipan is easy to draw",
           "to avoid taking part in family art",
-          "to make the festival less colourful"
+          "to make the festival less colourful",
+          "to show that Aipan is easy to draw",
+          "to carry on a family cultural tradition"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "to make the festival less colourful": "This mistakes taking part in art for trying to spoil it.",
-          "to avoid taking part in family art": "This confuses family art with refusing to join in.",
-          "to show that Aipan is easy to draw": "This mistakes artistic skill for the reason for drawing Aipan."
+          "to avoid taking part in family art": "Drawing Aipan at family gatherings is taking part, not avoiding it.",
+          "to show that Aipan is easy to draw": "The lesson links Aipan to tradition, not to showing it is easy.",
+          "to make the festival less colourful": "Aipan patterns decorate the festival; they do not spoil it."
          },
-         "explanation": "Aipan comes from the family's cultural traditions.",
+         "explanation": "She draws Aipan to carry on a family cultural tradition because the women of the family make this folk art at functions and festivals.",
          "f": [
           "2.1",
           "2.4",
@@ -17614,18 +17614,18 @@
          ],
          "prompt": "A child sees Aipan's beautiful, mathematical designs. What does “mathematical” suggest about them?",
          "options": [
-          "They are made from rough clay",
-          "They come only from bright colours",
-          "They show no careful order",
-          "They follow careful number-like patterns"
+          "They come only from bright colours.",
+          "They are made from rough clay models.",
+          "They follow careful, number-like patterns.",
+          "They show no careful order at all."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "They are made from rough clay": "This wrongly connects Aipan's design with Dhokra's clay model.",
-          "They show no careful order": "This confuses mathematical order with the absence of order.",
-          "They come only from bright colours": "This mistakes the use of geru for the source of the designs."
+          "They show no careful order at all.": "Mathematical designs have order, so this says the opposite.",
+          "They come only from bright colours.": "Colour decorates Aipan, but mathematical points to pattern.",
+          "They are made from rough clay models.": "Clay models belong to Dhokra craft, not Aipan designs."
          },
-         "explanation": "Mathematical designs follow careful number-like patterns.",
+         "explanation": "Mathematical suggests careful, number-like patterns because the designs are ordered rather than random, so the word points to pattern, not colour or clay.",
          "f": [
           "2.2",
           "2.5"
@@ -19153,12 +19153,12 @@
           "gudi"
          ],
          "title": "Namadeva's Word for Kite",
-         "prompt": "Namadeva called a kite a ______.",
+         "prompt": "Namadeva, a Marathi saint and poet, called a kite a ______.",
          "answers": [
           "gudi"
          ],
-         "hint": "Namadeva used this word for a kite.",
-         "explanation": "Namadeva called a kite a gudi.",
+         "hint": "The word Namadeva used for a kite.",
+         "explanation": "The answer is gudi because Namadeva called a kite a gudi, so that is the word the lesson gives for it.",
          "src": [
           {
            "ch": 5,
