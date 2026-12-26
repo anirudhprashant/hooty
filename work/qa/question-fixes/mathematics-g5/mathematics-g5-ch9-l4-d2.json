@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch9-l4",
+ "id": "mathematics-g5-ch9-l4-d2",
+ "fails": [
+  "very-long-prompt",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "Husk is used for making coir. Coir is a natural fibre. It is used in gardening, farming, boat making and decorative items. In May, the farm sold 431 kg of husk. The price was ₹23 per kilogram. It earned ₹9913. Which calculation checks this?",
+  "options": [
+   "23 ÷ 431",
+   "431 ÷ 23",
+   "431 × 23",
+   "431 − 23"
+  ],
+  "answer": 2,
+  "explanation": "431 × 23 gives ₹9913, so this checks the earnings.",
+  "why": {
+   "431 ÷ 23": "Dividing by the price does not find the total money.",
+   "23 ÷ 431": "Reversing the numbers does not match kg times price.",
+   "431 − 23": "Subtracting takes away from the amount instead of finding it."
+  }
+ },
+ "after": {
+  "prompt": "A farm sold 431 kg of husk at ₹23 per kilogram and earned ₹9913. Which calculation checks the earnings?",
+  "options": [
+   "431 ÷ 23",
+   "431 × 23",
+   "23 ÷ 431",
+   "431 − 23"
+  ],
+  "answer": 1,
+  "explanation": "The check is 431 × 23 because each of the 431 kilograms earns ₹23, so equal groups of ₹23 are combined by multiplication to give ₹9913.",
+  "why": {
+   "431 ÷ 23": "Dividing shares the amount out instead of combining equal groups of ₹23.",
+   "23 ÷ 431": "That reverses the numbers and does not combine the price for each kilogram.",
+   "431 − 23": "Subtracting removes ₹23 once instead of counting it for every kilogram."
+  }
+ },
+ "why": "Old prompt buried the maths in unrelated facts; new card keeps only the quantities needed."
+}

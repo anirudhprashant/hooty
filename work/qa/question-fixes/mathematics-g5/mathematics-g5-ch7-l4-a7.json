@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch7-l4",
+ "id": "mathematics-g5-ch7-l4-a7",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which statement about rectangles is true?",
+  "options": [
+   "A rectangle is a special parallelogram.",
+   "Every parallelogram is called a rectangle.",
+   "Opposite sides of a rectangle can differ.",
+   "A rectangle has no right angles."
+  ],
+  "answer": 0,
+  "explanation": "A rectangle is a special parallelogram with equal right angles.",
+  "why": {
+   "Opposite sides of a rectangle can differ.": "Differing opposite sides would break the definition: a rectangle is a special parallelogram, so its opposite sides are equal.",
+   "A rectangle has no right angles.": "Right angles are what make parallelogram B a rectangle, so a rectangle cannot have none.",
+   "Every parallelogram is called a rectangle.": "Calling every parallelogram a rectangle skips the special condition: a rectangle is a special parallelogram, not the whole family."
+  }
+ },
+ "after": {
+  "prompt": "Which statement about rectangles is true?",
+  "options": [
+   "Every parallelogram is a rectangle.",
+   "A rectangle is a special parallelogram.",
+   "A rectangle has no right angles.",
+   "Opposite sides can differ in length."
+  ],
+  "answer": 1,
+  "explanation": "A rectangle is a special parallelogram because it belongs to the parallelogram family and also has right angles, so not every parallelogram qualifies as a rectangle.",
+  "why": {
+   "Every parallelogram is a rectangle.": "That makes the whole family rectangles, but a rectangle needs the special right-angle condition.",
+   "A rectangle has no right angles.": "Right angles are the special feature, so a rectangle cannot have none.",
+   "Opposite sides can differ in length.": "A parallelogram has equal opposite sides, and a rectangle is in that family."
+  }
+ },
+ "why": "Old feedback restated the fact; new card explains the special condition."
+}

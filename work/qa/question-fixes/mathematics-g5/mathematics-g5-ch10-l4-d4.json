@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch10-l4",
+ "id": "mathematics-g5-ch10-l4-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "A child says a half-turn match settles every symmetry check. What check should still be made?",
+  "options": [
+   "Whether more shapes can be added to it.",
+   "Whether the shape matches during a full turn.",
+   "Whether the design uses exactly two colours.",
+   "Whether the design also has reflection symmetry."
+  ],
+  "answer": 3,
+  "explanation": "The task asks separately whether the design also has reflection symmetry.",
+  "why": {
+   "Whether the design uses exactly two colours.": "Two colours are not required for this reflection check.",
+   "Whether the shape matches during a full turn.": "Counting full-turn matches does not check reflection symmetry.",
+   "Whether more shapes can be added to it.": "Adding shapes is not the remaining symmetry check."
+  }
+ },
+ "after": {
+  "prompt": "A design matches after a half-turn. Which other symmetry check should still be made?",
+  "options": [
+   "Whether it uses two colours.",
+   "Whether more shapes can be added.",
+   "Whether it has reflection symmetry.",
+   "Whether it matches a full turn."
+  ],
+  "answer": 2,
+  "explanation": "Check whether it has reflection symmetry because matching after a half-turn shows rotational symmetry, but a mirror match is a separate kind of symmetry to test.",
+  "why": {
+   "Whether it uses two colours.": "Colour count does not test whether the design has a mirror match.",
+   "Whether more shapes can be added.": "Adding shapes changes the design instead of checking its symmetry.",
+   "Whether it matches a full turn.": "A full turn always brings a design back, so it does not test reflection."
+  }
+ },
+ "why": "Old feedback appealed to the task wording; new card explains why the mirror check is separate."
+}

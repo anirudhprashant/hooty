@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch11-l4",
+ "id": "mathematics-g5-ch11-l4-a6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which pair gives the patchwork’s length and breadth?",
+  "options": [
+   "24 cm and 24 cm",
+   "6 cm and 4 cm",
+   "24 cm and 4 cm",
+   "6 cm and 24 cm"
+  ],
+  "answer": 1,
+  "explanation": "The patchwork’s sides have lengths 6 cm and 4 cm.",
+  "why": {
+   "24 cm and 4 cm": "Turning the 24 square cm area into a side mistakes it for length; the patchwork is 6 cm by 4 cm.",
+   "6 cm and 24 cm": "Using 24 cm for breadth treats the 24 square cm area as a side; breadth is 4 cm.",
+   "24 cm and 24 cm": "Giving both dimensions 24 cm turns the 24 square cm area into two sides, though they measure 6 cm and 4 cm."
+  }
+ },
+ "after": {
+  "prompt": "A patchwork covers 24 square cm. Which pair gives its length and breadth?",
+  "options": [
+   "24 cm and 4 cm",
+   "6 cm and 24 cm",
+   "6 cm and 4 cm",
+   "24 cm and 24 cm"
+  ],
+  "answer": 2,
+  "explanation": "The length and breadth are 6 cm and 4 cm because 6 multiplied by 4 gives the covered area of 24 square cm, while 24 itself is not a side.",
+  "why": {
+   "24 cm and 4 cm": "That uses the area number as a side length instead of a side.",
+   "6 cm and 24 cm": "That uses the area number as the breadth instead of a side.",
+   "24 cm and 24 cm": "That uses the area number for both sides, which would cover far more."
+  }
+ },
+ "why": "Old feedback restated the sides; new card links them to the area and warns against using it as a side."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch5-l4",
+ "id": "mathematics-g5-ch5-l4-a9",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The Vivek Express runs 4,187 km from Dibrugarh to Kanniyakumari. After 2,450 km it reaches Visakhapatnam. How much farther is Kanniyakumari?",
+  "options": [
+   "1,637 km",
+   "1,737 km",
+   "1,837 km",
+   "2,737 km"
+  ],
+  "answer": 1,
+  "explanation": "4,187 − 2,450 = 1,737 km left to Kanniyakumari.",
+  "why": {
+   "1,637 km": "Subtracting 2,450 from 4,187 gives 1,737; 1,637 is 100 short.",
+   "2,737 km": "That adds 287 to the right answer; the remaining distance is smaller than 2,450.",
+   "1,837 km": "The hundreds column needs borrowing: 11 − 4 = 7, so the answer is 1,737."
+  }
+ },
+ "after": {
+  "prompt": "The Vivek Express runs 4,187 km from Dibrugarh to Kanniyakumari. After 2,450 km it reaches Visakhapatnam. How much farther is Kanniyakumari?",
+  "options": [
+   "1,637 km",
+   "1,837 km",
+   "1,737 km",
+   "2,737 km"
+  ],
+  "answer": 2,
+  "explanation": "Kanniyakumari is 1,737 km farther because the whole journey is 4,187 km and 2,450 km is already done, so the remaining part is found by subtracting.",
+  "why": {
+   "1,637 km": "That is 100 km short, so check the hundreds column in the subtraction.",
+   "1,837 km": "That is 100 km too much, so check the borrowing in the subtraction.",
+   "2,737 km": "That is too large for the part left after travelling 2,450 km."
+  }
+ },
+ "why": "Old feedback gave only the subtraction; new card explains whole journey minus part done."
+}

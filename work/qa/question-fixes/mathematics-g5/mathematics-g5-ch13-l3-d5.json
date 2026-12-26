@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch13-l3",
+ "id": "mathematics-g5-ch13-l3-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The multiples of 4 begin 4, 8, 12 and 16. The multiples of 6 begin 6, 12 and 18. Which pair contains numbers common to both lists?",
+  "options": [
+   "12 and 24",
+   "16 and 18",
+   "4 and 8",
+   "6 and 12"
+  ],
+  "answer": 0,
+  "explanation": "Both 12 and 24 are common multiples of 4 and 6.",
+  "why": {
+   "4 and 8": "This checks only the multiples of 4.",
+   "6 and 12": "This checks only the multiples of 6.",
+   "16 and 18": "Neither number fits both jump sizes."
+  }
+ },
+ "after": {
+  "prompt": "Multiples of 4 begin 4, 8, 12, 16. Multiples of 6 begin 6, 12, 18. Which pair are both common multiples?",
+  "options": [
+   "16 and 18",
+   "12 and 24",
+   "4 and 8",
+   "6 and 12"
+  ],
+  "answer": 1,
+  "explanation": "The pair 12 and 24 works because each number can be made with jumps of 4 and also with jumps of 6, so both belong to both lists.",
+  "why": {
+   "16 and 18": "Each number belongs to only one list, so neither is common to both.",
+   "4 and 8": "Those are multiples of 4, but they are not multiples of 6.",
+   "6 and 12": "Only 12 is in both lists; 6 is not a multiple of 4."
+  }
+ },
+ "why": "Old feedback asserted the pair; new card checks membership of both lists."
+}

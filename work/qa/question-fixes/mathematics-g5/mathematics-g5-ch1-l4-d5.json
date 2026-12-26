@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch1-l4",
+ "id": "mathematics-g5-ch1-l4-d5",
+ "fails": [
+  "very-long-prompt",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Walking gives 3–5 km in an hour. A horse gives 10–15 km. A cycle gives 12–20 km. A train gives 40–160 km. A child must cover 40 km in one hour. Which choice can generally do it?",
+  "options": [
+   "Take the horse, because it covers at least 40 km in an hour.",
+   "Take the bicycle, because it covers at least 40 km in an hour.",
+   "Keep walking, because it covers at least 40 km in an hour.",
+   "Take the train, because it covers at least 40 km in an hour."
+  ],
+  "answer": 3,
+  "explanation": "Correct: the train's usual range starts at 40 km in an hour.",
+  "why": {
+   "Take the bicycle, because it covers at least 40 km in an hour.": "The bicycle's maximum 20 km is below 40 km.",
+   "Take the horse, because it covers at least 40 km in an hour.": "The horse's maximum 15 km is below 40 km.",
+   "Keep walking, because it covers at least 40 km in an hour.": "Walking's maximum 5 km is below 40 km."
+  }
+ },
+ "after": {
+  "prompt": "In one hour, walking covers 3–5 km, a horse 10–15 km, a cycle 12–20 km and a train 40–160 km. Which can cover 40 km in one hour?",
+  "options": [
+   "Walking",
+   "A horse",
+   "A train",
+   "A cycle"
+  ],
+  "answer": 2,
+  "explanation": "A train can do it because its range starts at 40 km in an hour, while walking, a horse and a cycle all stay below 40 km in an hour.",
+  "why": {
+   "Walking": "Walking reaches only 5 km in an hour, so it cannot reach 40 km.",
+   "A horse": "A horse reaches only 15 km in an hour, so it cannot reach 40 km.",
+   "A cycle": "A cycle reaches only 20 km in an hour, so it cannot reach 40 km."
+  }
+ },
+ "why": "Old prompt was long and feedback gave no comparison; new card compares every range with the target."
+}

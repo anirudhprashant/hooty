@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch13-l6",
+ "id": "mathematics-g5-ch13-l6-a8",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which number belongs in the group for numbers divisible only by 5?",
+  "options": [
+   "38",
+   "84",
+   "45",
+   "62"
+  ],
+  "answer": 2,
+  "explanation": "45 is divisible by 5, but not by 2 or 10.",
+  "why": {
+   "38": "This treats an even number as belonging with multiples of 5, but 38 is divisible by 2 and not by 5.",
+   "62": "Being even does not put a number among those divisible only by 5; 62 is divisible by 2 and not by 5.",
+   "84": "This mixes up even numbers with multiples of 5, yet 84 is divisible by 2 and not by 5."
+  }
+ },
+ "after": {
+  "prompt": "Which number is divisible by 5, but not by 2 or 10?",
+  "options": [
+   "38",
+   "84",
+   "62",
+   "45"
+  ],
+  "answer": 3,
+  "explanation": "The number 45 fits because it ends in 5, so it is divisible by 5 but not by 2 or 10, unlike the even numbers listed.",
+  "why": {
+   "38": "That is even and does not end in 5, so it is not divisible by 5.",
+   "84": "That is even and does not end in 5, so it is not divisible by 5.",
+   "62": "That is even and does not end in 5, so it is not divisible by 5."
+  }
+ },
+ "why": "Old feedback restated the test result; new card uses the ending digit as the reason."
+}

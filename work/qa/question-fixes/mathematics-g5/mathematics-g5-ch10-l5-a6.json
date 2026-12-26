@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch10-l5",
+ "id": "mathematics-g5-ch10-l5-a6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which category is for designs with both symmetries?",
+  "options": [
+   "Both symmetries.",
+   "Only reflection symmetry.",
+   "No symmetry category.",
+   "Only rotational symmetry."
+  ],
+  "answer": 0,
+  "explanation": "Correct. The last category is for designs with both symmetries.",
+  "why": {
+   "Only rotational symmetry.": "This files designs with both symmetries under rotational-only, yet the three sorting groups give both symmetries a category of their own.",
+   "Only reflection symmetry.": "That treats both-symmetry designs as reflection-only, while the sorting groups place both symmetries in a separate category.",
+   "No symmetry category.": "This assumes the two symmetries together have no sorting group, though the three named categories include one for both."
+  }
+ },
+ "after": {
+  "prompt": "A design has reflection symmetry and rotational symmetry. Which sorting category does it belong in?",
+  "options": [
+   "Only reflection symmetry",
+   "Both symmetries",
+   "Only rotational symmetry",
+   "No symmetry"
+  ],
+  "answer": 1,
+  "explanation": "It belongs in both symmetries because the design passes the mirror test and the turning test, so neither only-one category describes the whole design correctly.",
+  "why": {
+   "Only reflection symmetry": "That ignores the rotational symmetry that the design also has.",
+   "Only rotational symmetry": "That ignores the reflection symmetry that the design also has.",
+   "No symmetry": "That denies both symmetries, although the design has each kind."
+  }
+ },
+ "why": "Old prompt and feedback were tautological; new card makes the child use both given symmetries."
+}

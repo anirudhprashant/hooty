@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch5-l4",
+ "id": "mathematics-g5-ch5-l4-a6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Visakhapatnam is 2,450 km from Dibrugarh and Bhubaneswar is 2,007 km from Dibrugarh. How much farther is Visakhapatnam?",
+  "options": [
+   "443 km",
+   "453 km",
+   "4,457 km",
+   "2,007 km"
+  ],
+  "answer": 0,
+  "explanation": "Subtract the smaller distance: 2,450 − 2,007 = 443 km.",
+  "why": {
+   "453 km": "Check the subtraction: 2,450 − 2,007 = 443, not 453.",
+   "4,457 km": "That adds the two distances instead of subtracting.",
+   "2,007 km": "That is Bhubaneswar's distance, not the gap between the places."
+  }
+ },
+ "after": {
+  "prompt": "Visakhapatnam is 2,450 km from Dibrugarh and Bhubaneswar is 2,007 km from Dibrugarh. How much farther is Visakhapatnam?",
+  "options": [
+   "453 km",
+   "443 km",
+   "4,457 km",
+   "2,007 km"
+  ],
+  "answer": 1,
+  "explanation": "Visakhapatnam is 443 km farther because both distances start at Dibrugarh, so we subtract the smaller distance, 2,007 km, from the larger distance, 2,450 km.",
+  "why": {
+   "453 km": "That subtraction is 10 km too large; check the tens column again.",
+   "4,457 km": "That adds the distances, but the question asks for the gap between them.",
+   "2,007 km": "That is Bhubaneswar's whole distance, not the extra distance to Visakhapatnam."
+  }
+ },
+ "why": "Old feedback named the operation without explaining why subtraction finds the gap."
+}
