@@ -1408,9 +1408,9 @@
           "place-value",
           "tens"
          ],
-         "prompt": "Ten Tens make one Thousand.",
+         "prompt": "Ten tens make one thousand.",
          "answer": false,
-         "explanation": "Ten Tens make one Hundred.",
+         "explanation": "This is false because ten tens make one hundred, since each ten is grouped into the next place only after ten of them are collected together.",
          "src": [
           {
            "ch": 1,
@@ -1862,10 +1862,11 @@
          ],
          "prompt": "The nearest ten of 2,346 is ______.",
          "answers": [
-          "2,350"
+          "2,350",
+          "2350"
          ],
-         "hint": "Look at the nearest-ten example.",
-         "explanation": "The nearest ten of 2,346 is 2,350.",
+         "hint": "Look at the ones digit to decide whether the tens round up.",
+         "explanation": "The nearest ten is 2,350 because the ones digit of 2,346 is 6, which is 5 or more, so the tens digit rounds up.",
          "src": [
           {
            "ch": 1,
@@ -1885,7 +1886,7 @@
          ],
          "prompt": "9,990 is greater than 49,014 because 9 is greater than 4.",
          "answer": false,
-         "explanation": "49,014 is greater than 9,990. A place value chart shows the full numbers.",
+         "explanation": "This is false because 49,014 has more digits than 9,990, so its highest place is larger and the first digits cannot be compared on their own.",
          "derived": [
           "49,014 > 9,990"
          ],
@@ -3517,20 +3518,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Walking gives 3–5 km in an hour. A horse gives 10–15 km. A cycle gives 12–20 km. A train gives 40–160 km. A child must cover 40 km in one hour. Which choice can generally do it?",
+         "prompt": "In one hour, walking covers 3–5 km, a horse 10–15 km, a cycle 12–20 km and a train 40–160 km. Which can cover 40 km in one hour?",
          "options": [
-          "Take the horse, because it covers at least 40 km in an hour.",
-          "Take the bicycle, because it covers at least 40 km in an hour.",
-          "Keep walking, because it covers at least 40 km in an hour.",
-          "Take the train, because it covers at least 40 km in an hour."
+          "A train",
+          "A horse",
+          "A cycle",
+          "Walking"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Take the bicycle, because it covers at least 40 km in an hour.": "The bicycle's maximum 20 km is below 40 km.",
-          "Take the horse, because it covers at least 40 km in an hour.": "The horse's maximum 15 km is below 40 km.",
-          "Keep walking, because it covers at least 40 km in an hour.": "Walking's maximum 5 km is below 40 km."
+          "Walking": "Walking reaches only 5 km in an hour, so it cannot reach 40 km.",
+          "A horse": "A horse reaches only 15 km in an hour, so it cannot reach 40 km.",
+          "A cycle": "A cycle reaches only 20 km in an hour, so it cannot reach 40 km."
          },
-         "explanation": "Correct: the train's usual range starts at 40 km in an hour.",
+         "explanation": "A train can do it because its range starts at 40 km in an hour, while walking, a horse and a cycle all stay below 40 km in an hour.",
          "f": [
           "4.6",
           "4.7",
@@ -3556,7 +3557,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch1-l4-a1",
-         "focus": -1
+         "focus": 2
         }
        ],
        "topicScene": "media/ch1-l4-two-modes-of-transport-in-in-2f027e.webp",
@@ -7515,12 +7516,12 @@
           "comparison"
          ],
          "title": "Complete the comparison",
-         "prompt": "One sixth is ______ than one fifth.",
+         "prompt": "One sixth is ______ than one fifth, when both come from the same whole.",
          "answers": [
           "smaller"
          ],
-         "hint": "Compare one sixth with one fifth.",
-         "explanation": "One sixth is smaller than one fifth.",
+         "hint": "More equal parts means each part is a different size.",
+         "explanation": "One sixth is smaller than one fifth because the same whole is split into more equal parts, so each single part must be a smaller share.",
          "src": [
           {
            "ch": 2,
@@ -11926,15 +11927,15 @@
           "angles"
          ],
          "title": "Choose the Angle",
-         "prompt": "What does a quarter of a full turn look like?",
+         "prompt": "A hand turns one quarter of a full turn. Which angle does it make?",
          "options": [
-          "A half turn",
+          "An obtuse angle",
           "A right angle",
-          "An acute angle",
-          "An obtuse angle"
+          "A half turn",
+          "An acute angle"
          ],
          "answer": 1,
-         "explanation": "A quarter of a full turn looks like a right angle.",
+         "explanation": "It makes a right angle because a quarter turn is larger than an acute angle and smaller than an obtuse angle, matching the corner of a square.",
          "src": [
           {
            "ch": 3,
@@ -11942,9 +11943,9 @@
           }
          ],
          "why": {
-          "An acute angle": "A turn smaller than a quarter turn is acute; the quarter turn itself looks like a right angle.",
-          "An obtuse angle": "Obtuse describes a turn between a quarter and a half, while the quarter turn itself is right.",
-          "A half turn": "Half a turn would be two quarter turns, which make a straight angle, not the right angle a single quarter turn makes."
+          "A half turn": "A half turn is two quarter turns, so it is bigger than one quarter turn.",
+          "An acute angle": "An acute angle is smaller than a quarter turn, so it is too small.",
+          "An obtuse angle": "An obtuse angle is bigger than a quarter turn, so it is too big."
          },
          "anchor": "mathematics-g5-ch3-l2-a1",
          "focus": 0
@@ -26703,13 +26704,13 @@
          "title": "Find the Place",
          "prompt": "Visakhapatnam is 2,450 km from Dibrugarh and Bhubaneswar is 2,007 km from Dibrugarh. How much farther is Visakhapatnam?",
          "options": [
-          "443 km",
           "453 km",
+          "443 km",
           "4,457 km",
           "2,007 km"
          ],
-         "answer": 0,
-         "explanation": "Subtract the smaller distance: 2,450 − 2,007 = 443 km.",
+         "answer": 1,
+         "explanation": "Visakhapatnam is 443 km farther because both distances start at Dibrugarh, so we subtract the smaller distance, 2,007 km, from the larger distance, 2,450 km.",
          "src": [
           {
            "ch": 5,
@@ -26717,9 +26718,9 @@
           }
          ],
          "why": {
-          "453 km": "Check the subtraction: 2,450 − 2,007 = 443, not 453.",
-          "4,457 km": "That adds the two distances instead of subtracting.",
-          "2,007 km": "That is Bhubaneswar's distance, not the gap between the places."
+          "453 km": "That subtraction is 10 km too large; check the tens column again.",
+          "4,457 km": "That adds the distances, but the question asks for the gap between them.",
+          "2,007 km": "That is Bhubaneswar's whole distance, not the extra distance to Visakhapatnam."
          },
          "anchor": "mathematics-g5-ch5-l4-a1",
          "focus": -1
@@ -26833,11 +26834,11 @@
          "options": [
           "1,637 km",
           "1,737 km",
-          "1,837 km",
-          "2,737 km"
+          "2,737 km",
+          "1,837 km"
          ],
          "answer": 1,
-         "explanation": "4,187 − 2,450 = 1,737 km left to Kanniyakumari.",
+         "explanation": "Kanniyakumari is 1,737 km farther because the whole journey is 4,187 km and 2,450 km is already done, so the remaining part is found by subtracting.",
          "src": [
           {
            "ch": 5,
@@ -26849,9 +26850,9 @@
           }
          ],
          "why": {
-          "1,637 km": "Subtracting 2,450 from 4,187 gives 1,737; 1,637 is 100 short.",
-          "2,737 km": "That adds 287 to the right answer; the remaining distance is smaller than 2,450.",
-          "1,837 km": "The hundreds column needs borrowing: 11 − 4 = 7, so the answer is 1,737."
+          "1,637 km": "That is 100 km short, so check the hundreds column in the subtraction.",
+          "1,837 km": "That is 100 km too much, so check the borrowing in the subtraction.",
+          "2,737 km": "That is too large for the part left after travelling 2,450 km."
          },
          "anchor": "mathematics-g5-ch5-l4-a1",
          "focus": -1
@@ -30383,7 +30384,7 @@
          ],
          "prompt": "Multiplying by 100 moves each digit one place to the left.",
          "answer": false,
-         "explanation": "Multiplying by 100 moves each digit two places to the left.",
+         "explanation": "This is false because multiplying by 100 makes each digit worth one hundred times as much, so every digit moves two places to the left, not one.",
          "src": [
           {
            "ch": 6,
@@ -38084,13 +38085,13 @@
          ],
          "prompt": "Which statement about rectangles is true?",
          "options": [
+          "Every parallelogram is a rectangle.",
+          "Opposite sides can differ in length.",
           "A rectangle is a special parallelogram.",
-          "Every parallelogram is called a rectangle.",
-          "Opposite sides of a rectangle can differ.",
           "A rectangle has no right angles."
          ],
-         "answer": 0,
-         "explanation": "A rectangle is a special parallelogram with equal right angles.",
+         "answer": 2,
+         "explanation": "A rectangle is a special parallelogram because it belongs to the parallelogram family and also has right angles, so not every parallelogram qualifies as a rectangle.",
          "src": [
           {
            "ch": 7,
@@ -38110,9 +38111,9 @@
           }
          ],
          "why": {
-          "Opposite sides of a rectangle can differ.": "Differing opposite sides would break the definition: a rectangle is a special parallelogram, so its opposite sides are equal.",
-          "A rectangle has no right angles.": "Right angles are what make parallelogram B a rectangle, so a rectangle cannot have none.",
-          "Every parallelogram is called a rectangle.": "Calling every parallelogram a rectangle skips the special condition: a rectangle is a special parallelogram, not the whole family."
+          "Every parallelogram is a rectangle.": "That makes the whole family rectangles, but a rectangle needs the special right-angle condition.",
+          "A rectangle has no right angles.": "Right angles are the special feature, so a rectangle cannot have none.",
+          "Opposite sides can differ in length.": "A parallelogram has equal opposite sides, and a rectangle is in that family."
          },
          "anchor": "mathematics-g5-ch7-l4-a1",
          "focus": 1
@@ -42498,7 +42499,7 @@
          ],
          "prompt": "Three kilograms and 500 grams are equal to 3,000 grams.",
          "answer": false,
-         "explanation": "They are equal to 3,500 grams, not 3,000 grams.",
+         "explanation": "This is false because three kilograms already make 3,000 grams, and the extra 500 grams must still be added, so the total is more than 3,000 grams.",
          "src": [
           {
            "ch": 8,
@@ -46322,7 +46323,7 @@
          ],
          "prompt": "Three kilograms and 500 grams are equal to 3,000 grams.",
          "answer": false,
-         "explanation": "They are equal to 3,500 grams, not 3,000 grams.",
+         "explanation": "This is false because three kilograms already make 3,000 grams, and the extra 500 grams must still be added, so the total is more than 3,000 grams.",
          "src": [
           {
            "ch": 8,
@@ -50819,20 +50820,20 @@
           "deep",
           "check earnings"
          ],
-         "prompt": "Husk is used for making coir. Coir is a natural fibre. It is used in gardening, farming, boat making and decorative items. In May, the farm sold 431 kg of husk. The price was ₹23 per kilogram. It earned ₹9913. Which calculation checks this?",
+         "prompt": "A farm sold 431 kg of husk at ₹23 per kilogram and earned ₹9913. Which calculation checks the earnings?",
          "options": [
           "23 ÷ 431",
-          "431 ÷ 23",
           "431 × 23",
+          "431 ÷ 23",
           "431 − 23"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "431 ÷ 23": "Dividing by the price does not find the total money.",
-          "23 ÷ 431": "Reversing the numbers does not match kg times price.",
-          "431 − 23": "Subtracting takes away from the amount instead of finding it."
+          "431 ÷ 23": "Dividing shares the amount out instead of combining equal groups of ₹23.",
+          "23 ÷ 431": "That reverses the numbers and does not combine the price for each kilogram.",
+          "431 − 23": "Subtracting removes ₹23 once instead of counting it for every kilogram."
          },
-         "explanation": "431 × 23 gives ₹9913, so this checks the earnings.",
+         "explanation": "The check is 431 × 23 because each of the 431 kilograms earns ₹23, so equal groups of ₹23 are combined by multiplication to give ₹9913.",
          "f": [
           "4.5",
           "4.6",
@@ -50863,7 +50864,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch9-l4-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -55760,20 +55761,20 @@
           "deep",
           "correct claim"
          ],
-         "prompt": "A child says a half-turn match settles every symmetry check. What check should still be made?",
+         "prompt": "A design matches after a half-turn. Which other symmetry check should still be made?",
          "options": [
-          "Whether more shapes can be added to it.",
-          "Whether the shape matches during a full turn.",
-          "Whether the design uses exactly two colours.",
-          "Whether the design also has reflection symmetry."
+          "Whether it matches a full turn.",
+          "Whether it has reflection symmetry.",
+          "Whether more shapes can be added.",
+          "Whether it uses two colours."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Whether the design uses exactly two colours.": "Two colours are not required for this reflection check.",
-          "Whether the shape matches during a full turn.": "Counting full-turn matches does not check reflection symmetry.",
-          "Whether more shapes can be added to it.": "Adding shapes is not the remaining symmetry check."
+          "Whether it uses two colours.": "Colour count does not test whether the design has a mirror match.",
+          "Whether more shapes can be added.": "Adding shapes changes the design instead of checking its symmetry.",
+          "Whether it matches a full turn.": "A full turn always brings a design back, so it does not test reflection."
          },
-         "explanation": "The task asks separately whether the design also has reflection symmetry.",
+         "explanation": "Check whether it has reflection symmetry because matching after a half-turn shows rotational symmetry, but a mirror match is a separate kind of symmetry to test.",
          "f": [
           "4.7",
           "4.10"
@@ -55789,7 +55790,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch10-l4-a1",
-         "focus": -1
+         "focus": 0
         }
        ],
        "topicScene": "media/ch10-l4-harmonious-patterns-8758c5.webp",
@@ -56167,15 +56168,15 @@
           "categories",
           "symmetry"
          ],
-         "prompt": "Which category is for designs with both symmetries?",
+         "prompt": "A design has reflection symmetry and rotational symmetry. Which sorting category does it belong in?",
          "options": [
-          "Both symmetries.",
-          "Only reflection symmetry.",
-          "No symmetry category.",
-          "Only rotational symmetry."
+          "Only rotational symmetry",
+          "Both symmetries",
+          "No symmetry",
+          "Only reflection symmetry"
          ],
-         "answer": 0,
-         "explanation": "Correct. The last category is for designs with both symmetries.",
+         "answer": 1,
+         "explanation": "It belongs in both symmetries because the design passes the mirror test and the turning test, so neither only-one category describes the whole design correctly.",
          "src": [
           {
            "ch": 10,
@@ -56195,12 +56196,12 @@
           }
          ],
          "why": {
-          "Only rotational symmetry.": "This files designs with both symmetries under rotational-only, yet the three sorting groups give both symmetries a category of their own.",
-          "Only reflection symmetry.": "That treats both-symmetry designs as reflection-only, while the sorting groups place both symmetries in a separate category.",
-          "No symmetry category.": "This assumes the two symmetries together have no sorting group, though the three named categories include one for both."
+          "Only reflection symmetry": "That ignores the rotational symmetry that the design also has.",
+          "Only rotational symmetry": "That ignores the reflection symmetry that the design also has.",
+          "No symmetry": "That denies both symmetries, although the design has each kind."
          },
          "anchor": "mathematics-g5-ch10-l5-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "fillblank",
@@ -63099,6 +63100,42 @@
          "focus": 2
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g5-ch11-l4-a6",
+         "difficulty": 2,
+         "tags": [
+          "patchwork",
+          "length",
+          "breadth"
+         ],
+         "prompt": "A patchwork covers 24 square cm. Which pair gives its length and breadth?",
+         "options": [
+          "24 cm and 24 cm",
+          "24 cm and 4 cm",
+          "6 cm and 24 cm",
+          "6 cm and 4 cm"
+         ],
+         "answer": 3,
+         "explanation": "The length and breadth are 6 cm and 4 cm because 6 multiplied by 4 gives the covered area of 24 square cm, while 24 itself is not a side.",
+         "src": [
+          {
+           "ch": 11,
+           "p": 150
+          },
+          {
+           "ch": 11,
+           "p": 150
+          }
+         ],
+         "why": {
+          "24 cm and 4 cm": "That uses the area number as a side length instead of a side.",
+          "6 cm and 24 cm": "That uses the area number as the breadth instead of a side.",
+          "24 cm and 24 cm": "That uses the area number for both sides, which would cover far more."
+         },
+         "anchor": "mathematics-g5-ch11-l4-a1",
+         "focus": 2
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g5-ch11-l4-a5",
          "difficulty": 2,
@@ -63155,42 +63192,6 @@
          ],
          "anchor": "mathematics-g5-ch11-l4-a7",
          "focus": -1
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g5-ch11-l4-a6",
-         "difficulty": 2,
-         "tags": [
-          "patchwork",
-          "length",
-          "breadth"
-         ],
-         "prompt": "Which pair gives the patchwork’s length and breadth?",
-         "options": [
-          "24 cm and 24 cm",
-          "6 cm and 4 cm",
-          "24 cm and 4 cm",
-          "6 cm and 24 cm"
-         ],
-         "answer": 1,
-         "explanation": "The patchwork’s sides have lengths 6 cm and 4 cm.",
-         "src": [
-          {
-           "ch": 11,
-           "p": 150
-          },
-          {
-           "ch": 11,
-           "p": 150
-          }
-         ],
-         "why": {
-          "24 cm and 4 cm": "Turning the 24 square cm area into a side mistakes it for length; the patchwork is 6 cm by 4 cm.",
-          "6 cm and 24 cm": "Using 24 cm for breadth treats the 24 square cm area as a side; breadth is 4 cm.",
-          "24 cm and 24 cm": "Giving both dimensions 24 cm turns the 24 square cm area into two sides, though they measure 6 cm and 4 cm."
-         },
-         "anchor": "mathematics-g5-ch11-l4-a1",
-         "focus": 2
         },
         {
          "type": "fillblank",
@@ -74868,20 +74869,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "The multiples of 4 begin 4, 8, 12 and 16. The multiples of 6 begin 6, 12 and 18. Which pair contains numbers common to both lists?",
+         "prompt": "Multiples of 4 begin 4, 8, 12, 16. Multiples of 6 begin 6, 12, 18. Which pair are both common multiples?",
          "options": [
-          "12 and 24",
-          "16 and 18",
           "4 and 8",
-          "6 and 12"
+          "6 and 12",
+          "16 and 18",
+          "12 and 24"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "4 and 8": "This checks only the multiples of 4.",
-          "6 and 12": "This checks only the multiples of 6.",
-          "16 and 18": "Neither number fits both jump sizes."
+          "16 and 18": "Each number belongs to only one list, so neither is common to both.",
+          "4 and 8": "Those are multiples of 4, but they are not multiples of 6.",
+          "6 and 12": "Only 12 is in both lists; 6 is not a multiple of 4."
          },
-         "explanation": "Both 12 and 24 are common multiples of 4 and 6.",
+         "explanation": "The pair 12 and 24 works because each number can be made with jumps of 4 and also with jumps of 6, so both belong to both lists.",
          "f": [
           "3.5",
           "3.6",
@@ -77585,15 +77586,15 @@
           "divisible",
           "groups"
          ],
-         "prompt": "Which number belongs in the group for numbers divisible only by 5?",
+         "prompt": "Which number is divisible by 5, but not by 2 or 10?",
          "options": [
           "38",
-          "84",
           "45",
-          "62"
+          "62",
+          "84"
          ],
-         "answer": 2,
-         "explanation": "45 is divisible by 5, but not by 2 or 10.",
+         "answer": 1,
+         "explanation": "The number 45 fits because it ends in 5, so it is divisible by 5 but not by 2 or 10, unlike the even numbers listed.",
          "src": [
           {
            "ch": 13,
@@ -77613,9 +77614,9 @@
           }
          ],
          "why": {
-          "38": "This treats an even number as belonging with multiples of 5, but 38 is divisible by 2 and not by 5.",
-          "62": "Being even does not put a number among those divisible only by 5; 62 is divisible by 2 and not by 5.",
-          "84": "This mixes up even numbers with multiples of 5, yet 84 is divisible by 2 and not by 5."
+          "38": "That is even and does not end in 5, so it is not divisible by 5.",
+          "84": "That is even and does not end in 5, so it is not divisible by 5.",
+          "62": "That is even and does not end in 5, so it is not divisible by 5."
          },
          "anchor": "mathematics-g5-ch13-l6-a1",
          "focus": 1
@@ -86952,20 +86953,20 @@
           "deep",
           "interpret"
          ],
-         "prompt": "A child draws bars for eating, playing, and studying. What do the bar heights compare?",
+         "prompt": "Bars are drawn for eating, playing and studying. What do the different bar heights compare?",
          "options": [
-          "The order of the three activities.",
-          "The time spent on each activity.",
-          "The number of bars used for each activity.",
-          "The names of the three activities."
+          "The time spent on each activity",
+          "The names of the activities",
+          "The number of bars drawn",
+          "The order of the activities"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The names of the three activities.": "This names the activities instead of showing their times.",
-          "The order of the three activities.": "This shows the order, but the bars show amounts of time.",
-          "The number of bars used for each activity.": "This counts bars instead of comparing the time spent on activities."
+          "The names of the activities": "Names label the bars; they do not change with bar height.",
+          "The order of the activities": "Order is shown by position along the base, not by height.",
+          "The number of bars drawn": "Counting bars tells how many activities there are, not their times."
          },
-         "explanation": "These bars show the time spent on each activity.",
+         "explanation": "The heights compare the time spent on each activity because a taller bar reaches a larger number of hours, so height shows amount rather than name or order.",
          "f": [
           "3.8",
           "3.9"
