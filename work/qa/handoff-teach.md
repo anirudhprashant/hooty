@@ -297,3 +297,18 @@ files: work/plain/class6-sst.json, work/sst6/ch09/deep.json, work/sst6/ch09/ship
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — class6-sst residuals live: ch01 5 (hand-assembled), ch04 4, ch12 3, ch10/ch11 2 each, ch03/ch05/ch08/ch13 1 each; next teach pass can sweep those residuals or move to the next book.
 
+
+## Terry drop 2026-12-26-teach-class6-sst-2 - 2026-12-26T05:30:27Z (commit d43f7b43)
+files: work/plain/class6-sst.json, work/sst6/ch04/ship/4.json, work/sst6/ch04/deep.json, work/sst6/ch05/deep.json, work/sst6/ch08/ship/4.json, work/sst6/ch10/ship/1.json, work/sst6/ch12/ship/4.json, work/sst6/ch13/deep.json
+# teach — 2026-12-26-teach-class6-sst-2 (#16 tone leak, residual sweep)
+- Queue head #16 (class6-sst; ch09 done last pass, live ch09 0); live pack scan today: 17 leaking MCQs of 620, of which 12 ship from sources (ch03 1, ch04 4, ch05 1, ch08 1, ch10 1, ch12 3, ch13 1) and 5 are ch01 hand-assembled.
+- Changed 8 files: work/plain/class6-sst.json (4 cards), work/sst6/ch04/ship/4.json, work/sst6/ch04/deep.json, work/sst6/ch05/deep.json, work/sst6/ch08/ship/4.json, work/sst6/ch10/ship/1.json, work/sst6/ch12/ship/4.json, work/sst6/ch13/deep.json. 12 questions repaired; prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Every group used the same way", "They can never have any say", "Fort St. George, without nearby land".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Groups shared a single way", "They have no say about them", "Fort St. George, leaving out nearby land"; why lines/keys rewritten to match.
+- Also fixed the ch13 langar deep question's true-statement distractor ("Gurudwaras serve food to every visitor") to a clearly wrong paid-service claim, with its why realigned.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over the edited ship/deep files and touched plain cards: 12 leaking questions before, 0 after; live book reads 17 before this drop.
+- Also measured: JSON parses; no duplicate options; diff touches only option/why lines; plain key/longest-distractor ratios 0.74-1.02.
+- Looked at: lesson concept text for each touched lesson and the deep questions' why lines (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16's class6-sst shipping residuals are swept; ch01's 5 live leaks are hand-assembled (ship sources do not match live wording) and need Ella's hand-assembly route; next teach pass can move to the next book.
+
