@@ -336,3 +336,18 @@ No new fact, number or unit: hundredths 0 was already in every condition and on 
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #623 (design hook photo), #624, #625, #619, #620, #612-#616, #601, #600, #604-#606, #590, #569, #583, #586, #581, #579, #572, #570, #589, #587, #566, #580.
 
+
+## Terry drop 2026-12-26-fix-mathematics-g6 - 2026-12-26T15:31:36Z (commit 41834a4a)
+files: work/mathematics-g6/ch10/ship/2.json
+# Fix #627 — mathematics-g6 ch10-l2 concept a1 floor sum corrected
+Changed one card only: `ch10-l2-a1` ("How Lift Movements Work") in `work/mathematics-g6/ch10/ship/2.json`; no other activity differs, count stays 16.
+Before: "Moving up by three floors from Floor + 1 reaches Floor + 3." — wrong, 1 + 3 = 4.
+After: "Moving up by two floors from Floor + 1 reaches Floor + 3." — 1 + 2 = 3.
+This matches the lesson passage ("Moving from Floor + 1 by two floors reaches Floor + 3") and the next card a2, which keys two floors from +1 to Floor + 3.
+Measured: wrong sentence count 1 before, 0 after in the file; JSON diff scope only activities[0] body.
+Measured with the repo's own `checkpoint_text.choose()`: before answer carried the wrong sentence, after answer carries the corrected one; points unchanged.
+Looked at: live pack `mathematics-g6` lesson ch10-l2 — a1 body still carries the wrong sentence live, so the defect is live as filed; #627 open, ranked 1 in verify-2026-12-26-1900.md.
+No new fact, number or unit: two/+1/+3 are already in the passage and a2; src cites (ch10 p.245-246) unchanged.
+Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #628 (hindi-g7 deep MCQs), #629 (same lesson checkpoint hook, separate defect), #623, #624, #625 and older open defects.
+
