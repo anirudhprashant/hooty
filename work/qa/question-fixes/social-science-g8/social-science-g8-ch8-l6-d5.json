@@ -1,0 +1,43 @@
+{
+ "book": "social-science-g8",
+ "lesson": "social-science-g8-ch8-l6",
+ "id": "social-science-g8-ch8-l6-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A source says wolves were introduced in 1995. It names Yellowstone National Park. What can that source show?",
+  "options": [
+   "The wolf numbers before and after the introduction.",
+   "The introduction year, but not what happened afterward.",
+   "The introduction year and the later changes that followed in the park.",
+   "The reason for the introduction and its full effect."
+  ],
+  "answer": 1,
+  "explanation": "The source gives a date and event, but no later results.",
+  "why": {
+   "The introduction year and the later changes that followed in the park.": "This wrongly assumes the source reports later changes, but it gives the introduction year and place.",
+   "The reason for the introduction and its full effect.": "The source does not state the reason or full effect.",
+   "The wolf numbers before and after the introduction.": "The source does not give any wolf numbers."
+  }
+ },
+ "after": {
+  "prompt": "A source says wolves were introduced in 1995. It names Yellowstone National Park. What can that source show?",
+  "options": [
+   "The wolf numbers before and after the introduction.",
+   "The introduction year, but not what happened afterward.",
+   "The introduction year and the later changes in the park.",
+   "The reason for the introduction and its full effect."
+  ],
+  "answer": 1,
+  "explanation": "The introduction year, but not what happened afterward, is right because the source only says wolves were introduced at Yellowstone in 1995, so it gives no later results or wolf numbers.",
+  "why": {
+   "The wolf numbers before and after the introduction.": "The source gives a year and a place, but no wolf numbers at all.",
+   "The introduction year and the later changes in the park.": "This assumes the source reports later changes, but it only gives the introduction.",
+   "The reason for the introduction and its full effect.": "The source states neither the reason for the introduction nor its effect."
+  }
+ },
+ "why": "Old feedback was terse; new explanation states exactly what the source does and does not show."
+}

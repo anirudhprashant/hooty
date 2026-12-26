@@ -1,0 +1,43 @@
+{
+ "book": "social-science-g8",
+ "lesson": "social-science-g8-ch9-l1",
+ "id": "social-science-g8-ch9-l1-a5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Who governed British India in the Queen's name?",
+  "options": [
+   "Viceroy and Company secretary",
+   "Local ruler and Governor",
+   "Secretary of State and Viceroy",
+   "Company agent and Secretary"
+  ],
+  "answer": 2,
+  "explanation": "British India was governed in the Queen's name by both officials.",
+  "why": {
+   "Viceroy and Company secretary": "This adds a Company secretary to the Viceroy, but the page names the Secretary of State and the Viceroy as governing in her name.",
+   "Local ruler and Governor": "This imagines local rulers and a Governor doing the governing, while the page names the Secretary of State and Viceroy.",
+   "Company agent and Secretary": "This puts a Company agent in charge with a Secretary, but the page says the Secretary of State and Viceroy governed in the Queen's name."
+  }
+ },
+ "after": {
+  "prompt": "After 1857, who governed British India in Queen Victoria's name?",
+  "options": [
+   "Viceroy and Company secretary",
+   "Secretary of State and Viceroy",
+   "Local ruler and Governor",
+   "Company agent and Secretary"
+  ],
+  "answer": 1,
+  "explanation": "Secretary of State and Viceroy is right because after 1857 Queen Victoria ruled India directly, so these two officials governed British India in her name rather than Company agents.",
+  "why": {
+   "Viceroy and Company secretary": "The lesson names the Secretary of State with the Viceroy, not a Company secretary.",
+   "Local ruler and Governor": "Local rulers did not govern British India in the Queen's name; the two named officials did.",
+   "Company agent and Secretary": "Direct royal rule replaced Company rule, so a Company agent was not governing."
+  }
+ },
+ "why": "Old feedback said 'both officials' without naming them; new explanation names both and the direct royal rule behind them."
+}
