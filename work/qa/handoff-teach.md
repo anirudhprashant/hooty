@@ -312,3 +312,18 @@ files: work/plain/class6-sst.json, work/sst6/ch04/ship/4.json, work/sst6/ch04/de
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16's class6-sst shipping residuals are swept; ch01's 5 live leaks are hand-assembled (ship sources do not match live wording) and need Ella's hand-assembly route; next teach pass can move to the next book.
 
+
+## Terry drop 2026-12-26-teach-social-science-g9 - 2026-12-26T11:36:33Z (commit 3812f069)
+files: work/social-science-g9/ch02/deep.json
+# teach — 2026-12-26-teach-social-science-g9 (#16 tone leak, ch02 only)
+- Queue head #16; class6-sst shipping leaks cleared last pass, so next book by live scan is social-science-g9 (291 leaking MCQs), ch02 its smallest chapter at 7/59 live. One pass = one chapter.
+- Changed 1 file: work/social-science-g9/ch02/deep.json. 7 deep questions repaired (l1 x3, l2 x1, l6 x3); prompts, answers, key text and option counts unchanged. Ship files scanned, 0 leaks, not in drop; no work/plain file exists for this book.
+- Before: distractors carried only/every/always/never while the key had none, e.g. "solid rock always slides easily", "left every piece uphill", "where events never happen".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "keep moving at the same pace over solid rock", "broke the soil and left the pieces uphill", "where events are unlikely"; why lines rewritten to match.
+- Also realigned the soil-map question's three why lines, which described different options than the ones they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch02 ship+deep sources: 7 leaking MCQs of 73 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.04; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch02 l1, l2 and l6 plus the l6 matchpairs/truefalse cards (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — social-science-g9 ch01 and ch03-ch15 still leak (live ch13 37, ch15 28, ch01 27 worst; ch04 next smallest at 11); also PLAYBOOK asks teach for a plain.py card key, but tools/plain.py is outside teach ownership in SPEC, so that needs Ella or a spec change. Next teach pass can take ch04 the same way.
+
