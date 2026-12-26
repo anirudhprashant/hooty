@@ -1,0 +1,42 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch4-l4",
+ "id": "science-g8-ch4-l4-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child claims wire thickness never changes heat. Why is this claim flawed?",
+  "options": [
+   "Heat depends on current, so thickness cannot matter.",
+   "Heat depends on colour, so thickness cannot matter.",
+   "Heat depends only on thickness, not current.",
+   "Heat depends on thickness, not just current."
+  ],
+  "answer": 3,
+  "explanation": "Thickness is one factor that affects heat.",
+  "why": {
+   "Heat depends only on thickness, not current.": "This wrongly makes thickness the only heat factor.",
+   "Heat depends on current, so thickness cannot matter.": "This wrongly removes thickness as a heat factor.",
+   "Heat depends on colour, so thickness cannot matter.": "This confuses wire colour with the listed heat factors."
+  }
+ },
+ "after": {
+  "prompt": "A child claims wire thickness never affects how much heat a current produces. Why is the claim flawed?",
+  "options": [
+   "Heat depends only on thickness and never on the current.",
+   "Thickness is one factor that heat in a wire depends on.",
+   "Wire colour decides the heat, so thickness cannot matter.",
+   "Heat appears only when current stops, whatever the thickness."
+  ],
+  "answer": 1,
+  "explanation": "Thickness is one factor that heat in a wire depends on, because heat also depends on material, length and how long current flows. So thickness can change the heat, even though it is not the only factor involved.",
+  "why": {
+   "Heat depends only on thickness and never on the current.": "That makes thickness the sole factor, but material, length and duration also matter.",
+   "Wire colour decides the heat, so thickness cannot matter.": "Colour is not among the factors the lesson lists for heat.",
+   "Heat appears only when current stops, whatever the thickness.": "The conductor heats while current passes through it, not after it stops."
+  }
+ },
+ "why": "Old feedback named thickness without the wider factor list; new card grounds the flaw in the lesson's factors."
+}

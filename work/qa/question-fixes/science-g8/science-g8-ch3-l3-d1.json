@@ -1,0 +1,43 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch3-l3",
+ "id": "science-g8-ch3-l3-d1",
+ "fails": [
+  "options-are-permutations",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Before a picnic, a family checks the Air Quality Index. Which choice is sensible?",
+  "options": [
+   "Choose the spot with dirtier air because it supports health.",
+   "Choose the spot with cleaner air because it causes coughing.",
+   "Choose the spot with cleaner air because it supports health.",
+   "Choose the spot with dirtier air because it causes asthma."
+  ],
+  "answer": 2,
+  "explanation": "Clean air supports good health.",
+  "why": {
+   "Choose the spot with dirtier air because it supports health.": "This mistake treats dirty air as healthy.",
+   "Choose the spot with cleaner air because it causes coughing.": "This mistake confuses cleaner air with pollution that causes coughing.",
+   "Choose the spot with dirtier air because it causes asthma.": "This mistake confuses dirtier air with pollution that causes asthma."
+  }
+ },
+ "after": {
+  "prompt": "Before a picnic, a family checks the Air Quality Index for two spots. Which choice is sensible?",
+  "options": [
+   "Pick the spot where the index shows cleaner air.",
+   "Pick the spot nearer vehicles and factory smoke.",
+   "Pick the spot where coughing is more likely there.",
+   "Pick the spot with dirtier air for the picnic."
+  ],
+  "answer": 0,
+  "explanation": "Pick the spot where the index shows cleaner air, because the Air Quality Index shows how clean the air is and clean air supports good health. Dirtier air from vehicles and factories can cause coughing or asthma instead.",
+  "why": {
+   "Pick the spot nearer vehicles and factory smoke.": "Vehicle and factory pollution can cause coughing or asthma.",
+   "Pick the spot where coughing is more likely there.": "Choosing likely coughing works against supporting good health.",
+   "Pick the spot with dirtier air for the picnic.": "Dirtier air is the opposite of what the index check is for."
+  }
+ },
+ "why": "Old options were permutations of cleaner/dirtier with restating feedback; new card varies options and gives the health reason."
+}

@@ -1,0 +1,43 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch4-l4",
+ "id": "science-g8-ch4-l4-d3",
+ "fails": [
+  "options-are-permutations",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two cells heat a nichrome wire. What happens with only one cell?",
+  "options": [
+   "The wire generates the same heat with one cell.",
+   "The wire generates more heat with one cell.",
+   "The wire generates no heat with one cell.",
+   "The wire generates less heat with one cell."
+  ],
+  "answer": 3,
+  "explanation": "The two-cell experiment generated more heat.",
+  "why": {
+   "The wire generates more heat with one cell.": "This reverses the result of the experiment.",
+   "The wire generates the same heat with one cell.": "This assumes cell count does not affect the heat.",
+   "The wire generates no heat with one cell.": "This assumes one cell lets no current through the wire."
+  }
+ },
+ "after": {
+  "prompt": "A nichrome wire heated up with two cells in the circuit. What happens if only one cell is used?",
+  "options": [
+   "The wire generates less heat than with two cells.",
+   "The wire stays completely cold with one cell.",
+   "The wire generates more heat than with two cells.",
+   "The wire heats only after the current stops flowing."
+  ],
+  "answer": 0,
+  "explanation": "The wire generates less heat than with two cells, because the two-cell test generated more heat in the same wire. Reducing the supply therefore reduces the heating effect, rather than removing the heat or making it greater.",
+  "why": {
+   "The wire stays completely cold with one cell.": "One cell still sends current, so the wire still warms, just less.",
+   "The wire generates more heat than with two cells.": "That reverses the comparison the experiment showed.",
+   "The wire heats only after the current stops flowing.": "Heating happens while current passes through the conductor, not after."
+  }
+ },
+ "why": "Old options were permutations and feedback ignored the one-cell answer; new card states the comparison with its reason."
+}
