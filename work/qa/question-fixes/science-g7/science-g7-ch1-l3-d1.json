@@ -1,0 +1,42 @@
+{
+ "book": "science-g7",
+ "lesson": "science-g7-ch1-l3",
+ "id": "science-g7-ch1-l3-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A learner tests unknown strips using a battery, lamp and wires. Which test is fair?",
+  "options": [
+   "Test each strip, but change the battery each time.",
+   "Test each strip the same way and compare the lamp.",
+   "Test each strip only after the battery has run out.",
+   "Test one strip with wires and compare it with the lamp."
+  ],
+  "answer": 1,
+  "explanation": "Using the same setup gives a fair comparison of material properties.",
+  "why": {
+   "Test one strip with wires and compare it with the lamp.": "This compares a wire with a lamp, not one material with another.",
+   "Test each strip, but change the battery each time.": "Changing the battery changes the setup, so the comparison is unfair.",
+   "Test each strip only after the battery has run out.": "A run-out battery cannot show whether a material works."
+  }
+ },
+ "after": {
+  "prompt": "A learner tests unknown strips using a battery, a lamp and wires. Which plan makes the test fair?",
+  "options": [
+   "Test each strip, but change the battery every single time.",
+   "Test each strip the same way and compare the lamp.",
+   "Test each strip only after the battery has run out.",
+   "Test one strip with wires and compare it with the lamp."
+  ],
+  "answer": 1,
+  "explanation": "Testing each strip the same way and comparing the lamp is fair, because keeping the setup unchanged means any difference comes from the strip's own properties.",
+  "why": {
+   "Test each strip, but change the battery every single time.": "Changing the battery changes the setup, so the comparison becomes unfair.",
+   "Test each strip only after the battery has run out.": "A run-out battery cannot show whether a strip lets current pass.",
+   "Test one strip with wires and compare it with the lamp.": "That compares a wire with a lamp, not one strip with another."
+  }
+ },
+ "why": "Old feedback asserted fairness without the reason; new card explains the unchanged setup."
+}
