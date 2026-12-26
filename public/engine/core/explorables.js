@@ -889,9 +889,48 @@ export const WIDGETS = {
     subject: 'maths', about: 'A rectangle of unit squares whose length and width change, showing area and perimeter. For area, perimeter, multiplication as rows.',
     sliders: [['l', 'Length', 1, 14, 1, 6], ['b', 'Width', 1, 8, 1, 3]],
     draw(v) {
-      const c = Math.min(34, 460 / v.l, 220 / v.b), x0 = (W - c * v.l) / 2, y0 = 30, kids = [];
-      for (let i = 0; i < v.b; i++) for (let j = 0; j < v.l; j++) kids.push(R(x0 + j * c, y0 + i * c, c, c, C.sky, { w: 1 }));
-      kids.push(R(x0, y0, c * v.l, c * v.b, 'none', { w: 5, s: C.o }));
+      // A tiled mat that fills its half of the card: the squares inside are the area, the thick orange
+      // border is the walk round the edge, and the panel carries both numbers big. The cell size is set
+      // by whichever side runs out of room first, so a 6 by 3 mat is 356 by 178 units instead of the old
+      // 204 by 102 pinned to the top of an empty stage (#617), and a long thin 9 by 1 strip sits centred.
+      const area = v.l * v.b, per = 2 * (v.l + v.b);
+      const c = Math.min(356 / v.l, 184 / v.b, 96), gw = c * v.l, gh = c * v.b;
+      const x0 = 78 + (356 - gw) / 2, y0 = 64 + (184 - gh) / 2, kids = [s('defs', {}, [
+        s('linearGradient', { id: 'rect-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#CDEBFF' }), s('stop', { offset: '100%', 'stop-color': '#FFF3D6' })]),
+      ])];
+      kids.push(R(0, 0, W, 266, 'url(#rect-sky)', { w: 0 }));
+      kids.push(s('path', { d: 'M 0 266 Q 140 214 300 266 Z', fill: '#A9CD8B', opacity: 0.45 }));
+      kids.push(s('path', { d: 'M 300 266 Q 450 222 600 266 Z', fill: '#A9CD8B', opacity: 0.35 }));
+      kids.push(R(0, 266, W, H - 266, '#77A259', { w: 0 }), L(0, 266, W, 266, '#4E7A3A', 2.6));
+      for (const [fx, fy] of [[40, 284], [150, 290], [356, 286], [430, 291]]) kids.push(CIRC(fx, fy, 3.4, '#FFC94D', { w: 0 }), CIRC(fx + 14, fy + 3, 2.6, '#FFFFFF', { w: 0 }));
+      kids.push(s('ellipse', { cx: x0 + gw / 2, cy: y0 + gh + 13, rx: gw / 2 + 6, ry: 7, fill: '#7A4A1E', opacity: 0.16 }));
+      for (let i = 0; i < v.b; i++) for (let j = 0; j < v.l; j++)
+        kids.push(R(x0 + j * c, y0 + i * c, c, c, (i + j) % 2 ? '#A9CD8B' : C.sky, { w: 1.4 }));
+      kids.push(R(x0, y0, gw, gh, 'none', { w: c < 30 ? 5 : 7, s: C.o, r: 4 }));
+      for (const [cx, cy] of [[x0, y0], [x0 + gw, y0], [x0, y0 + gh], [x0 + gw, y0 + gh]]) kids.push(CIRC(cx, cy, Math.min(5.5, c * 0.24), INK, { w: 0 }));
+      // The two sides, measured off the mat itself: length along the top, width down the left.
+      const ly = y0 - 16, wx = x0 - 16;
+      kids.push(L(x0, ly, x0 + gw, ly, INK, 2.4), L(x0, ly - 6, x0, ly + 6, INK, 2.4), L(x0 + gw, ly - 6, x0 + gw, ly + 6, INK, 2.4));
+      kids.push(L(wx, y0, wx, y0 + gh, INK, 2.4), L(wx - 6, y0, wx + 6, y0, INK, 2.4), L(wx - 6, y0 + gh, wx + 6, y0 + gh, INK, 2.4));
+      const longLabel = `${v.l} long`, lpw = 34 + longLabel.length * 11;
+      kids.push(R(x0 + gw / 2 - lpw / 2, ly - 17, lpw, 34, 'rgba(255,255,255,0.95)', { w: 2.2, r: 17 }));
+      kids.push(T(x0 + gw / 2, ly + 7, longLabel, { z: 20 }));
+      kids.push(R(wx - 52, y0 + gh / 2 - 34, 50, 68, 'rgba(255,255,255,0.95)', { w: 2.2, r: 14 }));
+      kids.push(T(wx - 27, y0 + gh / 2 - 2, v.b, { z: 24 }));
+      kids.push(T(wx - 27, y0 + gh / 2 + 22, 'wide', { z: 18, w: 600, f: '#5A4A6A' }));
+      // The read-out panel: squares inside, units round the edge.
+      kids.push(R(452, 28, 132, 244, 'rgba(255,255,255,0.94)', { w: 2.4, s: '#E3DCCB', r: 16 }));
+      kids.push(T(518, 64, 'Area', { z: 20, w: 600, f: '#5A4A6A' }));
+      kids.push(T(518, 112, area, { z: 46 }));
+      kids.push(T(518, 138, area === 1 ? 'square unit' : 'square units', { z: 18, w: 600, f: '#5A4A6A' }));
+      kids.push(L(472, 158, 564, 158, '#E3DCCB', 2.4));
+      kids.push(T(518, 186, 'Perimeter', { z: 20, w: 600, f: '#5A4A6A' }));
+      kids.push(T(518, 234, per, { z: 46 }));
+      kids.push(T(518, 260, 'units round', { z: 18, w: 600, f: '#5A4A6A' }));
+      if (v.l === v.b) {
+        kids.push(R(202, 258, 108, 32, C.y, { w: 2.2, r: 16 }));
+        kids.push(T(256, 280, 'a square!', { z: 19 }));
+      }
       return { kids, say: `Area = ${v.l} x ${v.b} = ${v.l * v.b} square unit${v.l * v.b === 1 ? '' : 's'}. Perimeter = 2 x (${v.l} + ${v.b}) = ${2 * (v.l + v.b)} units.` };
     },
   },
