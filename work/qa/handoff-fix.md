@@ -321,3 +321,18 @@ Facts 1.4/1.5/1.7 (p.47-48) keep their values and page cites; no new fact, numbe
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #622 (same lesson's explore task wording), #623 (design hook photo), #624, #625, #619, #620, #612-#617, #601, #600, #605-#607, #604, #590, #569, #583, #586, #581, #579, #572, #570, #589, #587, #566, #580.
 
+
+## Terry drop 2026-12-26-fix-mathematics-g7-2 - 2026-12-26T12:20:15Z (commit 954396d5)
+files: work/mathematics-g7/ch03/explore.json
+# Fix #622 — mathematics-g7 ch3-l1 explore tasks now name hundredths 0
+Changed one card only: lesson 1 explore "Build Tenths" in `work/mathematics-g7/ch03/explore.json` (3 task `say` strings).
+Before: "Set the ones to 3 and tenths to 4." / "Try ones 3 and tenths 2.", but every `when` also required `h == 0`; the card opens at 1.25, so following the words gave 3.45 and no tick.
+After: "Set the ones to 3, tenths to 4 and hundredths to 0.", "Now set the ones to 2, tenths to 7 and hundredths to 0.", "Try ones 3, tenths 2 and hundredths 0."
+Conditions kept, not relaxed: dropping `h == 0` would tick at 3.45 while `then` says "You built 3 units and 4 tenths", which would be untrue.
+Measured: before, eval of task 1 `when` at o=3,t=4,h=5 is False; after, each say names all three values in its `when` and eval at the named state is True for all 3 tasks.
+Looked at: live pack `mathematics-g7` Build Tenths tasks — same say/when mismatch live, so the defect is live as filed; #621 verified, #622 open, next ranked in verify-2026-12-26-0300.md.
+JSON diff scope: only lesson "1" differs, only the 3 `say` strings; `when`/`then`/takeaway and lessons 2-6 unchanged; file parses.
+No new fact, number or unit: hundredths 0 was already in every condition and on the card's steppers.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #623 (design hook photo), #624, #625, #619, #620, #612-#616, #601, #600, #604-#606, #590, #569, #583, #586, #581, #579, #572, #570, #589, #587, #566, #580.
+
