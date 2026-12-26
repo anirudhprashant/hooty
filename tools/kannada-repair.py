@@ -532,6 +532,19 @@ def tidy(text):
     text = re.sub(r"(^|[\s(])''(?=[\u0C80-\u0CFF])", r'\1‘‘', text)
     text = re.sub(r"(^|[\s(])'(?=[\u0C80-\u0CFF])", r'\1‘', text)
     text = re.sub(r"(?<=[\u0C80-\u0CFF?!.'\u2019])'", '’', text)
+    # An ascii double quote is the same quotation mark in its straight dress, and its place says which
+    # end it is: all 143 in the twenty books' cuts stand against Kannada text (kannada-g2/g4/g5/g6
+    # only), never after a digit or inside a Latin word, so no inch mark or ditto is touched. Seventy
+    # open a quotation -- at a line head or after a space, before a Kannada letter (`"ನೇಗಿಲಯೋಗಿ"`,
+    # `"ಓಂ ನಮಃ ಶಿವಾಯ"`) -- and the other 73 close one, after a Kannada letter or sentence punctuation
+    # (`"ನೇಗಿಲಯೋಗಿ" ಎಂಬ`, `ಮಕ್ಕಳೆ?"`, and `“ಹೌದು"` in kannada-g5, where the curly opening mark in
+    # the same sentence proves the straight one is its closing pair). The marks the books themselves
+    # print are “ (1,426 times, opening before a Kannada letter) and ” (1,344, closing after one), in
+    # the same places. So an opening straight quote becomes “ and a closing one ”; a context-free
+    # override cannot say which end a `"` is, and its 63 distinct opening word forms are not a glyph
+    # table, so the rule lives here only and no override is added for it.
+    text = re.sub(r'(^|[\s(])"(?=[\u0C80-\u0CFF])', r'\1“', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF?!. )])"', '”', text)
     text = text.replace('À', '')
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
