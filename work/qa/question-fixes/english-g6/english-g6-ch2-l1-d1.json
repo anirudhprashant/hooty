@@ -1,0 +1,42 @@
+{
+ "book": "english-g6",
+ "lesson": "english-g6-ch2-l1",
+ "id": "english-g6-ch2-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The king orders the mahout to care for Gajaraj well. How does this show the king's feelings?",
+  "options": [
+   "The king dislikes caring for Gajaraj.",
+   "The king wants a different elephant.",
+   "The king is fond of Gajaraj.",
+   "The king is afraid of Gajaraj."
+  ],
+  "answer": 2,
+  "explanation": "The king is fond of Gajaraj.",
+  "why": {
+   "The king is afraid of Gajaraj.": "This mistakes fear for the king's fondness.",
+   "The king wants a different elephant.": "This wrongly assumes that the king wants another elephant.",
+   "The king dislikes caring for Gajaraj.": "This wrongly treats an order for care as dislike."
+  }
+ },
+ "after": {
+  "prompt": "The king orders the mahout to care for Gajaraj well. How does this show the king's feelings?",
+  "options": [
+   "The king is afraid of Gajaraj.",
+   "The king wants another elephant.",
+   "The king is fond of Gajaraj.",
+   "The king dislikes caring for him."
+  ],
+  "answer": 2,
+  "explanation": "The king is fond of Gajaraj because he orders the mahout to care for him well, so his order shows affection, not fear.",
+  "why": {
+   "The king is afraid of Gajaraj.": "Ordering good care shows fondness, not fear of Gajaraj.",
+   "The king wants another elephant.": "Caring well for Gajaraj does not mean wanting a different elephant.",
+   "The king dislikes caring for him.": "An order to care well is the opposite of dislike."
+  }
+ },
+ "why": "old feedback restated the answer without a reason; new card gives the reason and a line for each wrong choice"
+}
