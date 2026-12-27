@@ -1,0 +1,42 @@
+{
+ "book": "social-science-g10",
+ "lesson": "social-science-g10-ch8-l5",
+ "id": "social-science-g10-ch8-l5-d1",
+ "fails": [
+  "options-are-permutations",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two students have the same height. One weighs more. What happens to the heavier student's BMI?",
+  "options": [
+   "The heavier student's BMI is lower than the lighter student's.",
+   "The heavier student's BMI is higher than the lighter student's.",
+   "The heavier student's BMI is equal to the lighter student's.",
+   "The two students' BMI cannot be compared with each other."
+  ],
+  "answer": 1,
+  "explanation": "With the same height, more weight gives a larger BMI.",
+  "why": {
+   "The heavier student's BMI is lower than the lighter student's.": "This mistakes more weight for a smaller BMI result.",
+   "The heavier student's BMI is equal to the lighter student's.": "This wrongly thinks BMI depends only on height.",
+   "The two students' BMI cannot be compared with each other.": "This wrongly believes BMI results cannot be compared."
+  }
+ },
+ "after": {
+  "prompt": "Two students have the same height. One weighs more. What happens to the heavier student's BMI?",
+  "options": [
+   "Lower, because extra weight reduces the BMI result",
+   "Higher, because extra weight increases the BMI result",
+   "The same, because BMI depends only on a person's height",
+   "Impossible to compare, because BMI has no shared scale"
+  ],
+  "answer": 1,
+  "explanation": "The heavier student's BMI is higher because BMI divides weight by the square of height, so with height unchanged, a larger weight gives a larger BMI value.",
+  "why": {
+   "Lower, because extra weight reduces the BMI result": "More weight in the division gives a larger, not smaller, result.",
+   "The same, because BMI depends only on a person's height": "BMI uses weight as well as height.",
+   "Impossible to compare, because BMI has no shared scale": "Both BMIs use the same calculation, so they can be compared."
+  }
+ },
+ "why": "Old options were permutations of one sentence; new options differ in substance and feedback shows the division."
+}

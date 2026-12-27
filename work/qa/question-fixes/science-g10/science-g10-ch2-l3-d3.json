@@ -1,0 +1,42 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch2-l3",
+ "id": "science-g10-ch2-l3-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A student says an acid solution has only one kind of charged particle in it. Is the student correct?",
+  "options": [
+   "No, an acid has no charged particles at all",
+   "No, an acid has a positive ion and also a negative ion",
+   "Yes, an acid has only negative ions in it",
+   "Yes, an acid has only positive ions in it"
+  ],
+  "answer": 1,
+  "explanation": "Right: an acid has H+ as the cation and an anion with it.",
+  "why": {
+   "Yes, an acid has only positive ions in it": "Thinks only the H+ ion exists and forgets the other ion.",
+   "Yes, an acid has only negative ions in it": "Thinks only the negative ion exists and forgets H+.",
+   "No, an acid has no charged particles at all": "Thinks solutions have no ions, but ions carry the current."
+  }
+ },
+ "after": {
+  "prompt": "A student says an acid solution contains only one kind of charged particle. Which reply correctly explains why this is wrong?",
+  "options": [
+   "No, an acid solution contains no charged particles in it at all",
+   "Yes, an acid solution contains only negative ions and nothing else",
+   "No, it contains positive hydrogen ions and negative ions as well",
+   "Yes, an acid solution contains only positive ions and nothing else"
+  ],
+  "answer": 2,
+  "explanation": "An acid solution contains positive hydrogen ions together with negative ions, so both kinds of charged particle are present in the solution.",
+  "why": {
+   "No, an acid solution contains no charged particles in it at all": "This misses that ions are present and carry current through the solution.",
+   "Yes, an acid solution contains only negative ions and nothing else": "This keeps the negative ions but forgets the positive hydrogen ions.",
+   "Yes, an acid solution contains only positive ions and nothing else": "This keeps the hydrogen ions but forgets the negative ions with them."
+  }
+ },
+ "why": "Old feedback named ions without giving the reason; new options are balanced and the explanation states both ion kinds are present."
+}

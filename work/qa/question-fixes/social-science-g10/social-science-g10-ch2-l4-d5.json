@@ -1,0 +1,42 @@
+{
+ "book": "social-science-g10",
+ "lesson": "social-science-g10-ch2-l4",
+ "id": "social-science-g10-ch2-l4-d5",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "More than half of forest land is reserved forest. Almost one-third is protected forest. A student says most forest land lies in these two types. Is she thinking correctly?",
+  "options": [
+   "Yes, the two types together cover most forest land",
+   "No, half and one-third make a small part",
+   "Yes, because unclassed land is not real forest",
+   "No, unclassed forests are the biggest part"
+  ],
+  "answer": 0,
+  "explanation": "More than half plus almost one-third leaves only a small rest.",
+  "why": {
+   "No, unclassed forests are the biggest part": "Reverses the sizes; unclassed is the small leftover.",
+   "Yes, because unclassed land is not real forest": "Right guess, wrong reason; unclassed forests are still forests.",
+   "No, half and one-third make a small part": "Adds the shares wrongly; together they cover most land."
+  }
+ },
+ "after": {
+  "prompt": "More than half of forest land is reserved forest. Almost one-third is protected forest. A student says most forest land lies in these two types. Is she thinking correctly?",
+  "options": [
+   "Yes, together they cover most of the forest land",
+   "No, together they cover only a small forest share",
+   "Yes, because unclassed land is not real forest land",
+   "No, because unclassed forests form the biggest share"
+  ],
+  "answer": 0,
+  "explanation": "Yes, together they cover most of the forest land because more than half plus almost one-third is well over half, so only a small share is left for unclassed forests.",
+  "why": {
+   "No, together they cover only a small forest share": "This adds the shares wrongly; together they are most of the land.",
+   "Yes, because unclassed land is not real forest land": "Right answer, wrong reason; unclassed forests are still forests.",
+   "No, because unclassed forests form the biggest share": "This reverses the sizes; unclassed is the small leftover."
+  }
+ },
+ "why": "Old feedback skipped the addition; new card shows the two shares together exceed half by a wide margin."
+}
