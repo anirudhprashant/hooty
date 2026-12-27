@@ -398,3 +398,17 @@ JSON diff scope: only activities[0] body and keyPoints[3] differ; old file re-du
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #623 (design hook photo, same lesson), #625 and older open defects.
 
+
+## Terry drop 2026-12-27-fix-hindi-g6 - 2026-12-27T16:20:20Z (commit bdc3a9c5)
+files: work/hindi-g6/ch01/deep.json
+# Fix #625 — hindi-g6 ch1-l1 deep d1 prompt now reads grammatically
+Changed one card only: lesson 1 question d1 prompt in `work/hindi-g6/ch01/deep.json`; options, answer, why, think and lessons 2–5 identical.
+Before: "अनन्या सकल पर हिमालय ऊँचा खड़ा है। आकाश चमक रहा है। उसके मन की हालत कैसी होगी?" — सकल is a non-word and the phrase is ungrammatical.
+After: "अनन्या के सामने हिमालय ऊँचा खड़ा है। आकाश चमक रहा है। उसके मन की हालत कैसी होगी?"
+Measured: सकल in deep.json 1 before, 0 after; JSON diff scope is only `/1/questions[0]/prompt`, question counts unchanged (5/5/3/3/5).
+Looked at: live pack `hindi-g6` card `hindi-g6-ch1-l1-d1` still carries the सकल prompt (1 occurrence in the pack), so the defect is live as filed; #625 open, still reproducing in verify-2026-12-26-1900.md after #627–#629 were fixed and #623 is a design hook photo.
+The scene wording matches the lesson passage ("आकाश चमक रहा है। हिमालय ऊँचा खड़ा है।"); no new fact, number or unit, and the keyed answer (गर्व और खुशी) and why lines are unchanged.
+Hindi checks: `hindi-scan.py --book hindi-g6` on the live pack and on a simulated fixed pack both print "nothing to fix, total: 0 lessons" (rc 0); `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #623 (design hook photo), #612–#616, #619, #620 and older open defects.
+
