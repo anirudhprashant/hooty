@@ -553,6 +553,15 @@ def tidy(text):
     # rewritten, here and as a word override in work/qa/kannada-overrides.json for page text.
     text = text.replace('ದು:ಖ', 'ದುಃಖ')
     text = text.replace('À', '')
+    # A comma never stands off the word before it with a space: of the 15,039 commas in the twenty
+    # books' cuts, 14,366 sit tight against a Kannada letter and only 11 have a space in front
+    # (`ಸಾಹಿತ್ಯ , ಸಂಗೀತ, ವಾಸ್ತುಶಿಲ್ಪಗಳ`, `ಇ, ಈ , ಉ, ಊ, ಋ`, `“ಮಗು , ಹತ್ತಿರದಲ್ಲಿ`), and in seven of
+    # those eleven lines the other commas in the same line are tight, so the space is the page's
+    # glyph-run gap, not printed punctuation. This is not the books' spaced style for `:`/`;`/`?`
+    # (1,857 / 260 / 135 spaced in the cuts, a printed habit left alone): the comma is the one mark
+    # they set tight. Closing the gap after a Kannada letter adds and drops no letter; the eleven
+    # word forms are overrides in work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])\s+,', ',', text)
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
     # which put `ಕುಳಿತಿತು.್ತ` in prose (it is ಕುಳಿತಿತ್ತು); dropping the dot lets swap_marks() put the pair back.
