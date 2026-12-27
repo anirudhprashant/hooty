@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-l1",
+ "id": "mathematics-g7-ch6-l1-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Children 1–4 call 0, 0, 1, and 0. Children 5–7 call 3, 0, and 3. This sequence shows their height order. Who is tallest in the whole group?",
+  "options": [
+   "Child 7",
+   "Child 1",
+   "Child 4",
+   "Child 6"
+  ],
+  "answer": 3,
+  "explanation": "The sequence places child 6 above every other child.",
+  "why": {
+   "Child 1": "Child 2 must be taller than child 1.",
+   "Child 4": "Child 6's zero call puts child 6 above child 4.",
+   "Child 7": "Child 7 calls 3, so three children in front are taller."
+  }
+ },
+ "after": {
+  "prompt": "Children 1–4 call 0, 0, 1, and 0. Children 5–7 call 3, 0, and 3, counting taller children in front. Who is tallest?",
+  "options": [
+   "Child 7",
+   "Child 1",
+   "Child 4",
+   "Child 6"
+  ],
+  "answer": 3,
+  "explanation": "Child 6 is tallest because a call of 0 means nobody in front is taller, so child 6 is taller than children 1 to 5, and child 7 has taller children in front.",
+  "why": {
+   "Child 7": "Child 7 calls 3, so three children in front of child 7 are taller.",
+   "Child 1": "Child 6 calls 0 later in the line, so child 6 is taller than child 1.",
+   "Child 4": "Child 6 calls 0, which puts child 6 above child 4 as well."
+  }
+ },
+ "why": "Old feedback only restated the answer; new card explains what a call of 0 means."
+}

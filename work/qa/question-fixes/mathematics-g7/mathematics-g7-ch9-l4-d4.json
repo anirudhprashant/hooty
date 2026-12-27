@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch9-l4",
+ "id": "mathematics-g7-ch9-l4-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child says every third angle is 70°. How should we correct this?",
+  "options": [
+   "The third angle is 180°, because triangle angles total 180°.",
+   "Here Y is 70°, but another triangle's third angle can differ.",
+   "Every third angle is 70°, because triangles are the same.",
+   "Every third angle is 70°, because triangle angles total 180°."
+  ],
+  "answer": 1,
+  "explanation": "Here Y is 70°, but another triangle's third angle can differ.",
+  "why": {
+   "Every third angle is 70°, because triangles are the same.": "This wrongly assumes all triangles have the same third angle.",
+   "Every third angle is 70°, because triangle angles total 180°.": "This confuses the total of all angles with just the third angle.",
+   "The third angle is 180°, because triangle angles total 180°.": "This confuses the total angle with the size of the third angle."
+  }
+ },
+ "after": {
+  "prompt": "In one triangle the third angle Y is 70°. A child says every triangle's third angle is 70°. What is the best correction?",
+  "options": [
+   "The third angle is always 180°, since angles total 180°.",
+   "Y is 70° here, but another triangle's third angle can differ.",
+   "Every third angle is 70°, since all triangles are the same.",
+   "Every third angle is 70°, since angles total 180°."
+  ],
+  "answer": 1,
+  "explanation": "Y is 70° in this triangle, but another triangle's third angle can differ because the 180° total is shared by all three angles, so different first angles leave a different third angle.",
+  "why": {
+   "The third angle is always 180°, since angles total 180°.": "180° is the total of all three angles, not the size of the third angle alone.",
+   "Every third angle is 70°, since all triangles are the same.": "Triangles can have different angles, so their third angles need not match.",
+   "Every third angle is 70°, since angles total 180°.": "The total being 180° does not fix the third angle at 70° in every triangle."
+  }
+ },
+ "why": "Old feedback repeated the correct option; new card explains why the angle total does not fix the third angle."
+}

@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch10-l5",
+ "id": "mathematics-g7-ch10-l5-d3",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "no-reason-given",
+  "very-long-prompt"
+ ],
+ "before": {
+  "prompt": "Brahmagupta gave explicit multiplication and division rules in 628 CE. These were the first explicit rules for positive and negative numbers. He used fortune for positive values and debt for negative values. One debt is divided by another debt. What sign and name describe the quotient?",
+  "options": [
+   "Positive, and called a debt.",
+   "Positive, and called a fortune.",
+   "Negative, and called a fortune.",
+   "Negative, and called a debt."
+  ],
+  "answer": 1,
+  "explanation": "It wrongly treats the quotient of two debts as negative.",
+  "why": {
+   "Negative, and called a debt.": "A quotient of two debts is a fortune, so it must be positive.",
+   "Positive, and called a debt.": "It has the right sign but wrongly calls the result debt.",
+   "Negative, and called a fortune.": "It wrongly gives both the sign and the name."
+  }
+ },
+ "after": {
+  "prompt": "Brahmagupta called positive values fortune and negative values debt. One debt is divided by another debt. What is the quotient?",
+  "options": [
+   "Positive, and called a debt.",
+   "Positive, and called a fortune.",
+   "Negative, and called a fortune.",
+   "Negative, and called a debt."
+  ],
+  "answer": 1,
+  "explanation": "The quotient is positive and called a fortune because Brahmagupta's rule says the product or quotient of two debts is a fortune, and fortune was his name for positive values.",
+  "why": {
+   "Positive, and called a debt.": "The sign is right, but a positive result is called a fortune, not a debt.",
+   "Negative, and called a fortune.": "Two debts give a fortune, so the sign is positive, not negative.",
+   "Negative, and called a debt.": "The quotient of two debts is a fortune, so it is positive rather than negative."
+  }
+ },
+ "why": "Old feedback described a wrong option instead of the answer; new card gives the rule and the naming."
+}

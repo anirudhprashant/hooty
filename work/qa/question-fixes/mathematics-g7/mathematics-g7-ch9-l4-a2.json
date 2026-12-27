@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch9-l4",
+ "id": "mathematics-g7-ch9-l4-a2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "recall-only"
+ ],
+ "before": {
+  "prompt": "Which statement about AAS is correct?",
+  "options": [
+   "The AAS condition guarantees congruence.",
+   "The AAS condition means Angle Side Angle.",
+   "Only AAS guarantees congruence.",
+   "AAS proves triangles AOB and DOC congruent."
+  ],
+  "answer": 0,
+  "explanation": "The text states that the AAS condition guarantees congruence.",
+  "why": {
+   "AAS proves triangles AOB and DOC congruent.": "This treats AAS as the test used, but triangles AOB and DOC satisfy SAS instead.",
+   "Only AAS guarantees congruence.": "This treats AAS as the sole guarantee, yet ASA and RHS also guarantee congruence.",
+   "The AAS condition means Angle Side Angle.": "This swaps the names, since Angle Side Angle is ASA and AAS is a separate guarantee."
+  }
+ },
+ "after": {
+  "prompt": "Two triangles match by AAS. What can you conclude about them?",
+  "options": [
+   "They are congruent by AAS.",
+   "AAS means Angle Side Angle.",
+   "Only AAS can prove congruence.",
+   "AAS proves AOB and DOC congruent."
+  ],
+  "answer": 0,
+  "explanation": "They are congruent by AAS because the AAS condition guarantees congruence, just as ASA and RHS also guarantee congruence when their matching parts are given.",
+  "why": {
+   "AAS means Angle Side Angle.": "Angle Side Angle is ASA; AAS is a different condition that also guarantees congruence.",
+   "Only AAS can prove congruence.": "ASA and RHS also guarantee congruence, so AAS is not the only condition.",
+   "AAS proves AOB and DOC congruent.": "Triangles AOB and DOC satisfy SAS, not AAS, in the lesson example."
+  }
+ },
+ "why": "Old feedback appealed to the text; new card states what AAS guarantees and contrasts it with ASA and RHS."
+}
