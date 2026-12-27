@@ -1240,9 +1240,63 @@ export const WIDGETS = {
     subject: 'science', about: 'A block in water; compared with water (1 g per cubic cm), a lighter-for-its-size block floats and a denser one sinks. For density, floating and sinking, materials.',
     sliders: [['d', 'How dense the block is (tenths of g per cubic cm)', 2, 20, 1, 5]],
     draw(v) {
-      const rho = v.d / 10, floats = rho < 1, top = 110, sub = floats ? rho : 1, by = floats ? top - 70 * (1 - sub) : rho === 1 ? top + 40 : 200;
-      return { kids: [R(90, 40, 420, 240, '#fff', { w: 4 }), R(92, top, 416, 168, '#a9def9', { w: 0 }), R(260, by, 80, 70, C.o, { w: 3 })],
-        say: `Density ${num(rho, 1)}: the block ${rho < 1 ? 'floats, with part of it above the water' : rho === 1 ? 'hangs in the water, neither rising nor sinking' : 'sinks, being denser than water'}.` };
+      const rho = v.d / 10, floats = rho < 1, hangs = rho === 1;
+      const surf = 126, tankB = 250, bw = 104, bh = 78, bx = 152;
+      // floating, the part under water is exactly the density fraction; denser than water it rests on the floor
+      const by = floats ? surf - bh * (1 - rho) : hangs ? 152 : tankB - bh;
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'fs-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF3D6' }), s('stop', { offset: '100%', 'stop-color': '#FFFBF0' })]),
+        s('linearGradient', { id: 'fs-water', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#9AD7F5' }), s('stop', { offset: '100%', 'stop-color': '#4FA8DC' })]),
+        s('linearGradient', { id: 'fs-wood', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#F6A95C' }), s('stop', { offset: '100%', 'stop-color': '#E07F35' })]),
+      ])];
+      // the room and the bench the tank stands on
+      kids.push(R(0, 0, W, 254, 'url(#fs-wall)', { w: 0 }), R(0, 254, W, H - 254, '#E4B983', { w: 0 }), R(0, 254, W, 4, '#F5DCB4', { w: 0 }));
+      kids.push(s('path', { d: 'M 0 278 Q 160 272 320 278 T 600 276', fill: 'none', stroke: 'rgba(150,100,50,0.14)', 'stroke-width': 3 }));
+      // the glass tank: back wall, water with a wavy top, then the glass over everything
+      const tx = 44, tw = 320, tTop = 58;
+      kids.push(R(tx, tTop, tw, tankB - tTop, '#EAF6FD', { w: 0 }));
+      kids.push(s('path', { d: `M ${tx} ${surf} Q ${tx + 40} ${surf - 7} ${tx + 80} ${surf} T ${tx + 160} ${surf} T ${tx + 240} ${surf} T ${tx + tw} ${surf} L ${tx + tw} ${tankB} L ${tx} ${tankB} Z`, fill: 'url(#fs-water)' }));
+      for (const [cx, cy, r] of [[86, 214, 6], [104, 182, 4], [318, 196, 5], [334, 162, 4], [300, 228, 4], [70, 150, 4]])
+        kids.push(CIRC(cx, cy, r, 'rgba(255,255,255,0.55)', { w: 0 }));
+      // ripples where the block meets the surface
+      if (floats) for (const dx of [-66, 66]) kids.push(s('path', { d: `M ${bx + bw / 2 + dx - 22} ${surf + 3} Q ${bx + bw / 2 + dx} ${surf - 4} ${bx + bw / 2 + dx + 22} ${surf + 3}`, fill: 'none', stroke: 'rgba(255,255,255,0.85)', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+      // the block: a wooden cube, grain lines, a soft shadow on the tank floor when it rests there
+      if (!floats && !hangs) kids.push(s('ellipse', { cx: bx + bw / 2, cy: tankB - 2, rx: bw / 2 + 8, ry: 7, fill: 'rgba(20,60,90,0.25)' }));
+      kids.push(R(bx, by, bw, bh, 'url(#fs-wood)', { w: 3, r: 8 }));
+      for (const gy of [18, 39, 60]) kids.push(s('path', { d: `M ${bx + 8} ${by + gy} Q ${bx + bw / 2} ${by + gy - 5} ${bx + bw - 8} ${by + gy}`, fill: 'none', stroke: 'rgba(140,70,20,0.35)', 'stroke-width': 3 }));
+      kids.push(R(bx, by, bw, 9, 'rgba(255,255,255,0.18)', { w: 0, r: 5 }));
+      // the two forces, drawn beside the block at one scale: gravity's pull grows with density,
+      // upthrust is the displaced water's share, so the arrows match exactly while it floats or hangs
+      const arrow = (x, y0, len, down, col) => {
+        const y1 = down ? y0 + len : y0 - len;
+        kids.push(L(x, y0, x, y1, col, 7));
+        kids.push(s('polygon', { points: `${x - 10},${y1} ${x + 10},${y1} ${x},${down ? y1 + 15 : y1 - 15}`, fill: col }));
+      };
+      const gLen = 16 + 20 * rho, uLen = 16 + 20 * Math.min(rho, 1);
+      arrow(bx - 34, by + 6, gLen, true, '#C0541F');
+      arrow(bx + bw + 34, by + bh - 6, uLen, false, '#22754A');
+      // legend on the bench, colour-matched to the arrows, so no words sit on the water
+      kids.push(L(72, 268, 72, 286, '#C0541F', 6), s('polygon', { points: '64,286 80,286 72,296', fill: '#C0541F' }));
+      kids.push(T(88, 288, 'gravity pulls down', { z: 19, w: 800, a: 'start', f: '#7A3A12' }));
+      kids.push(L(330, 290, 330, 272, '#22754A', 6), s('polygon', { points: '322,272 338,272 330,262', fill: '#22754A' }));
+      kids.push(T(346, 288, 'upthrust pushes up', { z: 19, w: 800, a: 'start', f: '#1B5C38' }));
+      // glass front and rim
+      kids.push(R(tx, tTop, tw, tankB - tTop, 'rgba(255,255,255,0.10)', { w: 4, s: '#7FB6CF', r: 6 }));
+      kids.push(R(tx - 6, tTop - 8, tw + 12, 12, '#BFE3F2', { w: 3, s: '#7FB6CF', r: 6 }));
+      // read-out panel: the density big, what it means against water, and a scale with water marked
+      const px = 388, pw = 192;
+      kids.push(R(px, 22, pw, 216, '#EBD9BC', { w: 0, r: 18 }), R(px, 18, pw, 216, '#FFFFFF', { w: 3, s: '#E6DAC0', r: 18 }));
+      kids.push(T(px + pw / 2, 80, rho.toFixed(1), { z: 56, w: 800, f: floats ? '#22754A' : hangs ? '#6d5c8c' : '#A8481A' }));
+      kids.push(T(px + pw / 2, 106, 'density of the block', { z: 18, w: 600, f: '#5b4a7a' }));
+      kids.push(T(px + pw / 2, 132, floats ? 'lighter than water' : hangs ? 'the same as water' : 'denser than water', { z: 20, w: 800 }));
+      const sx = px + 22, sw = pw - 44, sy = 146;
+      kids.push(R(sx, sy, sw, 14, '#DCEBF5', { w: 0, r: 7 }));
+      kids.push(R(sx, sy, Math.max(20, sw * Math.min(rho, 2) / 2), 14, floats ? '#5FA86B' : hangs ? '#8B7BB8' : '#E07F35', { w: 0, r: 7 }));
+      kids.push(L(sx + sw / 2, sy - 6, sx + sw / 2, sy + 20, INK, 3));
+      kids.push(T(sx + sw / 2, sy + 42, 'water = 1.0', { z: 18, w: 700, f: '#5b4a7a' }));
+      kids.push(R(px + 32, 196, pw - 64, 30, floats ? '#DFF2E2' : hangs ? '#EAE4F7' : '#FBE3D3', { w: 0, r: 15 }));
+      kids.push(T(px + pw / 2, 217, floats ? 'it floats!' : hangs ? 'it hangs' : 'it sinks', { z: 21, w: 800, f: floats ? '#22754A' : hangs ? '#5b4a7a' : '#A8481A' }));
+      return { kids, say: `Density ${num(rho, 1)}: the block ${rho < 1 ? 'floats, with part of it above the water' : rho === 1 ? 'hangs in the water, neither rising nor sinking' : 'sinks, being denser than water'}.` };
     },
   },
   magnets: {
