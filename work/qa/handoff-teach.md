@@ -342,3 +342,18 @@ files: work/social-science-g9/ch04/deep.json, work/social-science-g9/ch04/ship/3
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — social-science-g9 ch01 and ch03, ch05-ch15 still leak (live ch13 37, ch15 28, ch01 27 worst per last pass); next teach pass can take the next smallest chapter the same way.
 
+
+## Terry drop 2026-12-27-teach-social-science-g9-2 - 2026-12-27T06:20:14Z (commit a2b43911)
+files: work/social-science-g9/ch03/deep.json, work/social-science-g9/ch03/ship/1.json, work/social-science-g9/ch03/ship/3.json, work/social-science-g9/ch03/ship/5.json, work/social-science-g9/ch03/ship/6.json, work/social-science-g9/ch03/ship/boss.json
+# teach — 2026-12-27-teach-social-science-g9-2 (#16 tone leak, ch03 only)
+- Queue head #16; ch02 cleared and ch04 dropped in earlier passes (ch04 still 11 live, awaiting publish), so ch03 is next smallest remaining chapter at 14/53 live, tied with ch06. One pass = one chapter.
+- Changed 6 files: work/social-science-g9/ch03/deep.json, ship/1.json, ship/3.json, ship/5.json, ship/6.json, ship/boss.json. 18 questions repaired (10 deep incl. 5 case extras, 8 ship); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Gravity makes every gas settle at the bottom", "Every altitude must have exactly the same mix", "wind always moves towards high pressure".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Gravity sorts the gases into separate layers at the bottom", "Altitudes share exactly the same mix of gases", "wind moves towards high pressure"; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in touched deep questions (gravity-stopped case, precipitation case, Punjab flood case) that described a different option.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch03 ship+deep sources: 18 leaking MCQs of 65 before, 0 after; live ch03 reads 14/53 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.26; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch03 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — social-science-g9 ch01 and ch05-ch15 still leak (live ch13 33, ch01 26, ch15 25 worst; ch06 next smallest at 14); next teach pass can take ch06 the same way.
+
