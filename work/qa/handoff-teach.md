@@ -327,3 +327,18 @@ files: work/social-science-g9/ch02/deep.json
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — social-science-g9 ch01 and ch03-ch15 still leak (live ch13 37, ch15 28, ch01 27 worst; ch04 next smallest at 11); also PLAYBOOK asks teach for a plain.py card key, but tools/plain.py is outside teach ownership in SPEC, so that needs Ella or a spec change. Next teach pass can take ch04 the same way.
 
+
+## Terry drop 2026-12-27-teach-social-science-g9 - 2026-12-27T00:20:17Z (commit cfdabe2e)
+files: work/social-science-g9/ch04/deep.json, work/social-science-g9/ch04/ship/3.json, work/social-science-g9/ch04/ship/4.json, work/social-science-g9/ch04/ship/6.json
+# teach — 2026-12-27-teach-social-science-g9 (#16 tone leak, ch04 only)
+- Queue head #16; last pass cleared social-science-g9 ch02 and named ch04 next smallest. One pass = one chapter.
+- Changed 4 files: work/social-science-g9/ch04/deep.json, ship/3.json, ship/4.json, ship/6.json. 13 questions repaired; prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/never/without while the key had none, e.g. "Study only the objects", "Treat every sign as a readable record", "gathering food and never kept animals".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Study the objects and leave the site clues aside", "Treat the signs as a readable record of Harappan life", "gathering food and kept no animals"; why lines/keys rewritten to match.
+- Also realigned the ch04 l1 deep question's why lines, which described different options than the ones they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch04 ship+deep sources: 13 leaking MCQs before, 0 after.
+- Also measured: JSON parses; no duplicate options; diff touches only option/why lines; prompts/answers/key text identical to base.
+- Looked at: lesson concept text for ch04 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — social-science-g9 ch01 and ch03, ch05-ch15 still leak (live ch13 37, ch15 28, ch01 27 worst per last pass); next teach pass can take the next smallest chapter the same way.
+

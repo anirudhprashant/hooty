@@ -351,3 +351,35 @@ No new fact, number or unit: two/+1/+3 are already in the passage and a2; src ci
 Not screenshot-verified: the change is not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #628 (hindi-g7 deep MCQs), #629 (same lesson checkpoint hook, separate defect), #623, #624, #625 and older open defects.
 
+
+## Terry drop 2026-12-26-fix-hindi-g7 - 2026-12-27T00:20:15Z (commit 9b1e07f8)
+files: work/hindi-g7/ch10/deep.json
+# Fix #628 — hindi-g7 ch10-l1 deep MCQs d3–d6 Hindi corrected
+Changed one lesson only: lesson 1 questions d3, d4, d5, d6 in `work/hindi-g7/ch10/deep.json`; d1, d2, think, extras and lessons 2–5 identical, answers unchanged.
+d3: "पायज़ब-धुन" → "पाज़ेब-धुन" (prompt and why), option "कृष्ण के ताकत" → "कृष्ण की ताकत".
+d4: "इससे क्या गुण सामने आता है?" → "इससे कौन-सा गुण सामने आता है?"
+d5: correct option and why "उनकी सुख और सुरक्षा की चाह" → "उनके सुख और सुरक्षा की चाह".
+d6: option "बेसूदर" → "बदसूरत", why "बेसूदरता" → "बदसूरती".
+Measured: 8 scoped replacements; in deep.json पायज़ब 2→0, कृष्ण के ताकत 1→0, क्या गुण 1→0, उनकी सुख 2→0, बेसूदर 2→0.
+Looked at: live pack `hindi-g7` ch10-l1 activities 13–16 carry every fault as filed; #628 open, ranked 2 in verify-2026-12-26-1900.md (#627 already fixed/verified).
+Hindi checks: `hindi-scan.py --book hindi-g7` on the live pack and on a simulated fixed pack both print "nothing to fix, total: 0 lessons" (rc 0); `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+No new fact, number or unit: same questions, options, order and answers; only the named words/grammar changed.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #629 (mathematics-g6 checkpoint hook), #623, #624, #625 and older open defects.
+
+
+## Terry drop 2026-12-27-fix-mathematics-g6 - 2026-12-27T00:20:17Z (commit cfdabe2e)
+files: work/mathematics-g6/ch10/reading.json, work/mathematics-g6/ch10/ship/2.json
+# Fix #629 — mathematics-g6 ch10-l2 checkpoint now asks an answerable question
+Changed one lesson only (`ch10-l2`): hook in `work/mathematics-g6/ch10/reading.json` lesson "2", and concept `ch10-l2-a1` in `work/mathematics-g6/ch10/ship/2.json`.
+Before: checkpoint asked "Ready to discover what changes when a lift moves?" and revealed "You stand at the starting floor beside a lift. Its buttons invite you to explore movement."
+After: hook asks "How does a lift’s movement change its floor?"; a1 body is two paragraphs, split after the Floor + 3 sentence, every word unchanged.
+Measured with the repo's own `checkpoint_text.choose()` (passage + ship activities): before prompt/answer matched the live pack exactly.
+After answer: "A lift’s starting floor and movement give its target floor. Moving up by two floors from Floor + 1 reaches Floor + 3."
+Points after are a1's key points: add the movement to the starting floor; inverse of + 3 is – 3; a movement and its inverse make zero.
+Looked at: live pack `mathematics-g6` ch10-l2 chk carries the rhetorical prompt and scene-setting reveal as filed; #629 open, ranked 3 in verify-2026-12-26-1900.md behind #627 (verified) and #628 (drop pending).
+Plain check: neither the old hook nor a1 body is in `work/plain/mathematics-g6.json`, so no plain rewrite overrides the new text.
+JSON diff scope: reading.json only lesson "2" hook; ship/2.json only a1 body, activity count stays 16; no new fact, number or unit.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #628 (drop pending), #623, #624, #625 and older open defects.
+
