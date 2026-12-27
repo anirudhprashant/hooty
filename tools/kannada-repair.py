@@ -545,6 +545,13 @@ def tidy(text):
     # table, so the rule lives here only and no override is added for it.
     text = re.sub(r'(^|[\s(])"(?=[\u0C80-\u0CFF])', r'\1“', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF?!. )])"', '”', text)
+    # A colon inside `ದು:ಖ` is the visarga's two dots set as punctuation, not a colon: the word is
+    # ದುಃಖ, which the books print 119 times with the real visarga (ದುಃಖದ 11 times, ದುಃಖಿತನಾದ
+    # twice), and its six colon forms in the cuts (ದು:ಖದ, ದು:ಖವೆಂಬ, ದು:ಖಿತನಾದ, ದು:ಖದಲಿ, ದು:ಖ)
+    # read as no other word. No general colon rule is safe -- a speaker's colon stands the same way
+    # against Kannada (`ಸುಗುಣ ಪಾಟೀಲ:ಕೆಂಪ`, `ಶಿಕ್ಷಕರು:ಮಕ್ಕಳೇ`) -- so only this proved stem is
+    # rewritten, here and as a word override in work/qa/kannada-overrides.json for page text.
+    text = text.replace('ದು:ಖ', 'ದುಃಖ')
     text = text.replace('À', '')
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
