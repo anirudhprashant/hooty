@@ -1,0 +1,42 @@
+{
+ "book": "science-g9",
+ "lesson": "science-g9-ch7-l5",
+ "id": "science-g9-ch7-l5-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A weightlifter needs 300 W to lift a 75 kg mass by 2 m. The lift takes 5 seconds. What happens if the same lift is done in less time?",
+  "options": [
+   "Less power is needed because the work is now smaller.",
+   "More power is needed because the same work is done sooner.",
+   "The same power is needed because the mass stays 75 kg.",
+   "No power can be compared because time does not matter."
+  ],
+  "answer": 1,
+  "explanation": "The same work in less time needs more power.",
+  "why": {
+   "Less power is needed because the work is now smaller.": "This mistake assumes the amount of work changes with time.",
+   "The same power is needed because the mass stays 75 kg.": "This mistake assumes unchanged mass means unchanged power.",
+   "No power can be compared because time does not matter.": "This mistake ignores time when finding average power."
+  }
+ },
+ "after": {
+  "prompt": "A weightlifter needs 300 W to lift a 75 kg mass by 2 m. The lift takes 5 seconds. What happens if the same lift is done in less time?",
+  "options": [
+   "Less power is needed because the work is now much smaller.",
+   "More power is needed because the same work is done sooner.",
+   "The same power is needed because the mass stays exactly the same.",
+   "No power can be compared because time does not matter at all here."
+  ],
+  "answer": 1,
+  "explanation": "More power is needed because average power is work divided by time taken, so doing the same lift in less time means the same work is done at a faster rate.",
+  "why": {
+   "Less power is needed because the work is now much smaller.": "The lift is the same, so the work does not become smaller.",
+   "The same power is needed because the mass stays exactly the same.": "Power also depends on time, not only on the mass lifted.",
+   "No power can be compared because time does not matter at all here.": "Time is in the definition of average power, so it does matter."
+  }
+ },
+ "why": "Old feedback restated that less time needs more power; new card derives it from work divided by time."
+}
