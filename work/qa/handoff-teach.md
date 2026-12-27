@@ -357,3 +357,18 @@ files: work/social-science-g9/ch03/deep.json, work/social-science-g9/ch03/ship/1
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — social-science-g9 ch01 and ch05-ch15 still leak (live ch13 33, ch01 26, ch15 25 worst; ch06 next smallest at 14); next teach pass can take ch06 the same way.
 
+
+## Terry drop 2026-12-27-teach-social-science-g9-3 - 2026-12-27T12:20:20Z (commit 345685c3)
+files: work/social-science-g9/ch06/deep.json, work/social-science-g9/ch06/ship/1.json, work/social-science-g9/ch06/ship/2.json, work/social-science-g9/ch06/ship/4.json
+# teach — 2026-12-27-teach-social-science-g9-3 (#16 tone leak, ch06 only)
+- Queue head #16; ch02/ch04/ch03 cleared in earlier passes, handoff named ch06 next smallest. One pass = one chapter.
+- Changed 4 files: work/social-science-g9/ch06/deep.json, ship/1.json, ship/2.json, ship/4.json. 15 questions repaired (11 deep incl. 2 case extras, 4 ship); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "a leader makes every choice", "only elected leaders hold political power", "It protects only voting and election rights".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "a leader decides for the citizens", "elected leaders hold political power in place of the citizens", "It protects voting and election rights, and little else"; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in two touched deep questions (polling-station map, residents' next step) that described a different option than the one they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch06 ship+deep sources: 15 leaking MCQs of 47 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.32, unchanged from base; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch06 l1-l4 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — social-science-g9 ch01 and ch05, ch07-ch15 still leak (live ch13 33, ch01 26, ch15 25 worst per last pass); next teach pass can take the next smallest chapter the same way.
+

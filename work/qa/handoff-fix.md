@@ -383,3 +383,18 @@ JSON diff scope: reading.json only lesson "2" hook; ship/2.json only a1 body, ac
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #628 (drop pending), #623, #624, #625 and older open defects.
 
+
+## Terry drop 2026-12-27-fix-science-g8 - 2026-12-27T12:20:20Z (commit 345685c3)
+files: work/science-g8/ch05/ship/6.json
+# Fix #624 — science-g8 ch5-l6 checkpoint now says why things bob or sink
+Changed one card only: `ch5-l6-a1` ("Floating and sinking") in `work/science-g8/ch05/ship/6.json`; no other activity differs, count stays 9.
+Before: hook asked "Why do some things bob on water while others sink?" and revealed "Some objects float on water, while others sink to the bottom. Water pushes upwards on a bottle pushed into it."
+After: a1 defines upthrust/gravity first, then a second paragraph: "Things bob on water when gravity and buoyant force are equal, and sink when gravity is stronger. Pumice floats because it is less dense than water."
+Key point 4 now reads "Pumice is less dense than water, so it floats." (was "Density affects buoyant force.").
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before answer matched the live pack exactly; after answer is the 96-character bob/sink sentence above.
+Looked at: live pack `science-g8-ch5-l6-chk` still carries the float/bottle reveal, so the defect is live as filed; #624 open in verify-2026-12-26-0300.md, #627-#629 since fixed, #623 is a design hook photo.
+No new fact, number or unit: equal gravity/buoyant force, pumice less dense than water and displaced-liquid weight are the card's own sentences (src ch5 p.76); "sink when gravity is stronger" is the direct inverse the lesson's a6/a7 explanations state.
+JSON diff scope: only activities[0] body and keyPoints[3] differ; old file re-dump is byte-identical, so formatting is preserved; no `work/plain/science-g8.json` exists to override the wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #623 (design hook photo, same lesson), #625 and older open defects.
+
