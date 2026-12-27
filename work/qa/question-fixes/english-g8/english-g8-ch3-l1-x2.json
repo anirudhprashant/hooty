@@ -1,0 +1,43 @@
+{
+ "book": "english-g8",
+ "lesson": "english-g8-ch3-exam",
+ "id": "english-g8-ch3-l1-x2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Which option is an anagram of the word \"case\"?",
+  "options": [
+   "cast",
+   "case",
+   "pace",
+   "aces"
+  ],
+  "answer": 3,
+  "explanation": "It uses the same letters in a different order.",
+  "why": {
+   "case": "It keeps the original order and does not make a new word.",
+   "pace": "It replaces the letter s with p.",
+   "cast": "It replaces the letter e with t."
+  }
+ },
+ "after": {
+  "prompt": "Which word is an anagram of “case”, using exactly the same letters?",
+  "options": [
+   "cast",
+   "aces",
+   "pace",
+   "case"
+  ],
+  "answer": 1,
+  "explanation": "“Aces” is the anagram because it uses exactly the letters c, a, s and e from “case”, only in a different order, so no letter is added, removed or replaced.",
+  "why": {
+   "cast": "“Cast” replaces the e of “case” with a t, so the letters differ.",
+   "pace": "“Pace” replaces the s of “case” with a p, so the letters differ.",
+   "case": "“Case” is the original word itself, not a rearrangement of it."
+  }
+ },
+ "why": "Old feedback said only that letters were reordered; new feedback names “aces” and checks its letters against “case”."
+}

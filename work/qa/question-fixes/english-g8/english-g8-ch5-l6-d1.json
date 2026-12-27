@@ -1,0 +1,43 @@
+{
+ "book": "english-g8",
+ "lesson": "english-g8-ch5-l6",
+ "id": "english-g8-ch5-l6-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "In VR, Meera’s real room disappears. A simulated volcano appears instead. What does “simulated” suggest about the volcano?",
+  "options": [
+   "It is not real; it is made digitally.",
+   "It is a real volcano outside her window.",
+   "It is a volcano that she can touch.",
+   "It is a drawing inside a science book."
+  ],
+  "answer": 0,
+  "explanation": "VR replaces reality with a simulated world.",
+  "why": {
+   "It is a real volcano outside her window.": "This mistake treats the simulated volcano as a real place.",
+   "It is a drawing inside a science book.": "This mistake thinks simulated means printed inside a book.",
+   "It is a volcano that she can touch.": "This mistake believes a simulated object can be touched in reality."
+  }
+ },
+ "after": {
+  "prompt": "In VR, Meera’s real room disappears and a simulated volcano appears instead. What does “simulated” suggest?",
+  "options": [
+   "It is a real volcano just outside her bedroom window.",
+   "It is a volcano that she can reach out and touch.",
+   "It is not real; it is made digitally for the VR world.",
+   "It is a volcano drawing printed inside a school science book."
+  ],
+  "answer": 2,
+  "explanation": "It is not real; it is made digitally for the VR world, because virtual reality replaces the real world with a simulated one, so the volcano Meera sees is part of that replacement world.",
+  "why": {
+   "It is a real volcano just outside her bedroom window.": "VR replaces her room, so the volcano is not outside her window.",
+   "It is a volcano that she can reach out and touch.": "A simulated volcano is digital, not a solid thing to touch.",
+   "It is a volcano drawing printed inside a school science book.": "The volcano appears in VR, not as a printed book drawing."
+  }
+ },
+ "why": "Old feedback restated VR without naming the answer; new feedback names the digital volcano and why it is simulated."
+}

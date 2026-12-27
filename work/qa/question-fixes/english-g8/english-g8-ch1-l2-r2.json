@@ -1,0 +1,38 @@
+{
+ "book": "english-g8",
+ "lesson": "english-g8-ch1-exam",
+ "id": "english-g8-ch1-l2-r2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Assertion (A): The queen was relieved that the palace had become quiet and lonely.\nReason (R): The king was angry and had stopped speaking to and visiting the queen.",
+  "options": [
+   "Both A and R are true, and R is the correct explanation of A.",
+   "A is true but R is false.",
+   "Both A and R are true, but R is not the correct explanation of A.",
+   "A is false but R is true."
+  ],
+  "answer": 3,
+  "explanation": "The queen was extremely sad, although the king had indeed withdrawn in anger."
+ },
+ "after": {
+  "prompt": "Assertion (A): The queen was relieved that the palace had become quiet and lonely.\nReason (R): The king was angry and had stopped speaking to and visiting her.",
+  "options": [
+   "Both A and R are true, and R is the correct explanation of A.",
+   "A is false but R is true.",
+   "A is true but R is false.",
+   "Both A and R are true, but R is not the correct explanation of A."
+  ],
+  "answer": 1,
+  "explanation": "A is false but R is true, because the queen was sad, not relieved, about the quiet and lonely palace, while the king had indeed withdrawn in anger and stopped speaking to and visiting her.",
+  "why": {
+   "Both A and R are true, and R is the correct explanation of A.": "A is false, so this choice fails at the first statement.",
+   "A is true but R is false.": "This reverses both statements: A is false and R is true.",
+   "Both A and R are true, but R is not the correct explanation of A.": "A is not true, so the two statements cannot both be true."
+  }
+ },
+ "why": "Old feedback did not name the correct choice; new feedback separates the false assertion from the true reason."
+}

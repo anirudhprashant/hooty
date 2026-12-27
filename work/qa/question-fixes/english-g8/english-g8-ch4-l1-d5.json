@@ -1,0 +1,43 @@
+{
+ "book": "english-g8",
+ "lesson": "english-g8-ch4-l1",
+ "id": "english-g8-ch4-l1-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Rakesh’s cherries taste a little sweet and a little sour. He eats two quickly. How does he feel?",
+  "options": [
+   "He seems eager to enjoy the mixed taste.",
+   "He seems angry that the fruit travelled so far.",
+   "He seems disappointed that the fruit is not sweet.",
+   "He seems worried that the fruit will spoil."
+  ],
+  "answer": 0,
+  "explanation": "His quick eating suggests that he eagerly enjoys the fruit.",
+  "why": {
+   "He seems disappointed that the fruit is not sweet.": "This mistakes the mixed taste for complete disappointment.",
+   "He seems worried that the fruit will spoil.": "This invents a worry about the fruit spoiling.",
+   "He seems angry that the fruit travelled so far.": "This mistakes the fruit’s journey for anger toward it."
+  }
+ },
+ "after": {
+  "prompt": "Rakesh’s cherries taste a little sweet and a little sour, and he eats two quickly. How does he seem to feel?",
+  "options": [
+   "He seems worried that the ripe fruit will spoil very soon.",
+   "He seems eager to enjoy the cherries’ mixed sweet-sour taste.",
+   "He seems angry that the fruit travelled such a long way here.",
+   "He seems disappointed that the fruit is not sweet at all just now."
+  ],
+  "answer": 1,
+  "explanation": "He seems eager to enjoy the cherries’ mixed sweet-sour taste, because eating two quickly fits enjoyment of fruit that is a little sweet and a little sour, not anger, worry or disappointment.",
+  "why": {
+   "He seems worried that the ripe fruit will spoil very soon.": "Nothing in his quick eating shows worry about the fruit spoiling.",
+   "He seems angry that the fruit travelled such a long way here.": "The cherries’ journey is mentioned, but it does not anger Rakesh.",
+   "He seems disappointed that the fruit is not sweet at all just now.": "The cherries are partly sweet, and he eats them eagerly."
+  }
+ },
+ "why": "Old feedback did not name the feeling in the correct option; new feedback names it and ties it to his quick eating."
+}

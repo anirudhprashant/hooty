@@ -1,0 +1,43 @@
+{
+ "book": "english-g8",
+ "lesson": "english-g8-ch5-l4",
+ "id": "english-g8-ch5-l4-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Jantar Mantar was built in 1724. NASA launched James Webb on 25 December 2021. Which happened later?",
+  "options": [
+   "Āryabhaṭa proposed a heliocentric model before Copernicus.",
+   "The Indian Astronomical Observatory is a high-altitude station.",
+   "NASA launched the James Webb Space Telescope.",
+   "Jantar Mantar was built in the year 1724."
+  ],
+  "answer": 2,
+  "explanation": "The launch date of 25 December 2021 is later than 1724.",
+  "why": {
+   "Jantar Mantar was built in the year 1724.": "This uses the earlier event from 1724.",
+   "Āryabhaṭa proposed a heliocentric model before Copernicus.": "No given date places this model after the two dated events.",
+   "The Indian Astronomical Observatory is a high-altitude station.": "No given date places this station after the two dated events."
+  }
+ },
+ "after": {
+  "prompt": "Jantar Mantar was built in 1724. NASA launched James Webb on 25 December 2021. Which event happened later?",
+  "options": [
+   "Jantar Mantar was built in the year 1724 in India.",
+   "NASA launched the James Webb Space Telescope in 2021.",
+   "Āryabhaṭa proposed a heliocentric model before Copernicus.",
+   "The Indian Astronomical Observatory is a high-altitude station."
+  ],
+  "answer": 1,
+  "explanation": "NASA launched the James Webb Space Telescope in 2021 is the later event, because 25 December 2021 comes after 1724, so the launch happened long after Jantar Mantar was built.",
+  "why": {
+   "Jantar Mantar was built in the year 1724 in India.": "1724 is the earlier date, so this event happened first.",
+   "Āryabhaṭa proposed a heliocentric model before Copernicus.": "This is not one of the two dated events being compared.",
+   "The Indian Astronomical Observatory is a high-altitude station.": "This describes a station and gives no later event date."
+  }
+ },
+ "why": "Old feedback compared dates without naming the later event; new feedback names it and compares 2021 with 1724."
+}
