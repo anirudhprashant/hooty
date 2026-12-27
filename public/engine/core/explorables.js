@@ -1812,11 +1812,50 @@ export const WIDGETS = {
     subject: 'science', about: 'A lamp, an object and a screen; moving the object nearer the lamp makes its shadow bigger because light travels in straight lines. For light, shadows.',
     sliders: [['d', 'Distance of the object from the lamp', 10, 45, 5, 25]],
     draw(v) {
-      const lx = 60, ly = 150, sx = 540, x = lx + v.d * 10, hh = 35, sh = hh * ((sx - lx) / (x - lx)), top = Math.max(10, ly - sh), bot = Math.min(290, ly + sh);
-      return { kids: [
-        s('polygon', { points: `${lx},${ly} ${sx},${top} ${sx},${bot}`, fill: '#fff3b0' }), CIRC(lx, ly, 18, C.y),
-        R(sx, top, 14, bot - top, INK, { w: 0 }), R(sx, 10, 14, 280, 'none'), R(x - 6, ly - hh, 12, hh * 2, C.o),
-      ], say: `The shadow is ${num(sh / hh, 1)} times as tall as the object. Nearer the lamp, the shadow grows.` };
+      // one scale for the whole bench: the screen face is 420 units from the lamp and the bottle
+      // stands 8.75 units per slider step from it, so the magnification is 48/d exactly as the
+      // read-out has always said -- but the bottle is 50 units tall, so even at d=10 its shadow
+      // (240 units) fits the 262-unit screen instead of being capped by it (defect #573)
+      const lx = 60, ly = 150, face = 480, x = lx + v.d * 8.75, hh = 25;
+      const ratio = (face - lx) / (x - lx), sh = hh * ratio, top = ly - sh, bot = ly + sh, bench = 276;
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'sh-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#232F4D' }), s('stop', { offset: '100%', 'stop-color': '#35486B' })]),
+        s('linearGradient', { id: 'sh-beam', x1: '0', y1: '0', x2: '1', y2: '0' }, [s('stop', { offset: '0%', 'stop-color': '#FFE9A8', 'stop-opacity': 0.95 }), s('stop', { offset: '100%', 'stop-color': '#FFE9A8', 'stop-opacity': 0.55 })]),
+        s('radialGradient', { id: 'sh-glow' }, [s('stop', { offset: '0%', 'stop-color': '#FFD93D', 'stop-opacity': 0.85 }), s('stop', { offset: '100%', 'stop-color': '#FFD93D', 'stop-opacity': 0 })]),
+      ])];
+      // the dim room and the bench everything stands on
+      kids.push(R(0, 0, W, bench, 'url(#sh-wall)', { w: 0 }), R(0, bench, W, H - bench, '#C99A63', { w: 0 }), R(0, bench, W, 4, '#E4BC85', { w: 0 }));
+      // the beam: its edges run from the bulb past the bottle's cap and base to the shadow's
+      // top and bottom on the screen, because light travels in straight lines
+      kids.push(s('polygon', { points: `${lx},${ly} ${face},${top} ${face},${bot}`, fill: 'url(#sh-beam)' }));
+      kids.push(L(lx, ly, face, top, '#FFC94D', 3), L(lx, ly, face, bot, '#FFC94D', 3));
+      // the screen: a cream board on the bench, its face the plane the shadow falls on
+      kids.push(R(face, 14, 96, bench - 14, '#FFF7E8', { w: 4, s: '#8A6A45', r: 6 }));
+      // the shadow itself: the same bottle silhouette, scaled by the magnification, plus the
+      // stand pole's shadow running down to the bench
+      const bottle = 'M -4 -25 L 4 -25 L 4 -19 L 9 -12 L 9 19 Q 9 25 3 25 L -3 25 Q -9 25 -9 19 L -9 -12 L -4 -19 Z';
+      kids.push(R(528 - 2 * ratio, ly + 20 * ratio, 4 * ratio, bench - (ly + 20 * ratio), 'rgba(35,30,60,0.35)', { w: 0 }));
+      kids.push(s('g', { transform: `translate(528 ${ly}) scale(${ratio})` }, [s('path', { d: bottle, fill: 'rgba(35,30,60,0.88)' })]));
+      // the bottle on its stand, between lamp and screen
+      kids.push(L(x, ly + hh, x, bench, '#5B4A7A', 5), s('ellipse', { cx: x, cy: bench, rx: 20, ry: 5, fill: '#5B4A7A' }));
+      kids.push(s('g', { transform: `translate(${x} ${ly})` }, [
+        s('path', { d: bottle, fill: '#2FA8A0', stroke: INK, 'stroke-width': 2 }),
+        R(-4, -25, 8, 7, '#F09046', { w: 1.5 }), R(-9, 0, 18, 14, '#FFF3D6', { w: 0 }), CIRC(0, 7, 4.5, '#F09046', { w: 0 }),
+        L(-5, -8, -5, 17, 'rgba(255,255,255,0.55)', 3),
+      ]));
+      // the lamp: shade, glowing bulb at the beam's point, stand and base
+      kids.push(CIRC(lx, ly, 34, 'url(#sh-glow)', { w: 0 }));
+      kids.push(L(36, 168, 36, bench, '#3A3358', 6), s('ellipse', { cx: 42, cy: bench, rx: 26, ry: 6, fill: '#3A3358' }));
+      kids.push(s('path', { d: 'M 36 168 Q 30 150 36 132', fill: 'none', stroke: '#3A3358', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+      kids.push(s('polygon', { points: '30,122 68,136 68,164 30,178', fill: '#F09046', stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+      kids.push(CIRC(lx, ly, 11, '#FFD93D', { w: 2 }));
+      // read-out panel on the wall: the magnification big, what it is measured against beside it
+      kids.push(R(182, 16, 204, 58, 'rgba(20,24,48,0.35)', { w: 0, r: 16 }), R(178, 12, 204, 58, '#FFFFFF', { w: 3, s: '#E6DAC0', r: 16 }));
+      kids.push(T(232, 55, `${num(ratio, 1)}×`, { z: 42, w: 800, f: '#A8481A' }));
+      kids.push(T(326, 36, 'as tall as', { z: 18, w: 700, f: '#5b4a7a' }), T(326, 58, 'the object', { z: 18, w: 700, f: '#5b4a7a' }));
+      // names on the bench front, under the thing each one names
+      kids.push(T(48, 292, 'lamp', { z: 18, w: 800, f: '#4A3319' }), T(x, 292, 'object', { z: 18, w: 800, f: '#4A3319' }), T(528, 292, 'screen', { z: 18, w: 800, f: '#4A3319' }));
+      return { kids, say: `The shadow is ${num(ratio, 1)} times as tall as the object. Nearer the lamp, the shadow grows.` };
     },
   },
   eclipse: {
