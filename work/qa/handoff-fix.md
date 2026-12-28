@@ -442,3 +442,19 @@ JSON diff scope: only activities[0] body differs; old file re-dump is byte-ident
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #612 (drop pending), #614–#616, #619, #620, #623 (design hook photo) and older open defects.
 
+
+## Terry drop 2026-12-28-fix-hindi-g3 - 2026-12-28T12:20:21Z (commit 71c90d44)
+files: work/hindi-g3/ch02/deep.json, work/hindi-g3/ch02/explore.json, work/hindi-g3/ch02/facts.json, work/hindi-g3/ch02/glossary.json, work/hindi-g3/ch02/ship/3.json, work/hindi-g3/ch02/ship/boss.json
+# Fix #614 — hindi-g3 ch2 now prints दाना चुन and कैसी कलाकार
+Changed six ch02 sources the defect names (`work/hindi-g3/ch02/`): deep.json, explore.json, facts.json, glossary.json, ship/3.json, ship/boss.json; no other file, lesson count unchanged.
+Before: the poem line printed "दाना चनु कर लाती चींटी।" (चनु is not a word) and the wordlab sentence "सचमुच कै सी कलाकार है".
+After: "दाना चुन कर लाती चींटी।" and "सचमुच कैसी कलाकार है" everywhere in ch02, including the glossary term "दाना चुन", options and their `why` keys (changed together, so keys still match options).
+Measured: 32 replacements in source (चनु 28: deep 5, explore 3, facts 5, glossary 2, ship/3 11, boss 2; कै सी 4: explore 1, facts 2, glossary 1); both counts 0 after in every dropped file.
+Looked at: live pack `hindi-g3` still carries चनु 22 times and कै सी once (ch2-l1 wordlab, ch2-l2, ch2-l3, exam, boss), so the defect is live as filed; #614 open, next after the collected #612/#613 drops.
+चुन and कैसी are in `work/qa/hindi-words.txt`, चनु is not; the glossary's own aka already reads "दाना चुनना", and facts cite the lines to ch2 p.9.
+Hindi checks: `hindi-scan.py --book hindi-g3` prints "nothing to fix, total: 0 lessons" (rc 0) on the live pack and on a simulated fixed pack (चनु/कै सी 0); `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+JSON diff scope: text-only replacements, every file parses, no structure, answer index or count changed; no `work/plain/hindi-g3.json` exists to override the wording.
+खबू (10 in the live pack) is defect #615, a separate pass, and is byte-unchanged in every dropped file.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #615, #616, #619, #620, #623 (design hook photo) and older open defects.
+
