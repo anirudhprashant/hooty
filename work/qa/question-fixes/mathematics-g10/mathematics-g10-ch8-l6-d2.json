@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch8-l6",
+ "id": "mathematics-g10-ch8-l6-d2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "AB² + BC² = AC² in right triangle ABC. You know AB and AC. How can you find BC?",
+  "options": [
+   "Multiply AB² by AC², then take the square root.",
+   "Divide AC² by AB², then take the square root.",
+   "Add AB² to AC², then take the square root.",
+   "Subtract AB² from AC², then take the square root."
+  ],
+  "answer": 3,
+  "explanation": "Rearranging the rule gives BC² = AC² − AB².",
+  "why": {
+   "Add AB² to AC², then take the square root.": "The two side squares are added, so adding AB² cannot isolate BC².",
+   "Multiply AB² by AC², then take the square root.": "The rule adds side squares, but this wrongly multiplies them.",
+   "Divide AC² by AB², then take the square root.": "The rule adds side squares, but this wrongly divides them."
+  }
+ },
+ "after": {
+  "prompt": "AB² + BC² = AC² in right triangle ABC. You know AB and AC. How can you find BC?",
+  "options": [
+   "Multiply AB² by AC² first, then take the square root.",
+   "Divide AC² by AB², then take the square root.",
+   "Add AB² to AC², then take the square root.",
+   "Subtract AB² from AC², then take the square root."
+  ],
+  "answer": 3,
+  "explanation": "Subtract AB² from AC², then take the square root, because rearranging AB² + BC² = AC² gives BC² = AC² − AB², and the square root then turns BC² back into the length BC.",
+  "why": {
+   "Multiply AB² by AC² first, then take the square root.": "The identity adds squares; it never multiplies them.",
+   "Divide AC² by AB², then take the square root.": "Division does not isolate BC² in this identity.",
+   "Add AB² to AC², then take the square root.": "AB² must move across, so it is subtracted."
+  }
+ },
+ "why": "Old feedback gave the rearrangement without saying why; new explanation shows the isolation and the root step."
+}

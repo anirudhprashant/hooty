@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch12-l3",
+ "id": "mathematics-g10-ch12-l3-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "A toy block has a hemisphere fixed on a cube. Which area must be left out?",
+  "options": [
+   "The side faces of the cube.",
+   "The bottom face of the cube.",
+   "The exposed curve of the hemisphere.",
+   "The covered circle on the cube's top face."
+  ],
+  "answer": 3,
+  "explanation": "The covered circle is hidden where the hemisphere touches the cube.",
+  "why": {
+   "The exposed curve of the hemisphere.": "The exposed curve should be counted as part of the outside.",
+   "The side faces of the cube.": "Only the joining circle is hidden, not all the side faces.",
+   "The bottom face of the cube.": "The hemisphere is on top, so it does not cover the bottom face."
+  }
+ },
+ "after": {
+  "prompt": "A toy block has a hemisphere fixed on a cube. Which area must be left out?",
+  "options": [
+   "The exposed side faces of the cube.",
+   "The exposed bottom face of the cube.",
+   "The exposed curve of the hemisphere.",
+   "The covered circle on the cube top."
+  ],
+  "answer": 3,
+  "explanation": "The covered circle on the cube top must be left out, because the hemisphere sits on that circle and hides it, so it is no longer part of the exposed surface area.",
+  "why": {
+   "The exposed side faces of the cube.": "Exposed faces are exactly what surface area counts.",
+   "The exposed bottom face of the cube.": "The bottom face remains exposed, so it counts.",
+   "The exposed curve of the hemisphere.": "The curved surface is exposed and must be counted."
+  }
+ },
+ "why": "Old correct option was longest and feedback restated hiding; new card explains exposed versus covered."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch4-l4",
+ "id": "mathematics-g10-ch4-l4-d5",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "A board game allows at most two root cards for a quadratic. A player tries to add a third. What should happen?",
+  "options": [
+   "The third card cannot be added because quadratics always have one root.",
+   "The third card can be added because quadratics can have three roots.",
+   "The third card can be added because every factor creates one root.",
+   "The third card cannot be added because a quadratic has at most two roots."
+  ],
+  "answer": 3,
+  "explanation": "A quadratic equation can have at most two roots.",
+  "why": {
+   "The third card can be added because quadratics can have three roots.": "It wrongly allows more than two roots for a quadratic equation.",
+   "The third card can be added because every factor creates one root.": "It wrongly treats three factors as possible for one quadratic.",
+   "The third card cannot be added because quadratics always have one root.": "It confuses ‘at most two’ with ‘always one’."
+  }
+ },
+ "after": {
+  "prompt": "A board game allows at most two root cards for a quadratic. A player tries to add a third. What should happen?",
+  "options": [
+   "The third card stays out, since quadratics have one root.",
+   "The third card goes in, since quadratics allow three roots.",
+   "The third card goes in, since each factor adds one root.",
+   "The third card stays out, since two roots is the limit."
+  ],
+  "answer": 3,
+  "explanation": "The third card stays out, since two roots is the limit, because a quadratic equation can have at most two roots, so a third root card would claim a root that cannot exist.",
+  "why": {
+   "The third card stays out, since quadratics have one root.": "A quadratic may have two roots, not only one.",
+   "The third card goes in, since quadratics allow three roots.": "Three roots would exceed the quadratic limit.",
+   "The third card goes in, since each factor adds one root.": "A quadratic has only two linear factors at most."
+  }
+ },
+ "why": "Old options were near-duplicates with the longest correct; shorter parallel options and a reasoned explanation replace them."
+}

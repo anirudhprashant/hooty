@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch12-l4",
+ "id": "mathematics-g10-ch12-l4-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "The medicine capsule has a cylinder with hemispheres at both ends. A student counts two flat circles. Which correction is best?",
+  "options": [
+   "Remove both circles, because the ends are hemispherical.",
+   "Count both circles twice, because each end is curved.",
+   "Remove one circle, because one hemisphere is hidden.",
+   "Keep both circles, because every cylinder has two ends."
+  ],
+  "answer": 0,
+  "explanation": "The hemispherical ends replace the cylinder's flat circular ends.",
+  "why": {
+   "Keep both circles, because every cylinder has two ends.": "This assumes a cylinder's flat ends remain in the capsule.",
+   "Remove one circle, because one hemisphere is hidden.": "This calls one hemispherical end a hidden flat circle.",
+   "Count both circles twice, because each end is curved.": "This counts the same flat circles twice without any reason."
+  }
+ },
+ "after": {
+  "prompt": "The medicine capsule has a cylinder with hemispheres at both ends. A student counts two flat circles. Which correction is best?",
+  "options": [
+   "Remove both circles, since the ends are curved.",
+   "Count both circles twice, since ends are curved.",
+   "Remove one circle, since one end is hidden.",
+   "Keep both circles, since cylinders have ends."
+  ],
+  "answer": 0,
+  "explanation": "Remove both circles, since the ends are curved, because the hemispherical ends replace the cylinder's flat circular ends, so neither flat circle remains on the outside of the capsule.",
+  "why": {
+   "Count both circles twice, since ends are curved.": "Curved ends replace the circles; they do not double them.",
+   "Remove one circle, since one end is hidden.": "Both ends are hemispheres, so both circles go.",
+   "Keep both circles, since cylinders have ends.": "Here the ends are hemispheres, not flat circles."
+  }
+ },
+ "why": "Old feedback restated replacement; new explanation says neither circle stays on the outside."
+}

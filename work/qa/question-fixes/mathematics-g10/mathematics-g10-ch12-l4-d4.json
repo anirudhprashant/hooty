@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch12-l4",
+ "id": "mathematics-g10-ch12-l4-d4",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "A hemispherical depression is cut from one face of a wooden block. A student ignores the curved inside. Which correction is best?",
+  "options": [
+   "Count the curve twice, because the cut makes two surfaces.",
+   "Count the curved inside, because it is part of the exposed surface.",
+   "Ignore the curve, because the block began as a solid.",
+   "Ignore the curve, because it faces inside the wood."
+  ],
+  "answer": 1,
+  "explanation": "The cut exposes a curved inner surface that must be counted.",
+  "why": {
+   "Ignore the curve, because the block began as a solid.": "This assumes removing material leaves the old surface unchanged.",
+   "Ignore the curve, because it faces inside the wood.": "This mistakes the exposed inner curve for buried material.",
+   "Count the curve twice, because the cut makes two surfaces.": "This treats one cut as if it created two separate curved surfaces."
+  }
+ },
+ "after": {
+  "prompt": "A hemispherical depression is cut from one face of a wooden block. A student ignores the curved inside. Which correction is best?",
+  "options": [
+   "Count the curve twice, since the cut adds surfaces.",
+   "Count the curved inside, since it is now exposed.",
+   "Ignore the curve, since the block began solid.",
+   "Ignore the curve, since it faces into the wood."
+  ],
+  "answer": 1,
+  "explanation": "Count the curved inside, since it is now exposed, because cutting the depression creates a new curved surface that air can touch, so it belongs in the total surface area.",
+  "why": {
+   "Count the curve twice, since the cut adds surfaces.": "The cut creates one curved surface, not two.",
+   "Ignore the curve, since the block began solid.": "Surface area is measured after the cut is made.",
+   "Ignore the curve, since it faces into the wood.": "An inward-facing surface is still exposed to air."
+  }
+ },
+ "why": "Old correct option was longest; balanced options now separate exposed, doubled and ignored surfaces."
+}

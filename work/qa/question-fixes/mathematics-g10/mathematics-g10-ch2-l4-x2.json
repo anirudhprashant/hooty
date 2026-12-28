@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch2-exam",
+ "id": "mathematics-g10-ch2-l4-x2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "What should the park team do after making the graph lie completely above the x-axis?",
+  "options": [
+   "Treat a touching point as a repeated zero.",
+   "Use the zeroes -2, 0 and 2 for the sprinkler plan.",
+   "Check the plan because no x-axis intersection gives a zero.",
+   "Assume there are two zeroes at different points."
+  ],
+  "answer": 2,
+  "explanation": "A graph completely above the x-axis has no zeroes.",
+  "why": {
+   "Treat a touching point as a repeated zero.": "There is no touching point in this situation.",
+   "Assume there are two zeroes at different points.": "There are also no intersections at different points.",
+   "Use the zeroes -2, 0 and 2 for the sprinkler plan.": "The zeroes -2, 0 and 2 belong to x3 - 4x, not to this quadratic graph."
+  }
+ },
+ "after": {
+  "prompt": "What should the park team do after making the graph lie completely above the x-axis?",
+  "options": [
+   "Treat the highest point as a repeated zero of it.",
+   "Use the old zeroes again for the new sprinkler plan.",
+   "Check the plan, because no crossing means no zero.",
+   "Assume two zeroes hide at two different crossing points."
+  ],
+  "answer": 2,
+  "explanation": "Check the plan, because no crossing means no zero: a zero needs a point where the graph meets the x-axis, so a graph lying completely above that axis cannot give any zero at all.",
+  "why": {
+   "Treat the highest point as a repeated zero of it.": "A repeated zero still needs the graph to touch the axis.",
+   "Use the old zeroes again for the new sprinkler plan.": "Changing the graph can remove its zeroes entirely.",
+   "Assume two zeroes hide at two different crossing points.": "There are no crossing points when the graph stays above."
+  }
+ },
+ "why": "Old correct option was the longest and feedback had no reason; balanced options now test crossing versus touching."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch6-l4",
+ "id": "mathematics-g10-ch6-l4-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "The red path and the blue path are each parallel to the green path. What follows?",
+  "options": [
+   "The red path and the blue path must cross each other.",
+   "The red path must be parallel to the green path only.",
+   "The red path and the blue path are parallel to each other.",
+   "The green path can be parallel to another path."
+  ],
+  "answer": 2,
+  "explanation": "Lines parallel to the same line are parallel to each other.",
+  "why": {
+   "The red path and the blue path must cross each other.": "This wrongly assumes that parallel paths must cross.",
+   "The green path can be parallel to another path.": "This wrongly treats the shared line as the only parallel path.",
+   "The red path must be parallel to the green path only.": "This forgets that the blue path is also parallel to the green path."
+  }
+ },
+ "after": {
+  "prompt": "The red path and the blue path are each parallel to the green path. What follows?",
+  "options": [
+   "The red path and the blue path must cross each other somewhere.",
+   "Only the red path stays parallel to the green path.",
+   "The red path and blue path are parallel to each other.",
+   "The green path may cross both of the other paths."
+  ],
+  "answer": 2,
+  "explanation": "The red path and blue path are parallel to each other, because lines that are each parallel to the same line keep the same direction, so they cannot meet each other either.",
+  "why": {
+   "The red path and the blue path must cross each other somewhere.": "Sharing a direction means they do not cross.",
+   "Only the red path stays parallel to the green path.": "The question states that both paths are parallel to it.",
+   "The green path may cross both of the other paths.": "Parallel paths do not cross the green path."
+  }
+ },
+ "why": "Old feedback merely restated the rule; new explanation gives the same-direction reason and options are balanced."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch10-l1",
+ "id": "mathematics-g10-ch10-l1-d2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "Three lines have zero, one, and two common points with one circle. What must be true?",
+  "options": [
+   "They show that no line can meet a circle.",
+   "They show all three possible positions of a line.",
+   "They show an extra possible position of a line.",
+   "They show a position that no line can have."
+  ],
+  "answer": 1,
+  "explanation": "Zero, one, and two common points show the three possible positions.",
+  "why": {
+   "They show an extra possible position of a line.": "This invents an extra position, but only three positions are possible.",
+   "They show a position that no line can have.": "This wrongly treats one of the three possible positions as impossible.",
+   "They show that no line can meet a circle.": "This ignores lines that meet the circle once or twice."
+  }
+ },
+ "after": {
+  "prompt": "Three lines have zero, one, and two common points with one circle. What must be true?",
+  "options": [
+   "They show that no line can meet a circle at all.",
+   "They show all three possible positions of a line.",
+   "They show an extra possible position of a line here.",
+   "They show a position that no line can ever have."
+  ],
+  "answer": 1,
+  "explanation": "They show all three possible positions of a line, because a line can miss a circle, touch it at one point, or cut it at two points, and those are the only positions possible.",
+  "why": {
+   "They show that no line can meet a circle at all.": "Two of the lines do meet the circle.",
+   "They show an extra possible position of a line here.": "Zero, one and two points already cover every case.",
+   "They show a position that no line can ever have.": "Each of the three positions can really occur."
+  }
+ },
+ "why": "Old feedback repeated the counts; new explanation names miss, touch and cut as the complete set."
+}

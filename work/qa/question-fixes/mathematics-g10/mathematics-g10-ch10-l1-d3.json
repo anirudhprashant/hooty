@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g10",
+ "lesson": "mathematics-g10-ch10-l1",
+ "id": "mathematics-g10-ch10-l1-d3",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "A child says, 'A line can meet a circle at three points.' Which reply is correct?",
+  "options": [
+   "Three points occur when the line has extra length.",
+   "Three points occur when the circle has extra size.",
+   "No other position is possible, so three points cannot occur.",
+   "Three points occur when the line stands very close."
+  ],
+  "answer": 2,
+  "explanation": "Only zero, one, or two common points belong to the possible positions.",
+  "why": {
+   "Three points occur when the line has extra length.": "This thinks line length can create another possible position.",
+   "Three points occur when the circle has extra size.": "This thinks circle size can create another possible position.",
+   "Three points occur when the line stands very close.": "This thinks closeness can create another possible position."
+  }
+ },
+ "after": {
+  "prompt": "A child says, 'A line can meet a circle at three points.' Which reply is correct?",
+  "options": [
+   "Three points occur when the line is extra long.",
+   "Three points occur when the circle is extra big.",
+   "Three points cannot occur in any line position.",
+   "Three points occur when the line is very close."
+  ],
+  "answer": 2,
+  "explanation": "Three points cannot occur in any line position, because a line can only miss a circle, touch it once, or cut it twice, so no position gives a third common point.",
+  "why": {
+   "Three points occur when the line is extra long.": "Making a line longer adds no new common point.",
+   "Three points occur when the circle is extra big.": "A bigger circle still allows at most two points.",
+   "Three points occur when the line is very close.": "Closeness changes touching into cutting, never three points."
+  }
+ },
+ "why": "Old correct option was longest with restating feedback; balanced replies now carry the complete-case reason."
+}
