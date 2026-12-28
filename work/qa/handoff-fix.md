@@ -458,3 +458,18 @@ JSON diff scope: text-only replacements, every file parses, no structure, answer
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #615, #616, #619, #620, #623 (design hook photo) and older open defects.
 
+
+## Terry drop 2026-12-28-fix-hindi-g3-2 - 2026-12-28T16:20:20Z (commit 5991065f)
+files: work/hindi-g3/ch02/deep.json, work/hindi-g3/ch02/facts.json, work/hindi-g3/ch02/glossary.json, work/hindi-g3/ch02/ship/3.json, work/hindi-g3/ch02/ship/boss.json
+# Fix #615 — hindi-g3 ch2 now prints खूब सजाती
+Changed five ch02 sources the defect names (`work/hindi-g3/ch02/`): deep.json, facts.json, glossary.json, ship/3.json, ship/boss.json; no other file, lesson count unchanged.
+Before: the poem line printed "घर को खबू सजाती चींटी।" (खबू is not a word) and the glossary term read "खबू सजाना".
+After: "घर को खूब सजाती चींटी।" and term "खूब सजाना" everywhere in ch02, including options and their `why` keys (changed together, so keys still match options).
+Measured: 16 replacements in source (deep 3, facts 4, glossary 2, ship/3 6, boss 1); खबू count 0 after in every dropped file, खूब delta equals खबू removed per file.
+Looked at: live pack `hindi-g3` still carries खबू 10 times (ch2-l3, ch2-exam, chapter summary), so the defect is live as filed; #615 open, next after the collected #614 drop.
+खूब is in `work/qa/hindi-words.txt`, खबू is not; facts cite the line to ch2 p.9, and the English gloss already reads "decorates the home beautifully".
+Hindi checks: `hindi-scan.py --book hindi-g3` prints "nothing to fix, total: 0 lessons" (rc 0) on the live pack and on a simulated fixed pack (खबू 0); `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+JSON diff scope: text-only replacements, every file parses, no structure, answer index or count changed; no `work/plain/hindi-g3.json` exists to override the wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #616, #619, #620, #623 (design hook photo) and older open defects.
+
