@@ -2819,15 +2819,36 @@ export const WIDGETS = {
     params: { a: 3, b: 2 },
     sliders: [['x', 'Value of x', 1, 10, 1, 2]],
     draw(v, p) {
-      const { a, b } = p, u = 22, x0 = 30, kids = [];
-      for (let i = 0; i < a; i++) {
-        kids.push(R(x0, 26 + i * 34, v.x * u, 26, C.b, { r: 6, w: 2.5 }), T(x0 + (v.x * u) / 2, 26 + i * 34 + 19, 'x', { z: 16, f: '#fff' }));
-        for (let k = 1; k < v.x; k++) kids.push(L(x0 + k * u, 26 + i * 34 + 4, x0 + k * u, 26 + i * 34 + 22, '#ffffff', 1, { opacity: 0.45 }));
-      }
-      const yb = 36 + a * 34;
-      for (let j = 0; j < b; j++) kids.push(R(x0 + j * (u + 6), yb, u, u, C.y, { r: 4, w: 2.5 }));
+      const { a, b } = p, kids = [];
       const val = a * v.x + b, expr = `${a === 1 ? '' : a}x${b ? ` + ${b}` : ''}`;
-      kids.push(T(570, 120, expr, { a: 'end', z: 30 }), T(570, 160, `= ${a} × ${v.x}${b ? ` + ${b}` : ''}`, { a: 'end', z: 20, w: 600 }), T(570, 196, `= ${val}`, { a: 'end', z: 30, f: '#058a68' }));
+      // A tile tray on a bench (#567: the tiles were 22-unit scraps in the top-left corner of a
+      // 600x300 stage). The unit is fixed at 33, so a bar really is x units long and visibly
+      // stretches as x grows; at x = 10 it just fills the tray.
+      const u = 33, x0 = 40;
+      kids.push(R(0, 0, W, H, '#fdf3e3', { w: 0 }));
+      for (let gx = 0; gx <= W; gx += 50) kids.push(L(gx, 0, gx, 252, '#f3e2c8', 2));
+      for (let gy = 0; gy <= 250; gy += 50) kids.push(L(0, gy, W, gy, '#f3e2c8', 2));
+      kids.push(R(0, 252, W, 48, '#b07a45', { w: 0 }), L(0, 252, W, 252, '#8a5a2e', 4));
+      kids.push(R(22, 26, 384, 232, '#00000022', { w: 0, r: 14 }), R(16, 18, 384, 232, '#e8c890', { w: 3, s: '#8a5a2e', r: 14 }), R(28, 30, 360, 208, '#fff7e8', { w: 2, s: '#c9a25e', r: 10 }));
+      const pitch = Math.min(54, Math.floor(150 / Math.max(a, 1))), barH = pitch - 13;
+      for (let i = 0; i < a; i++) {
+        const y = 44 + i * pitch, bw = v.x * u;
+        kids.push(R(x0, y, 10 * u, barH, '#3a86ff10', { w: 2, s: '#b9cdea', r: 8, x: { 'stroke-dasharray': '7 6' } }));
+        kids.push(R(x0 + 3, y + 4, bw, barH, '#00000022', { w: 0, r: 8 }), R(x0, y, bw, barH, C.b, { r: 8, w: 3 }), R(x0 + 4, y + 4, bw - 8, 9, '#ffffff55', { w: 0, r: 5 }));
+        for (let k = 1; k < v.x; k++) kids.push(L(x0 + k * u, y + 5, x0 + k * u, y + barH - 5, '#ffffff', 2, { opacity: 0.55 }));
+        kids.push(T(x0 + bw / 2, y + barH / 2 + 9, 'x', { z: 26, f: '#fff' }));
+      }
+      if (b) {
+        const sq = Math.min(38, Math.floor((340 - (b - 1) * 8) / b)), yb = 44 + a * pitch + 8;
+        for (let j = 0; j < b; j++) {
+          const sx = x0 + j * (sq + 8);
+          kids.push(R(sx + 3, yb + 4, sq, sq, '#00000022', { w: 0, r: 7 }), R(sx, yb, sq, sq, C.y, { r: 7, w: 3 }), T(sx + sq / 2, yb + sq / 2 + 7, '1', { z: 20 }));
+        }
+      }
+      kids.push(T(208, 282, `${a} x-bar${a === 1 ? '' : 's'}${b ? `  +  ${b} one${b === 1 ? '' : 's'}` : ''}`, { z: 19, f: '#fff7e8' }));
+      kids.push(R(416, 30, 164, 208, '#ffffff', { w: 3, s: '#c9a25e', r: 14 }));
+      kids.push(R(442, 46, 112, 40, C.b, { w: 0, r: 20 }), T(498, 74, `x = ${v.x}`, { z: 24, f: '#fff' }));
+      kids.push(T(498, 128, expr, { z: 38 }), T(498, 164, `= ${a} × ${v.x}${b ? ` + ${b}` : ''}`, { z: 22, w: 600 }), T(498, 214, `= ${val}`, { z: 44, f: '#058a68' }));
       return { kids, say: `When x = ${v.x}, ${expr} = ${a} × ${v.x}${b ? ` + ${b}` : ''} = ${val}. Each blue bar is one x, so all ${a} bars grow when x grows; the ${b} small squares always stay ${b}.` };
     },
   },
