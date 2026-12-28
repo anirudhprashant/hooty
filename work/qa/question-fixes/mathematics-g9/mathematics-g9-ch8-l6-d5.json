@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch8-l6",
+ "id": "mathematics-g9-ch8-l6-d5",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Each of 9 black triangles is replaced by three smaller triangles. How many black triangles appear next?",
+  "options": [
+   "27 black triangles",
+   "1 black triangle",
+   "3 black triangles",
+   "9 black triangles"
+  ],
+  "answer": 0,
+  "explanation": "Each of 9 triangles makes 3, giving 27 triangles.",
+  "why": {
+   "1 black triangle": "This counts one triangle instead of replacing all nine.",
+   "3 black triangles": "This keeps an earlier stage instead of finding the next stage.",
+   "9 black triangles": "This keeps the current count instead of replacing every triangle."
+  }
+ },
+ "after": {
+  "prompt": "Each of 9 black triangles is replaced by three smaller black triangles. How many appear at the next stage?",
+  "options": [
+   "9 black triangles, unchanged from before",
+   "3 black triangles, from just one triangle",
+   "27 black triangles, all nine replaced",
+   "18 black triangles, from adding nine more"
+  ],
+  "answer": 2,
+  "explanation": "There are 27 black triangles because each of the nine triangles is replaced by three smaller ones, so nine groups of three make the next stage.",
+  "why": {
+   "9 black triangles, unchanged from before": "This keeps the old count and ignores the replacement step.",
+   "3 black triangles, from just one triangle": "This counts the replacement of only one of the nine triangles.",
+   "18 black triangles, from adding nine more": "Adding nine is not the rule; every triangle becomes three."
+  }
+ },
+ "why": "Old feedback was terse; new card shows the grouping reason and balanced options."
+}

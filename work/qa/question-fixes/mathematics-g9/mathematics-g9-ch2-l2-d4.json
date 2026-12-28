@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch2-l2",
+ "id": "mathematics-g9-ch2-l2-d4",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two number cards satisfy x + (x + 10) = 64. The larger card is 10 more. Which pair can be the values?",
+  "options": [
+   "27 and 27",
+   "27 and 37",
+   "37 and 37",
+   "64 and 64"
+  ],
+  "answer": 1,
+  "explanation": "The values 27 and 37 total 64, and 37 is 10 more.",
+  "why": {
+   "27 and 27": "Both cards are equal, so neither is 10 more.",
+   "37 and 37": "Both cards are equal, so neither is 10 more.",
+   "64 and 64": "These cards have no gap of 10 between them."
+  }
+ },
+ "after": {
+  "prompt": "Two number cards differ by 10 and satisfy x + (x + 10) = 64. Which pair fits both conditions?",
+  "options": [
+   "27 and 27, with equal cards",
+   "37 and 37, with equal cards",
+   "27 and 37, gap of 10",
+   "64 and 64, with equal cards"
+  ],
+  "answer": 2,
+  "explanation": "The pair 27 and 37 works because 27 + 37 = 64 and 37 is exactly 10 more than 27, so both conditions hold together.",
+  "why": {
+   "27 and 27, with equal cards": "Equal cards have no gap of 10, so the second condition fails.",
+   "37 and 37, with equal cards": "Equal cards have no gap of 10, and their total is also too large.",
+   "64 and 64, with equal cards": "These cards are equal and already far exceed the required total."
+  }
+ },
+ "why": "Old feedback restated the pair; new card checks both conditions and balances option lengths."
+}

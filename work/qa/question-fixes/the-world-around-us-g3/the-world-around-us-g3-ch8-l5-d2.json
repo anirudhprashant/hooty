@@ -1,0 +1,43 @@
+{
+ "book": "the-world-around-us-g3",
+ "lesson": "the-world-around-us-g3-ch8-l5",
+ "id": "the-world-around-us-g3-ch8-l5-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A plate has milk, paneer, honey, and mango. How many foods come from animals?",
+  "options": [
+   "Two foods",
+   "Four foods",
+   "Three foods",
+   "One food"
+  ],
+  "answer": 2,
+  "explanation": "Milk, paneer, and honey all come from animals.",
+  "why": {
+   "One food": "This forgets that milk, paneer, and honey come from animals.",
+   "Two foods": "This counts only one of the three animal foods.",
+   "Four foods": "This wrongly counts mango as food from an animal."
+  }
+ },
+ "after": {
+  "prompt": "A plate has milk, paneer, honey and mango. How many come from animals?",
+  "options": [
+   "Only one food",
+   "Only two foods",
+   "Three foods",
+   "All four foods"
+  ],
+  "answer": 2,
+  "explanation": "Milk, paneer and honey come from animals, while mango is a fruit from a plant, so three of the foods on the plate come from animals.",
+  "why": {
+   "Only one food": "This counts only one animal food and forgets the other two on the plate.",
+   "Only two foods": "This misses one of milk, paneer and honey, which all come from animals.",
+   "All four foods": "This wrongly counts mango too, but mango is a fruit from a plant."
+  }
+ },
+ "why": "Old feedback listed the animal foods without counting or excluding mango; new card counts them and says why mango is left out."
+}

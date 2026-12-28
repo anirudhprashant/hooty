@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch5-l1",
+ "id": "mathematics-g9-ch5-l1-d3",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child draws a circular hoop. You say every straight piece between edge points is a diameter. What is the best correction?",
+  "options": [
+   "Only a segment passing through the centre can be a diameter.",
+   "A chord cannot have both ends lying on the circle.",
+   "Every segment with two edge ends must be a radius.",
+   "A diameter must have one end exactly at the centre."
+  ],
+  "answer": 0,
+  "explanation": "A diameter is a chord through the centre.",
+  "why": {
+   "Every segment with two edge ends must be a radius.": "This mistake confuses a radius with a segment between edge points.",
+   "A diameter must have one end exactly at the centre.": "This mistake thinks a diameter is a centre-to-edge segment.",
+   "A chord cannot have both ends lying on the circle.": "This mistake denies that a chord can join two circle points."
+  }
+ },
+ "after": {
+  "prompt": "A segment joins two points on a circle but misses the centre. Why is it not a diameter?",
+  "options": [
+   "It is a radius because both of its ends touch the circle.",
+   "It is a diameter because any chord counts as one.",
+   "Only a chord, since diameters pass through the centre.",
+   "It is neither because chords cannot join circle points."
+  ],
+  "answer": 2,
+  "explanation": "It is only a chord because a diameter is a special chord that passes through the centre, and this segment joins two circle points without doing so.",
+  "why": {
+   "It is a radius because both of its ends touch the circle.": "A radius runs from the centre to the circle, not between two edge points.",
+   "It is a diameter because any chord counts as one.": "Only chords through the centre are diameters; other chords are not.",
+   "It is neither because chords cannot join circle points.": "A chord is exactly a segment joining two points on the circle."
+  }
+ },
+ "why": "Old explanation restated the definition briefly; new card applies it to a missed-centre case."
+}

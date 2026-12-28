@@ -1,0 +1,42 @@
+{
+ "book": "class6-science",
+ "lesson": "science-ch6-l5",
+ "id": "science-ch6-l5-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A mass label uses kg. A water bottle label uses mL. What do these labels measure?",
+  "options": [
+   "The first measures mass. The second measures empty-bottle mass.",
+   "The first measures capacity. The second measures mass.",
+   "The first measures volume. The second measures mass.",
+   "The first measures mass. The second measures water volume."
+  ],
+  "answer": 3,
+  "explanation": "Kg measures mass and mL measures volume.",
+  "why": {
+   "The first measures volume. The second measures mass.": "This mistake swaps the uses of the two units.",
+   "The first measures capacity. The second measures mass.": "This mistake confuses mass with capacity.",
+   "The first measures mass. The second measures empty-bottle mass.": "This mistake treats the water quantity as the mass of the empty bottle."
+  }
+ },
+ "after": {
+  "prompt": "One label shows a mass in kg and another label shows a bottle's water in mL. What does each unit measure here?",
+  "options": [
+   "kg measures volume and mL measures mass.",
+   "kg measures mass and mL measures volume.",
+   "kg measures capacity and mL measures mass.",
+   "kg measures mass and mL measures bottle mass."
+  ],
+  "answer": 1,
+  "explanation": "kg measures mass and mL measures volume because the kilogram is a unit for how much matter there is, while millilitres measure the space the water occupies in the bottle.",
+  "why": {
+   "kg measures volume and mL measures mass.": "This swaps the two units: kg is for mass, not volume.",
+   "kg measures capacity and mL measures mass.": "kg does not measure capacity, and mL does not measure mass.",
+   "kg measures mass and mL measures bottle mass.": "The mL label gives the water's volume, not the empty bottle's mass."
+  }
+ },
+ "why": "Old feedback restated the units in seven words; new card explains what each unit measures."
+}

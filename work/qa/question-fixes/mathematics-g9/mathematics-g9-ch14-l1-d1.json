@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch14-l1",
+ "id": "mathematics-g9-ch14-l1-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A cube-shaped box has length, width, and height equal to a. Which calculation counts the unit cubes inside?",
+  "options": [
+   "Use a + a + a, by adding the three equal sides.",
+   "Use 6a, by multiplying one side by six faces.",
+   "Use 6a², because this counts the outside faces.",
+   "Use a³, because cube volume counts the unit cubes."
+  ],
+  "answer": 3,
+  "explanation": "Multiplying the three equal dimensions gives the cube's volume.",
+  "why": {
+   "Use 6a², because this counts the outside faces.": "This gives total surface area, not the number inside.",
+   "Use a + a + a, by adding the three equal sides.": "Adding lengths does not count the unit cubes inside.",
+   "Use 6a, by multiplying one side by six faces.": "Each face uses a² before multiplying by six."
+  }
+ },
+ "after": {
+  "prompt": "A cube has length, width and height all equal to a. Which calculation counts the unit cubes inside it?",
+  "options": [
+   "a + a + a, adding the three equal side lengths",
+   "6a², counting the area of the outside faces",
+   "a³, multiplying the three equal dimensions",
+   "6a, multiplying one side by the six faces"
+  ],
+  "answer": 2,
+  "explanation": "Use a³ because volume counts the unit cubes inside, and for a cube that count comes from multiplying its three equal dimensions, length, width and height.",
+  "why": {
+   "a + a + a, adding the three equal side lengths": "Adding lengths gives a length, not a count of unit cubes.",
+   "6a², counting the area of the outside faces": "That is total surface area, which measures faces rather than inside space.",
+   "6a, multiplying one side by the six faces": "Each face has area a², so this misses a dimension entirely."
+  }
+ },
+ "why": "Old feedback was brief; new card separates volume from surface area with reasons."
+}

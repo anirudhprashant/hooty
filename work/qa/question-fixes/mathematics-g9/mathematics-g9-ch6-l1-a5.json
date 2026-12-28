@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch6-l1",
+ "id": "mathematics-g9-ch6-l1-a5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A rectangle has length a and width b. Which formula gives its perimeter?",
+  "options": [
+   "a + b units",
+   "4(a + b) units",
+   "2(a + b) units",
+   "3(a + b) units"
+  ],
+  "answer": 2,
+  "explanation": "The rectangle perimeter formula is 2(a + b) units.",
+  "why": {
+   "4(a + b) units": "This counts both a and b twice over and then doubles again; a rectangle's perimeter is 2(a + b) units.",
+   "a + b units": "This adds just one length and one width, while a rectangle's perimeter is 2(a + b) units.",
+   "3(a + b) units": "This uses three copies of the sum, but a rectangle's perimeter is 2(a + b) units."
+  }
+ },
+ "after": {
+  "prompt": "A rectangle has length a and width b. Why is its perimeter written as 2(a + b) units?",
+  "options": [
+   "Because only one length and one width are counted",
+   "Because length plus width is counted twice over",
+   "Because three copies of the sum are counted",
+   "Because four copies of the sum are counted"
+  ],
+  "answer": 1,
+  "explanation": "The perimeter is 2(a + b) units because going around the rectangle counts the length and width twice, once on each pair of opposite sides.",
+  "why": {
+   "Because only one length and one width are counted": "That counts half the border and misses the opposite sides.",
+   "Because three copies of the sum are counted": "Three copies would count more sides than the rectangle has.",
+   "Because four copies of the sum are counted": "Four copies double-counts the whole border of the rectangle."
+  }
+ },
+ "why": "Old feedback restated the formula; new card asks why the formula has its shape."
+}

@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch5-l6",
+ "id": "mathematics-g9-ch5-l6-d5",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A student says cyclic quadrilaterals have equal opposite angles. Which explanation corrects this?",
+  "options": [
+   "Opposite angles add to 180°, so equality is not guaranteed.",
+   "The angles inside the circle must be equal.",
+   "A cyclic quadrilateral cannot have equal opposite angles.",
+   "Equal angles mean the four points lie on separate circles."
+  ],
+  "answer": 0,
+  "explanation": "The rule requires a 180° sum, not guaranteed equality.",
+  "why": {
+   "Equal angles mean the four points lie on separate circles.": "This wrongly treats equal angles as proof of separate circles.",
+   "The angles inside the circle must be equal.": "This confuses interior angles with the opposite-angle rule.",
+   "A cyclic quadrilateral cannot have equal opposite angles.": "This wrongly treats equality as impossible under the rule."
+  }
+ },
+ "after": {
+  "prompt": "In a cyclic quadrilateral, one opposite angle is much larger than the other. What must still be true?",
+  "options": [
+   "The opposite angles must still add up to 180°.",
+   "The opposite angles must still be exactly equal.",
+   "The four vertices must lie on separate circles.",
+   "The larger angle must equal the other three."
+  ],
+  "answer": 0,
+  "explanation": "The opposite angles must still add up to 180° because that fixed sum is the cyclic quadrilateral rule, so the two angles need not be equal to each other.",
+  "why": {
+   "The opposite angles must still be exactly equal.": "Equality is possible sometimes, but the rule fixes the sum, not equality.",
+   "The four vertices must lie on separate circles.": "Cyclic means all four vertices lie on one circle, not separate ones.",
+   "The larger angle must equal the other three.": "No such rule is given; only opposite pairs have the fixed sum."
+  }
+ },
+ "why": "Old correct option was longest; new card tests the sum rule against the equality misconception."
+}
