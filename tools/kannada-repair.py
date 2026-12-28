@@ -562,6 +562,18 @@ def tidy(text):
     # they set tight. Closing the gap after a Kannada letter adds and drops no letter; the eleven
     # word forms are overrides in work/qa/kannada-overrides.json for page text.
     text = re.sub(r'(?<=[\u0C80-\u0CFF])\s+,', ',', text)
+    # A space inside a quotation mark is the same glyph-run gap: of the opening quotes in the twenty
+    # books' cuts, 3,163 `‘` and 1,483 `“` sit tight against the Kannada word they open and only
+    # 6 + 6 have a space after them (`‘ ನನ್ನ ದೇವರು’`, `“ ನಮ್ಮ ಆರ್ಥಿಕ ದುಃಸ್ಥಿತಿ”`, `‘ ಮೊದಲು ನೀರು
+    # ಕೊಡುವ’`), and at the closing end 3,077 `’` and 808 `”` sit tight against the last Kannada
+    # letter with only two spaced (`ಬಂದಿರಪ್ಪೊಡೆ ”`, `ಸಲಹಿದರು ”`, the second in the line that also
+    # opens `“ ಕಾಯಕವನೆ`). In three of the twelve opening lines another quotation in the same line
+    # is tight at both ends. The symbol displays are not touched: `‘ ’` and `“ ”` in the punctuation
+    # lessons have no Kannada letter on the space's far side, so neither rule reaches them. Closing
+    # the gap adds and drops no letter; the fourteen word forms are overrides in
+    # work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'([‘“])\s+(?=[\u0C80-\u0CFF])', r'\1', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])\s+([’”])', r'\1', text)
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
     # which put `ಕುಳಿತಿತು.್ತ` in prose (it is ಕುಳಿತಿತ್ತು); dropping the dot lets swap_marks() put the pair back.
