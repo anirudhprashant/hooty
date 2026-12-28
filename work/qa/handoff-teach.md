@@ -387,3 +387,18 @@ files: work/social-science-g9/ch05/deep.json, work/social-science-g9/ch05/ship/1
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — social-science-g9 ch01 and ch07-ch15 still leak (live ch13 37, ch15 28, ch01 27 worst; ch10 next smallest at 16); next teach pass can take ch10 the same way.
 
+
+## Terry drop 2026-12-28-teach-social-science-g9-2 - 2026-12-28T06:20:19Z (commit 5a67d6b7)
+files: work/social-science-g9/ch10/deep.json, work/social-science-g9/ch10/ship/5.json, work/social-science-g9/ch10/ship/6.json, work/social-science-g9/ch10/ship/boss.json
+# teach — 2026-12-28-teach-social-science-g9-2 (#16 tone leak, ch10 only)
+- Queue head #16; ch02/ch03/ch04/ch05/ch06 cleared in earlier passes, handoff named ch10 next smallest. One pass = one chapter.
+- Changed 4 files: work/social-science-g9/ch10/deep.json, ship/5.json, ship/6.json, ship/boss.json. 18 questions repaired (12 deep incl. 5 case extras, 6 ship); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Only the eastern coast of India", "every earthquake becomes a cyclone", "The high seas belong only to the nearest coastal country."
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "The eastern coast of India", "an earthquake becomes a cyclone", "The high seas belong to the nearest coastal country."; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in touched deep questions (missed high tide, neap-tide case, continuous warnings) that described a different option than the one they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch10 ship+deep sources: 18 leaking MCQs of 64 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.12; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch10 l1, l3, l4, l5 and l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — social-science-g9 ch01 and ch07-ch09, ch11-ch15 still leak; next teach pass can take the next smallest chapter the same way.
+
