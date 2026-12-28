@@ -412,3 +412,33 @@ Hindi checks: `hindi-scan.py --book hindi-g6` on the live pack and on a simulate
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #623 (design hook photo), #612–#616, #619, #620 and older open defects.
 
+
+## Terry drop 2026-12-27-fix-mathematics-g5 - 2026-12-28T00:20:19Z (commit e7d50023)
+files: work/mathematics-g5/ch11/ship/1.json
+# Fix #612 — mathematics-g5 ch11-l1 checkpoint now says add the sides to find the perimeter
+Changed one card only: `ch11-l1-a1` ("Quilt, Lace and Border") in `work/mathematics-g5/ch11/ship/1.json`; no other activity differs, count stays 19.
+Before: hook asked "How can we find just the right amount of lace for a quilt border?" and revealed "She wants to decorate it with lace. The lace must cover the entire border, and she has chosen two laces in different colours."
+After: a1's second paragraph begins "To find the right amount of lace, find the perimeter of the quilt: add the lengths of all its sides." then keeps "Perimeter means the length of a shape's border" and adds that the perimeter is just the lace needed for the whole border.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before answer matched the live pack exactly (125 chars); after answer is the 100-character perimeter sentence above.
+Looked at: live pack `mathematics-g5-ch11-l1-chk` still carries the story-only reveal, so the defect is live as filed; #612 open, next after #623 (design hook photo) and the fixed #624/#625/#627–#629 in the newest verify/handoff.
+Facts 1.4/1.7/1.8 (lace covers the entire border; perimeter is border length, p.142) unchanged and still cited; adding side lengths is the lesson's own worked method, no new fact, number or unit.
+JSON diff scope: only activities[0] body differs; old file re-dump is byte-identical, so formatting is preserved; no `work/plain/mathematics-g5.json` exists to override the wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #623 (design hook photo), #613–#616, #619, #620 and older open defects.
+
+
+## Terry drop 2026-12-28-fix-science-g7 - 2026-12-28T00:20:21Z (commit 1880bf9b)
+files: work/science-g7/ch07/ship/1.json
+# Fix #613 — science-g7 ch7-l1 checkpoint now asks the hook question
+Changed one card only: `ch7-l1-a1` ("Heat Around Us") in `work/science-g7/ch07/ship/1.json`; no other activity differs, count stays 9.
+Before: checkpoint prompted "In your own words: Heat Around Us" and revealed "The Sun is the main source of heat and light for us on Earth. Kerala is nearer the equator than Sikkim."
+Cause: the hook "Why can two places feel so different in the same winter?" shares no content word with a1's body, so `checkpoint_text.choose()` fell back to the section title.
+After: a1 adds "Two places can feel different in the same winter because the place nearer the equator, like Kerala, is generally hot." and splits conduction into its own paragraph; every original sentence is kept.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before prompt/answer matched the live pack exactly.
+After prompt is the hook question and the answer is that 117-character nearer-the-equator sentence; points unchanged.
+Looked at: live pack `science-g7-ch7-l1-chk` still carries the section-title prompt, so the defect is live as filed; #613 open, next after the pending #612 drop and fixed #624/#625/#627–#629.
+No new fact, number or unit: nearer the equator and generally hot are a1's own sentences (src ch7 p.89); no `work/plain/science-g7.json` exists to override the wording.
+JSON diff scope: only activities[0] body differs; old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #612 (drop pending), #614–#616, #619, #620, #623 (design hook photo) and older open defects.
+
