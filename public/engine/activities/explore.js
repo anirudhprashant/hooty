@@ -89,6 +89,9 @@ export default {
       const at = when.indexOf(want);
       return at >= 0 && !/[0-9.]/.test(when.charAt(at + want.length) || ' ');
     });
+    // Which earned row the panel has already been scrolled for, so a later repaint (a driver-slider move)
+    // does not yank the panel back after the child has scrolled on to the next challenge themselves.
+    let scrolledFor = -1;
     const paintTasks = () => {
       const left = tasks.findIndex((t) => !t.done);
       const aimed = keyed ? aimAt(v[driver]) : -1;
@@ -131,7 +134,30 @@ export default {
       root.classList.remove('is-tight');
       if (left < 0 && root.scrollHeight > root.clientHeight + 1) root.classList.add('is-tight');
       // A row that has just ticked can land under the panel's edge; bring the line the child just earned into view.
-      if (list.scrollHeight > list.clientHeight + 2) list.querySelector('.explore__task.is-now')?.scrollIntoView({ block: 'nearest' });
+      // Scrolling the *next* row into view instead did the opposite on a two-challenge card: the panel (87 px,
+      // 129 px of rows on science-g8-ch4-l1) scrolled 42 px to show the next challenge whole and sliced the
+      // earned sentence in half under the panel's top edge (#565). So the earned row is the one kept whole:
+      // if it is already whole, the panel does not move and the foot fade says the next challenge is below;
+      // if it is cut, the panel scrolls just enough to set its top inside the edge. Only the panel scrolls,
+      // never the page, and only once per earned row. On a many-challenge card the earned rows are tucked
+      // away, so there the current row is the one brought into view, as before.
+      if (list.scrollHeight > list.clientHeight + 2 && justDone !== scrolledFor) {
+        const done = [...list.querySelectorAll('.explore__task.is-done:not(.is-tucked)')];
+        const earned = justDone >= 0 ? done[done.length - 1] : null;
+        const row = earned || list.querySelector('.explore__task.is-now');
+        if (row) {
+          if (earned) scrolledFor = justDone;
+          const panel = list.getBoundingClientRect(), box = row.getBoundingClientRect();
+          if (earned) {
+            if (box.top < panel.top + 6 || box.height > panel.height - 6) list.scrollTop += box.top - panel.top - 6;
+            else if (box.bottom > panel.bottom) list.scrollTop += box.bottom - panel.bottom;
+          } else if (box.bottom > panel.bottom) {
+            list.scrollTop += Math.min(box.bottom - panel.bottom + 10, box.top - panel.top - 6);
+          } else if (box.top < panel.top + 6) {
+            list.scrollTop += box.top - panel.top - 6;
+          }
+        }
+      }
       requestAnimationFrame(markCut);
     };
     // A widget can say which controls belong to the current position of another one ("the meaning choice belongs to
