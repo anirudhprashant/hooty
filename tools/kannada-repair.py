@@ -574,6 +574,17 @@ def tidy(text):
     # work/qa/kannada-overrides.json for page text.
     text = re.sub(r'([‘“])\s+(?=[\u0C80-\u0CFF])', r'\1', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF])\s+([’”])', r'\1', text)
+    # A space inside a bracket is the same glyph-run gap: of the brackets in the twenty books' cuts,
+    # 1,263 opening brackets sit tight against the Kannada word they open and only three have a space
+    # after them (`( ಕೃಷ್ಣನ ಅರಮನೆ`, `( ಅಷ್ಟು ದೂರ`, `( ನಿಬಿಡ, ನಿಗೂಢ`), and 2,785 closing brackets
+    # sit tight against the last Kannada letter with only three spaced (`(ದಿಗ್ಭ್ರಾಂತಳಾಗಿ )`,
+    # `(ಮಾವಿನಹಣ್ಣು, ..., ಬಾಳೆಹಣ್ಣು )`, and `( ್ರ )`, where the space-before-sign weld below has
+    # already closed the opening gap and left `(್ರ )`). The empty-bracket displays are not touched:
+    # `( )` in the punctuation lessons and tick-box exercises has no Kannada letter on the space's
+    # far side, so neither rule reaches it. Closing the gap adds and drops no letter; the word forms
+    # are overrides in work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'(\()\s+(?=[\u0C80-\u0CFF])', r'\1', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])\s+(\))', r'\1', text)
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
     # which put `ಕುಳಿತಿತು.್ತ` in prose (it is ಕುಳಿತಿತ್ತು); dropping the dot lets swap_marks() put the pair back.
