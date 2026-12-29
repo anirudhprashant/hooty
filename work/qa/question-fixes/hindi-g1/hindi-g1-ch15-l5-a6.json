@@ -1,0 +1,42 @@
+{
+ "book": "hindi-g1",
+ "lesson": "hindi-g1-ch15-l5",
+ "id": "hindi-g1-ch15-l5-a6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "कौन-सा शब्द 'ख' से शुरू होता है?",
+  "options": [
+   "टोली",
+   "आई",
+   "ढोल",
+   "खेली"
+  ],
+  "answer": 3,
+  "explanation": "'खेली' शब्द 'ख' से शुरू होता है।",
+  "why": {
+   "आई": "Choosing the first listed word assumes it opens with ख, while its actual opening letter is आ.",
+   "ढोल": "The drum word opens with ढ, whereas the needed opening letter ख appears at the start of another word.",
+   "टोली": "This treats the group word as starting with ख, but its first letter is ट and खेली starts with ख."
+  }
+ },
+ "after": {
+  "prompt": "कौन-सा शब्द ‘ख’ अक्षर से शुरू होता है?",
+  "options": [
+   "टोली",
+   "आई",
+   "ढोल",
+   "खेली"
+  ],
+  "answer": 3,
+  "explanation": "खेली सही है, क्योंकि खेली शब्द का पहला अक्षर ‘ख’ है, इसलिए यही शब्द ‘ख’ से शुरू होता है, जबकि बाकी शब्द अलग अक्षरों से शुरू होते हैं।",
+  "why": {
+   "टोली": "टोली ‘ट’ से शुरू होता है, ‘ख’ से नहीं, इसलिए यह सही शब्द नहीं है।",
+   "आई": "आई ‘आ’ से शुरू होता है, ‘ख’ से नहीं, इसलिए यह सही शब्द नहीं है।",
+   "ढोल": "ढोल ‘ढ’ से शुरू होता है, ‘ख’ से नहीं, इसलिए यह सही शब्द नहीं है।"
+  }
+ },
+ "why": "Old feedback only restated the word; new feedback checks each word's first letter."
+}

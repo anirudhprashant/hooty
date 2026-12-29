@@ -1,0 +1,42 @@
+{
+ "book": "english-g1",
+ "lesson": "english-g1-ch7-l1",
+ "id": "english-g1-ch7-l1-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "You got idli. You see chutney in the lunch box. You smile. Why are you happy?",
+  "options": [
+   "Idli is eaten with chutney.",
+   "Idli is eaten with poori.",
+   "Idli is eaten with fruits.",
+   "Idli is eaten with sabzi."
+  ],
+  "answer": 0,
+  "explanation": "Right: idli and chutney go together.",
+  "why": {
+   "Idli is eaten with sabzi.": "Wrong: sabzi goes with roti, not idli.",
+   "Idli is eaten with fruits.": "Wrong: you mixed up fruits and chutney.",
+   "Idli is eaten with poori.": "Wrong: poori goes with aloo sabzi, not idli."
+  }
+ },
+ "after": {
+  "prompt": "You see idli and chutney in your lunch box. Why do you smile?",
+  "options": [
+   "Idli goes well with chutney.",
+   "Idli goes well with poori.",
+   "Idli goes well with fruits.",
+   "Idli goes well with sabzi."
+  ],
+  "answer": 0,
+  "explanation": "Idli with chutney is right because idli goes with chutney, while poori goes with aloo sabzi and sabzi goes with roti.",
+  "why": {
+   "Idli goes well with poori.": "Poori goes with aloo sabzi, not with idli.",
+   "Idli goes well with fruits.": "Fruits are in a lunch box, but chutney goes with idli.",
+   "Idli goes well with sabzi.": "Sabzi goes with roti, while chutney goes with idli."
+  }
+ },
+ "why": "Old feedback restated the pair; new card explains the matching foods and each wrong pair."
+}
