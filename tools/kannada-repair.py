@@ -585,6 +585,27 @@ def tidy(text):
     # are overrides in work/qa/kannada-overrides.json for page text.
     text = re.sub(r'(\()\s+(?=[\u0C80-\u0CFF])', r'\1', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF])\s+(\))', r'\1', text)
+    # A quotation mark facing the wrong way is the same glyph set in its other dress, and its place
+    # says which end it is: in the twenty books' cuts 3,169 `‘` sit tight before a Kannada letter and
+    # 3,077 `’` tight after one, 1,489 `“` before and 810 `”` after, and the double opening mark is
+    # `‘‘` 136 times before a Kannada letter. Against those stand twelve turned round: five `’` in
+    # opening place, after a space or comma and before a Kannada word that a `’` then closes
+    # (`‘ಅ’, ’ಆ’-ಕಾರಗಳ`, `’ಕಾನೂನು ಹೆಗ್ಗಡಿತಿ’`, `’ಸಮೂಹ’` in a row of `‘…’` titles), one `”` the same
+    # way (`ಹೇಳಿದನು: ”ಒಬ್ಬ ತರುಣ`), four `‘` in closing place, tight after a Kannada word and before
+    # a comma or the line's end where a `‘` opened the title (`‘ತನ್ನಾದೇವಿ‘, ‘ಗುಬ್ಬಿ’`,
+    # `‘ಚೆನ್ನಭೈರಾದೇವಿ‘`), and two `‘’` before a Kannada word (`‘’ಸಕ್ಕದಮಂ`, `‘’ಹರನೆಂಬುದೇ`), the
+    # double opening mark with its second stroke turned. The place is what proves each one, so the
+    # rules key on it and reach nothing else: a `’` tight after a Kannada letter is a closing mark or
+    # a suffix (`‘ಗುಣಿತಾಕ್ಷರ’ಗಳು`, 155 of them) and is not touched, a closing mark glued to the next
+    # word (`?”ಎಂದನು`, `’’ಎಂದರು`) follows punctuation, not a space or comma, a `‘` tight after a
+    # Kannada letter and before one is a nested opening (`ದಿಂದ‘ಳ’`, `ಗಿರಿಯ‘ಹೂಮನೆ’`), and the symbol
+    # display `(‘’…………”)` has no Kannada letter after the pair. Turning the mark round adds and
+    # drops no letter; the twelve word forms are overrides in work/qa/kannada-overrides.json for
+    # page text.
+    text = re.sub(r'‘’(?=[\u0C80-\u0CFF])', '‘‘', text)
+    text = re.sub(r'(^|[\s,;:(\[])’(?=[\u0C80-\u0CFF])', r'\1‘', text)
+    text = re.sub(r'(^|[\s,;:(\[])”(?=[\u0C80-\u0CFF])', r'\1“', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])‘(?=[\s,.;:!?)\]]|$)', '’', text)
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
     # which put `ಕುಳಿತಿತು.್ತ` in prose (it is ಕುಳಿತಿತ್ತು); dropping the dot lets swap_marks() put the pair back.
