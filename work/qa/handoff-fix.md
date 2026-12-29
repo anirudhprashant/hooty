@@ -473,3 +473,34 @@ JSON diff scope: text-only replacements, every file parses, no structure, answer
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #616, #619, #620, #623 (design hook photo) and older open defects.
 
+
+## Terry drop 2026-12-28-fix-hindi-g3-3 - 2026-12-29T00:20:19Z (commit df3f7d5a)
+files: work/hindi-g3/ch02/explore.json, work/hindi-g3/ch02/glossary.json
+# Fix #616 — hindi-g3 ch2-l1 wordlab मेहनत no longer defines itself
+Changed one lesson's wordlab and its glossary source: `work/hindi-g3/ch02/explore.json` lesson 1 and the मेहनत term in `work/hindi-g3/ch02/glossary.json`; no other word, key or count changed.
+Before: मेहनत meant "किसी काम को लगातार मेहनत से करना।" (defined with itself) and its quoted sentence was "चींटी बहुत मेहनती है।", which quotes मेहनती, not the noun.
+After: meaning "किसी काम में पूरी कोशिश करना।" in meanings[1], the task's `then` line and the glossary term; quoted sentence is the poem line "मेहनत ही पूजा है प्रभु की," (glossary src ch2 p.9), which contains मेहनत.
+Measured: old meaning 2→0 in explore.json and 1→0 in glossary.json, new meaning 2 and 1; JSON diff scope is exactly those 4 strings, both files parse.
+The new meaning also separates मेहनत from श्रम in the same wordlab ("किसी काम को लगातार करना।"); कोशिश is in `work/qa/hindi-words.txt`.
+Looked at: live pack `hindi-g3` ch2-l1 wordlab carries the circular meaning twice and the मेहनती sentence, and the live glossary carries it once, so #616 is live as filed; it was next after the collected #614/#615 drops.
+Hindi checks: `hindi-scan.py --book hindi-g3` prints "nothing to fix, total: 0 lessons" (rc 0) on the live pack/glossary and on a simulated fixed pack/glossary; `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+No new fact, number or unit; no `work/plain/hindi-g3.json` exists to override the wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #619, #620, #623 (design hook photo) and older open defects.
+
+
+## Terry drop 2026-12-29-fix-mathematics-g4 - 2026-12-29T00:20:21Z (commit a76e39ff)
+files: work/mathematics-g4/ch02/ship/1.json
+# Fix #619 — mathematics-g4 ch2-l1 checkpoint now answers the tree-from-above hook
+Changed one card only: `ch2-l1-a1` ("Different Views and Drawings") in `work/mathematics-g4/ch02/ship/1.json`; no other activity differs, count stays 11.
+Before: hook asked "What might a tree look like from above?" and revealed "Jagat asks the children to hide, and he will find them. Bholu is amazed by the tree from the top.", with "Jagat asks the children to hide." as the first tick point.
+After: a1's body splits after the front-picture sentence and the second paragraph opens "From above, a tree is seen in its top view, which can look different from its front view."; every original sentence is kept.
+First key point now reads "A tree seen from above is in its top view." (was the hide-and-seek line); the other two points are unchanged.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before prompt/answer/points matched the live pack exactly (97-char reveal).
+After answer is the 89-character top-view sentence above, and the points are top view, kinds of views, and same-brick drawings.
+Looked at: live pack `mathematics-g4-ch2-l1-chk` still carries the hide-and-seek reveal, so the defect is live as filed; #619 open, next after the uncollected #616 drop.
+No new fact, number or unit: Bholu's tree from the top, Jagat's front picture, top/front/side views and different drawings of the same thing are a1's own sentences (src ch2 pp.24-25).
+JSON diff scope: only activities[0] body and keyPoints[0] differ; old file re-dump is byte-identical, so formatting is preserved; no `work/plain/mathematics-g4.json` exists to override the wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #616 (drop pending, uncollected), #620, #623 (design hook photo) and older open defects.
+
