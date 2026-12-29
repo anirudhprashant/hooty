@@ -610,12 +610,12 @@
           "grid",
           "metres"
          ],
-         "prompt": "Ancient city streets were about ______ metres apart from one another.",
+         "prompt": "Ancient streets ran North–South and East–West, about ______ metres apart, so merchants could count units to find shops.",
          "answers": [
           "10"
          ],
-         "hint": "Use the distance stated in the text.",
-         "explanation": "The streets were about 10 metres apart from one another.",
+         "hint": "Think of the spacing given for the ancient street grid.",
+         "explanation": "The missing number is 10 because the ancient streets were about 10 metres apart, and that regular spacing let merchants count units to locate shops.",
          "src": [
           {
            "ch": 1,
@@ -2197,12 +2197,12 @@
           "origin",
           "coordinates"
          ],
-         "prompt": "The origin O has coordinates (0, ______).",
+         "prompt": "The axes meet at the origin O, whose coordinates are (0, ______).",
          "answers": [
           "0"
          ],
-         "hint": "Both coordinates of the origin are the same.",
-         "explanation": "The origin O has coordinates (0, 0).",
+         "hint": "The origin is where both axes cross, so neither coordinate moves.",
+         "explanation": "The missing number is 0 because the origin is where the axes meet, so it is no distance along either axis and both coordinates are zero.",
          "src": [
           {
            "ch": 1,
@@ -2211,6 +2211,37 @@
          ],
          "anchor": "mathematics-g9-ch1-l3-a1",
          "focus": 1
+        },
+        {
+         "type": "mcq",
+         "id": "mathematics-g9-ch1-l3-a3",
+         "difficulty": 1,
+         "tags": [
+          "x-axis",
+          "horizontal line"
+         ],
+         "prompt": "Choose the line called the x-axis.",
+         "options": [
+          "The horizontal line",
+          "The vertical line",
+          "The positive line",
+          "The number line"
+         ],
+         "answer": 0,
+         "explanation": "The x-axis is the chosen horizontal line.",
+         "src": [
+          {
+           "ch": 1,
+           "p": 3
+          }
+         ],
+         "why": {
+          "The vertical line": "This treats the upright axis as the x-axis, but the vertical one is the y-axis.",
+          "The number line": "This assumes the earlier one-dimensional number line is the x-axis, though the x-axis is one of two lines at right angles.",
+          "The positive line": "Both axes have a positive direction, so positivity alone cannot single out the horizontal x-axis."
+         },
+         "anchor": "mathematics-g9-ch1-l3-a1",
+         "focus": 0
         },
         {
          "type": "fillblank",
@@ -2460,30 +2491,6 @@
           "Stop at G."
          ],
          "explanation": "Point G is 4.5 units below O, so its coordinates are (0, -4.5).",
-         "src": [
-          {
-           "ch": 1,
-           "p": 3
-          },
-          {
-           "ch": 1,
-           "p": 4
-          }
-         ],
-         "anchor": "mathematics-g9-ch1-l3-a1",
-         "focus": 2
-        },
-        {
-         "type": "truefalse",
-         "id": "mathematics-g9-ch1-l3-a8",
-         "difficulty": 3,
-         "tags": [
-          "point G",
-          "negative distances"
-         ],
-         "prompt": "Point G is 4.5 units above O.",
-         "answer": false,
-         "explanation": "Point G is below O. Its coordinates are (0, -4.5).",
          "src": [
           {
            "ch": 1,
@@ -8172,12 +8179,12 @@
           "solution"
          ],
          "title": "Find the missing number",
-         "prompt": "The two numbers in the equation are 27 and ______.",
+         "prompt": "The numbers satisfy x + (x + 10) = 64 and differ by 10. If the smaller is 27, the larger is ______.",
          "answers": [
           "37"
          ],
-         "hint": "Use x + (x + 10) = 64.",
-         "explanation": "The equation has the two numbers 27 and 37.",
+         "hint": "Add the gap of 10 to the smaller number.",
+         "explanation": "The larger number is 37 because it must be 10 more than 27, and checking gives 27 + 37 = 64, which satisfies the equation.",
          "src": [
           {
            "ch": 2,
@@ -8189,7 +8196,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch2-l2-a7",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -8750,20 +8757,20 @@
           "deep",
           "solve"
          ],
-         "prompt": "Two number cards satisfy x + (x + 10) = 64. The larger card is 10 more. Which pair can be the values?",
+         "prompt": "Two number cards differ by 10 and satisfy x + (x + 10) = 64. Which pair fits both conditions?",
          "options": [
-          "27 and 27",
-          "27 and 37",
-          "37 and 37",
-          "64 and 64"
+          "37 and 37, with equal cards",
+          "27 and 27, with equal cards",
+          "27 and 37, gap of 10",
+          "64 and 64, with equal cards"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "27 and 27": "Both cards are equal, so neither is 10 more.",
-          "37 and 37": "Both cards are equal, so neither is 10 more.",
-          "64 and 64": "These cards have no gap of 10 between them."
+          "27 and 27, with equal cards": "Equal cards have no gap of 10, so the second condition fails.",
+          "37 and 37, with equal cards": "Equal cards have no gap of 10, and their total is also too large.",
+          "64 and 64, with equal cards": "These cards are equal and already far exceed the required total."
          },
-         "explanation": "The values 27 and 37 total 64, and 37 is 10 more.",
+         "explanation": "The pair 27 and 37 works because 27 + 37 = 64 and 37 is exactly 10 more than 27, so both conditions hold together.",
          "f": [
           "2.7",
           "2.8",
@@ -8784,7 +8791,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch2-l2-a7",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -9048,12 +9055,13 @@
           "linear"
          ],
          "title": "Find the degree",
-         "prompt": "The polynomial 2n – 1 is linear because its degree is ______.",
+         "prompt": "The polynomial 2n – 1 is linear because the highest power of n, its degree, is ______.",
          "answers": [
-          "one"
+          "one",
+          "1"
          ],
-         "hint": "Look for the degree given with this polynomial.",
-         "explanation": "The polynomial 2n – 1 has degree 1, so it is linear.",
+         "hint": "Look at the power of n in the term 2n.",
+         "explanation": "The degree is one because n appears only to the first power in 2n – 1, and a polynomial of degree one is linear.",
          "src": [
           {
            "ch": 2,
@@ -11358,9 +11366,9 @@
           "fixed fee",
           "data"
          ],
-         "prompt": "The telecom company's fixed monthly fee changes for each GB of data used.",
+         "prompt": "In the telecom bill, using more GB raises the fixed monthly fee itself.",
          "answer": false,
-         "explanation": "The fixed fee stays separate from the additional charge for each GB.",
+         "explanation": "This is false because the fixed monthly fee stays fixed, while the extra amount for each GB used is charged separately on top of it.",
          "src": [
           {
            "ch": 2,
@@ -15273,20 +15281,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "A child puts one pebble beside each cow. Why is this one-to-one correspondence?",
+         "prompt": "A herder puts exactly one pebble beside each cow, with no pebble shared. Why is this one-to-one correspondence?",
          "options": [
-          "One pebble matches every cow in the herd together.",
-          "Each cow has a pebble, but one pebble may match two cows.",
-          "The pebbles are counted without matching them to any cows.",
-          "Each pebble matches one cow, and each cow matches one pebble."
+          "Each cow has a pebble, but pebbles may be shared.",
+          "Pebbles are counted without matching them to cows.",
+          "Each pebble and each cow has exactly one partner.",
+          "One pebble matches the whole herd of cows together."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "One pebble matches every cow in the herd together.": "This mistakes one pebble for a match with the whole herd.",
-          "Each cow has a pebble, but one pebble may match two cows.": "This breaks the rule that each cow needs its own pebble.",
-          "The pebbles are counted without matching them to any cows.": "This counts pebbles without matching objects one to one."
+          "One pebble matches the whole herd of cows together.": "One pebble for the whole herd is not a match for each cow.",
+          "Each cow has a pebble, but pebbles may be shared.": "Sharing a pebble means one pebble matches more than one cow.",
+          "Pebbles are counted without matching them to cows.": "Counting alone does not pair each pebble with a cow."
          },
-         "explanation": "Every pebble and cow has one partner.",
+         "explanation": "It is one-to-one because each pebble is matched with exactly one cow and each cow is matched with exactly one pebble, so nothing is shared or left out.",
          "f": [
           "1.2"
          ],
@@ -15297,7 +15305,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch3-l1-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -17202,20 +17210,20 @@
           "deep",
           "correct"
          ],
-         "prompt": "Positive natural numbers, their negative counterparts, and zero form the integers. A child says debts are not integers. Which response corrects the child?",
+         "prompt": "Debts are negative numbers and fortunes are positive numbers. A child says debts cannot be integers. Which reply is correct?",
          "options": [
-          "Debts are integers because they are negative counterparts of positive natural numbers.",
-          "Debts are not integers because positive natural numbers exclude negative numbers.",
-          "Debts and fortunes are separate because zero belongs to neither.",
-          "Debts become integers only after zero is added to each amount."
+          "Debts are outside the integers because zero separates them.",
+          "Debts are integers, as negative counterparts count.",
+          "Debts are integers only after they turn into fortunes.",
+          "Debts become integers only when zero is added to them."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Debts are not integers because positive natural numbers exclude negative numbers.": "This wrongly believes natural numbers exclude their negative counterparts.",
-          "Debts become integers only after zero is added to each amount.": "This wrongly thinks debts need zero added before becoming integers.",
-          "Debts and fortunes are separate because zero belongs to neither.": "This wrongly treats fortunes, debts, and zero as unrelated sets."
+          "Debts are outside the integers because zero separates them.": "Zero belongs with the integers; it does not push debts outside them.",
+          "Debts become integers only when zero is added to them.": "Adding zero changes nothing, so it cannot change what a debt is.",
+          "Debts are integers only after they turn into fortunes.": "A debt stays negative; it does not need to become a fortune."
          },
-         "explanation": "Debts are the negative counterparts included among the integers.",
+         "explanation": "Debts are integers because the integers include positive natural numbers, their negative counterparts and zero, and a debt is one of those negative counterparts.",
          "f": [
           "3.5",
           "3.6",
@@ -19727,9 +19735,9 @@
           "decimals"
          ],
          "title": "Irrational decimal patterns",
-         "prompt": "An irrational decimal never ends and never repeats.",
-         "answer": true,
-         "explanation": "An irrational decimal has no end and no repeating pattern.",
+         "prompt": "A decimal that never ends and never repeats can still be a rational number.",
+         "answer": false,
+         "explanation": "This is false because rational decimals terminate or repeat, so a decimal that never ends and never repeats must be irrational instead.",
          "src": [
           {
            "ch": 3,
@@ -20074,20 +20082,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A decimal never ends or repeats. What kind of number is it?",
+         "prompt": "A decimal goes on forever with no repeating pattern. How should this number be classified?",
          "options": [
-          "It is irrational, because this decimal never ends or repeats.",
-          "It is rational, because the remainder is always nonzero.",
-          "It cannot be placed on the real number line at all.",
-          "It is rational, because long division has not stopped yet."
+          "Rational, because long division has not stopped yet.",
+          "Rational, because every decimal must repeat eventually.",
+          "Outside the reals, because it cannot sit on the line.",
+          "Irrational, because its decimal never ends or repeats."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "It is rational, because long division has not stopped yet.": "This confuses continuing division with a repeating rational decimal.",
-          "It is rational, because the remainder is always nonzero.": "This wrongly assumes that any nonzero remainder makes a number rational.",
-          "It cannot be placed on the real number line at all.": "This wrongly thinks irrational numbers are outside the real number line."
+          "Rational, because long division has not stopped yet.": "Continuing division alone does not make a decimal rational; repetition matters.",
+          "Rational, because every decimal must repeat eventually.": "This decimal never repeats, so that claim cannot hold here.",
+          "Outside the reals, because it cannot sit on the line.": "Irrational numbers are real numbers, so they do lie on the line."
          },
-         "explanation": "Irrational decimals never end or repeat.",
+         "explanation": "It is irrational because irrational decimals never end and never repeat, whereas rational decimals either terminate or settle into a repeating pattern.",
          "f": [
           "6.7",
           "6.8",
@@ -27721,20 +27729,20 @@
           "deep",
           "correct misconception"
          ],
-         "prompt": "A child draws a circular hoop. You say every straight piece between edge points is a diameter. What is the best correction?",
+         "prompt": "A segment joins two points on a circle but misses the centre. Why is it not a diameter?",
          "options": [
-          "Only a segment passing through the centre can be a diameter.",
-          "A chord cannot have both ends lying on the circle.",
-          "Every segment with two edge ends must be a radius.",
-          "A diameter must have one end exactly at the centre."
+          "It is a radius because both of its ends touch the circle.",
+          "It is neither because chords cannot join circle points.",
+          "It is a diameter because any chord counts as one.",
+          "Only a chord, since diameters pass through the centre."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Every segment with two edge ends must be a radius.": "This mistake confuses a radius with a segment between edge points.",
-          "A diameter must have one end exactly at the centre.": "This mistake thinks a diameter is a centre-to-edge segment.",
-          "A chord cannot have both ends lying on the circle.": "This mistake denies that a chord can join two circle points."
+          "It is a radius because both of its ends touch the circle.": "A radius runs from the centre to the circle, not between two edge points.",
+          "It is a diameter because any chord counts as one.": "Only chords through the centre are diameters; other chords are not.",
+          "It is neither because chords cannot join circle points.": "A chord is exactly a segment joining two points on the circle."
          },
-         "explanation": "A diameter is a chord through the centre.",
+         "explanation": "It is only a chord because a diameter is a special chord that passes through the centre, and this segment joins two circle points without doing so.",
          "f": [
           "1.8",
           "1.9"
@@ -29624,9 +29632,9 @@
           "midpoint"
          ],
          "title": "Perpendicular and Midpoint",
-         "prompt": "A perpendicular from the centre bisects the chord it meets.",
+         "prompt": "A line from the centre perpendicular to a chord meets the chord at its midpoint.",
          "answer": true,
-         "explanation": "A perpendicular from the centre to a chord divides it into equal halves.",
+         "explanation": "This is true because a perpendicular from the centre bisects the chord it meets, so it cuts the chord into two equal halves at its midpoint.",
          "src": [
           {
            "ch": 5,
@@ -32241,20 +32249,20 @@
           "deep",
           "correct misconception"
          ],
-         "prompt": "A student says cyclic quadrilaterals have equal opposite angles. Which explanation corrects this?",
+         "prompt": "In a cyclic quadrilateral, one opposite angle is much larger than the other. What must still be true?",
          "options": [
-          "Opposite angles add to 180°, so equality is not guaranteed.",
-          "The angles inside the circle must be equal.",
-          "A cyclic quadrilateral cannot have equal opposite angles.",
-          "Equal angles mean the four points lie on separate circles."
+          "The opposite angles must still add up to 180°.",
+          "The four vertices must lie on separate circles.",
+          "The larger angle must equal the other three.",
+          "The opposite angles must still be exactly equal."
          ],
          "answer": 0,
          "why": {
-          "Equal angles mean the four points lie on separate circles.": "This wrongly treats equal angles as proof of separate circles.",
-          "The angles inside the circle must be equal.": "This confuses interior angles with the opposite-angle rule.",
-          "A cyclic quadrilateral cannot have equal opposite angles.": "This wrongly treats equality as impossible under the rule."
+          "The opposite angles must still be exactly equal.": "Equality is possible sometimes, but the rule fixes the sum, not equality.",
+          "The four vertices must lie on separate circles.": "Cyclic means all four vertices lie on one circle, not separate ones.",
+          "The larger angle must equal the other three.": "No such rule is given; only opposite pairs have the fixed sum."
          },
-         "explanation": "The rule requires a 180° sum, not guaranteed equality.",
+         "explanation": "The opposite angles must still add up to 180° because that fixed sum is the cyclic quadrilateral rule, so the two angles need not be equal to each other.",
          "f": [
           "6.7",
           "6.9"
@@ -33273,15 +33281,15 @@
           "distance",
           "border"
          ],
-         "prompt": "What does perimeter describe?",
+         "prompt": "You walk once all the way around a garden fence and measure that walk. What have you measured?",
          "options": [
-          "The space inside its border",
-          "The distance between two corners",
-          "The total distance around its border",
-          "The distance across its middle"
+          "The total distance around the garden border",
+          "The straight distance across the garden middle",
+          "The space enclosed inside the garden fence",
+          "The distance from one corner to another"
          ],
-         "answer": 2,
-         "explanation": "Perimeter is the total distance around the border of any shape.",
+         "answer": 0,
+         "explanation": "You have measured the perimeter because perimeter is the total distance around a shape's border, which is exactly the walk along the whole fence.",
          "src": [
           {
            "ch": 6,
@@ -33289,9 +33297,9 @@
           }
          ],
          "why": {
-          "The distance across its middle": "This treats perimeter as reaching across the shape, while perimeter is the distance around its border.",
-          "The space inside its border": "This measures the space enclosed, but perimeter is the distance along the shape's border.",
-          "The distance between two corners": "This picks one route between corners, while perimeter goes all the way around the border."
+          "The space enclosed inside the garden fence": "That enclosed space is area, not the distance around the border.",
+          "The distance from one corner to another": "One corner-to-corner distance covers only part of the border.",
+          "The straight distance across the garden middle": "Crossing the middle does not follow the border all the way round."
          },
          "anchor": "mathematics-g9-ch6-l1-a1",
          "focus": 0
@@ -33515,6 +33523,38 @@
          "focus": -1
         },
         {
+         "type": "mcq",
+         "id": "mathematics-g9-ch6-l1-a5",
+         "difficulty": 2,
+         "tags": [
+          "rectangle",
+          "formula",
+          "perimeter"
+         ],
+         "prompt": "A rectangle has length a and width b. Why is its perimeter written as 2(a + b) units?",
+         "options": [
+          "Because length plus width is counted twice over",
+          "Because only one length and one width are counted",
+          "Because three copies of the sum are counted",
+          "Because four copies of the sum are counted"
+         ],
+         "answer": 0,
+         "explanation": "The perimeter is 2(a + b) units because going around the rectangle counts the length and width twice, once on each pair of opposite sides.",
+         "src": [
+          {
+           "ch": 6,
+           "p": 119
+          }
+         ],
+         "why": {
+          "Because only one length and one width are counted": "That counts half the border and misses the opposite sides.",
+          "Because three copies of the sum are counted": "Three copies would count more sides than the rectangle has.",
+          "Because four copies of the sum are counted": "Four copies double-counts the whole border of the rectangle."
+         },
+         "anchor": "mathematics-g9-ch6-l1-a1",
+         "focus": -1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g9-ch6-l1-a6",
          "difficulty": 2,
@@ -33565,38 +33605,6 @@
          ],
          "anchor": "mathematics-g9-ch6-l1-a1",
          "focus": 2
-        },
-        {
-         "type": "mcq",
-         "id": "mathematics-g9-ch6-l1-a5",
-         "difficulty": 2,
-         "tags": [
-          "rectangle",
-          "formula",
-          "perimeter"
-         ],
-         "prompt": "A rectangle has length a and width b. Which formula gives its perimeter?",
-         "options": [
-          "a + b units",
-          "4(a + b) units",
-          "2(a + b) units",
-          "3(a + b) units"
-         ],
-         "answer": 2,
-         "explanation": "The rectangle perimeter formula is 2(a + b) units.",
-         "src": [
-          {
-           "ch": 6,
-           "p": 119
-          }
-         ],
-         "why": {
-          "4(a + b) units": "This counts both a and b twice over and then doubles again; a rectangle's perimeter is 2(a + b) units.",
-          "a + b units": "This adds just one length and one width, while a rectangle's perimeter is 2(a + b) units.",
-          "3(a + b) units": "This uses three copies of the sum, but a rectangle's perimeter is 2(a + b) units."
-         },
-         "anchor": "mathematics-g9-ch6-l1-a1",
-         "focus": -1
         },
         {
          "type": "fillblank",
@@ -41695,20 +41703,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "After repeated coin tosses, a child uses the observed share of heads. Which measure does this represent?",
+         "prompt": "After many coin tosses, a child reports the share of tosses that actually landed heads. Which measure is this?",
          "options": [
-          "The theoretical chance of heads.",
-          "The relative frequency of heads.",
-          "The outcome count of tails.",
-          "The sample space of heads."
+          "The sample space, listing every possible outcome",
+          "The theoretical chance, assuming equal likelihood",
+          "The outcome count, counting only tails observed",
+          "The relative frequency, from observed tosses"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The theoretical chance of heads.": "Theoretical probability assumes equal likelihood rather than using observed data.",
-          "The sample space of heads.": "The sample space contains every possible outcome, not an observed share.",
-          "The outcome count of tails.": "This counts tails instead of describing the observed share of heads."
+          "The theoretical chance, assuming equal likelihood": "Theoretical probability assumes equal likelihood instead of using observed results.",
+          "The sample space, listing every possible outcome": "The sample space lists outcomes; it is not a share of tosses.",
+          "The outcome count, counting only tails observed": "Counting tails does not give the observed share of heads."
          },
-         "explanation": "Relative frequency uses actual data from repeated experiments.",
+         "explanation": "This is the relative frequency because it is worked out from how often heads actually happened in repeated tosses, rather than from assuming equal likelihood.",
          "f": [
           "3.2",
           "3.3",
@@ -41734,7 +41742,7 @@
           }
          ],
          "anchor": "mathematics-g9-ch7-l3-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -50834,20 +50842,20 @@
           "deep",
           "fractal growth"
          ],
-         "prompt": "Each of 9 black triangles is replaced by three smaller triangles. How many black triangles appear next?",
+         "prompt": "Each of 9 black triangles is replaced by three smaller black triangles. How many appear at the next stage?",
          "options": [
-          "27 black triangles",
-          "1 black triangle",
-          "3 black triangles",
-          "9 black triangles"
+          "27 black triangles, all nine replaced",
+          "9 black triangles, unchanged from before",
+          "3 black triangles, from just one triangle",
+          "18 black triangles, from adding nine more"
          ],
          "answer": 0,
          "why": {
-          "1 black triangle": "This counts one triangle instead of replacing all nine.",
-          "3 black triangles": "This keeps an earlier stage instead of finding the next stage.",
-          "9 black triangles": "This keeps the current count instead of replacing every triangle."
+          "9 black triangles, unchanged from before": "This keeps the old count and ignores the replacement step.",
+          "3 black triangles, from just one triangle": "This counts the replacement of only one of the nine triangles.",
+          "18 black triangles, from adding nine more": "Adding nine is not the rule; every triangle becomes three."
          },
-         "explanation": "Each of 9 triangles makes 3, giving 27 triangles.",
+         "explanation": "There are 27 black triangles because each of the nine triangles is replaced by three smaller ones, so nine groups of three make the next stage.",
          "f": [
           "6.11",
           "6.12"
@@ -54248,20 +54256,20 @@
           "deep",
           "generalise"
          ],
-         "prompt": "The proposition about multiples of 6 is true. Its converse says every multiple of 3 is a multiple of 6. What should a student remember?",
+         "prompt": "Every multiple of 6 is a multiple of 3. Does reversing this statement keep it true?",
          "options": [
-          "A converse is true whenever it sounds reversed.",
-          "A true proposition always makes its converse true.",
-          "A false proposition cannot have a true converse.",
-          "A true proposition does not make its converse true."
+          "No, because 3 is a multiple of 3 but not of 6.",
+          "Yes, because multiples of 3 are all multiples of 6.",
+          "No, because no multiple of 6 is a multiple of 3.",
+          "Yes, because a true proposition always reverses truly."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "A true proposition always makes its converse true.": "This assumes that reversing a true statement keeps it true.",
-          "A converse is true whenever it sounds reversed.": "This judges a converse by its wording, not its meaning.",
-          "A false proposition cannot have a true converse.": "It wrongly says a false proposition cannot have a true converse."
+          "Yes, because a true proposition always reverses truly.": "Reversing a true statement does not guarantee the converse is true.",
+          "Yes, because multiples of 3 are all multiples of 6.": "The number 3 is a multiple of 3 but not of 6.",
+          "No, because no multiple of 6 is a multiple of 3.": "Multiples of 6 are multiples of 3; that part is true."
          },
-         "explanation": "The number 3 breaks the stated converse.",
+         "explanation": "No, because the converse claims every multiple of 3 is a multiple of 6, yet 3 itself is a multiple of 3 and not a multiple of 6.",
          "f": [
           "2.3",
           "2.4",
@@ -85718,20 +85726,20 @@
           "deep",
           "volume"
          ],
-         "prompt": "A cube-shaped box has length, width, and height equal to a. Which calculation counts the unit cubes inside?",
+         "prompt": "A cube has length, width and height all equal to a. Which calculation counts the unit cubes inside it?",
          "options": [
-          "Use a + a + a, by adding the three equal sides.",
-          "Use 6a, by multiplying one side by six faces.",
-          "Use 6a², because this counts the outside faces.",
-          "Use a³, because cube volume counts the unit cubes."
+          "a³, multiplying the three equal dimensions",
+          "6a, multiplying one side by the six faces",
+          "6a², counting the area of the outside faces",
+          "a + a + a, adding the three equal side lengths"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Use 6a², because this counts the outside faces.": "This gives total surface area, not the number inside.",
-          "Use a + a + a, by adding the three equal sides.": "Adding lengths does not count the unit cubes inside.",
-          "Use 6a, by multiplying one side by six faces.": "Each face uses a² before multiplying by six."
+          "a + a + a, adding the three equal side lengths": "Adding lengths gives a length, not a count of unit cubes.",
+          "6a², counting the area of the outside faces": "That is total surface area, which measures faces rather than inside space.",
+          "6a, multiplying one side by the six faces": "Each face has area a², so this misses a dimension entirely."
          },
-         "explanation": "Multiplying the three equal dimensions gives the cube's volume.",
+         "explanation": "Use a³ because volume counts the unit cubes inside, and for a cube that count comes from multiplying its three equal dimensions, length, width and height.",
          "f": [
           "1.6",
           "1.7",

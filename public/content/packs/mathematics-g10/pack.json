@@ -5269,18 +5269,18 @@
          "context": "At a school study group, a learner is checking square roots of prime numbers. The group says that √p is irrational whenever p is prime. To understand the proof, the group begins with the prime factorisation of a and lists prime factors p1 through pn, which need not be distinct. If a prime p divides a squared, the group uses the factorisation to identify where p appears.",
          "prompt": "A learner tries to prove the case by assuming that √p can be written as a fraction of integers. What should the learner conclude?",
          "options": [
-          "Writing √p with denominator 1 would automatically make it rational.",
-          "A zero denominator may be used, so the learner can claim that √p is rational.",
-          "No integer-over-integer form with a nonzero denominator exists for √p, so the number is irrational.",
-          "√p must be rational whenever prime factors are repeated in the factorisation of a."
+          "A zero denominator may be used to claim √p rational.",
+          "Repeated prime factors make √p rational in the end.",
+          "A denominator of 1 would make √p rational at once.",
+          "No such fraction exists, so √p must be irrational."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Writing √p with denominator 1 would automatically make it rational.": "A denominator of 1 is allowed, but this does not show that such a fraction can be formed.",
-          "√p must be rational whenever prime factors are repeated in the factorisation of a.": "Repeated prime factors do not create a fraction for √p.",
-          "A zero denominator may be used, so the learner can claim that √p is rational.": "The definition requires the denominator to be nonzero."
+          "A denominator of 1 would make √p rational at once.": "That form still needs an integer numerator equal to √p.",
+          "A zero denominator may be used to claim √p rational.": "A rational fraction needs a nonzero denominator.",
+          "Repeated prime factors make √p rational in the end.": "Repeated factors do not create a fraction for √p."
          },
-         "explanation": "This is what irrational means for √p when p is prime.",
+         "explanation": "No such fraction exists, so √p must be irrational, because a rational number must be writable as one integer over a nonzero integer, and the proof shows √p cannot be written that way.",
          "anchor": "mathematics-g10-ch1-l4-t1",
          "focus": -1
         },
@@ -10862,17 +10862,17 @@
          "prompt": "The student needs the zero of y = 2x + 3. What should the student do?",
          "options": [
           "Read the x-coordinate where the line meets the x-axis.",
-          "Use 7 because it appears beside a point on the line.",
-          "Use 2 because the line passes through (2, 7).",
-          "Use −2 because the line passes through (−2, −1)."
+          "Read the y-coordinate where the line meets the y-axis.",
+          "Use the x-coordinate of any labelled point on the line.",
+          "Use the y-coordinate of a labelled point on the line."
          ],
          "answer": 0,
          "why": {
-          "Use −2 because the line passes through (−2, −1).": "The point (−2, −1) is not the x-axis intersection.",
-          "Use 2 because the line passes through (2, 7).": "The point (2, 7) is not the x-axis intersection.",
-          "Use 7 because it appears beside a point on the line.": "The y-coordinate of a labelled point is not its zero."
+          "Use the y-coordinate of a labelled point on the line.": "A labelled point's y-coordinate is not the zero.",
+          "Use the x-coordinate of any labelled point on the line.": "Only the x-axis crossing has y equal to zero.",
+          "Read the y-coordinate where the line meets the y-axis.": "That crossing gives the y-intercept, not the zero."
          },
-         "explanation": "A zero is the x-coordinate of the x-axis intersection.",
+         "explanation": "Read the x-coordinate where the line meets the x-axis, because a zero is the x-value that makes y equal to zero, and that point is exactly where the graph crosses the x-axis.",
          "anchor": "mathematics-g10-ch2-l3-t1",
          "focus": 1
         },
@@ -10997,19 +10997,19 @@
          "context": "A park team uses a quadratic graph to decide when a water sprinkler should switch on along a path. The graph cuts the x-axis at one point, so the two zeroes are equal. The x-coordinate of that point is the only zero. Later, the team changes the quadratic graph so that it lies completely above the x-axis. Its plan must be checked because such a graph does not meet the x-axis at any point.",
          "prompt": "What should the park team do after making the graph lie completely above the x-axis?",
          "options": [
-          "Treat a touching point as a repeated zero.",
-          "Use the zeroes -2, 0 and 2 for the sprinkler plan.",
-          "Check the plan because no x-axis intersection gives a zero.",
-          "Assume there are two zeroes at different points."
+          "Use the old zeroes again for the new sprinkler plan.",
+          "Assume two zeroes hide at two different crossing points.",
+          "Treat the highest point as a repeated zero of it.",
+          "Check the plan, because no crossing means no zero."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Treat a touching point as a repeated zero.": "There is no touching point in this situation.",
-          "Assume there are two zeroes at different points.": "There are also no intersections at different points.",
-          "Use the zeroes -2, 0 and 2 for the sprinkler plan.": "The zeroes -2, 0 and 2 belong to x3 - 4x, not to this quadratic graph."
+          "Treat the highest point as a repeated zero of it.": "A repeated zero still needs the graph to touch the axis.",
+          "Use the old zeroes again for the new sprinkler plan.": "Changing the graph can remove its zeroes entirely.",
+          "Assume two zeroes hide at two different crossing points.": "There are no crossing points when the graph stays above."
          },
-         "explanation": "A graph completely above the x-axis has no zeroes.",
-         "anchor": "mathematics-g10-ch2-l4-w1",
+         "explanation": "Check the plan, because no crossing means no zero: a zero needs a point where the graph meets the x-axis, so a graph lying completely above that axis cannot give any zero at all.",
+         "anchor": "mathematics-g10-ch2-l4-t1",
          "focus": -1
         },
         {
@@ -19941,18 +19941,18 @@
          ],
          "prompt": "A board game allows at most two root cards for a quadratic. A player tries to add a third. What should happen?",
          "options": [
-          "The third card cannot be added because quadratics always have one root.",
-          "The third card can be added because quadratics can have three roots.",
-          "The third card can be added because every factor creates one root.",
-          "The third card cannot be added because a quadratic has at most two roots."
+          "The third card stays out, since two roots is the limit.",
+          "The third card goes in, since quadratics allow three roots.",
+          "The third card goes in, since each factor adds one root.",
+          "The third card stays out, since quadratics have one root."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The third card can be added because quadratics can have three roots.": "It wrongly allows more than two roots for a quadratic equation.",
-          "The third card can be added because every factor creates one root.": "It wrongly treats three factors as possible for one quadratic.",
-          "The third card cannot be added because quadratics always have one root.": "It confuses ‘at most two’ with ‘always one’."
+          "The third card stays out, since quadratics have one root.": "A quadratic may have two roots, not only one.",
+          "The third card goes in, since quadratics allow three roots.": "Three roots would exceed the quadratic limit.",
+          "The third card goes in, since each factor adds one root.": "A quadratic has only two linear factors at most."
          },
-         "explanation": "A quadratic equation can have at most two roots.",
+         "explanation": "The third card stays out, since two roots is the limit, because a quadratic equation can have at most two roots, so a third root card would claim a root that cannot exist.",
          "f": [
           "4.6"
          ],
@@ -33659,18 +33659,18 @@
          ],
          "prompt": "The red path and the blue path are each parallel to the green path. What follows?",
          "options": [
-          "The red path and the blue path must cross each other.",
-          "The red path must be parallel to the green path only.",
-          "The red path and the blue path are parallel to each other.",
-          "The green path can be parallel to another path."
+          "Only the red path stays parallel to the green path.",
+          "The green path may cross both of the other paths.",
+          "The red path and the blue path must cross each other somewhere.",
+          "The red path and blue path are parallel to each other."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "The red path and the blue path must cross each other.": "This wrongly assumes that parallel paths must cross.",
-          "The green path can be parallel to another path.": "This wrongly treats the shared line as the only parallel path.",
-          "The red path must be parallel to the green path only.": "This forgets that the blue path is also parallel to the green path."
+          "The red path and the blue path must cross each other somewhere.": "Sharing a direction means they do not cross.",
+          "Only the red path stays parallel to the green path.": "The question states that both paths are parallel to it.",
+          "The green path may cross both of the other paths.": "Parallel paths do not cross the green path."
          },
-         "explanation": "Lines parallel to the same line are parallel to each other.",
+         "explanation": "The red path and blue path are parallel to each other, because lines that are each parallel to the same line keep the same direction, so they cannot meet each other either.",
          "f": [
           "4.2"
          ],
@@ -38411,20 +38411,20 @@
           "deep",
           "select method"
          ],
-         "prompt": "Two dots sit away from every coordinate axis on a classroom grid.\nTheir horizontal and vertical gaps form a right-angled shape.\nWhich method finds their direct distance?",
+         "prompt": "Two dots sit away from every coordinate axis on a classroom grid. Their horizontal and vertical gaps form a right-angled shape. Which method finds their direct distance?",
          "options": [
-          "Multiply the two gaps, because both are known lengths.",
-          "Add the two gaps, because both are known lengths.",
-          "Subtract the gaps, because one gap is longer.",
-          "Use Pythagoras theorem, because the gaps form a right angle."
+          "Subtract the gaps, because one gap is the longer one.",
+          "Multiply the two gaps, because both lengths are known.",
+          "Use Pythagoras, because the gaps form a right angle.",
+          "Add the two gaps, because both lengths are known here."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Add the two gaps, because both are known lengths.": "It adds the sides instead of using the right-angle rule.",
-          "Multiply the two gaps, because both are known lengths.": "It multiplies the gaps instead of using the right-angle rule.",
-          "Subtract the gaps, because one gap is longer.": "It subtracts the gaps instead of using the right-angle rule."
+          "Multiply the two gaps, because both lengths are known.": "Multiplying lengths gives an area-like product, not a distance.",
+          "Add the two gaps, because both lengths are known here.": "Adding follows the two sides, not the direct route.",
+          "Subtract the gaps, because one gap is the longer one.": "The difference of the gaps is not the hypotenuse."
          },
-         "explanation": "Pythagoras theorem is used when the points are off the axis.",
+         "explanation": "Use Pythagoras, because the gaps form a right angle: the direct distance is the hypotenuse of that right-angled shape, so its square equals the sum of the squares of the two gaps.",
          "f": [
           "2.3"
          ],
@@ -47812,18 +47812,18 @@
          ],
          "prompt": "AB² + BC² = AC² in right triangle ABC. You know AB and AC. How can you find BC?",
          "options": [
-          "Multiply AB² by AC², then take the square root.",
-          "Divide AC² by AB², then take the square root.",
           "Add AB² to AC², then take the square root.",
-          "Subtract AB² from AC², then take the square root."
+          "Subtract AB² from AC², then take the square root.",
+          "Divide AC² by AB², then take the square root.",
+          "Multiply AB² by AC² first, then take the square root."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Add AB² to AC², then take the square root.": "The two side squares are added, so adding AB² cannot isolate BC².",
-          "Multiply AB² by AC², then take the square root.": "The rule adds side squares, but this wrongly multiplies them.",
-          "Divide AC² by AB², then take the square root.": "The rule adds side squares, but this wrongly divides them."
+          "Multiply AB² by AC² first, then take the square root.": "The identity adds squares; it never multiplies them.",
+          "Divide AC² by AB², then take the square root.": "Division does not isolate BC² in this identity.",
+          "Add AB² to AC², then take the square root.": "AB² must move across, so it is subtracted."
          },
-         "explanation": "Rearranging the rule gives BC² = AC² − AB².",
+         "explanation": "Subtract AB² from AC², then take the square root, because rearranging AB² + BC² = AC² gives BC² = AC² − AB², and the square root then turns BC² back into the length BC.",
          "f": [
           "6.3"
          ],
@@ -51701,17 +51701,17 @@
          "prompt": "The ladder is 4.28 metres long and starts at 60°. The foot moves farther away; the top stays still. What changes?",
          "options": [
           "The angle with the ground becomes smaller.",
-          "The ladder’s length must become longer.",
-          "The ladder’s top must move higher.",
-          "The angle with the ground becomes bigger."
+          "The ladder's top must move higher up.",
+          "The angle with the ground becomes much bigger.",
+          "The ladder's length must become longer."
          ],
          "answer": 0,
          "why": {
-          "The angle with the ground becomes bigger.": "This happens when the foot moves closer to the pole.",
-          "The ladder’s length must become longer.": "The ladder keeps its length because the top stays still.",
-          "The ladder’s top must move higher.": "The top stays still, so it cannot move higher."
+          "The ladder's length must become longer.": "The ladder itself does not stretch when its foot moves.",
+          "The ladder's top must move higher up.": "The question states that the top stays still.",
+          "The angle with the ground becomes much bigger.": "A flatter ladder makes a smaller angle, not a bigger one."
          },
-         "explanation": "Moving the foot farther away makes the ladder flatter against the ground.",
+         "explanation": "The angle with the ground becomes smaller, because moving the foot farther from the wall while the top stays still makes the same ladder lie flatter, so it meets the ground less steeply.",
          "f": [
           "3.3",
           "3.5",
@@ -54227,20 +54227,20 @@
           "case"
          ],
          "context": "A student looks up at the top of a minar. The line from the student’s eye to the minar’s top is AC, and this line is called the line of sight. The student is looking at the top of the minar, so the angle at the eye is the angle of elevation. The head is raised because the top is above the horizontal level.",
-         "prompt": "Why does the student raise the head while viewing the minar’s top?",
+         "prompt": "Why does the student raise the head while viewing the minar's top?",
          "options": [
-          "The line of sight is directed below the student’s eye.",
-          "The object being viewed lies higher than the horizontal through the eye.",
-          "The angle being formed is one of depression.",
-          "The student is viewing a point below the horizontal level."
+          "The angle being formed is an angle of depression.",
+          "The line of sight points below the student's eye level.",
+          "The point viewed lies below the horizontal level.",
+          "The top lies above the horizontal through the eye."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The student is viewing a point below the horizontal level.": "Option 2 describes a situation that requires lowering the head.",
-          "The line of sight is directed below the student’s eye.": "Option 3 contradicts the student’s upward view.",
-          "The angle being formed is one of depression.": "Option 4 names the angle for looking down, not up."
+          "The line of sight points below the student's eye level.": "A downward sight line would lower the head instead.",
+          "The angle being formed is an angle of depression.": "Looking upward forms an angle of elevation.",
+          "The point viewed lies below the horizontal level.": "A point below eye level needs no raised head."
          },
-         "explanation": "Option 1 gives the correct reason for raising the head.",
+         "explanation": "The top lies above the horizontal through the eye, because the minar's top is higher than eye level, so the line of sight must tilt upward and the student raises the head to follow it.",
          "anchor": "mathematics-g10-ch9-l1-t1",
          "focus": 0
         },
@@ -55909,18 +55909,18 @@
          ],
          "prompt": "Three lines have zero, one, and two common points with one circle. What must be true?",
          "options": [
-          "They show that no line can meet a circle.",
+          "They show a position that no line can ever have.",
+          "They show that no line can meet a circle at all.",
           "They show all three possible positions of a line.",
-          "They show an extra possible position of a line.",
-          "They show a position that no line can have."
+          "They show an extra possible position of a line here."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "They show an extra possible position of a line.": "This invents an extra position, but only three positions are possible.",
-          "They show a position that no line can have.": "This wrongly treats one of the three possible positions as impossible.",
-          "They show that no line can meet a circle.": "This ignores lines that meet the circle once or twice."
+          "They show that no line can meet a circle at all.": "Two of the lines do meet the circle.",
+          "They show an extra possible position of a line here.": "Zero, one and two points already cover every case.",
+          "They show a position that no line can ever have.": "Each of the three positions can really occur."
          },
-         "explanation": "Zero, one, and two common points show the three possible positions.",
+         "explanation": "They show all three possible positions of a line, because a line can miss a circle, touch it at one point, or cut it at two points, and those are the only positions possible.",
          "f": [
           "1.3",
           "1.4",
@@ -55963,18 +55963,18 @@
          ],
          "prompt": "A child says, 'A line can meet a circle at three points.' Which reply is correct?",
          "options": [
-          "Three points occur when the line has extra length.",
-          "Three points occur when the circle has extra size.",
-          "No other position is possible, so three points cannot occur.",
-          "Three points occur when the line stands very close."
+          "Three points occur when the circle is extra big.",
+          "Three points cannot occur in any line position.",
+          "Three points occur when the line is extra long.",
+          "Three points occur when the line is very close."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Three points occur when the line has extra length.": "This thinks line length can create another possible position.",
-          "Three points occur when the circle has extra size.": "This thinks circle size can create another possible position.",
-          "Three points occur when the line stands very close.": "This thinks closeness can create another possible position."
+          "Three points occur when the line is extra long.": "Making a line longer adds no new common point.",
+          "Three points occur when the circle is extra big.": "A bigger circle still allows at most two points.",
+          "Three points occur when the line is very close.": "Closeness changes touching into cutting, never three points."
          },
-         "explanation": "Only zero, one, or two common points belong to the possible positions.",
+         "explanation": "Three points cannot occur in any line position, because a line can only miss a circle, touch it once, or cut it twice, so no position gives a third common point.",
          "f": [
           "1.3",
           "1.6",
@@ -59694,18 +59694,18 @@
          "context": "A circular wheel moves along a straight line that is tangent to its circular shape. The line touches the wheel at one common point, called the point of contact. As the wheel continues along the line, the contact occurs at another point on the wheel. A student draws the wheel at different positions and wonders whether a second tangent could touch the wheel at the same point of contact.",
          "prompt": "At the point of contact shown for one wheel position, what should the student do?",
          "options": [
-          "Draw one secant and call it a tangent",
-          "Draw two tangents, one in each direction",
-          "Draw one tangent, because only one is possible at that point",
-          "Draw no line because the point is already occupied"
+          "Draw one tangent, the only one at that point.",
+          "Draw two tangent lines, one in each direction.",
+          "Draw one secant line and call it the tangent.",
+          "Draw no line, because the point is occupied."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Draw two tangents, one in each direction": "Two tangents at one point would contradict uniqueness.",
-          "Draw one secant and call it a tangent": "A tangent meets the circle at only one point.",
-          "Draw no line because the point is already occupied": "A tangent exists at every point on the circle."
+          "Draw one secant line and call it the tangent.": "A secant cuts the circle at two points.",
+          "Draw two tangent lines, one in each direction.": "Both directions belong to the same single tangent line.",
+          "Draw no line, because the point is occupied.": "The point of contact is where the tangent belongs."
          },
-         "explanation": "Only one tangent exists at a point on a circle.",
+         "explanation": "Draw one tangent, the only one at that point, because exactly one tangent can be drawn to a circle at a given point on it, so a second tangent there is impossible.",
          "anchor": "mathematics-g10-ch10-l2-t1",
          "focus": 2
         },
@@ -61130,18 +61130,18 @@
          ],
          "prompt": "A pizza has centre O. Cuts OA and OB reach the edge. The piece between them has a curved edge. Which reason shows it is a sector?",
          "options": [
-          "It has two chords and an arc.",
+          "It has one radius and a chord.",
+          "It has two chords and one curved arc.",
           "It has two radii and their arc.",
-          "It has a chord and its arc.",
-          "It has one radius and a chord."
+          "It has one chord and its arc."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "It has a chord and its arc.": "This confuses a segment with a sector.",
-          "It has one radius and a chord.": "This confuses one radius with the needed two radii.",
-          "It has two chords and an arc.": "This confuses chords with the needed two radii."
+          "It has two chords and one curved arc.": "OA and OB start at the centre, so they are radii.",
+          "It has one chord and its arc.": "A chord with its arc encloses a segment, not a sector.",
+          "It has one radius and a chord.": "A sector needs both radii, not one radius and a chord."
          },
-         "explanation": "Two radii and their arc are exactly the sector boundaries.",
+         "explanation": "It has two radii and their arc, because OA and OB run from the centre to the edge, which makes them radii, and a sector is enclosed by two radii and their corresponding arc.",
          "f": [
           "1.1"
          ],
@@ -69017,18 +69017,18 @@
          ],
          "prompt": "A toy block has a hemisphere fixed on a cube. Which area must be left out?",
          "options": [
-          "The side faces of the cube.",
-          "The bottom face of the cube.",
           "The exposed curve of the hemisphere.",
-          "The covered circle on the cube's top face."
+          "The covered circle on the cube top.",
+          "The exposed bottom face of the cube.",
+          "The exposed side faces of the cube."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The exposed curve of the hemisphere.": "The exposed curve should be counted as part of the outside.",
-          "The side faces of the cube.": "Only the joining circle is hidden, not all the side faces.",
-          "The bottom face of the cube.": "The hemisphere is on top, so it does not cover the bottom face."
+          "The exposed side faces of the cube.": "Exposed faces are exactly what surface area counts.",
+          "The exposed bottom face of the cube.": "The bottom face remains exposed, so it counts.",
+          "The exposed curve of the hemisphere.": "The curved surface is exposed and must be counted."
          },
-         "explanation": "The covered circle is hidden where the hemisphere touches the cube.",
+         "explanation": "The covered circle on the cube top must be left out, because the hemisphere sits on that circle and hides it, so it is no longer part of the exposed surface area.",
          "f": [
           "3.1",
           "3.4",
@@ -69567,18 +69567,18 @@
          ],
          "prompt": "The medicine capsule has a cylinder with hemispheres at both ends. A student counts two flat circles. Which correction is best?",
          "options": [
-          "Remove both circles, because the ends are hemispherical.",
-          "Count both circles twice, because each end is curved.",
-          "Remove one circle, because one hemisphere is hidden.",
-          "Keep both circles, because every cylinder has two ends."
+          "Remove both circles, since the ends are curved.",
+          "Keep both circles, since cylinders have ends.",
+          "Remove one circle, since one end is hidden.",
+          "Count both circles twice, since ends are curved."
          ],
          "answer": 0,
          "why": {
-          "Keep both circles, because every cylinder has two ends.": "This assumes a cylinder's flat ends remain in the capsule.",
-          "Remove one circle, because one hemisphere is hidden.": "This calls one hemispherical end a hidden flat circle.",
-          "Count both circles twice, because each end is curved.": "This counts the same flat circles twice without any reason."
+          "Count both circles twice, since ends are curved.": "Curved ends replace the circles; they do not double them.",
+          "Remove one circle, since one end is hidden.": "Both ends are hemispheres, so both circles go.",
+          "Keep both circles, since cylinders have ends.": "Here the ends are hemispheres, not flat circles."
          },
-         "explanation": "The hemispherical ends replace the cylinder's flat circular ends.",
+         "explanation": "Remove both circles, since the ends are curved, because the hemispherical ends replace the cylinder's flat circular ends, so neither flat circle remains on the outside of the capsule.",
          "f": [
           "4.11"
          ],
@@ -69669,18 +69669,18 @@
          ],
          "prompt": "A hemispherical depression is cut from one face of a wooden block. A student ignores the curved inside. Which correction is best?",
          "options": [
-          "Count the curve twice, because the cut makes two surfaces.",
-          "Count the curved inside, because it is part of the exposed surface.",
-          "Ignore the curve, because the block began as a solid.",
-          "Ignore the curve, because it faces inside the wood."
+          "Ignore the curve, since it faces into the wood.",
+          "Count the curve twice, since the cut adds surfaces.",
+          "Count the curved inside, since it is now exposed.",
+          "Ignore the curve, since the block began solid."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Ignore the curve, because the block began as a solid.": "This assumes removing material leaves the old surface unchanged.",
-          "Ignore the curve, because it faces inside the wood.": "This mistakes the exposed inner curve for buried material.",
-          "Count the curve twice, because the cut makes two surfaces.": "This treats one cut as if it created two separate curved surfaces."
+          "Count the curve twice, since the cut adds surfaces.": "The cut creates one curved surface, not two.",
+          "Ignore the curve, since the block began solid.": "Surface area is measured after the cut is made.",
+          "Ignore the curve, since it faces into the wood.": "An inward-facing surface is still exposed to air."
          },
-         "explanation": "The cut exposes a curved inner surface that must be counted.",
+         "explanation": "Count the curved inside, since it is now exposed, because cutting the depression creates a new curved surface that air can touch, so it belongs in the total surface area.",
          "f": [
           "4.10"
          ],
@@ -73674,18 +73674,18 @@
          ],
          "prompt": "The assumed-mean method is shorter than direct work. Large class marks and frequencies make multiplication tiring. What should the shopkeeper choose first?",
          "options": [
+          "Choose a central class mark as the assumed mean a.",
           "Choose every class mark as a different assumed mean.",
-          "Choose a central class mark and call it the assumed mean a.",
           "Use each class frequency in place of its class mark.",
-          "Multiply all class frequencies before choosing a mark."
+          "Multiply all the frequencies before choosing a mark."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Choose every class mark as a different assumed mean.": "The student thinks several assumed means can be used together.",
-          "Use each class frequency in place of its class mark.": "The student mistakes frequency for the value that marks each class.",
-          "Multiply all class frequencies before choosing a mark.": "The student thinks frequencies should be multiplied before finding a."
+          "Choose every class mark as a different assumed mean.": "The method uses one assumed mean for all classes.",
+          "Use each class frequency in place of its class mark.": "Frequencies weight the classes; they are not class marks.",
+          "Multiply all the frequencies before choosing a mark.": "Choosing a first is what keeps the numbers small."
          },
-         "explanation": "A central class mark is a convenient start for the shorter method.",
+         "explanation": "Choose a central class mark as the assumed mean a, because deviations from a central value stay small, which is what makes the assumed-mean method shorter than working with the large class marks directly.",
          "f": [
           "3.1",
           "3.3",
@@ -73711,7 +73711,7 @@
           }
          ],
          "anchor": "mathematics-g10-ch13-l3-a1",
-         "focus": 1
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -76725,18 +76725,18 @@
          "context": "A reading club keeps a grouped frequency distribution of reading-session lengths. Each value has a frequency showing how many times that observation occurs. The club leader finds the sum of all observation values by multiplying each value by its frequency. Using sigma, the leader adds the frequency-times-value products, then divides their sum by the total of the frequencies to calculate the mean. The leader also records cumulative frequencies and uses an ogive to display their running total.",
          "prompt": "Why does the leader multiply each value by its frequency before adding the products?",
          "options": [
-          "To make the greatest value determine the total.",
-          "To turn the frequencies into observation values.",
-          "To account for every occurrence of each observation value in the sum.",
-          "To form the running total used for an ogive."
+          "To build the running total needed for drawing an ogive.",
+          "To change each frequency into a new observation value.",
+          "To let the greatest value decide the whole total alone.",
+          "To count every occurrence of each value in the total."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "To turn the frequencies into observation values.": "Multiplying does not convert frequencies into values.",
-          "To form the running total used for an ogive.": "The running total uses cumulative frequencies.",
-          "To make the greatest value determine the total.": "The total depends on all values and their frequencies."
+          "To let the greatest value decide the whole total alone.": "Every value contributes, not only the greatest one.",
+          "To change each frequency into a new observation value.": "Multiplying does not turn a frequency into a value.",
+          "To build the running total needed for drawing an ogive.": "An ogive uses cumulative frequencies, not these products."
          },
-         "explanation": "The product includes the value once for each occurrence.",
+         "explanation": "To count every occurrence of each value in the total is correct because a value with a given frequency occurs that many times, so multiplying includes it once for every occurrence before the products are added.",
          "anchor": "mathematics-g10-ch13-l1-a1",
          "focus": -1
         },
@@ -79177,18 +79177,18 @@
          ],
          "prompt": "How can a child find exact probability from equally likely outcomes?",
          "options": [
-          "Leave out outcomes that are not favourable.",
-          "Repeat the game until one result appears.",
-          "Use only the successful trials from earlier games.",
-          "Use theoretical probability with favourable and possible outcomes."
+          "Use favourable outcomes over all possible ones.",
+          "Use only successful trials from earlier games.",
+          "Repeat the game until one result appears first.",
+          "Leave out outcomes that are not favourable ones."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Use only the successful trials from earlier games.": "This confuses theoretical probability with empirical trial records.",
-          "Repeat the game until one result appears.": "This wrongly assumes repetition is needed for exact probability.",
-          "Leave out outcomes that are not favourable.": "This drops possible outcomes needed in the denominator."
+          "Leave out outcomes that are not favourable ones.": "Unfavourable outcomes still belong in the total count.",
+          "Repeat the game until one result appears first.": "Repeating gives an observed frequency, not the exact value.",
+          "Use only successful trials from earlier games.": "Past trials do not replace counting all outcomes."
          },
-         "explanation": "Theoretical probability counts favourable outcomes over all possible outcomes.",
+         "explanation": "Use favourable outcomes over all possible ones, because theoretical probability for equally likely outcomes is the number of favourable outcomes divided by the total number of possible outcomes.",
          "f": [
           "2.6",
           "2.7",
@@ -82619,18 +82619,18 @@
          "context": "A school probability display has three activities. Visitors throw two dice together, noting all 36 possible outcomes. A carton contains shirts, and drawing one shirt gives 100 equally likely outcomes; 88 are acceptable to Jimmy. Outside, a helicopter is equally likely to crash anywhere in a circular region containing a lake of area 7.5 square kilometres. The display compares counting outcomes with using areas.",
          "prompt": "How should the class calculate the probability when a two-dice event requires only certain outcomes?",
          "options": [
-          "Treat all 36 outcomes as favourable because they are all possible.",
-          "Use the lake's area in place of the favourable outcome count.",
-          "Identify the favourable outcomes among the 36 and use their count with 36.",
-          "Replace the 36 with the 100 equally likely shirt outcomes."
+          "Use a lake area in place of the favourable count here.",
+          "Replace the 36 with 100 equally likely shirt outcomes.",
+          "Treat all 36 outcomes as favourable, since all can occur.",
+          "Count the favourable outcomes among the 36 possible ones."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Treat all 36 outcomes as favourable because they are all possible.": "Possible outcomes are not automatically favourable for the chosen event.",
-          "Replace the 36 with the 100 equally likely shirt outcomes.": "The 100 outcomes belong to the separate shirt activity.",
-          "Use the lake's area in place of the favourable outcome count.": "The lake's area is not the count of favourable two-dice outcomes."
+          "Treat all 36 outcomes as favourable, since all can occur.": "Possible outcomes are not all favourable outcomes.",
+          "Use a lake area in place of the favourable count here.": "Areas belong to a different kind of probability question.",
+          "Replace the 36 with 100 equally likely shirt outcomes.": "Two dice give 36 outcomes, not the shirt total."
          },
-         "explanation": "The favourable outcomes must first be identified within the 36 possible outcomes.",
+         "explanation": "Count the favourable outcomes among the 36 possible ones, because probability here is the favourable count divided by 36, so only the outcomes that satisfy the event go in the numerator.",
          "anchor": "mathematics-g10-ch14-l6-a1",
          "focus": -1
         },

@@ -1793,12 +1793,12 @@
           "chain"
          ],
          "title": "Make a Chain",
-         "prompt": "The bogies make a ______.",
+         "prompt": "The bogies join one after another. Together, the bogies make a ______.",
          "answers": [
           "chain"
          ],
-         "hint": "The bogies join together.",
-         "explanation": "The bogies make a chain.",
+         "hint": "Think of things joined in a line, one after another.",
+         "explanation": "The answer is chain because the bogies are joined one after another in a line, so together they make one long chain in a line.",
          "src": [
           {
            "ch": 1,
@@ -1818,9 +1818,9 @@
           "after"
          ],
          "title": "Before and After",
-         "prompt": "Some bogies come before another bogie.",
+         "prompt": "In a train, some bogies come before another bogie.",
          "answer": true,
-         "explanation": "Yes, some bogies come before another bogie.",
+         "explanation": "This is true because the bogies stand in a line one after another, so the bogies near the front come before the bogies behind them.",
          "src": [
           {
            "ch": 1,
@@ -12783,20 +12783,20 @@
           "deep",
           "predicting"
          ],
-         "prompt": "Six birds and animals eat a mango. One more bird joins. How many eat?",
+         "prompt": "Six birds and animals eat a mango. One more bird joins them. How many eat now?",
          "options": [
           "Seven eat the mango together.",
-          "Eight eat the mango together.",
+          "Five eat the mango together.",
           "Six eat the mango together.",
-          "Five eat the mango together."
+          "Eight eat the mango together."
          ],
          "answer": 0,
          "why": {
-          "Five eat the mango together.": "This subtracts two birds from six.",
-          "Six eat the mango together.": "This forgets the bird that joined.",
-          "Eight eat the mango together.": "This adds one bird too many."
+          "Eight eat the mango together.": "Eight adds two more birds, but only one bird joined the six.",
+          "Six eat the mango together.": "Six forgets the new bird, so it does not count the one who joined.",
+          "Five eat the mango together.": "Five goes down from six, but a joining bird makes the group bigger."
          },
-         "explanation": "One more bird makes seven.",
+         "explanation": "Seven eat now because six were already eating and one more bird joined them, so counting on one from six gives seven eaters in all.",
          "f": [
           "1.7",
           "1.8"
@@ -20462,20 +20462,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Aastha is 9 now. One more year passes. How old will she be?",
+         "prompt": "Aastha is 9 years old now. One more year passes. How old will she be?",
          "options": [
-          "She will be one year younger.",
-          "She will be one year old.",
+          "She will be ten years old.",
           "She will stay nine years old.",
-          "She will be ten years old."
+          "She will be eight years old.",
+          "She will be one year old."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "She will stay nine years old.": "This mistake ignores the one year that passes.",
-          "She will be one year old.": "This mistake treats one passing year as Aastha's whole age.",
-          "She will be one year younger.": "This mistake thinks one more year makes her younger."
+          "She will be eight years old.": "Eight goes back from 9, but passing years make us older, not younger.",
+          "She will be one year old.": "One is only the year that passed, not her whole age after it.",
+          "She will stay nine years old.": "Staying nine forgets that one more year has passed."
          },
-         "explanation": "One year makes 9 become 10.",
+         "explanation": "She will be ten years old because she is 9 now and one more year passes, so counting on one from 9 gives 10.",
          "f": [
           "3.4",
           "3.5",
@@ -20881,9 +20881,9 @@
           "hands",
           "finger-game"
          ],
-         "prompt": "The finger game uses both hands.",
+         "prompt": "The finger game uses both hands together.",
          "answer": true,
-         "explanation": "Yes. The finger game uses both hands.",
+         "explanation": "This is true because the finger game makes pairs with fingers from both hands, so children need one hand and the other hand together to play.",
          "src": [
           {
            "ch": 4,
@@ -23423,12 +23423,12 @@
           "number matching"
          ],
          "title": "Circle a group",
-         "prompt": "A group of ______ can be matched with 10.",
+         "prompt": "A full group of ______ things can be matched with 10.",
          "answers": [
           "ten"
          ],
-         "hint": "Think about how many things are in the group.",
-         "explanation": "Ten is the size of the group.",
+         "hint": "Count the things in one full group of ten.",
+         "explanation": "The answer is ten because a full group matched with 10 holds ten things, so counting every thing in the group gives ten in all.",
          "src": [
           {
            "ch": 4,
@@ -25994,20 +25994,20 @@
           "deep",
           "combine groups"
          ],
-         "prompt": "Four children stand in one park group. Two children stand in another. How many children are in both groups?",
+         "prompt": "Four children stand in one park group. Two children stand in another. How many children are there in all?",
          "options": [
-          "Two children are in both groups.",
-          "Six children are in both groups.",
-          "Eight children are in both groups.",
-          "Four children are in both groups."
+          "Eight children in all.",
+          "Two children in all.",
+          "Four children in all.",
+          "Six children in all."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Four children are in both groups.": "This counts the first group but leaves out two children.",
-          "Two children are in both groups.": "This counts only the second group.",
-          "Eight children are in both groups.": "This doubles four instead of adding two."
+          "Two children in all.": "Two counts only the smaller group and leaves out the four children.",
+          "Eight children in all.": "Eight doubles the four instead of adding the two children.",
+          "Four children in all.": "Four counts only the first group and leaves out the two children."
          },
-         "explanation": "Four and two make six children altogether.",
+         "explanation": "Six children are there in all because four children in one group and two in the other group join together, so four and two make six.",
          "f": [
           "1.5",
           "1.8"
@@ -29453,20 +29453,20 @@
           "deep",
           "addition"
          ],
-         "prompt": "Four shells lie in one group. Five shells lie in another group. How many are there altogether?",
+         "prompt": "Four shells lie in one group. Five shells lie in another group. How many shells are there altogether?",
          "options": [
-          "Eleven shells altogether.",
+          "Ten shells altogether.",
           "Eight shells altogether.",
-          "Nine shells altogether.",
-          "Ten shells altogether."
+          "Eleven shells altogether.",
+          "Nine shells altogether."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Eight shells altogether.": "This forgets one of the shell amounts.",
-          "Ten shells altogether.": "This adds an extra shell that was not given.",
-          "Eleven shells altogether.": "This adds extra shells that were not given."
+          "Eleven shells altogether.": "Eleven adds extra shells that were not in either group.",
+          "Eight shells altogether.": "Eight is one too few, because four and five count past eight to nine.",
+          "Ten shells altogether.": "Ten adds one extra shell that was not given in the groups."
          },
-         "explanation": "Four plus five makes nine.",
+         "explanation": "Nine shells are there altogether because four shells in one group and five shells in the other group are added together, so four plus five makes nine.",
          "f": [
           "4.1",
           "4.2"
@@ -29536,20 +29536,20 @@
           "deep",
           "table reasoning"
          ],
-         "prompt": "Some ways of joining two amounts add up to six. Which way adds to six?",
+         "prompt": "Which way of joining two amounts adds up to six?",
          "options": [
           "Three plus three.",
           "Four plus five.",
-          "Four plus four.",
-          "Five plus five."
+          "Five plus five.",
+          "Four plus four."
          ],
          "answer": 0,
          "why": {
-          "Four plus five.": "Four plus five makes nine, not six.",
-          "Five plus five.": "Five plus five makes ten, not six.",
-          "Four plus four.": "Four plus four makes eight, not six."
+          "Four plus five.": "Four plus five makes nine, which is more than six.",
+          "Four plus four.": "Four plus four makes eight, which is more than six.",
+          "Five plus five.": "Five plus five makes ten, which is more than six."
          },
-         "explanation": "Three plus three makes six.",
+         "explanation": "Three plus three adds up to six because three things joined with three more things make a group of six, so the total is six in all.",
          "f": [
           "4.11"
          ],
@@ -30472,20 +30472,20 @@
           "deep",
           "subtract"
          ],
-         "prompt": "Four children ride a bus. One gets down. How many remain?",
+         "prompt": "Four children ride a bus. One child gets down. How many children remain on the bus?",
          "options": [
-          "Three children",
-          "Four children",
-          "Two children",
-          "One child"
+          "Three children remain.",
+          "Four children remain.",
+          "Two children remain.",
+          "One child remains."
          ],
          "answer": 0,
          "why": {
-          "Four children": "They leave the starting number unchanged.",
-          "Two children": "They take away two children instead of one.",
-          "One child": "They take away three children instead of one."
+          "Four children remain.": "Four forgets that one child got down from the bus.",
+          "Two children remain.": "Two takes away two children, but only one child got down.",
+          "One child remains.": "One takes away three children, but only one child got down."
          },
-         "explanation": "Taking one away from four leaves three.",
+         "explanation": "Three children remain because four children started on the bus and one child got down, so taking one away from four leaves three children still riding.",
          "f": [
           "5.1",
           "5.6",
@@ -30599,20 +30599,20 @@
           "deep",
           "subtract"
          ],
-         "prompt": "Six frogs sit together. Two jump away. How many frogs remain?",
+         "prompt": "Six frogs sit together. Two frogs jump away. How many frogs remain?",
          "options": [
-          "Six frogs",
-          "Four frogs",
-          "Three frogs",
-          "Two frogs"
+          "Four frogs remain.",
+          "Six frogs remain.",
+          "Two frogs remain.",
+          "Three frogs remain."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Six frogs": "They subtract only one frog from six.",
-          "Two frogs": "They count the two frogs that jumped away.",
-          "Three frogs": "They subtract three frogs instead of two."
+          "Six frogs remain.": "Six forgets that two frogs jumped away from the group.",
+          "Three frogs remain.": "Three takes away three frogs, but only two frogs jumped away.",
+          "Two frogs remain.": "Two counts the frogs that left, not the frogs that remain."
          },
-         "explanation": "Six minus two is four.",
+         "explanation": "Four frogs remain because six frogs were sitting together and two jumped away, so taking two away from six leaves four frogs still sitting there.",
          "f": [
           "5.10",
           "5.11"
@@ -35083,12 +35083,12 @@
           "totals"
          ],
          "title": "Gauri's New Sum",
-         "prompt": "Gauri also wrote 10 + ______ = 18.",
+         "prompt": "Gauri also wrote the sum 10 + ______ = 18.",
          "answers": [
           "8"
          ],
-         "hint": "Use the number in Gauri's written sum.",
-         "explanation": "Gauri wrote 10 + 8 = 18.",
+         "hint": "Think of the number that joins 10 to make 18.",
+         "explanation": "The answer is 8 because 10 joined with 8 makes 18 in all, so the missing number in Gauri's sum must be 8.",
          "src": [
           {
            "ch": 6,
@@ -37052,20 +37052,20 @@
           "deep",
           "apply idea"
          ],
-         "prompt": "There are 12 cookies. Five are eaten. How many cookies are left?",
+         "prompt": "There are 12 cookies. Five cookies are eaten. How many cookies are left?",
          "options": [
-          "Twelve cookies are left.",
-          "Six cookies are left.",
           "Seven cookies are left.",
-          "Five cookies are left."
+          "Five cookies are left.",
+          "Twelve cookies are left.",
+          "Six cookies are left."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Five cookies are left.": "Five only counts the cookies eaten, not the cookies left.",
-          "Twelve cookies are left.": "Twelve stays only when no cookies are taken away.",
-          "Six cookies are left.": "Six removes one cookie too many from twelve."
+          "Twelve cookies are left.": "Twelve forgets that five cookies were eaten.",
+          "Six cookies are left.": "Six takes away one cookie too many from the 12 cookies.",
+          "Five cookies are left.": "Five counts the cookies eaten, not the cookies left."
          },
-         "explanation": "Taking five from twelve leaves seven.",
+         "explanation": "Seven cookies are left because there were 12 cookies and five were eaten, so taking five away from 12 leaves seven cookies still there to eat.",
          "f": [
           "4.4"
          ],
@@ -37086,20 +37086,20 @@
           "deep",
           "apply idea"
          ],
-         "prompt": "There are 14 stickers. Seven are used. How many stickers are left?",
+         "prompt": "There are 14 stickers. Seven stickers are used. How many stickers are left?",
          "options": [
-          "Six stickers are left.",
-          "Nine stickers are left.",
           "Fourteen stickers are left.",
-          "Seven stickers are left."
+          "Seven stickers are left.",
+          "Nine stickers are left.",
+          "Six stickers are left."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Fourteen stickers are left.": "Fourteen stays only when no stickers are used.",
-          "Six stickers are left.": "Six takes away one sticker too many.",
-          "Nine stickers are left.": "Nine takes away one sticker too few."
+          "Six stickers are left.": "Six takes away one sticker too many from the 14 stickers.",
+          "Nine stickers are left.": "Nine takes away too few stickers from the 14 stickers.",
+          "Fourteen stickers are left.": "Fourteen forgets that seven stickers were used."
          },
-         "explanation": "Taking seven from fourteen leaves seven.",
+         "explanation": "Seven stickers are left because there were 14 stickers and seven were used, so taking seven away from 14 leaves seven stickers still unused.",
          "f": [
           "4.5"
          ],
@@ -38542,18 +38542,18 @@
          ],
          "prompt": "Fifteen marbles are in a box. Three marbles are taken out. How many marbles stay in the box?",
          "options": [
-          "There are 15 marbles in the box.",
           "There are 9 marbles in the box.",
-          "There are 12 marbles in the box.",
-          "There are 18 marbles in the box."
+          "There are 18 marbles in the box.",
+          "There are 15 marbles in the box.",
+          "There are 12 marbles in the box."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "There are 15 marbles in the box.": "This forgets to take any marbles out.",
-          "There are 18 marbles in the box.": "This adds the 3 taken marbles back.",
-          "There are 9 marbles in the box.": "This takes away too many marbles."
+          "There are 15 marbles in the box.": "Fifteen forgets that 3 marbles were taken out of the box.",
+          "There are 9 marbles in the box.": "Nine takes away too many marbles from the 15 in the box.",
+          "There are 18 marbles in the box.": "Eighteen adds the 3 marbles back instead of taking them out."
          },
-         "explanation": "The difference 15 − 3 matches 12.",
+         "explanation": "There are 12 marbles in the box because 15 marbles were inside and 3 were taken out, so taking 3 away from 15 leaves 12 marbles.",
          "f": [
           "5.7",
           "5.9"
@@ -39978,20 +39978,20 @@
           "case"
          ],
          "context": "Anjali and Renu play by hopping and jumping. Anjali jumps 2 steps ahead from 6, while Renu jumps 7 steps back from 15. They both reach the same place. Children make a number strip in the playground or at home. The strip includes 8 + 7 matching 15, 15 − 3 matching 12, 9 + 9 matching 18, and 18 − 1 matching 17.",
-         "prompt": "Anjali jumps 2 steps ahead from 6. Which number shows the place she reaches?",
+         "prompt": "Anjali jumps 2 steps ahead from 6. Which number does she reach?",
          "options": [
-          "7",
           "15",
-          "8",
-          "12"
+          "12",
+          "7",
+          "8"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "7": "6 + 2 is not 7.",
-          "12": "6 + 2 is not 12.",
-          "15": "6 + 2 is not 15."
+          "7": "Seven is only one step ahead from 6, not 2 steps ahead.",
+          "15": "Fifteen is far past 6, so 2 small steps cannot reach it.",
+          "12": "Twelve is too far ahead, because 2 steps from 6 reach only 8."
          },
-         "explanation": "Adding 2 to 6 gives 8.",
+         "explanation": "Anjali reaches 8 because she starts at 6 and jumps 2 steps ahead, so counting on two from 6 lands on 8.",
          "anchor": "mathematics-g1-ch6-l5-a1",
          "focus": 2
         },
@@ -49070,20 +49070,20 @@
           "deep",
           "packing"
          ],
-         "prompt": "Thirty oranges are ready. A box holds ten. How many full boxes can we make?",
+         "prompt": "Thirty oranges are ready. One box holds ten oranges. How many full boxes can we make?",
          "options": [
-          "Two full boxes, with ten oranges left.",
-          "One full box, with twenty oranges left.",
-          "Three full boxes, with no oranges left.",
-          "Two full boxes, with five oranges left."
+          "One full box, twenty left.",
+          "Three full boxes, none left.",
+          "Two full boxes, ten left.",
+          "Two full boxes, five left."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Two full boxes, with ten oranges left.": "Two full boxes hold only twenty, leaving ten oranges.",
-          "One full box, with twenty oranges left.": "One full box holds only ten, leaving twenty oranges.",
-          "Two full boxes, with five oranges left.": "Two full boxes leave ten oranges, not five."
+          "Two full boxes, ten left.": "Two boxes hold twenty oranges, so ten oranges would still be left.",
+          "One full box, twenty left.": "One box holds ten oranges, so twenty oranges would still be left.",
+          "Two full boxes, five left.": "Two boxes leave ten oranges, not five, from thirty oranges."
          },
-         "explanation": "Three full boxes hold all thirty oranges.",
+         "explanation": "Three full boxes can be made because each box holds ten oranges and thirty oranges fill ten, then ten, then ten more, so no oranges are left over.",
          "f": [
           "1.12",
           "1.2"
@@ -50619,20 +50619,20 @@
           "deep",
           "sequence"
          ],
-         "prompt": "Cards for thirty-nine and forty-one are on the table. Which word belongs in the gap between them?",
+         "prompt": "Cards for thirty-nine and forty-one are on the table. Which number word belongs in the gap between them?",
          "options": [
-          "Forty-one",
-          "Thirty-nine",
           "Forty",
+          "Thirty-nine",
+          "Forty-one",
           "Thirty-six"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Thirty-nine": "This repeats the first card.",
-          "Forty-one": "This repeats the last card.",
-          "Thirty-six": "This moves back to an earlier part of the count."
+          "Forty-one": "Forty-one is already the last card, so it cannot fill the gap.",
+          "Thirty-nine": "Thirty-nine is already the first card, so it cannot fill the gap.",
+          "Thirty-six": "Thirty-six comes before thirty-nine, so it is not between the cards."
          },
-         "explanation": "Forty comes between thirty-nine and forty-one.",
+         "explanation": "Forty belongs in the gap because counting goes thirty-nine, then forty, then forty-one, so forty is the one number word between the two cards shown.",
          "f": [
           "2.8",
           "2.9",
@@ -53135,15 +53135,15 @@
           "counting",
           "Seventy"
          ],
-         "prompt": "Which number comes after sixty-nine?",
+         "prompt": "Which number word comes just after sixty-nine when we count?",
          "options": [
           "Seventy",
-          "Eighty",
           "Sixty-eight",
-          "Seventy-one"
+          "Seventy-one",
+          "Eighty"
          ],
          "answer": 0,
-         "explanation": "After sixty-nine comes seventy.",
+         "explanation": "Seventy comes just after sixty-nine because counting moves on by one each time, so the next number word you say when counting on is seventy.",
          "src": [
           {
            "ch": 8,
@@ -53155,9 +53155,9 @@
           }
          ],
          "why": {
-          "Seventy-one": "This skips past seventy as though another step comes first, but when the counting word reaches nine, the next number is seventy.",
-          "Eighty": "This jumps to the far end of the count, but nine is followed directly by seventy, and eighty comes after seventy-nine.",
-          "Sixty-eight": "This counts backward one place, but the count moves upward from 61, and nine is followed next by seventy."
+          "Eighty": "Eighty comes much later in the count, after seventy-nine has passed.",
+          "Sixty-eight": "Sixty-eight comes before sixty-nine, so it counts backwards, not forwards.",
+          "Seventy-one": "Seventy-one skips seventy, but counting on by one reaches seventy first."
          },
          "anchor": "mathematics-g1-ch8-l5-a1",
          "focus": 1
@@ -53170,12 +53170,12 @@
           "counting",
           "Seventy"
          ],
-         "prompt": "The number after seventy-six is ______.",
+         "prompt": "Counting on by one, the number word after seventy-six is ______.",
          "answers": [
           "Seventy-seven"
          ],
-         "hint": "Look at the next name in the list.",
-         "explanation": "Seventy-six is followed by seventy-seven.",
+         "hint": "Say the count slowly and listen for the next number word.",
+         "explanation": "The answer is seventy-seven because counting moves on by one each time, so the next number word you say when counting on is seventy-seven.",
          "src": [
           {
            "ch": 8,
@@ -53187,7 +53187,7 @@
           }
          ],
          "anchor": "mathematics-g1-ch8-l5-a1",
-         "focus": 2
+         "focus": 1
         },
         {
          "type": "mcq",

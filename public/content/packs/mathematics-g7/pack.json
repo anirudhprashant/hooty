@@ -2619,9 +2619,9 @@
           "american",
           "grouping"
          ],
-         "prompt": "The American system groups digits in a 3-2-2-2 pattern.",
+         "prompt": "The American system groups digits in a 3-2-2-2 pattern, the same as India.",
          "answer": false,
-         "explanation": "The American system groups digits in a 3-3-3-3 pattern.",
+         "explanation": "This is false because India groups digits in a 3-2-2-2 pattern from the right, while the American system groups digits in a 3-3-3-3 pattern instead.",
          "src": [
           {
            "ch": 1,
@@ -14415,12 +14415,13 @@
           "hundredths",
           "units"
          ],
-         "prompt": "Each smaller part is ______ of a unit.",
+         "prompt": "One whole unit is split into 100 equal smaller parts, so each smaller part is ______ of a unit.",
          "answers": [
-          "one-hundredth"
+          "one-hundredth",
+          "one hundredth"
          ],
          "hint": "There are 100 smaller parts in one whole unit.",
-         "explanation": "Each smaller part is one-hundredth of a unit.",
+         "explanation": "Each part is one-hundredth of a unit because the whole unit is split into 100 equal smaller parts, so each single part is one of those 100 equal parts.",
          "src": [
           {
            "ch": 3,
@@ -14432,7 +14433,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch3-l2-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -23148,12 +23149,12 @@
           "length",
           "breadth"
          ],
-         "prompt": "When l = 3 and b = 4, both perimeter expressions give ______.",
+         "prompt": "A rectangle has l = 3 and b = 4. Using p = 2l + 2b, its perimeter is ______.",
          "answers": [
           "14"
          ],
          "hint": "Use either perimeter expression.",
-         "explanation": "Both perimeter expressions give 14 when l = 3 and b = 4.",
+         "explanation": "The perimeter is 14 because 2l + 2b becomes 2 × 3 + 2 × 4 when l = 3 and b = 4, and adding those two parts gives 14.",
          "src": [
           {
            "ch": 4,
@@ -27827,12 +27828,12 @@
           "degrees"
          ],
          "title": "Measure of equal angles",
-         "prompt": "Each of the four equal angles measures ______ degrees.",
+         "prompt": "Two lines cross and form four equal angles. Each of those angles measures ______ degrees.",
          "answers": [
           "90"
          ],
          "hint": "All four angles have the same measure.",
-         "explanation": "Each of the four equal angles measures 90 degrees.",
+         "explanation": "Each angle measures 90 degrees because four equal angles formed by two crossing lines are right angles, and a right angle measures 90 degrees.",
          "src": [
           {
            "ch": 5,
@@ -33796,20 +33797,20 @@
           "deep",
           "infer order"
          ],
-         "prompt": "Children 1–4 call 0, 0, 1, and 0. Children 5–7 call 3, 0, and 3. This sequence shows their height order. Who is tallest in the whole group?",
+         "prompt": "Children 1–4 call 0, 0, 1, and 0. Children 5–7 call 3, 0, and 3, counting taller children in front. Who is tallest?",
          "options": [
+          "Child 6",
           "Child 7",
           "Child 1",
-          "Child 4",
-          "Child 6"
+          "Child 4"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Child 1": "Child 2 must be taller than child 1.",
-          "Child 4": "Child 6's zero call puts child 6 above child 4.",
-          "Child 7": "Child 7 calls 3, so three children in front are taller."
+          "Child 7": "Child 7 calls 3, so three children in front of child 7 are taller.",
+          "Child 1": "Child 6 calls 0 later in the line, so child 6 is taller than child 1.",
+          "Child 4": "Child 6 calls 0, which puts child 6 above child 4 as well."
          },
-         "explanation": "The sequence places child 6 above every other child.",
+         "explanation": "Child 6 is tallest because a call of 0 means nobody in front is taller, so child 6 is taller than children 1 to 5, and child 7 has taller children in front.",
          "f": [
           "1.1",
           "1.2",
@@ -33860,7 +33861,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch6-l1-a1",
-         "focus": -1
+         "focus": 0
         }
        ],
        "topicScene": "media/ch6-l1-school-children-line-cochin--762df2.webp",
@@ -44827,20 +44828,20 @@
           "case"
          ],
          "context": "A learner is asked to make a triangle for a school model. The task gives every edge the same length, 4 cm, and labels the corners A, B, C. Before drawing, the learner checks how the corners and sides fit together and thinks about the three angles that are formed at those corners.",
-         "prompt": "In triangle ABC, which angle is the angle at corner A?",
+         "prompt": "In triangle ABC, which name shows the angle whose corner is A?",
          "options": [
-          "BCA",
-          "ABC",
           "CAB, ABC and BCA",
-          "CAB"
+          "ABC",
+          "CAB",
+          "BCA"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "ABC": "ABC is the angle at corner B.",
-          "BCA": "BCA is the angle at corner C.",
-          "CAB, ABC and BCA": "All three names list the triangle's three angles, not only the one at A."
+          "BCA": "The middle letter is C, so BCA is the angle at corner C.",
+          "ABC": "The middle letter is B, so ABC is the angle at corner B.",
+          "CAB, ABC and BCA": "That lists all three angles of the triangle, not only the angle at A."
          },
-         "explanation": "CAB is the angle at corner A.",
+         "explanation": "CAB is the angle at corner A because the middle letter in an angle name is the corner, and the middle letter of CAB is A, with the sides going to C and B.",
          "anchor": "mathematics-g7-ch7-l6-t1",
          "focus": -1
         },
@@ -51400,18 +51401,18 @@
          "context": "A tortoise walks one-eighth of a kilometre in half an hour. A unit square shows the fraction: the whole is divided into 8 equal parts, and one of them is shaded. One-fourth is divided into 2 equal parts, so multiplying one-half by one-fourth gives one-eighth. At 2/5 kilometre per hour, the tortoise walks 3/10 kilometre in 3/4 hour. A grid with 5 rows and 4 columns has 20 equal parts. The distance in 1/4 hour is two-twentieths of a kilometre.",
          "prompt": "A tortoise walks at 2/5 kilometre per hour for 3/4 of an hour. How far does it walk?",
          "options": [
-          "1/8 km",
           "3/4 km",
+          "3/10 km",
           "2/5 km",
-          "3/10 km"
+          "1/8 km"
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "1/8 km": "This is not the product 2/5 × 3/4; 6/20 simplifies to 3/10, not 1/8.",
-          "2/5 km": "This is the distance walked in one full hour, not in 3/4 of an hour.",
-          "3/4 km": "This is the time in hours, not a distance; multiply it by the speed."
+          "1/8 km": "That is not the product 2/5 × 3/4; the product is 6/20, which simplifies to 3/10.",
+          "3/4 km": "That copies the time in hours; you still need to multiply by the speed.",
+          "2/5 km": "That is the distance in one full hour, not in 3/4 of an hour."
          },
-         "explanation": "Distance is speed × time: 2/5 × 3/4 = 6/20 = 3/10 km.",
+         "explanation": "The tortoise walks 3/10 km because distance is speed multiplied by time, so 2/5 × 3/4 = 6/20, and 6/20 simplifies to 3/10 kilometre.",
          "anchor": "mathematics-g7-ch8-l2-a1",
          "focus": 0
         },
@@ -51494,20 +51495,20 @@
           "case"
          ],
          "context": "At a fraction workshop, a student checks multiplication cards. One card shows 1/18 × 1/12 and requires an 18-row, 12-column grid. Another shows 5/12 × 7/18; its grid matches the denominators, and its product is 35/216. A third card asks the student to simplify 12/7 × 5/24 before multiplying, because 12 is a common factor. The last card shows 14/15 × 25/42 and asks for the product in lowest form. A whole-number card can use a denominator of 1.",
-         "prompt": "Which entry gives the product of 14/15 and 25/42 in lowest form?",
+         "prompt": "What is 14/15 × 25/42, written in lowest form?",
          "options": [
-          "14/15",
           "5/9",
+          "14/15",
           "25/42",
           "14/25"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "14/15": "This copies only the first multiplicand and leaves out the multiplier.",
-          "25/42": "This copies only the second multiplier and leaves out the multiplicand.",
-          "14/25": "This uses the two numerators but ignores the denominators."
+          "14/15": "That copies only the first fraction and ignores the multiplier 25/42.",
+          "25/42": "That copies only the second fraction and ignores the first fraction 14/15.",
+          "14/25": "That uses the two numerators but ignores both denominators."
          },
-         "explanation": "The product of 14/15 and 25/42 in lowest form is 5/9.",
+         "explanation": "The product is 5/9 because 14 and 42 share a factor that leaves 1/3, and 25 and 15 leave 5/3, so multiplying the simplified parts gives 5/9.",
          "anchor": "mathematics-g7-ch8-l2-t1",
          "focus": -1
         },
@@ -51676,20 +51677,20 @@
           "case"
          ],
          "context": "A cistern is being filled by four fountains working together. The first fountain fills it in one day, the second in half a day, the third in one-quarter of a day, and the fourth in one-fifth of a day. Together, the four fountains fill the cistern 12 times in one day. The fountains will work for only part of a day, and one fountain may stop.",
-         "prompt": "If all four fountains work for one-quarter of a day, how many times will they fill the cistern?",
+         "prompt": "Four fountains together fill a cistern 12 times in one day. How many times do they fill it in one-quarter of a day?",
          "options": [
-          "12 times",
           "3 times",
+          "12 times",
           "6 times",
           "1 time"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "12 times": "This uses the full day's amount instead of one-quarter of it.",
-          "6 times": "This uses half a day's amount instead of one-quarter of a day.",
-          "1 time": "This treats the four fountains as one fountain filling the cistern."
+          "12 times": "That is the full day's amount, but the fountains work for only one-quarter of a day.",
+          "6 times": "That would be half a day's amount, not one-quarter of a day.",
+          "1 time": "That treats the four fountains together as if they filled it only once."
          },
-         "explanation": "Correct: one-quarter of 12 times is 3 times.",
+         "explanation": "They fill it 3 times because one-quarter of a day gives one-quarter of the full day's filling, and one-quarter of 12 times is 3 times.",
          "anchor": "mathematics-g7-ch8-l6-a0",
          "focus": 1
         },
@@ -55691,15 +55692,15 @@
           "congruence"
          ],
          "title": "The AAS condition",
-         "prompt": "Which statement about AAS is correct?",
+         "prompt": "Two triangles match by AAS. What can you conclude about them?",
          "options": [
-          "The AAS condition guarantees congruence.",
-          "The AAS condition means Angle Side Angle.",
-          "Only AAS guarantees congruence.",
-          "AAS proves triangles AOB and DOC congruent."
+          "Only AAS can prove congruence.",
+          "AAS proves AOB and DOC congruent.",
+          "AAS means Angle Side Angle.",
+          "They are congruent by AAS."
          ],
-         "answer": 0,
-         "explanation": "The text states that the AAS condition guarantees congruence.",
+         "answer": 3,
+         "explanation": "They are congruent by AAS because the AAS condition guarantees congruence, just as ASA and RHS also guarantee congruence when their matching parts are given.",
          "src": [
           {
            "ch": 9,
@@ -55719,9 +55720,9 @@
           }
          ],
          "why": {
-          "AAS proves triangles AOB and DOC congruent.": "This treats AAS as the test used, but triangles AOB and DOC satisfy SAS instead.",
-          "Only AAS guarantees congruence.": "This treats AAS as the sole guarantee, yet ASA and RHS also guarantee congruence.",
-          "The AAS condition means Angle Side Angle.": "This swaps the names, since Angle Side Angle is ASA and AAS is a separate guarantee."
+          "AAS means Angle Side Angle.": "Angle Side Angle is ASA; AAS is a different condition that also guarantees congruence.",
+          "Only AAS can prove congruence.": "ASA and RHS also guarantee congruence, so AAS is not the only condition.",
+          "AAS proves AOB and DOC congruent.": "Triangles AOB and DOC satisfy SAS, not AAS, in the lesson example."
          },
          "anchor": "mathematics-g7-ch9-l4-a1",
          "focus": 2
@@ -56414,20 +56415,20 @@
           "deep",
           "correct misconception"
          ],
-         "prompt": "A child says every third angle is 70°. How should we correct this?",
+         "prompt": "In one triangle the third angle Y is 70°. A child says every triangle's third angle is 70°. What is the best correction?",
          "options": [
-          "The third angle is 180°, because triangle angles total 180°.",
-          "Here Y is 70°, but another triangle's third angle can differ.",
-          "Every third angle is 70°, because triangles are the same.",
-          "Every third angle is 70°, because triangle angles total 180°."
+          "Every third angle is 70°, since angles total 180°.",
+          "The third angle is always 180°, since angles total 180°.",
+          "Y is 70° here, but another triangle's third angle can differ.",
+          "Every third angle is 70°, since all triangles are the same."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Every third angle is 70°, because triangles are the same.": "This wrongly assumes all triangles have the same third angle.",
-          "Every third angle is 70°, because triangle angles total 180°.": "This confuses the total of all angles with just the third angle.",
-          "The third angle is 180°, because triangle angles total 180°.": "This confuses the total angle with the size of the third angle."
+          "The third angle is always 180°, since angles total 180°.": "180° is the total of all three angles, not the size of the third angle alone.",
+          "Every third angle is 70°, since all triangles are the same.": "Triangles can have different angles, so their third angles need not match.",
+          "Every third angle is 70°, since angles total 180°.": "The total being 180° does not fix the third angle at 70° in every triangle."
          },
-         "explanation": "Here Y is 70°, but another triangle's third angle can differ.",
+         "explanation": "Y is 70° in this triangle, but another triangle's third angle can differ because the 180° total is shared by all three angles, so different first angles leave a different third angle.",
          "f": [
           "4.8",
           "4.9"
@@ -58220,15 +58221,15 @@
           "designs"
          ],
          "title": "A Rotated Design",
-         "prompt": "A triangle design is rotated to fit another space. What must stay the same?",
+         "prompt": "A triangle design is rotated to fit another space exactly. What must stay the same?",
          "options": [
-          "Its colour and size",
-          "Its colour and shape",
           "Its shape and size",
+          "Its colour and shape",
+          "Its colour and size",
           "Its colour and direction"
          ],
-         "answer": 2,
-         "explanation": "Rotating a figure may help it fit. Its shape and size stay the same.",
+         "answer": 0,
+         "explanation": "Its shape and size must stay the same because congruent figures have the same shape and size, and rotating a figure only changes its direction, not its shape or size.",
          "src": [
           {
            "ch": 9,
@@ -58240,12 +58241,12 @@
           }
          ],
          "why": {
-          "Its colour and shape": "Congruence is defined by the same shape and size, so matching colour and shape leaves size unsettled.",
-          "Its colour and size": "Congruence requires the same shape and size; matching colour and size still leaves shape unsettled.",
-          "Its colour and direction": "A rotated triangle can change direction, so fitting another space requires matching shape and size rather than colour or direction."
+          "Its colour and size": "Colour does not decide congruence, and matching size alone leaves the shape unsettled.",
+          "Its colour and shape": "Colour does not decide congruence, and matching shape alone leaves the size unsettled.",
+          "Its colour and direction": "Rotation changes direction on purpose, so direction is not what must stay the same."
          },
          "anchor": "mathematics-g7-ch9-l6-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -64301,15 +64302,15 @@
           "brahmagupta"
          ],
          "title": "Fortune or Debt?",
-         "prompt": "What did Brahmagupta use for positive values?",
+         "prompt": "Brahmagupta paired two names with positive and negative values. Which name did he use for positive values?",
          "options": [
           "Debt",
-          "Dividend",
+          "Fortune",
           "Multiplier",
-          "Fortune"
+          "Dividend"
          ],
-         "answer": 3,
-         "explanation": "Brahmagupta used fortune for positive values.",
+         "answer": 1,
+         "explanation": "He used fortune for positive values because his pair of names was fortune for positives and debt for negatives, so fortune is the name that matches a positive value.",
          "src": [
           {
            "ch": 10,
@@ -64317,9 +64318,9 @@
           }
          ],
          "why": {
-          "Debt": "This treats debt as the label for positives, but debt named negative values while fortune named positive ones.",
-          "Multiplier": "A multiplier belongs to multiplication; Brahmagupta's word for a positive value was fortune, paired with debt for negatives.",
-          "Dividend": "A dividend belongs to division; the name Brahmagupta used for positive values was fortune, with debt for negatives."
+          "Debt": "Debt was his name for negative values, the opposite of what is asked.",
+          "Dividend": "A dividend belongs to division; it was not his name for positive values.",
+          "Multiplier": "A multiplier belongs to multiplication; it was not his name for positive values."
          },
          "anchor": "mathematics-g7-ch10-l5-a1",
          "focus": 0
@@ -64971,20 +64972,20 @@
           "deep",
           "apply rule"
          ],
-         "prompt": "Brahmagupta gave explicit multiplication and division rules in 628 CE. These were the first explicit rules for positive and negative numbers. He used fortune for positive values and debt for negative values. One debt is divided by another debt. What sign and name describe the quotient?",
+         "prompt": "Brahmagupta called positive values fortune and negative values debt. One debt is divided by another debt. What is the quotient?",
          "options": [
-          "Positive, and called a debt.",
-          "Positive, and called a fortune.",
           "Negative, and called a fortune.",
-          "Negative, and called a debt."
+          "Positive, and called a fortune.",
+          "Negative, and called a debt.",
+          "Positive, and called a debt."
          ],
          "answer": 1,
          "why": {
-          "Negative, and called a debt.": "A quotient of two debts is a fortune, so it must be positive.",
-          "Positive, and called a debt.": "It has the right sign but wrongly calls the result debt.",
-          "Negative, and called a fortune.": "It wrongly gives both the sign and the name."
+          "Positive, and called a debt.": "The sign is right, but a positive result is called a fortune, not a debt.",
+          "Negative, and called a fortune.": "Two debts give a fortune, so the sign is positive, not negative.",
+          "Negative, and called a debt.": "The quotient of two debts is a fortune, so it is positive rather than negative."
          },
-         "explanation": "It wrongly treats the quotient of two debts as negative.",
+         "explanation": "The quotient is positive and called a fortune because Brahmagupta's rule says the product or quotient of two debts is a fortune, and fortune was his name for positive values.",
          "f": [
           "5.1",
           "5.2",
@@ -65010,7 +65011,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch10-l5-a1",
-         "focus": -1
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -66149,18 +66150,18 @@
          "context": "At a school activity, a learner checked signed integer cards with classmates. One learner took a negative card and divided it by a positive card. The divisor was then replaced with a negative card. Another learner compared grouped and reordered multiplications, including a product made by multiplying –1 three times. A third learner asked whether a distributive rule worked for a negative integer. Meanwhile, Machine 1 received integer cards quietly, and the class had to explain its sequence.",
          "prompt": "What is the sign of the product made by multiplying –1 three times?",
          "options": [
-          "It depends on the order of the factors.",
-          "It depends on how the factors are grouped.",
+          "Negative",
           "Positive",
-          "Negative"
+          "It depends on the grouping.",
+          "It depends on the order."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Positive": "The special rule gives a negative product, not a positive one.",
-          "It depends on how the factors are grouped.": "Grouping does not change the product, so its sign cannot depend on grouping.",
-          "It depends on the order of the factors.": "The product of three or more integers stays the same in any order."
+          "It depends on the order.": "Reordering factors does not change a product, so the sign cannot depend on order.",
+          "It depends on the grouping.": "Regrouping factors does not change a product, so the sign cannot depend on grouping.",
+          "Positive": "Two negative factors give a positive, but the third –1 flips the sign again."
          },
-         "explanation": "The given rule says that multiplying –1 three times gives a negative product.",
+         "explanation": "The product is negative because the first two factors, –1 × –1, give a positive result, and multiplying that by the third –1 makes the final product negative.",
          "anchor": "mathematics-g7-ch10-l6-a1",
          "focus": -1
         },
@@ -70972,15 +70973,15 @@
           "prime factors"
          ],
          "title": "Which pair gives 70?",
-         "prompt": "Kabamai next gets free sweets after 70 days. Which pair has an LCM of 70?",
+         "prompt": "Kabamai next gets free sweets after 70 days. Which pair of numbers has an LCM of 70?",
          "options": [
-          "6 and 24",
           "8 and 24",
+          "6 and 8",
           "14 and 35",
-          "6 and 8"
+          "6 and 24"
          ],
          "answer": 2,
-         "explanation": "The LCM of 14 and 35 is 70. It matches the 70-day wait.",
+         "explanation": "The pair 14 and 35 has an LCM of 70 because 14 and 35 share the factor 7, and taking each prime the most times it appears gives 2 × 5 × 7 = 70.",
          "derived": [
           "24 = 6 × 4 = 8 × 3",
           "24 = 6 × 4",
@@ -71013,9 +71014,9 @@
           }
          ],
          "why": {
-          "6 and 8": "These are Anshu's and Guna's numbers, whose shortest shared toran is 24 cm, not 70 days.",
-          "6 and 24": "24 is a multiple of 6, so this pair shares 24 as its lowest common multiple.",
-          "8 and 24": "24 is a multiple of 8, so this pair's lowest common multiple is 24 rather than 70."
+          "6 and 24": "24 is already a multiple of 6, so the lowest common multiple of 6 and 24 is 24.",
+          "8 and 24": "24 is already a multiple of 8, so the lowest common multiple of 8 and 24 is 24.",
+          "6 and 8": "The lowest common multiple of 6 and 8 is 24, not 70."
          },
          "anchor": "mathematics-g7-ch11-l5-a8",
          "focus": 2
@@ -80463,15 +80464,15 @@
           "comparison"
          ],
          "title": "Shubman's average",
-         "prompt": "What was Shubman's average in the second series?",
+         "prompt": "Shubman's runs in the second series were averaged to compare the series fairly. What was that average?",
          "options": [
-          "A total",
+          "A single value",
           "24 runs",
-          "A value",
-          "21 runs"
+          "21 runs",
+          "A total of runs"
          ],
-         "answer": 3,
-         "explanation": "Shubman's average was 21 runs per match in the second series.",
+         "answer": 2,
+         "explanation": "His average was 21 runs because an average, or mean, is the total of all the values divided by the number of values, which balances the high and low scores.",
          "src": [
           {
            "ch": 13,
@@ -80479,9 +80480,9 @@
           }
          ],
          "why": {
-          "24 runs": "This treats the average as the total of the runs, but the mean is that total divided by the number of values.",
-          "A total": "Taking a total as the average skips the division by the number of values that gives the mean.",
-          "A value": "One value alone does not balance the high and low values the way a representative value does."
+          "A total of runs": "A total is not an average until it is divided by the number of values.",
+          "24 runs": "That treats the average as a total; the mean divides the total by the number of values.",
+          "A single value": "One value alone does not balance the high and low values like a mean does."
          },
          "anchor": "mathematics-g7-ch13-l2-a1",
          "focus": -1
@@ -86556,15 +86557,15 @@
           "radius"
          ],
          "title": "Matching the Arcs",
-         "prompt": "What must the upper and lower arcs have?",
+         "prompt": "In the eye construction, arcs are drawn above and below XY from X and from Y. What must the upper and lower arcs have?",
          "options": [
-          "One centre",
-          "Same radius",
-          "Different radii",
-          "Changing radii"
+          "Changing radii",
+          "One shared centre",
+          "The same radius",
+          "Different radii"
          ],
-         "answer": 1,
-         "explanation": "The upper and lower arcs must have the same radius.",
+         "answer": 2,
+         "explanation": "The arcs must have the same radius because matching upper and lower arcs meet at centres A and B, and the line AB then passes through the midpoint of XY at a right angle.",
          "src": [
           {
            "ch": 14,
@@ -86572,9 +86573,9 @@
           }
          ],
          "why": {
-          "Different radii": "Unequal radii make an upper arc that does not match its lower partner, since both arcs must share one radius.",
-          "Changing radii": "A radius that shifts as the arcs are drawn breaks the matching, because every upper and lower arc uses the same fixed radius.",
-          "One centre": "This assumes every arc comes from one shared point, though arcs are drawn from X and separately from Y."
+          "One shared centre": "The arcs are drawn from X and separately from Y, so they do not share one centre.",
+          "Different radii": "Unequal radii would not make matching arcs that meet as the construction needs.",
+          "Changing radii": "A radius that changes while drawing breaks the matching of the upper and lower arcs."
          },
          "anchor": "mathematics-g7-ch14-l1-a1",
          "focus": 0
@@ -90662,20 +90663,20 @@
           "deep",
           "angle reasoning"
          ],
-         "prompt": "Line l is a transversal for the given line and parallel line. What must the parallel line make?",
+         "prompt": "Line l crosses a given line and a line parallel to it. What must the parallel line make with line l?",
          "options": [
-          "Any corresponding angle at either crossing.",
-          "A smaller corresponding angle than the given line.",
+          "A different corresponding angle from the given line.",
           "The same corresponding angle as the given line.",
-          "A different corresponding angle from the given line."
+          "Any corresponding angle at the crossing.",
+          "A smaller corresponding angle than the given line."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "A different corresponding angle from the given line.": "A different corresponding angle breaks the matching rule.",
-          "A smaller corresponding angle than the given line.": "A smaller corresponding angle does not match the given angle.",
-          "Any corresponding angle at either crossing.": "Any angle does not ensure the required matching angle."
+          "Any corresponding angle at the crossing.": "Any angle will not do; the angle must match the given line's corresponding angle.",
+          "A smaller corresponding angle than the given line.": "A smaller angle does not match, so the line would not be parallel.",
+          "A different corresponding angle from the given line.": "A different corresponding angle breaks the matching that parallel lines need."
          },
-         "explanation": "This gives the same corresponding angle as the given line.",
+         "explanation": "It must make the same corresponding angle as the given line because that matching angle is what makes the constructed line parallel to the given line when line l crosses both.",
          "f": [
           "4.1",
           "4.2"
@@ -99526,20 +99527,20 @@
           "case"
          ],
          "context": "At a fair, Madhubanti has ₹450 for snacks costing ₹25 each. She plans to include 5 family members and 13 friends. A tile display labels Step k with 3k + 1 tile. Jahnavi and Sunita’s savings are 4000 + 650m and 5050 + 500m; equality is 4000 + 650m = 5050 + 500m and holds after 7 months. Ramesh and Suresh have marbles with x + y = 60 and x = y + 30. Equation attempts are shown.",
-         "prompt": "Madhubanti gives one plate to each family member and each invited friend. If she uses the whole ₹450 budget, how many plates should she buy?",
+         "prompt": "Madhubanti has ₹450 and each plate costs ₹25. She gives one plate to each of 5 family members and 13 friends. How many plates does she buy?",
          "options": [
           "18 plates",
-          "25 plates",
+          "13 plates",
           "5 plates",
-          "13 plates"
+          "25 plates"
          ],
          "answer": 0,
          "why": {
-          "13 plates": "13 counts only the invited friends and leaves out 5 family members.",
-          "5 plates": "5 counts only the family members and leaves out 13 friends.",
-          "25 plates": "25 is the cost of one plate, not the number of plates bought."
+          "25 plates": "25 is the cost of one plate in rupees, not the number of plates.",
+          "5 plates": "That counts only the family members and leaves out the 13 friends.",
+          "13 plates": "That counts only the friends and leaves out the 5 family members."
          },
-         "explanation": "₹450 divided by ₹25 gives 18 plates, exactly the number of people.",
+         "explanation": "She buys 18 plates because ₹450 divided by ₹25 per plate gives 18 plates, which matches the 5 family members and 13 friends who each get one plate.",
          "anchor": "mathematics-g7-ch15-l5-t1",
          "focus": -1
         },
