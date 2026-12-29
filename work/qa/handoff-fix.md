@@ -504,3 +504,16 @@ JSON diff scope: only activities[0] body and keyPoints[0] differ; old file re-du
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #616 (drop pending, uncollected), #620, #623 (design hook photo) and older open defects.
 
+
+## Terry drop 2026-12-29-fix-class6-science - 2026-12-29T12:20:21Z (commit c62f642c)
+files: work/science/ch04/images.json
+# Fix #620 — class6-science ch4-l2 hook credit now prints MikeRun, Vera Wurmsdobler
+Changed one lesson only: entry "2" (ch4-l2, "The Poles of a Magnet") in `work/science/ch04/images.json`; no other entry differs, entry count stays 7.
+Before: credit text and creator both read "MikeRun , Vera Wurmsdobler" with a space before the comma.
+After: both read "MikeRun, Vera Wurmsdobler" (text keeps ", CC BY-SA 4.0, via Wikimedia Commons"); licence, URL, title, alt and caption unchanged.
+Measured: "MikeRun ," in entry 2 went 2 before to 0 after; JSON diff scope is exactly those 2 strings, file parses, old file re-dump is byte-identical so formatting is preserved.
+Looked at: live pack `class6-science` lesson `science-ch4-l2` sceneCredit carries the spaced form in both text and creator, so #620 is live as filed; it was next after the collected #619 drop.
+No new fact, name or licence: only the stray space before the comma is removed; `work/plain/class6-science.json` contains no MikeRun string to override the credit.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: entry "5" (ch4-l5) in the same file carries the identical "MikeRun ," credit twice in source and live pack — same fault, separate lesson, not touched in this one-lesson pass; #623 (design hook photo) and older open defects.
+

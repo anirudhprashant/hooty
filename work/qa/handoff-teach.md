@@ -447,3 +447,18 @@ files: work/social-science-g9/ch14/deep.json, work/social-science-g9/ch14/ship/1
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — social-science-g9 ch01, ch07-ch08, ch11, ch13 and ch15 still leak (live ch13 37, ch15 28, ch01 27 worst; ch11 next smallest at 20); next teach pass can take ch11 the same way.
 
+
+## Terry drop 2026-12-29-teach-social-science-g9-3 - 2026-12-29T12:20:21Z (commit c62f642c)
+files: work/social-science-g9/ch11/deep.json, work/social-science-g9/ch11/ship/1.json, work/social-science-g9/ch11/ship/3.json, work/social-science-g9/ch11/ship/5.json, work/social-science-g9/ch11/ship/boss.json
+# teach — 2026-12-29-teach-social-science-g9-3 (#16 tone leak, ch11 only)
+- Queue head #16; ch02-ch06, ch09, ch10, ch12 and ch14 cleared in earlier passes, ch11 next smallest remaining chapter at 20/56 live. One pass = one chapter.
+- Changed 5 files: work/social-science-g9/ch11/deep.json, ship/1.json, ship/3.json, ship/5.json, ship/boss.json. 24 questions repaired (18 deep incl. 6 case extras, 6 ship); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Deserts must always be extremely hot", "Only plants and animals", "They always serve as barriers for wildlife".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Deserts are extremely hot places, like the Sahara", "Plants and animals", "They serve as barriers for wildlife"; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in eight touched deep questions (map comparison, desert project, pond plants, ocean heat, conservation plan, sacred grove, forest rights, GI tag) that described a different option than the one they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch11 ship+deep sources: 24 leaking MCQs of 65 before, 0 after; live ch11 reads 20/56 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.30; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch11 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — social-science-g9 ch01, ch07-ch08, ch13 and ch15 still leak (live ch13 37, ch15 28, ch01 27 worst; ch07/ch08 next smallest at 23); next teach pass can take ch07 the same way.
+
