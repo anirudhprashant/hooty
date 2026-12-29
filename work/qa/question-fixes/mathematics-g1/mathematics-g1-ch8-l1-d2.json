@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch8-l1",
+ "id": "mathematics-g1-ch8-l1-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Thirty oranges are ready. A box holds ten. How many full boxes can we make?",
+  "options": [
+   "Two full boxes, with ten oranges left.",
+   "One full box, with twenty oranges left.",
+   "Three full boxes, with no oranges left.",
+   "Two full boxes, with five oranges left."
+  ],
+  "answer": 2,
+  "explanation": "Three full boxes hold all thirty oranges.",
+  "why": {
+   "Two full boxes, with ten oranges left.": "Two full boxes hold only twenty, leaving ten oranges.",
+   "One full box, with twenty oranges left.": "One full box holds only ten, leaving twenty oranges.",
+   "Two full boxes, with five oranges left.": "Two full boxes leave ten oranges, not five."
+  }
+ },
+ "after": {
+  "prompt": "Thirty oranges are ready. One box holds ten oranges. How many full boxes can we make?",
+  "options": [
+   "Two full boxes, ten left.",
+   "One full box, twenty left.",
+   "Three full boxes, none left.",
+   "Two full boxes, five left."
+  ],
+  "answer": 2,
+  "explanation": "Three full boxes can be made because each box holds ten oranges and thirty oranges fill ten, then ten, then ten more, so no oranges are left over.",
+  "why": {
+   "Two full boxes, ten left.": "Two boxes hold twenty oranges, so ten oranges would still be left.",
+   "One full box, twenty left.": "One box holds ten oranges, so twenty oranges would still be left.",
+   "Two full boxes, five left.": "Two boxes leave ten oranges, not five, from thirty oranges."
+  }
+ },
+ "why": "Old feedback was too short; new explanation packs thirty as three groups of ten."
+}

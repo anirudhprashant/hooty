@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l4",
+ "id": "mathematics-g1-ch6-l4-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "There are 14 stickers. Seven are used. How many stickers are left?",
+  "options": [
+   "Six stickers are left.",
+   "Nine stickers are left.",
+   "Fourteen stickers are left.",
+   "Seven stickers are left."
+  ],
+  "answer": 3,
+  "explanation": "Taking seven from fourteen leaves seven.",
+  "why": {
+   "Fourteen stickers are left.": "Fourteen stays only when no stickers are used.",
+   "Six stickers are left.": "Six takes away one sticker too many.",
+   "Nine stickers are left.": "Nine takes away one sticker too few."
+  }
+ },
+ "after": {
+  "prompt": "There are 14 stickers. Seven stickers are used. How many stickers are left?",
+  "options": [
+   "Six stickers are left.",
+   "Nine stickers are left.",
+   "Fourteen stickers are left.",
+   "Seven stickers are left."
+  ],
+  "answer": 3,
+  "explanation": "Seven stickers are left because there were 14 stickers and seven were used, so taking seven away from 14 leaves seven stickers still unused.",
+  "why": {
+   "Six stickers are left.": "Six takes away one sticker too many from the 14 stickers.",
+   "Nine stickers are left.": "Nine takes away too few stickers from the 14 stickers.",
+   "Fourteen stickers are left.": "Fourteen forgets that seven stickers were used."
+  }
+ },
+ "why": "Old feedback was too short; new explanation shows taking seven away from 14."
+}

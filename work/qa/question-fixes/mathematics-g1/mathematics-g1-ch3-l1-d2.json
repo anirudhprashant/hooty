@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch3-l1",
+ "id": "mathematics-g1-ch3-l1-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Six birds and animals eat a mango. One more bird joins. How many eat?",
+  "options": [
+   "Seven eat the mango together.",
+   "Eight eat the mango together.",
+   "Six eat the mango together.",
+   "Five eat the mango together."
+  ],
+  "answer": 0,
+  "explanation": "One more bird makes seven.",
+  "why": {
+   "Five eat the mango together.": "This subtracts two birds from six.",
+   "Six eat the mango together.": "This forgets the bird that joined.",
+   "Eight eat the mango together.": "This adds one bird too many."
+  }
+ },
+ "after": {
+  "prompt": "Six birds and animals eat a mango. One more bird joins them. How many eat now?",
+  "options": [
+   "Seven eat the mango together.",
+   "Eight eat the mango together.",
+   "Six eat the mango together.",
+   "Five eat the mango together."
+  ],
+  "answer": 0,
+  "explanation": "Seven eat now because six were already eating and one more bird joined them, so counting on one from six gives seven eaters in all.",
+  "why": {
+   "Eight eat the mango together.": "Eight adds two more birds, but only one bird joined the six.",
+   "Six eat the mango together.": "Six forgets the new bird, so it does not count the one who joined.",
+   "Five eat the mango together.": "Five goes down from six, but a joining bird makes the group bigger."
+  }
+ },
+ "why": "Old feedback was too short to teach counting on; new explanation counts on one from six."
+}

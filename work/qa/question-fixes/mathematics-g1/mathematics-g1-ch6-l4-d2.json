@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l4",
+ "id": "mathematics-g1-ch6-l4-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "There are 12 cookies. Five are eaten. How many cookies are left?",
+  "options": [
+   "Twelve cookies are left.",
+   "Six cookies are left.",
+   "Seven cookies are left.",
+   "Five cookies are left."
+  ],
+  "answer": 2,
+  "explanation": "Taking five from twelve leaves seven.",
+  "why": {
+   "Five cookies are left.": "Five only counts the cookies eaten, not the cookies left.",
+   "Twelve cookies are left.": "Twelve stays only when no cookies are taken away.",
+   "Six cookies are left.": "Six removes one cookie too many from twelve."
+  }
+ },
+ "after": {
+  "prompt": "There are 12 cookies. Five cookies are eaten. How many cookies are left?",
+  "options": [
+   "Twelve cookies are left.",
+   "Six cookies are left.",
+   "Seven cookies are left.",
+   "Five cookies are left."
+  ],
+  "answer": 2,
+  "explanation": "Seven cookies are left because there were 12 cookies and five were eaten, so taking five away from 12 leaves seven cookies still there to eat.",
+  "why": {
+   "Twelve cookies are left.": "Twelve forgets that five cookies were eaten.",
+   "Six cookies are left.": "Six takes away one cookie too many from the 12 cookies.",
+   "Five cookies are left.": "Five counts the cookies eaten, not the cookies left."
+  }
+ },
+ "why": "Old feedback was too short; new explanation shows taking five away from 12."
+}

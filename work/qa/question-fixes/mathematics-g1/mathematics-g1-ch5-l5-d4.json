@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch5-l5",
+ "id": "mathematics-g1-ch5-l5-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Six frogs sit together. Two jump away. How many frogs remain?",
+  "options": [
+   "Six frogs",
+   "Four frogs",
+   "Three frogs",
+   "Two frogs"
+  ],
+  "answer": 1,
+  "explanation": "Six minus two is four.",
+  "why": {
+   "Six frogs": "They subtract only one frog from six.",
+   "Two frogs": "They count the two frogs that jumped away.",
+   "Three frogs": "They subtract three frogs instead of two."
+  }
+ },
+ "after": {
+  "prompt": "Six frogs sit together. Two frogs jump away. How many frogs remain?",
+  "options": [
+   "Six frogs remain.",
+   "Four frogs remain.",
+   "Three frogs remain.",
+   "Two frogs remain."
+  ],
+  "answer": 1,
+  "explanation": "Four frogs remain because six frogs were sitting together and two jumped away, so taking two away from six leaves four frogs still sitting there.",
+  "why": {
+   "Six frogs remain.": "Six forgets that two frogs jumped away from the group.",
+   "Three frogs remain.": "Three takes away three frogs, but only two frogs jumped away.",
+   "Two frogs remain.": "Two counts the frogs that left, not the frogs that remain."
+  }
+ },
+ "why": "Old feedback only gave the sum; new explanation shows taking two away from six."
+}

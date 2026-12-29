@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch4-l3",
+ "id": "mathematics-g1-ch4-l3-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Aastha is 9 now. One more year passes. How old will she be?",
+  "options": [
+   "She will be one year younger.",
+   "She will be one year old.",
+   "She will stay nine years old.",
+   "She will be ten years old."
+  ],
+  "answer": 3,
+  "explanation": "One year makes 9 become 10.",
+  "why": {
+   "She will stay nine years old.": "This mistake ignores the one year that passes.",
+   "She will be one year old.": "This mistake treats one passing year as Aastha's whole age.",
+   "She will be one year younger.": "This mistake thinks one more year makes her younger."
+  }
+ },
+ "after": {
+  "prompt": "Aastha is 9 years old now. One more year passes. How old will she be?",
+  "options": [
+   "She will be eight years old.",
+   "She will be one year old.",
+   "She will stay nine years old.",
+   "She will be ten years old."
+  ],
+  "answer": 3,
+  "explanation": "She will be ten years old because she is 9 now and one more year passes, so counting on one from 9 gives 10.",
+  "why": {
+   "She will be eight years old.": "Eight goes back from 9, but passing years make us older, not younger.",
+   "She will be one year old.": "One is only the year that passed, not her whole age after it.",
+   "She will stay nine years old.": "Staying nine forgets that one more year has passed."
+  }
+ },
+ "why": "Old feedback restated the sum; new explanation counts on one year from 9 to 10."
+}

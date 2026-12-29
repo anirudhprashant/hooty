@@ -1,0 +1,42 @@
+{
+ "book": "the-world-around-us-g5",
+ "lesson": "the-world-around-us-g5-ch7-l4",
+ "id": "the-world-around-us-g5-ch7-l4-d5",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "Two friends want to test which bulb saves more electricity. Bulb A and bulb B light the same desk equally. Which is a fair test?",
+  "options": [
+   "Use bulb A in a big room and bulb B in a small room",
+   "Use bulb A in the morning and bulb B at night",
+   "Use bulb A for one hour and bulb B for two hours",
+   "Use the same desk and time, then compare the electricity each bulb uses"
+  ],
+  "answer": 3,
+  "explanation": "Right: keeping everything the same except the bulb makes the test fair.",
+  "why": {
+   "Use bulb A in the morning and bulb B at night": "Wrong: different times of day change the test, so the bulbs are not compared fairly.",
+   "Use bulb A in a big room and bulb B in a small room": "Wrong: different rooms change the test, so the bulbs are not compared fairly.",
+   "Use bulb A for one hour and bulb B for two hours": "Wrong: different times change the test, so the bulbs are not compared fairly."
+  }
+ },
+ "after": {
+  "prompt": "Two friends want to test which bulb saves more electricity. Bulb A and bulb B light the same desk equally. Which is a fair test?",
+  "options": [
+   "Use bulb A in a big room and bulb B in a small room",
+   "Use bulb A in the morning and bulb B at night in that room",
+   "Use bulb A for one hour and bulb B for two hours",
+   "Use the same desk and time, then compare electricity used"
+  ],
+  "answer": 3,
+  "explanation": "Using the same desk and time is fair because only the bulb changes, so any difference in electricity used must come from the bulb itself.",
+  "why": {
+   "Use bulb A in a big room and bulb B in a small room": "Different rooms change more than the bulb, so the test would not be fair.",
+   "Use bulb A in the morning and bulb B at night in that room": "Different times change more than the bulb, so the comparison would not be fair.",
+   "Use bulb A for one hour and bulb B for two hours": "Different lengths of time change more than the bulb, so the test is unfair."
+  }
+ },
+ "why": "Old correct option was longest; shortened it and explained why keeping desk and time the same is fair."
+}

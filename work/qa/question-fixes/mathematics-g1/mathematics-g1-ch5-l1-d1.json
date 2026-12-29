@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch5-l1",
+ "id": "mathematics-g1-ch5-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Four children stand in one park group. Two children stand in another. How many children are in both groups?",
+  "options": [
+   "Two children are in both groups.",
+   "Six children are in both groups.",
+   "Eight children are in both groups.",
+   "Four children are in both groups."
+  ],
+  "answer": 1,
+  "explanation": "Four and two make six children altogether.",
+  "why": {
+   "Four children are in both groups.": "This counts the first group but leaves out two children.",
+   "Two children are in both groups.": "This counts only the second group.",
+   "Eight children are in both groups.": "This doubles four instead of adding two."
+  }
+ },
+ "after": {
+  "prompt": "Four children stand in one park group. Two children stand in another. How many children are there in all?",
+  "options": [
+   "Two children in all.",
+   "Six children in all.",
+   "Eight children in all.",
+   "Four children in all."
+  ],
+  "answer": 1,
+  "explanation": "Six children are there in all because four children in one group and two in the other group join together, so four and two make six.",
+  "why": {
+   "Two children in all.": "Two counts only the smaller group and leaves out the four children.",
+   "Eight children in all.": "Eight doubles the four instead of adding the two children.",
+   "Four children in all.": "Four counts only the first group and leaves out the two children."
+  }
+ },
+ "why": "Old feedback was too short; new explanation joins both groups to make six."
+}

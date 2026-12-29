@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch5-l5",
+ "id": "mathematics-g1-ch5-l5-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Four children ride a bus. One gets down. How many remain?",
+  "options": [
+   "Three children",
+   "Four children",
+   "Two children",
+   "One child"
+  ],
+  "answer": 0,
+  "explanation": "Taking one away from four leaves three.",
+  "why": {
+   "Four children": "They leave the starting number unchanged.",
+   "Two children": "They take away two children instead of one.",
+   "One child": "They take away three children instead of one."
+  }
+ },
+ "after": {
+  "prompt": "Four children ride a bus. One child gets down. How many children remain on the bus?",
+  "options": [
+   "Three children remain.",
+   "Four children remain.",
+   "Two children remain.",
+   "One child remains."
+  ],
+  "answer": 0,
+  "explanation": "Three children remain because four children started on the bus and one child got down, so taking one away from four leaves three children still riding.",
+  "why": {
+   "Four children remain.": "Four forgets that one child got down from the bus.",
+   "Two children remain.": "Two takes away two children, but only one child got down.",
+   "One child remains.": "One takes away three children, but only one child got down."
+  }
+ },
+ "why": "Old feedback was too short; new explanation shows taking one away from four."
+}

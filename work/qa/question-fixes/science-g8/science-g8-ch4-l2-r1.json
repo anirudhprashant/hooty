@@ -1,0 +1,38 @@
+{
+ "book": "science-g8",
+ "lesson": "science-g8-ch4-l2",
+ "id": "science-g8-ch4-l2-r1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "no-line-on-wrong-option"
+ ],
+ "before": {
+  "prompt": "Assertion (A): An electromagnet has two poles, just like a bar magnet.\nReason (R): The poles of an electromagnet can be reversed by changing the direction of the current.",
+  "options": [
+   "A is false but R is true.",
+   "Both A and R are true, but R is not the correct explanation of A.",
+   "A is true but R is false.",
+   "Both A and R are true, and R is the correct explanation of A."
+  ],
+  "answer": 1,
+  "explanation": "The reason describes reversing the poles, not why an electromagnet has two poles."
+ },
+ "after": {
+  "prompt": "Choose the option that correctly judges A and R.\nAssertion (A): An electromagnet has two poles, just like a bar magnet.\nReason (R): The poles of an electromagnet can be reversed by changing the direction of the current.",
+  "options": [
+   "Both A and R are true, but R is not the correct explanation of A.",
+   "A is true but R is false.",
+   "Both A and R are true, and R is the correct explanation of A.",
+   "A is false but R is true."
+  ],
+  "answer": 0,
+  "explanation": "Both statements are true, but reversing the poles by changing the current direction does not explain why an electromagnet has two poles, so R is not the correct explanation of A.",
+  "why": {
+   "A is false but R is true.": "A is true, because an electromagnet has two poles like a bar magnet.",
+   "A is true but R is false.": "R is true, because changing the current direction can reverse the poles.",
+   "Both A and R are true, and R is the correct explanation of A.": "R describes reversing poles, not the reason an electromagnet has two poles."
+  }
+ },
+ "why": "Old feedback restated the judgement without teaching why; new card adds a reasoned explanation and a line for each wrong option."
+}

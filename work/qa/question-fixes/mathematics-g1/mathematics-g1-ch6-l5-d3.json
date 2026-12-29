@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g1",
+ "lesson": "mathematics-g1-ch6-l5",
+ "id": "mathematics-g1-ch6-l5-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Fifteen marbles are in a box. Three marbles are taken out. How many marbles stay in the box?",
+  "options": [
+   "There are 15 marbles in the box.",
+   "There are 9 marbles in the box.",
+   "There are 12 marbles in the box.",
+   "There are 18 marbles in the box."
+  ],
+  "answer": 2,
+  "explanation": "The difference 15 − 3 matches 12.",
+  "why": {
+   "There are 15 marbles in the box.": "This forgets to take any marbles out.",
+   "There are 18 marbles in the box.": "This adds the 3 taken marbles back.",
+   "There are 9 marbles in the box.": "This takes away too many marbles."
+  }
+ },
+ "after": {
+  "prompt": "Fifteen marbles are in a box. Three marbles are taken out. How many marbles stay in the box?",
+  "options": [
+   "There are 15 marbles in the box.",
+   "There are 9 marbles in the box.",
+   "There are 12 marbles in the box.",
+   "There are 18 marbles in the box."
+  ],
+  "answer": 2,
+  "explanation": "There are 12 marbles in the box because 15 marbles were inside and 3 were taken out, so taking 3 away from 15 leaves 12 marbles.",
+  "why": {
+   "There are 15 marbles in the box.": "Fifteen forgets that 3 marbles were taken out of the box.",
+   "There are 9 marbles in the box.": "Nine takes away too many marbles from the 15 in the box.",
+   "There are 18 marbles in the box.": "Eighteen adds the 3 marbles back instead of taking them out."
+  }
+ },
+ "why": "Old feedback only matched the difference; new explanation shows taking 3 away from 15."
+}
