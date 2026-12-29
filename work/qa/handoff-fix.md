@@ -517,3 +517,17 @@ No new fact, name or licence: only the stray space before the comma is removed; 
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: entry "5" (ch4-l5) in the same file carries the identical "MikeRun ," credit twice in source and live pack — same fault, separate lesson, not touched in this one-lesson pass; #623 (design hook photo) and older open defects.
 
+
+## Terry drop 2026-12-29-fix-hindi-g2 - 2026-12-29T16:20:21Z (commit 67444d48)
+files: work/hindi-g2/ch01/ship/1.json
+# Fix #606 — hindi-g2 ch1-l1 match card no longer asks about untaught oil
+Changed one card only: `ch1-l1-a5` ("दादी से जुड़ी बातें") in `work/hindi-g2/ch01/ship/1.json`; no other activity differs, count stays 9.
+Before: pair 3 asked "दादी घुटनों में क्या मलती हैं?" with answer "तेल", but neither concept card (a1, a7) mentions oil at all.
+After: pair 3 asks "दादी किसका बहुत इंतज़ार करती हैं?" with answer "नीमा का"; explanation now ends "…और वे नीमा का बहुत इंतज़ार करती हैं।"
+Measured: JSON diff scope is exactly those 3 strings in a5, file parses, old file re-dump is byte-identical so formatting is preserved, no तेल left in a5.
+Looked at: live pack `hindi-g2-ch1-l1-a5` carries the oil pair and a1/a7 bodies have no तेल, so #606 is live as filed.
+Queue: #628 (hindi-g7 deep MCQs) and #613 (science-g7 checkpoint) checked first — both already fixed in source and live pack, not redone; #623 is a design hook photo.
+No new fact: a1's own closing sentence is "दादी नीमा का बहुत इतज़ार करती हैं।" (src ch1 p.2); only the standard spelling इंतज़ार is used in the new pair.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: oil still appears in a8's wrong option, deep d2 and explain e1 in the same lesson — separate cards, not touched in this one-card pass; #605, #604 and older open defects.
+
