@@ -606,6 +606,21 @@ def tidy(text):
     text = re.sub(r'(^|[\s,;:(\[])’(?=[\u0C80-\u0CFF])', r'\1‘', text)
     text = re.sub(r'(^|[\s,;:(\[])”(?=[\u0C80-\u0CFF])', r'\1“', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF])‘(?=[\s,.;:!?)\]]|$)', '’', text)
+    # A closing quote printed tight against a virama can never close the quotation there: the virama
+    # joins the letter before it to the consonant after it, so the conjunct is inside the quoted word
+    # and the quote can only belong after it, as with the exclamation below. Five stand in the twenty
+    # books' cuts, each proved by the word the books already print: `‘ಸ್ವತಂತ್ರ ಹಳಿ’್ಳ` (ಹಳ್ಳಿ 154
+    # times), `‘ಧನುರ್ಯಜ’್ಞ` beside `ಧನುರ್ಯಜ್ಞದ` in the same chapter, `‘ರಮ್ಯಸೃಷಿ’್ಟ` where questions
+    # 1 and 5 of the same exercise print `‘ರಮ್ಯಸೃಷ್ಟಿ’`, `ಚರಿತೆ’್ರ` (ಚರಿತ್ರೆ 70 times) and `‘ಶು’್ಚ`
+    # where the next paragraph prints `‘ಶ್ಚು’`. A vowel sign in front of the quote belongs to the
+    # consonant after the virama, as in swap_marks() below, which puts it there once the quote has
+    # moved. A conjunct that does not end the word is left alone: there the quote could belong
+    # further on, and only the word says where. The one other punctuation-before-virama in the cuts,
+    # the sign display `(್ರ)`, has no quote and no Kannada letter before it, and the one quote before
+    # a bare vowel sign (`‘ಗುಹೇಶ್ವರಾ’ೆ`) is left: no printed form proves that sign's letter. The
+    # five word forms are overrides in work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])([’”])\u0CCD([\u0C95-\u0CB9])(?=[^\u0C80-\u0CFF]|$)',
+                  lambda m: '\u0CCD' + m.group(2) + m.group(1), text)
     # A full stop printed tight against a virama can never be punctuation: the virama joins the letter before it
     # to one after it, so no word has a sentence break inside it. The font sets `ತ್ತು` as `ತು` + `.` + `್ತ`,
     # which put `ಕುಳಿತಿತು.್ತ` in prose (it is ಕುಳಿತಿತ್ತು); dropping the dot lets swap_marks() put the pair back.
@@ -1961,6 +1976,15 @@ def keeps_printed(text, candidate):
             collapsed = collapsed.replace(first + second, compound)
         collapsed = collapsed.replace('\u0CCA\u0CC0', '\u0CCB').replace('\u0CC6\u0CC8', '\u0CC8')
         if collapsed != core and collapsed in candidate:
+            continue
+        # A closing quote can also stand in front of the virama that completes its word (`ಹಳಿ’್ಳ` is
+        # ಹಳ್ಳಿ, `‘ಶು’್ಚ` is ‘ಶ್ಚು’): tidy() moves the quote after the conjunct and the sign in front
+        # of it onto that consonant, and that rewrite is a fix, not a loss. Only that move is allowed
+        # here, for the same reason as the collapse above: without it the clean that made the repair
+        # was refused for losing the unrepaired spelling, so polish left the quote standing inside
+        # the conjunct.
+        quoted = re.sub(r'([’”])\u0CCD([\u0C95-\u0CB9])$', '್' + r'\2\1', core)
+        if quoted != core and swap_marks(quoted) in candidate:
             continue
         return False
     return True
