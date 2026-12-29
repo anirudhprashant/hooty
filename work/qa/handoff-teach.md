@@ -432,3 +432,18 @@ files: work/social-science-g9/ch12/deep.json, work/social-science-g9/ch12/ship/1
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — social-science-g9 ch01, ch07-ch08, ch11, ch13-ch15 still leak (live ch13 33, ch01 26, ch15 25 worst; ch14 next smallest at 18); next teach pass can take ch14 the same way.
 
+
+## Terry drop 2026-12-29-teach-social-science-g9-2 - 2026-12-29T06:20:20Z (commit ea49e943)
+files: work/social-science-g9/ch14/deep.json, work/social-science-g9/ch14/ship/1.json, work/social-science-g9/ch14/ship/2.json, work/social-science-g9/ch14/ship/3.json, work/social-science-g9/ch14/ship/5.json, work/social-science-g9/ch14/ship/6.json
+# teach — 2026-12-29-teach-social-science-g9-2 (#16 tone leak, ch14 only)
+- Queue head #16; ch02-ch06, ch09, ch10 and ch12 cleared in earlier passes, ch14 next smallest remaining chapter at 18/47 live. One pass = one chapter.
+- Changed 6 files: work/social-science-g9/ch14/deep.json, ship/1.json, ship/2.json, ship/3.json, ship/5.json, ship/6.json. 21 questions repaired (14 deep incl. 5 case extras, 7 ship); prompts, answers, key text and option counts unchanged.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Plan only later", "They can save money without income", "Every loss is covered without limits".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Put off planning, because five years is enough time", "They can save money from income they have not received", "Losses are covered, whatever they may be"; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in one touched deep question (premium pool) that described a different option than the one they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch14 ship+deep sources: 21 leaking MCQs of 56 before, 0 after; live ch14 reads 18/47 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.31; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch14 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — social-science-g9 ch01, ch07-ch08, ch11, ch13 and ch15 still leak (live ch13 37, ch15 28, ch01 27 worst; ch11 next smallest at 20); next teach pass can take ch11 the same way.
+
