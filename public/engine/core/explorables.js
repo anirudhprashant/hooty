@@ -7090,27 +7090,94 @@ export const WIDGETS = {
     sliders: [['area', 'Forest in the reserve (sq km)', 100, 1000, 50, 500], ['protect', 'Protection from poaching (0-100)', 0, 100, 10, 50]],
     draw(v) {
       const area = v.area, prot = v.protect / 100;
-      const cap = Math.round(area / 20), alive = Math.round(cap * (0.2 + 0.8 * prot));
-      const kids = [R(0, 0, W, H, '#f4fbf3', { w: 0 }), R(0, 0, W, 34, '#e4f2df', { w: 0 })];
-      kids.push(T(14, 23, 'A tiger reserve', { z: 15, w: 700, a: 'start', f: '#3d6b45' }));
-      kids.push(T(586, 23, `${area} sq km`, { z: 14, w: 700, a: 'end', f: '#3d6b45' }));
-      // the forest block grows with the area
-      const w = 120 + (area / 1000) * 180;
-      kids.push(R(24, 54, w, 210, '#cfe9c4', { w: 3, s: '#7fae6d', r: 18 }));
-      kids.push(T(24 + w / 2, 170, 'forest', { z: 16, w: 700, f: '#3d6b45' }));
-      // the two bars: what the forest can hold, and what survives
-      const bars = [
-        { label: 'the forest can hold', n: cap, colour: '#7fae6d' },
-        { label: 'tigers that survive', n: alive, colour: C.o },
-      ];
-      bars.forEach((b, i) => {
-        const y = 70 + i * 96;
-        kids.push(T(250, y + 18, b.label, { z: 15, w: 600, a: 'start', f: '#4a3b6b' }));
-        kids.push(R(250, y + 28, 300, 26, '#e9f2e5', { w: 0, r: 8 }));
-        kids.push(R(250, y + 28, Math.max(6, (b.n / 60) * 300), 26, b.colour, { w: 0, r: 8 }));
-        kids.push(T(250, y + 76, `${b.n} tigers`, { z: 19, w: 800, a: 'start', f: INK }));
-      });
-      kids.push(T(300, 286, 'one tiger needs about 20 sq km · poaching and shrinking habitat take the rest', { z: 14, w: 600, f: '#6b8a63' }));
+      const cap = Math.round(area / 20), alive = Math.round(cap * (0.2 + 0.8 * prot)), lost = cap - alive;
+      const kids = [R(0, 0, W, H, '#dff0f7', { w: 0 })];
+      // morning sky, sun and far hills behind the reserve
+      kids.push(CIRC(300, 30, 26, 'rgba(255,209,102,.35)', { w: 0 }), CIRC(300, 30, 17, '#ffd166', { w: 0 }));
+      kids.push(s('path', { d: 'M 0 128 Q 90 92 190 116 Q 280 136 360 112 Q 470 82 600 118 L 600 300 L 0 300 Z', fill: '#b9dcab', stroke: 'none' }));
+      kids.push(s('path', { d: 'M 0 168 Q 120 138 250 158 Q 390 178 600 150 L 600 300 L 0 300 Z', fill: '#93c47d', stroke: 'none' }));
+      // the reserve boundary grows with the area; land outside it is fields
+      const fw = 156 + ((area - 100) / 900) * 148, bx = 14 + fw;
+      kids.push(R(14, 52, fw, 202, 'rgba(70,140,70,.20)', { w: 3, s: '#2f7d3a', r: 16, x: { 'stroke-dasharray': '9 7' } }));
+      if (bx < 268) {
+        // crop rows and a farmhouse on the land that is not reserve
+        for (let i = 0; i < 4; i++) kids.push(L(bx + 16, 196 + i * 15, 322, 186 + i * 15, '#c9a86a', 4));
+        kids.push(R(282, 150, 38, 28, '#fff4e0', { w: 2, r: 3 }));
+        kids.push(s('path', { d: 'M 278 152 L 301 134 L 324 152 Z', fill: '#c96f4a', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+        kids.push(R(296, 162, 10, 16, '#8a5a33', { w: 1.5 }));
+      }
+      // trees inside the boundary only, so a small reserve visibly holds fewer
+      const tree = (x, y, k, dark) => {
+        kids.push(R(x - 4 * k, y - 26 * k, 8 * k, 28 * k, '#7a4a26', { w: 1.5, r: 3 }));
+        kids.push(CIRC(x, y - 46 * k, 24 * k, dark ? '#2e7d46' : '#3f9e57', { w: 2, s: '#256b3a' }));
+        kids.push(CIRC(x - 18 * k, y - 32 * k, 16 * k, dark ? '#359052' : '#55b96e', { w: 2, s: '#256b3a' }));
+        kids.push(CIRC(x + 18 * k, y - 32 * k, 16 * k, dark ? '#2e7d46' : '#48a862', { w: 2, s: '#256b3a' }));
+      };
+      [[44, 146, .8, 1], [98, 132, .65, 1], [150, 148, .85, 1], [204, 134, .7, 1], [254, 146, .8, 1], [300, 136, .62, 1],
+       [70, 168, .55, 0], [176, 166, .5, 0], [276, 164, .55, 0]].forEach(([x, y, k, d]) => { if (x < bx - 20) tree(x, y, k, d); });
+      // a waterhole and grass tufts on the reserve floor
+      if (fw > 190) kids.push(s('ellipse', { cx: bx - 44, cy: 240, rx: 34, ry: 10, fill: '#8fd0e8', stroke: '#5aa7c7', 'stroke-width': 2 }));
+      for (let i = 0; i < 9; i++) {
+        const gx = 30 + i * ((fw - 44) / 8);
+        kids.push(s('path', { d: `M ${gx} 252 q 3 -13 8 -16 M ${gx + 7} 252 q 0 -14 -5 -18`, fill: 'none', stroke: '#2f7d3a', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+      }
+      // one tiger, drawn as itself; a cub joins it while more than one survives
+      const tiger = (cx, ground, k) => {
+        const g = [];
+        g.push(s('ellipse', { cx, cy: ground + 3, rx: 58 * k, ry: 7 * k, fill: 'rgba(40,80,40,.25)', stroke: 'none' }));
+        g.push(s('path', { d: `M ${cx - 48 * k} ${ground - 52 * k} Q ${cx - 78 * k} ${ground - 66 * k} ${cx - 72 * k} ${ground - 96 * k}`, fill: 'none', stroke: INK, 'stroke-width': 13 * k, 'stroke-linecap': 'round' }));
+        g.push(s('path', { d: `M ${cx - 48 * k} ${ground - 52 * k} Q ${cx - 78 * k} ${ground - 66 * k} ${cx - 72 * k} ${ground - 96 * k}`, fill: 'none', stroke: '#f59e2e', 'stroke-width': 8 * k, 'stroke-linecap': 'round' }));
+        [-38, -16, 26, 44].forEach((lx) => {
+          g.push(R(cx + (lx - 7) * k, ground - 34 * k, 14 * k, 34 * k, '#f59e2e', { w: 2.5, r: 6 * k }));
+          g.push(L(cx + (lx - 6) * k, ground - 16 * k, cx + (lx + 6) * k, ground - 16 * k, INK, 3.5 * k));
+        });
+        g.push(s('ellipse', { cx, cy: ground - 52 * k, rx: 54 * k, ry: 27 * k, fill: '#f59e2e', stroke: INK, 'stroke-width': 3 }));
+        g.push(s('ellipse', { cx: cx + 4 * k, cy: ground - 40 * k, rx: 38 * k, ry: 15 * k, fill: '#fff3e0', stroke: 'none' }));
+        [-34, -14, 6, 24].forEach((sx) => g.push(s('path', { d: `M ${cx + sx * k} ${ground - 76 * k} q ${5 * k} ${13 * k} 0 ${26 * k}`, fill: 'none', stroke: INK, 'stroke-width': 5 * k, 'stroke-linecap': 'round' })));
+        g.push(CIRC(cx + 38 * k, ground - 94 * k, 9 * k, '#f59e2e', { w: 2.5 }), CIRC(cx + 62 * k, ground - 96 * k, 9 * k, '#f59e2e', { w: 2.5 }));
+        g.push(CIRC(cx + 52 * k, ground - 72 * k, 25 * k, '#f59e2e', { w: 3 }));
+        g.push(s('ellipse', { cx: cx + 68 * k, cy: ground - 62 * k, rx: 15 * k, ry: 11 * k, fill: '#fff3e0', stroke: INK, 'stroke-width': 2 }));
+        g.push(s('path', { d: `M ${cx + 74 * k} ${ground - 70 * k} l ${9 * k} ${3 * k} l ${-8 * k} ${6 * k} Z`, fill: '#c94f6d', stroke: INK, 'stroke-width': 1.5 }));
+        g.push(CIRC(cx + 58 * k, ground - 78 * k, 3.4 * k, INK, { w: 0 }));
+        [42, 52, 62].forEach((sx) => g.push(L(cx + sx * k, ground - 94 * k, cx + sx * k, ground - 85 * k, INK, 3.5 * k)));
+        return g;
+      };
+      const tk = 0.62 + ((fw - 156) / 148) * 0.38, tcx = 14 + fw / 2 - 6;
+      if (alive > 1) kids.push(...tiger(tcx - 74 * tk, 246, tk * 0.48));
+      kids.push(...tiger(tcx + 18 * tk, 250, tk));
+      // the front fence grows post by post with protection: none at 0, whole at 100
+      const posts = Math.round(v.protect / 10);
+      for (let i = 0; i < posts; i++) {
+        const gap = (fw - 28) / posts, px = 24 + gap * (i + 0.5);
+        if (i > 0) kids.push(L(px - gap, 240, px, 240, '#a9743f', 4), L(px - gap, 250, px, 250, '#a9743f', 4));
+        kids.push(R(px - 3.5, 232, 7, 24, '#8a5a33', { w: 1.5, r: 3 }));
+      }
+      kids.push(R(22, 58, 104, 30, '#2f7d3a', { w: 0, r: 15 }));
+      kids.push(T(74, 79, 'the reserve', { z: 18, w: 800, f: '#ffffff' }));
+      kids.push(T(24, 36, 'A tiger reserve', { z: 25, w: 800, a: 'start', f: '#1e5631' }));
+      // read-out panel: both bars on the same 50-tiger scale, the lost share greyed
+      kids.push(R(334, 52, 254, 208, 'rgba(42,26,74,.18)', { w: 0, r: 16 }));
+      kids.push(R(330, 48, 254, 208, '#fffdf6', { w: 2, s: '#cfe3c4', r: 16 }));
+      const bar = (y, label, n, colour, extra) => {
+        kids.push(T(348, y, label, { z: 19, w: 700, a: 'start', f: '#4a3b6b' }));
+        kids.push(R(348, y + 10, 218, 24, '#e9f2e5', { w: 0, r: 9 }));
+        if (extra) kids.push(R(348, y + 10, Math.max(8, (cap / 50) * 218), 24, '#c9c2d4', { w: 0, r: 9 }));
+        kids.push(R(348, y + 10, Math.max(8, (n / 50) * 218), 24, colour, { w: 0, r: 9 }));
+        kids.push(T(348, y + 62, `${n} tiger${n === 1 ? '' : 's'}`, { z: 30, w: 800, a: 'start', f: INK }));
+      };
+      bar(74, 'the forest can hold', cap, '#3f9e57', false);
+      bar(154, 'tigers that survive', alive, '#f07f2e', true);
+      if (lost > 0) kids.push(T(566, 216, `${lost} lost`, { z: 19, w: 800, a: 'end', f: '#7a7390' }));
+      // shield showing the protection level, filled to the same share
+      const sh = 'M 358 230 l 11 -4 l 11 4 v 9 q 0 10 -11 14 q -11 -4 -11 -14 Z';
+      kids.push(s('path', { d: sh, fill: '#e9f2e5', stroke: '#2f7d3a', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+      if (prot > 0) kids.push(...clipTo('tr-shield', 356, 253 - 27 * prot, 26, 27 * prot,
+        [s('path', { d: sh, fill: '#3f9e57', stroke: 'none' })]));
+      kids.push(T(390, 248, `${v.protect}% protected`, { z: 19, w: 800, a: 'start', f: '#1e5631' }));
+      // front edge: the rule the whole card runs on
+      kids.push(R(0, 262, W, 38, '#1e5631', { w: 0 }));
+      kids.push(T(18, 288, 'one tiger needs about 20 sq km', { z: 19, w: 700, a: 'start', f: '#ffffff' }));
+      kids.push(T(582, 288, `${area} sq km of forest`, { z: 19, w: 800, a: 'end', f: '#ffd166' }));
       return { kids, say: `${area} sq km can hold about ${cap} tigers. With ${v.protect}% protection, about ${alive} survive: poaching, shrinking habitat and fewer prey are what take the rest.` };
     },
   },
