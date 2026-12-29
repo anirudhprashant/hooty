@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch5-l4",
+ "id": "mathematics-g2-ch5-l4-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "You make a Task C design. You leave a line type out. Does the design meet Task C?",
+  "options": [
+   "No, because Task C needs only two types.",
+   "Yes, because different types are enough.",
+   "No, because Task C needs all types.",
+   "Yes, because three types are enough."
+  ],
+  "answer": 2,
+  "explanation": "Task C asks for all types.",
+  "why": {
+   "Yes, because different types are enough.": "This mistake uses Task A's rule instead of Task C's.",
+   "Yes, because three types are enough.": "This mistake uses Task B's three-type rule instead of Task C's.",
+   "No, because Task C needs only two types.": "This mistake mistakes a choice of two types for all types."
+  }
+ },
+ "after": {
+  "prompt": "Your Task C design leaves out one type of line. Does it meet Task C?",
+  "options": [
+   "Yes, two types are enough here.",
+   "Yes, any three types are enough here.",
+   "No, Task C needs every line type.",
+   "No, Task C needs no line types."
+  ],
+  "answer": 2,
+  "explanation": "No, Task C needs every line type because Task C asks for all types of lines, so leaving one type out does not meet it.",
+  "why": {
+   "Yes, two types are enough here.": "Two types can make a design, but Task C asks for all types.",
+   "Yes, any three types are enough here.": "Any three types is the Task B rule, not the Task C rule.",
+   "No, Task C needs no line types.": "Task C needs line types; it needs all of them, not none."
+  }
+ },
+ "why": "Old feedback restated all types; new card separates Task C from the two and three type rules."
+}

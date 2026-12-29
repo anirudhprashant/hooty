@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch6-l4",
+ "id": "mathematics-g2-ch6-l4-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "One practice task is taking away 9 from 18. You start at 18. Where should the backward count stop?",
+  "options": [
+   "The count stops at 18.",
+   "The count stops at 15.",
+   "The count stops at 10.",
+   "The count stops at 9."
+  ],
+  "answer": 3,
+  "explanation": "Taking away 9 from 18 leaves 9.",
+  "why": {
+   "The count stops at 18.": "This stays at the starting number and never counts back.",
+   "The count stops at 10.": "This stops too soon and misses a backward step.",
+   "The count stops at 15.": "This stops too early and misses several backward steps."
+  }
+ },
+ "after": {
+  "prompt": "Start at 18 and count back 9 steps. Where does your backward count stop?",
+  "options": [
+   "It stops at 18.",
+   "It stops at 15.",
+   "It stops at 10.",
+   "It stops at 9."
+  ],
+  "answer": 3,
+  "explanation": "It stops at 9 because taking away 9 from 18 leaves 9, so counting back nine steps from eighteen lands on nine.",
+  "why": {
+   "It stops at 18.": "Stopping at 18 means you never counted back at all.",
+   "It stops at 15.": "Stopping at 15 counts back too few steps from 18.",
+   "It stops at 10.": "Stopping at 10 counts back eight steps, one step too few."
+  }
+ },
+ "why": "Old feedback restated the subtraction; new card ties counting back nine steps to landing on 9."
+}

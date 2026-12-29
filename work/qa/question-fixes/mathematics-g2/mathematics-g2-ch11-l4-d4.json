@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch11-l4",
+ "id": "mathematics-g2-ch11-l4-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "The chart shows another game is liked more than football. What can you conclude?",
+  "options": [
+   "Football cannot be the most liked game.",
+   "Football must be the least liked game.",
+   "The chart cannot show the number of students.",
+   "Pithu must be the most liked game."
+  ],
+  "answer": 0,
+  "explanation": "Another game has more students than football.",
+  "why": {
+   "Football must be the least liked game.": "This mistake assumes losing to one game means being least.",
+   "Pithu must be the most liked game.": "This mistake assumes Pithu's comparison proves it is most liked.",
+   "The chart cannot show the number of students.": "This mistake forgets that the chart shows student counts."
+  }
+ },
+ "after": {
+  "prompt": "Another game is liked more than football. What can you say about football?",
+  "options": [
+   "Football is the most liked game.",
+   "Football is the least liked game.",
+   "Football cannot be most liked.",
+   "Pithu must be most liked here."
+  ],
+  "answer": 2,
+  "explanation": "Football cannot be most liked because another game has more students than football, so football is not the game with the greatest number.",
+  "why": {
+   "Football is the most liked game.": "Another game has more students, so football cannot be most liked.",
+   "Football is the least liked game.": "Losing to one game does not prove football is liked least of all.",
+   "Pithu must be most liked here.": "This comparison does not prove which game is most liked overall."
+  }
+ },
+ "why": "Old feedback restated the comparison; new card explains why football cannot be most liked."
+}

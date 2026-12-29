@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch4-l5",
+ "id": "mathematics-g2-ch4-l5-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "You find a shape with four sides. You say it has two corners. What is the best reply?",
+  "options": [
+   "It must have six corners.",
+   "It must have five corners.",
+   "It must have one corner.",
+   "It can have four corners."
+  ],
+  "answer": 3,
+  "explanation": "The four-sided shape has four corners.",
+  "why": {
+   "It must have one corner.": "This mistake forgets three corners of the shape.",
+   "It must have five corners.": "This mistake adds a corner that is not there.",
+   "It must have six corners.": "This mistake adds two corners that are not there."
+  }
+ },
+ "after": {
+  "prompt": "A shape has four sides, but Ravi says it has two corners. What should you tell him?",
+  "options": [
+   "It has one corner only.",
+   "It has four corners.",
+   "It has five corners here.",
+   "It has six corners here."
+  ],
+  "answer": 1,
+  "explanation": "It has four corners because a shape with four sides has a corner where each pair of sides meets, so two corners is too few.",
+  "why": {
+   "It has one corner only.": "One corner misses the corners where the other sides meet.",
+   "It has five corners here.": "Five corners adds a corner that the four sides do not make.",
+   "It has six corners here.": "Six corners adds two corners that the four sides do not make."
+  }
+ },
+ "why": "Old feedback restated four corners; new card explains corners where sides meet."
+}

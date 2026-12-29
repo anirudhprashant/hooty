@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch8-l3",
+ "id": "mathematics-g2-ch8-l3-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Eight packets hold five bindis each. How many bindis are there in all?",
+  "options": [
+   "Forty-five bindis in all",
+   "Eighty bindis in all",
+   "Forty bindis in all",
+   "Thirteen bindis in all"
+  ],
+  "answer": 2,
+  "explanation": "Eight groups of five make forty bindis.",
+  "why": {
+   "Thirteen bindis in all": "This mistake adds eight and five instead of multiplying.",
+   "Forty-five bindis in all": "This mistake adds one extra group of five.",
+   "Eighty bindis in all": "This mistake doubles the number of bindis in each packet."
+  }
+ },
+ "after": {
+  "prompt": "Eight packets hold five bindis each. How many bindis are there in all the packets?",
+  "options": [
+   "Thirteen bindis in all.",
+   "Forty-five bindis in all.",
+   "Forty bindis in all.",
+   "Eighty bindis in all."
+  ],
+  "answer": 2,
+  "explanation": "Forty bindis in all is correct because eight groups of five make forty, so counting every packet gives forty bindis altogether.",
+  "why": {
+   "Thirteen bindis in all.": "Thirteen adds eight and five instead of counting eight groups of five.",
+   "Forty-five bindis in all.": "Forty-five counts one extra packet of five bindis.",
+   "Eighty bindis in all.": "Eighty doubles the bindis in each packet instead of counting five each."
+  }
+ },
+ "why": "Old feedback restated eight groups of five; new card explains counting every packet."
+}

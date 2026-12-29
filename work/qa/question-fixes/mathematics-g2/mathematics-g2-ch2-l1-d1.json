@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch2-l1",
+ "id": "mathematics-g2-ch2-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A guitar and a sitar are played using their strings. You sort instruments into playing groups. Which group should hold the guitar and sitar?",
+  "options": [
+   "The group for beaten instruments.",
+   "The group for mixed instruments.",
+   "The group for string instruments.",
+   "The group for blown-air instruments."
+  ],
+  "answer": 2,
+  "explanation": "Guitar and sitar are played using strings.",
+  "why": {
+   "The group for beaten instruments.": "This mistake confuses using strings with beating.",
+   "The group for blown-air instruments.": "This mistake confuses using strings with blowing air.",
+   "The group for mixed instruments.": "This mistake treats matching ways as a mixed group."
+  }
+ },
+ "after": {
+  "prompt": "A guitar and a sitar both make sound with strings. Which playing group do they belong in?",
+  "options": [
+   "The beaten group",
+   "The blown-air group",
+   "The string group",
+   "The mixed group"
+  ],
+  "answer": 2,
+  "explanation": "The string group is correct because a guitar and a sitar are both played using strings, so they belong with string instruments.",
+  "why": {
+   "The beaten group": "Beaten instruments are hit; a guitar and sitar are played with strings.",
+   "The blown-air group": "Blown-air instruments need air blown into them, not strings.",
+   "The mixed group": "Both instruments are played the same way, so they are not a mixed group."
+  }
+ },
+ "why": "Old feedback repeated strings without naming the group; new card names the string group and why."
+}

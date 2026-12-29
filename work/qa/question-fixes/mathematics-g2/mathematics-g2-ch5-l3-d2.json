@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch5-l3",
+ "id": "mathematics-g2-ch5-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Task A shapes use straight lines. Why is using only horizontal lines wrong?",
+  "options": [
+   "Horizontal and curved lines are both straight.",
+   "Task A uses no lines at all.",
+   "Vertical and slanting lines are straight too.",
+   "Curved lines can also make straight sides."
+  ],
+  "answer": 2,
+  "explanation": "Vertical and slanting are also straight-line types.",
+  "why": {
+   "Curved lines can also make straight sides.": "It wrongly treats curved lines as straight.",
+   "Horizontal and curved lines are both straight.": "It wrongly calls a curved line straight.",
+   "Task A uses no lines at all.": "It wrongly thinks Task A uses no lines."
+  }
+ },
+ "after": {
+  "prompt": "Task A shapes use straight lines only. Why is using only horizontal lines not enough?",
+  "options": [
+   "Curved lines are straight too.",
+   "Task A uses no lines at all.",
+   "Vertical lines are straight too.",
+   "Horizontal lines are really curved lines."
+  ],
+  "answer": 2,
+  "explanation": "Vertical lines are straight too, and slanting lines are also straight, because horizontal is only one type of straight line for Task A shapes.",
+  "why": {
+   "Curved lines are straight too.": "Curved lines bend, so they are not straight lines.",
+   "Task A uses no lines at all.": "Task A shapes are made with lines, so this misses the task.",
+   "Horizontal lines are really curved lines.": "Horizontal lines are straight; the problem is using only that one type."
+  }
+ },
+ "why": "Old feedback listed line types briefly; new card explains horizontal is only one straight type."
+}

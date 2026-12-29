@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g2",
+ "lesson": "mathematics-g2-ch3-l5",
+ "id": "mathematics-g2-ch3-l5-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Ten numbered books stand in a row. Which number comes just before 10?",
+  "options": [
+   "The number is 10.",
+   "The number is 9.",
+   "The number is 8.",
+   "The number is 20."
+  ],
+  "answer": 1,
+  "explanation": "Nine comes just before 10.",
+  "why": {
+   "The number is 8.": "For 8, you skip the number right before 10.",
+   "The number is 10.": "For 10, you repeat the number instead of moving back.",
+   "The number is 20.": "For 20, you jump to a number from another count."
+  }
+ },
+ "after": {
+  "prompt": "Books are numbered in order. Which number comes just before 10?",
+  "options": [
+   "8",
+   "10",
+   "20",
+   "9"
+  ],
+  "answer": 3,
+  "explanation": "Counting back from 10, the number just before it is 9, because 9 comes one step earlier in the counting order.",
+  "why": {
+   "8": "8 skips past the number that comes just before 10.",
+   "10": "10 repeats the starting number instead of moving one step back.",
+   "20": "20 jumps ahead to a bigger number instead of moving back."
+  }
+ },
+ "why": "Old feedback restated nine; new card explains one step back in counting order."
+}
