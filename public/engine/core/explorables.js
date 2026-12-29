@@ -7259,20 +7259,162 @@ export const WIDGETS = {
         { name: 'Mud wall', steps: [['mud and grass', 'mixed with straw'], ['wall', 'built in layers'], ['plastered house', 'smoothed smooth']] },
       ];
       const way = ways[w];
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, way.name, { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, `${st + 1} of 3`, { z: 14, w: 700, a: 'end', f: '#7a6b99' }));
+      // A potter's yard in the morning: sky, hills and a tree behind, three stations on the packed earth,
+      // and the names chalked on the yard's front edge. The station the child is on gets the sun's ring;
+      // a finished station keeps its tick, so done / here / next never rests on colour alone.
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'mat-sky', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFE3AE' }), s('stop', { offset: '100%', 'stop-color': '#FFF6E2' })]),
+        s('linearGradient', { id: 'mat-yard', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#EAD3A4' }), s('stop', { offset: '100%', 'stop-color': '#D9B87E' })]),
+        s('radialGradient', { id: 'mat-sun' }, [s('stop', { offset: '0%', 'stop-color': '#FFD451', 'stop-opacity': '0.55' }), s('stop', { offset: '100%', 'stop-color': '#FFD451', 'stop-opacity': '0' })]),
+        s('radialGradient', { id: 'mat-fire' }, [s('stop', { offset: '0%', 'stop-color': '#FFB03A', 'stop-opacity': '0.85' }), s('stop', { offset: '100%', 'stop-color': '#FF7A59', 'stop-opacity': '0' })]),
+      ]), R(0, 0, W, H, 'url(#mat-sky)', { w: 0 })];
+      kids.push(CIRC(300, 42, 52, 'url(#mat-sun)', { w: 0 }), CIRC(300, 42, 17, '#FFC94D', { w: 2, s: '#F0A93B' }));
+      for (const [cx, cy, rx] of [[150, 40, 30], [182, 34, 19], [452, 52, 26], [480, 46, 16]]) {
+        kids.push(s('ellipse', { cx, cy, rx, ry: rx * 0.38, fill: '#FFFDF6', opacity: '0.9' }));
+      }
+      kids.push(s('path', { d: 'M 0 196 Q 110 158 230 182 Q 350 204 470 176 Q 545 160 600 178 L 600 246 L 0 246 Z', fill: '#C9DFAC' }));
+      kids.push(s('path', { d: 'M 0 214 Q 150 192 300 208 Q 450 224 600 204 L 600 246 L 0 246 Z', fill: '#AECD8C' }));
+      // one tree at each end of the yard, behind the stations
+      for (const [tx, ty, sc] of [[34, 214, 1], [568, 210, 0.85]]) {
+        kids.push(L(tx, ty, tx, ty - 34 * sc, '#7A5A32', 5 * sc, { 'stroke-linecap': 'round' }));
+        kids.push(CIRC(tx, ty - 48 * sc, 21 * sc, '#6E9B4E', { w: 2, s: '#557B3A' }));
+        kids.push(CIRC(tx - 15 * sc, ty - 36 * sc, 14 * sc, '#7FA95E', { w: 0 }));
+        kids.push(CIRC(tx + 15 * sc, ty - 38 * sc, 15 * sc, '#93BC72', { w: 0 }));
+      }
+      kids.push(R(0, 232, W, 14, 'url(#mat-yard)', { w: 0 }));
+      kids.push(L(0, 232, W, 232, '#B59A68', 2.5));
+
+      const BASE = 238;   // every station stands on the same packed earth
+      const shadow = (cx, rx) => kids.push(s('ellipse', { cx, cy: BASE + 2, rx, ry: 5, fill: 'rgba(90,64,24,0.22)' }));
+      // a heap of wet earth, with the dents of the hands that pounded it
+      const mound = (cx, fill, dark, straw) => {
+        shadow(cx, 52);
+        kids.push(s('path', { d: `M ${cx - 50} ${BASE} Q ${cx - 46} ${BASE - 34} ${cx - 22} ${BASE - 44} Q ${cx} ${BASE - 56} ${cx + 24} ${BASE - 44} Q ${cx + 46} ${BASE - 32} ${cx + 50} ${BASE} Z`, fill, stroke: dark, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+        for (const [dx, dy, rx] of [[-24, -22, 10], [2, -34, 12], [26, -18, 9]]) {
+          kids.push(s('ellipse', { cx: cx + dx, cy: BASE + dy, rx, ry: rx * 0.42, fill: dark, opacity: '0.28' }));
+        }
+        if (straw) for (const [dx, dy, a] of [[-34, -30, -28], [-12, -48, -12], [14, -50, 16], [34, -32, 30], [0, -26, 4]]) {
+          kids.push(L(cx + dx, BASE + dy, cx + dx + a * 0.45, BASE + dy - 13, '#E8C95A', 3, { 'stroke-linecap': 'round' }));
+        }
+      };
+      const bucket = (cx) => {
+        shadow(cx, 20);
+        kids.push(s('path', { d: `M ${cx - 17} ${BASE - 30} L ${cx + 17} ${BASE - 30} L ${cx + 13} ${BASE} L ${cx - 13} ${BASE} Z`, fill: '#7FA8B8', stroke: '#4A6B78', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+        kids.push(s('ellipse', { cx, cy: BASE - 30, rx: 17, ry: 4.6, fill: '#BFE3F2', stroke: '#4A6B78', 'stroke-width': 2 }));
+        kids.push(s('path', { d: `M ${cx - 17} ${BASE - 30} Q ${cx} ${BASE - 52} ${cx + 17} ${BASE - 30}`, fill: 'none', stroke: '#4A6B78', 'stroke-width': 2.4 }));
+      };
+      // a pot with a neck and a rim, so it reads as a pot and not a bucket
+      const pot = (cx, by, sc, fill, dark, band) => {
+        const top = by - 74 * sc;
+        kids.push(s('path', { d: `M ${cx - 19 * sc} ${top} Q ${cx - 18 * sc} ${top + 16 * sc} ${cx - 31 * sc} ${top + 32 * sc} Q ${cx - 36 * sc} ${by - 10 * sc} ${cx - 17 * sc} ${by} L ${cx + 17 * sc} ${by} Q ${cx + 36 * sc} ${by - 10 * sc} ${cx + 31 * sc} ${top + 32 * sc} Q ${cx + 18 * sc} ${top + 16 * sc} ${cx + 19 * sc} ${top} Z`, fill, stroke: dark, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+        kids.push(s('ellipse', { cx, cy: top, rx: 20 * sc, ry: 6 * sc, fill: dark, stroke: dark, 'stroke-width': 2 }));
+        kids.push(s('ellipse', { cx, cy: top, rx: 13 * sc, ry: 3.6 * sc, fill: '#3A2410' }));
+        if (band) {
+          kids.push(s('path', { d: `M ${cx - 33 * sc} ${by - 34 * sc} Q ${cx} ${by - 26 * sc} ${cx + 33 * sc} ${by - 34 * sc}`, fill: 'none', stroke: '#FFE3AE', 'stroke-width': 4 * sc }));
+          kids.push(s('path', { d: `M ${cx - 30 * sc} ${by - 22 * sc} Q ${cx} ${by - 15 * sc} ${cx + 30 * sc} ${by - 22 * sc}`, fill: 'none', stroke: '#FFE3AE', 'stroke-width': 3 * sc }));
+        }
+        kids.push(s('path', { d: `M ${cx - 24 * sc} ${top + 30 * sc} Q ${cx - 28 * sc} ${by - 24 * sc} ${cx - 20 * sc} ${by - 12 * sc}`, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 4 * sc, opacity: '0.35', 'stroke-linecap': 'round' }));
+      };
+      // the kiln: a brick dome with its mouth open and the fire inside it
+      const kiln = (cx) => {
+        shadow(cx, 58);
+        kids.push(s('path', { d: `M ${cx - 54} ${BASE} L ${cx - 54} ${BASE - 40} Q ${cx - 54} ${BASE - 88} ${cx} ${BASE - 88} Q ${cx + 54} ${BASE - 88} ${cx + 54} ${BASE - 40} L ${cx + 54} ${BASE} Z`, fill: '#B5654A', stroke: '#7A3B26', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
+        for (const dy of [-64, -44, -24]) kids.push(s('path', { d: `M ${cx - 52} ${BASE + dy + 8} Q ${cx} ${BASE + dy - 8} ${cx + 52} ${BASE + dy + 8}`, fill: 'none', stroke: '#8A4630', 'stroke-width': 2, opacity: '0.65' }));
+        for (const dx of [-36, -18, 18, 36]) kids.push(L(cx + dx, BASE - 66, cx + dx, BASE - 50, '#8A4630', 2, { opacity: '0.65' }));
+        kids.push(s('path', { d: `M ${cx - 24} ${BASE} L ${cx - 24} ${BASE - 30} Q ${cx - 24} ${BASE - 54} ${cx} ${BASE - 54} Q ${cx + 24} ${BASE - 54} ${cx + 24} ${BASE - 30} L ${cx + 24} ${BASE} Z`, fill: '#3A1E10', stroke: '#5A2E18', 'stroke-width': 2.4 }));
+        kids.push(CIRC(cx, BASE - 22, 26, 'url(#mat-fire)', { w: 0 }));
+        for (const [dx, h, c] of [[-11, 26, '#FF7A59'], [0, 36, '#FFB03A'], [11, 24, '#FF7A59'], [0, 20, '#FFE3AE']]) {
+          kids.push(s('path', { d: `M ${cx + dx - 7} ${BASE - 2} Q ${cx + dx - 8} ${BASE - h * 0.6} ${cx + dx} ${BASE - h} Q ${cx + dx + 8} ${BASE - h * 0.6} ${cx + dx + 7} ${BASE - 2} Z`, fill: c }));
+        }
+      };
+      const brick = (x, y, fill, dark) => {
+        kids.push(R(x, y, 58, 24, fill, { w: 2.2, s: dark, r: 3 }));
+        kids.push(L(x + 5, y + 6, x + 53, y + 6, '#FFFFFF', 2.4, { opacity: '0.3', 'stroke-linecap': 'round' }));
+      };
+
+      const station = (i, drawStation) => {
+        const cx = 104 + i * 196, on = i === st, done = i < st;
+        if (on) {
+          kids.push(CIRC(cx, 168, 74, 'url(#mat-sun)', { w: 0 }));
+          kids.push(s('ellipse', { cx, cy: BASE + 3, rx: 72, ry: 8, fill: 'none', stroke: '#E8853A', 'stroke-width': 3.4 }));
+        }
+        drawStation(cx);
+        const label = done ? '✓ done' : on ? 'here' : 'next';
+        kids.push(R(cx - 42, 84, 84, 30, done ? '#DFF2DC' : on ? '#FFE3AE' : '#F1EAD8', { w: 2.2, s: done ? '#4E8A4A' : on ? '#D98A2B' : '#C9BBA0', r: 15 }));
+        kids.push(T(cx, 105, label, { z: 18, w: 800, f: done ? '#2E6B2E' : on ? '#8A5200' : '#8A7A5E' }));
+      };
+
+      if (w === 0) {
+        station(0, (cx) => { mound(cx - 14, '#B07A4E', '#7A4A26', false); bucket(cx + 58); });
+        station(1, (cx) => {
+          shadow(cx, 54);
+          kids.push(s('path', { d: `M ${cx - 20} ${BASE} L ${cx - 12} ${BASE - 34} L ${cx + 12} ${BASE - 34} L ${cx + 20} ${BASE} Z`, fill: '#8A6A42', stroke: '#5E4526', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+          kids.push(s('ellipse', { cx, cy: BASE - 36, rx: 52, ry: 10, fill: '#A9825A', stroke: '#5E4526', 'stroke-width': 2.4 }));
+          pot(cx, BASE - 40, 0.92, '#C98A54', '#7A4A26', false);
+        });
+        station(2, (cx) => { kiln(cx - 34); shadow(cx + 52, 36); pot(cx + 52, BASE, 0.94, '#A9502A', '#6E3016', true); });
+      } else if (w === 1) {
+        station(0, (cx) => { mound(cx - 14, '#9A6B42', '#66401F', false); bucket(cx + 58); });
+        station(1, (cx) => {
+          shadow(cx, 62);
+          // the wooden mould: corner posts and planks round a brick of wet mud struck flat on top,
+          // with a handle at each end for lifting the frame off
+          kids.push(R(cx - 48, BASE - 64, 96, 20, '#9A6B42', { w: 2.4, s: '#66401F', r: 4 }));
+          for (const dx of [-26, 4, 30]) kids.push(s('ellipse', { cx: cx + dx, cy: BASE - 54, rx: 9, ry: 3.6, fill: '#66401F', opacity: '0.3' }));
+          kids.push(R(cx - 56, BASE - 46, 112, 46, '#C49A62', { w: 2.6, s: '#7A5A32', r: 3 }));
+          kids.push(L(cx - 56, BASE - 23, cx + 56, BASE - 23, '#7A5A32', 2.2, { opacity: '0.75' }));
+          for (const dx of [-56, 44]) kids.push(R(cx + dx, BASE - 52, 12, 52, '#A9825A', { w: 2.2, s: '#7A5A32', r: 2 }));
+          for (const dx of [-72, 56]) kids.push(s('path', { d: `M ${cx + dx} ${BASE - 38} q ${dx < 0 ? -14 : 14} 8 0 18`, fill: 'none', stroke: '#7A5A32', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+        });
+        station(2, (cx) => {
+          kiln(cx - 38);
+          shadow(cx + 44, 48);
+          brick(cx + 12, BASE - 24, '#A9502A', '#6E3016');
+          brick(cx + 22, BASE - 50, '#B56527', '#6E3016');
+          brick(cx + 12, BASE - 76, '#A9502A', '#6E3016');
+        });
+      } else {
+        station(0, (cx) => { mound(cx - 8, '#9A6B42', '#66401F', true); bucket(cx + 62); });
+        station(1, (cx) => {
+          shadow(cx, 60);
+          // the wall going up in wavy layers, straw showing in every one
+          const layers = ['#A97A4C', '#BC8A58', '#A97A4C', '#C49A62'];
+          layers.forEach((fill, i) => {
+            const y = BASE - (i + 1) * 23;
+            kids.push(s('path', { d: `M ${cx - 56} ${y + 23} L ${cx - 56} ${y + 6} Q ${cx - 28} ${y - 3} ${cx} ${y + 5} Q ${cx + 28} ${y - 3} ${cx + 56} ${y + 6} L ${cx + 56} ${y + 23} Z`, fill, stroke: '#66401F', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+            for (const dx of [-38, -8, 24]) kids.push(L(cx + dx, y + 13, cx + dx + 13, y + 9, '#E8C95A', 2.6, { 'stroke-linecap': 'round' }));
+          });
+        });
+        station(2, (cx) => {
+          shadow(cx, 66);
+          kids.push(R(cx - 52, BASE - 66, 104, 66, '#F3E3C2', { w: 2.6, s: '#9A7A4E', r: 4 }));
+          kids.push(s('path', { d: `M ${cx - 64} ${BASE - 64} L ${cx} ${BASE - 104} L ${cx + 64} ${BASE - 64} Z`, fill: '#C9853E', stroke: '#8A5A26', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
+          for (const dx of [-40, -20, 0, 20, 40]) kids.push(L(cx + dx, BASE - 66 - (40 - Math.abs(dx)) * 0.62, cx + dx * 1.18, BASE - 63, '#A96E30', 2.2, { opacity: '0.8' }));
+          kids.push(s('path', { d: `M ${cx - 13} ${BASE} L ${cx - 13} ${BASE - 34} Q ${cx} ${BASE - 44} ${cx + 13} ${BASE - 34} L ${cx + 13} ${BASE} Z`, fill: '#8A5A34', stroke: '#5E3A1E', 'stroke-width': 2.4 }));
+          kids.push(CIRC(cx + 7, BASE - 18, 2.6, '#FFD98A', { w: 0 }));
+          for (const dx of [-36, 36]) {
+            kids.push(R(cx + dx - 11, BASE - 52, 22, 22, '#BFE3F2', { w: 2.2, s: '#7A5A32', r: 2 }));
+            kids.push(L(cx + dx, BASE - 52, cx + dx, BASE - 30, '#7A5A32', 2));
+          }
+        });
+      }
+      // arrows along the yard, from each station to the next
+      for (const x of [202, 398]) {
+        kids.push(s('path', { d: `M ${x - 11} 158 L ${x + 8} 172 L ${x - 11} 186`, fill: 'none', stroke: '#8A6A42', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      }
+
+      kids.push(T(24, 40, way.name, { z: 27, w: 800, a: 'start' }));
+      kids.push(R(492, 14, 84, 32, '#FFFDF6', { w: 2.2, s: '#D8B96A', r: 16 }));
+      kids.push(T(534, 36, `${st + 1} of 3`, { z: 18, w: 800, f: '#6B5A3E' }));
+
+      // the names on the yard's front edge, big enough for a Class 3 child at phone size
+      kids.push(R(0, 246, W, 54, '#FFF7E8', { w: 0 }));
+      kids.push(L(0, 246, W, 246, '#D8B96A', 2.5));
       way.steps.forEach(([label, note], i) => {
-        const x = 18 + i * 194, on = i === st, done = i < st;
-        kids.push(R(x, 54, 176, 168, on ? '#fff3d6' : '#ffffff', { w: on ? 4 : 2, s: on ? '#e8b44a' : done ? '#a8c98f' : '#e3dccb', r: 14 }));
-        // a simple shape for each step: raw lump, shaped thing, fired thing
-        const c = w === 0 ? (st >= 2 ? '#b56527' : '#c98a54') : w === 1 ? (st >= 2 ? '#a95a2e' : '#c98a54') : '#b98a5e';
-        if (i === 0) kids.push(R(x + 58, 96, 60, 34, c, { w: 2, r: 16 }));
-        if (i === 1) kids.push(w === 1 ? R(x + 48, 92, 80, 34, c, { w: 2, r: 4 }) : s('path', { d: `M ${x + 56} 96 L ${x + 120} 96 L ${x + 112} 128 L ${x + 64} 128 Z`, fill: c, stroke: '#7a4a20', 'stroke-width': 2 }));
-        if (i === 2) kids.push(w === 1 ? R(x + 48, 92, 80, 34, '#8a4a24', { w: 2, r: 4 }) : w === 0 ? s('path', { d: `M ${x + 56} 96 L ${x + 120} 96 L ${x + 112} 128 L ${x + 64} 128 Z`, fill: '#8a4a24', stroke: '#5a3010', 'stroke-width': 2 }) : R(x + 40, 82, 96, 52, '#c9a06a', { w: 2, r: 3 }));
-        kids.push(T(x + 88, 160, label, { z: 16, w: 800 }));
-        kids.push(T(x + 88, 180, note, { z: 14, w: 600, f: '#7a6b99' }));
-        kids.push(T(x + 88, 204, done ? 'done' : on ? 'here' : 'next', { z: 14, w: 700, f: done ? '#1d7a45' : on ? '#a05600' : '#a99fc0' }));
+        const cx = 104 + i * 196;
+        if (i) kids.push(L(cx - 98, 254, cx - 98, 292, '#E3D3AC', 2));
+        kids.push(T(cx, 270, label, { z: 20, w: 800, f: i === st ? '#8A5200' : INK }));
+        kids.push(T(cx, 292, note, { z: 18, w: 600, f: '#6B5A3E' }));
       });
       const [label, note] = way.steps[st];
       return { kids, say: st === 0 ? `${way.name} starts with ${label}: ${note}.` : st === 1 ? `The ${label} is shaped from the ${way.steps[0][0]}.` : `${label}: ${note}. Heat or drying makes it hard and strong.` };
