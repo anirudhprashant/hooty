@@ -579,3 +579,17 @@ JSON diff scope: only activities[0] body differs (three paragraph breaks); old f
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #600 (english-g2 pedal wordlab) and older open defects.
 
+
+## Terry drop 2026-12-30-fix-english-g2 - 2026-12-30T16:20:20Z (commit 0b25dda3)
+files: work/english-g2/ch01/explore.json, work/english-g2/ch01/glossary.json
+# Fix #600 — english-g2 ch1-l1 wordlab pedal now says push the pedals with your feet
+Changed one lesson's wordlab and its glossary source: `work/english-g2/ch01/explore.json` lesson 1 and the pedal term in `work/english-g2/ch01/glossary.json`; no other word, key or count changed.
+Before: pedal meant "The action the child does when riding the bicycle." — it names no pedal and could fit ringing the bell or sitting on the seat.
+After: "To push the pedals with your feet so the bicycle goes." in meanings[1], the task's `then` line and the glossary term; quoted sentence "I pedal and I ride." unchanged.
+Measured: old meaning 2→0 in explore.json and 1→0 in glossary.json; JSON diff scope is exactly those 3 strings, both files parse, old re-dumps byte-identical.
+Looked at: live pack `english-g2-ch1-l1` wordlab keys pedal to the old meaning (old string twice in pack, once in live glossary), so #600 is live as filed; it was next after the collected #601 drop.
+No new fact: the same lesson's d5 already keys pedal to "Push the pedals with your feet." and explains "to push the pedals with your feet so the bicycle goes"; no `work/plain/english-g2.json` exists to override the wording.
+English checks: `english-scan.py --self-test` passes (0 wrong, rc 0); `--live --book english-g2` prints the pre-existing 23-lesson single-use-word review list (rc 1), not this wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: older open defects; #608–#610 Kannada bulk and #602 remain outside fix single-card ownership, #623 is a design hook photo.
+

@@ -261,9 +261,9 @@
           "stairs"
          ],
          "title": "Storeys and Stairs",
-         "prompt": "Qutub Minar has 5 stairs.",
+         "prompt": "Qutub Minar has only 5 stairs in all.",
          "answer": false,
-         "explanation": "Qutub Minar has 5 storeys and 379 stairs.",
+         "explanation": "This is false because 5 is the number of storeys, while the stairs number 379, so the statement mixes up storeys and stairs.",
          "src": [
           {
            "ch": 1,
@@ -1094,15 +1094,15 @@
           "models"
          ],
          "title": "Find the Pyramid Models",
-         "prompt": "Which two models are pyramids?",
+         "prompt": "Which pair contains only pyramid models?",
          "options": [
           "Hexagonal prism and triangular pyramid",
-          "Triangular pyramid and square pyramid",
-          "Triangular prism and pentagonal pyramid",
-          "Square prism and hexagonal prism"
+          "Square prism and hexagonal prism",
+          "Triangular prism and square pyramid",
+          "Triangular pyramid and square pyramid"
          ],
-         "answer": 1,
-         "explanation": "Nice work! Triangular pyramid and square pyramid are pyramid models.",
+         "answer": 3,
+         "explanation": "Triangular pyramid and square pyramid are both pyramids, so this pair belongs in the pyramid group, while each other pair includes a prism.",
          "src": [
           {
            "ch": 1,
@@ -1122,9 +1122,9 @@
           }
          ],
          "why": {
-          "Triangular prism and pentagonal pyramid": "This pairs a prism with a pyramid, though prisms and pyramids are grouped separately.",
-          "Square prism and hexagonal prism": "Both choices are prisms, so they belong to the prism group rather than the pyramid group.",
-          "Hexagonal prism and triangular pyramid": "The hexagonal prism belongs with the prisms; only the triangular pyramid belongs in the pyramid group."
+          "Triangular prism and square pyramid": "One model here is a prism, so the pair is not only pyramids.",
+          "Square prism and hexagonal prism": "Both models here are prisms, not pyramids.",
+          "Hexagonal prism and triangular pyramid": "One model here is a prism, so the pair is not only pyramids."
          },
          "anchor": "mathematics-g4-ch1-l2-a1",
          "focus": 2
@@ -9716,20 +9716,20 @@
           "deep",
           "opposite corners"
          ],
-         "prompt": "The ball is at the bottom-left corner. The eraser is at the top-right corner. How are these two grid corners placed?",
+         "prompt": "A ball sits at the bottom-left of a grid and an eraser at the top-right. How are their corners placed?",
          "options": [
-          "At opposite corners of the whole grid",
           "On the same row in the grid",
           "Next to each other in the grid",
-          "On the same column in the grid"
+          "On the same column in the grid",
+          "At opposite corners of the whole grid"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "On the same column in the grid": "Wrong: opposite corners do not share one column.",
-          "On the same row in the grid": "Wrong: opposite corners do not share one row.",
-          "Next to each other in the grid": "Wrong: opposite corners are not side by side."
+          "On the same row in the grid": "Bottom and top corners are not on the same row.",
+          "Next to each other in the grid": "Corners across the grid are far apart, not side by side.",
+          "On the same column in the grid": "Left and right corners are not in the same column."
          },
-         "explanation": "Right: bottom-left and top-right are opposite corners.",
+         "explanation": "They are at opposite corners because bottom-left and top-right lie across the grid from each other, not on one row or column.",
          "f": [
           "3.7",
           "3.9"
@@ -16529,9 +16529,9 @@
           "odd",
           "numbers"
          ],
-         "prompt": "The number 61 is odd.",
+         "prompt": "61 is an odd number, with even numbers on both sides of it.",
          "answer": true,
-         "explanation": "61 is odd. The numbers before and after it are even.",
+         "explanation": "61 is odd because odd and even numbers take turns in order, so the numbers just before and after an odd number are even.",
          "src": [
           {
            "ch": 3,
@@ -22382,12 +22382,13 @@
           "ones",
           "thirty-four"
          ],
-         "prompt": "Three Tens and ______ Ones make 34.",
+         "prompt": "34 is made of three Tens and ______ Ones.",
          "answers": [
-          "four"
+          "four",
+          "4"
          ],
          "hint": "Count the Ones in the number.",
-         "explanation": "Three Tens and four Ones make thirty-four.",
+         "explanation": "Three Tens make thirty, so four Ones are needed to reach thirty-four, because thirty and four together make 34 in all.",
          "src": [
           {
            "ch": 4,
@@ -22395,7 +22396,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch4-l5-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -23959,13 +23960,13 @@
          ],
          "prompt": "Which number lies between 2226 and 3226?",
          "options": [
-          "1895",
+          "3452",
           "2785",
-          "1000",
-          "3452"
+          "1895",
+          "1000"
          ],
          "answer": 1,
-         "explanation": "2785 is greater than 2226 and smaller than 3226.",
+         "explanation": "2785 lies between 2226 and 3226 because it is greater than 2226 and smaller than 3226, so it falls inside the range.",
          "src": [
           {
            "ch": 4,
@@ -23973,9 +23974,9 @@
           }
          ],
          "why": {
-          "1895": "This treats 1895 as coming after 2226, yet counting forward in sequence puts 1895 before 2226.",
-          "1000": "This treats 1000 as sitting above 2226, yet 1000 has 1 Thousand while 2226 has two, so it comes before.",
-          "3452": "This places 3452 inside the range, yet 3452 comes after 3226 in a forward sequence, beyond the upper end."
+          "3452": "3452 is greater than 3226, so it is past the upper end.",
+          "1895": "1895 is smaller than 2226, so it comes before the range.",
+          "1000": "1000 is smaller than 2226, so it comes before the range."
          },
          "anchor": "mathematics-g4-ch4-l6-a1",
          "focus": 2
@@ -25283,12 +25284,12 @@
           "quarters",
           "halves"
          ],
-         "prompt": "Two ______ together make the same amount as one half.",
+         "prompt": "Two ______ make the same amount as one half of a whole.",
          "answers": [
           "quarters"
          ],
          "hint": "Each of four equal parts is called this.",
-         "explanation": "Two quarters together equal one half.",
+         "explanation": "Two quarters make one half because a quarter is one of four equal parts, and two of those equal parts fill half the whole.",
          "src": [
           {
            "ch": 5,
@@ -29600,17 +29601,17 @@
          "prompt": "Mogra receives five-sevenths of a seven-part garden. How many sevenths are left for other flowers?",
          "options": [
           "two-sevenths",
-          "three-sevenths",
+          "one-seventh",
           "five-sevenths",
-          "one-seventh"
+          "three-sevenths"
          ],
          "answer": 0,
          "why": {
-          "one-seventh": "This leaves too little; five-sevenths leaves two-sevenths.",
-          "three-sevenths": "This leaves too much for Mogra’s five-sevenths share.",
-          "five-sevenths": "This repeats Mogra’s share instead of the remaining part."
+          "three-sevenths": "That leaves too much; seven take away five is not three.",
+          "one-seventh": "That leaves too little; seven take away five is not one.",
+          "five-sevenths": "That repeats Mogra's share instead of the part left over."
          },
-         "explanation": "Two-sevenths completes the seven equal parts.",
+         "explanation": "Two-sevenths are left because the whole garden has seven equal parts and five-sevenths are taken, so seven parts take away five leaves two.",
          "f": [
           "4.7",
           "4.11"
@@ -31706,12 +31707,12 @@
           "quarters",
           "halves"
          ],
-         "prompt": "Two ______ together make the same amount as one half.",
+         "prompt": "Two ______ make the same amount as one half of a whole.",
          "answers": [
           "quarters"
          ],
          "hint": "Each of four equal parts is called this.",
-         "explanation": "Two quarters together equal one half.",
+         "explanation": "Two quarters make one half because a quarter is one of four equal parts, and two of those equal parts fill half the whole.",
          "src": [
           {
            "ch": 5,
@@ -37061,18 +37062,18 @@
          ],
          "prompt": "A tape is divided into 100 equal parts. Each equal part is one centimetre. Is the tape one metre long?",
          "options": [
-          "Yes, because 100 centimetres equal one metre.",
           "Yes, because each equal part is one full metre.",
           "No, because 100 centimetres equal 100 metres.",
-          "No, because one metre has only 10 centimetres."
+          "No, because one metre has only 10 centimetres.",
+          "Yes, because 100 centimetres equal one metre."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "No, because 100 centimetres equal 100 metres.": "This mistake changes 100 centimetres into 100 metres.",
-          "No, because one metre has only 10 centimetres.": "This mistake thinks one metre contains only 10 centimetres.",
-          "Yes, because each equal part is one full metre.": "This mistake calls each small part a whole metre."
+          "Yes, because each equal part is one full metre.": "Each small part is one centimetre, not a whole metre.",
+          "No, because one metre has only 10 centimetres.": "One metre contains 100 centimetres, not only 10 centimetres.",
+          "No, because 100 centimetres equal 100 metres.": "100 centimetres make one metre, not 100 metres."
          },
-         "explanation": "100 centimetres equal one metre.",
+         "explanation": "Yes, the tape is one metre long because its 100 equal parts are each one centimetre, and 100 centimetres together make one metre.",
          "f": [
           "4.3",
           "4.4",
@@ -38028,12 +38029,12 @@
           "metres",
           "centimetres"
          ],
-         "prompt": "Four metres 60 centimetres equal ______ centimetres.",
+         "prompt": "Four metres 60 centimetres is the same as ______ centimetres.",
          "answers": [
           "460"
          ],
          "hint": "Change the metres into centimetres, then add the centimetres.",
-         "explanation": "Four metres 60 centimetres equal 460 centimetres.",
+         "explanation": "Each metre counts as 100 centimetres, so four metres plus 60 centimetres gives 460 centimetres when the metres are changed and added.",
          "src": [
           {
            "ch": 6,
@@ -47160,12 +47161,12 @@
           "subtraction",
           "final practice"
          ],
-         "prompt": "300 – 45 = ______",
+         "prompt": "Work out: 300 – 45 = ______",
          "answers": [
           "255"
          ],
          "hint": "Take 45 away from 300.",
-         "explanation": "Subtracting 45 from 300 gives 255.",
+         "explanation": "300 take away 45 leaves 255 because 255 and 45 together make 300, so removing 45 from 300 must leave 255 behind.",
          "derived": [
           "255 = 300 - 45"
          ],
@@ -51298,9 +51299,9 @@
           "bottle",
           "capacity"
          ],
-         "prompt": "A 500-millilitre bottle holds half a litre.",
+         "prompt": "A bottle holding 500 millilitres holds half a litre.",
          "answer": true,
-         "explanation": "Yes. A 500-millilitre bottle holds half a litre.",
+         "explanation": "This is true because one litre holds 1000 millilitres, and 500 millilitres is half of 1000 millilitres, so it is half a litre.",
          "src": [
           {
            "ch": 8,
@@ -57270,15 +57271,15 @@
           "column",
           "products"
          ],
-         "prompt": "Which product comes from row 8 and column 4?",
+         "prompt": "In a multiplication chart, what product is in row 8, column 4?",
          "options": [
           "24",
-          "8",
           "16",
-          "32"
+          "32",
+          "8"
          ],
-         "answer": 3,
-         "explanation": "Row 8 times column 4 gives 32.",
+         "answer": 2,
+         "explanation": "The product is 32 because each chart square multiplies its row number by its column number, and 8 multiplied by 4 gives 32.",
          "derived": [
           "8 × 4 = 32"
          ],
@@ -57293,12 +57294,12 @@
           }
          ],
          "why": {
-          "8": "This takes only the row number as the product, but a chart square is row number times column number, so 8 times 4 gives 32.",
-          "16": "That product pairs row 8 with column 2, since 8 times 2 gives 16, not column 4.",
-          "24": "This is row 8 multiplied by column 3, while column 4 needs row 8 multiplied by 4."
+          "16": "16 pairs row 8 with column 2, not column 4.",
+          "24": "24 pairs row 8 with column 3, not column 4.",
+          "8": "8 is only the row number, not row times column."
          },
          "anchor": "mathematics-g4-ch9-l3-a1",
-         "focus": 1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -57308,20 +57309,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Row 8 begins with products 8, 16, 24 and 32. Doubling and halving are useful maths strategies. Which product is twice 8?",
+         "prompt": "In row 8, the products begin 8, 16, 24, 32. Which product is double 8?",
          "options": [
-          "32",
           "16",
           "8",
-          "24"
+          "24",
+          "32"
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "8": "This mistake keeps the starting amount instead of doubling it.",
-          "24": "This mistake jumps to a later product without doubling correctly.",
-          "32": "This mistake treats a later product as the doubled amount."
+          "24": "24 is a later product in the row, not double 8.",
+          "8": "8 is the starting amount, unchanged rather than doubled.",
+          "32": "32 is a later product in the row, not double 8."
          },
-         "explanation": "Doubling 8 gives 16.",
+         "explanation": "16 is double 8 because doubling means adding 8 to itself, and 8 added to 8 makes 16, the next product shown.",
          "f": [
           "3.4",
           "3.10"
@@ -57336,8 +57337,8 @@
            "p": 134
           }
          ],
-         "anchor": "mathematics-g4-ch9-l3-a1",
-         "focus": 2
+         "anchor": "mathematics-g4-ch9-l3-a5",
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -64662,6 +64663,29 @@
          "focus": 1
         },
         {
+         "type": "fillblank",
+         "id": "mathematics-g4-ch10-l4-a4",
+         "difficulty": 2,
+         "tags": [
+          "elephants",
+          "addition"
+         ],
+         "prompt": "Karnataka has 6049 elephants and Kerala has 3054. Together they have ______ elephants.",
+         "answers": [
+          "9103"
+         ],
+         "hint": "Add their two elephant counts.",
+         "explanation": "Adding 6049 elephants and 3054 elephants gives 9103 elephants because the total combines both states' counts into one amount for Karnataka and Kerala together.",
+         "src": [
+          {
+           "ch": 10,
+           "p": 152
+          }
+         ],
+         "anchor": "mathematics-g4-ch10-l4-a1",
+         "focus": 1
+        },
+        {
          "type": "matchpairs",
          "id": "mathematics-g4-ch10-l4-a6",
          "difficulty": 2,
@@ -64693,29 +64717,6 @@
          ],
          "anchor": "mathematics-g4-ch10-l4-a1",
          "focus": 2
-        },
-        {
-         "type": "fillblank",
-         "id": "mathematics-g4-ch10-l4-a4",
-         "difficulty": 2,
-         "tags": [
-          "elephants",
-          "addition"
-         ],
-         "prompt": "Karnataka and Kerala have ______ elephants together.",
-         "answers": [
-          "9103"
-         ],
-         "hint": "Add their two elephant counts.",
-         "explanation": "Adding 6049 and 3054 gives 9103 elephants.",
-         "src": [
-          {
-           "ch": 10,
-           "p": 152
-          }
-         ],
-         "anchor": "mathematics-g4-ch10-l4-a1",
-         "focus": 1
         },
         {
          "type": "fillblank",
@@ -74803,20 +74804,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A fallen leaf has two matching sides. Which group should it join?",
+         "prompt": "A leaf's two sides match each other exactly. Which group does it belong in?",
          "options": [
-          "The catty-wall tiles group",
+          "The symmetrical leaves group",
           "The greeting-card designs group",
-          "The non-symmetrical leaves group",
-          "The symmetrical leaves group"
+          "The catty-wall tiles group",
+          "The non-symmetrical leaves group"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The non-symmetrical leaves group": "It mistakes matching sides for different sides.",
-          "The catty-wall tiles group": "It treats wall tiles as if they were leaf groups.",
-          "The greeting-card designs group": "It mixes leaf groups with card designs."
+          "The non-symmetrical leaves group": "Non-symmetrical leaves have sides that do not match.",
+          "The catty-wall tiles group": "Wall tiles are not a group for sorting leaves.",
+          "The greeting-card designs group": "Card designs are not a group for sorting leaves."
          },
-         "explanation": "Matching sides show a symmetrical leaf.",
+         "explanation": "It belongs in the symmetrical leaves group because matching sides are the sign of symmetry, so the leaf is symmetrical rather than non-symmetrical.",
          "f": [
           "6.5",
           "6.9"
@@ -74832,7 +74833,7 @@
           }
          ],
          "anchor": "mathematics-g4-ch11-l6-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -79132,17 +79133,17 @@
          "prompt": "A digital clock shows 13:00 hours. A child says it is 1:00 AM. Why is the child wrong?",
          "options": [
           "13:00 means 3:00 PM, so the child is wrong.",
-          "13:00 means 12:00 AM, so the child is wrong.",
           "13:00 means 1:00 AM, so the child is right.",
-          "13:00 means 1:00 PM, not 1:00 AM."
+          "13:00 means 1:00 PM, not 1:00 AM.",
+          "13:00 means 12:00 AM, so the child is wrong."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "13:00 means 1:00 AM, so the child is right.": "This mixes up PM and AM.",
-          "13:00 means 3:00 PM, so the child is wrong.": "3:00 PM uses 15:00 hours, not 13:00.",
-          "13:00 means 12:00 AM, so the child is wrong.": "12:00 AM uses 00:00 hours, not 13:00."
+          "13:00 means 12:00 AM, so the child is wrong.": "12:00 AM is shown as 00:00 hours, not 13:00.",
+          "13:00 means 3:00 PM, so the child is wrong.": "3:00 PM is shown as 15:00 hours, not 13:00.",
+          "13:00 means 1:00 AM, so the child is right.": "This mixes up PM in the afternoon with AM."
          },
-         "explanation": "13:00 shows 1:00 PM, not 1:00 AM.",
+         "explanation": "13:00 means 1:00 PM because afternoon hours continue past 12:00 in this clock format, so 13:00 is after midday, not 1:00 AM.",
          "f": [
           "4.7",
           "4.8",
@@ -79482,9 +79483,9 @@
           "hours",
           "minutes"
          ],
-         "prompt": "One hour is equal to 60 minutes.",
+         "prompt": "60 minutes make one full hour.",
          "answer": true,
-         "explanation": "Yes. One hour has 60 minutes.",
+         "explanation": "This is true because an hour is a block of 60 minutes, so counting 60 minutes fills exactly one hour with none left over.",
          "src": [
           {
            "ch": 12,
@@ -86532,20 +86533,20 @@
           "case"
          ],
          "context": "At the Transport Museum, families explore a collection of different modes of transport and see vehicles from the olden days. A guide points out a toy train with fifteen coaches, and each coach can seat fourteen children. The guide says that fifteen times fourteen is two hundred ten, so two hundred ten children can sit in the toy train. For another museum count, visitors are gathered in groups of one hundred.",
-         "prompt": "The museum counts visitors in groups of one hundred. If the count reaches eleven groups, how many visitors are there?",
+         "prompt": "Visitors are counted in groups of one hundred. How many visitors are in eleven such groups?",
          "options": [
-          "Two thousand",
-          "One thousand one hundred",
-          "One thousand",
-          "Two hundred"
+          "2000 visitors",
+          "1000 visitors",
+          "1100 visitors",
+          "200 visitors"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Two hundred": "Two times one hundred equals two hundred.",
-          "One thousand": "Ten times one hundred equals one thousand.",
-          "Two thousand": "Twenty times one hundred equals two thousand."
+          "1000 visitors": "That is ten groups of one hundred, not eleven groups.",
+          "200 visitors": "That is two groups of one hundred, not eleven groups.",
+          "2000 visitors": "That is twenty groups of one hundred, not eleven groups."
          },
-         "explanation": "Eleven times one hundred equals one thousand one hundred.",
+         "explanation": "There are 1100 visitors because eleven groups of one hundred make eleven hundreds, and eleven hundreds is one thousand one hundred in all.",
          "anchor": "mathematics-g4-ch13-l4-a1",
          "focus": -1
         },
@@ -89184,20 +89185,20 @@
           "deep",
           "find least"
          ],
-         "prompt": "For a class display, the table shows Languages with six children. Mathematics has eight. The World Around Us and Arts each have seven. Physical Education has nine. Which subject is the least common?",
+         "prompt": "A table shows Languages with six children, Mathematics with eight, Arts and The World Around Us with seven each, and Physical Education with nine. Which subject is least common?",
          "options": [
+          "Arts, because it has seven children.",
           "Languages, because it has six children.",
-          "Mathematics, because it has eight children.",
           "Physical Education, because it has nine children.",
-          "Arts, because it has seven children."
+          "Mathematics, because it has eight children."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Arts, because it has seven children.": "This mistake treats seven as the smallest count.",
-          "Mathematics, because it has eight children.": "This mistake chooses a larger count instead of the smallest.",
-          "Physical Education, because it has nine children.": "This mistake chooses the largest count instead of the smallest."
+          "Arts, because it has seven children.": "Seven is more than six, so Arts is not least.",
+          "Mathematics, because it has eight children.": "Eight is more than six, so Mathematics is not least.",
+          "Physical Education, because it has nine children.": "Nine is the largest count, not the smallest."
          },
-         "explanation": "Six is the smallest count.",
+         "explanation": "Languages is least common because six children is smaller than seven, eight and nine, so no other subject in the table has fewer children.",
          "f": [
           "2.2",
           "2.3",
