@@ -7188,24 +7188,51 @@ export const WIDGETS = {
     sliders: [['tariff', 'Tax on the imported toy (%)', 0, 100, 5, 0], ['cost', 'Price of the Indian toy (₹)', 150, 400, 10, 250]],
     draw(v) {
       const base = 200, price = Math.round(base * (1 + v.tariff / 100)), home = v.cost, importWins = price < home;
-      const maxP = Math.max(price, home) * 1.1;
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, 'Two toys in the shop', { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, `tax ${v.tariff}%`, { z: 14, w: 700, a: 'end', f: INK }));
+      const tax = price - base, maxP = Math.max(price, home) * 1.1;
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'tr-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF6DE' }), s('stop', { offset: '100%', 'stop-color': '#FFE9C4' })]),
+      ]), R(0, 0, W, H, 'url(#tr-wall)', { w: 0 })];
+      // the shop awning over both toys, and the counter they stand behind
+      for (let i = 0; i < 12; i++) kids.push(R(i * 50, 0, 50, 34, i % 2 ? '#FFFDF6' : '#F09046', { w: 0 }));
+      for (let i = 0; i < 12; i++) kids.push(s('path', { d: `M ${i * 50} 34 A 25 13 0 0 0 ${(i + 1) * 50} 34 Z`, fill: i % 2 ? '#FFFDF6' : '#F09046' }));
+      kids.push(R(0, 252, W, 48, '#B07A45', { w: 0 }), R(0, 244, W, 10, '#8A5A2E', { w: 0 }));
+      for (let x = 60; x < W; x += 90) kids.push(L(x, 258, x, 296, '#9A683A', 3));
+      kids.push(T(20, 70, 'Two toys in the shop', { z: 20, w: 800, a: 'start', f: '#7A4A21' }));
+      kids.push(R(452, 44, 128, 30, '#FFFDF6', { w: 2.5, s: '#C9A25E', r: 16 }), T(516, 65, `tax ${v.tariff}%`, { z: 19, w: 800, f: '#A8481A' }));
+      // the same toy car on both shelves, so price is the only difference a buyer sees
+      const car = (cx, body, dark) => {
+        const y = 196;
+        kids.push(s('ellipse', { cx, cy: y + 3, rx: 82, ry: 6, fill: 'rgba(90,64,24,0.22)' }));
+        kids.push(R(cx - 74, y - 36, 148, 30, body, { w: 3, r: 14 }));
+        kids.push(s('path', { d: `M ${cx - 44} ${y - 36} L ${cx - 29} ${y - 60} Q ${cx - 26} ${y - 65} ${cx - 17} ${y - 65} L ${cx + 22} ${y - 65} Q ${cx + 31} ${y - 65} ${cx + 36} ${y - 58} L ${cx + 50} ${y - 36} Z`, fill: body, stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+        kids.push(R(cx - 25, y - 57, 25, 18, '#DFF2FF', { w: 2, r: 5 }), R(cx + 5, y - 57, 25, 18, '#DFF2FF', { w: 2, r: 5 }));
+        kids.push(CIRC(cx + 62, y - 24, 7, '#FFC94D', { w: 2 }), R(cx - 74, y - 21, 10, 9, '#FFF3D6', { w: 0, r: 3 }));
+        kids.push(L(cx - 66, y - 14, cx + 66, y - 14, dark, 4));
+        for (const wx of [cx - 45, cx + 45]) kids.push(CIRC(wx, y - 7, 15, '#3A3358', { w: 2.5 }), CIRC(wx, y - 7, 6.5, '#FFFDF6', { w: 2 }));
+      };
       const cols = [
-        { x: 40, name: 'Imported toy', note: `₹200 + ${v.tariff}% tax`, worth: price, colour: importWins ? C.b : '#a9c4e8' },
-        { x: 330, name: 'Indian toy', note: 'made at home', worth: home, colour: importWins ? '#e3c98f' : C.y },
+        { cx: 155, name: 'Imported toy', note: tax ? `₹${base} + ₹${tax} tax` : `₹${base} + no tax`, worth: price, body: importWins ? '#3A86FF' : '#A9C4E8', dark: '#1F63D9', chosen: importWins },
+        { cx: 445, name: 'Indian toy', note: 'made at home', worth: home, body: importWins ? '#E3C98F' : '#FFB703', dark: '#C4651F', chosen: !importWins },
       ];
       cols.forEach((c) => {
-        const h = (c.worth / maxP) * 122, y = 252 - h;
-        kids.push(R(c.x, 60, 230, 196, '#ffffff', { w: 1.5, s: '#e3dccb', r: 14 }));
-        kids.push(T(c.x + 115, 80, c.name, { z: 16, w: 800 }));
-        kids.push(T(c.x + 115, 99, c.note, { z: 14, w: 600, f: '#7a6b99' }));
-        kids.push(R(c.x + 45, y, 140, h, c.colour, { w: 2, r: 8 }));
-        kids.push(T(c.x + 115, y - 9, `₹${c.worth}`, { z: 18, w: 800 }));
+        // a dashed ring and a tick pill mark the chosen toy, so the winner never rests on colour alone
+        if (c.chosen) kids.push(R(c.cx - 102, 84, 204, 120, 'none', { w: 3.5, s: '#77A259', r: 20, x: { 'stroke-dasharray': '9 7' } }));
+        kids.push(T(c.cx, 106, c.name, { z: 23, w: 800 }));
+        car(c.cx, c.body, c.dark);
+        kids.push(R(c.cx - 96, 196, 192, 9, '#8A5A2E', { w: 0, r: 4 }));
+        if (c.chosen) kids.push(CIRC(c.cx + 102, 84, 16, '#77A259', { w: 2.5, s: '#4E7038' }), T(c.cx + 102, 91, '✓', { z: 20, w: 800, f: '#FFFDF6' }));
+        // the price bar keeps the old comparison, the tag carries the number big
+        const bw = Math.max(18, (c.worth / maxP) * 176);
+        kids.push(R(c.cx - 88, 210, 176, 10, '#F1E3C8', { w: 0, r: 5 }), R(c.cx - 88, 210, bw, 10, c.chosen ? '#77A259' : '#C9B896', { w: 0, r: 6 }));
+        kids.push(T(c.cx, 244, `₹${c.worth}`, { z: 31, w: 800, f: c.chosen ? '#3E6B2A' : '#6B5A3A' }));
+        kids.push(T(c.cx, 126, c.note, { z: 18, w: 700, f: '#7A4A21' }));
       });
+      // the tax itself, as coins stacking up beside the imported car
+      const coins = Math.round(v.tariff / 20);
+      for (let i = 0; i < coins; i++) kids.push(CIRC(240, 184 - i * 12, 11, '#FFC94D', { w: 2.5, s: '#C98A1B' }), T(240, 190 - i * 12, '₹', { z: 18, w: 800, f: '#8A5A00' }));
       const chosen = importWins ? 'the imported toy' : 'the Indian toy';
-      kids.push(T(300, 280, `buyers choose ${chosen}`, { z: 16, w: 800, f: importWins ? '#1f63d9' : '#a05600' }));
+      kids.push(R(112, 260, 376, 34, '#FFFDF6', { w: 2.5, s: '#C9A25E', r: 17 }));
+      kids.push(T(300, 284, `buyers choose ${chosen}`, { z: 20, w: 800, f: importWins ? '#1F63D9' : '#A05600' }));
       const say = v.tariff === 0
         ? `With no tax, the imported toy costs ₹${price} and the Indian toy ₹${home}, so buyers choose ${chosen}. A tax is what a government uses to change that.`
         : `With a ${v.tariff}% tax the imported toy costs ₹${price} and the Indian toy ₹${home}, so buyers choose ${chosen}. The tax is a trade barrier: it protects the maker at home, and buyers pay more.`;
