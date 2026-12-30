@@ -1,0 +1,42 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch3-l1",
+ "id": "english-g4-ch3-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A road has heavy traffic. How might a child waiting there feel?",
+  "options": [
+   "Relaxed, because busy roads never cause any danger.",
+   "Proud, because the child knows how roads work.",
+   "Worried, because busy roads can sometimes be dangerous.",
+   "Cheerful, because busy traffic makes the walk exciting."
+  ],
+  "answer": 2,
+  "explanation": "Busy roads can sometimes be dangerous.",
+  "why": {
+   "Cheerful, because busy traffic makes the walk exciting.": "You wrongly treat busy traffic as something exciting.",
+   "Relaxed, because busy roads never cause any danger.": "You overlook that busy roads can cause danger.",
+   "Proud, because the child knows how roads work.": "You wrongly think knowing road rules removes the danger."
+  }
+ },
+ "after": {
+  "prompt": "A road has heavy traffic and a child is waiting beside it. How might the child feel?",
+  "options": [
+   "Relaxed, because busy roads never cause any danger.",
+   "Proud, because the child knows how roads work.",
+   "Worried, because busy roads can sometimes be dangerous.",
+   "Cheerful, because busy traffic makes the walk exciting."
+  ],
+  "answer": 2,
+  "explanation": "Worried, because busy roads can sometimes be dangerous, fits because heavy traffic can hurt people, so waiting beside it can feel worrying.",
+  "why": {
+   "Relaxed, because busy roads never cause any danger.": "Busy roads can be dangerous, so never is wrong here.",
+   "Proud, because the child knows how roads work.": "Knowing about roads does not remove the danger of traffic.",
+   "Cheerful, because busy traffic makes the walk exciting.": "Heavy traffic is a danger to watch, not a reason to feel cheerful."
+  }
+ },
+ "why": "Old feedback was too short to teach the reason; new feedback names the answer and explains why it fits."
+}

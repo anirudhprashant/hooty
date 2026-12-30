@@ -1,0 +1,42 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch2-l3",
+ "id": "english-g4-ch2-l3-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Aman says, “I am shorter than Jiya.” What must be true?",
+  "options": [
+   "Jiya is shorter than Aman.",
+   "Jiya is the shortest of all months.",
+   "Both have exactly the same height.",
+   "Jiya is taller than Aman."
+  ],
+  "answer": 3,
+  "explanation": "Shorter than Jiya means Jiya is taller than Aman.",
+  "why": {
+   "Jiya is shorter than Aman.": "This reverses the comparison and makes Jiya the shorter person.",
+   "Both have exactly the same height.": "This ignores “shorter,” which shows that their heights are different.",
+   "Jiya is the shortest of all months.": "This mixes people with months and gives Jiya the wrong role."
+  }
+ },
+ "after": {
+  "prompt": "Aman says, “I am shorter than Jiya.” What must be true about Jiya?",
+  "options": [
+   "Jiya is shorter than Aman.",
+   "Jiya is the shortest of all months.",
+   "Both have exactly the same height.",
+   "Jiya is taller than Aman."
+  ],
+  "answer": 3,
+  "explanation": "Jiya is taller than Aman because shorter than Jiya means Aman has less height, so Jiya must have more height than Aman.",
+  "why": {
+   "Jiya is shorter than Aman.": "That reverses the comparison Aman makes about himself.",
+   "Jiya is the shortest of all months.": "Jiya is a person being compared, not a month.",
+   "Both have exactly the same height.": "Shorter than means their heights are not the same."
+  }
+ },
+ "why": "Old feedback was too short to teach the reason; new feedback names the answer and explains why it fits."
+}

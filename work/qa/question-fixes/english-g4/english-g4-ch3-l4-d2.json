@@ -1,0 +1,42 @@
+{
+ "book": "english-g4",
+ "lesson": "english-g4-ch3-l4",
+ "id": "english-g4-ch3-l4-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child stands before crossing a road. You have looked right and left. What should you do next?",
+  "options": [
+   "Play on the road, because the road is clear.",
+   "Look right again, and only then cross.",
+   "Start crossing, because two looks are enough.",
+   "Look left again, and only then cross."
+  ],
+  "answer": 1,
+  "explanation": "The full road check is right, left, and right again.",
+  "why": {
+   "Look left again, and only then cross.": "This repeats the left look instead of the final right look.",
+   "Start crossing, because two looks are enough.": "This wrongly believes two looks complete the road check.",
+   "Play on the road, because the road is clear.": "This wrongly treats playing on the road as crossing safely."
+  }
+ },
+ "after": {
+  "prompt": "You are about to cross a road. You have looked right and then left. What should you do next?",
+  "options": [
+   "Play on the road, because the road is clear.",
+   "Look right again, and only then cross.",
+   "Start crossing, because two looks are enough.",
+   "Look left again, and only then cross."
+  ],
+  "answer": 1,
+  "explanation": "Look right again, and only then cross, is right because the full check is right, left and right again, so you check once more.",
+  "why": {
+   "Play on the road, because the road is clear.": "Playing on the road is unsafe even when it looks clear.",
+   "Start crossing, because two looks are enough.": "The check is not finished until you look right again.",
+   "Look left again, and only then cross.": "The last look is to the right, not to the left again."
+  }
+ },
+ "why": "Old feedback was too short to teach the reason; new feedback names the answer and explains why it fits."
+}
