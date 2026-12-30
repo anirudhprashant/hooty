@@ -477,3 +477,18 @@ files: work/social-science-g9/ch07/deep.json, work/social-science-g9/ch07/ship/1
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — social-science-g9 ch01, ch08, ch13 and ch15 still leak (live ch13 37, ch15 28, ch01 27, ch08 23; ch09 has 1 live residual); next teach pass can take ch08 the same way.
 
+
+## Terry drop 2026-12-30-teach-social-science-g9-2 - 2026-12-30T06:20:20Z (commit b88b1d75)
+files: work/social-science-g9/ch13/deep.json, work/social-science-g9/ch13/ship/1.json, work/social-science-g9/ch13/ship/3.json, work/social-science-g9/ch13/ship/4.json, work/social-science-g9/ch13/ship/5.json, work/social-science-g9/ch13/ship/6.json, work/social-science-g9/ch13/ship/boss.json
+# teach: social-science-g9 ch13 tone leak (#16)
+
+- Queue: #16 absolute-qualifier leak, next worst chapter after ch07 (01:45 today, taken); live pack ch13 leaked 33/59 MCQs.
+- Changed: 7 files (ch13/deep.json, ship/1,3,4,5,6,boss.json); ship/2 had no leak and is untouched.
+- Repaired 41 questions: 66 distractors carrying only/every/must/always/without/never while the key had none.
+- Each replacement is a wrong belief the lesson rules out (e.g. governance as institutions exercising political power; implementation checked at the final stage), not a deleted absolute.
+- Example: "Implementation is never evaluated." -> "Implementation is left unevaluated."; "Serve only places near government offices." -> "Serve places near government offices first and foremost."
+- Ship why-dict keys updated to the new option text; prompts, keys, answers and option counts unchanged.
+- Measured: source scan 41 leaking of 79 option questions before, 0 after; JSON parses; why keys match options.
+- Not run here: lesson-audit/validate-pack on a rebuilt pack (Ella's gate on the merged tree).
+- Left: ch01 (26 live), ch08 (22), ch15 (25) and ch09 (1) still leak in the live pack; ch07 source repaired earlier today.
+
