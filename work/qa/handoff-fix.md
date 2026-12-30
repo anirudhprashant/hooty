@@ -531,3 +531,34 @@ No new fact: a1's own closing sentence is "दादी नीमा का ब�
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: oil still appears in a8's wrong option, deep d2 and explain e1 in the same lesson — separate cards, not touched in this one-card pass; #605, #604 and older open defects.
 
+
+## Terry drop 2026-12-29-fix-hindi-g2-2 - 2026-12-30T00:20:19Z (commit 98542edc)
+files: work/hindi-g2/ch01/explore.json, work/hindi-g2/ch01/glossary.json
+# Fix #605 — hindi-g2 ch1-l1 wordlab समय now has a real meaning and a lesson sentence
+Changed one lesson's wordlab and its glossary source: `work/hindi-g2/ch01/explore.json` lesson 1 and the समय term in `work/hindi-g2/ch01/glossary.json`; no other word, key or count changed.
+Before: समय meant "नीमा और दादी के खेल के समय की बात होती है।" (defined with itself, about play) and its quoted sentence was "मेरा समय नहीं कटता", which is not in the lesson cards.
+After: meaning "दिन का कोई हिस्सा, जैसे दोपहर या शाम।" in meanings[1], the task's `then` line and the glossary term; quoted sentence is "घर पर उस समय सिर्फ़ दादी होती हैं।", a1's own key point, which contains समय.
+Measured: old meaning 2→0 in explore.json and 1→0 in glossary.json; JSON diff scope is exactly those 4 strings, both files parse.
+दोपहर and शाम are the lesson's own times (नीमा दोपहर में दो बजे आती है, शाम को खेलने जाती है); हिस्सा, दोपहर, शाम are in `work/qa/hindi-words.txt`.
+Looked at: live pack `hindi-g2` ch1-l1 wordlab carries the old meaning twice and the old quote once, so #605 is live as filed; it was next after the collected #606 drop.
+Hindi checks: `hindi-scan.py --book hindi-g2` prints "nothing to fix, total: 0 lessons" (rc 0) on the live pack/glossary and on a simulated fixed pack/glossary; `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+No new fact, number or unit; no `work/plain/hindi-g2.json` exists to override the wording. Glossary src ev kept as the book evidence line.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #604 (खबू in hindi-g2, separate pass) and older open defects; #623 is a design hook photo.
+
+
+## Terry drop 2026-12-30-fix-hindi-g2 - 2026-12-30T00:20:21Z (commit 7fb84f00)
+files: work/hindi-g2/ch01/deep.json, work/hindi-g2/ch01/facts.json, work/hindi-g2/ch01/glossary.json, work/hindi-g2/ch01/ship/1.json, work/hindi-g2/ch13/explore.json, work/hindi-g2/ch13/facts.json, work/hindi-g2/ch13/glossary.json, work/hindi-g2/ch12/glossary.json, work/hindi-g2/ch19/glossary.json
+# Fix #604 — hindi-g2 now prints खूब बातें, खूब चहल-पहल
+Changed nine hindi-g2 sources: ch01 deep/facts/glossary/ship-1, ch13 explore/facts/glossary, ch12 and ch19 glossary; no other file, counts unchanged.
+Before: "दादी भी नीमा से खबू बातें करती हैं।" and glossary term "खबू" (खबू is not a word); ch13 "छोटे तालाब पर खबू चहल-पहल है।"
+After: खूब in every place, including options, `why` keys, facts `say`/`ev` and glossary term/evidence, changed together so keys still match.
+Measured: 18 replacements in source (ch01 deep 7, facts 2, glossary 2, ship/1 2; ch13 explore/facts/glossary 1 each; ch12 glossary 1; ch19 glossary 1); खबू 0 after in every dropped file, खूब delta equals खबू removed per file.
+Looked at: live pack `hindi-g2` carries खबू 9 times (ch1-l1 a7, d4, d5, x1, x2) and live glossary 5 times, so #604 is live as filed.
+Queue: #629, #625, #624 and #612 checked first — all already fixed in source and live pack, not redone; #628 likewise per the 19:45 pass; #623 is a design hook photo.
+खूब is in `work/qa/hindi-words.txt`, खबू is not; no `work/plain/hindi-g2.json` exists to override the wording.
+Hindi checks: `hindi-scan.py --book hindi-g2` prints "nothing to fix, total: 0 lessons" (rc 0) on the live pack/glossary and on a simulated fixed pack/glossary; `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+Stacking: ch01 glossary is based on the pending uncollected #605 drop (`2026-12-29-fix-hindi-g2-2`), so its old_sha256 is that drop's sha; collect #605 first or that one file drift-rejects and the other eight still land.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: the ch01 glossary meaning for खूब still describes familiar people's easy talk rather than "a lot" — separate wording fault, not touched in this spelling pass; older open defects.
+
