@@ -562,3 +562,20 @@ Stacking: ch01 glossary is based on the pending uncollected #605 drop (`2026-12-
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: the ch01 glossary meaning for खूब still describes familiar people's easy talk rather than "a lot" — separate wording fault, not touched in this spelling pass; older open defects.
 
+
+## Terry drop 2026-12-30-fix-hindi-g8 - 2026-12-30T12:20:21Z (commit a2238db7)
+files: work/hindi-g8/ch01/ship/2.json
+# Fix #601 — hindi-g8 ch1-l2 checkpoint reveal now names the poet
+Changed one card only: `ch1-l2-a1` ("कवि और कविता से परिचय") in `work/hindi-g8/ch01/ship/2.json`; no other activity differs, count stays 9.
+Before: prompt "अपने शब्दों में: कवि और कविता से परिचय" revealed only "इस कविता का मुख्य भाव देश के प्रति प्रेम है। कविता में ‘हम’ शब्द देश के समस्त नागरिकों के लिए आया है।" — the poet appeared only in the tick points.
+After: a1's body splits into four paragraphs (poet+theme, ‘हम’, शुक्ल जी's other writing, पत्थर जैसा हृदय); every original sentence is kept verbatim, in order, no new wording.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities: before prompt/answer matched the live pack exactly (101-char reveal, no poet).
+After answer is the 98-character "‘स्वदेश’ कविता के रचयिता गयाप्रसाद शुक्ल ‘सनेही’ हैं। इस कविता का मुख्य भाव देश के प्रति प्रेम है।"; points unchanged (poet, theme, ‘हम’).
+Looked at: live pack `hindi-g8-ch1-l2-chk` still carries the theme-only reveal, so #601 is live as filed; it is next after the collected #604–#606 drops.
+Queue: #608–#610 are Kannada bulk-sweep feedback and #602 is damaged-line recording in `work/kn/**` — outside fix's single-card ownership, left for their lanes; #623 is a design hook photo.
+No new fact, number or unit; no `work/plain/hindi-g8.json` exists to override the wording.
+Hindi checks: `hindi-scan.py --book hindi-g8` prints "nothing to fix, total: 0 lessons" (rc 0) on the live pack/glossary and on a simulated fixed pack/glossary; `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+JSON diff scope: only activities[0] body differs (three paragraph breaks); old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #600 (english-g2 pedal wordlab) and older open defects.
+

@@ -492,3 +492,18 @@ files: work/social-science-g9/ch13/deep.json, work/social-science-g9/ch13/ship/1
 - Not run here: lesson-audit/validate-pack on a rebuilt pack (Ella's gate on the merged tree).
 - Left: ch01 (26 live), ch08 (22), ch15 (25) and ch09 (1) still leak in the live pack; ch07 source repaired earlier today.
 
+
+## Terry drop 2026-12-30-teach-social-science-g9-3 - 2026-12-30T12:20:21Z (commit a2238db7)
+files: work/social-science-g9/ch08/deep.json, work/social-science-g9/ch08/ship/1.json, work/social-science-g9/ch08/ship/2.json, work/social-science-g9/ch08/ship/3.json, work/social-science-g9/ch08/ship/4.json, work/social-science-g9/ch08/ship/boss.json
+# teach — 2026-12-30-teach-social-science-g9-3 (#16 tone leak, ch08 only)
+- Queue head #16; ch02-ch07, ch09-ch14 cleared in earlier passes and ch13 taken at 09:45 today, so ch08 is next smallest remaining chapter at 22 live per handoff. One pass = one chapter.
+- Changed 6 files: work/social-science-g9/ch08/deep.json, ship/1.json, ship/2.json, ship/3.json, ship/4.json, ship/boss.json. 25 questions repaired (15 deep incl. 5 case extras, 10 ship); prompts, answers, key text and option counts unchanged. Ship/5 scanned, 0 leaks, not in drop.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "More barley always made more wheat possible", "Only how quickly the village reaches its decision", "A mixed economy has only planned features".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "More barley made more wheat possible as well", "How quickly the village can reach its decision", "A mixed economy has planned features in the main"; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in five touched deep questions (barley/wheat change, wastage, family resources case, farm production rule, bakery target) that described a different option than the one they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch08 ship+deep sources: 25 leaking MCQs of 60 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.32, unchanged from base; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch08 l1-l5 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — social-science-g9 ch01 and ch15 still leak (live ch01 26, ch15 25 per handoff), plus ch09's 1 live residual; next teach pass can take ch15 the same way.
+

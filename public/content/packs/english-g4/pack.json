@@ -347,20 +347,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Two classmates call a task too hard. What should they try?",
+         "prompt": "Two classmates say a task is too hard. What should they try first?",
          "options": [
-          "Keep trying alone so nobody can stop them.",
           "Give up because the task is too hard.",
           "Work with others and keep trying together.",
+          "Keep trying alone so nobody can stop them.",
           "Wait until the task becomes much easier."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Keep trying alone so nobody can stop them.": "This mistakes one person's effort for teamwork that overcomes difficulty.",
-          "Give up because the task is too hard.": "This assumes teamwork cannot help with a difficult task.",
-          "Wait until the task becomes much easier.": "This assumes the difficulty will pass without teamwork."
+          "Keep trying alone so nobody can stop them.": "Working alone misses the help classmates can give each other.",
+          "Give up because the task is too hard.": "Giving up stops the task instead of using teamwork to finish it.",
+          "Wait until the task becomes much easier.": "Waiting does not make the task easier or bring any help."
          },
-         "explanation": "Teamwork can overcome any difficulty, so trying together is best.",
+         "explanation": "Work with others and keep trying together is best because teamwork helps classmates share ideas and effort, so a hard task becomes easier to finish.",
          "f": [
           "1.4"
          ],
@@ -742,9 +742,9 @@
           "unity"
          ],
          "title": "A Disagreeing Team",
-         "prompt": "A team leader cannot unite teammates who disagree.",
+         "prompt": "A team leader cannot unite teammates who disagree with each other.",
          "answer": false,
-         "explanation": "A team leader can unite teammates who disagree.",
+         "explanation": "This is false because a team leader can unite teammates who disagree, so joining hands can bring the team together in unity.",
          "src": [
           {
            "ch": 1,
@@ -799,20 +799,20 @@
           "deep",
           "cause"
          ],
-         "prompt": "Two teammates disagree about what to do. Their leader helps them join hands. Why should the leader do this?",
+         "prompt": "Two teammates disagree. Their leader helps them join hands. Why does the leader do this?",
          "options": [
-          "It makes the teammates stop helping each other.",
-          "It helps the teammates stand farther apart.",
           "It turns every disagreement into a separate team.",
-          "It helps the teammates stand together in unity."
+          "It makes the teammates stop helping each other.",
+          "It helps the teammates stand together in unity.",
+          "It helps the teammates stand farther apart."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "It helps the teammates stand farther apart.": "Joining hands helps unite teammates who disagree.",
-          "It makes the teammates stop helping each other.": "This mistakes joining hands for stopping teamwork.",
-          "It turns every disagreement into a separate team.": "This mistakes disagreement for needing separate teams."
+          "It makes the teammates stop helping each other.": "Joining hands is meant to restart helping, not stop it.",
+          "It helps the teammates stand farther apart.": "Joined hands bring teammates closer, not farther apart.",
+          "It turns every disagreement into a separate team.": "The leader is uniting this team, not splitting it into separate teams."
          },
-         "explanation": "This mistakes joining hands for standing farther apart.",
+         "explanation": "It helps the teammates stand together in unity because joining hands brings disagreeing teammates together, so they can act as a team again.",
          "f": [
           "2.1",
           "2.2",
@@ -848,20 +848,20 @@
           "deep",
           "inference"
          ],
-         "prompt": "A child thinks about what makes her joyful. She remembers how she felt after losing a game. What is she doing?",
+         "prompt": "A child thinks about what makes her joyful and how she felt after losing a game. What is she doing?",
          "options": [
-          "Exploring her feelings about joy and loss.",
+          "Choosing what her friends should eat.",
           "Deciding which festival should be cancelled.",
           "Counting how many games she has won.",
-          "Choosing what her friends should eat."
+          "Exploring her feelings about joy and loss."
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Choosing what her friends should eat.": "She thinks about joy and her feelings after losing.",
-          "Deciding which festival should be cancelled.": "This mistakes thinking about feelings for choosing food.",
-          "Counting how many games she has won.": "This mistakes thinking about feelings for cancelling a festival."
+          "Deciding which festival should be cancelled.": "Nothing here is about choosing or cancelling a festival.",
+          "Counting how many games she has won.": "She remembers losing a game, but she is not counting wins.",
+          "Choosing what her friends should eat.": "Her thoughts are about her own feelings, not food for friends."
          },
-         "explanation": "This mistakes thinking about feelings for counting wins.",
+         "explanation": "Exploring her feelings about joy and loss fits because she is thinking about happy and sad feelings, so she is noticing what she feels.",
          "f": [
           "2.3",
           "2.4"
@@ -1278,20 +1278,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "A story says, \"A herd of sheep follows one another.\" What does this show?",
+         "prompt": "A story says, \"A herd of sheep follows one another.\" What does this show about the sheep?",
          "options": [
+          "They travel all alone",
           "They stay far apart",
           "They move as a group",
-          "They travel all alone",
           "Each sheep stops following"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "They travel all alone": "This wrongly treats each sheep as separate from the group.",
-          "They stay far apart": "This wrongly treats the sheep as spread out.",
-          "Each sheep stops following": "This wrongly treats following as something the sheep stop doing."
+          "They stay far apart": "A herd stays together, so the sheep are not far apart.",
+          "They travel all alone": "Following one another means no sheep is travelling alone.",
+          "Each sheep stops following": "The story says they follow, so they do not stop following."
          },
-         "explanation": "A herd is the sheep group, and the sheep follow one another.",
+         "explanation": "They move as a group because a herd is a group of sheep, so following one another shows them staying and moving together.",
          "f": [
           "3.3"
          ],
@@ -1312,20 +1312,20 @@
           "deep",
           "infer meaning"
          ],
-         "prompt": "A path passes beside a grove. What might the child see there?",
+         "prompt": "A path passes beside a grove. What is the child most likely to see there?",
          "options": [
-          "A group of sheep",
           "A group of bees",
           "A group of boys",
-          "A group of trees"
+          "A group of trees",
+          "A group of sheep"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "A group of sheep": "This mistake confuses trees with sheep.",
-          "A group of bees": "This mistake confuses trees with bees.",
-          "A group of boys": "This mistake confuses trees with boys."
+          "A group of sheep": "A group of sheep is a herd, not a grove.",
+          "A group of bees": "Bees gather in a swarm, not in a grove.",
+          "A group of boys": "A grove names trees, not a group of boys."
          },
-         "explanation": "A grove is a group of trees, so trees fit the place.",
+         "explanation": "A group of trees is right because a grove means a group of trees, so trees are what the child would see beside the path.",
          "f": [
           "3.6"
          ],
@@ -1649,12 +1649,12 @@
           "prepositions"
          ],
          "title": "A close position",
-         "prompt": "Choose the word that means close to another place: ______.",
+         "prompt": "The word that means close to another place is ______.",
          "answers": [
           "near"
          ],
-         "hint": "Choose a word from the box.",
-         "explanation": "Near means close to another place.",
+         "hint": "Think of a place only a short walk away.",
+         "explanation": "Near means close to another place because near is the word used when two places are only a short walk apart.",
          "src": [
           {
            "ch": 1,
@@ -1876,20 +1876,20 @@
           "deep",
           "spatial inference"
          ],
-         "prompt": "The ambulance is __ the post office and hospital. It stands in the middle of them. Which word fits?",
+         "prompt": "The ambulance stands in the middle of the post office and the hospital. Which word fits the gap?",
          "options": [
-          "The ambulance is near the post office.",
-          "The ambulance is between the post office and hospital.",
           "The ambulance is in front of the hospital.",
-          "The ambulance is behind the post office."
+          "The ambulance is between the post office and hospital.",
+          "The ambulance is behind the post office.",
+          "The ambulance is near the post office."
          ],
          "answer": 1,
          "why": {
-          "The ambulance is behind the post office.": "It means one place comes first, but it stands in the middle.",
-          "The ambulance is near the post office.": "It means close to one place, not in the middle of both.",
-          "The ambulance is in front of the hospital.": "It means before both places, but it stands in the middle."
+          "The ambulance is near the post office.": "Near only says close; it misses that the ambulance is in the middle.",
+          "The ambulance is in front of the hospital.": "In front would place it before the hospital, not in the middle.",
+          "The ambulance is behind the post office.": "Behind would hide it past the post office, not between two places."
          },
-         "explanation": "Between fits because the ambulance stands in the middle of two places.",
+         "explanation": "The ambulance is between the post office and hospital because between is used when something stands in the middle of two places.",
          "f": [
           "4.3",
           "4.4",
@@ -2319,20 +2319,20 @@
           "deep",
           "infer character"
          ],
-         "prompt": "Lubang says, “I will help my injured friend.” He helps now. What does his action show?",
+         "prompt": "Lubang says, “I will help my injured friend,” and helps him now. What does this show?",
          "options": [
-          "He is angry with his injured friend.",
-          "He thinks his friend needs no help.",
+          "He wants his friend to leave.",
           "He cares about his injured friend.",
-          "He wants his friend to leave."
+          "He is angry with his injured friend.",
+          "He thinks his friend needs no help."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "He wants his friend to leave.": "This mistake treats helping as wanting the friend to leave.",
-          "He thinks his friend needs no help.": "This mistake separates Lubang's action from what his friend needs.",
-          "He is angry with his injured friend.": "This mistake mistakes an angry feeling for a caring action."
+          "He is angry with his injured friend.": "Helping at once shows care, not anger at his friend.",
+          "He thinks his friend needs no help.": "He offers help, so he clearly thinks help is needed.",
+          "He wants his friend to leave.": "Nothing in his promise suggests he wants his friend to go."
          },
-         "explanation": "Helping an injured friend shows that Lubang cares about him.",
+         "explanation": "He cares about his injured friend because he promises help and gives it at once, so his action shows care for his friend.",
          "f": [
           "5.2",
           "5.7",
@@ -2860,20 +2860,20 @@
           "deep",
           "infer"
          ],
-         "prompt": "The class needs a symbol for togetherness. Which picture fits best?",
+         "prompt": "The class needs a picture symbol for togetherness. Which picture fits best?",
          "options": [
+          "A person standing alone far from others.",
           "Separate shapes placed far from each other.",
-          "People joining their hands in a group.",
           "Shoes standing apart from one another.",
-          "A person standing alone far from others."
+          "People joining their hands in a group."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "A person standing alone far from others.": "This mistake thinks being alone can show togetherness.",
-          "Shoes standing apart from one another.": "This mistake treats shoes as a sign of joined people.",
-          "Separate shapes placed far from each other.": "This mistake thinks being separate can show togetherness."
+          "Separate shapes placed far from each other.": "Shapes far apart show separation, the opposite of togetherness.",
+          "Shoes standing apart from one another.": "Things standing apart do not show people being together.",
+          "A person standing alone far from others.": "A person alone and far away shows being apart, not together."
          },
-         "explanation": "Joined hands show people being together.",
+         "explanation": "People joining their hands in a group fits best because joined hands show people together, so the picture matches the idea of togetherness.",
          "f": [
           "6.1",
           "6.6"
@@ -4279,20 +4279,20 @@
           "deep",
           "word meaning"
          ],
-         "prompt": "The bells look shiny. What does “shiny” mean here?",
+         "prompt": "The bells in the shop look shiny. What does “shiny” mean here?",
          "options": [
           "They have a surface that shines.",
           "They make a gentle ringing sound.",
-          "They are too small for little hands.",
-          "They have rough and dirty surfaces."
+          "They have rough and dirty surfaces.",
+          "They are too small for little hands."
          ],
          "answer": 0,
          "why": {
-          "They make a gentle ringing sound.": "This confuses shiny with the bells' tinkling sound.",
-          "They have rough and dirty surfaces.": "This confuses a shining surface with a dirty one.",
-          "They are too small for little hands.": "This confuses the bells' appearance with their size."
+          "They make a gentle ringing sound.": "Ringing describes the sound of bells, not how shiny they look.",
+          "They are too small for little hands.": "Shiny says nothing about the size of the bells.",
+          "They have rough and dirty surfaces.": "Rough and dirty is the opposite of a surface that shines."
          },
-         "explanation": "Shiny means having a surface that shines.",
+         "explanation": "They have a surface that shines is right because shiny describes a surface that shines, so it tells how the bells look.",
          "f": [
           "1.7"
          ],
@@ -4302,8 +4302,8 @@
            "p": 9
           }
          ],
-         "anchor": "english-g4-ch2-l1-a6",
-         "focus": -1
+         "anchor": "english-g4-ch2-l1-a1",
+         "focus": 2
         },
         {
          "type": "mcq",
@@ -4738,20 +4738,20 @@
           "deep",
           "infer purpose"
          ],
-         "prompt": "Kamala gently asked Chinna what had happened. Why did she ask gently?",
+         "prompt": "Kamala gently asked Chinna what had happened. Why did she ask in a gentle way?",
          "options": [
-          "She wanted the fruit seller to leave them.",
-          "She wanted Chinna to share what had happened.",
           "She wanted Chinna to forget about his painful feelings.",
-          "She wanted Chinna to buy more pineapples."
+          "She wanted the fruit seller to leave them.",
+          "She wanted Chinna to buy more pineapples.",
+          "She wanted Chinna to share what had happened."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "She wanted Chinna to buy more pineapples.": "The question was about what happened, not buying fruit.",
-          "She wanted the fruit seller to leave them.": "The seller was not the person Chinna was talking to.",
-          "She wanted Chinna to forget about his painful feelings.": "Gentle asking helps Chinna speak, not hide his feelings."
+          "She wanted the fruit seller to leave them.": "Her gentle question was for Chinna, not for the fruit seller.",
+          "She wanted Chinna to forget about his painful feelings.": "Asking what happened invites him to talk, not to forget.",
+          "She wanted Chinna to buy more pineapples.": "Her question was about what happened, not about buying fruit."
          },
-         "explanation": "Her gentle way showed that she cared about Chinna's feelings.",
+         "explanation": "She wanted Chinna to share what had happened because a gentle question shows care, so Chinna would feel safe telling her.",
          "f": [
           "2.1"
          ],
@@ -4762,7 +4762,7 @@
           }
          ],
          "anchor": "english-g4-ch2-l2-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "mcq",
@@ -4816,20 +4816,20 @@
           "deep",
           "explain meaning"
          ],
-         "prompt": "Chinna noticed ten extra rupees in the change. Why did Kamala call keeping it stealing?",
+         "prompt": "Chinna noticed extra rupees in his change. Why did Kamala call keeping the money stealing?",
          "options": [
           "The extra money belonged to the seller.",
+          "The bells had cost only ten rupees.",
           "The seller had promised Chinna the money.",
-          "Chinna had already paid for two pineapples.",
-          "The bells had cost only ten rupees."
+          "Chinna had already paid for two pineapples."
          ],
          "answer": 0,
          "why": {
-          "Chinna had already paid for two pineapples.": "Paying for pineapples does not make extra change Chinna's.",
-          "The bells had cost only ten rupees.": "The bell cost was separate from the extra money.",
-          "The seller had promised Chinna the money.": "No fact says that the seller promised the extra money."
+          "The seller had promised Chinna the money.": "The seller made a mistake; he had not promised Chinna extra money.",
+          "Chinna had already paid for two pineapples.": "Paying for fruit does not make the extra change Chinna's money.",
+          "The bells had cost only ten rupees.": "The price of the bells does not decide who owns the extra change."
          },
-         "explanation": "The seller gave it by mistake, so it was not Chinna's.",
+         "explanation": "The extra money belonged to the seller because it was given by mistake, so keeping money that is not yours is stealing.",
          "f": [
           "2.8",
           "2.9"
@@ -5278,20 +5278,20 @@
           "deep",
           "infer"
          ],
-         "prompt": "Aman says, “I am shorter than Jiya.” What must be true?",
+         "prompt": "Aman says, “I am shorter than Jiya.” What must be true about Jiya?",
          "options": [
-          "Jiya is shorter than Aman.",
           "Jiya is the shortest of all months.",
+          "Jiya is taller than Aman.",
           "Both have exactly the same height.",
-          "Jiya is taller than Aman."
+          "Jiya is shorter than Aman."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "Jiya is shorter than Aman.": "This reverses the comparison and makes Jiya the shorter person.",
-          "Both have exactly the same height.": "This ignores “shorter,” which shows that their heights are different.",
-          "Jiya is the shortest of all months.": "This mixes people with months and gives Jiya the wrong role."
+          "Jiya is shorter than Aman.": "That reverses the comparison Aman makes about himself.",
+          "Jiya is the shortest of all months.": "Jiya is a person being compared, not a month.",
+          "Both have exactly the same height.": "Shorter than means their heights are not the same."
          },
-         "explanation": "Shorter than Jiya means Jiya is taller than Aman.",
+         "explanation": "Jiya is taller than Aman because shorter than Jiya means Aman has less height, so Jiya must have more height than Aman.",
          "f": [
           "3.3",
           "3.4",
@@ -5366,7 +5366,7 @@
           "deep",
           "apply"
          ],
-         "prompt": "One pencil is longer than another. Which ending shows this comparison?",
+         "prompt": "One pencil is longer than another pencil. Which ending shows this comparison?",
          "options": [
           "The ending -er, because two objects are compared.",
           "The ending -est, because all objects are compared.",
@@ -5375,11 +5375,11 @@
          ],
          "answer": 0,
          "why": {
-          "The ending -est, because all objects are compared.": "-est is for comparing a whole group, not two objects.",
-          "The ending than, because two objects are compared.": "“Than” links the comparison but does not show the adjective form.",
-          "The ending -er, because one object is compared.": "-er fits two objects, but only one object is compared here."
+          "The ending -est, because all objects are compared.": "-est is for a whole group, not for comparing two pencils.",
+          "The ending than, because two objects are compared.": "Than is a separate word, not the ending added to longer.",
+          "The ending -er, because one object is compared.": "Two pencils are compared here, not only one object."
          },
-         "explanation": "-er is used when comparing two objects.",
+         "explanation": "The ending -er, because two objects are compared, fits because -er compares two things, so it matches one pencil against another.",
          "f": [
           "3.2",
           "3.3",
@@ -6438,20 +6438,20 @@
           "deep",
           "context"
          ],
-         "prompt": "You have one favourite snack. Your classmate wants some. What is the kindest choice?",
+         "prompt": "You have a favourite snack and your classmate wants some. What is the kindest choice?",
          "options": [
+          "Take some from the classmate instead.",
           "Share some of it with your classmate.",
-          "Keep it all so no one can have any.",
           "Leave it where the classmate can take it.",
-          "Take some from the classmate instead."
+          "Keep it all so no one can have any."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Keep it all so no one can have any.": "This is wrong because it does not include the classmate.",
-          "Take some from the classmate instead.": "This is wrong because taking is not sharing.",
-          "Leave it where the classmate can take it.": "This is wrong because hiding food is not sharing."
+          "Keep it all so no one can have any.": "Keeping everything for yourself is not a kind choice.",
+          "Leave it where the classmate can take it.": "Leaving it to be taken is not the same as sharing kindly.",
+          "Take some from the classmate instead.": "Taking from your classmate helps you, not your classmate."
          },
-         "explanation": "Sharing gives some to the classmate.",
+         "explanation": "Share some of it with your classmate is kindest because sharing gives your classmate some snack too, so both of you can enjoy it.",
          "f": [
           "5.5"
          ],
@@ -8149,20 +8149,20 @@
           "deep",
           "infer feeling"
          ],
-         "prompt": "A road has heavy traffic. How might a child waiting there feel?",
+         "prompt": "A road has heavy traffic and a child is waiting beside it. How might the child feel?",
          "options": [
-          "Relaxed, because busy roads never cause any danger.",
-          "Proud, because the child knows how roads work.",
           "Worried, because busy roads can sometimes be dangerous.",
-          "Cheerful, because busy traffic makes the walk exciting."
+          "Cheerful, because busy traffic makes the walk exciting.",
+          "Relaxed, because busy roads never cause any danger.",
+          "Proud, because the child knows how roads work."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Cheerful, because busy traffic makes the walk exciting.": "You wrongly treat busy traffic as something exciting.",
-          "Relaxed, because busy roads never cause any danger.": "You overlook that busy roads can cause danger.",
-          "Proud, because the child knows how roads work.": "You wrongly think knowing road rules removes the danger."
+          "Relaxed, because busy roads never cause any danger.": "Busy roads can be dangerous, so never is wrong here.",
+          "Proud, because the child knows how roads work.": "Knowing about roads does not remove the danger of traffic.",
+          "Cheerful, because busy traffic makes the walk exciting.": "Heavy traffic is a danger to watch, not a reason to feel cheerful."
          },
-         "explanation": "Busy roads can sometimes be dangerous.",
+         "explanation": "Worried, because busy roads can sometimes be dangerous, fits because heavy traffic can hurt people, so waiting beside it can feel worrying.",
          "f": [
           "1.3",
           "1.4"
@@ -9875,20 +9875,20 @@
           "deep",
           "sequence reasoning"
          ],
-         "prompt": "A child stands before crossing a road. You have looked right and left. What should you do next?",
+         "prompt": "You are about to cross a road. You have looked right and then left. What should you do next?",
          "options": [
+          "Look left again, and only then cross.",
           "Play on the road, because the road is clear.",
-          "Look right again, and only then cross.",
           "Start crossing, because two looks are enough.",
-          "Look left again, and only then cross."
+          "Look right again, and only then cross."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Look left again, and only then cross.": "This repeats the left look instead of the final right look.",
-          "Start crossing, because two looks are enough.": "This wrongly believes two looks complete the road check.",
-          "Play on the road, because the road is clear.": "This wrongly treats playing on the road as crossing safely."
+          "Play on the road, because the road is clear.": "Playing on the road is unsafe even when it looks clear.",
+          "Start crossing, because two looks are enough.": "The check is not finished until you look right again.",
+          "Look left again, and only then cross.": "The last look is to the right, not to the left again."
          },
-         "explanation": "The full road check is right, left, and right again.",
+         "explanation": "Look right again, and only then cross, is right because the full check is right, left and right again, so you check once more.",
          "f": [
           "4.1",
           "4.5",
@@ -10385,20 +10385,20 @@
           "deep",
           "explain why"
          ],
-         "prompt": "You count each apple before leaving. Why can you do this?",
+         "prompt": "You can count each apple before leaving. Why can you count apples this way?",
          "options": [
-          "Apples can be counted individually.",
           "Apples are naming ideas.",
           "Apples cannot be counted individually.",
+          "Apples can be counted individually.",
           "Apples are naming places."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "Apples cannot be counted individually.": "You have reversed the meaning of countable nouns.",
-          "Apples are naming ideas.": "An apple names a thing, not an idea.",
-          "Apples are naming places.": "An apple names a thing, not a place."
+          "Apples are naming ideas.": "Apples are things you can touch, not naming ideas.",
+          "Apples cannot be counted individually.": "Each apple can be counted, so this says the opposite.",
+          "Apples are naming places.": "Apple names a fruit, not a place."
          },
-         "explanation": "Apples can be counted one by one, so this answer is right.",
+         "explanation": "Apples can be counted individually because each apple is a separate thing, so you can count them one after another.",
          "f": [
           "5.3",
           "5.4",
@@ -10431,18 +10431,18 @@
          ],
          "prompt": "A story says, 'The child counted apples and drank water.' Which word cannot be counted individually?",
          "options": [
-          "the waters",
-          "the water",
+          "the apple",
           "the apples",
-          "the apple"
+          "the waters",
+          "the water"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "the apples": "Apples can be counted individually, so they are countable nouns.",
-          "the apple": "An apple can be counted individually, so apples are countable nouns.",
-          "the waters": "You think adding 's' makes water countable."
+          "the waters": "This still names water, but the story word is water without a plural.",
+          "the apples": "Apples are separate pieces, so they can be counted individually.",
+          "the apple": "A single apple is one separate piece that can be counted."
          },
-         "explanation": "Water cannot be counted individually, so this answer is right.",
+         "explanation": "The water cannot be counted individually because water is not separate pieces like apples, so we do not count it piece by piece.",
          "f": [
           "5.4",
           "5.5",
