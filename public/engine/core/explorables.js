@@ -7248,24 +7248,60 @@ export const WIDGETS = {
     draw(v) {
       const pages = 100, copies = v.copies, method = Math.max(0, Math.min(2, v.method | 0));
       const ways = [
-        { n: 'Hand copy', pd: 5, note: 'a scribe, one book at a time' },
-        { n: 'Woodblock', pd: 60, note: 'a carved block, page by page' },
-        { n: 'Printing press', pd: 5000, note: 'movable type, page by page' },
+        { n: 'Hand copy', pd: 5, note: 'one book at a time' },
+        { n: 'Woodblock', pd: 60, note: 'carved blocks' },
+        { n: 'Printing press', pd: 5000, note: 'movable type' },
       ];
       const rows = ways.map((w, i) => ({ ...w, i, days: Math.max(1, Math.round((pages * copies) / w.pd)) }));
       const maxDays = Math.max(...rows.map((r) => r.days));
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, `${copies} copies of a ${pages}-page book`, { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, 'how long each way takes', { z: 14, w: 600, a: 'end', f: '#7a6b99' }));
+      const kids = [s('defs', {}, [
+        s('linearGradient', { id: 'pr-wall', x1: '0', y1: '0', x2: '0', y2: '1' }, [s('stop', { offset: '0%', 'stop-color': '#FFF6DE' }), s('stop', { offset: '100%', 'stop-color': '#FFE9C4' })]),
+      ]), R(0, 0, W, H, 'url(#pr-wall)', { w: 0 })];
+      kids.push(T(16, 30, `${copies} ${copies === 1 ? 'copy' : 'copies'} of a ${pages}-page book`, { z: 20, w: 800, a: 'start', f: '#7A4A21' }));
+      kids.push(T(584, 30, 'how long each takes', { z: 18, w: 700, a: 'end', f: '#7A6B99' }));
+      // each way of making the book, drawn as its own bench in the workshop
+      const bench = (cx, j) => {
+        if (j === 0) {
+          // a candle, a sheet on a slanted desk, a quill resting in its ink pot
+          kids.push(R(cx - 76, 130, 11, 32, '#FFF3D6', { w: 2, r: 3 }), s('ellipse', { cx: cx - 70, cy: 121, rx: 5, ry: 9, fill: '#FFB703', stroke: '#C4651F', 'stroke-width': 2 }));
+          kids.push(s('path', { d: `M ${cx - 56} 166 L ${cx + 34} 166 L ${cx + 22} 136 L ${cx - 44} 136 Z`, fill: '#B07A45', stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+          kids.push(s('path', { d: `M ${cx - 40} 160 L ${cx + 16} 160 L ${cx + 8} 112 L ${cx - 32} 112 Z`, fill: '#FFFDF6', stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+          for (let i = 0; i < 4; i++) kids.push(L(cx - 30 + i * 2, 124 + i * 10, cx + 2 - i, 124 + i * 10, '#8A7AA8', 3));
+          kids.push(s('path', { d: `M ${cx + 34} 152 Q ${cx + 44} 104 ${cx + 74} 84 Q ${cx + 70} 128 ${cx + 42} 156 Z`, fill: '#FFFDF6', stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+          kids.push(L(cx + 38, 154, cx + 68, 92, '#C9B896', 3));
+          kids.push(R(cx + 28, 148, 22, 18, '#3A3358', { w: 2.5, r: 4 }), R(cx + 32, 143, 14, 7, '#3A3358', { w: 2, r: 3 }));
+        } else if (j === 1) {
+          // the carved block, its ink dish and brush, and a printed sheet beside it
+          kids.push(R(cx - 78, 146, 20, 20, '#3A3358', { w: 2.5, r: 4 }), s('ellipse', { cx: cx - 68, cy: 146, rx: 10, ry: 4, fill: '#14102A' }));
+          kids.push(R(cx - 48, 116, 84, 50, '#C98A4B', { w: 2.5, r: 6 }), R(cx - 40, 123, 68, 36, 'none', { w: 2, s: '#8A5A2E', r: 4 }));
+          for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) kids.push(L(cx - 32 + k * 17, 133 + i * 11, cx - 23 + k * 17, 133 + i * 11, '#FFF3D6', 4));
+          kids.push(L(cx - 6, 82, cx + 22, 118, '#8A5A2E', 7), s('path', { d: `M ${cx + 16} 112 L ${cx + 32} 128 L ${cx + 14} 132 L ${cx + 6} 118 Z`, fill: '#3A3358', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+          kids.push(s('path', { d: `M ${cx + 46} 166 L ${cx + 80} 166 L ${cx + 74} 104 L ${cx + 50} 104 Z`, fill: '#FFFDF6', stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+          for (let i = 0; i < 5; i++) kids.push(L(cx + 55, 116 + i * 10, cx + 71, 116 + i * 10, '#8A7AA8', 3));
+        } else {
+          // the press frame, its screw and handle, and a sheet under the platen
+          kids.push(R(cx - 68, 74, 13, 92, '#8A5A2E', { w: 2.5, r: 3 }), R(cx + 55, 74, 13, 92, '#8A5A2E', { w: 2.5, r: 3 }));
+          kids.push(R(cx - 76, 60, 152, 16, '#B07A45', { w: 2.5, r: 5 }));
+          kids.push(R(cx - 6, 76, 12, 38, '#6B5A3A', { w: 2.5 }));
+          kids.push(L(cx - 40, 90, cx + 40, 90, '#6B5A3A', 6), CIRC(cx - 44, 90, 8, '#FFB703', { w: 2.5 }), CIRC(cx + 44, 90, 8, '#FFB703', { w: 2.5 }));
+          kids.push(R(cx - 46, 114, 92, 13, '#3A3358', { w: 2.5, r: 4 }));
+          kids.push(R(cx - 38, 129, 76, 32, '#FFFDF6', { w: 2.5, r: 3 }));
+          for (let i = 0; i < 3; i++) kids.push(L(cx - 28, 139 + i * 9, cx + 28, 139 + i * 9, '#8A7AA8', 3));
+          kids.push(R(cx - 58, 161, 116, 7, '#8A5A2E', { w: 0, r: 3 }));
+        }
+      };
       rows.forEach((r, j) => {
-        const y = 52 + j * 62, sel = j === method;
-        const bw = Math.max(8, (Math.log10(r.days + 1) / Math.log10(maxDays + 1)) * 340);
-        kids.push(R(12, y, 576, 54, sel ? '#fff3d6' : '#ffffff', { w: sel ? 3 : 1.5, s: sel ? '#e8b44a' : '#e3dccb', r: 12 }));
-        kids.push(T(30, y + 24, r.n, { z: 16, w: 800, a: 'start', f: INK }));
-        kids.push(T(30, y + 43, r.note, { z: 14, w: 600, a: 'start', f: '#8a7aa8' }));
-        kids.push(R(250, y + 20, 340, 14, '#f1ecdf', { w: 0, r: 7 }));
-        kids.push(R(250, y + 20, Math.min(340, bw), 14, sel ? C.o : C.b, { w: 0, r: 7 }));
-        kids.push(T(566, y + 34, r.days >= 365 ? `${(r.days / 365).toFixed(1)} years` : `${r.days} days`, { z: 15, w: 800, a: 'end', f: sel ? '#a05600' : '#4a3b6b' }));
+        const x = 14 + j * 194, cx = x + 92, sel = j === method;
+        const bw = Math.max(10, (Math.log10(r.days + 1) / Math.log10(maxDays + 1)) * 152);
+        kids.push(R(x, 46, 184, 246, sel ? '#FFF3D6' : '#FFFDF6', { w: sel ? 3.5 : 2, s: sel ? '#E8B44A' : '#E3DCCB', r: 16 }));
+        bench(cx, j);
+        kids.push(R(x + 12, 166, 160, 8, '#B07A45', { w: 0, r: 4 }));
+        if (sel) kids.push(CIRC(x + 158, 68, 14, '#77A259', { w: 2.5, s: '#4E7038' }), T(x + 158, 75, '✓', { z: 19, w: 800, f: '#FFFDF6' }));
+        kids.push(T(cx, 196, r.n, { z: 22, w: 800 }));
+        kids.push(T(cx, 218, r.note, { z: 18, w: 600, f: '#7A6B99' }));
+        kids.push(T(cx, 250, r.days >= 365 ? `${(r.days / 365).toFixed(1)} years` : `${r.days} ${r.days === 1 ? 'day' : 'days'}`, { z: 30, w: 800, f: sel ? '#A05600' : '#4A3B6B' }));
+        kids.push(R(x + 16, 258, 152, 10, '#F1E3C8', { w: 0, r: 5 }), R(x + 16, 258, Math.min(152, bw), 10, sel ? C.o : C.b, { w: 0, r: 5 }));
+        kids.push(T(cx, 286, `${r.pd.toLocaleString('en-IN')} pages a day`, { z: 18, w: 700, f: '#7A4A21' }));
       });
       const chosen = rows[method];
       return { kids, say: `By ${chosen.n.toLowerCase()}, ${copies} copies of a ${pages}-page book take about ${chosen.days >= 365 ? (chosen.days / 365).toFixed(1) + ' years' : chosen.days + ' days'}. The press is so much faster that books became cheap, and more people could read them.` };
