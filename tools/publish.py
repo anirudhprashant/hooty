@@ -387,6 +387,15 @@ def finish_check():
         except Exception:
             srv.kill()
 
+if '--apply-fixes' in args:
+    # Queued critic fixes must reach lesson sources before rebuild, inside the publish flock.
+    # apply-question-fixes exits 1 when some queued records are refused/needs-source; that is
+    # expected and must not block publishing the fixes that did apply.
+    r = subprocess.run([sys.executable, f'{HERE}/apply-question-fixes.py', '--all'], cwd=ROOT, capture_output=True, text=True)
+    say('apply-fixes |', (r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1])
+    if r.returncode not in (0, 1):
+        sys.exit(f'PUBLISH REFUSED: apply-question-fixes failed ({r.returncode}): {r.stderr[-300:]}')
+
 if '--no-build' not in args:
     build()
     pages()
