@@ -606,6 +606,27 @@ def tidy(text):
     text = re.sub(r'(^|[\s,;:(\[])’(?=[\u0C80-\u0CFF])', r'\1‘', text)
     text = re.sub(r'(^|[\s,;:(\[])”(?=[\u0C80-\u0CFF])', r'\1“', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF])‘(?=[\s,.;:!?)\]]|$)', '’', text)
+    # A double quotation opened in one dress and closed in the other is the same pair set mismatched:
+    # the books print the double quote two ways, `“…”` (1,497 openings and 1,416 closings in the
+    # twenty books' cuts) and `‘‘…’’` (139 openings, 178 closings), and a pair must match. Against
+    # those stand 36 paragraphs where the opening and the closing in the same paragraph are in
+    # different dresses and no other double mark is present to pair with either: 29 open `“` and
+    # close `’’` (`“ನನ್ನಿಂದ ಆಗದು’’`, `“ಲಘು’’`, and the punctuation lesson's own display
+    # `“ ’’`, which the other books print `(“ ”)`), and 7 open `‘‘` and close `”`
+    # (`‘‘ಓ ಇದೇನಾ! ಭತ್ತದ ಪೈರು?”`, `‘‘ಶ್”`). The opening mark sets the dress, so the closing
+    # mark is turned to match it; no letter is added or dropped. A closing mark that stands before
+    # any opening in the paragraph is left alone: it closes speech opened in the paragraph above,
+    # whose dress this paragraph cannot prove (`ಆಗದು’’ ಎಂದಿತು … ಅದೂ “ನನ್ನಿಂದ`), and a paragraph
+    # carrying both dresses (`“…”` beside `‘‘…’’`, as kannada-g4 prints them) is left whole.
+    # The word forms are overrides in work/qa/kannada-overrides.json for page text, lengthened
+    # where the bare form also closes a matched pair (`ರಾಗಿ ಕೊಡು’’`, not the `ಬಿಟ್ಟುಕೊಡು’’`
+    # that closes a `‘‘`; `ಅರಸ ಯಾರು?’’`, not the three `‘‘…ಯಾರು?’’`).
+    if '“' in text and '”' not in text and '‘‘' not in text:
+        first = text.index('“')
+        text = text[:first] + text[first:].replace('’’', '”')
+    if '‘‘' in text and '“' not in text and '’’' not in text:
+        first = text.index('‘‘')
+        text = text[:first] + text[first:].replace('”', '’’')
     # A closing quote printed tight against a virama can never close the quotation there: the virama
     # joins the letter before it to the consonant after it, so the conjunct is inside the quoted word
     # and the quote can only belong after it, as with the exclamation below. Five stand in the twenty
