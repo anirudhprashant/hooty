@@ -1,0 +1,42 @@
+{
+ "book": "english-g3",
+ "lesson": "english-g3-ch8-l2",
+ "id": "english-g3-ch8-l2-a2",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason"
+ ],
+ "before": {
+  "prompt": "Which fruits did the farmer's wife call the best?",
+  "options": [
+   "Watermelons only",
+   "Light fruits only",
+   "Grapes only",
+   "Watermelons and grapes"
+  ],
+  "answer": 3,
+  "explanation": "His wife said that watermelons and grapes were the best fruits.",
+  "why": {
+   "Watermelons only": "This assumes she named just one best fruit, but she named both watermelons and grapes as the best.",
+   "Grapes only": "That treats grapes as her only best fruit, although she also called watermelons one of the best.",
+   "Light fruits only": "Choosing only light fruits misses that she also called watermelons best, even though watermelons were too heavy."
+  }
+ },
+ "after": {
+  "prompt": "The farmer's wife praised two fruits as the best. Which two were they?",
+  "options": [
+   "Watermelons only, nothing else",
+   "Grapes only, nothing else at all",
+   "Watermelons and grapes",
+   "Only the light fruits he grew"
+  ],
+  "answer": 2,
+  "explanation": "Watermelons and grapes were the best because the farmer's wife named both fruits, even though watermelons were too heavy to take.",
+  "why": {
+   "Watermelons only, nothing else": "That drops the grapes she also called the best.",
+   "Grapes only, nothing else at all": "That drops the watermelons she also called the best.",
+   "Only the light fruits he grew": "That misses the heavy watermelons she still praised."
+  }
+ },
+ "why": "Old feedback restated the answer and it was longest; new card adds why both fruits count."
+}
