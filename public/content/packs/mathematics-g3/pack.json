@@ -1297,12 +1297,12 @@
           "sheep",
           "hemant"
          ],
-         "prompt": "Hemant had ______ cows.",
+         "prompt": "Hemant had ______ cows and 23 sheep.",
          "answers": [
           "36"
          ],
-         "hint": "Think about the number of cows Hemant had.",
-         "explanation": "Great choice! Hemant uses marks to keep track of his animals.",
+         "hint": "Think about the larger group of animals Hemant had.",
+         "explanation": "Hemant had 36 cows because the lesson says he had 36 cows and 23 sheep, so 36 is the number that belongs with the cows, not the sheep.",
          "src": [
           {
            "ch": 1,
@@ -3150,9 +3150,9 @@
           "number names",
           "fifty-six"
          ],
-         "prompt": "The number 56 is called fifty-six.",
+         "prompt": "The number 56 is called fifty-six, and its name has eight letters.",
          "answer": true,
-         "explanation": "Yes. The number 56 is called fifty-six.",
+         "explanation": "This is true because 56 is called fifty-six, and counting the letters in fifty and six together gives eight letters, so both parts of the statement are correct.",
          "src": [
           {
            "ch": 1,
@@ -16227,9 +16227,9 @@
           "numbers",
           "hundreds"
          ],
-         "prompt": "One hundred and seven means 100 and 7.",
+         "prompt": "One hundred and seven means 100 joined with 7 more.",
          "answer": true,
-         "explanation": "Yes, the words show 100 and 7.",
+         "explanation": "This is true because one hundred and seven is made by putting 7 ones with 100, so the number name tells you the hundred part and the extra ones.",
          "src": [
           {
            "ch": 3,
@@ -24507,9 +24507,9 @@
           "sums",
           "columns"
          ],
-         "prompt": "Each column adds up to the number in the box at the top.",
+         "prompt": "The box at the top of each column shows that column's total.",
          "answer": false,
-         "explanation": "Each column adds to the number in the box below it.",
+         "explanation": "This is false because each column adds up to the number in the box below it, so the total is written under the column, not at the top of it.",
          "src": [
           {
            "ch": 4,
@@ -31251,18 +31251,18 @@
          ],
          "prompt": "This paper corner is smaller than a square corner. Is it a square corner?",
          "options": [
-          "Yes, because all corners have the same size.",
-          "No, because this corner is smaller than a square corner.",
-          "Yes, because its shape looks like a square.",
-          "Yes, because every paper corner is a square corner."
+          "Yes, it looks square.",
+          "Yes, all corners match.",
+          "Yes, paper corners match.",
+          "No, it is too small."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Yes, because every paper corner is a square corner.": "This mistake assumes every paper corner is a square corner.",
-          "Yes, because all corners have the same size.": "This mistake confuses equal corners with square-sized corners.",
-          "Yes, because its shape looks like a square.": "This mistake judges the corner by its look, not its size."
+          "Yes, all corners match.": "Corners can be smaller or bigger than a square corner.",
+          "Yes, it looks square.": "Looking square is not the same as matching exactly.",
+          "Yes, paper corners match.": "Paper corners can be many different sizes."
          },
-         "explanation": "The corner is smaller than a square corner.",
+         "explanation": "No, it is too small because a square corner must match the square corner exactly, so a corner that is smaller than it cannot be a square corner.",
          "f": [
           "4.5",
           "4.6",
@@ -35764,20 +35764,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "Any number name can be used for Magical Count. Which words in \"two hundred and four\" should be counted?",
+         "prompt": "Which words do you count in \"two hundred and four\" for Magical Count?",
          "options": [
-          "Count two, hundred, and, four.",
-          "Count hundred, and, and four.",
-          "Count two and four only.",
-          "Count two and hundred only."
+          "two and four only here",
+          "two and hundred only",
+          "hundred, and, four only",
+          "two, hundred, and, four"
          ],
-         "answer": 0,
+         "answer": 3,
          "why": {
-          "Count two and hundred only.": "Every word in the name contributes letters to the count.",
-          "Count two and four only.": "This leaves out \"and\" and \"four.\"",
-          "Count hundred, and, and four.": "This leaves out \"two\" and counts \"and\" twice."
+          "hundred, and, four only": "This leaves out the word two at the start.",
+          "two and four only here": "This leaves out hundred and and from the name.",
+          "two and hundred only": "This leaves out and and four from the name."
          },
-         "explanation": "This leaves out \"hundred\" and \"and.\"",
+         "explanation": "Count two, hundred, and, four because Magical Count counts the letters in every word of the number name, so no word in the name is left out.",
          "f": [
           "3.5",
           "3.6"
@@ -38521,20 +38521,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Two trays hold 487 and 423 laddoos. A sign compares them. Which number should its open mouth point to?",
+         "prompt": "Two trays hold 487 and 423 laddoos. Which number should the sign's open mouth point to?",
          "options": [
-          "Both, because the numbers are equal.",
-          "Neither, because the numbers are different.",
-          "487, because it is the bigger number.",
-          "423, because it is the bigger number."
+          "Both numbers together",
+          "Neither of the numbers",
+          "487, the bigger number",
+          "423, the bigger number"
          ],
          "answer": 2,
          "why": {
-          "423, because it is the bigger number.": "This mistake chooses 423 instead of the bigger number.",
-          "Both, because the numbers are equal.": "This mistake treats two different numbers as equal.",
-          "Neither, because the numbers are different.": "This mistake thinks different numbers cannot be compared."
+          "423, the bigger number": "423 is smaller than 487, not bigger.",
+          "Both numbers together": "The open mouth points to one bigger number only.",
+          "Neither of the numbers": "One of the two numbers is bigger, so it points there."
          },
-         "explanation": "487 is more than 423.",
+         "explanation": "It points to 487 because 487 is bigger than 423, so the open mouth of the sign points towards the bigger number, which is the tray with more laddoos.",
          "f": [
           "6.1",
           "6.5"
@@ -39803,12 +39803,13 @@
           "beads",
           "rakhis"
          ],
-         "prompt": "Each Rakhi uses four beads. Ten Rakhis use ______ beads.",
+         "prompt": "Each Rakhi uses four beads. Ten Rakhis use ______ beads in all.",
          "answers": [
-          "40"
+          "40",
+          "forty"
          ],
-         "hint": "Multiply the beads for one Rakhi by ten.",
-         "explanation": "Ten Rakhis use 40 beads because each uses four beads.",
+         "hint": "Count in fours ten times.",
+         "explanation": "Ten Rakhis use 40 beads because each Rakhi uses four beads, and counting four ten times gives forty beads in all for the ten Rakhis together.",
          "derived": [
           "40 beads = 10 × 4"
          ],
@@ -42071,20 +42072,20 @@
           "deep",
           "multiplication fact"
          ],
-         "prompt": "At home, six cages each hold two chickens. How many chickens are there?",
+         "prompt": "Six cages each hold two chickens. How many chickens are there in all?",
          "options": [
-          "There are ten chickens.",
-          "There are eight chickens.",
-          "There are twelve chickens.",
-          "There are six chickens."
+          "12 chickens in all",
+          "8 chickens in all",
+          "6 chickens in all",
+          "10 chickens in all"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "There are six chickens.": "This is wrong because it stops after three groups.",
-          "There are eight chickens.": "This is wrong because it stops after four groups.",
-          "There are ten chickens.": "This is wrong because it stops after five groups."
+          "10 chickens in all": "Ten is five groups of two, not six groups.",
+          "8 chickens in all": "Eight is four groups of two, not six groups.",
+          "6 chickens in all": "Six counts the cages, not the chickens inside."
          },
-         "explanation": "Six groups of two make twelve chickens.",
+         "explanation": "There are twelve chickens because six groups of two chickens make twelve when you count two, four, six, eight, ten, twelve in skip jumps.",
          "f": [
           "4.7",
           "4.3",
@@ -46290,20 +46291,20 @@
           "deep",
           "predict amount"
          ],
-         "prompt": "Shabnam ate some chikki from three sides. What can we say about what remains?",
+         "prompt": "Shabnam ate some chikki from three sides. What can we say about what is left?",
          "options": [
-          "It will always be exactly half of the chikki.",
-          "It may be less than half, more than half, or half.",
-          "It will always be less than half of the chikki.",
-          "It will always be more than half of the chikki."
+          "It is more than half now.",
+          "It is exactly half of it.",
+          "It could be half or not.",
+          "It is less than half now."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "It will always be less than half of the chikki.": "This assumes eating from three sides always leaves less than half.",
-          "It will always be more than half of the chikki.": "This assumes eating from three sides always leaves more than half.",
-          "It will always be exactly half of the chikki.": "This assumes eating from three sides always leaves exactly half."
+          "It is exactly half of it.": "We cannot be sure exactly half is left.",
+          "It is less than half now.": "She may have eaten only a little bit.",
+          "It is more than half now.": "She may have eaten a lot of it."
          },
-         "explanation": "The amount eaten is not known.",
+         "explanation": "It could be half or not because we do not know how much Shabnam ate, so the part left might be half, less than half, or more than half.",
          "f": [
           "2.7",
           "2.8"
@@ -50731,20 +50732,20 @@
           "deep",
           "apply fraction"
          ],
-         "prompt": "A cake is cut into four equal parts. Three parts are coloured. Which fraction is shown?",
+         "prompt": "A cake is cut into four equal parts. Three parts are coloured. What fraction is coloured?",
          "options": [
-          "The cake shows one half of the whole.",
-          "The cake shows one quarter of the whole.",
-          "The cake shows three quarters of the whole.",
-          "The cake shows four quarters of the whole."
+          "Three quarters of it",
+          "One quarter of the cake",
+          "One half of the cake",
+          "Four quarters of it"
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The cake shows one quarter of the whole.": "One quarter would need only one coloured part.",
-          "The cake shows one half of the whole.": "It thinks one of four equal parts is half.",
-          "The cake shows four quarters of the whole.": "This counts all four parts instead of only three coloured ones."
+          "One half of the cake": "One half would be two of the four parts.",
+          "One quarter of the cake": "One quarter is only one coloured part, not three.",
+          "Four quarters of it": "Four quarters would mean the whole cake is coloured."
          },
-         "explanation": "Three coloured parts out of four show three quarters.",
+         "explanation": "Three quarters of it is coloured because three of the four equal parts are coloured, so you count three parts out of four equal parts in the whole.",
          "f": [
           "6.7",
           "6.8",
@@ -53372,12 +53373,12 @@
           "numbers"
          ],
          "title": "Two More",
-         "prompt": "The clue asks for a number that is two more than 610. That number is ______.",
+         "prompt": "A number is two more than 610. That number is ______.",
          "answers": [
           "612"
          ],
-         "hint": "Add 2 to 610.",
-         "explanation": "Adding 2 to 610 gives 612.",
+         "hint": "Add two to 610.",
+         "explanation": "The number is 612 because two more than 610 means you add 2 to 610, and counting on two from 610 reaches 612 in all.",
          "derived": [
           "612 = 610 + 2"
          ],
@@ -57161,20 +57162,20 @@
           "case"
          ],
          "context": "Jojo is helping at a school number display. He starts with six blank paper slips and learns that each one may carry 100, 10 or 1. He uses digits, including repeated ones, to build number words such as 388, 338 and 38. When the display must be read from smaller to greater, Jojo sorts the entries. The teacher explains that this way of using words for numbers is called Bhutasankhya, which means Word Numerals.",
-         "prompt": "Jojo must arrange 38, 338 and 388 from smaller to greater. Which order is correct?",
+         "prompt": "Put 38, 338 and 388 in order from smaller to greater. Which order is right?",
          "options": [
-          "38, then 338, then 388.",
-          "338, then 388, then 38.",
-          "388, then 338, then 38.",
-          "338, then 38, then 388."
+          "38, then 338, then 388",
+          "338, then 38, then 388",
+          "388, then 338, then 38",
+          "338, then 388, then 38"
          ],
          "answer": 0,
          "why": {
-          "338, then 38, then 388.": "This places 338 before the smaller number 38.",
-          "388, then 338, then 38.": "This order goes from greater to smaller.",
-          "338, then 388, then 38.": "388 should come after 338."
+          "338, then 388, then 38": "38 is the smallest, so it cannot come last.",
+          "388, then 338, then 38": "That order goes from greater to smaller, not smaller to greater.",
+          "338, then 38, then 388": "38 is smaller than 338, so 38 must come first."
          },
-         "explanation": "38 is smaller than 338.",
+         "explanation": "38, then 338, then 388 is right because 38 is smaller than 338, and 338 is smaller than 388, so the numbers grow from smaller to greater in that order.",
          "anchor": "mathematics-g3-ch9-l6-a1",
          "focus": -1
         },
@@ -57187,20 +57188,20 @@
           "case"
          ],
          "context": "Jojo is helping at a school number display. He starts with six blank paper slips and learns that each one may carry 100, 10 or 1. He uses digits, including repeated ones, to build number words such as 388, 338 and 38. When the display must be read from smaller to greater, Jojo sorts the entries. The teacher explains that this way of using words for numbers is called Bhutasankhya, which means Word Numerals.",
-         "prompt": "Jojo wants the six slips to show six hundred. What should he do?",
+         "prompt": "Jojo has six slips. He wants them to show six hundred in all. What goes on each slip?",
          "options": [
-          "Place 1 on every slip so the set shows six hundred.",
-          "Place 10 on every slip so the set shows six hundred.",
-          "Place 100 on four slips and 10 on two slips.",
-          "Place 100 on every slip so the set shows six hundred."
+          "100 on each slip",
+          "10 on each slip",
+          "100 on four slips",
+          "1 on each slip"
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Place 10 on every slip so the set shows six hundred.": "Six 10-slips make only six tens.",
-          "Place 1 on every slip so the set shows six hundred.": "Six 1-slips make only six ones.",
-          "Place 100 on four slips and 10 on two slips.": "Four 100-slips and two 10-slips make 420."
+          "1 on each slip": "Six ones make only six, not six hundred.",
+          "10 on each slip": "Six tens make sixty, which is far less than six hundred.",
+          "100 on four slips": "Four hundreds and two tens do not make six hundred."
          },
-         "explanation": "Six 100-slips make six hundred.",
+         "explanation": "Put 100 on each slip because six hundreds added together make six hundred, so every one of the six slips must carry the same hundred value.",
          "anchor": "mathematics-g3-ch9-l6-a1",
          "focus": -1
         },
@@ -63406,20 +63407,20 @@
           "case"
          ],
          "context": "The class is using one-metre, half-metre and quarter-metre ropes to measure nearby objects. The children mark a start line and another line one metre away from it. The jar shown in the picture is half a metre long. A metre-long rope is cut into four equal pieces. Children then throw a ball or disc and measure how far each throw went.",
-         "prompt": "If the metre-long rope is folded in half twice instead of being cut into four pieces, what length is it?",
+         "prompt": "A metre rope is folded in half, then in half again. How long is the folded rope now?",
          "options": [
-          "A quarter metre",
-          "Two metres",
-          "A half metre",
-          "One metre"
+          "A quarter metre long",
+          "One metre long still",
+          "Two metres long now",
+          "A half metre long"
          ],
          "answer": 0,
          "why": {
-          "A half metre": "The second fold makes a quarter-metre length.",
-          "One metre": "One metre is the length before folding.",
-          "Two metres": "Two metres is longer than the original rope."
+          "Two metres long now": "Folding cannot make the rope longer than before.",
+          "A half metre long": "That is only after the first fold, not the second.",
+          "One metre long still": "That is the unfolded length, not the folded length."
          },
-         "explanation": "The first fold makes a half-metre length.",
+         "explanation": "It is a quarter metre long because the first fold makes half a metre, and folding that half in half again makes one quarter of the whole metre.",
          "anchor": "mathematics-g3-ch10-l4-a1",
          "focus": -1
         },
@@ -64987,20 +64988,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "Three same-sized glasses hold different amounts of milk. How can you compare them clearly?",
+         "prompt": "Three same-sized glasses hold different amounts of milk. How do you compare them?",
          "options": [
-          "Add milk until all glasses look equal.",
-          "Compare how full each same-sized glass is.",
-          "Count the glasses rather than the milk.",
-          "Compare only the width of each glass."
+          "Count the glasses only here.",
+          "Make all the glasses equal.",
+          "Look at glass width only.",
+          "Look at how full each is."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "Compare only the width of each glass.": "Width stays the same, so it cannot show the amount.",
-          "Add milk until all glasses look equal.": "Adding milk hides the amounts that were already there.",
-          "Count the glasses rather than the milk.": "Counting glasses does not compare how much milk each holds."
+          "Make all the glasses equal.": "Making them equal hides the difference you want to see.",
+          "Count the glasses only here.": "Counting glasses does not tell you the milk amount.",
+          "Look at glass width only.": "The glasses are already the same size and width."
          },
-         "explanation": "Same-sized glasses make different amounts easy to compare.",
+         "explanation": "Look at how full each is because the glasses are the same size, so a fuller glass holds more milk and a less full glass holds less milk.",
          "f": [
           "1.7"
          ],
@@ -66962,20 +66963,20 @@
           "deep",
           "share equally"
          ],
-         "prompt": "Four quarter-litre glasses equal one litre. One of these glasses is filled. How much water is in it?",
+         "prompt": "Four quarter-litre glasses fill one litre. How much water is in one full glass?",
          "options": [
-          "half of one litre",
-          "two whole litres",
-          "one whole litre",
-          "one quarter of a litre"
+          "Two whole litres in all",
+          "One whole litre in all",
+          "Half of one whole litre",
+          "A quarter of a litre"
          ],
          "answer": 3,
          "why": {
-          "one whole litre": "One of four equal parts of one litre is a quarter litre.",
-          "half of one litre": "This mistake counts two parts instead of one.",
-          "two whole litres": "This mistake adds more instead of dividing the litre equally."
+          "Half of one whole litre": "Half a litre would fill two of these glasses.",
+          "Two whole litres in all": "That is more than all four glasses together hold.",
+          "One whole litre in all": "One litre is what all four glasses hold together."
          },
-         "explanation": "This mistake treats all four glasses as one glass.",
+         "explanation": "A quarter of a litre is in one glass because four equal quarter-litre glasses together make one litre, so each single glass holds just one of those four parts.",
          "f": [
           "3.7"
          ],
@@ -69049,20 +69050,20 @@
           "deep",
           "comparing"
          ],
-         "prompt": "A tea-packet question lists half kilogram, quarter kilogram, and kilogram. Which is smallest?",
+         "prompt": "Which is the smallest: half a kilogram, a quarter kilogram, or one kilogram?",
          "options": [
-          "The half-kilogram choice",
-          "The quarter-kilogram choice",
-          "No choice is smaller",
-          "The one-kilogram choice"
+          "Half a kilogram pack",
+          "Quarter kilogram pack",
+          "All are the same size",
+          "One kilogram pack"
          ],
          "answer": 1,
          "why": {
-          "The half-kilogram choice": "Quarter kilogram is smaller than half kilogram and one kilogram.",
-          "The one-kilogram choice": "One kilogram is larger than both smaller choices.",
-          "No choice is smaller": "Saying none is smaller ignores the listed choices."
+          "Half a kilogram pack": "A half is bigger than a quarter of the same whole.",
+          "One kilogram pack": "One whole kilogram is the biggest of the three.",
+          "All are the same size": "Half, quarter and whole are different amounts."
          },
-         "explanation": "Half kilogram is larger than quarter kilogram.",
+         "explanation": "A quarter kilogram is smallest because a quarter is one of four equal parts, which is less than a half and much less than one whole kilogram.",
          "f": [
           "5.8",
           "5.11"
@@ -69078,7 +69079,7 @@
           }
          ],
          "anchor": "mathematics-g3-ch11-l5-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -75546,20 +75547,20 @@
           "deep",
           "compare"
          ],
-         "prompt": "Two teams collect points. Their totals are 373 + 23 and 373 + 40. Which total is more?",
+         "prompt": "Which total is more: 373 + 23 or 373 + 40?",
          "options": [
+          "373 + 23 is more.",
+          "373 + 40 is more.",
           "Both totals are equal.",
-          "The second total is more.",
-          "The first total is more.",
-          "We cannot compare them."
+          "We cannot tell at all."
          ],
          "answer": 1,
          "why": {
-          "The first total is more.": "It thinks 23 is more than 40.",
-          "Both totals are equal.": "Different added amounts do not make totals equal.",
-          "We cannot compare them.": "We can compare because both totals share 373."
+          "Both totals are equal.": "The added numbers 23 and 40 are not equal.",
+          "373 + 23 is more.": "Adding 23 adds less than adding 40 does.",
+          "We cannot tell at all.": "The same start makes the two totals easy to compare."
          },
-         "explanation": "The same 373 is added, and 40 is more than 23.",
+         "explanation": "373 + 40 is more because both totals start with 373, and adding 40 adds more than adding 23, so the second total must be the larger one.",
          "f": [
           "6.6",
           "6.7",
@@ -86036,20 +86037,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "Soni's mask is symmetrical. Avi's mask is not, yet he sees with one eye. What does this show?",
+         "prompt": "Avi sees with one eye, but his mask is not symmetrical. What does this show?",
          "options": [
-          "Every symmetrical mask needs two open eyes.",
-          "Seeing with one eye proves symmetry.",
-          "Seeing with one eye does not prove symmetry.",
-          "Symmetry depends on the size of the eye."
+          "Eye size decides symmetry.",
+          "One eye proves symmetry.",
+          "Symmetry needs two eyes.",
+          "One eye does not prove it."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Seeing with one eye proves symmetry.": "The example shows one-eye sight does not always mean symmetry.",
-          "Symmetry depends on the size of the eye.": "The facts do not say eye size decides symmetry.",
-          "Every symmetrical mask needs two open eyes.": "No fact says a symmetrical mask needs two open eyes."
+          "Symmetry needs two eyes.": "The facts do not say a symmetrical mask needs two eyes.",
+          "One eye proves symmetry.": "Avi is the counterexample: one eye, but not symmetrical.",
+          "Eye size decides symmetry.": "Nothing here says eye size decides symmetry."
          },
-         "explanation": "Avi sees with one eye, but his mask is not symmetrical.",
+         "explanation": "One eye does not prove it because Avi can see with one eye even though his mask is not symmetrical, so seeing with one eye is not enough to show symmetry.",
          "f": [
           "3.7",
           "3.8"
