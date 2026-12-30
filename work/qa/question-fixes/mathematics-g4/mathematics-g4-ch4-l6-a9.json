@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch4-l6",
+ "id": "mathematics-g4-ch4-l6-a9",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which number lies between 2226 and 3226?",
+  "options": [
+   "1895",
+   "2785",
+   "1000",
+   "3452"
+  ],
+  "answer": 1,
+  "explanation": "2785 is greater than 2226 and smaller than 3226.",
+  "why": {
+   "1895": "This treats 1895 as coming after 2226, yet counting forward in sequence puts 1895 before 2226.",
+   "1000": "This treats 1000 as sitting above 2226, yet 1000 has 1 Thousand while 2226 has two, so it comes before.",
+   "3452": "This places 3452 inside the range, yet 3452 comes after 3226 in a forward sequence, beyond the upper end."
+  }
+ },
+ "after": {
+  "prompt": "Which number lies between 2226 and 3226?",
+  "options": [
+   "3452",
+   "1895",
+   "2785",
+   "1000"
+  ],
+  "answer": 2,
+  "explanation": "2785 lies between 2226 and 3226 because it is greater than 2226 and smaller than 3226, so it falls inside the range.",
+  "why": {
+   "3452": "3452 is greater than 3226, so it is past the upper end.",
+   "1895": "1895 is smaller than 2226, so it comes before the range.",
+   "1000": "1000 is smaller than 2226, so it comes before the range."
+  }
+ },
+ "why": "Old feedback gave no reason word or range idea; new feedback checks both ends of the range."
+}

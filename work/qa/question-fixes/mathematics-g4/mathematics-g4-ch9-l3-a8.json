@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch9-l3",
+ "id": "mathematics-g4-ch9-l3-a8",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which product comes from row 8 and column 4?",
+  "options": [
+   "24",
+   "8",
+   "16",
+   "32"
+  ],
+  "answer": 3,
+  "explanation": "Row 8 times column 4 gives 32.",
+  "why": {
+   "8": "This takes only the row number as the product, but a chart square is row number times column number, so 8 times 4 gives 32.",
+   "16": "That product pairs row 8 with column 2, since 8 times 2 gives 16, not column 4.",
+   "24": "This is row 8 multiplied by column 3, while column 4 needs row 8 multiplied by 4."
+  }
+ },
+ "after": {
+  "prompt": "In a multiplication chart, what product is in row 8, column 4?",
+  "options": [
+   "16",
+   "32",
+   "24",
+   "8"
+  ],
+  "answer": 1,
+  "explanation": "The product is 32 because each chart square multiplies its row number by its column number, and 8 multiplied by 4 gives 32.",
+  "why": {
+   "16": "16 pairs row 8 with column 2, not column 4.",
+   "24": "24 pairs row 8 with column 3, not column 4.",
+   "8": "8 is only the row number, not row times column."
+  }
+ },
+ "why": "Old feedback restated the product; new feedback states the row-times-column rule."
+}

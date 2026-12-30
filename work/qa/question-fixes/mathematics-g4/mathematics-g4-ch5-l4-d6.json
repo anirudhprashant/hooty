@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch5-l4",
+ "id": "mathematics-g4-ch5-l4-d6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Mogra receives five-sevenths of a seven-part garden. How many sevenths are left for other flowers?",
+  "options": [
+   "two-sevenths",
+   "three-sevenths",
+   "five-sevenths",
+   "one-seventh"
+  ],
+  "answer": 0,
+  "explanation": "Two-sevenths completes the seven equal parts.",
+  "why": {
+   "one-seventh": "This leaves too little; five-sevenths leaves two-sevenths.",
+   "three-sevenths": "This leaves too much for Mogra’s five-sevenths share.",
+   "five-sevenths": "This repeats Mogra’s share instead of the remaining part."
+  }
+ },
+ "after": {
+  "prompt": "Mogra receives five-sevenths of a seven-part garden. How many sevenths are left for other flowers?",
+  "options": [
+   "three-sevenths",
+   "two-sevenths",
+   "one-seventh",
+   "five-sevenths"
+  ],
+  "answer": 1,
+  "explanation": "Two-sevenths are left because the whole garden has seven equal parts and five-sevenths are taken, so seven parts take away five leaves two.",
+  "why": {
+   "three-sevenths": "That leaves too much; seven take away five is not three.",
+   "one-seventh": "That leaves too little; seven take away five is not one.",
+   "five-sevenths": "That repeats Mogra's share instead of the part left over."
+  }
+ },
+ "why": "Old feedback did not show the subtraction; new feedback counts the seven parts taken and left."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch6-l4",
+ "id": "mathematics-g4-ch6-l4-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A tape is divided into 100 equal parts. Each equal part is one centimetre. Is the tape one metre long?",
+  "options": [
+   "Yes, because 100 centimetres equal one metre.",
+   "Yes, because each equal part is one full metre.",
+   "No, because 100 centimetres equal 100 metres.",
+   "No, because one metre has only 10 centimetres."
+  ],
+  "answer": 0,
+  "explanation": "100 centimetres equal one metre.",
+  "why": {
+   "No, because 100 centimetres equal 100 metres.": "This mistake changes 100 centimetres into 100 metres.",
+   "No, because one metre has only 10 centimetres.": "This mistake thinks one metre contains only 10 centimetres.",
+   "Yes, because each equal part is one full metre.": "This mistake calls each small part a whole metre."
+  }
+ },
+ "after": {
+  "prompt": "A tape is divided into 100 equal parts. Each equal part is one centimetre. Is the tape one metre long?",
+  "options": [
+   "Yes, because each equal part is one full metre.",
+   "No, because one metre has only 10 centimetres.",
+   "Yes, because 100 centimetres equal one metre.",
+   "No, because 100 centimetres equal 100 metres."
+  ],
+  "answer": 2,
+  "explanation": "Yes, the tape is one metre long because its 100 equal parts are each one centimetre, and 100 centimetres together make one metre.",
+  "why": {
+   "Yes, because each equal part is one full metre.": "Each small part is one centimetre, not a whole metre.",
+   "No, because one metre has only 10 centimetres.": "One metre contains 100 centimetres, not only 10 centimetres.",
+   "No, because 100 centimetres equal 100 metres.": "100 centimetres make one metre, not 100 metres."
+  }
+ },
+ "why": "Old feedback was a bare equality; new feedback links the parts to the whole metre."
+}

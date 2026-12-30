@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch14-l2",
+ "id": "mathematics-g4-ch14-l2-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "For a class display, the table shows Languages with six children. Mathematics has eight. The World Around Us and Arts each have seven. Physical Education has nine. Which subject is the least common?",
+  "options": [
+   "Languages, because it has six children.",
+   "Mathematics, because it has eight children.",
+   "Physical Education, because it has nine children.",
+   "Arts, because it has seven children."
+  ],
+  "answer": 0,
+  "explanation": "Six is the smallest count.",
+  "why": {
+   "Arts, because it has seven children.": "This mistake treats seven as the smallest count.",
+   "Mathematics, because it has eight children.": "This mistake chooses a larger count instead of the smallest.",
+   "Physical Education, because it has nine children.": "This mistake chooses the largest count instead of the smallest."
+  }
+ },
+ "after": {
+  "prompt": "A table shows Languages with six children, Mathematics with eight, Arts and The World Around Us with seven each, and Physical Education with nine. Which subject is least common?",
+  "options": [
+   "Arts, because it has seven children.",
+   "Mathematics, because it has eight children.",
+   "Languages, because it has six children.",
+   "Physical Education, because it has nine children."
+  ],
+  "answer": 2,
+  "explanation": "Languages is least common because six children is smaller than seven, eight and nine, so no other subject in the table has fewer children.",
+  "why": {
+   "Arts, because it has seven children.": "Seven is more than six, so Arts is not least.",
+   "Mathematics, because it has eight children.": "Eight is more than six, so Mathematics is not least.",
+   "Physical Education, because it has nine children.": "Nine is the largest count, not the smallest."
+  }
+ },
+ "why": "Old feedback was five words; new feedback compares six with every other count."
+}

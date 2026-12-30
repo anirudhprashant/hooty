@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch9-l3",
+ "id": "mathematics-g4-ch9-l3-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Row 8 begins with products 8, 16, 24 and 32. Doubling and halving are useful maths strategies. Which product is twice 8?",
+  "options": [
+   "32",
+   "16",
+   "8",
+   "24"
+  ],
+  "answer": 1,
+  "explanation": "Doubling 8 gives 16.",
+  "why": {
+   "8": "This mistake keeps the starting amount instead of doubling it.",
+   "24": "This mistake jumps to a later product without doubling correctly.",
+   "32": "This mistake treats a later product as the doubled amount."
+  }
+ },
+ "after": {
+  "prompt": "In row 8, the products begin 8, 16, 24, 32. Which product is double 8?",
+  "options": [
+   "24",
+   "8",
+   "32",
+   "16"
+  ],
+  "answer": 3,
+  "explanation": "16 is double 8 because doubling means adding 8 to itself, and 8 added to 8 makes 16, the next product shown.",
+  "why": {
+   "24": "24 is a later product in the row, not double 8.",
+   "8": "8 is the starting amount, unchanged rather than doubled.",
+   "32": "32 is a later product in the row, not double 8."
+  }
+ },
+ "why": "Old feedback was four words; new feedback defines doubling as adding to itself."
+}

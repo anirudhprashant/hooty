@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch2-l3",
+ "id": "mathematics-g4-ch2-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The ball is at the bottom-left corner. The eraser is at the top-right corner. How are these two grid corners placed?",
+  "options": [
+   "At opposite corners of the whole grid",
+   "On the same row in the grid",
+   "Next to each other in the grid",
+   "On the same column in the grid"
+  ],
+  "answer": 0,
+  "explanation": "Right: bottom-left and top-right are opposite corners.",
+  "why": {
+   "On the same column in the grid": "Wrong: opposite corners do not share one column.",
+   "On the same row in the grid": "Wrong: opposite corners do not share one row.",
+   "Next to each other in the grid": "Wrong: opposite corners are not side by side."
+  }
+ },
+ "after": {
+  "prompt": "A ball sits at the bottom-left of a grid and an eraser at the top-right. How are their corners placed?",
+  "options": [
+   "On the same row in the grid",
+   "At opposite corners of the whole grid",
+   "Next to each other in the grid",
+   "On the same column in the grid"
+  ],
+  "answer": 1,
+  "explanation": "They are at opposite corners because bottom-left and top-right lie across the grid from each other, not on one row or column.",
+  "why": {
+   "On the same row in the grid": "Bottom and top corners are not on the same row.",
+   "Next to each other in the grid": "Corners across the grid are far apart, not side by side.",
+   "On the same column in the grid": "Left and right corners are not in the same column."
+  }
+ },
+ "why": "Old feedback restated the positions; new feedback explains why they are opposite."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g4",
+ "lesson": "mathematics-g4-ch12-l4",
+ "id": "mathematics-g4-ch12-l4-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A digital clock shows 13:00 hours. A child says it is 1:00 AM. Why is the child wrong?",
+  "options": [
+   "13:00 means 3:00 PM, so the child is wrong.",
+   "13:00 means 12:00 AM, so the child is wrong.",
+   "13:00 means 1:00 AM, so the child is right.",
+   "13:00 means 1:00 PM, not 1:00 AM."
+  ],
+  "answer": 3,
+  "explanation": "13:00 shows 1:00 PM, not 1:00 AM.",
+  "why": {
+   "13:00 means 1:00 AM, so the child is right.": "This mixes up PM and AM.",
+   "13:00 means 3:00 PM, so the child is wrong.": "3:00 PM uses 15:00 hours, not 13:00.",
+   "13:00 means 12:00 AM, so the child is wrong.": "12:00 AM uses 00:00 hours, not 13:00."
+  }
+ },
+ "after": {
+  "prompt": "A digital clock shows 13:00 hours. A child says it is 1:00 AM. Why is the child wrong?",
+  "options": [
+   "13:00 means 12:00 AM, so the child is wrong.",
+   "13:00 means 1:00 PM, not 1:00 AM.",
+   "13:00 means 3:00 PM, so the child is wrong.",
+   "13:00 means 1:00 AM, so the child is right."
+  ],
+  "answer": 1,
+  "explanation": "13:00 means 1:00 PM because afternoon hours continue past 12:00 in this clock format, so 13:00 is after midday, not 1:00 AM.",
+  "why": {
+   "13:00 means 12:00 AM, so the child is wrong.": "12:00 AM is shown as 00:00 hours, not 13:00.",
+   "13:00 means 3:00 PM, so the child is wrong.": "3:00 PM is shown as 15:00 hours, not 13:00.",
+   "13:00 means 1:00 AM, so the child is right.": "This mixes up PM in the afternoon with AM."
+  }
+ },
+ "why": "Old feedback restated the conversion; new feedback explains hours continuing past midday."
+}
