@@ -585,6 +585,21 @@ def tidy(text):
     # are overrides in work/qa/kannada-overrides.json for page text.
     text = re.sub(r'(\()\s+(?=[\u0C80-\u0CFF])', r'\1', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF])\s+(\))', r'\1', text)
+    # A space on one side only of a joining mark is the same glyph-run gap: the books set `/`, `=` and
+    # `+` between Kannada words either tight on both sides (75, 103 and 248 times in the twenty books'
+    # cuts) or spaced on both (39, 218 and 1,230), and the half-spaced forms stand against those: 8
+    # slashes (`ಕೇಳಿ/ ಓದಿ`, `ಸನ್ನಿವೇಶ/ ಘಟನೆಯನ್ನು`), 8 equals (`ಕ್+ಅ= ಕ` in the line that then prints
+    # `ಕ್+ಆ=ಕಾ ; ಯ್+ಉ=ಯು` tight, `ಅನ್ನು =ಗೂಡನ್ನು` inside its bracket) and 24 pluses in the sandhi
+    # splits (`ಆದುದು+ ಅರಿವಿಲ್ಲ`, `ಗಡಣವು +ಇದಿರಲಿ`, each in a line whose other pluses are tight or
+    # spaced on both sides). A mark joining two words cannot be spaced on one side only, so the gap
+    # closes; no letter is added or dropped. The one plus left alone is the grade mark in
+    # `ಎ+ ಶ್ರೇಣಿ` (kannada-sl-g5): a lone vowel before the plus is a grade, not a sandhi split, so the
+    # plus rules need a word of two or more Kannada letters on the left. The 38 word forms are
+    # overrides in work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])([/=]) (?=[\u0C80-\u0CFF])', r'\1', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF]) ([/=])(?=[\u0C80-\u0CFF])', r'\1', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF]{2})\+ (?=[\u0C80-\u0CFF])', '+', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF]{2}) \+(?=[\u0C80-\u0CFF])', '+', text)
     # A quotation mark facing the wrong way is the same glyph set in its other dress, and its place
     # says which end it is: in the twenty books' cuts 3,169 `‘` sit tight before a Kannada letter and
     # 3,077 `’` tight after one, 1,489 `“` before and 810 `”` after, and the double opening mark is
