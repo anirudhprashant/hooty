@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch12-l6",
+ "id": "mathematics-g3-ch12-l6-d3",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two teams collect points. Their totals are 373 + 23 and 373 + 40. Which total is more?",
+  "options": [
+   "Both totals are equal.",
+   "The second total is more.",
+   "The first total is more.",
+   "We cannot compare them."
+  ],
+  "answer": 1,
+  "explanation": "The same 373 is added, and 40 is more than 23.",
+  "why": {
+   "The first total is more.": "It thinks 23 is more than 40.",
+   "Both totals are equal.": "Different added amounts do not make totals equal.",
+   "We cannot compare them.": "We can compare because both totals share 373."
+  }
+ },
+ "after": {
+  "prompt": "Which total is more: 373 + 23 or 373 + 40?",
+  "options": [
+   "Both totals are equal.",
+   "373 + 40 is more.",
+   "373 + 23 is more.",
+   "We cannot tell at all."
+  ],
+  "answer": 1,
+  "explanation": "373 + 40 is more because both totals start with 373, and adding 40 adds more than adding 23, so the second total must be the larger one.",
+  "why": {
+   "Both totals are equal.": "The added numbers 23 and 40 are not equal.",
+   "373 + 23 is more.": "Adding 23 adds less than adding 40 does.",
+   "We cannot tell at all.": "The same start makes the two totals easy to compare."
+  }
+ },
+ "why": "Old feedback was short with no reason word; new card compares the equal start and the different amounts added."
+}

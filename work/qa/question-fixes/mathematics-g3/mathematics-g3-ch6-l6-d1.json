@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch6-l6",
+ "id": "mathematics-g3-ch6-l6-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two trays hold 487 and 423 laddoos. A sign compares them. Which number should its open mouth point to?",
+  "options": [
+   "Both, because the numbers are equal.",
+   "Neither, because the numbers are different.",
+   "487, because it is the bigger number.",
+   "423, because it is the bigger number."
+  ],
+  "answer": 2,
+  "explanation": "487 is more than 423.",
+  "why": {
+   "423, because it is the bigger number.": "This mistake chooses 423 instead of the bigger number.",
+   "Both, because the numbers are equal.": "This mistake treats two different numbers as equal.",
+   "Neither, because the numbers are different.": "This mistake thinks different numbers cannot be compared."
+  }
+ },
+ "after": {
+  "prompt": "Two trays hold 487 and 423 laddoos. Which number should the sign's open mouth point to?",
+  "options": [
+   "487, the bigger number",
+   "423, the bigger number",
+   "Both numbers together",
+   "Neither of the numbers"
+  ],
+  "answer": 0,
+  "explanation": "It points to 487 because 487 is bigger than 423, so the open mouth of the sign points towards the bigger number, which is the tray with more laddoos.",
+  "why": {
+   "423, the bigger number": "423 is smaller than 487, not bigger.",
+   "Both numbers together": "The open mouth points to one bigger number only.",
+   "Neither of the numbers": "One of the two numbers is bigger, so it points there."
+  }
+ },
+ "why": "Old feedback only compared the numbers; new card links the bigger number to where the open mouth points."
+}

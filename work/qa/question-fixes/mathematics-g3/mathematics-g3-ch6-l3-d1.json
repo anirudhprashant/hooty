@@ -1,0 +1,44 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch6-l3",
+ "id": "mathematics-g3-ch6-l3-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Any number name can be used for Magical Count. Which words in \"two hundred and four\" should be counted?",
+  "options": [
+   "Count two, hundred, and, four.",
+   "Count hundred, and, and four.",
+   "Count two and four only.",
+   "Count two and hundred only."
+  ],
+  "answer": 0,
+  "explanation": "This leaves out \"hundred\" and \"and.\"",
+  "why": {
+   "Count two and hundred only.": "Every word in the name contributes letters to the count.",
+   "Count two and four only.": "This leaves out \"and\" and \"four.\"",
+   "Count hundred, and, and four.": "This leaves out \"two\" and counts \"and\" twice."
+  }
+ },
+ "after": {
+  "prompt": "Which words do you count in \"two hundred and four\" for Magical Count?",
+  "options": [
+   "two, hundred, and, four",
+   "hundred, and, four only",
+   "two and four only here",
+   "two and hundred only"
+  ],
+  "answer": 0,
+  "explanation": "Count two, hundred, and, four because Magical Count counts the letters in every word of the number name, so no word in the name is left out.",
+  "why": {
+   "hundred, and, four only": "This leaves out the word two at the start.",
+   "two and four only here": "This leaves out hundred and and from the name.",
+   "two and hundred only": "This leaves out and and four from the name."
+  }
+ },
+ "why": "Old feedback talked about leaving words out instead of naming the answer; new card names every word and why each is counted."
+}

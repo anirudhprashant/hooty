@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch8-l6",
+ "id": "mathematics-g3-ch8-l6-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A cake is cut into four equal parts. Three parts are coloured. Which fraction is shown?",
+  "options": [
+   "The cake shows one half of the whole.",
+   "The cake shows one quarter of the whole.",
+   "The cake shows three quarters of the whole.",
+   "The cake shows four quarters of the whole."
+  ],
+  "answer": 2,
+  "explanation": "Three coloured parts out of four show three quarters.",
+  "why": {
+   "The cake shows one quarter of the whole.": "One quarter would need only one coloured part.",
+   "The cake shows one half of the whole.": "It thinks one of four equal parts is half.",
+   "The cake shows four quarters of the whole.": "This counts all four parts instead of only three coloured ones."
+  }
+ },
+ "after": {
+  "prompt": "A cake is cut into four equal parts. Three parts are coloured. What fraction is coloured?",
+  "options": [
+   "One half of the cake",
+   "One quarter of the cake",
+   "Three quarters of it",
+   "Four quarters of it"
+  ],
+  "answer": 2,
+  "explanation": "Three quarters of it is coloured because three of the four equal parts are coloured, so you count three parts out of four equal parts in the whole.",
+  "why": {
+   "One half of the cake": "One half would be two of the four parts.",
+   "One quarter of the cake": "One quarter is only one coloured part, not three.",
+   "Four quarters of it": "Four quarters would mean the whole cake is coloured."
+  }
+ },
+ "why": "Old feedback restated the count; new card shows three coloured parts out of four equal parts."
+}

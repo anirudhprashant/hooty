@@ -1,0 +1,42 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch5-l2",
+ "id": "science-g10-ch5-l2-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "A student says: 'A lion is a heterotroph, so it does not depend on plants at all.' What is the flaw?",
+  "options": [
+   "The lion's prey ate plants, so plants feed it indirectly",
+   "Lions use enzymes to make food from carbon dioxide",
+   "Lions are autotrophs, so they make their own food",
+   "Lions store starch, so they need green leaves daily"
+  ],
+  "answer": 0,
+  "explanation": "Right. Heterotrophs depend on autotrophs directly or indirectly, here through the prey.",
+  "why": {
+   "Lions are autotrophs, so they make their own food": "Lions cannot make food from carbon dioxide and water; that mistake flips the two groups.",
+   "Lions use enzymes to make food from carbon dioxide": "Enzymes break down complex food; they do not make food from carbon dioxide.",
+   "Lions store starch, so they need green leaves daily": "Starch is the energy reserve of plants, not of lions."
+  }
+ },
+ "after": {
+  "prompt": "A student says a lion is a heterotroph, so it does not depend on plants at all. What is the flaw in this claim?",
+  "options": [
+   "The lion's prey ate plants, so plants feed the lion indirectly too",
+   "Lions use enzymes to make their food from carbon dioxide in the air",
+   "Lions are autotrophs, so they make their own food like plants do",
+   "Lions store starch, so they need to eat green leaves every day"
+  ],
+  "answer": 0,
+  "explanation": "The claim is flawed because heterotrophs depend on autotrophs directly or indirectly, so the lion depends on plants through the prey it eats, even though it never eats leaves itself.",
+  "why": {
+   "Lions use enzymes to make their food from carbon dioxide in the air": "Enzymes break down complex food; they do not make food from carbon dioxide.",
+   "Lions are autotrophs, so they make their own food like plants do": "Lions cannot make their own food; this flips the two groups around.",
+   "Lions store starch, so they need to eat green leaves every day": "Starch is the energy reserve of plants, not something lions store."
+  }
+ },
+ "why": "Old answer was longest and feedback restated; new card traces the indirect dependence with a reason."
+}

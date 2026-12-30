@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch5-l4",
+ "id": "mathematics-g3-ch5-l4-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "This paper corner is smaller than a square corner. Is it a square corner?",
+  "options": [
+   "Yes, because all corners have the same size.",
+   "No, because this corner is smaller than a square corner.",
+   "Yes, because its shape looks like a square.",
+   "Yes, because every paper corner is a square corner."
+  ],
+  "answer": 1,
+  "explanation": "The corner is smaller than a square corner.",
+  "why": {
+   "Yes, because every paper corner is a square corner.": "This mistake assumes every paper corner is a square corner.",
+   "Yes, because all corners have the same size.": "This mistake confuses equal corners with square-sized corners.",
+   "Yes, because its shape looks like a square.": "This mistake judges the corner by its look, not its size."
+  }
+ },
+ "after": {
+  "prompt": "This paper corner is smaller than a square corner. Is it a square corner?",
+  "options": [
+   "Yes, all corners match.",
+   "No, it is too small.",
+   "Yes, it looks square.",
+   "Yes, paper corners match."
+  ],
+  "answer": 1,
+  "explanation": "No, it is too small because a square corner must match the square corner exactly, so a corner that is smaller than it cannot be a square corner.",
+  "why": {
+   "Yes, all corners match.": "Corners can be smaller or bigger than a square corner.",
+   "Yes, it looks square.": "Looking square is not the same as matching exactly.",
+   "Yes, paper corners match.": "Paper corners can be many different sizes."
+  }
+ },
+ "why": "Old feedback restated the prompt; new card gives the exact-match test for a square corner."
+}

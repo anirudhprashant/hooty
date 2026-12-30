@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch9-exam",
+ "id": "mathematics-g3-ch9-l6-x2",
+ "fails": [
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Jojo must arrange 38, 338 and 388 from smaller to greater. Which order is correct?",
+  "options": [
+   "38, then 338, then 388.",
+   "338, then 388, then 38.",
+   "388, then 338, then 38.",
+   "338, then 38, then 388."
+  ],
+  "answer": 0,
+  "explanation": "38 is smaller than 338.",
+  "why": {
+   "338, then 38, then 388.": "This places 338 before the smaller number 38.",
+   "388, then 338, then 38.": "This order goes from greater to smaller.",
+   "338, then 388, then 38.": "388 should come after 338."
+  }
+ },
+ "after": {
+  "prompt": "Put 38, 338 and 388 in order from smaller to greater. Which order is right?",
+  "options": [
+   "38, then 338, then 388",
+   "338, then 388, then 38",
+   "388, then 338, then 38",
+   "338, then 38, then 388"
+  ],
+  "answer": 0,
+  "explanation": "38, then 338, then 388 is right because 38 is smaller than 338, and 338 is smaller than 388, so the numbers grow from smaller to greater in that order.",
+  "why": {
+   "338, then 388, then 38": "38 is the smallest, so it cannot come last.",
+   "388, then 338, then 38": "That order goes from greater to smaller, not smaller to greater.",
+   "338, then 38, then 388": "38 is smaller than 338, so 38 must come first."
+  }
+ },
+ "why": "Old feedback covered only the first step of the order; new card checks both steps."
+}

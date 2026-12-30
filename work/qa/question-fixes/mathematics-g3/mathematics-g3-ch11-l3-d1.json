@@ -1,0 +1,44 @@
+{
+ "book": "mathematics-g3",
+ "lesson": "mathematics-g3-ch11-l3",
+ "id": "mathematics-g3-ch11-l3-d1",
+ "fails": [
+  "answer-is-the-longest-option",
+  "feedback-ignores-the-answer",
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Four quarter-litre glasses equal one litre. One of these glasses is filled. How much water is in it?",
+  "options": [
+   "half of one litre",
+   "two whole litres",
+   "one whole litre",
+   "one quarter of a litre"
+  ],
+  "answer": 3,
+  "explanation": "This mistake treats all four glasses as one glass.",
+  "why": {
+   "one whole litre": "One of four equal parts of one litre is a quarter litre.",
+   "half of one litre": "This mistake counts two parts instead of one.",
+   "two whole litres": "This mistake adds more instead of dividing the litre equally."
+  }
+ },
+ "after": {
+  "prompt": "Four quarter-litre glasses fill one litre. How much water is in one full glass?",
+  "options": [
+   "Half of one whole litre",
+   "Two whole litres in all",
+   "One whole litre in all",
+   "A quarter of a litre"
+  ],
+  "answer": 3,
+  "explanation": "A quarter of a litre is in one glass because four equal quarter-litre glasses together make one litre, so each single glass holds just one of those four parts.",
+  "why": {
+   "Half of one whole litre": "Half a litre would fill two of these glasses.",
+   "Two whole litres in all": "That is more than all four glasses together hold.",
+   "One whole litre in all": "One litre is what all four glasses hold together."
+  }
+ },
+ "why": "Old feedback described a mistake instead of the answer; new card shows one glass as one of four equal parts."
+}
