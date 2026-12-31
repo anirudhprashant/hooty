@@ -537,3 +537,18 @@ files: work/social-science-g9/ch01/deep.json, work/social-science-g9/ch01/ship/1
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 social-science-g9 source chapters ch01-ch15 now all de-leaked; ch09's 1 live residual noted in earlier handoffs may still show until its source/publish state is checked. Next teach pass takes the next PLAYBOOK teach item.
 
+
+## Terry drop 2026-12-31-teach-science-g7 - 2026-12-31T12:20:21Z (commit 7223a3b4)
+files: work/science-g7/ch12/deep.json, work/science-g7/ch12/ship/3.json, work/science-g7/ch12/ship/4.json, work/science-g7/ch12/ship/boss.json
+# teach — 2026-12-31-teach-science-g7 (#16 tone leak, ch12 only)
+- Queue head #16; social-science-g9 ch01-ch15 source chapters cleared in earlier passes, so next book is science-g7 (203 live leaking MCQs, worst remaining), ch12 its smallest chapter at 8 live. One pass = one chapter.
+- Changed 4 files: work/science-g7/ch12/deep.json, ship/3.json, ship/4.json, ship/boss.json. 8 questions repaired (4 deep incl. 3 case extras, 4 ship); prompts, answers, key text and option counts unchanged. Ship/1, ship/2, ship/5 and ship/6 scanned, 0 leaks, not in drop.
+- Before: distractors carried only/every/never while the key had none, e.g. "Distance never affects how large things look", "Stars appear only during the monsoon season", "Only a few hours".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Distance leaves apparent size unchanged, near or far", "Stars appear at sunset in the monsoon season and stay away in other months", "A few hours, because June days are short in the north"; why lines/keys rewritten to match.
+- Also realigned the solar-eclipse case question's why lines, which described different options than the ones they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch12 ship+deep sources: 8 leaking MCQs of 51 before, 0 after; live ch12 reads 8 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.13; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch12 l3-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — science-g7 ch01-ch11 still leak (live ch01 36, ch06 34 worst; ch04 next smallest at 9); next teach pass can take ch04 the same way.
+

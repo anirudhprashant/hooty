@@ -623,3 +623,19 @@ JSON diff scope: only activities[0] body differs (one paragraph break); old file
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #583, #580, #579 and older open defects; #623 is a design hook photo.
 
+
+## Terry drop 2026-12-31-fix-science-g10 - 2026-12-31T12:20:21Z (commit 7223a3b4)
+files: work/science-g10/ch01/ship/3.json
+# Fix #583 — science-g10 ch1-l3 checkpoint now says quicklime and water give out heat
+Changed one card only: `ch1-l3-a1` ("Two reactions join the party") in `work/science-g10/ch01/ship/3.json`; no other activity differs, count stays 9.
+Before: hook/checkpoint asked "Why does mixing quicklime with water make things so hot?" and revealed the combination definition plus "Some reactions also give out heat."
+After: a1's body splits into two paragraphs after "These are called exothermic reactions."; every original sentence is kept verbatim, in order, no new wording.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before prompt/answer matched the live pack exactly (127-char reveal).
+After answer is the 95-character "Calcium oxide and water combine to form slaked lime, and this reaction gives out a lot of heat."; tick points unchanged (combination, exothermic, slaked lime and heat).
+Looked at: live pack `science-g10-ch1-l3-chk` still carries the combination-definition reveal, so #583 is live as filed; it is next after the collected #586 drop, with #589 left as lesson-wide padding for teach.
+No new fact, number or unit; no `work/plain/science-g10.json` exists to override the wording.
+English check: `english-scan.py --self-test` passes (0 wrong, rc 0).
+JSON diff scope: only activities[0] body differs (one paragraph break); old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580, #579 and older open defects; #623 is a design hook photo.
+
