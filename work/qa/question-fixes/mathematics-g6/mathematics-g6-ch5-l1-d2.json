@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l1",
+ "id": "mathematics-g6-ch5-l1-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two lists contain multiples of 3 and multiples of 5. A child says 15 belongs on neither list. What is the best reply?",
+  "options": [
+   "It is only on the second list, because only 5 divides it.",
+   "It is only on the first list, because only 3 divides it.",
+   "It is on both lists, since both 3 and 5 divide it.",
+   "It is on neither list, because common multiples start after 15."
+  ],
+  "answer": 2,
+  "explanation": "It is a multiple of both 3 and 5.",
+  "why": {
+   "It is only on the first list, because only 3 divides it.": "It forgets that 5 also divides 15.",
+   "It is only on the second list, because only 5 divides it.": "It forgets that 3 also divides 15.",
+   "It is on neither list, because common multiples start after 15.": "This wrongly says the first common multiple does not count."
+  }
+ },
+ "after": {
+  "prompt": "Two lists show multiples of 3 and multiples of 5. A child says 15 is on neither list. What is the best reply?",
+  "options": [
+   "It is only on the multiples of 3 list.",
+   "It is on both lists, since 3 and 5 both divide it.",
+   "It is only on the multiples of 5 list.",
+   "It is on neither list, since common multiples come later."
+  ],
+  "answer": 1,
+  "explanation": "The answer is both lists because 15 is a multiple of 3 and also a multiple of 5, so it is a common multiple and belongs on both.",
+  "why": {
+   "It is only on the multiples of 3 list.": "That forgets 5 also divides 15.",
+   "It is only on the multiples of 5 list.": "That forgets 3 also divides 15.",
+   "It is on neither list, since common multiples come later.": "15 is the first common multiple, so it does count."
+  }
+ },
+ "why": "Old feedback was too short to teach; new one names common multiples."
+}

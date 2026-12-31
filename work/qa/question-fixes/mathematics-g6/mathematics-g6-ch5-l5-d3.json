@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch5-l5",
+ "id": "mathematics-g6-ch5-l5-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "8536 ends in 6. Does this show that 8536 is divisible by 2?",
+  "options": [
+   "No, because only the last three digits matter.",
+   "Yes, because 6 is an allowed last digit.",
+   "No, because 6 is an allowed last digit.",
+   "Yes, because only the last two digits matter."
+  ],
+  "answer": 1,
+  "explanation": "6 is one of 0, 2, 4, 6 or 8.",
+  "why": {
+   "No, because 6 is an allowed last digit.": "This uses the correct fact but gives the opposite answer.",
+   "Yes, because only the last two digits matter.": "This confuses the rule for 4 with the rule for 2.",
+   "No, because only the last three digits matter.": "This confuses the rule for 8 with the rule for 2."
+  }
+ },
+ "after": {
+  "prompt": "8536 ends in 6. Does that show 8536 is divisible by 2?",
+  "options": [
+   "No, because only the last three digits matter.",
+   "Yes, because 6 is an allowed final digit for 2.",
+   "No, because 6 is an allowed final digit for 2.",
+   "Yes, because only the last two digits matter."
+  ],
+  "answer": 1,
+  "explanation": "The answer is yes because divisibility by 2 depends on the final digit, and 6 is one of 0, 2, 4, 6 or 8, so 8536 is divisible by 2.",
+  "why": {
+   "No, because only the last three digits matter.": "The last three digits are the test for 8, not for 2.",
+   "No, because 6 is an allowed final digit for 2.": "That fact points to yes, not no.",
+   "Yes, because only the last two digits matter.": "The last two digits are the test for 4, not for 2."
+  }
+ },
+ "why": "Old feedback listed digits without the rule; new one states the final-digit test."
+}

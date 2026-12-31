@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l4",
+ "id": "mathematics-g6-ch6-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A simple closed pond shape is drawn on squared paper. Which squares should count toward its estimated area?",
+  "options": [
+   "Count every square with less than half inside.",
+   "Count only squares that are completely inside.",
+   "Count every square touched by the pond outline.",
+   "Count every square with at least half inside."
+  ],
+  "answer": 3,
+  "explanation": "A square with half or more inside counts as one square unit.",
+  "why": {
+   "Count only squares that are completely inside.": "This misses exactly-half squares, which also count as one square unit.",
+   "Count every square with less than half inside.": "This reverses the rule because portions smaller than half should be ignored.",
+   "Count every square touched by the pond outline.": "This counts small touches, but portions smaller than half should be ignored."
+  }
+ },
+ "after": {
+  "prompt": "A simple closed pond shape is drawn on squared paper. Which squares should count towards its estimated area?",
+  "options": [
+   "Only squares completely inside the pond.",
+   "Every square touched by the pond outline.",
+   "Every square with at least half inside.",
+   "Every square with less than half inside."
+  ],
+  "answer": 2,
+  "explanation": "The answer is every square with at least half inside because exactly half counts as one square unit, while portions smaller than half are ignored.",
+  "why": {
+   "Only squares completely inside the pond.": "That misses squares that are exactly half inside, which still count.",
+   "Every square touched by the pond outline.": "That counts tiny portions smaller than half, which are ignored.",
+   "Every square with less than half inside.": "That reverses the rule for partly covered squares."
+  }
+ },
+ "why": "Old feedback stated half the rule; new one covers exactly-half and smaller portions."
+}

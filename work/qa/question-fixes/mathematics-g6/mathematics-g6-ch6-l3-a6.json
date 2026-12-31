@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l3",
+ "id": "mathematics-g6-ch6-l3-a6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "What is the area of the land remaining around the flower beds?",
+  "options": [
+   "16 square metres",
+   "56 square metres",
+   "120 square metres",
+   "64 square metres"
+  ],
+  "answer": 1,
+  "explanation": "The remaining part of the land has an area of 56 square metres.",
+  "why": {
+   "64 square metres": "64 square metres is the area covered by the four flower beds, not the land remaining around them.",
+   "120 square metres": "The whole land has 120 square metres; taking away the 64 square metres of flower beds leaves 56.",
+   "16 square metres": "This treats the flower beds' total as if divided into four equal parts, while subtracting 64 from 120 leaves 56 square metres."
+  }
+ },
+ "after": {
+  "prompt": "A piece of land has area 120 square metres. Four flower beds together cover 64 square metres. What area remains around the beds?",
+  "options": [
+   "16 square metres",
+   "56 square metres",
+   "64 square metres",
+   "120 square metres"
+  ],
+  "answer": 1,
+  "explanation": "The answer is 56 square metres because the remaining land is the whole 120 square metres minus the 64 square metres covered by the flower beds.",
+  "why": {
+   "16 square metres": "That is the area of one flower bed, not the land left over.",
+   "64 square metres": "That is the area the beds cover, not what remains.",
+   "120 square metres": "That is the whole land before taking the beds away."
+  }
+ },
+ "why": "Old feedback restated the result; new prompt and explanation show the subtraction."
+}

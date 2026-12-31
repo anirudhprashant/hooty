@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l2",
+ "id": "mathematics-g6-ch6-l2-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Akshi's outer round is 220 m. Toshi's inner round is 180 m. Akshi runs five rounds, and Toshi runs seven. Who covers more distance?",
+  "options": [
+   "Akshi covers more: five rounds of 220 m make 1260 m.",
+   "They cover equally: both sets of rounds make 1260 m.",
+   "Akshi covers more: five longer rounds beat seven rounds.",
+   "Toshi covers more: seven rounds of 180 m make 1260 m."
+  ],
+  "answer": 3,
+  "explanation": "Seven rounds of 180 m cover 1260 m, more than 1100 m.",
+  "why": {
+   "Akshi covers more: five rounds of 220 m make 1260 m.": "Five rounds of 220 m cover 1100 m, not 1260 m.",
+   "They cover equally: both sets of rounds make 1260 m.": "The totals are 1260 m and 1100 m, so they differ.",
+   "Akshi covers more: five longer rounds beat seven rounds.": "A longer round does not make five rounds beat seven rounds."
+  }
+ },
+ "after": {
+  "prompt": "Akshi's outer round is 220 m and she runs five rounds. Toshi's inner round is 180 m and she runs seven rounds. Who covers more distance?",
+  "options": [
+   "Akshi, with five rounds making 1260 m.",
+   "They cover the same distance in all.",
+   "Toshi, with seven rounds making 1260 m.",
+   "Akshi, because her rounds are longer."
+  ],
+  "answer": 2,
+  "explanation": "The answer is Toshi because seven rounds of 180 m make 1260 m, which is more than Akshi's five rounds of 220 m making 1100 m.",
+  "why": {
+   "Akshi, with five rounds making 1260 m.": "Five rounds of 220 m make 1100 m, not 1260 m.",
+   "They cover the same distance in all.": "The totals are 1260 m and 1100 m, so they differ.",
+   "Akshi, because her rounds are longer.": "Longer rounds do not win if there are fewer of them."
+  }
+ },
+ "why": "Old feedback gave totals without the comparison step; new one shows both products."
+}

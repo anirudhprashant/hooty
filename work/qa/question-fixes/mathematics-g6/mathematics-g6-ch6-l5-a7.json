@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g6",
+ "lesson": "mathematics-g6-ch6-l5",
+ "id": "mathematics-g6-ch6-l5-a7",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Which statement gives the area of triangle ABE?",
+  "options": [
+   "The full area of rectangle AFED",
+   "The sum of the areas of rectangles AFED and BFEC",
+   "Half the sum of the areas of rectangles AFED and BFEC",
+   "The full area of rectangle BFEC"
+  ],
+  "answer": 2,
+  "explanation": "Triangle ABE has half the sum of the two rectangle areas.",
+  "why": {
+   "The full area of rectangle AFED": "Giving ABE all of AFED alone overlooks that ABE is half the sum of AFED and BFEC.",
+   "The full area of rectangle BFEC": "Choosing BFEC by itself treats one rectangle as the whole, while ABE is half the sum of AFED and BFEC.",
+   "The sum of the areas of rectangles AFED and BFEC": "This counts both rectangles in full; triangle ABE is half the sum of their areas."
+  }
+ },
+ "after": {
+  "prompt": "Which statement gives the area of triangle ABE?",
+  "options": [
+   "The full area of rectangle AFED.",
+   "Half the sum of the areas of AFED and BFEC.",
+   "The full area of rectangle BFEC.",
+   "The sum of the areas of AFED and BFEC."
+  ],
+  "answer": 1,
+  "explanation": "The answer is half the sum because triangle ABE is split into triangles AEF and BEF, and each part is half of its rectangle, so together they make half the sum.",
+  "why": {
+   "The full area of rectangle AFED.": "That uses one rectangle in full and ignores the other part.",
+   "The full area of rectangle BFEC.": "That uses the other rectangle in full and ignores the first part.",
+   "The sum of the areas of AFED and BFEC.": "That counts both rectangles in full instead of taking half."
+  }
+ },
+ "why": "Old feedback restated the result; new one explains the two halves."
+}
