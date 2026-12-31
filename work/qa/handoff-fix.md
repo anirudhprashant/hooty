@@ -639,3 +639,19 @@ JSON diff scope: only activities[0] body differs (one paragraph break); old file
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580, #579 and older open defects; #623 is a design hook photo.
 
+
+## Terry drop 2026-12-31-fix-mathematics-g6 - 2026-12-31T16:20:20Z (commit 4783a3c6)
+files: work/mathematics-g6/ch01/ship/2.json
+# Fix #579 — mathematics-g6 ch1-l2 checkpoint now states the hidden rule: add 2
+Changed one card only: `ch1-l2-a1` ("Number Patterns") in `work/mathematics-g6/ch01/ship/2.json`; no other activity differs, count stays 11.
+Before: hook/checkpoint asked "Can you spot the hidden rule inside a line of numbers?" and revealed "Now you meet two clear sequences. The odd-number sequence begins 1, 3, 5, 7 and continues with larger odd numbers." — no rule.
+After: a1 gains its own paragraph, "Look at the odd numbers 1, 3, 5, 7 and the even numbers 2, 4, 6, 8: in each line the hidden rule is to add 2 to get the next number." and the odd/even sentences follow it; every original sentence is kept verbatim, in order.
+Measured with the repo's own `checkpoint_text.choose()` on passage + ship activities and the reading.json hook: before prompt/answer matched the live pack exactly (114-char reveal).
+After answer is the 132-character rule sentence above; tick points unchanged (counting/whole numbers, odd/even sequences, number theory).
+Looked at: live pack `mathematics-g6-ch1-l2-chk` still carries the intro-sentence reveal, so #579 is live as filed; it is next after the collected #583 drop, with #589 and #580 left as lesson-wide work for teach.
+No new fact, number or unit: a3 in the same lesson already keys "Add 2 each time; the numbers are odd." and explains 1+2=3, 3+2=5, 5+2=7; `work/plain/mathematics-g6.json` cards are prompt-keyed and hold no override for this concept body.
+English check: `english-scan.py --self-test` passes (0 wrong, rc 0).
+JSON diff scope: only activities[0] body differs (one added paragraph); old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide) and older open defects; #623 is a design hook photo.
+
