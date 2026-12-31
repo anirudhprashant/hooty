@@ -7716,25 +7716,53 @@ export const WIDGETS = {
       const price = v.price, units = v.units, unitCost = 120, fixed = 2000;
       const revenue = price * units, cost = fixed + unitCost * units, profit = revenue - cost;
       const maxBar = Math.max(revenue, cost, 1);
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, `${units} sold at ₹${price} each`, { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(578, 23, `costs ₹${unitCost} a piece + ₹${fixed.toLocaleString('en-IN')} to start`, { z: 14, w: 600, a: 'end', f: '#7a6b99' }));
+      const kids = [R(0, 0, W, H, C.cream, { w: 0 })];
+      kids.push(T(20, 36, `${units} sold at \u20b9${price} each`, { z: 25, a: 'start' }));
+      // the little shop the money comes from: striped awning, shelves of jars, a seller behind the counter
+      kids.push(s('ellipse', { cx: 136, cy: 234, rx: 112, ry: 10, fill: '#e8dcc3' }));
+      kids.push(R(46, 96, 180, 132, '#fffdf7', { s: '#d8c9a8', w: 2, r: 8 }));
+      for (let i = 0; i < 6; i++) {
+        const x = 26 + i * 37;
+        kids.push(s('path', { d: `M ${x} 94 L ${x + 8} 60 L ${x + 45} 60 L ${x + 37} 94 Z`, fill: i % 2 ? '#fff7e8' : C.o, stroke: INK, 'stroke-width': 2 }));
+        kids.push(s('path', { d: `M ${x} 94 a 18.5 12 0 0 0 37 0 Z`, fill: i % 2 ? '#fff7e8' : C.o, stroke: INK, 'stroke-width': 2 }));
+      }
+      kids.push(R(36, 92, 8, 138, '#a9713d', { w: 0, r: 3 }), R(228, 92, 8, 138, '#a9713d', { w: 0, r: 3 }));
+      const jar = (x, y, col) => { kids.push(R(x, y, 24, 30, col, { s: INK, w: 2, r: 6 }), R(x + 3, y - 7, 18, 8, '#8a5a2b', { s: INK, w: 2, r: 3 })); };
+      kids.push(L(56, 146, 150, 146, '#a9713d', 5));
+      jar(58, 114, C.b); jar(92, 114, C.y); jar(126, 114, C.g);
+      kids.push(L(56, 186, 150, 186, '#a9713d', 5));
+      jar(58, 154, C.p); jar(92, 154, C.o);
+      kids.push(R(124, 158, 28, 28, '#e8cf8a', { s: INK, w: 2, r: 4 }), L(124, 172, 152, 172, '#b58b3a', 3));
+      // the seller, behind the counter on the right of the shelves
+      kids.push(s('path', { d: 'M 168 228 L 168 188 q 0 -18 22 -18 q 22 0 22 18 L 212 228 Z', fill: '#0b8a6f', stroke: INK, 'stroke-width': 2 }));
+      kids.push(CIRC(190, 152, 17, '#f2c49b', { w: 2 }));
+      kids.push(s('path', { d: 'M 173 150 a 17 17 0 0 1 34 0 l 0 -4 a 17 13 0 0 0 -34 0 Z', fill: '#4a2f1d' }));
+      kids.push(CIRC(184, 154, 2, INK, { w: 0 }), CIRC(196, 154, 2, INK, { w: 0 }));
+      kids.push(s('path', { d: 'M 183 162 q 7 6 14 0', fill: 'none', stroke: INK, 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+      kids.push(R(32, 202, 208, 14, '#8a5a2b', { s: INK, w: 2, r: 4 }));
+      kids.push(R(40, 216, 192, 18, '#c98a4b', { s: INK, w: 2, r: 4 }));
+      for (const x of [76, 124, 172]) kids.push(L(x, 218, x, 232, '#a9713d', 3));
+      // a price tag hanging from the awning corner
+      kids.push(L(238, 94, 238, 108, INK, 2), CIRC(238, 124, 17, '#ffd166', { w: 2.5 }));
+      kids.push(T(238, 132, '\u20b9', { z: 22, f: '#8a6500' }));
+      // the money, on the old shared scale so the two bars still compare honestly
       const rows = [
-        { name: 'Money coming in', worth: revenue, colour: C.g },
-        { name: 'Money going out', worth: cost, colour: C.o },
+        { name: 'Money coming in', worth: revenue, colour: C.g, y: 66 },
+        { name: 'Money going out', worth: cost, colour: C.o, y: 128 },
       ];
-      rows.forEach((r, i) => {
-        const y = 56 + i * 66, bw = Math.max(8, (r.worth / maxBar) * 270);
-        kids.push(T(24, y + 18, r.name, { z: 16, w: 800, a: 'start', f: INK }));
-        kids.push(R(210, y + 4, 270, 24, '#f1ecdf', { w: 0, r: 8 }));
-        kids.push(R(210, y + 4, bw, 24, r.colour, { w: 0, r: 8 }));
-        kids.push(T(580, y + 22, `₹${r.worth.toLocaleString('en-IN')}`, { z: 15, w: 800, a: 'end', f: INK }));
-      });
-      kids.push(R(12, 190, 576, 70, profit >= 0 ? '#e6f7f1' : '#fde8e4', { w: 2, s: profit >= 0 ? '#1d7a45' : '#c0392b', r: 14 }));
-      kids.push(T(30, 220, profit >= 0 ? 'Profit' : 'Loss', { z: 17, w: 800, a: 'start', f: profit >= 0 ? '#136134' : '#a02d1e' }));
-      kids.push(T(30, 246, `${profit >= 0 ? '₹' : '₹'}${Math.abs(profit).toLocaleString('en-IN')} ${profit >= 0 ? 'kept' : 'short'}`, { z: 22, w: 800, a: 'start', f: profit >= 0 ? '#136134' : '#a02d1e' }));
+      for (const r of rows) {
+        const bw = Math.max(10, (r.worth / maxBar) * 312);
+        kids.push(T(272, r.y, r.name, { z: 19, a: 'start' }));
+        kids.push(T(584, r.y + 2, `\u20b9${r.worth.toLocaleString('en-IN')}`, { z: 26, a: 'end' }));
+        kids.push(R(272, r.y + 12, 312, 24, '#f1ecdf', { w: 0, r: 8 }));
+        kids.push(R(272, r.y + 12, bw, 24, r.colour, { s: INK, w: 2, r: 8 }));
+      }
+      kids.push(T(272, 196, `Each one costs \u20b9${unitCost} to make`, { z: 18, w: 600, a: 'start', f: '#6b5a8a' }));
+      kids.push(T(272, 222, `+ \u20b9${fixed.toLocaleString('en-IN')} to start the shop`, { z: 18, w: 600, a: 'start', f: '#6b5a8a' }));
+      kids.push(R(12, 242, 576, 48, profit >= 0 ? '#e6f7f1' : '#fde8e4', { w: 2.5, s: profit >= 0 ? '#1d7a45' : '#c0392b', r: 14 }));
+      kids.push(T(30, 274, `${profit >= 0 ? '\u2713 Profit' : '\u2715 Loss'}  \u20b9${Math.abs(profit).toLocaleString('en-IN')} ${profit >= 0 ? 'kept' : 'short'}`, { z: 26, a: 'start', f: profit >= 0 ? '#136134' : '#a02d1e' }));
       const be = price > unitCost ? Math.ceil(fixed / (price - unitCost)) : null;
-      kids.push(T(570, 222, be ? `break even at ${be} sold` : 'each sale loses money', { z: 14, w: 700, a: 'end', f: '#7a6b99' }));
+      kids.push(T(570, 272, be ? `break even at ${be} sold` : 'each sale loses money', { z: 18, w: 700, a: 'end', f: '#6b5a8a' }));
       const say = profit === 0
         ? `Revenue and cost are both ₹${revenue.toLocaleString('en-IN')}: this is the break-even point, where the business makes no profit and no loss.`
         : profit > 0
