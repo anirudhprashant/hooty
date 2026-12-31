@@ -593,3 +593,33 @@ English checks: `english-scan.py --self-test` passes (0 wrong, rc 0); `--live --
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: older open defects; #608–#610 Kannada bulk and #602 remain outside fix single-card ownership, #623 is a design hook photo.
 
+
+## Terry drop 2026-12-30-fix-hindi-g8-2 - 2026-12-31T00:20:19Z (commit e4b5cf9d)
+files: work/hindi-g8/ch01/explore.json, work/hindi-g8/ch01/glossary.json
+# Fix #590 — hindi-g8 ch1-l1 wordlab स्वदेश now means अपना देश, राजा-रानी is named plainly
+Changed one lesson's wordlab and its glossary source: `work/hindi-g8/ch01/explore.json` lesson 1 and the स्वदेश / राजा-रानी terms in `work/hindi-g8/ch01/glossary.json`; no other word, key or count changed.
+Before: स्वदेश meant "इस कविता में देश के प्रति प्रेम को स्वदेश कहा गया है।" (that is राष्ट्र-प्रेम, already a glossary term) and राजा-रानी meant "देश का बहुत महत्व दर्शाने के लिए प्रयोग किया गया शब्द-समूह।", naming neither राजा nor रानी.
+After: स्वदेश = "अपना देश — वह देश जिसके हम हैं।" and राजा-रानी = "देश के राजा और रानी; कविता में हम सब देशवासी ही अपने देश के राजा-रानी हैं।" in meanings[1]/[2], both task `then` lines and both glossary terms; quoted sentences unchanged.
+Measured: each old meaning 2→0 in explore.json and 1→0 in glossary.json; JSON diff scope is exactly those 6 strings, both files parse, old re-dumps byte-identical.
+Looked at: live pack `hindi-g8` carries each old meaning twice and the live glossary once each, so #590 is live as filed; it was next after the collected #600 drop.
+No new fact: the wordlab's own quoted line is "हम हैं जिसके राजा-रानी॥" and राष्ट्र-प्रेम already carries the country-love meaning in the same glossary; अपना, देश, राजा, रानी, देशवासी are in `work/qa/hindi-words.txt`; no `work/plain/hindi-g8.json` exists.
+Hindi checks: `hindi-scan.py --live --book hindi-g8` and the same scan on a simulated fixed pack/glossary both print "nothing to fix, total: 0 lessons" (rc 0); `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: older open defects; #608–#610 Kannada bulk and #602 remain outside fix single-card ownership, #623 is a design hook photo.
+
+
+## Terry drop 2026-12-31-fix-mathematics-g4 - 2026-12-31T00:20:22Z (commit 901dec50)
+files: work/mathematics-g4/ch01/ship/2.json
+# Fix #586 — mathematics-g4 ch1-l2 checkpoint now answers what folding paper can make
+Changed one card only: `ch1-l2-a1` ("Nets and Shape Models") in `work/mathematics-g4/ch01/ship/2.json`; no other activity differs, count stays 19.
+Before: hook/checkpoint asked "What might we create by folding flat paper into magical shapes?" and revealed only the net definition: "When Diksha folds open and flattens a box, the unfolded form is called its net. A net is the box’s open, flat shape."
+After: a1's body splits into two paragraphs after "The box returns to its earlier shape."; every original sentence is kept verbatim, in order, no new wording.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before prompt/answer matched the live pack exactly (116-char reveal).
+After answer is the 111-character "Nets at the end of the book help us make models. The craft section groups the shapes under prisms and pyramids."; tick points unchanged (sphere-like shape, prism/pyramid models).
+Looked at: live pack `mathematics-g4-ch1-l2-chk` still carries the net-definition reveal, so #586 is live as filed; it is next after the pending #590 drop, with #589 left as lesson-wide padding for teach.
+No new fact, number or unit; no `work/plain/mathematics-g4.json` exists to override the wording.
+English check: `english-scan.py --self-test` passes (0 wrong, rc 0).
+JSON diff scope: only activities[0] body differs (one paragraph break); old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #583, #580, #579 and older open defects; #623 is a design hook photo.
+
