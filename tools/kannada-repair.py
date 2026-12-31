@@ -613,6 +613,22 @@ def tidy(text):
     # overrides in work/qa/kannada-overrides.json for page text.
     text = re.sub(r'(?<=[\u0C80-\u0CFF])\| (?=[\u0C80-\u0CFF])', '|', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF]) \|(?=[\u0C80-\u0CFF])', '|', text)
+    # A space missing after punctuation is the same glyph-run gap, dropped instead of doubled: the
+    # books set a space after a full stop, comma, question mark and colon before the next Kannada word
+    # 18,407, 12,891, 750 and 2,196 times in the twenty books' cuts, and against those stand 16 glued
+    # joins between whole words: six full stops (`ನೋಡುತ್ತಿದ್ದವು.ಇವೆಲ್ಲವನ್ನೂ`, `ಮಾತಾಡಬಾರದು.ಇತರರ`,
+    # in lines whose other sentences are spaced), seven commas in word lists whose other commas are
+    # spaced (`ದಂಡು,ಸೈನ್ಯ;`, `ಕಛೇರಿ,ಜಾನುವಾರು, ಆಟ`, `ಬಚ್ಚಿ,ಬೆಟ್ಟ,`), one question mark
+    # (`ಬಯಸುತ್ತಾರೆ?ವಿವರಿಸಿ.`) and two speaker colons (`ಸುಗುಣ ಪಾಟೀಲ:ಕೆಂಪ`, `ಶಿಕ್ಷಕರು:ಮಕ್ಕಳೇ`,
+    # where dialogue elsewhere prints `ರಾಮ : ...`). The guards are what keep the printed tight forms
+    # out: a full stop after a word of four or more Kannada codepoints that does not itself follow a
+    # full stop cannot be an initial or abbreviation -- those are at most three codepoints (`ಎಸ್.`,
+    # `ಎಲ್.`, `ಕ್ರಿ.ಶ.`) or follow one (`ಹಿ.ಪ್ರಾ.ಶಾಲೆ`) -- and the next word must run to three
+    # codepoints, so `ಕೆ.ಆರ್.ಎಸ್.ಗೆ` and the gana lists (`ಮ,ಸ,ಜ,ಸ,ತ,ತ`) are untouched; the comma
+    # needs three codepoints before it for the same gana reason. Restoring the space adds and drops
+    # no letter; the sixteen word forms are overrides in work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'((?<![\u0C80-\u0CFF.])[\u0C80-\u0CFF]{4,})([.?:])(?=[\u0C80-\u0CFF]{3})', r'\1\2 ', text)
+    text = re.sub(r'((?<![\u0C80-\u0CFF.])[\u0C80-\u0CFF]{3,})(,)(?=[\u0C80-\u0CFF]{3})', r'\1\2 ', text)
     # A quotation mark facing the wrong way is the same glyph set in its other dress, and its place
     # says which end it is: in the twenty books' cuts 3,169 `‘` sit tight before a Kannada letter and
     # 3,077 `’` tight after one, 1,489 `“` before and 810 `”` after, and the double opening mark is
