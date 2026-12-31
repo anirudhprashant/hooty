@@ -1,0 +1,42 @@
+{
+ "book": "english-g5",
+ "lesson": "english-g5-ch2-l3",
+ "id": "english-g5-ch2-l3-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Your friends regularly play hockey nearby. Why ask there about a lost ball?",
+  "options": [
+   "Your friends may have lost the ball.",
+   "Your friends may have wanted a new ball.",
+   "Your friends may have kept the ball.",
+   "Your friends may have forgotten the playground."
+  ],
+  "answer": 0,
+  "explanation": "Gopi asks if a friend lost a ball.",
+  "why": {
+   "Your friends may have kept the ball.": "This mistake changes losing the ball into keeping it.",
+   "Your friends may have wanted a new ball.": "This mistake thinks wanting a new ball explains his question.",
+   "Your friends may have forgotten the playground.": "This mistake forgets that his friends gather at the playground."
+  }
+ },
+ "after": {
+  "prompt": "Why does Gopi ask his hockey friends about the ball he found?",
+  "options": [
+   "They may want a brand-new ball.",
+   "They may have lost that ball.",
+   "They may have kept that ball.",
+   "They may forget the playground."
+  ],
+  "answer": 1,
+  "explanation": "They may have lost that ball because his friends gather at the nearby playground to play hockey, so one of them could be the ball's owner.",
+  "why": {
+   "They may want a brand-new ball.": "Wanting a new ball does not explain asking about a lost one.",
+   "They may have kept that ball.": "Gopi found the ball, so his friends had not kept it.",
+   "They may forget the playground.": "They gather there regularly, so forgetting it makes no sense."
+  }
+ },
+ "why": "Old explanation restated his question; new card explains why hockey friends might own it."
+}

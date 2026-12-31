@@ -1,0 +1,42 @@
+{
+ "book": "english-g5",
+ "lesson": "english-g5-ch1-l5",
+ "id": "english-g5-ch1-l5-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Mum wants a green vegetable with dinner. Which spelling is correct?",
+  "options": [
+   "vegatabeles",
+   "veggetables",
+   "vegatables",
+   "vegetables"
+  ],
+  "answer": 3,
+  "explanation": "This spells the word correctly.",
+  "why": {
+   "vegatables": "This changes the middle vowel sound and misspells the word.",
+   "veggetables": "This changes the middle consonant sound and misspells the word.",
+   "vegatabeles": "This changes the ending and misspells the word."
+  }
+ },
+ "after": {
+  "prompt": "Which spelling of the word for the food Mum wants is correct?",
+  "options": [
+   "vegatables",
+   "vegetables",
+   "veggetables",
+   "vegatabeles"
+  ],
+  "answer": 1,
+  "explanation": "The correct spelling is vegetables because it keeps the letter order v-e-g-e-t-a-b-l-e-s, while the other choices change or swap letters inside the word.",
+  "why": {
+   "vegatables": "This swaps letters in the middle, so the spelling is wrong.",
+   "veggetables": "This doubles the g, so the spelling is wrong.",
+   "vegatabeles": "This swaps letters near the end, so the spelling is wrong."
+  }
+ },
+ "why": "Old feedback did not name the word; new explanation spells out why vegetables is correct."
+}
