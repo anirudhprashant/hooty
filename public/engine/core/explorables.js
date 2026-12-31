@@ -5215,35 +5215,64 @@ export const WIDGETS = {
     draw(v) {
       const st = v.stage, ad = v.advance;
       const cards = [
-        { x: 26, head: 'Farm', thing: 'raw cotton', worth: 20, colour: C.g, pale: '#e6f7f1' },
+        { x: 16, head: 'Farm', thing: 'raw cotton', worth: 20, colour: C.g, pale: '#e6f7f1' },
         { x: 214, head: 'Factory', thing: 'cloth', worth: 45, colour: C.b, pale: '#e8f0ff' },
-        { x: 402, head: 'Shop', thing: 'shirt', worth: 90, colour: C.o, pale: '#fff0eb' },
+        { x: 412, head: 'Shop', thing: 'shirt', worth: 90, colour: C.o, pale: '#fff0eb' },
       ];
-      const kids = [R(0, 0, W, H, '#fbfdff', { w: 0 })];
+      const kids = [R(0, 0, W, H, '#fffdf6', { w: 0 })];
+      // One journey left to right: a cotton field, the mill that weaves it, the shop that sells the shirt.
+      // A stage the product has not reached yet is drawn pale, so the eye follows how far it has gone.
+      const scene = (i, x, on) => {
+        const ink = on ? INK : '#b7aed0', soft = (c) => (on ? c : '#e3def0');
+        if (i === 0) {
+          kids.push(CIRC(x + 138, 38, 13, soft('#ffc94d'), { s: ink, w: 2 }));
+          kids.push(s('path', { d: `M ${x + 8} 96 Q ${x + 86} 74 ${x + 164} 96 L ${x + 164} 104 L ${x + 8} 104 Z`, fill: soft('#a9cd8b'), stroke: ink, 'stroke-width': 2 }));
+          for (const dx of [34, 86, 138]) {
+            kids.push(L(x + dx, 100, x + dx, 66, soft('#4e7a3a'), 4));
+            for (const [ox, oy] of [[-9, 0], [9, 0], [0, -9]]) kids.push(CIRC(x + dx + ox, 60 + oy, 9, on ? '#ffffff' : '#f1eef8', { s: ink, w: 2 }));
+            kids.push(s('path', { d: `M ${x + dx} 88 q -16 -4 -18 -16 q 14 0 18 10 q 4 -10 18 -10 q -2 12 -18 16`, fill: soft('#77a259'), stroke: ink, 'stroke-width': 2 }));
+          }
+        } else if (i === 1) {
+          for (const [ox, oy, r] of [[38, 30, 8], [52, 22, 10], [68, 26, 7]]) kids.push(CIRC(x + ox, oy, r, on ? '#eef2f8' : '#f1eef8', { s: ink, w: 2 }));
+          kids.push(R(x + 30, 38, 16, 34, soft('#c4651f'), { s: ink, w: 2 }));
+          kids.push(s('path', { d: `M ${x + 18} 104 L ${x + 18} 66 L ${x + 62} 50 L ${x + 62} 66 L ${x + 106} 50 L ${x + 106} 66 L ${x + 154} 66 L ${x + 154} 104 Z`, fill: soft('#d9e6f7'), stroke: ink, 'stroke-width': 2 }));
+          for (const dx of [34, 78, 122]) kids.push(R(x + dx, 76, 20, 18, soft('#ffc94d'), { s: ink, w: 2 }));
+        } else {
+          kids.push(s('path', { d: `M ${x + 24} 44 L ${x + 148} 44 L ${x + 138} 62 L ${x + 34} 62 Z`, fill: soft('#f09046'), stroke: ink, 'stroke-width': 2 }));
+          for (const dx of [52, 86, 120]) kids.push(L(x + dx - 8, 45, x + dx - 4, 61, on ? '#fff3e2' : '#f1eef8', 6));
+          kids.push(R(x + 34, 62, 104, 42, on ? '#ffffff' : '#f7f4fc', { s: ink, w: 2 }));
+          kids.push(s('path', { d: `M ${x + 74} 70 L ${x + 62} 76 L ${x + 50} 90 L ${x + 64} 96 L ${x + 64} 112 L ${x + 108} 112 L ${x + 108} 96 L ${x + 122} 90 L ${x + 110} 76 L ${x + 98} 70 Q ${x + 86} 80 ${x + 74} 70 Z`, fill: soft('#ffb703'), stroke: ink, 'stroke-width': 2 }));
+        }
+      };
       cards.forEach((c, i) => {
         const on = i <= st;
-        kids.push(R(c.x, 22, 172, 86, on ? c.pale : '#fff', { s: on ? c.colour : '#cfc7e0', w: on ? 4 : 2, r: 12 }));
-        kids.push(T(c.x + 86, 50, c.head, { z: 17, f: on ? c.colour : '#a99fc0' }));
-        kids.push(T(c.x + 86, 76, c.thing, { z: 16, f: on ? INK : '#a99fc0', w: 600 }));
-        kids.push(T(c.x + 86, 99, `₹${c.worth}`, { z: 18, f: on ? INK : '#a99fc0' }));
+        kids.push(R(c.x, 12, 172, 132, on ? c.pale : '#fbfafc', { s: on ? c.colour : '#cfc7e0', w: i === st ? 5 : 2, r: 14 }));
+        scene(i, c.x, on);
+        kids.push(T(c.x + 14, 132, c.head, { z: 22, a: 'start', f: on ? c.colour : '#a99fc0' }));
+        kids.push(T(c.x + 158, 132, `₹${c.worth}`, { z: 27, a: 'end', f: on ? INK : '#a99fc0' }));
+        if (i === st) {
+          kids.push(CIRC(c.x + 156, 28, 13, C.g, { s: '#ffffff', w: 3 }));
+          kids.push(s('path', { d: `M ${c.x + 149} 28 l 5 5 l 9 -10`, fill: 'none', stroke: '#ffffff', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+        }
         if (i < 2) {
-          const onNext = i + 1 <= st, mid = c.x + 192;
-          kids.push(L(c.x + 174, 65, c.x + 204, 65, onNext ? INK : '#cfc7e0', 4));
-          kids.push(s('path', { d: `M ${c.x + 204} 65 l -9 -6 l 0 12 Z`, fill: onNext ? INK : '#cfc7e0' }));
-          kids.push(T(mid, 126, `+ ₹${cards[i + 1].worth - c.worth} added`, { z: 14, f: onNext ? '#0b6b52' : '#a99fc0', w: 700 }));
+          const onNext = i + 1 <= st, mid = c.x + 188;
+          kids.push(L(c.x + 174, 72, c.x + 202, 72, onNext ? INK : '#cfc7e0', 5));
+          kids.push(s('path', { d: `M ${c.x + 204} 72 l -11 -7 l 0 14 Z`, fill: onNext ? INK : '#cfc7e0' }));
+          kids.push(T(mid, 163, `+₹${cards[i + 1].worth - c.worth} added`, { z: 19, f: onNext ? '#0b6b52' : '#a99fc0' }));
         }
       });
       const mix = [[70, 15, 15], [45, 30, 25], [12, 28, 60]][ad];
-      const names = ['primary: farms', 'secondary: factories', 'services: shops and offices'];
+      const names = ['primary · farms', 'secondary · factories', 'services · shops'];
       const cols = [C.g, C.b, C.o];
-      kids.push(T(26, 148, 'Where the workers of this country are', { z: 16, a: 'start', f: '#6b5a8a', w: 600 }));
+      kids.push(T(16, 163, 'Workers:', { z: 20, a: 'start', f: INK }));
       mix.forEach((p, i) => {
-        const y = 166 + i * 34;
-        kids.push(T(26, y + 16, names[i], { z: 14, a: 'start', w: 600, f: '#6b5a8a' }));
-        kids.push(R(252, y, 300, 22, '#efe9f7', { w: 0, r: 6 }));
-        kids.push(R(252, y, 3 * p, 22, cols[i], { w: 0, r: 6 }));
-        kids.push(T(252 + 3 * p + 8, y + 16, `${p} of 100`, { z: 14, a: 'start', f: INK, w: 700 }));
+        const y = 176 + i * 38;
+        kids.push(T(16, y + 20, names[i], { z: 18, a: 'start', w: 600, f: '#443a63' }));
+        kids.push(R(238, y, 272, 26, '#efe9f7', { w: 0, r: 8 }));
+        kids.push(R(238, y, 2.72 * p, 26, cols[i], { w: 0, r: 8 }));
+        kids.push(T(522, y + 21, String(p), { z: 26, a: 'start', f: INK }));
       });
+      kids.push(T(16, 292, 'workers out of every 100', { z: 18, a: 'start', f: '#6b5a8a', w: 600 }));
       const step = [
         'The farm grows the cotton and sells it for ₹20.',
         'The factory turns the cotton into cloth and sells it for ₹45, so this stage adds ₹25.',
