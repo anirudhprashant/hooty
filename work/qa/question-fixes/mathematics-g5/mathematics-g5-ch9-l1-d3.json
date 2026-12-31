@@ -1,0 +1,43 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch9-l1",
+ "id": "mathematics-g5-ch9-l1-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Seven bags hold five marbles each. How many marbles are there altogether?",
+  "options": [
+   "There are seven marbles in total.",
+   "There are not enough facts to tell.",
+   "There are thirty-five marbles in total.",
+   "There are five marbles in total."
+  ],
+  "answer": 2,
+  "explanation": "Five groups of seven make thirty-five marbles.",
+  "why": {
+   "There are seven marbles in total.": "Seven is only the number of bags.",
+   "There are five marbles in total.": "Five is only the number of marbles in each bag.",
+   "There are not enough facts to tell.": "The bag count and group size give enough information to find the total."
+  }
+ },
+ "after": {
+  "prompt": "Seven bags hold five marbles each. How many marbles are there altogether?",
+  "options": [
+   "Seven marbles are in the bags altogether, counting every single bag.",
+   "There are not enough facts given here to work out the total number.",
+   "Thirty-five marbles are in the bags altogether.",
+   "Five marbles are in the bags altogether, counting every single bag."
+  ],
+  "answer": 2,
+  "explanation": "There are thirty-five marbles because seven bags with five marbles in each bag make seven groups of five, and seven groups of five make thirty-five.",
+  "why": {
+   "Seven marbles are in the bags altogether, counting every single bag.": "Seven is only the number of bags, not the number of marbles.",
+   "There are not enough facts given here to work out the total number.": "The number of bags and the size of each group are both given.",
+   "Five marbles are in the bags altogether, counting every single bag.": "Five is only the number of marbles inside one bag."
+  }
+ },
+ "why": "Old feedback swapped the groups and gave no reason; new card counts seven groups of five."
+}

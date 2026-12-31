@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch9-l3",
+ "id": "mathematics-g5-ch9-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "At the farm, 1,117 coconuts were harvested and 582 were sold. How many remain?",
+  "options": [
+   "535 coconuts remain at the farm.",
+   "97 coconuts remain at the farm.",
+   "582 coconuts remain at the farm.",
+   "1,117 coconuts remain at the farm."
+  ],
+  "answer": 0,
+  "explanation": "Subtracting 582 from 1,117 leaves 535 coconuts.",
+  "why": {
+   "582 coconuts remain at the farm.": "This forgets to subtract the coconuts that were sold.",
+   "1,117 coconuts remain at the farm.": "This forgets that some coconuts were sold.",
+   "97 coconuts remain at the farm.": "This uses one customer's share instead of the total."
+  }
+ },
+ "after": {
+  "prompt": "At the farm, 1,117 coconuts were harvested and 582 were sold. How many remain?",
+  "options": [
+   "535 coconuts remain at the farm.",
+   "97 coconuts remain at the farm after all the selling is finished.",
+   "582 coconuts remain at the farm after all the selling is finished.",
+   "1,117 coconuts remain at the farm after all the selling is done."
+  ],
+  "answer": 0,
+  "explanation": "535 coconuts remain because the 582 sold coconuts must be taken away from the 1,117 harvested coconuts, and that subtraction leaves 535 behind.",
+  "why": {
+   "97 coconuts remain at the farm after all the selling is finished.": "97 is one customer's share, not the number left at the farm.",
+   "582 coconuts remain at the farm after all the selling is finished.": "582 is the number sold, so it must be subtracted, not kept.",
+   "1,117 coconuts remain at the farm after all the selling is done.": "1,117 is the starting harvest, before any coconuts were sold."
+  }
+ },
+ "why": "Old feedback restated the subtraction; new card says why the sold coconuts come off."
+}

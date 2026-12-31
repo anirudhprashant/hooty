@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch14-l4",
+ "id": "mathematics-g5-ch14-l4-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child sees two coloured paths on the metro map. You think both show one route. What is wrong?",
+  "options": [
+   "Different colours show different routes",
+   "Different colours show different station names",
+   "Different colours show different symbols",
+   "Different colours show different bus routes"
+  ],
+  "answer": 0,
+  "explanation": "Different coloured lines represent different metro routes.",
+  "why": {
+   "Different colours show different station names": "You are confusing route colours with station names.",
+   "Different colours show different symbols": "You are confusing route colours with symbol meanings.",
+   "Different colours show different bus routes": "You are confusing metro routes with bus routes."
+  }
+ },
+ "after": {
+  "prompt": "A child sees two differently coloured paths on the metro map and thinks both show one route. What is wrong?",
+  "options": [
+   "Each colour shows a different metro route on the map.",
+   "Each colour shows a different station name written on the map.",
+   "Each colour shows a different symbol explained in the map key.",
+   "Each colour shows a different bus route running beside the metro."
+  ],
+  "answer": 0,
+  "explanation": "The child is wrong because different coloured lines on a metro map show different routes, so two colours mean two separate routes to follow.",
+  "why": {
+   "Each colour shows a different station name written on the map.": "Station names are written beside stations, not shown by line colours.",
+   "Each colour shows a different symbol explained in the map key.": "The key explains symbols, while line colours show the routes.",
+   "Each colour shows a different bus route running beside the metro.": "This is a metro map, so its coloured lines are metro routes."
+  }
+ },
+ "why": "Old feedback restated the map rule; new card corrects the one-route mistake."
+}

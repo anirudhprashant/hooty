@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch1-l3",
+ "id": "mathematics-g5-ch1-l3-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child says 9,990 is greater than 49,014. The reason is that 9 is greater than 4. What is the best reply?",
+  "options": [
+   "Compare ones first; 9,990 has more ones.",
+   "Compare tens first; 49,014 has more tens.",
+   "Compare hundreds first; 9,990 has more hundreds.",
+   "Compare thousands first; 49,014 has more thousands."
+  ],
+  "answer": 3,
+  "explanation": "It compares the first place where the numbers differ.",
+  "why": {
+   "Compare ones first; 9,990 has more ones.": "It wrongly treats the ones as more important than thousands.",
+   "Compare hundreds first; 9,990 has more hundreds.": "It wrongly stops at hundreds even when thousands differ.",
+   "Compare tens first; 49,014 has more tens.": "It wrongly treats the tens as more important than thousands."
+  }
+ },
+ "after": {
+  "prompt": "A child says 9,990 is greater than 49,014 because 9 is greater than 4. What is the best reply?",
+  "options": [
+   "9,990 is greater, because its first digit 9 is bigger than the 4 in 49,014.",
+   "49,014 is greater, because it reaches the ten-thousands place.",
+   "They are equal, because both numbers contain a 9 somewhere inside them.",
+   "49,014 is smaller, because we should compare the ones place first of all."
+  ],
+  "answer": 1,
+  "explanation": "49,014 is greater because it has a ten-thousands place, while 9,990 stops at thousands, so comparing only the first digits 9 and 4 gives the wrong order.",
+  "why": {
+   "9,990 is greater, because its first digit 9 is bigger than the 4 in 49,014.": "The first digits sit in different places, so they cannot be compared directly.",
+   "They are equal, because both numbers contain a 9 somewhere inside them.": "Sharing a digit does not make two numbers equal in value.",
+   "49,014 is smaller, because we should compare the ones place first of all.": "Comparison starts from the largest place, not from the ones."
+  }
+ },
+ "why": "Old feedback named no place-value reason; new card explains the ten-thousands place decides it."
+}

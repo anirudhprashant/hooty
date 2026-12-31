@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g5",
+ "lesson": "mathematics-g5-ch11-l2",
+ "id": "mathematics-g5-ch11-l2-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The picture shows grandmother's rug with square patches. The patches leave a small gap. What should she do?",
+  "options": [
+   "Move the tiles so they fit without gaps or overlaps.",
+   "Leave the gap because gaps do not change the area.",
+   "Count the gap as one more square tiling shape.",
+   "Overlap some tiles so the small gap is covered."
+  ],
+  "answer": 0,
+  "explanation": "Tiling pieces fit without gaps or overlaps.",
+  "why": {
+   "Leave the gap because gaps do not change the area.": "This mistake thinks any covering of shapes is a tiling.",
+   "Overlap some tiles so the small gap is covered.": "This mistake thinks overlapping pieces are allowed in a tiling.",
+   "Count the gap as one more square tiling shape.": "This mistake treats an empty gap as a real square tile."
+  }
+ },
+ "after": {
+  "prompt": "Grandmother's rug is covered with square patches, but the patches leave a small gap. What should she do?",
+  "options": [
+   "Move the patches so they fit with no gaps or overlaps.",
+   "Leave the small gap as it is, because gaps never change an area.",
+   "Count the empty gap as one more square patch in the covering.",
+   "Overlap some patches on top of others so the gap is covered up."
+  ],
+  "answer": 0,
+  "explanation": "She should move the patches because tiling shapes must fit together without gaps or overlaps, so only then do they truly cover the region.",
+  "why": {
+   "Leave the small gap as it is, because gaps never change an area.": "A gap means part of the region is not covered at all.",
+   "Count the empty gap as one more square patch in the covering.": "An empty gap is not a real square patch that covers anything.",
+   "Overlap some patches on top of others so the gap is covered up.": "Overlapping patches cover some parts twice, which tiling does not allow."
+  }
+ },
+ "why": "Old feedback restated the tiling rule; new card ties it to covering the region."
+}
