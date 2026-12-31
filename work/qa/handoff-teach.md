@@ -522,3 +522,18 @@ files: work/social-science-g9/ch15/deep.json, work/social-science-g9/ch15/ship/1
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — social-science-g9 ch01 still leaks (live 26 per handoff), plus ch09's 1 live residual; next teach pass can take ch01 the same way, finishing the book.
 
+
+## Terry drop 2026-12-31-teach-social-science-g9-2 - 2026-12-31T06:20:19Z (commit 036d42ca)
+files: work/social-science-g9/ch01/deep.json, work/social-science-g9/ch01/ship/1.json, work/social-science-g9/ch01/ship/3.json, work/social-science-g9/ch01/ship/4.json, work/social-science-g9/ch01/ship/6.json, work/social-science-g9/ch01/ship/boss.json
+# teach — 2026-12-31-teach-social-science-g9-2 (#16 tone leak, ch01 only)
+- Queue head #16; ch02-ch15 cleared in earlier passes, ch01 is the last remaining chapter (live 26 per handoff). One pass = one chapter.
+- Changed 6 files: work/social-science-g9/ch01/deep.json, ship/1.json, ship/3.json, ship/4.json, ship/6.json, ship/boss.json. 32 questions repaired (25 deep incl. 6 case extras, 7 ship); prompts, answers, key text and option counts unchanged. Ship/2 and ship/5 scanned, 0 leaks, not in drop.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "All homes must lose power", "Nature has separate parts that never affect each other", "To study only the past".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Homes across the town lose power, because one part controls the rest", "Nature has separate parts that stay apart from each other", "To study the past on its own"; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in six touched deep questions (meal connection, electricity failure, interviews unavailable, four-discipline plan, settlement investigation, folklore/revenue sources) that described a different option than the one they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch01 ship+deep sources: 32 leaking MCQs of 68 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.28; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch01 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 social-science-g9 source chapters ch01-ch15 now all de-leaked; ch09's 1 live residual noted in earlier handoffs may still show until its source/publish state is checked. Next teach pass takes the next PLAYBOOK teach item.
+

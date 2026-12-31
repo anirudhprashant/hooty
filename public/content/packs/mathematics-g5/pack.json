@@ -2122,20 +2122,20 @@
           "deep",
           "compare numbers"
          ],
-         "prompt": "A child says 9,990 is greater than 49,014. The reason is that 9 is greater than 4. What is the best reply?",
+         "prompt": "A child says 9,990 is greater than 49,014 because 9 is greater than 4. What is the best reply?",
          "options": [
-          "Compare ones first; 9,990 has more ones.",
-          "Compare tens first; 49,014 has more tens.",
-          "Compare hundreds first; 9,990 has more hundreds.",
-          "Compare thousands first; 49,014 has more thousands."
+          "49,014 is greater, because it reaches the ten-thousands place.",
+          "49,014 is smaller, because we should compare the ones place first of all.",
+          "They are equal, because both numbers contain a 9 somewhere inside them.",
+          "9,990 is greater, because its first digit 9 is bigger than the 4 in 49,014."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "Compare ones first; 9,990 has more ones.": "It wrongly treats the ones as more important than thousands.",
-          "Compare hundreds first; 9,990 has more hundreds.": "It wrongly stops at hundreds even when thousands differ.",
-          "Compare tens first; 49,014 has more tens.": "It wrongly treats the tens as more important than thousands."
+          "9,990 is greater, because its first digit 9 is bigger than the 4 in 49,014.": "The first digits sit in different places, so they cannot be compared directly.",
+          "They are equal, because both numbers contain a 9 somewhere inside them.": "Sharing a digit does not make two numbers equal in value.",
+          "49,014 is smaller, because we should compare the ones place first of all.": "Comparison starts from the largest place, not from the ones."
          },
-         "explanation": "It compares the first place where the numbers differ.",
+         "explanation": "49,014 is greater because it has a ten-thousands place, while 9,990 stops at thousands, so comparing only the first digits 9 and 4 gives the wrong order.",
          "f": [
           "3.1",
           "3.6"
@@ -7008,12 +7008,12 @@
           "boxes"
          ],
          "title": "Complete the fractions",
-         "prompt": "You fill boxes so that the fractions become ______.",
+         "prompt": "Fractions that show the same part of a whole, under different names, are called ______ fractions.",
          "answers": [
           "equivalent"
          ],
-         "hint": "They show the same part of a whole.",
-         "explanation": "Great job! These are called equivalent fractions.",
+         "hint": "Think of one-third also being two-sixths.",
+         "explanation": "They are equivalent fractions because different names can show the same shaded part of a whole, so the amount stays the same even when the name changes.",
          "src": [
           {
            "ch": 2,
@@ -7756,20 +7756,20 @@
           "deep",
           "choose smaller"
          ],
-         "prompt": "Two glasses have one sixth and one fifth of juice. Which glass has less?",
+         "prompt": "One glass holds one sixth of juice and another glass holds one fifth. Which glass holds less?",
          "options": [
-          "Both glasses have equal amounts.",
-          "The one-fifth glass has less.",
-          "The one-sixth glass has less.",
-          "The fraction kit cannot compare them."
+          "The one-sixth glass holds less juice.",
+          "The one-fifth glass holds less juice than the other glass.",
+          "Both glasses hold exactly the same amount of juice in them.",
+          "The two glasses cannot be compared with each other at all."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "The one-fifth glass has less.": "This reverses the comparison between one sixth and one fifth.",
-          "Both glasses have equal amounts.": "Equal numerators do not make the amounts equal.",
-          "The fraction kit cannot compare them.": "A fraction kit can compare these amounts."
+          "Both glasses hold exactly the same amount of juice in them.": "Equal numerators do not make the parts equal in size.",
+          "The one-fifth glass holds less juice than the other glass.": "This reverses it: fewer equal parts means each part is bigger.",
+          "The two glasses cannot be compared with each other at all.": "The parts can be compared by thinking about how the whole was shared."
          },
-         "explanation": "One sixth is smaller than one fifth.",
+         "explanation": "The one-sixth glass holds less because sharing a whole into six equal parts makes each part smaller than sharing the same whole into five equal parts.",
          "f": [
           "3.6",
           "3.8"
@@ -12933,12 +12933,13 @@
           "equal parts"
          ],
          "title": "Equal Folds",
-         "prompt": "The circle is folded into ______ equal parts.",
+         "prompt": "To make the angle tool, first fold the circle into ______ equal parts.",
          "answers": [
-          "8"
+          "8",
+          "eight"
          ],
-         "hint": "Think of the first way the circle is folded.",
-         "explanation": "The first fold makes eight equal parts.",
+         "hint": "Each part shows an eighth turn.",
+         "explanation": "The circle is folded into 8 equal parts because the tool must show an eighth turn, so every part has to be the same size as the others.",
          "src": [
           {
            "ch": 3,
@@ -16697,12 +16698,13 @@
           "fuel",
           "train"
          ],
-         "prompt": "A train needs ______ litres of fuel.",
+         "prompt": "A train needs ______ litres of fuel, so saving fuel matters.",
          "answers": [
-          "5,000"
+          "5,000",
+          "5000"
          ],
-         "hint": "Choose the amount needed by a train.",
-         "explanation": "A train needs 5,000 litres of fuel.",
+         "hint": "It is a large amount, counted in thousands of litres.",
+         "explanation": "A train needs 5,000 litres of fuel, and because fuel is limited, using less of it helps save fuel and also helps cut pollution.",
          "src": [
           {
            "ch": 4,
@@ -16710,7 +16712,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch4-l1-a1",
-         "focus": 2
+         "focus": -1
         },
         {
          "type": "fillblank",
@@ -25210,12 +25212,13 @@
           "distance"
          ],
          "title": "Fill the Distance",
-         "prompt": "Walking ______ m means walking 1 km.",
+         "prompt": "Walking ______ m is the same as walking 1 km.",
          "answers": [
-          "1,000"
+          "1,000",
+          "1000"
          ],
-         "hint": "Kilo stands for thousand.",
-         "explanation": "Walking 1,000 m means walking 1 km.",
+         "hint": "Kilo means thousand.",
+         "explanation": "Walking 1,000 m means walking 1 km because kilo means thousand, so one kilometre is made up of a thousand metres joined together.",
          "src": [
           {
            "ch": 5,
@@ -25226,8 +25229,8 @@
            "p": 59
           }
          ],
-         "anchor": "mathematics-g5-ch5-l3-a1",
-         "focus": 2
+         "anchor": "mathematics-g5-ch5-l3-a7",
+         "focus": -1
         },
         {
          "type": "worked",
@@ -31553,12 +31556,12 @@
           "doubling",
           "number"
          ],
-         "prompt": "Doubling 18 gives ______.",
+         "prompt": "Doubling 18, by adding 18 to itself, gives ______.",
          "answers": [
           "36"
          ],
-         "hint": "Double 18 means add 18 to itself.",
-         "explanation": "Doubling 18 gives 36. You found it!",
+         "hint": "Add 18 and 18 together.",
+         "explanation": "Doubling 18 gives 36 because doubling means adding the number to itself, so 18 added to 18 makes 36 altogether.",
          "src": [
           {
            "ch": 6,
@@ -33742,8 +33745,8 @@
          "answers": [
           "704"
          ],
-         "hint": "Multiply 16 by 44.",
-         "explanation": "Multiplying 16 and 44 gives 704.",
+         "hint": "Think of equal groups being counted together.",
+         "explanation": "The product of 16 and 44 is 704 because multiplication counts equal groups together, so the groups of 44 add up to 704 in total.",
          "src": [
           {
            "ch": 6,
@@ -38641,12 +38644,12 @@
           "circle",
           "compass"
          ],
-         "prompt": "A compass is used to draw a ______.",
+         "prompt": "First draw a ______ with a compass and mark its centre.",
          "answers": [
           "circle"
          ],
-         "hint": "Use the word for the round shape.",
-         "explanation": "The circle is drawn with a compass.",
+         "hint": "It is the round shape the design is built on.",
+         "explanation": "A compass is used to draw a circle because the design starts from that round shape, and its centre is marked before the diameters are drawn.",
          "src": [
           {
            "ch": 7,
@@ -43767,9 +43770,9 @@
           "quintal",
           "tonne"
          ],
-         "prompt": "Ten quintals equal one tonne.",
+         "prompt": "Ten quintals together make one tonne.",
          "answer": true,
-         "explanation": "Yes! Ten quintals make one tonne.",
+         "explanation": "This is true because one quintal equals 100 kg, so ten quintals equal 1,000 kg, which is the same weight as one tonne.",
          "src": [
           {
            "ch": 8,
@@ -43961,7 +43964,7 @@
          ],
          "prompt": "Taking away 1 kg 750 g from 2 kg 500 g leaves 750 g.",
          "answer": true,
-         "explanation": "Yes! The remaining weight is 750 g.",
+         "explanation": "This is true because taking 1 kg 750 g away from 2 kg 500 g removes the kilograms and part of the grams, so exactly 750 g is left behind.",
          "src": [
           {
            "ch": 8,
@@ -47921,18 +47924,18 @@
          ],
          "prompt": "Seven bags hold five marbles each. How many marbles are there altogether?",
          "options": [
-          "There are seven marbles in total.",
-          "There are not enough facts to tell.",
-          "There are thirty-five marbles in total.",
-          "There are five marbles in total."
+          "There are not enough facts given here to work out the total number.",
+          "Five marbles are in the bags altogether, counting every single bag.",
+          "Seven marbles are in the bags altogether, counting every single bag.",
+          "Thirty-five marbles are in the bags altogether."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "There are seven marbles in total.": "Seven is only the number of bags.",
-          "There are five marbles in total.": "Five is only the number of marbles in each bag.",
-          "There are not enough facts to tell.": "The bag count and group size give enough information to find the total."
+          "Seven marbles are in the bags altogether, counting every single bag.": "Seven is only the number of bags, not the number of marbles.",
+          "There are not enough facts given here to work out the total number.": "The number of bags and the size of each group are both given.",
+          "Five marbles are in the bags altogether, counting every single bag.": "Five is only the number of marbles inside one bag."
          },
-         "explanation": "Five groups of seven make thirty-five marbles.",
+         "explanation": "There are thirty-five marbles because seven bags with five marbles in each bag make seven groups of five, and seven groups of five make thirty-five.",
          "f": [
           "1.1",
           "1.5"
@@ -48585,12 +48588,12 @@
           "halving",
           "division"
          ],
-         "prompt": "Half of 64 is ______",
+         "prompt": "Half of 64 is ______.",
          "answers": [
           "32"
          ],
-         "hint": "Halve 64 once.",
-         "explanation": "Halving 64 gives 32.",
+         "hint": "Split 64 into two equal parts.",
+         "explanation": "Half of 64 is 32 because halving splits a number into two equal parts, and 32 added to 32 makes 64 again.",
          "src": [
           {
            "ch": 9,
@@ -49493,17 +49496,17 @@
          "prompt": "At the farm, 1,117 coconuts were harvested and 582 were sold. How many remain?",
          "options": [
           "535 coconuts remain at the farm.",
-          "97 coconuts remain at the farm.",
-          "582 coconuts remain at the farm.",
-          "1,117 coconuts remain at the farm."
+          "1,117 coconuts remain at the farm after all the selling is done.",
+          "97 coconuts remain at the farm after all the selling is finished.",
+          "582 coconuts remain at the farm after all the selling is finished."
          ],
          "answer": 0,
          "why": {
-          "582 coconuts remain at the farm.": "This forgets to subtract the coconuts that were sold.",
-          "1,117 coconuts remain at the farm.": "This forgets that some coconuts were sold.",
-          "97 coconuts remain at the farm.": "This uses one customer's share instead of the total."
+          "97 coconuts remain at the farm after all the selling is finished.": "97 is one customer's share, not the number left at the farm.",
+          "582 coconuts remain at the farm after all the selling is finished.": "582 is the number sold, so it must be subtracted, not kept.",
+          "1,117 coconuts remain at the farm after all the selling is done.": "1,117 is the starting harvest, before any coconuts were sold."
          },
-         "explanation": "Subtracting 582 from 1,117 leaves 535 coconuts.",
+         "explanation": "535 coconuts remain because the 582 sold coconuts must be taken away from the 1,117 harvested coconuts, and that subtraction leaves 535 behind.",
          "f": [
           "3.2",
           "3.3",
@@ -50913,20 +50916,20 @@
           "deep",
           "compare prices"
          ],
-         "prompt": "Oil costs ₹175 per litre. Husk costs ₹23 per kilogram. Tender coconuts cost ₹35 in hot summer months. Which price is greatest?",
+         "prompt": "Oil costs ₹175 per litre, husk costs ₹23 per kilogram, and tender coconuts cost ₹35 in summer. Which price is greatest?",
          "options": [
-          "Oil at ₹175 per litre",
-          "Tender coconuts at ₹35 in summer",
-          "Husk at ₹23 per kilogram",
-          "All three prices are equal"
+          "Oil, at ₹175 for one litre",
+          "Husk, at ₹23 for one kilogram of husk",
+          "Tender coconuts, at ₹35 in the hot summer months",
+          "All three prices are exactly the same amount"
          ],
          "answer": 0,
          "why": {
-          "Husk at ₹23 per kilogram": "₹23 is less than both ₹175 and ₹35.",
-          "Tender coconuts at ₹35 in summer": "₹35 is less than ₹175, although it exceeds ₹23.",
-          "All three prices are equal": "All three prices are different, so they are not equal."
+          "Tender coconuts, at ₹35 in the hot summer months": "₹35 is more than ₹23, but it is still less than ₹175.",
+          "Husk, at ₹23 for one kilogram of husk": "₹23 is the smallest of the three prices listed here.",
+          "All three prices are exactly the same amount": "The three prices are all different, so they cannot be equal."
          },
-         "explanation": "₹175 is greater than ₹23 and ₹35.",
+         "explanation": "Oil at ₹175 is the greatest price because 175 is larger than both 35 and 23, so it stands above the other two prices.",
          "f": [
           "4.4",
           "4.7",
@@ -50947,7 +50950,7 @@
           }
          ],
          "anchor": "mathematics-g5-ch9-l4-a1",
-         "focus": -1
+         "focus": 0
         }
        ],
        "topicScene": "media/ch9-l4-coir-husks-on-boat-for-displ-0b63e5.webp",
@@ -54063,9 +54066,9 @@
           "triangles"
          ],
          "title": "A diagonal fold",
-         "prompt": "Folding the paper diagonally makes two triangles.",
+         "prompt": "Folding the square paper diagonally makes two triangles.",
          "answer": true,
-         "explanation": "A diagonal fold makes two triangles.",
+         "explanation": "This is true because the diagonal fold splits the square paper into two matching parts, and each of those two parts is shaped like a triangle.",
          "src": [
           {
            "ch": 10,
@@ -54160,9 +54163,9 @@
           "folding"
          ],
          "title": "The tightness of the pin",
-         "prompt": "The pin should be too tight.",
+         "prompt": "The pin through the firki should be pushed in too tight.",
          "answer": false,
-         "explanation": "The pin should not be too tight.",
+         "explanation": "This is false because the pin must be kept not too tight, so that the firki can still spin freely when it is checked in the wind.",
          "src": [
           {
            "ch": 10,
@@ -61256,20 +61259,20 @@
           "deep",
           "repair"
          ],
-         "prompt": "The picture shows grandmother's rug with square patches. The patches leave a small gap. What should she do?",
+         "prompt": "Grandmother's rug is covered with square patches, but the patches leave a small gap. What should she do?",
          "options": [
-          "Move the tiles so they fit without gaps or overlaps.",
-          "Leave the gap because gaps do not change the area.",
-          "Count the gap as one more square tiling shape.",
-          "Overlap some tiles so the small gap is covered."
+          "Move the patches so they fit with no gaps or overlaps.",
+          "Leave the small gap as it is, because gaps never change an area.",
+          "Overlap some patches on top of others so the gap is covered up.",
+          "Count the empty gap as one more square patch in the covering."
          ],
          "answer": 0,
          "why": {
-          "Leave the gap because gaps do not change the area.": "This mistake thinks any covering of shapes is a tiling.",
-          "Overlap some tiles so the small gap is covered.": "This mistake thinks overlapping pieces are allowed in a tiling.",
-          "Count the gap as one more square tiling shape.": "This mistake treats an empty gap as a real square tile."
+          "Leave the small gap as it is, because gaps never change an area.": "A gap means part of the region is not covered at all.",
+          "Count the empty gap as one more square patch in the covering.": "An empty gap is not a real square patch that covers anything.",
+          "Overlap some patches on top of others so the gap is covered up.": "Overlapping patches cover some parts twice, which tiling does not allow."
          },
-         "explanation": "Tiling pieces fit without gaps or overlaps.",
+         "explanation": "She should move the patches because tiling shapes must fit together without gaps or overlaps, so only then do they truly cover the region.",
          "f": [
           "2.1",
           "2.2",
@@ -62871,12 +62874,12 @@
           "patchwork",
           "patches"
          ],
-         "prompt": "The patchwork contains ______ patches.",
+         "prompt": "The patchwork has 6 rows with 4 patches in each row, so it contains ______ patches.",
          "answers": [
           "24"
          ],
-         "hint": "Look at the 6 rows with 4 patches in each row.",
-         "explanation": "The patchwork contains 24 patches.",
+         "hint": "Multiply the rows by the patches in each row.",
+         "explanation": "The patchwork contains 24 patches because 6 rows with 4 patches in each row make six groups of four, and that multiplication gives 24.",
          "src": [
           {
            "ch": 11,
@@ -69073,8 +69076,8 @@
          "answers": [
           "60"
          ],
-         "hint": "Think about how many seconds make one minute.",
-         "explanation": "One minute contains 60 seconds.",
+         "hint": "Seconds show small differences in race times.",
+         "explanation": "One minute contains 60 seconds because seconds are the smaller unit used to notice small differences in race times that minutes alone would hide.",
          "src": [
           {
            "ch": 12,
@@ -81461,20 +81464,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A child sees two coloured paths on the metro map. You think both show one route. What is wrong?",
+         "prompt": "A child sees two differently coloured paths on the metro map and thinks both show one route. What is wrong?",
          "options": [
-          "Different colours show different routes",
-          "Different colours show different station names",
-          "Different colours show different symbols",
-          "Different colours show different bus routes"
+          "Each colour shows a different metro route on the map.",
+          "Each colour shows a different station name written on the map.",
+          "Each colour shows a different symbol explained in the map key.",
+          "Each colour shows a different bus route running beside the metro."
          ],
          "answer": 0,
          "why": {
-          "Different colours show different station names": "You are confusing route colours with station names.",
-          "Different colours show different symbols": "You are confusing route colours with symbol meanings.",
-          "Different colours show different bus routes": "You are confusing metro routes with bus routes."
+          "Each colour shows a different station name written on the map.": "Station names are written beside stations, not shown by line colours.",
+          "Each colour shows a different symbol explained in the map key.": "The key explains symbols, while line colours show the routes.",
+          "Each colour shows a different bus route running beside the metro.": "This is a metro map, so its coloured lines are metro routes."
          },
-         "explanation": "Different coloured lines represent different metro routes.",
+         "explanation": "The child is wrong because different coloured lines on a metro map show different routes, so two colours mean two separate routes to follow.",
          "f": [
           "4.5"
          ],
