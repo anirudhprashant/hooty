@@ -600,6 +600,19 @@ def tidy(text):
     text = re.sub(r'(?<=[\u0C80-\u0CFF]) ([/=])(?=[\u0C80-\u0CFF])', r'\1', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF]{2})\+ (?=[\u0C80-\u0CFF])', '+', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF]{2}) \+(?=[\u0C80-\u0CFF])', '+', text)
+    # The verse pipe is the same half-spaced joining mark: between Kannada words the books set a
+    # single `|` tight on both sides 43 times in the twenty books' cuts (the scansion in
+    # kannada-g7 ch08, `ಕೋ|ಳಿ|ಕೂ|ಗಿ|ತು`) or spaced on both 206 times (`ನಿಂತಿರುವೆ | ರಾಮಾ`), and
+    # against those stand 16 half-spaced: 13 `word| word` (`ಅಮ್ಮ| ಅಯ್ಯ` in a list whose other
+    # pipes are spaced on both sides, `ಜಮೀನಿತ್ತು| ಬ್ರಿಟಿಷರ`) and 3 `word |word`
+    # (`ನೆಂತು |ಸೈರಿಸ`, `ಬಿರಿದು |ಸುತ್ತ|`), with `ರುಷವು |ನಿನಗುಂ| ಟೆಂದು` carrying both halves in
+    # one line. A mark joining two words cannot be spaced on one side only, so the gap closes;
+    # no letter is added or dropped. The double pipe is untouched: a verse-end or verse-number
+    # `||` never has a Kannada letter tight against the single pipe these rules reach, so
+    # `||2||` and the spaced `||` at a line's end stand as printed. The 16 word forms are
+    # overrides in work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])\| (?=[\u0C80-\u0CFF])', '|', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF]) \|(?=[\u0C80-\u0CFF])', '|', text)
     # A quotation mark facing the wrong way is the same glyph set in its other dress, and its place
     # says which end it is: in the twenty books' cuts 3,169 `‘` sit tight before a Kannada letter and
     # 3,077 `’` tight after one, 1,489 `“` before and 810 `”` after, and the double opening mark is
