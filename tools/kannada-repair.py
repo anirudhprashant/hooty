@@ -643,6 +643,27 @@ def tidy(text):
     # no letter; the sixteen word forms are overrides in work/qa/kannada-overrides.json for page text.
     text = re.sub(r'((?<![\u0C80-\u0CFF.])[\u0C80-\u0CFF]{4,})([.?:])(?=[\u0C80-\u0CFF]{3})', r'\1\2 ', text)
     text = re.sub(r'((?<![\u0C80-\u0CFF.])[\u0C80-\u0CFF]{3,})(,)(?=[\u0C80-\u0CFF]{3})', r'\1\2 ', text)
+    # The same dropped space stands beside four other printed marks, and each mark's other side
+    # proves it: a list bullet is spaced from its first word 161 times in the twenty books' cuts
+    # and glued once (`•ಸಂಯುಕ್ತಾಕ್ಷರದ`, in a chapter whose other four bullets are spaced); the
+    # analogy mark `::` is spaced on both sides 41 times and glued to the word before it twice
+    # (`ಮಾತಾ: ತಾಯಿ:: ಪಿತ:`, items 3 and 4 of an exercise whose items 1 and 2 print
+    # `ಅಮರಾವತಿ :: ಕೇರಳ:`); the list intro `:-` is spaced from the word after it 86 times and
+    # glued three times, all in kannada-sl-g4 (`ಸಾಮರ್ಥ್ಯ:-ಪರಿಚಿತ`, `ಮಾದರಿ:-ಹಣ್ಣು`), a book
+    # whose other sixteen `:-` are spaced after; and an opening `“` follows a space before a
+    # Kannada word 1,096 times and stands glued to the speaker's name twice
+    # (`ಅಧ್ಯಾಪಕರು“ಉತ್ತರನ`, `ಟೀಚರ್“ಯಾಕಿರಲಿಲ್ಲ`, in a chapter that also prints
+    # `ಕೇಳಿದ “ನಮ್ಮ` and `ಸಿಂಧು “ಅದನ್ನು`). None of these marks is part of a word, so restoring
+    # the space adds and drops no letter. The guards keep the printed tight forms out: `::`
+    # needs a spaced Kannada word after it, so a verse-end mark is untouched; the single
+    # opening quote glued to a stem (`ದಿಂದ‘ಳ’`, `ವಿದ್ಯಾಗಿರಿಯ‘ಹೂಮನೆ’ಯಲ್ಲಿ`) is a title
+    # inside its word and is not reached; and `:-` before the mark is left as printed, tight
+    # 46 times and spaced 51, because only the side after it is always spaced. The eight word
+    # forms are overrides in work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'•(?=[\u0C80-\u0CFF])', '• ', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])::(?= [\u0C80-\u0CFF])', ' ::', text)
+    text = re.sub(r':-(?=[\u0C80-\u0CFF])', ':- ', text)
+    text = re.sub(r'(?<=[\u0C80-\u0CFF])“(?=[\u0C80-\u0CFF])', ' “', text)
     # A quotation mark facing the wrong way is the same glyph set in its other dress, and its place
     # says which end it is: in the twenty books' cuts 3,169 `‘` sit tight before a Kannada letter and
     # 3,077 `’` tight after one, 1,489 `“` before and 810 `”` after, and the double opening mark is
