@@ -687,3 +687,19 @@ JSON diff scope: only activities[0] body differs (one paragraph break, one phras
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide), #569 checkpoint reveal and older open defects; #623 is a design hook photo.
 
+
+## Terry drop 2027-01-01-fix-science-g9 - 2027-01-01T12:20:22Z (commit 26955a70)
+files: work/science-g9/ch02/ship/1.json
+# Fix #569 — science-g9 ch2-l1 checkpoint now says microscopes let us see tiny structures
+Changed one card only: `ch2-l1-a1` ("Cells Are the Basics of Life") in `work/science-g9/ch02/ship/1.json`; no other activity differs, count stays 9.
+Before: hook/checkpoint asked "How can we see the tiny building blocks of life?" and revealed "All living organisms are made of cells. A cell is the basic level where life exists. Bacteria and yeast have only one cell." — no microscope, no seeing.
+After: a1's body splits into two paragraphs before "Microscopes help us see tiny structures clearly."; every original sentence is kept verbatim, in order, no new wording.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before prompt/answer/points matched the live pack exactly (123-char reveal).
+After answer is the 101-character "Microscopes help us see tiny structures clearly. Electron microscopes use electrons instead of light."; tick points unchanged (cells, basic level of life, microscopes).
+Looked at: live pack `science-g9-ch2-l1-chk` still carries the cells-only reveal, so #569 is live as filed; it is next after the collected #570 drop, with #589/#580 left as lesson-wide work for teach.
+No new fact, number or unit; no `work/plain/science-g9.json` exists to override the wording.
+English check: `english-scan.py --self-test` passes (0 wrong, rc 0).
+JSON diff scope: only activities[0] body differs (one paragraph break); old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide) and older open defects; #623 is a design hook photo.
+
