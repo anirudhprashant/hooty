@@ -655,3 +655,35 @@ JSON diff scope: only activities[0] body differs (one added paragraph); old file
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide) and older open defects; #623 is a design hook photo.
 
+
+## Terry drop 2026-12-31-fix-mathematics-g5 - 2027-01-01T00:20:20Z (commit 1e648146)
+files: work/mathematics-g5/ch01/ship/2.json
+# Fix #572 — mathematics-g5 ch1-l2 checkpoint now says how commas help: they break a number into parts
+Changed one card only: `ch1-l2-a1` ("The TTh Column") in `work/mathematics-g5/ch01/ship/2.json`; no other activity differs, count stays 8.
+Before: hook/checkpoint asked "How can commas make really big numbers easier to read?" and revealed "Ten Hundreds make one Thousand. Ten Thousands make Ten Thousand. A comma helps us read large numbers easily." — it never said how.
+After: a1 gains its own paragraph, "Commas make big numbers easier to read by breaking them into parts: in 56,491, the comma separates 56 thousand from 491."; every original sentence is kept verbatim, in order.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before prompt/answer matched the live pack exactly (108-char reveal).
+After answer is the 120-character sentence above; tick points unchanged (TTh, comma helps, place value columns).
+Looked at: live pack `mathematics-g5-ch1-l2-chk` still carries the assertion-only reveal, so #572 is live as filed; it is next after the collected #579 drop, with #589 and #580 left as lesson-wide work for teach.
+No new fact or number: a6 in the same lesson already reads 56,491 as fifty-six thousand four hundred ninety-one and explains it as 56 then 491; no `work/plain/mathematics-g5.json` exists to override the wording.
+English check: `english-scan.py --self-test` passes (0 wrong, rc 0).
+JSON diff scope: only activities[0] body differs (one added paragraph); old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide), #570/#569 checkpoint reveals and older open defects; #623 is a design hook photo.
+
+
+## Terry drop 2027-01-01-fix-hindi-g7 - 2027-01-01T00:20:22Z (commit d98e42cf)
+files: work/hindi-g7/ch02/ship/1.json
+# Fix #570 — hindi-g7 ch2-l1 checkpoint now answers what happened when the brothers took their father's advice
+Changed one card only: `ch2-l1-a1` ("पिता की सलाह") in `work/hindi-g7/ch02/ship/1.json`; no other activity differs, count stays 8.
+Before: hook/checkpoint asked "क्या हुआ था जब भाइयों ने पिता की सलाह मानी?" and revealed "पिता ने भाइयों को बताया कि सोना-चाँदी से बढ़कर तेज़ दिमाग़ है।" — the advice itself, not what followed it.
+After: a1's body splits into two paragraphs after the advice, and the second opens "भाइयों ने पिता की सलाह मान ली और भोजन के लिए काम करने का निश्चय किया।" ("यह बात" → "पिता की सलाह"); every other sentence is kept verbatim, in order.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before prompt/answer/points matched the live pack exactly (62-char reveal).
+After answer is the 128-character "भाइयों ने पिता की सलाह मान ली और भोजन के लिए काम करने का निश्चय किया। वे पहाड़ों की कठिन यात्रा से बड़े शहर के पड़ोस में पहुँचे।"; tick points unchanged.
+Looked at: live pack `hindi-g7-ch2-l1-chk` still carries the advice-only reveal, so #570 is live as filed; it is next after the pending #572 drop, with #589/#580 left as lesson-wide work for teach.
+No new fact, number or unit: सलाह, मान, भोजन, निश्चय and the journey sentence are a1's own words (src ch2 p.14); no `work/plain/hindi-g7.json` exists to override the wording.
+Hindi checks: `hindi-scan.py --live --book hindi-g7` and the same scan on a simulated fixed pack/glossary both print "nothing to fix, total: 0 lessons" (rc 0); `text-gate.py --self-test` fails rc 1 on unmodified main copies (दसूरी/दनिया matcher cases) — pre-existing, gate untouched.
+JSON diff scope: only activities[0] body differs (one paragraph break, one phrase); old file re-dump is byte-identical, so formatting is preserved.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide), #569 checkpoint reveal and older open defects; #623 is a design hook photo.
+

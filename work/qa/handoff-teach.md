@@ -552,3 +552,18 @@ files: work/science-g7/ch12/deep.json, work/science-g7/ch12/ship/3.json, work/sc
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — science-g7 ch01-ch11 still leak (live ch01 36, ch06 34 worst; ch04 next smallest at 9); next teach pass can take ch04 the same way.
 
+
+## Terry drop 2027-01-01-teach-science-g7 - 2027-01-01T00:20:22Z (commit d98e42cf)
+files: work/science-g7/ch04/deep.json, work/science-g7/ch04/ship/1.json, work/science-g7/ch04/ship/3.json, work/science-g7/ch04/ship/6.json
+# teach — 2027-01-01-teach-science-g7 (#16 tone leak, ch04 only)
+- Queue head #16; science-g7 ch12 cleared last pass, ch04 was next smallest at 9 live. One pass = one chapter.
+- Changed 4 files: work/science-g7/ch04/deep.json, ship/1.json, ship/3.json, ship/6.json. 11 questions repaired (7 deep incl. 3 case extras, 4 ship); prompts, answers, key text and option counts unchanged. Ship/2, ship/4, ship/5 and boss scanned, 0 leaks, not in drop.
+- Before: distractors carried only/every/without while the key had none, e.g. "It reacts with the water only and not with oxygen", "Every material conducts electricity equally well", "An alloy mixes only non-metals with others".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "It reacts with the water and leaves the oxygen in the air alone", "Materials conduct electricity equally well, metal or not", "An alloy mixes non-metals together, with no metal in it"; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in two touched deep questions (dry-air gate case, alloy samples) that described a different option than the one they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch04 ship+deep sources: 11 leaking MCQs of 52 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.24; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch04 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — science-g7 ch01-ch03, ch05-ch11 still leak (live ch01 36, ch06 34 worst per handoff); next teach pass can take the next smallest chapter the same way.
+
