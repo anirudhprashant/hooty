@@ -13752,20 +13752,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A child says a list is a useful number system, but it stops after the last count. What is wrong?",
+         "prompt": "A child says a list that stops after the last count is a useful number system. What is wrong?",
          "options": [
+          "It cannot use names for the counted things.",
           "It cannot have a standard order for its symbols.",
-          "It cannot provide the unending sequence a useful system needs.",
-          "It cannot use physical objects as number symbols.",
-          "It cannot use names for the counted things."
+          "It cannot give the unending sequence a system needs.",
+          "It cannot use physical objects as number symbols."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "It cannot use physical objects as number symbols.": "Physical objects can be used in a number system.",
-          "It cannot use names for the counted things.": "Names can be used in a number system.",
-          "It cannot have a standard order for its symbols.": "A fixed order alone is not enough because the sequence must also continue."
+          "It cannot have a standard order for its symbols.": "A list can have a fixed order; the fault is that it ends.",
+          "It cannot use physical objects as number symbols.": "Objects can serve as symbols; stopping is the real problem.",
+          "It cannot use names for the counted things.": "Names can be used; the sequence must also never run out."
          },
-         "explanation": "A useful number system must provide an unending standard sequence.",
+         "explanation": "The list fails because a useful number system must give an unending standard sequence, so counting can always continue; a list that stops leaves larger counts with no symbol.",
          "f": [
           "2.7",
           "2.8",
@@ -30173,17 +30173,17 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): A number divisible by 6 is also divisible by 3.\nReason (R): A number is divisible by 6 when it is divisible by both 2 and 3.",
+         "prompt": "Assertion (A): A number divisible by 6 is also divisible by 3. Reason (R): A number is divisible by 6 when it is divisible by both 2 and 3.",
          "options": [
-          "A is false but R is true.",
-          "A is true but R is false.",
-          "Both A and R are true, and R is the correct explanation of A.",
-          "Both A and R are true, but R is not the correct explanation of A."
+          "Both are true, but R does not explain A.",
+          "Both are true, and R explains A.",
+          "A is false, but R is true.",
+          "A is true, but R is false."
          ],
-         "answer": 2,
-         "explanation": "Both statements are true, and the reason explains the assertion.",
+         "answer": 1,
+         "explanation": "Both statements are true and the reason explains the assertion because divisibility by 6 already requires divisibility by 3, so any number divisible by 6 must also divide by 3.",
          "anchor": "mathematics-g8-ch5-l2-a1",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -43119,7 +43119,7 @@
          ],
          "prompt": "The percentage 25% means 25 out of every 100.",
          "answer": true,
-         "explanation": "Yes, this shows what 25% means.",
+         "explanation": "This is true because a percentage counts parts out of every 100, so 25% is exactly 25 parts out of each 100 parts of the whole.",
          "src": [
           {
            "ch": 8,
@@ -49347,20 +49347,20 @@
           "case"
          ],
          "context": "At a school review, Eesha’s English score was 84% and her Science score was 87.5%. The teacher reminds everyone that comparisons are easier when the maximum marks are the same and that both scores should be converted into percentages. At the theatre, footfall decreased by 60, a decrease of 37.5%, while the price of tomatoes increased by ₹12. A product label is checked to ensure that the percentages of all ingredients add up to 100%.",
-         "prompt": "If the ingredient percentages on a product label do not add up to 100%, what should be done?",
+         "prompt": "The ingredient percentages on a product label do not add up to 100%. What should be done?",
          "options": [
-          "Leave them unchanged because every ingredient should still be listed.",
-          "Change one percentage without checking whether the total becomes 100%.",
-          "Ignore the total because each ingredient percentage is separate.",
-          "Recheck the ingredient percentages and correct them until their total is 100%."
+          "Change one percentage without checking the new total.",
+          "Ignore the total, since each percentage stands alone.",
+          "Recheck and correct the percentages until they total 100%.",
+          "Leave them unchanged, since every ingredient is listed."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "Leave them unchanged because every ingredient should still be listed.": "Listing every ingredient does not correct an incorrect total.",
-          "Change one percentage without checking whether the total becomes 100%.": "One change may still leave the percentages without the required total.",
-          "Ignore the total because each ingredient percentage is separate.": "The percentages must be considered together."
+          "Leave them unchanged, since every ingredient is listed.": "Listing every ingredient does not fix a total that is not 100%.",
+          "Change one percentage without checking the new total.": "An unchecked change may still leave the total away from 100%.",
+          "Ignore the total, since each percentage stands alone.": "The percentages share one whole, so they must be considered together."
          },
-         "explanation": "All ingredient percentages must add up to 100%.",
+         "explanation": "The percentages must be rechecked and corrected because all the ingredients together make the whole product, so their percentages have to add up to 100% and no other total.",
          "anchor": "mathematics-g8-ch8-l4-a0",
          "focus": -1
         },
@@ -56627,18 +56627,18 @@
          ],
          "prompt": "One shop mixes rice and urad dal at 2 : 1. Another shop uses a different local proportion. Must the second shop be wrong?",
          "options": [
-          "Yes; changing any local ratio always ruins the mixture.",
-          "Yes; every mixture must keep the rice ratio 2 : 1.",
+          "No; local proportions can vary from place to place.",
           "No; rice and urad dal must always use equal amounts.",
-          "No; local rice and urad dal proportions can vary by place."
+          "Yes; every mixture must keep the rice ratio 2 : 1.",
+          "Yes; changing any local ratio always ruins the mixture."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "No; rice and urad dal must always use equal amounts.": "This wrongly says that every place must use equal amounts.",
-          "Yes; every mixture must keep the rice ratio 2 : 1.": "This wrongly makes 2 : 1 fixed for every place.",
-          "Yes; changing any local ratio always ruins the mixture.": "This wrongly says that every ratio change ruins the mixture."
+          "Yes; changing any local ratio always ruins the mixture.": "A different local proportion can still be used; it does not always ruin the mix.",
+          "Yes; every mixture must keep the rice ratio 2 : 1.": "That makes 2 : 1 fixed everywhere, but proportions vary by place.",
+          "No; rice and urad dal must always use equal amounts.": "Equal amounts would be another fixed rule, which is also not required."
          },
-         "explanation": "The proportion can vary from place to place.",
+         "explanation": "The second shop need not be wrong because the proportion of rice to urad dal can vary from place to place, so 2 : 1 is one local choice, not a rule for every shop.",
          "f": [
           "1.2",
           "1.3",
@@ -57792,20 +57792,20 @@
           "deep",
           "distinguish"
          ],
-         "prompt": "A road has extra bends, but the ground places are fixed. Which distance should the map ratio use?",
+         "prompt": "A road between two places has extra bends, but the places themselves are fixed. Which distance should the map ratio use?",
          "options": [
-          "The number printed beside the map ratio.",
-          "The longer distance along the road.",
-          "The distance drawn on a classroom sketch.",
-          "The geographical distance between the places."
+          "The geographical distance between the two places.",
+          "The longer distance travelled along the bent road.",
+          "The distance drawn on a classroom sketch map.",
+          "The number printed beside the map ratio itself."
          ],
-         "answer": 3,
+         "answer": 0,
          "why": {
-          "The longer distance along the road.": "This confuses road distance with geographical distance.",
-          "The distance drawn on a classroom sketch.": "A classroom sketch does not show the actual ground distance.",
-          "The number printed beside the map ratio.": "The printed number gives the scale, not the distance."
+          "The number printed beside the map ratio itself.": "The printed number gives the scale, not a distance between places.",
+          "The longer distance travelled along the bent road.": "Road distance grows with bends, but the places stay where they are.",
+          "The distance drawn on a classroom sketch map.": "A sketch distance is not the actual ground distance the ratio compares."
          },
-         "explanation": "A map ratio finds the actual geographical ground distance.",
+         "explanation": "The map ratio uses the geographical distance because it compares the map distance with the actual ground distance between the fixed places, not with the longer route along a bending road.",
          "f": [
           "2.3",
           "2.4",
@@ -59504,8 +59504,8 @@
          "answers": [
           "4"
          ],
-         "hint": "Divide the whole by the sum.",
-         "explanation": "Dividing the whole by the ratio-term sum gives 4.",
+         "hint": "Share the whole into equal parts.",
+         "explanation": "The answer is 4 because dividing 12 by the ratio-term sum of 3 shares the whole into 3 equal parts, and each part is worth 4.",
          "derived": [
           "12 ÷ 3 = 4"
          ],
@@ -62011,15 +62011,15 @@
           "exam",
           "assertion"
          ],
-         "prompt": "Assertion (A): Viswanath's 6 : 3 ratio and Puneet's 4 : 2 ratio are proportional.\nReason (R): Their cross-products are both 12.",
+         "prompt": "Assertion (A): The ratios 6 : 3 and 4 : 2 are proportional. Reason (R): Their cross-products are both 12.",
          "options": [
-          "Both A and R are true, and R is the correct explanation of A.",
-          "Both A and R are true, but R is not the correct explanation of A.",
-          "A is false but R is true.",
-          "A is true but R is false."
+          "Both are true, and R explains A.",
+          "Both are true, but R does not explain A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
          ],
          "answer": 0,
-         "explanation": "The equal cross-products show that the two ratios are proportional.",
+         "explanation": "Both statements are true and the reason explains the assertion because equal cross-products are the test for proportional ratios, and here both cross-products come to the same value, 12.",
          "anchor": "mathematics-g8-ch10-l1-a1",
          "focus": 2
         },
@@ -62928,13 +62928,13 @@
          ],
          "prompt": "What makes a fractal self-similar?",
          "options": [
-          "The shape has only one square hole.",
-          "The shape has eight remaining squares.",
-          "The shape is found only in trees.",
-          "The shape has similar patterns inside itself."
+          "The shape has eight remaining squares in it.",
+          "The shape has similar patterns inside itself.",
+          "The shape is found only in trees in nature.",
+          "The shape has only one square hole inside it."
          ],
-         "answer": 3,
-         "explanation": "Self-similarity means similar patterns appear within the same shape.",
+         "answer": 1,
+         "explanation": "A fractal is self-similar because similar patterns appear inside the shape itself at smaller sizes, so parts of the shape repeat the pattern of the whole shape.",
          "src": [
           {
            "ch": 11,
@@ -62942,9 +62942,9 @@
           }
          ],
          "why": {
-          "The shape has only one square hole.": "One removed square is only the first step; the same removal is repeated on each of the eight squares.",
-          "The shape is found only in trees.": "Trees are one example, since similar patterns also occur in clouds, coastlines, mountains and lightning.",
-          "The shape has eight remaining squares.": "Eight squares is just what remains after the first removal; self-similarity means similar patterns appear inside the shape."
+          "The shape has only one square hole inside it.": "One hole is only a first step; the pattern must repeat inside the shape.",
+          "The shape has eight remaining squares in it.": "Eight squares describes one stage, not the repeating pattern itself.",
+          "The shape is found only in trees in nature.": "Trees are one example; self-similarity is about the repeating pattern."
          },
          "anchor": "mathematics-g8-ch11-l1-a1",
          "focus": 0
@@ -63615,7 +63615,7 @@
          "title": "Where Does the Procedure Repeat?",
          "prompt": "The Sierpinski Triangle repeats its procedure only on the central triangle.",
          "answer": false,
-         "explanation": "It repeats the procedure on the three remaining triangles.",
+         "explanation": "This is false because the central triangle is removed, and the procedure is repeated on the three remaining corner triangles, so the pattern keeps growing inside each of them.",
          "src": [
           {
            "ch": 11,
@@ -63720,20 +63720,20 @@
           "deep",
           "spot flaw"
          ],
-         "prompt": "A child says all four identical triangles should stay. What is wrong?",
+         "prompt": "A child says all four identical triangles should stay in the Sierpinski Triangle step. What is wrong?",
          "options": [
-          "Keep all four triangles and make no hole.",
-          "Remove all four triangles and begin again.",
-          "Remove the central triangle and keep the three corners.",
-          "Keep the central triangle and repeat on the corners."
+          "Keep the central triangle, repeat on the corners.",
+          "Remove the central triangle, keep the three corners.",
+          "Keep all four triangles and make no hole at all.",
+          "Remove all four triangles and begin again instead."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Keep the central triangle and repeat on the corners.": "This keeps the central triangle, but it must be removed.",
-          "Remove all four triangles and begin again.": "This wrongly removes the three triangles that should remain.",
-          "Keep all four triangles and make no hole.": "This keeps all four triangles, so no central triangle is removed."
+          "Keep all four triangles and make no hole at all.": "Keeping all four makes no hole, so the pattern never starts.",
+          "Remove all four triangles and begin again instead.": "The three corner triangles must stay; only the central one goes.",
+          "Keep the central triangle, repeat on the corners.": "The central triangle is the one removed, not the one kept."
          },
-         "explanation": "The central triangle is removed, leaving three remaining triangles.",
+         "explanation": "The central triangle is removed because the step keeps only the three corner triangles, so keeping all four would leave no hole and the repeating pattern would never begin.",
          "f": [
           "2.1",
           "2.3"
@@ -64886,20 +64886,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "One solid shows circular and triangular profiles from two views. What does this show?",
+         "prompt": "One solid looks circular from one viewpoint and triangular from another. What does this show?",
          "options": [
-          "The solid changes into a different solid between views.",
           "The material must change between the two views.",
+          "The same solid has different profiles from different viewpoints.",
           "The two views must show two separate solids.",
-          "The same solid has different profiles from different viewpoints."
+          "The solid changes into a different solid between views."
          ],
-         "answer": 3,
+         "answer": 1,
          "why": {
-          "The solid changes into a different solid between views.": "This wrongly mistakes a profile change for a solid change.",
-          "The two views must show two separate solids.": "This wrongly assumes two views need two different solids.",
-          "The material must change between the two views.": "This wrongly connects different profiles to changed material."
+          "The solid changes into a different solid between views.": "The solid stays the same; only the viewpoint, and so the outline, changes.",
+          "The material must change between the two views.": "A profile is an outline, so changing it needs a new viewpoint, not new material.",
+          "The two views must show two separate solids.": "One solid viewed from different directions can give both outlines."
          },
-         "explanation": "One solid can have different profiles.",
+         "explanation": "The same solid can show different profiles because the outline you see depends on the direction you look from, so a circular view and a triangular view need not mean two solids.",
          "f": [
           "3.4",
           "3.7"
@@ -65935,20 +65935,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A toy tent has two congruent triangular ends. Its other faces are parallelograms. Which choice classifies it correctly?",
+         "prompt": "A toy tent has two congruent triangular ends, and its other faces are parallelograms. How is it classified?",
          "options": [
-          "It is a prism because its opposite ends are congruent polygons.",
-          "It is a pyramid because it has a point outside a base.",
-          "It is a cube because its opposite ends are both squares.",
-          "It is a tetrahedron because its one base is triangular."
+          "A prism, because its opposite ends are congruent polygons.",
+          "A pyramid, because it has a point outside a base.",
+          "A cube, because its opposite ends are both squares.",
+          "A tetrahedron, because its one base is triangular."
          ],
          "answer": 0,
          "why": {
-          "It is a pyramid because it has a point outside a base.": "This confuses a pyramid’s outside point with a prism’s opposite faces.",
-          "It is a cube because its opposite ends are both squares.": "This wrongly thinks two square faces are enough to make a cube.",
-          "It is a tetrahedron because its one base is triangular.": "This wrongly thinks one triangular base is enough to make a tetrahedron."
+          "A pyramid, because it has a point outside a base.": "A pyramid has a point outside its base; this tent has two matching ends instead.",
+          "A cube, because its opposite ends are both squares.": "The ends here are triangles, not squares, so it cannot be a cube.",
+          "A tetrahedron, because its one base is triangular.": "This solid has two triangular ends, not just one triangular base."
          },
-         "explanation": "The toy has congruent polygons as opposite faces.",
+         "explanation": "It is a prism because a prism has congruent polygons as opposite faces, and this tent has two congruent triangular ends joined by parallelogram faces, which matches that description exactly.",
          "f": [
           "4.7",
           "4.8",
@@ -68285,20 +68285,20 @@
           "case"
          ],
          "context": "A school project asks a student to show how a solid becomes a flat net and how a shortest surface path is found. The student unfolds a cube, compares its possible arrangements, and then studies a cone. One cube arrangement is rotated and another is flipped. The student wonders whether these are different nets and how to trace the shortest route across the unfolded surfaces.",
-         "prompt": "The student rotates one cube net and flips another. How should the two nets be counted?",
+         "prompt": "A student rotates one cube net and flips another copy of it. How should the two drawings be counted?",
          "options": [
-          "Treat them as one net, because a rotation or a flip does not create a different cube net.",
-          "Treat them as different nets because they show different positions for the faces.",
-          "Treat them as one net only when the cube is flipped, but not when it is rotated.",
-          "Treat them as two nets, because every changed drawing counts separately."
+          "As one net, since turning or flipping keeps the same net.",
+          "As two nets, since every changed drawing counts again.",
+          "As one net only for a flip, but not for a rotation.",
+          "As different nets, since the faces sit in new positions."
          ],
          "answer": 0,
          "why": {
-          "Treat them as two nets, because every changed drawing counts separately.": "This wrongly treats equivalent arrangements as separate nets.",
-          "Treat them as one net only when the cube is flipped, but not when it is rotated.": "This wrongly leaves rotated arrangements outside the rule.",
-          "Treat them as different nets because they show different positions for the faces.": "This wrongly counts visual changes as different nets."
+          "As different nets, since the faces sit in new positions.": "The faces move on the page, but their joins to each other do not change.",
+          "As one net only for a flip, but not for a rotation.": "Rotation is covered by the same rule as flipping; neither makes a new net.",
+          "As two nets, since every changed drawing counts again.": "A changed drawing is not a new net when the face joins are unchanged."
          },
-         "explanation": "This correctly applies the rotation-and-flip rule.",
+         "explanation": "They count as one net because rotating or flipping a drawing does not change which faces join which, so the arrangement of the cube net stays exactly the same.",
          "anchor": "mathematics-g8-ch11-l5-t1",
          "focus": -1
         },
@@ -69925,20 +69925,20 @@
           "deep",
           "find median"
          ],
-         "prompt": "Cards show 3, 7, and 8. Which is middle after sorting?",
+         "prompt": "Cards show 3, 7 and 8. After sorting them from smallest to largest, which card is in the middle?",
          "options": [
           "3",
           "5",
-          "8",
-          "7"
+          "7",
+          "8"
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "3": "3 comes first after sorting.",
-          "5": "5 comes from averaging another pair.",
-          "8": "8 comes last after sorting."
+          "3": "Three is the smallest card, so it comes first, not in the middle.",
+          "5": "Five is not on any card; the middle must be one of the given values.",
+          "8": "Eight is the largest card, so it comes last, not in the middle."
          },
-         "explanation": "7 is the middle value after sorting.",
+         "explanation": "The middle card is 7 because sorting gives 3, then 7, then 8, so 7 has one card below it and one card above it.",
          "f": [
           "1.2"
          ],
@@ -71346,7 +71346,7 @@
          "title": "Largest or Middle?",
          "prompt": "The median is always the largest value in ordered data.",
          "answer": false,
-         "explanation": "The median is the middle value, not the largest value.",
+         "explanation": "This is false because the median is the middle value of ordered data, with values below it and above it, so it cannot be the largest value unless all values are equal.",
          "src": [
           {
            "ch": 12,
@@ -80567,8 +80567,8 @@
          "answers": [
           "44"
          ],
-         "hint": "Add the two numbers.",
-         "explanation": "Adding 31 and 13 gives 44.",
+         "hint": "Add the tens and the ones separately.",
+         "explanation": "The answer is 44 because adding 31 and 13 gives 4 tens and 4 ones, so the total is 44, which reads the same forwards and backwards.",
          "src": [
           {
            "ch": 13,
@@ -81303,18 +81303,18 @@
          ],
          "prompt": "The difference between 47 and 74 is 27, which divides evenly by 9. What can we safely conclude?",
          "options": [
+          "The fact proves that 74 is divisible by 9 itself.",
           "The fact proves both numbers are divisible by 9.",
           "Only the difference is known to be divisible by 9.",
-          "The fact proves that 47 is divisible by 9.",
-          "The fact proves that 74 is divisible by 9."
+          "The fact proves that 47 is divisible by 9 itself."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "The fact proves that 47 is divisible by 9.": "It wrongly treats a fact about the difference as a fact about 47.",
-          "The fact proves that 74 is divisible by 9.": "It wrongly treats a fact about the difference as a fact about 74.",
-          "The fact proves both numbers are divisible by 9.": "It wrongly applies the difference fact to both separate numbers."
+          "The fact proves both numbers are divisible by 9.": "A divisible difference does not make each number divisible by 9.",
+          "The fact proves that 47 is divisible by 9 itself.": "The fact concerns 27, not 47 on its own.",
+          "The fact proves that 74 is divisible by 9 itself.": "The fact concerns 27, not 74 on its own."
          },
-         "explanation": "The fact only says that the difference is divisible by 9.",
+         "explanation": "Only the difference is known to be divisible by 9 because the fact is about 27, the gap between the numbers, and a fact about a difference says nothing about each number alone.",
          "f": [
           "6.2",
           "6.3",
@@ -82329,8 +82329,8 @@
          "answers": [
           "28"
          ],
-         "hint": "Use length multiplied by width.",
-         "explanation": "Good work! The rectangle contains 28 unit squares.",
+         "hint": "Multiply the length by the width.",
+         "explanation": "The answer is 28 because the rectangle has 7 unit squares along its length and 4 rows of them, so 7 multiplied by 4 gives 28 unit squares in all.",
          "src": [
           {
            "ch": 14,
@@ -82504,20 +82504,20 @@
           "deep",
           "calculate area"
          ],
-         "prompt": "An artist draws a 7 cm by 4 cm rectangle. It contains 28 unit squares. What is its area?",
+         "prompt": "An artist draws a 7 cm by 4 cm rectangle containing 28 unit squares. What is its area?",
          "options": [
-          "7 square centimetres",
-          "28 square centimetres",
           "4 square centimetres",
-          "24 square centimetres"
+          "7 square centimetres",
+          "24 square centimetres",
+          "28 square centimetres"
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "24 square centimetres": "This mistake uses 24 instead of 28.",
-          "7 square centimetres": "This mistake uses the length instead of the whole area.",
-          "4 square centimetres": "This mistake uses the width instead of the whole area."
+          "7 square centimetres": "That uses only the length, not all the unit squares inside.",
+          "4 square centimetres": "That uses only the width, not all the unit squares inside.",
+          "24 square centimetres": "That count is too few; the rectangle holds 28 unit squares."
          },
-         "explanation": "The 28 unit squares give an area of 28 square centimetres.",
+         "explanation": "The area is 28 square centimetres because the rectangle contains 28 unit squares and each unit square covers one square centimetre, so counting them gives the whole area.",
          "f": [
           "1.3",
           "1.4",

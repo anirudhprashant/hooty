@@ -1009,20 +1009,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A student writes (aq) after magnesium in an equation. But the magnesium is a solid strip. It is not mixed into water. What is the flaw in his writing?",
+         "prompt": "In an equation, a solid magnesium strip is written with (aq) after it, though it is not dissolved in water. What should be written instead?",
          "options": [
-          "Magnesium is a gas, so it should be marked (g).",
-          "Magnesium should have no symbol at all after it.",
           "Magnesium is a solid, so it should be marked (s).",
+          "Magnesium has no state, so it needs no mark.",
+          "Magnesium is a gas, so it should be marked (g).",
           "Magnesium is a liquid, so it should be marked (l)."
          ],
-         "answer": 2,
+         "answer": 0,
          "why": {
-          "Magnesium is a gas, so it should be marked (g).": "Wrong: thinks magnesium is a gas, but a magnesium strip is clearly a solid.",
-          "Magnesium is a liquid, so it should be marked (l).": "Wrong: thinks magnesium is a liquid, but a magnesium strip is clearly a solid.",
-          "Magnesium should have no symbol at all after it.": "Wrong: thinks solids get no symbol, but every physical state has its own symbol."
+          "Magnesium is a gas, so it should be marked (g).": "A magnesium strip is a solid, not a gas, so (g) does not fit.",
+          "Magnesium is a liquid, so it should be marked (l).": "A magnesium strip is a solid, not a liquid, so (l) does not fit.",
+          "Magnesium has no state, so it needs no mark.": "Every physical state has its own symbol, and a solid is marked (s)."
          },
-         "explanation": "Right: (aq) means dissolved in water, but solid magnesium should be marked (s).",
+         "explanation": "“Magnesium is a solid, so it should be marked (s).” is correct because (aq) means dissolved in water, while this magnesium strip is a solid and solids take the symbol (s).",
          "f": [
           "2.12",
           "2.13"
@@ -4731,20 +4731,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "A liquid tastes bitter. Amit puts a drop of it on red litmus paper. What will happen?",
+         "prompt": "A bitter-tasting liquid is dropped on red litmus paper. What colour change should Amit expect to see?",
          "options": [
-          "The paper turns red.",
-          "The paper turns blue.",
-          "The paper loses its colour.",
-          "The paper turns purple."
+          "The paper loses all its colour.",
+          "The paper turns red at once.",
+          "The paper turns purple at once.",
+          "The paper turns blue at once."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The paper turns red.": "Wrong. He thinks all liquids turn litmus red, but only acids do that.",
-          "The paper turns purple.": "Wrong. He thinks litmus always turns purple, but bases turn it blue.",
-          "The paper loses its colour.": "Wrong. He thinks litmus fades, but bases change red litmus to blue."
+          "The paper turns red at once.": "Turning litmus red is what acids do, not bitter bases.",
+          "The paper loses all its colour.": "Litmus does not simply fade here; a base changes its colour to blue.",
+          "The paper turns purple at once.": "The expected change with a base is red litmus turning blue, not purple."
          },
-         "explanation": "Right. Bitter things are bases, and bases turn red litmus blue.",
+         "explanation": "“The paper turns blue at once.” is correct because a bitter taste points to a base, and bases turn red litmus paper blue when a drop is placed on it.",
          "f": [
           "1.2"
          ],
@@ -6177,20 +6177,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "Two acids are tested. Acid A gives many H+ ions in water. Acid B gives only a few H+ ions. Which acid is the strong acid, and why?",
+         "prompt": "Acid A gives many H+ ions in water, while Acid B gives only a few H+ ions. Which acid is strong, and why?",
          "options": [
-          "Acid A, because strong acids are always safe to touch.",
-          "Acid B, because fewer ions always mean more strength.",
-          "Acid B, because weak acids taste stronger.",
+          "Acid A, because strong acids are safe to touch.",
+          "Acid B, because weak acids always taste stronger.",
+          "Acid B, because fewer H+ ions mean more strength.",
           "Acid A, because more H+ ions make an acid strong."
          ],
          "answer": 3,
          "why": {
-          "Acid B, because weak acids taste stronger.": "This confuses strength with taste; strength depends on H+ ions given.",
-          "Acid B, because fewer ions always mean more strength.": "This reverses the rule; fewer ions mean a weaker acid.",
-          "Acid A, because strong acids are always safe to touch.": "The conclusion is right but the reason is wrong; safety is not the rule here."
+          "Acid B, because fewer H+ ions mean more strength.": "This reverses the rule: fewer H+ ions mean a weaker acid.",
+          "Acid B, because weak acids always taste stronger.": "Taste does not decide strength; the number of H+ ions given does.",
+          "Acid A, because strong acids are safe to touch.": "The acid is right but the reason is wrong; safety is not the test of strength."
          },
-         "explanation": "Correct. Acids that give more H+ ions are strong acids.",
+         "explanation": "“Acid A, because more H+ ions make an acid strong.” is correct because acid strength depends on how many H+ ions it gives in water, and Acid A gives many more than Acid B.",
          "f": [
           "4.7"
          ],
@@ -8257,20 +8257,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "Iron and coal are hit with the same hammer. Iron flattens into a thin sheet. Coal breaks into small pieces. Why does iron flatten but coal break?",
+         "prompt": "Iron flattens into a thin sheet under a hammer, but coal breaks into small pieces. Why does iron flatten?",
          "options": [
-          "Iron is sonorous, so it makes a sound when hit.",
+          "Iron has lustre, so shiny things flatten easily.",
           "Coal is ductile, so it cannot change its shape.",
-          "Iron is malleable, so it can be beaten into sheets.",
-          "Iron has lustre, so shining things always flatten."
+          "Iron is sonorous, so it rings when it is hit.",
+          "Iron is malleable, so it can be beaten into sheets."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Iron is sonorous, so it makes a sound when hit.": "Sonorous means making sound, not changing shape when hit.",
-          "Coal is ductile, so it cannot change its shape.": "Ductility is about wires, and coal is not ductile here.",
-          "Iron has lustre, so shining things always flatten.": "Lustre is about shine, not about how a metal behaves when hit."
+          "Iron is sonorous, so it rings when it is hit.": "Sonorous is about making a sound, not about flattening under a hammer.",
+          "Iron has lustre, so shiny things flatten easily.": "Lustre is about shine, not about changing shape when beaten.",
+          "Coal is ductile, so it cannot change its shape.": "Ductility is about drawing into wires, and coal breaking shows it is not malleable."
          },
-         "explanation": "Right: malleability means a metal can be beaten into thin sheets.",
+         "explanation": "“Iron is malleable, so it can be beaten into sheets.” is correct because malleability is the property that lets a metal be beaten into thin sheets instead of breaking into pieces like coal.",
          "f": [
           "1.3"
          ],
@@ -9887,20 +9887,20 @@
           "deep",
           "flaw"
          ],
-         "prompt": "A student melts an ionic compound and finds it conducts electricity. She says: it is the same compound, so the solid must conduct too. But the solid does not conduct. What is wrong with her claim?",
+         "prompt": "A melted ionic compound conducts electricity, but the same compound as a solid does not. What explains this difference?",
          "options": [
-          "Electricity only flows through hot things, never cold.",
+          "Electricity flows only through hot things, never cold.",
+          "The solid has no ions; only the melt has ions.",
           "In the solid the ions are fixed and cannot move.",
-          "Melting destroys the ions, so new ions form.",
-          "The solid has no ions, only the melt has them."
+          "Melting destroys the old ions and makes new ones."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "Melting destroys the ions, so new ions form.": "Melting does not destroy the ions; it only frees them to move.",
-          "The solid has no ions, only the melt has them.": "The same ions are present in both states; only their movement changes.",
-          "Electricity only flows through hot things, never cold.": "Temperature is not the rule; being able to move is what matters."
+          "Melting destroys the old ions and makes new ones.": "Melting does not destroy the ions; it only frees the same ions to move.",
+          "The solid has no ions; only the melt has ions.": "The same ions are present in both states; only their movement changes.",
+          "Electricity flows only through hot things, never cold.": "Heat is not the rule here; whether the ions can move is what matters."
          },
-         "explanation": "Right. Conduction needs moving charges, and solid ions are locked by strong forces.",
+         "explanation": "“In the solid the ions are fixed and cannot move.” is correct because conduction needs moving charges, and in the solid the ions are locked by strong forces, while melting frees them to move.",
          "f": [
           "4.6",
           "4.11",
@@ -13400,20 +13400,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "A carbon chain holds three carbon atoms. The chain has a triple bond, not only single bonds. Arjun writes the name with the ending ane. What is the flaw in Arjun's name?",
+         "prompt": "A three-carbon chain has a triple bond, but Arjun names it with the ending ane. What is wrong with his name?",
          "options": [
-          "The ending ane is wrong, because a double bond needs yne",
-          "The ending ane is wrong, because a triple bond needs yne",
-          "The name is fine, because three carbons always end with ane",
-          "The name is fine, because bonds never change the chain name"
+          "The ending ane is wrong, because a triple bond needs yne.",
+          "The name is fine, because bonds never change names.",
+          "The name is fine, because three carbons always take ane.",
+          "The ending ane is wrong, because a double bond needs yne."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The ending ane is wrong, because a double bond needs yne": "Mixes up the double bond ending with the triple bond ending.",
-          "The name is fine, because three carbons always end with ane": "Thinks carbon count alone fixes the ending, ignoring the bond.",
-          "The name is fine, because bonds never change the chain name": "Thinks bonds play no part in naming, but unsaturation changes the ending."
+          "The name is fine, because bonds never change names.": "Bonds do change the ending when a chain is unsaturated.",
+          "The name is fine, because three carbons always take ane.": "Carbon count alone does not fix the ending; the bond matters too.",
+          "The ending ane is wrong, because a double bond needs yne.": "This mixes up the endings: yne is for a triple bond, as here."
          },
-         "explanation": "Right: an unsaturated chain replaces ane, and a triple bond takes yne.",
+         "explanation": "“The ending ane is wrong, because a triple bond needs yne.” is correct because an unsaturated chain replaces the ane ending, and a triple bond in the chain takes the ending yne instead.",
          "f": [
           "4.10",
           "4.12",
@@ -13434,7 +13434,7 @@
           }
          ],
          "anchor": "science-g10-ch4-l4-a6",
-         "focus": -1
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -16085,12 +16085,12 @@
           "chlorophyll",
           "photosynthesis"
          ],
-         "prompt": "The green colouring in leaves that absorbs light is called ______.",
+         "prompt": "The green substance in leaves that absorbs light energy for making food is called ______.",
          "answers": [
           "chlorophyll"
          ],
          "hint": "It starts with 'chlor' and it is green.",
-         "explanation": "Chlorophyll absorbs light energy during photosynthesis. Great job!",
+         "explanation": "Chlorophyll is correct because it is the green substance in leaves that absorbs light energy during photosynthesis, which plants use to make their own food.",
          "src": [
           {
            "ch": 5,
@@ -16098,7 +16098,7 @@
           }
          ],
          "anchor": "science-g10-ch5-l2-a1",
-         "focus": 3
+         "focus": -1
         },
         {
          "type": "truefalse",
@@ -16108,9 +16108,9 @@
           "heterotroph",
           "autotroph"
          ],
-         "prompt": "Heterotrophs can live without autotrophs.",
+         "prompt": "Heterotrophs can live on their own even if there are no autotrophs at all.",
          "answer": false,
-         "explanation": "Heterotrophs depend directly or indirectly on autotrophs for their food.",
+         "explanation": "This is false because heterotrophs depend directly or indirectly on autotrophs for their food, so without autotrophs making food there would be nothing for heterotrophs to eat.",
          "src": [
           {
            "ch": 5,
@@ -16164,20 +16164,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "A pot of green algae is kept in a dark cupboard for many days. It gets water and air. It slowly dies. Why?",
+         "prompt": "Green algae with water and air are kept in a dark cupboard for many days and slowly die. Why do they die?",
          "options": [
-          "It could not break down complex food with enzymes",
-          "It could not get enough water from the soil",
-          "It could not absorb light energy to make its food",
-          "It could not store starch in its green cells"
+          "They could not store starch in their green cells.",
+          "They could not absorb light energy to make food.",
+          "They could not get enough water from the soil.",
+          "They could not break down complex food with enzymes."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "It could not break down complex food with enzymes": "This mixes it up with heterotrophs, which break down complex food; algae make food instead.",
-          "It could not get enough water from the soil": "The pot was watered, so water was not the missing thing.",
-          "It could not store starch in its green cells": "Starch storage happens after food is made; the real problem was making food at all."
+          "They could not get enough water from the soil.": "The algae were given water, so water was not the missing thing.",
+          "They could not store starch in their green cells.": "Starch is stored after food is made; the problem was making food at all.",
+          "They could not break down complex food with enzymes.": "Breaking down complex food is what heterotrophs do; algae make their own food."
          },
-         "explanation": "Right. Algae are autotrophs, and without light chlorophyll cannot absorb energy to make food.",
+         "explanation": "“They could not absorb light energy to make food.” is correct because algae are autotrophs, so without light their chlorophyll cannot absorb energy and they cannot make the food they need to live.",
          "f": [
           "2.4",
           "2.8",
@@ -21120,20 +21120,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "A fall hurts a child's backbone but not her head. Her spinal cord still works fine. Why?",
+         "prompt": "A fall injures a child's backbone, yet her spinal cord still works. What protected the spinal cord?",
          "options": [
-          "The spinal cord is soft, so hits cannot hurt it.",
-          "The vertebral column around it protected it from harm.",
-          "The spinal cord moved out of the way quickly.",
-          "The brain sent fluid down to guard the cord."
+          "The brain sent fluid down to guard the cord below.",
+          "The cord moved quickly out of the way of the fall.",
+          "The cord is soft, so hits cannot hurt it at all.",
+          "The vertebral column around it protected it from harm."
          ],
-         "answer": 1,
+         "answer": 3,
          "why": {
-          "The spinal cord is soft, so hits cannot hurt it.": "Wrong: being soft does not protect anything; the hard backbone does.",
-          "The brain sent fluid down to guard the cord.": "Wrong: fluid from the brain does not come down to guard the cord.",
-          "The spinal cord moved out of the way quickly.": "Wrong: the cord cannot move away; it stays inside the backbone."
+          "The cord moved quickly out of the way of the fall.": "The spinal cord cannot move away; it stays inside the backbone.",
+          "The brain sent fluid down to guard the cord below.": "Fluid from the brain does not come down to guard the cord in a fall.",
+          "The cord is soft, so hits cannot hurt it at all.": "Being soft does not protect the cord; the hard backbone around it does."
          },
-         "explanation": "Right: the vertebral column, or backbone, is the protection for the spinal cord.",
+         "explanation": "“The vertebral column around it protected it from harm.” is correct because the vertebral column, or backbone, surrounds the spinal cord, so it takes the force of a fall and shields the cord inside.",
          "f": [
           "4.3"
          ],
@@ -24744,20 +24744,20 @@
           "deep",
           "decide"
          ],
-         "prompt": "A farmer wants mango fruits as early as possible. He can grow trees from seeds or by vegetative propagation. Which should he choose, and why?",
+         "prompt": "A farmer wants mango fruits as early as possible, from seeds or by vegetative propagation. Which should he choose?",
          "options": [
           "Seeds, because seed plants need much less water to grow.",
-          "Seeds, because seed plants grow much taller than other plants.",
-          "Vegetative propagation, because those plants bear fruits earlier.",
-          "Vegetative propagation, because those plants make bigger leaves."
+          "Seeds, because seed plants grow much taller than others.",
+          "Vegetative propagation, because those plants make bigger leaves.",
+          "Vegetative propagation, because those plants bear fruits earlier."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "Seeds, because seed plants grow much taller than other plants.": "Wrong: he links seeds with height, but height is not the goal here.",
-          "Seeds, because seed plants need much less water to grow.": "Wrong: he links seeds with less water, but water is not the goal here.",
-          "Vegetative propagation, because those plants make bigger leaves.": "Wrong: he links propagation with leaf size, but leaf size is not the goal."
+          "Seeds, because seed plants grow much taller than others.": "Height is not the goal here; getting fruits early is.",
+          "Vegetative propagation, because those plants make bigger leaves.": "Leaf size is not the goal here; earlier fruiting is.",
+          "Seeds, because seed plants need much less water to grow.": "Water need is not the goal here, and seed plants fruit later."
          },
-         "explanation": "Right: vegetatively propagated plants bear flowers and fruits earlier.",
+         "explanation": "“Vegetative propagation, because those plants bear fruits earlier.” is correct because vegetatively propagated plants bear flowers and fruits earlier than plants grown from seeds, which is exactly what the farmer wants.",
          "f": [
           "4.9"
          ],
@@ -28105,20 +28105,20 @@
           "deep",
           "apply"
          ],
-         "prompt": "A boy wants a pea plant to be short. He learns how the copies of the factor work. Which plant should he choose?",
+         "prompt": "For pea height, T hides t. A boy wants a short pea plant. Which copies of the factor should his plant have?",
          "options": [
-          "One with one t copy alone, since t causes shortness",
-          "One with two T copies, so tallness is doubled",
-          "One with two t copies, the only way to be short",
-          "One with one T and one t, so both act together"
+          "One t copy alone, since t causes shortness.",
+          "One T and one t, so that both copies act together.",
+          "Two T copies, so that tallness is doubled up.",
+          "Two t copies, the only way for it to be short."
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "One with two T copies, so tallness is doubled": "Thinks more T means shorter, but T makes plants tall.",
-          "One with one T and one t, so both act together": "Thinks mixed copies give shortness, but T hides t.",
-          "One with one t copy alone, since t causes shortness": "Thinks one t is enough, but a single T copy makes it tall."
+          "One T and one t, so that both copies act together.": "With one T present, T hides t and the plant is tall, not short.",
+          "Two T copies, so that tallness is doubled up.": "T makes plants tall, so two T copies cannot give a short plant.",
+          "One t copy alone, since t causes shortness.": "One t is not enough if a T copy is also present to hide it."
          },
-         "explanation": "Right: both copies have to be t for the plant to be short.",
+         "explanation": "“Two t copies, the only way for it to be short.” is correct because a single T copy hides t and makes the plant tall, so both copies have to be t for shortness to show.",
          "f": [
           "3.9",
           "3.10"
@@ -30561,12 +30561,12 @@
          "tags": [
           "spherical mirror"
          ],
-         "prompt": "The reflecting surface of a spherical mirror is part of a ______.",
+         "prompt": "A spherical mirror's reflecting surface is part of the surface of a ______.",
          "answers": [
           "sphere"
          ],
          "hint": "Think of a round ball shape.",
-         "explanation": "That is why we call it a spherical mirror.",
+         "explanation": "Sphere is correct because a spherical mirror is curved like part of a sphere, so its reflecting surface is a piece of a sphere's surface, which is why it is called spherical.",
          "src": [
           {
            "ch": 9,
@@ -31308,20 +31308,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "You bring your face very close to a concave mirror, nearer than the focus. You look for your image. What do you see?",
+         "prompt": "Your face is nearer than the focus of a concave mirror. What kind of image do you see in it?",
          "options": [
-          "A virtual image that cannot be caught on a screen",
-          "An upside-down image deep inside the mirror",
-          "No image at all, because you are too close",
-          "A real image shining on the wall behind you"
+          "No image at all, because you are too close.",
+          "An upside-down image deep inside the mirror.",
+          "A virtual image that cannot be caught on a screen.",
+          "A real image shining on the wall behind you."
          ],
-         "answer": 0,
+         "answer": 2,
          "why": {
-          "A real image shining on the wall behind you": "Real images form only for some other object positions, not this one.",
-          "No image at all, because you are too close": "An image still forms; the position only changes its type.",
-          "An upside-down image deep inside the mirror": "Inverted images come from other positions, not from very close ones."
+          "No image at all, because you are too close.": "An image still forms; being very close only changes its type.",
+          "A real image shining on the wall behind you.": "Real images form for some other object positions, not this very close one.",
+          "An upside-down image deep inside the mirror.": "Inverted images come from other positions, not from nearer than the focus."
          },
-         "explanation": "Right. Very close objects give a virtual image in a concave mirror.",
+         "explanation": "“A virtual image that cannot be caught on a screen.” is correct because a very close object, nearer than the focus, gives a virtual image in a concave mirror rather than a real image on a screen.",
          "f": [
           "3.1",
           "3.3"
@@ -36085,20 +36085,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Sunlight passes through a glass prism. A coloured band appears on the wall. Which colour is at the bottom edge, where light bent the most?",
+         "prompt": "Sunlight through a glass prism makes a coloured band. Which colour lies at the edge where light bent most?",
          "options": [
-          "Violet, because violet light bends the most of all",
-          "Blue, because blue light is the darkest colour",
-          "Red, because red light bends the least of all",
-          "Green, because green light sits in the middle"
+          "Green, because green light sits in the middle.",
+          "Violet, because violet light bends the most of all.",
+          "Red, because red light bends the least of all.",
+          "Blue, because blue light is the darkest colour."
          ],
-         "answer": 0,
+         "answer": 1,
          "why": {
-          "Red, because red light bends the least of all": "This mixes up the colours; red bends the least, so it sits at the other edge.",
-          "Green, because green light sits in the middle": "Green is in the middle of the band, not at the bending edge.",
-          "Blue, because blue light is the darkest colour": "Darkness is not the reason a colour bends more or less."
+          "Red, because red light bends the least of all.": "Red bends the least, so it sits at the opposite edge of the band.",
+          "Green, because green light sits in the middle.": "Green lies in the middle of the band, not at the most-bent edge.",
+          "Blue, because blue light is the darkest colour.": "Darkness is not what decides how much a colour bends in a prism."
          },
-         "explanation": "Correct. The colour that bends the most ends up furthest from the straight path.",
+         "explanation": "“Violet, because violet light bends the most of all.” is correct because the colour that bends the most ends up furthest from the straight path, and in the prism's band that colour is violet.",
          "f": [
           "5.1",
           "5.6",
@@ -38935,9 +38935,9 @@
           "current",
           "resistance"
          ],
-         "prompt": "If the resistance in a circuit goes up, the current through the resistor goes up too.",
+         "prompt": "If the resistance in a circuit is increased, the current through the resistor will increase too.",
          "answer": false,
-         "explanation": "Current is inversely proportional to resistance, so more resistance means less current.",
+         "explanation": "This is false because current is inversely proportional to resistance, so when resistance goes up the current through the resistor goes down, not up as the statement claims.",
          "src": [
           {
            "ch": 11,
@@ -39340,12 +39340,12 @@
           "resistor",
           "conductor"
          ],
-         "prompt": "A conductor with appreciable resistance is called a ______.",
+         "prompt": "A conductor that has appreciable, noticeable resistance in a circuit is called a ______.",
          "answers": [
           "resistor"
          ],
          "hint": "It sounds like 'resistance'.",
-         "explanation": "Great! A resistor is a conductor that has noticeable resistance.",
+         "explanation": "Resistor is correct because a resistor is a conductor with appreciable resistance, so it is the part of a circuit that noticeably resists the flow of current through it.",
          "src": [
           {
            "ch": 11,
@@ -40559,20 +40559,20 @@
           "deep",
           "flaw"
          ],
-         "prompt": "Ravi heats water with a coil of fixed resistance. He says: 'If I double the current, the heat doubles too.' What is wrong with his claim?",
+         "prompt": "A heating coil has fixed resistance. Ravi doubles the current and claims the heat will double. What really happens?",
          "options": [
-          "The heat actually becomes half",
-          "The heat actually becomes four times",
-          "The heat actually becomes two times",
-          "The heat actually stays the same"
+          "The heat stays exactly the same as before.",
+          "The heat becomes four times as much as before.",
+          "The heat becomes half as much as before.",
+          "The heat becomes two times as much as before."
          ],
          "answer": 1,
          "why": {
-          "The heat actually stays the same": "Thinks resistance changes when current changes.",
-          "The heat actually becomes half": "Thinks more current somehow means less heat.",
-          "The heat actually becomes two times": "Thinks heat grows in step with current, not with its square."
+          "The heat becomes two times as much as before.": "Heat does not grow in step with current; it grows with its square.",
+          "The heat stays exactly the same as before.": "The resistance is fixed, so more current must produce more heat.",
+          "The heat becomes half as much as before.": "More current through the same resistance gives more heat, not less."
          },
-         "explanation": "Right: heat depends on the square of current, and two squared is four.",
+         "explanation": "“The heat becomes four times as much as before.” is correct because heat depends on the square of the current, so doubling the current multiplies the heat by two squared, which is four.",
          "f": [
           "6.5",
           "6.6"
@@ -42189,9 +42189,9 @@
          "tags": [
           "poles"
          ],
-         "prompt": "Two north poles placed near each other will pull towards each other.",
+         "prompt": "Two north poles of magnets placed near each other will pull towards each other.",
          "answer": false,
-         "explanation": "Like poles repel, so two north poles push apart. Unlike poles attract.",
+         "explanation": "This is false because like poles repel each other, so two north poles placed near each other push apart instead of pulling together; unlike poles are the ones that attract.",
          "src": [
           {
            "ch": 12,
@@ -47350,20 +47350,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "High in the atmosphere, UV light hits oxygen molecules. Some oxygen molecules split into single oxygen atoms. These single atoms join other oxygen molecules. What will be made there?",
+         "prompt": "High in the atmosphere, UV light splits some oxygen molecules, and the single atoms join other oxygen molecules. What forms?",
          "options": [
-          "Carbon dioxide, because oxygen changes when light hits it",
-          "Nothing, because oxygen molecules cannot change at all",
-          "Water, because oxygen mixes with air to make it",
-          "Ozone, because single oxygen atoms join oxygen molecules"
+          "Water, because oxygen mixes with air to make it.",
+          "Nothing, because oxygen molecules cannot change at all.",
+          "Carbon dioxide, because light changes oxygen into it.",
+          "Ozone, because single oxygen atoms join oxygen molecules."
          ],
          "answer": 3,
          "why": {
-          "Carbon dioxide, because oxygen changes when light hits it": "Wrong: thinks light just changes oxygen into a different gas with carbon.",
-          "Nothing, because oxygen molecules cannot change at all": "Wrong: thinks oxygen can never change, so nothing new can form.",
-          "Water, because oxygen mixes with air to make it": "Wrong: thinks oxygen turns into water, but no hydrogen is mentioned here."
+          "Water, because oxygen mixes with air to make it.": "No hydrogen is mentioned here, so water cannot be what forms.",
+          "Nothing, because oxygen molecules cannot change at all.": "UV light does split some oxygen molecules, so something new can form.",
+          "Carbon dioxide, because light changes oxygen into it.": "No carbon is involved here; the atoms joining oxygen make ozone."
          },
-         "explanation": "Right: UV splits oxygen molecules, and the free atoms join oxygen to form ozone.",
+         "explanation": "“Ozone, because single oxygen atoms join oxygen molecules.” is correct because UV light splits oxygen molecules high in the atmosphere, and the free single atoms then join other oxygen molecules to form ozone.",
          "f": [
           "4.5",
           "4.6",
