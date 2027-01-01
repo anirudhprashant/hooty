@@ -1095,7 +1095,7 @@ function screenLesson() {
   }
 
   wrap.append(el('h1', { class: 'visually-hidden', text: lesson.title || t('path') }));
-  wrap.append(lessonBar(activities.length));
+  wrap.append(lessonBar(activities.length, session.index));
 
   // The whole photograph behind a dialog: the strip on a phone is a thumbnail, and a chapter photo cropped
   // to a 210 px band cut the child and the kite out of the frame. Kept in the body while open (a fixed child
@@ -1581,7 +1581,9 @@ function updateProgress() {
   saveLessonPosition();
   const pct = Math.round((s.index / s.queue.length) * 100);
   s.progressFill.style.width = pct + '%';
-  s.progressText.textContent = `${s.index}/${s.queue.length}`;
+  // The counter names the card on screen, the same number the live region announces (index + 1).
+  // It used to print the count already finished, so the second card read 1/N beside a spoken 2/N.
+  s.progressText.textContent = `${Math.min(s.index + 1, s.queue.length)}/${s.queue.length}`;
   if (pct >= 50 && !s.halfway) { s.halfway = true; sound('halfway'); }
   // The simulation file is the heaviest thing the engine ships (about 129 KB compressed). It used to start downloading
   // as the lesson opened, where it competed with the picture on the opening card; now it waits until the child has
@@ -1822,14 +1824,14 @@ function renderCelebration() {
 
 // --- practice weak spots ---------------------------------------------------
 
-function lessonBar(count) {
+function lessonBar(count, at = 0) {
   return el('div', { class: 'lesson__bar' }, [
     el('button', {
       class: 'icon-btn', type: 'button', 'aria-label': t('leaveLesson'),
       onclick: () => { session = null; go(router.backScreen || 'home'); },
     }, [icon('close')]),
     el('div', { class: 'lesson__progress', role: 'progressbar', 'aria-label': t('lessonProgress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, [el('span', { style: { width: '0%' } })]),
-    el('div', { class: 'lesson__count', text: `0/${count}` }),
+    el('div', { class: 'lesson__count', text: `${Math.min(at + 1, count)}/${count}` }),
     highlightToggle(),
     el('button', { class: 'icon-btn', type: 'button', 'aria-label': t('readAloud'), title: t('readAloud'), onclick: readQuestion }, [icon('speaker')]),
     el('button', { class: 'icon-btn', type: 'button', 'aria-label': t('shareLesson'), title: t('shareLesson'), onclick: shareLesson }, [icon('share')]),
@@ -2964,6 +2966,13 @@ function unitOfChapter(pack, chapter) {
 }
 
 async function openDeepLink(href = location.hash) {
+  // The home hash is a destination too. It used to fall through the deep-link match below and return
+  // false, so changing the address to #/ (or clearing it) left the lesson/book screen up under a home
+  // address with no re-render. Already home with no lesson running needs no repaint (boot calls this).
+  if (href === '' || href === '#/' || href === '#/home') {
+    if (router.screen !== 'home' || session) { session = null; go('home'); }
+    return true;
+  }
   const m = href.match(/^#\/(book|chapter|lesson)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?(?:\/([a-z0-9-]+))?$/i);
   if (!m) return false;
   const kind = m[1].toLowerCase(), packId = m[2], itemId = m[3], subId = m[4];
