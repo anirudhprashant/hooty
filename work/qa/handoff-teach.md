@@ -567,3 +567,17 @@ files: work/science-g7/ch04/deep.json, work/science-g7/ch04/ship/1.json, work/sc
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — science-g7 ch01-ch03, ch05-ch11 still leak (live ch01 36, ch06 34 worst per handoff); next teach pass can take the next smallest chapter the same way.
 
+
+## Terry drop 2027-01-01-teach-science-g7-2 - 2027-01-01T06:20:20Z (commit 204da17a)
+files: work/science-g7/ch11/deep.json, work/science-g7/ch11/ship/2.json, work/science-g7/ch11/ship/6.json
+# teach — 2027-01-01-teach-science-g7-2 (#16 tone leak, ch11 only)
+- Queue head #16; science-g7 ch12 and ch04 cleared in earlier passes, ch11 next smallest at 10 live. One pass = one chapter.
+- Changed 3 files: work/science-g7/ch11/deep.json, ship/2.json, ship/6.json. 10 questions repaired (7 deep incl. 1 case extra, 3 ship); prompts, answers, key text and option counts unchanged. Ship/1, ship/3, ship/4, ship/5 and boss scanned, 0 leaks, not in drop.
+- Before: distractors carried only/every/always/without/never while the key had none, e.g. "The Moon is visible only on sunny nights", "Light always bends around corners", "Both only make far-away things look bigger".
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "The Moon is visible at night, so it gives out light itself", "Light bends around corners to reach a screen", "Both make far-away things look bigger for the viewer"; why lines/keys rewritten to match.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch11 ship+deep sources: 10 leaking MCQs of 49 before, 0 after; live ch11 reads 10/45 before this drop.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.17; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch11 l1, l2, l4, l5 and l6 and the deep case passage (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — science-g7 ch01-ch03, ch05-ch10 still leak (live ch01 36, ch06 34 worst; ch03/ch10 next smallest at 12); next teach pass can take ch03 the same way.
+
