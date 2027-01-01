@@ -562,6 +562,20 @@ def tidy(text):
     # they set tight. Closing the gap after a Kannada letter adds and drops no letter; the eleven
     # word forms are overrides in work/qa/kannada-overrides.json for page text.
     text = re.sub(r'(?<=[\u0C80-\u0CFF])\s+,', ',', text)
+    # A full stop never stands off the word before it with a space either: of the full stops after a
+    # Kannada letter in the twenty books' cuts, 26,286 sit tight and 284 have a space in front, and
+    # 268 of those 284 are an ellipsis or a dotted leader, where another dot follows tight or spaced
+    # (`ನಾ . . .`, `ಮಂಡಲ ........`). The other sixteen stand alone (`ಹರಡಿತ್ತು .` at a line's end,
+    # `ಸಾ .ಶ.` where the books print `ಸಾ.ಶ.` 33 times, `ಒ .ಓ.` in a vowel list whose other letters
+    # are tight, `ಎನ್ .ಜಯಗೋಪಾಲ`), so the space is the page's glyph-run gap, not printed punctuation.
+    # This is not the books' spaced style for `:`/`;`/`?`/`!` (1,766 / 256 / 119 / 84 spaced after a
+    # Kannada letter, a printed habit left alone): the full stop, like the comma, is set tight. The
+    # guard is what keeps the ellipsis out: a dot followed by another dot, tight or spaced, is not
+    # touched. Closing the gap adds and drops no letter; the sixteen word forms are overrides in
+    # work/qa/kannada-overrides.json for page text, two of them lengthened where the bare form also
+    # opens an ellipsis (`ಬೇಡ . ಪಗಡಿ`, not the `ಬೇಡ . .` that trails off; `ಅ .ಇ.`, not the dotted
+    # blank `ಅ ....... ಮಾನ`).
+    text = re.sub(r'(?<=[\u0C80-\u0CFF]) \.(?!\.| \.)', '.', text)
     # A space inside a quotation mark is the same glyph-run gap: of the opening quotes in the twenty
     # books' cuts, 3,163 `‘` and 1,483 `“` sit tight against the Kannada word they open and only
     # 6 + 6 have a space after them (`‘ ನನ್ನ ದೇವರು’`, `“ ನಮ್ಮ ಆರ್ಥಿಕ ದುಃಸ್ಥಿತಿ”`, `‘ ಮೊದಲು ನೀರು
