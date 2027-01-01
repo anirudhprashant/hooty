@@ -703,3 +703,17 @@ JSON diff scope: only activities[0] body differs (one paragraph break); old file
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide) and older open defects; #623 is a design hook photo.
 
+
+## Terry drop 2027-01-01-fix-english-g1 - 2027-01-01T16:20:22Z (commit ac17cae7)
+files: work/english-g1/ch01/ship/1.json, work/english-g1/ch01/deep.json
+# Fix #566 — english-g1 ch1-l1 ears now hear sounds, not any sound
+Changed one lesson only: `work/english-g1/ch01/ship/1.json` (a1 concept body, a2 why, a4 fillblank prompt and explanation) and lesson "1" in `work/english-g1/ch01/deep.json` (think step, two why lines, explain answer).
+Before: "Your ears hear any sound." — literally false (ears do not hear every sound) and not a Class 1 phrasing, reused across the lesson's cards.
+After: "Your ears hear sounds." and the same swap in all 8 strings ("help you hear sounds", "Ears hear sounds, not eat."); no other word, key, answer or count changed.
+Measured: 'any sound' 4→0 in ship/1.json and 4→0 in deep.json; recursive JSON diff is exactly 4 changed strings per file, both parse, activity count stays 9.
+Looked at: live pack `english-g1` carries 'any sound' 14 times, so #566 is live as filed; it was next after the collected #569 drop, with #565/#567 design and #589/#580 lesson-wide.
+No new fact, number or unit; no `work/plain/english-g1.json` exists to override the wording, and reading/explore/glossary carry no 'any sound'.
+English checks: `english-scan.py --self-test` passes (0 wrong, rc 0); `--live --book english-g1` prints the pre-existing 4-lesson single-use-word review list (rc 1), not this wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide), #565/#567/#623 design and older open defects.
+
