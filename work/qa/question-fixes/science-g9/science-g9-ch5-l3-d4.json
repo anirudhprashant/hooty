@@ -1,0 +1,42 @@
+{
+ "book": "science-g9",
+ "lesson": "science-g9-ch5-l3",
+ "id": "science-g9-ch5-l3-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two samples of the same saturated solution are cooled at different speeds. Which has larger crystals?",
+  "options": [
+   "The slowly cooled sample, because slow cooling gives larger crystals.",
+   "The quickly cooled sample, because quick cooling gives larger crystals.",
+   "Both samples equally, because saturation fixes the size of crystals.",
+   "Neither sample, because crystal size does not depend on cooling speed."
+  ],
+  "answer": 0,
+  "explanation": "Slow cooling gives larger, shiny, well-shaped crystals.",
+  "why": {
+   "The quickly cooled sample, because quick cooling gives larger crystals.": "This mistake swaps slow cooling for quick cooling.",
+   "Neither sample, because crystal size does not depend on cooling speed.": "This mistake thinks crystal size is unrelated to cooling speed.",
+   "Both samples equally, because saturation fixes the size of crystals.": "This mistake thinks saturation fixes the size of crystals."
+  }
+ },
+ "after": {
+  "prompt": "Two samples of the same saturated solution are cooled, one slowly and one quickly. Which sample forms larger crystals?",
+  "options": [
+   "The slowly cooled sample forms larger crystals.",
+   "The quickly cooled sample forms larger crystals.",
+   "Both samples form crystals of exactly equal size.",
+   "Neither sample forms any crystals on cooling."
+  ],
+  "answer": 0,
+  "explanation": "Slow cooling gives larger, well-shaped crystals because the particles have more time to arrange themselves in a regular pattern, so the slowly cooled sample forms the larger crystals.",
+  "why": {
+   "The quickly cooled sample forms larger crystals.": "This swaps slow cooling with quick cooling.",
+   "Both samples form crystals of exactly equal size.": "Cooling speed affects crystal size, so sizes need not match.",
+   "Neither sample forms any crystals on cooling.": "Crystals do form when a saturated solution cools."
+  }
+ },
+ "why": "Old feedback was too short and gave no reason; the rewrite asks the same fact and explains why the answer is right."
+}

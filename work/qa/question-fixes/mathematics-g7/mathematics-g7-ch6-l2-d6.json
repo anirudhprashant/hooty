@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-l2",
+ "id": "mathematics-g7-ch6-l2-d6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Two biscuit packs have consecutive numbers of biscuits. A child says their total is even. What is wrong?",
+  "options": [
+   "Each pack count must be even because the packs are together.",
+   "The two pack counts are consecutive, so their sum has odd parity.",
+   "The two pack counts are consecutive, so their sum has even parity.",
+   "Their parity cannot be known without knowing both exact counts."
+  ],
+  "answer": 1,
+  "explanation": "The counts are one even and one odd; their sum is odd.",
+  "why": {
+   "The two pack counts are consecutive, so their sum has even parity.": "Consecutive numbers make an odd-parity sum, not an even-parity sum.",
+   "Each pack count must be even because the packs are together.": "Being together does not make both consecutive counts even.",
+   "Their parity cannot be known without knowing both exact counts.": "Exact counts are not needed; consecutive numbers already show odd parity."
+  }
+ },
+ "after": {
+  "prompt": "Two biscuit packs hold consecutive numbers of biscuits. A child says the total number of biscuits must be even. What is wrong?",
+  "options": [
+   "Consecutive counts are both even numbers.",
+   "Consecutive counts are both odd numbers.",
+   "One count is even and one is odd, so total is odd.",
+   "The total's parity cannot be known at all."
+  ],
+  "answer": 2,
+  "explanation": "One count is even and the other is odd because consecutive numbers always alternate between even and odd, so adding an even number and an odd number gives an odd total.",
+  "why": {
+   "Consecutive counts are both even numbers.": "Two even numbers cannot be consecutive, because an odd number sits between them.",
+   "Consecutive counts are both odd numbers.": "Two odd numbers cannot be consecutive, because an even number sits between them.",
+   "The total's parity cannot be known at all.": "The exact counts are not needed; consecutive numbers already fix the parity."
+  }
+ },
+ "why": "Old feedback gave even-plus-odd without the alternation; new one explains consecutive numbers alternate."
+}

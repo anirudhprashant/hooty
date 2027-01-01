@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch4-l2",
+ "id": "mathematics-g7-ch4-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Swapping means adding the two numbers in any order. A child has 23 blue beads and 3 red beads. What is the total?",
+  "options": [
+   "The total is unknown",
+   "The total is 26",
+   "The total is 23",
+   "The total is 3"
+  ],
+  "answer": 1,
+  "explanation": "Swapping gives 3 + 23, which still equals 26.",
+  "why": {
+   "The total is 23": "It keeps only the first number after swapping.",
+   "The total is 3": "It keeps only the second number after swapping.",
+   "The total is unknown": "It thinks swapping removes the added numbers."
+  }
+ },
+ "after": {
+  "prompt": "A child has 23 blue beads and 3 red beads. If the child adds them in the swapped order, 3 + 23, what is the total?",
+  "options": [
+   "26 beads in total",
+   "23 beads in total",
+   "3 beads in total",
+   "An unknown total"
+  ],
+  "answer": 0,
+  "explanation": "The total is 26 beads because swapping the order of adding does not change the sum, so 3 + 23 gives the same total as 23 + 3.",
+  "why": {
+   "23 beads in total": "That keeps only the blue beads and leaves out the red ones.",
+   "3 beads in total": "That keeps only the red beads and leaves out the blue ones.",
+   "An unknown total": "Both amounts are known, so their total can be worked out."
+  }
+ },
+ "why": "Old feedback gave the swapped sum without the rule; new one states that swapping keeps the sum."
+}

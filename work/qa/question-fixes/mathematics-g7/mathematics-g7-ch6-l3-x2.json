@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch6-exam",
+ "id": "mathematics-g7-ch6-l3-x2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "If students use the text’s formulas to label the 100th even number and the 100th odd number, which labels are correct?",
+  "options": [
+   "200 and 199",
+   "100 and 199",
+   "200 and 100",
+   "100 and 100"
+  ],
+  "answer": 0,
+  "explanation": "For n = 100, 2n gives 200 and 2n – 1 gives 199.",
+  "why": {
+   "100 and 199": "The 100th even number is 200, not 100.",
+   "200 and 100": "The 100th odd number is 199, not 100.",
+   "100 and 100": "Neither label is correct because the two answers are 200 and 199."
+  }
+ },
+ "after": {
+  "prompt": "Using 2n for even numbers and 2n – 1 for odd numbers, what are the 100th even number and the 100th odd number?",
+  "options": [
+   "200 and 199",
+   "100 and 199",
+   "200 and 100",
+   "100 and 100"
+  ],
+  "answer": 0,
+  "explanation": "The labels are 200 and 199 because putting n = 100 into 2n gives 200 for the even number, and 2n – 1 gives one less, which is 199.",
+  "why": {
+   "100 and 199": "The 100th even number is 2 × 100 = 200, not 100 itself.",
+   "200 and 100": "The 100th odd number is one less than 200, so it is 199, not 100.",
+   "100 and 100": "Neither label uses the formulas; both just repeat the position number."
+  }
+ },
+ "why": "Old feedback substituted without explaining; new one shows the odd label is one less than the even."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch2-l2",
+ "id": "mathematics-g7-ch2-l2-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Raja begins with 1023 marbles. Joy begins with 1022 and receives 128 more. Raja now has 1023 + 125. Who has more now, and why?",
+  "options": [
+   "They are equal, because their starting amounts are different.",
+   "Raja has more, because Raja began with more marbles.",
+   "Joy has more, because Joy has two more marbles.",
+   "Raja has more, because 1023 + 125 is greater than Joy's."
+  ],
+  "answer": 2,
+  "explanation": "After the changes, Joy has two more marbles than Raja.",
+  "why": {
+   "Raja has more, because Raja began with more marbles.": "The starting amounts do not show the final totals.",
+   "They are equal, because their starting amounts are different.": "Different starting amounts do not make equal final totals.",
+   "Raja has more, because 1023 + 125 is greater than Joy's.": "The smaller total is 1023 + 125, so Raja does not have more."
+  }
+ },
+ "after": {
+  "prompt": "Raja starts with 1023 marbles and gains 125. Joy starts with 1022 marbles and gains 128. Who ends with more marbles, and why?",
+  "options": [
+   "Raja ends with more, because Raja started ahead of Joy.",
+   "Joy ends with more, because Joy gained enough to pass Raja.",
+   "They end equal, because both children gained marbles.",
+   "It cannot be told, because their starting amounts differ."
+  ],
+  "answer": 1,
+  "explanation": "Joy ends with more because Joy started only 1 marble behind Raja but gained 3 more marbles than Raja did, so Joy finishes 2 marbles ahead.",
+  "why": {
+   "Raja ends with more, because Raja started ahead of Joy.": "Starting ahead is not enough, because Joy gained more than Raja.",
+   "They end equal, because both children gained marbles.": "Both gained, but Joy gained 3 more, which is more than the starting gap.",
+   "It cannot be told, because their starting amounts differ.": "The starts and gains are both given, so the totals can be compared."
+  }
+ },
+ "why": "Old feedback stated the gap without showing it; new one compares the starting gap with the gains."
+}

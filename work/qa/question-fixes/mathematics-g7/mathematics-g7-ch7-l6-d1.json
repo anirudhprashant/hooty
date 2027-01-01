@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch7-l6",
+ "id": "mathematics-g7-ch7-l6-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A paper triangle has two equal sides and one right angle. Its third side has a different length. What type is it?",
+  "options": [
+   "It is scalene and acute-angled.",
+   "It is equilateral and right-angled.",
+   "It is isosceles and right-angled.",
+   "It is isosceles and obtuse-angled."
+  ],
+  "answer": 2,
+  "explanation": "Two equal sides and one right angle match both types.",
+  "why": {
+   "It is equilateral and right-angled.": "Equilateral needs all three sides equal, but only two are.",
+   "It is scalene and acute-angled.": "Scalene needs three different sides, but two sides match.",
+   "It is isosceles and obtuse-angled.": "An obtuse angle is missing, so the obtuse label does not fit."
+  }
+ },
+ "after": {
+  "prompt": "A paper triangle has two equal sides, a third side of a different length, and one right angle. How should it be classified?",
+  "options": [
+   "Scalene and acute-angled",
+   "Equilateral and right-angled",
+   "Isosceles and obtuse-angled",
+   "Isosceles and right-angled"
+  ],
+  "answer": 3,
+  "explanation": "It is isosceles and right-angled because two equal sides make a triangle isosceles, and the one right angle makes it right-angled, so both parts of the name are needed.",
+  "why": {
+   "Scalene and acute-angled": "Scalene needs all sides different, and acute-angled needs no right angle.",
+   "Equilateral and right-angled": "Equilateral needs all three sides equal, but the third side differs.",
+   "Isosceles and obtuse-angled": "The given angle is a right angle, not an obtuse angle."
+  }
+ },
+ "why": "Old feedback matched labels to facts loosely; new one gives each naming rule separately."
+}

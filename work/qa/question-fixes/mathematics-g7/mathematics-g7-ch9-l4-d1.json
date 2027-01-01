@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch9-l4",
+ "id": "mathematics-g7-ch9-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Matching puzzle triangles have the same two angles. The side between them also matches. What can you conclude?",
+  "options": [
+   "They are congruent by RHS, because the side is included.",
+   "They are congruent by ASA, because the side is included.",
+   "They are congruent by AAS, because the side is included.",
+   "They are congruent by SAS, because the side is included."
+  ],
+  "answer": 1,
+  "explanation": "ASA uses two angles and their included side.",
+  "why": {
+   "They are congruent by AAS, because the side is included.": "This confuses AAS with ASA because the side is included.",
+   "They are congruent by SAS, because the side is included.": "This wrongly treats two angles and one side as SAS.",
+   "They are congruent by RHS, because the side is included.": "This wrongly treats two angles and one side as RHS."
+  }
+ },
+ "after": {
+  "prompt": "Two triangles have the same two angles, and the side between those two angles is also the same length. Why are they congruent?",
+  "options": [
+   "By SAS, two sides and included angle.",
+   "By ASA, two angles and included side.",
+   "By RHS, right angle and hypotenuse.",
+   "By SSS, three matching side lengths."
+  ],
+  "answer": 1,
+  "explanation": "They are congruent by ASA because ASA needs two matching angles with the side between them also matching, which is exactly the information given for these two triangles.",
+  "why": {
+   "By SAS, two sides and included angle.": "SAS needs two sides, but here only one side is given as matching.",
+   "By RHS, right angle and hypotenuse.": "No right angle or hypotenuse is mentioned for these triangles.",
+   "By SSS, three matching side lengths.": "Only one side length is given, not all three side lengths."
+  }
+ },
+ "why": "Old feedback named ASA only; new one matches each given part to the ASA condition."
+}

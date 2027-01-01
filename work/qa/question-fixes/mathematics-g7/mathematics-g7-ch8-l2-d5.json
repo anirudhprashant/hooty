@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch8-l2",
+ "id": "mathematics-g7-ch8-l2-d5",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A unit square is divided into 8 equal parts. One part is shaded. A child says one-fourth of one-half leaves 2 parts. Which idea shows the claim is wrong?",
+  "options": [
+   "The whole has 2 parts, and one-fourth of it is 1 part.",
+   "One-half has 4 parts, and one-fourth of it is 1 part.",
+   "One-half has 2 parts, and one-fourth of it is 1 part.",
+   "One-eighth has 4 parts, and one-fourth of it is 1 part."
+  ],
+  "answer": 1,
+  "explanation": "Four eighths make one-half, and one-fourth of 4 parts is 1.",
+  "why": {
+   "One-half has 2 parts, and one-fourth of it is 1 part.": "It wrongly counts 2 eighths as one-half instead of 4 eighths.",
+   "One-eighth has 4 parts, and one-fourth of it is 1 part.": "It starts with one-eighth instead of the one-half being divided.",
+   "The whole has 2 parts, and one-fourth of it is 1 part.": "It mistakes the whole for 2 parts instead of 8 equal parts."
+  }
+ },
+ "after": {
+  "prompt": "A unit square is divided into 8 equal parts. How many of those parts make one-half of the square, and what is one-fourth of that half?",
+  "options": [
+   "2 parts, and one-fourth of it is 1 part.",
+   "4 parts, and one-fourth of it is 1 part.",
+   "4 parts, and one-fourth of it is 2 parts.",
+   "8 parts, and one-fourth of it is 1 part."
+  ],
+  "answer": 1,
+  "explanation": "One-half is 4 parts because half of 8 equal parts is 4, and one-fourth of those 4 parts is 1 part, which is one-eighth of the whole square.",
+  "why": {
+   "2 parts, and one-fourth of it is 1 part.": "Two eighths make one-fourth of the square, not one-half of it.",
+   "4 parts, and one-fourth of it is 2 parts.": "One-fourth of 4 parts is 1 part, since 4 shared into 4 groups gives 1 each.",
+   "8 parts, and one-fourth of it is 1 part.": "Eight parts make the whole square, not one-half of it."
+  }
+ },
+ "why": "Old feedback jumped to the result; new one halves 8 parts first, then quarters the half."
+}

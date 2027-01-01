@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch3-l1",
+ "id": "mathematics-g7-ch3-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A blue pin is 2 and 7 one-tenths centimetres long. A red pin is 3 and 2 one-tenths centimetres long. Which pin is longer?",
+  "options": [
+   "The red pin is longer.",
+   "Both pins are equally long.",
+   "The lengths cannot be compared.",
+   "The blue pin is longer."
+  ],
+  "answer": 0,
+  "explanation": "The red pin has 3 whole units, while the blue pin has 2.",
+  "why": {
+   "The blue pin is longer.": "This forgets that 3 whole units are more than 2 whole units.",
+   "Both pins are equally long.": "This ignores the different whole numbers and compares only the tenths.",
+   "The lengths cannot be compared.": "This thinks both lengths need the same whole number to compare."
+  }
+ },
+ "after": {
+  "prompt": "A blue pin is 2 and 7 one-tenths centimetres long. A red pin is 3 and 2 one-tenths centimetres long. Which pin is longer?",
+  "options": [
+   "The blue pin, because 7 tenths beat 2 tenths.",
+   "The red pin, because 3 whole centimetres beat 2.",
+   "Both pins, because each has some tenths.",
+   "Neither pin, because tenths cannot be compared."
+  ],
+  "answer": 1,
+  "explanation": "The red pin is longer because it already has 3 whole centimetres, which is more than the blue pin's 2 whole centimetres, so the tenths cannot change the result.",
+  "why": {
+   "The blue pin, because 7 tenths beat 2 tenths.": "Tenths are compared only after the whole centimetres, and 3 beats 2 there.",
+   "Both pins, because each has some tenths.": "Having tenths does not make the lengths equal; the whole parts differ.",
+   "Neither pin, because tenths cannot be compared.": "Lengths with tenths can be compared, starting with the whole part."
+  }
+ },
+ "why": "Old feedback named the whole parts only; new one explains why tenths cannot reverse the comparison."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g7",
+ "lesson": "mathematics-g7-ch9-l3",
+ "id": "mathematics-g7-ch9-l3-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child tries drawing 30°, 70°, and 80° triangles. What can happen as the side lengths change?",
+  "options": [
+   "The triangles must change one of the three angles.",
+   "The triangles must all have exactly the same size.",
+   "The three angles cannot be used in a triangle.",
+   "The triangles can keep those angles but have different sizes."
+  ],
+  "answer": 3,
+  "explanation": "Different sizes can use the same three angles.",
+  "why": {
+   "The triangles must change one of the three angles.": "The given angles can remain unchanged as the sizes change.",
+   "The triangles must all have exactly the same size.": "This confuses fixed angles with a fixed triangle size.",
+   "The three angles cannot be used in a triangle.": "This wrongly believes the three angles cannot form a triangle."
+  }
+ },
+ "after": {
+  "prompt": "Triangles are drawn with angles 30°, 70° and 80°, but with longer and longer sides. What stays the same, and what changes?",
+  "options": [
+   "Angles stay same; size can change.",
+   "Angles must change; size stays same.",
+   "Both angles and size stay same.",
+   "Neither angles nor size can stay."
+  ],
+  "answer": 0,
+  "explanation": "The angles stay the same while the size can change because fixing all three angles fixes the shape of a triangle, but longer sides simply make a bigger copy of it.",
+  "why": {
+   "Angles must change; size stays same.": "Longer sides do not force the angles to change; the same angles can be kept.",
+   "Both angles and size stay same.": "If the sides get longer, the triangle gets bigger, so its size changes.",
+   "Neither angles nor size can stay.": "The angles can stay exactly as given while only the size grows."
+  }
+ },
+ "why": "Old feedback said sizes can differ without why; new one separates shape from size."
+}
