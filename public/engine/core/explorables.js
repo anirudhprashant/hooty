@@ -5691,30 +5691,57 @@ export const WIDGETS = {
     subject: 'social', about: 'A loan shown as bars year by year: yellow is simple interest on the money borrowed, orange is compound interest, which also charges interest on last year\u2019s interest. For credit, loans, bank deposits, interest rates, simple and compound interest, debt traps.',
     sliders: [['P', 'Money borrowed (rupees)', 1000, 10000, 1000, 5000], ['rate', 'Interest each year (%)', 5, 30, 1, 12], ['years', 'Years before you pay back', 1, 10, 1, 5]],
     draw(v) {
-      const base = 238, top = 78, slot = 48, bw = 16;
-      const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+      const base = 228, top = 96;
+      const slot = v.years <= 2 ? 90 : v.years <= 5 ? 64 : 48, bw = v.years <= 2 ? 30 : v.years <= 5 ? 22 : 16;
+      const rupees = (n) => `\u20b9${Math.round(n).toLocaleString('en-IN')}`;
       const marks = [];
       for (let y = 1; y <= v.years; y++) {
         marks.push({ y, flat: v.P * (1 + (v.rate * y) / 100), owed: v.P * Math.pow(1 + v.rate / 100, y) });
       }
-      const last = marks[marks.length - 1], maxOwed = last.owed, sc = (base - top) / maxOwed;
-      const startX = W / 2 - (v.years * slot) / 2 + (slot - bw * 2 - 4) / 2, kids = [
-        T(300, 32, `A loan of ${rupees(v.P)} at ${v.rate}% a year`, { z: 18 }),
-        R(120, 42, 14, 14, C.y, { w: 2 }), T(140, 55, 'simple interest', { z: 15, w: 600, a: 'start' }),
-        R(320, 42, 14, 14, C.o, { w: 2 }), T(340, 55, 'interest on interest', { z: 15, w: 600, a: 'start' }),
-        L(40, base, 560, base, INK, 3),
-      ];
-      kids.push(L(40, base - v.P * sc, 560, base - v.P * sc, '#8a6d3b', 1.5, { 'stroke-dasharray': '6 6' }));
-      for (const m of marks) {
-        const x = startX + (m.y - 1) * slot, hFlat = m.flat * sc, hOwed = m.owed * sc;
-        kids.push(R(x, base - hFlat, bw, hFlat, C.y, { w: 2 }));
-        kids.push(R(x + bw + 4, base - hOwed, bw, hOwed, C.o, { w: 2 }));
-        kids.push(T(x + bw + 3, base + 19, m.y, { z: 14, w: 600, f: '#6b5a8a' }));
+      const last = marks[marks.length - 1], sc = (base - top) / last.owed;
+      const startX = W / 2 - (v.years * slot) / 2 + (slot - bw * 2 - 4) / 2;
+      const borrowedY = base - v.P * sc;
+      const kids = [R(0, 0, W, H, C.cream, { w: 0 })];
+      // piles of coins on the counter at either end, when the years leave room for them
+      if (v.years <= 8) for (const px of [62, 538]) {
+        for (let i = 0; i < 3; i++) kids.push(s('ellipse', { cx: px, cy: base - 7 - i * 11, rx: 27 - i * 4, ry: 8, fill: '#ffd166', stroke: INK, 'stroke-width': 2 }));
+        kids.push(CIRC(px, base - 44, 12, '#ffd166', { w: 2 }), T(px, base - 37, '\u20b9', { z: 18 }));
       }
-      kids.push(T(300, base + 42, v.years === 1 ? '1 year' : `${v.years} years`, { z: 15, w: 600, f: '#6b5a8a' }));
-      // the borrowed amount, drawn last on its own light strip so the bars never hide it when a loan runs for many years
-      kids.push(R(440, base - v.P * sc - 26, 120, 22, '#fffdf7', { w: 0, x: { opacity: 0.9 } }));
-      kids.push(T(556, base - v.P * sc - 8, 'money borrowed', { z: 15, w: 600, a: 'end', f: '#8a6d3b' }));
+      kids.push(R(0, base, W, H - base, '#f3e2c7', { w: 0 }), L(0, base, W, base, '#c9a86a', 3));
+      kids.push(T(300, 34, `Borrow ${rupees(v.P)} at ${v.rate}% a year`, { z: 22 }));
+      kids.push(R(84, 48, 18, 18, C.y, { w: 2, r: 4 }), T(110, 63, 'simple interest', { z: 18, a: 'start' }));
+      kids.push(R(292, 48, 18, 18, C.o, { w: 2, r: 4 }), T(318, 63, 'interest on interest', { z: 18, a: 'start' }));
+      // the borrowed amount as a dashed line: everything stacked above it is the extra you pay.
+      // Its label sits top-left, where the shortest first-year stacks never reach.
+      kids.push(L(16, borrowedY, 584, borrowedY, '#8a6d3b', 2, { 'stroke-dasharray': '7 6' }));
+      kids.push(R(16, 78, 220, 28, '#fffdf7', { w: 2, s: '#8a6d3b', r: 14 }));
+      kids.push(L(28, 92, 58, 92, '#8a6d3b', 2.5, { 'stroke-dasharray': '6 5' }));
+      kids.push(T(66, 99, `borrowed ${rupees(v.P)}`, { z: 18, a: 'start', f: '#7a5c22' }));
+      // each year is a pair of coin stacks; the part above the borrowed line is shaded darker,
+      // so the interest itself is the bit you can see growing
+      const stack = (x, amount, fill) => {
+        const h = amount * sc, y = base - h;
+        kids.push(R(x, y, bw, h, fill, { w: 2, r: 5 }));
+        if (borrowedY > y + 2) kids.push(R(x + 2, y + 2, bw - 4, borrowedY - y - 2, '#7a2e0e', { w: 0, x: { opacity: 0.3 } }));
+        for (let cy = base - 13; cy > y + 8; cy -= 13) kids.push(L(x + 2, cy, x + bw - 2, cy, '#00000033', 2));
+        return y;
+      };
+      for (const m of marks) {
+        const x = startX + (m.y - 1) * slot;
+        const yFlat = stack(x, m.flat, C.y), yOwed = stack(x + bw + 4, m.owed, C.o);
+        if (m.y === v.years) {
+          for (const [cx, cy] of [[x + bw / 2, yFlat], [x + bw + 4 + bw / 2, yOwed]]) {
+            kids.push(CIRC(cx, cy - 13, 13, '#ffd166', { w: 2 }), T(cx, cy - 6, '\u20b9', { z: 18 }));
+          }
+        }
+        // a little calendar page for the year, on the counter
+        const cx = x + bw + 2;
+        kids.push(R(cx - 15, base + 7, 30, 27, '#fffdf7', { w: 2, r: 4 }), R(cx - 15, base + 7, 30, 8, C.o, { w: 0 }));
+        kids.push(T(cx, base + 30, m.y, { z: 18, f: '#4a3a6b' }));
+      }
+      // what you actually hand back at the end, in the two colours of the stacks
+      kids.push(T(292, 286, `simple ${rupees(last.flat)}`, { z: 20, a: 'end', f: '#8a5a00' }));
+      kids.push(T(308, 286, `compound ${rupees(last.owed)}`, { z: 20, a: 'start', f: '#b23c17' }));
       const extra = last.owed - v.P, simpleExtra = last.flat - v.P;
       return { kids, say: `You borrow ${rupees(v.P)} at ${v.rate}% a year. After ${v.years} year${v.years === 1 ? '' : 's'} you owe ${rupees(last.owed)}: that is ${rupees(extra)} more than you borrowed. With simple interest you would owe ${rupees(last.flat)}, only ${rupees(simpleExtra)} extra. Compound interest charges interest on last year\u2019s interest too, so the debt grows faster every year${v.rate >= 20 ? '. At a rate as high as this, a small loan can become a debt trap' : ''}.` };
     },
