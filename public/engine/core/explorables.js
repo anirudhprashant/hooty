@@ -6845,18 +6845,51 @@ export const WIDGETS = {
       const fmt = (n) => n.toLocaleString('en-IN');
       const pop = (t) => Math.round(1000 * Math.pow(1 + r, t));
       const years = [0, 10, 20, 30], vals = years.map(pop);
-      const top = Math.max(...vals, 1000) * 1.12;
-      const kids = [R(0, 0, W, H, C.cream, { w: 0 }), R(0, 0, W, 34, '#efe7d6', { w: 0 })];
-      kids.push(T(14, 23, 'A town of 1,000 people', { z: 15, w: 700, a: 'start', f: '#7a6b99' }));
-      kids.push(T(586, 23, r > 0 ? `growing ${Math.round(r * 1000) / 10}% a year` : r < 0 ? `falling ${Math.round(-r * 1000) / 10}% a year` : 'not growing', { z: 14, w: 700, a: 'end', f: r > 0 ? '#1d7a45' : r < 0 ? '#c0392b' : '#7a6b99' }));
-      const base = 252, maxH = 168;
+      const kids = [R(0, 0, W, H, C.cream, { w: 0 })];
+      kids.push(T(20, 36, 'A town of 1,000 people', { z: 25, a: 'start' }));
+      const verdict = r > 0 ? `\u2191 growing ${Math.round(r * 1000) / 10}% a year` : r < 0 ? `\u2193 falling ${Math.round(-r * 1000) / 10}% a year` : '= not growing';
+      const vw = verdict.length * 11 + 28;
+      kids.push(R(586 - vw, 10, vw, 36, r > 0 ? '#e6f7f1' : r < 0 ? '#fde8e4' : '#efeaf6', { w: 2.5, s: r > 0 ? '#1d7a45' : r < 0 ? '#c0392b' : '#9b90b5', r: 18 }));
+      kids.push(T(586 - vw / 2, 35, verdict, { z: 19, f: r > 0 ? '#136134' : r < 0 ? '#a02d1e' : '#6b5c88' }));
+      // what is pushing the town up or down, in the sliders' own units
+      kids.push(CIRC(28, 64, 8, C.g, { w: 2 }), T(44, 71, `${b} births`, { z: 19, a: 'start', f: '#136134' }));
+      kids.push(CIRC(160, 64, 8, C.o, { w: 2 }), T(176, 71, `${d} deaths`, { z: 19, a: 'start', f: '#a02d1e' }));
+      kids.push(T(285, 71, 'per 1,000/yr', { z: 18, w: 600, a: 'start', f: '#6b5c88' }));
+      kids.push(T(586, 71, '1 house \u2248 250 people', { z: 18, w: 600, a: 'end', f: '#6b5c88' }));
+      // the town itself, four times over: one house for about every 250 people, so a growing town
+      // visibly fills its streets and a shrinking one leaves pale empty plots behind. Houses are
+      // drawn bigger when there are few of them, so a small town still fills its card.
+      const base = 250, counts = vals.map((n) => Math.max(1, Math.round(n / 250))), most = Math.max(...counts);
+      const u = most <= 4 ? 1.5 : most <= 5 ? 1.35 : most <= 8 ? 1.15 : 1, cols = most <= 4 ? 2 : most <= 5 ? 3 : 4;
+      const hw = 28 * u, sx = 31 * u, sy = 33 * u, gridW = (cols - 1) * sx + hw, rows = Math.ceil(most / cols);
+      const hy0 = base - 3 - 17 * u, topRoof = hy0 - (rows - 1) * sy - 13 * u;
+      kids.push(R(0, base, W, H - base, '#e9f2dc', { w: 0 }), L(12, base, 588, base, '#b7cf96', 3));
+      for (const [cloudX, cloudY] of most > 8 ? [] : [[110, 102], [300, 92], [490, 102]]) {
+        kids.push(s('ellipse', { cx: cloudX, cy: cloudY, rx: 42, ry: 13, fill: '#dcefff' }), s('ellipse', { cx: cloudX - 24, cy: cloudY + 5, rx: 26, ry: 10, fill: '#dcefff' }), s('ellipse', { cx: cloudX + 26, cy: cloudY + 5, rx: 28, ry: 10, fill: '#dcefff' }));
+      }
+      for (const tx of [155, 295, 435]) {
+        kids.push(L(tx, base, tx, base - 30, '#8a5a2b', 5));
+        kids.push(CIRC(tx, base - 46, 17, '#77a259', { w: 2 }), CIRC(tx - 13, base - 34, 11, '#a9cd8b', { w: 2 }), CIRC(tx + 13, base - 34, 11, '#a9cd8b', { w: 2 }));
+      }
+      const roofs = [C.o, C.y, C.b, C.g, C.p];
+      const house = (x, y, i, ghost) => {
+        if (ghost) {
+          kids.push(s('path', { d: `M ${x} ${y} L ${x + hw / 2} ${y - 13 * u} L ${x + hw} ${y} L ${x + hw - 3 * u} ${y} L ${x + hw - 3 * u} ${y + 17 * u} L ${x + 3 * u} ${y + 17 * u} L ${x + 3 * u} ${y} Z`, fill: 'none', stroke: '#c3b3d9', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+          return;
+        }
+        kids.push(R(x + 3 * u, y, hw - 6 * u, 17 * u, '#fffdf7', { w: 2, r: 2 }));
+        kids.push(s('path', { d: `M ${x} ${y + u} L ${x + hw / 2} ${y - 13 * u} L ${x + hw} ${y + u} Z`, fill: roofs[i % roofs.length], stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+        kids.push(R(x + 11 * u, y + 7 * u, 7 * u, 10 * u, '#8a5a2b', { w: 0, r: 2 }));
+        kids.push(CIRC(x + 7 * u, y + 6 * u, 2.2 * u, '#ffd166', { w: 0 }), CIRC(x + 21 * u, y + 6 * u, 2.2 * u, '#ffd166', { w: 0 }));
+      };
       years.forEach((t, i) => {
-        const x = 74 + i * 136, h = Math.max(8, (vals[i] / top) * maxH), y = base - h;
-        kids.push(R(x, y, 86, h, r > 0 ? C.b : r < 0 ? C.o : '#9b90b5', { w: 2, r: 8 }));
-        kids.push(T(x + 43, y - 10, fmt(vals[i]), { z: 16, w: 800, f: INK }));
-        kids.push(T(x + 43, base + 22, t === 0 ? 'now' : `in ${t} years`, { z: 15, w: 600, f: '#6b5c88' }));
+        const cx = 85 + i * 140;
+        for (let k = most - 1; k >= 0; k--) {
+          house(cx - gridW / 2 + (k % cols) * sx, hy0 - Math.floor(k / cols) * sy, k + i, k >= counts[i]);
+        }
+        kids.push(T(cx, topRoof - 14, fmt(vals[i]), { z: 28, w: 800, f: INK }));
+        kids.push(T(cx, base + 30, t === 0 ? 'now' : `in ${t} years`, { z: 19, w: 700, f: '#4c5a3a' }));
       });
-      kids.push(L(24, base, 576, base, '#c9b6d8', 2));
       const words = r > 0
         ? `Births ${b}, deaths ${d} for every thousand people: the town grows by ${Math.round(r * 1000) / 10}% a year. In 30 years it has about ${fmt(vals[3])} people, doubling in about ${Math.round(70 / (r * 100))} years.`
         : r < 0
