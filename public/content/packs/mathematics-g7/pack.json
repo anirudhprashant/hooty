@@ -7927,20 +7927,20 @@
           "deep",
           "compare totals"
          ],
-         "prompt": "Raja begins with 1023 marbles. Joy begins with 1022 and receives 128 more. Raja now has 1023 + 125. Who has more now, and why?",
+         "prompt": "Raja starts with 1023 marbles and gains 125. Joy starts with 1022 marbles and gains 128. Who ends with more marbles, and why?",
          "options": [
-          "They are equal, because their starting amounts are different.",
-          "Raja has more, because Raja began with more marbles.",
-          "Joy has more, because Joy has two more marbles.",
-          "Raja has more, because 1023 + 125 is greater than Joy's."
+          "They end equal, because both children gained marbles.",
+          "Joy ends with more, because Joy gained enough to pass Raja.",
+          "Raja ends with more, because Raja started ahead of Joy.",
+          "It cannot be told, because their starting amounts differ."
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Raja has more, because Raja began with more marbles.": "The starting amounts do not show the final totals.",
-          "They are equal, because their starting amounts are different.": "Different starting amounts do not make equal final totals.",
-          "Raja has more, because 1023 + 125 is greater than Joy's.": "The smaller total is 1023 + 125, so Raja does not have more."
+          "Raja ends with more, because Raja started ahead of Joy.": "Starting ahead is not enough, because Joy gained more than Raja.",
+          "They end equal, because both children gained marbles.": "Both gained, but Joy gained 3 more, which is more than the starting gap.",
+          "It cannot be told, because their starting amounts differ.": "The starts and gains are both given, so the totals can be compared."
          },
-         "explanation": "After the changes, Joy has two more marbles than Raja.",
+         "explanation": "Joy ends with more because Joy started only 1 marble behind Raja but gained 3 more marbles than Raja did, so Joy finishes 2 marbles ahead.",
          "f": [
           "2.5",
           "2.6",
@@ -9035,12 +9035,12 @@
           "inverse",
           "sign"
          ],
-         "prompt": "The inverse of a number has the ______ sign.",
+         "prompt": "The inverse of a number has the ______ sign to the number itself.",
          "answers": [
           "opposite"
          ],
-         "hint": "Think about the sign of the number.",
-         "explanation": "An inverse changes a number's sign to the opposite sign.",
+         "hint": "Think about what happens to a plus or a minus.",
+         "explanation": "The answer is opposite because an inverse undoes a number by changing its sign, so a positive number has a negative inverse and a negative number has a positive inverse.",
          "src": [
           {
            "ch": 2,
@@ -9048,7 +9048,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch2-l4-a1",
-         "focus": 0
+         "focus": -1
         },
         {
          "type": "worked",
@@ -14151,18 +14151,18 @@
          ],
          "prompt": "A blue pin is 2 and 7 one-tenths centimetres long. A red pin is 3 and 2 one-tenths centimetres long. Which pin is longer?",
          "options": [
-          "The red pin is longer.",
-          "Both pins are equally long.",
-          "The lengths cannot be compared.",
-          "The blue pin is longer."
+          "The red pin, because 3 whole centimetres beat 2.",
+          "Both pins, because each has some tenths.",
+          "Neither pin, because tenths cannot be compared.",
+          "The blue pin, because 7 tenths beat 2 tenths."
          ],
          "answer": 0,
          "why": {
-          "The blue pin is longer.": "This forgets that 3 whole units are more than 2 whole units.",
-          "Both pins are equally long.": "This ignores the different whole numbers and compares only the tenths.",
-          "The lengths cannot be compared.": "This thinks both lengths need the same whole number to compare."
+          "The blue pin, because 7 tenths beat 2 tenths.": "Tenths are compared only after the whole centimetres, and 3 beats 2 there.",
+          "Both pins, because each has some tenths.": "Having tenths does not make the lengths equal; the whole parts differ.",
+          "Neither pin, because tenths cannot be compared.": "Lengths with tenths can be compared, starting with the whole part."
          },
-         "explanation": "The red pin has 3 whole units, while the blue pin has 2.",
+         "explanation": "The red pin is longer because it already has 3 whole centimetres, which is more than the blue pin's 2 whole centimetres, so the tenths cannot change the result.",
          "f": [
           "1.4",
           "1.5"
@@ -17301,9 +17301,9 @@
           "hundredths"
          ],
          "title": "Divisions Between 1 and 1.1",
-         "prompt": "The divisions between 1 and 1.1 are tenths.",
+         "prompt": "The small divisions between 1 and 1.1 on a number line are tenths.",
          "answer": false,
-         "explanation": "The divisions between 1 and 1.1 are hundredths.",
+         "explanation": "This is false because the gap from 1 to 1.1 is one tenth, and splitting that tenth into smaller equal divisions gives hundredths, so each small division is a hundredth.",
          "src": [
           {
            "ch": 3,
@@ -17634,20 +17634,20 @@
           "deep",
           "place value"
          ],
-         "prompt": "On a number line, 1.4 sits between which whole numbers?",
+         "prompt": "On a number line, between which two whole numbers does 1.4 sit?",
          "options": [
-          "After 2, because one unit is counted as two.",
-          "Between 1 and 1.1, because four tenths fill that gap.",
-          "Between 1 and 1.4, because four tenths pass that point.",
-          "Between 1 and 2, because it has one unit and four tenths."
+          "Between 2 and 3, past the 2 mark.",
+          "Between 0 and 1, before the 1 mark.",
+          "Between 1 and 1.1, in the hundredths.",
+          "Between 1 and 2, past the 1 mark."
          ],
          "answer": 3,
          "why": {
-          "Between 1 and 1.1, because four tenths fill that gap.": "This confuses tenths with the hundredths between 1 and 1.1.",
-          "After 2, because one unit is counted as two.": "This reads one unit incorrectly and places the number past 2.",
-          "Between 1 and 1.4, because four tenths pass that point.": "This mistakes 1.4 for a boundary instead of a point between 1 and 2."
+          "Between 0 and 1, before the 1 mark.": "That would be a number smaller than 1, but 1.4 is greater than 1.",
+          "Between 2 and 3, past the 2 mark.": "Four tenths is less than a whole unit, so 1.4 has not reached 2.",
+          "Between 1 and 1.1, in the hundredths.": "Four tenths takes the number well past 1.1, not inside that small gap."
          },
-         "explanation": "1.4 has one unit and four tenths.",
+         "explanation": "The number 1.4 sits between 1 and 2 because it is 1 whole unit plus 4 tenths, so it has passed 1 but has not yet reached 2.",
          "f": [
           "5.1",
           "5.2",
@@ -21900,20 +21900,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Swapping means adding the two numbers in any order. A child has 23 blue beads and 3 red beads. What is the total?",
+         "prompt": "A child has 23 blue beads and 3 red beads. If the child adds them in the swapped order, 3 + 23, what is the total?",
          "options": [
-          "The total is unknown",
-          "The total is 26",
-          "The total is 23",
-          "The total is 3"
+          "An unknown total",
+          "26 beads in total",
+          "23 beads in total",
+          "3 beads in total"
          ],
          "answer": 1,
          "why": {
-          "The total is 23": "It keeps only the first number after swapping.",
-          "The total is 3": "It keeps only the second number after swapping.",
-          "The total is unknown": "It thinks swapping removes the added numbers."
+          "23 beads in total": "That keeps only the blue beads and leaves out the red ones.",
+          "3 beads in total": "That keeps only the red beads and leaves out the blue ones.",
+          "An unknown total": "Both amounts are known, so their total can be worked out."
          },
-         "explanation": "Swapping gives 3 + 23, which still equals 26.",
+         "explanation": "The total is 26 beads because swapping the order of adding does not change the sum, so 3 + 23 gives the same total as 23 + 3.",
          "f": [
           "2.1",
           "2.3"
@@ -28649,20 +28649,20 @@
           "deep",
           "predict"
          ],
-         "prompt": "Two parallel lines lie on one plane. What happens if both are extended?",
+         "prompt": "Two parallel lines lie on the same plane. What happens if both lines are extended further and further?",
          "options": [
-          "They meet at one point.",
-          "They become perpendicular lines.",
-          "They meet at both ends.",
-          "They stay apart when extended."
+          "They meet at exactly one point.",
+          "They meet at both of their ends.",
+          "They stay apart and never meet.",
+          "They become perpendicular lines."
          ],
-         "answer": 3,
+         "answer": 2,
          "why": {
-          "They meet at one point.": "You think extending parallel lines makes them meet.",
-          "They meet at both ends.": "You think parallel lines meet at either end.",
-          "They become perpendicular lines.": "You think extension turns parallel lines into perpendicular lines."
+          "They meet at exactly one point.": "Lines that meet at a point are intersecting lines, not parallel lines.",
+          "They become perpendicular lines.": "Perpendicular lines meet at right angles, so they are not parallel.",
+          "They meet at both of their ends.": "Parallel lines do not meet at either end, however far they go."
          },
-         "explanation": "Parallel lines stay apart even when extended.",
+         "explanation": "They stay apart and never meet because that is what parallel lines on the same plane do, however far both lines are extended in either direction.",
          "f": [
           "2.7",
           "2.8",
@@ -29955,20 +29955,20 @@
           "deep",
           "spot error"
          ],
-         "prompt": "A child sees two vertically opposite angles at one crossing. You say they can differ. What is wrong with the claim?",
+         "prompt": "Two straight lines cross. A child says the vertically opposite angles at the crossing can have different measures. What is wrong?",
          "options": [
-          "One opposite pair can have equal angles.",
-          "Vertically opposite angles must have equal measures.",
-          "Vertically opposite angles can have any measures.",
-          "Other angles at one crossing need not match."
+          "Vertically opposite angles are always equal.",
+          "Opposite angles can differ if lines cross.",
+          "Only one opposite pair must be equal.",
+          "Angles at a crossing are never equal."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "Vertically opposite angles can have any measures.": "This forgets the rule that vertically opposite angles are equal.",
-          "One opposite pair can have equal angles.": "This misses that all four opposite pairs have equal angles.",
-          "Other angles at one crossing need not match.": "This confuses matching opposite angles with other angles."
+          "Opposite angles can differ if lines cross.": "Crossing lines are exactly where vertically opposite angles are formed and equal.",
+          "Only one opposite pair must be equal.": "Both pairs of vertically opposite angles at a crossing are equal.",
+          "Angles at a crossing are never equal.": "The opposite angles at a crossing are equal, even if neighbours differ."
          },
-         "explanation": "Every vertically opposite pair has equal angles.",
+         "explanation": "Vertically opposite angles are always equal because when two straight lines cross, each angle matches the angle directly across from it, so the pair cannot have different measures.",
          "f": [
           "4.3",
           "4.4"
@@ -29984,7 +29984,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch5-l4-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -34865,9 +34865,9 @@
           "sum",
           "even"
          ],
-         "prompt": "Adding any 5 odd numbers can give an even number.",
+         "prompt": "Adding any 5 odd numbers together can give an even number.",
          "answer": false,
-         "explanation": "False. Adding any 5 odd numbers can never give an even number.",
+         "explanation": "This is false because odd numbers pair up to make even totals, but with 5 odd numbers one odd number is always left over, so the total stays odd.",
          "src": [
           {
            "ch": 6,
@@ -35169,20 +35169,20 @@
           "deep",
           "find flaw"
          ],
-         "prompt": "Two biscuit packs have consecutive numbers of biscuits. A child says their total is even. What is wrong?",
+         "prompt": "Two biscuit packs hold consecutive numbers of biscuits. A child says the total number of biscuits must be even. What is wrong?",
          "options": [
-          "Each pack count must be even because the packs are together.",
-          "The two pack counts are consecutive, so their sum has odd parity.",
-          "The two pack counts are consecutive, so their sum has even parity.",
-          "Their parity cannot be known without knowing both exact counts."
+          "One count is even and one is odd, so total is odd.",
+          "Consecutive counts are both even numbers.",
+          "Consecutive counts are both odd numbers.",
+          "The total's parity cannot be known at all."
          ],
-         "answer": 1,
+         "answer": 0,
          "why": {
-          "The two pack counts are consecutive, so their sum has even parity.": "Consecutive numbers make an odd-parity sum, not an even-parity sum.",
-          "Each pack count must be even because the packs are together.": "Being together does not make both consecutive counts even.",
-          "Their parity cannot be known without knowing both exact counts.": "Exact counts are not needed; consecutive numbers already show odd parity."
+          "Consecutive counts are both even numbers.": "Two even numbers cannot be consecutive, because an odd number sits between them.",
+          "Consecutive counts are both odd numbers.": "Two odd numbers cannot be consecutive, because an even number sits between them.",
+          "The total's parity cannot be known at all.": "The exact counts are not needed; consecutive numbers already fix the parity."
          },
-         "explanation": "The counts are one even and one odd; their sum is odd.",
+         "explanation": "One count is even and the other is odd because consecutive numbers always alternate between even and odd, so adding an even number and an odd number gives an odd total.",
          "f": [
           "2.8",
           "2.9",
@@ -35203,7 +35203,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch6-l2-a1",
-         "focus": 2
+         "focus": -1
         }
        ],
        "topicScene": "media/ch6-l2-red-shoes-8569021163-bf66fa.webp",
@@ -37950,7 +37950,7 @@
           "case"
          ],
          "context": "A class is preparing two grid displays: one has a 3 × 3 layout and the other a 3 × 4 layout. Students must explain why the numbers of small squares have different parity. They also study 3n + 4, which can have either odd or even parity, and the text examples 100p and 48w – 2. They compare these with 6k + 2 and use 2n and 2n – 1 to label the 100th even and odd numbers.",
-         "prompt": "If students use the text’s formulas to label the 100th even number and the 100th odd number, which labels are correct?",
+         "prompt": "Using 2n for even numbers and 2n – 1 for odd numbers, what are the 100th even number and the 100th odd number?",
          "options": [
           "200 and 199",
           "100 and 199",
@@ -37959,11 +37959,11 @@
          ],
          "answer": 0,
          "why": {
-          "100 and 199": "The 100th even number is 200, not 100.",
-          "200 and 100": "The 100th odd number is 199, not 100.",
-          "100 and 100": "Neither label is correct because the two answers are 200 and 199."
+          "100 and 199": "The 100th even number is 2 × 100 = 200, not 100 itself.",
+          "200 and 100": "The 100th odd number is one less than 200, so it is 199, not 100.",
+          "100 and 100": "Neither label uses the formulas; both just repeat the position number."
          },
-         "explanation": "For n = 100, 2n gives 200 and 2n – 1 gives 199.",
+         "explanation": "The labels are 200 and 199 because putting n = 100 into 2n gives 200 for the even number, and 2n – 1 gives one less, which is 199.",
          "anchor": "mathematics-g7-ch6-l3-a1",
          "focus": -1
         },
@@ -38577,12 +38577,13 @@
           "sides",
           "vertices"
          ],
-         "prompt": "The sides of a triangle join pairs of ______.",
+         "prompt": "Each side of a triangle joins a pair of ______.",
          "answers": [
-          "vertices"
+          "vertices",
+          "vertexes"
          ],
          "hint": "These are the triangle's corner points.",
-         "explanation": "The sides join pairs of vertices.",
+         "explanation": "The answer is vertices because a triangle's sides run between its corner points, and those corner points are called vertices, so every side joins two of them.",
          "src": [
           {
            "ch": 7,
@@ -44493,20 +44494,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A paper triangle has two equal sides and one right angle. Its third side has a different length. What type is it?",
+         "prompt": "A paper triangle has two equal sides, a third side of a different length, and one right angle. How should it be classified?",
          "options": [
-          "It is scalene and acute-angled.",
-          "It is equilateral and right-angled.",
-          "It is isosceles and right-angled.",
-          "It is isosceles and obtuse-angled."
+          "Isosceles and obtuse-angled",
+          "Equilateral and right-angled",
+          "Scalene and acute-angled",
+          "Isosceles and right-angled"
          ],
-         "answer": 2,
+         "answer": 3,
          "why": {
-          "It is equilateral and right-angled.": "Equilateral needs all three sides equal, but only two are.",
-          "It is scalene and acute-angled.": "Scalene needs three different sides, but two sides match.",
-          "It is isosceles and obtuse-angled.": "An obtuse angle is missing, so the obtuse label does not fit."
+          "Scalene and acute-angled": "Scalene needs all sides different, and acute-angled needs no right angle.",
+          "Equilateral and right-angled": "Equilateral needs all three sides equal, but the third side differs.",
+          "Isosceles and obtuse-angled": "The given angle is a right angle, not an obtuse angle."
          },
-         "explanation": "Two equal sides and one right angle match both types.",
+         "explanation": "It is isosceles and right-angled because two equal sides make a triangle isosceles, and the one right angle makes it right-angled, so both parts of the name are needed.",
          "f": [
           "6.3",
           "6.4",
@@ -44537,7 +44538,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch7-l6-a1",
-         "focus": 3
+         "focus": 1
         },
         {
          "type": "mcq",
@@ -44547,20 +44548,20 @@
           "deep",
           "classify"
          ],
-         "prompt": "A toy frame is triangular. All three sides have equal lengths. All three angles are acute. What type is it?",
+         "prompt": "A triangular toy frame has all three sides equal in length and all three angles acute. How should it be classified?",
          "options": [
-          "It is scalene and obtuse-angled.",
-          "It is equilateral and acute-angled.",
-          "It is scalene and acute-angled.",
-          "It is equilateral and right-angled."
+          "Equilateral and right-angled",
+          "Scalene and obtuse-angled",
+          "Equilateral and acute-angled",
+          "Scalene and acute-angled"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "It is scalene and acute-angled.": "Scalene needs three different sides, but every side matches.",
-          "It is equilateral and right-angled.": "One right angle cannot fit because all three angles are acute.",
-          "It is scalene and obtuse-angled.": "Both scalene and obtuse conflict with the given facts."
+          "Scalene and obtuse-angled": "Scalene needs different side lengths, and no angle here is obtuse.",
+          "Scalene and acute-angled": "The angles fit, but equal sides cannot be called scalene.",
+          "Equilateral and right-angled": "The sides fit, but a right angle is not an acute angle."
          },
-         "explanation": "All three sides match, and all three angles are acute.",
+         "explanation": "It is equilateral and acute-angled because all three sides being equal makes a triangle equilateral, and all three angles being acute makes it acute-angled.",
          "f": [
           "6.3",
           "6.5",
@@ -47457,20 +47458,20 @@
           "deep",
           "model"
          ],
-         "prompt": "One-fourth of a paper sheet is divided into 2 equal parts. Which choice shows one-half of that quarter?",
+         "prompt": "One-fourth of a paper sheet is cut into 2 equal parts. Taking 1 of those parts gives what fraction of the whole sheet?",
          "options": [
-          "Take 8 parts, making all of the whole sheet.",
-          "Take 4 parts, making one-half of the whole sheet.",
-          "Take 1 part, making one-eighth of the whole sheet.",
-          "Take 2 parts, keeping one-fourth of the whole sheet."
+          "The whole sheet itself",
+          "One-eighth of the whole sheet",
+          "One-half of the whole sheet",
+          "One-fourth of the whole sheet"
          ],
-         "answer": 2,
+         "answer": 1,
          "why": {
-          "Take 2 parts, keeping one-fourth of the whole sheet.": "Taking both parts keeps one-fourth instead of taking one-half of it.",
-          "Take 4 parts, making one-half of the whole sheet.": "It makes one-half of the whole instead of one-half of the quarter.",
-          "Take 8 parts, making all of the whole sheet.": "Taking all 8 parts makes the whole, not one-eighth of it."
+          "One-half of the whole sheet": "One-half would be 2 quarters, which is much more than half of one quarter.",
+          "One-fourth of the whole sheet": "That is the whole quarter before it was cut into 2 equal parts.",
+          "The whole sheet itself": "That would need all 8 small parts, not just 1 of them."
          },
-         "explanation": "Taking one of 2 equal parts makes one-eighth of the whole sheet.",
+         "explanation": "Taking 1 part gives one-eighth of the whole sheet because the sheet is split into 4 quarters and each quarter into 2, so there are 8 equal parts in all.",
          "f": [
           "2.3",
           "2.4",
@@ -47623,20 +47624,20 @@
           "deep",
           "explain"
          ],
-         "prompt": "A unit square is divided into 8 equal parts. One part is shaded. A child says one-fourth of one-half leaves 2 parts. Which idea shows the claim is wrong?",
+         "prompt": "A unit square is divided into 8 equal parts. How many of those parts make one-half of the square, and what is one-fourth of that half?",
          "options": [
-          "The whole has 2 parts, and one-fourth of it is 1 part.",
-          "One-half has 4 parts, and one-fourth of it is 1 part.",
-          "One-half has 2 parts, and one-fourth of it is 1 part.",
-          "One-eighth has 4 parts, and one-fourth of it is 1 part."
+          "8 parts, and one-fourth of it is 1 part.",
+          "2 parts, and one-fourth of it is 1 part.",
+          "4 parts, and one-fourth of it is 1 part.",
+          "4 parts, and one-fourth of it is 2 parts."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "One-half has 2 parts, and one-fourth of it is 1 part.": "It wrongly counts 2 eighths as one-half instead of 4 eighths.",
-          "One-eighth has 4 parts, and one-fourth of it is 1 part.": "It starts with one-eighth instead of the one-half being divided.",
-          "The whole has 2 parts, and one-fourth of it is 1 part.": "It mistakes the whole for 2 parts instead of 8 equal parts."
+          "2 parts, and one-fourth of it is 1 part.": "Two eighths make one-fourth of the square, not one-half of it.",
+          "4 parts, and one-fourth of it is 2 parts.": "One-fourth of 4 parts is 1 part, since 4 shared into 4 groups gives 1 each.",
+          "8 parts, and one-fourth of it is 1 part.": "Eight parts make the whole square, not one-half of it."
          },
-         "explanation": "Four eighths make one-half, and one-fourth of 4 parts is 1.",
+         "explanation": "One-half is 4 parts because half of 8 equal parts is 4, and one-fourth of those 4 parts is 1 part, which is one-eighth of the whole square.",
          "f": [
           "2.2",
           "2.4",
@@ -47662,7 +47663,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch8-l2-a1",
-         "focus": 0
+         "focus": 1
         }
        ],
        "topicScene": "media/ch8-l2-gopherus-polyphemus-crossing-b807cb.webp",
@@ -55305,20 +55306,20 @@
           "deep",
           "predict size"
          ],
-         "prompt": "A child tries drawing 30°, 70°, and 80° triangles. What can happen as the side lengths change?",
+         "prompt": "Triangles are drawn with angles 30°, 70° and 80°, but with longer and longer sides. What stays the same, and what changes?",
          "options": [
-          "The triangles must change one of the three angles.",
-          "The triangles must all have exactly the same size.",
-          "The three angles cannot be used in a triangle.",
-          "The triangles can keep those angles but have different sizes."
+          "Angles must change; size stays same.",
+          "Both angles and size stay same.",
+          "Neither angles nor size can stay.",
+          "Angles stay same; size can change."
          ],
          "answer": 3,
          "why": {
-          "The triangles must change one of the three angles.": "The given angles can remain unchanged as the sizes change.",
-          "The triangles must all have exactly the same size.": "This confuses fixed angles with a fixed triangle size.",
-          "The three angles cannot be used in a triangle.": "This wrongly believes the three angles cannot form a triangle."
+          "Angles must change; size stays same.": "Longer sides do not force the angles to change; the same angles can be kept.",
+          "Both angles and size stay same.": "If the sides get longer, the triangle gets bigger, so its size changes.",
+          "Neither angles nor size can stay.": "The angles can stay exactly as given while only the size grows."
          },
-         "explanation": "Different sizes can use the same three angles.",
+         "explanation": "The angles stay the same while the size can change because fixing all three angles fixes the shape of a triangle, but longer sides simply make a bigger copy of it.",
          "f": [
           "3.1",
           "3.2"
@@ -55334,7 +55335,7 @@
           }
          ],
          "anchor": "mathematics-g7-ch9-l3-a1",
-         "focus": -1
+         "focus": 0
         },
         {
          "type": "mcq",
@@ -56303,20 +56304,20 @@
           "deep",
           "apply ASA"
          ],
-         "prompt": "Matching puzzle triangles have the same two angles. The side between them also matches. What can you conclude?",
+         "prompt": "Two triangles have the same two angles, and the side between those two angles is also the same length. Why are they congruent?",
          "options": [
-          "They are congruent by RHS, because the side is included.",
-          "They are congruent by ASA, because the side is included.",
-          "They are congruent by AAS, because the side is included.",
-          "They are congruent by SAS, because the side is included."
+          "By SSS, three matching side lengths.",
+          "By SAS, two sides and included angle.",
+          "By ASA, two angles and included side.",
+          "By RHS, right angle and hypotenuse."
          ],
-         "answer": 1,
+         "answer": 2,
          "why": {
-          "They are congruent by AAS, because the side is included.": "This confuses AAS with ASA because the side is included.",
-          "They are congruent by SAS, because the side is included.": "This wrongly treats two angles and one side as SAS.",
-          "They are congruent by RHS, because the side is included.": "This wrongly treats two angles and one side as RHS."
+          "By SAS, two sides and included angle.": "SAS needs two sides, but here only one side is given as matching.",
+          "By RHS, right angle and hypotenuse.": "No right angle or hypotenuse is mentioned for these triangles.",
+          "By SSS, three matching side lengths.": "Only one side length is given, not all three side lengths."
          },
-         "explanation": "ASA uses two angles and their included side.",
+         "explanation": "They are congruent by ASA because ASA needs two matching angles with the side between them also matching, which is exactly the information given for these two triangles.",
          "f": [
           "4.1",
           "4.2"
@@ -72918,8 +72919,8 @@
          "answers": [
           "0.24"
          ],
-         "hint": "Divide, then place the decimal point correctly.",
-         "explanation": "Dividing 24 by 100 gives 0.24.",
+         "hint": "Dividing by 100 moves the decimal point two places.",
+         "explanation": "The answer is 0.24 because dividing by 100 makes 24 one hundred times smaller, so the decimal point moves two places to the left and 24 becomes 0.24.",
          "src": [
           {
            "ch": 12,
@@ -82967,9 +82968,9 @@
           "boys",
           "girls"
          ],
-         "prompt": "Because the girls had a greater average height, every girl was taller than every boy.",
+         "prompt": "If the girls' average height is greater than the boys' average height, then every girl must be taller than every boy.",
          "answer": false,
-         "explanation": "A greater group average does not tell us about every student.",
+         "explanation": "This is false because an average describes a whole group, not each person in it, so some girls can still be shorter than some boys even when the girls' average is greater.",
          "src": [
           {
            "ch": 13,
