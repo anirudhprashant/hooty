@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch4-l4",
+ "id": "science-g10-ch4-l4-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A carbon chain holds three carbon atoms. The chain has a triple bond, not only single bonds. Arjun writes the name with the ending ane. What is the flaw in Arjun's name?",
+  "options": [
+   "The ending ane is wrong, because a double bond needs yne",
+   "The ending ane is wrong, because a triple bond needs yne",
+   "The name is fine, because three carbons always end with ane",
+   "The name is fine, because bonds never change the chain name"
+  ],
+  "answer": 1,
+  "explanation": "Right: an unsaturated chain replaces ane, and a triple bond takes yne.",
+  "why": {
+   "The ending ane is wrong, because a double bond needs yne": "Mixes up the double bond ending with the triple bond ending.",
+   "The name is fine, because three carbons always end with ane": "Thinks carbon count alone fixes the ending, ignoring the bond.",
+   "The name is fine, because bonds never change the chain name": "Thinks bonds play no part in naming, but unsaturation changes the ending."
+  }
+ },
+ "after": {
+  "prompt": "A three-carbon chain has a triple bond, but Arjun names it with the ending ane. What is wrong with his name?",
+  "options": [
+   "The name is fine, because bonds never change names.",
+   "The ending ane is wrong, because a triple bond needs yne.",
+   "The name is fine, because three carbons always take ane.",
+   "The ending ane is wrong, because a double bond needs yne."
+  ],
+  "answer": 1,
+  "explanation": "“The ending ane is wrong, because a triple bond needs yne.” is correct because an unsaturated chain replaces the ane ending, and a triple bond in the chain takes the ending yne instead.",
+  "why": {
+   "The name is fine, because bonds never change names.": "Bonds do change the ending when a chain is unsaturated.",
+   "The name is fine, because three carbons always take ane.": "Carbon count alone does not fix the ending; the bond matters too.",
+   "The ending ane is wrong, because a double bond needs yne.": "This mixes up the endings: yne is for a triple bond, as here."
+  }
+ },
+ "why": "Old feedback gave the rule in a fragment; new card shows why ane fails for a triple-bond chain."
+}

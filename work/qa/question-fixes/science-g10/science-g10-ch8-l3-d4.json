@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch8-l3",
+ "id": "science-g10-ch8-l3-d4",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A boy wants a pea plant to be short. He learns how the copies of the factor work. Which plant should he choose?",
+  "options": [
+   "One with one t copy alone, since t causes shortness",
+   "One with two T copies, so tallness is doubled",
+   "One with two t copies, the only way to be short",
+   "One with one T and one t, so both act together"
+  ],
+  "answer": 2,
+  "explanation": "Right: both copies have to be t for the plant to be short.",
+  "why": {
+   "One with two T copies, so tallness is doubled": "Thinks more T means shorter, but T makes plants tall.",
+   "One with one T and one t, so both act together": "Thinks mixed copies give shortness, but T hides t.",
+   "One with one t copy alone, since t causes shortness": "Thinks one t is enough, but a single T copy makes it tall."
+  }
+ },
+ "after": {
+  "prompt": "For pea height, T hides t. A boy wants a short pea plant. Which copies of the factor should his plant have?",
+  "options": [
+   "One T and one t, so that both copies act together.",
+   "Two t copies, the only way for it to be short.",
+   "Two T copies, so that tallness is doubled up.",
+   "One t copy alone, since t causes shortness."
+  ],
+  "answer": 1,
+  "explanation": "“Two t copies, the only way for it to be short.” is correct because a single T copy hides t and makes the plant tall, so both copies have to be t for shortness to show.",
+  "why": {
+   "One T and one t, so that both copies act together.": "With one T present, T hides t and the plant is tall, not short.",
+   "Two T copies, so that tallness is doubled up.": "T makes plants tall, so two T copies cannot give a short plant.",
+   "One t copy alone, since t causes shortness.": "One t is not enough if a T copy is also present to hide it."
+  }
+ },
+ "why": "Old feedback gave the answer without the hiding rule; new card explains why both copies must be t."
+}

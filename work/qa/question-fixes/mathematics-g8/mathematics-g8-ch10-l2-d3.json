@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch10-l2",
+ "id": "mathematics-g8-ch10-l2-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A road has extra bends, but the ground places are fixed. Which distance should the map ratio use?",
+  "options": [
+   "The number printed beside the map ratio.",
+   "The longer distance along the road.",
+   "The distance drawn on a classroom sketch.",
+   "The geographical distance between the places."
+  ],
+  "answer": 3,
+  "explanation": "A map ratio finds the actual geographical ground distance.",
+  "why": {
+   "The longer distance along the road.": "This confuses road distance with geographical distance.",
+   "The distance drawn on a classroom sketch.": "A classroom sketch does not show the actual ground distance.",
+   "The number printed beside the map ratio.": "The printed number gives the scale, not the distance."
+  }
+ },
+ "after": {
+  "prompt": "A road between two places has extra bends, but the places themselves are fixed. Which distance should the map ratio use?",
+  "options": [
+   "The number printed beside the map ratio itself.",
+   "The longer distance travelled along the bent road.",
+   "The distance drawn on a classroom sketch map.",
+   "The geographical distance between the two places."
+  ],
+  "answer": 3,
+  "explanation": "The map ratio uses the geographical distance because it compares the map distance with the actual ground distance between the fixed places, not with the longer route along a bending road.",
+  "why": {
+   "The number printed beside the map ratio itself.": "The printed number gives the scale, not a distance between places.",
+   "The longer distance travelled along the bent road.": "Road distance grows with bends, but the places stay where they are.",
+   "The distance drawn on a classroom sketch map.": "A sketch distance is not the actual ground distance the ratio compares."
+  }
+ },
+ "why": "Old feedback named geographical distance only; new one contrasts it with the bent road route."
+}

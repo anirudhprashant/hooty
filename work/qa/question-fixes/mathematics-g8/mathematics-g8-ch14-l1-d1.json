@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch14-l1",
+ "id": "mathematics-g8-ch14-l1-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "An artist draws a 7 cm by 4 cm rectangle. It contains 28 unit squares. What is its area?",
+  "options": [
+   "7 square centimetres",
+   "28 square centimetres",
+   "4 square centimetres",
+   "24 square centimetres"
+  ],
+  "answer": 1,
+  "explanation": "The 28 unit squares give an area of 28 square centimetres.",
+  "why": {
+   "24 square centimetres": "This mistake uses 24 instead of 28.",
+   "7 square centimetres": "This mistake uses the length instead of the whole area.",
+   "4 square centimetres": "This mistake uses the width instead of the whole area."
+  }
+ },
+ "after": {
+  "prompt": "An artist draws a 7 cm by 4 cm rectangle containing 28 unit squares. What is its area?",
+  "options": [
+   "7 square centimetres",
+   "28 square centimetres",
+   "4 square centimetres",
+   "24 square centimetres"
+  ],
+  "answer": 1,
+  "explanation": "The area is 28 square centimetres because the rectangle contains 28 unit squares and each unit square covers one square centimetre, so counting them gives the whole area.",
+  "why": {
+   "7 square centimetres": "That uses only the length, not all the unit squares inside.",
+   "4 square centimetres": "That uses only the width, not all the unit squares inside.",
+   "24 square centimetres": "That count is too few; the rectangle holds 28 unit squares."
+  }
+ },
+ "why": "Old feedback restated 28 unit squares; new one links each unit square to one square centimetre."
+}

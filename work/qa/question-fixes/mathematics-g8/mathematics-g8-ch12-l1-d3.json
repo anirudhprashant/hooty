@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch12-l1",
+ "id": "mathematics-g8-ch12-l1-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Cards show 3, 7, and 8. Which is middle after sorting?",
+  "options": [
+   "3",
+   "5",
+   "8",
+   "7"
+  ],
+  "answer": 3,
+  "explanation": "7 is the middle value after sorting.",
+  "why": {
+   "3": "3 comes first after sorting.",
+   "5": "5 comes from averaging another pair.",
+   "8": "8 comes last after sorting."
+  }
+ },
+ "after": {
+  "prompt": "Cards show 3, 7 and 8. After sorting them from smallest to largest, which card is in the middle?",
+  "options": [
+   "3",
+   "5",
+   "8",
+   "7"
+  ],
+  "answer": 3,
+  "explanation": "The middle card is 7 because sorting gives 3, then 7, then 8, so 7 has one card below it and one card above it.",
+  "why": {
+   "3": "Three is the smallest card, so it comes first, not in the middle.",
+   "5": "Five is not on any card; the middle must be one of the given values.",
+   "8": "Eight is the largest card, so it comes last, not in the middle."
+  }
+ },
+ "why": "Old feedback restated that 7 is middle; new one shows the sorted order around it."
+}

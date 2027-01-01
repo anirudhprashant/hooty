@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch11-exam",
+ "id": "mathematics-g8-ch11-l5-x1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The student rotates one cube net and flips another. How should the two nets be counted?",
+  "options": [
+   "Treat them as one net, because a rotation or a flip does not create a different cube net.",
+   "Treat them as different nets because they show different positions for the faces.",
+   "Treat them as one net only when the cube is flipped, but not when it is rotated.",
+   "Treat them as two nets, because every changed drawing counts separately."
+  ],
+  "answer": 0,
+  "explanation": "This correctly applies the rotation-and-flip rule.",
+  "why": {
+   "Treat them as two nets, because every changed drawing counts separately.": "This wrongly treats equivalent arrangements as separate nets.",
+   "Treat them as one net only when the cube is flipped, but not when it is rotated.": "This wrongly leaves rotated arrangements outside the rule.",
+   "Treat them as different nets because they show different positions for the faces.": "This wrongly counts visual changes as different nets."
+  }
+ },
+ "after": {
+  "prompt": "A student rotates one cube net and flips another copy of it. How should the two drawings be counted?",
+  "options": [
+   "As one net, since turning or flipping keeps the same net.",
+   "As different nets, since the faces sit in new positions.",
+   "As one net only for a flip, but not for a rotation.",
+   "As two nets, since every changed drawing counts again."
+  ],
+  "answer": 0,
+  "explanation": "They count as one net because rotating or flipping a drawing does not change which faces join which, so the arrangement of the cube net stays exactly the same.",
+  "why": {
+   "As different nets, since the faces sit in new positions.": "The faces move on the page, but their joins to each other do not change.",
+   "As one net only for a flip, but not for a rotation.": "Rotation is covered by the same rule as flipping; neither makes a new net.",
+   "As two nets, since every changed drawing counts again.": "A changed drawing is not a new net when the face joins are unchanged."
+  }
+ },
+ "why": "Old feedback praised applying the rule; new one explains that face joins stay unchanged."
+}

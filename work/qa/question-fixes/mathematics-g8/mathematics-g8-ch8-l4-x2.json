@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch8-exam",
+ "id": "mathematics-g8-ch8-l4-x2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "If the ingredient percentages on a product label do not add up to 100%, what should be done?",
+  "options": [
+   "Leave them unchanged because every ingredient should still be listed.",
+   "Change one percentage without checking whether the total becomes 100%.",
+   "Ignore the total because each ingredient percentage is separate.",
+   "Recheck the ingredient percentages and correct them until their total is 100%."
+  ],
+  "answer": 3,
+  "explanation": "All ingredient percentages must add up to 100%.",
+  "why": {
+   "Leave them unchanged because every ingredient should still be listed.": "Listing every ingredient does not correct an incorrect total.",
+   "Change one percentage without checking whether the total becomes 100%.": "One change may still leave the percentages without the required total.",
+   "Ignore the total because each ingredient percentage is separate.": "The percentages must be considered together."
+  }
+ },
+ "after": {
+  "prompt": "The ingredient percentages on a product label do not add up to 100%. What should be done?",
+  "options": [
+   "Leave them unchanged, since every ingredient is listed.",
+   "Change one percentage without checking the new total.",
+   "Ignore the total, since each percentage stands alone.",
+   "Recheck and correct the percentages until they total 100%."
+  ],
+  "answer": 3,
+  "explanation": "The percentages must be rechecked and corrected because all the ingredients together make the whole product, so their percentages have to add up to 100% and no other total.",
+  "why": {
+   "Leave them unchanged, since every ingredient is listed.": "Listing every ingredient does not fix a total that is not 100%.",
+   "Change one percentage without checking the new total.": "An unchecked change may still leave the total away from 100%.",
+   "Ignore the total, since each percentage stands alone.": "The percentages share one whole, so they must be considered together."
+  }
+ },
+ "why": "Old feedback stated the 100% rule only; new one explains the ingredients make one whole."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch11-l2",
+ "id": "mathematics-g8-ch11-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A child says all four identical triangles should stay. What is wrong?",
+  "options": [
+   "Keep all four triangles and make no hole.",
+   "Remove all four triangles and begin again.",
+   "Remove the central triangle and keep the three corners.",
+   "Keep the central triangle and repeat on the corners."
+  ],
+  "answer": 2,
+  "explanation": "The central triangle is removed, leaving three remaining triangles.",
+  "why": {
+   "Keep the central triangle and repeat on the corners.": "This keeps the central triangle, but it must be removed.",
+   "Remove all four triangles and begin again.": "This wrongly removes the three triangles that should remain.",
+   "Keep all four triangles and make no hole.": "This keeps all four triangles, so no central triangle is removed."
+  }
+ },
+ "after": {
+  "prompt": "A child says all four identical triangles should stay in the Sierpinski Triangle step. What is wrong?",
+  "options": [
+   "Keep all four triangles and make no hole at all.",
+   "Remove all four triangles and begin again instead.",
+   "Remove the central triangle, keep the three corners.",
+   "Keep the central triangle, repeat on the corners."
+  ],
+  "answer": 2,
+  "explanation": "The central triangle is removed because the step keeps only the three corner triangles, so keeping all four would leave no hole and the repeating pattern would never begin.",
+  "why": {
+   "Keep all four triangles and make no hole at all.": "Keeping all four makes no hole, so the pattern never starts.",
+   "Remove all four triangles and begin again instead.": "The three corner triangles must stay; only the central one goes.",
+   "Keep the central triangle, repeat on the corners.": "The central triangle is the one removed, not the one kept."
+  }
+ },
+ "why": "Old feedback stated the removal only; new one explains the hole starts the pattern."
+}

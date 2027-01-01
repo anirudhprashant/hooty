@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch11-l6",
+ "id": "science-g10-ch11-l6-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Ravi heats water with a coil of fixed resistance. He says: 'If I double the current, the heat doubles too.' What is wrong with his claim?",
+  "options": [
+   "The heat actually becomes half",
+   "The heat actually becomes four times",
+   "The heat actually becomes two times",
+   "The heat actually stays the same"
+  ],
+  "answer": 1,
+  "explanation": "Right: heat depends on the square of current, and two squared is four.",
+  "why": {
+   "The heat actually stays the same": "Thinks resistance changes when current changes.",
+   "The heat actually becomes half": "Thinks more current somehow means less heat.",
+   "The heat actually becomes two times": "Thinks heat grows in step with current, not with its square."
+  }
+ },
+ "after": {
+  "prompt": "A heating coil has fixed resistance. Ravi doubles the current and claims the heat will double. What really happens?",
+  "options": [
+   "The heat becomes four times as much as before.",
+   "The heat becomes two times as much as before.",
+   "The heat stays exactly the same as before.",
+   "The heat becomes half as much as before."
+  ],
+  "answer": 0,
+  "explanation": "“The heat becomes four times as much as before.” is correct because heat depends on the square of the current, so doubling the current multiplies the heat by two squared, which is four.",
+  "why": {
+   "The heat becomes two times as much as before.": "Heat does not grow in step with current; it grows with its square.",
+   "The heat stays exactly the same as before.": "The resistance is fixed, so more current must produce more heat.",
+   "The heat becomes half as much as before.": "More current through the same resistance gives more heat, not less."
+  }
+ },
+ "why": "Old feedback skipped the working; new card shows doubling, squaring and the four-times result."
+}

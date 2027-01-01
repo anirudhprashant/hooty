@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch11-l4",
+ "id": "mathematics-g8-ch11-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "A toy tent has two congruent triangular ends. Its other faces are parallelograms. Which choice classifies it correctly?",
+  "options": [
+   "It is a prism because its opposite ends are congruent polygons.",
+   "It is a pyramid because it has a point outside a base.",
+   "It is a cube because its opposite ends are both squares.",
+   "It is a tetrahedron because its one base is triangular."
+  ],
+  "answer": 0,
+  "explanation": "The toy has congruent polygons as opposite faces.",
+  "why": {
+   "It is a pyramid because it has a point outside a base.": "This confuses a pyramid’s outside point with a prism’s opposite faces.",
+   "It is a cube because its opposite ends are both squares.": "This wrongly thinks two square faces are enough to make a cube.",
+   "It is a tetrahedron because its one base is triangular.": "This wrongly thinks one triangular base is enough to make a tetrahedron."
+  }
+ },
+ "after": {
+  "prompt": "A toy tent has two congruent triangular ends, and its other faces are parallelograms. How is it classified?",
+  "options": [
+   "A prism, because its opposite ends are congruent polygons.",
+   "A pyramid, because it has a point outside a base.",
+   "A cube, because its opposite ends are both squares.",
+   "A tetrahedron, because its one base is triangular."
+  ],
+  "answer": 0,
+  "explanation": "It is a prism because a prism has congruent polygons as opposite faces, and this tent has two congruent triangular ends joined by parallelogram faces, which matches that description exactly.",
+  "why": {
+   "A pyramid, because it has a point outside a base.": "A pyramid has a point outside its base; this tent has two matching ends instead.",
+   "A cube, because its opposite ends are both squares.": "The ends here are triangles, not squares, so it cannot be a cube.",
+   "A tetrahedron, because its one base is triangular.": "This solid has two triangular ends, not just one triangular base."
+  }
+ },
+ "why": "Old feedback named congruent opposite faces only; new one matches the tent to the prism description."
+}

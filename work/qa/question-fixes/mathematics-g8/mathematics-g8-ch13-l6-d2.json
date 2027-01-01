@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch13-l6",
+ "id": "mathematics-g8-ch13-l6-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "The difference between 47 and 74 is 27, which divides evenly by 9. What can we safely conclude?",
+  "options": [
+   "The fact proves both numbers are divisible by 9.",
+   "Only the difference is known to be divisible by 9.",
+   "The fact proves that 47 is divisible by 9.",
+   "The fact proves that 74 is divisible by 9."
+  ],
+  "answer": 1,
+  "explanation": "The fact only says that the difference is divisible by 9.",
+  "why": {
+   "The fact proves that 47 is divisible by 9.": "It wrongly treats a fact about the difference as a fact about 47.",
+   "The fact proves that 74 is divisible by 9.": "It wrongly treats a fact about the difference as a fact about 74.",
+   "The fact proves both numbers are divisible by 9.": "It wrongly applies the difference fact to both separate numbers."
+  }
+ },
+ "after": {
+  "prompt": "The difference between 47 and 74 is 27, which divides evenly by 9. What can we safely conclude?",
+  "options": [
+   "The fact proves both numbers are divisible by 9.",
+   "Only the difference is known to be divisible by 9.",
+   "The fact proves that 47 is divisible by 9 itself.",
+   "The fact proves that 74 is divisible by 9 itself."
+  ],
+  "answer": 1,
+  "explanation": "Only the difference is known to be divisible by 9 because the fact is about 27, the gap between the numbers, and a fact about a difference says nothing about each number alone.",
+  "why": {
+   "The fact proves both numbers are divisible by 9.": "A divisible difference does not make each number divisible by 9.",
+   "The fact proves that 47 is divisible by 9 itself.": "The fact concerns 27, not 47 on its own.",
+   "The fact proves that 74 is divisible by 9 itself.": "The fact concerns 27, not 74 on its own."
+  }
+ },
+ "why": "Old feedback restated the difference fact; new one separates the gap from each number."
+}

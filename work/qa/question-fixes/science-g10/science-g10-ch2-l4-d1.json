@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch2-l4",
+ "id": "science-g10-ch2-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "Two acids are tested. Acid A gives many H+ ions in water. Acid B gives only a few H+ ions. Which acid is the strong acid, and why?",
+  "options": [
+   "Acid A, because strong acids are always safe to touch.",
+   "Acid B, because fewer ions always mean more strength.",
+   "Acid B, because weak acids taste stronger.",
+   "Acid A, because more H+ ions make an acid strong."
+  ],
+  "answer": 3,
+  "explanation": "Correct. Acids that give more H+ ions are strong acids.",
+  "why": {
+   "Acid B, because weak acids taste stronger.": "This confuses strength with taste; strength depends on H+ ions given.",
+   "Acid B, because fewer ions always mean more strength.": "This reverses the rule; fewer ions mean a weaker acid.",
+   "Acid A, because strong acids are always safe to touch.": "The conclusion is right but the reason is wrong; safety is not the rule here."
+  }
+ },
+ "after": {
+  "prompt": "Acid A gives many H+ ions in water, while Acid B gives only a few H+ ions. Which acid is strong, and why?",
+  "options": [
+   "Acid B, because fewer H+ ions mean more strength.",
+   "Acid A, because more H+ ions make an acid strong.",
+   "Acid B, because weak acids always taste stronger.",
+   "Acid A, because strong acids are safe to touch."
+  ],
+  "answer": 1,
+  "explanation": "“Acid A, because more H+ ions make an acid strong.” is correct because acid strength depends on how many H+ ions it gives in water, and Acid A gives many more than Acid B.",
+  "why": {
+   "Acid B, because fewer H+ ions mean more strength.": "This reverses the rule: fewer H+ ions mean a weaker acid.",
+   "Acid B, because weak acids always taste stronger.": "Taste does not decide strength; the number of H+ ions given does.",
+   "Acid A, because strong acids are safe to touch.": "The acid is right but the reason is wrong; safety is not the test of strength."
+  }
+ },
+ "why": "Old feedback was a bare rule; new card compares the two acids and ties strength to H+ ions given."
+}

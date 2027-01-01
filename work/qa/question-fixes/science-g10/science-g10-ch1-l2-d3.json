@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch1-l2",
+ "id": "science-g10-ch1-l2-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A student writes (aq) after magnesium in an equation. But the magnesium is a solid strip. It is not mixed into water. What is the flaw in his writing?",
+  "options": [
+   "Magnesium is a gas, so it should be marked (g).",
+   "Magnesium should have no symbol at all after it.",
+   "Magnesium is a solid, so it should be marked (s).",
+   "Magnesium is a liquid, so it should be marked (l)."
+  ],
+  "answer": 2,
+  "explanation": "Right: (aq) means dissolved in water, but solid magnesium should be marked (s).",
+  "why": {
+   "Magnesium is a gas, so it should be marked (g).": "Wrong: thinks magnesium is a gas, but a magnesium strip is clearly a solid.",
+   "Magnesium is a liquid, so it should be marked (l).": "Wrong: thinks magnesium is a liquid, but a magnesium strip is clearly a solid.",
+   "Magnesium should have no symbol at all after it.": "Wrong: thinks solids get no symbol, but every physical state has its own symbol."
+  }
+ },
+ "after": {
+  "prompt": "In an equation, a solid magnesium strip is written with (aq) after it, though it is not dissolved in water. What should be written instead?",
+  "options": [
+   "Magnesium is a gas, so it should be marked (g).",
+   "Magnesium is a solid, so it should be marked (s).",
+   "Magnesium is a liquid, so it should be marked (l).",
+   "Magnesium has no state, so it needs no mark."
+  ],
+  "answer": 1,
+  "explanation": "“Magnesium is a solid, so it should be marked (s).” is correct because (aq) means dissolved in water, while this magnesium strip is a solid and solids take the symbol (s).",
+  "why": {
+   "Magnesium is a gas, so it should be marked (g).": "A magnesium strip is a solid, not a gas, so (g) does not fit.",
+   "Magnesium is a liquid, so it should be marked (l).": "A magnesium strip is a solid, not a liquid, so (l) does not fit.",
+   "Magnesium has no state, so it needs no mark.": "Every physical state has its own symbol, and a solid is marked (s)."
+  }
+ },
+ "why": "Old feedback was too short to teach the state symbols; new card names the correct symbol and explains why (aq) is wrong here."
+}

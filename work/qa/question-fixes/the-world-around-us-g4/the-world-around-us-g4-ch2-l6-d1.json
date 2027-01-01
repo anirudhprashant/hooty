@@ -1,0 +1,42 @@
+{
+ "book": "the-world-around-us-g4",
+ "lesson": "the-world-around-us-g4-ch2-l6",
+ "id": "the-world-around-us-g4-ch2-l6-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "On a map, north points upwards. The park is above the hospital. Which direction is the park from the hospital?",
+  "options": [
+   "The park is north of the hospital.",
+   "The park is west of the hospital.",
+   "The park is south of the hospital.",
+   "The park is east of the hospital."
+  ],
+  "answer": 0,
+  "explanation": "North points upwards, and the park is above the hospital.",
+  "why": {
+   "The park is south of the hospital.": "This treats the bottom of the map as north.",
+   "The park is west of the hospital.": "This mistakes the left side for the top side.",
+   "The park is east of the hospital.": "This mistakes the right side for the top side."
+  }
+ },
+ "after": {
+  "prompt": "North is up on the map and the park is drawn above the hospital. Where is the park?",
+  "options": [
+   "The park is north of the hospital.",
+   "The park is south of the hospital.",
+   "The park is west of the hospital.",
+   "The park is east of the hospital."
+  ],
+  "answer": 0,
+  "explanation": "The park is north of the hospital because north points up on the map and the park is drawn above the hospital.",
+  "why": {
+   "The park is south of the hospital.": "South is down on the map, not up where the park is drawn.",
+   "The park is west of the hospital.": "West is on the left of the map, not above the hospital.",
+   "The park is east of the hospital.": "East is on the right of the map, not above the hospital."
+  }
+ },
+ "why": "Old feedback repeated the clue; new why lines teach each direction's place on the map."
+}

@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch11-l3",
+ "id": "mathematics-g8-ch11-l3-d3",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "One solid shows circular and triangular profiles from two views. What does this show?",
+  "options": [
+   "The solid changes into a different solid between views.",
+   "The material must change between the two views.",
+   "The two views must show two separate solids.",
+   "The same solid has different profiles from different viewpoints."
+  ],
+  "answer": 3,
+  "explanation": "One solid can have different profiles.",
+  "why": {
+   "The solid changes into a different solid between views.": "This wrongly mistakes a profile change for a solid change.",
+   "The two views must show two separate solids.": "This wrongly assumes two views need two different solids.",
+   "The material must change between the two views.": "This wrongly connects different profiles to changed material."
+  }
+ },
+ "after": {
+  "prompt": "One solid looks circular from one viewpoint and triangular from another. What does this show?",
+  "options": [
+   "The solid changes into a different solid between views.",
+   "The material must change between the two views.",
+   "The two views must show two separate solids.",
+   "The same solid has different profiles from different viewpoints."
+  ],
+  "answer": 3,
+  "explanation": "The same solid can show different profiles because the outline you see depends on the direction you look from, so a circular view and a triangular view need not mean two solids.",
+  "why": {
+   "The solid changes into a different solid between views.": "The solid stays the same; only the viewpoint, and so the outline, changes.",
+   "The material must change between the two views.": "A profile is an outline, so changing it needs a new viewpoint, not new material.",
+   "The two views must show two separate solids.": "One solid viewed from different directions can give both outlines."
+  }
+ },
+ "why": "Old feedback said profiles can differ without why; new one ties the outline to the viewpoint."
+}

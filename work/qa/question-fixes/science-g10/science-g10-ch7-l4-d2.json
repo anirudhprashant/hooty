@@ -1,0 +1,43 @@
+{
+ "book": "science-g10",
+ "lesson": "science-g10-ch7-l4",
+ "id": "science-g10-ch7-l4-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "feedback-ignores-the-answer"
+ ],
+ "before": {
+  "prompt": "A farmer wants mango fruits as early as possible. He can grow trees from seeds or by vegetative propagation. Which should he choose, and why?",
+  "options": [
+   "Seeds, because seed plants need much less water to grow.",
+   "Seeds, because seed plants grow much taller than other plants.",
+   "Vegetative propagation, because those plants bear fruits earlier.",
+   "Vegetative propagation, because those plants make bigger leaves."
+  ],
+  "answer": 2,
+  "explanation": "Right: vegetatively propagated plants bear flowers and fruits earlier.",
+  "why": {
+   "Seeds, because seed plants grow much taller than other plants.": "Wrong: he links seeds with height, but height is not the goal here.",
+   "Seeds, because seed plants need much less water to grow.": "Wrong: he links seeds with less water, but water is not the goal here.",
+   "Vegetative propagation, because those plants make bigger leaves.": "Wrong: he links propagation with leaf size, but leaf size is not the goal."
+  }
+ },
+ "after": {
+  "prompt": "A farmer wants mango fruits as early as possible, from seeds or by vegetative propagation. Which should he choose?",
+  "options": [
+   "Seeds, because seed plants grow much taller than others.",
+   "Vegetative propagation, because those plants make bigger leaves.",
+   "Seeds, because seed plants need much less water to grow.",
+   "Vegetative propagation, because those plants bear fruits earlier."
+  ],
+  "answer": 3,
+  "explanation": "“Vegetative propagation, because those plants bear fruits earlier.” is correct because vegetatively propagated plants bear flowers and fruits earlier than plants grown from seeds, which is exactly what the farmer wants.",
+  "why": {
+   "Seeds, because seed plants grow much taller than others.": "Height is not the goal here; getting fruits early is.",
+   "Vegetative propagation, because those plants make bigger leaves.": "Leaf size is not the goal here; earlier fruiting is.",
+   "Seeds, because seed plants need much less water to grow.": "Water need is not the goal here, and seed plants fruit later."
+  }
+ },
+ "why": "Old feedback stated the fact briefly; new card ties earlier fruiting directly to the farmer's aim."
+}

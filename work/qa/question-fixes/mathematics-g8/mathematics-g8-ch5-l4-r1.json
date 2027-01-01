@@ -1,0 +1,37 @@
+{
+ "book": "mathematics-g8",
+ "lesson": "mathematics-g8-ch5-exam",
+ "id": "mathematics-g8-ch5-l4-r1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Assertion (A): A number divisible by 6 is also divisible by 3.\nReason (R): A number is divisible by 6 when it is divisible by both 2 and 3.",
+  "options": [
+   "A is false but R is true.",
+   "A is true but R is false.",
+   "Both A and R are true, and R is the correct explanation of A.",
+   "Both A and R are true, but R is not the correct explanation of A."
+  ],
+  "answer": 2,
+  "explanation": "Both statements are true, and the reason explains the assertion."
+ },
+ "after": {
+  "prompt": "Assertion (A): A number divisible by 6 is also divisible by 3. Reason (R): A number is divisible by 6 when it is divisible by both 2 and 3.",
+  "options": [
+   "A is false, but R is true.",
+   "A is true, but R is false.",
+   "Both are true, and R explains A.",
+   "Both are true, but R does not explain A."
+  ],
+  "answer": 2,
+  "explanation": "Both statements are true and the reason explains the assertion because divisibility by 6 already requires divisibility by 3, so any number divisible by 6 must also divide by 3.",
+  "why": {
+   "A is false, but R is true.": "The assertion is true, since divisibility by 6 includes divisibility by 3.",
+   "A is true, but R is false.": "The reason is true: divisible by 6 means divisible by both 2 and 3.",
+   "Both are true, but R does not explain A.": "The reason gives exactly why the assertion holds, so it does explain it."
+  }
+ },
+ "why": "Old feedback said the reason explains without showing why; new one uses the 2-and-3 requirement."
+}
