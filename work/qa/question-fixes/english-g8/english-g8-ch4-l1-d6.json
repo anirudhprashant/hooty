@@ -1,0 +1,43 @@
+{
+ "book": "english-g8",
+ "lesson": "english-g8-ch4-l1",
+ "id": "english-g8-ch4-l1-d6",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Dry cold winds stop most plants near Rakesh’s home. Why do oak and deodar grow on sheltered slopes?",
+  "options": [
+   "The forests help grow maize, rice, and barley.",
+   "Rakesh’s parents planted both forests near their fields.",
+   "The bazaar cherries grew in these forests nearby.",
+   "The sheltered slopes protect the forests from cold winds."
+  ],
+  "answer": 3,
+  "explanation": "Sheltered slopes give the forests protection.",
+  "why": {
+   "Rakesh’s parents planted both forests near their fields.": "This wrongly assumes that Rakesh’s parents planted the forests.",
+   "The forests help grow maize, rice, and barley.": "This mixes up the forests with his parents’ crop fields.",
+   "The bazaar cherries grew in these forests nearby.": "This wrongly connects the forests with the bazaar cherries."
+  }
+ },
+ "after": {
+  "prompt": "Dry cold winds stop most plants near Rakesh's home. Why do oak and deodar grow on sheltered slopes?",
+  "options": [
+   "The forests help grow maize, rice and barley in the fields.",
+   "The sheltered slopes protect the forests from the cold winds.",
+   "Rakesh's parents planted both forests beside their terraced fields.",
+   "The bazaar cherries grew in these forests near his home."
+  ],
+  "answer": 1,
+  "explanation": "The sheltered slopes protect the forests from the cold winds, because dry cold winds stop most plants near Rakesh's home, so oak and deodar can grow where the slope gives them shelter.",
+  "why": {
+   "The forests help grow maize, rice and barley in the fields.": "This mixes up the forests with his parents' crop fields.",
+   "Rakesh's parents planted both forests beside their terraced fields.": "Nothing says his parents planted the oak and deodar forests.",
+   "The bazaar cherries grew in these forests near his home.": "The cherries came from the bazaar, not from these forests."
+  }
+ },
+ "why": "Old feedback repeated the answer in six words; new card links the cold winds to the shelter."
+}

@@ -1,0 +1,43 @@
+{
+ "book": "english-g8",
+ "lesson": "english-g8-ch5-l4",
+ "id": "english-g8-ch5-l4-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given",
+  "answer-is-the-longest-option"
+ ],
+ "before": {
+  "prompt": "Riya has low vision. She wants help with reading and threading a needle. Which visual aid should she use?",
+  "options": [
+   "Use magnifying spectacles for both tasks.",
+   "Use telescopes for both tasks.",
+   "Use hand-held magnifiers for both tasks.",
+   "Use stand magnifiers for both tasks."
+  ],
+  "answer": 0,
+  "explanation": "Magnifying spectacles help with reading and threading a needle.",
+  "why": {
+   "Use stand magnifiers for both tasks.": "This confuses a hands-free magnifier with magnifying spectacles.",
+   "Use hand-held magnifiers for both tasks.": "This chooses a magnifier by its light feature, not its stated use.",
+   "Use telescopes for both tasks.": "This uses a tool for far-away objects on close tasks."
+  }
+ },
+ "after": {
+  "prompt": "Riya has low vision and wants help with reading and threading a needle. Which visual aid should she use?",
+  "options": [
+   "Use telescopes for both of these close-up tasks.",
+   "Use magnifying spectacles for both of these tasks.",
+   "Use hand-held magnifiers for both of these close tasks.",
+   "Use stand magnifiers for both of these close tasks."
+  ],
+  "answer": 1,
+  "explanation": "Riya should use magnifying spectacles for both of these tasks, because magnifying spectacles help with reading and threading a needle, so they match both close jobs she wants help with.",
+  "why": {
+   "Use telescopes for both of these close-up tasks.": "Telescopes help with far-away objects, not close tasks.",
+   "Use hand-held magnifiers for both of these close tasks.": "The lesson links hand-held magnifiers with lights, not these tasks.",
+   "Use stand magnifiers for both of these close tasks.": "Stand magnifiers rest above objects and work without hands."
+  }
+ },
+ "why": "Old feedback repeated the lesson line; new card matches the aid to both of Riya's tasks."
+}

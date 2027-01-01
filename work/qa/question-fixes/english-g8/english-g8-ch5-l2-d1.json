@@ -1,0 +1,42 @@
+{
+ "book": "english-g8",
+ "lesson": "english-g8-ch5-l2",
+ "id": "english-g8-ch5-l2-d1",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "Sven found tiny yellow feathers. Miners once used canaries underground for gas warnings. Why might Sven hope to find a canary?",
+  "options": [
+   "He hoped it could repair the failed alarm.",
+   "He hoped it could connect the alarm circuit.",
+   "He hoped it could warn the crew about gas.",
+   "He hoped it could bring back sunlight."
+  ],
+  "answer": 2,
+  "explanation": "Right: canaries had warned miners about gas.",
+  "why": {
+   "He hoped it could repair the failed alarm.": "Wrong: a canary gives warnings, but it cannot repair alarms.",
+   "He hoped it could connect the alarm circuit.": "Wrong: a canary cannot connect an alarm circuit.",
+   "He hoped it could bring back sunlight.": "Wrong: a canary cannot bring sunlight back to a station."
+  }
+ },
+ "after": {
+  "prompt": "Sven found tiny yellow feathers, and the station's only connected alarm had failed. Why might he hope to find a canary?",
+  "options": [
+   "He hoped it could repair the failed alarm circuit.",
+   "He hoped it could warn the crew about gas.",
+   "He hoped it could connect the second alarm circuit.",
+   "He hoped it could bring back sunlight to the station."
+  ],
+  "answer": 1,
+  "explanation": "He hoped it could warn the crew about gas, because miners carried canaries underground so their birdsong could warn them about gas, so a living canary could warn the crew when the alarm had failed.",
+  "why": {
+   "He hoped it could repair the failed alarm circuit.": "A canary gives warnings; it cannot repair an alarm.",
+   "He hoped it could connect the second alarm circuit.": "Connecting a circuit is a job for the crew, not a bird.",
+   "He hoped it could bring back sunlight to the station.": "The station already floated in permanent sunlight."
+  }
+ },
+ "why": "Old feedback restated the miner fact; new card links the canary to the failed alarm."
+}
