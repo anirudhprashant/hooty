@@ -657,12 +657,14 @@ for u in pack['units']:
 import random as _random
 for u in pack['units']:
     for c in u['chapters']:
+        canon = (KEY == 'sst6' and num(c) < 2)  # chapter 1 is preserved from pack.json, so sort before shuffling to stay idempotent
         for lesson in c['lessons'] + [c['boss']]:
             for a in lesson['activities']:
                 if a['type'] != 'mcq': continue
                 o = a.get('options') or []
                 if not isinstance(a.get('answer'), int) or not 0 <= a['answer'] < len(o) or len(o) < 2: continue
                 right = o[a['answer']]
+                if canon: o = sorted(o)
                 order = list(range(len(o)))
                 _random.Random(f"{a['id']}|{len(o)}").shuffle(order)
                 a['options'] = [o[i] for i in order]

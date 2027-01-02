@@ -56,7 +56,7 @@ The aim is simple: a child should understand the idea, not just remember the sen
 
 ## 📚 Books so far
 
-All **43 NCERT books** (547 chapters, **3,625 lessons**) across **Classes 1 to 10** are live on [hooty.org](https://hooty.org/) and included in this repository:
+**47 school books** (**3,908 lessons**) across **Classes 1 to 10** are live on [hooty.org](https://hooty.org/) and included in this repository — all **43 NCERT books** plus **4 Kannada KTBS books** (Classes 1 to 4, with more on the way):
 
 | Class | Mathematics | Science / The World Around Us | Social Science | English | Hindi |
 |:-----:|:-----------:|:-----------------------------:|:--------------:|:-------:|:-----:|
@@ -71,7 +71,7 @@ All **43 NCERT books** (547 chapters, **3,625 lessons**) across **Classes 1 to 1
 | **9** | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **10** | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-Classes 3 to 5 study *The World Around Us* in place of Science and Social Science. Classes 1 and 2 have Mathematics, English and Hindi.
+Classes 3 to 5 study *The World Around Us* in place of Science and Social Science. Classes 1 and 2 have Mathematics, English and Hindi. In addition to the 43 NCERT books above, Hooty includes 4 Karnataka KTBS Kannada textbooks (Classes 1 to 4).
 
 ## 📄 Bring your own textbook
 
@@ -93,7 +93,7 @@ It is not perfect yet. If you spot a mistake, please tell us.
 
 ## 🛠️ Run it yourself
 
-Every built course (all 43 books across Classes 1 to 10) lives in `public/content/` and runs with plain JavaScript modules and no build step — what you read is what runs:
+Every built course (all 47 books across Classes 1 to 10) lives in `public/content/` and runs locally with plain JavaScript modules and no build step (the live site bundles `engine/app.js` and `css/ui.css` at deploy time):
 
 ```bash
 git clone https://github.com/anirudhprashant/hooty.git
@@ -122,7 +122,7 @@ others (the NCERT books and the pictures).
 
 ## 💛 Thank you
 
-To NCERT for the textbooks every lesson is built on, and to the photographers and contributors on Wikimedia Commons and Openverse whose pictures make the lessons come alive.
+To NCERT and KTBS Karnataka for the textbooks every lesson is built on, and to the photographers and contributors on Wikimedia Commons and Openverse whose pictures make the lessons come alive.
 
 <div align="center">
   <br>

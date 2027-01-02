@@ -125,17 +125,17 @@ def stamp():
             '@context': 'https://schema.org',
             '@graph': [
                 {'@type': 'Organization', 'name': 'Hooty', 'url': URL, 'logo': f'{URL.rstrip("/")}/assets/icons/icon-192.png?v=blob1'},
-                {'@type': 'WebSite', 'name': 'Hooty', 'url': URL, 'inLanguage': ['en', 'hi'],
+                {'@type': 'WebSite', 'name': 'Hooty', 'url': URL, 'inLanguage': ['en', 'hi', 'kn'],
                  'description': 'Your school books, turned into an adventure. A free learning game built from the NCERT textbooks.'},
                 {'@type': 'SoftwareApplication', 'name': 'Hooty', 'url': URL, 'applicationCategory': 'EducationalApplication',
                  'operatingSystem': 'Android, iOS, Windows, macOS, Linux', 'isAccessibleForFree': True,
                  'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'},
-                 'description': f"{len(idx_all['packs'])} NCERT school books turned into short lessons a child can play, free for every child, no sign-up."},
+                 'description': f"{len(idx_all['packs'])} Indian school books (NCERT and Kannada KTBS) turned into short lessons a child can play, free for every child, no sign-up."},
             ],
         }
         block = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + '</script>'
         # Any block this tool wrote before is removed first, so a page never accumulates two of them.
-        page = re.sub(r'<!--LD-->.*?<!--/LD-->', '', page, count=1, flags=re.S)
+        page = re.sub(r'\n*<!--LD-->.*?<!--/LD-->\n*', '\n', page, count=1, flags=re.S)
         page = page.replace('</head>', f'<!--LD-->{block}<!--/LD-->\n</head>', 1)
     except Exception as e:
         print('structured data skipped:', str(e)[:120], flush=True)
