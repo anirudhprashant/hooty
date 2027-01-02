@@ -685,6 +685,20 @@ def tidy(text):
     text = re.sub(r'(^|[\s,;:(\[])’(?=[\u0C80-\u0CFF])', r'\1‘', text)
     text = re.sub(r'(^|[\s,;:(\[])”(?=[\u0C80-\u0CFF])', r'\1“', text)
     text = re.sub(r'(?<=[\u0C80-\u0CFF])‘(?=[\s,.;:!?)\]]|$)', '’', text)
+    # The same dropped space stands between sentence punctuation and an opening quote: the books
+    # set a space there 1,737 times in the twenty books' cuts (1,025 after a full stop, 628 after
+    # a comma, 62 after a colon, 15 after a semicolon, 4 after `!`, 3 after `?`) and glued five
+    # times: two commas (`ನಿಟ್ಟುಸಿರುಬಿಟ್ಟು,“ಪಾಪ!`, in a chapter whose other 21 punctuation-plus-
+    # quote joins are spaced, and `‘ಇ’,‘ಈ’` in a list whose other comma is spaced, `‘ಉ’, ‘ಊ’`)
+    # and three full stops (`ನಿಧನರಾದರು.‘ಜೀವಲಹರಿ’`, `ಲಭಿಸಿವೆ.‘ಹೋರಾಟದ ಹಾದಿ’`, and
+    # `ಹೇಳಿದರು.“` at a paragraph's end, the speech opening in the next). A closing mark glued to
+    # the word after it (`?”ಎಂದನು`) is not reached: this mark faces the other way, and an opening
+    # quote cannot be part of the sentence before it. The dot rule needs a dot that does not
+    # itself follow a dot, so an ellipsis or dotted leader before a quote is untouched. Restoring
+    # the space adds and drops no letter; the five word forms are overrides in
+    # work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'([,;:!?])([‘“])(?=[\u0C80-\u0CFF]|$)', r'\1 \2', text)
+    text = re.sub(r'(?<!\.)(\.)([‘“])(?=[\u0C80-\u0CFF]|$)', r'\1 \2', text)
     # A double quotation opened in one dress and closed in the other is the same pair set mismatched:
     # the books print the double quote two ways, `“…”` (1,497 openings and 1,416 closings in the
     # twenty books' cuts) and `‘‘…’’` (139 openings, 178 closings), and a pair must match. Against
