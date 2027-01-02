@@ -699,6 +699,21 @@ def tidy(text):
     # work/qa/kannada-overrides.json for page text.
     text = re.sub(r'([,;:!?])([‘“])(?=[\u0C80-\u0CFF]|$)', r'\1 \2', text)
     text = re.sub(r'(?<!\.)(\.)([‘“])(?=[\u0C80-\u0CFF]|$)', r'\1 \2', text)
+    # A space inside a printed date is the same glyph-run gap: the books set a dotted date tight
+    # eight times in the twenty books' cuts (`23.11.2019`, and `29.09.1934` in the same kannada-g7
+    # ch05 that prints `20.02. 2002`) and a hyphen date tight thirty-five times (`27-07-2015`,
+    # `05-02-1936`), and against those stand three spaced inside: that `20.02. 2002`, `29. 10.` at
+    # a paragraph's end in kannada-g8 ch02 with the year opening the next paragraph (`1936ರಲ್ಲಿ
+    # ಶಿವಮೊಗ್ಗದಲ್ಲಿ ಜನಿಸಿದರು`), and `16- 1929ರಲ್ಲಿ` in kannada-g8 ch05, the March 16-1929 birth
+    # date whose month ends the paragraph above. A date is one printed form, so the gap inside it
+    # closes; no digit is added or dropped. The guards keep list numbering out: both dotted rules
+    # need a two-digit day and month, which a list number never carries, the month rule needs the
+    # line to end or a year to follow, and the hyphen rule needs a year with its Kannada suffix
+    # glued to it (`1929ರಲ್ಲಿ`), so a numbered item before a year is untouched. The three date
+    # forms are overrides in work/qa/kannada-overrides.json for page text.
+    text = re.sub(r'(\d{2}\.\d{2}\.) (\d{4})', r'\1\2', text)
+    text = re.sub(r'(\d{2}\.) (\d{2}\.)(?=$| \d{4})', r'\1\2', text)
+    text = re.sub(r'(\d{1,2}-) (\d{4})(?=[\u0C80-\u0CFF])', r'\1\2', text)
     # A double quotation opened in one dress and closed in the other is the same pair set mismatched:
     # the books print the double quote two ways, `“…”` (1,497 openings and 1,416 closings in the
     # twenty books' cuts) and `‘‘…’’` (139 openings, 178 closings), and a pair must match. Against
