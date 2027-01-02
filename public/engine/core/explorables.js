@@ -1776,8 +1776,52 @@ export const WIDGETS = {
     subject: 'science', about: 'A race between two cars over the same time; speed is distance divided by time. For speed, slow and fast, uniform motion.',
     sliders: [['a', 'Red car speed (m per second)', 5, 40, 5, 10], ['b', 'Blue car speed (m per second)', 5, 40, 5, 20], ['t', 'Time (seconds)', 1, 10, 1, 5]],
     draw(v) {
-      const X = (d) => 40 + (d / 400) * 520, da = v.a * v.t, db = v.b * v.t, kids = [L(40, 100, 560, 100, '#c9c4d6', 2), L(40, 200, 560, 200, '#c9c4d6', 2)];
-      kids.push(R(X(da) - 30, 70, 44, 26, '#e63946', { r: 6, w: 3 }), R(X(db) - 30, 170, 44, 26, C.b, { r: 6, w: 3 }), T(X(da), 124, `${da} m`, { z: 15 }), T(X(db), 224, `${db} m`, { z: 15 }));
+      // A race on a real track: the front bumper of each car sits exactly on its distance, so the
+      // scale underneath reads where the car has got to, and the readout pills show the sum that
+      // put it there (speed x time). Motion streaks grow with speed; the faster car flies a flag.
+      const X = (d) => 110 + d * 1.05, da = v.a * v.t, db = v.b * v.t, kids = [R(0, 0, W, H, C.cream, { w: 0 })];
+      kids.push(R(0, 0, W, 108, '#dcefff', { w: 0 }));
+      kids.push(s('ellipse', { cx: 70, cy: 112, rx: 150, ry: 34, fill: '#cde6b8' }), s('ellipse', { cx: 540, cy: 112, rx: 170, ry: 38, fill: '#b7dc9c' }));
+      kids.push(CIRC(562, 34, 20, '#ffd166', { w: 2.5 }));
+      kids.push(T(20, 38, 'A race in the same time', { z: 26, a: 'start' }));
+      const pill = (x, label, speed, dist, col, edge) => {
+        kids.push(R(x, 50, 262, 38, '#fffdf7', { w: 2.5, s: edge, r: 19 }));
+        kids.push(CIRC(x + 24, 69, 9, col, { w: 2 }));
+        kids.push(T(x + 42, 77, `${label}: ${speed} x ${v.t} = ${dist} m`, { z: 22, a: 'start' }));
+      };
+      pill(20, 'Red', v.a, da, '#e63946', '#c0392b');
+      pill(318, 'Blue', v.b, db, C.b, '#2b6cb0');
+      // the track: two lanes, distance lines every 100 m, a chequered finish at 400 m
+      kids.push(R(0, 108, W, 136, '#4a4458', { w: 0 }), R(0, 244, W, 14, '#77a259', { w: 0 }));
+      kids.push(L(0, 114, W, 114, '#fffdf7', 3), L(0, 238, W, 238, '#fffdf7', 3));
+      for (let x = 8; x < W; x += 44) kids.push(L(x, 176, x + 24, 176, '#ffd166', 4));
+      for (const d of [0, 100, 200, 300]) kids.push(L(X(d), 108, X(d), 244, d === 0 ? '#fffdf7' : '#6b6480', d === 0 ? 4 : 2, d === 0 ? { 'stroke-dasharray': '10 7' } : {}));
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 2; c++) if ((r + c) % 2 === 0) kids.push(R(X(400) + c * 9, 108 + r * 17, 9, 17, '#fffdf7', { w: 0 }));
+      const car = (dist, speed, laneY, col, dark, ahead) => {
+        const front = X(dist), rear = front - 84;
+        for (let i = 0; i < 3; i++) kids.push(L(rear - 8 - speed * 1.1, laneY - 14 + i * 13, rear - 8, laneY - 14 + i * 13, '#b9b3cc', 4));
+        kids.push(s('ellipse', { cx: front - 42, cy: laneY + 24, rx: 46, ry: 7, fill: '#37314a' }));
+        kids.push(s('path', { d: `M ${rear} ${laneY + 14} L ${rear} ${laneY - 4} Q ${rear} ${laneY - 12} ${rear + 10} ${laneY - 12} L ${rear + 20} ${laneY - 12} L ${rear + 30} ${laneY - 28} Q ${rear + 33} ${laneY - 33} ${rear + 40} ${laneY - 33} L ${rear + 58} ${laneY - 33} Q ${rear + 66} ${laneY - 33} ${rear + 72} ${laneY - 20} L ${front - 4} ${laneY - 12} Q ${front} ${laneY - 10} ${front} ${laneY - 2} L ${front} ${laneY + 14} Z`, fill: col, stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+        kids.push(s('path', { d: `M ${rear + 34} ${laneY - 14} L ${rear + 41} ${laneY - 29} L ${rear + 56} ${laneY - 29} L ${rear + 64} ${laneY - 14} Z`, fill: '#dcefff', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+        kids.push(L(rear + 49, laneY - 29, rear + 49, laneY - 14, INK, 2.5));
+        kids.push(R(rear + 4, laneY - 2, 72, 6, '#fffdf7', { w: 0, r: 3 }));
+        kids.push(CIRC(front - 7, laneY - 4, 4.5, '#ffd166', { w: 1.5 }));
+        for (const wx of [rear + 18, front - 18]) {
+          kids.push(CIRC(wx, laneY + 15, 11, '#2a2438', { w: 2.5 }));
+          kids.push(CIRC(wx, laneY + 15, 4.5, '#d9d4e8', { w: 1.5 }));
+        }
+        if (ahead) {
+          kids.push(L(rear + 8, laneY - 12, rear + 8, laneY - 40, INK, 3));
+          kids.push(s('path', { d: `M ${rear + 8} ${laneY - 40} L ${rear + 30} ${laneY - 33} L ${rear + 8} ${laneY - 26} Z`, fill: '#ffd166', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+        }
+        kids.push(L(front, laneY + 26, front, 252, dark, 2.5, { 'stroke-dasharray': '4 4' }));
+      };
+      car(da, v.a, 142, '#e63946', '#c0392b', da > db);
+      car(db, v.b, 210, C.b, '#2b6cb0', db > da);
+      for (const d of [0, 100, 200, 300, 400]) {
+        kids.push(L(X(d), 258, X(d), 268, '#6b5c88', 2.5));
+        kids.push(T(X(d), 290, d === 0 ? '0 m (start)' : `${d} m`, { z: 18, f: '#443a63' }));
+      }
       return { kids, say: `In ${v.t} second${v.t === 1 ? '' : 's'} red goes ${v.a} x ${v.t} = ${da} m and blue goes ${v.b} x ${v.t} = ${db} m. ${da === db ? 'They are level.' : `${da > db ? 'Red' : 'Blue'} is faster.`}` };
     },
   },
