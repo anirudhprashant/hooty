@@ -1764,10 +1764,43 @@ export const WIDGETS = {
     subject: 'maths', about: 'A bar graph of three days of a count, whose bars and scale can change. For reading and drawing bar graphs, choosing a scale.',
     sliders: [['a', 'Monday', 0, 100, 10, 40], ['b', 'Tuesday', 0, 100, 10, 70], ['c', 'Wednesday', 0, 100, 10, 20], ['scale', 'Scale: 1 mark stands for', 10, 50, 10, 20]],
     draw(v) {
-      const base = 250, h = 2.1, kids = [L(70, 20, 70, base), L(70, base, 560, base)];
-      for (let m = 0; m <= 100; m += v.scale) { const y = base - m * h; kids.push(L(62, y, 560, y, '#c9c4d6', 1), T(54, y + 5, m, { a: 'end', z: 14 })); }
-      [['a', 'Monday', C.o], ['b', 'Tuesday', C.b], ['c', 'Wednesday', C.g]].forEach(([k, l, c], i) => { const x = 110 + i * 150; kids.push(R(x, base - v[k] * h, 90, v[k] * h, c, { w: 3 }), T(x + 45, base + 24, l, { z: 15 })); });
-      const m = Math.max(v.a, v.b, v.c), day = v.a === m ? 'Monday' : v.b === m ? 'Tuesday' : 'Wednesday';
+      // A graph a child can read off the card: every bar carries its own number, the side scale is
+      // named in a pill at the top, and dashed lines cut each bar at every scale mark, so "1 mark
+      // stands for 20" is something they can count on the bar itself, not just hear.
+      const base = 238, h = 1.75, kids = [R(0, 0, W, H, C.cream, { w: 0 })];
+      kids.push(T(20, 38, 'How many each day?', { z: 26, a: 'start' }));
+      kids.push(R(398, 10, 182, 38, '#fffdf7', { w: 2.5, s: '#6b5c88', r: 19 }));
+      kids.push(L(420, 18, 420, 40, INK, 3), L(414, 22, 426, 22, INK, 3), L(414, 36, 426, 36, INK, 3));
+      kids.push(T(508, 37, `1 mark = ${v.scale}`, { z: 21 }));
+      kids.push(R(84, 54, 496, 184, '#fffdf7', { w: 2.5, s: '#6b5c88', r: 12 }));
+      for (let m = 0; m <= 100; m += v.scale) {
+        const y = base - m * h;
+        kids.push(L(84, y, 580, y, m === 0 ? INK : '#d9d4e8', m === 0 ? 3.5 : 1.5));
+        kids.push(T(76, y + 6, m, { a: 'end', z: 18, f: '#443a63' }));
+      }
+      const top = Math.max(v.a, v.b, v.c);
+      [['a', 'Monday', C.o, '#ffe3d9'], ['b', 'Tuesday', C.b, '#dbeafe'], ['c', 'Wednesday', C.g, '#d3f2e6']].forEach(([k, l, c, pale], i) => {
+        const x = 130 + i * 150, cx = x + 50, y = base - v[k] * h;
+        if (v[k] > 0) {
+          kids.push(R(x, y, 100, v[k] * h, c, { w: 3, r: 8 }));
+          for (let m = v.scale; m < v[k]; m += v.scale) kids.push(L(x + 4, base - m * h, x + 96, base - m * h, '#fffdf7', 2.5, { 'stroke-dasharray': '7 6' }));
+          if (v[k] >= 20) {
+            const big = v[k] >= 30;
+            kids.push(R(cx - 33, y + (big ? 8 : 3), 66, big ? 34 : 29, '#fffdf7', { w: 2, r: 10 }));
+            kids.push(T(cx, y + (big ? 33 : 24), v[k], { z: big ? 26 : 22 }));
+          } else kids.push(T(cx, y - 10, v[k], { z: 24 }));
+        } else {
+          kids.push(T(cx, base - 12, 0, { z: 24 }));
+        }
+        if (v[k] === top && top > 0) {
+          kids.push(CIRC(x + 100, y, 15, '#ffd166', { w: 2.5 }));
+          kids.push(s('path', { d: `M ${x + 100} ${y - 9} L ${x + 102.7} ${y - 2.8} L ${x + 109.5} ${y - 2.8} L ${x + 104.3} ${y + 1.8} L ${x + 106.2} ${y + 8.2} L ${x + 100} ${y + 4.2} L ${x + 93.8} ${y + 8.2} L ${x + 95.7} ${y + 1.8} L ${x + 90.5} ${y - 2.8} L ${x + 97.3} ${y - 2.8} Z`, fill: '#fffdf7', stroke: INK, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+        }
+        kids.push(R(cx - 65, 250, 130, 34, pale, { w: 2, s: c, r: 17 }));
+        kids.push(CIRC(cx - 54, 267, 5, c, { w: 1.5 }));
+        kids.push(T(cx + 12, 274, l, { z: 19 }));
+      });
+      const m = top, day = v.a === m ? 'Monday' : v.b === m ? 'Tuesday' : 'Wednesday';
       return { kids, say: `The tallest bar is ${day} with ${m}. In all: ${v.a + v.b + v.c}. One mark on the side stands for ${v.scale}.` };
     },
   },
