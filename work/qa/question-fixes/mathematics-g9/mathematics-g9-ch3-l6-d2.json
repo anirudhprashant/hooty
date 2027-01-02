@@ -1,0 +1,42 @@
+{
+ "book": "mathematics-g9",
+ "lesson": "mathematics-g9-ch3-l6",
+ "id": "mathematics-g9-ch3-l6-d2",
+ "fails": [
+  "feedback-is-not-a-reason",
+  "no-reason-given"
+ ],
+ "before": {
+  "prompt": "To prove √2 is irrational, what should a student assume first?",
+  "options": [
+   "It terminates, because every rational decimal must end.",
+   "It is irrational, because that is the wanted conclusion.",
+   "It is even, because both parts must become even.",
+   "It is rational, because contradiction starts from the opposite."
+  ],
+  "answer": 3,
+  "explanation": "Proof by contradiction assumes the opposite claim.",
+  "why": {
+   "It is irrational, because that is the wanted conclusion.": "This puts the wanted conclusion at the start instead of assuming its opposite.",
+   "It is even, because both parts must become even.": "This moves the proof's final result to its starting assumption.",
+   "It terminates, because every rational decimal must end.": "This changes \"may terminate\" into \"must terminate\"."
+  }
+ },
+ "after": {
+  "prompt": "To prove √2 is irrational by contradiction, what should a student assume first?",
+  "options": [
+   "It is even, because both parts must become even.",
+   "It is rational, because contradiction starts from the opposite.",
+   "It terminates, because every rational decimal must end.",
+   "It is irrational, because that is the wanted conclusion."
+  ],
+  "answer": 1,
+  "explanation": "It is rational, because contradiction starts from the opposite of what you want to prove, so you assume rationality first and then show it cannot hold.",
+  "why": {
+   "It is even, because both parts must become even.": "This moves the proof's final result to its starting assumption.",
+   "It terminates, because every rational decimal must end.": "This changes \"may terminate\" into \"must terminate\".",
+   "It is irrational, because that is the wanted conclusion.": "This puts the wanted conclusion at the start instead of assuming its opposite."
+  }
+ },
+ "why": "Old explanation restated the answer without a reason; new card gives the reason in a full explanation and keeps the same fact."
+}
