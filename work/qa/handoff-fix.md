@@ -747,3 +747,18 @@ English checks: `english-scan.py --self-test` passes (0 wrong, rc 0); `--live --
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide), #417 (mathematics-g4 multiplication fillblanks, lesson-wide), #565/#567/#623 design and older open defects.
 
+
+## Terry drop 2027-01-02-fix-english-g3-2 - 2027-01-02T12:20:22Z (commit 863b0206)
+files: work/english-g3/ch01/ship/6.json
+# Fix #378 — english-g3 ch1-l6-a8 dragorder now asks for alphabetical order, not the book's order
+Changed one card only: `ch1-l6-a8` (dragorder) in `work/english-g3/ch01/ship/6.json`; no other activity differs, count stays 8.
+Before: prompt "Put the X-ending words in the order shown in your book." with items ox, fox, box — a phone cannot show the book, so the order was unknowable on screen.
+After: prompt "Put the X-ending words in alphabetical order.", items box, fox, ox, explanation "Alphabetical order is box, fox, ox: b comes before f, and f comes before o."
+Measured: items == sorted(items) is True; 'shown in your book' 1→0 in the file; JSON diff scope is exactly ch1-l6-a8, old re-dump byte-identical so formatting is preserved.
+Looked at: live pack `english-g3-ch1-l6-a8` still carries the book-order prompt and ox/fox/box items, so #378 is live as filed; alphabetical-order dragorders already exist in the same pack ("Put these game words in alphabetical order.").
+Queue: newest verify (2026-12-26-1900) ranked #627-#629, all already fixed per handoff; #623 is a design hook photo, #589/#580/#417 lesson-wide, #409/#408/#402/#401/#394 multi-card/book, #393 already fixed live — #378 is next one-card defect.
+No new fact, number or unit: same three X-ending words from a1/a2/a5 in the same lesson; no `work/plain/english-g3.json` exists to override the wording.
+English check: `english-scan.py --self-test` passes (0 wrong, rc 0).
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #377 (mathematics-g7 false concept rule), #589/#580/#417 lesson-wide, #565/#567/#623 design and older open defects.
+

@@ -626,3 +626,18 @@ files: work/science-g7/ch09/deep.json, work/science-g7/ch09/ship/1.json, work/sc
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — science-g7 ch01, ch02, ch05-ch08 still leak (live ch01 36, ch06 34 worst; ch02/ch08 next smallest at 15); next teach pass can take ch02 the same way.
 
+
+## Terry drop 2027-01-02-teach-science-g7-3 - 2027-01-02T12:20:22Z (commit 863b0206)
+files: work/science-g7/ch02/deep.json, work/science-g7/ch02/ship/2.json, work/science-g7/ch02/ship/5.json, work/science-g7/ch02/ship/6.json
+# teach — 2027-01-02-teach-science-g7-3 (#16 tone leak, ch02 only)
+- Queue head #16; science-g7 ch12, ch04, ch11, ch03, ch10 and ch09 cleared in earlier passes, ch02 next smallest at 15. One pass = one chapter.
+- Changed 4 files: work/science-g7/ch02/deep.json, ship/2.json, ship/5.json, ship/6.json. 15 questions repaired (10 deep incl. 6 case extras, 5 ship); prompts, answers, key text and option counts unchanged. Ship/1, ship/3, ship/4 and boss scanned, 0 leaks, not in drop.
+- Before: distractors carried only/every/must/always/without/never while the key had none, e.g. "Its two available colours identify every substance without testing.", "The sample must be basic.", "It turns every liquid into a neutral substance."
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Its two available colours name a substance before testing begins.", "The sample is a basic solution.", "It turns a liquid into a neutral substance when added."; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in four touched deep questions (rose-extract filtration x2, turmeric unchanged, lime-water test) that described a different option than the one they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch02 ship+deep sources: 15 leaking MCQs of 49 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.15; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch02 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — science-g7 ch01 and ch05-ch08 still leak (live ch01 36, ch06 34 worst; ch08 next smallest at 15 per handoff); next teach pass can take ch08 the same way.
+
