@@ -717,3 +717,33 @@ English checks: `english-scan.py --self-test` passes (0 wrong, rc 0); `--live --
 Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
 Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide), #565/#567/#623 design and older open defects.
 
+
+## Terry drop 2027-01-01-fix-english-g3 - 2027-01-02T00:20:19Z (commit 08a471f9)
+files: work/english-g3/ch01/explore.json, work/english-g3/ch01/glossary.json
+# Fix #410 — english-g3 ch1-l1 wordlab now defines stream and village fair by meaning, not plot
+Changed one lesson's wordlab and its glossary source: `work/english-g3/ch01/explore.json` lesson 1 and the village fair / stream terms in `work/english-g3/ch01/glossary.json`; no other word, key or count changed.
+Before: stream meant "The place by the water where the group stops." and village fair meant "The place where the hen and her chicks are going." — both name story events, not what the words mean.
+After: stream = "A small river of flowing water." and village fair = "A fair held in a village, where people come together for fun." in meanings[0]/[1], the village-fair task `then` line and both glossary terms; quoted sentences unchanged.
+Measured: each old meaning 1→0 for stream and 2→0 for village fair in explore.json, 1→0 each in glossary.json; JSON diff scope is exactly those 5 strings, both files parse, old re-dumps byte-identical.
+Looked at: live pack `english-g3` carries the stream meaning once and the village-fair meaning twice, so #410 is live as filed; it is next after the collected #566 drop, with #589/#580/#417 lesson-wide and #565/#567/#623 design.
+No new fact, number or unit: the same lesson already has the group cross the stream the hen cannot swim, and travel to the fair; no `work/plain/english-g3.json` exists to override the wording.
+English checks: `english-scan.py --self-test` passes (0 wrong, rc 0); `--live --book english-g3` prints the pre-existing 19-lesson single-use-word review list (rc 1), not this wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide), #417 (mathematics-g4 multiplication fillblanks, lesson-wide), #565/#567/#623 design and older open defects.
+
+
+## Terry drop 2027-01-02-fix-english-g3 - 2027-01-02T00:20:22Z (commit 969cee7f)
+files: work/english-g3/ch02/ship/1.json
+# Fix #380 — english-g3 ch2-l1 checkpoint now answers what happened when Badal opened his heart
+Changed one card only: `ch2-l1-a1` ("Badal and Moti") in `work/english-g3/ch02/ship/1.json`; no other activity differs, count stays 9.
+Before: hook/checkpoint asked "What would happen if Badal opened his heart to a new little friend?" and revealed "They were very happy together. One evening, Badal came back from school and saw a little puppy shivering in the cold."
+After: a1 gains a closing paragraph, "When Badal opened his heart to a new little friend, he brought the little puppy home, cared for it, and named it Moti."; every original sentence is kept verbatim, in order.
+Measured with the repo's own `checkpoint_text.choose()` on the ship activities and reading.json hook: before prompt/answer/points matched the live pack exactly (117-char reveal).
+After answer is the 118-character closing sentence above; tick points unchanged (lived with mother, brought home a puppy, named it Moti).
+Looked at: live pack `english-g3-ch2-l1-chk` still carries the story-summary reveal, so #380 is live as filed; it is next after the pending #410 drop, with #589/#580/#417 lesson-wide and #565/#567/#623 design.
+Queue: #409 (14 explanations, many books), #408 (two exam cards), #402/#401 (explore tasks in five lessons) and #394 (65 cards) are not one-card fixes; #393 is already fixed in the live pack, not redone.
+No new fact, number or unit: brought home, cared for it and named it Moti are a1's own sentences (src ch2 pp.15-16); no `work/plain/english-g3.json` exists to override the wording.
+English checks: `english-scan.py --self-test` passes (0 wrong, rc 0); `--live --book english-g3` prints the pre-existing 19-lesson single-use-word review list (rc 1), not this wording.
+Not screenshot-verified: not live until Ella collects, merges and publishes; verify stays with Ella.
+Left: #589 (mathematics-g6 small-turns padding, lesson-wide), #580 (science-g8 four-topic concept card, lesson-wide), #417 (mathematics-g4 multiplication fillblanks, lesson-wide), #565/#567/#623 design and older open defects.
+

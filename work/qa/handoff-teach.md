@@ -596,3 +596,18 @@ files: work/science-g7/ch03/deep.json, work/science-g7/ch03/ship/1.json, work/sc
 - Not run from here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
 - Left: #16 stays open — science-g7 ch01, ch02, ch05-ch10 still leak (live ch01 36, ch06 34 worst; ch10 next smallest at 12); next teach pass can take ch10 the same way.
 
+
+## Terry drop 2027-01-02-teach-science-g7 - 2027-01-02T00:20:22Z (commit 969cee7f)
+files: work/science-g7/ch10/deep.json, work/science-g7/ch10/ship/3.json, work/science-g7/ch10/ship/6.json
+# teach — 2027-01-02-teach-science-g7 (#16 tone leak, ch10 only)
+- Queue head #16; science-g7 ch12, ch04, ch11 and ch03 cleared in earlier passes, ch10 next smallest at 12 live. One pass = one chapter.
+- Changed 3 files: work/science-g7/ch10/deep.json, ship/3.json, ship/6.json. 13 questions repaired (10 deep incl. 4 case extras, 3 ship); prompts, answers, key text and option counts unchanged. Ship/1, ship/2, ship/4, ship/5 and boss scanned, 0 leaks, not in drop.
+- Before: distractors carried only/every/without while the key had none, e.g. "In every green part", "It happens only in a leaf.", "Only one tube may turn milky."
+- After: each leaking distractor is a wrong belief the lesson text rules out, e.g. "Spread across green parts", "It happens in a leaf and nowhere else in the plant.", "One tube may turn milky while the other stays clear."; why lines/keys rewritten to match.
+- Also realigned misaligned why lines in two touched deep questions (Pot C moved into sunlight, germinating-seed tubes) that described different options than the ones they sat on.
+- Measured: tone-leak scan (only/every/must/always/without/never in a distractor, none in key) over ch10 ship+deep sources: 13 leaking MCQs of 55 before, 0 after.
+- Also measured: JSON parses; no duplicate options; worst key/longest-distractor length ratio among touched questions 1.00; ship why keys = distractor set; prompts/answers/key text and all non-option/why content identical.
+- Looked at: lesson concept text for ch10 l1-l6 and the deep case passages (every replacement traces to it; no new fact, number or unit) and the full before/after diff. No screenshot — text-only option wording, no visual change.
+- Not run here: lesson-audit/validate-pack/pack-counts/child-safety (need the merged tree; Ella's lane gate). Book not rebuilt locally.
+- Left: #16 stays open — science-g7 ch01, ch02, ch05-ch09 still leak (live ch01 36, ch06 34 worst per handoff); next teach pass can take the next smallest chapter the same way.
+
